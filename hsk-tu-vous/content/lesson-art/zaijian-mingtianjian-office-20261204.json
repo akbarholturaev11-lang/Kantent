@@ -1,0 +1,37 @@
+{
+  "episodeId": "zaijian-mingtianjian-office-20261204",
+  "model": "google/gemini-3.1-flash-image",
+  "style": "Premium HSK AI semi-realistic illustrated glass teaching backgrounds, consistent modern Chinese office, warm clear light, no words, letters, numbers, logos, people, characters or watermarks.",
+  "assets": [
+    {
+      "name": "office-exit",
+      "aspectRatio": "9:16",
+      "prompt": "Modern Chinese office at end of day, open doorway, two work desks and blank laptop screens, evening light, foreground free for exact cast vectors, no people or writing."
+    },
+    {
+      "name": "office-tomorrow",
+      "aspectRatio": "9:16",
+      "references": [
+        "office-exit"
+      ],
+      "prompt": "Same office desk with a simple flip calendar displaying two entirely blank adjacent pages, second page softly highlighted by natural sunlight, no marks, numbers, lettering or people."
+    },
+    {
+      "name": "office-nextday",
+      "aspectRatio": "9:16",
+      "references": [
+        "office-exit"
+      ],
+      "prompt": "Same office next morning with warm daylight and the two desks ready for a new workday, laptops closed or blank, no people, writing or logos."
+    }
+  ],
+  "variety": {
+    "date": "2026-12-04",
+    "setting": "office",
+    "coach": "panda",
+    "supportingCharacter": "monkey",
+    "pattern": "before-after-cards",
+    "experiment": null,
+    "source": "Manual deterministic replay: office oldest eligible setting, скажи scores monkey; сегодня and скажи score before-after-cards/dialogue equally, both recent, fallback first ranked before-after-cards; experiment paused."
+  }
+}
