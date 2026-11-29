@@ -38,7 +38,7 @@
     {
       "id": "arrival",
       "role": "situation",
-      "narration": "Тасаввур кун: пагоҳ ба шаҳри дигар меравӣ. Дар телефон HSK AI асту дар пешат нақшаи истгоҳ.",
+      "narration": "Тасаввур кун: пагоҳ сафар дорӣ, аммо ба чинӣ роҳ пурсидан душвор аст. Дар телефонат HSK AI ҳаст.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Нақшаи бематн ва ҷузвдони сафар",
@@ -61,7 +61,7 @@
     {
       "id": "friction",
       "role": "complication",
-      "narration": "Медонӣ билет чӣ гуна аст, вале бо овоз пурсидани роҳи саҳни истгоҳ душвор аст.",
+      "narration": "Як восита барои омодагӣ ба сафар: агар бо овоз пурсидани роҳ душвор бошад, саволатро пешакӣ машқ кун.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Нишонаҳои истгоҳ",
@@ -114,7 +114,7 @@
     {
       "id": "resolution",
       "role": "resolution",
-      "narration": "Метавонӣ саволатро пешакӣ бо овоз бигӯӣ. Дар роҳ як чизро ба ёд биёр: HSK AI — машқи гуфтугӯ пеш аз сафар.",
+      "narration": "Барои бо овоз гуфтани савол шарт нест, ки то истгоҳ интизор шавӣ. HSK AI — машқи гуфтугӯ пеш аз сафар.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Телефон назди билет",
@@ -144,7 +144,7 @@
   "localization": {
     "language": "tg",
     "sourcePromoId": "train-voice-practice-20261201",
-    "sourceHash": "19c1ebb64d35d5597de0c74a9a467a0962960dc7d92eabfc38b3a14d257a6426",
+    "sourceHash": "8385a3089f6a4299dfcc04109976cd2af58c3286b0dcb4212545b02394c1db92",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }
