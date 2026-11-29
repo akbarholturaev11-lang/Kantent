@@ -1,0 +1,955 @@
+{
+  "id": "sheide-bag-metro-20261205",
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Чья сумка? Тайна в метро, часть 1",
+  "level": "HSK 2",
+  "topic": "Вопрос о принадлежности с 谁的",
+  "durationTargetSec": 50,
+  "caption": "Чья сумка? Один вопрос и неожиданная улика.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "ru-gemini-kore-v1",
+  "learningFacts": [
+    "谁的 спрашивает о принадлежности; 我的包 означает моя сумка."
+  ],
+  "examples": [
+    "这是谁的包？ Zhè shì shéi de bāo? — Чья это сумка?",
+    "我的包 wǒ de bāo — моя сумка",
+    "谁的 shéi de — чей"
+  ],
+  "learningFactSources": [
+    {
+      "title": "Michigan State University — Elementary Chinese I: Talking about a photo",
+      "url": "https://openbooks.lib.msu.edu/chs101/chapter/lesson-3a-talking-about-a-photo/",
+      "checkedAt": "2026-11-29",
+      "supports": "Possession using 的, and interrogative 谁."
+    },
+    {
+      "title": "Mandarin grammar — 谁",
+      "url": "https://elon.io/grammar/chinese-mandarin/questions/shei-who",
+      "checkedAt": "2026-11-29",
+      "supports": "谁的 asks whose; bag ownership question."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Чужая сумка",
+      "narration": "В метро Панда замечает: на сумке нет его красной ленты. Он спросил: 这是谁的包？ Чья это сумка?",
+      "screenCaption": "Чужая сумка",
+      "cards": [
+        {
+          "hanzi": "我的包",
+          "pinyin": "wǒ de bāo",
+          "meaning": "моя сумка"
+        },
+        {
+          "hanzi": "这是谁的包？",
+          "pinyin": "Zhè shì shéi de bāo?",
+          "meaning": "Чья это сумка?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-action-1",
+          "kind": "graphic",
+          "cueText": "на сумке нет его красной ленты",
+          "explains": "Показать отсутствие красной метки.",
+          "visual": {
+            "title": "Сумка без ленты",
+            "hanzi": "我的包",
+            "pinyin": "wǒ de bāo",
+            "meaning": "моя сумка",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-plain"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "wrong",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hook-action-2",
+          "kind": "graphic",
+          "cueText": "这是谁的包？",
+          "explains": "Сумка и вопрос о том, кому она принадлежит.",
+          "visual": {
+            "title": "Вопрос о владельце",
+            "hanzi": "这是谁的包？",
+            "pinyin": "Zhè shì shéi de bāo?",
+            "meaning": "Чья это сумка?",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "q-dot",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 470,
+                    "cy": 200,
+                    "r": 13,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "q-curve",
+                  "type": "path",
+                  "attrs": {
+                    "d": "M 440 125 Q 470 95 500 125 Q 520 150 470 170",
+                    "stroke": "gold",
+                    "strokeWidth": 10,
+                    "fill": "none"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-plain"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "example",
+      "durationSec": 10,
+      "headline": "След от кафе",
+      "narration": "Вопрос 谁的 означает «чей». Моя сумка — 我的包. В чужой сумке Панда находит стаканчик из кафе, где только что был.",
+      "screenCaption": "След от кафе",
+      "cards": [
+        {
+          "hanzi": "谁的",
+          "pinyin": "shéi de",
+          "meaning": "чей"
+        },
+        {
+          "hanzi": "我的包",
+          "pinyin": "wǒ de bāo",
+          "meaning": "моя сумка"
+        },
+        {
+          "hanzi": "这是谁的包？",
+          "pinyin": "Zhè shì shéi de bāo?",
+          "meaning": "Чья это сумка?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-action-1",
+          "kind": "graphic",
+          "cueText": "Вопрос 谁的",
+          "explains": "Неизвестный владелец, знак вопроса рядом с сумкой.",
+          "visual": {
+            "title": "Принадлежность",
+            "hanzi": "谁的",
+            "pinyin": "shéi de",
+            "meaning": "чей",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "q-dot",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 470,
+                    "cy": 200,
+                    "r": 13,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "q-curve",
+                  "type": "path",
+                  "attrs": {
+                    "d": "M 440 125 Q 470 95 500 125 Q 520 150 470 170",
+                    "stroke": "gold",
+                    "strokeWidth": 10,
+                    "fill": "none"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-plain"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-2",
+          "kind": "graphic",
+          "cueText": "Моя сумка — 我的包",
+          "explains": "Красная лента отличает сумку Панды.",
+          "visual": {
+            "title": "Личная метка",
+            "hanzi": "我的包",
+            "pinyin": "wǒ de bāo",
+            "meaning": "моя сумка",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "bag-ribbon",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 328,
+                    "y": 129,
+                    "width": 37,
+                    "height": 15,
+                    "rx": 4,
+                    "fill": "red"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-ribbon"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-3",
+          "kind": "graphic",
+          "cueText": "находит стаканчик из кафе",
+          "explains": "Стаканчик связывает чужую сумку с кафе.",
+          "visual": {
+            "title": "Улика",
+            "hanzi": "这是谁的包？",
+            "pinyin": "Zhè shì shéi de bāo?",
+            "meaning": "Чья это сумка?",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "cup",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 380,
+                    "y": 95,
+                    "width": 75,
+                    "height": 100,
+                    "rx": 9,
+                    "fill": "gold",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "cup-lid",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 371,
+                    "y": 88,
+                    "width": 93,
+                    "height": 16,
+                    "rx": 5,
+                    "fill": "muted"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-clue"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "example",
+      "durationSec": 12,
+      "headline": "Неожиданный звонок",
+      "narration": "Подарок для Кролика был в его сумке. Спроси ещё раз: 这是谁的包？ И тут телефон внутри чужой сумки начинает звонить.",
+      "screenCaption": "Неожиданный звонок",
+      "cards": [
+        {
+          "hanzi": "我的包",
+          "pinyin": "wǒ de bāo",
+          "meaning": "моя сумка"
+        },
+        {
+          "hanzi": "这是谁的包？",
+          "pinyin": "Zhè shì shéi de bāo?",
+          "meaning": "Чья это сумка?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-action-1",
+          "kind": "graphic",
+          "cueText": "Подарок для Кролика",
+          "explains": "Подарок в сумке с красной лентой как воспоминание.",
+          "visual": {
+            "title": "Подарок исчез",
+            "hanzi": "我的包",
+            "pinyin": "wǒ de bāo",
+            "meaning": "моя сумка",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "bag-ribbon",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 328,
+                    "y": 129,
+                    "width": 37,
+                    "height": 15,
+                    "rx": 4,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "present",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 255,
+                    "y": 190,
+                    "width": 90,
+                    "height": 75,
+                    "rx": 8,
+                    "fill": "gold",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "present-ribbon",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 300,
+                    "y1": 190,
+                    "x2": 300,
+                    "y2": 265,
+                    "stroke": "red",
+                    "strokeWidth": 9
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-ribbon"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "wrong",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-2",
+          "kind": "graphic",
+          "cueText": "Спроси ещё раз",
+          "explains": "Вернуться к вопросу о владельце.",
+          "visual": {
+            "title": "Повтори вопрос",
+            "hanzi": "这是谁的包？",
+            "pinyin": "Zhè shì shéi de bāo?",
+            "meaning": "Чья это сумка?",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "q-dot",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 470,
+                    "cy": 200,
+                    "r": 13,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "q-curve",
+                  "type": "path",
+                  "attrs": {
+                    "d": "M 440 125 Q 470 95 500 125 Q 520 150 470 170",
+                    "stroke": "gold",
+                    "strokeWidth": 10,
+                    "fill": "none"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-plain"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-3",
+          "kind": "graphic",
+          "cueText": "И тут телефон внутри чужой сумки начинает звонить.",
+          "explains": "Телефон вибрирует, не раскрывать звонившего.",
+          "visual": {
+            "title": "Звонок",
+            "hanzi": "这是谁的包？",
+            "pinyin": "Zhè shì shéi de bāo?",
+            "meaning": "Чья это сумка?",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "phone",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 260,
+                    "y": 80,
+                    "width": 75,
+                    "height": 118,
+                    "rx": 13,
+                    "fill": "muted",
+                    "stroke": "gold",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "ring-left",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 239,
+                    "y1": 90,
+                    "x2": 220,
+                    "y2": 70,
+                    "stroke": "gold",
+                    "strokeWidth": 7
+                  }
+                },
+                {
+                  "id": "ring-right",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 350,
+                    "y1": 90,
+                    "x2": 370,
+                    "y2": 70,
+                    "stroke": "gold",
+                    "strokeWidth": 7
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "phone",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-ring"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "wrong",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "sheide-bag-metro-20261205-ru-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Пропажа вещи и конкретный вопрос создают естественный сюжетный интерес.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-11-29"
+  },
+  "audienceProblem": "Не знает, как спросить, кому принадлежит предмет.",
+  "learningOutcome": "Спросить 这是谁的包？ и сказать 我的包.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Метро после посещения кафе",
+      "learnerGoal": "Узнать владельца сумки",
+      "obstacle": "Две одинаковые сумки перепутаны"
+    },
+    "selectionReason": "Из трёх питчей (тайна перепутанных сумок, выбор автобусного маршрута, пустая подарочная коробка) выбрана тайна: видимая улика, понятная ставка и разрешение. Семья новая, победитель не установлен.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "这是谁的包？"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mystery-clue",
+      "premise": "Панда и Обезьянка случайно обменялись одинаковыми сумками в кафе перед праздником Кролика.",
+      "stakes": "В сумке Панды подарок для Кролика; до праздника осталось мало времени.",
+      "unresolvedQuestion": "Кто звонит на телефон внутри чужой сумки и где подарок?",
+      "payoffPlan": "Звонит Обезьянка: у неё сумка Панды, а у Панды её сумка со свечами. Они встречаются в кафе, меняются сумками и идут на праздник.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "на сумке нет его красной ленты"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "находит стаканчик из кафе"
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "И тут телефон внутри чужой сумки начинает звонить."
+      }
+    }
+  }
+}
