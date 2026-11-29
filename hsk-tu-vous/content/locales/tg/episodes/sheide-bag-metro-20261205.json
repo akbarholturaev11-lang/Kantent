@@ -1,0 +1,962 @@
+{
+  "id": "sheide-bag-metro-20261205",
+  "date": "2026-12-05",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Сумкаи кист? Муаммо дар метро, қисми 1",
+  "level": "HSK 2",
+  "topic": "Савол дар бораи соҳибият бо 谁的",
+  "durationTargetSec": 50,
+  "caption": "Сумкаи кист? Як савол ва далели ногаҳонӣ.",
+  "hashtags": [
+    "#HSKAI",
+    "#забонихитоӣ",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "谁的 соҳибиятро мепурсад; 我的包 маънои сумкаи манро дорад."
+  ],
+  "examples": [
+    "这是谁的包？ Zhè shì shéi de bāo? — Ин сумкаи кист?",
+    "我的包 wǒ de bāo — сумкаи ман",
+    "谁的 shéi de — аз они кӣ"
+  ],
+  "learningFactSources": [
+    {
+      "title": "Michigan State University — Elementary Chinese I: Talking about a photo",
+      "url": "https://openbooks.lib.msu.edu/chs101/chapter/lesson-3a-talking-about-a-photo/",
+      "checkedAt": "2026-11-29",
+      "supports": "Possession using 的, and interrogative 谁."
+    },
+    {
+      "title": "Mandarin grammar — 谁",
+      "url": "https://elon.io/grammar/chinese-mandarin/questions/shei-who",
+      "checkedAt": "2026-11-29",
+      "supports": "谁的 asks whose; bag ownership question."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Сумкаи бегона",
+      "narration": "Дар метро Панда мебинад, ки лентаи сурхаш дар сумка нест. Ӯ пурсид: 这是谁的包？ Ин сумкаи кист?",
+      "screenCaption": "Сумкаи бегона",
+      "cards": [
+        {
+          "hanzi": "我的包",
+          "pinyin": "wǒ de bāo",
+          "meaning": "сумкаи ман"
+        },
+        {
+          "hanzi": "这是谁的包？",
+          "pinyin": "Zhè shì shéi de bāo?",
+          "meaning": "Ин сумкаи кист?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-action-1",
+          "kind": "graphic",
+          "cueText": "лентаи сурхаш дар сумка нест",
+          "explains": "Набудани лентаи сурхро нишон деҳ.",
+          "visual": {
+            "title": "Сумкаи бе лента",
+            "hanzi": "我的包",
+            "pinyin": "wǒ de bāo",
+            "meaning": "сумкаи ман",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-plain"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "wrong",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hook-action-2",
+          "kind": "graphic",
+          "cueText": "这是谁的包？",
+          "explains": "Сумка ва савол дар бораи соҳиби он.",
+          "visual": {
+            "title": "Савол дар бораи соҳиб",
+            "hanzi": "这是谁的包？",
+            "pinyin": "Zhè shì shéi de bāo?",
+            "meaning": "Ин сумкаи кист?",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "q-dot",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 470,
+                    "cy": 200,
+                    "r": 13,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "q-curve",
+                  "type": "path",
+                  "attrs": {
+                    "d": "M 440 125 Q 470 95 500 125 Q 520 150 470 170",
+                    "stroke": "gold",
+                    "strokeWidth": 10,
+                    "fill": "none"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-plain"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "example",
+      "durationSec": 10,
+      "headline": "Нишонаи қаҳвахона",
+      "narration": "谁的 маънои «аз они кӣ»-ро дорад. Сумкаи ман — 我的包. Дар сумкаи бегона Панда пиёлаи қаҳвахонаеро меёбад, ки нав аз он ҷо баромад.",
+      "screenCaption": "Нишонаи қаҳвахона",
+      "cards": [
+        {
+          "hanzi": "谁的",
+          "pinyin": "shéi de",
+          "meaning": "аз они кӣ"
+        },
+        {
+          "hanzi": "我的包",
+          "pinyin": "wǒ de bāo",
+          "meaning": "сумкаи ман"
+        },
+        {
+          "hanzi": "这是谁的包？",
+          "pinyin": "Zhè shì shéi de bāo?",
+          "meaning": "Ин сумкаи кист?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-action-1",
+          "kind": "graphic",
+          "cueText": "谁的 маънои",
+          "explains": "Соҳиби сумка номаълум аст.",
+          "visual": {
+            "title": "Соҳибият",
+            "hanzi": "谁的",
+            "pinyin": "shéi de",
+            "meaning": "аз они кӣ",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "q-dot",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 470,
+                    "cy": 200,
+                    "r": 13,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "q-curve",
+                  "type": "path",
+                  "attrs": {
+                    "d": "M 440 125 Q 470 95 500 125 Q 520 150 470 170",
+                    "stroke": "gold",
+                    "strokeWidth": 10,
+                    "fill": "none"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-plain"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-2",
+          "kind": "graphic",
+          "cueText": "Сумкаи ман — 我的包",
+          "explains": "Лентаи сурх сумкаи Пандаро фарқ мекунад.",
+          "visual": {
+            "title": "Нишонаи шахсӣ",
+            "hanzi": "我的包",
+            "pinyin": "wǒ de bāo",
+            "meaning": "сумкаи ман",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "bag-ribbon",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 328,
+                    "y": 129,
+                    "width": 37,
+                    "height": 15,
+                    "rx": 4,
+                    "fill": "red"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-ribbon"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-3",
+          "kind": "graphic",
+          "cueText": "пиёлаи қаҳвахонаеро меёбад",
+          "explains": "Пиёла сумкаи бегонаро бо қаҳвахона мепайвандад.",
+          "visual": {
+            "title": "Далел",
+            "hanzi": "这是谁的包？",
+            "pinyin": "Zhè shì shéi de bāo?",
+            "meaning": "Ин сумкаи кист?",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "cup",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 380,
+                    "y": 95,
+                    "width": 75,
+                    "height": 100,
+                    "rx": 9,
+                    "fill": "gold",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "cup-lid",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 371,
+                    "y": 88,
+                    "width": 93,
+                    "height": 16,
+                    "rx": 5,
+                    "fill": "muted"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-clue"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "example",
+      "durationSec": 12,
+      "headline": "Занги ногаҳонӣ",
+      "narration": "Туҳфаи Харгӯш дар сумкаи худаш буд. Боз пурс: 这是谁的包？ Ногоҳ телефон даруни сумкаи бегона занг мезанад.",
+      "screenCaption": "Занги ногаҳонӣ",
+      "cards": [
+        {
+          "hanzi": "我的包",
+          "pinyin": "wǒ de bāo",
+          "meaning": "сумкаи ман"
+        },
+        {
+          "hanzi": "这是谁的包？",
+          "pinyin": "Zhè shì shéi de bāo?",
+          "meaning": "Ин сумкаи кист?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-action-1",
+          "kind": "graphic",
+          "cueText": "Туҳфаи Харгӯш",
+          "explains": "Туҳфа дар сумкаи лентадор ҳамчун хотира.",
+          "visual": {
+            "title": "Туҳфаи гумшуда",
+            "hanzi": "我的包",
+            "pinyin": "wǒ de bāo",
+            "meaning": "сумкаи ман",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "bag-ribbon",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 328,
+                    "y": 129,
+                    "width": 37,
+                    "height": 15,
+                    "rx": 4,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "present",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 255,
+                    "y": 190,
+                    "width": 90,
+                    "height": 75,
+                    "rx": 8,
+                    "fill": "gold",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "present-ribbon",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 300,
+                    "y1": 190,
+                    "x2": 300,
+                    "y2": 265,
+                    "stroke": "red",
+                    "strokeWidth": 9
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-ribbon"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "wrong",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-2",
+          "kind": "graphic",
+          "cueText": "Боз пурс",
+          "explains": "Ба савол дар бораи соҳиб баргард.",
+          "visual": {
+            "title": "Саволро такрор кун",
+            "hanzi": "这是谁的包？",
+            "pinyin": "Zhè shì shéi de bāo?",
+            "meaning": "Ин сумкаи кист?",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "q-dot",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 470,
+                    "cy": 200,
+                    "r": 13,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "q-curve",
+                  "type": "path",
+                  "attrs": {
+                    "d": "M 440 125 Q 470 95 500 125 Q 520 150 470 170",
+                    "stroke": "gold",
+                    "strokeWidth": 10,
+                    "fill": "none"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-plain"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-3",
+          "kind": "graphic",
+          "cueText": "Ногоҳ телефон даруни сумкаи бегона занг мезанад.",
+          "explains": "Телефон меларзад, зангзананда номаълум аст.",
+          "visual": {
+            "title": "Занг",
+            "hanzi": "这是谁的包？",
+            "pinyin": "Zhè shì shéi de bāo?",
+            "meaning": "Ин сумкаи кист?",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "phone",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 260,
+                    "y": 80,
+                    "width": 75,
+                    "height": 118,
+                    "rx": 13,
+                    "fill": "muted",
+                    "stroke": "gold",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "ring-left",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 239,
+                    "y1": 90,
+                    "x2": 220,
+                    "y2": 70,
+                    "stroke": "gold",
+                    "strokeWidth": 7
+                  }
+                },
+                {
+                  "id": "ring-right",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 350,
+                    "y1": 90,
+                    "x2": 370,
+                    "y2": 70,
+                    "stroke": "gold",
+                    "strokeWidth": 7
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "phone",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "bag-ring"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "wrong",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "sheide-bag-metro-20261205-tg-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Гумшавии ашё ва саволи мушаххас таваҷҷуҳи табииро ба вуҷуд меоранд.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-11-29"
+  },
+  "audienceProblem": "Намедонад чӣ гуна соҳиби ашёро пурсад.",
+  "learningOutcome": "Саволи 这是谁的包？ ва ибораи 我的包-ро истифода барад.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Метро баъди қаҳвахона",
+      "learnerGoal": "Соҳиби сумкаро ёфтан",
+      "obstacle": "Ду сумкаи якхела иваз шудаанд"
+    },
+    "selectionReason": "Аз се пешниҳод (муаммои сумкаҳои ивазшуда, интихоби хатсайри автобус, қуттии холии туҳфа) муаммо интихоб шуд: далели намоён, ҳадафи равшан ва ҳалли ҳикоя. Оила нав аст, ғолиб муайян нашудааст.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "这是谁的包？"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mystery-clue",
+      "premise": "Панда ва Маймун пеш аз ҷашни Харгӯш дар қаҳвахона тасодуфан сумкаҳои якхеларо иваз карданд.",
+      "stakes": "Дар сумкаи Панда туҳфаи Харгӯш аст; то ҷашн вақт кам мондааст.",
+      "unresolvedQuestion": "Ба телефони даруни сумкаи бегона кӣ занг мезанад ва туҳфа куҷост?",
+      "payoffPlan": "Маймун занг мезанад: сумкаи Панда назди ӯст, сумкаи Маймун бо шамъҳо назди Панда. Онҳо дар қаҳвахона сумкаҳоро иваз карда, ба ҷашн мераванд.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "лентаи сурхаш дар сумка нест"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "пиёлаи қаҳвахонаеро меёбад"
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "Ногоҳ телефон даруни сумкаи бегона занг мезанад."
+      }
+    }
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "sheide-bag-metro-20261205",
+    "sourceHash": "ebf6f288e78af0cc1d6b5dc296c2a6f70a39b1644a792ec07c887727fa4beeb5",
+    "authoredOn": "2026-11-29",
+    "status": "draft"
+  }
+}
