@@ -45,7 +45,7 @@
       "kind": "hook",
       "durationSec": 5,
       "headline": "Ҳиссачаи зиёдатӣ",
-      "narration": "你买什么吗？ Агар хоҳӣ донӣ, ки дӯстат чӣ мехарад, ин савол хато аст. Пурс: 你买什么？",
+      "narration": "你买什么吗？ Хатои навомӯз, вақте мехоҳад донад, ки дӯсташ чӣ мехарад. Пурс: 你买什么？",
       "screenCaption": "Ҳиссачаи зиёдатӣ",
       "cards": [
         {
@@ -139,7 +139,7 @@
       "kind": "example",
       "durationSec": 11,
       "headline": "Ду навъи савол",
-      "narration": "什么 худ дар бораи чиз мепурсад. Агар ҷавоб ҳа ё не бошад, ба охири ҷумла 吗 илова кун: 你买书吗？",
+      "narration": "什么 худ дар бораи чиз мепурсад. Дар ин ҷо 吗 лозим нест. Агар ҷавоб ҳа ё не бошад, пурс: 你买书吗？",
       "screenCaption": "Ду навъи савол",
       "cards": [
         {
@@ -270,7 +270,7 @@
       "kind": "example",
       "durationSec": 9,
       "headline": "Машқи мустақил",
-      "narration": "Мехоҳӣ донӣ, ки дӯстат чиро интихоб кард? Бигӯ: 你买什么？ Дӯст ҷавоб медиҳад: 我买书.",
+      "narration": "Дар китобфурӯшӣ мехоҳӣ донӣ, ки дӯстат чиро интихоб кард. Бигӯ: 你买什么？ Ӯ мегӯяд: 我买书. Акнун медонӣ, ки чӣ мехарад.",
       "screenCaption": "Машқи мустақил",
       "cards": [
         {
@@ -400,10 +400,10 @@
   "captionSource": "pending-gemini-generation",
   "publishingStatus": "pending-owner-review",
   "hookExperiment": {
-    "id": "shenme-ma-bookshop-20261202-tg-hook-v1",
+    "id": "shenme-ma-bookshop-20261202-tg-hook-v2",
     "formatId": "contrast",
     "discoveryFormatId": "common-mistake",
-    "hypothesis": "Нишон додани хатои воқеӣ ва ислоҳи фаврӣ метавонад таваҷҷуҳро нигоҳ дорад.",
+    "hypothesis": "Қолаби 1/13: хатои навомӯз дар савол бо 什么 ва ислоҳи фаврӣ, баъдан муқоиса бо саволи ҳа ё не.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-11-29"
@@ -431,7 +431,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "shenme-ma-bookshop-20261202",
-    "sourceHash": "22997b0d968a3c8566e87c863cd3e284cb0634fc3a6b960814cd9a2fa7f99c1f",
+    "sourceHash": "fb5078249012ee1fc14ddc9158a579609250507e5b55613233c6f7b2e93db842",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }
