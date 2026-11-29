@@ -43,7 +43,7 @@
       "kind": "hook",
       "durationSec": 6,
       "headline": "Сумкаи бегона",
-      "narration": "Дар метро Панда мебинад, ки лентаи сурхаш дар сумка нест. Ӯ пурсид: 这是谁的包？ Ин сумкаи кист?",
+      "narration": "То ҷашни Харгӯш вақти кам мондааст. Дар метро Панда мебинад, ки лентаи сурхаш дар сумка нест. 这是谁的包？ Ин сумкаи кист?",
       "screenCaption": "Сумкаи бегона",
       "cards": [
         {
@@ -240,7 +240,7 @@
       "kind": "example",
       "durationSec": 10,
       "headline": "Нишонаи қаҳвахона",
-      "narration": "谁的 маънои «аз они кӣ»-ро дорад. Сумкаи ман — 我的包. Дар сумкаи бегона Панда пиёлаи қаҳвахонаеро меёбад, ки нав аз он ҷо баромад.",
+      "narration": "谁的 маънои «аз они кӣ»-ро дорад. Сумкаи ман — 我的包. Ба ҷойи туҳфа Панда пиёлаи қаҳвахонаеро меёбад, ки нав аз он баромад. Шояд сумкаҳо ҳамон ҷо иваз шудаанд.",
       "screenCaption": "Нишонаи қаҳвахона",
       "cards": [
         {
@@ -557,7 +557,7 @@
       "kind": "example",
       "durationSec": 12,
       "headline": "Занги ногаҳонӣ",
-      "narration": "Туҳфаи Харгӯш дар сумкаи худаш буд. Боз пурс: 这是谁的包？ Ногоҳ телефон даруни сумкаи бегона занг мезанад.",
+      "narration": "Туҳфаи Харгӯш ҳанӯз гум аст. Боз пурс: 这是谁的包？ Панда мехоҳад ба қаҳвахона баргардад. Ногоҳ телефон даруни сумкаи бегона занг мезанад.",
       "screenCaption": "Занги ногаҳонӣ",
       "cards": [
         {
@@ -907,9 +907,9 @@
   "captionSource": "pending-gemini-generation",
   "publishingStatus": "pending-owner-review",
   "hookExperiment": {
-    "id": "sheide-bag-metro-20261205-tg-hook-v1",
+    "id": "sheide-bag-metro-20261205-tg-hook-v2",
     "formatId": "scenario",
-    "hypothesis": "Гумшавии ашё ва саволи мушаххас таваҷҷуҳи табииро ба вуҷуд меоранд.",
+    "hypothesis": "Оғоз бо гум шудани туҳфа ва сумкаи бегона; далел ва занги телефон саволи воқеӣ дар бораи туҳфаро ба вуҷуд меоранд.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-11-29"
@@ -955,7 +955,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "sheide-bag-metro-20261205",
-    "sourceHash": "e06ff74cc8b9d93c269267393aebd70ce0f16513ef6863811f103a84776aead1",
+    "sourceHash": "9c627f15330fb9a5bcc8aca4061e28bdbc810c3acfd5f72df193b842d6026242",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }
