@@ -1,0 +1,431 @@
+{
+  "id": "shenme-ma-bookshop-20261202",
+  "date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Почему после 什么 не нужно 吗",
+  "level": "HSK 1",
+  "topic": "Простой вопрос с 什么 и 吗",
+  "durationTargetSec": 50,
+  "caption": "В простом вопросе «что?» 什么 уже задаёт вопрос.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "ru-gemini-kore-v1",
+  "learningFacts": [
+    "В простом вопросе 你买什么？ частица 吗 не нужна. 吗 в конце утверждения создаёт вопрос с ответом да или нет."
+  ],
+  "examples": [
+    "✗ 你买什么吗？ Nǐ mǎi shénme ma — ошибка: что ты покупаешь?",
+    "你买什么？ Nǐ mǎi shénme — Что ты покупаешь?",
+    "你买书吗？ Nǐ mǎi shū ma — Ты покупаешь книгу?",
+    "我买书。 Wǒ mǎi shū — Я покупаю книгу",
+    "什么 shénme — что"
+  ],
+  "learningFactSources": [
+    {
+      "title": "WordSwing HSK — 吗 yes/no questions",
+      "url": "https://hsk.wordswing.com/grammar/ma-questions/",
+      "checkedAt": "2026-11-29",
+      "supports": "Simple question with 什么 does not take 吗; statement + 吗 asks yes/no."
+    },
+    {
+      "title": "Hanzistack — 吗 yes-no questions",
+      "url": "https://char.hanzistack.com/grammar/ma-yes-no-questions",
+      "checkedAt": "2026-11-29",
+      "supports": "Use 吗 on a statement; do not generally combine with an interrogative in a simple question, unlike embedded yes/no questions."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Лишняя частица",
+      "narration": "你买什么吗？ Это ошибка, если хочешь узнать, что покупает друг. Спроси 你买什么？",
+      "screenCaption": "Лишняя частица",
+      "cards": [
+        {
+          "hanzi": "你买什么吗",
+          "pinyin": "Nǐ mǎi shénme ma",
+          "meaning": "ошибка: что ты покупаешь?"
+        },
+        {
+          "hanzi": "你买什么",
+          "pinyin": "Nǐ mǎi shénme",
+          "meaning": "Что ты покупаешь?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-action-1",
+          "kind": "choice",
+          "cueText": "你买什么吗",
+          "explains": "Показать два варианта рядом с прилавком; пока не отмечать неверный как ответ.",
+          "visual": {
+            "title": "Проверка формы",
+            "hanzi": "你买什么吗",
+            "pinyin": "Nǐ mǎi shénme ma",
+            "meaning": "ошибка: что ты покупаешь?",
+            "choices": [
+              "你买什么吗",
+              "你买什么"
+            ],
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-options"
+              ],
+              "parts": [
+                "你买什么吗",
+                "你买什么"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "wrong",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hook-action-2",
+          "kind": "choice",
+          "cueText": "Спроси 你买什么",
+          "explains": "Выделить вопрос без 吗; другу можно ответить названием предмета.",
+          "visual": {
+            "title": "Верный вариант",
+            "hanzi": "你买什么",
+            "pinyin": "Nǐ mǎi shénme",
+            "meaning": "Что ты покупаешь?",
+            "choices": [
+              "你买什么吗",
+              "你买什么"
+            ],
+            "selected": "你买什么",
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-options"
+              ],
+              "parts": [
+                "你买什么吗",
+                "你买什么"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "example",
+      "durationSec": 11,
+      "headline": "Два типа вопроса",
+      "narration": "什么 уже спрашивает о предмете. Если нужен ответ да или нет, добавь 吗 к утверждению: 你买书吗？",
+      "screenCaption": "Два типа вопроса",
+      "cards": [
+        {
+          "hanzi": "什么",
+          "pinyin": "shénme",
+          "meaning": "что"
+        },
+        {
+          "hanzi": "你买书吗",
+          "pinyin": "Nǐ mǎi shū ma",
+          "meaning": "Ты покупаешь книгу?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-action-1",
+          "kind": "choice",
+          "cueText": "什么 уже спрашивает",
+          "explains": "На прилавке несколько товаров: неизвестно, что именно купят; выделить вопрос с 什么.",
+          "visual": {
+            "title": "Неизвестный предмет",
+            "hanzi": "什么",
+            "pinyin": "shénme",
+            "meaning": "что",
+            "choices": [
+              "你买什么",
+              "你买书吗"
+            ],
+            "selected": "你买什么",
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-options"
+              ],
+              "parts": [
+                "你买什么",
+                "你买书吗"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-2",
+          "kind": "choice",
+          "cueText": "ответ да или нет",
+          "explains": "Указана конкретная книга; теперь нужно подтвердить покупку или отказаться.",
+          "visual": {
+            "title": "Подтверждение",
+            "hanzi": "你买书吗",
+            "pinyin": "Nǐ mǎi shū ma",
+            "meaning": "Ты покупаешь книгу?",
+            "choices": [
+              "你买什么",
+              "你买书吗"
+            ],
+            "selected": "你买书吗",
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-single"
+              ],
+              "parts": [
+                "你买什么",
+                "你买书吗"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-3",
+          "kind": "choice",
+          "cueText": "你买书吗",
+          "explains": "На конкретной книге видим вопросительную форму; показываем две допустимые реакции купить или не купить.",
+          "visual": {
+            "title": "Вопрос о книге",
+            "hanzi": "你买书吗",
+            "pinyin": "Nǐ mǎi shū ma",
+            "meaning": "Ты покупаешь книгу?",
+            "choices": [
+              "你买书吗",
+              "我买书"
+            ],
+            "selected": "你买书吗",
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-single"
+              ],
+              "parts": [
+                "你买书吗",
+                "我买书"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "example",
+      "durationSec": 9,
+      "headline": "Самостоятельная проверка",
+      "narration": "Хочешь узнать, что друг выбрал? Скажи 你买什么？ Друг отвечает: 我买书.",
+      "screenCaption": "Самостоятельная проверка",
+      "cards": [
+        {
+          "hanzi": "你买什么",
+          "pinyin": "Nǐ mǎi shénme",
+          "meaning": "Что ты покупаешь?"
+        },
+        {
+          "hanzi": "我买书",
+          "pinyin": "Wǒ mǎi shū",
+          "meaning": "Я покупаю книгу"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-action-1",
+          "kind": "choice",
+          "cueText": "что друг выбрал",
+          "explains": "Показать два товара и два вопроса, пока выбор неизвестен.",
+          "visual": {
+            "title": "Задача",
+            "hanzi": "你买什么",
+            "pinyin": "Nǐ mǎi shénme",
+            "meaning": "Что ты покупаешь?",
+            "choices": [
+              "你买什么",
+              "你买书吗"
+            ],
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-options"
+              ],
+              "parts": [
+                "你买什么",
+                "你买书吗"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-2",
+          "kind": "choice",
+          "cueText": "Скажи 你买什么",
+          "explains": "Выделить открытый вопрос, потому что предмет неизвестен.",
+          "visual": {
+            "title": "Выбор формы",
+            "hanzi": "你买什么",
+            "pinyin": "Nǐ mǎi shénme",
+            "meaning": "Что ты покупаешь?",
+            "choices": [
+              "你买什么",
+              "你买书吗"
+            ],
+            "selected": "你买什么",
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-options"
+              ],
+              "parts": [
+                "你买什么",
+                "你买书吗"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-3",
+          "kind": "choice",
+          "cueText": "我买书",
+          "explains": "Друг положил выбранную книгу на кассу, тем самым дал ответ.",
+          "visual": {
+            "title": "Покупка",
+            "hanzi": "我买书",
+            "pinyin": "Wǒ mǎi shū",
+            "meaning": "Я покупаю книгу",
+            "choices": [
+              "我买书",
+              "你买书吗"
+            ],
+            "selected": "我买书",
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-buy"
+              ],
+              "parts": [
+                "我买书",
+                "你买书吗"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "shenme-ma-bookshop-20261202-ru-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "common-mistake",
+    "hypothesis": "Наглядная лишняя частица в простом вопросе и ранняя корректировка могут удержать внимание.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-11-29"
+  },
+  "audienceProblem": "Добавляет 吗 в простой вопрос, уже содержащий 什么.",
+  "learningOutcome": "Различить открытый вопрос 你买什么？ и вопрос да/нет 你买书吗？.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Книжный магазин",
+      "learnerGoal": "Узнать, что покупает друг",
+      "obstacle": "Лишняя частица в простом вопросе"
+    },
+    "selectionReason": "Ранняя коррекция, сравнение двух целей вопроса и короткая практика.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Спроси 你买什么"
+    },
+    "reHooks": []
+  }
+}
