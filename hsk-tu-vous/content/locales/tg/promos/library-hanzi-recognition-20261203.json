@@ -42,11 +42,11 @@
       "visual": {
         "type": "illustration",
         "focalSubject": "Китоби кушода",
-        "action": "Панда китоби кушодаро рӯи миз мебинад; ранг ва нишони аслӣ дар истеҳсол.",
+        "action": "Панда китоби кушодаро рӯи миз мебинад; ранг ва нишони аслӣ дар истеҳсол. Ҳангоми садо додани HSK AI дар назди Панда нишони аслӣ ва рангҳои канонии брендро ҳамчун қабати бренд нишон деҳ; нишонро дар замина насоз ва сарлавҳаи дуюм илова накун.",
         "continuityKey": "library-hanzi-recognition",
-        "cueText": "китоби чиниро",
+        "cueText": "HSK AI",
         "backgroundToken": "foreground",
-        "drawingBrief": "Панда китоби кушодаро рӯи миз мебинад; ранг ва нишони аслӣ дар истеҳсол. / content/lesson-art/library-hanzi-recognition-20261203.json: library-book",
+        "drawingBrief": "Панда китоби кушодаро рӯи миз мебинад; ранг ва нишони аслӣ дар истеҳсол. / content/lesson-art/library-hanzi-recognition-20261203.json: library-book Ҳангоми садо додани HSK AI дар назди Панда нишони аслӣ ва рангҳои канонии брендро ҳамчун қабати бренд нишон деҳ; нишонро дар замина насоз ва сарлавҳаи дуюм илова накун.",
         "cast": [
           {
             "id": "panda",
@@ -144,7 +144,7 @@
   "localization": {
     "language": "tg",
     "sourcePromoId": "library-hanzi-recognition-20261203",
-    "sourceHash": "f4e6344db0d8e4c02e135eed8f4edd13905ac338cdbde7a846778e002633e013",
+    "sourceHash": "be40656ed43aca22cb2f76b684de6a52bb0f807966343d382a6da355786780bb",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }
