@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "library-hanzi-recognition-20261203",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Узнай иероглиф среди других",
+  "language": "ru",
+  "languageCode": "ru-RU",
+  "styleId": "minimal-story-v1",
+  "formatId": "unfinished-task",
+  "benefit": "В HSK AI можно выбирать нужный иероглиф из вариантов и видеть правильный ответ.",
+  "situation": {
+    "setting": "Китайская библиотека",
+    "learnerGoal": "Узнать написание услышанного слова",
+    "friction": "Не узнаёт нужный знак среди других"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Представь",
+  "evidence": [
+    {
+      "id": "recognition-code-and-capture-20261129",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+      "checkedAt": "2026-11-29",
+      "supports": "Visually rechecked genuine 2026-11-24 Russian HSK AI recognition screenshot, blob a6843f97c5a79d46e305a15e340820d33a1a9492, 1179×2556. Four Hanzi alternatives and correct 哭 highlighted green with kū. Current HSK-AI-Bot main 455b65673f09e6ffc8978eb09f0537f4a4b12ff2 app/static/course_v3_recognition.html blob 15cea295d08ff33b006f25491be0244053fb7f6d renders q.py/q.mn/q.opts; pick(k) adds reveal and ok/bad classes. No claim of guaranteed learning, universal access, or a new live capture."
+    }
+  ],
+  "claims": [
+    {
+      "id": "hanzi-recognition",
+      "text": "В HSK AI можно выбирать нужный иероглиф из вариантов и видеть правильный ответ.",
+      "evidenceIds": [
+        "recognition-code-and-capture-20261129"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "arrival",
+      "role": "situation",
+      "narration": "Представь: в библиотеке открываешь китайскую книгу. Рядом телефон с HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Открытая книга",
+        "action": "Панда рассматривает раскрытую книгу на столе; брендовые цвета и знак только из канонических материалов на производстве.",
+        "continuityKey": "library-hanzi-recognition",
+        "cueText": "китайскую книгу",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда рассматривает раскрытую книгу на столе; брендовые цвета и знак только из канонических материалов на производстве. / content/lesson-art/library-hanzi-recognition-20261203.json: library-book",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.74,
+            "y": 0.85,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "friction",
+      "role": "complication",
+      "narration": "Слышал слово на занятии, а на письме не узнаёшь его среди других знаков.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Карточки на столе",
+        "action": "Несколько пустых карточек рядом с книгой; панда сравнивает их, текст не рисуется в фоне.",
+        "continuityKey": "library-hanzi-recognition",
+        "cueText": "не узнаёшь",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Несколько пустых карточек рядом с книгой; панда сравнивает их, текст не рисуется в фоне. / content/lesson-art/library-hanzi-recognition-20261203.json: cards-table",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.74,
+            "y": 0.85,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "recognition",
+      "role": "product-demo",
+      "narration": "В HSK AI можно выбирать нужный иероглиф из вариантов и видеть правильный ответ.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Подлинная сетка ответов",
+        "action": "Показать именно настоящий фрагмент сетки: 哭 выделен зелёным; не моделировать касание или новый результат.",
+        "continuityKey": "library-hanzi-recognition",
+        "cueText": "правильный ответ",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+        "screenImage": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 1125,
+          "width": 1090,
+          "height": 730,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      },
+      "claimIds": [
+        "hanzi-recognition"
+      ]
+    },
+    {
+      "id": "resolution",
+      "role": "resolution",
+      "narration": "Так можно тренировать связь между звучанием и написанием. HSK AI — место для практики иероглифов.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Книга и карточки",
+        "action": "Панда возвращается к книге, бренд в финале из настоящего логотипа и цветов; никакой гарантии результата.",
+        "continuityKey": "library-hanzi-recognition",
+        "cueText": "HSK AI",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда возвращается к книге, бренд в финале из настоящего логотипа и цветов; никакой гарантии результата. / content/lesson-art/library-hanzi-recognition-20261203.json: book-return",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "correct",
+            "x": 0.74,
+            "y": 0.85,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "HSK AI — тренировка распознавания иероглифов.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык"
+  ],
+  "durationTargetSec": 50
+}
