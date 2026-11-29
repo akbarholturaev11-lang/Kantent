@@ -1,0 +1,37 @@
+{
+  "episodeId": "shenme-ma-bookshop-20261202",
+  "model": "google/gemini-3.1-flash-image",
+  "style": "Premium HSK AI semi-realistic illustrated glass teaching backgrounds, warm Chinese bookstore light, clear blank objects and books, no words, numbers, lettering, logos, people, characters or watermarks.",
+  "assets": [
+    {
+      "name": "book-options",
+      "aspectRatio": "9:16",
+      "prompt": "Quiet Chinese bookstore, wooden counter with a blank-cover book and unmarked notebook as two distinct items, soft shelves with blank spines, no people, lettering, logos or numbers."
+    },
+    {
+      "name": "book-single",
+      "aspectRatio": "9:16",
+      "references": [
+        "book-options"
+      ],
+      "prompt": "Same bookstore counter, one blank-cover book centered prominently, other item moved aside; same light, no text, people or logos."
+    },
+    {
+      "name": "book-buy",
+      "aspectRatio": "9:16",
+      "references": [
+        "book-single"
+      ],
+      "prompt": "Same bookstore counter with the single blank-cover book now placed next to a simple cashier tray, no receipt text, humans, labels or logos."
+    }
+  ],
+  "variety": {
+    "date": "2026-12-02",
+    "setting": "bookstore",
+    "coach": "panda",
+    "supportingCharacter": "monkey",
+    "pattern": "dialogue",
+    "experiment": null,
+    "source": "Manual deterministic replay from current dated manifests: bookstore least recently used eligible setting; спроси and скажи score monkey and dialogue above ошибка; dialogue outside recent two patterns; experiment paused."
+  }
+}
