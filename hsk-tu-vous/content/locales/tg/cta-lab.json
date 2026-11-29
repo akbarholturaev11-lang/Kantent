@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 119,
+  "revision": 138,
   "languageCode": "tg-TJ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -10259,6 +10259,194 @@
       "evidenceStatus": "unmeasured"
     },
     {
+      "id": "iphone-pwa-20261119-baseline-20261120",
+      "episodeId": "iphone-pwa-20261119",
+      "date": "2026-11-19",
+      "formatId": "brand-recall-ending",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline response.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-11-20T07:13:43.786Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "60f2e01fb46207fe55002d006bd7e26db1608bd46ac95a929f7f1ef89b4b9bfc",
+      "copySnapshot": {
+        "cta": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+            "headline": "HSK AI",
+            "screenCaption": "HSK AI — забони чинӣ, вақте ки лозим аст",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "HSK",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "ЗАБОНИ ЧИНӢ, ВАҚТЕ КИ ЛОЗИМ АСТ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "чинӣ",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Brand ending for brand recall: one central stage, one HSK AI wordmark at a time. On «HSK» reveal the HSK AI logo; on «чинӣ» keep the logo and add the single line «забони чинӣ, вақте ки лозим аст». No download card, profile, link, follow request, screenshot or claim; the spoken line stays in one synced subtitle."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "lost-tab",
+              "pwa-entry",
+              "install-directions",
+              "quick-return"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "e438fd9884806ede6f32de992fa4d24d0bfe594cf2c66691951b5e0382514074",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "Кушодани HSK AI аз экрани асосии iPhone",
+        "hookFormatId": null,
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "73ed2770ef4a17cf40624412234abfbc97df842c85b946d9dfe00cd03da07cf7"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "ye-dou-placement-20261120-baseline-20261120",
+      "episodeId": "ye-dou-placement-20261120",
+      "date": "2026-11-20",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline response.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-11-20T07:13:43.841Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "3324d17725cb964898512ebc75dedd189114b2b3d912608202fbd4eafe400c19",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ПАЙВАНД ДАР ПРОФИЛ",
+            "screenCaption": "Профил → пайванд → HSK AI → ҳар рӯз",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ПРОФИЛ",
+                "screenImage": "cta/instagram-profile.png",
+                "screenImageWidthPx": 860,
+                "screenImageHeightPx": 633,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 86,
+                  "widthPercent": 92,
+                  "heightPercent": 7
+                },
+                "motion": "slide",
+                "syncCueText": "даро",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ПАЙВАНД",
+                "screenImage": "cta/instagram-links.png",
+                "screenImageWidthPx": 842,
+                "screenImageHeightPx": 1164,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 52,
+                  "widthPercent": 92,
+                  "heightPercent": 15
+                },
+                "motion": "reveal",
+                "syncCueText": "кушо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "БОРГИРИИ БАРНОМА",
+                "brandLogo": true,
+                "motion": "slide",
+                "syncCueText": "боргирӣ",
+                "actionIcon": "app-download",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "One central stage. On санҷ show HSK AI; on даро show the existing owner-supplied platform profile screenshot; on кушо show the complete existing profile-links screenshot. On боргирӣ show only a branded download card, with no website screenshot or completed-download claim. On омӯз close with the single HSK AI logo; keep the complete spoken Tajik phrase only in its timed subtitle, with no repeated tagline. Keep screenshot contents intact; existing product UI may retain its source language. All authored text and word cues use Tajik. No DM simulation, duplicate branding, moving focus marker or competing panel."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 5,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "mistake",
+              "dou",
+              "recall"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 42
+          }
+        ]
+      },
+      "placementHash": "667fece2ed247fb1b6f8ea4c8ab0dd7fa0e5be80c6736829fceb2661f17cd81e",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Ҷойи 也 ва 都: баъд аз мубтадо, пеш аз феъл",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "d92e80f06982c9f5512ff4a410eea8469ad650effc1ad5ea89b3351714e8cfb6",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
       "id": "xiang-yao-cafe-20261123-baseline-20261122",
       "episodeId": "xiang-yao-cafe-20261123",
       "date": "2026-11-23",
@@ -13039,6 +13227,2131 @@
       },
       "primaryMetric": "profile-link-clickers-per-1000-views",
       "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "dorm-laundry-voice-20261126-ad-v1-20261124",
+      "episodeId": "dorm-laundry-voice-20261126",
+      "date": "2026-11-26",
+      "formatId": "brand-recall-ending",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline response.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-11-23T17:07:38.383Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "efed0ee834c70886c1d6fa37d9db043cb5719c11791c72fb06e725fe0a3be3d5",
+      "copySnapshot": {
+        "cta": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+            "headline": "HSK AI",
+            "screenCaption": "HSK AI — забони чинӣ, вақте ки лозим аст",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "HSK",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "ЗАБОНИ ЧИНӢ, ВАҚТЕ КИ ЛОЗИМ АСТ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "чинӣ",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Brand ending for brand recall: one central stage, one HSK AI wordmark at a time. On «HSK» reveal the HSK AI logo; on «чинӣ» keep the logo and add the single line «забони чинӣ, вақте ки лозим аст». No download card, profile, link, follow request, screenshot or claim; the spoken line stays in one synced subtitle."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 6,
+            "precedingSceneIds": [
+              "opening",
+              "friction",
+              "dictionary-demo",
+              "try-search",
+              "results-demo",
+              "resolution"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 24
+          }
+        ]
+      },
+      "placementHash": "70055d3038383a30c48e437394b09e49546d44af9d32f20756e52b772ca8534a",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "Ҷустуҷӯи калимаи чинӣ бо иероглиф, пинйин ё маъно дар луғат",
+        "hookFormatId": null,
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "c2682878fd2d1a9448e66c0544caf1d0e391852da38567f7ced90f5bacabe3a4"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "metro-voice-question-20261124-ad-v1-20261124",
+      "episodeId": "metro-voice-question-20261124",
+      "date": "2026-11-24",
+      "formatId": "brand-recall-ending",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline response.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-11-23T17:07:38.629Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "e422b07fe7b2f335e81d3e19088683153c62993ec0a6fa73379fc203caf9c743",
+      "copySnapshot": {
+        "cta": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+            "headline": "HSK AI",
+            "screenCaption": "HSK AI — забони чинӣ, вақте ки лозим аст",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "HSK",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "ЗАБОНИ ЧИНӢ, ВАҚТЕ КИ ЛОЗИМ АСТ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "чинӣ",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Brand ending for brand recall: one central stage, one HSK AI wordmark at a time. On «HSK» reveal the HSK AI logo; on «чинӣ» keep the logo and add the single line «забони чинӣ, вақте ки лозим аст». No download card, profile, link, follow request, screenshot or claim; the spoken line stays in one synced subtitle."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 6,
+            "precedingSceneIds": [
+              "opening",
+              "friction",
+              "recognition-demo",
+              "choose-answer",
+              "answer-feedback",
+              "back-to-life"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 24
+          }
+        ]
+      },
+      "placementHash": "2d69213e7e075a41dd38189dc46450f8362f394cc2cb4493f0433b99273f9297",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "Машқи фарқ кардани иероглифҳои монанди чинӣ бо пинйин ва маъно",
+        "hookFormatId": null,
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "77aff6b7b6c29804f77fcd685bd3f2fceccab6d75d4fe4fefe937fa579df6d26"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "buyao-chili-kitchen-20261130-baseline-20261129",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "date": "2026-11-30",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-11-29T07:31:01.195Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "3be6cced2a73088dae511d15d7255e9b6fdd72a8445c283ddcbe5d765dfb596f",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ПАЙВАНД ДАР ПРОФИЛ",
+            "screenCaption": "Профил → пайванд → HSK AI → ҳар рӯз",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ПРОФИЛ",
+                "screenImage": "cta/instagram-profile.png",
+                "screenImageWidthPx": 860,
+                "screenImageHeightPx": 633,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 86,
+                  "widthPercent": 92,
+                  "heightPercent": 7
+                },
+                "motion": "slide",
+                "syncCueText": "даро",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ПАЙВАНД",
+                "screenImage": "cta/instagram-links.png",
+                "screenImageWidthPx": 842,
+                "screenImageHeightPx": 1164,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 52,
+                  "widthPercent": 92,
+                  "heightPercent": 15
+                },
+                "motion": "reveal",
+                "syncCueText": "кушо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "БОРГИРИИ БАРНОМА",
+                "brandLogo": true,
+                "motion": "slide",
+                "syncCueText": "боргирӣ",
+                "actionIcon": "app-download",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "One central stage. On санҷ show HSK AI; on даро show the existing owner-supplied platform profile screenshot; on кушо show the complete existing profile-links screenshot. On боргирӣ show only a branded download card, with no website screenshot or completed-download claim. On омӯз close with the single HSK AI logo; keep the complete spoken Tajik phrase only in its timed subtitle, with no repeated tagline. Keep screenshot contents intact; existing product UI may retain its source language. All authored text and word cues use Tajik. No DM simulation, duplicate branding, moving focus marker or competing panel."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 23
+          }
+        ]
+      },
+      "placementHash": "f3234ff33e34cb11bbadf4f271d5ca5c1bedc70d3bc31cc31f99ad2370bda4e9",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Хоҳиши манфӣ бо 不要",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "23e94493cd25c996241ae269404be68f5807a36af7c77c4132690e9683511f29",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "buyao-chili-kitchen-20261130-youtube-cta-v1",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "date": "2026-11-30",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved platform CTA visuals to the reviewed shared lesson and existing speech. This baseline registration makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1-youtube",
+      "registeredAt": "2026-11-29T07:36:55.573Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "0edd823cfe4bc83fe8c9410024d7f520d7dddba4b2dd86174eff9a2fe974cb3d",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ПАЙВАНД ДАР ПРОФИЛ",
+            "screenCaption": "Профил → пайванд → HSK AI → ҳар рӯз",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ПРОФИЛ",
+                "screenImage": "cta/youtube-telegram-profile.jpg",
+                "screenImageWidthPx": 1178,
+                "screenImageHeightPx": 1035,
+                "screenHighlight": {
+                  "leftPercent": 3,
+                  "topPercent": 76,
+                  "widthPercent": 94,
+                  "heightPercent": 10
+                },
+                "motion": "slide",
+                "syncCueText": "даро",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ПАЙВАНД",
+                "screenImage": "cta/youtube-open-link-browser.jpg",
+                "screenImageWidthPx": 1178,
+                "screenImageHeightPx": 2261,
+                "screenHighlight": {
+                  "leftPercent": 2,
+                  "topPercent": 55.5,
+                  "widthPercent": 96,
+                  "heightPercent": 11.5
+                },
+                "motion": "reveal",
+                "syncCueText": "кушо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "БОРГИРИИ БАРНОМА",
+                "brandLogo": true,
+                "motion": "slide",
+                "syncCueText": "боргирӣ",
+                "actionIcon": "app-download",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "One central stage. On санҷ show HSK AI; on даро show the existing owner-supplied platform profile screenshot; on кушо show the complete existing profile-links screenshot. On боргирӣ show only a branded download card, with no website screenshot or completed-download claim. On омӯз close with the single HSK AI logo; keep the complete spoken Tajik phrase only in its timed subtitle, with no repeated tagline. Keep screenshot contents intact; existing product UI may retain its source language. All authored text and word cues use Tajik. No DM simulation, duplicate branding, moving focus marker or competing panel."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 23
+          }
+        ]
+      },
+      "placementHash": "f3234ff33e34cb11bbadf4f271d5ca5c1bedc70d3bc31cc31f99ad2370bda4e9",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Хоҳиши манфӣ бо 不要",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "23e94493cd25c996241ae269404be68f5807a36af7c77c4132690e9683511f29",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "buyao-chili-kitchen-20261130-facebook-cta-v1",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "date": "2026-11-30",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved platform CTA visuals to the reviewed shared lesson and existing speech. This baseline registration makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1-facebook",
+      "registeredAt": "2026-11-29T07:36:55.574Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "5a35e33c68698fb1c694ecebeacc53bf84b8076d29eff91920091f223579ca9c",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI",
+            "screenCaption": "",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ПРОФИЛ",
+                "motion": "slide",
+                "syncCueText": "даро",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ПАЙВАНД",
+                "motion": "reveal",
+                "syncCueText": "кушо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "БОРГИРӢ",
+                "motion": "slide",
+                "syncCueText": "боргирӣ",
+                "actionIcon": "app-download",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal",
+                "brandLogo": true
+              }
+            ],
+            "editPlan": "Use one central stage. Keep only one cue-linked visual detail on screen at a time, plus the single timed subtitle. Do not add a persistent headline or second CTA strip, duplicate the HSK AI wordmark, or use a moving focus marker. Use restrained brand-color transitions. Do not show platform UI screenshots, simulated taps, sent messages, or a completed download. Keep the app/profile link destination unverified unless separately checked. Close on the HSK AI mark only; keep the full spoken benefit in its timed subtitle, with no repeated tagline."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 23
+          }
+        ]
+      },
+      "placementHash": "f3234ff33e34cb11bbadf4f271d5ca5c1bedc70d3bc31cc31f99ad2370bda4e9",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Хоҳиши манфӣ бо 不要",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "23e94493cd25c996241ae269404be68f5807a36af7c77c4132690e9683511f29",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "buyao-chili-kitchen-20261130-tiktok-cta-v1",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "date": "2026-11-30",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved TikTok AI-install-help CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-11-29T07:41:34.073Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0002"
+      ],
+      "supersedes": null,
+      "copyHash": "3807e067baca6996f86bf19fae4161dab8058a01487a413a7923250eeee17f99",
+      "copySnapshot": {
+        "cta": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+            "headline": "НАСБИ HSK AI",
+            "screenCaption": "hskai.app",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "САВОЛ ДИҲЕД",
+                "motion": "reveal",
+                "syncCueText": "пурсед",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "AI",
+                "meaning": "ЗЕҲНИ СУНЪӢ",
+                "motion": "slide",
+                "syncCueText": "зеҳни",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "НАСБИ БАРНОМА",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "насб",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "СУРОҒАИ САЙТ",
+                "motion": "slide",
+                "syncCueText": "сайти",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Як саҳнаи марказӣ, як субтитри синхронӣ. Дар «пурсед» — савол, дар «зеҳни» — рамзи AI бе интерфейси сохта, дар «насб» — HSK AI ва нишонаи насб, дар «сайти» — hskai.app-и равшан. На DM, на калимаи HSK, на ҷавоби сохтаи AI ё насби анҷомёфта."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 23
+          }
+        ]
+      },
+      "placementHash": "f3234ff33e34cb11bbadf4f271d5ca5c1bedc70d3bc31cc31f99ad2370bda4e9",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Хоҳиши манфӣ бо 不要",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "23e94493cd25c996241ae269404be68f5807a36af7c77c4132690e9683511f29",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "buyao-chili-kitchen-20261130-baseline-v2-20261129",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "date": "2026-11-30",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-11-29T07:47:36.980Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": "buyao-chili-kitchen-20261130-baseline-20261129",
+      "copyHash": "3be6cced2a73088dae511d15d7255e9b6fdd72a8445c283ddcbe5d765dfb596f",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ПАЙВАНД ДАР ПРОФИЛ",
+            "screenCaption": "Профил → пайванд → HSK AI → ҳар рӯз",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ПРОФИЛ",
+                "screenImage": "cta/instagram-profile.png",
+                "screenImageWidthPx": 860,
+                "screenImageHeightPx": 633,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 86,
+                  "widthPercent": 92,
+                  "heightPercent": 7
+                },
+                "motion": "slide",
+                "syncCueText": "даро",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ПАЙВАНД",
+                "screenImage": "cta/instagram-links.png",
+                "screenImageWidthPx": 842,
+                "screenImageHeightPx": 1164,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 52,
+                  "widthPercent": 92,
+                  "heightPercent": 15
+                },
+                "motion": "reveal",
+                "syncCueText": "кушо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "БОРГИРИИ БАРНОМА",
+                "brandLogo": true,
+                "motion": "slide",
+                "syncCueText": "боргирӣ",
+                "actionIcon": "app-download",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "One central stage. On санҷ show HSK AI; on даро show the existing owner-supplied platform profile screenshot; on кушо show the complete existing profile-links screenshot. On боргирӣ show only a branded download card, with no website screenshot or completed-download claim. On омӯз close with the single HSK AI logo; keep the complete spoken Tajik phrase only in its timed subtitle, with no repeated tagline. Keep screenshot contents intact; existing product UI may retain its source language. All authored text and word cues use Tajik. No DM simulation, duplicate branding, moving focus marker or competing panel."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 23
+          }
+        ]
+      },
+      "placementHash": "f3234ff33e34cb11bbadf4f271d5ca5c1bedc70d3bc31cc31f99ad2370bda4e9",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Хоҳиши манфӣ бо 不要",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "c0bdc068ba5b607f6483811fff6407c6bc1d4a17c556e569af92fd3e069f7e00",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "buyao-chili-kitchen-20261130-youtube-cta-v2",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "date": "2026-11-30",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved platform CTA visuals to the reviewed shared lesson and existing speech. This baseline registration makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1-youtube",
+      "registeredAt": "2026-11-29T07:47:49.513Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "0edd823cfe4bc83fe8c9410024d7f520d7dddba4b2dd86174eff9a2fe974cb3d",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ПАЙВАНД ДАР ПРОФИЛ",
+            "screenCaption": "Профил → пайванд → HSK AI → ҳар рӯз",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ПРОФИЛ",
+                "screenImage": "cta/youtube-telegram-profile.jpg",
+                "screenImageWidthPx": 1178,
+                "screenImageHeightPx": 1035,
+                "screenHighlight": {
+                  "leftPercent": 3,
+                  "topPercent": 76,
+                  "widthPercent": 94,
+                  "heightPercent": 10
+                },
+                "motion": "slide",
+                "syncCueText": "даро",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ПАЙВАНД",
+                "screenImage": "cta/youtube-open-link-browser.jpg",
+                "screenImageWidthPx": 1178,
+                "screenImageHeightPx": 2261,
+                "screenHighlight": {
+                  "leftPercent": 2,
+                  "topPercent": 55.5,
+                  "widthPercent": 96,
+                  "heightPercent": 11.5
+                },
+                "motion": "reveal",
+                "syncCueText": "кушо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "БОРГИРИИ БАРНОМА",
+                "brandLogo": true,
+                "motion": "slide",
+                "syncCueText": "боргирӣ",
+                "actionIcon": "app-download",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "One central stage. On санҷ show HSK AI; on даро show the existing owner-supplied platform profile screenshot; on кушо show the complete existing profile-links screenshot. On боргирӣ show only a branded download card, with no website screenshot or completed-download claim. On омӯз close with the single HSK AI logo; keep the complete spoken Tajik phrase only in its timed subtitle, with no repeated tagline. Keep screenshot contents intact; existing product UI may retain its source language. All authored text and word cues use Tajik. No DM simulation, duplicate branding, moving focus marker or competing panel."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 23
+          }
+        ]
+      },
+      "placementHash": "f3234ff33e34cb11bbadf4f271d5ca5c1bedc70d3bc31cc31f99ad2370bda4e9",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Хоҳиши манфӣ бо 不要",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "c0bdc068ba5b607f6483811fff6407c6bc1d4a17c556e569af92fd3e069f7e00",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "buyao-chili-kitchen-20261130-facebook-cta-v2",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "date": "2026-11-30",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved platform CTA visuals to the reviewed shared lesson and existing speech. This baseline registration makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1-facebook",
+      "registeredAt": "2026-11-29T07:47:49.516Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "5a35e33c68698fb1c694ecebeacc53bf84b8076d29eff91920091f223579ca9c",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI",
+            "screenCaption": "",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ПРОФИЛ",
+                "motion": "slide",
+                "syncCueText": "даро",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ПАЙВАНД",
+                "motion": "reveal",
+                "syncCueText": "кушо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "БОРГИРӢ",
+                "motion": "slide",
+                "syncCueText": "боргирӣ",
+                "actionIcon": "app-download",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal",
+                "brandLogo": true
+              }
+            ],
+            "editPlan": "Use one central stage. Keep only one cue-linked visual detail on screen at a time, plus the single timed subtitle. Do not add a persistent headline or second CTA strip, duplicate the HSK AI wordmark, or use a moving focus marker. Use restrained brand-color transitions. Do not show platform UI screenshots, simulated taps, sent messages, or a completed download. Keep the app/profile link destination unverified unless separately checked. Close on the HSK AI mark only; keep the full spoken benefit in its timed subtitle, with no repeated tagline."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 23
+          }
+        ]
+      },
+      "placementHash": "f3234ff33e34cb11bbadf4f271d5ca5c1bedc70d3bc31cc31f99ad2370bda4e9",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Хоҳиши манфӣ бо 不要",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "c0bdc068ba5b607f6483811fff6407c6bc1d4a17c556e569af92fd3e069f7e00",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "buyao-chili-kitchen-20261130-baseline-v3-20261129",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "date": "2026-11-30",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-11-29T07:55:43.324Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": "buyao-chili-kitchen-20261130-baseline-v2-20261129",
+      "copyHash": "3be6cced2a73088dae511d15d7255e9b6fdd72a8445c283ddcbe5d765dfb596f",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ПАЙВАНД ДАР ПРОФИЛ",
+            "screenCaption": "Профил → пайванд → HSK AI → ҳар рӯз",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ПРОФИЛ",
+                "screenImage": "cta/instagram-profile.png",
+                "screenImageWidthPx": 860,
+                "screenImageHeightPx": 633,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 86,
+                  "widthPercent": 92,
+                  "heightPercent": 7
+                },
+                "motion": "slide",
+                "syncCueText": "даро",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ПАЙВАНД",
+                "screenImage": "cta/instagram-links.png",
+                "screenImageWidthPx": 842,
+                "screenImageHeightPx": 1164,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 52,
+                  "widthPercent": 92,
+                  "heightPercent": 15
+                },
+                "motion": "reveal",
+                "syncCueText": "кушо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "БОРГИРИИ БАРНОМА",
+                "brandLogo": true,
+                "motion": "slide",
+                "syncCueText": "боргирӣ",
+                "actionIcon": "app-download",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "One central stage. On санҷ show HSK AI; on даро show the existing owner-supplied platform profile screenshot; on кушо show the complete existing profile-links screenshot. On боргирӣ show only a branded download card, with no website screenshot or completed-download claim. On омӯз close with the single HSK AI logo; keep the complete spoken Tajik phrase only in its timed subtitle, with no repeated tagline. Keep screenshot contents intact; existing product UI may retain its source language. All authored text and word cues use Tajik. No DM simulation, duplicate branding, moving focus marker or competing panel."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 23
+          }
+        ]
+      },
+      "placementHash": "f3234ff33e34cb11bbadf4f271d5ca5c1bedc70d3bc31cc31f99ad2370bda4e9",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Хоҳиши манфӣ бо 不要",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "b19237bcddd6047ef565d9eea852c242fe8e75b19aebb46823399e2246110906",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "buyao-chili-kitchen-20261130-youtube-cta-v3",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "date": "2026-11-30",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved platform CTA visuals to the reviewed shared lesson and existing speech. This baseline registration makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1-youtube",
+      "registeredAt": "2026-11-29T08:03:09.974Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "0edd823cfe4bc83fe8c9410024d7f520d7dddba4b2dd86174eff9a2fe974cb3d",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ПАЙВАНД ДАР ПРОФИЛ",
+            "screenCaption": "Профил → пайванд → HSK AI → ҳар рӯз",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ПРОФИЛ",
+                "screenImage": "cta/youtube-telegram-profile.jpg",
+                "screenImageWidthPx": 1178,
+                "screenImageHeightPx": 1035,
+                "screenHighlight": {
+                  "leftPercent": 3,
+                  "topPercent": 76,
+                  "widthPercent": 94,
+                  "heightPercent": 10
+                },
+                "motion": "slide",
+                "syncCueText": "даро",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ПАЙВАНД",
+                "screenImage": "cta/youtube-open-link-browser.jpg",
+                "screenImageWidthPx": 1178,
+                "screenImageHeightPx": 2261,
+                "screenHighlight": {
+                  "leftPercent": 2,
+                  "topPercent": 55.5,
+                  "widthPercent": 96,
+                  "heightPercent": 11.5
+                },
+                "motion": "reveal",
+                "syncCueText": "кушо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "БОРГИРИИ БАРНОМА",
+                "brandLogo": true,
+                "motion": "slide",
+                "syncCueText": "боргирӣ",
+                "actionIcon": "app-download",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "One central stage. On санҷ show HSK AI; on даро show the existing owner-supplied platform profile screenshot; on кушо show the complete existing profile-links screenshot. On боргирӣ show only a branded download card, with no website screenshot or completed-download claim. On омӯз close with the single HSK AI logo; keep the complete spoken Tajik phrase only in its timed subtitle, with no repeated tagline. Keep screenshot contents intact; existing product UI may retain its source language. All authored text and word cues use Tajik. No DM simulation, duplicate branding, moving focus marker or competing panel."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 23
+          }
+        ]
+      },
+      "placementHash": "f3234ff33e34cb11bbadf4f271d5ca5c1bedc70d3bc31cc31f99ad2370bda4e9",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Хоҳиши манфӣ бо 不要",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "b19237bcddd6047ef565d9eea852c242fe8e75b19aebb46823399e2246110906",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "buyao-chili-kitchen-20261130-facebook-cta-v3",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "date": "2026-11-30",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved platform CTA visuals to the reviewed shared lesson and existing speech. This baseline registration makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1-facebook",
+      "registeredAt": "2026-11-29T08:03:09.978Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "5a35e33c68698fb1c694ecebeacc53bf84b8076d29eff91920091f223579ca9c",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI",
+            "screenCaption": "",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ПРОФИЛ",
+                "motion": "slide",
+                "syncCueText": "даро",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ПАЙВАНД",
+                "motion": "reveal",
+                "syncCueText": "кушо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "БОРГИРӢ",
+                "motion": "slide",
+                "syncCueText": "боргирӣ",
+                "actionIcon": "app-download",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal",
+                "brandLogo": true
+              }
+            ],
+            "editPlan": "Use one central stage. Keep only one cue-linked visual detail on screen at a time, plus the single timed subtitle. Do not add a persistent headline or second CTA strip, duplicate the HSK AI wordmark, or use a moving focus marker. Use restrained brand-color transitions. Do not show platform UI screenshots, simulated taps, sent messages, or a completed download. Keep the app/profile link destination unverified unless separately checked. Close on the HSK AI mark only; keep the full spoken benefit in its timed subtitle, with no repeated tagline."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 23
+          }
+        ]
+      },
+      "placementHash": "f3234ff33e34cb11bbadf4f271d5ca5c1bedc70d3bc31cc31f99ad2370bda4e9",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Хоҳиши манфӣ бо 不要",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "b19237bcddd6047ef565d9eea852c242fe8e75b19aebb46823399e2246110906",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "buyao-chili-kitchen-20261130-tiktok-cta-v2",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "date": "2026-11-30",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved TikTok AI-install-help CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-11-29T08:25:33.204Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0002"
+      ],
+      "supersedes": null,
+      "copyHash": "3807e067baca6996f86bf19fae4161dab8058a01487a413a7923250eeee17f99",
+      "copySnapshot": {
+        "cta": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+            "headline": "НАСБИ HSK AI",
+            "screenCaption": "hskai.app",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "САВОЛ ДИҲЕД",
+                "motion": "reveal",
+                "syncCueText": "пурсед",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "AI",
+                "meaning": "ЗЕҲНИ СУНЪӢ",
+                "motion": "slide",
+                "syncCueText": "зеҳни",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "НАСБИ БАРНОМА",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "насб",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "СУРОҒАИ САЙТ",
+                "motion": "slide",
+                "syncCueText": "сайти",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Як саҳнаи марказӣ, як субтитри синхронӣ. Дар «пурсед» — савол, дар «зеҳни» — рамзи AI бе интерфейси сохта, дар «насб» — HSK AI ва нишонаи насб, дар «сайти» — hskai.app-и равшан. На DM, на калимаи HSK, на ҷавоби сохтаи AI ё насби анҷомёфта."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 23
+          }
+        ]
+      },
+      "placementHash": "f3234ff33e34cb11bbadf4f271d5ca5c1bedc70d3bc31cc31f99ad2370bda4e9",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Хоҳиши манфӣ бо 不要",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "b19237bcddd6047ef565d9eea852c242fe8e75b19aebb46823399e2246110906",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "buyao-chili-kitchen-20261130-baseline-v4-20261129",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "date": "2026-11-30",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-11-29T08:29:56.232Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": "buyao-chili-kitchen-20261130-baseline-v3-20261129",
+      "copyHash": "3be6cced2a73088dae511d15d7255e9b6fdd72a8445c283ddcbe5d765dfb596f",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ПАЙВАНД ДАР ПРОФИЛ",
+            "screenCaption": "Профил → пайванд → HSK AI → ҳар рӯз",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ПРОФИЛ",
+                "screenImage": "cta/instagram-profile.png",
+                "screenImageWidthPx": 860,
+                "screenImageHeightPx": 633,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 86,
+                  "widthPercent": 92,
+                  "heightPercent": 7
+                },
+                "motion": "slide",
+                "syncCueText": "даро",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ПАЙВАНД",
+                "screenImage": "cta/instagram-links.png",
+                "screenImageWidthPx": 842,
+                "screenImageHeightPx": 1164,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 52,
+                  "widthPercent": 92,
+                  "heightPercent": 15
+                },
+                "motion": "reveal",
+                "syncCueText": "кушо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "БОРГИРИИ БАРНОМА",
+                "brandLogo": true,
+                "motion": "slide",
+                "syncCueText": "боргирӣ",
+                "actionIcon": "app-download",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "One central stage. On санҷ show HSK AI; on даро show the existing owner-supplied platform profile screenshot; on кушо show the complete existing profile-links screenshot. On боргирӣ show only a branded download card, with no website screenshot or completed-download claim. On омӯз close with the single HSK AI logo; keep the complete spoken Tajik phrase only in its timed subtitle, with no repeated tagline. Keep screenshot contents intact; existing product UI may retain its source language. All authored text and word cues use Tajik. No DM simulation, duplicate branding, moving focus marker or competing panel."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 23
+          }
+        ]
+      },
+      "placementHash": "f3234ff33e34cb11bbadf4f271d5ca5c1bedc70d3bc31cc31f99ad2370bda4e9",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Хоҳиши манфӣ бо 不要",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "df986f69abceca78cd02146d869b7dd6e60752706ff3c768c643405b2babfd03",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "buyao-chili-kitchen-20261130-baseline-v5-20261129",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "date": "2026-11-30",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-11-29T08:32:52.755Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": "buyao-chili-kitchen-20261130-baseline-v4-20261129",
+      "copyHash": "3be6cced2a73088dae511d15d7255e9b6fdd72a8445c283ddcbe5d765dfb596f",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ПАЙВАНД ДАР ПРОФИЛ",
+            "screenCaption": "Профил → пайванд → HSK AI → ҳар рӯз",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ПРОФИЛ",
+                "screenImage": "cta/instagram-profile.png",
+                "screenImageWidthPx": 860,
+                "screenImageHeightPx": 633,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 86,
+                  "widthPercent": 92,
+                  "heightPercent": 7
+                },
+                "motion": "slide",
+                "syncCueText": "даро",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ПАЙВАНД",
+                "screenImage": "cta/instagram-links.png",
+                "screenImageWidthPx": 842,
+                "screenImageHeightPx": 1164,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 52,
+                  "widthPercent": 92,
+                  "heightPercent": 15
+                },
+                "motion": "reveal",
+                "syncCueText": "кушо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "БОРГИРИИ БАРНОМА",
+                "brandLogo": true,
+                "motion": "slide",
+                "syncCueText": "боргирӣ",
+                "actionIcon": "app-download",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "One central stage. On санҷ show HSK AI; on даро show the existing owner-supplied platform profile screenshot; on кушо show the complete existing profile-links screenshot. On боргирӣ show only a branded download card, with no website screenshot or completed-download claim. On омӯз close with the single HSK AI logo; keep the complete spoken Tajik phrase only in its timed subtitle, with no repeated tagline. Keep screenshot contents intact; existing product UI may retain its source language. All authored text and word cues use Tajik. No DM simulation, duplicate branding, moving focus marker or competing panel."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 23
+          }
+        ]
+      },
+      "placementHash": "f3234ff33e34cb11bbadf4f271d5ca5c1bedc70d3bc31cc31f99ad2370bda4e9",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Хоҳиши манфӣ бо 不要",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "b19237bcddd6047ef565d9eea852c242fe8e75b19aebb46823399e2246110906",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "train-voice-practice-20261201-ad-v1-20261129",
+      "episodeId": "train-voice-practice-20261201",
+      "date": "2026-12-01",
+      "formatId": "brand-recall-ending",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline response.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-11-29T11:40:46.577Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "2f0c67ed9e8cc197c9a7a0df17e45cdb1d309ebd7771975ed580ed195c3511a2",
+      "copySnapshot": {
+        "cta": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+            "headline": "HSK AI",
+            "screenCaption": "HSK AI — забони чинӣ, вақте ки лозим аст",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "HSK",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "ЗАБОНИ ЧИНӢ, ВАҚТЕ КИ ЛОЗИМ АСТ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "чинӣ",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Brand ending for brand recall: one central stage, one HSK AI wordmark at a time. On «HSK» reveal the HSK AI logo; on «чинӣ» keep the logo and add the single line «забони чинӣ, вақте ки лозим аст». No download card, profile, link, follow request, screenshot or claim; the spoken line stays in one synced subtitle."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "arrival",
+              "friction",
+              "voice",
+              "resolution"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "59bfaf6c087cf1e281be220d6ff85c8c91490ca0b8686b4ea361a9520efaac5b",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "Дар HSK AI бахши AI Voice барои машқи гуфтугӯ мавҷуд аст.",
+        "hookFormatId": null,
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "24db40b0130ff3f1a4f6de9b6bd5c1e79cd2e22ebaa42e82bdf4cc46be0f1bc0"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "shenme-ma-bookshop-20261202-baseline-20261129",
+      "episodeId": "shenme-ma-bookshop-20261202",
+      "date": "2026-12-02",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-11-29T12:01:43.971Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "b904be0c4558a568a90cfc634d00c0d8982919e2986222c9043eda08b67de171",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ПАЙВАНД ДАР ПРОФИЛ",
+            "screenCaption": "Профил → пайванд → HSK AI → ҳар рӯз",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ПРОФИЛ",
+                "screenImage": "cta/instagram-profile.png",
+                "screenImageWidthPx": 860,
+                "screenImageHeightPx": 633,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 86,
+                  "widthPercent": 92,
+                  "heightPercent": 7
+                },
+                "motion": "slide",
+                "syncCueText": "даро",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ПАЙВАНД",
+                "screenImage": "cta/instagram-links.png",
+                "screenImageWidthPx": 842,
+                "screenImageHeightPx": 1164,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 52,
+                  "widthPercent": 92,
+                  "heightPercent": 15
+                },
+                "motion": "reveal",
+                "syncCueText": "кушо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "БОРГИРИИ БАРНОМА",
+                "brandLogo": true,
+                "motion": "slide",
+                "syncCueText": "боргирӣ",
+                "actionIcon": "app-download",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "One central stage. On санҷ show HSK AI; on даро show the existing owner-supplied platform profile screenshot; on кушо show the complete existing profile-links screenshot. On боргирӣ show only a branded download card, with no website screenshot or completed-download claim. On омӯз close with the single HSK AI logo; keep the complete spoken Tajik phrase only in its timed subtitle, with no repeated tagline. Keep screenshot contents intact; existing product UI may retain its source language. All authored text and word cues use Tajik. No DM simulation, duplicate branding, moving focus marker or competing panel."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 25
+          }
+        ]
+      },
+      "placementHash": "419f9abe4ec8325ea28d95a8b2f66b13f93c67a31653046d7a894953a5ad142a",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Саволи одӣ бо 什么 ва 吗",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "7c09f7bdce517844e0a07555b975bf00a93d9d8f2333e6c0949343ca9e4a1533",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "zaijian-mingtianjian-office-20261204-baseline-20261129",
+      "episodeId": "zaijian-mingtianjian-office-20261204",
+      "date": "2026-12-04",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-11-29T12:01:44.253Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "da9aaca3dedf74dcdd8aae3c78ee45f50d074c8783d9fa5c9326e0089f27495c",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ПАЙВАНД ДАР ПРОФИЛ",
+            "screenCaption": "Профил → пайванд → HSK AI → ҳар рӯз",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ПРОФИЛ",
+                "screenImage": "cta/instagram-profile.png",
+                "screenImageWidthPx": 860,
+                "screenImageHeightPx": 633,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 86,
+                  "widthPercent": 92,
+                  "heightPercent": 7
+                },
+                "motion": "slide",
+                "syncCueText": "даро",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ПАЙВАНД",
+                "screenImage": "cta/instagram-links.png",
+                "screenImageWidthPx": 842,
+                "screenImageHeightPx": 1164,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 52,
+                  "widthPercent": 92,
+                  "heightPercent": 15
+                },
+                "motion": "reveal",
+                "syncCueText": "кушо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "БОРГИРИИ БАРНОМА",
+                "brandLogo": true,
+                "motion": "slide",
+                "syncCueText": "боргирӣ",
+                "actionIcon": "app-download",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "One central stage. On санҷ show HSK AI; on даро show the existing owner-supplied platform profile screenshot; on кушо show the complete existing profile-links screenshot. On боргирӣ show only a branded download card, with no website screenshot or completed-download claim. On омӯз close with the single HSK AI logo; keep the complete spoken Tajik phrase only in its timed subtitle, with no repeated tagline. Keep screenshot contents intact; existing product UI may retain its source language. All authored text and word cues use Tajik. No DM simulation, duplicate branding, moving focus marker or competing panel."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 24
+          }
+        ]
+      },
+      "placementHash": "991a27c3fbc9a44045ff0b2e68587ff1aa101633286ba3204b72e5ecb259b7eb",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Хайрухуши умумӣ ва то пагоҳ",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "d37261c9db702b5c417775baf0c52e5e26e082cc2708e937984b81fa07997f10",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "sheide-bag-metro-20261205-series-baseline-20261129",
+      "episodeId": "sheide-bag-metro-20261205",
+      "date": "2026-12-05",
+      "formatId": "series-follow-next-part",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the owner-approved serial ending for this part and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "series-follow-next-part-v1",
+      "registeredAt": "2026-11-29T12:01:51.579Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "cc128921a8513c97cc9b8d6f28975488ebef8eaa01f9615f9215423f7292fe8c",
+      "copySnapshot": {
+        "cta": "Обуна шавед, то қисми дуюмро аз даст надиҳед.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Обуна шавед, то қисми дуюмро аз даст надиҳед.",
+            "headline": "ОБУНА ШАВЕД",
+            "screenCaption": "Обуна шавед — қисми дуюм дар пеш аст",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "ОБУНА ШАВЕД",
+                "brandLogo": true,
+                "motion": "pop",
+                "syncCueText": "Обуна",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ҚИСМИ ДУЮМ",
+                "motion": "slide",
+                "syncCueText": "дуюмро",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Follow ending for a serial part before the last: on «Обуна» show the HSK AI logo with ОБУНА ШАВЕД; on «дуюмро» show ҚИСМИ ДУЮМ and hold it to the end. Mention only the existing, registered next part; no date promise, download, link, fake follow button or simulated tap."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 28
+          }
+        ]
+      },
+      "placementHash": "f683b3b0bc4de084f1bd3fc2af2e6bf4488a11adc3a394140e0d63749fe6da29",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Савол дар бораи соҳибият бо 谁的",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "ad39a2454132918a13dbdbf4ae2033a7fb7acb0ce81f63be94858d3c3c983694",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "zai-ni-nar-bag-return-20261206-series-baseline-20261129",
+      "episodeId": "zai-ni-nar-bag-return-20261206",
+      "date": "2026-12-06",
+      "formatId": "series-follow-next-part",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the owner-approved serial ending for this part and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "series-follow-next-part-v1",
+      "registeredAt": "2026-11-29T12:01:51.812Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "01ecc6fe743233d294dfebc19a582cd8b2c83c7f6e26d28159089fddda30880a",
+      "copySnapshot": {
+        "cta": "Обуна шавед — ҳар охири ҳафта қиссаи нав бо забони чинӣ.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Обуна шавед — ҳар охири ҳафта қиссаи нав бо забони чинӣ.",
+            "headline": "ОБУНА ШАВЕД",
+            "screenCaption": "Ҳар охири ҳафта — қиссаи нав",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "ОБУНА ШАВЕД",
+                "brandLogo": true,
+                "motion": "pop",
+                "syncCueText": "Обуна",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ҲАР ОХИРИ ҲАФТА",
+                "motion": "slide",
+                "syncCueText": "ҳафта",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ҚИССАИ НАВ",
+                "meaning": "БО ЗАБОНИ ЧИНӢ",
+                "motion": "reveal",
+                "syncCueText": "қиссаи",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Follow ending for the last serial part: on «Обуна» show the HSK AI logo with ОБУНА ШАВЕД; on «ҳафта» show ҲАР ОХИРИ ҲАФТА; on «қиссаи» show ҚИССАИ НАВ with БО ЗАБОНИ ЧИНӢ. No download, link, fake follow button or simulated tap."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 30
+          }
+        ]
+      },
+      "placementHash": "f17afde4773c3719b5c8c3492b670bcab8ed7df15ab9b6a65736cb2100977933",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Ҷойи ашё назди ҳамсуҳбат: 我这儿 / 你那儿",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "eb91221e690cd8f14bfe71ccb535377d543a6d66eb59f52f5e6abd846491b266",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "zai-ni-nar-bag-return-20261206-series-final-20261129",
+      "episodeId": "zai-ni-nar-bag-return-20261206",
+      "date": "2026-12-06",
+      "formatId": "series-follow-weekend",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "series-follow-weekend-v1",
+      "registeredAt": "2026-11-29T12:02:26.549Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": null,
+      "copyHash": "01ecc6fe743233d294dfebc19a582cd8b2c83c7f6e26d28159089fddda30880a",
+      "copySnapshot": {
+        "cta": "Обуна шавед — ҳар охири ҳафта қиссаи нав бо забони чинӣ.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Обуна шавед — ҳар охири ҳафта қиссаи нав бо забони чинӣ.",
+            "headline": "ОБУНА ШАВЕД",
+            "screenCaption": "Ҳар охири ҳафта — қиссаи нав",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "ОБУНА ШАВЕД",
+                "brandLogo": true,
+                "motion": "pop",
+                "syncCueText": "Обуна",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ҲАР ОХИРИ ҲАФТА",
+                "motion": "slide",
+                "syncCueText": "ҳафта",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ҚИССАИ НАВ",
+                "meaning": "БО ЗАБОНИ ЧИНӢ",
+                "motion": "reveal",
+                "syncCueText": "қиссаи",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Follow ending for the last serial part: on «Обуна» show the HSK AI logo with ОБУНА ШАВЕД; on «ҳафта» show ҲАР ОХИРИ ҲАФТА; on «қиссаи» show ҚИССАИ НАВ with БО ЗАБОНИ ЧИНӢ. No download, link, fake follow button or simulated tap."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 30
+          }
+        ]
+      },
+      "placementHash": "f17afde4773c3719b5c8c3492b670bcab8ed7df15ab9b6a65736cb2100977933",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Ҷойи ашё назди ҳамсуҳбат: 我这儿 / 你那儿",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "eb91221e690cd8f14bfe71ccb535377d543a6d66eb59f52f5e6abd846491b266",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "train-voice-practice-20261201-tiktok-cta-v1",
+      "episodeId": "train-voice-practice-20261201",
+      "date": "2026-12-01",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved TikTok AI-install-help CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-11-29T12:10:05.913Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0002"
+      ],
+      "supersedes": null,
+      "copyHash": "1101e1e23585482fe1151b40f9af167c0aa66ac6ce32f92fa60fbb34995ec894",
+      "copySnapshot": {
+        "cta": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+            "headline": "НАСБИ HSK AI",
+            "screenCaption": "hskai.app",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "САВОЛ ДИҲЕД",
+                "motion": "reveal",
+                "syncCueText": "пурсед",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "AI",
+                "meaning": "ЗЕҲНИ СУНЪӢ",
+                "motion": "slide",
+                "syncCueText": "зеҳни",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "НАСБИ БАРНОМА",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "насб",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "СУРОҒАИ САЙТ",
+                "motion": "slide",
+                "syncCueText": "сайти",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Як саҳнаи марказӣ, як субтитри синхронӣ. Дар «пурсед» — савол, дар «зеҳни» — рамзи AI бе интерфейси сохта, дар «насб» — HSK AI ва нишонаи насб, дар «сайти» — hskai.app-и равшан. На DM, на калимаи HSK, на ҷавоби сохтаи AI ё насби анҷомёфта."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "arrival",
+              "friction",
+              "voice",
+              "resolution"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "59bfaf6c087cf1e281be220d6ff85c8c91490ca0b8686b4ea361a9520efaac5b",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "Дар HSK AI бахши AI Voice барои машқи гуфтугӯ мавҷуд аст.",
+        "hookFormatId": null,
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "24db40b0130ff3f1a4f6de9b6bd5c1e79cd2e22ebaa42e82bdf4cc46be0f1bc0"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
     }
   ],
   "readbacks": [],
@@ -13049,7 +15362,7 @@
   },
   "localization": {
     "source": "content/cta-lab.json",
-    "sourceHash": "f64344a4d2d1ada85976c102cfd2d25adaaadf92d47e5e3dcce9b98cc9cd1e58",
+    "sourceHash": "3a93eee07e76bade6605b8d48db4841e492b22eea4d380e5bf50986ec296fdda",
     "authoredOn": "2026-11-19"
   },
   "platformVariants": {
@@ -13233,7 +15546,7 @@
         "durationSec": 11,
         "headline": "НАСБИ HSK AI",
         "screenCaption": "hskai.app",
-        "editPlan": "Як саҳнаи марказӣ, як субтитри синхронӣ. Дар «пурсед» — савол, дар «зеҳни» — рамзи AI бе интерфейси сохта, дар «насб» — HSK AI ва нишонаи насб, дар «сайти» — hskai.app-и равшан. На DM, на калимаи HSK, на ҷавоби сохтаи AI ё насби анҷомёфта.",
+        "editPlan": "Як саҳнаи марказӣ, як субтитри синхронӣ. Дар «пурсед» — савол, дар «зеҳни» — нишонаҳои ChatGPT, Claude ва DeepSeek (соҳиб 2026-11-29; танҳо логотип, бе интерфейси сохта), дар «насб» — HSK AI ва нишонаи насб, дар «сайти» — hskai.app-и равшан. На DM, на калимаи HSK, на ҷавоби сохтаи AI ё насби анҷомёфта.",
         "visualBeats": [
           {
             "hero": "САВОЛ ДИҲЕД",
@@ -13246,7 +15559,8 @@
             "meaning": "ЗЕҲНИ СУНЪӢ",
             "motion": "slide",
             "syncCueText": "зеҳни",
-            "transitionStyle": "slide-match"
+            "transitionStyle": "slide-match",
+            "aiAssistantLogos": true
           },
           {
             "hero": "HSK AI",

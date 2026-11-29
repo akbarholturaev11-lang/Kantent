@@ -2308,6 +2308,174 @@
         "localRequestId": "c0c80e31edc47511db5295de",
         "sourceCommit": "664f21af2b812b9beae66fcd208ae676914fee49"
       }
+    },
+    {
+      "content": {
+        "id": "buyao-chili-kitchen-20261130",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "9f90fe0c18dcdaa5873b2c751ba16eb85bbb9b4e1d0fce8f97f987d11292b60c"
+      },
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b0c0b48943ac5910faaa485",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "6b98626890923448712aa1abe7fd0d77e5b665595940882d030b883a19607325",
+      "approvedVideoSha256": "6b98626890923448712aa1abe7fd0d77e5b665595940882d030b883a19607325",
+      "approvedAt": "2026-11-29T11:22:10.036Z",
+      "verifiedAt": "2026-11-29T11:23:54.095Z",
+      "scheduledFor": "2026-11-30T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "buyao-chili-kitchen-20261130-baseline-v5-20261129",
+      "postPreviewSha256": "5acb6ddff6214e047d4ee533a68adea8128c585485b51a9d15dc5fd4a8d230f2",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "buyao-chili-kitchen-20261130-ru-hook-v2",
+        "hookFormat": "scenario",
+        "hookText": "Друг берёт острый перец? Как его остановить?",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "5f5209e9a164c7fc117ab7dbb7e73e6b9957fdb7d6a03b9a77d94af03fcb97de",
+        "discoveryFormatId": "real-life-conflict",
+        "hskLevel": "HSK 2",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "843602270fb1fe2af5f84880",
+        "sourceCommit": "73e076f8bfeaac43a2611757c40c1f3ab237a78e"
+      }
+    },
+    {
+      "content": {
+        "id": "buyao-chili-kitchen-20261130",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "9f90fe0c18dcdaa5873b2c751ba16eb85bbb9b4e1d0fce8f97f987d11292b60c"
+      },
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai_app",
+      "zernioPostId": "6b0c0bd9dce19b83e2d4aecc",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "563e2299d0b496377a13cc22a0fa226411f791bdf6d4fb15a20f267110261795",
+      "approvedVideoSha256": "563e2299d0b496377a13cc22a0fa226411f791bdf6d4fb15a20f267110261795",
+      "approvedAt": "2026-11-29T11:24:39.773Z",
+      "verifiedAt": "2026-11-29T11:26:18.471Z",
+      "scheduledFor": "2026-11-30T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "buyao-chili-kitchen-20261130-youtube-cta-v1",
+      "postPreviewSha256": "18d95e3e168c1680739e90b3d60804380d49110985281c8ceadd029adb234021",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "buyao-chili-kitchen-20261130-ru-hook-v2",
+        "hookFormat": "scenario",
+        "hookText": "Друг берёт острый перец? Как его остановить?",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "5f5209e9a164c7fc117ab7dbb7e73e6b9957fdb7d6a03b9a77d94af03fcb97de",
+        "discoveryFormatId": "real-life-conflict",
+        "hskLevel": "HSK 2",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "3a4468212b427e766a545bd2",
+        "sourceCommit": "73e076f8bfeaac43a2611757c40c1f3ab237a78e"
+      }
+    },
+    {
+      "content": {
+        "id": "buyao-chili-kitchen-20261130",
+        "type": "lesson",
+        "language": "tg",
+        "sourceHash": "f6cb8f3c7af2bb40accec4c4654b84f95e32bf4e44b2489a57051f4013e209a9"
+      },
+      "platform": "youtube",
+      "accountId": "6ae160123787e4c71b522d64",
+      "accountUsername": "hskai.app-tj",
+      "zernioPostId": "6b0c103d153c017bea5706fd",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "bb799b4f0534261e4114a9f47bb6df13a2aed92d7dd8354b3126b2beacdcdc4e",
+      "approvedVideoSha256": "bb799b4f0534261e4114a9f47bb6df13a2aed92d7dd8354b3126b2beacdcdc4e",
+      "approvedAt": "2026-11-29T11:42:51.459Z",
+      "verifiedAt": "2026-11-29T11:45:02.712Z",
+      "scheduledFor": "2026-11-30T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "buyao-chili-kitchen-20261130-youtube-cta-v3",
+      "postPreviewSha256": "312ac5836bc6117a37a8a2793fbc98539a1da1001cc03ed0c32fa6718a0e8077",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "buyao-chili-kitchen-20261130-tg-hook-v2",
+        "hookFormat": "scenario",
+        "hookText": "Дӯстат қаламфури тезро мегирад? Чӣ тавр ӯро боздорӣ?",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "41683feff3934f3ec6e210bf28d2eaa0ede0ced28d05d41d26c0be2a4bc61be8",
+        "discoveryFormatId": "real-life-conflict",
+        "hskLevel": "HSK 2",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "36d609a0c2afd69d3a504745",
+        "sourceCommit": "73e076f8bfeaac43a2611757c40c1f3ab237a78e"
+      }
+    },
+    {
+      "content": {
+        "id": "buyao-chili-kitchen-20261130",
+        "type": "lesson",
+        "language": "tg",
+        "sourceHash": "f6cb8f3c7af2bb40accec4c4654b84f95e32bf4e44b2489a57051f4013e209a9"
+      },
+      "platform": "facebook",
+      "accountId": "6ae161de384955d3b3ff194b",
+      "accountUsername": "Akbarholturaev",
+      "zernioPostId": "6b0c18a37b002341026d7aae",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "de7834dfcdbb33f5ea9429c07debeb92edecd41456d34662dcfd4dc996ba6caf",
+      "approvedVideoSha256": "de7834dfcdbb33f5ea9429c07debeb92edecd41456d34662dcfd4dc996ba6caf",
+      "approvedAt": "2026-11-29T12:14:53.303Z",
+      "verifiedAt": "2026-11-29T12:20:52.673Z",
+      "scheduledFor": "2026-11-30T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "buyao-chili-kitchen-20261130-facebook-cta-v3",
+      "postPreviewSha256": "268e564b8651dbc35bc965892d1d7051a23cb3d5e5e4cda1811124938d994ec9",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "buyao-chili-kitchen-20261130-tg-hook-v2",
+        "hookFormat": "scenario",
+        "hookText": "Дӯстат қаламфури тезро мегирад? Чӣ тавр ӯро боздорӣ?",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "41683feff3934f3ec6e210bf28d2eaa0ede0ced28d05d41d26c0be2a4bc61be8",
+        "discoveryFormatId": "real-life-conflict",
+        "hskLevel": "HSK 2",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "c6db54ab5b88f21a64e5853f",
+        "sourceCommit": "33783d122e1cf2b7e1dfcb0d3c02f20ddbf35898"
+      }
     }
   ]
 }

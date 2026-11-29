@@ -36,7 +36,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "durationSec": 7,
+      "durationSec": 6,
       "headline": "Кто звонит?",
       "narration": "Телефон в чужой сумке звонит. Панда узнаёт голос Обезьянки: 我的包在你那儿吗？ Моя сумка у тебя?",
       "screenCaption": "Кто звонит?",
