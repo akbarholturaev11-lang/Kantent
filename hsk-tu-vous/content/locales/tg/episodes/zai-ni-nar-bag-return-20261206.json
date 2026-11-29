@@ -1,0 +1,1316 @@
+{
+  "id": "zai-ni-nar-bag-return-20261206",
+  "date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Туҳфа назди кист? Ҳалли муаммо, қисми 2",
+  "level": "HSK 2",
+  "topic": "Ҷойи ашё назди ҳамсуҳбат: 我这儿 / 你那儿",
+  "durationTargetSec": 50,
+  "caption": "Сумка назди кист? Ҳалли муаммо бо 这儿 ва 那儿.",
+  "hashtags": [
+    "#HSKAI",
+    "#забонихитоӣ",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "我这儿 ва 你那儿 ҷойи вобаста ба гӯянда ва ҳамсуҳбатро ифода мекунанд; 在 ҷойгиршавиро нишон медиҳад."
+  ],
+  "examples": [
+    "我的包在你那儿吗？ Wǒ de bāo zài nǐ nàr ma? — Сумкаи ман назди туст?",
+    "你的包在我这儿。 Nǐ de bāo zài wǒ zhèr. — Сумкаи ту назди ман аст.",
+    "我这儿 wǒ zhèr — назди ман",
+    "你那儿 nǐ nàr — назди ту"
+  ],
+  "learningFactSources": [
+    {
+      "title": "University of Oxford — Chinese grammar list",
+      "url": "https://www.ctcfl.ox.ac.uk/materials_chinese_grammarlist/",
+      "checkedAt": "2026-11-29",
+      "supports": "Personal pronoun or name plus 这儿/那儿 denotes an associated location."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 7,
+      "headline": "Кӣ занг мезанад?",
+      "narration": "Телефони даруни сумкаи бегона занг мезанад. Панда овози Маймунро мешунавад ва мепурсад: 我的包在你那儿吗？ Сумкаи ман назди туст?",
+      "screenCaption": "Кӣ занг мезанад?",
+      "cards": [
+        {
+          "hanzi": "我的包在你那儿吗？",
+          "pinyin": "Wǒ de bāo zài nǐ nàr ma?",
+          "meaning": "Сумкаи ман назди туст?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-action-1",
+          "kind": "graphic",
+          "cueText": "Телефони даруни сумкаи бегона занг мезанад.",
+          "explains": "Занги қисми аввалро идома деҳ.",
+          "visual": {
+            "title": "Занг идома дорад",
+            "hanzi": "我的包在你那儿吗？",
+            "pinyin": "Wǒ de bāo zài nǐ nàr ma?",
+            "meaning": "Сумкаи ман назди туст?",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "phone",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 260,
+                    "y": 80,
+                    "width": 75,
+                    "height": 118,
+                    "rx": 13,
+                    "fill": "muted",
+                    "stroke": "gold",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "ring-left",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 239,
+                    "y1": 90,
+                    "x2": 220,
+                    "y2": 70,
+                    "stroke": "gold",
+                    "strokeWidth": 7
+                  }
+                },
+                {
+                  "id": "ring-right",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 350,
+                    "y1": 90,
+                    "x2": 370,
+                    "y2": 70,
+                    "stroke": "gold",
+                    "strokeWidth": 7
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "phone",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "cafe-ring"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "wrong",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hook-action-2",
+          "kind": "graphic",
+          "cueText": "Сумкаи ман назди туст?",
+          "explains": "Сумкаи лентадори Панда назди Маймун.",
+          "visual": {
+            "title": "Савол дар бораи сумка",
+            "hanzi": "我的包在你那儿吗？",
+            "pinyin": "Wǒ de bāo zài nǐ nàr ma?",
+            "meaning": "Сумкаи ман назди туст?",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "bag-ribbon",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 328,
+                    "y": 129,
+                    "width": 37,
+                    "height": 15,
+                    "rx": 4,
+                    "fill": "red"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "cafe-ribbon"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "example",
+      "durationSec": 11,
+      "headline": "Назди ту ва назди ман",
+      "narration": "Маймун ҷавоб медиҳад: 你的包在我这儿。 Сумкаи ту назди ман аст. 我这儿 — назди ман, 你那儿 — назди ту. Онҳо қарор карданд дар ҳамон қаҳвахона вохӯранд.",
+      "screenCaption": "Назди ту ва назди ман",
+      "cards": [
+        {
+          "hanzi": "你的包在我这儿。",
+          "pinyin": "Nǐ de bāo zài wǒ zhèr.",
+          "meaning": "Сумкаи ту назди ман аст."
+        },
+        {
+          "hanzi": "我这儿",
+          "pinyin": "wǒ zhèr",
+          "meaning": "назди ман"
+        },
+        {
+          "hanzi": "你那儿",
+          "pinyin": "nǐ nàr",
+          "meaning": "назди ту"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-action-1",
+          "kind": "graphic",
+          "cueText": "你的包在我这儿。",
+          "explains": "Сумкаи лентадор назди Маймун аст.",
+          "visual": {
+            "title": "Ҷавоб ба соҳиб",
+            "hanzi": "你的包在我这儿。",
+            "pinyin": "Nǐ de bāo zài wǒ zhèr.",
+            "meaning": "Сумкаи ту назди ман аст.",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "bag-ribbon",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 328,
+                    "y": 129,
+                    "width": 37,
+                    "height": 15,
+                    "rx": 4,
+                    "fill": "red"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "cafe-ribbon"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-2",
+          "kind": "graphic",
+          "cueText": "我这儿 — назди ман",
+          "explains": "Сумкаи тарафи гӯяндаро ҷудо кун.",
+          "visual": {
+            "title": "Ҷойи гӯянда",
+            "hanzi": "我这儿",
+            "pinyin": "wǒ zhèr",
+            "meaning": "назди ман",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "location",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 230,
+                    "cy": 330,
+                    "r": 26,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "pointer",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 230,
+                    "y1": 300,
+                    "x2": 230,
+                    "y2": 275,
+                    "stroke": "gold",
+                    "strokeWidth": 8
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "cafe-ribbon"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-3",
+          "kind": "graphic",
+          "cueText": "你那儿 — назди ту",
+          "explains": "Нишондиҳандаро ба тарафи ҳамсуҳбат гузарон.",
+          "visual": {
+            "title": "Ҷойи ҳамсуҳбат",
+            "hanzi": "你那儿",
+            "pinyin": "nǐ nàr",
+            "meaning": "назди ту",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "location",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 370,
+                    "cy": 330,
+                    "r": 26,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "pointer",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 370,
+                    "y1": 300,
+                    "x2": 370,
+                    "y2": 275,
+                    "stroke": "gold",
+                    "strokeWidth": 8
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "cafe-plain"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "example",
+      "durationSec": 12,
+      "headline": "Ҷашн наҷот ёфт",
+      "narration": "Дар қаҳвахона Панда ва Маймун сумкаҳоро иваз мекунанд. Бигӯ: 你的包在我这儿。 Дар як сумка туҳфа, дар дигар шамъҳо. Ҳар ду ба ҳамон ҷашни Харгӯш мешитофтанд!",
+      "screenCaption": "Ҷашн наҷот ёфт",
+      "cards": [
+        {
+          "hanzi": "你的包在我这儿。",
+          "pinyin": "Nǐ de bāo zài wǒ zhèr.",
+          "meaning": "Сумкаи ту назди ман аст."
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-action-1",
+          "kind": "graphic",
+          "cueText": "сумкаҳоро иваз мекунанд",
+          "explains": "Сумкаҳо ба соҳибони худ бармегарданд.",
+          "visual": {
+            "title": "Ивазкунӣ",
+            "hanzi": "你的包在我这儿。",
+            "pinyin": "Nǐ de bāo zài wǒ zhèr.",
+            "meaning": "Сумкаи ту назди ман аст.",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 75,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 130,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "other",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 355,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "other-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 410,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "other-ribbon",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 468,
+                    "y": 129,
+                    "width": 37,
+                    "height": 15,
+                    "rx": 4,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "swap",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 245,
+                    "y1": 105,
+                    "x2": 350,
+                    "y2": 105,
+                    "stroke": "gold",
+                    "strokeWidth": 9
+                  }
+                },
+                {
+                  "id": "swap-head",
+                  "type": "path",
+                  "attrs": {
+                    "d": "M 325 85 L 350 105 L 325 125",
+                    "stroke": "gold",
+                    "strokeWidth": 7,
+                    "fill": "none"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "cafe-exchange"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-2",
+          "kind": "graphic",
+          "cueText": "Бигӯ: 你的包在我这儿。",
+          "explains": "Ҷумла ҳангоми баргардондани сумка.",
+          "visual": {
+            "title": "Ҷавобро такрор кун",
+            "hanzi": "你的包在我这儿。",
+            "pinyin": "Nǐ de bāo zài wǒ zhèr.",
+            "meaning": "Сумкаи ту назди ман аст.",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 215,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 270,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "location",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 230,
+                    "cy": 330,
+                    "r": 26,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "pointer",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 230,
+                    "y1": 300,
+                    "x2": 230,
+                    "y2": 275,
+                    "stroke": "gold",
+                    "strokeWidth": 8
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "cafe-plain"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-3",
+          "kind": "graphic",
+          "cueText": "Дар як сумка туҳфа, дар дигар шамъҳо.",
+          "explains": "Туҳфа ва шамъҳо тасодуфро мефаҳмонанд.",
+          "visual": {
+            "title": "Ду сюрприз",
+            "hanzi": "你的包在我这儿。",
+            "pinyin": "Nǐ de bāo zài wǒ zhèr.",
+            "meaning": "Сумкаи ту назди ман аст.",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 75,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 130,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "bag-ribbon",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 188,
+                    "y": 129,
+                    "width": 37,
+                    "height": 15,
+                    "rx": 4,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "other",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 355,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "other-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 410,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "present",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 95,
+                    "y": 190,
+                    "width": 90,
+                    "height": 75,
+                    "rx": 8,
+                    "fill": "gold",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "present-ribbon",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 140,
+                    "y1": 190,
+                    "x2": 140,
+                    "y2": 265,
+                    "stroke": "red",
+                    "strokeWidth": 9
+                  }
+                },
+                {
+                  "id": "candle-0",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 395,
+                    "y": 180,
+                    "width": 15,
+                    "height": 70,
+                    "rx": 4,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "flame-0",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 402,
+                    "cy": 168,
+                    "r": 7,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "candle-1",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 423,
+                    "y": 180,
+                    "width": 15,
+                    "height": 70,
+                    "rx": 4,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "flame-1",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 430,
+                    "cy": 168,
+                    "r": 7,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "candle-2",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 451,
+                    "y": 180,
+                    "width": 15,
+                    "height": 70,
+                    "rx": 4,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "flame-2",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 458,
+                    "cy": 168,
+                    "r": 7,
+                    "fill": "red"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "cafe-gift"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-4",
+          "kind": "graphic",
+          "cueText": "Ҳар ду ба ҳамон ҷашни Харгӯш мешитофтанд!",
+          "explains": "Ҳар ду ашё барои як ҷашн мебошанд.",
+          "visual": {
+            "title": "Ҳалли муаммо",
+            "hanzi": "你的包在我这儿。",
+            "pinyin": "Nǐ de bāo zài wǒ zhèr.",
+            "meaning": "Сумкаи ту назди ман аст.",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 75,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 130,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "bag-ribbon",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 188,
+                    "y": 129,
+                    "width": 37,
+                    "height": 15,
+                    "rx": 4,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "other",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 355,
+                    "y": 150,
+                    "width": 170,
+                    "height": 135,
+                    "rx": 22,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "other-handle",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 410,
+                    "y": 105,
+                    "width": 60,
+                    "height": 53,
+                    "rx": 15,
+                    "fill": "muted",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "present",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 95,
+                    "y": 190,
+                    "width": 90,
+                    "height": 75,
+                    "rx": 8,
+                    "fill": "gold",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "present-ribbon",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 140,
+                    "y1": 190,
+                    "x2": 140,
+                    "y2": 265,
+                    "stroke": "red",
+                    "strokeWidth": 9
+                  }
+                },
+                {
+                  "id": "candle-0",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 395,
+                    "y": 180,
+                    "width": 15,
+                    "height": 70,
+                    "rx": 4,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "flame-0",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 402,
+                    "cy": 168,
+                    "r": 7,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "candle-1",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 423,
+                    "y": 180,
+                    "width": 15,
+                    "height": 70,
+                    "rx": 4,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "flame-1",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 430,
+                    "cy": 168,
+                    "r": 7,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "candle-2",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 451,
+                    "y": 180,
+                    "width": 15,
+                    "height": 70,
+                    "rx": 4,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "flame-2",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 458,
+                    "cy": 168,
+                    "r": 7,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "shared",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 200,
+                    "y1": 320,
+                    "x2": 400,
+                    "y2": 320,
+                    "stroke": "gold",
+                    "strokeWidth": 8
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.75
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "cafe-gift"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "zai-ni-nar-bag-return-20261206-tg-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Гумшавии ашё ва саволи мушаххас таваҷҷуҳи табииро ба вуҷуд меоранд.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-11-29"
+  },
+  "audienceProblem": "Наметавонад бигӯяд, ки ашё назди шахси дигар аст.",
+  "learningOutcome": "Саволи 我的包在你那儿吗？ ва ҷавоби 你的包在我这儿。-ро истифода барад.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Суҳбати телефонӣ ва қаҳвахона",
+      "learnerGoal": "Ҷойи сумкаро фаҳмидан",
+      "obstacle": "Ду сумкаи якхела иваз шудаанд"
+    },
+    "selectionReason": "Аз се пешниҳод (муаммои сумкаҳои ивазшуда, интихоби хатсайри автобус, қуттии холии туҳфа) муаммо интихоб шуд: далели намоён, ҳадафи равшан ва ҳалли ҳикоя. Оила нав аст, ғолиб муайян нашудааст.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "我的包在你那儿吗？"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mystery-clue",
+      "premise": "Панда ва Маймун пеш аз ҷашни Харгӯш дар қаҳвахона тасодуфан сумкаҳои якхеларо иваз карданд.",
+      "stakes": "Дар сумкаи Панда туҳфаи Харгӯш аст; то ҷашн вақт кам мондааст.",
+      "unresolvedQuestion": "Ба телефони даруни сумкаи бегона кӣ занг мезанад ва туҳфа куҷост?",
+      "payoffPlan": "Маймун занг мезанад: сумкаи Панда назди ӯст, сумкаи Маймун бо шамъҳо назди Панда. Онҳо дар қаҳвахона сумкаҳоро иваз карда, ба ҷашн мераванд.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Телефони даруни сумкаи бегона занг мезанад."
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "你那儿 — назди ту"
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "Ҳар ду ба ҳамон ҷашни Харгӯш мешитофтанд!"
+      }
+    }
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "zai-ni-nar-bag-return-20261206",
+    "sourceHash": "77970d4e9e92fd05aabda5be25438c9ed3bee8832dbfd418452aca16408cd102",
+    "authoredOn": "2026-11-29",
+    "status": "draft"
+  }
+}
