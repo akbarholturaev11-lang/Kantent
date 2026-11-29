@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "train-voice-practice-20261201",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Разговорная практика перед поездкой",
+  "language": "ru",
+  "languageCode": "ru-RU",
+  "styleId": "minimal-story-v1",
+  "formatId": "unfinished-task",
+  "benefit": "В HSK AI есть AI Voice для разговорной практики.",
+  "situation": {
+    "setting": "Китайский железнодорожный вокзал",
+    "learnerGoal": "Устно спросить дорогу к платформе",
+    "friction": "Трудно произнести вопрос вслух"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Представь",
+  "evidence": [
+    {
+      "id": "voice-interface-20261129",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/campus-voice-rehearsal-20261112/voice-microphone.jpg",
+      "checkedAt": "2026-11-29",
+      "supports": "Visually rechecked genuine owner-provided Russian iPhone capture from 2026-11-12 (blob a5d69f0e917d5bd0226813a8d289d1bea4e44d33; 590×1280); AI Voice orb and microphone screen. Current HSK-AI-Bot main 455b65673f09e6ffc8978eb09f0537f4a4b12ff2 app/static/course-v3.html blob b19fd2427ffce700ef374e37969a03441ee6ca85 includes VOICE_HTML and vc-mic. Supports voice practice interface, not unlimited access, responses, or improvement. No new live capture or result claimed."
+    }
+  ],
+  "claims": [
+    {
+      "id": "voice-practice",
+      "text": "В HSK AI есть AI Voice для разговорной практики.",
+      "evidenceIds": [
+        "voice-interface-20261129"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "arrival",
+      "role": "situation",
+      "narration": "Представь: завтра едешь в другой город. На телефоне — HSK AI, а перед тобой схема вокзала.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Пустая схема и дорожная сумка",
+        "action": "Дорожная сумка у схемы с пиктограммами; панда смотрит на пересадку.",
+        "continuityKey": "station-voice-practice",
+        "cueText": "схема вокзала",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Дорожная сумка у схемы с пиктограммами; панда смотрит на пересадку. / content/lesson-art/train-voice-practice-20261201.json: station-map",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.73,
+            "y": 0.85,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "friction",
+      "role": "complication",
+      "narration": "Знаешь, как выглядит билет, но трудно вслух спросить дорогу к платформе.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Указатели платформ",
+        "action": "Два указателя с простыми стрелками и растерянный панда у прохода.",
+        "continuityKey": "station-voice-practice",
+        "cueText": "спросить дорогу",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Два указателя с простыми стрелками и растерянный панда у прохода. / content/lesson-art/train-voice-practice-20261201.json: platform-choice",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.73,
+            "y": 0.85,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "role": "product-demo",
+      "narration": "В HSK AI есть AI Voice для разговорной практики.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Подлинный экран AI Voice",
+        "action": "Подлинный вид голосового режима: выделить область орба без чужих подписей и личных данных; не симулировать ответ.",
+        "continuityKey": "station-voice-practice",
+        "cueText": "AI Voice",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/campus-voice-rehearsal-20261112/voice-microphone.jpg",
+        "screenImage": "promo-captures/campus-voice-rehearsal-20261112/voice-microphone.jpg",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 110,
+          "y": 430,
+          "width": 370,
+          "height": 340,
+          "sourceWidth": 590,
+          "sourceHeight": 1280
+        }
+      },
+      "claimIds": [
+        "voice-practice"
+      ]
+    },
+    {
+      "id": "resolution",
+      "role": "resolution",
+      "narration": "Можно заранее проговорить свой вопрос. По дороге вспоминай одну вещь: HSK AI — разговорная практика перед поездкой.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Телефон рядом с билетом",
+        "action": "Панда спокойно стоит у дорожной сумки; брендовый логотип и цвета из канонических материалов на финальном этапе, без имитации результата.",
+        "continuityKey": "station-voice-practice",
+        "cueText": "HSK AI",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда спокойно стоит у дорожной сумки; брендовый логотип и цвета из канонических материалов на финальном этапе, без имитации результата. / content/lesson-art/train-voice-practice-20261201.json: departure",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "correct",
+            "x": 0.73,
+            "y": 0.85,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "HSK AI — разговорная практика перед поездкой.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык"
+  ],
+  "durationTargetSec": 50
+}
