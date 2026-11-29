@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "library-hanzi-recognition-20261203",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Иероглифро аз байни чанд шакл ёб",
+  "language": "tg",
+  "languageCode": "tg-TJ",
+  "styleId": "minimal-story-v1",
+  "formatId": "unfinished-task",
+  "benefit": "Дар HSK AI метавонӣ аз байни чанд шакл иероглифи лозимро интихоб кунӣ ва ҷавоби дурустро бинӣ.",
+  "situation": {
+    "setting": "Китобхонаи Чин",
+    "learnerGoal": "Иероглифи калимаи шунидаро ёбад",
+    "friction": "Шакли иероглифро намешиносад"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Тасаввур кун",
+  "evidence": [
+    {
+      "id": "recognition-code-and-capture-20261129",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+      "checkedAt": "2026-11-29",
+      "supports": "Visually rechecked genuine 2026-11-24 Russian HSK AI recognition screenshot, blob a6843f97c5a79d46e305a15e340820d33a1a9492, 1179×2556. Four Hanzi alternatives and correct 哭 highlighted green with kū. Current HSK-AI-Bot main 455b65673f09e6ffc8978eb09f0537f4a4b12ff2 app/static/course_v3_recognition.html blob 15cea295d08ff33b006f25491be0244053fb7f6d renders q.py/q.mn/q.opts; pick(k) adds reveal and ok/bad classes. No claim of guaranteed learning, universal access, or a new live capture."
+    }
+  ],
+  "claims": [
+    {
+      "id": "hanzi-recognition",
+      "text": "Дар HSK AI метавонӣ аз байни чанд шакл иероглифи лозимро интихоб кунӣ ва ҷавоби дурустро бинӣ.",
+      "evidenceIds": [
+        "recognition-code-and-capture-20261129"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "arrival",
+      "role": "situation",
+      "narration": "Тасаввур кун: дар китобхона китоби чиниро мекушоӣ. Наздат телефон бо HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Китоби кушода",
+        "action": "Панда китоби кушодаро рӯи миз мебинад; ранг ва нишони аслӣ дар истеҳсол.",
+        "continuityKey": "library-hanzi-recognition",
+        "cueText": "китоби чиниро",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда китоби кушодаро рӯи миз мебинад; ранг ва нишони аслӣ дар истеҳсол. / content/lesson-art/library-hanzi-recognition-20261203.json: library-book",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.74,
+            "y": 0.85,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "friction",
+      "role": "complication",
+      "narration": "Дар дарс калимаро шунидӣ, аммо дар навишта онро аз дигар иероглифҳо фарқ намекунӣ.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Кортҳо рӯи миз",
+        "action": "Якчанд корти бематн назди китоб; панда онҳоро муқоиса мекунад, матн дар замина кашида намешавад.",
+        "continuityKey": "library-hanzi-recognition",
+        "cueText": "фарқ намекунӣ",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Якчанд корти бематн назди китоб; панда онҳоро муқоиса мекунад, матн дар замина кашида намешавад. / content/lesson-art/library-hanzi-recognition-20261203.json: cards-table",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.74,
+            "y": 0.85,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "recognition",
+      "role": "product-demo",
+      "narration": "Дар HSK AI метавонӣ аз байни чанд шакл иероглифи лозимро интихоб кунӣ ва ҷавоби дурустро бинӣ.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Шабакаи аслии ҷавобҳо",
+        "action": "Танҳо порчаи аслии шабакаро нишон деҳ: 哭 бо сабз ҷудо аст; пахш ё натиҷаи навро тақлид накун.",
+        "continuityKey": "library-hanzi-recognition",
+        "cueText": "ҷавоби дурустро",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+        "screenImage": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 1125,
+          "width": 1090,
+          "height": 730,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      },
+      "claimIds": [
+        "hanzi-recognition"
+      ]
+    },
+    {
+      "id": "resolution",
+      "role": "resolution",
+      "narration": "Ҳамин тавр метавонӣ робитаи садо ва навиштро машқ кунӣ. HSK AI — ҷой барои машқи иероглифҳо.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Китоб ва кортҳо",
+        "action": "Панда ба китоб бармегардад; нишони аслии бренд дар охир, бе ваъдаи натиҷа.",
+        "continuityKey": "library-hanzi-recognition",
+        "cueText": "HSK AI",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда ба китоб бармегардад; нишони аслии бренд дар охир, бе ваъдаи натиҷа. / content/lesson-art/library-hanzi-recognition-20261203.json: book-return",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "correct",
+            "x": 0.74,
+            "y": 0.85,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "HSK AI — машқи шинохти иероглифҳо.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ"
+  ],
+  "durationTargetSec": 50,
+  "localization": {
+    "language": "tg",
+    "sourcePromoId": "library-hanzi-recognition-20261203",
+    "sourceHash": "f4e6344db0d8e4c02e135eed8f4edd13905ac338cdbde7a846778e002633e013",
+    "authoredOn": "2026-11-29",
+    "status": "draft"
+  }
+}
