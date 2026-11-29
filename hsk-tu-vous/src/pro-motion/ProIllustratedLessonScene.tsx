@@ -1,20 +1,23 @@
-import {createElement, useMemo} from "react";
+import {useMemo} from "react";
 import {AbsoluteFill, Img, staticFile} from "remotion";
 import visual from "../../content/visual-system.json";
 import {activeNarratedBeat} from "../../scripts/narrated-beat-state.mjs";
 import {ILLUSTRATED_LAYOUT as LAY} from "../../scripts/illustrated-layout.mjs";
-import {graphicNodeState, validateGraphicScene} from "../../scripts/graphic-scene.mjs";
-import type {GraphicNode, GraphicScene as GraphicPlan} from "../../scripts/graphic-scene.mjs";
+import type {GraphicScene as GraphicPlan} from "../../scripts/graphic-scene.mjs";
 import type {ResolvedMotionBeat} from "../../scripts/motion-design-plan.mjs";
-import {bell, cameraAt, cardPhraseKey, cardTokens, diffGraphicNodes, distinctCardBeats, lerpGraphicAttrs,
+import {bell, cameraAt, cardPhraseKey, cardTokens, distinctCardBeats, 
   planShots, planVisualModes, springProgress} from "../../scripts/pro-motion-plan.mjs";
 import type {CameraPose, Shot} from "../../scripts/pro-motion-plan.mjs";
 import {LiquidGlass, LiquidGlassDefs, art, aspect, svgUri} from "../IllustratedLessonScene";
 import type {CastMember, Illustration} from "../IllustratedLessonScene";
-import {GraphicGlassDefs, paintGraphicAttrs} from "../GraphicScene";
 import {BlurFilter, PRO, blurStyle, clamp01, easeInOut, easeOut} from "./SceneTransitions";
 import type {ArtTransition} from "./SceneTransitions";
 import {SlideBackground, SlideContent} from "./MotionSlide";
+import {ArtMeaningBadge} from "./ArtMeaningBadge";
+import {slideIcon} from "../../scripts/meaning-visual-plan.mjs";
+import lexiconBadge from "../../content/meaning-visuals.json";
+import type {MeaningLexicon} from "../../scripts/meaning-visual-plan.mjs";
+const LEX_BADGE=lexiconBadge as MeaningLexicon;
 
 /**
  * Professional-motion version of the illustrated-glass lesson
@@ -135,65 +138,6 @@ const BoardArt:React.FC<{episodeId:string;ill:Illustration;frame:number}>=({epis
   </>;
 };
 
-/** Cue-timed graphic that keeps, morphs, draws on and retires nodes. */
-const ProGraphic:React.FC<{plan:GraphicPlan;previous?:GraphicPlan;local:number;previousLocal:number}>=({plan,previous,local,previousLocal})=>{
-  validateGraphicScene(plan);
-  const {status,exiting}=diffGraphicNodes(previous,plan);
-  const before=new Map((previous?.nodes??[]).map(node=>[node.id,node]));
-  const elapsed=local*1000/FPS;
-  const morph=springProgress(local,FPS,{naturalHz:2.4,dampingRatio:.85});
-  const order=new Map(plan.nodes.filter(node=>node.type!=="g"&&status.get(node.id)==="enter").map((node,i)=>[node.id,i]));
-  const draw=(node:GraphicNode):React.ReactNode=>{
-    const kind=status.get(node.id)??"enter";
-    let state=graphicNodeState(plan,node,elapsed);
-    let attrs=node.attrs;
-    const old=before.get(node.id);
-    if(previous&&old&&kind!=="enter"&&(kind==="morph"||plan.tracks.some(track=>track.nodeId===node.id))){
-      const from=graphicNodeState(previous,old,previousLocal*1000/FPS);
-      state={x:lerp(from.x,state.x,morph),y:lerp(from.y,state.y,morph),rotate:lerp(from.rotate,state.rotate,morph),
-        scale:Math.max(.05,lerp(from.scale,state.scale,morph)),opacity:clamp01(lerp(from.opacity,state.opacity,clamp01(morph)))};
-      attrs=lerpGraphicAttrs(old.attrs,node.attrs,clamp01(morph));
-    }
-    let opacity=state.opacity, rise=0;
-    const dash:Record<string,number>={};
-    if(kind==="enter"&&node.type!=="g"){
-      const t=local-(order.get(node.id)??0)*PRO.graphic.staggerFrames;
-      const strokeOnly=(attrs.fill===undefined||attrs.fill==="none")&&attrs.stroke!==undefined&&attrs.stroke!=="none";
-      if(strokeOnly){
-        const drawn=easeInOut(t/PRO.graphic.drawFrames);
-        Object.assign(dash,{pathLength:1,strokeDasharray:1,strokeDashoffset:1-drawn});
-        if(drawn<.002)opacity=0;
-      } else {
-        const p=springProgress(t,FPS,cardSpring);
-        opacity*=clamp01(p*1.5); rise=(1-Math.min(1,p))*PRO.graphic.risePx;
-      }
-    }
-    return createElement("g",{key:node.id,"data-graphic-node":node.id,opacity,
-      transform:`translate(${state.x} ${state.y+rise}) rotate(${state.rotate}) scale(${state.scale})`},
-      createElement(node.type,{fill:"none",strokeLinecap:"round",strokeLinejoin:"round",...paintGraphicAttrs(attrs,true),...dash},
-        ...plan.nodes.filter(child=>child.parentId===node.id).map(draw)));
-  };
-  const gone=new Set(exiting);
-  const keep=(node:GraphicNode):boolean=>gone.has(node.id)||(node.type==="g"&&(previous?.nodes??[]).some(child=>child.parentId===node.id&&keep(child)));
-  const drawGone=(node:GraphicNode):React.ReactNode=>{
-    const state=graphicNodeState(previous!,node,previousLocal*1000/FPS);
-    return createElement("g",{key:"x-"+node.id,opacity:state.opacity,
-      transform:`translate(${state.x} ${state.y}) rotate(${state.rotate}) scale(${state.scale})`},
-      createElement(node.type,{fill:"none",strokeLinecap:"round",strokeLinejoin:"round",...(gone.has(node.id)?paintGraphicAttrs(node.attrs,true):{})},
-        ...(previous?.nodes??[]).filter(child=>child.parentId===node.id&&keep(child)).map(drawGone)));
-  };
-  const exit=clamp01(local/PRO.graphic.exitFrames);
-  return <div style={{position:"absolute",left:LAY.graphicOverlaySideInsetPx,right:LAY.graphicOverlaySideInsetPx,
-    top:LAY.graphicOverlayTopPx,height:LAY.graphicOverlayHeightPx,pointerEvents:"none"}}>
-    <svg width="100%" height={LAY.graphicOverlayHeightPx} viewBox={`0 0 ${plan.width} ${plan.height}`} style={{overflow:"visible"}}>
-      <GraphicGlassDefs plans={previous?[plan,previous]:[plan]}/>
-      <g filter="url(#glass-depth)">
-        {previous&&exit<1&&<g opacity={1-exit}>{previous.nodes.filter(node=>node.parentId===undefined&&keep(node)).map(drawGone)}</g>}
-        {plan.nodes.filter(node=>node.parentId===undefined).map(draw)}
-      </g>
-    </svg>
-  </div>;
-};
 
 /** One glass teaching card whose new form assembles on its spoken cue. */
 const KineticCard:React.FC<{beats:ResolvedMotionBeat[];index:number;frame:number;focus:Focus}>=({beats,index,frame,focus})=>{
@@ -320,13 +264,13 @@ export const ProIllustratedLessonScene:React.FC<{episodeId:string;sceneId:string
       {artBeat&&artBeatIndex===index&&crossing&&previousBeat&&previousIll&&<div style={{position:"absolute",inset:0,
         scale:`${1+PRO.beatTransition.crossZoomScale*cross}`,filter:`blur(${PRO.beatTransition.crossZoomBlurPx*cross}px)`}}>
         {renderArt(previousBeat,index-1,active.localFrame-1)}
-        {graphicOf(previousBeat)&&previousIll.layout!=="pair"&&<ProGraphic plan={graphicOf(previousBeat)!} local={previousLocal} previousLocal={0}/>}
+        {graphicOf(previousBeat)&&previousIll.layout!=="pair"&&<ArtMeaningBadge hanzi={(previousBeat.visual as {hanzi?:string}|undefined)?.hanzi} local={previousLocal+30}/>}
       </div>}
       {artBeat&&<div style={{position:"absolute",inset:0,opacity:artBeatIndex===index?cross:1,
         ...(crossing&&artBeatIndex===index?{scale:`${1+PRO.beatTransition.crossZoomScale*(1-cross)}`,filter:`blur(${PRO.beatTransition.crossZoomBlurPx*(1-cross)}px)`}:{})}}>
         {renderArt(artBeat,artBeatIndex,frame)}
-        {artBeatIndex===index&&graphic&&ill.layout!=="pair"&&<ProGraphic plan={graphic} local={local} previousLocal={previousLocal}
-          previous={sameStage?graphicOf(previousBeat):undefined}/>}
+        {artBeatIndex===index&&graphic&&ill.layout!=="pair"&&<ArtMeaningBadge hanzi={(active.visual as {hanzi?:string}|undefined)?.hanzi}
+          local={sameStage&&slideIcon((previousBeat?.visual as {hanzi?:string}|undefined)?.hanzi,LEX_BADGE)===slideIcon((active.visual as {hanzi?:string}|undefined)?.hanzi,LEX_BADGE)?local+previousLocal+30:local}/>}
       </div>}
       {slideOpacity>0&&slideIndex>=0&&<div data-motion-slide={modes[slideIndex].template} style={{position:"absolute",inset:0,opacity:slideOpacity,
         scale:`${isSlide?1.035-.035*dissolve:1+.06*(1-slideOpacity)}`,

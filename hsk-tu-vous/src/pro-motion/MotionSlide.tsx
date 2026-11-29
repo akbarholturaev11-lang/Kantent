@@ -28,6 +28,13 @@ type Copy={hanzi?:string;pinyin?:string;meaning?:string};
 type Focus={hanzi:string;pinyin:string|null}|null;
 const copyOf=(beat:ResolvedMotionBeat)=>(beat.visual??{}) as Copy;
 const han=(text?:string)=>(String(text??"").match(/\p{Script=Han}/gu)??[]).join("");
+/** Owner rule 2026-11-29: a Hanzi phrase never wraps to a second line; the
+ * font shrinks until the whole phrase fits one line of the available width. */
+export const fitHanziPx=(text:string|undefined,availablePx:number,basePx:number)=>{
+  const t=String(text??"");
+  const ems=[...t].reduce((n,ch)=>n+(/\p{Script=Han}/u.test(ch)?1:/\s/u.test(ch)?.3:.55),0);
+  return Math.max(24,Math.min(basePx,Math.floor(availablePx/Math.max(1,ems))));
+};
 
 /** Blur-in rise for one element `delay` frames after the slide content starts. */
 const reveal=(age:number,delay:number,rise=36):CSSProperties=>{
@@ -73,13 +80,13 @@ const Hero:React.FC<{copy:Copy;age:number;focus:boolean;wrong:boolean;fallback?:
   const p=springProgress(age,FPS,{naturalHz:2.2,dampingRatio:.62});
   const icon=slideIcon(copy.hanzi,LEX);
   const visualTop=icon||fallback?420:0;
-  const size=han(copy.hanzi).length>2?180:icon||fallback?230:300;
+  const size=fitHanziPx(copy.hanzi,900,han(copy.hanzi).length>2?180:icon||fallback?230:300);
   return <>
   {icon&&<div style={{position:"absolute",left:(1080-MV.iconHeroPx)/2,top:visualTop,width:MV.iconHeroPx,height:MV.iconHeroPx,
     ...reveal(age,2,40)}}><MeaningIcon kind={icon} age={age-2} size={MV.iconHeroPx} tint={wrong?"#FFB4AE":undefined}/></div>}
   {!icon&&fallback&&<div style={{position:"absolute",inset:0,scale:".78",transformOrigin:"50% 420px"}}><ArtCard src={fallback} age={age} top={visualTop}/></div>}
   <div style={{position:"absolute",top:visualTop?visualTop+MV.iconHeroPx+40:S.contentTopPx,left:60,right:60,display:"flex",flexDirection:"column",alignItems:"center"}}>
-    <div style={{position:"relative",fontFamily:G.hanziFontFamily,fontWeight:800,fontSize:size,lineHeight:1.05,
+    <div style={{position:"relative",fontFamily:G.hanziFontFamily,fontWeight:800,fontSize:size,lineHeight:1.05,whiteSpace:"nowrap",
       color:wrong?"rgba(255,255,255,.72)":focus?C.brandGold:"#FFFFFF",opacity:clamp01(p*1.5),scale:`${1.3-.3*Math.min(1.04,p)}`,
       filter:p<.98?`blur(${(1-clamp01(p))*S.blurInPx*1.4}px)`:undefined,
       textShadow:focus&&!wrong?`0 0 ${30+30*bell(age-8,26)}px rgba(255,190,70,.55)`:"0 12px 40px rgba(0,0,0,.45)"}}>
@@ -98,14 +105,14 @@ const Hero:React.FC<{copy:Copy;age:number;focus:boolean;wrong:boolean;fallback?:
 const Card:React.FC<{copy:Copy;age:number;delay:number;side:number;focus:boolean;wrong:boolean}>=({copy,age,delay,side,focus,wrong})=>{
   const p=springProgress(age-delay,FPS,{naturalHz:2,dampingRatio:.7});
   const icon=slideIcon(copy.hanzi,LEX);
-  const size=han(copy.hanzi).length>2?110:icon?150:170;
+  const size=fitHanziPx(han(copy.hanzi),390,han(copy.hanzi).length>2?110:icon?150:170);
   return <div style={{...glassCard({flex:1,height:icon?520:470,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",
     border:`${focus&&!wrong?4:1.5}px solid ${wrong?"rgba(255,90,80,.75)":focus?C.brandGold:"rgba(255,255,255,.26)"}`,
     boxShadow:focus&&!wrong?`0 0 ${36+20*bell(age-delay-6,24)}px rgba(255,190,70,.38), 0 30px 70px rgba(0,0,0,.35)`:undefined}),
     opacity:clamp01(p*1.6),translate:`${(1-Math.min(1,p))*side*140}px ${(1-Math.min(1,p))*40}px`,
     rotate:`${(1-Math.min(1,p))*side*6}deg`,filter:p<.98?`blur(${(1-clamp01(p))*S.blurInPx}px)`:undefined}}>
     {icon&&<MeaningIcon kind={icon} age={age-delay-6} size={MV.iconCardPx} tint={wrong?"#FFB4AE":undefined}/>}
-    <div style={{fontFamily:G.hanziFontFamily,fontWeight:800,fontSize:size,lineHeight:1.05,
+    <div style={{fontFamily:G.hanziFontFamily,fontWeight:800,fontSize:size,lineHeight:1.05,whiteSpace:"nowrap",
       color:wrong?"rgba(255,255,255,.6)":focus?C.brandGold:"#FFFFFF",position:"relative"}}>
       {han(copy.hanzi)}
       {wrong&&<div style={{position:"absolute",left:"-8%",right:"-8%",top:"52%",height:10,borderRadius:6,background:"#FF4A3D",
@@ -172,7 +179,7 @@ const Stack:React.FC<{rows:{copy:Copy;wrong:boolean;fresh:boolean}[];age:number}
       return <div key={index} style={{...glassCard({display:"flex",alignItems:"center",gap:34,padding:"30px 40px"}),
         opacity:clamp01(p*1.6),translate:`0 ${(1-Math.min(1,p))*120}px`,filter:p<.98?`blur(${(1-clamp01(p))*S.blurInPx}px)`:undefined}}>
         {slideIcon(row.copy.hanzi,LEX)&&<MeaningIcon kind={slideIcon(row.copy.hanzi,LEX)!} age={age-index*3-4} size={86}/>}
-        <div style={{fontFamily:G.hanziFontFamily,fontWeight:800,fontSize:96,whiteSpace:"nowrap"}}>{han(row.copy.hanzi)}</div>
+        <div style={{fontFamily:G.hanziFontFamily,fontWeight:800,fontSize:fitHanziPx(han(row.copy.hanzi),560,96),whiteSpace:"nowrap"}}>{han(row.copy.hanzi)}</div>
         <div style={{display:"flex",flexDirection:"column",gap:6}}>
           {row.copy.pinyin&&<div style={{fontSize:38,fontWeight:700,color:C.brandGold}}>{row.copy.pinyin}</div>}
           {row.copy.meaning&&<div style={{fontSize:34,fontWeight:650,color:"rgba(255,255,255,.9)"}}>{row.copy.meaning}</div>}

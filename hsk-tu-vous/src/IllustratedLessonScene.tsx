@@ -7,7 +7,7 @@ import {activeNarratedBeat} from "../scripts/narrated-beat-state.mjs";
 import {ILLUSTRATED_LAYOUT as LAY, cameraFor} from "../scripts/illustrated-layout.mjs";
 import characters from "../content/characters/hsk-ai-characters.json";
 import type {GraphicScene as GraphicPlan} from "../scripts/graphic-scene.mjs";
-import {GraphicScene as GraphicStage} from "./GraphicScene";
+import {ArtMeaningBadge} from "./pro-motion/ArtMeaningBadge";
 
 /** One stable liquid-glass teaching card, one timed subtitle, and relevant art. */
 type Box={x:number;y:number;w:number;h:number};
@@ -35,13 +35,6 @@ const ease={extrapolateLeft:"clamp" as const,extrapolateRight:"clamp" as const,e
 const pop=(local:number,start=0,frames=10)=>interpolate(local,[start,start+frames],[0,1],ease);
 
 /** Transparent, cue-timed detail motion layered over reviewed scene art. */
-const GraphicOverlay:React.FC<{plan:GraphicPlan;frame:number}>=({plan,frame})=><div style={{
-  position:"absolute",left:LAY.graphicOverlaySideInsetPx,right:LAY.graphicOverlaySideInsetPx,
-  top:LAY.graphicOverlayTopPx,height:LAY.graphicOverlayHeightPx,pointerEvents:"none",
-}}>
-  <GraphicStage plan={plan} frame={frame} height={LAY.graphicOverlayHeightPx} look="glass"/>
-</div>;
-
 export const LiquidGlassDefs:React.FC=()=><svg width="0" height="0" style={{position:"absolute"}}>
   <filter id="liquid-glass" x="0" y="0" width="100%" height="100%">
     <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="noise"/>
@@ -172,7 +165,7 @@ export const IllustratedLessonScene:React.FC<{episodeId:string;frame:number;beat
       {previousIll.layout==="scene"&&<SceneLayer episodeId={episodeId} ill={{...previousIll,cast:undefined}} beat={previousBeat} local={0} camera={previousCamera} frameAbs={frame}/>}
       {previousIll.layout==="pair"&&<PairLayer episodeId={episodeId} ill={{...previousIll,cast:undefined}} local={0} frameAbs={frame}/>}
       {previousIll.layout==="board"&&<BoardLayer episodeId={episodeId} ill={previousIll} local={0}/>}
-      {previousGraphic&&previousIll.layout!=="pair"&&<GraphicOverlay plan={previousGraphic} frame={Math.max(0,frame-previousBeat.localFrame)}/>}
+      {previousGraphic&&previousIll.layout!=="pair"&&<ArtMeaningBadge hanzi={(previousBeat.visual as {hanzi?:string}|undefined)?.hanzi} local={Math.max(0,frame-previousBeat.localFrame)+30}/>}
     </div>}
     {motionKitScene
       ? <CueBoundArtLayer scene={motionKitScene} beatId={active.id} frame={frame}>
@@ -180,14 +173,14 @@ export const IllustratedLessonScene:React.FC<{episodeId:string;frame:number;beat
             {ill.layout==="scene"&&<SceneLayer episodeId={episodeId} ill={ill} beat={active} local={local} camera={camera} frameAbs={frame}/>}
             {ill.layout==="pair"&&<PairLayer episodeId={episodeId} ill={ill} local={local} frameAbs={frame}/>}
             {ill.layout==="board"&&<BoardLayer episodeId={episodeId} ill={ill} local={local}/>}
-            {graphic&&ill.layout!=="pair"&&<GraphicOverlay plan={graphic} frame={local}/>}
+            {graphic&&ill.layout!=="pair"&&<ArtMeaningBadge hanzi={(active.visual as {hanzi?:string}|undefined)?.hanzi} local={local}/>}
           </div>
         </CueBoundArtLayer>
       : <div style={{position:"absolute",inset:0,opacity:transition}}>
           {ill.layout==="scene"&&<SceneLayer episodeId={episodeId} ill={ill} beat={active} local={local} camera={camera} frameAbs={frame}/>}
           {ill.layout==="pair"&&<PairLayer episodeId={episodeId} ill={ill} local={local} frameAbs={frame}/>}
           {ill.layout==="board"&&<BoardLayer episodeId={episodeId} ill={ill} local={local}/>}
-          {graphic&&ill.layout!=="pair"&&<GraphicOverlay plan={graphic} frame={local}/>}
+          {graphic&&ill.layout!=="pair"&&<ArtMeaningBadge hanzi={(active.visual as {hanzi?:string}|undefined)?.hanzi} local={local}/>}
         </div>}
     <div style={{position:"absolute",left:0,right:0,top:0,height:900,background:"linear-gradient(180deg, rgba(6,8,12,.5) 0%, rgba(6,8,12,.38) 40%, transparent 100%)"}}/>
     <div style={{position:"absolute",left:0,right:0,bottom:0,height:620,background:"linear-gradient(0deg, rgba(6,8,12,.72) 0%, rgba(6,8,12,.38) 44%, transparent 100%)"}}/>

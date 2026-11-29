@@ -4,6 +4,7 @@ import { assertNotPreviouslyPublished } from "./published-evidence.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
 import {
   createCtaExperiment,
+  ctaContextSnapshot,
   ctaExperimentMetadata,
   getActiveCtaCorrections,
   readCtaLab,
@@ -39,8 +40,20 @@ try {
   if (!validation.valid) {
     throw new Error(`Existing TikTok review package is stale:\n${validation.errors.join("\n")}`);
   }
-  console.log(`TikTok review draft already exists: ${episodePath}`);
-  process.exit(0);
+  // A draft is reusable only while its lesson part still equals the base copy.
+  // After an authored visual fix to the unapproved base, keeping the old draft
+  // left the export permanently "no longer matches"; archive and rebuild it.
+  const sameLesson = JSON.stringify(ctaContextSnapshot(saved).nonCtaContentHash) ===
+    JSON.stringify(ctaContextSnapshot(base).nonCtaContentHash) &&
+    JSON.stringify(base.scenes.filter((s) => s.kind !== "cta")) ===
+    JSON.stringify(saved.scenes.filter((s) => s.kind !== "cta"));
+  if (sameLesson) {
+    console.log(`TikTok review draft already exists: ${episodePath}`);
+    process.exit(0);
+  }
+  const archived = episodePath.replace(/\.json$/, `.stale-${Date.now()}.json`);
+  await fs.rename(episodePath, archived);
+  console.log(`TikTok draft lesson differs from the base copy; archived ${archived} and rebuilding.`);
 } catch (error) {
   if (error?.code !== "ENOENT") throw error;
 }

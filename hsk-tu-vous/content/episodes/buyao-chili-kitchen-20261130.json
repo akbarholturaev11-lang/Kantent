@@ -988,6 +988,164 @@
               ]
             }
           }
+        },
+        {
+          "id": "practice-action-4",
+          "kind": "graphic",
+          "cueText": "Меняется ингредиент",
+          "explains": "Перец сменился солью, а 不要 остался впереди действия.",
+          "visual": {
+            "title": "Та же схема",
+            "hanzi": "不要放辣椒 · 不要放盐",
+            "pinyin": "bú yào fàng làjiāo · bú yào fàng yán",
+            "meaning": "не добавляйте перец · не добавляйте соль",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bowl",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 290,
+                    "rx": 115,
+                    "ry": 46,
+                    "fill": "secondary",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "rim",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 264,
+                    "rx": 110,
+                    "ry": 28,
+                    "fill": "none",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "chili",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 130,
+                    "cy": 150,
+                    "rx": 52,
+                    "ry": 20,
+                    "fill": "red",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "chili-stem",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 78,
+                    "y1": 150,
+                    "x2": 60,
+                    "y2": 132,
+                    "stroke": "teal",
+                    "strokeWidth": 6,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "ingredient",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 430,
+                    "y": 105,
+                    "width": 60,
+                    "height": 86,
+                    "rx": 12,
+                    "fill": "secondary",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "lid",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 434,
+                    "y": 90,
+                    "width": 52,
+                    "height": 20,
+                    "rx": 5,
+                    "fill": "muted",
+                    "stroke": "foreground",
+                    "strokeWidth": 3
+                  }
+                },
+                {
+                  "id": "swap",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 200,
+                    "y1": 150,
+                    "x2": 410,
+                    "y2": 150,
+                    "stroke": "gold",
+                    "strokeWidth": 5,
+                    "strokeLinecap": "round"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "chili",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 1
+                    },
+                    {
+                      "atMs": 600,
+                      "value": 0.45
+                    }
+                  ]
+                },
+                {
+                  "nodeId": "swap",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0
+                    },
+                    {
+                      "atMs": 500,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "pair",
+              "images": [
+                "chili-stop",
+                "salt-stop"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "correct",
+                  "x": 0.5,
+                  "y": 0.94,
+                  "h": 0.5,
+                  "card": 1
+                }
+              ]
+            }
+          }
         }
       ]
     }
