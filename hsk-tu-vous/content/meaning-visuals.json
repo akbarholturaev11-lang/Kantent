@@ -72,7 +72,7 @@
   "objects": {
     "书": "book", "本": "book", "桌子": "table", "椅子": "chair", "杯子": "cup", "杯": "cup",
     "茶": "tea", "咖啡": "coffee", "水": "water", "饭": "bowl", "米饭": "bowl", "面条": "bowl", "苹果": "apple",
-    "钱": "coin", "块": "coin", "元": "coin", "包": "bag", "手机": "phone", "电脑": "laptop",
+    "钱": "coin", "块": "coin", "元": "coin", "包": "bag", "手机": "phone", "电脑": "laptop", "辣椒": "chili", "盐": "salt",
     "家": "house", "学校": "school", "学生": "student", "老师": "board", "医生": "medic",
     "车": "car", "汽车": "car", "出租车": "car", "飞机": "plane", "猫": "cat", "狗": "dog",
     "雨": "rain", "下雨": "rain", "太阳": "sun", "天气": "sun",
@@ -97,7 +97,7 @@
     "小时": "clock", "分钟": "clock", "时候": "clock", "天": "day", "年": "day", "月": "day", "号": "day", "星期": "day", "周末": "day"
   },
   "positions": { "上": "on", "上面": "on", "上边": "on", "下": "under", "下面": "under", "下边": "under", "里": "in", "里面": "in", "里边": "in", "中间": "in",
-    "旁边": "beside", "左边": "beside", "右边": "beside", "对面": "beside", "前面": "front", "前边": "front", "后面": "behind", "后边": "behind" },
+    "旁边": "beside", "左边": "beside", "右边": "beside", "对面": "beside", "前面": "front", "前边": "front", "后面": "behind", "后边": "behind", "这儿": "beside", "那儿": "beside" },
   "numerals": { "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10 },
   "measures": ["本", "个", "杯", "张", "只", "件", "位", "口", "瓶", "块", "条", "辆", "双", "碗", "斤", "支", "把", "台", "岁", "次"],
   "questionNumbers": { "几": { "range": [1, 9] }, "多少": { "range": [10, 99] } },

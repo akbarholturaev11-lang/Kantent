@@ -309,6 +309,16 @@ export const MeaningIcon:React.FC<{kind:string;age:number;size:number;tint?:stri
       <circle cx={70} cy={50-24*sun} r={10} fill={GOLD} opacity={clamp01(sun*2)}/>
       <path d="M6 88 L38 34 L56 62 L66 48 L94 88 Z" fill="rgba(255,255,255,.88)"/><path d="M38 34 L46 48 L40 46 L34 50 L30 47 Z" fill="#F2FAFF"/>
       <path d="M6 88 L38 34 L56 62" {...line} strokeWidth={3} {...draw(0,16)}/></>;},
+    chili:()=>{const p=pop(0,2.4,.55),sway=5*Math.sin(age/9)*Math.exp(-age/90);return <g transform={`${scaleAt(p,50,60)} rotate(${sway} 50 60)`}>
+      <path d="M30 28 C26 50 34 74 58 86 C70 90 74 84 66 76 C50 62 44 46 44 30 Z" fill={RED}/>
+      <path d="M36 34 C36 50 42 62 54 72" stroke="rgba(255,255,255,.45)" strokeWidth={3.5} fill="none" strokeLinecap="round"/>
+      <path d="M30 28 Q37 22 44 30 Q38 33 30 28 Z" fill={GREEN}/><path d="M37 25 Q38 15 46 10" {...S} stroke={GREEN} strokeWidth={4.5}/></g>;},
+    salt:()=>{const tilt=-28*easeInOut((age-8)/14),shake=tilt<-20?3*Math.sin(age/1.6):0;return <>
+      <g transform={`rotate(${tilt+shake} 50 70)`}>
+        <path d="M34 40 Q34 30 44 28 H56 Q66 30 66 40 V82 Q66 88 60 88 H40 Q34 88 34 82 Z" fill="rgba(255,255,255,.94)"/>
+        <path d="M34 40 Q34 24 50 22 Q66 24 66 40 Z" fill="#C9D7E8"/>
+        {[[44,30],[50,27],[56,30]].map(([x,y],k)=><circle key={k} cx={x} cy={y} r={1.8} fill="#5A6B80"/>)}</g>
+      {tilt<-20?[0,1,2,3].map(k=>{const t=loop(18,k*4.5);return <circle key={"g"+k} cx={30+k*4-t*6} cy={36+t*40} r={2.2} fill="#FFFFFF" opacity={1-t}/>;}):null}</>;},
   };
   function scaleAt(p:number,cx:number,cy:number){return `translate(${cx} ${cy}) scale(${Math.max(0,Math.min(1.08,p))}) translate(${-cx} ${-cy})`;}
   function thermometer(cold:boolean){

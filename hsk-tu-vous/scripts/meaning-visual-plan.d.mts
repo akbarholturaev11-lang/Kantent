@@ -3,7 +3,7 @@ export const MEANING_ICON_KINDS: readonly ["compare","intensity","height","cold"
   "on","under","in","beside","clock","book","table","chair","cup","tea","coffee","water","bowl","apple","coin","bag","phone",
   "laptop","house","school","student","board","medic","car","plane","cat","dog","rain","sun","swim","eye","pencil","speech",
   "go","come","cart","sleep","work","ear","music",
-  "shirt","shoe","train","bus","bike","shop","ticket","fish","egg","milk","screen","ball","run","gift","flower","tree","umbrella","door","snow","moon","cake","cloud","camera","palette","card","mountain"];
+  "shirt","shoe","train","bus","bike","shop","ticket","fish","egg","milk","screen","ball","run","gift","flower","tree","umbrella","door","snow","moon","cake","cloud","camera","palette","card","mountain","chili","salt"];
 export const MEANING_COMPARISON_COMPONENTS: string[];
 export type MeaningLexicon = {
   roles?: Record<string,string>;

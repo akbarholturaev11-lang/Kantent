@@ -55,7 +55,8 @@
             "y": 0.85,
             "h": 0.28
           }
-        ]
+        ],
+        "assetPath": "public/lesson-art/library-hanzi-recognition-20261203/library-book.jpg"
       }
     },
     {
@@ -78,7 +79,8 @@
             "y": 0.85,
             "h": 0.28
           }
-        ]
+        ],
+        "assetPath": "public/lesson-art/library-hanzi-recognition-20261203/cards-table.jpg"
       }
     },
     {
@@ -131,7 +133,8 @@
             "y": 0.85,
             "h": 0.28
           }
-        ]
+        ],
+        "assetPath": "public/lesson-art/library-hanzi-recognition-20261203/book-return.jpg"
       }
     }
   ],

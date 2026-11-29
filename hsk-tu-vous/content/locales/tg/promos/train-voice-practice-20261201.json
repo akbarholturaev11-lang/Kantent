@@ -55,7 +55,8 @@
             "y": 0.85,
             "h": 0.28
           }
-        ]
+        ],
+        "assetPath": "public/lesson-art/train-voice-practice-20261201/station-map.jpg"
       }
     },
     {
@@ -78,7 +79,8 @@
             "y": 0.85,
             "h": 0.28
           }
-        ]
+        ],
+        "assetPath": "public/lesson-art/train-voice-practice-20261201/platform-choice.jpg"
       }
     },
     {
@@ -131,7 +133,8 @@
             "y": 0.85,
             "h": 0.28
           }
-        ]
+        ],
+        "assetPath": "public/lesson-art/train-voice-practice-20261201/departure.jpg"
       }
     }
   ],
@@ -144,7 +147,7 @@
   "localization": {
     "language": "tg",
     "sourcePromoId": "train-voice-practice-20261201",
-    "sourceHash": "8385a3089f6a4299dfcc04109976cd2af58c3286b0dcb4212545b02394c1db92",
+    "sourceHash": "e0005d37337a068531a12787d3c1a8679c84f07eca40abe6e8520ef40f652f4b",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }

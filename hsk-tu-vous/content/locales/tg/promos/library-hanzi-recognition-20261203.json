@@ -55,7 +55,8 @@
             "y": 0.85,
             "h": 0.28
           }
-        ]
+        ],
+        "assetPath": "public/lesson-art/library-hanzi-recognition-20261203/library-book.jpg"
       }
     },
     {
@@ -78,7 +79,8 @@
             "y": 0.85,
             "h": 0.28
           }
-        ]
+        ],
+        "assetPath": "public/lesson-art/library-hanzi-recognition-20261203/cards-table.jpg"
       }
     },
     {
@@ -131,7 +133,8 @@
             "y": 0.85,
             "h": 0.28
           }
-        ]
+        ],
+        "assetPath": "public/lesson-art/library-hanzi-recognition-20261203/book-return.jpg"
       }
     }
   ],
@@ -144,7 +147,7 @@
   "localization": {
     "language": "tg",
     "sourcePromoId": "library-hanzi-recognition-20261203",
-    "sourceHash": "b62a20c63ff7ea8c782cb283056e9784a98fb7676c46f25721af29597edf6a1b",
+    "sourceHash": "293af198a64f6ce1fcc23ac311ede7ca563cf0772566684be8f764e4e2d1cc91",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }

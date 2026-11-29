@@ -15,7 +15,7 @@ export const MEANING_ICON_KINDS = ["compare", "intensity", "height", "cold", "ho
   "on", "under", "in", "beside", "clock", "book", "table", "chair", "cup", "tea", "coffee", "water", "bowl", "apple", "coin", "bag", "phone",
   "laptop", "house", "school", "student", "board", "medic", "car", "plane", "cat", "dog", "rain", "sun", "swim", "eye", "pencil", "speech",
   "go", "come", "cart", "sleep", "work", "ear", "music",
-  "shirt", "shoe", "train", "bus", "bike", "shop", "ticket", "fish", "egg", "milk", "screen", "ball", "run", "gift", "flower", "tree", "umbrella", "door", "snow", "moon", "cake", "cloud", "camera", "palette", "card", "mountain"];
+  "shirt", "shoe", "train", "bus", "bike", "shop", "ticket", "fish", "egg", "milk", "screen", "ball", "run", "gift", "flower", "tree", "umbrella", "door", "snow", "moon", "cake", "cloud", "camera", "palette", "card", "mountain", "chili", "salt"];
 /** Comparison stages src/pro-motion/MeaningStages.tsx draws. */
 export const MEANING_COMPARISON_COMPONENTS = ["height", "thermometer", "bars", "count"];
 const hanOnly = (text) => (String(text ?? "").match(/\p{Script=Han}/gu) ?? []).join("");
@@ -154,8 +154,10 @@ export function sentenceMeaning(copy, lexicon) {
       item: objectIn(placed[1], lexicon) ?? { hanzi: placed[1], icon: null }, count: null, measure: null };
     // A bare place phrase ("桌子上"): the spot itself glows on the container.
     const place = text.match(new RegExp(`^(.+?)(${positions})$`, "u"));
-    if (place && thingOf(place[1], lexicon)) return { pattern: "location", form: "place", position: lexicon.positions[place[2]],
-      positionHanzi: place[2], container: thingOf(place[1], lexicon), item: null, count: null, measure: null };
+    // A person's place ("我这儿", "你那儿"): the spot beside that person glows.
+    const person = place && subjectOf(place[1], lexicon)?.hanzi === place[1] ? { hanzi: place[1], icon: null } : null;
+    if (place && (thingOf(place[1], lexicon) || person)) return { pattern: "location", form: "place", position: lexicon.positions[place[2]],
+      positionHanzi: place[2], container: thingOf(place[1], lexicon) ?? person, item: null, count: null, measure: null };
   }
   const choiceKey = Object.keys(lexicon.choices ?? {}).find((key) => text.includes(key));
   if (choiceKey) {

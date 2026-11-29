@@ -184,6 +184,7 @@ const LocationStage:React.FC<{m:Extract<SentenceMeaning,{pattern:"location"}>;ag
   const land=placed?0:bell(age-24,10);
   const pin=spring(age-20,2.2,.45);
   const posGlow=glowOf(lit,m.positionHanzi);
+  const chipRight=ix+item*scale/2+170, chipAbove=chipRight+110>W;
   return <>
     <Thing icon={m.container.icon} hanzi={m.container.hanzi} x={cx-box/2} y={cTop} size={box} age={age} delay={2} glow={glowOf(lit,m.container.hanzi)}/>
     {m.item?<div style={{position:"absolute",left:ix-item*scale/2,top:iy+dropY,width:item*scale,height:item*scale,transformOrigin:"50% 100%",
@@ -198,11 +199,13 @@ const LocationStage:React.FC<{m:Extract<SentenceMeaning,{pattern:"location"}>;ag
     </svg>}
     {(placed||!m.item)&&pin>0&&<div style={{position:"absolute",left:ix-45,top:(m.item?iy-100:iy+item*scale*.86-92)+(1-Math.min(1,pin))*-80,width:90,height:90,opacity:clamp01(pin*2)}}>
       <MeaningIcon kind="pin" age={age-20} size={90}/></div>}
+    {/* The position chip sits right of the spot; at the right edge ("beside") it moves above the spot so it stays in frame. */}
     <svg width={W} height={H} style={{position:"absolute",inset:0,overflow:"visible"}}>
-      <path d={`M ${ix+item*scale/2+90} ${iy-30} Q ${ix+item*scale/2+40} ${iy-40} ${ix+item*scale/2+8} ${iy+10}`} fill="none" stroke={GOLD}
+      <path d={chipAbove?`M ${ix} ${iy-120} Q ${ix+24} ${iy-70} ${ix} ${iy-16}`
+        :`M ${ix+item*scale/2+90} ${iy-30} Q ${ix+item*scale/2+40} ${iy-40} ${ix+item*scale/2+8} ${iy+10}`} fill="none" stroke={GOLD}
         strokeWidth={5} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1-easeInOut((age-34)/10)}/>
     </svg>
-    <Chip x={ix+item*scale/2+170} y={iy-90} hanzi={m.positionHanzi} age={age} delay={34} glow={posGlow} size={58}/>
+    <Chip x={chipAbove?ix:chipRight} y={chipAbove?iy-180:iy-90} hanzi={m.positionHanzi} age={age} delay={34} glow={posGlow} size={58}/>
     {m.count!==null&&<Chip x={ix-item*scale/2-150} y={iy-60} hanzi={`${m.count}${m.measure??""}`} age={age} delay={30} glow={glowOf(lit,m.measure)} size={44}/>}
     <Chip x={cx} y={BASE+20} hanzi={m.container.hanzi} age={age} delay={6} glow={glowOf(lit,m.container.hanzi)}/>
   </>;

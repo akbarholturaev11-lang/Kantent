@@ -39,6 +39,10 @@ const SAMPLES:[string,string,string][]=[
   ["这件衣服多少钱？","Zhè jiàn yīfu duōshao qián?","Сколько стоит эта одежда?"],
   ["一杯咖啡十五块。","Yì bēi kāfēi shíwǔ kuài.","Чашка кофе — пятнадцать юаней."],
   ["你几点睡觉？","Nǐ jǐ diǎn shuìjiào?","Во сколько ты ложишься спать?"],
+  ["不要放辣椒","Bú yào fàng làjiāo","Не добавляйте перец."],
+  ["不要放盐","Bú yào fàng yán","Не добавляйте соль."],
+  ["我这儿","wǒ zhèr","у меня"],
+  ["你的包在我这儿。","Nǐ de bāo zài wǒ zhèr.","Твоя сумка у меня."],
 ];
 const PER=90, ICON_FRAMES=150;
 const beatOf=([hanzi,pinyin,meaning]:[string,string,string],i:number)=>({id:"s"+i,localFrame:0,

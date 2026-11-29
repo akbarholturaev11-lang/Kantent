@@ -88,3 +88,25 @@ test("word icons and objects resolve; coverage reports what falls back to art", 
     "the stacked sentence row is covered by its pattern's icon");
   assert.deepEqual(report.missing.map((entry) => entry.text), ["护照"]);
 });
+
+test("a person's place and a negated seasoning action have meaning visuals", () => {
+  const mine = sentenceMeaning({ hanzi: "我这儿" }, lexicon);
+  assert.equal(mine.pattern, "location");
+  assert.equal(mine.form, "place");
+  assert.equal(mine.position, "beside");
+  assert.deepEqual(mine.container, { hanzi: "我", icon: null });
+  const yours = sentenceMeaning({ hanzi: "你那儿" }, lexicon);
+  assert.equal(yours.form, "place");
+  assert.equal(yours.container.hanzi, "你");
+  const held = sentenceMeaning({ hanzi: "你的包在我这儿。" }, lexicon);
+  assert.equal(held.form, "placed");
+  assert.equal(held.item.icon, "bag");
+  const stop = sentenceMeaning({ hanzi: "不要放辣椒" }, lexicon);
+  assert.equal(stop.pattern, "action");
+  assert.equal(stop.action.icon, "chili");
+  assert.equal(stop.negated, true);
+  assert.equal(sentenceMeaning({ hanzi: "放辣椒" }, lexicon).negated, false);
+  assert.equal(sentenceMeaning({ hanzi: "不要放盐" }, lexicon).action.icon, "salt");
+  // A place word after something that is not a person or thing stays unmatched.
+  assert.equal(sentenceMeaning({ hanzi: "这儿" }, lexicon), null);
+});

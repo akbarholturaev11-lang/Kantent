@@ -55,7 +55,8 @@
             "y": 0.85,
             "h": 0.28
           }
-        ]
+        ],
+        "assetPath": "public/lesson-art/train-voice-practice-20261201/station-map.jpg"
       }
     },
     {
@@ -78,7 +79,8 @@
             "y": 0.85,
             "h": 0.28
           }
-        ]
+        ],
+        "assetPath": "public/lesson-art/train-voice-practice-20261201/platform-choice.jpg"
       }
     },
     {
@@ -131,7 +133,8 @@
             "y": 0.85,
             "h": 0.28
           }
-        ]
+        ],
+        "assetPath": "public/lesson-art/train-voice-practice-20261201/departure.jpg"
       }
     }
   ],
