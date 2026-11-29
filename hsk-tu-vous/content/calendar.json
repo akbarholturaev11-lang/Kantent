@@ -714,6 +714,15 @@
         "totalParts": 2
       },
       "planningNote": "Sunday part 2 pays off the ticket/show-time story; CTA-free RU/TG and art files prepared. No media or publication approval."
+    },
+    {
+      "date": "2026-11-30",
+      "id": "buyao-chili-kitchen-20261130",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/buyao-chili-kitchen-20261130.json",
+      "discoveryFormatId": "real-life-conflict",
+      "planningNote": "CTA-free RU/TG source and shared illustrated art manifest; frozen Discovery family; no media or approval."
     }
   ],
   "planningBuffer": {
