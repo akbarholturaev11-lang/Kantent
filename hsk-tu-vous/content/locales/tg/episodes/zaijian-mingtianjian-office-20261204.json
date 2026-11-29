@@ -43,7 +43,7 @@
       "kind": "hook",
       "durationSec": 5,
       "headline": "Аз китоб ба гуфтугӯ",
-      "narration": "Дар китоб 再见 меомӯзӣ: хайр. Агар пагоҳ ҳамкоратро боз бинӣ, бигӯ 明天见.",
+      "narration": "Дар китоб 再见 меомӯзӣ. Пеш аз рӯзи аввали кор дар Чин ин ибораро ҳам донистан хуб аст: агар пагоҳ вомехӯред, бигӯ 明天见.",
       "screenCaption": "Аз китоб ба гуфтугӯ",
       "cards": [
         {
@@ -129,7 +129,7 @@
       "kind": "example",
       "durationSec": 10,
       "headline": "Вақти вохӯрӣ маълум",
-      "narration": "再见 хайрухуши дуруст аст, ҳатто вақте ки намедонӣ боз кай вомехӯред. 明天 маънои пагоҳро дорад. 明天见 — то пагоҳ, вақте ки воқеан фардо вохӯрдан мехоҳед.",
+      "narration": "再见 хайрухуши дуруст аст, ҳатто бе вақти муайяни вохӯрӣ. 明天 маънои пагоҳро дорад. 明天见 — то пагоҳ, вақте ки фардо вохӯрданӣ ҳастед.",
       "screenCaption": "Вақти вохӯрӣ маълум",
       "cards": [
         {
@@ -252,7 +252,7 @@
       "kind": "example",
       "durationSec": 9,
       "headline": "Вобаста ба вазъият",
-      "narration": "Имрӯз ҳамкорат меравад, пагоҳ боз якҷоя кор мекунед. Чӣ мегӯӣ? 明天见. Агар рӯзи вохӯрии дигарро муайян накарда бошед, 再见 ҳам мувофиқ аст.",
+      "narration": "Имрӯз ҳамкорат меравад, пагоҳ боз якҷоя кор мекунед. Чӣ мегӯӣ? 明天见. Агар рӯзи вохӯрии дигар маълум набошад, 再见 ҳам мувофиқ аст.",
       "screenCaption": "Вобаста ба вазъият",
       "cards": [
         {
@@ -370,10 +370,10 @@
   "captionSource": "pending-gemini-generation",
   "publishingStatus": "pending-owner-review",
   "hookExperiment": {
-    "id": "zaijian-mingtianjian-office-20261204-tg-hook-v1",
+    "id": "zaijian-mingtianjian-office-20261204-tg-hook-v2",
     "formatId": "contrast",
     "discoveryFormatId": "textbook-vs-reality",
-    "hypothesis": "Фарқи хайрухуши умумӣ ва вохӯрии маълум метавонад истифодаи воқеии забонро нишон диҳад.",
+    "hypothesis": "Қолаби 19: ибораи муфид пеш аз рӯзи аввали кор дар Чин; муқоисаи ибораи умумӣ ва мушаххас бе манъи сохта.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-11-29"
@@ -401,7 +401,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "zaijian-mingtianjian-office-20261204",
-    "sourceHash": "7487e260cd95553c1616efcd30c6858b4fe2c2be7b8ec05df2f9c4f9ab61ae2c",
+    "sourceHash": "845eaa42ddc1d5398bc9c070b78382dadb3a69216cc6bbfd90d366902005523e",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }
