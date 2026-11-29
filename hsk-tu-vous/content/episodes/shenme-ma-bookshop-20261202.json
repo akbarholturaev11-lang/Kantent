@@ -45,7 +45,7 @@
       "kind": "hook",
       "durationSec": 5,
       "headline": "Лишняя частица",
-      "narration": "你买什么吗？ Это ошибка, если хочешь узнать, что покупает друг. Спроси 你买什么？",
+      "narration": "你买什么吗？ Ошибка новичка, когда нужно спросить, что покупает друг. Спроси 你买什么？",
       "screenCaption": "Лишняя частица",
       "cards": [
         {
@@ -139,7 +139,7 @@
       "kind": "example",
       "durationSec": 11,
       "headline": "Два типа вопроса",
-      "narration": "什么 уже спрашивает о предмете. Если нужен ответ да или нет, добавь 吗 к утверждению: 你买书吗？",
+      "narration": "什么 уже спрашивает о предмете. Частица 吗 здесь не нужна. Если нужен ответ да или нет, спроси: 你买书吗？",
       "screenCaption": "Два типа вопроса",
       "cards": [
         {
@@ -270,7 +270,7 @@
       "kind": "example",
       "durationSec": 9,
       "headline": "Самостоятельная проверка",
-      "narration": "Хочешь узнать, что друг выбрал? Скажи 你买什么？ Друг отвечает: 我买书.",
+      "narration": "В книжном магазине хочешь узнать, что друг выбрал. Скажи 你买什么？ Он отвечает: 我买书. Теперь ты знаешь, что он покупает.",
       "screenCaption": "Самостоятельная проверка",
       "cards": [
         {
@@ -400,10 +400,10 @@
   "captionSource": "pending-gemini-generation",
   "publishingStatus": "pending-owner-review",
   "hookExperiment": {
-    "id": "shenme-ma-bookshop-20261202-ru-hook-v1",
+    "id": "shenme-ma-bookshop-20261202-ru-hook-v2",
     "formatId": "contrast",
     "discoveryFormatId": "common-mistake",
-    "hypothesis": "Наглядная лишняя частица в простом вопросе и ранняя корректировка могут удержать внимание.",
+    "hypothesis": "Шаблон 1/13: показать ошибку начинающего в вопросе с 什么 и немедленно исправить её, затем сопоставить с вопросом да/нет.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-11-29"
