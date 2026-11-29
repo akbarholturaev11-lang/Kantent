@@ -45,7 +45,7 @@
       "kind": "hook",
       "durationSec": 4,
       "headline": "Таоми тунд",
-      "narration": "Дӯстат дар ошхона қаламфури тезро мегирад. Чӣ тавр ӯро боздорӣ?",
+      "narration": "Дӯстат қаламфури тезро мегирад, вале ту таоми тунд намехӯрӣ. Бо як ҷумла метавонӣ ӯро боздорӣ.",
       "screenCaption": "Таоми тунд",
       "cards": [
         {
@@ -284,7 +284,7 @@
       "kind": "example",
       "durationSec": 10,
       "headline": "Хоҳиши бе қаламфур",
-      "narration": "不要放辣椒 — қаламфур наандозед. 放辣椒 — қаламфур андохтан. Пеш аз амал 不要 гузор, то хоҳишат равшан шавад.",
+      "narration": "不要放辣椒 — қаламфур наандозед. 放辣椒 — қаламфур андохтан. Пеш аз амал 不要 гузор, то он амалро боздорӣ.",
       "screenCaption": "Хоҳиши бе қаламфур",
       "cards": [
         {
@@ -639,7 +639,7 @@
       "kind": "example",
       "durationSec": 9,
       "headline": "Хоҳиши дигар",
-      "narration": "Акнун дӯстат ба сӯи намак даст дароз мекунад. Бигӯ: 不要放盐. Ӯ намакро рӯи миз мегузорад. Номи мавод иваз мешавад, 不要 пеш аз амал мемонад.",
+      "narration": "Акнун дӯстат ба сӯи намак даст дароз мекунад. Бигӯ: 不要放盐. Ӯ намакро рӯи миз мегузорад. Номи мавод иваз мешавад, ҷойи 不要 не.",
       "screenCaption": "Хоҳиши дигар",
       "cards": [
         {
@@ -996,10 +996,10 @@
   "captionSource": "pending-gemini-generation",
   "publishingStatus": "pending-owner-review",
   "hookExperiment": {
-    "id": "buyao-chili-kitchen-20261130-tg-hook-v1",
+    "id": "buyao-chili-kitchen-20261130-tg-hook-v2",
     "formatId": "scenario",
     "discoveryFormatId": "real-life-conflict",
-    "hypothesis": "Хатари тунд шудани таом ва роҳи фаврии пешгирӣ метавонад таваҷҷуҳро нигоҳ дорад.",
+    "hypothesis": "Қолаби 15: як сохтори гуфторӣ барои пешгирии нофаҳмӣ дар зиндагӣ; санҷиши тамошо.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-11-29"
@@ -1027,7 +1027,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "buyao-chili-kitchen-20261130",
-    "sourceHash": "30f304bf2ca2120417b7e7bd9991311fffcdbe6f0891dd3a5127ad41f90f5f55",
+    "sourceHash": "d039cfe469d0a26a87f009b1526fa9ff1f8f98fd0880e1f83ef28c46fc68a990",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }
