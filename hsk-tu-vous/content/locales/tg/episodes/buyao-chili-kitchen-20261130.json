@@ -1,0 +1,1034 @@
+{
+  "id": "buyao-chili-kitchen-20261130",
+  "date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Ба таом қаламфур наандозед",
+  "level": "HSK 2",
+  "topic": "Хоҳиши манфӣ бо 不要",
+  "durationTargetSec": 50,
+  "caption": "Бо 不要 пеш аз феъл хоҳишатро равшан бигӯ.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "Барои манъ кардани амал 不要 пеш аз феъл меояд: 不要放辣椒."
+  ],
+  "examples": [
+    "辣椒 làjiāo — қаламфури тез",
+    "放辣椒 fàng làjiāo — қаламфур андохтан",
+    "不要放辣椒 bú yào fàng làjiāo — қаламфур наандозед",
+    "盐 yán — намак",
+    "不要放盐 bú yào fàng yán — намак наандозед"
+  ],
+  "learningFactSources": [
+    {
+      "title": "Elementary Mandarin I: negative commands",
+      "url": "https://human.libretexts.org/Bookshelves/Languages/Chinese/CHN101_Elementary_Mandarin_I_Textbook/07%3A_At_the_Hotel/7.06%3A_Lesson_6_Grammar_-_Negative_commands_with__%28bie%29",
+      "checkedAt": "2026-11-29",
+      "supports": "不要 before the verb forms a negative command."
+    },
+    {
+      "title": "Hanzistack — 不要 negative commands",
+      "url": "https://char.hanzistack.com/grammar/buyao-negative-commands",
+      "checkedAt": "2026-11-29",
+      "supports": "不要 + verb is a negative command; 不 is pronounced with rising tone before 要."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 4,
+      "headline": "Таоми тунд",
+      "narration": "Дӯстат дар ошхона қаламфури тезро мегирад. Чӣ тавр ӯро боздорӣ?",
+      "screenCaption": "Таоми тунд",
+      "cards": [
+        {
+          "hanzi": "辣椒",
+          "pinyin": "làjiāo",
+          "meaning": "қаламфури тез"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-action-1",
+          "kind": "graphic",
+          "cueText": "қаламфури тезро мегирад",
+          "explains": "Қаламфур назди коса аст, онро андохтан мехоҳанд.",
+          "visual": {
+            "title": "Маводи таом",
+            "hanzi": "辣椒",
+            "pinyin": "làjiāo",
+            "meaning": "қаламфури тез",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bowl",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 290,
+                    "rx": 115,
+                    "ry": 46,
+                    "fill": "secondary",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "rim",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 264,
+                    "rx": 110,
+                    "ry": 28,
+                    "fill": "none",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "ingredient",
+                  "type": "path",
+                  "attrs": {
+                    "d": "M87 117 Q192 70 178 145 Q152 187 87 117 Z",
+                    "fill": "red",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "stem",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 173,
+                    "y1": 117,
+                    "x2": 195,
+                    "y2": 99,
+                    "stroke": "teal",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "direction",
+                  "type": "polyline",
+                  "attrs": {
+                    "points": "210,153 254,193 235,188 254,193 247,173",
+                    "fill": "none",
+                    "stroke": "gold",
+                    "strokeWidth": 7,
+                    "strokeLinecap": "round",
+                    "strokeLinejoin": "round"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "ingredient",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.65
+                    },
+                    {
+                      "atMs": 450,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "chili-ready"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "talk",
+                  "x": 0.78,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hook-action-2",
+          "kind": "graphic",
+          "cueText": "ӯро боздорӣ",
+          "explains": "Хатти сурх қаламфурро аз коса ҷудо мекунад, ҳоло онро наандохтаанд.",
+          "visual": {
+            "title": "Ишора",
+            "hanzi": "辣椒",
+            "pinyin": "làjiāo",
+            "meaning": "қаламфури тез",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bowl",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 290,
+                    "rx": 115,
+                    "ry": 46,
+                    "fill": "secondary",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "rim",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 264,
+                    "rx": 110,
+                    "ry": 28,
+                    "fill": "none",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "ingredient",
+                  "type": "path",
+                  "attrs": {
+                    "d": "M87 117 Q192 70 178 145 Q152 187 87 117 Z",
+                    "fill": "red",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "stem",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 173,
+                    "y1": 117,
+                    "x2": 195,
+                    "y2": 99,
+                    "stroke": "teal",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "barrier",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 218,
+                    "y1": 122,
+                    "x2": 218,
+                    "y2": 223,
+                    "stroke": "red",
+                    "strokeWidth": 12,
+                    "strokeLinecap": "round"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "ingredient",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.65
+                    },
+                    {
+                      "atMs": 450,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "chili-stop"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.78,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "example",
+      "durationSec": 10,
+      "headline": "Хоҳиши бе қаламфур",
+      "narration": "不要放辣椒 — қаламфур наандозед. 放辣椒 — қаламфур андохтан. Пеш аз амал 不要 гузор, то хоҳишат равшан шавад.",
+      "screenCaption": "Хоҳиши бе қаламфур",
+      "cards": [
+        {
+          "hanzi": "不要放辣椒",
+          "pinyin": "bú yào fàng làjiāo",
+          "meaning": "қаламфур наандозед"
+        },
+        {
+          "hanzi": "放辣椒",
+          "pinyin": "fàng làjiāo",
+          "meaning": "қаламфур андохтан"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-action-1",
+          "kind": "graphic",
+          "cueText": "不要放辣椒",
+          "explains": "Пас аз хоҳиш дар коса қаламфур нест.",
+          "visual": {
+            "title": "Ибораи пурра",
+            "hanzi": "不要放辣椒",
+            "pinyin": "bú yào fàng làjiāo",
+            "meaning": "қаламфур наандозед",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bowl",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 290,
+                    "rx": 115,
+                    "ry": 46,
+                    "fill": "secondary",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "rim",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 264,
+                    "rx": 110,
+                    "ry": 28,
+                    "fill": "none",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "ingredient",
+                  "type": "path",
+                  "attrs": {
+                    "d": "M87 117 Q192 70 178 145 Q152 187 87 117 Z",
+                    "fill": "red",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "stem",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 173,
+                    "y1": 117,
+                    "x2": 195,
+                    "y2": 99,
+                    "stroke": "teal",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "barrier",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 218,
+                    "y1": 122,
+                    "x2": 218,
+                    "y2": 223,
+                    "stroke": "red",
+                    "strokeWidth": 12,
+                    "strokeLinecap": "round"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "ingredient",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.65
+                    },
+                    {
+                      "atMs": 450,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "chili-stop"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.78,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-2",
+          "kind": "graphic",
+          "cueText": "放辣椒 — қаламфур андохтан",
+          "explains": "Қаламфур болои коса амали андохтанро нишон медиҳад.",
+          "visual": {
+            "title": "Ҳаракат",
+            "hanzi": "放辣椒",
+            "pinyin": "fàng làjiāo",
+            "meaning": "қаламфур андохтан",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bowl",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 290,
+                    "rx": 115,
+                    "ry": 46,
+                    "fill": "secondary",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "rim",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 264,
+                    "rx": 110,
+                    "ry": 28,
+                    "fill": "none",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "ingredient",
+                  "type": "path",
+                  "attrs": {
+                    "d": "M257 167 Q362 120 348 195 Q322 237 257 167 Z",
+                    "fill": "red",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "stem",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 343,
+                    "y1": 167,
+                    "x2": 365,
+                    "y2": 149,
+                    "stroke": "teal",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "direction",
+                  "type": "polyline",
+                  "attrs": {
+                    "points": "300,205 300,230 286,216 300,230 314,216",
+                    "fill": "none",
+                    "stroke": "gold",
+                    "strokeWidth": 7,
+                    "strokeLinecap": "round",
+                    "strokeLinejoin": "round"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "ingredient",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.65
+                    },
+                    {
+                      "atMs": 450,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "chili-ready"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "talk",
+                  "x": 0.78,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-3",
+          "kind": "graphic",
+          "cueText": "Пеш аз амал 不要",
+          "explains": "Хатти манъ андохтани қаламфурро бозмедорад.",
+          "visual": {
+            "title": "Қоидаи сохтор",
+            "hanzi": "不要放辣椒",
+            "pinyin": "bú yào fàng làjiāo",
+            "meaning": "қаламфур наандозед",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bowl",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 290,
+                    "rx": 115,
+                    "ry": 46,
+                    "fill": "secondary",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "rim",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 264,
+                    "rx": 110,
+                    "ry": 28,
+                    "fill": "none",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "ingredient",
+                  "type": "path",
+                  "attrs": {
+                    "d": "M87 117 Q192 70 178 145 Q152 187 87 117 Z",
+                    "fill": "red",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "stem",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 173,
+                    "y1": 117,
+                    "x2": 195,
+                    "y2": 99,
+                    "stroke": "teal",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "barrier",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 218,
+                    "y1": 122,
+                    "x2": 218,
+                    "y2": 223,
+                    "stroke": "red",
+                    "strokeWidth": 12,
+                    "strokeLinecap": "round"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "ingredient",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.65
+                    },
+                    {
+                      "atMs": 450,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "chili-stop"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.78,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "example",
+      "durationSec": 9,
+      "headline": "Хоҳиши дигар",
+      "narration": "Акнун дӯстат ба сӯи намак даст дароз мекунад. Бигӯ: 不要放盐. Ӯ намакро рӯи миз мегузорад. Номи мавод иваз мешавад, 不要 пеш аз амал мемонад.",
+      "screenCaption": "Хоҳиши дигар",
+      "cards": [
+        {
+          "hanzi": "盐",
+          "pinyin": "yán",
+          "meaning": "намак"
+        },
+        {
+          "hanzi": "不要放盐",
+          "pinyin": "bú yào fàng yán",
+          "meaning": "намак наандозед"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-action-1",
+          "kind": "graphic",
+          "cueText": "ба сӯи намак даст дароз мекунад",
+          "explains": "Намакдон ба ҷойи қаламфур назди коса аст.",
+          "visual": {
+            "title": "Маводи нав",
+            "hanzi": "盐",
+            "pinyin": "yán",
+            "meaning": "намак",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bowl",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 290,
+                    "rx": 115,
+                    "ry": 46,
+                    "fill": "secondary",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "rim",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 264,
+                    "rx": 110,
+                    "ry": 28,
+                    "fill": "none",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "ingredient",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 105,
+                    "width": 60,
+                    "height": 86,
+                    "rx": 12,
+                    "fill": "secondary",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "lid",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 104,
+                    "y": 90,
+                    "width": 52,
+                    "height": 20,
+                    "rx": 5,
+                    "fill": "muted",
+                    "stroke": "foreground",
+                    "strokeWidth": 3
+                  }
+                },
+                {
+                  "id": "direction",
+                  "type": "polyline",
+                  "attrs": {
+                    "points": "210,153 254,193 235,188 254,193 247,173",
+                    "fill": "none",
+                    "stroke": "gold",
+                    "strokeWidth": 7,
+                    "strokeLinecap": "round",
+                    "strokeLinejoin": "round"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "ingredient",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.65
+                    },
+                    {
+                      "atMs": 450,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "salt-ready"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "talk",
+                  "x": 0.78,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-2",
+          "kind": "graphic",
+          "cueText": "不要放盐",
+          "explains": "Ишораи манъ намакдонро аз коса ҷудо мекунад.",
+          "visual": {
+            "title": "Ҷумлаи мустақил",
+            "hanzi": "不要放盐",
+            "pinyin": "bú yào fàng yán",
+            "meaning": "намак наандозед",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bowl",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 290,
+                    "rx": 115,
+                    "ry": 46,
+                    "fill": "secondary",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "rim",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 264,
+                    "rx": 110,
+                    "ry": 28,
+                    "fill": "none",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "ingredient",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 105,
+                    "width": 60,
+                    "height": 86,
+                    "rx": 12,
+                    "fill": "secondary",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "lid",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 104,
+                    "y": 90,
+                    "width": 52,
+                    "height": 20,
+                    "rx": 5,
+                    "fill": "muted",
+                    "stroke": "foreground",
+                    "strokeWidth": 3
+                  }
+                },
+                {
+                  "id": "barrier",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 218,
+                    "y1": 122,
+                    "x2": 218,
+                    "y2": 223,
+                    "stroke": "red",
+                    "strokeWidth": 12,
+                    "strokeLinecap": "round"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "ingredient",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.65
+                    },
+                    {
+                      "atMs": 450,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "salt-stop"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.78,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-3",
+          "kind": "graphic",
+          "cueText": "намакро рӯи миз мегузорад",
+          "explains": "Намакдон дур аз коса мемонад.",
+          "visual": {
+            "title": "Натиҷа",
+            "hanzi": "不要放盐",
+            "pinyin": "bú yào fàng yán",
+            "meaning": "намак наандозед",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bowl",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 290,
+                    "rx": 115,
+                    "ry": 46,
+                    "fill": "secondary",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "rim",
+                  "type": "ellipse",
+                  "attrs": {
+                    "cx": 300,
+                    "cy": 264,
+                    "rx": 110,
+                    "ry": 28,
+                    "fill": "none",
+                    "stroke": "teal",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "ingredient",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 430,
+                    "y": 105,
+                    "width": 60,
+                    "height": 86,
+                    "rx": 12,
+                    "fill": "secondary",
+                    "stroke": "foreground",
+                    "strokeWidth": 4
+                  }
+                },
+                {
+                  "id": "lid",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 434,
+                    "y": 90,
+                    "width": 52,
+                    "height": 20,
+                    "rx": 5,
+                    "fill": "muted",
+                    "stroke": "foreground",
+                    "strokeWidth": 3
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "ingredient",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.65
+                    },
+                    {
+                      "atMs": 450,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "salt-stop"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "correct",
+                  "x": 0.78,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "buyao-chili-kitchen-20261130-tg-hook-v1",
+    "formatId": "scenario",
+    "discoveryFormatId": "real-life-conflict",
+    "hypothesis": "Хатари тунд шудани таом ва роҳи фаврии пешгирӣ метавонад таваҷҷуҳро нигоҳ дорад.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-11-29"
+  },
+  "audienceProblem": "Намедонад чӣ тавр хоҳиш кунад, ки маводро ба таом наандозанд.",
+  "learningOutcome": "Бо 不要放辣椒 ва 不要放盐 амали номатлубро боздорад.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "street-situation",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Ошхонаи хона",
+      "learnerGoal": "Таом бе қаламфури тез",
+      "obstacle": "Дӯст мехоҳад қаламфур андозад"
+    },
+    "selectionReason": "Як мушкили воқеӣ, ҷавоби зуд ва машқ бо маводи дигар.",
+    "firstPayoff": {
+      "sceneId": "answer",
+      "cueText": "不要放辣椒"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "buyao-chili-kitchen-20261130",
+    "sourceHash": "30f304bf2ca2120417b7e7bd9991311fffcdbe6f0891dd3a5127ad41f90f5f55",
+    "authoredOn": "2026-11-29",
+    "status": "draft"
+  }
+}
