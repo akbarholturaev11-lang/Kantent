@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "train-voice-practice-20261201",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Пеш аз сафар гуфтугӯро машқ кун",
+  "language": "tg",
+  "languageCode": "tg-TJ",
+  "styleId": "minimal-story-v1",
+  "formatId": "unfinished-task",
+  "benefit": "Дар HSK AI бахши AI Voice барои машқи гуфтугӯ мавҷуд аст.",
+  "situation": {
+    "setting": "Истгоҳи қатори Чин",
+    "learnerGoal": "Бо овоз роҳро пурсидан",
+    "friction": "Саволро бо овоз гуфтан душвор аст"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Тасаввур кун",
+  "evidence": [
+    {
+      "id": "voice-interface-20261129",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/campus-voice-rehearsal-20261112/voice-microphone.jpg",
+      "checkedAt": "2026-11-29",
+      "supports": "Visually rechecked genuine owner-provided Russian iPhone capture from 2026-11-12 (blob a5d69f0e917d5bd0226813a8d289d1bea4e44d33; 590×1280); AI Voice orb and microphone screen. Current HSK-AI-Bot main 455b65673f09e6ffc8978eb09f0537f4a4b12ff2 app/static/course-v3.html blob b19fd2427ffce700ef374e37969a03441ee6ca85 includes VOICE_HTML and vc-mic. Supports voice practice interface, not unlimited access, responses, or improvement. No new live capture or result claimed."
+    }
+  ],
+  "claims": [
+    {
+      "id": "voice-practice",
+      "text": "Дар HSK AI бахши AI Voice барои машқи гуфтугӯ мавҷуд аст.",
+      "evidenceIds": [
+        "voice-interface-20261129"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "arrival",
+      "role": "situation",
+      "narration": "Тасаввур кун: пагоҳ ба шаҳри дигар меравӣ. Дар телефон HSK AI асту дар пешат нақшаи истгоҳ.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Нақшаи бематн ва ҷузвдони сафар",
+        "action": "Ҷузвдони сафар назди нақшаи нишонаҳо; панда ба роҳи иваз кардани қатор менигарад.",
+        "continuityKey": "station-voice-practice",
+        "cueText": "нақшаи истгоҳ",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Ҷузвдони сафар назди нақшаи нишонаҳо; панда ба роҳи иваз кардани қатор менигарад. / content/lesson-art/train-voice-practice-20261201.json: station-map",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.73,
+            "y": 0.85,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "friction",
+      "role": "complication",
+      "narration": "Медонӣ билет чӣ гуна аст, вале бо овоз пурсидани роҳи саҳни истгоҳ душвор аст.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Нишонаҳои истгоҳ",
+        "action": "Ду нишона бо тирчаҳои оддӣ ва панда назди роҳ.",
+        "continuityKey": "station-voice-practice",
+        "cueText": "пурсидани роҳ",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Ду нишона бо тирчаҳои оддӣ ва панда назди роҳ. / content/lesson-art/train-voice-practice-20261201.json: platform-choice",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.73,
+            "y": 0.85,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "role": "product-demo",
+      "narration": "Дар HSK AI бахши AI Voice барои машқи гуфтугӯ мавҷуд аст.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Экрани аслии AI Voice",
+        "action": "Намуди аслии бахши овозӣ: қисми доираи овозиро бе матни бегона ва маълумоти шахсӣ нишон деҳ; ҷавобро тақлид накун.",
+        "continuityKey": "station-voice-practice",
+        "cueText": "AI Voice",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/campus-voice-rehearsal-20261112/voice-microphone.jpg",
+        "screenImage": "promo-captures/campus-voice-rehearsal-20261112/voice-microphone.jpg",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 110,
+          "y": 430,
+          "width": 370,
+          "height": 340,
+          "sourceWidth": 590,
+          "sourceHeight": 1280
+        }
+      },
+      "claimIds": [
+        "voice-practice"
+      ]
+    },
+    {
+      "id": "resolution",
+      "role": "resolution",
+      "narration": "Метавонӣ саволатро пешакӣ бо овоз бигӯӣ. Дар роҳ як чизро ба ёд биёр: HSK AI — машқи гуфтугӯ пеш аз сафар.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Телефон назди билет",
+        "action": "Панда ором назди ҷузвдони сафар меистад; нишони бренд ва рангҳои аслӣ дар марҳилаи истеҳсол, бе тақлиди натиҷа.",
+        "continuityKey": "station-voice-practice",
+        "cueText": "HSK AI",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда ором назди ҷузвдони сафар меистад; нишони бренд ва рангҳои аслӣ дар марҳилаи истеҳсол, бе тақлиди натиҷа. / content/lesson-art/train-voice-practice-20261201.json: departure",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "correct",
+            "x": 0.73,
+            "y": 0.85,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "HSK AI — машқи гуфтугӯ пеш аз сафар.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ"
+  ],
+  "durationTargetSec": 50,
+  "localization": {
+    "language": "tg",
+    "sourcePromoId": "train-voice-practice-20261201",
+    "sourceHash": "f652493fca00efa299a13e6421fd7941b005d775123bd597c1588823252f732d",
+    "authoredOn": "2026-11-29",
+    "status": "draft"
+  }
+}
