@@ -1,0 +1,36 @@
+{
+  "episodeId": "library-hanzi-recognition-20261203",
+  "model": "google/gemini-3.1-flash-image",
+  "style": "Premium HSK AI semi-realistic illustrated glass ad background, quiet Chinese library, warm consistent light, clear foreground and desk, no words, numbers, logos, people, characters or watermarks.",
+  "assets": [
+    {
+      "name": "library-book",
+      "aspectRatio": "9:16",
+      "prompt": "Quiet Chinese library, wooden desk with an open blank-page book, shelves with blank spines in background, warm light, no people or writing."
+    },
+    {
+      "name": "cards-table",
+      "aspectRatio": "9:16",
+      "references": [
+        "library-book"
+      ],
+      "prompt": "Same library desk, four empty white square study cards beside the open blank book, same lighting, no text or people."
+    },
+    {
+      "name": "phone-table",
+      "aspectRatio": "9:16",
+      "references": [
+        "library-book"
+      ],
+      "prompt": "Same library desk, blank dark smartphone beside the book with empty pages, no visible interface, text or people."
+    },
+    {
+      "name": "book-return",
+      "aspectRatio": "9:16",
+      "references": [
+        "library-book"
+      ],
+      "prompt": "Same library desk, book open and blank study cards neatly stacked beside it, foreground free for character overlay, no writing or people."
+    }
+  ]
+}
