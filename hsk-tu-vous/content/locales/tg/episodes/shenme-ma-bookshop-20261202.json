@@ -1,0 +1,438 @@
+{
+  "id": "shenme-ma-bookshop-20261202",
+  "date": "2026-12-02",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Саволи дуруст бо 什么",
+  "level": "HSK 1",
+  "topic": "Саволи одӣ бо 什么 ва 吗",
+  "durationTargetSec": 50,
+  "caption": "Агар чиро пурсӣ, 什么 кофист.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "Дар саволи одии 你买什么？ ҳиссачаи 吗 лозим нест. 吗 дар охири ҷумлаи тасдиқӣ саволи ҳа ё не месозад."
+  ],
+  "examples": [
+    "✗ 你买什么吗？ Nǐ mǎi shénme ma — хато: чӣ мехарӣ?",
+    "你买什么？ Nǐ mǎi shénme — Чӣ мехарӣ?",
+    "你买书吗？ Nǐ mǎi shū ma — Китоб мехарӣ?",
+    "我买书。 Wǒ mǎi shū — Ман китоб мехарам",
+    "什么 shénme — чӣ"
+  ],
+  "learningFactSources": [
+    {
+      "title": "WordSwing HSK — 吗 yes/no questions",
+      "url": "https://hsk.wordswing.com/grammar/ma-questions/",
+      "checkedAt": "2026-11-29",
+      "supports": "Simple question with 什么 does not take 吗; statement + 吗 asks yes/no."
+    },
+    {
+      "title": "Hanzistack — 吗 yes-no questions",
+      "url": "https://char.hanzistack.com/grammar/ma-yes-no-questions",
+      "checkedAt": "2026-11-29",
+      "supports": "Use 吗 on a statement; do not generally combine with an interrogative in a simple question, unlike embedded yes/no questions."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Ҳиссачаи зиёдатӣ",
+      "narration": "你买什么吗？ Агар хоҳӣ донӣ, ки дӯстат чӣ мехарад, ин савол хато аст. Пурс: 你买什么？",
+      "screenCaption": "Ҳиссачаи зиёдатӣ",
+      "cards": [
+        {
+          "hanzi": "你买什么吗",
+          "pinyin": "Nǐ mǎi shénme ma",
+          "meaning": "хато: чӣ мехарӣ?"
+        },
+        {
+          "hanzi": "你买什么",
+          "pinyin": "Nǐ mǎi shénme",
+          "meaning": "Чӣ мехарӣ?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-action-1",
+          "kind": "choice",
+          "cueText": "你买什么吗",
+          "explains": "Ду шаклро назди пештахта нишон деҳ; ҷавоби нодурустро ҳанӯз интихоб накун.",
+          "visual": {
+            "title": "Санҷиши шакл",
+            "hanzi": "你买什么吗",
+            "pinyin": "Nǐ mǎi shénme ma",
+            "meaning": "хато: чӣ мехарӣ?",
+            "choices": [
+              "你买什么吗",
+              "你买什么"
+            ],
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-options"
+              ],
+              "parts": [
+                "你买什么吗",
+                "你买什么"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "wrong",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hook-action-2",
+          "kind": "choice",
+          "cueText": "Пурс: 你买什么",
+          "explains": "Саволи бе 吗-ро ҷудо кун; дӯст метавонад номи чизро гӯяд.",
+          "visual": {
+            "title": "Шакли дуруст",
+            "hanzi": "你买什么",
+            "pinyin": "Nǐ mǎi shénme",
+            "meaning": "Чӣ мехарӣ?",
+            "choices": [
+              "你买什么吗",
+              "你买什么"
+            ],
+            "selected": "你买什么",
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-options"
+              ],
+              "parts": [
+                "你买什么吗",
+                "你买什么"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "example",
+      "durationSec": 11,
+      "headline": "Ду навъи савол",
+      "narration": "什么 худ дар бораи чиз мепурсад. Агар ҷавоб ҳа ё не бошад, ба охири ҷумла 吗 илова кун: 你买书吗？",
+      "screenCaption": "Ду навъи савол",
+      "cards": [
+        {
+          "hanzi": "什么",
+          "pinyin": "shénme",
+          "meaning": "чӣ"
+        },
+        {
+          "hanzi": "你买书吗",
+          "pinyin": "Nǐ mǎi shū ma",
+          "meaning": "Китоб мехарӣ?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-action-1",
+          "kind": "choice",
+          "cueText": "什么 худ дар бораи чиз мепурсад",
+          "explains": "Рӯи пештахта чанд чиз ҳаст; ҳанӯз маълум нест кадомашро мехаранд.",
+          "visual": {
+            "title": "Чизи номаълум",
+            "hanzi": "什么",
+            "pinyin": "shénme",
+            "meaning": "чӣ",
+            "choices": [
+              "你买什么",
+              "你买书吗"
+            ],
+            "selected": "你买什么",
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-options"
+              ],
+              "parts": [
+                "你买什么",
+                "你买书吗"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-2",
+          "kind": "choice",
+          "cueText": "ҷавоб ҳа ё не",
+          "explains": "Китоби муайян нишон дода шудааст; акнун харидан ё нахариданро тасдиқ мекунанд.",
+          "visual": {
+            "title": "Тасдиқ",
+            "hanzi": "你买书吗",
+            "pinyin": "Nǐ mǎi shū ma",
+            "meaning": "Китоб мехарӣ?",
+            "choices": [
+              "你买什么",
+              "你买书吗"
+            ],
+            "selected": "你买书吗",
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-single"
+              ],
+              "parts": [
+                "你买什么",
+                "你买书吗"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-3",
+          "kind": "choice",
+          "cueText": "你买书吗",
+          "explains": "Савол дар бораи китоби муайян: харидан ё нахаридан мумкин.",
+          "visual": {
+            "title": "Савол дар бораи китоб",
+            "hanzi": "你买书吗",
+            "pinyin": "Nǐ mǎi shū ma",
+            "meaning": "Китоб мехарӣ?",
+            "choices": [
+              "你买书吗",
+              "我买书"
+            ],
+            "selected": "你买书吗",
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-single"
+              ],
+              "parts": [
+                "你买书吗",
+                "我买书"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "example",
+      "durationSec": 9,
+      "headline": "Машқи мустақил",
+      "narration": "Мехоҳӣ донӣ, ки дӯстат чиро интихоб кард? Бигӯ: 你买什么？ Дӯст ҷавоб медиҳад: 我买书.",
+      "screenCaption": "Машқи мустақил",
+      "cards": [
+        {
+          "hanzi": "你买什么",
+          "pinyin": "Nǐ mǎi shénme",
+          "meaning": "Чӣ мехарӣ?"
+        },
+        {
+          "hanzi": "我买书",
+          "pinyin": "Wǒ mǎi shū",
+          "meaning": "Ман китоб мехарам"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-action-1",
+          "kind": "choice",
+          "cueText": "чиро интихоб кард",
+          "explains": "Ду мол ва ду саволро нишон деҳ; интихоб ҳанӯз маълум нест.",
+          "visual": {
+            "title": "Вазифа",
+            "hanzi": "你买什么",
+            "pinyin": "Nǐ mǎi shénme",
+            "meaning": "Чӣ мехарӣ?",
+            "choices": [
+              "你买什么",
+              "你买书吗"
+            ],
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-options"
+              ],
+              "parts": [
+                "你买什么",
+                "你买书吗"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-2",
+          "kind": "choice",
+          "cueText": "Бигӯ: 你买什么",
+          "explains": "Саволи кушодаро интихоб кун, зеро чиз ҳанӯз маълум нест.",
+          "visual": {
+            "title": "Интихоби шакл",
+            "hanzi": "你买什么",
+            "pinyin": "Nǐ mǎi shénme",
+            "meaning": "Чӣ мехарӣ?",
+            "choices": [
+              "你买什么",
+              "你买书吗"
+            ],
+            "selected": "你买什么",
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-options"
+              ],
+              "parts": [
+                "你买什么",
+                "你买书吗"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-3",
+          "kind": "choice",
+          "cueText": "我买书",
+          "explains": "Дӯст китоби интихобшударо рӯи хазина гузошт ва ҷавоб дод.",
+          "visual": {
+            "title": "Харид",
+            "hanzi": "我买书",
+            "pinyin": "Wǒ mǎi shū",
+            "meaning": "Ман китоб мехарам",
+            "choices": [
+              "我买书",
+              "你买书吗"
+            ],
+            "selected": "我买书",
+            "illustration": {
+              "layout": "board",
+              "images": [
+                "book-buy"
+              ],
+              "parts": [
+                "我买书",
+                "你买书吗"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "shenme-ma-bookshop-20261202-tg-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "common-mistake",
+    "hypothesis": "Нишон додани хатои воқеӣ ва ислоҳи фаврӣ метавонад таваҷҷуҳро нигоҳ дорад.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-11-29"
+  },
+  "audienceProblem": "Ба саволи дорои 什么 бе зарурат 吗 илова мекунад.",
+  "learningOutcome": "Саволи 你买什么？-ро аз 你买书吗？ фарқ кунад.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Китобфурӯшӣ",
+      "learnerGoal": "Донистани хариди дӯст",
+      "obstacle": "Ҳиссачаи зиёдатӣ дар савол"
+    },
+    "selectionReason": "Ислоҳи барвақт, муқоисаи ду вазифаи савол ва машқи мустақил.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Пурс: 你买什么"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "shenme-ma-bookshop-20261202",
+    "sourceHash": "22997b0d968a3c8566e87c863cd3e284cb0634fc3a6b960814cd9a2fa7f99c1f",
+    "authoredOn": "2026-11-29",
+    "status": "draft"
+  }
+}
