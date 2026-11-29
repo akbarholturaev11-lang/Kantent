@@ -759,6 +759,32 @@
       "episodeFile": "episodes/zaijian-mingtianjian-office-20261204.json",
       "discoveryFormatId": "textbook-vs-reality",
       "planningNote": "CTA-free RU/TG source and shared illustrated manifest, frozen Discovery family; standard 再见 remains valid. No media or approval."
+    },
+    {
+      "date": "2026-12-05",
+      "id": "sheide-bag-metro-20261205",
+      "status": "planned",
+      "contentType": "series-part",
+      "episodeFile": "episodes/sheide-bag-metro-20261205.json",
+      "series": {
+        "id": "metro-bag-mystery-20261205",
+        "part": 1,
+        "totalParts": 2
+      },
+      "planningNote": "New mystery-clue serial family; complete paired RU/TG CTA-free scripts and art manifests; shared premise, stakes, unresolved question and earned resolution. No media or approval."
+    },
+    {
+      "date": "2026-12-06",
+      "id": "zai-ni-nar-bag-return-20261206",
+      "status": "planned",
+      "contentType": "series-part",
+      "episodeFile": "episodes/zai-ni-nar-bag-return-20261206.json",
+      "series": {
+        "id": "metro-bag-mystery-20261205",
+        "part": 2,
+        "totalParts": 2
+      },
+      "planningNote": "New mystery-clue serial family; complete paired RU/TG CTA-free scripts and art manifests; shared premise, stakes, unresolved question and earned resolution. No media or approval."
     }
   ],
   "planningBuffer": {
