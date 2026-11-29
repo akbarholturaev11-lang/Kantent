@@ -1,0 +1,36 @@
+{
+  "episodeId": "train-voice-practice-20261201",
+  "model": "google/gemini-3.1-flash-image",
+  "style": "Premium HSK AI semi-realistic illustrated glass ad backgrounds, same clean Chinese railway station, warm morning daylight, blank signs and readable focal objects, no text, numbers, logos, people, characters or watermarks.",
+  "assets": [
+    {
+      "name": "station-map",
+      "aspectRatio": "9:16",
+      "prompt": "Modern Chinese railway station concourse, a travel bag and a wall map made of plain colored route lines without any writing or numbers, open lower foreground."
+    },
+    {
+      "name": "platform-choice",
+      "aspectRatio": "9:16",
+      "references": [
+        "station-map"
+      ],
+      "prompt": "Same railway concourse, two branching corridors with blank arrow pictograms only and a travel bag in foreground, no people or lettering."
+    },
+    {
+      "name": "phone-ready",
+      "aspectRatio": "9:16",
+      "references": [
+        "station-map"
+      ],
+      "prompt": "Same station bench, dark blank smartphone resting beside a travel bag, no screen UI, text, people or logos."
+    },
+    {
+      "name": "departure",
+      "aspectRatio": "9:16",
+      "references": [
+        "station-map"
+      ],
+      "prompt": "Same station in soft daylight, travel bag and blank ticket on a bench, open foreground for cast, no visible lettering or humans."
+    }
+  ]
+}
