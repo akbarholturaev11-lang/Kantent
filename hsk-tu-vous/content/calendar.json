@@ -723,6 +723,15 @@
       "episodeFile": "episodes/buyao-chili-kitchen-20261130.json",
       "discoveryFormatId": "real-life-conflict",
       "planningNote": "CTA-free RU/TG source and shared illustrated art manifest; frozen Discovery family; no media or approval."
+    },
+    {
+      "date": "2026-12-01",
+      "id": "train-voice-practice-20261201",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/train-voice-practice-20261201.json",
+      "topic": "AI Voice: разговорная практика перед поездкой",
+      "planningNote": "Genuine 2026-11-12 product capture re-inspected and current app code checked 2026-11-29; neutral crop excludes labels and obsolete unlimited claim. RU/TG source-bound plans and art manifest; generate and bind realistic frames before media. No media or approval."
     }
   ],
   "planningBuffer": {
