@@ -1,0 +1,41 @@
+{
+  "episodeId": "zaijian-mingtianjian-office-20261204",
+  "assets": {
+    "office-exit": {
+      "file": "office-exit.jpg",
+      "provider": "openrouter",
+      "model": "google/gemini-3.1-flash-image",
+      "format": "png",
+      "promptSha256": "3999f7e11419f283515ca5277fefc269a5e1a591d4f9cdfe99c2c26522460bff",
+      "characters": [],
+      "references": [],
+      "sha256": "ae99535319d1ad785a33def44ad78b7d9c83d2fce3faa5a3a3ceeab6c39d9fea",
+      "rawSha256": "5d165ad4d93963acb3a90d740275431ea0634fa12ee055e2eec24633bdc758d2",
+      "generationId": "gen-1795933897-0A8JPTarDkuGf4KzS9SZ",
+      "usage": {
+        "prompt_tokens": 167,
+        "completion_tokens": 1680,
+        "total_tokens": 1847,
+        "cost": 0.1008835,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.1008835,
+          "upstream_inference_prompt_cost": 0.0000835,
+          "upstream_inference_completions_cost": 0.1008
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 1680,
+          "audio_tokens": 0
+        }
+      },
+      "generatedAt": "2026-11-29T06:35:18.042Z"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "episodeId": "library-hanzi-recognition-20261203",
+  "assets": {
+    "library-book": {
+      "file": "library-book.jpg",
+      "provider": "openrouter",
+      "model": "google/gemini-3.1-flash-image",
+      "format": "png",
+      "promptSha256": "f377ef6d306142b8957b362ffa766a0b1de66c8b9d838955f9b53c744d3b6598",
+      "characters": [],
+      "references": [],
+      "sha256": "03994e6780070611d950d2c2700a5f19d56d0b89317369fdc638ec4352f05d9f",
+      "rawSha256": "b4f9edf66a25b3d28dc5b6cf8d88cac35d68b34b867217ff1331f4ea83971f59",
+      "generationId": "gen-1795933896-WzIvdnCXlreKNUYqK4Vh",
+      "usage": {
+        "prompt_tokens": 164,
+        "completion_tokens": 1680,
+        "total_tokens": 1844,
+        "cost": 0.100882,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.100882,
+          "upstream_inference_prompt_cost": 0.000082,
+          "upstream_inference_completions_cost": 0.1008
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 1680,
+          "audio_tokens": 0
+        }
+      },
+      "generatedAt": "2026-11-29T06:34:23.993Z"
+    }
+  }
+}

@@ -43,7 +43,7 @@
       "kind": "hook",
       "durationSec": 5,
       "headline": "Аз китоб ба гуфтугӯ",
-      "narration": "Дар китоб 再见 меомӯзӣ. Пеш аз рӯзи аввали кор дар Чин ин ибораро ҳам донистан хуб аст: агар пагоҳ вомехӯред, бигӯ 明天见.",
+      "narration": "Дар китоб 再见 меомӯзӣ. Агар пагоҳ вомехӯред, бигӯ 明天见.",
       "screenCaption": "Аз китоб ба гуфтугӯ",
       "cards": [
         {
@@ -401,7 +401,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "zaijian-mingtianjian-office-20261204",
-    "sourceHash": "845eaa42ddc1d5398bc9c070b78382dadb3a69216cc6bbfd90d366902005523e",
+    "sourceHash": "26ec771cb55c40ae28121a7baca10379054aabcf73db9e22c1bdd754fc6248b3",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }

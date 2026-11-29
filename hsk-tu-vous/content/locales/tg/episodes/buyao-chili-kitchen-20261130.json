@@ -45,7 +45,7 @@
       "kind": "hook",
       "durationSec": 4,
       "headline": "Таоми тунд",
-      "narration": "Дӯстат қаламфури тезро мегирад, вале ту таоми тунд намехӯрӣ. Бо як ҷумла метавонӣ ӯро боздорӣ.",
+      "narration": "Дӯстат қаламфури тезро мегирад? Чӣ тавр ӯро боздорӣ?",
       "screenCaption": "Таоми тунд",
       "cards": [
         {
@@ -1027,7 +1027,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "buyao-chili-kitchen-20261130",
-    "sourceHash": "d039cfe469d0a26a87f009b1526fa9ff1f8f98fd0880e1f83ef28c46fc68a990",
+    "sourceHash": "414cb8c4500f98dd8a877df9b8e3849e7a40a371692fa540e8e9fdd805917a07",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }

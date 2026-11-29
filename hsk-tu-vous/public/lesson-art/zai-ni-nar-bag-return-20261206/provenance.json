@@ -1,0 +1,41 @@
+{
+  "episodeId": "zai-ni-nar-bag-return-20261206",
+  "assets": {
+    "cafe-ring": {
+      "file": "cafe-ring.jpg",
+      "provider": "openrouter",
+      "model": "google/gemini-3.1-flash-image",
+      "format": "png",
+      "promptSha256": "5a14bbda308e449f63b753bc82db3b4f9420d6ea2ab07169fad9dcaba5a365a7",
+      "characters": [],
+      "references": [],
+      "sha256": "816e9208c87eba0854bb9ea3767055cc39da90ea4cf7484c2c095b82790e6017",
+      "rawSha256": "52094f5dd6089c2f0b810be920ff543db407ef41e68cb0e6761db905d820cc45",
+      "generationId": "gen-1795933903-hw3hHgkkFqsmiKKG6DHP",
+      "usage": {
+        "prompt_tokens": 174,
+        "completion_tokens": 1680,
+        "total_tokens": 1854,
+        "cost": 0.100887,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.100887,
+          "upstream_inference_prompt_cost": 0.000087,
+          "upstream_inference_completions_cost": 0.1008
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 1680,
+          "audio_tokens": 0
+        }
+      },
+      "generatedAt": "2026-11-29T06:37:23.273Z"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "episodeId": "shenme-ma-bookshop-20261202",
+  "assets": {
+    "book-options": {
+      "file": "book-options.jpg",
+      "provider": "openrouter",
+      "model": "google/gemini-3.1-flash-image",
+      "format": "png",
+      "promptSha256": "7f1ec8da78c4949a8a34074961510e89cca7de6f08c8dc202b1aeb969dc8923b",
+      "characters": [],
+      "references": [],
+      "sha256": "78f1387a3370081f480daf15242b5e713a51abdfcfdf66b94bb637966a786544",
+      "rawSha256": "26a31c7c2db7335c2748c5d3952f31e842276eea2c544f6db47c98d50344f7d4",
+      "generationId": "gen-1795933898-iiLxqMre9YUBSrrficgS",
+      "usage": {
+        "prompt_tokens": 170,
+        "completion_tokens": 1680,
+        "total_tokens": 1850,
+        "cost": 0.100885,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.100885,
+          "upstream_inference_prompt_cost": 0.000085,
+          "upstream_inference_completions_cost": 0.1008
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 1680,
+          "audio_tokens": 0
+        }
+      },
+      "generatedAt": "2026-11-29T06:37:11.161Z"
+    }
+  }
+}

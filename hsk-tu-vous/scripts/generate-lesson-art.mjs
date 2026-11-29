@@ -72,9 +72,13 @@ async function generate({ apiKey, model, prompt, aspectRatio, referencePngs, ima
     headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" },
     body: JSON.stringify({ model, messages: [{ role: "user", content }], modalities: ["image", "text"],
       image_config: { aspect_ratio: aspectRatio, image_size: imageSize } }),
-    signal: AbortSignal.timeout(180_000),
+    // The 2K image arrives as a ~6 MB base64 body; on a slow link reading it can exceed
+    // the old 180 s budget, which used to surface as a misleading "returned no image".
+    signal: AbortSignal.timeout(600_000),
   });
-  const data = await response.json().catch(() => ({}));
+  let bodyError = null;
+  const data = await response.json().catch((error) => { bodyError = error; return {}; });
+  if (bodyError) throw new Error(`OpenRouter response body could not be read (HTTP ${response.status}): ${bodyError?.name ?? ""} ${bodyError?.message ?? ""}`.trim());
   if (!response.ok) throw new Error(`OpenRouter image generation failed (HTTP ${response.status}): ${data?.error?.message ?? ""}`);
   const url = data?.choices?.[0]?.message?.images?.[0]?.image_url?.url;
   const match = typeof url === "string" ? url.match(/^data:image\/(png|jpeg|webp);base64,(.+)$/) : null;

@@ -43,7 +43,7 @@
       "kind": "hook",
       "durationSec": 6,
       "headline": "Сумкаи бегона",
-      "narration": "То ҷашни Харгӯш вақти кам мондааст. Дар метро Панда мебинад, ки лентаи сурхаш дар сумка нест. 这是谁的包？ Ин сумкаи кист?",
+      "narration": "Ҷашни Харгӯш наздик аст. Дар метро Панда мебинад, ки лентаи сурхаш дар сумка нест. 这是谁的包？ Ин сумкаи кист?",
       "screenCaption": "Сумкаи бегона",
       "cards": [
         {
@@ -955,7 +955,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "sheide-bag-metro-20261205",
-    "sourceHash": "9c627f15330fb9a5bcc8aca4061e28bdbc810c3acfd5f72df193b842d6026242",
+    "sourceHash": "b4a12b3d9dcdb5a29b3610649b0570e19219f6c516814b2bd67733afd11f0433",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }

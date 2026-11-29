@@ -45,7 +45,7 @@
       "kind": "hook",
       "durationSec": 5,
       "headline": "Ҳиссачаи зиёдатӣ",
-      "narration": "你买什么吗？ Хатои навомӯз, вақте мехоҳад донад, ки дӯсташ чӣ мехарад. Пурс: 你买什么？",
+      "narration": "你买什么吗？ Ин хато аст. Пурс: 你买什么？",
       "screenCaption": "Ҳиссачаи зиёдатӣ",
       "cards": [
         {
@@ -431,7 +431,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "shenme-ma-bookshop-20261202",
-    "sourceHash": "fb5078249012ee1fc14ddc9158a579609250507e5b55613233c6f7b2e93db842",
+    "sourceHash": "8fe5f028129323948e5cd4b44cd5ec429bf3827e4756cfe3e9e8c730643ca2de",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }
