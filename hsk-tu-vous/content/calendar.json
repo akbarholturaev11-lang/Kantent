@@ -741,6 +741,15 @@
       "episodeFile": "episodes/shenme-ma-bookshop-20261202.json",
       "discoveryFormatId": "common-mistake",
       "planningNote": "CTA-free RU/TG sources and shared illustrated manifest; frozen Discovery family; no media or approval."
+    },
+    {
+      "date": "2026-12-03",
+      "id": "library-hanzi-recognition-20261203",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/library-hanzi-recognition-20261203.json",
+      "topic": "Распознавание иероглифов: выбор и обратная связь",
+      "planningNote": "Distinct feature from Dec 1 AI Voice; real Nov 24 screenshot and current code independently checked Nov 29. Language-neutral Hanzi/pinyin grid crop, no foreign UI labels or counters. RU/TG source-bound plans and art manifest; generate and bind realistic frames before media."
     }
   ],
   "planningBuffer": {
