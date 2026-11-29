@@ -38,7 +38,7 @@
     {
       "id": "arrival",
       "role": "situation",
-      "narration": "Тасаввур кун: дар китобхона китоби чиниро мекушоӣ. Наздат телефон бо HSK AI.",
+      "narration": "Тасаввур кун: калимаҳои чиниро аз рӯи садо меомӯзӣ, аммо дар китоб онҳоро намешиносӣ. Дар телефонат HSK AI ҳаст.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Китоби кушода",
@@ -61,7 +61,7 @@
     {
       "id": "friction",
       "role": "complication",
-      "narration": "Дар дарс калимаро шунидӣ, аммо дар навишта онро аз дигар иероглифҳо фарқ намекунӣ.",
+      "narration": "Як мушкили шинос: калимаро дар дарс шунидӣ, вале дар навишта онро аз дигар иероглифҳо фарқ намекунӣ.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Кортҳо рӯи миз",
@@ -114,7 +114,7 @@
     {
       "id": "resolution",
       "role": "resolution",
-      "narration": "Ҳамин тавр метавонӣ робитаи садо ва навиштро машқ кунӣ. HSK AI — ҷой барои машқи иероглифҳо.",
+      "narration": "Робитаи садо ва навиштро алоҳида машқ карда метавонӣ. HSK AI — ҷой барои машқи иероглифҳо.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Китоб ва кортҳо",
@@ -144,7 +144,7 @@
   "localization": {
     "language": "tg",
     "sourcePromoId": "library-hanzi-recognition-20261203",
-    "sourceHash": "be40656ed43aca22cb2f76b684de6a52bb0f807966343d382a6da355786780bb",
+    "sourceHash": "b62a20c63ff7ea8c782cb283056e9784a98fb7676c46f25721af29597edf6a1b",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }
