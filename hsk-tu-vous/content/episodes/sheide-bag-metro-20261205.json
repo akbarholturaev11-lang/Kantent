@@ -640,6 +640,108 @@
               ]
             }
           }
+        },
+        {
+          "id": "answer-action-4",
+          "kind": "graphic",
+          "cueText": "сумки могли перепутать там",
+          "explains": "Вывод: две похожие сумки поменялись местами в кафе.",
+          "visual": {
+            "title": "Две похожие",
+            "hanzi": "这是谁的包？",
+            "pinyin": "Zhè shì shéi de bāo?",
+            "meaning": "Чья это сумка?",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag-left",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 110,
+                    "y": 170,
+                    "width": 150,
+                    "height": 120,
+                    "rx": 20,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-right",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 340,
+                    "y": 170,
+                    "width": 150,
+                    "height": 120,
+                    "rx": 20,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "ribbon",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 430,
+                    "y": 180,
+                    "width": 34,
+                    "height": 20,
+                    "rx": 6,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "swap",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 270,
+                    "y1": 230,
+                    "x2": 330,
+                    "y2": 230,
+                    "stroke": "gold",
+                    "strokeWidth": 6
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "swap",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0
+                    },
+                    {
+                      "atMs": 400,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "pair",
+              "images": [
+                "bag-plain",
+                "bag-ribbon"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
         }
       ]
     },

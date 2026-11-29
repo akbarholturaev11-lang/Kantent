@@ -42,6 +42,18 @@ export function validatePlatformCtaConfig(lab) {
         errors.push(`${platform}: approved visual beats missing`);
       if (!isText(template.headline) || !isText(template.screenCaption) || !isText(template.editPlan))
         errors.push(`${platform}: approved scene fields missing`);
+      // The renderer only searches forward for each beat's cue: a beat whose
+      // word is spoken earlier than the previous beat's never syncs and the
+      // later beats collapse into the last second (real TG TikTok 2026-11-30).
+      let cueAt = -1;
+      for (const beat of Array.isArray(template.visualBeats) ? template.visualBeats : []) {
+        if (!isText(beat.syncCueText) || !isText(item.canonicalRussian)) continue;
+        const copy = item.canonicalRussian.toLocaleLowerCase("und"), cue = beat.syncCueText.toLocaleLowerCase("und");
+        if (!copy.includes(cue)) continue;
+        const at = copy.indexOf(cue, cueAt + 1);
+        if (at < 0) errors.push(`${platform}: beat cue "${beat.syncCueText}" is out of spoken order; list visual beats in the order their words are spoken`);
+        else cueAt = at;
+      }
       if (item.deliveryMode === "keyword-dm" && item.automationVerified !== true)
         errors.push(`${platform}: keyword DM cannot be approved before real automation is verified`);
       if (!isText(item.deliveryMode))

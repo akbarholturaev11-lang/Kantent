@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 138,
+  "revision": 144,
   "languageCode": "tg-TJ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -15352,6 +15352,474 @@
       },
       "primaryMetric": "profile-link-clickers-per-1000-views",
       "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "sheide-bag-metro-20261205-v2-20261130",
+      "episodeId": "sheide-bag-metro-20261205",
+      "date": "2026-12-05",
+      "formatId": "series-follow-next-part",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the owner-approved serial ending for this part and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "series-follow-next-part-v1",
+      "registeredAt": "2026-11-29T16:05:00.462Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": "sheide-bag-metro-20261205-series-baseline-20261129",
+      "copyHash": "cc128921a8513c97cc9b8d6f28975488ebef8eaa01f9615f9215423f7292fe8c",
+      "copySnapshot": {
+        "cta": "Обуна шавед, то қисми дуюмро аз даст надиҳед.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Обуна шавед, то қисми дуюмро аз даст надиҳед.",
+            "headline": "ОБУНА ШАВЕД",
+            "screenCaption": "Обуна шавед — қисми дуюм дар пеш аст",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "ОБУНА ШАВЕД",
+                "brandLogo": true,
+                "motion": "pop",
+                "syncCueText": "Обуна",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ҚИСМИ ДУЮМ",
+                "motion": "slide",
+                "syncCueText": "дуюмро",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Follow ending for a serial part before the last: on «Обуна» show the HSK AI logo with ОБУНА ШАВЕД; on «дуюмро» show ҚИСМИ ДУЮМ and hold it to the end. Mention only the existing, registered next part; no date promise, download, link, fake follow button or simulated tap."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 28
+          }
+        ]
+      },
+      "placementHash": "f683b3b0bc4de084f1bd3fc2af2e6bf4488a11adc3a394140e0d63749fe6da29",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Савол дар бораи соҳибият бо 谁的",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "ca26c6174f0db628c004aa8f97836eee6537a0efec66de73cbc7c54b0a9fa083",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "sheide-bag-metro-20261205-v3-20261130",
+      "episodeId": "sheide-bag-metro-20261205",
+      "date": "2026-12-05",
+      "formatId": "series-follow-next-part",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the owner-approved serial ending for this part and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "series-follow-next-part-v1",
+      "registeredAt": "2026-11-29T16:17:11.597Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": "sheide-bag-metro-20261205-v2-20261130",
+      "copyHash": "cc128921a8513c97cc9b8d6f28975488ebef8eaa01f9615f9215423f7292fe8c",
+      "copySnapshot": {
+        "cta": "Обуна шавед, то қисми дуюмро аз даст надиҳед.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Обуна шавед, то қисми дуюмро аз даст надиҳед.",
+            "headline": "ОБУНА ШАВЕД",
+            "screenCaption": "Обуна шавед — қисми дуюм дар пеш аст",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "ОБУНА ШАВЕД",
+                "brandLogo": true,
+                "motion": "pop",
+                "syncCueText": "Обуна",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ҚИСМИ ДУЮМ",
+                "motion": "slide",
+                "syncCueText": "дуюмро",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Follow ending for a serial part before the last: on «Обуна» show the HSK AI logo with ОБУНА ШАВЕД; on «дуюмро» show ҚИСМИ ДУЮМ and hold it to the end. Mention only the existing, registered next part; no date promise, download, link, fake follow button or simulated tap."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 28
+          }
+        ]
+      },
+      "placementHash": "f683b3b0bc4de084f1bd3fc2af2e6bf4488a11adc3a394140e0d63749fe6da29",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Савол дар бораи соҳибият бо 谁的",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "f5966a778991dd6ff51a1733155f50d11dbdf0b5e5cd3583398be9d615c60e02",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "zai-ni-nar-bag-return-20261206-v22-20261130",
+      "episodeId": "zai-ni-nar-bag-return-20261206",
+      "date": "2026-12-06",
+      "formatId": "series-follow-weekend",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "series-follow-weekend-v1",
+      "registeredAt": "2026-11-29T16:17:42.685Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": "zai-ni-nar-bag-return-20261206-series-final-20261129",
+      "copyHash": "01ecc6fe743233d294dfebc19a582cd8b2c83c7f6e26d28159089fddda30880a",
+      "copySnapshot": {
+        "cta": "Обуна шавед — ҳар охири ҳафта қиссаи нав бо забони чинӣ.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Обуна шавед — ҳар охири ҳафта қиссаи нав бо забони чинӣ.",
+            "headline": "ОБУНА ШАВЕД",
+            "screenCaption": "Ҳар охири ҳафта — қиссаи нав",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "ОБУНА ШАВЕД",
+                "brandLogo": true,
+                "motion": "pop",
+                "syncCueText": "Обуна",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ҲАР ОХИРИ ҲАФТА",
+                "motion": "slide",
+                "syncCueText": "ҳафта",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ҚИССАИ НАВ",
+                "meaning": "БО ЗАБОНИ ЧИНӢ",
+                "motion": "reveal",
+                "syncCueText": "қиссаи",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Follow ending for the last serial part: on «Обуна» show the HSK AI logo with ОБУНА ШАВЕД; on «ҳафта» show ҲАР ОХИРИ ҲАФТА; on «қиссаи» show ҚИССАИ НАВ with БО ЗАБОНИ ЧИНӢ. No download, link, fake follow button or simulated tap."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 30
+          }
+        ]
+      },
+      "placementHash": "f17afde4773c3719b5c8c3492b670bcab8ed7df15ab9b6a65736cb2100977933",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Ҷойи ашё назди ҳамсуҳбат: 我这儿 / 你那儿",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "e2393a1a45808f24968d416300a8668297abd4a08ff75b946c0994964bbd7c2d",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "train-voice-practice-20261201-tiktok-cta-v2",
+      "episodeId": "train-voice-practice-20261201",
+      "date": "2026-12-01",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved TikTok AI-install-help CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-11-29T16:22:00.058Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0002"
+      ],
+      "supersedes": null,
+      "copyHash": "c5cc9290466ad918c98a546e85a3a7d347a165083310f5b56d17a1a0c564a408",
+      "copySnapshot": {
+        "cta": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+            "headline": "НАСБИ HSK AI",
+            "screenCaption": "hskai.app",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "САВОЛ ДИҲЕД",
+                "motion": "reveal",
+                "syncCueText": "пурсед",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "AI",
+                "meaning": "ЗЕҲНИ СУНЪӢ",
+                "motion": "slide",
+                "syncCueText": "зеҳни",
+                "transitionStyle": "slide-match",
+                "aiAssistantLogos": true
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "НАСБИ БАРНОМА",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "насб",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "СУРОҒАИ САЙТ",
+                "motion": "slide",
+                "syncCueText": "сайти",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Як саҳнаи марказӣ, як субтитри синхронӣ. Дар «пурсед» — савол, дар «зеҳни» — нишонаҳои ChatGPT, Claude ва DeepSeek (соҳиб 2026-11-29; танҳо логотип, бе интерфейси сохта), дар «насб» — HSK AI ва нишонаи насб, дар «сайти» — hskai.app-и равшан. На DM, на калимаи HSK, на ҷавоби сохтаи AI ё насби анҷомёфта."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "arrival",
+              "friction",
+              "voice",
+              "resolution"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "59bfaf6c087cf1e281be220d6ff85c8c91490ca0b8686b4ea361a9520efaac5b",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "Дар HSK AI бахши AI Voice барои машқи гуфтугӯ мавҷуд аст.",
+        "hookFormatId": null,
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "24db40b0130ff3f1a4f6de9b6bd5c1e79cd2e22ebaa42e82bdf4cc46be0f1bc0"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "zai-ni-nar-bag-return-20261206-v23-20261130",
+      "episodeId": "zai-ni-nar-bag-return-20261206",
+      "date": "2026-12-06",
+      "formatId": "series-follow-weekend",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "series-follow-weekend-v1",
+      "registeredAt": "2026-11-29T16:24:03.245Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": "zai-ni-nar-bag-return-20261206-v22-20261130",
+      "copyHash": "01ecc6fe743233d294dfebc19a582cd8b2c83c7f6e26d28159089fddda30880a",
+      "copySnapshot": {
+        "cta": "Обуна шавед — ҳар охири ҳафта қиссаи нав бо забони чинӣ.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Обуна шавед — ҳар охири ҳафта қиссаи нав бо забони чинӣ.",
+            "headline": "ОБУНА ШАВЕД",
+            "screenCaption": "Ҳар охири ҳафта — қиссаи нав",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "ОБУНА ШАВЕД",
+                "brandLogo": true,
+                "motion": "pop",
+                "syncCueText": "Обуна",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ҲАР ОХИРИ ҲАФТА",
+                "motion": "slide",
+                "syncCueText": "ҳафта",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ҚИССАИ НАВ",
+                "meaning": "БО ЗАБОНИ ЧИНӢ",
+                "motion": "reveal",
+                "syncCueText": "қиссаи",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Follow ending for the last serial part: on «Обуна» show the HSK AI logo with ОБУНА ШАВЕД; on «ҳафта» show ҲАР ОХИРИ ҲАФТА; on «қиссаи» show ҚИССАИ НАВ with БО ЗАБОНИ ЧИНӢ. No download, link, fake follow button or simulated tap."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 30
+          }
+        ]
+      },
+      "placementHash": "f17afde4773c3719b5c8c3492b670bcab8ed7df15ab9b6a65736cb2100977933",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Ҷойи ашё назди ҳамсуҳбат: 我这儿 / 你那儿",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "74a8ad1ba8e4b2fe5d408a782a99e9003c67ea673c7572fdc39a2f4822744b0a",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "sheide-bag-metro-20261205-v4-20261130",
+      "episodeId": "sheide-bag-metro-20261205",
+      "date": "2026-12-05",
+      "formatId": "series-follow-next-part",
+      "ruleVersion": "cta-policy-v2",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the owner-approved serial ending for this part and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "series-follow-next-part-v1",
+      "registeredAt": "2026-11-29T16:24:03.380Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001"
+      ],
+      "supersedes": "sheide-bag-metro-20261205-v3-20261130",
+      "copyHash": "cc128921a8513c97cc9b8d6f28975488ebef8eaa01f9615f9215423f7292fe8c",
+      "copySnapshot": {
+        "cta": "Обуна шавед, то қисми дуюмро аз даст надиҳед.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Обуна шавед, то қисми дуюмро аз даст надиҳед.",
+            "headline": "ОБУНА ШАВЕД",
+            "screenCaption": "Обуна шавед — қисми дуюм дар пеш аст",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "ОБУНА ШАВЕД",
+                "brandLogo": true,
+                "motion": "pop",
+                "syncCueText": "Обуна",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ҚИСМИ ДУЮМ",
+                "motion": "slide",
+                "syncCueText": "дуюмро",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Follow ending for a serial part before the last: on «Обуна» show the HSK AI logo with ОБУНА ШАВЕД; on «дуюмро» show ҚИСМИ ДУЮМ and hold it to the end. Mention only the existing, registered next part; no date promise, download, link, fake follow button or simulated tap."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 28
+          }
+        ]
+      },
+      "placementHash": "f683b3b0bc4de084f1bd3fc2af2e6bf4488a11adc3a394140e0d63749fe6da29",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Савол дар бораи соҳибият бо 谁的",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "a620243fd5bb18ea6726518041bc19e46d44ffd14a7bfd2d49119836f20f2cf6",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
     }
   ],
   "readbacks": [],
@@ -15549,18 +16017,25 @@
         "editPlan": "Як саҳнаи марказӣ, як субтитри синхронӣ. Дар «пурсед» — савол, дар «зеҳни» — нишонаҳои ChatGPT, Claude ва DeepSeek (соҳиб 2026-11-29; танҳо логотип, бе интерфейси сохта), дар «насб» — HSK AI ва нишонаи насб, дар «сайти» — hskai.app-и равшан. На DM, на калимаи HSK, на ҷавоби сохтаи AI ё насби анҷомёфта.",
         "visualBeats": [
           {
-            "hero": "САВОЛ ДИҲЕД",
-            "motion": "reveal",
-            "syncCueText": "пурсед",
-            "transitionStyle": "type-reveal"
-          },
-          {
             "hero": "AI",
             "meaning": "ЗЕҲНИ СУНЪӢ",
             "motion": "slide",
             "syncCueText": "зеҳни",
             "transitionStyle": "slide-match",
             "aiAssistantLogos": true
+          },
+          {
+            "hero": "САВОЛ ДИҲЕД",
+            "motion": "reveal",
+            "syncCueText": "пурсед",
+            "transitionStyle": "type-reveal"
+          },
+          {
+            "hero": "hskai.app",
+            "meaning": "СУРОҒАИ САЙТ",
+            "motion": "slide",
+            "syncCueText": "сайти",
+            "transitionStyle": "slide-match"
           },
           {
             "hero": "HSK AI",
@@ -15570,13 +16045,6 @@
             "motion": "reveal",
             "syncCueText": "насб",
             "transitionStyle": "type-reveal"
-          },
-          {
-            "hero": "hskai.app",
-            "meaning": "СУРОҒАИ САЙТ",
-            "motion": "slide",
-            "syncCueText": "сайти",
-            "transitionStyle": "slide-match"
           }
         ]
       }

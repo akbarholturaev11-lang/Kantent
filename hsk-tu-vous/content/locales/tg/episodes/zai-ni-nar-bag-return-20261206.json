@@ -165,6 +165,100 @@
           }
         },
         {
+          "id": "hook-action-voice",
+          "kind": "graphic",
+          "cueText": "овози Маймунро",
+          "explains": "Аз телефон овози Маймун мебарояд: пеш аз саволаш нишон деҳ, ки кӣ занг мезанад.",
+          "visual": {
+            "title": "Кӣ занг задааст",
+            "hanzi": "我的包在你那儿吗？",
+            "pinyin": "Wǒ de bāo zài nǐ nàr ma?",
+            "meaning": "Сумкаи ман назди туст?",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "phone",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 262,
+                    "y": 120,
+                    "width": 76,
+                    "height": 130,
+                    "rx": 14,
+                    "fill": "muted",
+                    "stroke": "gold",
+                    "strokeWidth": 5
+                  }
+                },
+                {
+                  "id": "wave-1",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 360,
+                    "y1": 160,
+                    "x2": 360,
+                    "y2": 210,
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "wave-2",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 385,
+                    "y1": 145,
+                    "x2": 385,
+                    "y2": 225,
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "wave-2",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0
+                    },
+                    {
+                      "atMs": 400,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "cafe-ring"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                },
+                {
+                  "id": "monkey",
+                  "mood": "talk",
+                  "x": 0.24,
+                  "y": 0.86,
+                  "h": 0.26
+                }
+              ]
+            }
+          }
+        },
+        {
           "id": "hook-action-2",
           "kind": "graphic",
           "cueText": "Сумкаи ман назди туст?",
@@ -1309,7 +1403,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "zai-ni-nar-bag-return-20261206",
-    "sourceHash": "8ef034bb2af01cf48e872256afa863c41512b72a0e3233ce611d43244f690636",
+    "sourceHash": "9855b2e6f2a29907a7b710576daa662a60a9f3373eac30c37f07af4d724e70ea",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }

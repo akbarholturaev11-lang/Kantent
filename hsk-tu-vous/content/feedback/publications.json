@@ -2476,6 +2476,288 @@
         "localRequestId": "c6db54ab5b88f21a64e5853f",
         "sourceCommit": "33783d122e1cf2b7e1dfcb0d3c02f20ddbf35898"
       }
+    },
+    {
+      "content": {
+        "id": "buyao-chili-kitchen-20261130",
+        "type": "lesson",
+        "language": "tg",
+        "sourceHash": "f6cb8f3c7af2bb40accec4c4654b84f95e32bf4e44b2489a57051f4013e209a9"
+      },
+      "platform": "instagram",
+      "accountId": "6ae0f16205fd6f5357f8503d",
+      "accountUsername": "hskai.apptj",
+      "zernioPostId": "6b0c4dac7c32e13abb4d7b7b",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "6a10ab04b744f7801f083d51fd80a1ce6d3218f28750e69ae2a660821735c4c8",
+      "approvedVideoSha256": "6a10ab04b744f7801f083d51fd80a1ce6d3218f28750e69ae2a660821735c4c8",
+      "approvedAt": "2026-11-29T16:04:45.711Z",
+      "verifiedAt": "2026-11-29T16:07:10.532Z",
+      "scheduledFor": "2026-11-30T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "buyao-chili-kitchen-20261130-baseline-v5-20261129",
+      "postPreviewSha256": "de30fd7af3374decbf9ab8ba55425899018d774eb1ae996681ca133150d0fb2d",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "buyao-chili-kitchen-20261130-tg-hook-v2",
+        "hookFormat": "scenario",
+        "hookText": "Дӯстат қаламфури тезро мегирад? Чӣ тавр ӯро боздорӣ?",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "41683feff3934f3ec6e210bf28d2eaa0ede0ced28d05d41d26c0be2a4bc61be8",
+        "discoveryFormatId": "real-life-conflict",
+        "hskLevel": "HSK 2",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "550e0a72b06fb37e413be209",
+        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
+      }
+    },
+    {
+      "content": {
+        "id": "buyao-chili-kitchen-20261130",
+        "type": "lesson",
+        "language": "tg",
+        "sourceHash": "f6cb8f3c7af2bb40accec4c4654b84f95e32bf4e44b2489a57051f4013e209a9"
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16064ecf91092adba7d68",
+      "accountUsername": "hskai.ru",
+      "zernioPostId": "6b0c4ec0ba35b8f56c0e278d",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "0c080b263495ef11378115e5d7af99741933878cc759ea32878f7a98517c0ad6",
+      "approvedVideoSha256": "0c080b263495ef11378115e5d7af99741933878cc759ea32878f7a98517c0ad6",
+      "approvedAt": "2026-11-29T16:07:34.455Z",
+      "verifiedAt": "2026-11-29T16:11:45.904Z",
+      "scheduledFor": "2026-11-30T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "buyao-chili-kitchen-20261130-tiktok-cta-v2",
+      "postPreviewSha256": "b3407cb979a40630b05c58b3bf29d6a7b155af9ec4776b9fb62e5e506cba59b7",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "buyao-chili-kitchen-20261130-tg-hook-v2",
+        "hookFormat": "scenario",
+        "hookText": "Дӯстат қаламфури тезро мегирад? Чӣ тавр ӯро боздорӣ?",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "37b4e377cc79cd19f1e986b536d7c8b5ee6a5ee79a77b9065a00fb5fdfc756d7",
+        "discoveryFormatId": "real-life-conflict",
+        "hskLevel": "HSK 2",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "b3337e39c0c1afa5162d1bcc",
+        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
+      }
+    },
+    {
+      "content": {
+        "id": "buyao-chili-kitchen-20261130",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "9f90fe0c18dcdaa5873b2c751ba16eb85bbb9b4e1d0fce8f97f987d11292b60c"
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16327a2845fbdb07e5ccb",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b0c4f4116919062139e7e2b",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "d18fba7d15fd4257f0f9d9526a16c0ed9712c8420b469254beeac07c554aee88",
+      "approvedVideoSha256": "d18fba7d15fd4257f0f9d9526a16c0ed9712c8420b469254beeac07c554aee88",
+      "approvedAt": "2026-11-29T16:12:04.647Z",
+      "verifiedAt": "2026-11-29T16:13:54.761Z",
+      "scheduledFor": "2026-11-30T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "buyao-chili-kitchen-20261130-tiktok-cta-v1",
+      "postPreviewSha256": "f70f089dbba988c2f68fd70dff4ad562c760b58037989c80ae28884c55e552a2",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "buyao-chili-kitchen-20261130-ru-hook-v2",
+        "hookFormat": "scenario",
+        "hookText": "Друг берёт острый перец? Как его остановить?",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "81f0a57c544684412b4416daeaea87e1cda9b8e070fd7057a244834cba7747c3",
+        "discoveryFormatId": "real-life-conflict",
+        "hskLevel": "HSK 2",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "158414f4098212bab0d652f9",
+        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
+      }
+    },
+    {
+      "content": {
+        "id": "train-voice-practice-20261201",
+        "type": "advertisement",
+        "language": "ru",
+        "sourceHash": "dffe4f9a0625350006e0f934e75cde8269cdd4b691a3d69e607a51b252c0b0df"
+      },
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b0c4fc12451a55799c7010c",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "12d7ab55cf02814db4fd474ac7ea40c694d864ad20004b47d86beda29bc5e21a",
+      "approvedVideoSha256": "12d7ab55cf02814db4fd474ac7ea40c694d864ad20004b47d86beda29bc5e21a",
+      "approvedAt": "2026-11-29T16:14:17.384Z",
+      "verifiedAt": "2026-11-29T16:16:03.533Z",
+      "scheduledFor": "2026-12-01T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "train-voice-practice-20261201-ad-v1-20261129",
+      "postPreviewSha256": "1befeecb1c28ec5e39dcc184dd739402d6b1f5ff487197352dd6dba4627a756b",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Представь: завтра поездка, а спросить дорогу по-китайски трудно. В телефоне уже есть HSK AI.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "a36c054842c2738b926b2a549ca146e813054618853284d3579001d0d0b594c1"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "3344407beb854b078c810793",
+        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
+      }
+    },
+    {
+      "content": {
+        "id": "train-voice-practice-20261201",
+        "type": "advertisement",
+        "language": "ru",
+        "sourceHash": "dffe4f9a0625350006e0f934e75cde8269cdd4b691a3d69e607a51b252c0b0df"
+      },
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai_app",
+      "zernioPostId": "6b0c50303f505e492e41677d",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "12d7ab55cf02814db4fd474ac7ea40c694d864ad20004b47d86beda29bc5e21a",
+      "approvedVideoSha256": "12d7ab55cf02814db4fd474ac7ea40c694d864ad20004b47d86beda29bc5e21a",
+      "approvedAt": "2026-11-29T16:16:27.811Z",
+      "verifiedAt": "2026-11-29T16:17:54.070Z",
+      "scheduledFor": "2026-12-01T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "train-voice-practice-20261201-ad-v1-20261129",
+      "postPreviewSha256": "361fb7a6dd5c6c1cd817a268770ffd7cd50cb2c7b739b5c7c1a1f5645f2c8e28",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Представь: завтра поездка, а спросить дорогу по-китайски трудно. В телефоне уже есть HSK AI.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "a36c054842c2738b926b2a549ca146e813054618853284d3579001d0d0b594c1"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "3093419c0465591f5530771f",
+        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
+      }
+    },
+    {
+      "content": {
+        "id": "train-voice-practice-20261201",
+        "type": "advertisement",
+        "language": "tg",
+        "sourceHash": "074f1f037c72e756a535935ecb039ed1850d4773065d9ef5a23888b95bf512e6"
+      },
+      "platform": "instagram",
+      "accountId": "6ae0f16205fd6f5357f8503d",
+      "accountUsername": "hskai.apptj",
+      "zernioPostId": "6b0c50a9dbf4627c7304b9fa",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "997166a55a51ca45daed53d7ca9b5d2ce22e0e4937e7945875dc751e13009b53",
+      "approvedVideoSha256": "997166a55a51ca45daed53d7ca9b5d2ce22e0e4937e7945875dc751e13009b53",
+      "approvedAt": "2026-11-29T16:18:27.907Z",
+      "verifiedAt": "2026-11-29T16:19:54.977Z",
+      "scheduledFor": "2026-12-01T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "train-voice-practice-20261201-ad-v1-20261129",
+      "postPreviewSha256": "990f0ce15fe4490fa919f20743c2250d2626fd45992ce1dc2a3e16fc9c4cd371",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Тасаввур кун: пагоҳ сафар дорӣ, аммо ба чинӣ роҳ пурсидан душвор аст. Дар телефонат HSK AI ҳаст.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "8d9b8cf7ec5040c032d14cfb119e3e794bce90adc2c970ebcc5c3443a49583c2"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "d6e2bd416ee1669d4604ae61",
+        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
+      }
+    },
+    {
+      "content": {
+        "id": "train-voice-practice-20261201",
+        "type": "advertisement",
+        "language": "tg",
+        "sourceHash": "074f1f037c72e756a535935ecb039ed1850d4773065d9ef5a23888b95bf512e6"
+      },
+      "platform": "facebook",
+      "accountId": "6ae161de384955d3b3ff194b",
+      "accountUsername": "Akbarholturaev",
+      "zernioPostId": "6b0c51aae2d83665d983f1aa",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "997166a55a51ca45daed53d7ca9b5d2ce22e0e4937e7945875dc751e13009b53",
+      "approvedVideoSha256": "997166a55a51ca45daed53d7ca9b5d2ce22e0e4937e7945875dc751e13009b53",
+      "approvedAt": "2026-11-29T16:22:29.019Z",
+      "verifiedAt": "2026-11-29T16:24:12.353Z",
+      "scheduledFor": "2026-12-01T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "train-voice-practice-20261201-ad-v1-20261129",
+      "postPreviewSha256": "2b614be93f99812b76d66f52fd5906764622de7985d793524357ee667320de86",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Тасаввур кун: пагоҳ сафар дорӣ, аммо ба чинӣ роҳ пурсидан душвор аст. Дар телефонат HSK AI ҳаст.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "8d9b8cf7ec5040c032d14cfb119e3e794bce90adc2c970ebcc5c3443a49583c2"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "ea15f5d0c191d6908e1ccd77",
+        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
+      }
     }
   ]
 }

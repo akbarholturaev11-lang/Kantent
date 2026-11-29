@@ -452,7 +452,7 @@
         {
           "id": "answer-action-2",
           "kind": "graphic",
-          "cueText": "Сумкаи ман — 我的包",
+          "cueText": "Сумкаи ман",
           "explains": "Лентаи сурх сумкаи Пандаро фарқ мекунад.",
           "visual": {
             "title": "Нишонаи шахсӣ",
@@ -628,6 +628,108 @@
               "layout": "scene",
               "images": [
                 "bag-clue"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-4",
+          "kind": "graphic",
+          "cueText": "сумкаҳо ҳамон ҷо иваз шудаанд",
+          "explains": "Хулоса: ду сумкаи монанд дар қаҳвахона ҷой иваз кардаанд.",
+          "visual": {
+            "title": "Ду нусхаи монанд",
+            "hanzi": "这是谁的包？",
+            "pinyin": "Zhè shì shéi de bāo?",
+            "meaning": "Ин сумкаи кист?",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag-left",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 110,
+                    "y": 170,
+                    "width": 150,
+                    "height": 120,
+                    "rx": 20,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-right",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 340,
+                    "y": 170,
+                    "width": 150,
+                    "height": 120,
+                    "rx": 20,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "ribbon",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 430,
+                    "y": 180,
+                    "width": 34,
+                    "height": 20,
+                    "rx": 6,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "swap",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 270,
+                    "y1": 230,
+                    "x2": 330,
+                    "y2": 230,
+                    "stroke": "gold",
+                    "strokeWidth": 6
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "swap",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0
+                    },
+                    {
+                      "atMs": 400,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "pair",
+              "images": [
+                "bag-plain",
+                "bag-ribbon"
               ],
               "cast": [
                 {
@@ -1046,7 +1148,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "sheide-bag-metro-20261205",
-    "sourceHash": "8d6ef584404245f7e09fd540f149290dfafd38a6d0e73959a1e3e74218394aac",
+    "sourceHash": "eb5543a2408ae3ea4ec5fafdd9a46db62247e0a6404cf2027f2c03cde0a89de9",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }
