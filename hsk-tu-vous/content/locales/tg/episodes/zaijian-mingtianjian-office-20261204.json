@@ -1,0 +1,408 @@
+{
+  "id": "zaijian-mingtianjian-office-20261204",
+  "date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Кай 明天见 гуфтан беҳтар аст?",
+  "level": "HSK 1",
+  "topic": "Хайрухуши умумӣ ва то пагоҳ",
+  "durationTargetSec": 50,
+  "caption": "再见 дуруст аст; 明天见 вақте ки пагоҳ вомехӯред.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "再见 хайрухуши умумӣ аст; 明天见 ҳангоми интизории вохӯрии пагоҳ истифода мешавад."
+  ],
+  "examples": [
+    "再见 zàijiàn — хайр",
+    "明天见 míngtiān jiàn — то пагоҳ",
+    "明天 míngtiān — пагоҳ"
+  ],
+  "learningFactSources": [
+    {
+      "title": "Michigan State University — Elementary Chinese I, schedule a time to meet",
+      "url": "https://openbooks.lib.msu.edu/chs101/chapter/lesson-4a-when-is-your-birthday/",
+      "checkedAt": "2026-11-29",
+      "supports": "再见 is a standard farewell; 明天见 means see you tomorrow, a time-specific farewell."
+    },
+    {
+      "title": "Mandarin Meadow — Goodbye and see you tomorrow",
+      "url": "https://mandarinmeadow.com/lessons/goodbye",
+      "checkedAt": "2026-11-29",
+      "supports": "再见 is general goodbye; 明天见 is used when you expect to see the person tomorrow."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Аз китоб ба гуфтугӯ",
+      "narration": "Дар китоб 再见 меомӯзӣ: хайр. Агар пагоҳ ҳамкоратро боз бинӣ, бигӯ 明天见.",
+      "screenCaption": "Аз китоб ба гуфтугӯ",
+      "cards": [
+        {
+          "hanzi": "再见",
+          "pinyin": "zàijiàn",
+          "meaning": "хайр"
+        },
+        {
+          "hanzi": "明天见",
+          "pinyin": "míngtiān jiàn",
+          "meaning": "то пагоҳ"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-action-1",
+          "kind": "choice",
+          "cueText": "Дар китоб",
+          "explains": "Дари идора ва меҳмони раванда: хайрухуши умумӣ бе рӯзи маълум.",
+          "visual": {
+            "title": "Шакли умумӣ",
+            "hanzi": "再见",
+            "pinyin": "zàijiàn",
+            "meaning": "хайр",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-exit"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hook-action-2",
+          "kind": "choice",
+          "cueText": "бигӯ 明天见",
+          "explains": "Ду рӯзи пайдарҳамро нишон деҳ ва рӯзи баъдиро ҷудо кун.",
+          "visual": {
+            "title": "Вохӯрии нав",
+            "hanzi": "明天见",
+            "pinyin": "míngtiān jiàn",
+            "meaning": "то пагоҳ",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "selected": "明天见",
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-tomorrow"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "example",
+      "durationSec": 10,
+      "headline": "Вақти вохӯрӣ маълум",
+      "narration": "再见 хайрухуши дуруст аст, ҳатто вақте ки намедонӣ боз кай вомехӯред. 明天 маънои пагоҳро дорад. 明天见 — то пагоҳ, вақте ки воқеан фардо вохӯрдан мехоҳед.",
+      "screenCaption": "Вақти вохӯрӣ маълум",
+      "cards": [
+        {
+          "hanzi": "再见",
+          "pinyin": "zàijiàn",
+          "meaning": "хайр"
+        },
+        {
+          "hanzi": "明天",
+          "pinyin": "míngtiān",
+          "meaning": "пагоҳ"
+        },
+        {
+          "hanzi": "明天见",
+          "pinyin": "míngtiān jiàn",
+          "meaning": "то пагоҳ"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-action-1",
+          "kind": "choice",
+          "cueText": "再见 хайрухуши дуруст аст",
+          "explains": "Меҳмон меравад, рӯзи вохӯрии дигар маълум нест; шакли умумӣ мувофиқ аст.",
+          "visual": {
+            "title": "Бе сана",
+            "hanzi": "再见",
+            "pinyin": "zàijiàn",
+            "meaning": "хайр",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "selected": "再见",
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-exit"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-2",
+          "kind": "choice",
+          "cueText": "明天 маънои пагоҳро дорад",
+          "explains": "Ду варақи холии тақвим, варақи дуюм ҷудо шудааст.",
+          "visual": {
+            "title": "Рӯзи баъдӣ",
+            "hanzi": "明天",
+            "pinyin": "míngtiān",
+            "meaning": "пагоҳ",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-tomorrow"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-3",
+          "kind": "choice",
+          "cueText": "明天见 — то пагоҳ",
+          "explains": "Ду ҷойи кор ва рӯзи баъдӣ: вохӯрӣ ба нақша гирифта шудааст.",
+          "visual": {
+            "title": "Тавофуқ",
+            "hanzi": "明天见",
+            "pinyin": "míngtiān jiàn",
+            "meaning": "то пагоҳ",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "selected": "明天见",
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-nextday"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "example",
+      "durationSec": 9,
+      "headline": "Вобаста ба вазъият",
+      "narration": "Имрӯз ҳамкорат меравад, пагоҳ боз якҷоя кор мекунед. Чӣ мегӯӣ? 明天见. Агар рӯзи вохӯрии дигарро муайян накарда бошед, 再见 ҳам мувофиқ аст.",
+      "screenCaption": "Вобаста ба вазъият",
+      "cards": [
+        {
+          "hanzi": "再见",
+          "pinyin": "zàijiàn",
+          "meaning": "хайр"
+        },
+        {
+          "hanzi": "明天见",
+          "pinyin": "míngtiān jiàn",
+          "meaning": "то пагоҳ"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-action-1",
+          "kind": "choice",
+          "cueText": "Имрӯз ҳамкорат меравад",
+          "explains": "Поёни рӯзи кор ва ду шакли бе интихобро нишон деҳ.",
+          "visual": {
+            "title": "Вазифа",
+            "hanzi": "再见",
+            "pinyin": "zàijiàn",
+            "meaning": "хайр",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-exit"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-2",
+          "kind": "choice",
+          "cueText": "Чӣ мегӯӣ? 明天见",
+          "explains": "明天见-ро барои вохӯрии маълум дар рӯзи пагоҳ интихоб кун.",
+          "visual": {
+            "title": "То рӯзи кори нав",
+            "hanzi": "明天见",
+            "pinyin": "míngtiān jiàn",
+            "meaning": "то пагоҳ",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "selected": "明天见",
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-nextday"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-3",
+          "kind": "choice",
+          "cueText": "再见 ҳам мувофиқ аст",
+          "explains": "Шакли умумиро барои ҳолати бе рӯзи муайян нишон деҳ.",
+          "visual": {
+            "title": "Шакли умумӣ",
+            "hanzi": "再见",
+            "pinyin": "zàijiàn",
+            "meaning": "хайр",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "selected": "再见",
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-exit"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "zaijian-mingtianjian-office-20261204-tg-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "textbook-vs-reality",
+    "hypothesis": "Фарқи хайрухуши умумӣ ва вохӯрии маълум метавонад истифодаи воқеии забонро нишон диҳад.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-11-29"
+  },
+  "audienceProblem": "Фақат як шакли хайрухушро медонад.",
+  "learningOutcome": "Дар сурати вохӯрии пагоҳ 明天见 бигӯяд.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Идора",
+      "learnerGoal": "Бо ҳамкор дуруст хайрухуш кардан",
+      "obstacle": "Намедонад кай вохӯрии пагоҳро зикр кунад"
+    },
+    "selectionReason": "Шакли умумӣ дуруст мемонад; вазъият интихоби ибораи дақиқтарро нишон медиҳад.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "бигӯ 明天见"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "zaijian-mingtianjian-office-20261204",
+    "sourceHash": "7487e260cd95553c1616efcd30c6858b4fe2c2be7b8ec05df2f9c4f9ab61ae2c",
+    "authoredOn": "2026-11-29",
+    "status": "draft"
+  }
+}
