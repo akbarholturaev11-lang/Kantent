@@ -1,0 +1,45 @@
+{
+  "episodeId": "sheide-bag-metro-20261205",
+  "model": "google/gemini-3.1-flash-image",
+  "style": "HSK AI premium semi-realistic illustrated glass backgrounds. Consistent plain teal travel bags, one with a small red ribbon, one without. Warm cinematic light. No words, letters, numbers, logos, people, characters or watermarks.",
+  "assets": [
+    {
+      "name": "bag-plain",
+      "aspectRatio": "9:16",
+      "prompt": "Metro station bench with plain teal bag, no ribbon. No writing, humans or logos; leave foreground clear for cast vectors."
+    },
+    {
+      "name": "bag-ribbon",
+      "aspectRatio": "9:16",
+      "references": [
+        "bag-plain"
+      ],
+      "prompt": "Same bag model with small red ribbon attached to handle, gift box partly visible. No writing, humans or logos; leave foreground clear for cast vectors."
+    },
+    {
+      "name": "bag-clue",
+      "aspectRatio": "9:16",
+      "references": [
+        "bag-plain"
+      ],
+      "prompt": "Plain bag open with unmarked cafe takeaway cup inside, metro bench. No writing, humans or logos; leave foreground clear for cast vectors."
+    },
+    {
+      "name": "bag-ring",
+      "aspectRatio": "9:16",
+      "references": [
+        "bag-plain"
+      ],
+      "prompt": "Same open plain bag, phone partly visible, dark blank display. No writing, humans or logos; leave foreground clear for cast vectors."
+    }
+  ],
+  "variety": {
+    "date": "2026-12-05",
+    "setting": "metro-station",
+    "coach": "panda",
+    "supportingCharacter": "monkey",
+    "pattern": "dialogue",
+    "experiment": null,
+    "source": "Manual deterministic replay against preceding manifests: oldest eligible setting; dialogue cue and monkey role, paused A/B."
+  }
+}
