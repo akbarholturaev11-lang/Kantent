@@ -38,7 +38,7 @@
       "kind": "hook",
       "durationSec": 7,
       "headline": "Кӣ занг мезанад?",
-      "narration": "Телефони даруни сумкаи бегона занг мезанад. Панда овози Маймунро мешунавад ва мепурсад: 我的包在你那儿吗？ Сумкаи ман назди туст?",
+      "narration": "Телефони даруни сумкаи бегона занг мезанад. Панда овози Маймунро мешиносад: 我的包在你那儿吗？ Сумкаи ман назди туст?",
       "screenCaption": "Кӣ занг мезанад?",
       "cards": [
         {
@@ -260,7 +260,7 @@
       "kind": "example",
       "durationSec": 11,
       "headline": "Назди ту ва назди ман",
-      "narration": "Маймун ҷавоб медиҳад: 你的包在我这儿。 Сумкаи ту назди ман аст. 我这儿 — назди ман, 你那儿 — назди ту. Онҳо қарор карданд дар ҳамон қаҳвахона вохӯранд.",
+      "narration": "Маймун ҷавоб медиҳад: 你的包在我这儿。 Сумкаи ту назди ман аст. 我这儿 — назди ман, 你那儿 — назди ту. Панда зуд ба қаҳвахона бармегардад.",
       "screenCaption": "Назди ту ва назди ман",
       "cards": [
         {
@@ -575,7 +575,7 @@
       "kind": "example",
       "durationSec": 12,
       "headline": "Ҷашн наҷот ёфт",
-      "narration": "Дар қаҳвахона Панда ва Маймун сумкаҳоро иваз мекунанд. Бигӯ: 你的包在我这儿。 Дар як сумка туҳфа, дар дигар шамъҳо. Ҳар ду ба ҳамон ҷашни Харгӯш мешитофтанд!",
+      "narration": "Дар қаҳвахона онҳо сумкаҳоро иваз мекунанд. Бигӯ: 你的包在我这儿。 Дар як сумка туҳфа, дар дигар шамъҳо. Панда мефаҳмад: Ҳар ду ба ҳамон ҷашни Харгӯш мешитофтанд!",
       "screenCaption": "Ҷашн наҷот ёфт",
       "cards": [
         {
@@ -1261,9 +1261,9 @@
   "captionSource": "pending-gemini-generation",
   "publishingStatus": "pending-owner-review",
   "hookExperiment": {
-    "id": "zai-ni-nar-bag-return-20261206-tg-hook-v1",
+    "id": "zai-ni-nar-bag-return-20261206-tg-hook-v2",
     "formatId": "scenario",
-    "hypothesis": "Гумшавии ашё ва саволи мушаххас таваҷҷуҳи табииро ба вуҷуд меоранд.",
+    "hypothesis": "Оғоз аз ҳамон занги телефон бе такрори ҳикоя; муаммои туҳфа ва мақсади умумии қаҳрамонҳоро ҳал кардан.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-11-29"
@@ -1309,7 +1309,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "zai-ni-nar-bag-return-20261206",
-    "sourceHash": "77970d4e9e92fd05aabda5be25438c9ed3bee8832dbfd418452aca16408cd102",
+    "sourceHash": "4eb5932adbdf8ba56bcc4ceadb595e1d563dc58baa35516083cfc2156829b35b",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }
