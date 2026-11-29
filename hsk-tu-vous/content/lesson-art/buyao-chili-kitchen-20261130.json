@@ -1,0 +1,45 @@
+{
+  "episodeId": "buyao-chili-kitchen-20261130",
+  "model": "google/gemini-3.1-flash-image",
+  "style": "Premium HSK AI semi-realistic illustrated glass background, warm Chinese home kitchen with consistent light, clear phone-size objects, no words, letters, numbers, logos, people, characters or watermarks.",
+  "assets": [
+    {
+      "name": "chili-ready",
+      "aspectRatio": "9:16",
+      "prompt": "Chinese home kitchen with a bowl of plain dumplings on a wooden table and a red chili pepper beside it; no people, text, characters or labels."
+    },
+    {
+      "name": "chili-stop",
+      "aspectRatio": "9:16",
+      "references": [
+        "chili-ready"
+      ],
+      "prompt": "Same kitchen and bowl of dumplings, chili moved away to the far side of the table, bowl visibly has no chili. No people, characters or writing."
+    },
+    {
+      "name": "salt-ready",
+      "aspectRatio": "9:16",
+      "references": [
+        "chili-ready"
+      ],
+      "prompt": "Same kitchen and bowl, an unmarked white salt shaker is placed near the bowl, chili no longer visible. No text, characters or people."
+    },
+    {
+      "name": "salt-stop",
+      "aspectRatio": "9:16",
+      "references": [
+        "salt-ready"
+      ],
+      "prompt": "Same bowl and kitchen, salt shaker moved to the far end of the table, no salt added. No text, logos, characters or people."
+    }
+  ],
+  "variety": {
+    "date": "2026-11-30",
+    "setting": "home-kitchen",
+    "coach": "panda",
+    "supportingCharacter": "monkey",
+    "pattern": "before-after-cards",
+    "experiment": null,
+    "source": "Manual deterministic replay of visual-variety-plan.mjs: oldest eligible setting home-kitchen; скажи selects monkey, теперь and скажи tie patterns, both recently used, so first ranked before-after-cards; experiment paused."
+  }
+}
