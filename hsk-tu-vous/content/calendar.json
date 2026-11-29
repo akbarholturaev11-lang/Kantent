@@ -771,5 +771,55 @@
         "part": 2
       }
     ]
-  }
+  },
+  "discoveryWeeks": [
+    {
+      "weekStart": "2026-11-30",
+      "weekEnd": "2026-12-06",
+      "cutoff": "2026-11-29T00:00:00.000Z",
+      "slots": [
+        {
+          "date": "2026-11-30",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "real-life-conflict",
+          "hookFormat": "scenario"
+        },
+        {
+          "date": "2026-12-01",
+          "contentType": "advertisement",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-02",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "common-mistake",
+          "hookFormat": "contrast"
+        },
+        {
+          "date": "2026-12-03",
+          "contentType": "advertisement",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-04",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "textbook-vs-reality",
+          "hookFormat": "contrast"
+        },
+        {
+          "date": "2026-12-05",
+          "contentType": "series-part",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-06",
+          "contentType": "series-part",
+          "action": "unchanged"
+        }
+      ]
+    }
+  ]
 }
