@@ -45,7 +45,7 @@
       "kind": "hook",
       "durationSec": 4,
       "headline": "Острый сюрприз",
-      "narration": "Друг на кухне берёт острый перец. Как его остановить?",
+      "narration": "Друг берёт острый перец, а ты не ешь острое. Вот одна фраза, чтобы его остановить.",
       "screenCaption": "Острый сюрприз",
       "cards": [
         {
@@ -284,7 +284,7 @@
       "kind": "example",
       "durationSec": 10,
       "headline": "Просьба без перца",
-      "narration": "不要放辣椒 — не добавляйте перец. 放辣椒 — добавлять перец. Поставь 不要 перед действием, и тебя поймут.",
+      "narration": "不要放辣椒 — не добавляйте перец. 放辣椒 — добавлять перец. Поставь 不要 перед действием, которое нужно остановить.",
       "screenCaption": "Просьба без перца",
       "cards": [
         {
@@ -639,7 +639,7 @@
       "kind": "example",
       "durationSec": 9,
       "headline": "Другая просьба",
-      "narration": "Теперь друг тянется за солью. Скажи: 不要放盐. Он оставляет соль на столе. Меняй ингредиент, а 不要 остаётся перед действием.",
+      "narration": "Теперь друг тянется за солью. Скажи: 不要放盐. Он оставляет соль на столе. Меняется ингредиент, а 不要 стоит на том же месте.",
       "screenCaption": "Другая просьба",
       "cards": [
         {
@@ -996,10 +996,10 @@
   "captionSource": "pending-gemini-generation",
   "publishingStatus": "pending-owner-review",
   "hookExperiment": {
-    "id": "buyao-chili-kitchen-20261130-ru-hook-v1",
+    "id": "buyao-chili-kitchen-20261130-ru-hook-v2",
     "formatId": "scenario",
     "discoveryFormatId": "real-life-conflict",
-    "hypothesis": "Узнаваемая ситуация с острым ингредиентом и быстрый способ остановить действие могут удержать внимание.",
+    "hypothesis": "Шаблон 15: одна полезная речевая модель предотвращает бытовое недоразумение; проверить удержание и просмотры.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-11-29"
