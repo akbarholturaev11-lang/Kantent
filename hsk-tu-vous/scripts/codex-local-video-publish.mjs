@@ -530,6 +530,13 @@ async function runLocalPublication(opts) {
     const uploaded = await fetch(ticket.uploadUrl, {
       method: "PUT", headers: { "Content-Type": "video/mp4" },
       body: data.videoBytes, signal: AbortSignal.timeout(10 * 60 * 1000),
+    }).catch((error) => {
+      // Node hides the network reason in `cause`; report it so a VPN/TLS
+      // block is diagnosable instead of a bare "fetch failed".
+      const cause = error?.cause;
+      throw Error("Zernio presigned upload could not connect to " + new URL(ticket.uploadUrl).host + ": " +
+        (error?.message ?? error) + (cause ? " (" + (cause.code ?? "") + " " + (cause.message ?? "") + ")" : "") +
+        "; no post was created.");
     });
     if (!uploaded.ok) throw Error("Zernio presigned upload failed (HTTP " + uploaded.status + "); no post was created.");
     mediaUploaded = true;
