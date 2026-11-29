@@ -579,7 +579,7 @@
           "cueText": "Туҳфаи Харгӯш",
           "explains": "Туҳфа дар сумкаи лентадор ҳамчун хотира.",
           "visual": {
-            "title": "Туҳфаи гумшуда",
+            "title": "Ашёи гумшуда",
             "hanzi": "我的包",
             "pinyin": "wǒ de bāo",
             "meaning": "сумкаи ман",
@@ -791,7 +791,7 @@
           "cueText": "Ногоҳ телефон даруни сумкаи бегона занг мезанад.",
           "explains": "Телефон меларзад, зангзананда номаълум аст.",
           "visual": {
-            "title": "Занг",
+            "title": "Садои ногаҳонӣ",
             "hanzi": "这是谁的包？",
             "pinyin": "Zhè shì shéi de bāo?",
             "meaning": "Ин сумкаи кист?",
@@ -955,7 +955,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "sheide-bag-metro-20261205",
-    "sourceHash": "ebf6f288e78af0cc1d6b5dc296c2a6f70a39b1644a792ec07c887727fa4beeb5",
+    "sourceHash": "e06ff74cc8b9d93c269267393aebd70ce0f16513ef6863811f103a84776aead1",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }
