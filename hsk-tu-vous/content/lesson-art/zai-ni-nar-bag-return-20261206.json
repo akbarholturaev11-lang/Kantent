@@ -1,0 +1,53 @@
+{
+  "episodeId": "zai-ni-nar-bag-return-20261206",
+  "model": "google/gemini-3.1-flash-image",
+  "style": "HSK AI premium semi-realistic illustrated glass backgrounds. Consistent plain teal travel bags, one with a small red ribbon, one without. Warm cinematic light. No words, letters, numbers, logos, people, characters or watermarks.",
+  "assets": [
+    {
+      "name": "cafe-ring",
+      "aspectRatio": "9:16",
+      "prompt": "Close view of plain teal bag with phone partly visible, blank display, metro background. No writing, humans or logos; leave foreground clear for cast vectors."
+    },
+    {
+      "name": "cafe-ribbon",
+      "aspectRatio": "9:16",
+      "references": [
+        "cafe-ring"
+      ],
+      "prompt": "Cafe table with teal bag and small red ribbon on handle. No writing, humans or logos; leave foreground clear for cast vectors."
+    },
+    {
+      "name": "cafe-plain",
+      "aspectRatio": "9:16",
+      "references": [
+        "cafe-ring"
+      ],
+      "prompt": "Cafe table with identical plain teal bag without ribbon. No writing, humans or logos; leave foreground clear for cast vectors."
+    },
+    {
+      "name": "cafe-exchange",
+      "aspectRatio": "9:16",
+      "references": [
+        "cafe-ring"
+      ],
+      "prompt": "Both bags together on cafe table, one red ribbon, one plain. No writing, humans or logos; leave foreground clear for cast vectors."
+    },
+    {
+      "name": "cafe-gift",
+      "aspectRatio": "9:16",
+      "references": [
+        "cafe-ring"
+      ],
+      "prompt": "Same two open bags, one with gift box, other with three unlit candles, festive warm cafe light. No writing, humans or logos; leave foreground clear for cast vectors."
+    }
+  ],
+  "variety": {
+    "date": "2026-12-06",
+    "setting": "cafe",
+    "coach": "panda",
+    "supportingCharacter": "monkey",
+    "pattern": "dialogue",
+    "experiment": null,
+    "source": "Manual deterministic replay against preceding manifests: oldest eligible setting; dialogue cue and monkey role, paused A/B."
+  }
+}
