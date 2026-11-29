@@ -42,11 +42,11 @@
       "visual": {
         "type": "illustration",
         "focalSubject": "Нақшаи бематн ва ҷузвдони сафар",
-        "action": "Ҷузвдони сафар назди нақшаи нишонаҳо; панда ба роҳи иваз кардани қатор менигарад.",
+        "action": "Ҷузвдони сафар назди нақшаи нишонаҳо; панда ба роҳи иваз кардани қатор менигарад. Ҳангоми садо додани HSK AI дар назди Панда нишони аслӣ ва рангҳои канонии брендро ҳамчун қабати бренд нишон деҳ; нишонро дар замина насоз ва сарлавҳаи дуюм илова накун.",
         "continuityKey": "station-voice-practice",
-        "cueText": "нақшаи истгоҳ",
+        "cueText": "HSK AI",
         "backgroundToken": "foreground",
-        "drawingBrief": "Ҷузвдони сафар назди нақшаи нишонаҳо; панда ба роҳи иваз кардани қатор менигарад. / content/lesson-art/train-voice-practice-20261201.json: station-map",
+        "drawingBrief": "Ҷузвдони сафар назди нақшаи нишонаҳо; панда ба роҳи иваз кардани қатор менигарад. / content/lesson-art/train-voice-practice-20261201.json: station-map Ҳангоми садо додани HSK AI дар назди Панда нишони аслӣ ва рангҳои канонии брендро ҳамчун қабати бренд нишон деҳ; нишонро дар замина насоз ва сарлавҳаи дуюм илова накун.",
         "cast": [
           {
             "id": "panda",
@@ -144,7 +144,7 @@
   "localization": {
     "language": "tg",
     "sourcePromoId": "train-voice-practice-20261201",
-    "sourceHash": "f652493fca00efa299a13e6421fd7941b005d775123bd597c1588823252f732d",
+    "sourceHash": "19c1ebb64d35d5597de0c74a9a467a0962960dc7d92eabfc38b3a14d257a6426",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }
