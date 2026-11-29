@@ -2758,6 +2758,311 @@
         "localRequestId": "ea15f5d0c191d6908e1ccd77",
         "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
       }
+    },
+    {
+      "content": {
+        "id": "train-voice-practice-20261201",
+        "type": "advertisement",
+        "language": "tg",
+        "sourceHash": "074f1f037c72e756a535935ecb039ed1850d4773065d9ef5a23888b95bf512e6"
+      },
+      "platform": "youtube",
+      "accountId": "6ae160123787e4c71b522d64",
+      "accountUsername": "hskai.app-tj",
+      "zernioPostId": "6b0c55021cdf49fcc362c83c",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "997166a55a51ca45daed53d7ca9b5d2ce22e0e4937e7945875dc751e13009b53",
+      "approvedVideoSha256": "997166a55a51ca45daed53d7ca9b5d2ce22e0e4937e7945875dc751e13009b53",
+      "approvedAt": "2026-11-29T16:36:35.236Z",
+      "verifiedAt": "2026-11-29T16:38:27.872Z",
+      "scheduledFor": "2026-12-01T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "train-voice-practice-20261201-ad-v1-20261129",
+      "postPreviewSha256": "d1eca9c15aaf9710a2e7a27b7d3d014d9b7cf4eb71e760f78ab4767d99d06ce5",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Тасаввур кун: пагоҳ сафар дорӣ, аммо ба чинӣ роҳ пурсидан душвор аст. Дар телефонат HSK AI ҳаст.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "8d9b8cf7ec5040c032d14cfb119e3e794bce90adc2c970ebcc5c3443a49583c2"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "41cadb3a49edbc6408114c2c",
+        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d"
+      }
+    },
+    {
+      "content": {
+        "id": "train-voice-practice-20261201",
+        "type": "advertisement",
+        "language": "tg",
+        "sourceHash": "074f1f037c72e756a535935ecb039ed1850d4773065d9ef5a23888b95bf512e6"
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16064ecf91092adba7d68",
+      "accountUsername": "hskai.ru",
+      "zernioPostId": "6b0c557987101b9fdde752a6",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "25954e969098bcf53908e67b387a4c0e2993f17a6522b39c277b118b44931edc",
+      "approvedVideoSha256": "25954e969098bcf53908e67b387a4c0e2993f17a6522b39c277b118b44931edc",
+      "approvedAt": "2026-11-29T16:38:50.372Z",
+      "verifiedAt": "2026-11-29T16:40:27.572Z",
+      "scheduledFor": "2026-12-01T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "train-voice-practice-20261201-tiktok-cta-v3",
+      "postPreviewSha256": "04d783162a94b9be6bffee52772514e26e6c332b94ef904e1c206d06773c22bf",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Тасаввур кун: пагоҳ сафар дорӣ, аммо ба чинӣ роҳ пурсидан душвор аст. Дар телефонат HSK AI ҳаст.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "191350cbd400778ad128efd095154347ca4220f1855336f23bce681d2bd24143"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "2f71dd584ca9768f76c28e31",
+        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d"
+      }
+    },
+    {
+      "content": {
+        "id": "train-voice-practice-20261201",
+        "type": "advertisement",
+        "language": "ru",
+        "sourceHash": "dffe4f9a0625350006e0f934e75cde8269cdd4b691a3d69e607a51b252c0b0df"
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16327a2845fbdb07e5ccb",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b0c55f3c1f86b97838745d3",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "fa9819df533a61cada498eca062c2f3492ea28db4fc17b0cd5cbf15f0d3ec6fc",
+      "approvedVideoSha256": "fa9819df533a61cada498eca062c2f3492ea28db4fc17b0cd5cbf15f0d3ec6fc",
+      "approvedAt": "2026-11-29T16:40:54.426Z",
+      "verifiedAt": "2026-11-29T16:42:29.271Z",
+      "scheduledFor": "2026-12-01T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "train-voice-practice-20261201-tiktok-cta-v2",
+      "postPreviewSha256": "a15f408569dad3bd90177e14aed092e05272082d022105035ff47843498dd062",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Представь: завтра поездка, а спросить дорогу по-китайски трудно. В телефоне уже есть HSK AI.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "52318f7581de60126c82c86024fcf035ed81a50d174e5d0fa3b582987246f9cd"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "80568b3d0092a7b345c4f194",
+        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d"
+      }
+    },
+    {
+      "content": {
+        "id": "sheide-bag-metro-20261205",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "77bc26f4af5256130e19d6acd6d81ada01222b23685bd74f4fecaf8d128b4e14",
+        "series": {
+          "id": "metro-bag-mystery-20261205",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "platform": "instagram",
+      "accountId": "6ae0f16205fd6f5357f8503d",
+      "accountUsername": "hskai.apptj",
+      "zernioPostId": "6b0c572be48c9b08568f953d",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "2643fd4ac945c6575106dfbcaa32ec6ef4dd5557a7860f92f7651bfd7956ec55",
+      "approvedVideoSha256": "2643fd4ac945c6575106dfbcaa32ec6ef4dd5557a7860f92f7651bfd7956ec55",
+      "approvedAt": "2026-11-29T16:46:12.079Z",
+      "verifiedAt": "2026-11-29T16:47:40.559Z",
+      "scheduledFor": "2026-12-05T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "sheide-bag-metro-20261205-v5-20261130",
+      "postPreviewSha256": "fe8b47bd67b6089bd9b0cc840ddc1934cfdb51d71b8ccafb6656da36068d63b5",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "sheide-bag-metro-20261205-tg-hook-v2",
+        "hookFormat": "scenario",
+        "hookText": "Ҷашни Харгӯш наздик аст. Дар метро Панда мебинад, ки лентаи сурхаш дар сумка нест. 这是谁的包？ Ин сумкаи кист?",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "d4274dab4e57ca32da7beb9e25a86b312cec1bb57021c7a20fb781c593d583e2",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 2",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "349386f1ff57e5cf7d16aa73",
+        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d"
+      }
+    },
+    {
+      "content": {
+        "id": "sheide-bag-metro-20261205",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "77bc26f4af5256130e19d6acd6d81ada01222b23685bd74f4fecaf8d128b4e14",
+        "series": {
+          "id": "metro-bag-mystery-20261205",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "platform": "youtube",
+      "accountId": "6ae160123787e4c71b522d64",
+      "accountUsername": "hskai.app-tj",
+      "zernioPostId": "6b0c578fa533c2c6bb297a4f",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "43ac923a7dbf356e62a70679f00883d16d94f20b97ab8eaf891f4ba45d48d79b",
+      "approvedVideoSha256": "43ac923a7dbf356e62a70679f00883d16d94f20b97ab8eaf891f4ba45d48d79b",
+      "approvedAt": "2026-11-29T16:47:59.618Z",
+      "verifiedAt": "2026-11-29T16:49:20.975Z",
+      "scheduledFor": "2026-12-05T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "sheide-bag-metro-20261205-v5-20261130",
+      "postPreviewSha256": "08780f81f0fae5ab3ec669106a2e0e13b013a5f87fa7477c7014f6795f011574",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "sheide-bag-metro-20261205-tg-hook-v2",
+        "hookFormat": "scenario",
+        "hookText": "Ҷашни Харгӯш наздик аст. Дар метро Панда мебинад, ки лентаи сурхаш дар сумка нест. 这是谁的包？ Ин сумкаи кист?",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "d4274dab4e57ca32da7beb9e25a86b312cec1bb57021c7a20fb781c593d583e2",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 2",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "972ba186b42bf09349c16cad",
+        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d"
+      }
+    },
+    {
+      "content": {
+        "id": "sheide-bag-metro-20261205",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "77bc26f4af5256130e19d6acd6d81ada01222b23685bd74f4fecaf8d128b4e14",
+        "series": {
+          "id": "metro-bag-mystery-20261205",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "platform": "facebook",
+      "accountId": "6ae161de384955d3b3ff194b",
+      "accountUsername": "Akbarholturaev",
+      "zernioPostId": "6b0c57fee4a0f7fdd233324c",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "d6ef61284dc755bd27114a251f720b5e014e2fa4f76d43fc215388fa92cc58ad",
+      "approvedVideoSha256": "d6ef61284dc755bd27114a251f720b5e014e2fa4f76d43fc215388fa92cc58ad",
+      "approvedAt": "2026-11-29T16:49:50.094Z",
+      "verifiedAt": "2026-11-29T16:51:12.526Z",
+      "scheduledFor": "2026-12-05T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "sheide-bag-metro-20261205-v5-20261130",
+      "postPreviewSha256": "16f827ae75b2ebcd97673d0b5814e66b17ea198836fb8ec568dbef4d55634102",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "sheide-bag-metro-20261205-tg-hook-v2",
+        "hookFormat": "scenario",
+        "hookText": "Ҷашни Харгӯш наздик аст. Дар метро Панда мебинад, ки лентаи сурхаш дар сумка нест. 这是谁的包？ Ин сумкаи кист?",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "d4274dab4e57ca32da7beb9e25a86b312cec1bb57021c7a20fb781c593d583e2",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 2",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "05551f246524269e365f9e50",
+        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d"
+      }
+    },
+    {
+      "content": {
+        "id": "sheide-bag-metro-20261205",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "77bc26f4af5256130e19d6acd6d81ada01222b23685bd74f4fecaf8d128b4e14",
+        "series": {
+          "id": "metro-bag-mystery-20261205",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16064ecf91092adba7d68",
+      "accountUsername": "hskai.ru",
+      "zernioPostId": "6b0c587957868dcf5db2ffec",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "b69d12dbbb59bef76a7f132c6df6015af50c4c88870ec023837a787b33b25151",
+      "approvedVideoSha256": "b69d12dbbb59bef76a7f132c6df6015af50c4c88870ec023837a787b33b25151",
+      "approvedAt": "2026-11-29T16:51:36.208Z",
+      "verifiedAt": "2026-11-29T16:53:15.845Z",
+      "scheduledFor": "2026-12-05T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "sheide-bag-metro-20261205-tiktok-cta-v1",
+      "postPreviewSha256": "82e39706300a619aca4a04ff556897ead9ed31bc8adfc6f1223a0eb7f6851fa3",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "sheide-bag-metro-20261205-tg-hook-v2",
+        "hookFormat": "scenario",
+        "hookText": "Ҷашни Харгӯш наздик аст. Дар метро Панда мебинад, ки лентаи сурхаш дар сумка нест. 这是谁的包？ Ин сумкаи кист?",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "65c15dd7dec5705451fd3675590dc507fa68c2d2bba52666261a4a0414eef4dc",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 2",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "e5330252c6e265a9c41fa846",
+        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d"
+      }
     }
   ]
 }

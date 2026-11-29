@@ -735,9 +735,10 @@
                 {
                   "id": "panda",
                   "mood": "correct",
-                  "x": 0.76,
-                  "y": 0.86,
-                  "h": 0.28
+                  "x": 0.5,
+                  "y": 0.94,
+                  "h": 0.5,
+                  "card": 1
                 }
               ]
             }
@@ -1148,7 +1149,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "sheide-bag-metro-20261205",
-    "sourceHash": "eb5543a2408ae3ea4ec5fafdd9a46db62247e0a6404cf2027f2c03cde0a89de9",
+    "sourceHash": "25973d9b8a24834b8cb75926e3219d278555524c9561430f7955eafb03e4efde",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }

@@ -465,9 +465,98 @@
           }
         },
         {
+          "id": "answer-action-own",
+          "kind": "graphic",
+          "cueText": "Твоя сумка у меня",
+          "explains": "Обезьянка показывает: сумка Панды лежит рядом с её сумкой.",
+          "visual": {
+            "title": "Обе сумки рядом",
+            "hanzi": "你的包在我这儿。",
+            "pinyin": "Nǐ de bāo zài wǒ zhèr.",
+            "meaning": "Твоя сумка у меня.",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag-left",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 110,
+                    "y": 170,
+                    "width": 150,
+                    "height": 120,
+                    "rx": 20,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-right",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 340,
+                    "y": 170,
+                    "width": 150,
+                    "height": 120,
+                    "rx": 20,
+                    "fill": "secondary",
+                    "stroke": "gold",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "ribbon",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 430,
+                    "y": 180,
+                    "width": 34,
+                    "height": 20,
+                    "rx": 6,
+                    "fill": "red"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag-right",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.6
+                    },
+                    {
+                      "atMs": 400,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "cafe-exchange"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
           "id": "answer-action-2",
           "kind": "graphic",
-          "cueText": "我这儿 — у меня",
+          "cueText": "我这儿",
           "explains": "Выделить сумку со стороны говорящего.",
           "visual": {
             "title": "Место говорящего",
@@ -822,7 +911,7 @@
         {
           "id": "practice-action-2",
           "kind": "graphic",
-          "cueText": "Скажи: 你的包在我这儿。",
+          "cueText": "你的包在我这儿。",
           "explains": "Реплика при возврате чужой сумки.",
           "visual": {
             "title": "Повтори ответ",

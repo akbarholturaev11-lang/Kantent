@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 250,
+  "revision": 255,
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
     "id": "hsk-ai-profile-link-download-v1",
@@ -29915,6 +29915,440 @@
         "voiceProfileId": "ru-gemini-kore-v1",
         "voiceProvider": "gemini-api",
         "nonCtaContentHash": "c254cd14050c133f189b0b57305f388667590d3a534a7edfd8ff909cbd2ef5b7"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "train-voice-practice-20261201-tiktok-cta-v2",
+      "episodeId": "train-voice-practice-20261201",
+      "date": "2026-12-01",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v21",
+      "offerId": "hsk-ai-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved TikTok AI-install-help CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-11-29T16:34:06.905Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0020",
+        "cta-correction-0021"
+      ],
+      "supersedes": null,
+      "copyHash": "b7b3e15428be0c8bfc5dcf8bb69f510769cc08ee1dc2d7feaff6c8b7e729cf1d",
+      "copySnapshot": {
+        "cta": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+            "headline": "УСТАНОВКА HSK AI",
+            "screenCaption": "hskai.app",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "СПРОСИТЕ У ИИ",
+                "motion": "reveal",
+                "syncCueText": "спросите",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "AI",
+                "meaning": "ВАШ ИИ",
+                "motion": "slide",
+                "syncCueText": "ИИ",
+                "transitionStyle": "slide-match",
+                "aiAssistantLogos": true
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "УСТАНОВИТЬ ПРИЛОЖЕНИЕ",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "установить",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "АДРЕС САЙТА",
+                "motion": "slide",
+                "syncCueText": "сайта",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One central brand stage, one word-timed subtitle. On \"спросите\" show the question action, on \"ИИ\" the ChatGPT, Claude and DeepSeek app icons (owner 2026-11-29; logo files only, no copied UI or fake answer), on \"установить\" the HSK AI mark and install cue, and on \"сайта\" show readable hskai.app. No competing overlays, fake AI answer, fake DM, installation guarantee or completed-install animation."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "arrival",
+              "friction",
+              "voice",
+              "resolution"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "59bfaf6c087cf1e281be220d6ff85c8c91490ca0b8686b4ea361a9520efaac5b",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "В HSK AI есть AI Voice для разговорной практики.",
+        "hookFormatId": null,
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "c254cd14050c133f189b0b57305f388667590d3a534a7edfd8ff909cbd2ef5b7"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "sheide-bag-metro-20261205-v5-20261130",
+      "episodeId": "sheide-bag-metro-20261205",
+      "date": "2026-12-05",
+      "formatId": "series-follow-next-part",
+      "ruleVersion": "cta-policy-v21",
+      "offerId": "hsk-ai-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the owner-approved serial ending for this part and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "series-follow-next-part-v1",
+      "registeredAt": "2026-11-29T16:37:12.252Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018"
+      ],
+      "supersedes": "sheide-bag-metro-20261205-v4-20261130",
+      "copyHash": "3dd5060fe7843224ba3afc9db1d63500039328b837f5a53df06fdb0d7943ea9d",
+      "copySnapshot": {
+        "cta": "Подпишитесь, чтобы не пропустить вторую часть.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Подпишитесь, чтобы не пропустить вторую часть.",
+            "headline": "ПОДПИШИТЕСЬ",
+            "screenCaption": "Подпишитесь — вторая часть впереди",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "ПОДПИШИТЕСЬ",
+                "brandLogo": true,
+                "motion": "pop",
+                "syncCueText": "Подпишитесь",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ВТОРАЯ ЧАСТЬ",
+                "motion": "slide",
+                "syncCueText": "вторую",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Follow ending for a serial part before the last: on «Подпишитесь» show the HSK AI logo with ПОДПИШИТЕСЬ; on «вторую» show ВТОРАЯ ЧАСТЬ and hold it to the end. Mention only the existing, registered next part; no date promise, download, link, fake follow button or simulated tap."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 28
+          }
+        ]
+      },
+      "placementHash": "f683b3b0bc4de084f1bd3fc2af2e6bf4488a11adc3a394140e0d63749fe6da29",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Вопрос о принадлежности с 谁的",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "8356f975a064025ba2321f55404ba879cd5fd88597863fa9de725adbdc88850d",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "zai-ni-nar-bag-return-20261206-v24-20261130",
+      "episodeId": "zai-ni-nar-bag-return-20261206",
+      "date": "2026-12-06",
+      "formatId": "series-follow-weekend",
+      "ruleVersion": "cta-policy-v21",
+      "offerId": "hsk-ai-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "series-follow-weekend-v1",
+      "registeredAt": "2026-11-29T16:37:12.403Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018"
+      ],
+      "supersedes": "zai-ni-nar-bag-return-20261206-v23-20261130",
+      "copyHash": "0ee456986a8f165e4b37d8a9e1caf6cd8df82e5de25fa25e0af3c391a15ca1fa",
+      "copySnapshot": {
+        "cta": "Подпишитесь — каждые выходные новая история на китайском.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Подпишитесь — каждые выходные новая история на китайском.",
+            "headline": "ПОДПИШИТЕСЬ",
+            "screenCaption": "Каждые выходные — новая история",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "ПОДПИШИТЕСЬ",
+                "brandLogo": true,
+                "motion": "pop",
+                "syncCueText": "Подпишитесь",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "КАЖДЫЕ ВЫХОДНЫЕ",
+                "motion": "slide",
+                "syncCueText": "выходные",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "НОВАЯ ИСТОРИЯ",
+                "meaning": "НА КИТАЙСКОМ",
+                "motion": "reveal",
+                "syncCueText": "история",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Follow ending for the last serial part: on «Подпишитесь» show the HSK AI logo with ПОДПИШИТЕСЬ; on «выходные» show КАЖДЫЕ ВЫХОДНЫЕ; on «история» show НОВАЯ ИСТОРИЯ with НА КИТАЙСКОМ. No download, link, fake follow button or simulated tap."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 29
+          }
+        ]
+      },
+      "placementHash": "da4db8b88014b6d2343c0ba3c4a4bdb0643e5ff653274691cab8731045b89049",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Местонахождение у собеседника: 我这儿 / 你那儿",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "ed02f36471e5e5fff287fa4200e349d45bc5f7c67ff941d15ec0a6830f919bcd",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "zai-ni-nar-bag-return-20261206-v25-20261130",
+      "episodeId": "zai-ni-nar-bag-return-20261206",
+      "date": "2026-12-06",
+      "formatId": "series-follow-weekend",
+      "ruleVersion": "cta-policy-v21",
+      "offerId": "hsk-ai-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the existing approved closing for this content type and establish its baseline readback (weekly autopilot 2026-11-30).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "series-follow-weekend-v1",
+      "registeredAt": "2026-11-29T16:44:36.530Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018"
+      ],
+      "supersedes": "zai-ni-nar-bag-return-20261206-v24-20261130",
+      "copyHash": "0ee456986a8f165e4b37d8a9e1caf6cd8df82e5de25fa25e0af3c391a15ca1fa",
+      "copySnapshot": {
+        "cta": "Подпишитесь — каждые выходные новая история на китайском.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Подпишитесь — каждые выходные новая история на китайском.",
+            "headline": "ПОДПИШИТЕСЬ",
+            "screenCaption": "Каждые выходные — новая история",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "ПОДПИШИТЕСЬ",
+                "brandLogo": true,
+                "motion": "pop",
+                "syncCueText": "Подпишитесь",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "КАЖДЫЕ ВЫХОДНЫЕ",
+                "motion": "slide",
+                "syncCueText": "выходные",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "НОВАЯ ИСТОРИЯ",
+                "meaning": "НА КИТАЙСКОМ",
+                "motion": "reveal",
+                "syncCueText": "история",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Follow ending for the last serial part: on «Подпишитесь» show the HSK AI logo with ПОДПИШИТЕСЬ; on «выходные» show КАЖДЫЕ ВЫХОДНЫЕ; on «история» show НОВАЯ ИСТОРИЯ with НА КИТАЙСКОМ. No download, link, fake follow button or simulated tap."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 29
+          }
+        ]
+      },
+      "placementHash": "da4db8b88014b6d2343c0ba3c4a4bdb0643e5ff653274691cab8731045b89049",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Местонахождение у собеседника: 我这儿 / 你那儿",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "c64d00495cfc56f145153c8be37f9304a4bd1bedbf5014abd776c3c3089cf1c4",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "zai-ni-nar-bag-return-20261206-tiktok-cta-v1",
+      "episodeId": "zai-ni-nar-bag-return-20261206",
+      "date": "2026-12-06",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v21",
+      "offerId": "hsk-ai-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved TikTok AI-install-help CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-11-29T16:50:54.888Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0020",
+        "cta-correction-0021"
+      ],
+      "supersedes": null,
+      "copyHash": "ff58c3c15a25217ffbe4867c69f13d13479b22586dd05bd590d9fadbd7ae22ae",
+      "copySnapshot": {
+        "cta": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+            "headline": "УСТАНОВКА HSK AI",
+            "screenCaption": "hskai.app",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "СПРОСИТЕ У ИИ",
+                "motion": "reveal",
+                "syncCueText": "спросите",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "AI",
+                "meaning": "ВАШ ИИ",
+                "motion": "slide",
+                "syncCueText": "ИИ",
+                "transitionStyle": "slide-match",
+                "aiAssistantLogos": true
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "УСТАНОВИТЬ ПРИЛОЖЕНИЕ",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "установить",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "АДРЕС САЙТА",
+                "motion": "slide",
+                "syncCueText": "сайта",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One central brand stage, one word-timed subtitle. On \"спросите\" show the question action, on \"ИИ\" the ChatGPT, Claude and DeepSeek app icons (owner 2026-11-29; logo files only, no copied UI or fake answer), on \"установить\" the HSK AI mark and install cue, and on \"сайта\" show readable hskai.app. No competing overlays, fake AI answer, fake DM, installation guarantee or completed-install animation."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 29
+          }
+        ]
+      },
+      "placementHash": "da4db8b88014b6d2343c0ba3c4a4bdb0643e5ff653274691cab8731045b89049",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Местонахождение у собеседника: 我这儿 / 你那儿",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "c64d00495cfc56f145153c8be37f9304a4bd1bedbf5014abd776c3c3089cf1c4",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
       },
       "primaryMetric": "profile-link-clickers-per-1000-views",
       "evidenceStatus": "unmeasured"

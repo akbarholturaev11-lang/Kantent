@@ -465,6 +465,95 @@
           }
         },
         {
+          "id": "answer-action-own",
+          "kind": "graphic",
+          "cueText": "Сумкаи ту назди ман аст",
+          "explains": "Маймун нишон медиҳад: сумкаи Панда дар паҳлуи сумкаи ӯ аст.",
+          "visual": {
+            "title": "Ду сумка дар паҳлу",
+            "hanzi": "你的包在我这儿。",
+            "pinyin": "Nǐ de bāo zài wǒ zhèr.",
+            "meaning": "Сумкаи ту назди ман аст.",
+            "graphic": {
+              "width": 600,
+              "height": 400,
+              "nodes": [
+                {
+                  "id": "bag-left",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 110,
+                    "y": 170,
+                    "width": 150,
+                    "height": 120,
+                    "rx": 20,
+                    "fill": "secondary",
+                    "stroke": "teal",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "bag-right",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 340,
+                    "y": 170,
+                    "width": 150,
+                    "height": 120,
+                    "rx": 20,
+                    "fill": "secondary",
+                    "stroke": "gold",
+                    "strokeWidth": 6
+                  }
+                },
+                {
+                  "id": "ribbon",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 430,
+                    "y": 180,
+                    "width": 34,
+                    "height": 20,
+                    "rx": 6,
+                    "fill": "red"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "bag-right",
+                  "property": "opacity",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0.6
+                    },
+                    {
+                      "atMs": 400,
+                      "value": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "cafe-exchange"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.28
+                }
+              ]
+            }
+          }
+        },
+        {
           "id": "answer-action-2",
           "kind": "graphic",
           "cueText": "我这儿 — назди ман",
@@ -822,7 +911,7 @@
         {
           "id": "practice-action-2",
           "kind": "graphic",
-          "cueText": "Бигӯ: 你的包在我这儿。",
+          "cueText": "你的包在我这儿。",
           "explains": "Ҷумла ҳангоми баргардондани сумка.",
           "visual": {
             "title": "Ҷавобро такрор кун",
@@ -1403,7 +1492,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "zai-ni-nar-bag-return-20261206",
-    "sourceHash": "9855b2e6f2a29907a7b710576daa662a60a9f3373eac30c37f07af4d724e70ea",
+    "sourceHash": "8207498078f2b926efa9b459871afaf8305f4bf542a5cc05eb661e3457c80fea",
     "authoredOn": "2026-11-29",
     "status": "draft"
   }
