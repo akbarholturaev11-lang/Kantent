@@ -352,6 +352,23 @@ export const BoldMotionScene: React.FC<{
         </div>
       )}
 
+      {beat.aiAssistantLogos && (
+        <div style={{ position: "absolute", zIndex: 4, top: 440, left: 0, right: 0,
+          display: "flex", justifyContent: "center", gap: 44 }}>
+          {["chatgpt", "claude", "deepseek"].map((name, i) => {
+            const p = interpolate(beatFrame, [i * 4, i * 4 + 14], [0, 1], clamp);
+            return <div key={name} style={{ width: 196, height: 196, borderRadius: 52,
+              background: "linear-gradient(160deg, rgba(255,255,255,.95), rgba(255,255,255,.82))",
+              boxShadow: "0 24px 70px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.9)",
+              display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden",
+              opacity: p, scale: `${0.6 + 0.4 * p}`, translate: `0 ${(1 - p) * 40}px` }}>
+              <Img src={staticFile(`branding/ai-assistants/${name}.svg`)}
+                style={{ width: name === "chatgpt" ? 196 : 130, height: name === "chatgpt" ? 196 : 130, objectFit: "contain" }}/>
+            </div>;
+          })}
+        </div>
+      )}
+
       {beat.brandLogo && (
         <Img
           src={staticFile("branding/hsk-ai-logo-1024.png")}

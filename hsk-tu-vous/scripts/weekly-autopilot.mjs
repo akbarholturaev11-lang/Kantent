@@ -49,9 +49,13 @@ export function nextWeekStart(today) {
   return date;
 }
 
-/** Package folder of a language/platform inside review/<id>. */
+/** Package folder of a language/platform: review/<id>[/<lang>] for lessons,
+ * review/promos/<id>/<lang> for advertisements (promo-production.mjs layout). */
 export function packageDir(root, id, language, platform) {
-  return path.join(root, "review", id, ...(language === "ru" ? [] : [language]), ...(platform === "instagram" ? [] : [platform]));
+  const platformPart = platform === "instagram" ? [] : [platform];
+  const promo = path.join(root, "review", "promos", id);
+  if (fs.existsSync(promo)) return path.join(promo, language, ...platformPart);
+  return path.join(root, "review", id, ...(language === "ru" ? [] : [language]), ...platformPart);
 }
 
 export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {

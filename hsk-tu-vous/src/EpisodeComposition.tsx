@@ -99,6 +99,8 @@ export type VisualBeat = {
   meaning?: string;
   chinese?: boolean;
   brandLogo?: boolean;
+  /** Owner 2026-11-29: show the ChatGPT, Claude and DeepSeek marks on the AI cue. */
+  aiAssistantLogos?: boolean;
   actionIcon?: "bookmark" | "comment" | "app-download" | "direct-message";
   transitionStyle?: "mask-reveal" | "slide-match" | "type-reveal";
   ctaButton?: string;

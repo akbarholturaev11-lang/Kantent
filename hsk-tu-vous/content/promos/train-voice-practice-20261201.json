@@ -52,7 +52,7 @@
             "id": "panda",
             "mood": "talk",
             "x": 0.73,
-            "y": 0.85,
+            "y": 0.74,
             "h": 0.28
           }
         ],
@@ -76,7 +76,7 @@
             "id": "panda",
             "mood": "wrong",
             "x": 0.73,
-            "y": 0.85,
+            "y": 0.74,
             "h": 0.28
           }
         ],
@@ -107,7 +107,8 @@
           "height": 340,
           "sourceWidth": 590,
           "sourceHeight": 1280
-        }
+        },
+        "backdropPath": "public/lesson-art/train-voice-practice-20261201/phone-ready.jpg"
       },
       "claimIds": [
         "voice-practice"
@@ -130,7 +131,7 @@
             "id": "panda",
             "mood": "correct",
             "x": 0.73,
-            "y": 0.85,
+            "y": 0.74,
             "h": 0.28
           }
         ],

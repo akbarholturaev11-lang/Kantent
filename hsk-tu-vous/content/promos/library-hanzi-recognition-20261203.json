@@ -52,7 +52,7 @@
             "id": "panda",
             "mood": "talk",
             "x": 0.74,
-            "y": 0.85,
+            "y": 0.74,
             "h": 0.28
           }
         ],
@@ -76,7 +76,7 @@
             "id": "panda",
             "mood": "wrong",
             "x": 0.74,
-            "y": 0.85,
+            "y": 0.74,
             "h": 0.28
           }
         ],
@@ -107,7 +107,8 @@
           "height": 730,
           "sourceWidth": 1179,
           "sourceHeight": 2556
-        }
+        },
+        "backdropPath": "public/lesson-art/library-hanzi-recognition-20261203/phone-table.jpg"
       },
       "claimIds": [
         "hanzi-recognition"
@@ -130,7 +131,7 @@
             "id": "panda",
             "mood": "correct",
             "x": 0.74,
-            "y": 0.85,
+            "y": 0.74,
             "h": 0.28
           }
         ],

@@ -50,3 +50,10 @@ test("voiceFallbackReady reads flag and key presence from env or .env.local", ()
   assert.deepEqual(voiceFallbackReady(fs.mkdtempSync(path.join(os.tmpdir(), "e-")), { HSK_AI_OPENROUTER_FALLBACK_ENABLED: "false", OPENROUTER_API_KEY: "k" }),
     { fallbackEnabled: false, openRouterKey: true });
 });
+
+test("packageDir maps an advertisement to review/promos/<id>/<lang>", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "autopilot-promo-"));
+  fs.mkdirSync(path.join(root, "review", "promos", "ad-x", "ru"), { recursive: true });
+  assert.equal(packageDir(root, "ad-x", "ru", "instagram"), path.join(root, "review", "promos", "ad-x", "ru"));
+  assert.equal(packageDir(root, "ad-x", "tg", "youtube"), path.join(root, "review", "promos", "ad-x", "tg", "youtube"));
+});
