@@ -1,0 +1,401 @@
+{
+  "id": "zaijian-mingtianjian-office-20261204",
+  "date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Когда естественно сказать 明天见",
+  "level": "HSK 1",
+  "topic": "Общее и конкретное прощание",
+  "durationTargetSec": 50,
+  "caption": "再见 правильно; 明天见 уточняет следующую встречу.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "ru-gemini-kore-v1",
+  "learningFacts": [
+    "再见 — обычное прощание; 明天见 уточняет, что следующая встреча ожидается завтра."
+  ],
+  "examples": [
+    "再见 zàijiàn — до свидания",
+    "明天见 míngtiān jiàn — до завтра",
+    "明天 míngtiān — завтра"
+  ],
+  "learningFactSources": [
+    {
+      "title": "Michigan State University — Elementary Chinese I, schedule a time to meet",
+      "url": "https://openbooks.lib.msu.edu/chs101/chapter/lesson-4a-when-is-your-birthday/",
+      "checkedAt": "2026-11-29",
+      "supports": "再见 is a standard farewell; 明天见 means see you tomorrow, a time-specific farewell."
+    },
+    {
+      "title": "Mandarin Meadow — Goodbye and see you tomorrow",
+      "url": "https://mandarinmeadow.com/lessons/goodbye",
+      "checkedAt": "2026-11-29",
+      "supports": "再见 is general goodbye; 明天见 is used when you expect to see the person tomorrow."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "От учебника к разговору",
+      "narration": "В учебнике — 再见, до свидания. Но если завтра снова встретишь коллегу, скажи 明天见.",
+      "screenCaption": "От учебника к разговору",
+      "cards": [
+        {
+          "hanzi": "再见",
+          "pinyin": "zàijiàn",
+          "meaning": "до свидания"
+        },
+        {
+          "hanzi": "明天见",
+          "pinyin": "míngtiān jiàn",
+          "meaning": "до завтра"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-action-1",
+          "kind": "choice",
+          "cueText": "В учебнике",
+          "explains": "Офисная дверь и уходящий гость: стандартное прощание без известной даты.",
+          "visual": {
+            "title": "Обычная форма",
+            "hanzi": "再见",
+            "pinyin": "zàijiàn",
+            "meaning": "до свидания",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-exit"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hook-action-2",
+          "kind": "choice",
+          "cueText": "скажи 明天见",
+          "explains": "Показать две соседние даты как сегодня и завтра, выделив следующий день.",
+          "visual": {
+            "title": "Новая встреча",
+            "hanzi": "明天见",
+            "pinyin": "míngtiān jiàn",
+            "meaning": "до завтра",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "selected": "明天见",
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-tomorrow"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "example",
+      "durationSec": 10,
+      "headline": "Когда встреча известна",
+      "narration": "再见 — нормальное прощание, даже если не знаешь, когда увидитесь. 明天 — завтра. 明天见 — до завтра, когда действительно планируете встретиться.",
+      "screenCaption": "Когда встреча известна",
+      "cards": [
+        {
+          "hanzi": "再见",
+          "pinyin": "zàijiàn",
+          "meaning": "до свидания"
+        },
+        {
+          "hanzi": "明天",
+          "pinyin": "míngtiān",
+          "meaning": "завтра"
+        },
+        {
+          "hanzi": "明天见",
+          "pinyin": "míngtiān jiàn",
+          "meaning": "до завтра"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-action-1",
+          "kind": "choice",
+          "cueText": "再见 — нормальное прощание",
+          "explains": "Уходящий посетитель, срок встречи неизвестен; общая форма подходит.",
+          "visual": {
+            "title": "Без срока",
+            "hanzi": "再见",
+            "pinyin": "zàijiàn",
+            "meaning": "до свидания",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "selected": "再见",
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-exit"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-2",
+          "kind": "choice",
+          "cueText": "明天 — завтра",
+          "explains": "Крупный план двух пустых листов календаря с выделенным вторым листом.",
+          "visual": {
+            "title": "Следующий день",
+            "hanzi": "明天",
+            "pinyin": "míngtiān",
+            "meaning": "завтра",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-tomorrow"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "answer-action-3",
+          "kind": "choice",
+          "cueText": "明天见 — до завтра",
+          "explains": "Два рабочих места и выделенный следующий день: встреча запланирована.",
+          "visual": {
+            "title": "Договорённость",
+            "hanzi": "明天见",
+            "pinyin": "míngtiān jiàn",
+            "meaning": "до завтра",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "selected": "明天见",
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-nextday"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "example",
+      "durationSec": 9,
+      "headline": "Выбирай по ситуации",
+      "narration": "Сегодня коллега уходит, а завтра вы снова работаете вместе. Что скажешь? 明天见. Если новой встречи не назначали, 再见 тоже подходит.",
+      "screenCaption": "Выбирай по ситуации",
+      "cards": [
+        {
+          "hanzi": "再见",
+          "pinyin": "zàijiàn",
+          "meaning": "до свидания"
+        },
+        {
+          "hanzi": "明天见",
+          "pinyin": "míngtiān jiàn",
+          "meaning": "до завтра"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-action-1",
+          "kind": "choice",
+          "cueText": "Сегодня коллега уходит",
+          "explains": "Показать конец рабочего дня и два варианта без выделения.",
+          "visual": {
+            "title": "Задача",
+            "hanzi": "再见",
+            "pinyin": "zàijiàn",
+            "meaning": "до свидания",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-exit"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "talk",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-2",
+          "kind": "choice",
+          "cueText": "Что скажешь? 明天见",
+          "explains": "Выделить 明天见 при известной встрече завтра.",
+          "visual": {
+            "title": "До следующей смены",
+            "hanzi": "明天见",
+            "pinyin": "míngtiān jiàn",
+            "meaning": "до завтра",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "selected": "明天见",
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-nextday"
+              ],
+              "cast": [
+                {
+                  "id": "panda",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "practice-action-3",
+          "kind": "choice",
+          "cueText": "再见 тоже подходит",
+          "explains": "Возвращаем общую форму для ситуации без назначенной даты.",
+          "visual": {
+            "title": "Универсальный вариант",
+            "hanzi": "再见",
+            "pinyin": "zàijiàn",
+            "meaning": "до свидания",
+            "choices": [
+              "再见",
+              "明天见"
+            ],
+            "selected": "再见",
+            "illustration": {
+              "layout": "scene",
+              "images": [
+                "office-exit"
+              ],
+              "cast": [
+                {
+                  "id": "monkey",
+                  "mood": "correct",
+                  "x": 0.76,
+                  "y": 0.86,
+                  "h": 0.27
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "zaijian-mingtianjian-office-20261204-ru-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "textbook-vs-reality",
+    "hypothesis": "Контраст учебной базовой формы и конкретной встречи может сделать урок полезным без объявления 再见 неправильным.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-11-29"
+  },
+  "audienceProblem": "Знает только общий вариант прощания.",
+  "learningOutcome": "Выбирать 明天见, когда встреча ожидается завтра.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Офис",
+      "learnerGoal": "Попрощаться с коллегой",
+      "obstacle": "Не знает, как уточнить встречу завтра"
+    },
+    "selectionReason": "Общая фраза остаётся правильной; ситуация объясняет более конкретный выбор.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "скажи 明天见"
+    },
+    "reHooks": []
+  }
+}
