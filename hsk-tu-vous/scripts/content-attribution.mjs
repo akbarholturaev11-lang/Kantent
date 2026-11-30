@@ -42,6 +42,10 @@ export function validatePublicationMapping(mapping) {
   Date.parse(mapping.approvedAt)>Date.parse(mapping.verifiedAt)||
   mapping?.source?.provider!=='Zernio'||typeof mapping?.source?.endpoint!=='string'||!mapping.source.endpoint.trim())
   errors.push('publication mapping needs exact approved media, account, verified Zernio post ID/status and provenance');
+ if(mapping?.coverSha256!==undefined || mapping?.coverDelivery!==undefined) {
+  if(!hash.test(mapping?.coverSha256??'') || mapping?.coverDelivery!=='submitted-not-platform-verified')
+   errors.push('cover receipt needs exact SHA-256 and submitted-not-platform-verified status');
+ }
  return errors;
 }
 const nativeKey=m=>m.platformPostId?['native',m.platform,normalizeUsername(m.accountUsername),m.platformPostId].join('|'):null;
