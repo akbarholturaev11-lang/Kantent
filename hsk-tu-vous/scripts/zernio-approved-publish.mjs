@@ -171,8 +171,9 @@ export async function executeApprovedPublication(root,env=process.env) {
   const expectedVideo=artifactAbsolutePath(root,chosen.videoRel);
   const expectedPost=artifactAbsolutePath(root,chosen.postRel);
   const [videoBytes,postBytes]=await Promise.all([fs.readFile(expectedVideo),fs.readFile(expectedPost)]);
-  const coverBytes=chosen.coverRel ? await fs.readFile(artifactAbsolutePath(root,chosen.coverRel)) : null;
-  if(coverBytes) assertCoverBytes(coverBytes,approval);
+  if(!chosen.coverRel) throw Error("New video publication requires the exact reviewed cover; regenerate/review the package first.");
+  const coverBytes=await fs.readFile(artifactAbsolutePath(root,chosen.coverRel));
+  assertCoverBytes(coverBytes,approval);
   const videoHash=createHash("sha256").update(videoBytes).digest("hex");
   const postHash=createHash("sha256").update(postBytes).digest("hex");
   if(videoHash!==approval.videoSha256 || postHash!==approval.postSha256)
