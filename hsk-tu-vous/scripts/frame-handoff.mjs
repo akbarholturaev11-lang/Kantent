@@ -58,7 +58,7 @@ export async function buildHandoff({ids,out,rejections=[],root=ROOT}){
   idCheck(id);lines.push("## "+id,"");
   if(await protectedContent(root,id)){lines.push("Protected approval/publication history — do not regenerate or replace shared frames.","");continue;}
   let manifest;
-  try{manifest=await readManifest(root,id)}catch(error){if(error.code!=="ENOENT")throw error;lines.push("No art manifest: establish whether generated frames are required from the complete current production plan. Do not fabricate missing source.","");blockers++;continue;}
+  try{manifest=await readManifest(root,id)}catch(error){if(error.code!=="ENOENT")throw error;lines.push("No art manifest yet: continue the existing production sequence for this item; do not request or invent a frame before its plan is ready.","");blockers++;continue;}
   if(manifest.episodeId!==id)throw Error("Manifest identity mismatch.");
   if(root!==ROOT)throw Error("Real QA must use the current project checkout.");
   const review=await reviewLessonArt(id);
@@ -144,8 +144,8 @@ async function main(){
   const start=args[0];if(args.length!==1||calendarWeekday(start)!=="MO")throw Error("Supply a Monday date.");
   const dates=Array.from({length:7},(_,i)=>addCalendarDays(start,i));
   const cal=await read(path.join(ROOT,"content","calendar.json"));
-  if(dates.some(d=>!cal.items.some(x=>x.date===d)))throw Error("Complete all seven calendar slots before building the batch.");
   ids=cal.items.filter(x=>dates.includes(x.date)).map(x=>x.id);
+  if(!ids.length)throw Error("No calendar items for this week.");
   out=path.join(ROOT,"review","autopilot",start,"frame-prompts.md");
  }else if(mode==="episodes"&&args.length){ids=args;out=path.join(ROOT,"review","frame-handoff","frame-prompts.md");}
  else throw Error("Usage: week <Monday> [--rejections <file.json>] | episodes <id> ... [--rejections <file.json>] | import <id> <asset> <staged-image>");
