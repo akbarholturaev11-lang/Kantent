@@ -90,12 +90,30 @@ export function validateApprovedIntent(raw, env = process.env, now = Date.now())
       throw Error("TikTok commercialContentType must be explicitly none, brand_organic or brand_content.");
     settings.tiktokSettings = structuredClone(tiktok);
   }
+  const cover = raw.coverSha256 == null && raw.coverBytes == null ? null : validateCoverIdentity(raw);
   return { runId: String(runId), language, platform, mode, target, content, settings,
+    ...(cover ?? {}),
     videoSha256, postSha256, scheduledFor,
     // Never put an unverified untrusted publication mode in a render job.
     publicationAuthorized: true, ownerExplicitlyConfirmed: true };
 }
 
+// The common 5 MiB limit stays within all four platform cover limits.
+export const MAX_COVER_BYTES = 5 * 1024 * 1024;
+export function validateCoverIdentity(raw) {
+  if (!SHA256.test(raw?.coverSha256 ?? "") || !Number.isInteger(raw?.coverBytes) ||
+      raw.coverBytes < 4 || raw.coverBytes > MAX_COVER_BYTES)
+    throw Error("An exact approved JPEG cover SHA-256 and byte size are required.");
+  return { coverSha256: raw.coverSha256, coverBytes: raw.coverBytes };
+}
+export function assertCoverBytes(bytes, identity) {
+  const approved = validateCoverIdentity(identity);
+  if (bytes.length !== approved.coverBytes || bytes[0] !== 255 || bytes[1] !== 216 ||
+      bytes[bytes.length - 2] !== 255 || bytes[bytes.length - 1] !== 217 ||
+      createHash("sha256").update(bytes).digest("hex") !== approved.coverSha256)
+    throw Error("Cover bytes do not match the exact approved JPEG.");
+  return approved;
+}
 export function selectApprovedArtifact(manifest, approval) {
   if (manifest?.schemaVersion !== 1 || manifest?.published !== false ||
       manifest?.publicationAuthorized !== false ||
@@ -111,7 +129,12 @@ export function selectApprovedArtifact(manifest, approval) {
       !SHA256.test(artifact.contentHash ?? "") ||
       typeof artifact.ctaExperimentId !== "string" || !artifact.ctaExperimentId)
     throw Error("Owner-approved hashes do not match an exact verified language/platform review package.");
+  const hasCover = artifact.cover != null || artifact.coverSha256 != null || approval.coverSha256 != null;
+  if (hasCover && (artifact.cover !== approval.language + "/" + approval.platform + "/cover.jpg" ||
+      artifact.coverSha256 !== approval.coverSha256 || !SHA256.test(approval.coverSha256 ?? "")))
+    throw Error("Owner-approved cover hash does not match the exact review artifact.");
   return {
+    ...(hasCover ? { coverRel: artifact.cover } : {}),
     episodeId: manifest.episodeId, sourceCommit: manifest.sourceCommit,
     videoRel: artifact.video,
     postRel: approval.language + "/" + approval.platform + "/post.md",
@@ -119,7 +142,7 @@ export function selectApprovedArtifact(manifest, approval) {
   };
 }
 
-export function publicationBody(approval, publicUrl) {
+export function publicationBody(approval, publicUrl, coverUrl) {
   if (!/^https:\/\/media\.zernio\.com\/[^\s?#]+(?:\?[^\s#]+)?$/i.test(publicUrl))
     throw Error("Invalid Zernio public media URL; refuse post.");
   const body = {
@@ -131,7 +154,20 @@ export function publicationBody(approval, publicUrl) {
         ? { platformSpecificData: approval.settings } : {}),
     }],
   };
-  if (approval.platform === "tiktok") body.tiktokSettings = approval.settings.tiktokSettings;
+  if (approval.platform === "tiktok") body.tiktokSettings = { ...approval.settings.tiktokSettings };
+  if (approval.coverSha256 || coverUrl) {
+    validateCoverIdentity(approval);
+    let url;
+    try { url = new URL(coverUrl); } catch { throw Error("Missing verified Zernio cover URL."); }
+    if (url.protocol !== "https:" || url.hostname !== "media.zernio.com" ||
+        url.username || url.password || url.hash)
+      throw Error("Invalid Zernio cover URL.");
+    if (approval.platform === "instagram")
+      body.platforms[0].platformSpecificData = { ...approval.settings, instagramThumbnail: url.toString() };
+    else if (approval.platform === "tiktok") body.tiktokSettings.video_cover_image_url = url.toString();
+    else if (["youtube", "facebook"].includes(approval.platform)) body.mediaItems[0].thumbnail = url.toString();
+    else throw Error("Unsupported cover platform.");
+  }
   if (approval.mode === "draft") body.isDraft = true;
   else if (approval.mode === "now") body.publishNow = true;
   else { body.scheduledFor = approval.scheduledFor; body.timezone = "Asia/Shanghai"; }
@@ -140,7 +176,7 @@ export function publicationBody(approval, publicUrl) {
 
 export function deterministicPostKey(manifest, approval) {
   const data = [manifest.episodeId, approval.runId, approval.language, approval.platform,
-    approval.videoSha256, approval.postSha256, approval.content, approval.mode, approval.scheduledFor,JSON.stringify(approval.settings)].join("\n");
+    approval.videoSha256, approval.postSha256, approval.content, approval.mode, approval.scheduledFor,JSON.stringify(approval.settings),...(approval.coverSha256 ? [approval.coverSha256] : [])].join("\n");
   return "hsk-" + createHash("sha256").update(data).digest("hex").slice(0,56);
 }
 
