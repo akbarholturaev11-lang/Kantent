@@ -39,6 +39,7 @@ test("exact owner draft approval creates an unpublished Zernio draft payload",()
  assert.deepEqual(body.platforms,[{platform:"instagram",accountId:env.ZERNIO_RU_INSTAGRAM_ACCOUNT_ID,platformSpecificData:{shareToFeed:true,isAiGenerated:true}}]);
  assert.match(deterministicPostKey(manifest,a),/^hsk-[a-f0-9]{56}$/);
  assert.equal(deterministicPostKey(manifest,a),deterministicPostKey(manifest,a));
+ assert.equal(deterministicPostKey(manifest,a),deterministicPostKey(manifest,{...a,coverSha256:"c".repeat(64),coverBytes:9000}),"Adding a cover must not mint a new key for an existing publication intent");
 });
 test("owner confirmation, hashes, post copy and account ID cannot be bypassed",()=>{
  const variations=[
