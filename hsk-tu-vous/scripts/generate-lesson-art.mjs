@@ -4,7 +4,7 @@
  * decisions 2026-11-09). Frames are a CODEX task:
  *   node scripts/generate-lesson-art.mjs <id>                    write the Codex brief for missing frames
  *   node scripts/generate-lesson-art.mjs <id> --record-codex <n> record a frame Codex saved
- *   node scripts/generate-lesson-art.mjs <id> --paid             paid OpenRouter route — Claude Code only (owner 2026-11-17)
+ *   node scripts/generate-lesson-art.mjs <id> --paid --owner-approved-paid  paid OpenRouter route — Claude Code only (owner 2026-11-17)
  * Reads content/lesson-art/<episode-id>.json; frames are text-free JPEG
  * backgrounds at public/lesson-art/<episode-id>/<name>.jpg with provenance.json
  * (provider, prompt hash, sha256). Characters are never baked into a frame: the
@@ -152,14 +152,16 @@ export function paidImageRouteAllowed(env = process.env) {
 
 async function main() {
   const [episodeId, ...options] = process.argv.slice(2);
-  if (!episodeId) throw new Error("Use: node scripts/generate-lesson-art.mjs <episode-id> [--paid] [--regenerate <name>] [--record-codex <name>]");
+  if (!episodeId) throw new Error("Use: node scripts/generate-lesson-art.mjs <episode-id> [--paid --owner-approved-paid] [--regenerate <name>] [--record-codex <name>]");
   const regenerate = new Set();
   const recordCodex = new Set();
   let paid = false;
+  let ownerApprovedPaid = false;
   for (let i = 0; i < options.length; i += 1) {
     if (options[i] === "--regenerate" && options[i + 1]) regenerate.add(options[++i]);
     else if (options[i] === "--record-codex" && options[i + 1]) recordCodex.add(options[++i]);
     else if (options[i] === "--paid") paid = true;
+    else if (options[i] === "--owner-approved-paid") ownerApprovedPaid = true;
     else throw new Error("Unknown option " + options[i]);
   }
   const manifest = validateArtManifest(JSON.parse(await fs.readFile(path.join(PROJECT_ROOT, "content", "lesson-art", episodeId + ".json"), "utf8")));
@@ -177,6 +179,7 @@ async function main() {
     if (brief.missing.length) process.exitCode = 3;
     return;
   }
+  if (!ownerApprovedPaid) throw Error("Paid image generation requires the owner's explicit choice for this batch; only then pass --owner-approved-paid. Silence is not consent.");
   const route = paidImageRouteAllowed();
   if (!route.allowed) throw new Error(route.reason);
   if (typeof process.loadEnvFile === "function" && !process.env.OPENROUTER_API_KEY) {
