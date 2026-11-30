@@ -194,7 +194,7 @@ export function publicationBody(approval, publicUrl, coverUrl) {
 
 export function deterministicPostKey(manifest, approval) {
   const data = [manifest.episodeId, approval.runId, approval.language, approval.platform,
-    approval.videoSha256, approval.postSha256, approval.content, approval.mode, approval.scheduledFor,JSON.stringify(approval.settings),...(approval.coverSha256 ? [approval.coverSha256] : [])].join("\n");
+    approval.videoSha256, approval.postSha256, approval.content, approval.mode, approval.scheduledFor,JSON.stringify(approval.settings)].join("\n");
   return "hsk-" + createHash("sha256").update(data).digest("hex").slice(0,56);
 }
 
