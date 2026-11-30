@@ -100,6 +100,15 @@ test("owner-approved draft runs presign -> auth-free PUT -> one post -> status r
     assert.equal(receipt.resultVerifiedBy,"Zernio GET /v1/posts/{id}");
     assert.equal(receipt.coverSha256,coverSha256);
     assert.equal(receipt.coverDelivery,"submitted-not-platform-verified");
+    // Missing/changed cover approval is blocked before any network request.
+    calls.length=0;
+    await assert.rejects(executeApprovedPublication(dir,{...env,APPROVED_POST_JSON:JSON.stringify({content:"Reviewed proposed post",shareToFeed:true,isAiGenerated:true})}),/cover hash/);
+    assert.equal(calls.length,0);
+    const changed=Buffer.from(cover);changed[8]=0;
+    await fs.writeFile(path.join(itemDir,"cover.jpg"),changed);
+    await assert.rejects(executeApprovedPublication(dir,env),/exact approved JPEG/);
+    assert.equal(calls.length,0);
+    await fs.writeFile(path.join(itemDir,"cover.jpg"),cover);
     // A wrong owner hash is blocked before any network request, upload, or draft.
     calls.length=0;
     await assert.rejects(executeApprovedPublication(dir,{...env,APPROVED_VIDEO_SHA256:"0".repeat(64)}),/hashes do not match/);
