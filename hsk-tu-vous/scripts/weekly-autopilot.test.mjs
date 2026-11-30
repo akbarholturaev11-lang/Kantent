@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import {createHash} from "node:crypto";
 import { scheduledFor, nextWeekStart, packageDir, postJson, voiceFallbackReady } from "./weekly-autopilot.mjs";
 
 test("scheduledFor converts audience local time into the +08:00 calendar zone", () => {
@@ -34,6 +35,8 @@ test("postJson strips the metadata footer and sets platform settings", () => {
   write("review/ep/tg/tiktok/episode.json", {});
   const jpeg = Buffer.from([255,216,255,192,0,11,8,7,128,4,56,1,1,17,0,255,217]);
   for (const p of ["youtube","tiktok"]) fs.writeFileSync(path.join(root,"review/ep/tg",p,"cover.jpg"),jpeg);
+  const coverSha256=createHash("sha256").update(jpeg).digest("hex");
+  write("review/ep/tg/status.json",{platformPackages:Object.fromEntries(["youtube","tiktok"].map(platform=>[platform,{platform,coverSha256}]))});
   const yt = postJson({ root, date: "2026-11-23", language: "tg", platform: "youtube" });
   assert.equal(yt.coverBytes,jpeg.length); assert.match(yt.coverSha256,/^[a-f0-9]{64}$/);
   assert.equal(yt.content, "Caption line\n#hsk");
@@ -42,6 +45,10 @@ test("postJson strips the metadata footer and sets platform settings", () => {
   assert.equal(yt.scheduledFor, "2026-11-23T19:00:00+08:00");
   const tt = postJson({ root, date: "2026-11-23", language: "tg", platform: "tiktok" });
   assert.equal(tt.tiktokSettings.video_made_with_ai, true);
+  fs.writeFileSync(path.join(root,"review/ep/tg/tiktok/cover.jpg"),Buffer.concat([jpeg.subarray(0,-2),Buffer.from([0,255,217])]));
+  assert.throws(()=>postJson({root,date:"2026-11-23",language:"tg",platform:"tiktok"}),/exact approved JPEG/);
+  fs.rmSync(path.join(root,"review/ep/tg/status.json"));
+  assert.throws(()=>postJson({root,date:"2026-11-23",language:"tg",platform:"youtube"}),/ENOENT/);
   assert.throws(() => postJson({ root, date: "2026-11-24", language: "tg", platform: "tiktok" }), /no calendar item/);
 });
 

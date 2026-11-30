@@ -146,7 +146,7 @@ test("connection groups bind all 8 exact RU/TJ video targets without username-de
    assert.equal(target.accountId,id); assert.equal(target.credentialGroup,group);
    assert.equal(zernioRoute(lang,env,platform).secret,secret);
  }
- assert.equal(zernioTargetAccount("tg","tiktok",env).expectedUsername,"@hskai.ru");
+ assert.equal(zernioTargetAccount("tg","tiktok",env).expectedUsername,"@hskai.tj");
  assert.equal(telegramNewsRoute(env).accountId,"6ae1661bf80a20df8f31158e");
  assert.equal(telegramNewsRoute(env).secret,"ru-tiktok");
  assert.equal(telegramNewsRoute(env).expectedUsername,"hskaiapp");

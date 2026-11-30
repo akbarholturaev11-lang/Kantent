@@ -194,6 +194,7 @@ jobs:
           node --check scripts/zernio-approved-publish.mjs
           node --check scripts/zernio-approved-publish.test.mjs
           node --test scripts/gemini-word-recovery.test.mjs scripts/openrouter-voice.test.mjs scripts/voice-checkpoint.test.mjs scripts/voice-checkpoint-artifact.test.mjs scripts/voice-import-state.test.mjs scripts/voice-reuse-integration.test.mjs scripts/media-duration.test.mjs scripts/voice-caption-boundary.test.mjs scripts/caption-utils.test.mjs scripts/cue-timeline.test.mjs scripts/narrated-beat-state.test.mjs scripts/cta-current-registration.test.mjs scripts/both-allowed-state.test.mjs scripts/action-design-plan.test.mjs scripts/motion-design-plan.test.mjs scripts/promo-production.test.mjs scripts/platform-exports.test.mjs scripts/semantic-review-integration.test.mjs scripts/cta-mcp.test.mjs scripts/video-cover.test.mjs
+          node --test scripts/publication-ledger.test.mjs scripts/weekly-autopilot.test.mjs
           npm run check:consistency
       - name: Install FFmpeg and FFprobe for real synthetic MP4 tests
         run: |

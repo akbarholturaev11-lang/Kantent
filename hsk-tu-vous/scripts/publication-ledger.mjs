@@ -98,6 +98,7 @@ export function mappingsFromPackage(dir, experiments = null) {
       publishedAt: item.publishedAt ?? null,
       ctaExperimentId: item.ctaExperimentId ?? null,
       postPreviewSha256: item.postPreviewSha256 ?? null,
+      ...(item.coverSha256 !== undefined || item.coverDelivery !== undefined ? {coverSha256:item.coverSha256,coverDelivery:item.coverDelivery} : {}),
       creative: creativeRecord(platformEpisode, experiments),
       source: { provider: "Zernio", endpoint: item.resultVerifiedBy ?? "Zernio GET /v1/posts/{id}", localRequestId: item.localRequestId ?? null,
         sourceCommit: item.sourceCommit ?? null },
@@ -121,7 +122,7 @@ export function mergeLedger(registry, mappings) {
   for (const mapping of mappings) {
     const existing = records.find((record) => mapping.zernioPostId && record.zernioPostId === mapping.zernioPostId);
     if (!existing) { records.push(mapping); added.push(mapping.zernioPostId); continue; }
-    if (JSON.stringify(existing.content) !== JSON.stringify(mapping.content) || existing.videoSha256 !== mapping.videoSha256)
+    if (JSON.stringify(existing.content) !== JSON.stringify(mapping.content) || existing.videoSha256 !== mapping.videoSha256 || existing.accountId !== mapping.accountId || existing.platform !== mapping.platform)
       throw Error(`Zernio post ${mapping.zernioPostId} is recorded for different content or media; reconcile by hand.`);
     // Local receipts are an earlier snapshot. Replaying a scheduled receipt must
     // never downgrade a live published post or erase a provider-resolved native ID.
@@ -129,8 +130,11 @@ export function mergeLedger(registry, mappings) {
       throw Error(`Conflicting platform post ID for ${mapping.zernioPostId}`);
     if (existing.publishedAt && mapping.publishedAt && existing.publishedAt !== mapping.publishedAt)
       throw Error(`Conflicting publication timestamp for ${mapping.zernioPostId}`);
+    if (existing.coverSha256 && mapping.coverSha256 && existing.coverSha256 !== mapping.coverSha256)
+      throw Error(`Conflicting approved cover hash for ${mapping.zernioPostId}`);
     const next = {
       ...existing,
+      ...(!existing.coverSha256 && mapping.coverSha256 ? {coverSha256:mapping.coverSha256,coverDelivery:mapping.coverDelivery} : {}),
       status: existing.status === "published" ? "published" : mapping.status,
       platformPostId: existing.platformPostId ?? mapping.platformPostId,
       publishedAt: existing.publishedAt ?? mapping.publishedAt,
