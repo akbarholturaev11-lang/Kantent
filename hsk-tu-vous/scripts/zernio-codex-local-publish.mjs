@@ -14,7 +14,7 @@ import {
   verifyAccount, verifyTikTokCreatorSettings, writeReceipt,
 } from "./zernio-approved-publish.mjs";
 import {
-  validateApprovedIntent, publicationBody, safeSignedUploadUrl,
+  validateApprovedIntent, publicationBody, safeSignedUploadUrl, validateCoverIdentity,
   parseZernioPostReply,
 } from "./zernio-publication-core.mjs";
 import { zernioRoute, zernioTargetAccount } from "./video-credentials.mjs";
@@ -90,6 +90,7 @@ async function prepareUpload(env = process.env) {
   if (env.CODEX_LOCAL_PHASE !== "prepare") throw Error("Wrong phase for upload-ticket preparation.");
   const values = actionInputs(env);
   const { approval, approvedEnv } = approvalFrom(env, env.GITHUB_RUN_ID);
+  validateCoverIdentity(approval);
   if (String(approval.target.accountId) !== String(env.APPROVED_ACCOUNT_ID))
     throw Error("Target account differs from the canonical language/platform account.");
   const route = zernioRoute(approval.language, approvedEnv, approval.platform);
@@ -111,6 +112,16 @@ async function prepareUpload(env = process.env) {
   if (!Number.isInteger(expiresIn) || expiresIn < 60 || expiresIn > 3600)
     throw Error("Zernio returned an invalid or unsupported presigned-upload lifetime.");
 
+  const coverPresign = await jsonRequest(API_ROOT + "/media/presign", {
+    method: "POST", token: route.secret,
+    body: {filename: [values.episodeId, approval.language, approval.platform, "cover.jpg"].join("-"),
+      contentType: "image/jpeg", size: approval.coverBytes},
+  });
+  const coverUploadUrl = safeSignedUploadUrl(coverPresign.data?.uploadUrl);
+  const coverPublicUrl = safeZernioPublicUrl(coverPresign.data?.publicUrl);
+  const coverExpiresIn = Number(coverPresign.data?.expiresIn);
+  if (!Number.isInteger(coverExpiresIn) || coverExpiresIn < 60 || coverExpiresIn > 3600)
+    throw Error("Invalid cover presign lifetime.");
   const meta = buildLocalTicketMetadata({
     requestId: values.requestId,
     ticketRunId: env.GITHUB_RUN_ID,
@@ -123,6 +134,7 @@ async function prepareUpload(env = process.env) {
     credentialGroup: route.group,
     videoSha256: values.videoSha256,
     videoBytes: values.videoBytes,
+    coverSha256: approval.coverSha256, coverBytes: approval.coverBytes,
     postSha256: values.postSha256,
     contentHash: values.contentHash,
     ctaExperimentId: values.ctaExperimentId,
@@ -130,11 +142,11 @@ async function prepareUpload(env = process.env) {
     scheduledFor: approval.scheduledFor,
     mediaUrlSecretName: values.mediaUrlSecretName,
     createdAt: new Date().toISOString(),
-    uploadExpiresAt: new Date(Date.now() + expiresIn * 1000).toISOString(),
+    uploadExpiresAt: new Date(Date.now() + Math.min(expiresIn, coverExpiresIn) * 1000).toISOString(),
   });
-  meta.ticketMac = signLocalTicket(meta, publicUrl, route.secret);
+  meta.ticketMac = signLocalTicket(meta, publicUrl, route.secret, coverPublicUrl);
   const envelope = encryptTicket({
-    requestId: values.requestId, uploadUrl, publicUrl,
+    requestId: values.requestId, uploadUrl, publicUrl, coverUploadUrl, coverPublicUrl,
     uploadExpiresAt: meta.uploadExpiresAt,
   }, env.CODEX_LOCAL_RECIPIENT_PUBLIC_KEY);
   const out = env.CODEX_LOCAL_TICKET_DIR || "/tmp/codex-local-zernio-ticket";
@@ -159,9 +171,9 @@ async function verifyTicketRun(ticketRunId, expectedCommit, token) {
   return { sourceRunId: Number(ticketRunId), sourceCommit: data.head_sha, sourceUrl: data.html_url };
 }
 
-async function hashRemoteMedia(mediaUrl, expectedBytes) {
+async function hashRemoteMedia(mediaUrl, expectedBytes, mime = "video/mp4") {
   const response = await fetch(safeZernioPublicUrl(mediaUrl), {
-    headers: { Accept: "video/mp4" }, signal: AbortSignal.timeout(10 * 60 * 1000),
+    headers: { Accept: mime }, signal: AbortSignal.timeout(10 * 60 * 1000),
   });
   if (!response.ok || !response.body || new URL(response.url).hostname !== "media.zernio.com")
     throw Error("Zernio did not return the uploaded MP4 from the expected media host.");
@@ -245,12 +257,14 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
   const ticketRunId = String(env.CODEX_LOCAL_TICKET_RUN_ID ?? "");
   if (!/^[1-9]\d{6,15}$/.test(ticketRunId)) throw Error("A verified ticket workflow run ID is required.");
   const { approval, approvedEnv } = approvalFrom(env, ticketRunId);
+  validateCoverIdentity(approval);
   const meta = JSON.parse(await fs.readFile(path.join(ticketRoot, "metadata.json"), "utf8"));
   if (meta.schemaVersion !== 1 || meta.requestId !== values.requestId ||
       meta.ticketRunId !== ticketRunId || meta.sourceCommit !== env.GITHUB_SHA ||
       meta.episodeId !== values.episodeId || meta.language !== approval.language ||
       meta.platform !== approval.platform || meta.accountId !== approval.target.accountId ||
       meta.videoSha256 !== values.videoSha256 || meta.videoBytes !== values.videoBytes ||
+      meta.coverSha256 !== approval.coverSha256 || meta.coverBytes !== approval.coverBytes ||
       meta.postSha256 !== approval.postSha256 || meta.contentHash !== values.contentHash ||
       meta.ctaExperimentId !== values.ctaExperimentId || meta.mode !== approval.mode ||
       meta.scheduledFor !== approval.scheduledFor ||
@@ -258,9 +272,11 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
     throw Error("The local file, post preview or target differs from its exact prepared ticket.");
 
   const origin = await verifyTicketRun(ticketRunId, meta.sourceCommit, env.GITHUB_TOKEN);
-  const mediaUrl = safeZernioPublicUrl(env.CODEX_LOCAL_MEDIA_URL ?? "");
+  const mediaUrls = JSON.parse(env.CODEX_LOCAL_MEDIA_URL ?? "{}");
+  const mediaUrl = safeZernioPublicUrl(mediaUrls.video);
+  const coverUrl = safeZernioPublicUrl(mediaUrls.cover);
   const route = zernioRoute(approval.language, approvedEnv, approval.platform);
-  if (!ticketMacMatches(meta, mediaUrl, route.secret))
+  if (!ticketMacMatches(meta, mediaUrl, route.secret, coverUrl))
     throw Error("The temporary Zernio media URL does not match the signed upload ticket.");
   const expiresAt = Date.parse(meta.uploadExpiresAt);
   if (!Number.isFinite(expiresAt) || Date.now() > expiresAt + 5 * 60 * 1000)
@@ -274,10 +290,14 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
   if (remote.sha256 !== approval.videoSha256)
     throw Error("Downloaded Zernio media SHA-256 differs from the exact Codex-local preview.");
 
+  const remoteCover = await hashRemoteMedia(coverUrl, approval.coverBytes, "image/jpeg");
+  if (remoteCover.sha256 !== approval.coverSha256)
+    throw Error("Uploaded cover differs from the exact approved JPEG.");
+
   const postKey = "codex-" + createHash("sha256").update([
     values.episodeId, approval.language, approval.platform, approval.target.accountId,
     approval.videoSha256, approval.postSha256, approval.content, approval.mode,
-    approval.scheduledFor, JSON.stringify(approval.settings),
+    approval.scheduledFor, JSON.stringify(approval.settings), approval.coverSha256,
   ].join("\n")).digest("hex").slice(0, 56);
   const receiptBase = {
     sourceType: "codex-local",
@@ -295,6 +315,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
     approvedPlatformSettings: approval.settings,
     videoSha256: approval.videoSha256,
     postPreviewSha256: approval.postSha256,
+    coverSha256: approval.coverSha256, coverDelivery: "submitted-not-platform-verified",
     approvedCaptionSha256: createHash("sha256").update(approval.content).digest("hex"),
     approvedMode: approval.mode,
     approvedSchedule: approval.scheduledFor || null,
@@ -310,7 +331,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
   const created = await jsonRequest(API_ROOT + "/posts", {
     method: "POST", token: route.secret,
     headers: { "Idempotency-Key": postKey },
-    body: publicationBody(approval, mediaUrl),
+    body: publicationBody(approval, mediaUrl, coverUrl),
   });
   const rawId = created.data?.post?._id ?? created.data?.post?.id ?? null;
   if (!/^[a-f0-9]{24}$/.test(rawId ?? ""))
