@@ -24,13 +24,16 @@ test("owner-approved draft runs presign -> auth-free PUT -> one post -> status r
     const fakeVideo=Buffer.alloc(12000,7),postText="Reviewed proposed post\n\nТема: Example lesson\nПлатформа: instagram\nСтатус: package ready for manual review HSK AI\n";
     const videoHash=createHash("sha256").update(fakeVideo).digest("hex");
     const postHash=createHash("sha256").update(postText).digest("hex");
+    const cover=Buffer.from([255,216,255,192,0,11,8,7,128,4,56,1,1,17,0,255,217]);
+    const coverSha256=createHash("sha256").update(cover).digest("hex");
+    await fs.writeFile(path.join(itemDir,"cover.jpg"),cover);
     await fs.writeFile(path.join(itemDir,"video.mp4"),fakeVideo);
     await fs.writeFile(path.join(itemDir,"post.md"),postText);
     await fs.writeFile(path.join(dir,"manifest.json"),JSON.stringify({
       schemaVersion:1,episodeId:"er-vs-liang-cafe-20261026",sourceCommit:SOURCE,
       state:"rendered-pending-owner-approval",published:false,publicationAuthorized:false,
       languages:{ru:{instagram:{
-        video:"ru/instagram/video.mp4",sha256:videoHash,postSha256:postHash,
+        video:"ru/instagram/video.mp4",sha256:videoHash,postSha256:postHash,cover:"ru/instagram/cover.jpg",coverSha256,
         contentHash:"b".repeat(64),ctaExperimentId:"approved-cta-1"
       }}}
     }));
@@ -45,6 +48,14 @@ test("owner-approved draft runs presign -> auth-free PUT -> one post -> status r
           head_sha:SOURCE,html_url:"https://github.com/akbarholturaev11-lang/Kantent/actions/runs/40552075736"});
       if(pathname==="/api/v1/accounts")
         return response({accounts:[{_id:ID,platform:"instagram",username:"hskai.app",isActive:true}]});
+      if(pathname==="/api/v1/media/presign" && JSON.parse(options.body).contentType==="image/jpeg")
+        return response({uploadUrl:"https://example.r2.cloudflarestorage.com/temp/cover.jpg?X-Amz-Signature=mock",
+          publicUrl:"https://media.zernio.com/temp/cover.jpg"});
+      if(pathname==="/temp/cover.jpg" && method==="PUT")return new Response("",{status:200});
+      if(pathname==="/temp/cover.jpg" && method==="GET"){
+        const result=new Response(cover,{status:200,headers:{"Content-Type":"image/jpeg"}});
+        Object.defineProperty(result,"url",{value:String(url)});return result;
+      }
       if(pathname==="/api/v1/media/presign")
         return response({uploadUrl:"https://example.r2.cloudflarestorage.com/temp/lesson.mp4?X-Amz-Signature=mock",
           publicUrl:"https://media.zernio.com/temp/lesson.mp4"});
@@ -63,7 +74,7 @@ test("owner-approved draft runs presign -> auth-free PUT -> one post -> status r
       APPROVED_RUN_ID:"40552075736",APPROVED_LANGUAGE:"ru",APPROVED_PLATFORM:"instagram",
       APPROVED_MODE:"draft",APPROVED_ACCOUNT_ID:ID,
       APPROVED_VIDEO_SHA256:videoHash,APPROVED_POST_SHA256:postHash,
-      APPROVED_POST_JSON:'{"content":"Reviewed proposed post","shareToFeed":true,"isAiGenerated":true}',
+      APPROVED_POST_JSON:JSON.stringify({content:"Reviewed proposed post",shareToFeed:true,isAiGenerated:true,coverSha256,coverBytes:cover.length}),
       APPROVAL_CONFIRMATION:"SAVE_EXACT_VIDEO_AS_DRAFT",
       PUBLICATION_RECEIPT_DIR:path.join(temp,"receipt"),
     };
@@ -73,18 +84,22 @@ test("owner-approved draft runs presign -> auth-free PUT -> one post -> status r
     assert.deepEqual(calls.map(c=>c.method+" "+c.pathname),[
       "GET /repos/akbarholturaev11-lang/Kantent/actions/runs/40552075736",
       "GET /api/v1/accounts","POST /api/v1/media/presign",
-      "PUT /temp/lesson.mp4","POST /api/v1/posts","GET /api/v1/posts/"+POST_ID,
+      "PUT /temp/lesson.mp4","POST /api/v1/media/presign","PUT /temp/cover.jpg","GET /temp/cover.jpg","POST /api/v1/posts","GET /api/v1/posts/"+POST_ID,
     ]);
     assert.equal(calls[3].auth,null,"R2 PUT must not receive Zernio auth header");
-    assert.equal(calls[4].body.isDraft,true);
-    assert.equal(calls[4].body.publishNow,undefined);
-    assert.equal(calls[4].body.platforms[0].accountId,ID);
-    assert.equal(calls[4].body.platforms[0].platformSpecificData.isAiGenerated,true);
-    assert.match(calls[4].idempotency,/^hsk-[0-9a-f]{56}$/);
+    assert.equal(calls[7].body.isDraft,true);
+    assert.equal(calls[7].body.publishNow,undefined);
+    assert.equal(calls[7].body.platforms[0].accountId,ID);
+    assert.equal(calls[7].body.platforms[0].platformSpecificData.isAiGenerated,true);
+    assert.equal(calls[7].body.platforms[0].platformSpecificData.instagramThumbnail,"https://media.zernio.com/temp/cover.jpg");
+    assert.equal(calls[5].auth,null);
+    assert.match(calls[7].idempotency,/^hsk-[0-9a-f]{56}$/);
     const receipt=JSON.parse(await fs.readFile(path.join(temp,"receipt","receipt.json"),"utf8"));
     assert.equal(JSON.stringify(receipt).includes("mock-zernio-key"),false);
     assert.equal(receipt.zernioPostId,POST_ID);assert.equal(receipt.platformPostId,"17900000000000000");
     assert.equal(receipt.resultVerifiedBy,"Zernio GET /v1/posts/{id}");
+    assert.equal(receipt.coverSha256,coverSha256);
+    assert.equal(receipt.coverDelivery,"submitted-not-platform-verified");
     // A wrong owner hash is blocked before any network request, upload, or draft.
     calls.length=0;
     await assert.rejects(executeApprovedPublication(dir,{...env,APPROVED_VIDEO_SHA256:"0".repeat(64)}),/hashes do not match/);
