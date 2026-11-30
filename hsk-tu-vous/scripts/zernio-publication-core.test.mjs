@@ -131,11 +131,14 @@ test("refuse untrusted upload destinations, non-videos, cross-target artifact pa
 });
 
 test("verified cover routes to each platform without mutating approved settings",()=>{
- const jpeg=Buffer.from([255,216,255,217]);
+ const jpeg=Buffer.from([255,216,255,192,0,11,8,7,128,4,56,1,1,17,0,255,217]);
  const coverSha256=createHash("sha256").update(jpeg).digest("hex");
  const identity={coverSha256,coverBytes:jpeg.length};
  assert.deepEqual(assertCoverBytes(jpeg,identity),identity);
  assert.throws(()=>assertCoverBytes(Buffer.from([255,216,0,0]),identity));
+ const wrong=Buffer.from(jpeg);wrong[8]=0;
+ assert.throws(()=>assertCoverBytes(wrong,{coverSha256:createHash("sha256").update(wrong).digest("hex"),coverBytes:wrong.length}),/1080 x 1920/);
+ assert.equal(artifactAbsolutePath("/tmp/review","ru/instagram/cover.jpg"),"/tmp/review/ru/instagram/cover.jpg");
  const videoUrl="https://media.zernio.com/temp/video.mp4",coverUrl="https://media.zernio.com/temp/cover.jpg";
  for(const platform of ["instagram","youtube","facebook","tiktok"]){
    const approval={platform,mode:"draft",target:{accountId:"example"},content:"lesson",settings:platform==="tiktok"?{tiktokSettings:{allow_comment:true}}:{},...identity};
