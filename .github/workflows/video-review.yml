@@ -200,6 +200,37 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
           ffprobe -version | head -n 1
+      - name: Render genuine localized cover stills and profile-grid crops (no voice or publish)
+        if: github.event_name == 'pull_request'
+        run: |
+          mkdir -p /tmp/hsk-cover-qa
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs/promises';
+          import {renderVideoCover,planVideoCover} from './scripts/video-cover.mjs';
+          import {assertCoverBytes} from './scripts/zernio-publication-core.mjs';
+          const id='haishi-vs-huozhe-tea-20261113';
+          for (const [locale,prefix] of [['ru',''],['tg','locales/tg/']]) {
+            const episode=JSON.parse(await fs.readFile('content/'+prefix+'episodes/'+id+'.json','utf8'));
+            const plan=planVideoCover(episode);
+            if(!plan.background || plan.images.length!==2)throw Error('Expected existing genuine lesson art');
+            const output='/tmp/hsk-cover-qa/'+locale+'-9x16.jpg';
+            const result=await renderVideoCover({episode,output});
+            const bytes=await fs.readFile(output);
+            assertCoverBytes(bytes,{coverSha256:result.coverSha256,coverBytes:bytes.length});
+            console.log(locale,plan.title,plan.terms.join(' / '),result.coverSha256);
+          }
+          NODE
+          for lang in ru tg; do
+            ffmpeg -nostdin -v error -i "/tmp/hsk-cover-qa/$lang-9x16.jpg" -vf "crop=1080:1440:0:240,scale=270:360" -frames:v 1 "/tmp/hsk-cover-qa/$lang-grid-3x4.jpg"
+            ffmpeg -nostdin -v error -i "/tmp/hsk-cover-qa/$lang-9x16.jpg" -vf "crop=1080:1080:0:420,scale=270:270" -frames:v 1 "/tmp/hsk-cover-qa/$lang-grid-1x1.jpg"
+          done
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: hsk-cover-qa-${{ github.run_id }}
+          path: /tmp/hsk-cover-qa/*.jpg
+          if-no-files-found: error
+          retention-days: 7
       - name: Test exact-date safety, isolation and actual FFmpeg MP4/SRT verification
         run: node --test scripts/github-video-pipeline.test.mjs scripts/video-credentials.test.mjs scripts/zernio-publication-core.test.mjs scripts/zernio-approved-publish.test.mjs
 
