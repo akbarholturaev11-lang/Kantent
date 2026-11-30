@@ -106,12 +106,30 @@ export function validateCoverIdentity(raw) {
     throw Error("An exact approved JPEG cover SHA-256 and byte size are required.");
   return { coverSha256: raw.coverSha256, coverBytes: raw.coverBytes };
 }
+// Inspect the JPEG start-of-frame dimensions, not merely the file extension.
+function jpegDimensions(bytes) {
+  for (let i=2; i+4<=bytes.length;) {
+    if (bytes[i++]!==255) break;
+    while(bytes[i]===255)i++;
+    const marker=bytes[i++];
+    if(marker===0xda || marker===0xd9)break;
+    if(i+2>bytes.length)break;
+    const length=bytes.readUInt16BE(i);
+    if(length<2 || i+length>bytes.length)break;
+    if([0xc0,0xc1,0xc2].includes(marker) && length>=8)
+      return [bytes.readUInt16BE(i+5),bytes.readUInt16BE(i+3)];
+    i+=length;
+  }
+  return [];
+}
 export function assertCoverBytes(bytes, identity) {
   const approved = validateCoverIdentity(identity);
   if (bytes.length !== approved.coverBytes || bytes[0] !== 255 || bytes[1] !== 216 ||
       bytes[bytes.length - 2] !== 255 || bytes[bytes.length - 1] !== 217 ||
       createHash("sha256").update(bytes).digest("hex") !== approved.coverSha256)
     throw Error("Cover bytes do not match the exact approved JPEG.");
+  const [width,height]=jpegDimensions(bytes);
+  if(width!==1080 || height!==1920)throw Error("Cover must be a 1080 x 1920 JPEG.");
   return approved;
 }
 export function selectApprovedArtifact(manifest, approval) {
@@ -224,7 +242,7 @@ export function parseZernioPostReply(value, approval) {
 }
 
 export function artifactAbsolutePath(root, relative) {
-  const allowed = /^[a-z]{2}\/(?:instagram|youtube|tiktok|facebook)\/(?:video\.mp4|post\.md|captions\.srt)$/;
+  const allowed = /^[a-z]{2}\/(?:instagram|youtube|tiktok|facebook)\/(?:video\.mp4|post\.md|captions\.srt|cover\.jpg)$/;
   if (!allowed.test(relative)) throw Error("Unexpected artifact path");
   const resolved=path.resolve(root,relative);
   if (!resolved.startsWith(path.resolve(root)+path.sep))throw Error("Artifact escaped its root");
