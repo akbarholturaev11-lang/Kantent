@@ -99,11 +99,13 @@ export async function importOwnerFrame({id,name,source,root=ROOT}){
  if(path.resolve(source)===path.resolve(target))throw Error("Supply an independent staged input file.");
  const input=await fs.readFile(source);
  if(!input.length||input.length>30*1024*1024)throw Error("Invalid input image size.");
+ if(!((input[0]===255&&input[1]===216)||input.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))||(input.toString("ascii",0,4)==="RIFF"&&input.toString("ascii",8,12)==="WEBP")))throw Error("Supply JPEG, PNG or WebP image bytes.");
  const {prompt}=await framePrompt(manifest,asset);
  const tmp=await fs.mkdtemp(path.join(path.dirname(path.resolve(source)),".hsk-import-"));
  try{
   const jpg=path.join(tmp,"frame.jpg");
-  execFileSync("ffmpeg",["-v","error","-nostdin","-i",source,"-frames:v","1","-q:v","2",jpg],{stdio:["ignore","ignore","pipe"],timeout:60000});
+  const inputFile=path.join(tmp,"input-image");await fs.writeFile(inputFile,input);
+  execFileSync("ffmpeg",["-v","error","-nostdin","-i",inputFile,"-frames:v","1","-q:v","2",jpg],{stdio:["ignore","ignore","pipe"],timeout:60000});
   const [w,h]=execFileSync("ffprobe",["-v","error","-select_streams","v:0","-show_entries","stream=width,height","-of","csv=p=0",jpg],{timeout:30000}).toString().trim().split(",").map(Number);
   const [aw,ah]=asset.aspectRatio.split(":").map(Number);
   if(!w||!h||Math.abs(w/h-aw/ah)>0.03||Math.max(w,h)<(asset.aspectRatio==="1:1"?512:1500))throw Error("Image does not meet the frame aspect ratio/resolution.");
