@@ -2061,14 +2061,14 @@
       "accountId": "6a411e989d9472faae10a430",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b045d763a57833aa1ca940e",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "18005482952798161",
+      "status": "published",
       "videoSha256": "7c332abfbd1afa7ff5b28f247d9580e23fcfb77270728153f51ccc2871c20614",
       "approvedVideoSha256": "7c332abfbd1afa7ff5b28f247d9580e23fcfb77270728153f51ccc2871c20614",
       "approvedAt": "2026-11-23T15:34:45.775Z",
       "verifiedAt": "2026-11-23T15:36:24.726Z",
       "scheduledFor": "2026-11-28T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-11-28T13:02:30.477Z",
       "ctaExperimentId": "ticket-counter-zhang-20261128-series-v5-20261123",
       "postPreviewSha256": "335fdb0d46ef318a61dea93a623370c158ea40267d437650d8497ecd1ae69173",
       "creative": {
@@ -2086,8 +2086,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "65d690859152f390badc3dfa",
-        "sourceCommit": "664f21af2b812b9beae66fcd208ae676914fee49"
-      }
+        "sourceCommit": "664f21af2b812b9beae66fcd208ae676914fee49",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio_RU analytics_get_analytics",
+          "verifiedAt": "2026-11-30T01:05:04.000Z",
+          "accountId": "6a411e989d9472faae10a430",
+          "zernioPostId": "6b045d763a57833aa1ca940e"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DgSUIcfPUpu/"
     },
     {
       "content": {
@@ -2105,14 +2113,14 @@
       "accountId": "6ac96e053f8f4ffc10b0655f",
       "accountUsername": "hskai_app",
       "zernioPostId": "6b045eaeefbe825193358a97",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "xVBelW1i4LI",
+      "status": "published",
       "videoSha256": "7c332abfbd1afa7ff5b28f247d9580e23fcfb77270728153f51ccc2871c20614",
       "approvedVideoSha256": "7c332abfbd1afa7ff5b28f247d9580e23fcfb77270728153f51ccc2871c20614",
       "approvedAt": "2026-11-23T15:38:24.015Z",
       "verifiedAt": "2026-11-23T15:41:36.992Z",
       "scheduledFor": "2026-11-28T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-11-28T13:00:00.000Z",
       "ctaExperimentId": "ticket-counter-zhang-20261128-series-v5-20261123",
       "postPreviewSha256": "a33bcae5b1f7f7590c383eda916db9f40f5e2c996e39d41a152857b6d792aba1",
       "creative": {
@@ -2130,8 +2138,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "9fa4a75629d4127619b5e547",
-        "sourceCommit": "664f21af2b812b9beae66fcd208ae676914fee49"
-      }
+        "sourceCommit": "664f21af2b812b9beae66fcd208ae676914fee49",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio_RU analytics_get_analytics",
+          "verifiedAt": "2026-11-30T01:05:04.000Z",
+          "accountId": "6ac96e053f8f4ffc10b0655f",
+          "zernioPostId": "6b045eaeefbe825193358a97"
+        }
+      },
+      "platformPostUrl": "https://www.youtube.com/watch?v=xVBelW1i4LI"
     },
     {
       "content": {
@@ -2149,14 +2165,14 @@
       "accountId": "6ae16327a2845fbdb07e5ccb",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b045f6d364baba7bb94c0d1",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7713206328738598196",
+      "status": "published",
       "videoSha256": "bfa27605b555569087cdf823821300ddd872024c5a0d7ee88ffa575119d0a5ac",
       "approvedVideoSha256": "bfa27605b555569087cdf823821300ddd872024c5a0d7ee88ffa575119d0a5ac",
       "approvedAt": "2026-11-23T15:42:20.946Z",
       "verifiedAt": "2026-11-23T15:44:48.078Z",
       "scheduledFor": "2026-11-28T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-11-28T13:01:37.612Z",
       "ctaExperimentId": "ticket-counter-zhang-20261128-tiktok-cta-v1",
       "postPreviewSha256": "17b2846db6cd6c67f73fa3fda66e24ba0f9961bbaea141ec90be5bf34fc49934",
       "creative": {
@@ -2174,8 +2190,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "480199b8252edee6b64370be",
-        "sourceCommit": "664f21af2b812b9beae66fcd208ae676914fee49"
-      }
+        "sourceCommit": "664f21af2b812b9beae66fcd208ae676914fee49",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts",
+          "verifiedAt": "2026-11-30T01:05:04.000Z",
+          "accountId": "6ae16327a2845fbdb07e5ccb",
+          "zernioPostId": "6b045f6d364baba7bb94c0d1"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@hskai.app/video/7713206328738598196"
     },
     {
       "content": {
@@ -2193,14 +2217,14 @@
       "accountId": "6ae160123787e4c71b522d64",
       "accountUsername": "hskai.app-tj",
       "zernioPostId": "6b046227e870282f3fa3f526",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "uZc9xSAXFTg",
+      "status": "published",
       "videoSha256": "79c40a52957668284875e34b24a97d0a8366d1233253cc4a4fd6f8a9c1f6a9d0",
       "approvedVideoSha256": "79c40a52957668284875e34b24a97d0a8366d1233253cc4a4fd6f8a9c1f6a9d0",
       "approvedAt": "2026-11-23T15:54:39.885Z",
       "verifiedAt": "2026-11-23T15:56:25.825Z",
       "scheduledFor": "2026-11-28T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-11-28T11:00:00.000Z",
       "ctaExperimentId": "ticket-counter-zhang-20261128-series-v2-20261123",
       "postPreviewSha256": "74df8936eac88da1597559a355ca16e8dc58dfb38b16a0dfa88270611e6d8ff9",
       "creative": {
@@ -2218,8 +2242,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "0262aa16d7535c4d0a60fb1b",
-        "sourceCommit": "664f21af2b812b9beae66fcd208ae676914fee49"
-      }
+        "sourceCommit": "664f21af2b812b9beae66fcd208ae676914fee49",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts",
+          "verifiedAt": "2026-11-30T01:05:04.000Z",
+          "accountId": "6ae160123787e4c71b522d64",
+          "zernioPostId": "6b046227e870282f3fa3f526"
+        }
+      },
+      "platformPostUrl": "https://www.youtube.com/watch?v=uZc9xSAXFTg"
     },
     {
       "content": {
@@ -2238,13 +2270,13 @@
       "accountUsername": "Akbarholturaev",
       "zernioPostId": "6b0462af2322b2998be79fcc",
       "platformPostId": null,
-      "status": "scheduled",
+      "status": "published",
       "videoSha256": "79c40a52957668284875e34b24a97d0a8366d1233253cc4a4fd6f8a9c1f6a9d0",
       "approvedVideoSha256": "79c40a52957668284875e34b24a97d0a8366d1233253cc4a4fd6f8a9c1f6a9d0",
       "approvedAt": "2026-11-23T15:57:01.438Z",
       "verifiedAt": "2026-11-23T15:58:41.163Z",
       "scheduledFor": "2026-11-28T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-11-28T11:01:04.456Z",
       "ctaExperimentId": "ticket-counter-zhang-20261128-series-v2-20261123",
       "postPreviewSha256": "da66ee945f263cd9d8979f30c3edcb72d78acc74dff7634e910092c4ce4285ba",
       "creative": {
@@ -2262,8 +2294,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "74c5c8b81a4f336e9c67fb55",
-        "sourceCommit": "664f21af2b812b9beae66fcd208ae676914fee49"
-      }
+        "sourceCommit": "664f21af2b812b9beae66fcd208ae676914fee49",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post",
+          "verifiedAt": "2026-11-30T01:05:04.000Z",
+          "accountId": "6ae161de384955d3b3ff194b",
+          "zernioPostId": "6b0462af2322b2998be79fcc"
+        }
+      },
+      "platformPostUrl": "https://www.facebook.com/watch/?v=1490848553181272"
     },
     {
       "content": {
@@ -2281,14 +2321,14 @@
       "accountId": "6ae0f16205fd6f5357f8503d",
       "accountUsername": "hskai.apptj",
       "zernioPostId": "6b04639b2322b2998be7a2c0",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "17981293500140759",
+      "status": "published",
       "videoSha256": "79c40a52957668284875e34b24a97d0a8366d1233253cc4a4fd6f8a9c1f6a9d0",
       "approvedVideoSha256": "79c40a52957668284875e34b24a97d0a8366d1233253cc4a4fd6f8a9c1f6a9d0",
       "approvedAt": "2026-11-23T16:00:45.890Z",
       "verifiedAt": "2026-11-23T16:02:40.571Z",
       "scheduledFor": "2026-11-28T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-11-28T11:02:22.423Z",
       "ctaExperimentId": "ticket-counter-zhang-20261128-series-v2-20261123",
       "postPreviewSha256": "0e77b3beebecbace0478034942f9954c37f6920519d7815f717f41ff4de9d82d",
       "creative": {
@@ -2306,8 +2346,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "c0c80e31edc47511db5295de",
-        "sourceCommit": "664f21af2b812b9beae66fcd208ae676914fee49"
-      }
+        "sourceCommit": "664f21af2b812b9beae66fcd208ae676914fee49",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts",
+          "verifiedAt": "2026-11-30T01:05:04.000Z",
+          "accountId": "6ae0f16205fd6f5357f8503d",
+          "zernioPostId": "6b04639b2322b2998be7a2c0"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DgSGV_1xO88/"
     },
     {
       "content": {
