@@ -152,3 +152,24 @@ test("verified cover routes to each platform without mutating approved settings"
    assert.throws(()=>publicationBody(approval,videoUrl,"https://evil.example/cover.jpg"));
  }
 });
+
+test("encrypted local ticket binds both media URLs, both hashes, and cover size",async()=>{
+ const {buildLocalTicketMetadata,makeEphemeralTicketKeys,encryptTicket,decryptTicket,signLocalTicket,ticketMacMatches,localMediaSecretName}=await import("./zernio-local-transfer.mjs");
+ const requestId="1".repeat(24), videoUrl="https://media.zernio.com/temp/video.mp4", coverUrl="https://media.zernio.com/temp/cover.jpg";
+ const meta=buildLocalTicketMetadata({requestId,ticketRunId:"1234567",sourceCommit:"a".repeat(40),episodeId:"example",language:"ru",platform:"instagram",
+ accountId:"b".repeat(24),expectedUsername:"example",credentialGroup:"ru-primary",videoSha256:"c".repeat(64),videoBytes:12000,coverSha256:"d".repeat(64),coverBytes:17000,
+ postSha256:"e".repeat(64),contentHash:"f".repeat(64),ctaExperimentId:"cta-example",mode:"scheduled",scheduledFor:"2026-12-01T20:00:00+08:00",
+ mediaUrlSecretName:localMediaSecretName(requestId),createdAt:"2026-11-30T12:00:00Z",uploadExpiresAt:"2026-11-30T12:20:00Z"});
+ const key="test-only-key";
+ meta.ticketMac=signLocalTicket(meta,videoUrl,key,coverUrl);
+ assert.equal(ticketMacMatches(meta,videoUrl,key,coverUrl),true);
+ assert.equal(ticketMacMatches(meta,videoUrl,key,"https://media.zernio.com/temp/other.jpg"),false);
+ assert.equal(ticketMacMatches({...meta,coverSha256:"0".repeat(64)},videoUrl,key,coverUrl),false);
+ assert.equal(ticketMacMatches({...meta,coverBytes:17001},videoUrl,key,coverUrl),false);
+ assert.equal(ticketMacMatches(meta,"https://media.zernio.com/temp/other.mp4",key,coverUrl),false);
+ const keys=makeEphemeralTicketKeys();
+ const payload={requestId,publicUrl:videoUrl,coverPublicUrl:coverUrl,uploadUrl:"https://example.r2.cloudflarestorage.com/temp/video.mp4",coverUploadUrl:"https://example.r2.cloudflarestorage.com/temp/cover.jpg"};
+ const envelope=encryptTicket(payload,keys.publicKeyBase64);
+ assert.equal(JSON.stringify(envelope).includes(coverUrl),false);
+ assert.deepEqual(decryptTicket(envelope,keys.privateKeyPem),payload);
+});
