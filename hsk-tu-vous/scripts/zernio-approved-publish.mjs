@@ -100,6 +100,20 @@ export async function verifyAccount(token,target) {
   return {accountId:target.accountId,username:entry.username??null};
 }
 
+// Zernio documents that only the Business-app API delivers the cover without
+// stitching an extra frame into the exact reviewed MP4. Fail closed if the
+// live connection flavor is unknown or changes; account type is not API flavor.
+export async function verifyTikTokCoverConnection(token,target) {
+  const {data}=await jsonRequest(API_ROOT+"/accounts/"+encodeURIComponent(target.accountId),{token});
+  const entry=data?.account??data?.data??data;
+  if((entry?._id??entry?.id)!==target.accountId || entry?.platform!=="tiktok" ||
+     normalizeUsername(entry?.username)!==normalizeUsername(target.expectedUsername) ||
+     entry?.isActive!==true || entry?.needsReconnection===true ||
+     entry?.metadata?.apiFlavor!=="business")
+    throw Error("TikTok exact-cover delivery requires a verified active Business-app API connection; refuse provider frame stitching.");
+  return {apiFlavor:"business",coverMode:"separate-image-no-stitch"};
+}
+
 export async function verifyTikTokCreatorSettings(token, target, settings) {
   const {data}=await jsonRequest(API_ROOT+"/accounts/"+encodeURIComponent(target.accountId)+"/tiktok/creator-info?mediaType=video",{token});
   if(!Array.isArray(data?.privacyLevels) || !data?.postingLimits?.interactionSettings ||
@@ -184,6 +198,7 @@ export async function executeApprovedPublication(root,env=process.env) {
   const origin=await verifyReviewOrigin(approval.runId,manifest.sourceCommit,env.GITHUB_TOKEN);
   const zernio=zernioRoute(approval.language,env,approval.platform);
   const account=await verifyAccount(zernio.secret,{...approval.target,platform:approval.platform});
+  const verifiedTikTokCover=approval.platform==="tiktok" ? await verifyTikTokCoverConnection(zernio.secret,approval.target) : null;
   const verifiedTikTokSettings=approval.platform==="tiktok"
     ? await verifyTikTokCreatorSettings(zernio.secret,approval.target,approval.settings.tiktokSettings)
     : null;
@@ -200,6 +215,7 @@ export async function executeApprovedPublication(root,env=process.env) {
     ...(coverBytes ? {coverSha256:approval.coverSha256,coverDelivery:"submitted-not-platform-verified"} : {}),
     approvedCaptionSha256:createHash("sha256").update(approval.content).digest("hex"),
     ...(verifiedTikTokSettings?{verifiedTikTokSettings}:{}),
+    ...(verifiedTikTokCover?{verifiedTikTokCover}:{}),
     approvedMode:approval.mode,approvedSchedule:approval.scheduledFor||null,
     ...(approval.scheduledFor?{scheduledTimezone:"Asia/Shanghai"}:{}),
     approvedPlatformSettings:approval.settings,
