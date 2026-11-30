@@ -212,7 +212,7 @@ export async function executeApprovedPublication(root,env=process.env) {
     language:approval.language,platform:approval.platform,accountId:approval.target.accountId,
     connectedUsername:account.username,videoSha256:approval.videoSha256,
     postPreviewSha256:approval.postSha256,
-    ...(coverBytes ? {coverSha256:approval.coverSha256,coverDelivery:"submitted-not-platform-verified"} : {}),
+    ...(coverBytes ? {coverSha256:approval.coverSha256,coverDelivery:"validated-not-submitted"} : {}),
     approvedCaptionSha256:createHash("sha256").update(approval.content).digest("hex"),
     ...(verifiedTikTokSettings?{verifiedTikTokSettings}:{}),
     ...(verifiedTikTokCover?{verifiedTikTokCover}:{}),
@@ -228,11 +228,12 @@ export async function executeApprovedPublication(root,env=process.env) {
   };
   await writeReceipt(safeReceipt,env);
   const publicUrl=await uploadExactVideo(zernio.secret,expectedVideo,manifest.episodeId,approval.language,approval.platform);
-  await writeReceipt({...safeReceipt,state:"media-uploaded-post-not-created"},env);
   // This is the only social POST. Owner has supplied exact video and text hashes,
   // target, platform policy and mode, and typed a mode-specific confirmation.
   const coverUrl=coverBytes ? await uploadExactCover(zernio.secret,coverBytes,approval,manifest.episodeId) : undefined;
+  await writeReceipt({...safeReceipt,state:"media-uploaded-post-not-created",coverDelivery:"uploaded-not-submitted"},env);
   const payload=publicationBody(approval,publicUrl,coverUrl);
+  await writeReceipt({...safeReceipt,state:"post-request-started-needs-reconciliation",coverDelivery:"submission-outcome-unknown"},env);
   const created=await jsonRequest(API_ROOT+"/posts",{
     method:"POST",token:zernio.secret,
     headers:{"Idempotency-Key":idempotencyKey},
@@ -241,7 +242,7 @@ export async function executeApprovedPublication(root,env=process.env) {
   const rawId=created.data?.post?._id??created.data?.post?.id??null;
   if(!/^[a-f0-9]{24}$/.test(rawId??""))
     throw Error("Zernio create response did not return a real post ID. Check Zernio before retrying.");
-  await writeReceipt({...safeReceipt,state:"post-created-awaiting-verification",
+  await writeReceipt({...safeReceipt,state:"post-created-awaiting-verification",coverDelivery:"submitted-not-platform-verified",
     postId:rawId,zernioPostId:rawId,reportedStatus:created.data?.post?.status??null},env);
   // A 2xx or transient `publishing` response is not completion; verify this exact
   // post/account with GET until the approved mode reaches a terminal state.
@@ -263,7 +264,7 @@ export async function executeApprovedPublication(root,env=process.env) {
     await delay(5_000);
   }
   const validated=parseZernioPostReply({post:{...fromGet,status:fromGet?.status??readbackStatus}},approval);
-  const receipt={...safeReceipt,state:validated.status,postId:validated.postId,
+  const receipt={...safeReceipt,coverDelivery:"submitted-not-platform-verified",state:validated.status,postId:validated.postId,
     zernioPostId:validated.zernioPostId,platformPostId:validated.platformPostId,
     platformPostUrl:validated.platformPostUrl,publishedAt:validated.publishedAt,
     scheduledFor:validated.scheduledFor,platformStatus:validated.platformStatus,
