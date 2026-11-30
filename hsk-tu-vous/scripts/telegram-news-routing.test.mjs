@@ -58,7 +58,8 @@ test("static photo news has exactly four language-strict owner-authorized accoun
 test("latest MAIN Facebook TJ-only Zernio rule and independent video owner gate remain untouched",()=>{
   assert.equal(routes.videoDestinations.ru.platforms.facebook.zernioPublishingAuthorized,false);
   assert.equal(routes.videoDestinations.tg.platforms.facebook.zernioPublishingAuthorized,true);
-  assert.equal(routes.videoDestinations.tg.platforms.tiktok.account,"@hskai.ru");
+  assert.equal(routes.videoDestinations.tg.platforms.tiktok.account,"@hskai.tj");
+  assert.equal(routes.videoDestinations.tg.platforms.tiktok.verifiedAccountId,"6ae16064ecf91092adba7d68");
   assert.equal(routes.videoDestinations.ru.platforms.instagram.account,"@hskai.app");
   assert.equal(routes.videoDestinations.tg.platforms.instagram.account,"@hskai.apptj");
   assert.equal(news.socialNewsDistribution.videoPolicy.includes("owner-approval gates"),true);
