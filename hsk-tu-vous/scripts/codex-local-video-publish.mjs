@@ -242,7 +242,8 @@ async function assertCurrentMainCode() {
     "hsk-tu-vous/scripts/codex-local-video-publish.mjs",
     "hsk-tu-vous/scripts/zernio-codex-local-publish.mjs",
     "hsk-tu-vous/scripts/zernio-local-transfer.mjs",
-    "hsk-tu-vous/scripts/zernio-approved-publish.mjs"], {
+    "hsk-tu-vous/scripts/zernio-approved-publish.mjs",
+    "hsk-tu-vous/scripts/zernio-publication-core.mjs"], {
     cwd: REPOSITORY_ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
   }).trim();
   if (changed) throw Error("Commit and push the Codex-local handoff code to main before using it.");
