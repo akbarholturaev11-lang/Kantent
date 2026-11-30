@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 import {
   API_ROOT, exactCaptionFromPostPreview, jsonRequest, requestEnv,
-  verifyAccount, verifyTikTokCreatorSettings, writeReceipt,
+  verifyAccount, verifyTikTokCreatorSettings, verifyTikTokCoverConnection, writeReceipt,
 } from "./zernio-approved-publish.mjs";
 import {
   validateApprovedIntent, publicationBody, safeSignedUploadUrl, validateCoverIdentity,
@@ -95,8 +95,10 @@ async function prepareUpload(env = process.env) {
     throw Error("Target account differs from the canonical language/platform account.");
   const route = zernioRoute(approval.language, approvedEnv, approval.platform);
   const account = await verifyAccount(route.secret, approval.target);
-  if (approval.platform === "tiktok")
+  if (approval.platform === "tiktok") {
+    await verifyTikTokCoverConnection(route.secret, approval.target);
     await verifyTikTokCreatorSettings(route.secret, approval.target, approval.settings.tiktokSettings);
+  }
 
   safeTicketPublicKey(env.CODEX_LOCAL_RECIPIENT_PUBLIC_KEY);
   const presign = await jsonRequest(API_ROOT + "/media/presign", {
@@ -283,6 +285,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
     throw Error("The encrypted Zernio upload ticket expired; prepare a new one before posting.");
 
   const account = await verifyAccount(route.secret, approval.target);
+  const verifiedTikTokCover = approval.platform === "tiktok" ? await verifyTikTokCoverConnection(route.secret, approval.target) : null;
   const verifiedTikTokSettings = approval.platform === "tiktok"
     ? await verifyTikTokCreatorSettings(route.secret, approval.target, approval.settings.tiktokSettings)
     : null;
@@ -297,7 +300,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
   const postKey = "codex-" + createHash("sha256").update([
     values.episodeId, approval.language, approval.platform, approval.target.accountId,
     approval.videoSha256, approval.postSha256, approval.content, approval.mode,
-    approval.scheduledFor, JSON.stringify(approval.settings), approval.coverSha256,
+    approval.scheduledFor, JSON.stringify(approval.settings),
   ].join("\n")).digest("hex").slice(0, 56);
   const receiptBase = {
     sourceType: "codex-local",
@@ -326,6 +329,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
     approvalConfirmed: approval.ownerExplicitlyConfirmed,
     idempotencyKey: postKey,
     ...(verifiedTikTokSettings ? { verifiedTikTokSettings } : {}),
+    ...(verifiedTikTokCover ? { verifiedTikTokCover } : {}),
   };
   await writeReceipt({ ...receiptBase, state: "validated-owner-approval-awaiting-post" }, env);
   const created = await jsonRequest(API_ROOT + "/posts", {
