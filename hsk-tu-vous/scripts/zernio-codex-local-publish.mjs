@@ -318,7 +318,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
     approvedPlatformSettings: approval.settings,
     videoSha256: approval.videoSha256,
     postPreviewSha256: approval.postSha256,
-    coverSha256: approval.coverSha256, coverDelivery: "submitted-not-platform-verified",
+    coverSha256: approval.coverSha256, coverDelivery: "uploaded-not-submitted",
     approvedCaptionSha256: createHash("sha256").update(approval.content).digest("hex"),
     approvedMode: approval.mode,
     approvedSchedule: approval.scheduledFor || null,
@@ -332,6 +332,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
     ...(verifiedTikTokCover ? { verifiedTikTokCover } : {}),
   };
   await writeReceipt({ ...receiptBase, state: "validated-owner-approval-awaiting-post" }, env);
+  await writeReceipt({ ...receiptBase, state: "post-request-started-needs-reconciliation", coverDelivery:"submission-outcome-unknown" }, env);
   const created = await jsonRequest(API_ROOT + "/posts", {
     method: "POST", token: route.secret,
     headers: { "Idempotency-Key": postKey },
@@ -340,7 +341,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
   const rawId = created.data?.post?._id ?? created.data?.post?.id ?? null;
   if (!/^[a-f0-9]{24}$/.test(rawId ?? ""))
     throw Error("Zernio create response did not return a real post ID. Check Zernio before retrying.");
-  await writeReceipt({ ...receiptBase, state: "post-created-awaiting-verification",
+  await writeReceipt({ ...receiptBase, state: "post-created-awaiting-verification", coverDelivery:"submitted-not-platform-verified",
     postId: rawId, reportedStatus: created.data?.post?.status ?? null }, env);
   const stopAt = Date.now() + 120_000;
   let readbackPost;
@@ -364,7 +365,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
     post: { ...readbackPost, status: readbackPost?.status ?? readbackStatus },
   }, approval);
   const receipt = {
-    ...receiptBase, state: verified.status, postId: verified.postId,
+    ...receiptBase, coverDelivery:"submitted-not-platform-verified", state: verified.status, postId: verified.postId,
     zernioPostId: verified.zernioPostId,
     platformStatus: verified.platformStatus,
     platformPostId: verified.platformPostId, platformPostUrl: verified.platformPostUrl,
