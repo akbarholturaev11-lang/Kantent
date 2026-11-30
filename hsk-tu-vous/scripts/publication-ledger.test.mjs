@@ -121,3 +121,21 @@ test('serial receipt captures prospectively authored family without guessing his
  const tagged={...episode,storytelling:{...episode.storytelling,serialArc:{familyId:'mystery-clue'}}};
  assert.equal(creativeRecord(tagged).serialFamilyId,'mystery-clue');assert.equal(creativeRecord(episode).serialFamilyId,undefined);
 });
+
+test("verified cover evidence survives ledger sync without inventing history or platform visibility",()=>{
+ const coverSha256="d".repeat(64), coverDelivery="submitted-not-platform-verified";
+ const root=sandbox([receipt({coverSha256,coverDelivery}),receipt({platform:"youtube",zernioPostId:"6afbc4ae86f07caca87ae669"}),receipt({platform:"tiktok",zernioPostId:"6afbc506660b23b40d686be9",coverSha256,coverDelivery:"uploaded-not-submitted"})]);
+ try{
+  const first=syncPublicationLedger({root,write:true});
+  assert.equal(first.added.length,2);assert.match(first.skipped[0].reason,/cover receipt/);
+  const [record,legacy]=first.registry.records;
+  assert.equal(record.coverSha256,coverSha256);assert.equal(record.coverDelivery,coverDelivery);
+  assert.equal(legacy.coverSha256,undefined);assert.equal(legacy.coverDelivery,undefined);
+  assert.equal(syncPublicationLedger({root,write:true}).written,false);
+  const {coverSha256:ignoredHash,coverDelivery:ignoredDelivery,...old}=record;
+  const {registry}=mergeLedger({records:[old]},[record]);
+  assert.equal(registry.records[0].coverSha256,coverSha256);
+  assert.equal(mergeLedger(registry,[old]).registry.records[0].coverDelivery,coverDelivery);
+  assert.throws(()=>mergeLedger(registry,[{...record,coverSha256:"e".repeat(64)}]),/Conflicting approved cover hash/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
