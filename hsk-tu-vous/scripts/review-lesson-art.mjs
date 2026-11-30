@@ -66,12 +66,14 @@ export async function reviewLessonArt(episodeId, { episode = null, confirmVisual
     if (bytes) {
       frame.sha256 = sha256(bytes);
       if (bytes[0] !== 0xff || bytes[1] !== 0xd8) failures.push("not a JPEG");
-      const info = probe(file);
-      Object.assign(frame, info);
-      const minLong = asset.aspectRatio === "1:1" ? 512 : 1500;
+      try {
+        const info = probe(file);
+        Object.assign(frame, info);
+        const minLong = asset.aspectRatio === "1:1" ? 512 : 1500;
       if (Math.max(info.width, info.height) < minLong) failures.push(`resolution ${info.width}x${info.height} is below ${minLong} px on the long side`);
       if (Math.abs(info.width / info.height - ratio(asset.aspectRatio)) > 0.03) failures.push(`aspect ${info.width}x${info.height} does not match ${asset.aspectRatio}`);
-      if (info.lumaStdDev < 8) failures.push("frame is blank or near-flat");
+        if (info.lumaStdDev < 8) failures.push("frame is blank or near-flat");
+      } catch { failures.push("image cannot be decoded by FFmpeg/FFprobe"); }
       const record = provenance.assets?.[asset.name];
       if (!record) failures.push("no provenance record (run --record-codex after Codex saves it)");
       else {
