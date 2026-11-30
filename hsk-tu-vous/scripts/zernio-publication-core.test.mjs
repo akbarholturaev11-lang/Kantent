@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import {
- validateApprovedIntent,selectApprovedArtifact,publicationBody,
+ validateApprovedIntent,selectApprovedArtifact,publicationBody,assertCoverBytes,
  deterministicPostKey,safeSignedUploadUrl,parseZernioPostReply,artifactAbsolutePath,
 } from "./zernio-publication-core.mjs";
 
@@ -38,6 +39,7 @@ test("exact owner draft approval creates an unpublished Zernio draft payload",()
  assert.deepEqual(body.platforms,[{platform:"instagram",accountId:env.ZERNIO_RU_INSTAGRAM_ACCOUNT_ID,platformSpecificData:{shareToFeed:true,isAiGenerated:true}}]);
  assert.match(deterministicPostKey(manifest,a),/^hsk-[a-f0-9]{56}$/);
  assert.equal(deterministicPostKey(manifest,a),deterministicPostKey(manifest,a));
+ assert.equal(deterministicPostKey(manifest,a),deterministicPostKey(manifest,{...a,coverSha256:"c".repeat(64),coverBytes:9000}),"Adding a cover must not mint a new key for an existing publication intent");
 });
 test("owner confirmation, hashes, post copy and account ID cannot be bypassed",()=>{
  const variations=[
@@ -127,4 +129,48 @@ test("refuse untrusted upload destinations, non-videos, cross-target artifact pa
  assert.throws(()=>artifactAbsolutePath("/tmp/download","tg/telegram/video.mp4"),/Unexpected artifact path/);
  assert.throws(()=>publicationBody(validateApprovedIntent(fields,env),"https://evil.com/test.mp4"));
  assert.throws(()=>selectApprovedArtifact({...manifest,published:true},validateApprovedIntent(fields,env)));
+});
+
+test("verified cover routes to each platform without mutating approved settings",()=>{
+ const jpeg=Buffer.from([255,216,255,192,0,11,8,7,128,4,56,1,1,17,0,255,217]);
+ const coverSha256=createHash("sha256").update(jpeg).digest("hex");
+ const identity={coverSha256,coverBytes:jpeg.length};
+ assert.deepEqual(assertCoverBytes(jpeg,identity),identity);
+ assert.throws(()=>assertCoverBytes(Buffer.from([255,216,0,0]),identity));
+ const wrong=Buffer.from(jpeg);wrong[8]=0;
+ assert.throws(()=>assertCoverBytes(wrong,{coverSha256:createHash("sha256").update(wrong).digest("hex"),coverBytes:wrong.length}),/1080 x 1920/);
+ assert.equal(artifactAbsolutePath("/tmp/review","ru/instagram/cover.jpg"),"/tmp/review/ru/instagram/cover.jpg");
+ const videoUrl="https://media.zernio.com/temp/video.mp4",coverUrl="https://media.zernio.com/temp/cover.jpg";
+ for(const platform of ["instagram","youtube","facebook","tiktok"]){
+   const approval={platform,mode:"draft",target:{accountId:"example"},content:"lesson",settings:platform==="tiktok"?{tiktokSettings:{allow_comment:true}}:{},...identity};
+   const before=JSON.stringify(approval.settings);
+   const body=publicationBody(approval,videoUrl,coverUrl);
+   if(platform==="instagram")assert.equal(body.platforms[0].platformSpecificData.instagramThumbnail,coverUrl);
+   if(platform==="youtube"||platform==="facebook")assert.equal(body.mediaItems[0].thumbnail,coverUrl);
+   if(platform==="tiktok")assert.equal(body.tiktokSettings.video_cover_image_url,coverUrl);
+   assert.equal(JSON.stringify(approval.settings),before);
+   assert.throws(()=>publicationBody(approval,videoUrl));
+   assert.throws(()=>publicationBody(approval,videoUrl,"https://evil.example/cover.jpg"));
+ }
+});
+
+test("encrypted local ticket binds both media URLs, both hashes, and cover size",async()=>{
+ const {buildLocalTicketMetadata,makeEphemeralTicketKeys,encryptTicket,decryptTicket,signLocalTicket,ticketMacMatches,localMediaSecretName}=await import("./zernio-local-transfer.mjs");
+ const requestId="1".repeat(24), videoUrl="https://media.zernio.com/temp/video.mp4", coverUrl="https://media.zernio.com/temp/cover.jpg";
+ const meta=buildLocalTicketMetadata({requestId,ticketRunId:"1234567",sourceCommit:"a".repeat(40),episodeId:"example",language:"ru",platform:"instagram",
+ accountId:"b".repeat(24),expectedUsername:"example",credentialGroup:"ru-primary",videoSha256:"c".repeat(64),videoBytes:12000,coverSha256:"d".repeat(64),coverBytes:17000,
+ postSha256:"e".repeat(64),contentHash:"f".repeat(64),ctaExperimentId:"cta-example",mode:"scheduled",scheduledFor:"2026-12-01T20:00:00+08:00",
+ mediaUrlSecretName:localMediaSecretName(requestId),createdAt:"2026-11-30T12:00:00Z",uploadExpiresAt:"2026-11-30T12:20:00Z"});
+ const key="test-only-key";
+ meta.ticketMac=signLocalTicket(meta,videoUrl,key,coverUrl);
+ assert.equal(ticketMacMatches(meta,videoUrl,key,coverUrl),true);
+ assert.equal(ticketMacMatches(meta,videoUrl,key,"https://media.zernio.com/temp/other.jpg"),false);
+ assert.equal(ticketMacMatches({...meta,coverSha256:"0".repeat(64)},videoUrl,key,coverUrl),false);
+ assert.equal(ticketMacMatches({...meta,coverBytes:17001},videoUrl,key,coverUrl),false);
+ assert.equal(ticketMacMatches(meta,"https://media.zernio.com/temp/other.mp4",key,coverUrl),false);
+ const keys=makeEphemeralTicketKeys();
+ const payload={requestId,publicUrl:videoUrl,coverPublicUrl:coverUrl,uploadUrl:"https://example.r2.cloudflarestorage.com/temp/video.mp4",coverUploadUrl:"https://example.r2.cloudflarestorage.com/temp/cover.jpg"};
+ const envelope=encryptTicket(payload,keys.publicKeyBase64);
+ assert.equal(JSON.stringify(envelope).includes(coverUrl),false);
+ assert.deepEqual(decryptTicket(envelope,keys.privateKeyPem),payload);
 });

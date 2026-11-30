@@ -60,7 +60,7 @@ The owner approved the reusable-action presentation as the default for subsequen
 
 ## Video cover
 
-Every new video review package includes a dedicated vertical cover. It should make the topic recognizable before playback, including when cropped in a profile grid. Use one short title in the video's language and keep the title, teaching labels, and main subject within the central crop. Skip subtitles, pinyin, CTAs, hashtags, and any second headline.
+Every new video review package includes a dedicated vertical cover. It should make the topic recognizable before playback, including when cropped in a profile grid. Export 1080 × 1920 JPEG (9:16), at most 5 MiB. Use one high-contrast title in the video's language, preferably 2–5 words, with large text; keep the title, teaching labels, small HSK AI wordmark and main subject within the central crop. Check the full cover and centered 3:4 and 1:1 crops at phone grid size. Do not use a blurred opening frame or an unrelated sticker as the final cover. Skip subtitles, pinyin, CTAs, hashtags, and any second headline.
 
 For lessons and series parts, use the episode's own setting and meaningful objects. Show the exact Hanzi taught in the lesson on one or two Liquid Glass labels; use a paired layout only when a real comparison benefits from it. Give the original HSK AI panda an expression that fits the scene, using the app's exact vector and a registered pose. Keep its face and the lesson objects visible. For advertisements, use the actual product or story focal point; use a character only if it belongs to that story. Never use a CTA frame, unrelated stock art, or fabricated product UI as a cover.
 

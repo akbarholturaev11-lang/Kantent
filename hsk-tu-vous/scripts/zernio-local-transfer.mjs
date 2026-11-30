@@ -125,7 +125,7 @@ export function decryptTicket(envelope, privateKeyPem) {
   }
 }
 
-function ticketMacFields(meta, mediaUrl) {
+function ticketMacFields(meta, mediaUrl, coverUrl) {
   return {
     schemaVersion: meta.schemaVersion,
     requestId: meta.requestId,
@@ -148,17 +148,18 @@ function ticketMacFields(meta, mediaUrl) {
     createdAt: meta.createdAt,
     uploadExpiresAt: meta.uploadExpiresAt,
     mediaUrl,
+    ...(meta.coverSha256 ? { coverSha256: meta.coverSha256, coverBytes: meta.coverBytes, coverUrl: safeZernioPublicUrl(coverUrl) } : {}),
   };
 }
 
-export function signLocalTicket(meta, mediaUrl, connectionKey) {
-  const payload = ticketMacFields(meta, safeZernioPublicUrl(mediaUrl));
+export function signLocalTicket(meta, mediaUrl, connectionKey, coverUrl) {
+  const payload = ticketMacFields(meta, safeZernioPublicUrl(mediaUrl), coverUrl);
   return createHmac("sha256", connectionKey).update(JSON.stringify(payload)).digest("hex");
 }
 
-export function ticketMacMatches(meta, mediaUrl, connectionKey) {
+export function ticketMacMatches(meta, mediaUrl, connectionKey, coverUrl) {
   if (!/^[a-f0-9]{64}$/.test(meta?.ticketMac ?? "")) return false;
-  const expected = signLocalTicket(meta, mediaUrl, connectionKey);
+  const expected = signLocalTicket(meta, mediaUrl, connectionKey, coverUrl);
   const actual = Buffer.from(meta.ticketMac, "hex");
   const wanted = Buffer.from(expected, "hex");
   return actual.length === wanted.length && timingSafeEqual(actual, wanted);
@@ -178,6 +179,7 @@ export function buildLocalTicketMetadata(fields) {
     credentialGroup: String(fields.credentialGroup),
     videoSha256: String(fields.videoSha256),
     videoBytes: Number(fields.videoBytes),
+    ...(fields.coverSha256 ? {coverSha256: String(fields.coverSha256), coverBytes: Number(fields.coverBytes)} : {}),
     postSha256: String(fields.postSha256),
     contentHash: String(fields.contentHash),
     ctaExperimentId: String(fields.ctaExperimentId),
@@ -195,6 +197,7 @@ export function buildLocalTicketMetadata(fields) {
       !isSha256(meta.postSha256) || !isSha256(meta.contentHash) || !meta.ctaExperimentId ||
       !Number.isInteger(meta.videoBytes) || meta.videoBytes < 8_000 ||
       meta.videoBytes > MAX_LOCAL_VIDEO_BYTES ||
+      (meta.coverSha256 && (!isSha256(meta.coverSha256) || !Number.isInteger(meta.coverBytes) || meta.coverBytes < 4 || meta.coverBytes > 5*1024*1024)) ||
       !/^CODEX_ZERNIO_MEDIA_URL_[A-F0-9]{24}$/.test(meta.mediaUrlSecretName) ||
       !Number.isFinite(Date.parse(meta.createdAt)) ||
       !Number.isFinite(Date.parse(meta.uploadExpiresAt)))

@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { generateKeyPairSync, randomBytes } from "node:crypto";
-import { validateApprovedIntent } from "./zernio-publication-core.mjs";
+import { validateApprovedIntent, assertCoverBytes, validateCoverIdentity, safeSignedUploadUrl } from "./zernio-publication-core.mjs";
 import { exactCaptionFromPostPreview, requestEnv } from "./zernio-approved-publish.mjs";
 import { zernioTargetAccount } from "./video-credentials.mjs";
 import { LEDGER_PATH, syncPublicationLedger } from "./publication-ledger.mjs";
@@ -194,6 +194,15 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   };
   const raw = requestEnv(approvedEnv);
   const approval = validateApprovedIntent(raw, approvedEnv);
+  let coverBytes = null;
+  if (!reconcileRequestId || approval.coverSha256) {
+    validateCoverIdentity(approval);
+    if (platformStatus.coverSha256 !== approval.coverSha256)
+      throw Error("Approved cover differs from the registered platform review.");
+    const coverPath = pathInsideReview(platformStatus.cover ?? path.join(path.dirname(videoPath), "cover.jpg"), reviewDir, "platform cover path");
+    coverBytes = await fs.readFile(coverPath);
+    assertCoverBytes(coverBytes, approval);
+  }
   const preview = verifyPostPreview({
     postPreviewBase64, postSha256, approvedPostJson,
     extractCaption: exactCaptionFromPostPreview,
@@ -208,7 +217,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
     reviewDir, episode, status, platformStatus, platformEpisode,
     episodeId: episode.id, language, platform, accountId: account.accountId,
     expectedUsername: account.expectedUsername,
-    videoBytes, postBytes, postPreviewBase64, postSha256,
+    videoBytes, postBytes, postPreviewBase64, postSha256, coverBytes, coverSha256: approval.coverSha256,
     approvedPostJson: JSON.stringify(preview.details),
     approvedCaptionSha256: sha256(Buffer.from(approval.content, "utf8")),
     approvedPlatformSettings: approval.settings,
@@ -233,7 +242,8 @@ async function assertCurrentMainCode() {
     "hsk-tu-vous/scripts/codex-local-video-publish.mjs",
     "hsk-tu-vous/scripts/zernio-codex-local-publish.mjs",
     "hsk-tu-vous/scripts/zernio-local-transfer.mjs",
-    "hsk-tu-vous/scripts/zernio-approved-publish.mjs"], {
+    "hsk-tu-vous/scripts/zernio-approved-publish.mjs",
+    "hsk-tu-vous/scripts/zernio-publication-core.mjs"], {
     cwd: REPOSITORY_ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
   }).trim();
   if (changed) throw Error("Commit and push the Codex-local handoff code to main before using it.");
@@ -331,6 +341,7 @@ async function savePublicationRecord(data, receipt) {
     approvalConfirmed: receipt.approvalConfirmed === true,
     approvedAt: receipt.approvalRecordedAt ?? receipt.updatedAt ?? now,
     postPreviewSha256: data.postSha256,
+    ...(receipt.coverSha256 ? {coverSha256: receipt.coverSha256, coverDelivery: receipt.coverDelivery} : {}),
     ...(receipt.approvedCaptionSha256 ? { approvedCaptionSha256: receipt.approvedCaptionSha256 } :
       existing?.approvedCaptionSha256 ? { approvedCaptionSha256: existing.approvedCaptionSha256 } : {}),
     ...(receipt.approvedPlatformSettings ? { approvedPlatformSettings: receipt.approvedPlatformSettings } :
@@ -394,7 +405,7 @@ async function finishFromPublishRun({ data, state, localStatePath, requestId, te
   if (receipt.sourceType !== "codex-local" || receipt.localRequestId !== requestId ||
       receipt.videoSha256 !== data.videoSha256 || receipt.postPreviewSha256 !== data.postSha256 ||
       receipt.accountId !== data.accountId || receipt.language !== data.language ||
-      receipt.platform !== data.platform || !receipt.postId)
+      receipt.platform !== data.platform || (data.coverSha256 && receipt.coverSha256 !== data.coverSha256) || !receipt.postId)
     throw Error("Zernio audit receipt does not match this local video request.");
   const saved = await savePublicationRecord(data, {
     ...receipt,
@@ -435,7 +446,7 @@ async function reconcileLocalPublication(opts) {
   const state = JSON.parse(await fs.readFile(localStatePath, "utf8"));
   if (state.status !== "post-dispatched-needs-reconciliation" || state.requestId !== requestId ||
       state.platform !== data.platform || state.language !== data.language || state.accountId !== data.accountId ||
-      state.videoSha256 !== data.videoSha256 || state.postSha256 !== data.postSha256)
+      state.videoSha256 !== data.videoSha256 || state.postSha256 !== data.postSha256 || state.coverSha256 !== data.coverSha256)
     throw Error("Only a matching post-dispatched-needs-reconciliation state can be reconciled.");
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "hsk-codex-zernio-"));
   try {
@@ -465,7 +476,7 @@ async function runLocalPublication(opts) {
     sourceType: "codex-local", requestId, episodeId: data.episodeId,
     language: data.language, platform: data.platform, accountId: data.accountId,
     accountName: data.expectedUsername,
-    videoSha256: data.videoSha256, postSha256: data.postSha256,
+    videoSha256: data.videoSha256, postSha256: data.postSha256, coverSha256: data.coverSha256,
     contentHash: data.contentHash, ctaExperimentId: data.ctaExperimentId,
     approvedCaptionSha256: data.approvedCaptionSha256,
     approvedPlatformSettings: data.approvedPlatformSettings,
@@ -515,6 +526,7 @@ async function runLocalPublication(opts) {
         meta.language !== data.language || meta.platform !== data.platform ||
         meta.accountId !== data.accountId || meta.videoSha256 !== data.videoSha256 ||
         meta.videoBytes !== data.videoBytes.length || meta.postSha256 !== data.postSha256 ||
+        meta.coverSha256 !== data.coverSha256 || meta.coverBytes !== data.coverBytes.length ||
         meta.contentHash !== data.contentHash || meta.ctaExperimentId !== data.ctaExperimentId ||
         meta.mode !== data.mode || meta.scheduledFor !== data.scheduledFor ||
         meta.mediaUrlSecretName !== mediaUrlSecretName || ticket.requestId !== requestId ||
@@ -524,6 +536,9 @@ async function runLocalPublication(opts) {
     if (!Number.isFinite(expiresAt) || Date.now() > expiresAt - 30_000)
       throw Error("Zernio upload ticket is expired or too close to expiry; stop before upload.");
     const mediaUrl = safeZernioPublicUrl(ticket.publicUrl);
+    const coverUrl = safeZernioPublicUrl(ticket.coverPublicUrl);
+    const coverUploadUrl = safeSignedUploadUrl(ticket.coverUploadUrl);
+    assertCoverBytes(data.coverBytes, {coverSha256: data.coverSha256, coverBytes: meta.coverBytes});
     if (sha256(data.videoBytes) !== data.videoSha256)
       throw Error("Local MP4 changed after review; stop before upload.");
 
@@ -539,12 +554,14 @@ async function runLocalPublication(opts) {
         "; no post was created.");
     });
     if (!uploaded.ok) throw Error("Zernio presigned upload failed (HTTP " + uploaded.status + "); no post was created.");
+    const coverUploaded = await fetch(coverUploadUrl, {method: "PUT", headers: {"Content-Type": "image/jpeg"}, body: data.coverBytes, signal: AbortSignal.timeout(120000)});
+    if (!coverUploaded.ok) throw Error("Cover upload failed; no post was created.");
     mediaUploaded = true;
     state.status = "media-uploaded-post-not-yet-created";
     await writeLocalState(localStatePath, state);
 
     gh(["secret", "set", mediaUrlSecretName, "--repo", REPOSITORY], {
-      input: mediaUrl + "\n", timeout: 30_000,
+      input: JSON.stringify({video: mediaUrl, cover: coverUrl}) + "\n", timeout: 30_000,
     });
     secretCreated = true;
     const publishInputs = {

@@ -11,6 +11,8 @@
  *        for scripts/codex-local-video-publish.mjs under the standing approval
  */
 import fs from "node:fs";
+import { createHash } from "node:crypto";
+import { assertCoverBytes } from "./zernio-publication-core.mjs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { addCalendarDays, calendarWeekday, contentTypeOf } from "./content-schedule.mjs";
@@ -108,7 +110,10 @@ export function postJson({ root = ROOT, date, language, platform }) {
       : platform === "tiktok" ? { tiktokSettings: { privacy_level: "PUBLIC_TO_EVERYONE", allow_comment: true, allow_duet: false, allow_stitch: false,
           content_preview_confirmed: true, express_consent_given: true, video_made_with_ai: true, commercialContentType: "none" } }
         : {};
-  return { content, ...settings, scheduledFor: scheduledFor(date, autopilot.publishTimes.default[language]) };
+  const cover = fs.readFileSync(path.join(dir, "cover.jpg"));
+  const coverIdentity = {coverSha256: createHash("sha256").update(cover).digest("hex"), coverBytes: cover.length};
+  assertCoverBytes(cover, coverIdentity);
+  return { content, ...settings, ...coverIdentity, scheduledFor: scheduledFor(date, autopilot.publishTimes.default[language]) };
 }
 
 /** Whether the owner-approved OpenRouter voice fallback is configured (names only; values are never read out). */

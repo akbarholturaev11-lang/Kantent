@@ -32,7 +32,10 @@ test("postJson strips the metadata footer and sets platform settings", () => {
   write("review/ep/tg/youtube/episode.json", { title: "Ю".repeat(150) });
   write("review/ep/tg/tiktok/post.md", "Other\n\nМавзӯъ: x");
   write("review/ep/tg/tiktok/episode.json", {});
+  const jpeg = Buffer.from([255,216,255,192,0,11,8,7,128,4,56,1,1,17,0,255,217]);
+  for (const p of ["youtube","tiktok"]) fs.writeFileSync(path.join(root,"review/ep/tg",p,"cover.jpg"),jpeg);
   const yt = postJson({ root, date: "2026-11-23", language: "tg", platform: "youtube" });
+  assert.equal(yt.coverBytes,jpeg.length); assert.match(yt.coverSha256,/^[a-f0-9]{64}$/);
   assert.equal(yt.content, "Caption line\n#hsk");
   assert.equal(yt.title.length, 100);
   assert.equal(yt.containsSyntheticMedia, true);

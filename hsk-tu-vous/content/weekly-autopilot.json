@@ -23,7 +23,8 @@
       "registered CTA and verified kept CTA voice",
       "Gemini voice with STT-verified word timestamps (never guessed)",
       "cue timeline, render gates and node scripts/mix-check.mjs pass",
-      "the agent looked at cue frames of every final MP4 (EDITING_SPEC.md#review-before-delivery)"
+      "the agent looked at cue frames of every final MP4 (EDITING_SPEC.md#review-before-delivery)",
+      "exact localized cover.jpg reviewed at phone and profile-grid crops (EDITING_SPEC.md#video-cover), SHA-256 included in approved post JSON; report cover delivery separately from platform-visible verification"
     ]
   },
   "publishTimes": {

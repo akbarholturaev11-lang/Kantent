@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
 import { zernioRoute } from "./video-credentials.mjs";
 import {
-  validateApprovedIntent,selectApprovedArtifact,publicationBody,
+  validateApprovedIntent,selectApprovedArtifact,publicationBody,assertCoverBytes,
   deterministicPostKey,safeSignedUploadUrl,parseZernioPostReply,artifactAbsolutePath,
 } from "./zernio-publication-core.mjs";
 
@@ -31,7 +31,7 @@ export function requestEnv(env) {
   if (!details || typeof details !== "object" || Array.isArray(details))
     throw Error("approved_post_json must be one JSON object.");
   if (Object.keys(details).some(key => !["content","title","visibility","madeForKids",
-    "containsSyntheticMedia","shareToFeed","isAiGenerated","tiktokSettings","scheduledFor"].includes(key)))
+    "containsSyntheticMedia","shareToFeed","isAiGenerated","tiktokSettings","scheduledFor","coverSha256","coverBytes"].includes(key)))
     throw Error("approved_post_json has unsupported fields.");
   return {
     runId: env.APPROVED_RUN_ID, language: env.APPROVED_LANGUAGE,
@@ -43,7 +43,7 @@ export function requestEnv(env) {
     containsSyntheticMedia: details.containsSyntheticMedia,
     shareToFeed: details.shareToFeed,
     isAiGenerated: details.isAiGenerated,
-    tiktokSettings: details.tiktokSettings,
+    tiktokSettings: details.tiktokSettings, coverSha256: details.coverSha256, coverBytes: details.coverBytes,
     scheduledFor: details.scheduledFor ?? "", accountId: env.APPROVED_ACCOUNT_ID,
   };
 }
@@ -100,6 +100,20 @@ export async function verifyAccount(token,target) {
   return {accountId:target.accountId,username:entry.username??null};
 }
 
+// Zernio documents that only the Business-app API delivers the cover without
+// stitching an extra frame into the exact reviewed MP4. Fail closed if the
+// live connection flavor is unknown or changes; account type is not API flavor.
+export async function verifyTikTokCoverConnection(token,target) {
+  const {data}=await jsonRequest(API_ROOT+"/accounts/"+encodeURIComponent(target.accountId),{token});
+  const entry=data?.account??data?.data??data;
+  if((entry?._id??entry?.id)!==target.accountId || entry?.platform!=="tiktok" ||
+     normalizeUsername(entry?.username)!==normalizeUsername(target.expectedUsername) ||
+     entry?.isActive!==true || entry?.needsReconnection===true ||
+     entry?.metadata?.apiFlavor!=="business")
+    throw Error("TikTok exact-cover delivery requires a verified active Business-app API connection; refuse provider frame stitching.");
+  return {apiFlavor:"business",coverMode:"separate-image-no-stitch"};
+}
+
 export async function verifyTikTokCreatorSettings(token, target, settings) {
   const {data}=await jsonRequest(API_ROOT+"/accounts/"+encodeURIComponent(target.accountId)+"/tiktok/creator-info?mediaType=video",{token});
   if(!Array.isArray(data?.privacyLevels) || !data?.postingLimits?.interactionSettings ||
@@ -140,6 +154,20 @@ async function uploadExactVideo(token,video,episodeId,language,platform) {
   return data.publicUrl;
 }
 
+async function uploadExactCover(token, bytes, approval, episodeId) {
+  assertCoverBytes(bytes, approval);
+  const {data}=await jsonRequest(API_ROOT+"/media/presign",{
+    method:"POST",token,body:{filename:[episodeId,approval.language,approval.platform,"cover.jpg"].join("-"),contentType:"image/jpeg",size:bytes.length}});
+  const uploadUrl=safeSignedUploadUrl(data?.uploadUrl);
+  if(!/^https:\/\/media\.zernio\.com\//.test(data?.publicUrl??"")) throw Error("Unexpected cover URL.");
+  const result=await fetch(uploadUrl,{method:"PUT",headers:{"Content-Type":"image/jpeg"},body:bytes,signal:AbortSignal.timeout(120000)});
+  if(!result.ok)throw Error("Cover upload failed; no post was created.");
+  const remote=await fetch(data.publicUrl,{signal:AbortSignal.timeout(120000)});
+  if(!remote.ok || new URL(remote.url).hostname!=="media.zernio.com")throw Error("Cover readback failed; no post was created.");
+  assertCoverBytes(Buffer.from(await remote.arrayBuffer()), approval);
+  return data.publicUrl;
+}
+
 export async function writeReceipt(value,env=process.env) {
   const receiptDir=env.PUBLICATION_RECEIPT_DIR || "/tmp/hsk-zernio-receipt";
   await fs.mkdir(receiptDir,{recursive:true});
@@ -157,6 +185,9 @@ export async function executeApprovedPublication(root,env=process.env) {
   const expectedVideo=artifactAbsolutePath(root,chosen.videoRel);
   const expectedPost=artifactAbsolutePath(root,chosen.postRel);
   const [videoBytes,postBytes]=await Promise.all([fs.readFile(expectedVideo),fs.readFile(expectedPost)]);
+  if(!chosen.coverRel) throw Error("New video publication requires the exact reviewed cover; regenerate/review the package first.");
+  const coverBytes=await fs.readFile(artifactAbsolutePath(root,chosen.coverRel));
+  assertCoverBytes(coverBytes,approval);
   const videoHash=createHash("sha256").update(videoBytes).digest("hex");
   const postHash=createHash("sha256").update(postBytes).digest("hex");
   if(videoHash!==approval.videoSha256 || postHash!==approval.postSha256)
@@ -167,6 +198,7 @@ export async function executeApprovedPublication(root,env=process.env) {
   const origin=await verifyReviewOrigin(approval.runId,manifest.sourceCommit,env.GITHUB_TOKEN);
   const zernio=zernioRoute(approval.language,env,approval.platform);
   const account=await verifyAccount(zernio.secret,{...approval.target,platform:approval.platform});
+  const verifiedTikTokCover=approval.platform==="tiktok" ? await verifyTikTokCoverConnection(zernio.secret,approval.target) : null;
   const verifiedTikTokSettings=approval.platform==="tiktok"
     ? await verifyTikTokCreatorSettings(zernio.secret,approval.target,approval.settings.tiktokSettings)
     : null;
@@ -180,8 +212,10 @@ export async function executeApprovedPublication(root,env=process.env) {
     language:approval.language,platform:approval.platform,accountId:approval.target.accountId,
     connectedUsername:account.username,videoSha256:approval.videoSha256,
     postPreviewSha256:approval.postSha256,
+    ...(coverBytes ? {coverSha256:approval.coverSha256,coverDelivery:"validated-not-submitted"} : {}),
     approvedCaptionSha256:createHash("sha256").update(approval.content).digest("hex"),
     ...(verifiedTikTokSettings?{verifiedTikTokSettings}:{}),
+    ...(verifiedTikTokCover?{verifiedTikTokCover}:{}),
     approvedMode:approval.mode,approvedSchedule:approval.scheduledFor||null,
     ...(approval.scheduledFor?{scheduledTimezone:"Asia/Shanghai"}:{}),
     approvedPlatformSettings:approval.settings,
@@ -194,10 +228,12 @@ export async function executeApprovedPublication(root,env=process.env) {
   };
   await writeReceipt(safeReceipt,env);
   const publicUrl=await uploadExactVideo(zernio.secret,expectedVideo,manifest.episodeId,approval.language,approval.platform);
-  await writeReceipt({...safeReceipt,state:"media-uploaded-post-not-created"},env);
   // This is the only social POST. Owner has supplied exact video and text hashes,
   // target, platform policy and mode, and typed a mode-specific confirmation.
-  const payload=publicationBody(approval,publicUrl);
+  const coverUrl=coverBytes ? await uploadExactCover(zernio.secret,coverBytes,approval,manifest.episodeId) : undefined;
+  await writeReceipt({...safeReceipt,state:"media-uploaded-post-not-created",coverDelivery:"uploaded-not-submitted"},env);
+  const payload=publicationBody(approval,publicUrl,coverUrl);
+  await writeReceipt({...safeReceipt,state:"post-request-started-needs-reconciliation",coverDelivery:"submission-outcome-unknown"},env);
   const created=await jsonRequest(API_ROOT+"/posts",{
     method:"POST",token:zernio.secret,
     headers:{"Idempotency-Key":idempotencyKey},
@@ -206,7 +242,7 @@ export async function executeApprovedPublication(root,env=process.env) {
   const rawId=created.data?.post?._id??created.data?.post?.id??null;
   if(!/^[a-f0-9]{24}$/.test(rawId??""))
     throw Error("Zernio create response did not return a real post ID. Check Zernio before retrying.");
-  await writeReceipt({...safeReceipt,state:"post-created-awaiting-verification",
+  await writeReceipt({...safeReceipt,state:"post-created-awaiting-verification",coverDelivery:"submitted-not-platform-verified",
     postId:rawId,zernioPostId:rawId,reportedStatus:created.data?.post?.status??null},env);
   // A 2xx or transient `publishing` response is not completion; verify this exact
   // post/account with GET until the approved mode reaches a terminal state.
@@ -228,7 +264,7 @@ export async function executeApprovedPublication(root,env=process.env) {
     await delay(5_000);
   }
   const validated=parseZernioPostReply({post:{...fromGet,status:fromGet?.status??readbackStatus}},approval);
-  const receipt={...safeReceipt,state:validated.status,postId:validated.postId,
+  const receipt={...safeReceipt,coverDelivery:"submitted-not-platform-verified",state:validated.status,postId:validated.postId,
     zernioPostId:validated.zernioPostId,platformPostId:validated.platformPostId,
     platformPostUrl:validated.platformPostUrl,publishedAt:validated.publishedAt,
     scheduledFor:validated.scheduledFor,platformStatus:validated.platformStatus,
