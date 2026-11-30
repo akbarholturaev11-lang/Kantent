@@ -11,7 +11,6 @@
  *        for scripts/codex-local-video-publish.mjs under the standing approval
  */
 import fs from "node:fs";
-import { createHash } from "node:crypto";
 import { assertCoverBytes } from "./zernio-publication-core.mjs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -60,6 +59,17 @@ export function packageDir(root, id, language, platform) {
   return path.join(root, "review", id, ...(language === "ru" ? [] : [language]), ...platformPart);
 }
 
+// The registered package hash, not a newly calculated hash alone, is the review identity.
+export function reviewedCoverIdentity(root,id,language,platform) {
+  const base=packageDir(root,id,language,"instagram");
+  const dir=packageDir(root,id,language,platform);
+  const status=readJson(path.join(base,"status.json"));
+  const registered=status.platformPackages?.[platform];
+  if(registered?.platform!==platform || !/^[a-f0-9]{64}$/.test(registered.coverSha256??""))
+    throw Error("Missing registered review cover for "+language+"/"+platform);
+  const cover=fs.readFileSync(path.join(dir,"cover.jpg"));
+  return assertCoverBytes(cover,{coverSha256:registered.coverSha256,coverBytes:cover.length});
+}
 export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
   const calendar = readJson(path.join(root, "content", "calendar.json"));
   const autopilot = readJson(path.join(root, "content", "weekly-autopilot.json"));
@@ -81,9 +91,12 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
           const targets = Object.entries(destinations[language]?.platforms ?? {}).map(([platform, spec]) => {
             const dir = packageDir(root, item.id, language, platform);
             const scheduled = ledger.find((r) => r.content?.id === item.id && r.content?.language === language && r.platform === platform);
+            let coverReady=false,coverBlocker=null;
+            try {reviewedCoverIdentity(root,item.id,language,platform);coverReady=true;} catch(error) {coverBlocker=error.message;}
             return { platform, account: spec.account, auto: spec.zernioPublishingAuthorized === true,
               stage: tryJson(path.join(dir, "status.json"))?.stage ?? null, video: fs.existsSync(path.join(dir, "video.mp4")),
               scheduledFor: scheduledFor(date, autopilot.publishTimes.default[language]),
+              coverReady, coverBlocker, coverSha256:scheduled?.coverSha256??null, coverDelivery:scheduled?.coverDelivery??null,
               zernioPostId: scheduled?.zernioPostId ?? null };
           });
           return [language, { stage: tryJson(path.join(root, "review", item.id, "languages-status.json"))?.variants?.[language]?.stage ?? null, targets }];
@@ -110,9 +123,7 @@ export function postJson({ root = ROOT, date, language, platform }) {
       : platform === "tiktok" ? { tiktokSettings: { privacy_level: "PUBLIC_TO_EVERYONE", allow_comment: true, allow_duet: false, allow_stitch: false,
           content_preview_confirmed: true, express_consent_given: true, video_made_with_ai: true, commercialContentType: "none" } }
         : {};
-  const cover = fs.readFileSync(path.join(dir, "cover.jpg"));
-  const coverIdentity = {coverSha256: createHash("sha256").update(cover).digest("hex"), coverBytes: cover.length};
-  assertCoverBytes(cover, coverIdentity);
+  const coverIdentity = reviewedCoverIdentity(root,item.id,language,platform);
   return { content, ...settings, ...coverIdentity, scheduledFor: scheduledFor(date, autopilot.publishTimes.default[language]) };
 }
 
@@ -137,7 +148,7 @@ function printPlan(plan) {
     for (const item of day.items) {
       console.log(`${day.date} ${day.weekday}: ${item.id} [${item.type}${item.experiment ? ` ${item.experiment.experimentId}/${item.experiment.arm}` : ""}] source ${item.sourceReady ? "ready" : `NOT ready (${item.sourceReason})`}`);
       for (const [language, info] of Object.entries(item.languages))
-        console.log(`   ${language} stage=${info.stage ?? "—"}: ` + info.targets.map((t) => `${t.platform}${t.auto ? "" : "(manual)"}${t.zernioPostId ? "✓" : t.video ? "▶" : ""}@${t.scheduledFor.slice(11, 16)}`).join(" "));
+        console.log(`   ${language} stage=${info.stage ?? "—"}: ` + info.targets.map((t) => `${t.platform}${t.auto ? "" : "(manual)"}${t.zernioPostId ? "✓" : t.video ? (t.coverReady ? "▶" : "[cover-blocked]") : ""}@${t.scheduledFor.slice(11, 16)}`).join(" "));
     }
   }
 }
