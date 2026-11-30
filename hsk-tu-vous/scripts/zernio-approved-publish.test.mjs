@@ -5,7 +5,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 import {createHash} from "node:crypto";
-import {executeApprovedPublication} from "./zernio-approved-publish.mjs";
+import {executeApprovedPublication,verifyTikTokCoverConnection} from "./zernio-approved-publish.mjs";
 
 const ROOT="akbarholturaev11-lang/Kantent";
 const ID="6a411e989d9472faae10a430";
@@ -122,4 +122,18 @@ test("owner-approved draft runs presign -> auth-free PUT -> one post -> status r
     globalThis.fetch=oldFetch;
     await fs.rm(temp,{recursive:true,force:true});
   }
+});
+
+test("TikTok custom cover requires the live Business API flavor, not the account type",async()=>{
+ const before=globalThis.fetch;
+ const target={accountId:ID,expectedUsername:"@example",platform:"tiktok"};
+ const account={_id:ID,username:"example",platform:"tiktok",isActive:true,tiktokAccountType:"personal",metadata:{apiFlavor:"business"}};
+ try{
+  globalThis.fetch=async()=>response({account});
+  assert.deepEqual(await verifyTikTokCoverConnection("test",target),{apiFlavor:"business",coverMode:"separate-image-no-stitch"});
+  for(const changes of [{metadata:{apiFlavor:"standard"}},{metadata:{}},{isActive:false},{needsReconnection:true},{username:"different"}]){
+   globalThis.fetch=async()=>response({account:{...account,...changes}});
+   await assert.rejects(verifyTikTokCoverConnection("test",target),/Business-app/);
+  }
+ }finally{globalThis.fetch=before;}
 });
