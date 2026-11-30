@@ -65,7 +65,7 @@
   "imageHandoff": {
     "decidedOn": "2026-11-30",
     "scope": "All required generated background frames for the next complete week's RU/TJ lessons, advertisements and series parts; share text-free frames where the canonical manifests share assets. Actual product screenshots are captures, never generated.",
-    "beforePaidImage": "Finish all source/frame manifests first. Create one weekly prompt file with exact content ID, asset ID, prompt, ratio, reference filenames, target path, and missing or rejected status. Send the file to the owner and ask: owner supplies images, or explicitly authorizes paid OpenRouter for this batch?",
+    "beforePaidImage": "At the existing frame-generation step of video production, without moving or adding earlier production stages, create one prompt file for the week's frames whose manifests are ready with exact content ID, asset ID, prompt, ratio, reference filenames, target path, and missing or rejected status. Send the file to the owner and ask: owner supplies images, or explicitly authorizes paid OpenRouter for this batch?",
     "choices": [
       "owner-supplied",
       "owner-authorized-paid"
