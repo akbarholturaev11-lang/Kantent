@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "$comment": "Owner rule 2026-11-17: the weekly autopilot prepares next week's videos and schedules each one on its own calendar date without asking the owner. Runbook: content/WORKFLOW.md#weekly-autopilot. Helper: scripts/weekly-autopilot.mjs. This is the ONE owner-authorized exception to per-video preview approval; every other route keeps it.",
+  "$comment": "Owner rule 2026-11-17: the weekly autopilot prepares next week's videos and schedules each one on its own calendar date without asking for per-video publishing approval. Runbook: content/WORKFLOW.md#weekly-autopilot. Helper: scripts/weekly-autopilot.mjs. This is the ONE owner-authorized exception to per-video preview approval; every other route keeps it.",
   "decidedOn": "2026-11-17",
   "ownerWords": "хар хафта якшабакуни соат 14:02 да … агенти бирхафталик видеони олдиндан таёрлаб барчасини уз санасига ва бир кулай вахтни танлап режалаштирип кояди мени тастик бошка суралмайди. … Йикилса тузатиб каета уринснсин то утмагунча.",
   "enabled": true,
@@ -61,5 +61,19 @@
     "file": "content/autopilot/<week-start>-report.md",
     "contents": "per date and language: content ID, Discovery family / experiment arm, gates, scheduled platforms with Zernio post IDs and times, cover SHA-256 and submission status (not platform-visible proof), manual platforms, blockers and money spent",
     "commit": "Commit and push the week's source fixes, frames, CTA/voice library, ledger and report to main."
+  },
+  "imageHandoff": {
+    "decidedOn": "2026-11-30",
+    "scope": "All required generated background frames for the next complete week's RU/TJ lessons, advertisements and series parts; share text-free frames where the canonical manifests share assets. Actual product screenshots are captures, never generated.",
+    "beforePaidImage": "Finish all source/frame manifests first. Create one weekly prompt file with exact content ID, asset ID, prompt, ratio, reference filenames, target path, and missing or rejected status. Send the file to the owner and ask: owner supplies images, or explicitly authorizes paid OpenRouter for this batch?",
+    "choices": [
+      "owner-supplied",
+      "owner-authorized-paid"
+    ],
+    "noResponse": "Do not call paid image API, and do not assume silence is consent. Save checkpoint and report waiting; resume the same batch on the owner's response. Continue independent safe work; do not publish a blocked video or create another scheduler.",
+    "ownerSupplied": "Match images by exact content ID and asset filename. Inspect every file against the current prompt, aspect ratio, quality, continuity and character/privacy rules; record actual owner-supplied provenance, never label it Codex or OpenRouter. Keep passing frames unchanged. Unconfirmed frames require inspection, not automatic regeneration.",
+    "retry": "Send a single retry prompt file containing only missing or failed frames, with exact rejection reason and a corrected prompt. Do not repeat passing assets. Reuse reference frames; if the canonical prompt changes, revalidate affected source/context and dependencies without rewriting approved history. Repeat review after replacements. No automatic switch to paid API after owner chooses manual; ask explicitly before any paid fallback.",
+    "paid": "A clear owner choice for the exact current batch is required before --paid. Record the owner's actual response and scope in the run report; use the existing paid caps, no Codex API calls, never regenerate passing frames. Report actual cost.",
+    "publication": "This image choice is not a new per-video publication approval. The existing standing weekly publishing authority and every QA gate remain unchanged; blocked dates remain unscheduled, never shifted silently."
   }
 }
