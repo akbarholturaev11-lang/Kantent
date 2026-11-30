@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import {
- validateApprovedIntent,selectApprovedArtifact,publicationBody,
+ validateApprovedIntent,selectApprovedArtifact,publicationBody,assertCoverBytes,
  deterministicPostKey,safeSignedUploadUrl,parseZernioPostReply,artifactAbsolutePath,
 } from "./zernio-publication-core.mjs";
 
@@ -127,4 +128,24 @@ test("refuse untrusted upload destinations, non-videos, cross-target artifact pa
  assert.throws(()=>artifactAbsolutePath("/tmp/download","tg/telegram/video.mp4"),/Unexpected artifact path/);
  assert.throws(()=>publicationBody(validateApprovedIntent(fields,env),"https://evil.com/test.mp4"));
  assert.throws(()=>selectApprovedArtifact({...manifest,published:true},validateApprovedIntent(fields,env)));
+});
+
+test("verified cover routes to each platform without mutating approved settings",()=>{
+ const jpeg=Buffer.from([255,216,255,217]);
+ const coverSha256=createHash("sha256").update(jpeg).digest("hex");
+ const identity={coverSha256,coverBytes:jpeg.length};
+ assert.deepEqual(assertCoverBytes(jpeg,identity),identity);
+ assert.throws(()=>assertCoverBytes(Buffer.from([255,216,0,0]),identity));
+ const videoUrl="https://media.zernio.com/temp/video.mp4",coverUrl="https://media.zernio.com/temp/cover.jpg";
+ for(const platform of ["instagram","youtube","facebook","tiktok"]){
+   const approval={platform,mode:"draft",target:{accountId:"example"},content:"lesson",settings:platform==="tiktok"?{tiktokSettings:{allow_comment:true}}:{},...identity};
+   const before=JSON.stringify(approval.settings);
+   const body=publicationBody(approval,videoUrl,coverUrl);
+   if(platform==="instagram")assert.equal(body.platforms[0].platformSpecificData.instagramThumbnail,coverUrl);
+   if(platform==="youtube"||platform==="facebook")assert.equal(body.mediaItems[0].thumbnail,coverUrl);
+   if(platform==="tiktok")assert.equal(body.tiktokSettings.video_cover_image_url,coverUrl);
+   assert.equal(JSON.stringify(approval.settings),before);
+   assert.throws(()=>publicationBody(approval,videoUrl));
+   assert.throws(()=>publicationBody(approval,videoUrl,"https://evil.example/cover.jpg"));
+ }
 });
