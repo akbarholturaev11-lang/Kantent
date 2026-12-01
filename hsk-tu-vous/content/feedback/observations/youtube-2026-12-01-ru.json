@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "description": "RU YouTube provider lifetime observations",
+  "collection": {
+    "collectedAt": "2026-12-01T02:26:56.959Z",
+    "ledgerHead": "bdf35d41c79b8304bb7ea62e840f687fc5d25cd3"
+  },
+  "observations": [
+    {
+      "platform": "youtube",
+      "platformPostId": "oAGGUptylEM",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai_app",
+      "locale": "ru",
+      "publishedAt": "2026-11-30T13:00:37.000Z",
+      "observedAt": "2026-12-01T01:26:15Z",
+      "collectedAt": "2026-12-01T02:26:56.959Z",
+      "window": "lifetime",
+      "postUrl": "https://www.youtube.com/watch?v=oAGGUptylEM",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "contentType": "lesson",
+      "content": {
+        "id": "buyao-chili-kitchen-20261130",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "9f90fe0c18dcdaa5873b2c751ba16eb85bbb9b4e1d0fce8f97f987d11292b60c"
+      },
+      "videoSha256": "563e2299d0b496377a13cc22a0fa226411f791bdf6d4fb15a20f267110261795",
+      "series": null,
+      "hookFormat": "scenario",
+      "hskLevel": "HSK 2",
+      "effectStyle": "explain-actions-v1",
+      "creativeFormatId": "street-situation",
+      "storytellingPattern": "direct",
+      "zernioPostId": "6b0c0bd9dce19b83e2d4aecc",
+      "providerRecordId": "6b0daaafb667d1932ea00422",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 122,
+        "reach": null,
+        "likes": 0,
+        "comments": 0,
+        "saves": null,
+        "shares": null,
+        "follows": 0,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": 35
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio_RU",
+        "endpoint": "analytics_get_analytics",
+        "accountId": "6ac96e053f8f4ffc10b0655f",
+        "syncedAt": "2026-12-01T01:26:15Z",
+        "providerMetricUpdatedAt": "2026-12-01T01:26:15Z",
+        "syncStatus": "synced",
+        "providerRecordId": "6b0daaafb667d1932ea00422",
+        "sourceUrl": "https://www.youtube.com/watch?v=oAGGUptylEM",
+        "windowEvidence": null,
+        "query": {
+          "platform": "youtube",
+          "account_id": "6ac96e053f8f4ffc10b0655f",
+          "from_date": "2026-11-01",
+          "to_date": "2026-12-01",
+          "limit": 40,
+          "page": 1
+        },
+        "attribution": {
+          "kind": "approved-ledger-exact-zernio-native-account",
+          "approvedVideoSha256": "563e2299d0b496377a13cc22a0fa226411f791bdf6d4fb15a20f267110261795",
+          "sourceHash": "9f90fe0c18dcdaa5873b2c751ba16eb85bbb9b4e1d0fce8f97f987d11292b60c",
+          "ledgerHead": "bdf35d41c79b8304bb7ea62e840f687fc5d25cd3"
+        }
+      }
+    },
+    {
+      "platform": "youtube",
+      "platformPostId": "xVBelW1i4LI",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai_app",
+      "locale": "ru",
+      "publishedAt": "2026-11-28T13:00:36.000Z",
+      "observedAt": "2026-12-01T01:26:15Z",
+      "collectedAt": "2026-12-01T02:26:56.959Z",
+      "window": "lifetime",
+      "postUrl": "https://www.youtube.com/watch?v=xVBelW1i4LI",
+      "episodeId": "ticket-counter-zhang-20261128",
+      "contentType": "series-part",
+      "content": {
+        "id": "ticket-counter-zhang-20261128",
+        "type": "series-part",
+        "language": "ru",
+        "sourceHash": "77660baa307571d8c212e3faf5a7a31ed0bafa7c261e6518d233b9af66326f40",
+        "series": {
+          "id": "class-tickets-night-show-20261128",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "videoSha256": "7c332abfbd1afa7ff5b28f247d9580e23fcfb77270728153f51ccc2871c20614",
+      "series": {
+        "id": "class-tickets-night-show-20261128",
+        "part": 1,
+        "totalParts": 2
+      },
+      "hookFormat": "scenario",
+      "hskLevel": null,
+      "effectStyle": "explain-actions-v1",
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b045eaeefbe825193358a97",
+      "providerRecordId": "6b0ada4ee05023b0e0f23275",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 11,
+        "reach": null,
+        "likes": 1,
+        "comments": 0,
+        "saves": null,
+        "shares": null,
+        "follows": 0,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": 39
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio_RU",
+        "endpoint": "analytics_get_analytics",
+        "accountId": "6ac96e053f8f4ffc10b0655f",
+        "syncedAt": "2026-12-01T01:26:15Z",
+        "providerMetricUpdatedAt": "2026-12-01T01:26:15Z",
+        "syncStatus": "synced",
+        "providerRecordId": "6b0ada4ee05023b0e0f23275",
+        "sourceUrl": "https://www.youtube.com/watch?v=xVBelW1i4LI",
+        "windowEvidence": null,
+        "query": {
+          "platform": "youtube",
+          "account_id": "6ac96e053f8f4ffc10b0655f",
+          "from_date": "2026-11-01",
+          "to_date": "2026-12-01",
+          "limit": 40,
+          "page": 1
+        },
+        "attribution": {
+          "kind": "approved-ledger-exact-zernio-native-account",
+          "approvedVideoSha256": "7c332abfbd1afa7ff5b28f247d9580e23fcfb77270728153f51ccc2871c20614",
+          "sourceHash": "77660baa307571d8c212e3faf5a7a31ed0bafa7c261e6518d233b9af66326f40",
+          "ledgerHead": "bdf35d41c79b8304bb7ea62e840f687fc5d25cd3"
+        }
+      }
+    },
+    {
+      "platform": "youtube",
+      "platformPostId": "Xyy7_p1n3Ro",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai_app",
+      "locale": "ru",
+      "publishedAt": "2026-11-27T13:00:24.000Z",
+      "observedAt": "2026-12-01T01:26:15Z",
+      "collectedAt": "2026-12-01T02:26:56.959Z",
+      "window": "lifetime",
+      "postUrl": "https://www.youtube.com/watch?v=Xyy7_p1n3Ro",
+      "episodeId": "zhengzai-reading-20261127",
+      "contentType": "lesson",
+      "content": {
+        "id": "zhengzai-reading-20261127",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "fadda22339886fa6674e78ca91b4c4aa55e7de95cc9f7ff741ea6a9ae1bf5f21"
+      },
+      "videoSha256": "b192d4c4a4130abebfc11ea0d5c172e75f84f83f4bfb69294ffff90a7cd00b00",
+      "series": null,
+      "hookFormat": "question",
+      "hskLevel": null,
+      "effectStyle": "explain-actions-v1",
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b041209fffbe13daab7648b",
+      "providerRecordId": "6b099f63a906dbda7f1d604a",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 177,
+        "reach": null,
+        "likes": 1,
+        "comments": 0,
+        "saves": null,
+        "shares": null,
+        "follows": 0,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": 35
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio_RU",
+        "endpoint": "analytics_get_analytics",
+        "accountId": "6ac96e053f8f4ffc10b0655f",
+        "syncedAt": "2026-12-01T01:26:15Z",
+        "providerMetricUpdatedAt": "2026-12-01T01:26:15Z",
+        "syncStatus": "synced",
+        "providerRecordId": "6b099f63a906dbda7f1d604a",
+        "sourceUrl": "https://www.youtube.com/watch?v=Xyy7_p1n3Ro",
+        "windowEvidence": null,
+        "query": {
+          "platform": "youtube",
+          "account_id": "6ac96e053f8f4ffc10b0655f",
+          "from_date": "2026-11-01",
+          "to_date": "2026-12-01",
+          "limit": 40,
+          "page": 1
+        },
+        "attribution": {
+          "kind": "approved-ledger-exact-zernio-native-account",
+          "approvedVideoSha256": "b192d4c4a4130abebfc11ea0d5c172e75f84f83f4bfb69294ffff90a7cd00b00",
+          "sourceHash": "fadda22339886fa6674e78ca91b4c4aa55e7de95cc9f7ff741ea6a9ae1bf5f21",
+          "ledgerHead": "bdf35d41c79b8304bb7ea62e840f687fc5d25cd3"
+        }
+      }
+    }
+  ]
+}
