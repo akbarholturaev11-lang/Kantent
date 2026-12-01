@@ -2368,14 +2368,14 @@
       "accountId": "6a411e989d9472faae10a430",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b0c0b48943ac5910faaa485",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "18110132381645928",
+      "status": "published",
       "videoSha256": "6b98626890923448712aa1abe7fd0d77e5b665595940882d030b883a19607325",
       "approvedVideoSha256": "6b98626890923448712aa1abe7fd0d77e5b665595940882d030b883a19607325",
       "approvedAt": "2026-11-29T11:22:10.036Z",
       "verifiedAt": "2026-11-29T11:23:54.095Z",
       "scheduledFor": "2026-11-30T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-11-30T13:01:51.063Z",
       "ctaExperimentId": "buyao-chili-kitchen-20261130-baseline-v5-20261129",
       "postPreviewSha256": "5acb6ddff6214e047d4ee533a68adea8128c585485b51a9d15dc5fd4a8d230f2",
       "creative": {
@@ -2396,8 +2396,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "843602270fb1fe2af5f84880",
-        "sourceCommit": "73e076f8bfeaac43a2611757c40c1f3ab237a78e"
-      }
+        "sourceCommit": "73e076f8bfeaac43a2611757c40c1f3ab237a78e",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio_RU posts_get + analytics_get_analytics",
+          "verifiedAt": "2026-12-01T02:25:52.320Z",
+          "accountId": "6a411e989d9472faae10a430",
+          "zernioPostId": "6b0c0b48943ac5910faaa485"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DgXdrEWTMyX/"
     },
     {
       "content": {
@@ -2410,14 +2418,14 @@
       "accountId": "6ac96e053f8f4ffc10b0655f",
       "accountUsername": "hskai_app",
       "zernioPostId": "6b0c0bd9dce19b83e2d4aecc",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "oAGGUptylEM",
+      "status": "published",
       "videoSha256": "563e2299d0b496377a13cc22a0fa226411f791bdf6d4fb15a20f267110261795",
       "approvedVideoSha256": "563e2299d0b496377a13cc22a0fa226411f791bdf6d4fb15a20f267110261795",
       "approvedAt": "2026-11-29T11:24:39.773Z",
       "verifiedAt": "2026-11-29T11:26:18.471Z",
       "scheduledFor": "2026-11-30T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-11-30T13:00:00.000Z",
       "ctaExperimentId": "buyao-chili-kitchen-20261130-youtube-cta-v1",
       "postPreviewSha256": "18d95e3e168c1680739e90b3d60804380d49110985281c8ceadd029adb234021",
       "creative": {
@@ -2438,8 +2446,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "3a4468212b427e766a545bd2",
-        "sourceCommit": "73e076f8bfeaac43a2611757c40c1f3ab237a78e"
-      }
+        "sourceCommit": "73e076f8bfeaac43a2611757c40c1f3ab237a78e",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio_RU posts_get + analytics_get_analytics",
+          "verifiedAt": "2026-12-01T02:25:52.320Z",
+          "accountId": "6ac96e053f8f4ffc10b0655f",
+          "zernioPostId": "6b0c0bd9dce19b83e2d4aecc"
+        }
+      },
+      "platformPostUrl": "https://www.youtube.com/watch?v=oAGGUptylEM"
     },
     {
       "content": {
@@ -2452,14 +2468,14 @@
       "accountId": "6ae160123787e4c71b522d64",
       "accountUsername": "hskai.app-tj",
       "zernioPostId": "6b0c103d153c017bea5706fd",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "qpGsmPnEOEc",
+      "status": "published",
       "videoSha256": "bb799b4f0534261e4114a9f47bb6df13a2aed92d7dd8354b3126b2beacdcdc4e",
       "approvedVideoSha256": "bb799b4f0534261e4114a9f47bb6df13a2aed92d7dd8354b3126b2beacdcdc4e",
       "approvedAt": "2026-11-29T11:42:51.459Z",
       "verifiedAt": "2026-11-29T11:45:02.712Z",
       "scheduledFor": "2026-11-30T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-11-30T11:00:00.000Z",
       "ctaExperimentId": "buyao-chili-kitchen-20261130-youtube-cta-v3",
       "postPreviewSha256": "312ac5836bc6117a37a8a2793fbc98539a1da1001cc03ed0c32fa6718a0e8077",
       "creative": {
@@ -2480,8 +2496,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "36d609a0c2afd69d3a504745",
-        "sourceCommit": "73e076f8bfeaac43a2611757c40c1f3ab237a78e"
-      }
+        "sourceCommit": "73e076f8bfeaac43a2611757c40c1f3ab237a78e",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts",
+          "verifiedAt": "2026-12-01T02:25:52.320Z",
+          "accountId": "6ae160123787e4c71b522d64",
+          "zernioPostId": "6b0c103d153c017bea5706fd"
+        }
+      },
+      "platformPostUrl": "https://www.youtube.com/watch?v=qpGsmPnEOEc"
     },
     {
       "content": {
@@ -2494,14 +2518,14 @@
       "accountId": "6ae161de384955d3b3ff194b",
       "accountUsername": "Akbarholturaev",
       "zernioPostId": "6b0c18a37b002341026d7aae",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "1159152280609531_122124245199319062",
+      "status": "published",
       "videoSha256": "de7834dfcdbb33f5ea9429c07debeb92edecd41456d34662dcfd4dc996ba6caf",
       "approvedVideoSha256": "de7834dfcdbb33f5ea9429c07debeb92edecd41456d34662dcfd4dc996ba6caf",
       "approvedAt": "2026-11-29T12:14:53.303Z",
       "verifiedAt": "2026-11-29T12:20:52.673Z",
       "scheduledFor": "2026-11-30T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-11-30T11:01:46.023Z",
       "ctaExperimentId": "buyao-chili-kitchen-20261130-facebook-cta-v3",
       "postPreviewSha256": "268e564b8651dbc35bc965892d1d7051a23cb3d5e5e4cda1811124938d994ec9",
       "creative": {
@@ -2522,8 +2546,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "c6db54ab5b88f21a64e5853f",
-        "sourceCommit": "33783d122e1cf2b7e1dfcb0d3c02f20ddbf35898"
-      }
+        "sourceCommit": "33783d122e1cf2b7e1dfcb0d3c02f20ddbf35898",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts",
+          "verifiedAt": "2026-12-01T02:25:52.320Z",
+          "accountId": "6ae161de384955d3b3ff194b",
+          "zernioPostId": "6b0c18a37b002341026d7aae"
+        }
+      },
+      "platformPostUrl": "https://www.facebook.com/watch/?v=1132524382909215"
     },
     {
       "content": {
@@ -2536,14 +2568,14 @@
       "accountId": "6ae0f16205fd6f5357f8503d",
       "accountUsername": "hskai.apptj",
       "zernioPostId": "6b0c4dac7c32e13abb4d7b7b",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "17992415430081250",
+      "status": "published",
       "videoSha256": "6a10ab04b744f7801f083d51fd80a1ce6d3218f28750e69ae2a660821735c4c8",
       "approvedVideoSha256": "6a10ab04b744f7801f083d51fd80a1ce6d3218f28750e69ae2a660821735c4c8",
       "approvedAt": "2026-11-29T16:04:45.711Z",
       "verifiedAt": "2026-11-29T16:07:10.532Z",
       "scheduledFor": "2026-11-30T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-11-30T11:03:15.643Z",
       "ctaExperimentId": "buyao-chili-kitchen-20261130-baseline-v5-20261129",
       "postPreviewSha256": "de30fd7af3374decbf9ab8ba55425899018d774eb1ae996681ca133150d0fb2d",
       "creative": {
@@ -2564,8 +2596,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "550e0a72b06fb37e413be209",
-        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
-      }
+        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts",
+          "verifiedAt": "2026-12-01T02:25:52.320Z",
+          "accountId": "6ae0f16205fd6f5357f8503d",
+          "zernioPostId": "6b0c4dac7c32e13abb4d7b7b"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DgXQGwXhs-E/"
     },
     {
       "content": {
@@ -2578,14 +2618,14 @@
       "accountId": "6ae16064ecf91092adba7d68",
       "accountUsername": "hskai.ru",
       "zernioPostId": "6b0c4ec0ba35b8f56c0e278d",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7713917983021681951",
+      "status": "published",
       "videoSha256": "0c080b263495ef11378115e5d7af99741933878cc759ea32878f7a98517c0ad6",
       "approvedVideoSha256": "0c080b263495ef11378115e5d7af99741933878cc759ea32878f7a98517c0ad6",
       "approvedAt": "2026-11-29T16:07:34.455Z",
       "verifiedAt": "2026-11-29T16:11:45.904Z",
       "scheduledFor": "2026-11-30T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-11-30T11:01:46.174Z",
       "ctaExperimentId": "buyao-chili-kitchen-20261130-tiktok-cta-v2",
       "postPreviewSha256": "b3407cb979a40630b05c58b3bf29d6a7b155af9ec4776b9fb62e5e506cba59b7",
       "creative": {
@@ -2606,8 +2646,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "b3337e39c0c1afa5162d1bcc",
-        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
-      }
+        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts",
+          "verifiedAt": "2026-12-01T02:25:52.320Z",
+          "accountId": "6ae16064ecf91092adba7d68",
+          "zernioPostId": "6b0c4ec0ba35b8f56c0e278d"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@hskai.tj/video/7713917983021681951"
     },
     {
       "content": {
@@ -2620,14 +2668,14 @@
       "accountId": "6ae16327a2845fbdb07e5ccb",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b0c4f4116919062139e7e2b",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7713948994174536968",
+      "status": "published",
       "videoSha256": "d18fba7d15fd4257f0f9d9526a16c0ed9712c8420b469254beeac07c554aee88",
       "approvedVideoSha256": "d18fba7d15fd4257f0f9d9526a16c0ed9712c8420b469254beeac07c554aee88",
       "approvedAt": "2026-11-29T16:12:04.647Z",
       "verifiedAt": "2026-11-29T16:13:54.761Z",
       "scheduledFor": "2026-11-30T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-11-30T13:01:58.209Z",
       "ctaExperimentId": "buyao-chili-kitchen-20261130-tiktok-cta-v1",
       "postPreviewSha256": "f70f089dbba988c2f68fd70dff4ad562c760b58037989c80ae28884c55e552a2",
       "creative": {
@@ -2648,8 +2696,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "158414f4098212bab0d652f9",
-        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
-      }
+        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts",
+          "verifiedAt": "2026-12-01T02:25:52.320Z",
+          "accountId": "6ae16327a2845fbdb07e5ccb",
+          "zernioPostId": "6b0c4f4116919062139e7e2b"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@hskai.app/video/7713948994174536968"
     },
     {
       "content": {
