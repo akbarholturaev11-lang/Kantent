@@ -47,7 +47,7 @@ const id = process.argv[2];
 if (!id) throw new Error("Foydalanish: npm run content:render -- <mavzu-ID>");
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(id);
-const { episode, filePath } = await getEpisode(id);
+const { episode, filePath } = await getEpisode(id,{requireEditorialReview:true});
 const visualSystem = await readJson(
   path.join(PROJECT_ROOT, "content", "visual-system.json"),
 );

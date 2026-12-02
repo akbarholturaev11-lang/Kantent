@@ -1,0 +1,132 @@
+{
+  "id": "expert-conversation-fear",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Один вопрос каждый день",
+  "topic": "Один вопрос каждый день",
+  "durationTargetSec": 50,
+  "caption": "Дома говоришь, а перед китайцем молчишь?\nПрактический совет для изучающих китайский.",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "805deb0664cb12c7ca458898dec382228bf2136a3df17434c7e895c63de41670",
+  "editorialStatus": "draft-source-audit-required",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Один вопрос каждый день",
+      "narration": "Дома говоришь, а перед китайцем молчишь?",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "дома говоришь а перед",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-1.jpg",
+          "focalSubject": "quiet apartment study desk",
+          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "headline": "Один вопрос каждый день"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "kind": "problem",
+      "headline": "В знакомой обстановке фраза кажется простой.",
+      "narration": "В знакомой обстановке фраза кажется простой. Перед незнакомым собеседником сказать её бывает гораздо сложнее.",
+      "durationSec": 11,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "в знакомой обстановке фраза",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-2.jpg",
+          "focalSubject": "two empty chairs in a busy shopping environment",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "перед незнакомым собеседником сказать",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-3.jpg",
+          "focalSubject": "shop entrance with distant unrecognizable figures",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Начни не с длинной беседы, а с одного вопроса.",
+      "narration": "Начни не с длинной беседы, а с одного вопроса. Например, в магазине спроси: 这个多少钱？ Это значит: сколько это стоит?",
+      "durationSec": 17,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "начни не с длинной",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-4.jpg",
+          "focalSubject": "simple fruit stall with no written signs",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-5",
+          "cueText": "например в магазине спроси",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-5.jpg",
+          "focalSubject": "one item on a counter without price tag",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-6",
+          "cueText": "это значит сколько это",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-6.jpg",
+          "focalSubject": "cash and coins beside an item",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ],
+      "cards": [
+        {
+          "hanzi": "这个多少钱",
+          "pinyin": "zhège duōshao qián",
+          "meaning": "сколько это стоит?"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Послушай ответ и постарайся понять хотя бы цену.",
+      "narration": "Послушай ответ и постарайся понять хотя бы цену. Если не расслышал, попроси повторить, не нужно притворяться, что понял. На следующий день выбери похожую ситуацию и повтори упражнение.",
+      "durationSec": 19,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-7",
+          "cueText": "послушай ответ и постарайся",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-7.jpg",
+          "focalSubject": "counter with calculator screen turned off",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-8",
+          "cueText": "если не расслышал попроси",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-8.jpg",
+          "focalSubject": "same shop entrance in different daylight",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-9",
+          "cueText": "на следующий день выбери",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-9.jpg",
+          "focalSubject": "market aisle with distant silhouettes",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft"
+}

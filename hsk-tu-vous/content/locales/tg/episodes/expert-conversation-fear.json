@@ -1,0 +1,137 @@
+{
+  "id": "expert-conversation-fear",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "Ҳар рӯз як савол",
+  "topic": "Ҳар рӯз як савол",
+  "durationTargetSec": 50,
+  "caption": "Дар хона гап мезанӣ, назди чинӣ хомӯшӣ?\nМаслиҳати амалӣ барои омӯзандагони забони чинӣ.",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "805deb0664cb12c7ca458898dec382228bf2136a3df17434c7e895c63de41670",
+  "editorialStatus": "draft-source-audit-required",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Ҳар рӯз як савол",
+      "narration": "Дар хона гап мезанӣ, назди чинӣ хомӯшӣ?",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "дар хона гап мезанӣ",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-1.jpg",
+          "focalSubject": "quiet apartment study desk",
+          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "headline": "Ҳар рӯз як савол"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "kind": "problem",
+      "headline": "Дар муҳити шинос ибора осон менамояд.",
+      "narration": "Дар муҳити шинос ибора осон менамояд. Аммо назди ҳамсуҳбати ношинос гуфтанаш душвортар мешавад.",
+      "durationSec": 11,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "дар муҳити шинос ибора",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-2.jpg",
+          "focalSubject": "two empty chairs in a busy shopping environment",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "аммо назди ҳамсуҳбати ношинос",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-3.jpg",
+          "focalSubject": "shop entrance with distant unrecognizable figures",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "На аз суҳбати дароз, балки аз як савол оғоз кун.",
+      "narration": "На аз суҳбати дароз, балки аз як савол оғоз кун. Масалан, дар мағоза бипурс: 这个多少钱？ Яъне: ин чанд пул аст?",
+      "durationSec": 17,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "на аз суҳбати дароз",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-4.jpg",
+          "focalSubject": "simple fruit stall with no written signs",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-5",
+          "cueText": "масалан дар мағоза бипурс",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-5.jpg",
+          "focalSubject": "one item on a counter without price tag",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-6",
+          "cueText": "яъне ин чанд пул",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-6.jpg",
+          "focalSubject": "cash and coins beside an item",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ],
+      "cards": [
+        {
+          "hanzi": "这个多少钱",
+          "pinyin": "zhège duōshao qián",
+          "meaning": "ин чанд пул аст?"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Ҷавобро гӯш кун ва кӯшиш намо ақаллан нархро фаҳмӣ.",
+      "narration": "Ҷавобро гӯш кун ва кӯшиш намо ақаллан нархро фаҳмӣ. Агар нашунидӣ, хоҳиш кун такрор кунанд; худро фаҳмида нишон надеҳ. Рӯзи дигар вазъияти монандро интихоб карда, машқро такрор кун.",
+      "durationSec": 19,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-7",
+          "cueText": "ҷавобро гӯш кун ва",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-7.jpg",
+          "focalSubject": "counter with calculator screen turned off",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-8",
+          "cueText": "агар нашунидӣ хоҳиш кун",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-8.jpg",
+          "focalSubject": "same shop entrance in different daylight",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-9",
+          "cueText": "рӯзи дигар вазъияти монандро",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-9.jpg",
+          "focalSubject": "market aisle with distant silhouettes",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "e7979c9b8a0c73b477a1ba46476d44882f7afc771ce7e7efd9281f8a58ad1b8a",
+    "sourceEpisodeId": "expert-conversation-fear",
+    "language": "tg"
+  }
+}

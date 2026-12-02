@@ -2,7 +2,7 @@ import {reviewPromoPlan} from './promo-plan.mjs';
 import {materializePromo,validatePromoMedia} from './promo-production.mjs';
 import {contentIdentity} from './content-attribution.mjs';
 import {expertVoiceProfilePath,requireExpertVoiceReview} from "./expert-voice.mjs";
-import {assertExpertSource,assertExpertNarration,expertSourceIdentity} from "./expert-source.mjs";
+import {assertExpertSource,assertExpertNarration,expertSourceIdentity,assertExpertEditorialReady} from "./expert-source.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -347,7 +347,7 @@ export function normalizeEpisode(episode) {
   return episode;
 }
 
-async function getExpertEpisode(id,{seed}) {
+async function getExpertEpisode(id,{seed,requireEditorialReview}) {
   const calendar=await readJson(CALENDAR_PATH);
   const row=calendar.expertQueue?.items.find(x=>x.id===id);
   if(!row||calendar.expertQueue.sourceFile!=="expert-videos-20261202.json")throw Error("Unknown Expert queue item");
@@ -357,6 +357,7 @@ async function getExpertEpisode(id,{seed}) {
   const source=activeLanguage()==="ru"?canonical:await readJson(sourcePath);
   assertExpertSource(canonical,row,brief,"ru");
   assertExpertSource(source,row,brief,activeLanguage(),canonical);
+  if(requireEditorialReview){assertExpertEditorialReady(canonical);assertExpertEditorialReady(source);}
   const identity=expertSourceIdentity(source,activeLanguage());
   const filePath=path.join(reviewDir(id),"episode.json");
   try {
@@ -372,8 +373,8 @@ async function getExpertEpisode(id,{seed}) {
   return {episode,filePath,isSeed:true};
 }
 
-export async function getEpisode(id, { seed = true } = {}) {
-  if(/^expert-[a-z0-9-]+$/.test(id??""))return getExpertEpisode(id,{seed});
+export async function getEpisode(id, { seed = true, requireEditorialReview = false } = {}) {
+  if(/^expert-[a-z0-9-]+$/.test(id??""))return getExpertEpisode(id,{seed,requireEditorialReview});
   const folder = reviewDir(id);
   const draft = path.join(folder, "episode.json");
   try {

@@ -1,0 +1,130 @@
+{
+  "id": "expert-hsk-and-speaking",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "HSK ва суҳбати зинда",
+  "topic": "HSK ва суҳбати зинда",
+  "durationTargetSec": 50,
+  "caption": "Шаҳодатномаи HSK дорӣ, аммо гап зада метавонӣ?\nМаслиҳати амалӣ барои омӯзандагони забони чинӣ.",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "1f4869c016567e88addbf8d481822f2ad93dc15951e8630950777dcb45c817e1",
+  "editorialStatus": "draft-source-audit-required",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "HSK ва суҳбати зинда",
+      "narration": "Шаҳодатномаи HSK дорӣ, аммо гап зада метавонӣ?",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "шаҳодатномаи hsk дорӣ аммо",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-1.jpg",
+          "focalSubject": "blank exam booklet and notebook",
+          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "headline": "HSK ва суҳбати зинда"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "kind": "problem",
+      "headline": "Омодагӣ ба HSK барои ба тартиб овардани маводи имтиҳон ёрӣ медиҳад.",
+      "narration": "Омодагӣ ба HSK барои ба тартиб овардани маводи имтиҳон ёрӣ медиҳад. Аммо истифодаи онро дар суҳбат ҳам бисанҷ.",
+      "durationSec": 11,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "омодагӣ ба hsk барои",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-2.jpg",
+          "focalSubject": "textbook and empty conversation table",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "аммо истифодаи онро дар",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-3.jpg",
+          "focalSubject": "notebook next to microphone",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Нақшаи одии чилдақиқаиро санҷ.",
+      "narration": "Нақшаи одии чилдақиқаиро санҷ. Сӣ дақиқа аз китоб омӯз ва супоришҳоро иҷро кун. Сипас китобро пӯшон ва даҳ дақиқа барои сухан ҷудо намо.",
+      "durationSec": 17,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "нақшаи одии чилдақиқаиро санҷ",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-4.jpg",
+          "focalSubject": "simple analog timer on a desk without markings",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-5",
+          "cueText": "сӣ дақиқа аз китоб",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-5.jpg",
+          "focalSubject": "open textbook and pencil",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-6",
+          "cueText": "сипас китобро пӯшон ва",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-6.jpg",
+          "focalSubject": "closed textbook and microphone",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Дар бораи рӯзат нақл кун ё бо луғати нав суҳбатро машқ намо.",
+      "narration": "Дар бораи рӯзат нақл кун ё бо луғати нав суҳбатро машқ намо. Баъд қайд кун, ки чиро бе ёрӣ гуфта тавонистӣ. Барои ҳамин ман HSK AI-ро сохтам, то омӯзиш ва амалияро якҷо кунам.",
+      "durationSec": 19,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-7",
+          "cueText": "дар бораи рӯзат нақл",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-7.jpg",
+          "focalSubject": "two empty chairs and coffee cups",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-8",
+          "cueText": "баъд қайд кун ки",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-8.jpg",
+          "focalSubject": "small stack of review cards",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-9",
+          "cueText": "барои ҳамин ман hsk",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-9.jpg",
+          "focalSubject": "blank dark smartphone beside textbook and microphone",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "bea974c14059ccea916df163541b2ae5ab4e7ae5d28c19372daa9d4ef7d55bfa",
+    "sourceEpisodeId": "expert-hsk-and-speaking",
+    "language": "tg"
+  }
+}

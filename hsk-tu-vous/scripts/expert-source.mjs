@@ -25,3 +25,10 @@ export function assertExpertNarration(episode) {
 }
 /** The editorial source is immutable while a saved paid take or review exists. */
 export function expertSourceIdentity(source,language){return {id:source.id,type:"expert",language,sourceHash:sourceHash(source)};}
+
+/** Editorial drafts may be inspected, never voiced until source and language checks are recorded against this exact source. */
+export function assertExpertEditorialReady(source) {
+ const {editorialReview,...reviewed}=source;
+ if(source.editorialStatus!=="reviewed"||editorialReview?.sourceHash!==sourceHash(reviewed)||!text(editorialReview.reviewer)||!Number.isFinite(Date.parse(editorialReview.checkedAt))||editorialReview.languageChecked!==true||editorialReview.claimsChecked!==true||!source.learningFactSources?.length||source.learningFactSources.some(f=>!/^https:\/\//.test(f.url??"")||!text(f.title)||!text(f.supports)||!/^\d{4}-\d{2}-\d{2}$/.test(f.checkedAt??"")))throw Error("Expert editorial draft needs an exact source-bound fact and language review before voice/render");
+ return true;
+}

@@ -1,0 +1,137 @@
+{
+  "id": "expert-textbook-vs-life",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Книжный и живой китайский",
+  "topic": "Книжный и живой китайский",
+  "durationTargetSec": 50,
+  "caption": "Китайцы не всегда говорят как в учебнике!\nПрактический совет для изучающих китайский.",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "199ab803f514ebe5cf4f788cfe616fbe515a23ae5af8d825427ea9e37c097bae",
+  "editorialStatus": "draft-source-audit-required",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Книжный и живой китайский",
+      "narration": "Китайцы не всегда говорят как в учебнике!",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "китайцы не всегда говорят",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-1.jpg",
+          "focalSubject": "open textbook on a desk",
+          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "headline": "Книжный и живой китайский"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "kind": "problem",
+      "headline": "Учебник даёт полезную основу для начала разговора.",
+      "narration": "Учебник даёт полезную основу для начала разговора. Но знакомые могут приветствовать друг друга не только стандартным способом.",
+      "durationSec": 11,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "учебник дает полезную основу",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-2.jpg",
+          "focalSubject": "quiet Chinese courtyard entrance",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "но знакомые могут приветствовать",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-3.jpg",
+          "focalSubject": "two empty seats by a courtyard gate",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "В учебнике ты встречаешь 你好 — это обычное приветствие.",
+      "narration": "В учебнике ты встречаешь 你好 — это обычное приветствие. А в разговоре между знакомыми иногда слышишь 吃了吗？ Дословно это вопрос: ты уже поел?",
+      "durationSec": 17,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "в учебнике ты встречаешь",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-4.jpg",
+          "focalSubject": "blank notebook with simple study cards",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-5",
+          "cueText": "а в разговоре между",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-5.jpg",
+          "focalSubject": "restaurant table with rice bowls",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-6",
+          "cueText": "дословно это вопрос ты",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-6.jpg",
+          "focalSubject": "close-up of a meal on a table",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ],
+      "cards": [
+        {
+          "hanzi": "你好",
+          "pinyin": "nǐ hǎo",
+          "meaning": "привет"
+        },
+        {
+          "hanzi": "吃了吗",
+          "pinyin": "chī le ma",
+          "meaning": "ты поел?"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Важно понимать ситуацию, а не считать эту фразу универсальной заменой приветствия.",
+      "narration": "Важно понимать ситуацию, а не считать эту фразу универсальной заменой приветствия. Обрати внимание на отношения людей и на то, что они говорят дальше. Записывай живые выражения вместе с контекстом, а не отдельным переводом.",
+      "durationSec": 19,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-7",
+          "cueText": "важно понимать ситуацию а",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-7.jpg",
+          "focalSubject": "two cups in a familiar neighborhood tea shop",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-8",
+          "cueText": "обрати внимание на отношения",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-8.jpg",
+          "focalSubject": "open notebook beside tea cups",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-9",
+          "cueText": "записывай живые выражения вместе",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-9.jpg",
+          "focalSubject": "closed textbook next to a cafe window",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft"
+}

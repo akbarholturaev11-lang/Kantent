@@ -636,7 +636,7 @@ export const createServer = () => {
   },async ({language,episodeId,ownerWording,evidence})=>withToolErrors(()=>withLanguage(language,async()=>{
     const {file,profile,primary,policy}=await expertVoiceContext(language);
     const next=authorizeExpertAudition(profile,primary,language,episodeId,policy,evidence,ownerWording);
-    await getEpisode(episodeId);
+    await getEpisode(episodeId,{requireEditorialReview:true});
     await writeJson(file,next);
     return {profile:next,nextAction:"Generate only this designated sample using the existing voice generator; show the exact MP3 before approval."};
   })));

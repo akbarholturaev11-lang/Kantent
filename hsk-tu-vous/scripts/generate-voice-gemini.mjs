@@ -1607,7 +1607,7 @@ const targetReviewDir = PLATFORM
   : reviewDir(EPISODE_ID);
 const episodePath = PLATFORM
   ? path.join(targetReviewDir, "episode.json")
-  : (await getEpisode(EPISODE_ID)).filePath;
+  : (await getEpisode(EPISODE_ID,{requireEditorialReview:voiceProfile.scope==="expert"})).filePath;
 const rawEpisode = await readJson(episodePath);
 const episode = normalizeEpisode(rawEpisode);
 assertVoiceEpisodeLanguage(episode, voiceProfile);

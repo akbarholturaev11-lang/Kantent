@@ -1,0 +1,130 @@
+{
+  "id": "expert-active-vocabulary",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "Луғати фаъолро бисанҷ",
+  "topic": "Луғати фаъолро бисанҷ",
+  "durationTargetSec": 50,
+  "caption": "Ҳазор калима медонӣ, аммо гап зада метавонӣ?\nМаслиҳати амалӣ барои омӯзандагони забони чинӣ.",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "08e264dfa5f300f46e833cad2d4f399c2b45ac7579f2b929fd927f6212d88792",
+  "editorialStatus": "draft-source-audit-required",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Луғати фаъолро бисанҷ",
+      "narration": "Ҳазор калима медонӣ, аммо гап зада метавонӣ?",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "ҳазор калима медонӣ аммо",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-1.jpg",
+          "focalSubject": "blank multiple choice worksheet and pencil",
+          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "headline": "Луғати фаъолро бисанҷ"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "kind": "problem",
+      "headline": "Шинохтани калима дар тест ва мустақилона истифода бурдани он ду вазифаи гуногунанд.",
+      "narration": "Шинохтани калима дар тест ва мустақилона истифода бурдани он ду вазифаи гуногунанд. Бисанҷ, ки бе рӯйхати ҷавобҳои тайёр чӣ кор карда метавонӣ.",
+      "durationSec": 11,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "шинохтани калима дар тест",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-2.jpg",
+          "focalSubject": "closed notebook beside a microphone",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "бисанҷ ки бе рӯйхати",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-3.jpg",
+          "focalSubject": "empty answer sheet on a study desk",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Панҷ калимаеро интихоб кун, ки ба назарат шиносанд.",
+      "narration": "Панҷ калимаеро интихоб кун, ки ба назарат шиносанд. Бо ҳар кадом ҷумлаи одӣ аз зиндагии худ соз. Ҷумлаҳоро бо овози баланд бигӯ, ба китоб нигоҳ накун.",
+      "durationSec": 17,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "панҷ калимаеро интихоб кун",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-4.jpg",
+          "focalSubject": "five blank flashcards arranged in a row",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-5",
+          "cueText": "бо ҳар кадом ҷумлаи",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-5.jpg",
+          "focalSubject": "everyday objects on a table",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-6",
+          "cueText": "ҷумлаҳоро бо овози баланд",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-6.jpg",
+          "focalSubject": "microphone and closed textbook",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Агар калима ба ёд наояд, онро ҷудо қайд кун.",
+      "narration": "Агар калима ба ёд наояд, онро ҷудо қайд кун. Сипас дурустии ҷумлаҳоро бисанҷ ва ҷойҳои душворро такрор намо. Ҳамин тавр мефаҳмӣ, ки кадом калимаҳоро мустақилона истифода мебарӣ.",
+      "durationSec": 19,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-7",
+          "cueText": "агар калима ба ёд",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-7.jpg",
+          "focalSubject": "one card set aside",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-8",
+          "cueText": "сипас дурустии ҷумлаҳоро бисанҷ",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-8.jpg",
+          "focalSubject": "two open notebooks for comparison",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-9",
+          "cueText": "ҳамин тавр мефаҳмӣ ки",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-9.jpg",
+          "focalSubject": "five organized cards in a neat stack",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "a863db50880e290754ed5a99f39d77c5908f705f804b6271f5481dc9ae890296",
+    "sourceEpisodeId": "expert-active-vocabulary",
+    "language": "tg"
+  }
+}

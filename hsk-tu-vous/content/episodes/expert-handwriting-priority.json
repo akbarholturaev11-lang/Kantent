@@ -1,0 +1,125 @@
+{
+  "id": "expert-handwriting-priority",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Иероглифы и твоя цель",
+  "topic": "Иероглифы и твоя цель",
+  "durationTargetSec": 50,
+  "caption": "Не обязательно часами выписывать иероглифы!\nПрактический совет для изучающих китайский.",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "3f53bcfb5a01387fb5fdebebf83f50dd3e4ab950b74a7358018580ee4d689584",
+  "editorialStatus": "draft-source-audit-required",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Иероглифы и твоя цель",
+      "narration": "Не обязательно часами выписывать иероглифы!",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "не обязательно часами выписывать",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-1.jpg",
+          "focalSubject": "large stack of blank grid notebooks",
+          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "headline": "Иероглифы и твоя цель"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "kind": "problem",
+      "headline": "Сначала реши, зачем именно ты изучаешь китайский.",
+      "narration": "Сначала реши, зачем именно ты изучаешь китайский. Для чтения и разговора тебе нужно узнавать слово и понимать его.",
+      "durationSec": 11,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "сначала реши зачем именно",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-2.jpg",
+          "focalSubject": "single open blank practice notebook",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "для чтения и разговора",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-3.jpg",
+          "focalSubject": "blank book and reading cards",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Не превращай каждую новую карточку в двадцать одинаковых строк.",
+      "narration": "Не превращай каждую новую карточку в двадцать одинаковых строк. Попробуй посмотреть на знак, вспомнить его чтение и значение. Затем составь простое предложение и произнеси его.",
+      "durationSec": 17,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "не превращай каждую новую",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-4.jpg",
+          "focalSubject": "many empty ruled sheets on a desk",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-5",
+          "cueText": "попробуй посмотреть на знак",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-5.jpg",
+          "focalSubject": "one flashcard in front of a book",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-6",
+          "cueText": "затем составь простое предложение",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-6.jpg",
+          "focalSubject": "microphone beside a notebook",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Если не получилось вспомнить, вернись к слову позже.",
+      "narration": "Если не получилось вспомнить, вернись к слову позже. Письмо от руки тоже полезный навык, особенно если оно нужно тебе на занятиях или экзамене. Распределяй время по своей цели, а не по количеству исписанных страниц.",
+      "durationSec": 19,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-7",
+          "cueText": "если не получилось вспомнить",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-7.jpg",
+          "focalSubject": "small separate stack of cards",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-8",
+          "cueText": "письмо от руки тоже",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-8.jpg",
+          "focalSubject": "calligraphy brush and blank practice paper",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-9",
+          "cueText": "распределяй время по своей",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-9.jpg",
+          "focalSubject": "two tidy study materials on a desk",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft"
+}

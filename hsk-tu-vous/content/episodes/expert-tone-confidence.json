@@ -1,0 +1,125 @@
+{
+  "id": "expert-tone-confidence",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Тоны и уверенность",
+  "topic": "Тоны и уверенность",
+  "durationTargetSec": 50,
+  "caption": "Боишься ошибиться в тонах и молчишь?\nПрактический совет для изучающих китайский.",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "0313ae49eeb63c2baf747f4225195d10cb05229398107b28712a65421f34933a",
+  "editorialStatus": "draft-source-audit-required",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Тоны и уверенность",
+      "narration": "Боишься ошибиться в тонах и молчишь?",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "боишься ошибиться в тонах",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-1.jpg",
+          "focalSubject": "headphones beside a study book",
+          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "headline": "Тоны и уверенность"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "kind": "problem",
+      "headline": "Тоны важны, и их нужно продолжать учить.",
+      "narration": "Тоны важны, и их нужно продолжать учить. Но ожидание идеального произношения может мешать начать разговор.",
+      "durationSec": 11,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "тоны важны и их",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-2.jpg",
+          "focalSubject": "recording microphone on a quiet desk",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "но ожидание идеального произношения",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-3.jpg",
+          "focalSubject": "empty chair facing a second chair",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Возьми короткую фразу, которую уже знаешь.",
+      "narration": "Возьми короткую фразу, которую уже знаешь. Послушай её произношение и повтори несколько раз. Затем используй её в подходящей ситуации, не пытаясь сразу сказать всё.",
+      "durationSec": 17,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "возьми короткую фразу которую",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-4.jpg",
+          "focalSubject": "one flashcard beside headphones",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-5",
+          "cueText": "послушай ее произношение и",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-5.jpg",
+          "focalSubject": "voice recorder and headphones",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-6",
+          "cueText": "затем используй ее в",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-6.jpg",
+          "focalSubject": "two cups on a restaurant table",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Если собеседник не понял, не угадывай, в чём была ошибка.",
+      "narration": "Если собеседник не понял, не угадывай, в чём была ошибка. Повтори медленнее или попроси показать правильное произношение. Тренируй тоны параллельно с разговором, а не вместо него.",
+      "durationSec": 19,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-7",
+          "cueText": "если собеседник не понял",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-7.jpg",
+          "focalSubject": "empty conversation space at a cafe",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-8",
+          "cueText": "повтори медленнее или попроси",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-8.jpg",
+          "focalSubject": "microphone beside earphones",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-9",
+          "cueText": "тренируй тоны параллельно с",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-9.jpg",
+          "focalSubject": "open book and microphone together",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft"
+}

@@ -1,0 +1,130 @@
+{
+  "id": "expert-spaced-review",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "Аз хотира такрор кун",
+  "topic": "Аз хотира такрор кун",
+  "durationTargetSec": 50,
+  "caption": "Дирӯз омӯхтӣ, имрӯз фаромӯш кардӣ?\nМаслиҳати амалӣ барои омӯзандагони забони чинӣ.",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "db730fa66dbfb4b623971c74bdbe9fd138aaab34566d4d0be8efc0902bee7d99",
+  "editorialStatus": "draft-source-audit-required",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Аз хотира такрор кун",
+      "narration": "Дирӯз омӯхтӣ, имрӯз фаромӯш кардӣ?",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "дирӯз омӯхтӣ имрӯз фаромӯш",
+          "assetPath": "lesson-art/expert-spaced-review/shot-1.jpg",
+          "focalSubject": "study cards on a wooden desk",
+          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "headline": "Аз хотира такрор кун"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "kind": "problem",
+      "headline": "Калимаро танҳо ҳангоми пеши чашм буданаш насанҷ.",
+      "narration": "Калимаро танҳо ҳангоми пеши чашм буданаш насанҷ. Китобро пӯшон ва аз хотира калимаро бигӯ.",
+      "durationSec": 11,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "калимаро танҳо ҳангоми пеши",
+          "assetPath": "lesson-art/expert-spaced-review/shot-2.jpg",
+          "focalSubject": "open book with blank page",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "китобро пӯшон ва аз",
+          "assetPath": "lesson-art/expert-spaced-review/shot-3.jpg",
+          "focalSubject": "closed book beside a card",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Имрӯз пас аз омӯзиш санҷиши аввалро анҷом деҳ.",
+      "narration": "Имрӯз пас аз омӯзиш санҷиши аввалро анҷом деҳ. Пагоҳ пеш аз кушодани рӯйхат боз кӯшиш кун. Баъди се рӯз калимаро бе ёрӣ ба ёд биёр.",
+      "durationSec": 17,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "имрӯз пас аз омӯзиш",
+          "assetPath": "lesson-art/expert-spaced-review/shot-4.jpg",
+          "focalSubject": "morning light on one flashcard",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-5",
+          "cueText": "пагоҳ пеш аз кушодани",
+          "assetPath": "lesson-art/expert-spaced-review/shot-5.jpg",
+          "focalSubject": "desk at dawn on a different day",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-6",
+          "cueText": "баъди се рӯз калимаро",
+          "assetPath": "lesson-art/expert-spaced-review/shot-6.jpg",
+          "focalSubject": "three small piles of blank cards",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Баъди ҳафт рӯз онро дар ҷумлаи одӣ боз бисанҷ.",
+      "narration": "Баъди ҳафт рӯз онро дар ҷумлаи одӣ боз бисанҷ. Агар калима ба ёд наояд, зудтар такрор кун. Ин фосилаҳо намунаи қулай ҳастанд, на ҷадвали ҳатмии ҳама калимаҳо.",
+      "durationSec": 19,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-7",
+          "cueText": "баъди ҳафт рӯз онро",
+          "assetPath": "lesson-art/expert-spaced-review/shot-7.jpg",
+          "focalSubject": "weekly planner with completely blank squares",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-8",
+          "cueText": "агар калима ба ёд",
+          "assetPath": "lesson-art/expert-spaced-review/shot-8.jpg",
+          "focalSubject": "one card moved to the front of a stack",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-9",
+          "cueText": "ин фосилаҳо намунаи қулай",
+          "assetPath": "lesson-art/expert-spaced-review/shot-9.jpg",
+          "focalSubject": "organized study cards beside a blank planner",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "c731336a4fdedcb8f3dc138d82a748e465dfc3103db8191816186c9d63abd689",
+    "sourceEpisodeId": "expert-spaced-review",
+    "language": "tg"
+  }
+}

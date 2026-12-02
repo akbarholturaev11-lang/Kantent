@@ -1,0 +1,125 @@
+{
+  "id": "expert-error-notebook",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Разбирай свои ошибки",
+  "topic": "Разбирай свои ошибки",
+  "durationTargetSec": 50,
+  "caption": "Постоянно повторяешь одну и ту же ошибку?\nПрактический совет для изучающих китайский.",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "c2ee307b2cb59298a77ae2dfa1d9d5f716d14971f1bcfc3b1ff2d1bbc2b36861",
+  "editorialStatus": "draft-source-audit-required",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Разбирай свои ошибки",
+      "narration": "Постоянно повторяешь одну и ту же ошибку?",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "постоянно повторяешь одну и",
+          "assetPath": "lesson-art/expert-error-notebook/shot-1.jpg",
+          "focalSubject": "open workbook and red pencil",
+          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "headline": "Разбирай свои ошибки"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "kind": "problem",
+      "headline": "После упражнения не спеши сразу открывать новую тему.",
+      "narration": "После упражнения не спеши сразу открывать новую тему. Посмотри, в каких словах или предложениях ты ошибся.",
+      "durationSec": 11,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "после упражнения не спеши",
+          "assetPath": "lesson-art/expert-error-notebook/shot-2.jpg",
+          "focalSubject": "stack of completed blank worksheets",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "посмотри в каких словах",
+          "assetPath": "lesson-art/expert-error-notebook/shot-3.jpg",
+          "focalSubject": "notebook with a red paper marker",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Выпиши одну повторяющуюся ошибку отдельно.",
+      "narration": "Выпиши одну повторяющуюся ошибку отдельно. Рядом напиши правильный вариант и короткий пример. Закрой ответ и попробуй восстановить его по памяти.",
+      "durationSec": 17,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "выпиши одну повторяющуюся ошибку",
+          "assetPath": "lesson-art/expert-error-notebook/shot-4.jpg",
+          "focalSubject": "one marked card separated from stack",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-5",
+          "cueText": "рядом напиши правильный вариант",
+          "assetPath": "lesson-art/expert-error-notebook/shot-5.jpg",
+          "focalSubject": "two blank cards side by side",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-6",
+          "cueText": "закрой ответ и попробуй",
+          "assetPath": "lesson-art/expert-error-notebook/shot-6.jpg",
+          "focalSubject": "one card covered by another",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "На следующий день проверь именно это место ещё раз.",
+      "narration": "На следующий день проверь именно это место ещё раз. Если снова ошибся, сравни два варианта и разберись, в чём разница. Именно поэтому я добавил в HSK AI работу над своими ошибками.",
+      "durationSec": 19,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-7",
+          "cueText": "на следующий день проверь",
+          "assetPath": "lesson-art/expert-error-notebook/shot-7.jpg",
+          "focalSubject": "same notebook under morning light",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-8",
+          "cueText": "если снова ошибся сравни",
+          "assetPath": "lesson-art/expert-error-notebook/shot-8.jpg",
+          "focalSubject": "two cards aligned for comparison",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-9",
+          "cueText": "именно поэтому я добавил",
+          "assetPath": "lesson-art/expert-error-notebook/shot-9.jpg",
+          "focalSubject": "phone with blank dark screen beside review notebook",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft"
+}

@@ -1,0 +1,52 @@
+{
+  "episodeId": "expert-conversation-fear",
+  "model": "google/gemini-3.1-flash-image",
+  "style": "Premium photoreal documentary editorial vertical stills for HSK AI. Natural daylight, quiet authentic study or everyday Chinese setting, realistic objects, coherent palette and lighting. No legible text, numbers, logos, recognizable people, characters, or watermarks. Keep upper headline and lower subtitle space clear; no fake app screen.",
+  "assets": [
+    {
+      "name": "shot-1",
+      "aspectRatio": "9:16",
+      "prompt": "Vertical documentary editorial shot of quiet apartment study desk. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+    },
+    {
+      "name": "shot-2",
+      "aspectRatio": "9:16",
+      "prompt": "Vertical documentary editorial shot of two empty chairs in a busy shopping environment. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+    },
+    {
+      "name": "shot-3",
+      "aspectRatio": "9:16",
+      "prompt": "Vertical documentary editorial shot of shop entrance with distant unrecognizable figures. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+    },
+    {
+      "name": "shot-4",
+      "aspectRatio": "9:16",
+      "prompt": "Vertical documentary editorial shot of simple fruit stall with no written signs. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+    },
+    {
+      "name": "shot-5",
+      "aspectRatio": "9:16",
+      "prompt": "Vertical documentary editorial shot of one item on a counter without price tag. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+    },
+    {
+      "name": "shot-6",
+      "aspectRatio": "9:16",
+      "prompt": "Vertical documentary editorial shot of cash and coins beside an item. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+    },
+    {
+      "name": "shot-7",
+      "aspectRatio": "9:16",
+      "prompt": "Vertical documentary editorial shot of counter with calculator screen turned off. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+    },
+    {
+      "name": "shot-8",
+      "aspectRatio": "9:16",
+      "prompt": "Vertical documentary editorial shot of same shop entrance in different daylight. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+    },
+    {
+      "name": "shot-9",
+      "aspectRatio": "9:16",
+      "prompt": "Vertical documentary editorial shot of market aisle with distant silhouettes. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+    }
+  ]
+}

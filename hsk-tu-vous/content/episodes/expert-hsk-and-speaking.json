@@ -1,0 +1,125 @@
+{
+  "id": "expert-hsk-and-speaking",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "HSK и живой разговор",
+  "topic": "HSK и живой разговор",
+  "durationTargetSec": 50,
+  "caption": "Есть сертификат HSK, а говорить можешь?\nПрактический совет для изучающих китайский.",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "1f4869c016567e88addbf8d481822f2ad93dc15951e8630950777dcb45c817e1",
+  "editorialStatus": "draft-source-audit-required",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "HSK и живой разговор",
+      "narration": "Есть сертификат HSK, а говорить можешь?",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "есть сертификат hsk а",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-1.jpg",
+          "focalSubject": "blank exam booklet and notebook",
+          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "headline": "HSK и живой разговор"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "kind": "problem",
+      "headline": "Подготовка к HSK помогает систематизировать материал для экзамена.",
+      "narration": "Подготовка к HSK помогает систематизировать материал для экзамена. Но оценивай ещё и то, как используешь его в разговоре.",
+      "durationSec": 11,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "подготовка к hsk помогает",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-2.jpg",
+          "focalSubject": "textbook and empty conversation table",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "но оценивай еще и",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-3.jpg",
+          "focalSubject": "notebook next to microphone",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Попробуй простой план на сорок минут.",
+      "narration": "Попробуй простой план на сорок минут. Тридцать минут учись по учебнику и выполни задания. Затем закрой учебник и выдели десять минут на речь.",
+      "durationSec": 17,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "попробуй простой план на",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-4.jpg",
+          "focalSubject": "simple analog timer on a desk without markings",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-5",
+          "cueText": "тридцать минут учись по",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-5.jpg",
+          "focalSubject": "open textbook and pencil",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-6",
+          "cueText": "затем закрой учебник и",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-6.jpg",
+          "focalSubject": "closed textbook and microphone",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Расскажи о своём дне или разыграй диалог с новой лексикой.",
+      "narration": "Расскажи о своём дне или разыграй диалог с новой лексикой. После этого отметь, что получилось сказать без подсказки. Поэтому я создал HSK AI, чтобы соединить учебный материал и практику.",
+      "durationSec": 19,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-7",
+          "cueText": "расскажи о своем дне",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-7.jpg",
+          "focalSubject": "two empty chairs and coffee cups",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-8",
+          "cueText": "после этого отметь что",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-8.jpg",
+          "focalSubject": "small stack of review cards",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-9",
+          "cueText": "поэтому я создал hsk",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-9.jpg",
+          "focalSubject": "blank dark smartphone beside textbook and microphone",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft"
+}

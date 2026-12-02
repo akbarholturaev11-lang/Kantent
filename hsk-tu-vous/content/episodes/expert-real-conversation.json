@@ -1,0 +1,125 @@
+{
+  "id": "expert-real-conversation",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Слово в разговоре",
+  "topic": "Слово в разговоре",
+  "durationTargetSec": 50,
+  "caption": "Учи́шь слова, но не можешь говорить?\nПрактический совет для изучающих китайский.",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "f26e99164d299689a04d54780cf613f5ccfb8a9a1b47123f2d9b1b783f57dc08",
+  "editorialStatus": "draft-source-audit-required",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Слово в разговоре",
+      "narration": "Учи́шь слова, но не можешь говорить?",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "учи́шь слова но не",
+          "assetPath": "lesson-art/expert-real-conversation/shot-1.jpg",
+          "focalSubject": "phone beside vocabulary notebook",
+          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "headline": "Слово в разговоре"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "kind": "problem",
+      "headline": "Знакомая ситуация: в приложении слово узнаёшь сразу.",
+      "narration": "Знакомая ситуация: в приложении слово узнаёшь сразу. А в настоящем разговоре нужное слово вдруг не приходит в голову.",
+      "durationSec": 11,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "знакомая ситуация в приложении",
+          "assetPath": "lesson-art/expert-real-conversation/shot-2.jpg",
+          "focalSubject": "blank flashcards neatly stacked",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "а в настоящем разговоре",
+          "assetPath": "lesson-art/expert-real-conversation/shot-3.jpg",
+          "focalSubject": "quiet empty seat at a cafe table",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Попробуй сегодня не гнаться за большим списком.",
+      "narration": "Попробуй сегодня не гнаться за большим списком. Выбери одно новое слово, которое пригодится тебе в реальной ситуации. Придумай с ним простой вопрос и задай его собеседнику.",
+      "durationSec": 17,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "попробуй сегодня не гнаться",
+          "assetPath": "lesson-art/expert-real-conversation/shot-4.jpg",
+          "focalSubject": "one card separated from a larger stack",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-5",
+          "cueText": "выбери одно новое слово",
+          "assetPath": "lesson-art/expert-real-conversation/shot-5.jpg",
+          "focalSubject": "notebook open beside two cups",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-6",
+          "cueText": "придумай с ним простой",
+          "assetPath": "lesson-art/expert-real-conversation/shot-6.jpg",
+          "focalSubject": "two cups facing each other at a cafe table",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Если рядом нет носителя, проговори вопрос самостоятельно и найди возможность для разговора.",
+      "narration": "Если рядом нет носителя, проговори вопрос самостоятельно и найди возможность для разговора. Завтра вспомни вопрос без подсказки и попробуй ответить. Так ты проверишь не только память, но и возможность использовать слово.",
+      "durationSec": 19,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-7",
+          "cueText": "если рядом нет носителя",
+          "assetPath": "lesson-art/expert-real-conversation/shot-7.jpg",
+          "focalSubject": "desk with a voice recorder and empty chair",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-8",
+          "cueText": "завтра вспомни вопрос без",
+          "assetPath": "lesson-art/expert-real-conversation/shot-8.jpg",
+          "focalSubject": "closed textbook next to a single blank card",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-9",
+          "cueText": "так ты проверишь не",
+          "assetPath": "lesson-art/expert-real-conversation/shot-9.jpg",
+          "focalSubject": "open notebook in warm morning light",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft"
+}

@@ -1,0 +1,130 @@
+{
+  "id": "expert-handwriting-priority",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "Иероглифҳо ва мақсад",
+  "topic": "Иероглифҳо ва мақсад",
+  "durationTargetSec": 50,
+  "caption": "Соатҳо навиштани иероглифҳо шарт нест!\nМаслиҳати амалӣ барои омӯзандагони забони чинӣ.",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "3f53bcfb5a01387fb5fdebebf83f50dd3e4ab950b74a7358018580ee4d689584",
+  "editorialStatus": "draft-source-audit-required",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Иероглифҳо ва мақсад",
+      "narration": "Соатҳо навиштани иероглифҳо шарт нест!",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "соатҳо навиштани иероглифҳо шарт",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-1.jpg",
+          "focalSubject": "large stack of blank grid notebooks",
+          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "headline": "Иероглифҳо ва мақсад"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "kind": "problem",
+      "headline": "Аввал муайян кун, ки забони чиниро барои чӣ меомӯзӣ.",
+      "narration": "Аввал муайян кун, ки забони чиниро барои чӣ меомӯзӣ. Барои хондану суҳбат бояд калимаро шиносӣ ва маънояшро фаҳмӣ.",
+      "durationSec": 11,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "аввал муайян кун ки",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-2.jpg",
+          "focalSubject": "single open blank practice notebook",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "барои хондану суҳбат бояд",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-3.jpg",
+          "focalSubject": "blank book and reading cards",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Ҳар корти навро ба бист сатри якхела табдил надеҳ.",
+      "narration": "Ҳар корти навро ба бист сатри якхела табдил надеҳ. Ба иероглиф нигар, хондан ва маънояшро ба ёд биёр. Сипас ҷумлаи одӣ тартиб деҳ ва бо овоз бигӯ.",
+      "durationSec": 17,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "ҳар корти навро ба",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-4.jpg",
+          "focalSubject": "many empty ruled sheets on a desk",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-5",
+          "cueText": "ба иероглиф нигар хондан",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-5.jpg",
+          "focalSubject": "one flashcard in front of a book",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-6",
+          "cueText": "сипас ҷумлаи одӣ тартиб",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-6.jpg",
+          "focalSubject": "microphone beside a notebook",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Агар ба ёд наомад, баъдтар ба калима баргард.",
+      "narration": "Агар ба ёд наомад, баъдтар ба калима баргард. Навиштан бо даст ҳам маҳорат аст, хусусан агар дар дарс ё имтиҳон лозим бошад. Вақтро аз рӯи мақсадат тақсим кун, на аз рӯи шумораи саҳифаҳо.",
+      "durationSec": 19,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-7",
+          "cueText": "агар ба ёд наомад",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-7.jpg",
+          "focalSubject": "small separate stack of cards",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-8",
+          "cueText": "навиштан бо даст ҳам",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-8.jpg",
+          "focalSubject": "calligraphy brush and blank practice paper",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-9",
+          "cueText": "вақтро аз рӯи мақсадат",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-9.jpg",
+          "focalSubject": "two tidy study materials on a desk",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "64848d1b8155b45bbcfca20d920cbe25dbdb28261f75cbdddac330d4dea5c841",
+    "sourceEpisodeId": "expert-handwriting-priority",
+    "language": "tg"
+  }
+}

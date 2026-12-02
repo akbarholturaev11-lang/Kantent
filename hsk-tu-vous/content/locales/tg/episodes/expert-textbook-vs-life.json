@@ -1,0 +1,142 @@
+{
+  "id": "expert-textbook-vs-life",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "Забони китоб ва суҳбат",
+  "topic": "Забони китоб ва суҳбат",
+  "durationTargetSec": 50,
+  "caption": "Чиниҳо на ҳамеша мисли китоб гап мезананд!\nМаслиҳати амалӣ барои омӯзандагони забони чинӣ.",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "199ab803f514ebe5cf4f788cfe616fbe515a23ae5af8d825427ea9e37c097bae",
+  "editorialStatus": "draft-source-audit-required",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Забони китоб ва суҳбат",
+      "narration": "Чиниҳо на ҳамеша мисли китоб гап мезананд!",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "чиниҳо на ҳамеша мисли",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-1.jpg",
+          "focalSubject": "open textbook on a desk",
+          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "headline": "Забони китоб ва суҳбат"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "kind": "problem",
+      "headline": "Китоб барои оғози суҳбат асоси хуб медиҳад.",
+      "narration": "Китоб барои оғози суҳбат асоси хуб медиҳад. Аммо шиносҳо метавонанд бо роҳҳои гуногун салом диҳанд.",
+      "durationSec": 11,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "китоб барои оғози суҳбат",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-2.jpg",
+          "focalSubject": "quiet Chinese courtyard entrance",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "аммо шиносҳо метавонанд бо",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-3.jpg",
+          "focalSubject": "two empty seats by a courtyard gate",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Дар китоб 你好 — саломи маъмулиро мебинӣ.",
+      "narration": "Дар китоб 你好 — саломи маъмулиро мебинӣ. Дар суҳбати байни шиносҳо баъзан 吃了吗？ мешунавӣ. Маънои аслиаш: хӯрок хӯрдӣ?",
+      "durationSec": 17,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "дар китоб 你好 саломи",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-4.jpg",
+          "focalSubject": "blank notebook with simple study cards",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-5",
+          "cueText": "дар суҳбати байни шиносҳо",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-5.jpg",
+          "focalSubject": "restaurant table with rice bowls",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-6",
+          "cueText": "маънои аслиаш хӯрок хӯрдӣ",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-6.jpg",
+          "focalSubject": "close-up of a meal on a table",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ],
+      "cards": [
+        {
+          "hanzi": "你好",
+          "pinyin": "nǐ hǎo",
+          "meaning": "салом"
+        },
+        {
+          "hanzi": "吃了吗",
+          "pinyin": "chī le ma",
+          "meaning": "хӯрок хӯрдӣ?"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Ба вазъият аҳамият деҳ, онро ҷойгузини ҳама гуна салом надон.",
+      "narration": "Ба вазъият аҳамият деҳ, онро ҷойгузини ҳама гуна салом надон. Ба муносибати одамон ва суханони баъдии онҳо диққат кун. Ибораҳои зиндаро бо вазъияташон навис, на танҳо бо тарҷума.",
+      "durationSec": 19,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-7",
+          "cueText": "ба вазъият аҳамият деҳ",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-7.jpg",
+          "focalSubject": "two cups in a familiar neighborhood tea shop",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-8",
+          "cueText": "ба муносибати одамон ва",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-8.jpg",
+          "focalSubject": "open notebook beside tea cups",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        },
+        {
+          "id": "shot-9",
+          "cueText": "ибораҳои зиндаро бо вазъияташон",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-9.jpg",
+          "focalSubject": "closed textbook next to a cafe window",
+          "action": "Show the distinct visual state corresponding to this spoken phrase"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "a5d604e80c2ba98c0e73031e423e744a12d56fdb7d86b5f1fbe1a7dcd191d3f5",
+    "sourceEpisodeId": "expert-textbook-vs-life",
+    "language": "tg"
+  }
+}
