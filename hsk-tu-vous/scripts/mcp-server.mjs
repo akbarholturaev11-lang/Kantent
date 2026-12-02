@@ -27,6 +27,7 @@ import {
 } from "./publication-policy.mjs";
 import { resolveTodayVideo } from "./resolve-production-date.mjs";
 import { readExpertPreflight } from "./expert-format.mjs";
+import {prepareExpertReview} from "./expert-prepare.mjs";
 import {expertVoiceProfilePath,resolveExpertCandidate,requireExpertVoiceReview} from "./expert-voice.mjs";
 import {recordExpertVoiceChoice,authorizeExpertAudition,verifyExpertAudition,approveExpertAudition} from "./expert-audition.mjs";
 import { verifiedPublishedRecords, confirmedPublishedIds, confirmedPublishedFor } from "./published-evidence.mjs";
@@ -1106,6 +1107,14 @@ export const createServer = () => {
         };
   }
 
+  server.registerTool("prepare_expert_video",{
+    description:"Prepare only an explicitly selected Expert ID. Ask for the AI voice during the first preparation, use existing reviewed artwork, exact TTS/STT and shared CTA-free render after independent gates. Never publish. Primary date routing remains unchanged.",
+    inputSchema:z.object({contentId:z.string().regex(/^expert-[a-z0-9-]+$/),language:z.enum(["all","ru","tg"]).optional()}),
+  },async({contentId,language="all"})=>withToolErrors(async()=>{
+    requireFreshGitMain();
+    return prepareExpertReview(contentId,requestedLanguages(language),(script,id)=>runScript(script,id));
+  }));
+
   server.registerTool(
     "prepare_video_for_date",
     {
@@ -1115,7 +1124,7 @@ export const createServer = () => {
       inputSchema: z.object({ date: dateSchema, language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional() }),
     },
     async ({ date, language = "all", slot = "primary" }) => withToolErrors(async () => slot === "expert"
-      ? readExpertPreflight(PROJECT_ROOT, date, requestedLanguages(language))
+      ? prepareExpertReview(date, requestedLanguages(language),(script,id)=>runScript(script,id))
       : ({ date, ...await prepareLanguagePackages(requestedLanguages(language), () => prepareReviewForDate(date)) })),
   );
 
@@ -1130,7 +1139,7 @@ export const createServer = () => {
     async ({ language = "all", slot = "primary" }) =>
       withToolErrors(async () => {
         const languages = requestedLanguages(language);
-        if (slot === "expert") return readExpertPreflight(PROJECT_ROOT, "today", languages);
+        if (slot === "expert") return prepareExpertReview("today",languages,(script,id)=>runScript(script,id));
         let resolved;
         try {
           resolved = resolveTodayVideo(await readJson(CALENDAR_PATH), new Date(), { confirmedPublishedEpisodeIds: confirmedPublishedInAllLanguages(languages) });

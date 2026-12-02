@@ -3,7 +3,8 @@ import { requireFreshGitMain } from './git-freshness.mjs';
 import { requestedLanguages, prepareLanguagePackages } from "./bilingual-production.mjs";
 import { languageEnvironment, languageSettings } from "./language-context.mjs";
 import { resolveTodayVideo } from "./resolve-production-date.mjs";
-import { isExpertRequest, readExpertPreflight } from "./expert-format.mjs";
+import { isExpertRequest } from "./expert-format.mjs";
+import {prepareExpertReview} from "./expert-prepare.mjs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { hasCurrentImportedVoice } from "./voice-import-state.mjs";
@@ -46,8 +47,12 @@ const sourceRevision = requireFreshGitMain();
 console.log('GitHub source verified:', sourceRevision.remoteMainSha);
 
 if (isExpertRequest(input)) {
-  console.log(JSON.stringify(await readExpertPreflight(PROJECT_ROOT, input, languages), null, 2));
-  process.exit(2); // foundation only; no TTS, render or publication
+  const result=await prepareExpertReview(input,languages,(script,id,language)=>{
+    const run=spawnSync(process.execPath,[path.join(PROJECT_ROOT,"scripts",script),id],{cwd:PROJECT_ROOT,stdio:"inherit",env:languageEnvironment(language)});
+    if(run.error)throw run.error;if(run.status!==0)throw Error(script+" failed");
+  });
+  console.log(JSON.stringify(result,null,2));
+  process.exit(result.complete?0:2);
 }
 
 let resolved;

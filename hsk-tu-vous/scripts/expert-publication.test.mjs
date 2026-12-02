@@ -37,7 +37,7 @@ test("Expert ticket MAC binds version and exact normalized approval without chan
  const intentHash=expertIntentHash(approval);
  assert.notEqual(intentHash,expertIntentHash({...approval,settings:{...approval.settings,isAiGenerated:false}}));
  const fields={requestId:"a".repeat(24),ticketRunId:"1234567",sourceCommit:"a".repeat(40),episodeId:id,language:"ru",platform:"instagram",accountId:"a".repeat(24),expectedUsername:"fixture",credentialGroup:"fixture",videoSha256:hash,videoBytes:10000,postSha256:hash,contentHash:hash,contentVersionId:version,approvedIntentSha256:intentHash,mode:"scheduled",scheduledFor:time,mediaUrlSecretName:"CODEX_ZERNIO_MEDIA_URL_"+"A".repeat(24),createdAt:"2026-12-02T00:00:00Z",uploadExpiresAt:"2026-12-02T00:10:00Z"};
- const ticket=buildLocalTicketMetadata(fields),url="https://media.zernio.com/test.mp4",key="fixture-secret";
+ const ticket=buildLocalTicketMetadata(fields),url="https://media.zernio.com/temp/test.mp4",key="fixture-secret";
  ticket.ticketMac=signLocalTicket(ticket,url,key);
  assert.equal(ticketMacMatches(ticket,url,key),true);
  assert.equal(ticketMacMatches({...ticket,approvedIntentSha256:"b".repeat(64)},url,key),false);
