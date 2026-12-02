@@ -142,7 +142,7 @@ function ticketMacFields(meta, mediaUrl, coverUrl) {
     videoBytes: meta.videoBytes,
     postSha256: meta.postSha256,
     contentHash: meta.contentHash,
-    ...(meta.contentVersionId?{contentVersionId:meta.contentVersionId,endingPolicy:meta.endingPolicy}:{ctaExperimentId:meta.ctaExperimentId}),
+    ...(meta.contentVersionId?{contentVersionId:meta.contentVersionId,endingPolicy:meta.endingPolicy,approvedIntentSha256:meta.approvedIntentSha256}:{ctaExperimentId:meta.ctaExperimentId}),
     mode: meta.mode,
     scheduledFor: meta.scheduledFor,
     mediaUrlSecretName: meta.mediaUrlSecretName,
@@ -184,6 +184,7 @@ export function buildLocalTicketMetadata(fields) {
     postSha256: String(fields.postSha256),
     contentHash: String(fields.contentHash),
     ...publicationVersionFields(fields),
+    ...(fields.contentVersionId?{approvedIntentSha256:fields.approvedIntentSha256}:{}),
     mode: String(fields.mode),
     scheduledFor: String(fields.scheduledFor ?? ""),
     mediaUrlSecretName: String(fields.mediaUrlSecretName),
@@ -196,6 +197,7 @@ export function buildLocalTicketMetadata(fields) {
       !["instagram", "youtube", "tiktok", "facebook"].includes(meta.platform) ||
       !/^[a-f0-9]{24}$/.test(meta.accountId) || !isSha256(meta.videoSha256) ||
       !isSha256(meta.postSha256) || !isSha256(meta.contentHash) ||
+      (meta.contentVersionId&&!isSha256(meta.approvedIntentSha256)) ||
       !Number.isInteger(meta.videoBytes) || meta.videoBytes < 8_000 ||
       meta.videoBytes > MAX_LOCAL_VIDEO_BYTES ||
       (meta.coverSha256 && (!isSha256(meta.coverSha256) || !Number.isInteger(meta.coverBytes) || meta.coverBytes < 4 || meta.coverBytes > 5*1024*1024)) ||

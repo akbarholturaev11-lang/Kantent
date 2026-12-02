@@ -1,5 +1,5 @@
 import test from "node:test";import assert from "node:assert/strict";
-import {requireExpertPublicationGate,assertExpertApprovedPackage,assertExpertPublicationIntent,publicationVersionFields,assertSamePublicationVersion,assertExpertDispatchApproval} from "./expert-publication.mjs";
+import {requireExpertPublicationGate,assertExpertApprovedPackage,assertExpertPublicationIntent,publicationVersionFields,assertSamePublicationVersion,assertExpertDispatchApproval,expertIntentHash} from "./expert-publication.mjs";
 const hash="a".repeat(64),id="expert-fixture",version=id+"-"+hash.slice(0,24),p={contentVersionId:version,endingPolicy:"no-cta",contentHash:hash,baseContentHash:hash,videoSha256:hash,postSha256:hash,captionsSha256:hash,coverSha256:hash};
 const episode={id,kind:"expert",date:"2099-01-01",contentIdentity:{id,type:"expert",language:"ru",sourceHash:hash}};
 const time="2099-01-01T16:00:00+08:00",target={platform:"instagram",accountId:"123",accountName:"@fixture",caption:"Example",scheduledFor:time,instagramSettings:{shareToFeed:true,isAiGenerated:true}},intent={mode:"scheduled",timezone:"Asia/Shanghai",platforms:[target]},destinations={ru:{platforms:{instagram:{account:"@fixture",verifiedAccountId:"123",ownerAuthorized:true,zernioPublishingAuthorized:true}}}};
@@ -29,4 +29,19 @@ test("Expert local dispatch must match previously approved settings and every pa
  assert.equal(assertExpertDispatchApproval(d),true);
  assert.throws(()=>assertExpertDispatchApproval({...d,approval:{...approval,settings:{...approval.settings,isAiGenerated:false}}}));
  assert.throws(()=>assertExpertDispatchApproval({...d,approval:{...approval,scheduledFor:"wrong"}}));
+});
+
+test("Expert ticket MAC binds version and exact normalized approval without changing legacy ticket shape",async()=>{
+ const {buildLocalTicketMetadata,signLocalTicket,ticketMacMatches}=await import("./zernio-local-transfer.mjs");
+ const approval={mode:"scheduled",platform:"instagram",language:"ru",target:{accountId:"a".repeat(24)},content:"Example",settings:{shareToFeed:true,isAiGenerated:true},scheduledFor:time,videoSha256:hash,postSha256:hash,coverSha256:hash,coverBytes:100};
+ const intentHash=expertIntentHash(approval);
+ assert.notEqual(intentHash,expertIntentHash({...approval,settings:{...approval.settings,isAiGenerated:false}}));
+ const fields={requestId:"a".repeat(24),ticketRunId:"1234567",sourceCommit:"a".repeat(40),episodeId:id,language:"ru",platform:"instagram",accountId:"a".repeat(24),expectedUsername:"fixture",credentialGroup:"fixture",videoSha256:hash,videoBytes:10000,postSha256:hash,contentHash:hash,contentVersionId:version,approvedIntentSha256:intentHash,mode:"scheduled",scheduledFor:time,mediaUrlSecretName:"CODEX_ZERNIO_MEDIA_URL_"+"A".repeat(24),createdAt:"2026-12-02T00:00:00Z",uploadExpiresAt:"2026-12-02T00:10:00Z"};
+ const ticket=buildLocalTicketMetadata(fields),url="https://media.zernio.com/test.mp4",key="fixture-secret";
+ ticket.ticketMac=signLocalTicket(ticket,url,key);
+ assert.equal(ticketMacMatches(ticket,url,key),true);
+ assert.equal(ticketMacMatches({...ticket,approvedIntentSha256:"b".repeat(64)},url,key),false);
+ assert.throws(()=>buildLocalTicketMetadata({...fields,approvedIntentSha256:undefined}));
+ const legacy=buildLocalTicketMetadata({...fields,episodeId:"primary-fixture",contentVersionId:undefined,ctaExperimentId:"legacy"});
+ assert.equal(legacy.ctaExperimentId,"legacy");assert.equal(legacy.approvedIntentSha256,undefined);
 });

@@ -18,7 +18,7 @@ import {
   parseZernioPostReply,
 } from "./zernio-publication-core.mjs";
 import { zernioRoute, zernioTargetAccount } from "./video-credentials.mjs";
-import {publicationVersionFields,requireExpertPublicationGate} from "./expert-publication.mjs";
+import {publicationVersionFields,requireExpertPublicationGate,expertIntentHash} from "./expert-publication.mjs";
 import {
   MAX_LOCAL_VIDEO_BYTES, buildLocalTicketMetadata, encryptTicket, isSha256,
   localMediaSecretName, safeRequestId, safeTicketPublicKey,
@@ -155,6 +155,7 @@ async function prepareUpload(env = process.env) {
     postSha256: values.postSha256,
     contentHash: values.contentHash,
     ...publicationVersionFields(values),
+    ...(values.contentVersionId?{approvedIntentSha256:expertIntentHash(approval)}:{}),
     mode: approval.mode,
     scheduledFor: approval.scheduledFor,
     mediaUrlSecretName: values.mediaUrlSecretName,
@@ -284,7 +285,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
       meta.videoSha256 !== values.videoSha256 || meta.videoBytes !== values.videoBytes ||
       meta.coverSha256 !== approval.coverSha256 || meta.coverBytes !== approval.coverBytes ||
       meta.postSha256 !== approval.postSha256 || meta.contentHash !== values.contentHash ||
-      meta.ctaExperimentId !== values.ctaExperimentId || meta.contentVersionId!==values.contentVersionId || meta.endingPolicy!==values.endingPolicy || meta.mode !== approval.mode ||
+      meta.ctaExperimentId !== values.ctaExperimentId || meta.contentVersionId!==values.contentVersionId || meta.endingPolicy!==values.endingPolicy || (values.contentVersionId&&meta.approvedIntentSha256!==expertIntentHash(approval)) || meta.mode !== approval.mode ||
       meta.scheduledFor !== approval.scheduledFor ||
       meta.mediaUrlSecretName !== values.mediaUrlSecretName)
     throw Error("The local file, post preview or target differs from its exact prepared ticket.");
@@ -387,6 +388,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
     platformStatus: verified.platformStatus,
     platformPostId: verified.platformPostId, platformPostUrl: verified.platformPostUrl,
     publishedAt: verified.publishedAt, scheduledFor: verified.scheduledFor,
+    ...(values.contentVersionId?{targetVerified:true,scheduleVerified:true,approvedIntentSha256:expertIntentHash(approval)}:{}),
     resultVerifiedBy: "Zernio GET /v1/posts/{id}", updatedAt: new Date().toISOString(),
   };
   await writeReceipt(receipt, env);

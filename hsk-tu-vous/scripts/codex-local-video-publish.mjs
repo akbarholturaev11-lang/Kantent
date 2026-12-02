@@ -14,7 +14,7 @@ import { validateApprovedIntent, assertCoverBytes, validateCoverIdentity, safeSi
 import { exactCaptionFromPostPreview, requestEnv } from "./zernio-approved-publish.mjs";
 import { zernioTargetAccount } from "./video-credentials.mjs";
 import { LEDGER_PATH, syncPublicationLedger } from "./publication-ledger.mjs";
-import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval} from "./expert-publication.mjs";
+import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval,expertIntentHash} from "./expert-publication.mjs";
 import {
   MAX_LOCAL_VIDEO_BYTES, decryptTicket, isSha256, localMediaSecretName,
   safeRequestId, safeZernioPublicUrl, sha256, verifyPostPreview,
@@ -237,6 +237,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
     approvedPlatformSettings: approval.settings,
     contentHash: platformStatus.contentHash,
     ...version,
+    ...(expert?{approvedIntentSha256:expertIntentHash(approval)}:{}),
     videoSha256: platformStatus.videoSha256,
     mode: approval.mode, confirmation,
     scheduledFor: approval.scheduledFor ?? "",
@@ -423,7 +424,7 @@ async function finishFromPublishRun({ data, state, localStatePath, requestId, te
     throw Error("Zernio audit receipt does not match this local video request.");
   if(data.contentVersionId){
     assertSamePublicationVersion(receipt,data);
-    if(receipt.contentHash!==data.contentHash||receipt.targetVerified!==true||receipt.approvalConfirmed!==true||receipt.resultVerifiedBy!=="Zernio GET /v1/posts/{id}")throw Error("Expert receipt lacks exact provider readback identity");
+    if(receipt.contentHash!==data.contentHash||receipt.targetVerified!==true||receipt.scheduleVerified!==true||receipt.approvedIntentSha256!==data.approvedIntentSha256||receipt.approvalConfirmed!==true||receipt.resultVerifiedBy!=="Zernio GET /v1/posts/{id}")throw Error("Expert receipt lacks exact provider readback identity");
   }
   const saved = await savePublicationRecord(data, {
     ...receipt,
@@ -466,7 +467,7 @@ async function reconcileLocalPublication(opts) {
       state.platform !== data.platform || state.language !== data.language || state.accountId !== data.accountId ||
       state.videoSha256 !== data.videoSha256 || state.postSha256 !== data.postSha256 || state.coverSha256 !== data.coverSha256)
     throw Error("Only a matching post-dispatched-needs-reconciliation state can be reconciled.");
-  if(data.contentVersionId)assertSamePublicationVersion(state,data);
+  if(data.contentVersionId){assertSamePublicationVersion(state,data);if(state.approvedIntentSha256!==data.approvedIntentSha256)throw Error("Expert reconciliation intent changed");}
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "hsk-codex-zernio-"));
   try {
     const receipt = await finishFromPublishRun({ data, state, localStatePath, requestId, tempRoot });
@@ -497,6 +498,7 @@ async function runLocalPublication(opts) {
     accountName: data.expectedUsername,
     videoSha256: data.videoSha256, postSha256: data.postSha256, coverSha256: data.coverSha256,
     contentHash: data.contentHash, ...publicationVersionFields(data),
+    ...(data.contentVersionId?{approvedIntentSha256:data.approvedIntentSha256}:{}),
     approvedCaptionSha256: data.approvedCaptionSha256,
     approvedPlatformSettings: data.approvedPlatformSettings,
     ...(data.platform === "instagram" ? { likeViewCountVisibility: {
@@ -546,7 +548,7 @@ async function runLocalPublication(opts) {
         meta.accountId !== data.accountId || meta.videoSha256 !== data.videoSha256 ||
         meta.videoBytes !== data.videoBytes.length || meta.postSha256 !== data.postSha256 ||
         meta.coverSha256 !== data.coverSha256 || meta.coverBytes !== data.coverBytes.length ||
-        meta.contentHash !== data.contentHash || meta.ctaExperimentId !== data.ctaExperimentId || meta.contentVersionId!==data.contentVersionId || meta.endingPolicy!==data.endingPolicy ||
+        meta.contentHash !== data.contentHash || meta.ctaExperimentId !== data.ctaExperimentId || meta.contentVersionId!==data.contentVersionId || meta.endingPolicy!==data.endingPolicy || (data.contentVersionId&&meta.approvedIntentSha256!==data.approvedIntentSha256) ||
         meta.mode !== data.mode || meta.scheduledFor !== data.scheduledFor ||
         meta.mediaUrlSecretName !== mediaUrlSecretName || ticket.requestId !== requestId ||
         ticket.uploadExpiresAt !== meta.uploadExpiresAt)
@@ -586,6 +588,11 @@ async function runLocalPublication(opts) {
     const publishInputs = {
       ...inputs, phase: "publish", ticket_run_id: preparedRun.runId,
     };
+    if(data.contentVersionId){
+      // A lost dispatch response is ambiguous. Persist before sending; never auto-repost.
+      postDispatched=true;state.status="post-dispatched-needs-reconciliation";state.publishDispatchedAt=new Date().toISOString();
+      await writeLocalState(localStatePath,state);
+    }
     gh(["workflow", "run", WORKFLOW, "--repo", REPOSITORY, "--ref", "main", ...dispatchFields(publishInputs)]);
     postDispatched = true;
     state.status = "post-dispatched-needs-reconciliation";

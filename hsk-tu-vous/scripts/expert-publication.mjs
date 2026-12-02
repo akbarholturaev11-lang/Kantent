@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import {publicationScheduledFor,validatePublicationSchedule,validatePublicationTarget} from "./publication-policy.mjs";
 const SHA=/^[a-f0-9]{64}$/;
 const fields=["contentHash","baseContentHash","videoSha256","postSha256","captionsSha256","coverSha256"];
@@ -47,4 +48,9 @@ export function assertExpertDispatchApproval({episode,status,storedApproval,plat
  const stable=o=>o&&typeof o==="object"?Object.fromEntries(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,stable(v)])):o;
  if(JSON.stringify(stable(expected))!==JSON.stringify(stable(approval.settings)))throw Error("Expert platform settings changed since approval");
  return true;
+}
+
+export function expertIntentHash(approval){
+ const stable=o=>o&&typeof o==="object"?Object.fromEntries(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,stable(v)])):o;
+ return createHash("sha256").update(JSON.stringify(stable({mode:approval.mode,platform:approval.platform,language:approval.language,accountId:approval.target.accountId,caption:approval.content,settings:approval.settings,scheduledFor:approval.scheduledFor,videoSha256:approval.videoSha256,postSha256:approval.postSha256,coverSha256:approval.coverSha256,coverBytes:approval.coverBytes}))).digest("hex");
 }
