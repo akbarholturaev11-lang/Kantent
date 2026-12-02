@@ -893,4 +893,74 @@
       ]
     }
   ]
+,
+  "expertVideoReservations": {
+    "schemaVersion": 1,
+    "decidedOn": "2026-12-02",
+    "sourceFile": "expert-videos-20261202.json",
+    "scope": "Reserve exactly these existing advertisement weekdays for the owner-approved expert videos; do not create an additional experiment, post slot or ordinary ad for those dates.",
+    "status": "editorial-reserved-production-handoff-required",
+    "items": [
+      {
+        "date": "2026-12-08",
+        "id": "expert-real-conversation",
+        "order": 1,
+        "replaces": "advertisement"
+      },
+      {
+        "date": "2026-12-10",
+        "id": "expert-textbook-vs-life",
+        "order": 2,
+        "replaces": "advertisement"
+      },
+      {
+        "date": "2026-12-15",
+        "id": "expert-handwriting-priority",
+        "order": 3,
+        "replaces": "advertisement"
+      },
+      {
+        "date": "2026-12-17",
+        "id": "expert-tone-confidence",
+        "order": 4,
+        "replaces": "advertisement"
+      },
+      {
+        "date": "2026-12-22",
+        "id": "expert-spaced-review",
+        "order": 5,
+        "replaces": "advertisement"
+      },
+      {
+        "date": "2026-12-24",
+        "id": "expert-conversation-fear",
+        "order": 6,
+        "replaces": "advertisement"
+      },
+      {
+        "date": "2026-12-29",
+        "id": "expert-pinyin-independence",
+        "order": 7,
+        "replaces": "advertisement"
+      },
+      {
+        "date": "2026-12-31",
+        "id": "expert-error-notebook",
+        "order": 8,
+        "replaces": "advertisement"
+      },
+      {
+        "date": "2027-01-05",
+        "id": "expert-active-vocabulary",
+        "order": 9,
+        "replaces": "advertisement"
+      },
+      {
+        "date": "2027-01-07",
+        "id": "expert-hsk-and-speaking",
+        "order": 10,
+        "replaces": "advertisement"
+      }
+    ]
+  }
 }
