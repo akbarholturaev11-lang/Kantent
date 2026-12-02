@@ -2718,14 +2718,14 @@
       "accountId": "6a411e989d9472faae10a430",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b0c4fc12451a55799c7010c",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "17867645889693939",
+      "status": "published",
       "videoSha256": "12d7ab55cf02814db4fd474ac7ea40c694d864ad20004b47d86beda29bc5e21a",
       "approvedVideoSha256": "12d7ab55cf02814db4fd474ac7ea40c694d864ad20004b47d86beda29bc5e21a",
       "approvedAt": "2026-11-29T16:14:17.384Z",
       "verifiedAt": "2026-11-29T16:16:03.533Z",
       "scheduledFor": "2026-12-01T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-01T13:02:33.834Z",
       "ctaExperimentId": "train-voice-practice-20261201-ad-v1-20261129",
       "postPreviewSha256": "1befeecb1c28ec5e39dcc184dd739402d6b1f5ff487197352dd6dba4627a756b",
       "creative": {
@@ -2743,8 +2743,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "3344407beb854b078c810793",
-        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
-      }
+        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio_RU posts_get + analytics_get_analytics",
+          "verifiedAt": "2026-12-02T00:50:20.113Z",
+          "accountId": "6a411e989d9472faae10a430",
+          "zernioPostId": "6b0c4fc12451a55799c7010c"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DgaCkclBBHr/"
     },
     {
       "content": {
@@ -2757,14 +2765,14 @@
       "accountId": "6ac96e053f8f4ffc10b0655f",
       "accountUsername": "hskai_app",
       "zernioPostId": "6b0c50303f505e492e41677d",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "oSsnhHnv5JI",
+      "status": "published",
       "videoSha256": "12d7ab55cf02814db4fd474ac7ea40c694d864ad20004b47d86beda29bc5e21a",
       "approvedVideoSha256": "12d7ab55cf02814db4fd474ac7ea40c694d864ad20004b47d86beda29bc5e21a",
       "approvedAt": "2026-11-29T16:16:27.811Z",
       "verifiedAt": "2026-11-29T16:17:54.070Z",
       "scheduledFor": "2026-12-01T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-01T13:00:00.000Z",
       "ctaExperimentId": "train-voice-practice-20261201-ad-v1-20261129",
       "postPreviewSha256": "361fb7a6dd5c6c1cd817a268770ffd7cd50cb2c7b739b5c7c1a1f5645f2c8e28",
       "creative": {
@@ -2782,8 +2790,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "3093419c0465591f5530771f",
-        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
-      }
+        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio_RU posts_get + analytics_get_analytics",
+          "verifiedAt": "2026-12-02T00:50:20.113Z",
+          "accountId": "6ac96e053f8f4ffc10b0655f",
+          "zernioPostId": "6b0c50303f505e492e41677d"
+        }
+      },
+      "platformPostUrl": "https://www.youtube.com/watch?v=oSsnhHnv5JI"
     },
     {
       "content": {
@@ -2796,14 +2812,14 @@
       "accountId": "6ae0f16205fd6f5357f8503d",
       "accountUsername": "hskai.apptj",
       "zernioPostId": "6b0c50a9dbf4627c7304b9fa",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "18081348683743792",
+      "status": "published",
       "videoSha256": "997166a55a51ca45daed53d7ca9b5d2ce22e0e4937e7945875dc751e13009b53",
       "approvedVideoSha256": "997166a55a51ca45daed53d7ca9b5d2ce22e0e4937e7945875dc751e13009b53",
       "approvedAt": "2026-11-29T16:18:27.907Z",
       "verifiedAt": "2026-11-29T16:19:54.977Z",
       "scheduledFor": "2026-12-01T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-01T11:03:52.154Z",
       "ctaExperimentId": "train-voice-practice-20261201-ad-v1-20261129",
       "postPreviewSha256": "990f0ce15fe4490fa919f20743c2250d2626fd45992ce1dc2a3e16fc9c4cd371",
       "creative": {
@@ -2821,8 +2837,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "d6e2bd416ee1669d4604ae61",
-        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
-      }
+        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts",
+          "verifiedAt": "2026-12-02T00:50:20.113Z",
+          "accountId": "6ae0f16205fd6f5357f8503d",
+          "zernioPostId": "6b0c50a9dbf4627c7304b9fa"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DgZ03D_TCoa/"
     },
     {
       "content": {
@@ -2835,14 +2859,14 @@
       "accountId": "6ae161de384955d3b3ff194b",
       "accountUsername": "Akbarholturaev",
       "zernioPostId": "6b0c51aae2d83665d983f1aa",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "1159152280609531_122124340677319062",
+      "status": "published",
       "videoSha256": "997166a55a51ca45daed53d7ca9b5d2ce22e0e4937e7945875dc751e13009b53",
       "approvedVideoSha256": "997166a55a51ca45daed53d7ca9b5d2ce22e0e4937e7945875dc751e13009b53",
       "approvedAt": "2026-11-29T16:22:29.019Z",
       "verifiedAt": "2026-11-29T16:24:12.353Z",
       "scheduledFor": "2026-12-01T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-01T11:02:17.170Z",
       "ctaExperimentId": "train-voice-practice-20261201-ad-v1-20261129",
       "postPreviewSha256": "2b614be93f99812b76d66f52fd5906764622de7985d793524357ee667320de86",
       "creative": {
@@ -2860,8 +2884,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "ea15f5d0c191d6908e1ccd77",
-        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65"
-      }
+        "sourceCommit": "09bef80151798ba719e25fa2530a0b73be294d65",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts (analytics permalink matches native listing)",
+          "verifiedAt": "2026-12-02T00:50:20.113Z",
+          "accountId": "6ae161de384955d3b3ff194b",
+          "zernioPostId": "6b0c51aae2d83665d983f1aa"
+        }
+      },
+      "platformPostUrl": "https://www.facebook.com/watch/?v=1058248033340721"
     },
     {
       "content": {
@@ -2874,14 +2906,14 @@
       "accountId": "6ae160123787e4c71b522d64",
       "accountUsername": "hskai.app-tj",
       "zernioPostId": "6b0c55021cdf49fcc362c83c",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "GKBOPDLHJl4",
+      "status": "published",
       "videoSha256": "997166a55a51ca45daed53d7ca9b5d2ce22e0e4937e7945875dc751e13009b53",
       "approvedVideoSha256": "997166a55a51ca45daed53d7ca9b5d2ce22e0e4937e7945875dc751e13009b53",
       "approvedAt": "2026-11-29T16:36:35.236Z",
       "verifiedAt": "2026-11-29T16:38:27.872Z",
       "scheduledFor": "2026-12-01T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-01T11:00:00.000Z",
       "ctaExperimentId": "train-voice-practice-20261201-ad-v1-20261129",
       "postPreviewSha256": "d1eca9c15aaf9710a2e7a27b7d3d014d9b7cf4eb71e760f78ab4767d99d06ce5",
       "creative": {
@@ -2899,8 +2931,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "41cadb3a49edbc6408114c2c",
-        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d"
-      }
+        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts",
+          "verifiedAt": "2026-12-02T00:50:20.113Z",
+          "accountId": "6ae160123787e4c71b522d64",
+          "zernioPostId": "6b0c55021cdf49fcc362c83c"
+        }
+      },
+      "platformPostUrl": "https://www.youtube.com/watch?v=GKBOPDLHJl4"
     },
     {
       "content": {
@@ -2913,14 +2953,14 @@
       "accountId": "6ae16064ecf91092adba7d68",
       "accountUsername": "hskai.ru",
       "zernioPostId": "6b0c557987101b9fdde752a6",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7714289212530494734",
+      "status": "published",
       "videoSha256": "25954e969098bcf53908e67b387a4c0e2993f17a6522b39c277b118b44931edc",
       "approvedVideoSha256": "25954e969098bcf53908e67b387a4c0e2993f17a6522b39c277b118b44931edc",
       "approvedAt": "2026-11-29T16:38:50.372Z",
       "verifiedAt": "2026-11-29T16:40:27.572Z",
       "scheduledFor": "2026-12-01T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-01T11:02:18.104Z",
       "ctaExperimentId": "train-voice-practice-20261201-tiktok-cta-v3",
       "postPreviewSha256": "04d783162a94b9be6bffee52772514e26e6c332b94ef904e1c206d06773c22bf",
       "creative": {
@@ -2938,8 +2978,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "2f71dd584ca9768f76c28e31",
-        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d"
-      }
+        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts",
+          "verifiedAt": "2026-12-02T00:50:20.113Z",
+          "accountId": "6ae16064ecf91092adba7d68",
+          "zernioPostId": "6b0c557987101b9fdde752a6"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@hskai.tj/video/7714289212530494734"
     },
     {
       "content": {
@@ -2952,14 +3000,14 @@
       "accountId": "6ae16327a2845fbdb07e5ccb",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b0c55f3c1f86b97838745d3",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7714319839212375302",
+      "status": "published",
       "videoSha256": "fa9819df533a61cada498eca062c2f3492ea28db4fc17b0cd5cbf15f0d3ec6fc",
       "approvedVideoSha256": "fa9819df533a61cada498eca062c2f3492ea28db4fc17b0cd5cbf15f0d3ec6fc",
       "approvedAt": "2026-11-29T16:40:54.426Z",
       "verifiedAt": "2026-11-29T16:42:29.271Z",
       "scheduledFor": "2026-12-01T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-01T13:01:10.232Z",
       "ctaExperimentId": "train-voice-practice-20261201-tiktok-cta-v2",
       "postPreviewSha256": "a15f408569dad3bd90177e14aed092e05272082d022105035ff47843498dd062",
       "creative": {
@@ -2977,8 +3025,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "80568b3d0092a7b345c4f194",
-        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d"
-      }
+        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts",
+          "verifiedAt": "2026-12-02T00:50:20.113Z",
+          "accountId": "6ae16327a2845fbdb07e5ccb",
+          "zernioPostId": "6b0c55f3c1f86b97838745d3"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@hskai.app/video/7714319839212375302"
     },
     {
       "content": {
