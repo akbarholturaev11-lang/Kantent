@@ -3,6 +3,7 @@ import path from "node:path";
 import {createHash} from "node:crypto";
 import {resolveExpertCandidate,requireExpertVoiceReview} from "./expert-voice.mjs";
 import {assertReusableVoiceMetadata} from "./voice-language.mjs";
+import {parseWordCaptions} from "./word-caption-parser.mjs";
 const ID=/^expert-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const TAKE=/^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z$/;
 const hash=b=>createHash("sha256").update(b).digest("hex");
@@ -23,7 +24,7 @@ export function authorizeExpertAudition(choice,primary,language,episodeId,policy
 }
 export async function verifyExpertAudition({projectRoot,profile,episode,language}){
   const id=profile.sampleEpisodeId,root=path.resolve(projectRoot);
-  if(!ID.test(id)||episode?.id!==id||episode.kind!=="expert"||episode.voiceProfileId!==profile.profileId||episode.languageCode!==profile.locale||episode.voiceLocale!==profile.locale||episode.voiceProvider!==profile.provider||episode.captionSource!=="gemini-word-timestamps"||!episode.captions?.length)throw Error("Exact imported Expert audition is required");
+  if(({ru:"ru-RU",tg:"tg-TJ"})[language]!==profile.locale||!ID.test(id)||episode?.id!==id||episode.kind!=="expert"||episode.voiceProfileId!==profile.profileId||episode.languageCode!==profile.locale||episode.voiceLocale!==profile.locale||episode.voiceProvider!==profile.provider||episode.captionSource!=="gemini-word-timestamps"||!episode.captions?.length)throw Error("Exact imported Expert audition is required");
   const narrationHash=hash(episode.scenes.map(s=>s.narration.trim()).join("\n\n")+"\n");
   if(episode.voiceTextHash!==narrationHash)throw Error("Expert audition source changed");
   const review=path.join(root,"review",id,...(language==="tg"?["tg"]:[])),production=path.join(review,"gemini-production");
@@ -41,6 +42,8 @@ export async function verifyExpertAudition({projectRoot,profile,episode,language
       const [bytes,vtt,importedVtt]=await Promise.all([fs.readFile(audio),fs.readFile(captions),fs.readFile(path.join(review,"gemini-word-timestamps.vtt"))]);
       const audioSha256=hash(bytes),captionsSha256=hash(vtt);
       if(!bytes.length||!vtt.length||metadata.mp3Sha256!==audioSha256||episode.audioSha256!==audioSha256||hash(importedVtt)!==captionsSha256||(metadata.captionsSha256&&metadata.captionsSha256!==captionsSha256))continue;
+      const comparable=cues=>cues.map(({text,startMs,endMs})=>({text,startMs,endMs}));
+      if(JSON.stringify(comparable(parseWordCaptions(vtt.toString("utf8"))))!==JSON.stringify(comparable(episode.captions)))continue;
       const expectedAudio=language==="tg"?"generated/tg/"+id+"/voice.mp3":"generated/"+id+"/voice.mp3";
       if(episode.audioSrc!==expectedAudio||hash(await fs.readFile(path.join(root,"public",expectedAudio)))!==audioSha256)continue;
       if(profile.status==="approved"&&(profile.approval?.audioSha256!==audioSha256||profile.approval?.captionsSha256!==captionsSha256))continue;

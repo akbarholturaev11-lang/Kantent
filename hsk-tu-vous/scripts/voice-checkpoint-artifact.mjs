@@ -68,7 +68,7 @@ async function packageCheckpoint({ reviewFolder, reviewRelative, episodeId, prof
       let bytes;
       try { bytes = await fs.readFile(source); }
       catch (error) { if (error?.code === "ENOENT") continue; throw error; }
-      if (!isValidWavBuffer(bytes) || (recorded?.sha256 && sha256(bytes) !== recorded.sha256)) continue;
+      if (!isValidWavBuffer(bytes) || (profile.scope==="expert" && !/^[a-f0-9]{64}$/.test(recorded?.sha256??"")) || (recorded?.sha256 && sha256(bytes) !== recorded.sha256)) continue;
       validChunks.push({ file, source });
     }
     if (!validChunks.length) continue;

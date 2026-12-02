@@ -32,6 +32,7 @@ test("exact audition can be recovered and approved; tampering and cross-locale r
   const approved=await approveExpertAudition({...args,primary,policy,expectedAudioSha256:hash(audio),expectedCaptionsSha256:hash(vtt),ownerWording:"fixture",now:date});assert.equal(approved.status,"approved");
   await assert.rejects(approveExpertAudition({...args,primary,policy,expectedAudioSha256:hash("other"),expectedCaptionsSha256:hash(vtt),ownerWording:"fixture"}));
   const recovered=await packageVoiceRecoveryArtifacts({projectRoot:root,episodeId:id,outputRoot:out});assert.ok(recovered.files.includes(folder+"/voice.mp3"));assert.ok(!recovered.files.some(x=>x.endsWith("voice-profile.json")));
+  await assert.rejects(verifyExpertAudition({...args,episode:{...episode,captions:[{text:"слово",startMs:100,endMs:1000}]}}));
   await put(folder+"/captions.vtt","tampered");await assert.rejects(verifyExpertAudition(args));await assert.rejects(verifyExpertAudition({...args,language:"tg"}));
  }finally{await fs.rm(root,{recursive:true,force:true});await fs.rm(out,{recursive:true,force:true});}
 });
