@@ -1,4 +1,5 @@
 import {applyPublicationMappings} from './content-attribution.mjs';
+import {validateExpertFoundation} from "./expert-format.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -173,6 +174,11 @@ export function validateConsistency(root = projectRoot) {
     } catch(error){errors.push('content/feedback/publications.json: '+error.message);}
   }
   const calendar = readJson(root, "content/calendar.json", errors);
+  if (calendar?.expertQueue) {
+    const formats = readJson(root, "content/creative-formats.json", errors);
+    const source = readJson(root, "content/expert-videos-20261202.json", errors);
+    errors.push(...validateExpertFoundation(calendar, formats?.expertPolicy, source));
+  }
   let discovery=null;
   try{discovery=readDiscoveryRules(root);if(discovery)validateDiscoveryCalendar(calendar,discovery.registry);}catch(error){errors.push("Discovery: "+error.message);}
   // Owner rule 2026-11-17: one valid experiments registry, one active test (content/EXPERIMENTS.md).

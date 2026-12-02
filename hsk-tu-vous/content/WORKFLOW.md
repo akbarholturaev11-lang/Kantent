@@ -4,6 +4,10 @@ This file describes **the sequence of operations**, not the values of production
 
 For a new standalone advertisement, enter `content/PROMO_WORKFLOW.md` before authoring. `recommend_skills` returns those advertising references as `creativeGuidance`, and `get_promo_plan` / `content:promo-plan` validates its original story and frame plan read-only. The calendar selects the required production path by content type; Calendar Reserve drafts the typed future source reserve described below.
 
+## Expert format — disabled foundation (owner 2026-12-02)
+
+The separate additional queue is `calendar.json#expertQueue`; its editorial settings are `creative-formats.json#expertPolicy`. It is not a replacement advertisement or an extra entry in the existing primary `items` list. No dates are assigned until the production and publication integration is verified. For the first explicit Expert video preparation, call existing `prepare_today_video` with `slot: "expert"` (or `npm run content:make -- expert`). The returned `expert-voice-selection-required` question must be asked to the owner at that moment; an AI voice name or reference sample is enough to start capability verification, not permission to clone or synthesize. This foundation does not persist voice approval or render/publish Expert videos. Do not route Expert through legacy CTA or Kore pipelines. Existing primary commands and weekly standing approval remain unchanged. The Calendar Reserve and Feedback automation scopes stay unchanged until the new production route and corresponding owner-authorized migration are complete. No new experiments or schedulers.
+
 ## Codex MotionKit experiment — TEST ONLY (automatic briefs; effects off by default)
 
 **Read at the start of every new video job.** Codex is the AI that selects

@@ -3,6 +3,7 @@ import { requireFreshGitMain } from './git-freshness.mjs';
 import { requestedLanguages, prepareLanguagePackages } from "./bilingual-production.mjs";
 import { languageEnvironment, languageSettings } from "./language-context.mjs";
 import { resolveTodayVideo } from "./resolve-production-date.mjs";
+import { isExpertRequest, readExpertPreflight } from "./expert-format.mjs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { hasCurrentImportedVoice } from "./voice-import-state.mjs";
@@ -43,6 +44,11 @@ const languages = requestedLanguages(selectedLanguage);
 
 const sourceRevision = requireFreshGitMain();
 console.log('GitHub source verified:', sourceRevision.remoteMainSha);
+
+if (isExpertRequest(input)) {
+  console.log(JSON.stringify(await readExpertPreflight(PROJECT_ROOT, input, languages), null, 2));
+  process.exit(2); // foundation only; no TTS, render or publication
+}
 
 let resolved;
 if (input === "today") {

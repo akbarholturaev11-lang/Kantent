@@ -26,6 +26,7 @@ import {
   validatePublicationTarget,
 } from "./publication-policy.mjs";
 import { resolveTodayVideo } from "./resolve-production-date.mjs";
+import { readExpertPreflight } from "./expert-format.mjs";
 import { verifiedPublishedRecords, confirmedPublishedIds, confirmedPublishedFor } from "./published-evidence.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
 import { hasCurrentImportedVoice } from "./voice-import-state.mjs";
@@ -1061,11 +1062,11 @@ export const createServer = () => {
       title: "Prepare complete video package for a date",
       description:
         "Defaults to Russian AND Tajik versions of the same dated calendar item (lesson, advertisement or series part). Each language gets its own source, voice profile, exact word cues and CTA, with separate review exports for every authorized Instagram, YouTube, TikTok and Facebook destination. TikTok has its own voice/cues. Reports missing translation, voice, action plans or platform exports; never calls a language complete until all four exports validate. language ru/tg selects one version. Nothing is uploaded, scheduled or published.",
-      inputSchema: z.object({ date: dateSchema, language: z.enum(["all", "ru", "tg"]).optional() }),
+      inputSchema: z.object({ date: dateSchema, language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional() }),
     },
-    async ({ date, language = "all" }) => withToolErrors(async () => ({
-      date, ...await prepareLanguagePackages(requestedLanguages(language), () => prepareReviewForDate(date)),
-    })),
+    async ({ date, language = "all", slot = "primary" }) => withToolErrors(async () => slot === "expert"
+      ? readExpertPreflight(PROJECT_ROOT, date, requestedLanguages(language))
+      : ({ date, ...await prepareLanguagePackages(requestedLanguages(language), () => prepareReviewForDate(date)) })),
   );
 
   server.registerTool(
@@ -1074,11 +1075,12 @@ export const createServer = () => {
       title: "Prepare today's HSK video or the next planned episode",
       description:
         "For «Бугунги видеони тайёрла» / bugungi videoni tayyorla: prepare BOTH Russian and Tajik versions by default for the selected calendar item (lesson, advertisement or series part). Finish all four mapped video exports per language: Instagram, YouTube, TikTok and Facebook; TikTok needs its separately voiced package. Skip an episode only when all requested languages have verified publication evidence. If no eligible today slot exists, use the nearest future planned slot and disclose its date; if none exists it returns stage authoring-required: author today's weeklySchedule slot (content/WORKFLOW.md §1.3), register it, and call again. An illustrated lesson returns stage lesson-art-required until Codex has generated and the review service has passed its frames. A professional-motion lesson returns stage meaning-visuals-required (brief review/<id>/meaning-visuals-codex-brief.md) until Codex has built and added every missing meaning visual to the library. Return ready only when every required language/platform package validates; otherwise return partial/blocked with exact missing outputs. Nothing is uploaded, scheduled or published. After QA, workflow requires one grouped exact-preview bundle, fresh account/platform timing evidence, owner confirmation, then a separate verified schedule per approved target.",
-      inputSchema: z.object({ language: z.enum(["all", "ru", "tg"]).optional() }),
+      inputSchema: z.object({ language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional() }),
     },
-    async ({ language = "all" }) =>
+    async ({ language = "all", slot = "primary" }) =>
       withToolErrors(async () => {
         const languages = requestedLanguages(language);
+        if (slot === "expert") return readExpertPreflight(PROJECT_ROOT, "today", languages);
         let resolved;
         try {
           resolved = resolveTodayVideo(await readJson(CALENDAR_PATH), new Date(), { confirmedPublishedEpisodeIds: confirmedPublishedInAllLanguages(languages) });

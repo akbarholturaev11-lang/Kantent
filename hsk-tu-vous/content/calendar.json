@@ -893,4 +893,71 @@
       ]
     }
   ]
+,
+  "expertQueue": {
+    "schemaVersion": 1,
+    "sourceFile": "expert-videos-20261202.json",
+    "items": [
+      {
+        "id": "expert-real-conversation",
+        "order": 1,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-textbook-vs-life",
+        "order": 2,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-handwriting-priority",
+        "order": 3,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-tone-confidence",
+        "order": 4,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-spaced-review",
+        "order": 5,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-conversation-fear",
+        "order": 6,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-pinyin-independence",
+        "order": 7,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-error-notebook",
+        "order": 8,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-active-vocabulary",
+        "order": 9,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-hsk-and-speaking",
+        "order": 10,
+        "date": null,
+        "status": "queued"
+      }
+    ]
+  }
 }

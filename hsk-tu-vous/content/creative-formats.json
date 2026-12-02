@@ -372,4 +372,31 @@
     }
   ],
   "discoveryFamiliesNote": "Editorial hypotheses, not verified winners. Weekly allocation and real threshold results use Hook Lab Discovery; legacy four-format storyboard remains a compatibility/advisory path."
+,
+  "expertPolicy": {
+    "schemaVersion": 1,
+    "contentType": "expert",
+    "productionEnabled": false,
+    "publicationEnabled": false,
+    "goal": "audience-trust-and-reach",
+    "durationTargetSec": [
+      45,
+      55
+    ],
+    "hookTargetSec": 3,
+    "additionalVideosPerDay": 1,
+    "minimumGapHours": 4,
+    "maximumGapHours": 6,
+    "closing": "no-cta",
+    "brandMentionOrders": [
+      8,
+      10
+    ],
+    "voiceSelection": "ask-owner-at-first-production",
+    "voiceCloning": false,
+    "sourceStatus": "editorial-draft",
+    "newExperiment": false,
+    "autoReplenish": false,
+    "primaryQueuePriority": true
+  }
 }
