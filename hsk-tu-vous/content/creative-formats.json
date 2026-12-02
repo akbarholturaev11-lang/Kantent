@@ -270,6 +270,7 @@
     "decision": "Owner rule 2026-11-09: each weekly content type has one separate goal. Lessons bring viewers directly into HSK AI as users; advertisements make the HSK AI brand remembered and recalled when the need appears; serial parts grow followers/subscribers on each social account. A video is authored, closed and judged by its own type goal only.",
     "appliesTo": "Every calendar.json#weeklySchedule content type (lesson, advertisement, series-part), every default language and platform. Approved/published history is not rewritten.",
     "byContentType": {
+      "expert": {"goal":"audience-trust-and-reach","primaryMetric":"views","supportingMetrics":["shares","saves","averageWatchRatio"],"decisionPolicy":"descriptive-owner-review-only; no experiments"},
       "lesson": {
         "goal": "direct-acquisition",
         "summary": "Bring the viewer straight into HSK AI and make them a user.",

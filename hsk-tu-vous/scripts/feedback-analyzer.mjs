@@ -48,7 +48,7 @@ export function validateObservation(o) {
   if(o.hookFormat!=null && !['question','contrast','scenario'].includes(o.hookFormat)) errors.push('invalid hookFormat');
   if(o.hskLevel!=null && (typeof o.hskLevel!=='string'||!/^HSK\s*[1-6](?:\s*[-–]\s*[1-6])?$/.test(o.hskLevel))) errors.push('invalid hskLevel');
   if(o.effectStyle!=null && (typeof o.effectStyle!=='string'||o.effectStyle.length>80)) errors.push('invalid effectStyle');
-  if(o.creativeFormatId!=null && (!/^[a-z][a-z0-9-]{2,80}$/.test(o.creativeFormatId) || (!o.episodeId || !o.hookFormat || !o.hskLevel) && o.content?.type!=='advertisement'))
+  if(o.creativeFormatId!=null && (!/^[a-z][a-z0-9-]{2,80}$/.test(o.creativeFormatId) || (!o.episodeId || !o.hookFormat || !o.hskLevel) && !['advertisement','expert'].includes(o.content?.type)))
     errors.push('creativeFormatId requires valid ID and verified episode/hook/HSK mapping');
   if(o.storytellingPattern!=null && (!['direct','single-rehook','layered'].includes(o.storytellingPattern) ||
       !o.episodeId || !o.hookFormat || !o.hskLevel || !o.creativeFormatId))
@@ -151,7 +151,7 @@ export function analyzeObservations(observations,policy={}, {asOf = new Date()} 
     // 24h is an early signal; ONLY provider-grounded 7d evidence can be
     // considered the primary comparable cohort. Lifetime/72h never substitute.
     if(![earlyWindow,primaryWindow].includes(p.window) ||
-        !(p.contentType==='advertisement' ? p.contentId && p.creativeFormatId : p.episodeId && p.hookFormat && p.hskLevel) ||
+        p.contentType==='expert' || !(p.contentType==='advertisement' ? p.contentId && p.creativeFormatId : p.episodeId && p.hookFormat && p.hskLevel) ||
         p.averageWatchRatio==null) continue;
     const key=[p.platform,p.accountUsername,p.language,p.contentType,p.series?.part??'standalone',p.window,p.hskLevel??'not-applicable',p.durationBand,p.hookFormat??'not-applicable',
       p.creativeFormatId??'creative-unverified',p.storytellingPattern??'storytelling-unverified'].join('|');
@@ -171,7 +171,7 @@ export function analyzeObservations(observations,policy={}, {asOf = new Date()} 
   const caveats=[];
   if(posts.some(p=>p.window==='lifetime'))
     caveats.push('Lifetime metrics have unequal post ages: never a controlled 24h/7d comparison.');
-  if(posts.some(p=>p.episodeId==null||p.hookFormat==null||p.hskLevel==null))
+  if(posts.some(p=>p.contentType!=='expert'&&(p.episodeId==null||p.hookFormat==null||p.hskLevel==null)))
     caveats.push('Unverified episode/hook/HSK attribution; do not infer creative effectiveness from these posts.');
   if(posts.some(p=>p.creativeFormatId==null))
     caveats.push('Some creative formats are unverified; do not pool them with an attributed visual treatment.');

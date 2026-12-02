@@ -18,6 +18,7 @@ import { addCalendarDays, calendarWeekday, contentTypeOf } from "./content-sched
 import { inspectDraftReadiness } from "./self-improvement-check.mjs";
 import { assignmentFor, readExperimentsIfPresent } from "./experiments.mjs";
 import { readDiscoveryWeek } from "./viral-plan.mjs";
+import {planExpertSlots} from "./expert-schedule.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
@@ -104,7 +105,8 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
     }) };
   });
   const discoveryWeek=readDiscoveryWeek({projectRoot:root,calendar,today:addCalendarDays(weekStart,-1),now});
-  return { weekStart, weekEnd: dates[6], days, ...(discoveryWeek?{discoveryWeek}:{}) };
+  const expert=calendar.expertQueue?planExpertSlots({calendar,policy:readJson(path.join(root,"content","creative-formats.json")).expertPolicy,autopilot,destinations,languages,dates,ledger,schedule:scheduledFor,now:now.valueOf()}):null;
+  return { weekStart, weekEnd: dates[6], days, ...(discoveryWeek?{discoveryWeek}:{}), ...(expert?{expert}:{} ) };
 }
 
 /** The exact post JSON for the local Zernio publisher (caption = post.md up to its metadata footer). */
@@ -142,6 +144,7 @@ function printPlan(plan) {
   console.log(fallback.fallbackEnabled && fallback.openRouterKey
     ? "Voice: Gemini first, OpenRouter fallback on quota (429) is configured."
     : "WARNING: OpenRouter voice fallback is NOT configured (HSK_AI_OPENROUTER_FALLBACK_ENABLED=true + OPENROUTER_API_KEY) — a Gemini quota stop will wait for the reset.");
+  for(const row of plan.expert?.proposals??[])console.log("Expert proposal only (not authorized): "+row.date+" "+(row.contentId??row.stage));
   for(const slot of plan.discoveryWeek?.slots??[])if(slot.contentType==='lesson')console.log('Discovery ('+plan.discoveryWeek.mode+') '+slot.date+': '+slot.action+' '+(slot.discoveryFormatId??''));
   for (const day of plan.days) {
     if (day.missing) { console.log(`${day.date} ${day.weekday}: NO calendar item (expected ${day.expected?.contentType ?? "?"}) — author it first`); continue; }
