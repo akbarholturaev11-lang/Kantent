@@ -16,6 +16,7 @@ import {
 import { APPROVED_PUBLICATION_PLATFORMS } from "./publication-policy.mjs";
 import { verifyVideoCover } from "./video-cover.mjs";
 import { assertExpertNarration } from "./expert-source.mjs";
+import {requireExpertPublicationGate,assertExpertApprovedPackage} from "./expert-publication.mjs";
 
 // These destinations reuse the lesson's spoken CTA. TikTok has a separate
 // spoken AI-install-help CTA for all new video types, rendered by its own voice workflow.
@@ -264,7 +265,16 @@ export async function requireApprovedPlatformPackages(
   approval,
   { lab } = {},
 ) {
-  if(base.kind==="expert")throw Error("Expert publication remains disabled until the separate publication integration is verified");
+  if(base.kind==="expert"){
+    const policy=(await readJson(path.join(PROJECT_ROOT,"content/creative-formats.json"))).expertPolicy;
+    requireExpertPublicationGate(policy);
+    if(approval.state!=="approved-for-zernio-publishing"||approval.episodeId!==base.id||approval.contentHash!==episodeContentHash(base)||approval.contentVersionId!==expertExportIdentity(base).contentVersionId||approval.endingPolicy!=="no-cta")throw Error("Expert approval identity is stale");
+    for(const target of approval.publicationIntent.platforms){
+      const current=await requirePlatformPackage(base,status,target.platform);
+      assertExpertApprovedPackage(approval.platformPackages?.[target.platform],current);
+    }
+    return;
+  }
   // The owner explicitly authorized this feature-flag rollout.
   // The flag only lifts semantic-specific blocking. Valid platform exports,
   // hashes, the exact-preview consent and publication guards still apply.

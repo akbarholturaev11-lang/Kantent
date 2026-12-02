@@ -9,12 +9,16 @@ import {
   reviewDir,
   writeJson,
   writeStatus,
+  readJson,
+  PROJECT_ROOT,
 } from "./lib.mjs";
 import { validatePublicationSchedule, validatePublicationTarget } from "./publication-policy.mjs";
-import { requirePlatformPackage } from "./platform-exports.mjs";
+import { requirePlatformPackage,expertExportIdentity } from "./platform-exports.mjs";
+import {requireExpertPublicationGate,assertExpertPublicationIntent} from "./expert-publication.mjs";
 
 const id = process.argv[2];
 const publicationIntentJson = process.argv[3];
+const expertId=/^expert-[a-z0-9-]+$/.test(id??"");
 if (!id || !publicationIntentJson)
   throw new Error(
     "Foydalanish: npm run content:approve -- <mavzu-ID> '<Zernio nashr preview JSON>'",
@@ -31,7 +35,7 @@ if (
   publicationIntent.timezone !== "Asia/Shanghai" ||
   !Array.isArray(publicationIntent.platforms) ||
   publicationIntent.platforms.length < 1 ||
-  publicationIntent.platforms.length > 2
+  publicationIntent.platforms.length > (expertId?4:2)
 )
   throw new Error("Zernio publication intent maydoni noto‘g‘ri.");
 const selectedPlatforms = new Set();
@@ -50,9 +54,10 @@ for (const target of publicationIntent.platforms) {
 const scheduleErrors = validatePublicationSchedule(publicationIntent);
 if (scheduleErrors.length) throw new Error(scheduleErrors.join("; "));
 
-const { episode } = await getEpisode(id, { seed: false });
-if(episode.kind==="expert")throw Error("Expert publication approval is disabled; review the exact previews only");
-const ctaValidation = await requireCurrentCta(episode);
+const { episode } = await getEpisode(id, { seed: false, requireEditorialReview:expertId });
+const expert=episode.kind==="expert";
+if(expert)requireExpertPublicationGate((await readJson(path.join(PROJECT_ROOT,"content/creative-formats.json"))).expertPolicy);
+const ctaValidation = expert?null:await requireCurrentCta(episode);
 if (!episode.learningFactSources?.length) {
   throw new Error(
     "Перед одобрением добавьте learningFactSources с URL и датой проверки для китайских учебных фактов. Плановые referenceFacts сами по себе не являются проверкой.",
@@ -67,7 +72,7 @@ if (status.stage !== "rendered-pending-owner-approval") {
 }
 if (
   status.contentHash !== episodeContentHash(episode) ||
-  status.ctaExperimentId !== episode.ctaExperiment.id
+  (expert?status.contentVersionId!==expertExportIdentity(episode).contentVersionId:status.ctaExperimentId !== episode.ctaExperiment.id)
 )
   throw new Error(
     "Rendered package no longer matches this episode/CTA version. Render the current plan before approval.",
@@ -88,6 +93,15 @@ for (const target of publicationIntent.platforms) {
     status,
     target.platform,
   );
+}
+if(expert){
+  const destinations=(await readJson(path.join(PROJECT_ROOT,"content/publication-destinations.json"))).videoDestinations;
+  assertExpertPublicationIntent({episode,intent:publicationIntent,packages:platformPackages,destinations,preview:publicationIntent.exactExpertPreview});
+  for(const target of publicationIntent.platforms){
+    const post=await fs.readFile(platformPackages[target.platform].post,"utf8");
+    const footer=/\n\n(?:Тема|Мавзӯъ):/u.exec(post);
+    if((footer?post.slice(0,footer.index):post).trim()!==target.caption)throw Error("Expert caption does not match the exact rendered post preview");
+  }
 }
 // X-14: the approval records exactly which source produced the media. A
 // render from uncommitted files is disclosed (not blocked: the pipeline
@@ -111,9 +125,7 @@ const approval = {
   renderSourceRevision,
   state: "approved-for-zernio-publishing",
   approvedAt: new Date().toISOString(),
-  ctaExperimentId: episode.ctaExperiment.id,
-  ctaCopyHash: episode.ctaExperiment.copyHash,
-  ctaRuleVersion: ctaValidation.ruleVersion,
+  ...(expert?expertExportIdentity(episode):{ctaExperimentId: episode.ctaExperiment.id,ctaCopyHash: episode.ctaExperiment.copyHash,ctaRuleVersion: ctaValidation.ruleVersion}),
   contentHash: status.contentHash,
   publicationIntent,
   platformPackages,
@@ -124,13 +136,11 @@ await writeJson(path.join(folder, "approval.json"), approval);
 for (const target of publicationIntent.platforms) {
   const exported = platformPackages[target.platform];
   await writeJson(
-    path.join(folder, "approvals", `${safeId(exported.ctaExperimentId)}.json`),
+    path.join(folder, "approvals", `${safeId(expert?exported.contentVersionId+"-"+target.platform:exported.ctaExperimentId)}.json`),
     {
       ...approval,
       contentHash: exported.contentHash,
-      ctaExperimentId: exported.ctaExperimentId,
-      ctaCopyHash: exported.ctaCopyHash,
-      ctaRuleVersion: exported.ctaRuleVersion,
+      ...(expert?{contentVersionId:exported.contentVersionId,endingPolicy:exported.endingPolicy}:{ctaExperimentId:exported.ctaExperimentId,ctaCopyHash:exported.ctaCopyHash,ctaRuleVersion:exported.ctaRuleVersion}),
       publicationIntent: { ...publicationIntent, platforms: [target] },
     },
   );

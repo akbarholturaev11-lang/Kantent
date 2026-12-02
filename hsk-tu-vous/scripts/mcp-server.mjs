@@ -1789,6 +1789,17 @@ export const createServer = () => {
       }),
   );
 
+  server.registerTool("approve_expert_video_package",{
+    title:"Approve exact Expert preview (no upload)",
+    description:"Only after explicit owner approval of every displayed Expert video/cover/caption/account/time hash. Expert gates remain disabled until integration QA. No standing weekly approval, no API upload.",
+    inputSchema:z.object({contentId:z.string().regex(/^expert-[a-z0-9-]+$/),language:z.enum(["ru","tg"]),publicationIntent:publicationIntentSchema,exactExpertPreview:z.record(z.string(),z.object({contentVersionId:z.string(),endingPolicy:z.literal("no-cta"),contentHash:z.string(),baseContentHash:z.string(),videoSha256:z.string(),postSha256:z.string(),captionsSha256:z.string(),coverSha256:z.string(),caption:z.string(),accountId:z.string(),scheduledFor:z.string()}))}),
+  },async({contentId,language,publicationIntent,exactExpertPreview})=>withToolErrors(()=>withLanguage(language,async()=>{
+    const {episode}=await getEpisode(contentId,{seed:false,requireEditorialReview:true});
+    if(episode.kind!=="expert")throw Error("Expected exact Expert identity");
+    const result=await runScript("approve-package.mjs",contentId,JSON.stringify({...publicationIntent,exactExpertPreview}));
+    return {contentId,language,approval:await readJson(path.join(reviewDir(contentId),"approval.json")),log:result.log,publishing:"nothing uploaded or published"};
+  })));
+
   server.registerTool(
     "approve_video_package",
     {
