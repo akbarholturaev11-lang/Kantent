@@ -69,13 +69,18 @@ export function expertVoicePreflight(profiles, languages) {
   return {stage:"expert-voice-capability-check-required",nextAgentAction:"Use the saved candidates; verify exact model, locale, transport and pronunciation support before a designated owner-approved audition. Do not ask for voice selection again."};
 }
 
-export function expertPreflight(calendar, policy, source, selector, languages, profiles) {
+export function expertPreflight(calendar, policy, source, selector, languages, profiles, {records=[],now=new Date()}={}) {
   const errors = validateExpertFoundation(calendar, policy, source);
   if (errors.length) throw Error(errors.join("; "));
   if (!calendar.expertQueue) throw Error("Expert queue is not configured");
   if (!Array.isArray(languages) || !languages.length || languages.some(l => !["ru","tg"].includes(l))) throw Error("Invalid expert languages");
   const rows = calendar.expertQueue.items;
-  const row = selector === "today" || selector === "expert" ? rows.find(r => r.status === "reserved" || r.status === "queued") : DATE.test(selector) ? rows.find(r => r.date === selector) : rows.find(r => r.id === selector);
+  const automatic=selector==="today"||selector==="expert";
+  const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai"}).format(now);
+  const protectedIds=new Set(records.filter(r=>r.content?.type==="expert"&&["scheduled","processing","published","pending"].includes(r.status)).map(r=>r.content.id));
+  const eligible=rows.filter(r=>!protectedIds.has(r.id)&&(!r.date||r.date>=today));
+  const row=automatic?(eligible.filter(r=>r.status==="reserved").sort((a,b)=>a.date.localeCompare(b.date))[0]??eligible.find(r=>r.status==="queued")):DATE.test(selector)?rows.find(r=>r.date===selector):rows.find(r=>r.id===selector);
+  if(row&&records.some(r=>r.content?.type==="expert"&&r.content.id===row.id&&languages.includes(r.content.language)&&["scheduled","processing","published","pending"].includes(r.status)))return {stage:"expert-publication-reconciliation-required",contentId:row.id,date:row.date,publishing:"nothing was published",nextAgentAction:"Read verified existing receipts; no new media or post for a protected language. Use explicit single-language selection only for an unposted locale."};
   if (!row) return {stage:"expert-slot-unassigned",selector,publishing:"nothing was published",nextAgentAction:"No expert video is registered for this selection. Do not select or replace a primary video."};
   return {...expertVoicePreflight(profiles,languages),contentId:row.id,date:row.date,languages,
     independentPrimaryQueue:true,
@@ -89,6 +94,18 @@ export async function readExpertPreflight(projectRoot, selector, languages) {
   if (!calendar.expertQueue || calendar.expertQueue.sourceFile !== "expert-videos-20261202.json") throw Error("Invalid expert source path");
   const config=await read("languages.json");
   const profiles=Object.fromEntries(await Promise.all(languages.map(async l=>[l,JSON.parse(await fs.readFile(expertVoiceProfilePath({voiceProfilePath:path.join(projectRoot,config.languages[l].contentRoot,"voice-profile.json")}),"utf8"))])));
-  return expertPreflight(calendar, formats.expertPolicy, await read(calendar.expertQueue.sourceFile), selector, languages, profiles);
+  const records=await readExpertPublicationRecords(projectRoot);
+  return expertPreflight(calendar, formats.expertPolicy, await read(calendar.expertQueue.sourceFile), selector, languages, profiles,{records});
 }
 export const isExpertRequest = value => value === "expert" || ID.test(value ?? "");
+
+export async function readExpertPublicationRecords(projectRoot){
+ const registry=JSON.parse(await fs.readFile(path.join(projectRoot,"content","feedback","publications.json"),"utf8"));
+ if(registry.schemaVersion!==1||!Array.isArray(registry.records))throw Error("Invalid publication ledger; Expert preparation must fail closed");
+ return registry.records;
+}
+export async function assertExpertMediaUnposted(projectRoot,id,language){
+ if(!ID.test(id??""))return;
+ const records=await readExpertPublicationRecords(projectRoot);
+ if(records.some(r=>r.content?.type==="expert"&&r.content.id===id&&r.content.language===language&&["scheduled","processing","published","pending"].includes(r.status)))throw Error("Expert media has an existing provider receipt. Reconcile; never regenerate or rerender.");
+}

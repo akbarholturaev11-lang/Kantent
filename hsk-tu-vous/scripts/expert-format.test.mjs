@@ -42,3 +42,13 @@ test("saved owner choice is not re-requested; reference and candidate remain blo
  assert.ok(validateExpertVoiceChoice(candidate,"tg").length);
  assert.ok(validateExpertVoiceChoice({...candidate,approval:{}},"ru").length);
 });
+
+test("automatic Expert selection skips existing receipt and exact protected language is reconciled",()=>{
+ const records=[{status:"scheduled",content:{type:"expert",id:source.items[0].id,language:"ru"}}];
+ const next=expertPreflight(calendar,policy,source,"expert",["ru","tg"],profiles,{records});
+ assert.equal(next.contentId,source.items[1].id);
+ const exact=expertPreflight(calendar,policy,source,source.items[0].id,["ru"],profiles,{records});
+ assert.equal(exact.stage,"expert-publication-reconciliation-required");
+ const other=expertPreflight(calendar,policy,source,source.items[0].id,["tg"],profiles,{records});
+ assert.equal(other.stage,"expert-voice-selection-required");
+});

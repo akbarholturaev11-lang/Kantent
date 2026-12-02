@@ -30,6 +30,7 @@ import { requireFreshGitMain } from "./git-freshness.mjs";
 import { validateLessonPresentation } from "./lesson-presentation-policy.mjs";
 import {assertLessonArtReviewed} from "./review-lesson-art.mjs";
 import {expertVoiceProfilePath,assertExpertTransport,assertNoExpertSampleRepurchase} from "./expert-voice.mjs";
+import {assertExpertMediaUnposted} from "./expert-format.mjs";
 import { languageEnvironment, languageSettings } from "./language-context.mjs";
 import {
   assertReusableVoiceMetadata,
@@ -1598,6 +1599,7 @@ if (
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(EPISODE_ID);
 const voiceProfile = await requireApprovedVoiceProfile(EPISODE_ID);
+if(voiceProfile.scope==="expert")await assertExpertMediaUnposted(PROJECT_ROOT,EPISODE_ID,voiceProfile.locale==="tg-TJ"?"tg":"ru");
 if (voiceProfile.scope==="expert" && PLATFORM) throw Error("Expert uses a single CTA-free take; no platform-specific voice");
 if (voiceProfile.provider !== "gemini-api") {
   throw new Error("Faol ovoz profili Gemini API provayderiga mos emas.");

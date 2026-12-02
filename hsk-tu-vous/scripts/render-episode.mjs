@@ -1,3 +1,4 @@
+import {assertExpertMediaUnposted} from "./expert-format.mjs";
 import {compilePromoTimeline} from './promo-production.mjs';
 import { assertNotPreviouslyPublished } from "./published-evidence.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
@@ -53,6 +54,7 @@ const visualSystem = await readJson(
 );
 validateEpisode(episode);
 const expert=episode.kind==="expert";
+if(expert)await assertExpertMediaUnposted(PROJECT_ROOT,id,episode.languageCode==="tg-TJ"?"tg":"ru");
 const expertPolicy=expert?(await readJson(path.join(PROJECT_ROOT,"content/creative-formats.json"))).expertPolicy:null;
 if(expert){
   if(expertPolicy.renderReviewEnabled!==true)throw Error("Expert render review is disabled");
