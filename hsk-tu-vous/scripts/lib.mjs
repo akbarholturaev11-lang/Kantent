@@ -74,6 +74,7 @@ export async function requireApprovedVoiceProfile(
   episodeId,
   { allowPendingSample = true } = {},
 ) {
+  if (/^expert-[a-z0-9-]+$/.test(episodeId ?? "")) throw Error("Expert voice production is disabled; use explicit Expert preparation to resolve the owner voice choice.");
   const profile = await readVoiceProfile();
   if (profile.modelDecisionRequired === true)
     throw new Error("Tojikcha ovoz uchun Gemini 3.8 Flash TTS modeli bo‘yicha egasining bir martalik qarori kerak. Ruscha Flash-Lite modeli tojik tilini qo‘llamaydi; profil hali tasdiqlanmagan.");

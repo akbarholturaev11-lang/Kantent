@@ -1,4 +1,5 @@
 import {PromoScene,type PromoVisual} from './PromoScene';
+import {ExpertScene,type ExpertShot,type TimedExpertShot} from "./ExpertScene";
 import { useMemo } from "react";
 import {
   AbsoluteFill,
@@ -55,6 +56,7 @@ type LessonScene = {
   visualBeats?: VisualBeat[];
   motionBeats?: MotionBeat[];
   promoVisual?:PromoVisual;
+  expertShots?: ExpertShot[];
   durationSec?: number;
   durationFrames?: number;
   startMs?: number;
@@ -1017,13 +1019,14 @@ const LessonSlide: React.FC<{
   semanticScene?: SemanticTimelineScene;
   motionBeats?: ResolvedMotionBeat[];
   promoCue?: ResolvedMotionBeat | null;
+  expertShots?: TimedExpertShot[];
   motionKitScene?: BoundArtMotionScene;
   useLegacySfx?: boolean;
   motionDesignEnabled?: boolean;
   motionDesignStyle?: string;
   illustratedLesson?: boolean;
   proMotion?: { transitionIn: SceneTransition | null; transitionOut: SceneTransition | null; focus: { hanzi: string; pinyin: string | null } | null; theme?: string };
-}> = ({ episodeId, scene, index, sceneCount, durationFrames, timelineStartMs, captions, semanticScene, motionBeats = [], promoCue, motionKitScene, useLegacySfx = true, motionDesignEnabled = false, motionDesignStyle, illustratedLesson, proMotion }) => {
+}> = ({ episodeId, scene, index, sceneCount, durationFrames, timelineStartMs, captions, semanticScene, motionBeats = [], promoCue, expertShots, motionKitScene, useLegacySfx = true, motionDesignEnabled = false, motionDesignStyle, illustratedLesson, proMotion }) => {
   // A semantic scene must be bound to a compiled, exact-cue timeline.
   if (scene.semanticShot && (!semanticScene || semanticScene.sceneId !== scene.id))
     throw new Error("Semantic scene missing a matching audio-cue timeline: " + scene.id);
@@ -1032,6 +1035,10 @@ const LessonSlide: React.FC<{
   const frame = useCurrentFrame();
   const motionDesign = motionDesignEnabled || episodeId === "zhe-na-ge";
   const narratedBeats = motionBeats;
+  if(motionDesignStyle===visualSystem.expertPresentation.styleId) {
+    if(!expertShots?.length)throw Error("Expert scene missing verified shot cues");
+    return <ExpertScene shots={expertShots} frame={frame} durationFrames={durationFrames}/>;
+  }
   if (motionDesignStyle==="explain-actions-v1" && scene.kind!=="cta") validateActionLesson({scenes:[scene]});
   if (narratedBeats.length && (!motionDesign || !["le-context-v1","explain-actions-v1"].includes(motionDesignStyle??"")))
     throw new Error("Narrated beats need a supported explicit motion style.");
@@ -1413,7 +1420,7 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
   }
   const semanticTimeline = cueTimeline?.semanticTimeline ?? legacySemanticTimeline;
   const needsCueTimeline = episode.scenes.some((scene) => scene.motionBeats?.length || scene.promoVisual) ||
-    episode.motionDesignStyle === "explain-actions-v1";
+    (episode.motionDesignStyle === "explain-actions-v1" || episode.motionDesignStyle === visualSystem.expertPresentation.styleId);
   if (needsCueTimeline && !cueTimeline)
     throw new Error("Episode motion and promo cues require a compiled canonical cue timeline.");
   if (episode.semanticVisual) {
@@ -1468,7 +1475,7 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
           durationInFrames={
             durationFrames +
             (index < episode.scenes.length - 1
-              ? MOTION.sceneCrossfadeFrames
+              ? (episode.motionDesignStyle===visualSystem.expertPresentation.styleId?0:MOTION.sceneCrossfadeFrames)
               : 0)
           }
         >
@@ -1485,6 +1492,7 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
             motionKitScene={motionKitPlan?.scenes.find((item) => item.sceneId === scene.id)}
             useLegacySfx={!soundKitRenderPlan && !pro}
             promoCue={cueTimeline?.scenes.find((item) => item.sceneId === scene.id)?.promoCue}
+            expertShots={cueTimeline?.scenes.find((item) => item.sceneId === scene.id)?.expertShots}
             motionDesignEnabled={episode.motionDesign === true}
             motionDesignStyle={episode.motionDesignStyle}
             illustratedLesson={illustratedLesson}
@@ -1562,7 +1570,7 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
       <CaptionOverlay
         captions={cueTimeline?.wordCues ?? episode.captions ?? []}
         sceneSections={captionSections}
-        motionDesign={episode.motionDesign === true || episode.id === "zhe-na-ge"}
+        motionDesign={episode.motionDesign === true || episode.id === "zhe-na-ge" || episode.motionDesignStyle===visualSystem.expertPresentation.styleId}
         plainMotionDesign={episode.scenes.some(scene => Boolean(scene.motionBeats?.length || scene.promoVisual))}
         alwaysShowActionSubtitle={illustratedLesson}
         actionCaptionScenes={actionCaptionScenes}

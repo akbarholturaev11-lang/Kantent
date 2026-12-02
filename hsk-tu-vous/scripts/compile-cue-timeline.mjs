@@ -3,6 +3,8 @@ import { buildCaptionSections } from "./caption-utils.mjs";
 import { compileMotionDesignTimeline } from "./motion-design-plan.mjs";
 import { compilePromoTimeline } from "./promo-production.mjs";
 import { cueTimelineSource } from "./cue-timeline.mjs";
+import { compileExpertShots } from "./expert-presentation.mjs";
+import fs from "node:fs";
 
 function currentNarrationHash(episode) {
   const narration = episode.scenes.map((scene) => scene.narration.trim()).join("\n\n") + "\n";
@@ -23,6 +25,8 @@ export function compileCueTimeline(episode, {
   if (!episode.voiceTextHash || episode.voiceTextHash !== voiceTextHash) {
     throw new Error("Cue timeline narration hash does not match the imported voice text.");
   }
+  const expertPolicy=episode.motionDesignStyle==="expert-editorial-v1"?JSON.parse(fs.readFileSync(new URL("../content/visual-system.json",import.meta.url),"utf8")).expertPresentation:undefined;
+  const expert = compileExpertShots(episode,expertPolicy,fps);
   const motion = compileMotionDesignTimeline(episode, presentationPolicy);
   const promo = compilePromoTimeline(episode, fps);
   const wordCues = structuredClone(episode.captions ?? []);
@@ -44,6 +48,7 @@ export function compileCueTimeline(episode, {
       endMs: scene.endMs ?? null,
       motionBeats: motionByScene.get(scene.id)?.beats ?? [],
       promoCue: promoByScene.get(scene.id)?.cue ?? null,
+      ...(expert ? {expertShots:expert.get(scene.id)} : {}),
     })),
     ...(semanticTimeline ? { semanticTimeline } : {}),
   };

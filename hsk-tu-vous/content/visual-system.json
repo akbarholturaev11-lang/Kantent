@@ -481,4 +481,26 @@
     "wordEntryFrames": 6,
     "beatEntryFrames": 9
   }
+,
+  "expertPresentation": {
+    "styleId": "expert-editorial-v1",
+    "reviewOnly": true,
+    "look": "documentary-editorial",
+    "shotTargetSec": [
+      2,
+      5
+    ],
+    "maxShotHoldSec": 6,
+    "firstCueMaxSec": 0.5,
+    "headlineMaxCharacters": 48,
+    "headlineFontPx": 78,
+    "headlineTopPx": 250,
+    "safeLeftPx": 84,
+    "safeRightPx": 180,
+    "logoTopPx": 94,
+    "logoSizePx": 56,
+    "zoomEnd": 1.06,
+    "entryFrames": 8,
+    "brandAsset": "branding/hsk-ai-logo-1024.png"
+  }
 }

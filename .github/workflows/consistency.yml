@@ -113,7 +113,7 @@ jobs:
         with:
           node-version: "22"
       - name: Check validator tests
-        run: node --test scripts/check-consistency.test.mjs scripts/expert-format.test.mjs
+        run: node --test scripts/check-consistency.test.mjs scripts/expert-format.test.mjs scripts/expert-presentation.test.mjs
       - name: Guard the four authorized three-day photo-news destinations and preserve manual video controls
         run: node --test scripts/telegram-news-routing.test.mjs
       - name: Test task-to-skill routing
