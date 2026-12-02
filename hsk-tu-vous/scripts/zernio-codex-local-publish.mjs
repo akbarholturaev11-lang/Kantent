@@ -18,6 +18,7 @@ import {
   parseZernioPostReply,
 } from "./zernio-publication-core.mjs";
 import { zernioRoute, zernioTargetAccount } from "./video-credentials.mjs";
+import {publicationVersionFields,requireExpertPublicationGate} from "./expert-publication.mjs";
 import {
   MAX_LOCAL_VIDEO_BYTES, buildLocalTicketMetadata, encryptTicket, isSha256,
   localMediaSecretName, safeRequestId, safeTicketPublicKey,
@@ -73,16 +74,29 @@ function actionInputs(env = process.env) {
     episodeId: String(env.CODEX_LOCAL_EPISODE_ID ?? ""),
     contentHash: String(env.CODEX_LOCAL_CONTENT_HASH ?? ""),
     ctaExperimentId: String(env.CODEX_LOCAL_CTA_EXPERIMENT_ID ?? ""),
+    contentVersionId: String(env.CODEX_LOCAL_CONTENT_VERSION_ID ?? ""),
     mediaUrlSecretName: String(env.CODEX_LOCAL_MEDIA_URL_SECRET_NAME ?? ""),
   };
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(values.episodeId) ||
-      !isSha256(values.contentHash) || !values.ctaExperimentId ||
+      !isSha256(values.contentHash) ||
       !isSha256(values.videoSha256) || !isSha256(values.postSha256) ||
       !Number.isInteger(values.videoBytes) || values.videoBytes < 8_000 ||
       values.videoBytes > MAX_LOCAL_VIDEO_BYTES ||
       values.mediaUrlSecretName !== localMediaSecretName(requestId))
     throw Error("Invalid Codex-local package identity, video hash, size or transfer-secret binding.");
-  return values;
+  const version=publicationVersionFields(values);
+  delete values.ctaExperimentId;delete values.contentVersionId;
+  return {...values,...version};
+}
+
+async function assertExpertActionGate(values,approval){
+ if(!values.contentVersionId)return;
+ const formats=JSON.parse(await fs.readFile(new URL("../content/creative-formats.json",import.meta.url),"utf8"));
+ requireExpertPublicationGate(formats.expertPolicy);
+ if(approval.mode!=="scheduled")throw Error("Expert only supports exact scheduled previews");
+ const calendar=JSON.parse(await fs.readFile(new URL("../content/calendar.json",import.meta.url),"utf8"));
+ const row=calendar.expertQueue?.items?.find(r=>r.id===values.episodeId);
+ if(!row?.date||row.date!==approval.scheduledFor.slice(0,10))throw Error("Expert dispatch date not assigned in canonical calendar");
 }
 
 async function prepareUpload(env = process.env) {
@@ -90,6 +104,7 @@ async function prepareUpload(env = process.env) {
   if (env.CODEX_LOCAL_PHASE !== "prepare") throw Error("Wrong phase for upload-ticket preparation.");
   const values = actionInputs(env);
   const { approval, approvedEnv } = approvalFrom(env, env.GITHUB_RUN_ID);
+  await assertExpertActionGate(values,approval);
   validateCoverIdentity(approval);
   if (String(approval.target.accountId) !== String(env.APPROVED_ACCOUNT_ID))
     throw Error("Target account differs from the canonical language/platform account.");
@@ -139,7 +154,7 @@ async function prepareUpload(env = process.env) {
     coverSha256: approval.coverSha256, coverBytes: approval.coverBytes,
     postSha256: values.postSha256,
     contentHash: values.contentHash,
-    ctaExperimentId: values.ctaExperimentId,
+    ...publicationVersionFields(values),
     mode: approval.mode,
     scheduledFor: approval.scheduledFor,
     mediaUrlSecretName: values.mediaUrlSecretName,
@@ -259,6 +274,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
   const ticketRunId = String(env.CODEX_LOCAL_TICKET_RUN_ID ?? "");
   if (!/^[1-9]\d{6,15}$/.test(ticketRunId)) throw Error("A verified ticket workflow run ID is required.");
   const { approval, approvedEnv } = approvalFrom(env, ticketRunId);
+  await assertExpertActionGate(values,approval);
   validateCoverIdentity(approval);
   const meta = JSON.parse(await fs.readFile(path.join(ticketRoot, "metadata.json"), "utf8"));
   if (meta.schemaVersion !== 1 || meta.requestId !== values.requestId ||
@@ -268,7 +284,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
       meta.videoSha256 !== values.videoSha256 || meta.videoBytes !== values.videoBytes ||
       meta.coverSha256 !== approval.coverSha256 || meta.coverBytes !== approval.coverBytes ||
       meta.postSha256 !== approval.postSha256 || meta.contentHash !== values.contentHash ||
-      meta.ctaExperimentId !== values.ctaExperimentId || meta.mode !== approval.mode ||
+      meta.ctaExperimentId !== values.ctaExperimentId || meta.contentVersionId!==values.contentVersionId || meta.endingPolicy!==values.endingPolicy || meta.mode !== approval.mode ||
       meta.scheduledFor !== approval.scheduledFor ||
       meta.mediaUrlSecretName !== values.mediaUrlSecretName)
     throw Error("The local file, post preview or target differs from its exact prepared ticket.");
@@ -309,6 +325,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
     ticketSourceCommit: origin.sourceCommit,
     ticketSourceUrl: origin.sourceUrl,
     episodeId: values.episodeId,
+    ...(values.contentVersionId?{...publicationVersionFields(values),contentHash:values.contentHash}:{}),
     localSourceCommit: env.CODEX_LOCAL_SOURCE_COMMIT || null,
     language: approval.language,
     platform: approval.platform,

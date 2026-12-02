@@ -24,3 +24,27 @@ export function assertExpertPublicationIntent({episode,intent,packages,destinati
  if(errors.length)throw Error(errors.join("; "));
  return true;
 }
+
+/** One real identity per content type. Preserve legacy CTA ticket shape. */
+export function publicationVersionFields({episodeId,contentHash,ctaExperimentId,contentVersionId}){
+ const expert=/^expert-[a-z0-9-]+$/.test(episodeId??"");
+ if(expert){
+  if(ctaExperimentId||!SHA.test(contentHash??"")||contentVersionId!==episodeId+"-"+contentHash.slice(0,24))throw Error("Invalid CTA-free Expert transfer identity");
+  return {contentVersionId,endingPolicy:"no-cta"};
+ }
+ if(contentVersionId||typeof ctaExperimentId!=="string"||!ctaExperimentId.trim())throw Error("Invalid legacy CTA transfer identity");
+ return {ctaExperimentId};
+}
+export function assertSamePublicationVersion(a,b){
+ if(a.contentVersionId!==b.contentVersionId||a.ctaExperimentId!==b.ctaExperimentId||a.endingPolicy!==b.endingPolicy)throw Error("Publication transfer version differs from exact preview");
+}
+export function assertExpertDispatchApproval({episode,status,storedApproval,platform,current,approval}){
+ if(storedApproval?.state!=="approved-for-zernio-publishing"||storedApproval.episodeId!==episode.id||storedApproval.contentHash!==status.contentHash||storedApproval.contentVersionId!==current.contentVersionId||storedApproval.endingPolicy!=="no-cta")throw Error("Exact Expert preview approval is missing or stale");
+ assertExpertApprovedPackage(storedApproval.platformPackages?.[platform],current);
+ const intent=storedApproval.publicationIntent,target=intent?.platforms?.find(t=>t.platform===platform);
+ if(!target||intent.mode!=="scheduled"||approval.mode!==intent.mode||approval.target.accountId!==target.accountId||approval.content!==target.caption||approval.scheduledFor!==publicationScheduledFor(intent,platform)||approval.videoSha256!==current.videoSha256||approval.postSha256!==current.postSha256||approval.coverSha256!==current.coverSha256)throw Error("Expert dispatch differs from exact approved target/caption/time/media");
+ const expected=platform==="instagram"?target.instagramSettings:platform==="youtube"?{...target.youtubeSettings,categoryId:"27"}:platform==="tiktok"?{tiktokSettings:target.tiktokSettings}:{};
+ const stable=o=>o&&typeof o==="object"?Object.fromEntries(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,stable(v)])):o;
+ if(JSON.stringify(stable(expected))!==JSON.stringify(stable(approval.settings)))throw Error("Expert platform settings changed since approval");
+ return true;
+}

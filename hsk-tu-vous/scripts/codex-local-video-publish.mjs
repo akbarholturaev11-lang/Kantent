@@ -14,6 +14,7 @@ import { validateApprovedIntent, assertCoverBytes, validateCoverIdentity, safeSi
 import { exactCaptionFromPostPreview, requestEnv } from "./zernio-approved-publish.mjs";
 import { zernioTargetAccount } from "./video-credentials.mjs";
 import { LEDGER_PATH, syncPublicationLedger } from "./publication-ledger.mjs";
+import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval} from "./expert-publication.mjs";
 import {
   MAX_LOCAL_VIDEO_BYTES, decryptTicket, isSha256, localMediaSecretName,
   safeRequestId, safeZernioPublicUrl, sha256, verifyPostPreview,
@@ -147,11 +148,18 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
       ["published", "scheduled"].includes(episode.publishingStatus))
     throw Error("Only a current, unposted local review package can enter this handoff.");
 
+  const expert=episode.kind==="expert";
+  if(expert){
+    const formats=JSON.parse(await fs.readFile(path.join(PROJECT_ROOT,"content/creative-formats.json"),"utf8"));
+    requireExpertPublicationGate(formats.expertPolicy);
+    if(episode.contentIdentity?.type!=="expert"||episode.contentIdentity.id!==episode.id)throw Error("Invalid Expert content identity");
+  }
   const platformStatus = status.platformPackages?.[platform];
   if (!platformStatus || platformStatus.platform !== platform ||
       !isSha256(platformStatus.videoSha256) || !isSha256(platformStatus.contentHash) ||
-      typeof platformStatus.ctaExperimentId !== "string" || !platformStatus.ctaExperimentId)
+      (!expert && (typeof platformStatus.ctaExperimentId !== "string" || !platformStatus.ctaExperimentId)))
     throw Error("The selected language/platform does not have a registered rendered MP4 and CTA package.");
+  const version=publicationVersionFields({episodeId:episode.id,contentHash:platformStatus.contentHash,ctaExperimentId:platformStatus.ctaExperimentId,contentVersionId:platformStatus.contentVersionId});
   const videoPath = pathInsideReview(platformStatus.video, reviewDir, "platform video path");
   const postPath = pathInsideReview(platformStatus.post, reviewDir, "platform post preview path");
   const platformEpisodePath = pathInsideReview(platformStatus.episode, reviewDir, "platform episode path");
@@ -161,7 +169,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   if (platformEpisode.id !== episode.id || localPackageLanguage(platformEpisode) !== language ||
       platformEpisode.contentIdentity?.language !== language ||
       localEpisodeHash(platformEpisode) !== platformStatus.contentHash ||
-      platformEpisode.ctaExperiment?.id !== platformStatus.ctaExperimentId)
+      (expert?(platformEpisode.kind!=="expert"||platformEpisode.ctaExperiment!==undefined||localEpisodeHash(episode)!==platformStatus.contentHash||platformStatus.endingPolicy!=="no-cta") : platformEpisode.ctaExperiment?.id !== platformStatus.ctaExperimentId))
     throw Error("Platform episode, language, content hash and registered CTA do not match the review package.");
   if (videoBytes.length < 8_000 || videoBytes.length > MAX_LOCAL_VIDEO_BYTES ||
       sha256(videoBytes) !== platformStatus.videoSha256)
@@ -209,6 +217,12 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   });
   if (preview.details.content !== approval.content)
     throw Error("Approved caption does not exactly match the local platform post preview.");
+  if(expert){
+    const storedApproval=JSON.parse(await fs.readFile(path.join(reviewDir,"approval.json"),"utf8"));
+    const captions=await fs.readFile(pathInsideReview(platformStatus.captions,reviewDir,"platform captions"));
+    if(sha256(captions)!==platformStatus.captionsSha256||postSha256!==platformStatus.postSha256)throw Error("Expert captions or post preview altered");
+    assertExpertDispatchApproval({episode,status,storedApproval,platform,current:platformStatus,approval});
+  }
   const localSourceCommit = execFileSync("git", ["rev-parse", "HEAD"], {
     cwd: REPOSITORY_ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
   }).trim();
@@ -222,7 +236,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
     approvedCaptionSha256: sha256(Buffer.from(approval.content, "utf8")),
     approvedPlatformSettings: approval.settings,
     contentHash: platformStatus.contentHash,
-    ctaExperimentId: platformStatus.ctaExperimentId,
+    ...version,
     videoSha256: platformStatus.videoSha256,
     mode: approval.mode, confirmation,
     scheduledFor: approval.scheduledFor ?? "",
@@ -350,7 +364,7 @@ async function savePublicationRecord(data, receipt) {
       existing?.likeViewCountVisibility ? { likeViewCountVisibility: existing.likeViewCountVisibility } : {}),
     contentIdentity: data.platformEpisode.contentIdentity,
     contentHash: data.contentHash,
-    ctaExperimentId: data.ctaExperimentId,
+    ...publicationVersionFields(data),
     video: path.relative(data.reviewDir, data.platformStatus.video),
     videoSha256: data.videoSha256,
     ...(receipt.publishRunId ? { publishRunId: String(receipt.publishRunId) } : {}),
@@ -407,6 +421,10 @@ async function finishFromPublishRun({ data, state, localStatePath, requestId, te
       receipt.accountId !== data.accountId || receipt.language !== data.language ||
       receipt.platform !== data.platform || (data.coverSha256 && receipt.coverSha256 !== data.coverSha256) || !receipt.postId)
     throw Error("Zernio audit receipt does not match this local video request.");
+  if(data.contentVersionId){
+    assertSamePublicationVersion(receipt,data);
+    if(receipt.contentHash!==data.contentHash||receipt.targetVerified!==true||receipt.approvalConfirmed!==true||receipt.resultVerifiedBy!=="Zernio GET /v1/posts/{id}")throw Error("Expert receipt lacks exact provider readback identity");
+  }
   const saved = await savePublicationRecord(data, {
     ...receipt,
     publishRunId: publishRun.runId,
@@ -448,6 +466,7 @@ async function reconcileLocalPublication(opts) {
       state.platform !== data.platform || state.language !== data.language || state.accountId !== data.accountId ||
       state.videoSha256 !== data.videoSha256 || state.postSha256 !== data.postSha256 || state.coverSha256 !== data.coverSha256)
     throw Error("Only a matching post-dispatched-needs-reconciliation state can be reconciled.");
+  if(data.contentVersionId)assertSamePublicationVersion(state,data);
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "hsk-codex-zernio-"));
   try {
     const receipt = await finishFromPublishRun({ data, state, localStatePath, requestId, tempRoot });
@@ -477,7 +496,7 @@ async function runLocalPublication(opts) {
     language: data.language, platform: data.platform, accountId: data.accountId,
     accountName: data.expectedUsername,
     videoSha256: data.videoSha256, postSha256: data.postSha256, coverSha256: data.coverSha256,
-    contentHash: data.contentHash, ctaExperimentId: data.ctaExperimentId,
+    contentHash: data.contentHash, ...publicationVersionFields(data),
     approvedCaptionSha256: data.approvedCaptionSha256,
     approvedPlatformSettings: data.approvedPlatformSettings,
     ...(data.platform === "instagram" ? { likeViewCountVisibility: {
@@ -501,7 +520,7 @@ async function runLocalPublication(opts) {
       video_sha256: data.videoSha256, video_bytes: data.videoBytes.length,
       post_sha256: data.postSha256, post_preview_base64: data.postPreviewBase64,
       episode_id: data.episodeId, content_hash: data.contentHash,
-      cta_experiment_id: data.ctaExperimentId, mode: data.mode,
+      ...(data.contentVersionId?{content_version_id:data.contentVersionId}:{cta_experiment_id:data.ctaExperimentId}), mode: data.mode,
       scheduled_for: data.scheduledFor, approved_post_json: data.approvedPostJson,
       approval_confirmation: data.confirmation,
       media_url_secret_name: mediaUrlSecretName,
@@ -527,7 +546,7 @@ async function runLocalPublication(opts) {
         meta.accountId !== data.accountId || meta.videoSha256 !== data.videoSha256 ||
         meta.videoBytes !== data.videoBytes.length || meta.postSha256 !== data.postSha256 ||
         meta.coverSha256 !== data.coverSha256 || meta.coverBytes !== data.coverBytes.length ||
-        meta.contentHash !== data.contentHash || meta.ctaExperimentId !== data.ctaExperimentId ||
+        meta.contentHash !== data.contentHash || meta.ctaExperimentId !== data.ctaExperimentId || meta.contentVersionId!==data.contentVersionId || meta.endingPolicy!==data.endingPolicy ||
         meta.mode !== data.mode || meta.scheduledFor !== data.scheduledFor ||
         meta.mediaUrlSecretName !== mediaUrlSecretName || ticket.requestId !== requestId ||
         ticket.uploadExpiresAt !== meta.uploadExpiresAt)

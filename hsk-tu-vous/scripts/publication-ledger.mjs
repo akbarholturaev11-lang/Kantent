@@ -96,7 +96,7 @@ export function mappingsFromPackage(dir, experiments = null) {
       verifiedAt: item.verifiedAt,
       scheduledFor: item.scheduledFor ?? null,
       publishedAt: item.publishedAt ?? null,
-      ctaExperimentId: item.ctaExperimentId ?? null,
+      ...(item.contentIdentity?.type==="expert"?{contentVersionId:item.contentVersionId,endingPolicy:item.endingPolicy,contentHash:item.contentHash}:{ctaExperimentId:item.ctaExperimentId??null}),
       postPreviewSha256: item.postPreviewSha256 ?? null,
       ...(item.coverSha256 !== undefined || item.coverDelivery !== undefined ? {coverSha256:item.coverSha256,coverDelivery:item.coverDelivery} : {}),
       creative: creativeRecord(platformEpisode, experiments),
