@@ -10,9 +10,10 @@ export function planExpertSlots({calendar,policy,autopilot,destinations,language
  const used=new Map(),reserve=(account,time)=>{const times=used.get(account)??new Set();times.add(time);used.set(account,times);};
  const byDate=new Map(),out=[],pending=calendar.expertQueue.items.filter(row=>row.status==="queued"&&row.date===null);
  const accounted=new Set();
+ if(new Set(dates).size!==dates.length)throw Error("Duplicate Expert planning date");
  const targetKey=(platform,spec)=>platform+"/"+spec.verifiedAccountId;
  for(const record of ledger){
-  if(record.content?.type==="expert")accounted.add(record.content.id);
+  if(record.content?.type==="expert"&&["scheduled","processing","published"].includes(record.status))accounted.add(record.content.id);
   if(record.status==="scheduled"||record.status==="processing"||record.status==="published"){
     const ms=Date.parse(record.scheduledFor??record.publishedAt??"");
     if(Number.isFinite(ms)&&record.accountId&&record.platform)reserve(record.platform+"/"+record.accountId,ms);

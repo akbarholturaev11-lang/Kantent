@@ -90,7 +90,7 @@ export function durationBand(sec) {
 let contentGoals=null;
 function goalFor(type){
   if(contentGoals===null){
-    try{contentGoals=JSON.parse(fs.readFileSync(path.join(root,'content','creative-formats.json'),'utf8')).contentGoals?.byContentType??{};}
+    try{const formats=JSON.parse(fs.readFileSync(path.join(root,'content','creative-formats.json'),'utf8'));contentGoals={...(formats.contentGoals?.byContentType??{}),...(formats.expertPolicy?{expert:formats.expertPolicy}:{})};}
     catch{contentGoals={};}
   }
   return contentGoals[type]??null;

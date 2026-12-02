@@ -17,11 +17,11 @@ test("missing primary slot, past day and an already attributed Expert do not sil
  assert.equal(planExpertSlots({...args,dates:["2099-01-01"]}).proposals[0].stage,"primary-slot-missing");
  assert.equal(planExpertSlots({...args,now:Date.parse("2099-01-01")}).proposals[0].stage,"schedule-conflict");
  const first=calendar.expertQueue.items[0].id;
- assert.notEqual(planExpertSlots({...args,ledger:[{content:{type:"expert",id:first}}]}).proposals[0].contentId,first);
+ assert.notEqual(planExpertSlots({...args,ledger:[{status:"scheduled",content:{type:"expert",id:first}}]}).proposals[0].contentId,first);
 });
 test("Expert verified metrics are descriptive only without fake HSK or experiments",()=>{
  const content={type:"expert",id:"expert-fixture",language:"ru",sourceHash:"a".repeat(64)};
  assert.deepEqual(validateContentIdentity(content),[]);assert.ok(validateContentIdentity({...content,id:"lesson-fixture"}).length);
  const o={content,platform:"instagram",accountUsername:"fixture",platformPostId:"fixture123",publishedAt:"2026-12-01T00:00:00Z",observedAt:"2026-12-02T00:00:00Z",window:"lifetime",creativeFormatId:"expert-editorial-v1",source:{provider:"Zernio",endpoint:"posts_list",syncedAt:"2026-12-02T00:00:00Z"},metrics:{views:100,reach:100,likes:5,comments:1,saves:1,shares:2,avgWatchMs:10000,skipRatePercent:null,durationSeconds:30}};
- assert.deepEqual(validateObservation(o),[]);const result=analyzeObservations([o],{}, {asOf:new Date("2026-12-02T01:00:00Z")});assert.equal(result.comparableGroups.length,0);
+ assert.deepEqual(validateObservation(o),[]);const result=analyzeObservations([o],{}, {asOf:new Date("2026-12-02T01:00:00Z")});assert.equal(result.comparableGroups.length,0);assert.equal(result.posts[0].goalPrimaryMetric,"views");
 });
