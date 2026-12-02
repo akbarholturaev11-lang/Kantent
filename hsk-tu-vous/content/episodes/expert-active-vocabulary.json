@@ -13,7 +13,7 @@
     "#HSK"
   ],
   "briefHash": "08e264dfa5f300f46e833cad2d4f399c2b45ac7579f2b929fd927f6212d88792",
-  "editorialStatus": "draft-source-audit-required",
+  "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
     {
@@ -76,5 +76,34 @@
       ]
     }
   ],
-  "publishingStatus": "draft"
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/receptive-and-productive-vocabulary-learning-the-effects-of-reading-and-writing-on-word-knowledge/DDF362AE7B13D1949B1CD591DA2F3414",
+      "title": "Webb (2005), Receptive and Productive Vocabulary Learning",
+      "supports": "Production and recognition differ; sentence production is useful practice.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Retrieval and distributed practice are supported; exact schedule or dose is a practical suggestion.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.system.2025.103868",
+      "title": "Task repetition and L2 oral performance",
+      "supports": "Repeated oral tasks support L2 performance; no guaranteed improvement.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "4b96ae957407a96683c757350c49d55f4249548459aab0c843617516ea2cbdb7",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Five words and sentences are a self-check, not a standardized vocabulary assessment."
+  }
 }

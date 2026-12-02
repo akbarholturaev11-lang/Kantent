@@ -13,7 +13,7 @@
     "#HSK"
   ],
   "briefHash": "c2ee307b2cb59298a77ae2dfa1d9d5f716d14971f1bcfc3b1ff2d1bbc2b36861",
-  "editorialStatus": "draft-source-audit-required",
+  "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
     {
@@ -95,8 +95,43 @@
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "376e238b7408c161e53564b4e615ce2066a4dff44dc2b1d9b6ec2dffdfe09c4a",
+    "sourceHash": "7d9d2d4b224a58d1bae4affff0f687596ee333ca59083a5e4457d2fd0bbc685b",
     "sourceEpisodeId": "expert-error-notebook",
     "language": "tg"
+  },
+  "learningFactSources": [
+    {
+      "url": "https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/abs/oral-feedback-in-classroom-sla/4999EE1C8379B2BF026B148EAF373CA1",
+      "title": "Lyster and Saito (2010), Oral Feedback in Classroom SLA",
+      "supports": "Supports corrective feedback, not the exact notebook schedule.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Retrieval and distributed practice are supported; exact schedule or dose is a practical suggestion.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/434c7af3b557dd147ff1977abf7c13d7d4e985cd/app/services/course_mistake_service.py",
+      "title": "HSK AI main: course mistake service",
+      "supports": "Mistake review service exists in source.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/434c7af3b557dd147ff1977abf7c13d7d4e985cd/android/app/src/main/java/com/pomp/hskai/feature/practice/MistakesScreen.kt",
+      "title": "HSK AI main: MistakesScreen",
+      "supports": "Personal mistake overview and review interface in Android source.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "36f40a9248ad4776749289208610c74413b63439f5a86dd0eddd602dffcb0f8d",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Product code inspected, not proof of deployment or availability on every client. Owner brand ending unchanged."
   }
 }

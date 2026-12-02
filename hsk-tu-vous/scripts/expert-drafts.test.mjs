@@ -8,7 +8,7 @@ test("all ten actual localized editorial drafts preserve original brief identity
  for(const [l,e] of [["ru",ru],["tg",tg]])assert.equal(e.scenes.map(s=>s.narration).join(" "),[b[l].hook,b[l].body,b[l].brandClosing].filter(Boolean).join(" "));
  assert.equal(ru.scenes.flatMap(s=>s.expertShots).length,art.assets.length);
  assert.deepEqual(ru.scenes.flatMap(s=>s.expertShots.map(x=>x.assetPath)),tg.scenes.flatMap(s=>s.expertShots.map(x=>x.assetPath)));
- for(const e of [ru,tg]){if(e.editorialStatus==="reviewed"){assert.equal(assertExpertEditorialReady(e),true);assert.throws(()=>assertExpertEditorialReady({...e,title:"tampered"}));}else assert.throws(()=>assertExpertEditorialReady(e));assert.equal(e.publishingStatus,"draft");}
+ for(const e of [ru,tg]){assert.equal(assertExpertEditorialReady(e),true);assert.throws(()=>assertExpertEditorialReady({...e,title:"tampered"}));assert.equal(e.publishingStatus,"draft");}
  if(b.ru.brandClosing){assert.ok(ru.scenes.at(-1).narration.endsWith(b.ru.brandClosing));assert.ok(tg.scenes.at(-1).narration.endsWith(b.tg.brandClosing));}
  }
 });

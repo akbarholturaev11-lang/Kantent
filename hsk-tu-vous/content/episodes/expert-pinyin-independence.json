@@ -13,7 +13,7 @@
     "#HSK"
   ],
   "briefHash": "15bb0746cb7c9e3a7c105277586e5a86fcbdc3945258be03ebe9407e004d6154",
-  "editorialStatus": "draft-source-audit-required",
+  "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
     {
@@ -76,5 +76,28 @@
       ]
     }
   ],
-  "publishingStatus": "draft"
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://doi.org/bnf9fr",
+      "title": "Writing strengthens orthography and alphabetic-coding strengthens phonology in learning to read Chinese",
+      "supports": "Pinyin supports phonology; orthographic retrieval is a distinct skill.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Retrieval and distributed practice are supported; exact schedule or dose is a practical suggestion.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "34d15f816b725b3214d97bca10251e9d86d978d237ec4a5488e4af76a8cc1eba",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Hiding Pinyin is a self-test; Pinyin is not harmful. Five to ten words is a suggestion."
+  }
 }

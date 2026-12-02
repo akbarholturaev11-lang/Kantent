@@ -13,7 +13,7 @@
     "#HSK"
   ],
   "briefHash": "1f4869c016567e88addbf8d481822f2ad93dc15951e8630950777dcb45c817e1",
-  "editorialStatus": "draft-source-audit-required",
+  "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
     {
@@ -93,5 +93,40 @@
       ]
     }
   ],
-  "publishingStatus": "draft"
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://chinese.berkeley.edu/node/3766",
+      "title": "UC Berkeley Chinese Language Program: HSK and HSKK",
+      "supports": "Distinguishes written proficiency and oral assessment.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.system.2025.103868",
+      "title": "Task repetition and L2 oral performance",
+      "supports": "Repeated oral tasks support L2 performance; no guaranteed improvement.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/434c7af3b557dd147ff1977abf7c13d7d4e985cd/app/services/voice_practice_service.py",
+      "title": "HSK AI main: voice practice service",
+      "supports": "Voice practice connects to course context.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/434c7af3b557dd147ff1977abf7c13d7d4e985cd/tests/test_voice_practice_course_context.py",
+      "title": "HSK AI main: course voice context test",
+      "supports": "Test source specifies scenarios retain lesson words; test read, not run.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "01cbdf87a39fcc3634de24a9cf7a232ccf9dc0e0d6bb00c1129c766e352e8ce2",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "30+10 minutes is practical advice, not optimal dose. No claim that all HSK variants lack speaking assessment. Source supports product learning and practice, not live deployment."
+  }
 }

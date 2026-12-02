@@ -13,7 +13,7 @@
     "#HSK"
   ],
   "briefHash": "805deb0664cb12c7ca458898dec382228bf2136a3df17434c7e895c63de41670",
-  "editorialStatus": "draft-source-audit-required",
+  "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
     {
@@ -85,8 +85,31 @@
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "d4b668333f86fecea68ef5ea221248c32d18111da25d7648d87e64ca93ba8cd9",
+    "sourceHash": "6804801a154eb4d592bc537c223bc8dcfde98d3a528b1a3f57256e470fe13072",
     "sourceEpisodeId": "expert-conversation-fear",
     "language": "tg"
+  },
+  "learningFactSources": [
+    {
+      "url": "https://www.futurelearn.com/info/courses/chinese-conversation-sc/0/steps/64864",
+      "title": "How to pay the bill — Chinese conversation",
+      "supports": "这个多少钱？ Zhège duōshao qián? means how much is this?",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.system.2025.103868",
+      "title": "Task repetition and L2 oral performance",
+      "supports": "Repeated oral tasks support L2 performance; no guaranteed improvement.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "2512bd5d0796b021a45d490bff1a44e541b84c159f9d6d057a40dd6812908056",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "One question a day is a practical exercise, not an empirically proven minimum."
   }
 }
