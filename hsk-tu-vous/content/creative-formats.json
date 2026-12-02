@@ -377,8 +377,8 @@
     "schemaVersion": 1,
     "contentType": "expert",
     "productionEnabled": false,
-    "voiceReviewEnabled": false,
-    "renderReviewEnabled": false,
+    "voiceReviewEnabled": true,
+    "renderReviewEnabled": true,
     "publicationEnabled": false,
     "goal": "audience-trust-and-reach",
     "primaryMetric": "views",
@@ -398,6 +398,13 @@
     "voiceSelection": "ask-owner-at-first-production",
     "voiceCloning": false,
     "sourceStatus": "editorial-draft",
+    "activation": {
+      "approvedBy": "owner",
+      "ownerWording": "барчасини фаолаштир ва маин га пуш кил",
+      "approvedAt": "2026-12-02",
+      "qaCommit": "a62ca79f91610f5ad9643779b8fc07e66a3688d9",
+      "qaScope": "synthetic RU/TJ MP4 and five completed CI jobs; real voice and first preview approval outstanding"
+    },
     "newExperiment": false,
     "autoReplenish": false,
     "primaryQueuePriority": true
