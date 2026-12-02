@@ -9,8 +9,7 @@ export function assertExpertSource(source, row, brief, language, canonical=sourc
  assertExpertNarration(source);
  const approved=brief[language];
  if(approved){
-  const expected=[approved.hook,approved.body,...(approved.brandClosing?[approved.brandClosing]:[])].join(" ");
-  if(source.scenes[0].narration!==approved.hook||source.scenes.map(s=>s.narration).join(" ")!==expected)throw Error("Expert narration differs from the original approved brief; never expand or rewrite to reach a duration target");
+  assertExpertBriefNarration(source,approved);
  }
  return source;
 }
@@ -35,5 +34,23 @@ export function expertSourceIdentity(source,language){return {id:source.id,type:
 export function assertExpertEditorialReady(source) {
  const {editorialReview,...reviewed}=source;
  if(source.editorialStatus!=="reviewed"||editorialReview?.sourceHash!==sourceHash(reviewed)||!text(editorialReview.reviewer)||!Number.isFinite(Date.parse(editorialReview.checkedAt))||editorialReview.languageChecked!==true||editorialReview.claimsChecked!==true||!source.learningFactSources?.length||source.learningFactSources.some(f=>!/^https:\/\//.test(f.url??"")||!text(f.title)||!text(f.supports)||!/^\d{4}-\d{2}-\d{2}$/.test(f.checkedAt??"")))throw Error("Expert editorial draft needs an exact source-bound fact and language review before voice/render");
+ return true;
+}
+
+/** Original hook/body/brand ending remain intact. Only a small, explicitly
+ * identified useful example or clarification may be added, before the ending.
+ * This is a ceiling, not a target; short videos are valid. Editorial QA must
+ * verify the addition just like the original claims. */
+export function assertExpertBriefNarration(source,approved) {
+ const additions=source.scenes.filter(s=>s.kind==="expert-addition");
+ const core=source.scenes.filter(s=>s.kind!=="expert-addition");
+ const expected=[approved.hook,approved.body,...(approved.brandClosing?[approved.brandClosing]:[])].join(" ");
+ if(source.scenes[0].narration!==approved.hook||core.map(s=>s.narration).join(" ")!==expected||
+    (approved.brandClosing&&source.scenes.at(-1).narration!==approved.brandClosing))
+   throw Error("Expert original hook, body and agreed ending must remain unchanged");
+ const words=additions.flatMap(s=>s.narration.match(/[\p{L}\p{M}\p{N}]+/gu)??[]);
+ if(additions.length>2||words.length>30||additions.some(s=>!["practical-example","clarification"].includes(s.additionReason)||!s.narration.trim()||
+    /(?:подпишись|подписывайся|скачай|напиши мне|купить|переходи по ссылке|обуна шав|боргирӣ кун|ба ман навис|харид кун)/iu.test(s.narration)))
+   throw Error("Expert additions must be limited useful examples or clarifications, not filler or CTA");
  return true;
 }
