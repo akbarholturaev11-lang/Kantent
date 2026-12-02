@@ -13,7 +13,7 @@
     "#HSK"
   ],
   "briefHash": "199ab803f514ebe5cf4f788cfe616fbe515a23ae5af8d825427ea9e37c097bae",
-  "editorialStatus": "draft-source-audit-required",
+  "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
     {
@@ -88,5 +88,28 @@
       ]
     }
   ],
-  "publishingStatus": "draft"
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.open.edu/openlearn/languages/beginners-chinese-taster-course/content-section-4",
+      "title": "Open University: Greetings",
+      "supports": "你好 is a greeting; 你吃了吗 historically used between neighbours.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.macalaoshi.com/en/guides/chinese-greetings",
+      "title": "Everyday Chinese Greetings",
+      "supports": "吃了吗 can be contextual among acquaintances, especially older speakers.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "c405d43c38a6079a61c98182e0ec29dbe8da236f33830020d4c404eb47c42d24",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Retain sometimes among acquaintances; not universal, not a replacement for 你好."
+  }
 }

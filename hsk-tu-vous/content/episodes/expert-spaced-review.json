@@ -13,7 +13,7 @@
     "#HSK"
   ],
   "briefHash": "db730fa66dbfb4b623971c74bdbe9fd138aaab34566d4d0be8efc0902bee7d99",
-  "editorialStatus": "draft-source-audit-required",
+  "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
     {
@@ -76,5 +76,22 @@
       ]
     }
   ],
-  "publishingStatus": "draft"
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and retrieval are supported, not a fixed universal interval.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "5eace0f2fd244e4cda4fb60006c081e275336688888bb1937b1cbd334e906cbc",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Today/tomorrow/three/seven days is a practical example, not uniquely optimal."
+  }
 }

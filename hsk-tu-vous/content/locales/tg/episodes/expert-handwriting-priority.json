@@ -13,7 +13,7 @@
     "#HSK"
   ],
   "briefHash": "3f53bcfb5a01387fb5fdebebf83f50dd3e4ab950b74a7358018580ee4d689584",
-  "editorialStatus": "draft-source-audit-required",
+  "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
     {
@@ -78,8 +78,31 @@
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "a9054184fcba13b24ce51252fcffc3f4f9e1a2e082eebf070431fedbb1e52b1d",
+    "sourceHash": "360a344f015938b654b9029d7a82836b986149211f0339ab90a9a0df3d693e92",
     "sourceEpisodeId": "expert-handwriting-priority",
     "language": "tg"
+  },
+  "learningFactSources": [
+    {
+      "url": "https://doi.org/bnf9fr",
+      "title": "Writing strengthens orthography and alphabetic-coding strengthens phonology in learning to read Chinese",
+      "supports": "Handwriting and Pinyin strengthen different aspects.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://eric.ed.gov/?id=EJ1062032",
+      "title": "Writing Quality Predicts Chinese Learning",
+      "supports": "Supports semantic benefits of writing and phonological benefits of Pinyin.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "3e3a66e3ce495064471884313343cf32f6f61b2a8939fa26bf8309fc7163118d",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Twenty repetitions is illustrative, not an optimized threshold. Handwriting is not useless."
   }
 }

@@ -8,12 +8,12 @@ test("all ten actual localized editorial drafts preserve original brief identity
  for(const [l,e] of [["ru",ru],["tg",tg]])assert.equal(e.scenes.map(s=>s.narration).join(" "),[b[l].hook,b[l].body,b[l].brandClosing].filter(Boolean).join(" "));
  assert.equal(ru.scenes.flatMap(s=>s.expertShots).length,art.assets.length);
  assert.deepEqual(ru.scenes.flatMap(s=>s.expertShots.map(x=>x.assetPath)),tg.scenes.flatMap(s=>s.expertShots.map(x=>x.assetPath)));
- for(const e of [ru,tg]){assert.throws(()=>assertExpertEditorialReady(e));assert.equal(e.publishingStatus,"draft");}
+ for(const e of [ru,tg]){if(e.editorialStatus==="reviewed"){assert.equal(assertExpertEditorialReady(e),true);assert.throws(()=>assertExpertEditorialReady({...e,title:"tampered"}));}else assert.throws(()=>assertExpertEditorialReady(e));assert.equal(e.publishingStatus,"draft");}
  if(b.ru.brandClosing){assert.ok(ru.scenes.at(-1).narration.endsWith(b.ru.brandClosing));assert.ok(tg.scenes.at(-1).narration.endsWith(b.tg.brandClosing));}
  }
 });
 test("editorial review is bound to exact source, never inferred from draft",()=>{
- const e=read("episodes/expert-real-conversation.json");e.editorialStatus="reviewed";e.learningFactSources=[{url:"https://example.invalid",title:"fixture",supports:"fixture",checkedAt:"2026-12-02"}];
+ const e=read("episodes/expert-real-conversation.json");delete e.editorialReview;e.editorialStatus="reviewed";e.learningFactSources=[{url:"https://example.invalid",title:"fixture",supports:"fixture",checkedAt:"2026-12-02"}];
  e.editorialReview={sourceHash:sourceHash(e),reviewer:"test fixture",checkedAt:"2026-12-02",languageChecked:true,claimsChecked:true};
  assert.equal(assertExpertEditorialReady(e),true);e.title="changed";assert.throws(()=>assertExpertEditorialReady(e));
 });
