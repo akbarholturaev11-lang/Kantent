@@ -2696,6 +2696,11 @@ try {
     metadata.status = "ready-for-owner-audition";
     voiceProfile.sampleAudio = path.relative(PROJECT_ROOT, mp3Path);
     voiceProfile.sampleCaptions = path.relative(PROJECT_ROOT, path.join(outputDir, "captions.vtt"));
+    if(voiceProfile.scope==="expert"){
+      metadata.captionsSha256=sha256(await fs.readFile(path.join(outputDir,"captions.vtt")));
+      await persistMetadata();
+      await persistCheckpoint();
+    }
     await writeJson(voiceProfile.scope==="expert"?expertVoiceProfilePath(languageSettings()):languageSettings().voiceProfilePath, voiceProfile);
   }
   await persistMetadata();
