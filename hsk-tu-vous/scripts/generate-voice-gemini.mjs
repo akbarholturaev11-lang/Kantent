@@ -28,6 +28,7 @@ import {
 } from "./spoken-token-match.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
 import { validateLessonPresentation } from "./lesson-presentation-policy.mjs";
+import {expertVoiceProfilePath,assertExpertTransport} from "./expert-voice.mjs";
 import { languageEnvironment, languageSettings } from "./language-context.mjs";
 import {
   assertReusableVoiceMetadata,
@@ -111,6 +112,7 @@ async function loadVoiceEnvironment(profile) {
     }
   }
   const apiProvider = resolveVoiceApi(process.env);
+  assertExpertTransport(profile,apiProvider);
   let apiKey;
   let credentialState = null;
   if (apiProvider === "openrouter") {
@@ -125,7 +127,7 @@ async function loadVoiceEnvironment(profile) {
   }
   // Owner-enabled Gemini Direct -> OpenRouter backup (PR #56). Never a
   // Google key rotation on quota; only a separate, explicitly enabled transport.
-  const backupKey = openRouterBackupKey(process.env, apiProvider);
+  const backupKey = profile.scope==="expert" ? null : openRouterBackupKey(process.env, apiProvider);
   return {
     apiProvider, apiKey, credentialState,
     openRouterBackupKey: backupKey,
@@ -1595,6 +1597,7 @@ if (
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(EPISODE_ID);
 const voiceProfile = await requireApprovedVoiceProfile(EPISODE_ID);
+if (voiceProfile.scope==="expert" && PLATFORM) throw Error("Expert uses a single CTA-free take; no platform-specific voice");
 if (voiceProfile.provider !== "gemini-api") {
   throw new Error("Faol ovoz profili Gemini API provayderiga mos emas.");
 }
@@ -1612,8 +1615,13 @@ if (episode.id !== EPISODE_ID) {
 }
 validateEpisode(episode);
 const visualSystem = await readJson(path.join(PROJECT_ROOT, "content", "visual-system.json"));
-validateLessonPresentation(episode, visualSystem.lessonPresentation);
-await requireCurrentCta(episode);
+if(episode.kind==="expert"&&voiceProfile.scope==="expert") {
+  // Source/shot contract was validated by getEpisode and validateEpisode. No CTA cache or registration.
+  if(episode.scenes.some(scene=>scene.kind==="cta"))throw Error("Expert CTA is forbidden");
+} else {
+  validateLessonPresentation(episode, visualSystem.lessonPresentation);
+  await requireCurrentCta(episode);
+}
 // A separately registered TikTok variant has its own review and publication
 // lifecycle. Do not let another platform's scheduled root status block its
 // first voice render; the platform-specific approval check below still guards
@@ -2685,7 +2693,7 @@ try {
     metadata.status = "ready-for-owner-audition";
     voiceProfile.sampleAudio = path.relative(PROJECT_ROOT, mp3Path);
     voiceProfile.sampleCaptions = path.relative(PROJECT_ROOT, path.join(outputDir, "captions.vtt"));
-    await writeJson(languageSettings().voiceProfilePath, voiceProfile);
+    await writeJson(voiceProfile.scope==="expert"?expertVoiceProfilePath(languageSettings()):languageSettings().voiceProfilePath, voiceProfile);
   }
   await persistMetadata();
   await persistCheckpoint();

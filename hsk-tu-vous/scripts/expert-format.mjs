@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import {expertVoiceProfilePath} from "./expert-voice.mjs";
 
 const ID = /^expert-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -9,7 +10,7 @@ export function validateExpertFoundation(calendar, policy, source) {
   if (!calendar?.expertQueue && !policy) return errors; // legacy fixtures
   const queue = calendar?.expertQueue;
   if (!queue || queue.schemaVersion !== 1 || queue.sourceFile !== "expert-videos-20261202.json" || !Array.isArray(queue.items)) return ["Invalid expertQueue"];
-  if (!policy || policy.schemaVersion !== 1 || policy.contentType !== "expert" || policy.productionEnabled !== false || policy.publicationEnabled !== false || policy.closing !== "no-cta" || policy.voiceSelection !== "ask-owner-at-first-production" || policy.voiceCloning !== false || policy.newExperiment !== false || policy.autoReplenish !== false || policy.primaryQueuePriority !== true || policy.additionalVideosPerDay !== 1 || policy.minimumGapHours !== 4 || policy.maximumGapHours !== 6 || policy.hookTargetSec !== 3 || JSON.stringify(policy.durationTargetSec) !== "[45,55]" || JSON.stringify(policy.brandMentionOrders) !== "[8,10]") errors.push("Expert foundation must remain disabled and preserve the approved editorial policy");
+  if (!policy || policy.schemaVersion !== 1 || policy.contentType !== "expert" || policy.productionEnabled !== false || typeof policy.voiceReviewEnabled !== "boolean" || policy.publicationEnabled !== false || policy.closing !== "no-cta" || policy.voiceSelection !== "ask-owner-at-first-production" || policy.voiceCloning !== false || policy.newExperiment !== false || policy.autoReplenish !== false || policy.primaryQueuePriority !== true || policy.additionalVideosPerDay !== 1 || policy.minimumGapHours !== 4 || policy.maximumGapHours !== 6 || policy.hookTargetSec !== 3 || JSON.stringify(policy.durationTargetSec) !== "[45,55]" || JSON.stringify(policy.brandMentionOrders) !== "[8,10]") errors.push("Expert foundation must remain disabled and preserve the approved editorial policy");
   if (source?.schemaVersion !== 1 || !Array.isArray(source.items) || source.items.length !== 10 || queue.items.length !== 10) return [...errors, "Expected exactly ten owner-approved expert briefs"];
   const used = new Set((calendar.items ?? []).map(x => x.id));
   for (const [i, row] of queue.items.entries()) {
@@ -31,9 +32,9 @@ export function validateExpertVoiceChoice(profile, language) {
   const locale = {ru:"ru-RU",tg:"tg-TJ"}[language];
   if (!locale || profile?.schemaVersion !== 1 || profile.scope !== "expert" || profile.locale !== locale)
     return ["Invalid expert voice locale/scope: "+language];
-  if (!["unselected","reference-received","selected-unverified"].includes(profile.status))
+  if (!["unselected","reference-received","selected-unverified","pending-owner-approval","approved"].includes(profile.status))
     return ["Expert voice cannot be approved by this foundation: "+language];
-  if (Object.hasOwn(profile,"approval") || Object.hasOwn(profile,"approvedAt") || Object.hasOwn(profile,"sampleAudio"))
+  if (!["pending-owner-approval","approved"].includes(profile.status) && (Object.hasOwn(profile,"approval") || Object.hasOwn(profile,"approvedAt") || Object.hasOwn(profile,"sampleAudio")))
     return ["No fabricated expert voice approval or production audio: "+language];
   if (profile.status === "unselected" && ["reference","voiceName","provider","ttsModel"].some(k=>Object.hasOwn(profile,k)))
     return ["Unselected expert profile contains a candidate: "+language];
@@ -41,6 +42,7 @@ export function validateExpertVoiceChoice(profile, language) {
     return ["Expert reference requires an actual owner decision: "+language];
   if (profile.status === "selected-unverified" && ![profile.voiceName,profile.provider,profile.ttsModel,profile.ownerDecision].every(x=>typeof x==="string"&&x.trim()))
     return ["Expert candidate requires exact provider/model/voice and owner decision: "+language];
+  if (["pending-owner-approval","approved"].includes(profile.status) && (!/^[a-f0-9]{64}$/.test(profile.configHash??"") || typeof profile.profileId!=="string" || profile.capabilityEvidence?.configHash!==profile.configHash || (profile.status==="approved" && (profile.approval?.approvedBy!=="owner" || profile.approval?.configHash!==profile.configHash || !/^[a-f0-9]{64}$/.test(profile.approval?.audioSha256??"") || !/^[a-f0-9]{64}$/.test(profile.approval?.captionsSha256??""))))) return ["Expert profile needs exact bound authorization evidence: "+language];
   return [];
 }
 
@@ -51,7 +53,9 @@ export function expertVoicePreflight(profiles, languages) {
   const references=languages.filter(l=>profiles[l].status==="reference-received");
   if(unselected.length) return {stage:"expert-voice-selection-required",missingLanguages:unselected,question:VOICE_QUESTION,nextAgentAction:"Ask the owner at video preparation for the missing language(s). Save their actual answer in the corresponding expert voice profile. A reference is not cloning authorization. Do not call TTS."};
   if(references.length) return {stage:"expert-voice-identification-required",missingLanguages:references,nextAgentAction:"Reuse the saved owner reference; identify the exact AI voice/provider/model. Ask only for a specific missing identity detail if it cannot be identified. No cloning or TTS."};
-  return {stage:"expert-voice-capability-check-required",nextAgentAction:"Use the saved candidates; verify exact model, locale, transport and pronunciation support before a designated owner-approved audition. Do not ask for voice selection again. No TTS in this foundation."};
+  if(languages.every(l=>profiles[l].status==="approved"))return {stage:"expert-voice-approved",nextAgentAction:"Reuse approved profiles; the full production route is still disabled."};
+  if(languages.some(l=>profiles[l].status==="pending-owner-approval"))return {stage:"expert-audition-required",nextAgentAction:"Complete only the explicitly authorized sample, using the existing voice pipeline after the review gate is enabled. Never ask for the saved selection again."};
+  return {stage:"expert-voice-capability-check-required",nextAgentAction:"Use the saved candidates; verify exact model, locale, transport and pronunciation support before a designated owner-approved audition. Do not ask for voice selection again."};
 }
 
 export function expertPreflight(calendar, policy, source, selector, languages, profiles) {
@@ -72,7 +76,8 @@ export async function readExpertPreflight(projectRoot, selector, languages) {
   const calendar = await read("calendar.json");
   const formats = await read("creative-formats.json");
   if (!calendar.expertQueue || calendar.expertQueue.sourceFile !== "expert-videos-20261202.json") throw Error("Invalid expert source path");
-  const profiles=Object.fromEntries(await Promise.all(languages.map(async l=>[l,await read(l==="ru"?"expert-voice-profile.json":"locales/tg/expert-voice-profile.json")])));
+  const config=await read("languages.json");
+  const profiles=Object.fromEntries(await Promise.all(languages.map(async l=>[l,JSON.parse(await fs.readFile(expertVoiceProfilePath({voiceProfilePath:path.join(projectRoot,config.languages[l].contentRoot,"voice-profile.json")}),"utf8"))])));
   return expertPreflight(calendar, formats.expertPolicy, await read(calendar.expertQueue.sourceFile), selector, languages, profiles);
 }
 export const isExpertRequest = value => value === "expert" || ID.test(value ?? "");

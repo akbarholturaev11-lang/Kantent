@@ -377,6 +377,7 @@
     "schemaVersion": 1,
     "contentType": "expert",
     "productionEnabled": false,
+    "voiceReviewEnabled": false,
     "publicationEnabled": false,
     "goal": "audience-trust-and-reach",
     "durationTargetSec": [

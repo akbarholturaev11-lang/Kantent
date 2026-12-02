@@ -75,6 +75,7 @@ const visualSystem = JSON.parse(
 );
 const beatEntryLeadFrames = visualSystem.motion.beatEntryLeadFrames;
 const voiceProfile = await requireApprovedVoiceProfile(id);
+if(voiceProfile.scope==="expert"&&platform)throw Error("Expert does not import a separate platform CTA");
 assertVoiceEpisodeLanguage(episode, voiceProfile);
 if (voiceProfile.provider !== "gemini-api") {
   throw new Error("Faol ovoz profili Gemini API provayderiga mos emas.");
@@ -341,7 +342,7 @@ for (const [index] of episode.scenes.entries()) {
   // Tajik samples speak more slowly, so their first transition follows the
   // verified next-scene cue and keeps the spoken answer inside the hook.
   const hookSpeechEndFrame = Math.ceil((previousCaptionEndMs / 1000) * FPS);
-  const cueAlignedFrame = index === 1 && episode.languageCode === "ru-RU" && episode.kind !== "advertisement"
+  const cueAlignedFrame = index === 1 && episode.languageCode === "ru-RU" && episode.kind !== "advertisement" && episode.kind !== "expert"
     ? Math.min(targetStartFrame, Math.max(180, hookSpeechEndFrame))
     : targetStartFrame;
   sceneStartFrames.push(Math.max(previousStartFrame + 1, cueAlignedFrame));
