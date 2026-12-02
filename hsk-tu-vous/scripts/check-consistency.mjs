@@ -1,5 +1,5 @@
 import {applyPublicationMappings} from './content-attribution.mjs';
-import {validateExpertFoundation} from "./expert-format.mjs";
+import {validateExpertFoundation, validateExpertVoiceChoice} from "./expert-format.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -178,6 +178,8 @@ export function validateConsistency(root = projectRoot) {
     const formats = readJson(root, "content/creative-formats.json", errors);
     const source = readJson(root, "content/expert-videos-20261202.json", errors);
     errors.push(...validateExpertFoundation(calendar, formats?.expertPolicy, source));
+    for (const [language, file] of [["ru","content/expert-voice-profile.json"],["tg","content/locales/tg/expert-voice-profile.json"]])
+      errors.push(...validateExpertVoiceChoice(readJson(root,file,errors),language));
   }
   let discovery=null;
   try{discovery=readDiscoveryRules(root);if(discovery)validateDiscoveryCalendar(calendar,discovery.registry);}catch(error){errors.push("Discovery: "+error.message);}

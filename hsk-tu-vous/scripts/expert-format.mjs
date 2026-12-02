@@ -26,7 +26,35 @@ export function validateExpertFoundation(calendar, policy, source) {
   return errors;
 }
 
-export function expertPreflight(calendar, policy, source, selector, languages) {
+
+export function validateExpertVoiceChoice(profile, language) {
+  const locale = {ru:"ru-RU",tg:"tg-TJ"}[language];
+  if (!locale || profile?.schemaVersion !== 1 || profile.scope !== "expert" || profile.locale !== locale)
+    return ["Invalid expert voice locale/scope: "+language];
+  if (!["unselected","reference-received","selected-unverified"].includes(profile.status))
+    return ["Expert voice cannot be approved by this foundation: "+language];
+  if (Object.hasOwn(profile,"approval") || Object.hasOwn(profile,"approvedAt") || Object.hasOwn(profile,"sampleAudio"))
+    return ["No fabricated expert voice approval or production audio: "+language];
+  if (profile.status === "unselected" && ["reference","voiceName","provider","ttsModel"].some(k=>Object.hasOwn(profile,k)))
+    return ["Unselected expert profile contains a candidate: "+language];
+  if (profile.status === "reference-received" && (!profile.reference?.trim() || !profile.ownerDecision?.trim()))
+    return ["Expert reference requires an actual owner decision: "+language];
+  if (profile.status === "selected-unverified" && ![profile.voiceName,profile.provider,profile.ttsModel,profile.ownerDecision].every(x=>typeof x==="string"&&x.trim()))
+    return ["Expert candidate requires exact provider/model/voice and owner decision: "+language];
+  return [];
+}
+
+export function expertVoicePreflight(profiles, languages) {
+  const errors=languages.flatMap(l=>validateExpertVoiceChoice(profiles?.[l],l));
+  if(errors.length) throw Error(errors.join("; "));
+  const unselected=languages.filter(l=>profiles[l].status==="unselected");
+  const references=languages.filter(l=>profiles[l].status==="reference-received");
+  if(unselected.length) return {stage:"expert-voice-selection-required",missingLanguages:unselected,question:VOICE_QUESTION,nextAgentAction:"Ask the owner at video preparation for the missing language(s). Save their actual answer in the corresponding expert voice profile. A reference is not cloning authorization. Do not call TTS."};
+  if(references.length) return {stage:"expert-voice-identification-required",missingLanguages:references,nextAgentAction:"Reuse the saved owner reference; identify the exact AI voice/provider/model. Ask only for a specific missing identity detail if it cannot be identified. No cloning or TTS."};
+  return {stage:"expert-voice-capability-check-required",nextAgentAction:"Use the saved candidates; verify exact model, locale, transport and pronunciation support before a designated owner-approved audition. Do not ask for voice selection again. No TTS in this foundation."};
+}
+
+export function expertPreflight(calendar, policy, source, selector, languages, profiles) {
   const errors = validateExpertFoundation(calendar, policy, source);
   if (errors.length) throw Error(errors.join("; "));
   if (!calendar.expertQueue) throw Error("Expert queue is not configured");
@@ -34,8 +62,8 @@ export function expertPreflight(calendar, policy, source, selector, languages) {
   const rows = calendar.expertQueue.items;
   const row = selector === "today" || selector === "expert" ? rows.find(r => r.status === "queued") : DATE.test(selector) ? rows.find(r => r.date === selector) : rows.find(r => r.id === selector);
   if (!row) return {stage:"expert-slot-unassigned",selector,publishing:"nothing was published",nextAgentAction:"No expert video is registered for this selection. Do not select or replace a primary video."};
-  return {stage:"expert-voice-selection-required",contentId:row.id,date:row.date,languages,question:VOICE_QUESTION,
-    nextAgentAction:"Ask the owner this question in the video preparation conversation. A sample is a reference, not cloning authorization. Record the answer for later provider/locale capability verification; do not call TTS yet. Production integration remains disabled. Continue primary videos independently.",
+  return {...expertVoicePreflight(profiles,languages),contentId:row.id,date:row.date,languages,
+    independentPrimaryQueue:true,
     productionEnabled:false,publicationEnabled:false,publishing:"nothing was published"};
 }
 
@@ -44,6 +72,7 @@ export async function readExpertPreflight(projectRoot, selector, languages) {
   const calendar = await read("calendar.json");
   const formats = await read("creative-formats.json");
   if (!calendar.expertQueue || calendar.expertQueue.sourceFile !== "expert-videos-20261202.json") throw Error("Invalid expert source path");
-  return expertPreflight(calendar, formats.expertPolicy, await read(calendar.expertQueue.sourceFile), selector, languages);
+  const profiles=Object.fromEntries(await Promise.all(languages.map(async l=>[l,await read(l==="ru"?"expert-voice-profile.json":"locales/tg/expert-voice-profile.json")])));
+  return expertPreflight(calendar, formats.expertPolicy, await read(calendar.expertQueue.sourceFile), selector, languages, profiles);
 }
 export const isExpertRequest = value => value === "expert" || ID.test(value ?? "");

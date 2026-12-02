@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { expertPreflight, validateExpertFoundation, isExpertRequest } from "./expert-format.mjs";
+import { expertPreflight, validateExpertFoundation, isExpertRequest, expertVoicePreflight, validateExpertVoiceChoice } from "./expert-format.mjs";
 const read = f => JSON.parse(readFileSync(new URL("../content/"+f,import.meta.url),"utf8"));
 const calendar=read("calendar.json"), policy=read("creative-formats.json").expertPolicy, source=read("expert-videos-20261202.json");
+const profiles={ru:read("expert-voice-profile.json"),tg:read("locales/tg/expert-voice-profile.json")};
 test("ten additional briefs, primary schedule untouched and no date reservation",()=>{
  assert.deepEqual(validateExpertFoundation(calendar,policy,source),[]);
  assert.equal(calendar.expertQueue.items.length,10);
@@ -11,14 +12,14 @@ test("ten additional briefs, primary schedule untouched and no date reservation"
  assert.deepEqual(calendar.weeklySchedule.days.map(x=>x.contentType),["lesson","advertisement","lesson","advertisement","lesson","series-part","series-part"]);
  assert.ok(calendar.expertQueue.items.every(x=>x.date===null));
 });
-test("explicit preparation asks once per batch, no API or publish permission",()=>{
- const r=expertPreflight(calendar,policy,source,"today",["ru","tg"]);
+test("explicit preparation asks for missing choices, no API or publish permission",()=>{
+ const r=expertPreflight(calendar,policy,source,"today",["ru","tg"],profiles);
  assert.equal(r.stage,"expert-voice-selection-required");
  assert.equal(r.contentId,source.items[0].id);
  assert.ok(r.question.includes("AI"));
  assert.equal(r.productionEnabled,false); assert.equal(r.publicationEnabled,false);
- assert.equal(expertPreflight(calendar,policy,source,source.items[2].id,["tg"]).contentId,source.items[2].id);
- assert.equal(expertPreflight(calendar,policy,source,"2026-12-08",["ru"]).stage,"expert-slot-unassigned");
+ assert.equal(expertPreflight(calendar,policy,source,source.items[2].id,["tg"],profiles).contentId,source.items[2].id);
+ assert.equal(expertPreflight(calendar,policy,source,"2026-12-08",["ru"],profiles).stage,"expert-slot-unassigned");
  assert.equal(isExpertRequest("today"),false);assert.equal(isExpertRequest("expert"),true);
 });
 test("reject accidental activation, duplicate identity, premature scheduling and missing localization",()=>{
@@ -29,3 +30,15 @@ test("reject accidental activation, duplicate identity, premature scheduling and
  assert.throws(()=>expertPreflight(calendar,policy,source,"today",["en"]));
 });
 test("old calendar fixtures remain valid without an expert section",()=>assert.deepEqual(validateExpertFoundation({items:[]},undefined,undefined),[]));
+
+test("saved owner choice is not re-requested; reference and candidate remain blocked",()=>{
+ const candidate={...profiles.ru,status:"selected-unverified",voiceName:"owner-selected",provider:"candidate-provider",ttsModel:"candidate-model",ownerDecision:"test fixture"};
+ const reference={...profiles.tg,status:"reference-received",reference:"owner-reference",ownerDecision:"test fixture"};
+ assert.equal(expertVoicePreflight({ru:candidate,tg:reference},["ru","tg"]).stage,"expert-voice-identification-required");
+ const two={ru:candidate,tg:{...candidate,locale:"tg-TJ"}};
+ assert.equal(expertVoicePreflight(two,["ru","tg"]).stage,"expert-voice-capability-check-required");
+ assert.deepEqual(expertVoicePreflight({ru:candidate,tg:profiles.tg},["ru","tg"]).missingLanguages,["tg"]);
+ assert.ok(validateExpertVoiceChoice({...candidate,status:"approved"},"ru").length);
+ assert.ok(validateExpertVoiceChoice(candidate,"tg").length);
+ assert.ok(validateExpertVoiceChoice({...candidate,approval:{}},"ru").length);
+});
