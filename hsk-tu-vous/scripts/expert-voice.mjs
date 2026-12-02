@@ -30,9 +30,15 @@ export function requireExpertVoiceReview(choice,primary,language,episodeId,polic
   if(choice.status==="pending-owner-approval"&&allowPendingSample&&choice.sampleEpisodeId===episodeId&&choice.sampleAuthorization?.approvedBy==="owner"&&choice.sampleAuthorization.configHash===runtime.configHash&&choice.sampleAuthorization.episodeId===episodeId&&nonempty(choice.sampleAuthorization.ownerWording)&&Number.isFinite(Date.parse(choice.sampleAuthorization.approvedAt))){
     return {...choice,...runtime};
   }
-  if(choice.status==="approved"&&choice.approval?.approvedBy==="owner"&&choice.approval.configHash===runtime.configHash&&SHA.test(choice.approval.audioSha256??"")&&SHA.test(choice.approval.captionsSha256??"")&&nonempty(choice.approval.ownerWording)&&Number.isFinite(Date.parse(choice.approval.approvedAt)))return {...choice,...runtime};
+  if(choice.status==="approved"&&(policy.productionEnabled===true||choice.sampleEpisodeId===episodeId)&&choice.approval?.approvedBy==="owner"&&choice.approval.configHash===runtime.configHash&&SHA.test(choice.approval.audioSha256??"")&&SHA.test(choice.approval.captionsSha256??"")&&nonempty(choice.approval.ownerWording)&&Number.isFinite(Date.parse(choice.approval.approvedAt)))return {...choice,...runtime};
   throw Error("Expert voice is not approved; only an explicitly authorized designated audition is allowed");
 }
 export function assertExpertTransport(profile,actual) {
   if(profile?.scope==="expert"&&actual!==profile.transport)throw Error("Expert transport differs from the verified voice choice");
+}
+
+/** An accepted/imported audition must never be silently purchased again. */
+export function assertNoExpertSampleRepurchase(profile,episodeId) {
+  if(profile.scope==="expert"&&profile.sampleEpisodeId===episodeId&&(profile.sampleAudio||profile.sampleCaptions||profile.approval))
+    throw Error("Expert audition already exists. Restore the exact kept audio/captions and import; never regenerate automatically.");
 }

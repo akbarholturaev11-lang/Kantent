@@ -28,7 +28,7 @@ import {
 } from "./spoken-token-match.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
 import { validateLessonPresentation } from "./lesson-presentation-policy.mjs";
-import {expertVoiceProfilePath,assertExpertTransport} from "./expert-voice.mjs";
+import {expertVoiceProfilePath,assertExpertTransport,assertNoExpertSampleRepurchase} from "./expert-voice.mjs";
 import { languageEnvironment, languageSettings } from "./language-context.mjs";
 import {
   assertReusableVoiceMetadata,
@@ -1681,6 +1681,7 @@ if (!RESUME_FOLDER_NAME && !CLI_OPTIONS.includes("--resume") &&
   ));
   process.exit(0);
 }
+assertNoExpertSampleRepurchase(voiceProfile,EPISODE_ID);
 const config = await loadVoiceEnvironment(voiceProfile);
 // Downstream import/render use system FFmpeg/FFprobe: prove they exist first.
 requireSystemMediaTools();
