@@ -15,6 +15,7 @@ import { exactCaptionFromPostPreview, requestEnv } from "./zernio-approved-publi
 import { zernioTargetAccount } from "./video-credentials.mjs";
 import { LEDGER_PATH, syncPublicationLedger } from "./publication-ledger.mjs";
 import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval,expertIntentHash} from "./expert-publication.mjs";
+import {assertExpertReservedTarget} from "./expert-schedule.mjs";
 import {
   MAX_LOCAL_VIDEO_BYTES, decryptTicket, isSha256, localMediaSecretName,
   safeRequestId, safeZernioPublicUrl, sha256, verifyPostPreview,
@@ -222,6 +223,8 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
     const captions=await fs.readFile(pathInsideReview(platformStatus.captions,reviewDir,"platform captions"));
     if(sha256(captions)!==platformStatus.captionsSha256||postSha256!==platformStatus.postSha256)throw Error("Expert captions or post preview altered");
     assertExpertDispatchApproval({episode,status,storedApproval,platform,current:platformStatus,approval});
+    const calendar=JSON.parse(await fs.readFile(path.join(PROJECT_ROOT,"content/calendar.json"),"utf8"));
+    assertExpertReservedTarget(calendar,episode.id,language,platform,account.accountId,approval.scheduledFor);
   }
   const localSourceCommit = execFileSync("git", ["rev-parse", "HEAD"], {
     cwd: REPOSITORY_ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],

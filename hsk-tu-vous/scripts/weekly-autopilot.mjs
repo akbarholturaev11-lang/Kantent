@@ -18,7 +18,7 @@ import { addCalendarDays, calendarWeekday, contentTypeOf } from "./content-sched
 import { inspectDraftReadiness } from "./self-improvement-check.mjs";
 import { assignmentFor, readExperimentsIfPresent } from "./experiments.mjs";
 import { readDiscoveryWeek } from "./viral-plan.mjs";
-import {planExpertSlots} from "./expert-schedule.mjs";
+import {planExpertSlots,reserveExpertSlot} from "./expert-schedule.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
@@ -164,6 +164,14 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
       const plan = weekPlan({ weekStart: opt("--week-start") ?? nextWeekStart(today) });
       if (args.includes("--json")) console.log(JSON.stringify(plan, null, 2)); else printPlan(plan);
+    } else if(command==="expert-reservation"){
+      const [id,date,evidenceFile]=args;
+      if(!id||!date||!evidenceFile)throw Error("expert-reservation <id> <date> <verified-evidence.json>");
+      const read=file=>readJson(path.join(ROOT,"content",file));
+      const evidence=readJson(path.resolve(evidenceFile));
+      const calendar=read("calendar.json");
+      const proposed=reserveExpertSlot({calendar,policy:read("creative-formats.json").expertPolicy,autopilot:read("weekly-autopilot.json"),destinations:read("publication-destinations.json").videoDestinations,languages:read("languages.json").defaultProductionLanguages,dates:[date],ledger:tryJson(path.join(ROOT,"content/feedback/publications.json"))?.records??[],schedule:scheduledFor},{id,date,evidence,ownerWording:evidence.ownerWording});
+      console.log(JSON.stringify(proposed,null,2)); // proposed canonical update only; no writes or provider calls
     } else if (command === "post-json") {
       const [date, language, platform, out] = args;
       const body = postJson({ date, language, platform });

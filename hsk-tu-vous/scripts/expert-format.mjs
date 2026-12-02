@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import {expertVoiceProfilePath} from "./expert-voice.mjs";
+import {validateExpertReservation} from "./expert-schedule.mjs";
 
 const ID = /^expert-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -10,13 +11,23 @@ export function validateExpertFoundation(calendar, policy, source) {
   if (!calendar?.expertQueue && !policy) return errors; // legacy fixtures
   const queue = calendar?.expertQueue;
   if (!queue || queue.schemaVersion !== 1 || queue.sourceFile !== "expert-videos-20261202.json" || !Array.isArray(queue.items)) return ["Invalid expertQueue"];
-  if (!policy || policy.schemaVersion !== 1 || policy.contentType !== "expert" || policy.productionEnabled !== false || typeof policy.voiceReviewEnabled !== "boolean" || typeof policy.renderReviewEnabled !== "boolean" || policy.publicationEnabled !== false || policy.closing !== "no-cta" || policy.voiceSelection !== "ask-owner-at-first-production" || policy.voiceCloning !== false || policy.newExperiment !== false || policy.autoReplenish !== false || policy.primaryQueuePriority !== true || policy.additionalVideosPerDay !== 1 || policy.minimumGapHours !== 4 || policy.maximumGapHours !== 6 || policy.hookTargetSec !== 3 || JSON.stringify(policy.durationTargetSec) !== "[45,55]" || JSON.stringify(policy.brandMentionOrders) !== "[8,10]") errors.push("Expert foundation must remain disabled and preserve the approved editorial policy");
+  if (!policy || policy.schemaVersion !== 1 || policy.contentType !== "expert" || typeof policy.productionEnabled !== "boolean" || typeof policy.voiceReviewEnabled !== "boolean" || typeof policy.renderReviewEnabled !== "boolean" || typeof policy.publicationEnabled !== "boolean" || policy.closing !== "no-cta" || policy.voiceSelection !== "ask-owner-at-first-production" || policy.voiceCloning !== false || policy.newExperiment !== false || policy.autoReplenish !== false || policy.primaryQueuePriority !== true || policy.additionalVideosPerDay !== 1 || policy.minimumGapHours !== 4 || policy.maximumGapHours !== 6 || policy.hookTargetSec !== 3 || JSON.stringify(policy.durationTargetSec) !== "[45,55]" || JSON.stringify(policy.brandMentionOrders) !== "[8,10]") errors.push("Expert foundation must remain disabled and preserve the approved editorial policy");
+  if(policy){
+    const enabled=["voiceReviewEnabled","renderReviewEnabled","productionEnabled","publicationEnabled"].filter(k=>policy[k]===true);
+    if(enabled.length){
+      const proof=policy.activation;
+      if(proof?.approvedBy!=="owner"||!proof.ownerWording?.trim()||!Number.isFinite(Date.parse(proof.approvedAt))||!/^[a-f0-9]{40}$/.test(proof.qaCommit??""))errors.push("Expert activation requires owner decision and reviewed QA commit");
+      if((policy.renderReviewEnabled&&!policy.voiceReviewEnabled)||(policy.productionEnabled&&!policy.renderReviewEnabled)||(policy.publicationEnabled&&!policy.productionEnabled))errors.push("Expert gates must activate in dependency order");
+      if(policy.productionEnabled&&(!["ru","tg"].every(l=>/^[a-f0-9]{64}$/.test(proof?.firstPreviewHashes?.[l]??""))||!proof?.firstPreviewOwnerWording?.trim()))errors.push("Expert production requires both first preview hashes and owner approval");
+    }
+  }
   if (source?.schemaVersion !== 1 || !Array.isArray(source.items) || source.items.length !== 10 || queue.items.length !== 10) return [...errors, "Expected exactly ten owner-approved expert briefs"];
-  const used = new Set((calendar.items ?? []).map(x => x.id));
+  const used = new Set((calendar.items ?? []).map(x => x.id)),reservedDates=new Set();
   for (const [i, row] of queue.items.entries()) {
     const brief = source.items[i];
-    if (!ID.test(row?.id ?? "") || used.has(row.id) || row.order !== i + 1 || row.status !== "queued" || row.date !== null || brief?.id !== row.id || brief.order !== row.order) errors.push("Invalid/duplicate or prematurely scheduled expert row " + (i + 1));
+    if (!ID.test(row?.id ?? "") || used.has(row.id) || row.order !== i + 1 || !["queued","reserved"].includes(row.status) || (row.status==="queued"&&(row.date!==null||row.reservation)) || brief?.id !== row.id || brief.order !== row.order) errors.push("Invalid/duplicate or prematurely scheduled expert row " + (i + 1));
     used.add(row?.id);
+    if(row?.status==="reserved")try{if(reservedDates.has(row.date))throw Error("Duplicate Expert date");validateExpertReservation(row,calendar);reservedDates.add(row.date);}catch(error){errors.push(error.message);}
     const brand = [8,10].includes(i+1);
     if (brief?.closingMode !== (brand ? "natural-brand-mention" : "practical-conclusion-only")) errors.push("Invalid expert ending " + (i+1));
     for (const locale of ["ru","tg"]) {
@@ -64,11 +75,11 @@ export function expertPreflight(calendar, policy, source, selector, languages, p
   if (!calendar.expertQueue) throw Error("Expert queue is not configured");
   if (!Array.isArray(languages) || !languages.length || languages.some(l => !["ru","tg"].includes(l))) throw Error("Invalid expert languages");
   const rows = calendar.expertQueue.items;
-  const row = selector === "today" || selector === "expert" ? rows.find(r => r.status === "queued") : DATE.test(selector) ? rows.find(r => r.date === selector) : rows.find(r => r.id === selector);
+  const row = selector === "today" || selector === "expert" ? rows.find(r => r.status === "reserved" || r.status === "queued") : DATE.test(selector) ? rows.find(r => r.date === selector) : rows.find(r => r.id === selector);
   if (!row) return {stage:"expert-slot-unassigned",selector,publishing:"nothing was published",nextAgentAction:"No expert video is registered for this selection. Do not select or replace a primary video."};
   return {...expertVoicePreflight(profiles,languages),contentId:row.id,date:row.date,languages,
     independentPrimaryQueue:true,
-    productionEnabled:false,publicationEnabled:false,publishing:"nothing was published"};
+    productionEnabled:policy.productionEnabled,publicationEnabled:policy.publicationEnabled,publishing:"nothing was published"};
 }
 
 export async function readExpertPreflight(projectRoot, selector, languages) {

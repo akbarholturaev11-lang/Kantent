@@ -96,7 +96,8 @@ for (const target of publicationIntent.platforms) {
 }
 if(expert){
   const destinations=(await readJson(path.join(PROJECT_ROOT,"content/publication-destinations.json"))).videoDestinations;
-  assertExpertPublicationIntent({episode,intent:publicationIntent,packages:platformPackages,destinations,preview:publicationIntent.exactExpertPreview});
+  const calendar=await readJson(path.join(PROJECT_ROOT,"content/calendar.json"));
+  assertExpertPublicationIntent({episode,intent:publicationIntent,packages:platformPackages,destinations,preview:publicationIntent.exactExpertPreview,calendar});
   for(const target of publicationIntent.platforms){
     const post=await fs.readFile(platformPackages[target.platform].post,"utf8");
     const footer=/\n\n(?:Тема|Мавзӯъ):/u.exec(post);

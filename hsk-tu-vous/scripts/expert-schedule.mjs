@@ -10,6 +10,10 @@ export function planExpertSlots({calendar,policy,autopilot,destinations,language
  const used=new Map(),reserve=(account,time)=>{const times=used.get(account)??new Set();times.add(time);used.set(account,times);};
  const byDate=new Map(),out=[],pending=calendar.expertQueue.items.filter(row=>row.status==="queued"&&row.date===null);
  const accounted=new Set();
+ const reservedDates=new Set();
+ for(const row of calendar.expertQueue.items.filter(r=>r.status==="reserved")){
+  reservedDates.add(row.date);for(const t of row.reservation.targets)reserve(t.accountKey,Date.parse(t.scheduledFor));
+ }
  if(new Set(dates).size!==dates.length)throw Error("Duplicate Expert planning date");
  const targetKey=(platform,spec)=>platform+"/"+spec.verifiedAccountId;
  for(const record of ledger){
@@ -42,6 +46,7 @@ export function planExpertSlots({calendar,policy,autopilot,destinations,language
  let index=0;
  for(const date of dates){
   while(pending[index]&&accounted.has(pending[index].id))index++;
+  if(reservedDates.has(date)){out.push({date,stage:"already-reserved",contentId:calendar.expertQueue.items.find(r=>r.date===date)?.id});continue;}
   const row=pending[index],targets=byDate.get(date);
   if(!row)break;
   if(!targets?.length){out.push({date,stage:"primary-slot-missing",contentId:null});continue;}
@@ -63,4 +68,43 @@ export function planExpertSlots({calendar,policy,autopilot,destinations,language
  }
  return {stage:"disabled-proposal-only",publicationAuthorized:false,primaryPriority:true,proposals:out,remainingUnassigned:pending.slice(index).filter(r=>!accounted.has(r.id)).length,
   note:"Not a calendar reservation or publication approval. Reconcile live account schedules and verify the exact preview before activation. Shared Facebook manual RU remains manual."};
+}
+
+const nonempty=x=>typeof x==="string"&&x.trim().length>0;
+const timestamp=x=>/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/.test(x??"")&&Number.isFinite(Date.parse(x));
+export function validateExpertReservation(row,calendar){
+ const r=row?.reservation;
+ if(row?.status!=="reserved"||!DAY.test(row.date??"")||!calendar.items.some(p=>p.date===row.date)||!r||r.schemaVersion!==1||!Number.isFinite(Date.parse(r.checkedAt))||!nonempty(r.source)||!nonempty(r.ownerWording)||!Array.isArray(r.targets)||!r.targets.length)throw Error("Expert reservation requires a primary date and verified scheduling evidence");
+ const keys=new Set(),accountTimes=new Map();
+ for(const t of r.targets){
+  const key=t.language+"/"+t.platform,delta=(Date.parse(t.primaryScheduledFor)-Date.parse(t.scheduledFor))/HOUR;
+  if(keys.has(key)||!["ru","tg"].includes(t.language)||!["instagram","youtube","tiktok","facebook"].includes(t.platform)||!new RegExp("^"+t.platform+"/[a-f0-9]{24}$").test(t.accountKey??"")||typeof t.auto!=="boolean"||!timestamp(t.scheduledFor)||!timestamp(t.primaryScheduledFor)||t.scheduledFor.slice(0,10)!==row.date||t.primaryScheduledFor.slice(0,10)!==row.date||delta<4||delta>6||t.gapHours!==delta||(t.language==="ru"&&t.platform==="facebook"&&t.auto))throw Error("Invalid Expert reserved target");
+  const times=accountTimes.get(t.accountKey)??[];if(times.some(x=>Math.abs(x-Date.parse(t.scheduledFor))<30*60000))throw Error("Shared Expert account schedule collision");
+  times.push(Date.parse(t.scheduledFor));accountTimes.set(t.accountKey,times);keys.add(key);
+ }
+ return true;
+}
+export function assertExpertReservedTarget(calendar,id,language,platform,accountId,scheduledFor){
+ const row=calendar.expertQueue?.items?.find(x=>x.id===id);
+ validateExpertReservation(row,calendar);
+ const target=row.reservation.targets.find(t=>t.language===language&&t.platform===platform);
+ if(!target||!target.auto||target.accountKey!==platform+"/"+accountId||target.scheduledFor!==scheduledFor)throw Error("Expert dispatch differs from the exact reserved account/time");
+ return target;
+}
+/** Create an immutable calendar proposal from an explicitly authorized, fresh provider
+ * snapshot. Caller commits the resulting calendar only through the existing reviewed
+ * repository route; this function never touches provider posts or source files. */
+export function reserveExpertSlot(args,{id,date,evidence,ownerWording}){
+ const now=args.now??Date.now(),checked=Date.parse(evidence?.checkedAt);
+ if(!nonempty(ownerWording)||!nonempty(evidence?.source)||evidence?.complete!==true||!Number.isFinite(checked)||checked>now||now-checked>30*60000||!Array.isArray(evidence.accountKeys)||!Array.isArray(evidence.records))throw Error("Fresh complete provider/account schedule readback and actual owner reservation decision required");
+ const calendar=args.calendar;
+ if(calendar.expertQueue.items.some(r=>r.id===id&&r.status!=="queued"||r.date===date))throw Error("Expert slot or date already reserved");
+ if([...args.ledger??[],...evidence.records].some(r=>r.content?.id===id&&["scheduled","processing","published"].includes(r.status)))throw Error("Expert has an existing provider post; reconcile, never reserve again");
+ const plan=planExpertSlots({...args,ledger:[...evidence.records,...args.ledger??[]],now});
+ const proposed=plan.proposals.find(r=>r.date===date&&r.contentId===id&&r.stage==="proposal-only");
+ if(!proposed||proposed.targets.some(t=>t.auto&&!evidence.accountKeys.includes(t.accountKey)))throw Error("Exact proposed Expert slot lacks complete authorized account readback");
+ const copy=structuredClone(calendar),row=copy.expertQueue.items.find(r=>r.id===id);
+ Object.assign(row,{date,status:"reserved",reservation:{schemaVersion:1,checkedAt:evidence.checkedAt,source:evidence.source,ownerWording,targets:proposed.targets}});
+ validateExpertReservation(row,copy);
+ return copy;
 }

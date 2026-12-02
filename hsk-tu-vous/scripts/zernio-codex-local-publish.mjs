@@ -19,6 +19,7 @@ import {
 } from "./zernio-publication-core.mjs";
 import { zernioRoute, zernioTargetAccount } from "./video-credentials.mjs";
 import {publicationVersionFields,requireExpertPublicationGate,expertIntentHash} from "./expert-publication.mjs";
+import {assertExpertReservedTarget} from "./expert-schedule.mjs";
 import {
   MAX_LOCAL_VIDEO_BYTES, buildLocalTicketMetadata, encryptTicket, isSha256,
   localMediaSecretName, safeRequestId, safeTicketPublicKey,
@@ -95,8 +96,7 @@ async function assertExpertActionGate(values,approval){
  requireExpertPublicationGate(formats.expertPolicy);
  if(approval.mode!=="scheduled")throw Error("Expert only supports exact scheduled previews");
  const calendar=JSON.parse(await fs.readFile(new URL("../content/calendar.json",import.meta.url),"utf8"));
- const row=calendar.expertQueue?.items?.find(r=>r.id===values.episodeId);
- if(!row?.date||row.date!==approval.scheduledFor.slice(0,10))throw Error("Expert dispatch date not assigned in canonical calendar");
+ assertExpertReservedTarget(calendar,values.episodeId,approval.language,approval.platform,approval.target.accountId,approval.scheduledFor);
 }
 
 async function prepareUpload(env = process.env) {
