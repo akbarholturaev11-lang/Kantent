@@ -1,6 +1,7 @@
 import path from "node:path";
 import {PROJECT_ROOT,getEpisode,readJson,readStatus,requireApprovedVoiceProfile,reviewDir} from "./lib.mjs";
 import {readExpertPreflight} from "./expert-format.mjs";
+import {requireFreshGitMain} from "./git-freshness.mjs";
 import {prepareLanguagePackages} from "./bilingual-production.mjs";
 import {lessonArtPreflight} from "./review-lesson-art.mjs";
 import {hasCurrentImportedVoice} from "./voice-import-state.mjs";
@@ -50,6 +51,7 @@ export async function prepareExpertReview(selector,languages,runStage){
  const preflight=await readExpertPreflight(PROJECT_ROOT,selector,languages);
  const policy=(await readJson(path.join(PROJECT_ROOT,"content/creative-formats.json"))).expertPolicy;
  if(!["expert-audition-required","expert-voice-approved"].includes(preflight.stage)||!policy.voiceReviewEnabled)return {...preflight,voiceReviewEnabled:policy.voiceReviewEnabled,renderReviewEnabled:policy.renderReviewEnabled};
+ requireFreshGitMain(); // all entrypoints, including date/today MCP, must verify canonical main before media work
  return {contentId:preflight.contentId,date:preflight.date,...await prepareLanguagePackages(languages,language=>prepareExpertLanguage({
   id:preflight.contentId,language,policy,
   loadEpisode:id=>getEpisode(id,{requireEditorialReview:true}),
