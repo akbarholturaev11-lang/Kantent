@@ -15,6 +15,7 @@ import {
 } from "./platform-cta.mjs";
 import { APPROVED_PUBLICATION_PLATFORMS } from "./publication-policy.mjs";
 import { verifyVideoCover } from "./video-cover.mjs";
+import { assertExpertNarration } from "./expert-source.mjs";
 
 // These destinations reuse the lesson's spoken CTA. TikTok has a separate
 // spoken AI-install-help CTA for all new video types, rendered by its own voice workflow.
@@ -81,7 +82,16 @@ export function assertSharedLesson(base, variant) {
 }
 
 /** Only an already reviewed/registered base may produce approved visual variants. */
+export function expertExportIdentity(episode) {
+  assertExpertNarration(episode);
+  return {contentVersionId:episode.id+"-"+episodeContentHash(episode).slice(0,24),endingPolicy:"no-cta"};
+}
+
 export function prepareExportEpisodes(base, lab) {
+  if(base.kind==="expert"){
+    expertExportIdentity(base);
+    return {episodes:Object.fromEntries(APPROVED_PUBLICATION_PLATFORMS.map(platform=>[platform,structuredClone(base)])),registrations:[]};
+  }
   if (base.ctaPlatform && base.ctaPlatform !== "instagram")
     throw new Error(
       "Automatic shared exports require the Instagram working lesson as the base.",
@@ -175,6 +185,17 @@ export async function requirePlatformPackage(
   platform,
   { lab, requireCover = false } = {},
 ) {
+  if(base.kind==="expert"){
+    const stored=status.platformPackages?.[platform],paths=platformPackagePaths(base.id,platform);
+    const variant=platform==="instagram"?base:await readJson(paths.episode);
+    const identity=expertExportIdentity(base),hash=episodeContentHash(base);
+    expertExportIdentity(variant);
+    if(!stored||stored.contentHash!==hash||stored.baseContentHash!==hash||episodeContentHash(variant)!==hash||stored.contentVersionId!==identity.contentVersionId||stored.endingPolicy!=="no-cta"||stored.ctaExperimentId!==undefined)throw Error("Expert export does not match exact CTA-free content version");
+    const videoSha256=await videoHash(paths.video),postSha256=await videoHash(paths.post),captionsSha256=await videoHash(paths.captions);
+    const coverSha256=await verifyVideoCover(paths.cover,stored.coverSha256);
+    if(videoSha256!==stored.videoSha256||postSha256!==stored.postSha256||captionsSha256!==stored.captionsSha256||videoSha256!==status.platformPackages?.instagram?.videoSha256)throw Error("Expert media or text changed; exact review required");
+    return {...paths,...identity,contentHash:hash,baseContentHash:hash,videoSha256,postSha256,captionsSha256,coverSha256};
+  }
   lab ??= await readCtaLab();
   const stored = status.platformPackages?.[platform];
   // Historical single-Instagram packages remain readable; they cannot
@@ -243,6 +264,7 @@ export async function requireApprovedPlatformPackages(
   approval,
   { lab } = {},
 ) {
+  if(base.kind==="expert")throw Error("Expert publication remains disabled until the separate publication integration is verified");
   // The owner explicitly authorized this feature-flag rollout.
   // The flag only lifts semantic-specific blocking. Valid platform exports,
   // hashes, the exact-preview consent and publication guards still apply.

@@ -3,7 +3,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { PROJECT_ROOT, FPS, writeJson } from "./lib.mjs";
-import { assertSharedLesson, sharedRenderRanges } from "./platform-exports.mjs";
+import { assertSharedLesson, sharedRenderRanges, expertExportIdentity } from "./platform-exports.mjs";
+import {episodeContentHash} from "./lib.mjs";
 import { assertCueTimelineMatches } from "./cue-timeline.mjs";
 import { buildCaptionSections } from "./caption-utils.mjs";
 
@@ -87,9 +88,12 @@ export async function renderSharedPlatformVideos({
   if (motionKitPlan && !cueTimeline)
     throw Error("MotionKit review must use the exact imported cue timeline");
   const base = episodes.instagram;
-  const ranges = sharedRenderRanges(base);
+  const expert=base.kind==="expert";
+  const ranges=expert?{totalFrames:base.scenes.reduce((n,s)=>n+s.durationFrames,0)}:sharedRenderRanges(base);
+  if(expert&&(!cueTimeline||!Number.isSafeInteger(ranges.totalFrames)||ranges.totalFrames<1||motionKitPlan))throw Error("Expert export requires exact cue timeline and aligned frames");
   for (const episode of Object.values(episodes)) {
-    assertSharedLesson(base, episode);
+    if(expert){expertExportIdentity(episode);if(episodeContentHash(episode)!==episodeContentHash(base))throw Error("Expert platform variants must be identical");}
+    else assertSharedLesson(base, episode);
     if (cueTimeline) assertCueTimelineMatches(episode, cueTimeline, FPS);
     if (motionKitPlan) assertMotionKitCuePlanMatches(episode, cueTimeline, motionKitPlan);
   }
@@ -132,6 +136,18 @@ export async function renderSharedPlatformVideos({
     "bt709",
     "--muted",
   ];
+  if(expert){
+    const master=path.join(workDir,"expert-master.mp4");
+    log("Rendering single CTA-free Expert master...");
+    await render("instagram",master,["--codec","h264","--image-format","png","--pixel-format","yuv420p","--color-space","bt709","--audio-codec","aac"]);
+    await verifyPlatformVideo(master,ranges.totalFrames,execute);
+    for(const platform of Object.keys(episodes)){
+      await fs.mkdir(path.dirname(outputs[platform]),{recursive:true});
+      await fs.copyFile(master,outputs[platform]);
+    }
+    await fs.rm(workDir,{recursive:true,force:true});
+    return ranges;
+  }
   const body = path.join(workDir, "shared-lesson.mp4");
   const audio = path.join(workDir, "shared-audio.aac");
   log("Rendering shared lesson once...");

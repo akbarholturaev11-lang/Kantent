@@ -51,6 +51,7 @@ const scheduleErrors = validatePublicationSchedule(publicationIntent);
 if (scheduleErrors.length) throw new Error(scheduleErrors.join("; "));
 
 const { episode } = await getEpisode(id, { seed: false });
+if(episode.kind==="expert")throw Error("Expert publication approval is disabled; review the exact previews only");
 const ctaValidation = await requireCurrentCta(episode);
 if (!episode.learningFactSources?.length) {
   throw new Error(

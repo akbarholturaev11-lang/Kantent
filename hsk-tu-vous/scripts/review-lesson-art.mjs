@@ -106,6 +106,12 @@ export async function reviewLessonArt(episodeId, { episode = null, confirmVisual
       if (covered) failures.push("no subtitle slot is free of faces/cards/formula");
       beats.push({ id: beat.id, failures });
     }
+    if(episode.kind==="expert")for(const scene of episode.scenes??[])for(const shot of scene.expertShots??[]){
+      const failures=[];
+      const match=new RegExp("^lesson-art/"+episodeId+"/([a-z0-9-]+)\\.jpg$").exec(shot.assetPath??"");
+      if(!match||!names.has(match[1]))failures.push("Expert shot must use a registered reviewed frame");
+      beats.push({id:scene.id+"/"+shot.id,failures});
+    }
     // Ads (owner 2026-11-23): realistic frames referenced by promoVisual paths.
     for (const scene of episode.kind === "advertisement" ? episode.scenes ?? [] : []) {
       const visual = scene.promoVisual;
@@ -135,7 +141,7 @@ export async function reviewLessonArt(episodeId, { episode = null, confirmVisual
 
 const PROMO_CAPTION_BAND = [0.74, 0.8];
 const promoFramePaths = (visual) => [visual.type === "illustration" ? visual.assetPath : undefined, visual.backdropPath, visual.screenMotion?.leadInPath].filter(Boolean);
-const usesIllustration = (episode) => (episode?.scenes ?? []).some((s) => (s.motionBeats ?? []).some((b) => b.visual?.illustration) ||
+const usesIllustration = (episode) => (episode?.scenes ?? []).some((s) => (episode.kind==="expert" && s.expertShots?.length) || (s.motionBeats ?? []).some((b) => b.visual?.illustration) ||
   (episode.kind === "advertisement" && s.promoVisual && promoFramePaths(s.promoVisual).some((value) => promoArtFrame(episode.id, value))));
 
 /**

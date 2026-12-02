@@ -378,6 +378,7 @@
     "contentType": "expert",
     "productionEnabled": false,
     "voiceReviewEnabled": false,
+    "renderReviewEnabled": false,
     "publicationEnabled": false,
     "goal": "audience-trust-and-reach",
     "durationTargetSec": [
