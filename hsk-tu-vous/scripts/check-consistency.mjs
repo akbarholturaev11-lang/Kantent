@@ -1,4 +1,7 @@
 import {applyPublicationMappings} from './content-attribution.mjs';
+import {validateExpertFoundation, validateExpertVoiceChoice} from "./expert-format.mjs";
+import {validateExpertPresentation} from "./expert-presentation.mjs";
+import {requireExpertVoiceReview} from "./expert-voice.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -173,6 +176,21 @@ export function validateConsistency(root = projectRoot) {
     } catch(error){errors.push('content/feedback/publications.json: '+error.message);}
   }
   const calendar = readJson(root, "content/calendar.json", errors);
+  if (calendar?.expertQueue) {
+    const formats = readJson(root, "content/creative-formats.json", errors);
+    const source = readJson(root, "content/expert-videos-20261202.json", errors);
+    errors.push(...validateExpertFoundation(calendar, formats?.expertPolicy, source));
+    try { validateExpertPresentation(readJson(root,"content/visual-system.json",errors)?.expertPresentation); } catch(error) { errors.push(error.message); }
+    for (const [language, file] of [["ru","content/expert-voice-profile.json"],["tg","content/locales/tg/expert-voice-profile.json"]])
+      {
+        const choice=readJson(root,file,errors);
+        errors.push(...validateExpertVoiceChoice(choice,language));
+        if(["pending-owner-approval","approved"].includes(choice?.status)){
+          const primary=readJson(root,file.replace("expert-voice-profile.json","voice-profile.json"),errors);
+          try {requireExpertVoiceReview(choice,primary,language,choice.sampleEpisodeId,{...formats.expertPolicy,voiceReviewEnabled:true});} catch(error){errors.push(error.message);}
+        }
+      }
+  }
   let discovery=null;
   try{discovery=readDiscoveryRules(root);if(discovery)validateDiscoveryCalendar(calendar,discovery.registry);}catch(error){errors.push("Discovery: "+error.message);}
   // Owner rule 2026-11-17: one valid experiments registry, one active test (content/EXPERIMENTS.md).

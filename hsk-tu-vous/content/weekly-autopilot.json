@@ -11,7 +11,7 @@
     "agentName": "Hafta Rejachisi",
     "runner": "scheduled task on the owner's Mac (owner choice 2026-11-17: keys, VPN and Remotion are local)",
     "taskName": "hsk-hafta-rejachisi",
-    "coversWeek": "the next Monday through Sunday in calendar.json, every content type, every default production language"
+    "coversWeek": "the next Monday through Sunday in calendar.json primary items, every primary content type, every default production language; Expert is separate and not covered by standing approval"
   },
   "approval": {
     "standingOwnerApproval": true,
@@ -28,7 +28,7 @@
     ]
   },
   "publishTimes": {
-    "rule": "One post per account per day, on the item's own calendar date. Default 16:00 in the audience's local time; the agent may choose another time only with sourced Zernio evidence written in its report.",
+    "rule": "One primary post per account per day, on the item's own calendar date. Default 16:00 in the audience's local time; the agent may choose another time only with sourced Zernio evidence written in its report.",
     "default": {
       "ru": {
         "localTime": "16:00",

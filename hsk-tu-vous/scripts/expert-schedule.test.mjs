@@ -1,0 +1,41 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";import {planExpertSlots,reserveExpertSlot,assertExpertReservedTarget} from "./expert-schedule.mjs";import {scheduledFor} from "./weekly-autopilot.mjs";
+import {validateContentIdentity} from "./content-attribution.mjs";
+import {validateObservation,analyzeObservations} from "./feedback-analyzer.mjs";
+const read=f=>JSON.parse(readFileSync(new URL("../content/"+f,import.meta.url),"utf8"));
+const calendar=read("calendar.json"),policy=read("creative-formats.json").expertPolicy,autopilot=read("weekly-autopilot.json"),destinations=read("publication-destinations.json").videoDestinations;
+const dates=calendar.items.slice(-3).map(x=>x.date),args={calendar,policy,autopilot,destinations,languages:["ru","tg"],dates,now:0,schedule:scheduledFor};
+test("proposal retains main calendar, separates accounts and respects existing manual Facebook",()=>{
+ const before=JSON.stringify(calendar),result=planExpertSlots(args);assert.equal(JSON.stringify(calendar),before);
+ assert.equal(result.publicationAuthorized,false);assert.equal(result.proposals.length,3);
+ for(const p of result.proposals){assert.equal(p.stage,"proposal-only");assert.equal(p.targets.length,8);
+  for(const t of p.targets){assert.ok(t.gapHours>=4&&t.gapHours<=6);assert.equal(t.scheduledFor.slice(0,10),p.date);}
+  const shared=p.targets.filter(t=>t.platform==="facebook");assert.equal(shared.length,2);assert.notEqual(shared[0].scheduledFor,shared[1].scheduledFor);assert.equal(shared.find(t=>t.language==="ru").auto,false);
+ }
+});
+test("missing primary slot, past day and an already attributed Expert do not silently reserve",()=>{
+ assert.equal(planExpertSlots({...args,dates:["2099-01-01"]}).proposals[0].stage,"primary-slot-missing");
+ assert.equal(planExpertSlots({...args,now:Date.parse("2099-01-01")}).proposals[0].stage,"schedule-conflict");
+ const first=calendar.expertQueue.items[0].id;
+ assert.notEqual(planExpertSlots({...args,ledger:[{status:"scheduled",content:{type:"expert",id:first}}]}).proposals[0].contentId,first);
+});
+test("Expert verified metrics are descriptive only without fake HSK or experiments",()=>{
+ const content={type:"expert",id:"expert-fixture",language:"ru",sourceHash:"a".repeat(64)};
+ assert.deepEqual(validateContentIdentity(content),[]);assert.ok(validateContentIdentity({...content,id:"lesson-fixture"}).length);
+ const o={content,platform:"instagram",accountUsername:"fixture",platformPostId:"fixture123",publishedAt:"2026-12-01T00:00:00Z",observedAt:"2026-12-02T00:00:00Z",window:"lifetime",creativeFormatId:"expert-editorial-v1",source:{provider:"Zernio",endpoint:"posts_list",syncedAt:"2026-12-02T00:00:00Z"},metrics:{views:100,reach:100,likes:5,comments:1,saves:1,shares:2,avgWatchMs:10000,skipRatePercent:null,durationSeconds:30}};
+ assert.deepEqual(validateObservation(o),[]);const result=analyzeObservations([o],{}, {asOf:new Date("2026-12-02T01:00:00Z")});assert.equal(result.comparableGroups.length,0);assert.equal(result.posts[0].goalPrimaryMetric,"views");
+});
+
+test("explicit reservation is separate from immutable source and rejects stale/missing account evidence",()=>{
+ const now=Date.parse("2020-01-01T00:00:00Z"),proposed=planExpertSlots({...args,now}).proposals[0];
+ const evidence={checkedAt:new Date(now).toISOString(),source:"synthetic complete readback",complete:true,records:[],accountKeys:proposed.targets.filter(t=>t.auto).map(t=>t.accountKey)};
+ const request={id:proposed.contentId,date:proposed.date,ownerWording:"fixture",evidence};
+ const next=reserveExpertSlot({...args,now},request),row=next.expertQueue.items[0];
+ assert.equal(row.status,"reserved");assert.deepEqual(next.items,calendar.items);assert.equal(calendar.expertQueue.items[0].date,null);
+ const t=row.reservation.targets.find(t=>t.auto);
+ assert.equal(assertExpertReservedTarget(next,row.id,t.language,t.platform,t.accountKey.split("/")[1],t.scheduledFor),t);
+ assert.throws(()=>assertExpertReservedTarget(next,row.id,t.language,t.platform,t.accountKey.split("/")[1],"2099-01-01T00:00:00+08:00"));
+ assert.throws(()=>reserveExpertSlot({...args,now},{...request,evidence:{...evidence,accountKeys:[]}}));
+ assert.throws(()=>reserveExpertSlot({...args,now},{...request,evidence:{...evidence,checkedAt:"2019-01-01T00:00:00Z"}}));
+ assert.throws(()=>reserveExpertSlot({...args,calendar:next,now},request));
+});

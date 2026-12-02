@@ -23,6 +23,11 @@ export function planVideoCover(episode) {
   const sceneArt = illustrations.find(ill => ill.layout !== "pair" && imagesOf(ill).length);
   const promoArt = scenes.map(s => s.promoVisual?.assetPath)
     .find(src => /^public\/promo-art\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:jpg|png)$/u.test(src ?? ""));
+  if(episode.kind==="expert"){
+    const shot=scenes[0]?.expertShots?.[0],title=clean(scenes[0]?.headline||episode.title);
+    if(!title||!shot||!/^lesson-art\/[a-z0-9-]+\/[a-z0-9-]+\.jpg$/.test(shot.assetPath)||!shot.assetPath.startsWith("lesson-art/"+episode.id+"/"))throw Error("Expert cover requires a registered opening frame");
+    return {title,terms:[],images:[],background:shot.assetPath,pandaMood:null};
+  }
   const isPromo = episode.kind === "advertisement";
   const headline = clean(isPromo ? episode.title : scenes[0]?.headline);
   const title = headline && [...headline].length <= 52 ? headline : clean(episode.title);

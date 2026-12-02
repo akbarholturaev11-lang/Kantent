@@ -3,6 +3,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isValidWavBuffer, sha256 } from "./voice-checkpoint.mjs";
+import { requireExpertVoiceReview } from "./expert-voice.mjs";
+import { verifyExpertAudition } from "./expert-audition.mjs";
 
 const SAFE_FOLDER = /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z$/;
 const PROTECTED_STAGES = new Set([
@@ -66,7 +68,7 @@ async function packageCheckpoint({ reviewFolder, reviewRelative, episodeId, prof
       let bytes;
       try { bytes = await fs.readFile(source); }
       catch (error) { if (error?.code === "ENOENT") continue; throw error; }
-      if (!isValidWavBuffer(bytes) || (recorded?.sha256 && sha256(bytes) !== recorded.sha256)) continue;
+      if (!isValidWavBuffer(bytes) || (profile.scope==="expert" && !/^[a-f0-9]{64}$/.test(recorded?.sha256??"")) || (recorded?.sha256 && sha256(bytes) !== recorded.sha256)) continue;
       validChunks.push({ file, source });
     }
     if (!validChunks.length) continue;
@@ -147,11 +149,16 @@ export async function packageVoiceRecoveryArtifacts({ projectRoot, episodeId, ou
     const languageConfig = config.languages?.[language];
     if (!languageConfig) throw new Error("Language configuration is incomplete.");
     const contentRoot = path.join(root, languageConfig.contentRoot);
-    const profile = await readJson(path.join(contentRoot, "voice-profile.json"));
-    if (!profile || profile.status !== "approved" || profile.modelDecisionRequired ||
-        profile.sampleEpisodeId === episodeId) continue;
+    const primary = await readJson(path.join(contentRoot, "voice-profile.json"));
+    const expert=episodeId.startsWith("expert-");
+    let profile=primary;
+    if(expert){
+      const choice=await readJson(path.join(contentRoot,"expert-voice-profile.json"));
+      const policy=(await readJson(path.join(root,"content/creative-formats.json")))?.expertPolicy;
+      try{profile=requireExpertVoiceReview(choice,primary,language,episodeId,policy);}catch{continue;}
+    }else if (!profile || profile.status !== "approved" || profile.modelDecisionRequired || profile.sampleEpisodeId === episodeId) continue;
     const reviewRelative = path.join("review", episodeId, ...(language === "ru" ? [] : [language]));
-    for (const variant of ["", "tiktok"]) {
+    for (const variant of expert?[""]:["", "tiktok"]) {
       const reviewPath = path.join(root, reviewRelative, variant);
       const relative = path.join(reviewRelative, variant);
       try { await fs.access(path.join(reviewPath, "approval.json")); continue; }
@@ -162,6 +169,12 @@ export async function packageVoiceRecoveryArtifacts({ projectRoot, episodeId, ou
           ["owner-approved-for-zernio-publishing", "published", "scheduled"].includes(currentEpisode?.publishingStatus)) continue;
       await packageImportedVoice({ reviewFolder: reviewPath, reviewRelative: relative, episodeId, profile, outputRoot: output, projectRoot: root, files });
       await packageCheckpoint({ reviewFolder: reviewPath, reviewRelative: relative, episodeId, profile, outputRoot: output, projectRoot: root, files });
+      if(expert&&profile.sampleEpisodeId===episodeId&&currentEpisode?.audioSrc){
+        const sample=await verifyExpertAudition({projectRoot:root,profile,episode:currentEpisode,language});
+        for(const asset of [sample.sampleAudio,sample.sampleCaptions,sample.metadataPath])await copyWithin(path.join(root,asset),asset,output,root,files);
+        const importedVtt=path.join(relative,"gemini-word-timestamps.vtt");
+        await copyWithin(path.join(root,importedVtt),importedVtt,output,root,files);
+      }
     }
   }
   return { files: [...files].sort(), fileCount: files.size, outputRoot: output };

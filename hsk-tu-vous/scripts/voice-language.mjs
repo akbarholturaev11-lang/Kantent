@@ -23,7 +23,7 @@ export function assertVoiceEpisodeLanguage(episode, profile) {
 
 /** Resume and fallback must never reuse audio produced with another language/profile. */
 export function assertReusableVoiceMetadata(metadata, profile) {
-  const legacyRussian = profile.locale === "ru-RU";
+  const legacyRussian = profile.locale === "ru-RU" && profile.scope !== "expert";
   if (
     metadata?.provider !== profile.provider ||
     metadata.ttsModel !== profile.ttsModel ||

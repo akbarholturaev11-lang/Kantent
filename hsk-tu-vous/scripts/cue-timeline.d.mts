@@ -7,6 +7,7 @@ export type CueTimelineScene = {
   endMs: number | null;
   motionBeats: ResolvedMotionBeat[];
   promoCue: ResolvedMotionBeat | null;
+  expertShots?: import("../src/ExpertScene").TimedExpertShot[];
 };
 export type CueTimeline = {
   schemaVersion: 1;

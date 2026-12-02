@@ -25,6 +25,7 @@ export function cueTimelineSource(episode) {
         semanticShot: scene.semanticShot ?? null,
         visualBeats: scene.visualBeats ?? null,
         storyboard: scene.storyboard ?? null,
+        ...(scene.expertShots ? {expertShots:scene.expertShots} : {}),
       }),
     })),
   };

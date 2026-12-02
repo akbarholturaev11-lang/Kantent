@@ -1,0 +1,137 @@
+{
+  "id": "expert-hsk-and-speaking",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "HSK ва суҳбати зинда",
+  "topic": "HSK ва суҳбати зинда",
+  "durationTargetSec": 50,
+  "caption": "Шаҳодатномаи HSK дорӣ, аммо гап зада метавонӣ?",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "1f4869c016567e88addbf8d481822f2ad93dc15951e8630950777dcb45c817e1",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Шаҳодатномаи HSK дорӣ, аммо гап зада метавонӣ?",
+      "narration": "Шаҳодатномаи HSK дорӣ, аммо гап зада метавонӣ?",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "шаҳодатномаи hsk дорӣ",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-1.jpg",
+          "focalSubject": "blank exam booklet and notebook",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "HSK ва суҳбати зинда"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "HSK ва суҳбати зинда",
+      "narration": "Баъд аз сӣ дақиқа омӯзиш аз китоби HSK, даҳ дақиқаи дигар маводи омӯхтаатро дар суҳбати овозӣ истифода бар.",
+      "durationSec": 7,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "баъд аз сӣ",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-2.jpg",
+          "focalSubject": "open textbook and pencil",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "дақиқаи дигар маводи",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-3.jpg",
+          "focalSubject": "closed textbook beside microphone",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "HSK ва суҳбати зинда",
+      "narration": "На танҳо натиҷаи тест, балки қобилияти мустақилона гап заданро ҳам бисанҷ.",
+      "durationSec": 4,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "на танҳо натиҷаи",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-4.jpg",
+          "focalSubject": "two empty chairs and cups",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "brand-ending",
+      "kind": "brand-ending",
+      "headline": "HSK ва суҳбати зинда",
+      "narration": "Барои ҳамин ман HSK AI-ро сохтам, то омӯзиш ва амалияро якҷо кунам.",
+      "durationSec": 5,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-5",
+          "cueText": "барои ҳамин ман",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-5.jpg",
+          "focalSubject": "dark phone beside textbook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "24d607549a82fb3dbe78d47e8624420e0ba10b259660d1e4af754d3a123b7147",
+    "sourceEpisodeId": "expert-hsk-and-speaking",
+    "language": "tg"
+  },
+  "learningFactSources": [
+    {
+      "url": "https://chinese.berkeley.edu/node/3766",
+      "title": "UC Berkeley Chinese Language Program: HSK and HSKK",
+      "supports": "Distinguishes written proficiency and oral assessment.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.system.2025.103868",
+      "title": "Task repetition and L2 oral performance",
+      "supports": "Repeated oral tasks support L2 performance; no guaranteed improvement.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/434c7af3b557dd147ff1977abf7c13d7d4e985cd/app/services/voice_practice_service.py",
+      "title": "HSK AI main: voice practice service",
+      "supports": "Voice practice connects to course context.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/434c7af3b557dd147ff1977abf7c13d7d4e985cd/tests/test_voice_practice_course_context.py",
+      "title": "HSK AI main: course voice context test",
+      "supports": "Test source specifies scenarios retain lesson words; test read, not run.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "228d6ed2df9565725e2e6a9add2605a24fbe21020ffca7389e5a41116c0350a4",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "30+10 minutes is practical advice, not optimal dose. No claim that all HSK variants lack speaking assessment. Source supports product learning and practice, not live deployment."
+  }
+}

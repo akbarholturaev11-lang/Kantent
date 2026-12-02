@@ -119,3 +119,7 @@ Resolve the production language set and content roots from `content/languages.js
 - Make the smallest compatible change, validate affected scripts/render stages, and report tests and blockers truthfully.
 
 Cross-type publication attribution, serial IDs and evidence readbacks: `content/feedback/CONTENT_TRACKING.md`.
+
+### Expert handoff (fourth format; independent, disabled by default)
+
+For an explicit Expert job, use the canonical Expert section of `content/WORKFLOW.md` and the existing `prepare_expert_video` (exact ID) or `prepare_today_video` with `slot: expert`. Do not pass an Expert ID to legacy primary/date/CTA paths. Calendar Reserve continues its seven primary slots without inventing Expert topics. Hafta Rejachisi processes the primary queue first and may inspect separate Expert proposals, never applying its standing approval to Expert. Feedback attributes verified Expert receipts descriptively without Hook/CTA or Discovery cohorts; Telegram remains unchanged. No additional agent or scheduler. If a gate is blocked, report only the Expert blocker and continue the primary run independently.

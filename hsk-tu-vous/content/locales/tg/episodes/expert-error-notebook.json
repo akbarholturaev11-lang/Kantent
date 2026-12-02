@@ -1,0 +1,137 @@
+{
+  "id": "expert-error-notebook",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "Хатоҳои худро омӯз",
+  "topic": "Хатоҳои худро омӯз",
+  "durationTargetSec": 50,
+  "caption": "Ҳамеша як хатогиро такрор мекунӣ?",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "c2ee307b2cb59298a77ae2dfa1d9d5f716d14971f1bcfc3b1ff2d1bbc2b36861",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Ҳамеша як хатогиро такрор мекунӣ?",
+      "narration": "Ҳамеша як хатогиро такрор мекунӣ?",
+      "durationSec": 2,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "ҳамеша як хатогиро",
+          "assetPath": "lesson-art/expert-error-notebook/shot-1.jpg",
+          "focalSubject": "workbook and red pencil",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Хатоҳои худро омӯз"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Хатоҳои худро омӯз",
+      "narration": "Калимаҳоеро, ки дар онҳо хато кардӣ, дар рӯйхати алоҳида навис.",
+      "durationSec": 4,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "калимаҳоеро ки дар",
+          "assetPath": "lesson-art/expert-error-notebook/shot-2.jpg",
+          "focalSubject": "one marked card separate from stack",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "кардӣ дар рӯйхати",
+          "assetPath": "lesson-art/expert-error-notebook/shot-3.jpg",
+          "focalSubject": "two blank cards side by side",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Хатоҳои худро омӯз",
+      "narration": "Барои ҳар хато як ҷумлаи дуруст тартиб деҳ ва рӯзи дигар худро бисанҷ.",
+      "durationSec": 5,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "барои ҳар хато",
+          "assetPath": "lesson-art/expert-error-notebook/shot-4.jpg",
+          "focalSubject": "notebook under morning light",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "brand-ending",
+      "kind": "brand-ending",
+      "headline": "Хатоҳои худро омӯз",
+      "narration": "Маҳз барои ҳамин ман ба HSK AI машқи хатогиҳои шахсиро илова кардам.",
+      "durationSec": 5,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-5",
+          "cueText": "маҳз барои ҳамин",
+          "assetPath": "lesson-art/expert-error-notebook/shot-5.jpg",
+          "focalSubject": "phone with dark screen beside review notebook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "7d9d2d4b224a58d1bae4affff0f687596ee333ca59083a5e4457d2fd0bbc685b",
+    "sourceEpisodeId": "expert-error-notebook",
+    "language": "tg"
+  },
+  "learningFactSources": [
+    {
+      "url": "https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/abs/oral-feedback-in-classroom-sla/4999EE1C8379B2BF026B148EAF373CA1",
+      "title": "Lyster and Saito (2010), Oral Feedback in Classroom SLA",
+      "supports": "Supports corrective feedback, not the exact notebook schedule.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Retrieval and distributed practice are supported; exact schedule or dose is a practical suggestion.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/434c7af3b557dd147ff1977abf7c13d7d4e985cd/app/services/course_mistake_service.py",
+      "title": "HSK AI main: course mistake service",
+      "supports": "Mistake review service exists in source.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/434c7af3b557dd147ff1977abf7c13d7d4e985cd/android/app/src/main/java/com/pomp/hskai/feature/practice/MistakesScreen.kt",
+      "title": "HSK AI main: MistakesScreen",
+      "supports": "Personal mistake overview and review interface in Android source.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "36f40a9248ad4776749289208610c74413b63439f5a86dd0eddd602dffcb0f8d",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Product code inspected, not proof of deployment or availability on every client. Owner brand ending unchanged."
+  }
+}

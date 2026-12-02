@@ -1,0 +1,132 @@
+{
+  "id": "expert-error-notebook",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Разбирай свои ошибки",
+  "topic": "Разбирай свои ошибки",
+  "durationTargetSec": 50,
+  "caption": "Постоянно повторяешь одну и ту же ошибку?",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "c2ee307b2cb59298a77ae2dfa1d9d5f716d14971f1bcfc3b1ff2d1bbc2b36861",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Постоянно повторяешь одну и ту же ошибку?",
+      "narration": "Постоянно повторяешь одну и ту же ошибку?",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "постоянно повторяешь одну",
+          "assetPath": "lesson-art/expert-error-notebook/shot-1.jpg",
+          "focalSubject": "workbook and red pencil",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Разбирай свои ошибки"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Разбирай свои ошибки",
+      "narration": "Запиши слова, в которых ошибся, отдельным списком.",
+      "durationSec": 3,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "запиши слова в",
+          "assetPath": "lesson-art/expert-error-notebook/shot-2.jpg",
+          "focalSubject": "one marked card separate from stack",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "которых ошибся отдельным",
+          "assetPath": "lesson-art/expert-error-notebook/shot-3.jpg",
+          "focalSubject": "two blank cards side by side",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Разбирай свои ошибки",
+      "narration": "Для каждой ошибки составь одно правильное предложение и проверь себя на следующий день.",
+      "durationSec": 5,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "для каждой ошибки",
+          "assetPath": "lesson-art/expert-error-notebook/shot-4.jpg",
+          "focalSubject": "notebook under morning light",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "brand-ending",
+      "kind": "brand-ending",
+      "headline": "Разбирай свои ошибки",
+      "narration": "Именно поэтому я добавил в HSK AI работу над своими ошибками.",
+      "durationSec": 4,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-5",
+          "cueText": "именно поэтому я",
+          "assetPath": "lesson-art/expert-error-notebook/shot-5.jpg",
+          "focalSubject": "phone with dark screen beside review notebook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/abs/oral-feedback-in-classroom-sla/4999EE1C8379B2BF026B148EAF373CA1",
+      "title": "Lyster and Saito (2010), Oral Feedback in Classroom SLA",
+      "supports": "Supports corrective feedback, not the exact notebook schedule.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Retrieval and distributed practice are supported; exact schedule or dose is a practical suggestion.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/434c7af3b557dd147ff1977abf7c13d7d4e985cd/app/services/course_mistake_service.py",
+      "title": "HSK AI main: course mistake service",
+      "supports": "Mistake review service exists in source.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/434c7af3b557dd147ff1977abf7c13d7d4e985cd/android/app/src/main/java/com/pomp/hskai/feature/practice/MistakesScreen.kt",
+      "title": "HSK AI main: MistakesScreen",
+      "supports": "Personal mistake overview and review interface in Android source.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "fafeaacd6022d3631218a94dc47adf83750c12ba9d3d15f16323197b3533acdd",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Product code inspected, not proof of deployment or availability on every client. Owner brand ending unchanged."
+  }
+}

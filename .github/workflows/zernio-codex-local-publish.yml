@@ -62,8 +62,12 @@ on:
         required: true
         type: string
       cta_experiment_id:
-        description: "Platform-specific CTA registration from local status.json"
-        required: true
+        description: "Legacy platform CTA registration; leave blank for Expert"
+        required: false
+        type: string
+      content_version_id:
+        description: "Exact CTA-free Expert content version; leave blank for primary formats"
+        required: false
         type: string
       mode:
         description: "Exact approved action"
@@ -138,6 +142,7 @@ jobs:
       CODEX_LOCAL_VIDEO_BYTES: ${{ inputs.video_bytes }}
       CODEX_LOCAL_CONTENT_HASH: ${{ inputs.content_hash }}
       CODEX_LOCAL_CTA_EXPERIMENT_ID: ${{ inputs.cta_experiment_id }}
+      CODEX_LOCAL_CONTENT_VERSION_ID: ${{ inputs.content_version_id }}
       CODEX_LOCAL_RECIPIENT_PUBLIC_KEY: ${{ inputs.recipient_public_key }}
       CODEX_LOCAL_MEDIA_URL_SECRET_NAME: ${{ inputs.media_url_secret_name }}
       CODEX_LOCAL_SOURCE_COMMIT: ${{ inputs.local_source_commit }}

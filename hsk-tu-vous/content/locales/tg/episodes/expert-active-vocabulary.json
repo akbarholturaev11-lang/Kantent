@@ -1,0 +1,114 @@
+{
+  "id": "expert-active-vocabulary",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "Луғати фаъолро бисанҷ",
+  "topic": "Луғати фаъолро бисанҷ",
+  "durationTargetSec": 50,
+  "caption": "Ҳазор калима медонӣ, аммо гап зада метавонӣ?",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "08e264dfa5f300f46e833cad2d4f399c2b45ac7579f2b929fd927f6212d88792",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Ҳазор калима медонӣ, аммо гап зада метавонӣ?",
+      "narration": "Ҳазор калима медонӣ, аммо гап зада метавонӣ?",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "ҳазор калима медонӣ",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-1.jpg",
+          "focalSubject": "blank multiple choice worksheet",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Луғати фаъолро бисанҷ"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Луғати фаъолро бисанҷ",
+      "narration": "Панҷ калимаи шиносро интихоб кун. Бе китоб бо онҳо панҷ ҷумла соз ва бо овози баланд бигӯ.",
+      "durationSec": 7,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "панҷ калимаи шиносро",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-2.jpg",
+          "focalSubject": "five blank cards in row",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "онҳо панҷ ҷумла",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-3.jpg",
+          "focalSubject": "microphone and closed textbook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Луғати фаъолро бисанҷ",
+      "narration": "Ҳамин тавр мефаҳмӣ, ки кадом калимаҳоро истифода бурда метавонӣ.",
+      "durationSec": 4,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "ҳамин тавр мефаҳмӣ",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-4.jpg",
+          "focalSubject": "one card set aside",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "19f7e8cb9ae221a52aa2411841d798f369f2194c0b8f450c6234fa42dea3d3df",
+    "sourceEpisodeId": "expert-active-vocabulary",
+    "language": "tg"
+  },
+  "learningFactSources": [
+    {
+      "url": "https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/receptive-and-productive-vocabulary-learning-the-effects-of-reading-and-writing-on-word-knowledge/DDF362AE7B13D1949B1CD591DA2F3414",
+      "title": "Webb (2005), Receptive and Productive Vocabulary Learning",
+      "supports": "Production and recognition differ; sentence production is useful practice.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Retrieval and distributed practice are supported; exact schedule or dose is a practical suggestion.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.system.2025.103868",
+      "title": "Task repetition and L2 oral performance",
+      "supports": "Repeated oral tasks support L2 performance; no guaranteed improvement.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "c40b255b2e77b696f0bcdb71c93532cf18ef4df9cebfa127db4e6198b2a8141b",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Five words and sentences are a self-check, not a standardized vocabulary assessment."
+  }
+}

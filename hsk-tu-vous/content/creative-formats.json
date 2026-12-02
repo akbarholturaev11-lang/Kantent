@@ -372,4 +372,41 @@
     }
   ],
   "discoveryFamiliesNote": "Editorial hypotheses, not verified winners. Weekly allocation and real threshold results use Hook Lab Discovery; legacy four-format storyboard remains a compatibility/advisory path."
+,
+  "expertPolicy": {
+    "schemaVersion": 1,
+    "contentType": "expert",
+    "productionEnabled": false,
+    "voiceReviewEnabled": true,
+    "renderReviewEnabled": true,
+    "publicationEnabled": false,
+    "goal": "audience-trust-and-reach",
+    "primaryMetric": "views",
+    "durationTargetSec": [
+      45,
+      55
+    ],
+    "hookTargetSec": 3,
+    "additionalVideosPerDay": 1,
+    "minimumGapHours": 4,
+    "maximumGapHours": 6,
+    "closing": "no-cta",
+    "brandMentionOrders": [
+      8,
+      10
+    ],
+    "voiceSelection": "ask-owner-at-first-production",
+    "voiceCloning": false,
+    "sourceStatus": "editorial-draft",
+    "activation": {
+      "approvedBy": "owner",
+      "ownerWording": "барчасини фаолаштир ва маин га пуш кил",
+      "approvedAt": "2026-12-02",
+      "qaCommit": "a62ca79f91610f5ad9643779b8fc07e66a3688d9",
+      "qaScope": "synthetic RU/TJ MP4 and five completed CI jobs; real voice and first preview approval outstanding"
+    },
+    "newExperiment": false,
+    "autoReplenish": false,
+    "primaryQueuePriority": true
+  }
 }

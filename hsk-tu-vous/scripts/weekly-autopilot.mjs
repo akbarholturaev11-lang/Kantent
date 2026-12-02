@@ -18,6 +18,7 @@ import { addCalendarDays, calendarWeekday, contentTypeOf } from "./content-sched
 import { inspectDraftReadiness } from "./self-improvement-check.mjs";
 import { assignmentFor, readExperimentsIfPresent } from "./experiments.mjs";
 import { readDiscoveryWeek } from "./viral-plan.mjs";
+import {planExpertSlots,reserveExpertSlot} from "./expert-schedule.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
@@ -104,7 +105,8 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
     }) };
   });
   const discoveryWeek=readDiscoveryWeek({projectRoot:root,calendar,today:addCalendarDays(weekStart,-1),now});
-  return { weekStart, weekEnd: dates[6], days, ...(discoveryWeek?{discoveryWeek}:{}) };
+  const expert=calendar.expertQueue?planExpertSlots({calendar,policy:readJson(path.join(root,"content","creative-formats.json")).expertPolicy,autopilot,destinations,languages,dates,ledger,schedule:scheduledFor,now:now.valueOf()}):null;
+  return { weekStart, weekEnd: dates[6], days, ...(discoveryWeek?{discoveryWeek}:{}), ...(expert?{expert}:{} ) };
 }
 
 /** The exact post JSON for the local Zernio publisher (caption = post.md up to its metadata footer). */
@@ -142,6 +144,7 @@ function printPlan(plan) {
   console.log(fallback.fallbackEnabled && fallback.openRouterKey
     ? "Voice: Gemini first, OpenRouter fallback on quota (429) is configured."
     : "WARNING: OpenRouter voice fallback is NOT configured (HSK_AI_OPENROUTER_FALLBACK_ENABLED=true + OPENROUTER_API_KEY) — a Gemini quota stop will wait for the reset.");
+  for(const row of plan.expert?.proposals??[])console.log("Expert proposal only (not authorized): "+row.date+" "+(row.contentId??row.stage));
   for(const slot of plan.discoveryWeek?.slots??[])if(slot.contentType==='lesson')console.log('Discovery ('+plan.discoveryWeek.mode+') '+slot.date+': '+slot.action+' '+(slot.discoveryFormatId??''));
   for (const day of plan.days) {
     if (day.missing) { console.log(`${day.date} ${day.weekday}: NO calendar item (expected ${day.expected?.contentType ?? "?"}) — author it first`); continue; }
@@ -161,6 +164,14 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
       const plan = weekPlan({ weekStart: opt("--week-start") ?? nextWeekStart(today) });
       if (args.includes("--json")) console.log(JSON.stringify(plan, null, 2)); else printPlan(plan);
+    } else if(command==="expert-reservation"){
+      const [id,date,evidenceFile]=args;
+      if(!id||!date||!evidenceFile)throw Error("expert-reservation <id> <date> <verified-evidence.json>");
+      const read=file=>readJson(path.join(ROOT,"content",file));
+      const evidence=readJson(path.resolve(evidenceFile));
+      const calendar=read("calendar.json");
+      const proposed=reserveExpertSlot({calendar,policy:read("creative-formats.json").expertPolicy,autopilot:read("weekly-autopilot.json"),destinations:read("publication-destinations.json").videoDestinations,languages:read("languages.json").defaultProductionLanguages,dates:[date],ledger:tryJson(path.join(ROOT,"content/feedback/publications.json"))?.records??[],schedule:scheduledFor},{id,date,evidence,ownerWording:evidence.ownerWording});
+      console.log(JSON.stringify(proposed,null,2)); // proposed canonical update only; no writes or provider calls
     } else if (command === "post-json") {
       const [date, language, platform, out] = args;
       const body = postJson({ date, language, platform });

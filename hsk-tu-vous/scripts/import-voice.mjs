@@ -1,3 +1,4 @@
+import {parseWordCaptions} from "./word-caption-parser.mjs";
 import { requireFreshGitMain } from './git-freshness.mjs';
 import { assertNotPreviouslyPublished } from './published-evidence.mjs';
 import fs from "node:fs/promises";
@@ -75,6 +76,7 @@ const visualSystem = JSON.parse(
 );
 const beatEntryLeadFrames = visualSystem.motion.beatEntryLeadFrames;
 const voiceProfile = await requireApprovedVoiceProfile(id);
+if(voiceProfile.scope==="expert"&&platform)throw Error("Expert does not import a separate platform CTA");
 assertVoiceEpisodeLanguage(episode, voiceProfile);
 if (voiceProfile.provider !== "gemini-api") {
   throw new Error("Faol ovoz profili Gemini API provayderiga mos emas.");
@@ -108,62 +110,8 @@ try {
   if (error?.code !== "ENOENT") throw error;
 }
 
-const parseTime = (value) => {
-  const parts = value.trim().split(/[.:,]/).map(Number);
-  if (
-    ![3, 4].includes(parts.length) ||
-    parts.some((part) => !Number.isInteger(part) || part < 0)
-  ) {
-    throw new Error("Subtitr vaqt formati noto‘g‘ri.");
-  }
-  const [hours, minutes, seconds, milliseconds] =
-    parts.length === 4 ? parts : [0, ...parts];
-  if (minutes > 59 || seconds > 59 || milliseconds > 999) {
-    throw new Error("Subtitr vaqti noto‘g‘ri.");
-  }
-  return hours * 3_600_000 + minutes * 60_000 + seconds * 1000 + milliseconds;
-};
-
 const rawSrt = await fs.readFile(captionsPath, "utf8");
-let captions = rawSrt
-  .replace(/^\uFEFF/, "")
-  .replace(/\r/g, "")
-  .split(/\n\s*\n/)
-  .map((block) => {
-    if (
-      /^(?:WEBVTT|NOTE(?:\s|$)|STYLE(?:\s|$)|REGION(?:\s|$))/i.test(
-        block.trim(),
-      )
-    ) {
-      return null;
-    }
-    const lines = block
-      .split("\n")
-      .map((line) => line.trim())
-      .filter(Boolean);
-    const timeIndex = lines.findIndex((line) => line.includes("-->"));
-    if (timeIndex < 0) return null;
-    const [startValue, endValue] = lines[timeIndex].split("-->");
-    const start = parseTime(startValue);
-    const end = parseTime(endValue.trim().split(/\s+/)[0]);
-    const text = lines
-      .slice(timeIndex + 1)
-      .join(" ")
-      .replace(/<[^>]+>/g, "")
-      .replace(/&amp;/g, "&")
-      .replace(/&lt;/g, "<")
-      .replace(/&gt;/g, ">")
-      .trim();
-    if (!text || end <= start) return null;
-    return {
-      text,
-      startMs: start,
-      endMs: end,
-      timestampMs: Math.round((start + end) / 2),
-      confidence: 1,
-    };
-  })
-  .filter(Boolean);
+let captions = parseWordCaptions(rawSrt);
 if (!captions.length)
   throw new Error("SRT/VTT faylidan vaqtlangan subtitrlar topilmadi.");
 const perWordCueCount = captions.filter(
@@ -341,7 +289,7 @@ for (const [index] of episode.scenes.entries()) {
   // Tajik samples speak more slowly, so their first transition follows the
   // verified next-scene cue and keeps the spoken answer inside the hook.
   const hookSpeechEndFrame = Math.ceil((previousCaptionEndMs / 1000) * FPS);
-  const cueAlignedFrame = index === 1 && episode.languageCode === "ru-RU" && episode.kind !== "advertisement"
+  const cueAlignedFrame = index === 1 && episode.languageCode === "ru-RU" && episode.kind !== "advertisement" && episode.kind !== "expert"
     ? Math.min(targetStartFrame, Math.max(180, hookSpeechEndFrame))
     : targetStartFrame;
   sceneStartFrames.push(Math.max(previousStartFrame + 1, cueAlignedFrame));

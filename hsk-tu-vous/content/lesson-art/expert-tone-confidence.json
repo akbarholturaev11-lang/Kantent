@@ -1,0 +1,27 @@
+{
+  "episodeId": "expert-tone-confidence",
+  "model": "google/gemini-3.1-flash-image",
+  "style": "Premium photoreal documentary editorial vertical stills for HSK AI. Natural daylight, quiet authentic study or everyday Chinese setting, realistic objects, coherent palette and lighting. No legible text, numbers, logos, recognizable people, characters, or watermarks. Keep upper headline and lower subtitle space clear; no fake app screen.",
+  "assets": [
+    {
+      "name": "shot-1",
+      "aspectRatio": "9:16",
+      "prompt": "Vertical documentary editorial shot of headphones and study book. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+    },
+    {
+      "name": "shot-2",
+      "aspectRatio": "9:16",
+      "prompt": "Vertical documentary editorial shot of voice recorder. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+    },
+    {
+      "name": "shot-3",
+      "aspectRatio": "9:16",
+      "prompt": "Vertical documentary editorial shot of two empty chairs facing each other. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+    },
+    {
+      "name": "shot-4",
+      "aspectRatio": "9:16",
+      "prompt": "Vertical documentary editorial shot of microphone beside earphones. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+    }
+  ]
+}

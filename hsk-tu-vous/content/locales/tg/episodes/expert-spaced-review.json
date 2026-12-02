@@ -1,0 +1,102 @@
+{
+  "id": "expert-spaced-review",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "Аз хотира такрор кун",
+  "topic": "Аз хотира такрор кун",
+  "durationTargetSec": 50,
+  "caption": "Дирӯз омӯхтӣ, имрӯз фаромӯш кардӣ?",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "db730fa66dbfb4b623971c74bdbe9fd138aaab34566d4d0be8efc0902bee7d99",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Дирӯз омӯхтӣ, имрӯз фаромӯш кардӣ?",
+      "narration": "Дирӯз омӯхтӣ, имрӯз фаромӯш кардӣ?",
+      "durationSec": 2,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "дирӯз омӯхтӣ имрӯз",
+          "assetPath": "lesson-art/expert-spaced-review/shot-1.jpg",
+          "focalSubject": "study cards on desk",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Аз хотира такрор кун"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Аз хотира такрор кун",
+      "narration": "Кӯшиш кун калимаи навро имрӯз, пагоҳ, баъди се ва ҳафт рӯз бе китоб ба ёд биёрӣ.",
+      "durationSec": 6,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "кӯшиш кун калимаи",
+          "assetPath": "lesson-art/expert-spaced-review/shot-2.jpg",
+          "focalSubject": "closed book and cards",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "ва ҳафт рӯз",
+          "assetPath": "lesson-art/expert-spaced-review/shot-3.jpg",
+          "focalSubject": "blank weekly planner",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Аз хотира такрор кун",
+      "narration": "Калимаеро, ки ба ёд оварда натавонистӣ, зудтар такрор кун.",
+      "durationSec": 4,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "калимаеро ки ба",
+          "assetPath": "lesson-art/expert-spaced-review/shot-4.jpg",
+          "focalSubject": "single difficult card separated",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "d13ef19a550d3c4fc7e06403cd5c6766a5570eb90d5658a45fb94ea871b2c289",
+    "sourceEpisodeId": "expert-spaced-review",
+    "language": "tg"
+  },
+  "learningFactSources": [
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and retrieval are supported, not a fixed universal interval.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "1fc17dbff0b5478aa2da18858983fe83be03d76f8a6232fccdfee8313cabfe6e",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Today/tomorrow/three/seven days is a practical example, not uniquely optimal."
+  }
+}

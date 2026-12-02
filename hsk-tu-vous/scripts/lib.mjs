@@ -1,6 +1,8 @@
 import {reviewPromoPlan} from './promo-plan.mjs';
 import {materializePromo,validatePromoMedia} from './promo-production.mjs';
 import {contentIdentity} from './content-attribution.mjs';
+import {expertVoiceProfilePath,requireExpertVoiceReview} from "./expert-voice.mjs";
+import {assertExpertSource,assertExpertNarration,expertSourceIdentity,assertExpertEditorialReady} from "./expert-source.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -75,6 +77,13 @@ export async function requireApprovedVoiceProfile(
   { allowPendingSample = true } = {},
 ) {
   const profile = await readVoiceProfile();
+  if (/^expert-[a-z0-9-]+$/.test(episodeId ?? "")) {
+    const policy=(await readJson(path.join(PROJECT_ROOT,"content/creative-formats.json"))).expertPolicy;
+    const choice=await readJson(expertVoiceProfilePath(languageSettings()));
+    const calendar=await readJson(CALENDAR_PATH);
+    if(!calendar.expertQueue?.items.some(row=>row.id===episodeId))throw Error("Unknown Expert content identity");
+    return requireExpertVoiceReview(choice,profile,activeLanguage(),episodeId,policy,{allowPendingSample});
+  }
   if (profile.modelDecisionRequired === true)
     throw new Error("Tojikcha ovoz uchun Gemini 3.8 Flash TTS modeli bo‘yicha egasining bir martalik qarori kerak. Ruscha Flash-Lite modeli tojik tilini qo‘llamaydi; profil hali tasdiqlanmagan.");
   if (profile.status === "approved") return profile;
@@ -338,7 +347,34 @@ export function normalizeEpisode(episode) {
   return episode;
 }
 
-export async function getEpisode(id, { seed = true } = {}) {
+async function getExpertEpisode(id,{seed,requireEditorialReview}) {
+  const calendar=await readJson(CALENDAR_PATH);
+  const row=calendar.expertQueue?.items.find(x=>x.id===id);
+  if(!row||calendar.expertQueue.sourceFile!=="expert-videos-20261202.json")throw Error("Unknown Expert queue item");
+  const brief=(await readJson(path.join(PROJECT_ROOT,"content",calendar.expertQueue.sourceFile))).items.find(x=>x.id===id);
+  const sourcePath=path.join(languageSettings().contentRoot,"episodes",safeId(id)+".json");
+  const canonical=await readJson(path.join(PROJECT_ROOT,"content","episodes",safeId(id)+".json"));
+  const source=activeLanguage()==="ru"?canonical:await readJson(sourcePath);
+  assertExpertSource(canonical,row,brief,"ru");
+  assertExpertSource(source,row,brief,activeLanguage(),canonical);
+  if(requireEditorialReview){assertExpertEditorialReady(canonical);assertExpertEditorialReady(source);}
+  const identity=expertSourceIdentity(source,activeLanguage());
+  const filePath=path.join(reviewDir(id),"episode.json");
+  try {
+    const saved=await readJson(filePath);
+    if(JSON.stringify(saved.contentIdentity)!==JSON.stringify(identity)||saved.id!==id||saved.languageCode!==source.languageCode)throw Error("Expert source revision changed; preserve the paid take and review before any replacement");
+    assertExpertNarration(saved);
+    if(JSON.stringify(saved.scenes.map(({id,kind,narration,expertShots})=>({id,kind,narration,expertShots})))!==JSON.stringify(source.scenes.map(({id,kind,narration,expertShots})=>({id,kind,narration,expertShots}))))throw Error("Expert saved narration/shot plan differs from canonical source");
+    return {episode:saved,filePath,isSeed:false};
+  } catch(error) {if(error.code!=="ENOENT")throw error;}
+  if(!seed)throw Error("Expert working copy is missing");
+  const episode={...source,contentIdentity:identity};
+  await writeJson(filePath,episode);
+  return {episode,filePath,isSeed:true};
+}
+
+export async function getEpisode(id, { seed = true, requireEditorialReview = false } = {}) {
+  if(/^expert-[a-z0-9-]+$/.test(id??""))return getExpertEpisode(id,{seed,requireEditorialReview});
   const folder = reviewDir(id);
   const draft = path.join(folder, "episode.json");
   try {
@@ -428,6 +464,7 @@ export function captionsToSrt(captions, captionStyle, sections) {
 
 export function validateEpisode(episode) {
   normalizeEpisode(episode);
+  if(episode.kind==="expert"){assertExpertNarration(episode);return;}
   if(episode.kind==="advertisement")validatePromoMedia(episode);
   const storytellingErrors = validateStorytellingEpisode(episode);
   if (storytellingErrors.length) throw new Error(storytellingErrors.join("\n"));

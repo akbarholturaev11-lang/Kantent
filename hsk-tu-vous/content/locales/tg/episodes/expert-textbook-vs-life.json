@@ -1,0 +1,120 @@
+{
+  "id": "expert-textbook-vs-life",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "Забони китоб ва суҳбат",
+  "topic": "Забони китоб ва суҳбат",
+  "durationTargetSec": 50,
+  "caption": "Чиниҳо на ҳамеша мисли китоб гап мезананд!",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "199ab803f514ebe5cf4f788cfe616fbe515a23ae5af8d825427ea9e37c097bae",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Чиниҳо на ҳамеша мисли китоб гап мезананд!",
+      "narration": "Чиниҳо на ҳамеша мисли китоб гап мезананд!",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "чиниҳо на ҳамеша",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-1.jpg",
+          "focalSubject": "open textbook",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Забони китоб ва суҳбат"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Забони китоб ва суҳбат",
+      "narration": "Дар китоб 你好 (nǐ hǎo — салом) меомӯзӣ. Дар байни шиносҳо баъзан 吃了吗？ (chī le ma — хӯрок хӯрдӣ?) ҳамчун салом шунида мешавад.",
+      "durationSec": 8,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "дар китоб 你好",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-2.jpg",
+          "focalSubject": "blank study cards",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "баъзан 吃了吗 chī",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-3.jpg",
+          "focalSubject": "Chinese courtyard gate",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ],
+      "cards": [
+        {
+          "hanzi": "你好",
+          "pinyin": "nǐ hǎo",
+          "meaning": "салом"
+        },
+        {
+          "hanzi": "吃了吗",
+          "pinyin": "chī le ma",
+          "meaning": "хӯрок хӯрдӣ?"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Забони китоб ва суҳбат",
+      "narration": "Ба суҳбатҳои воқеӣ гӯш кун.",
+      "durationSec": 2,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "ба суҳбатҳои воқеӣ",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-4.jpg",
+          "focalSubject": "restaurant table with bowls",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "caa3513f695859a9ebbc884a1fe49db815bdcb3173573ed3e398357612593968",
+    "sourceEpisodeId": "expert-textbook-vs-life",
+    "language": "tg"
+  },
+  "learningFactSources": [
+    {
+      "url": "https://www.open.edu/openlearn/languages/beginners-chinese-taster-course/content-section-4",
+      "title": "Open University: Greetings",
+      "supports": "你好 is a greeting; 你吃了吗 historically used between neighbours.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.macalaoshi.com/en/guides/chinese-greetings",
+      "title": "Everyday Chinese Greetings",
+      "supports": "吃了吗 can be contextual among acquaintances, especially older speakers.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "5588de8808d11c4d75781855455c1ec9fa5a92057a0062d5c48e21e32530ce8c",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Retain sometimes among acquaintances; not universal, not a replacement for 你好."
+  }
+}

@@ -73,3 +73,6 @@ Apply `CONTENT_TRACKING.md` to ordinary lessons, ads and serial parts in every d
 ## Serial discovery readback
 
 Read `serialReadbacks` in `content:viral-plan -- --json`. Compare the same story's part 1 and part 2 on the same account/language/platform using verified provider-exact 7d data or separately labelled 72–96h cumulative snapshots. Report actual first-part follows per 1000 views, post-attributed profile visits only when the provider explicitly reports that scope (`metrics.profileVisits`, `source.profileVisitsScope: post-attributed`), and descriptive continuation ratio (not individual returning viewers). Note ending/opening retention only where actual curves exist. Record source-backed recommendations for next Sunday's story family in the existing report; missing data never delays a serial pair and never becomes a zero. Never use lesson threshold to judge the serial's follower goal.
+
+### Expert observations
+When the exact Expert version exists in verified publication receipts, use its own content type and descriptive metrics. Do not create a Hook/CTA experiment, fake a lesson HSK level, author scripts, reserve dates or expand the Feedback write scope. No receipt means no attribution.

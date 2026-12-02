@@ -1,0 +1,108 @@
+{
+  "id": "expert-handwriting-priority",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "Иероглифҳо ва мақсад",
+  "topic": "Иероглифҳо ва мақсад",
+  "durationTargetSec": 50,
+  "caption": "Соатҳо навиштани иероглифҳо шарт нест!",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "3f53bcfb5a01387fb5fdebebf83f50dd3e4ab950b74a7358018580ee4d689584",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Соатҳо навиштани иероглифҳо шарт нест!",
+      "narration": "Соатҳо навиштани иероглифҳо шарт нест!",
+      "durationSec": 2,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "соатҳо навиштани иероглифҳо",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-1.jpg",
+          "focalSubject": "stack of blank grid notebooks",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Иероглифҳо ва мақсад"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Иероглифҳо ва мақсад",
+      "narration": "Агар мақсадат хондану гап задан бошад, ба ҷои бист бор навиштани ҳар иероглиф, шинохтан, хондан ва дар ҷумла истифода бурдани онро машқ кун.",
+      "durationSec": 9,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "агар мақсадат хондану",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-2.jpg",
+          "focalSubject": "repeated blank practice pages",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "ҳар иероглиф шинохтан",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-3.jpg",
+          "focalSubject": "single flashcard and book",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Иероглифҳо ва мақсад",
+      "narration": "Навиштанро бо даст мувофиқи мақсадат омӯз.",
+      "durationSec": 2,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "навиштанро бо даст",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-4.jpg",
+          "focalSubject": "microphone beside notebook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "360a344f015938b654b9029d7a82836b986149211f0339ab90a9a0df3d693e92",
+    "sourceEpisodeId": "expert-handwriting-priority",
+    "language": "tg"
+  },
+  "learningFactSources": [
+    {
+      "url": "https://doi.org/bnf9fr",
+      "title": "Writing strengthens orthography and alphabetic-coding strengthens phonology in learning to read Chinese",
+      "supports": "Handwriting and Pinyin strengthen different aspects.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://eric.ed.gov/?id=EJ1062032",
+      "title": "Writing Quality Predicts Chinese Learning",
+      "supports": "Supports semantic benefits of writing and phonological benefits of Pinyin.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "3e3a66e3ce495064471884313343cf32f6f61b2a8939fa26bf8309fc7163118d",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Twenty repetitions is illustrative, not an optimized threshold. Handwriting is not useless."
+  }
+}

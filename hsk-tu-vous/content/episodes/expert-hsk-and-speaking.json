@@ -1,0 +1,132 @@
+{
+  "id": "expert-hsk-and-speaking",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "HSK и живой разговор",
+  "topic": "HSK и живой разговор",
+  "durationTargetSec": 50,
+  "caption": "Есть сертификат HSK, а говорить можешь?",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "1f4869c016567e88addbf8d481822f2ad93dc15951e8630950777dcb45c817e1",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Есть сертификат HSK, а говорить можешь?",
+      "narration": "Есть сертификат HSK, а говорить можешь?",
+      "durationSec": 2,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "есть сертификат hsk",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-1.jpg",
+          "focalSubject": "blank exam booklet and notebook",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "HSK и живой разговор"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "HSK и живой разговор",
+      "narration": "После тридцати минут занятий по учебнику HSK удели ещё десять минут разговору вслух с использованием изученного.",
+      "durationSec": 6,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "после тридцати минут",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-2.jpg",
+          "focalSubject": "open textbook and pencil",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "еще десять минут",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-3.jpg",
+          "focalSubject": "closed textbook beside microphone",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "HSK и живой разговор",
+      "narration": "Проверяй не только результат теста, но и способность говорить самостоятельно.",
+      "durationSec": 4,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "проверяй не только",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-4.jpg",
+          "focalSubject": "two empty chairs and cups",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "brand-ending",
+      "kind": "brand-ending",
+      "headline": "HSK и живой разговор",
+      "narration": "Поэтому я создал HSK AI, чтобы соединить учебный материал и практику.",
+      "durationSec": 4,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-5",
+          "cueText": "поэтому я создал",
+          "assetPath": "lesson-art/expert-hsk-and-speaking/shot-5.jpg",
+          "focalSubject": "dark phone beside textbook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://chinese.berkeley.edu/node/3766",
+      "title": "UC Berkeley Chinese Language Program: HSK and HSKK",
+      "supports": "Distinguishes written proficiency and oral assessment.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.system.2025.103868",
+      "title": "Task repetition and L2 oral performance",
+      "supports": "Repeated oral tasks support L2 performance; no guaranteed improvement.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/434c7af3b557dd147ff1977abf7c13d7d4e985cd/app/services/voice_practice_service.py",
+      "title": "HSK AI main: voice practice service",
+      "supports": "Voice practice connects to course context.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/434c7af3b557dd147ff1977abf7c13d7d4e985cd/tests/test_voice_practice_course_context.py",
+      "title": "HSK AI main: course voice context test",
+      "supports": "Test source specifies scenarios retain lesson words; test read, not run.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "01cbdf87a39fcc3634de24a9cf7a232ccf9dc0e0d6bb00c1129c766e352e8ce2",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "30+10 minutes is practical advice, not optimal dose. No claim that all HSK variants lack speaking assessment. Source supports product learning and practice, not live deployment."
+  }
+}

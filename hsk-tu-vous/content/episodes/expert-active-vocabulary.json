@@ -1,0 +1,109 @@
+{
+  "id": "expert-active-vocabulary",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Проверь активный словарь",
+  "topic": "Проверь активный словарь",
+  "durationTargetSec": 50,
+  "caption": "Знаешь тысячу слов, а говорить можешь?",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "08e264dfa5f300f46e833cad2d4f399c2b45ac7579f2b929fd927f6212d88792",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Знаешь тысячу слов, а говорить можешь?",
+      "narration": "Знаешь тысячу слов, а говорить можешь?",
+      "durationSec": 2,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "знаешь тысячу слов",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-1.jpg",
+          "focalSubject": "blank multiple choice worksheet",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Проверь активный словарь"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Проверь активный словарь",
+      "narration": "Выбери пять знакомых слов. Без учебника составь с ними пять предложений и произнеси вслух.",
+      "durationSec": 6,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "выбери пять знакомых",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-2.jpg",
+          "focalSubject": "five blank cards in row",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "с ними пять",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-3.jpg",
+          "focalSubject": "microphone and closed textbook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Проверь активный словарь",
+      "narration": "Так ты узнаешь, какие слова действительно умеешь использовать.",
+      "durationSec": 3,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "так ты узнаешь",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-4.jpg",
+          "focalSubject": "one card set aside",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/receptive-and-productive-vocabulary-learning-the-effects-of-reading-and-writing-on-word-knowledge/DDF362AE7B13D1949B1CD591DA2F3414",
+      "title": "Webb (2005), Receptive and Productive Vocabulary Learning",
+      "supports": "Production and recognition differ; sentence production is useful practice.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Retrieval and distributed practice are supported; exact schedule or dose is a practical suggestion.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.system.2025.103868",
+      "title": "Task repetition and L2 oral performance",
+      "supports": "Repeated oral tasks support L2 performance; no guaranteed improvement.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "4b96ae957407a96683c757350c49d55f4249548459aab0c843617516ea2cbdb7",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Five words and sentences are a self-check, not a standardized vocabulary assessment."
+  }
+}

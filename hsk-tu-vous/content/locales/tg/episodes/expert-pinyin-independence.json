@@ -1,0 +1,108 @@
+{
+  "id": "expert-pinyin-independence",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "Бе ёрӣ бихон",
+  "topic": "Бе ёрӣ бихон",
+  "durationTargetSec": 50,
+  "caption": "Бе пинйин ба чинӣ хонда наметавонӣ?",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "15bb0746cb7c9e3a7c105277586e5a86fcbdc3945258be03ebe9407e004d6154",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Бе пинйин ба чинӣ хонда наметавонӣ?",
+      "narration": "Бе пинйин ба чинӣ хонда наметавонӣ?",
+      "durationSec": 2,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "бе пинйин ба",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-1.jpg",
+          "focalSubject": "flashcards and textbook",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Бе ёрӣ бихон"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Бе ёрӣ бихон",
+      "narration": "Пинйини калимаи навро пӯшон ва кӯшиш кун танҳо аз рӯи иероглифҳо онро хонӣ.",
+      "durationSec": 5,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "пинйини калимаи навро",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-2.jpg",
+          "focalSubject": "paper strip covering part of blank card",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "кун танҳо аз",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-3.jpg",
+          "focalSubject": "single flashcard closeup",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Бе ёрӣ бихон",
+      "narration": "Ҳар рӯз панҷ то даҳ калимаро бо ҳамин роҳ бисанҷ.",
+      "durationSec": 4,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "ҳар рӯз панҷ",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-4.jpg",
+          "focalSubject": "uncovered card beside notebook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "4388e50c898a4ec4fab6f7dcd4a4acccb2585c09bbcd8c3288fe828d2c8ea224",
+    "sourceEpisodeId": "expert-pinyin-independence",
+    "language": "tg"
+  },
+  "learningFactSources": [
+    {
+      "url": "https://doi.org/bnf9fr",
+      "title": "Writing strengthens orthography and alphabetic-coding strengthens phonology in learning to read Chinese",
+      "supports": "Pinyin supports phonology; orthographic retrieval is a distinct skill.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Retrieval and distributed practice are supported; exact schedule or dose is a practical suggestion.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "cfc2b2a2f2c0752b8baae00c5c2f4a2eec83ebaddb98841c20447010865a8a73",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Hiding Pinyin is a self-test; Pinyin is not harmful. Five to ten words is a suggestion."
+  }
+}

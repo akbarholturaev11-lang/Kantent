@@ -26,6 +26,10 @@ import {
   validatePublicationTarget,
 } from "./publication-policy.mjs";
 import { resolveTodayVideo } from "./resolve-production-date.mjs";
+import { readExpertPreflight } from "./expert-format.mjs";
+import {prepareExpertReview} from "./expert-prepare.mjs";
+import {expertVoiceProfilePath,resolveExpertCandidate,requireExpertVoiceReview} from "./expert-voice.mjs";
+import {recordExpertVoiceChoice,authorizeExpertAudition,verifyExpertAudition,approveExpertAudition} from "./expert-audition.mjs";
 import { verifiedPublishedRecords, confirmedPublishedIds, confirmedPublishedFor } from "./published-evidence.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
 import { hasCurrentImportedVoice } from "./voice-import-state.mjs";
@@ -37,6 +41,7 @@ import {
   CALENDAR_PATH,
   PROJECT_ROOT,
   getCalendarItemByDate,
+  getEpisode,
   episodeContentHash,
   narrationHash,
   getPlannedEpisode,
@@ -609,6 +614,53 @@ export const createServer = () => {
     }),
   );
 
+  async function expertVoiceContext(language){
+    const settings=languageSettings(language),file=expertVoiceProfilePath(settings);
+    const profile=await readJson(file),primary=await readVoiceProfile();
+    const policy=(await readJson(path.join(PROJECT_ROOT,"content/creative-formats.json"))).expertPolicy;
+    return {file,profile,primary,policy};
+  }
+  server.registerTool("record_expert_voice_choice",{
+    description:"Only record the owner's actual AI voice name or reference, never clone or synthesize. Call during Expert preparation, not beforehand.",
+    inputSchema:z.object({language:z.enum(["ru","tg"]),ownerWording:z.string().min(1),reference:z.string().min(1).optional(),voiceName:z.string().min(1).optional(),provider:z.string().min(1).optional(),ttsModel:z.string().min(1).optional(),transport:z.enum(["openrouter","gemini-direct"]).optional()}),
+  },async ({language,...input})=>withToolErrors(()=>withLanguage(language,async()=>{
+    const {file,profile,primary}=await expertVoiceContext(language);
+    const next=recordExpertVoiceChoice(profile,language,input);
+    await writeJson(file,next);
+    let candidate=null,blocker=null;
+    if(next.status==="selected-unverified")try{candidate=resolveExpertCandidate(next,primary,language);}catch(error){blocker=error.message;}
+    return {profile:next,candidate,blocker,publishing:"nothing was published"};
+  })));
+  server.registerTool("authorize_expert_voice_sample",{
+    description:"After verifying provider capability for the exact configuration and actual owner consent, authorize only the designated Expert sample. No API call or publication.",
+    inputSchema:z.object({language:z.enum(["ru","tg"]),episodeId:z.string().regex(/^expert-[a-z0-9-]+$/),ownerWording:z.string().min(1),evidence:z.object({source:z.string().min(1),finding:z.string().min(1),checkedAt:z.string(),configHash:z.string().regex(/^[a-f0-9]{64}$/)})}),
+  },async ({language,episodeId,ownerWording,evidence})=>withToolErrors(()=>withLanguage(language,async()=>{
+    const {file,profile,primary,policy}=await expertVoiceContext(language);
+    const next=authorizeExpertAudition(profile,primary,language,episodeId,policy,evidence,ownerWording);
+    await getEpisode(episodeId,{requireEditorialReview:true});
+    await writeJson(file,next);
+    return {profile:next,nextAction:"Generate only this designated sample using the existing voice generator; show the exact MP3 before approval."};
+  })));
+  server.registerTool("get_expert_voice_sample",{
+    description:"Read the exact preserved Expert MP3/VTT and their SHA-256 hashes for listening approval. Never regenerate missing audio.",
+    inputSchema:z.object({language:z.enum(["ru","tg"])}),
+  },async ({language})=>withToolErrors(()=>withLanguage(language,async()=>{
+    const {profile,primary,policy}=await expertVoiceContext(language);
+    requireExpertVoiceReview(profile,primary,language,profile.sampleEpisodeId,policy);
+    const {episode}=await getEpisode(profile.sampleEpisodeId,{seed:false});
+    return verifyExpertAudition({projectRoot:PROJECT_ROOT,profile,episode,language});
+  })));
+  server.registerTool("approve_expert_voice_sample",{
+    description:"Only after the owner listens to and explicitly approves this exact Expert sample. Approval is locale-specific and does not authorize publication.",
+    inputSchema:z.object({language:z.enum(["ru","tg"]),confirmation:z.literal("Tasdiqlayman"),ownerWording:z.string().min(1),audioSha256:z.string().regex(/^[a-f0-9]{64}$/),captionsSha256:z.string().regex(/^[a-f0-9]{64}$/)}),
+  },async ({language,ownerWording,audioSha256,captionsSha256})=>withToolErrors(()=>withLanguage(language,async()=>{
+    const {file,profile,primary,policy}=await expertVoiceContext(language);
+    const {episode}=await getEpisode(profile.sampleEpisodeId,{seed:false});
+    const next=await approveExpertAudition({projectRoot:PROJECT_ROOT,profile,primary,episode,language,policy,ownerWording,expectedAudioSha256:audioSha256,expectedCaptionsSha256:captionsSha256});
+    await writeJson(file,next);
+    return {profile:next,publishing:"nothing was published"};
+  })));
+
   server.registerTool(
     "get_production_plan",
     {
@@ -1055,17 +1107,25 @@ export const createServer = () => {
         };
   }
 
+  server.registerTool("prepare_expert_video",{
+    description:"Prepare only an explicitly selected Expert ID. Ask for the AI voice during the first preparation, use existing reviewed artwork, exact TTS/STT and shared CTA-free render after independent gates. Never publish. Primary date routing remains unchanged.",
+    inputSchema:z.object({contentId:z.string().regex(/^expert-[a-z0-9-]+$/),language:z.enum(["all","ru","tg"]).optional()}),
+  },async({contentId,language="all"})=>withToolErrors(async()=>{
+    requireFreshGitMain();
+    return prepareExpertReview(contentId,requestedLanguages(language),(script,id)=>runScript(script,id));
+  }));
+
   server.registerTool(
     "prepare_video_for_date",
     {
       title: "Prepare complete video package for a date",
       description:
         "Defaults to Russian AND Tajik versions of the same dated calendar item (lesson, advertisement or series part). Each language gets its own source, voice profile, exact word cues and CTA, with separate review exports for every authorized Instagram, YouTube, TikTok and Facebook destination. TikTok has its own voice/cues. Reports missing translation, voice, action plans or platform exports; never calls a language complete until all four exports validate. language ru/tg selects one version. Nothing is uploaded, scheduled or published.",
-      inputSchema: z.object({ date: dateSchema, language: z.enum(["all", "ru", "tg"]).optional() }),
+      inputSchema: z.object({ date: dateSchema, language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional() }),
     },
-    async ({ date, language = "all" }) => withToolErrors(async () => ({
-      date, ...await prepareLanguagePackages(requestedLanguages(language), () => prepareReviewForDate(date)),
-    })),
+    async ({ date, language = "all", slot = "primary" }) => withToolErrors(async () => slot === "expert"
+      ? prepareExpertReview(date, requestedLanguages(language),(script,id)=>runScript(script,id))
+      : ({ date, ...await prepareLanguagePackages(requestedLanguages(language), () => prepareReviewForDate(date)) })),
   );
 
   server.registerTool(
@@ -1074,11 +1134,12 @@ export const createServer = () => {
       title: "Prepare today's HSK video or the next planned episode",
       description:
         "For «Бугунги видеони тайёрла» / bugungi videoni tayyorla: prepare BOTH Russian and Tajik versions by default for the selected calendar item (lesson, advertisement or series part). Finish all four mapped video exports per language: Instagram, YouTube, TikTok and Facebook; TikTok needs its separately voiced package. Skip an episode only when all requested languages have verified publication evidence. If no eligible today slot exists, use the nearest future planned slot and disclose its date; if none exists it returns stage authoring-required: author today's weeklySchedule slot (content/WORKFLOW.md §1.3), register it, and call again. An illustrated lesson returns stage lesson-art-required until Codex has generated and the review service has passed its frames. A professional-motion lesson returns stage meaning-visuals-required (brief review/<id>/meaning-visuals-codex-brief.md) until Codex has built and added every missing meaning visual to the library. Return ready only when every required language/platform package validates; otherwise return partial/blocked with exact missing outputs. Nothing is uploaded, scheduled or published. After QA, workflow requires one grouped exact-preview bundle, fresh account/platform timing evidence, owner confirmation, then a separate verified schedule per approved target.",
-      inputSchema: z.object({ language: z.enum(["all", "ru", "tg"]).optional() }),
+      inputSchema: z.object({ language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional() }),
     },
-    async ({ language = "all" }) =>
+    async ({ language = "all", slot = "primary" }) =>
       withToolErrors(async () => {
         const languages = requestedLanguages(language);
+        if (slot === "expert") return prepareExpertReview("today",languages,(script,id)=>runScript(script,id));
         let resolved;
         try {
           resolved = resolveTodayVideo(await readJson(CALENDAR_PATH), new Date(), { confirmedPublishedEpisodeIds: confirmedPublishedInAllLanguages(languages) });
@@ -1736,6 +1797,17 @@ export const createServer = () => {
         };
       }),
   );
+
+  server.registerTool("approve_expert_video_package",{
+    title:"Approve exact Expert preview (no upload)",
+    description:"Only after explicit owner approval of every displayed Expert video/cover/caption/account/time hash. Expert gates remain disabled until integration QA. No standing weekly approval, no API upload.",
+    inputSchema:z.object({contentId:z.string().regex(/^expert-[a-z0-9-]+$/),language:z.enum(["ru","tg"]),publicationIntent:publicationIntentSchema,exactExpertPreview:z.record(z.string(),z.object({contentVersionId:z.string(),endingPolicy:z.literal("no-cta"),contentHash:z.string(),baseContentHash:z.string(),videoSha256:z.string(),postSha256:z.string(),captionsSha256:z.string(),coverSha256:z.string(),caption:z.string(),accountId:z.string(),scheduledFor:z.string()}))}),
+  },async({contentId,language,publicationIntent,exactExpertPreview})=>withToolErrors(()=>withLanguage(language,async()=>{
+    const {episode}=await getEpisode(contentId,{seed:false,requireEditorialReview:true});
+    if(episode.kind!=="expert")throw Error("Expected exact Expert identity");
+    const result=await runScript("approve-package.mjs",contentId,JSON.stringify({...publicationIntent,exactExpertPreview}));
+    return {contentId,language,approval:await readJson(path.join(reviewDir(contentId),"approval.json")),log:result.log,publishing:"nothing uploaded or published"};
+  })));
 
   server.registerTool(
     "approve_video_package",

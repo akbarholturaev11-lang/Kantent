@@ -1,0 +1,47 @@
+/** Real renderer smoke. Synthetic tone + colored JPEG fixtures only.
+ * No TTS, STT, real source/profile changes, or publication. */
+import fs from "node:fs/promises";
+import path from "node:path";
+import {spawnSync} from "node:child_process";
+import {createHash} from "node:crypto";
+import {PROJECT_ROOT,narrationHash} from "./lib.mjs";
+import {compileCueTimeline} from "./compile-cue-timeline.mjs";
+import {prepareExportEpisodes} from "./platform-exports.mjs";
+import {renderSharedPlatformVideos,verifyPlatformVideo} from "./render-platform-videos.mjs";
+const output=process.argv[2];
+if(!output||!path.isAbsolute(output))throw Error("Usage: expert-mp4-smoke.mjs /absolute/output");
+const id="expert-ci-smoke-"+process.pid,publicRoot=path.join(PROJECT_ROOT,"public");
+const art=path.join(publicRoot,"lesson-art",id),toneRel="generated/"+id+".wav",tone=path.join(publicRoot,toneRel);
+const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
+function ff(args){const p=spawnSync("ffmpeg",["-nostdin","-hide_banner","-loglevel","error","-y",...args],{encoding:"utf8"});if(p.error||p.status!==0)throw Error(p.stderr||String(p.error));}
+await fs.mkdir(art,{recursive:true});await fs.mkdir(path.dirname(tone),{recursive:true});
+try{
+ for(const [n,color] of ["0x214B59","0xA36B42","0x314C38","0x674D71"].entries())ff(["-f","lavfi","-i","color=c="+color+":s=360x640","-frames:v","1","-threads","1",path.join(art,"shot-"+(n+1)+".jpg")]);
+ ff(["-f","lavfi","-i","sine=frequency=440:duration=4","-ar","24000","-ac","1",tone]);
+ const audioSha256=hash(await fs.readFile(tone));
+ for(const [locale,phrases] of [["ru-RU",["Слушай","Повтори слово","Проверь"]],["tg-TJ",["Гӯш кун","Калимаро такрор кун","Бисанҷ"]]]){
+  const captions=[],scenes=[];
+  const durations=[30,60,30],kinds=["hook","solution","takeaway"];let startMs=0,shotNumber=1;
+  for(let i=0;i<3;i++){
+   const words=phrases[i].split(" "),durationFrames=durations[i],span=durationFrames*1000/30;
+   const step=(span-100)/words.length;
+   words.forEach((text,k)=>captions.push({text,startMs:startMs+50+Math.round(k*step),endMs:startMs+50+Math.round((k+0.8)*step)}));
+   const cueWords=i===1?[words[0],words.at(-1)]:[words[0]];
+   const expertShots=cueWords.map((cueText,k)=>({id:"shot-"+shotNumber,cueText,...(i===1&&words[0]===words.at(-1)?{cueOccurrence:k?words.length:1}:{}),assetPath:"lesson-art/"+id+"/shot-"+shotNumber++ +".jpg",action:"synthetic visual cue",focalSubject:"test color",...(i===0?{headline:phrases[0]}:{})}));
+   scenes.push({id:kinds[i],kind:kinds[i],headline:phrases[i],narration:phrases[i],captionStyleId:"pill",startMs,endMs:startMs+span,durationFrames,expertShots});startMs+=span;
+  }
+  const episode={id,kind:"expert",date:null,title:"Expert CI only",languageCode:locale,motionDesignStyle:"expert-editorial-v1",captionSource:"gemini-word-timestamps",audioSrc:toneRel,audioDurationMs:4000,audioSha256,captions,scenes};
+  episode.voiceTextHash=narrationHash(episode);
+  const cueTimeline=compileCueTimeline(episode);
+  if(cueTimeline.scenes[1].expertShots.length!==2||cueTimeline.scenes[1].expertShots[1].startFrame<=0)throw Error("Missing speech-bound shot change");
+  const {episodes,registrations}=prepareExportEpisodes(episode,null);
+  if(registrations.length||Object.keys(episodes).length!==4)throw Error("Unexpected CTA or export count");
+  const folder=path.join(output,locale),outputs=Object.fromEntries(Object.keys(episodes).map(p=>[p,path.join(folder,p+".mp4")]));
+  const result=await renderSharedPlatformVideos({episodes,outputs,workDir:path.join(folder,"work"),cueTimeline,renderOptions:["--concurrency","1"]});
+  if(result.totalFrames!==120)throw Error("Unexpected Expert frame count");
+  const hashes=[];
+  for(const file of Object.values(outputs)){await verifyPlatformVideo(file,120);const bytes=await fs.readFile(file);if(bytes.length<8000)throw Error("Missing real MP4");hashes.push(hash(bytes));}
+  if(new Set(hashes).size!==1)throw Error("Expert platform video bytes differ");
+  console.log(locale+": real synthetic Expert MP4, 120 frames, four byte-identical platform exports; no API or publication.");
+ }
+}finally{await fs.rm(art,{recursive:true,force:true});await fs.rm(tone,{force:true});}

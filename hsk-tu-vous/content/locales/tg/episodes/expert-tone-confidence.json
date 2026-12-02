@@ -1,0 +1,108 @@
+{
+  "id": "expert-tone-confidence",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "Тонҳо ва ҷуръат",
+  "topic": "Тонҳо ва ҷуръат",
+  "durationTargetSec": 50,
+  "caption": "Аз хато дар тонҳо тарсида, хомӯш мемонӣ?",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "0313ae49eeb63c2baf747f4225195d10cb05229398107b28712a65421f34933a",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Аз хато дар тонҳо тарсида, хомӯш мемонӣ?",
+      "narration": "Аз хато дар тонҳо тарсида, хомӯш мемонӣ?",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "аз хато дар",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-1.jpg",
+          "focalSubject": "headphones and study book",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Тонҳо ва ҷуръат"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Тонҳо ва ҷуръат",
+      "narration": "Тонҳоро омӯз, аммо барои гап задан талаффузи комилро мунтазир нашав. Агар туро нафаҳманд, талаффузатро ислоҳ карда, такрор кун.",
+      "durationSec": 7,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "тонҳоро омӯз аммо",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-2.jpg",
+          "focalSubject": "voice recorder",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "нашав агар туро",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-3.jpg",
+          "focalSubject": "two empty chairs facing each other",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Тонҳо ва ҷуръат",
+      "narration": "Маънои суҳбат ёрӣ медиҳад, аммо тонҳо ҳам муҳиманд.",
+      "durationSec": 3,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "маънои суҳбат ёрӣ",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-4.jpg",
+          "focalSubject": "microphone beside earphones",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "89367df43054917fecda4843f41e326cd277e3cd27b7d55cd5d4ca545bc56f6d",
+    "sourceEpisodeId": "expert-tone-confidence",
+    "language": "tg"
+  },
+  "learningFactSources": [
+    {
+      "url": "https://journals.sagepub.com/doi/10.1177/0267658320941546",
+      "title": "From sounds to words: L2 Mandarin tone processing",
+      "supports": "Tonal cues matter in real-time word recognition.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0167639317301425",
+      "title": "Contextual effect in Mandarin tone perception and production",
+      "supports": "Phonetic context affects tone perception and production.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "998a746bb779e24be1aebf587d76a141cfb96d83d5beb2278472298226710e77",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Start speaking while practicing tones; context cannot replace correct tones."
+  }
+}

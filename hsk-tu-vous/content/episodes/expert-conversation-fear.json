@@ -1,0 +1,110 @@
+{
+  "id": "expert-conversation-fear",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Один вопрос каждый день",
+  "topic": "Один вопрос каждый день",
+  "durationTargetSec": 50,
+  "caption": "Дома говоришь, а перед китайцем молчишь?",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "805deb0664cb12c7ca458898dec382228bf2136a3df17434c7e895c63de41670",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Дома говоришь, а перед китайцем молчишь?",
+      "narration": "Дома говоришь, а перед китайцем молчишь?",
+      "durationSec": 2,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "дома говоришь а",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-1.jpg",
+          "focalSubject": "quiet study desk",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Один вопрос каждый день"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Один вопрос каждый день",
+      "narration": "Каждый день задавай китайцу один простой вопрос. Например: 这个多少钱？ (zhège duōshao qián — сколько это стоит?).",
+      "durationSec": 6,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "каждый день задавай",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-2.jpg",
+          "focalSubject": "two chairs in a cafe",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "например 这个多少钱 zhège",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-3.jpg",
+          "focalSubject": "shop counter with item and coins",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ],
+      "cards": [
+        {
+          "hanzi": "这个多少钱",
+          "pinyin": "zhège duōshao qián",
+          "meaning": "сколько это стоит?"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Один вопрос каждый день",
+      "narration": "Попробуй понять ответ и повтори упражнение на следующий день.",
+      "durationSec": 4,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "попробуй понять ответ",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-4.jpg",
+          "focalSubject": "empty calculator screen",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.futurelearn.com/info/courses/chinese-conversation-sc/0/steps/64864",
+      "title": "How to pay the bill — Chinese conversation",
+      "supports": "这个多少钱？ Zhège duōshao qián? means how much is this?",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.system.2025.103868",
+      "title": "Task repetition and L2 oral performance",
+      "supports": "Repeated oral tasks support L2 performance; no guaranteed improvement.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "e4cd981bf5819a5ce5fcee9ce4c27b5a9a08512f9b54a2a1c7e8b88a07f86828",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "One question a day is a practical exercise, not an empirically proven minimum."
+  }
+}

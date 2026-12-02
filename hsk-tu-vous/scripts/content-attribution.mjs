@@ -12,8 +12,9 @@ export function contentIdentity(item,{language,source}) {
 }
 export function validateContentIdentity(value) {
  const errors=[];
- if(!value||!id.test(value.id??'')||!['lesson','advertisement','series-part'].includes(value.type)||
+ if(!value||!id.test(value.id??'')||!['lesson','advertisement','series-part','expert'].includes(value.type)||
   !['ru','tg'].includes(value.language)||!hash.test(value.sourceHash??''))errors.push('invalid content identity: ID/type/language/sourceHash required');
+ if(value?.type==='expert'&&!/^expert-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.id??''))errors.push('Expert identity needs an exact Expert ID');
  if(value?.type==='series-part') {
   const s=value.series;
   if(!s||!id.test(s.id??'')||!Number.isSafeInteger(s.part)||!Number.isSafeInteger(s.totalParts)||s.totalParts<2||s.part<1||s.part>s.totalParts)
@@ -32,6 +33,7 @@ export const normalizeUsername=value=>typeof value==='string'?value.trim().repla
  */
 export function validatePublicationMapping(mapping) {
  const errors=validateContentIdentity(mapping?.content);
+ if(mapping?.content?.type==="expert"&&(!hash.test(mapping.contentHash??"")||mapping.contentVersionId!==mapping.content.id+"-"+mapping.contentHash.slice(0,24)||mapping.endingPolicy!=="no-cta"||mapping.ctaExperimentId!=null))errors.push("Expert receipt requires exact CTA-free version");
  const zernio=mapping?.zernioPostId, native=mapping?.platformPostId;
  if(!TRACKED_PLATFORMS.includes(mapping?.platform)||!/^[A-Za-z0-9_-]{1,100}$/.test(mapping?.accountId??'')||
   typeof mapping?.accountUsername!=='string'||!mapping.accountUsername.trim()||

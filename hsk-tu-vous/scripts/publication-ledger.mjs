@@ -96,7 +96,7 @@ export function mappingsFromPackage(dir, experiments = null) {
       verifiedAt: item.verifiedAt,
       scheduledFor: item.scheduledFor ?? null,
       publishedAt: item.publishedAt ?? null,
-      ctaExperimentId: item.ctaExperimentId ?? null,
+      ...(item.contentIdentity?.type==="expert"?{contentVersionId:item.contentVersionId,endingPolicy:item.endingPolicy,contentHash:item.contentHash}:{ctaExperimentId:item.ctaExperimentId??null}),
       postPreviewSha256: item.postPreviewSha256 ?? null,
       ...(item.coverSha256 !== undefined || item.coverDelivery !== undefined ? {coverSha256:item.coverSha256,coverDelivery:item.coverDelivery} : {}),
       creative: creativeRecord(platformEpisode, experiments),
@@ -124,6 +124,7 @@ export function mergeLedger(registry, mappings) {
     if (!existing) { records.push(mapping); added.push(mapping.zernioPostId); continue; }
     if (JSON.stringify(existing.content) !== JSON.stringify(mapping.content) || existing.videoSha256 !== mapping.videoSha256 || existing.accountId !== mapping.accountId || existing.platform !== mapping.platform)
       throw Error(`Zernio post ${mapping.zernioPostId} is recorded for different content or media; reconcile by hand.`);
+    if(mapping.content.type==="expert"&&(existing.contentVersionId!==mapping.contentVersionId||existing.contentHash!==mapping.contentHash||existing.endingPolicy!==mapping.endingPolicy||existing.postPreviewSha256!==mapping.postPreviewSha256))throw Error("Conflicting exact Expert content version or post preview for "+mapping.zernioPostId);
     // Local receipts are an earlier snapshot. Replaying a scheduled receipt must
     // never downgrade a live published post or erase a provider-resolved native ID.
     if (existing.platformPostId && mapping.platformPostId && existing.platformPostId !== mapping.platformPostId)

@@ -1,0 +1,115 @@
+{
+  "id": "expert-textbook-vs-life",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Книжный и живой китайский",
+  "topic": "Книжный и живой китайский",
+  "durationTargetSec": 50,
+  "caption": "Китайцы не всегда говорят как в учебнике!",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "199ab803f514ebe5cf4f788cfe616fbe515a23ae5af8d825427ea9e37c097bae",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Китайцы не всегда говорят как в учебнике!",
+      "narration": "Китайцы не всегда говорят как в учебнике!",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "китайцы не всегда",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-1.jpg",
+          "focalSubject": "open textbook",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Книжный и живой китайский"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Книжный и живой китайский",
+      "narration": "В учебнике ты учишь 你好 (nǐ hǎo — привет). Между знакомыми иногда можно услышать 吃了吗？ (chī le ma — ты уже поел?) как приветствие.",
+      "durationSec": 9,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "в учебнике ты",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-2.jpg",
+          "focalSubject": "blank study cards",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "можно услышать 吃了吗",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-3.jpg",
+          "focalSubject": "Chinese courtyard gate",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ],
+      "cards": [
+        {
+          "hanzi": "你好",
+          "pinyin": "nǐ hǎo",
+          "meaning": "привет"
+        },
+        {
+          "hanzi": "吃了吗",
+          "pinyin": "chī le ma",
+          "meaning": "ты поел?"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Книжный и живой китайский",
+      "narration": "Прислушивайся к живым разговорам.",
+      "durationSec": 2,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "прислушивайся к живым",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-4.jpg",
+          "focalSubject": "restaurant table with bowls",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.open.edu/openlearn/languages/beginners-chinese-taster-course/content-section-4",
+      "title": "Open University: Greetings",
+      "supports": "你好 is a greeting; 你吃了吗 historically used between neighbours.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.macalaoshi.com/en/guides/chinese-greetings",
+      "title": "Everyday Chinese Greetings",
+      "supports": "吃了吗 can be contextual among acquaintances, especially older speakers.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "c405d43c38a6079a61c98182e0ec29dbe8da236f33830020d4c404eb47c42d24",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Retain sometimes among acquaintances; not universal, not a replacement for 你好."
+  }
+}

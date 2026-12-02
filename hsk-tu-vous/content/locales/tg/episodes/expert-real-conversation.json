@@ -1,0 +1,114 @@
+{
+  "id": "expert-real-conversation",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "kind": "expert",
+  "title": "Калима дар суҳбат",
+  "topic": "Калима дар суҳбат",
+  "durationTargetSec": 50,
+  "caption": "Калима меомӯзӣ, аммо гап зада наметавонӣ?",
+  "hashtags": [
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "briefHash": "f26e99164d299689a04d54780cf613f5ccfb8a9a1b47123f2d9b1b783f57dc08",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Калима меомӯзӣ, аммо гап зада наметавонӣ?",
+      "narration": "Калима меомӯзӣ, аммо гап зада наметавонӣ?",
+      "durationSec": 2,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "калима меомӯзӣ аммо",
+          "assetPath": "lesson-art/expert-real-conversation/shot-1.jpg",
+          "focalSubject": "phone beside vocabulary notebook",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Калима дар суҳбат"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Калима дар суҳбат",
+      "narration": "Имрӯз як калимаи нав омӯз ва онро дар суҳбат бо шахси чинӣ истифода бар.",
+      "durationSec": 6,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "имрӯз як калимаи",
+          "assetPath": "lesson-art/expert-real-conversation/shot-2.jpg",
+          "focalSubject": "single card separated from stack",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "дар суҳбат бо",
+          "assetPath": "lesson-art/expert-real-conversation/shot-3.jpg",
+          "focalSubject": "two cups facing each other at cafe table",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Калима дар суҳбат",
+      "narration": "Пагоҳ кӯшиш кун онро бе китоб ба ёд биёрӣ.",
+      "durationSec": 4,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "пагоҳ кӯшиш кун",
+          "assetPath": "lesson-art/expert-real-conversation/shot-4.jpg",
+          "focalSubject": "closed book and single card",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "localization": {
+    "sourceHash": "a2e89ca83f14fc1bdc7490c9bdd178a45805893c5cda3d44c7db157821215e9f",
+    "sourceEpisodeId": "expert-real-conversation",
+    "language": "tg"
+  },
+  "learningFactSources": [
+    {
+      "url": "https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/receptive-and-productive-vocabulary-learning-the-effects-of-reading-and-writing-on-word-knowledge/DDF362AE7B13D1949B1CD591DA2F3414",
+      "title": "Webb (2005), Receptive and Productive Vocabulary Learning",
+      "supports": "Receptive and productive tasks differ; sentence production is useful practice, not guaranteed speaking improvement.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and retrieval are supported, not a fixed universal interval.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.system.2025.103868",
+      "title": "Task repetition and L2 oral performance",
+      "supports": "Supports repeated oral tasks.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "a9cc8032cd2fe8764b0cc5ca6358c9d044dc7f2b11dc91e73a7b29a3500e1a66",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "One word and next-day recall are practical suggestions, not a guaranteed result."
+  }
+}

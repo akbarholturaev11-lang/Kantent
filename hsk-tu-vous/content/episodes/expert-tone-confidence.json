@@ -1,0 +1,103 @@
+{
+  "id": "expert-tone-confidence",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Тоны и уверенность",
+  "topic": "Тоны и уверенность",
+  "durationTargetSec": 50,
+  "caption": "Боишься ошибиться в тонах и молчишь?",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "0313ae49eeb63c2baf747f4225195d10cb05229398107b28712a65421f34933a",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Боишься ошибиться в тонах и молчишь?",
+      "narration": "Боишься ошибиться в тонах и молчишь?",
+      "durationSec": 2,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "боишься ошибиться в",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-1.jpg",
+          "focalSubject": "headphones and study book",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Тоны и уверенность"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Тоны и уверенность",
+      "narration": "Учи тоны, но не жди идеального произношения, чтобы начать говорить. Если тебя не поняли, поправь произношение и повтори.",
+      "durationSec": 7,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "учи тоны но",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-2.jpg",
+          "focalSubject": "voice recorder",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "говорить если тебя",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-3.jpg",
+          "focalSubject": "two empty chairs facing each other",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Тоны и уверенность",
+      "narration": "Контекст помогает, но тоны тоже важны.",
+      "durationSec": 2,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "контекст помогает но",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-4.jpg",
+          "focalSubject": "microphone beside earphones",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://journals.sagepub.com/doi/10.1177/0267658320941546",
+      "title": "From sounds to words: L2 Mandarin tone processing",
+      "supports": "Tonal cues matter in real-time word recognition.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0167639317301425",
+      "title": "Contextual effect in Mandarin tone perception and production",
+      "supports": "Phonetic context affects tone perception and production.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "34f094b027b34e2a91266e45751d51584c68b80e5da9ae162f6241d1c0d3e1e1",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Start speaking while practicing tones; context cannot replace correct tones."
+  }
+}

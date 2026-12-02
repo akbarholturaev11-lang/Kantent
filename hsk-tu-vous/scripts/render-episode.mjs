@@ -1,3 +1,4 @@
+import {assertExpertMediaUnposted} from "./expert-format.mjs";
 import {compilePromoTimeline} from './promo-production.mjs';
 import { assertNotPreviouslyPublished } from "./published-evidence.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
@@ -7,6 +8,7 @@ import { spawnSync } from "node:child_process";
 import { readCtaLab, writeCtaLab } from "./cta-lab.mjs";
 import {
   prepareExportEpisodes,
+  expertExportIdentity,
   platformPackagePaths,
   videoHash,
 } from "./platform-exports.mjs";
@@ -46,17 +48,25 @@ const id = process.argv[2];
 if (!id) throw new Error("Foydalanish: npm run content:render -- <mavzu-ID>");
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(id);
-const { episode, filePath } = await getEpisode(id);
+const { episode, filePath } = await getEpisode(id,{requireEditorialReview:true});
 const visualSystem = await readJson(
   path.join(PROJECT_ROOT, "content", "visual-system.json"),
 );
 validateEpisode(episode);
-validateLessonPresentation(episode, visualSystem.lessonPresentation);
+const expert=episode.kind==="expert";
+if(expert)await assertExpertMediaUnposted(PROJECT_ROOT,id,episode.languageCode==="tg-TJ"?"tg":"ru");
+const expertPolicy=expert?(await readJson(path.join(PROJECT_ROOT,"content/creative-formats.json"))).expertPolicy:null;
+if(expert){
+  if(expertPolicy.renderReviewEnabled!==true)throw Error("Expert render review is disabled");
+  const status=await readJson(path.join(reviewDir(id),"status.json"));
+  if(!["voice-and-captions-imported","render-failed","rendered-pending-owner-approval","rendering"].includes(status.stage))throw Error("Expert review render requires unapproved imported voice");
+  try{await fs.access(path.join(reviewDir(id),"approval.json"));throw Error("Expert approved review cannot be overwritten");}catch(error){if(error.code!=="ENOENT")throw error;}
+}else validateLessonPresentation(episode, visualSystem.lessonPresentation);
 // Lesson-art review service: current frames must pass before any render.
 await assertLessonArtReviewed(episode);
-await assertMeaningVisualsCovered(episode);
-const ctaValidation = await requireCurrentCta(episode);
-const voiceProfile = await requireApprovedVoiceProfile(id);
+if(!expert)await assertMeaningVisualsCovered(episode);
+const ctaValidation = expert?null:await requireCurrentCta(episode);
+const voiceProfile = await requireApprovedVoiceProfile(id,{allowPendingSample:!expert});
 if (episode.voiceProvider !== voiceProfile.provider)
   throw new Error("Episode voice provider does not match the active voice profile.");
 if (episode.audioSrc && episode.voiceProfileId !== voiceProfile.profileId)
@@ -92,7 +102,7 @@ if (perWordCueCount / episode.captions.length < 0.8) {
 }
 // Verify every spoken action against real Gemini word captions BEFORE writing
 // working copies, CTA registrations or production packages.
-const durationValidation = validateProductionDuration(episode, visualSystem.duration);
+const durationValidation = expert?(()=>{const durationSec=episode.scenes.reduce((sum,s)=>sum+s.durationFrames,0)/30;const targetRangeSec=expertPolicy.durationTargetSec;return {durationSec,targetRangeSec,withinTargetBand:durationSec>=targetRangeSec[0]&&durationSec<=targetRangeSec[1]};})():validateProductionDuration(episode, visualSystem.duration);
 const semanticTimeline = prepareSemanticRender(episode);
 const promoTimeline=compilePromoTimeline(episode);
 const motionTimeline = compileMotionDesignTimeline(episode, visualSystem.lessonPresentation);
@@ -107,10 +117,10 @@ if(!["0","1"].includes(motionKitEnv))
 if(motionKitEnv==="1" && ["approved","published"].includes(episode.publishingStatus))
   throw Error("MotionKit review cannot modify approved or published video snapshots");
 // TEST ONLY: the existing Codex agent decides; no model/API is invoked here.
-const codexMotionDecision=motionKitEnv==="1"
+const codexMotionDecision=!expert&&motionKitEnv==="1"
   ? (await loadValidCodexMotionTestDecision(episode.id)).decision
   : null;
-const motionKitPlan=codexMotionDecision
+const motionKitPlan=!expert&&codexMotionDecision
   ? compileMotionKitCuePlan(episode,cueTimeline,{contentType:"lesson",codexDecision:codexMotionDecision})
   : null;
 validateActionSubtitlePages(
@@ -124,7 +134,7 @@ validateActionSubtitlePages(
 const folder = reviewDir(id);
 await fs.mkdir(folder, { recursive: true });
 episode.publishingStatus = "pending-owner-review";
-const lab = await readCtaLab();
+const lab = expert?null:await readCtaLab();
 const { episodes, registrations } = prepareExportEpisodes(episode, lab);
 if (registrations.length) {
   lab.experiments.push(...registrations);
@@ -143,7 +153,7 @@ await writeStatus(id, {
   updatedAt: new Date().toISOString(),
 });
 
-await runSfxPreparation({
+if(!expert)await runSfxPreparation({
   execute: () => spawnSync(
     process.execPath,
     [path.join(PROJECT_ROOT, "scripts", "generate-sfx.mjs")],
@@ -192,16 +202,14 @@ try {
     const labels = variant.languageCode === "tg-TJ"
       ? { topic: "Мавзӯъ", platform: "Платформа", status: "Ҳолат", ready: "баста барои баррасии дастӣ омода аст" }
       : { topic: "Тема", platform: "Платформа", status: "Статус", ready: "пакет готов к ручной проверке" };
-    const postText = `${variant.caption || variant.title}\n\n${hashtags}\n\n${variant.cta}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`;
+    const postText = expert?`${variant.caption || variant.title}\n\n${hashtags}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:`${variant.caption || variant.title}\n\n${hashtags}\n\n${variant.cta}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`;
     await fs.writeFile(files.post, `${postText}\n`, "utf8");
     platformPackages[platform] = {
       ...files,
       contentIdentity:episode.contentIdentity,
       contentHash: episodeContentHash(variant),
       baseContentHash: episodeContentHash(episode),
-      ctaExperimentId: variant.ctaExperiment.id,
-      ctaCopyHash: variant.ctaExperiment.copyHash,
-      ctaRuleVersion: variant.ctaExperiment.ruleVersion,
+      ...(expert?{...expertExportIdentity(variant),postSha256:await videoHash(files.post),captionsSha256:await videoHash(files.captions)}:{ctaExperimentId:variant.ctaExperiment.id,ctaCopyHash:variant.ctaExperiment.copyHash,ctaRuleVersion:variant.ctaExperiment.ruleVersion}),
       videoSha256: await videoHash(files.video),
       coverSha256: cover.coverSha256,
     };
@@ -235,9 +243,7 @@ await writeStatus(id, {
   hookFormatId: episode.hookExperiment?.formatId ?? null,
   creativeFormatId: episode.creativeFormatId ?? null,
   hookPerformanceStatus: "unmeasured",
-  ctaExperimentId: episode.ctaExperiment.id,
-  ctaRuleVersion: ctaValidation.ruleVersion,
-  ctaPerformanceStatus: "unmeasured",
+  ...(expert?expertExportIdentity(episode):{ctaExperimentId:episode.ctaExperiment.id,ctaRuleVersion:ctaValidation.ruleVersion,ctaPerformanceStatus:"unmeasured"}),
   contentHash: episodeContentHash(episode),
   learningFactSourceCount: episode.learningFactSources?.length ?? 0,
   languageReviewStatus: episode.learningFactSources?.length

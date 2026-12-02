@@ -1,0 +1,103 @@
+{
+  "id": "expert-handwriting-priority",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Иероглифы и твоя цель",
+  "topic": "Иероглифы и твоя цель",
+  "durationTargetSec": 50,
+  "caption": "Не обязательно часами выписывать иероглифы!",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "3f53bcfb5a01387fb5fdebebf83f50dd3e4ab950b74a7358018580ee4d689584",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Не обязательно часами выписывать иероглифы!",
+      "narration": "Не обязательно часами выписывать иероглифы!",
+      "durationSec": 2,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "не обязательно часами",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-1.jpg",
+          "focalSubject": "stack of blank grid notebooks",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Иероглифы и твоя цель"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Иероглифы и твоя цель",
+      "narration": "Если твоя цель — говорить и читать, вместо двадцати повторов каждого иероглифа тренируй узнавание, чтение и употребление слова в предложении.",
+      "durationSec": 8,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "если твоя цель",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-2.jpg",
+          "focalSubject": "repeated blank practice pages",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "каждого иероглифа тренируй",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-3.jpg",
+          "focalSubject": "single flashcard and book",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Иероглифы и твоя цель",
+      "narration": "Письмо от руки изучай в соответствии со своей целью.",
+      "durationSec": 4,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "письмо от руки",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-4.jpg",
+          "focalSubject": "microphone beside notebook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://doi.org/bnf9fr",
+      "title": "Writing strengthens orthography and alphabetic-coding strengthens phonology in learning to read Chinese",
+      "supports": "Handwriting and Pinyin strengthen different aspects.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://eric.ed.gov/?id=EJ1062032",
+      "title": "Writing Quality Predicts Chinese Learning",
+      "supports": "Supports semantic benefits of writing and phonological benefits of Pinyin.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "3c317eac74f91e3849dcfc882e88d30c9640993de202ffa016f8608f4fea3c62",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Twenty repetitions is illustrative, not an optimized threshold. Handwriting is not useless."
+  }
+}

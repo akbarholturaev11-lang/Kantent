@@ -1,0 +1,103 @@
+{
+  "id": "expert-pinyin-independence",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Читай без подсказки",
+  "topic": "Читай без подсказки",
+  "durationTargetSec": 50,
+  "caption": "Не можешь читать по-китайски без пиньиня?",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "15bb0746cb7c9e3a7c105277586e5a86fcbdc3945258be03ebe9407e004d6154",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Не можешь читать по-китайски без пиньиня?",
+      "narration": "Не можешь читать по-китайски без пиньиня?",
+      "durationSec": 3,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "не можешь читать",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-1.jpg",
+          "focalSubject": "flashcards and textbook",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Читай без подсказки"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Читай без подсказки",
+      "narration": "Закрой пиньинь нового слова и попробуй прочитать его, глядя только на иероглифы.",
+      "durationSec": 5,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "закрой пиньинь нового",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-2.jpg",
+          "focalSubject": "paper strip covering part of blank card",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "прочитать его глядя",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-3.jpg",
+          "focalSubject": "single flashcard closeup",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Читай без подсказки",
+      "narration": "Проверяй таким способом пять-десять слов каждый день.",
+      "durationSec": 3,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "проверяй таким способом",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-4.jpg",
+          "focalSubject": "uncovered card beside notebook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://doi.org/bnf9fr",
+      "title": "Writing strengthens orthography and alphabetic-coding strengthens phonology in learning to read Chinese",
+      "supports": "Pinyin supports phonology; orthographic retrieval is a distinct skill.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Retrieval and distributed practice are supported; exact schedule or dose is a practical suggestion.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "34d15f816b725b3214d97bca10251e9d86d978d237ec4a5488e4af76a8cc1eba",
+    "reviewer": "ChatGPT editorial and source audit",
+    "checkedAt": "2026-12-02T12:00:00Z",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
+    "claimScope": "Hiding Pinyin is a self-test; Pinyin is not harmful. Five to ten words is a suggestion."
+  }
+}

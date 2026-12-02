@@ -1,0 +1,58 @@
+import {createHash} from "node:crypto";
+import {publicationScheduledFor,validatePublicationSchedule,validatePublicationTarget} from "./publication-policy.mjs";
+import {assertExpertReservedTarget} from "./expert-schedule.mjs";
+const SHA=/^[a-f0-9]{64}$/;
+const fields=["contentHash","baseContentHash","videoSha256","postSha256","captionsSha256","coverSha256"];
+export function requireExpertPublicationGate(policy) {
+ if(policy?.productionEnabled!==true||policy.publicationEnabled!==true||policy.renderReviewEnabled!==true||policy.voiceReviewEnabled!==true)throw Error("Expert publication disabled; all production/review/publication gates must be enabled after integration QA");
+}
+export function assertExpertApprovedPackage(approved,current){
+ if(!approved||!current||!/^expert-[a-z0-9-]+-[a-f0-9]{24}$/.test(current.contentVersionId??"")||approved.contentVersionId!==current.contentVersionId||approved.endingPolicy!=="no-cta"||current.endingPolicy!=="no-cta"||approved.ctaExperimentId!==undefined||current.ctaExperimentId!==undefined||fields.some(k=>!SHA.test(current[k]??"")||approved[k]!==current[k]))throw Error("Expert exact owner-approved package differs from current content/media/text hashes");
+ return true;
+}
+export function assertExpertPublicationIntent({episode,intent,packages,destinations,preview,calendar,now=Date.now()}){
+ if(episode.kind!=="expert"||episode.contentIdentity?.type!=="expert"||episode.contentIdentity?.id!==episode.id||!["ru","tg"].includes(episode.contentIdentity?.language)||!SHA.test(episode.contentIdentity.sourceHash??"")||intent?.mode!=="scheduled"||intent.timezone!=="Asia/Shanghai"||!Array.isArray(intent.platforms)||intent.platforms.length<1||intent.platforms.length>4)throw Error("Expert requires exact scheduled owner preview, never an unassigned immediate post");
+ const errors=validatePublicationSchedule(intent,now),seen=new Set();
+ for(const target of intent.platforms){
+  errors.push(...validatePublicationTarget(target));
+  const spec=destinations[episode.contentIdentity.language]?.platforms?.[target.platform],p=packages[target.platform],approved=preview?.[target.platform];
+  if(seen.has(target.platform)||spec?.ownerAuthorized!==true||spec.zernioPublishingAuthorized!==true||spec.verifiedAccountId!==target.accountId||spec.account.replace(/^@/,"")!==target.accountName.replace(/^@/,""))errors.push("Expert destination is not the exact authorized account (manual accounts stay manual)");
+  seen.add(target.platform);
+  const scheduled=publicationScheduledFor(intent,target.platform);
+  if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/.test(scheduled??"")||Date.parse(scheduled)<=now+20*60000)errors.push("Expert requires exact future Shanghai schedule on its assigned calendar date");
+  try{assertExpertReservedTarget(calendar,episode.id,episode.contentIdentity.language,target.platform,target.accountId,scheduled);}catch(error){errors.push(error.message);}
+  if(!approved||approved.caption!==target.caption||approved.accountId!==target.accountId||approved.scheduledFor!==scheduled)errors.push("Expert approval must bind the exact displayed caption/account/time");
+  try{assertExpertApprovedPackage(approved,p);}catch(error){errors.push(error.message);}
+ }
+ if(errors.length)throw Error(errors.join("; "));
+ return true;
+}
+
+/** One real identity per content type. Preserve legacy CTA ticket shape. */
+export function publicationVersionFields({episodeId,contentHash,ctaExperimentId,contentVersionId}){
+ const expert=/^expert-[a-z0-9-]+$/.test(episodeId??"");
+ if(expert){
+  if(ctaExperimentId||!SHA.test(contentHash??"")||contentVersionId!==episodeId+"-"+contentHash.slice(0,24))throw Error("Invalid CTA-free Expert transfer identity");
+  return {contentVersionId,endingPolicy:"no-cta"};
+ }
+ if(contentVersionId||typeof ctaExperimentId!=="string"||!ctaExperimentId.trim())throw Error("Invalid legacy CTA transfer identity");
+ return {ctaExperimentId};
+}
+export function assertSamePublicationVersion(a,b){
+ if(a.contentVersionId!==b.contentVersionId||a.ctaExperimentId!==b.ctaExperimentId||a.endingPolicy!==b.endingPolicy)throw Error("Publication transfer version differs from exact preview");
+}
+export function assertExpertDispatchApproval({episode,status,storedApproval,platform,current,approval}){
+ if(storedApproval?.state!=="approved-for-zernio-publishing"||storedApproval.episodeId!==episode.id||storedApproval.contentHash!==status.contentHash||storedApproval.contentVersionId!==current.contentVersionId||storedApproval.endingPolicy!=="no-cta")throw Error("Exact Expert preview approval is missing or stale");
+ assertExpertApprovedPackage(storedApproval.platformPackages?.[platform],current);
+ const intent=storedApproval.publicationIntent,target=intent?.platforms?.find(t=>t.platform===platform);
+ if(!target||intent.mode!=="scheduled"||approval.mode!==intent.mode||approval.target.accountId!==target.accountId||approval.content!==target.caption||approval.scheduledFor!==publicationScheduledFor(intent,platform)||approval.videoSha256!==current.videoSha256||approval.postSha256!==current.postSha256||approval.coverSha256!==current.coverSha256)throw Error("Expert dispatch differs from exact approved target/caption/time/media");
+ const expected=platform==="instagram"?target.instagramSettings:platform==="youtube"?{...target.youtubeSettings,categoryId:"27"}:platform==="tiktok"?{tiktokSettings:target.tiktokSettings}:{};
+ const stable=o=>o&&typeof o==="object"?Object.fromEntries(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,stable(v)])):o;
+ if(JSON.stringify(stable(expected))!==JSON.stringify(stable(approval.settings)))throw Error("Expert platform settings changed since approval");
+ return true;
+}
+
+export function expertIntentHash(approval){
+ const stable=o=>o&&typeof o==="object"?Object.fromEntries(Object.entries(o).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,stable(v)])):o;
+ return createHash("sha256").update(JSON.stringify(stable({mode:approval.mode,platform:approval.platform,language:approval.language,accountId:approval.target.accountId,caption:approval.content,settings:approval.settings,scheduledFor:approval.scheduledFor,videoSha256:approval.videoSha256,postSha256:approval.postSha256,coverSha256:approval.coverSha256,coverBytes:approval.coverBytes}))).digest("hex");
+}
