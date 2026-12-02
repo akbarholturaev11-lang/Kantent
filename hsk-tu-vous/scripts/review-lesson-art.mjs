@@ -79,7 +79,7 @@ export async function reviewLessonArt(episodeId, { episode = null, confirmVisual
       else {
         if (record.sha256 !== frame.sha256) failures.push("provenance SHA-256 does not match the file");
         const { prompt } = await framePrompt(manifest, asset);
-        if (record.promptSha256 && record.promptSha256 !== sha256(Buffer.from(prompt))) failures.push("prompt changed since this frame was made (stale frame)");
+        if ((record.promptSha256 || episode?.kind==="expert") && record.promptSha256 !== sha256(Buffer.from(prompt))) failures.push("prompt changed since this frame was made (stale frame)");
         frame.provider = record.provider ?? "unknown";
       }
       // The confirmation is bound to the frame hash and stored in the committed
@@ -110,6 +110,7 @@ export async function reviewLessonArt(episodeId, { episode = null, confirmVisual
       const failures=[];
       const match=new RegExp("^lesson-art/"+episodeId+"/([a-z0-9-]+)\\.jpg$").exec(shot.assetPath??"");
       if(!match||!names.has(match[1]))failures.push("Expert shot must use a registered reviewed frame");
+      else if(manifest.assets.find(asset=>asset.name===match[1])?.aspectRatio!=="9:16")failures.push("Expert shot must use vertical 9:16 art");
       beats.push({id:scene.id+"/"+shot.id,failures});
     }
     // Ads (owner 2026-11-23): realistic frames referenced by promoVisual paths.

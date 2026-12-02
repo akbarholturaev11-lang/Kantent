@@ -1,6 +1,7 @@
 import test from "node:test";import assert from "node:assert/strict";
 import fs from "node:fs/promises";import os from "node:os";import path from "node:path";
-import {prepareExportEpisodes,expertExportIdentity,requireApprovedPlatformPackages} from "./platform-exports.mjs";
+import {prepareExportEpisodes,expertExportIdentity,requireApprovedPlatformPackages,requirePlatformPackage,platformPackagePaths,videoHash} from "./platform-exports.mjs";
+import {episodeContentHash,reviewDir,writeJson} from "./lib.mjs";
 import {renderSharedPlatformVideos} from "./render-platform-videos.mjs";
 import {planVideoCover} from "./video-cover.mjs";
 import {cueTimelineSource} from "./cue-timeline.mjs";
@@ -29,4 +30,25 @@ test("shared renderer invokes one master render and copies exact bytes to each p
   await renderSharedPlatformVideos({episodes,outputs,workDir:path.join(dir,"work"),cueTimeline:timeline,execute,log:()=>{}});
   assert.equal(renders,1);for(const file of Object.values(outputs))assert.equal(await fs.readFile(file,"utf8"),"synthetic master");
  }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
+test("Expert review package rejects changed post, captions, video, cover and stale identity",async()=>{
+ const episode={...structuredClone(base),id:"expert-export-hash-"+process.pid};
+ for(const s of episode.scenes)for(const shot of s.expertShots)shot.assetPath=shot.assetPath.replace(base.id,episode.id);
+ const {episodes}=prepareExportEpisodes(episode,null),status={platformPackages:{}},hash=episodeContentHash(episode);
+ try{
+  for(const [platform,variant] of Object.entries(episodes)){
+   const f=platformPackagePaths(episode.id,platform);
+   await writeJson(f.episode,variant);
+   for(const [name,content] of [["video","same-video"],["cover","same-cover"],["post","caption-"+platform],["captions","same-srt"]])await fs.writeFile(f[name],content);
+   status.platformPackages[platform]={...f,...expertExportIdentity(variant),contentHash:hash,baseContentHash:hash,videoSha256:await videoHash(f.video),coverSha256:await videoHash(f.cover),postSha256:await videoHash(f.post),captionsSha256:await videoHash(f.captions)};
+  }
+  const f=await requirePlatformPackage(episode,status,"tiktok");assert.equal(f.endingPolicy,"no-cta");assert.equal(f.videoSha256,status.platformPackages.instagram.videoSha256);
+  for(const field of ["post","captions","video","cover"]){
+   const original=await fs.readFile(f[field]);await fs.writeFile(f[field],"tampered");
+   await assert.rejects(requirePlatformPackage(episode,status,"tiktok"));
+   await fs.writeFile(f[field],original);
+  }
+  status.platformPackages.tiktok.contentVersionId="wrong";await assert.rejects(requirePlatformPackage(episode,status,"tiktok"));
+ }finally{await fs.rm(reviewDir(episode.id),{recursive:true,force:true});}
 });

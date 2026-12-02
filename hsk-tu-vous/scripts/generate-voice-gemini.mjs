@@ -28,6 +28,7 @@ import {
 } from "./spoken-token-match.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
 import { validateLessonPresentation } from "./lesson-presentation-policy.mjs";
+import {assertLessonArtReviewed} from "./review-lesson-art.mjs";
 import {expertVoiceProfilePath,assertExpertTransport,assertNoExpertSampleRepurchase} from "./expert-voice.mjs";
 import { languageEnvironment, languageSettings } from "./language-context.mjs";
 import {
@@ -1618,6 +1619,7 @@ const visualSystem = await readJson(path.join(PROJECT_ROOT, "content", "visual-s
 if(episode.kind==="expert"&&voiceProfile.scope==="expert") {
   // Source/shot contract was validated by getEpisode and validateEpisode. No CTA cache or registration.
   if(episode.scenes.some(scene=>scene.kind==="cta"))throw Error("Expert CTA is forbidden");
+  await assertLessonArtReviewed(episode);
 } else {
   validateLessonPresentation(episode, visualSystem.lessonPresentation);
   await requireCurrentCta(episode);
