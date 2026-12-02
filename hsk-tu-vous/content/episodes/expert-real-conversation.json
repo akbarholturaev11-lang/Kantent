@@ -7,7 +7,7 @@
   "title": "Слово в разговоре",
   "topic": "Слово в разговоре",
   "durationTargetSec": 50,
-  "caption": "Учи́шь слова, но не можешь говорить?\nПрактический совет для изучающих китайский.",
+  "caption": "Учи́шь слова, но не можешь говорить?",
   "hashtags": [
     "#китайскийязык",
     "#HSK"
@@ -19,104 +19,59 @@
     {
       "id": "hook",
       "kind": "hook",
-      "headline": "Слово в разговоре",
+      "headline": "Учи́шь слова, но не можешь говорить?",
       "narration": "Учи́шь слова, но не можешь говорить?",
-      "durationSec": 3,
+      "durationSec": 2,
       "captionStyleId": "headline",
       "expertShots": [
         {
           "id": "shot-1",
-          "cueText": "учи́шь слова но не",
+          "cueText": "учи́шь слова но",
           "assetPath": "lesson-art/expert-real-conversation/shot-1.jpg",
           "focalSubject": "phone beside vocabulary notebook",
-          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "action": "Show the relevant editorial visual at this spoken cue",
           "headline": "Слово в разговоре"
-        }
-      ]
-    },
-    {
-      "id": "problem",
-      "kind": "problem",
-      "headline": "Знакомая ситуация: в приложении слово узнаёшь сразу.",
-      "narration": "Знакомая ситуация: в приложении слово узнаёшь сразу. А в настоящем разговоре нужное слово вдруг не приходит в голову.",
-      "durationSec": 11,
-      "captionStyleId": "pill",
-      "expertShots": [
-        {
-          "id": "shot-2",
-          "cueText": "знакомая ситуация в приложении",
-          "assetPath": "lesson-art/expert-real-conversation/shot-2.jpg",
-          "focalSubject": "blank flashcards neatly stacked",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-3",
-          "cueText": "а в настоящем разговоре",
-          "assetPath": "lesson-art/expert-real-conversation/shot-3.jpg",
-          "focalSubject": "quiet empty seat at a cafe table",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
         }
       ]
     },
     {
       "id": "solution",
       "kind": "solution",
-      "headline": "Попробуй сегодня не гнаться за большим списком.",
-      "narration": "Попробуй сегодня не гнаться за большим списком. Выбери одно новое слово, которое пригодится тебе в реальной ситуации. Придумай с ним простой вопрос и задай его собеседнику.",
-      "durationSec": 17,
+      "headline": "Слово в разговоре",
+      "narration": "Выучи сегодня одно новое слово и используй его в разговоре с китайцем.",
+      "durationSec": 5,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-4",
-          "cueText": "попробуй сегодня не гнаться",
-          "assetPath": "lesson-art/expert-real-conversation/shot-4.jpg",
-          "focalSubject": "one card separated from a larger stack",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-2",
+          "cueText": "выучи сегодня одно",
+          "assetPath": "lesson-art/expert-real-conversation/shot-2.jpg",
+          "focalSubject": "single card separated from stack",
+          "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
-          "id": "shot-5",
-          "cueText": "выбери одно новое слово",
-          "assetPath": "lesson-art/expert-real-conversation/shot-5.jpg",
-          "focalSubject": "notebook open beside two cups",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-6",
-          "cueText": "придумай с ним простой",
-          "assetPath": "lesson-art/expert-real-conversation/shot-6.jpg",
-          "focalSubject": "two cups facing each other at a cafe table",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-3",
+          "cueText": "используй его в",
+          "assetPath": "lesson-art/expert-real-conversation/shot-3.jpg",
+          "focalSubject": "two cups facing each other at cafe table",
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     },
     {
       "id": "takeaway",
       "kind": "takeaway",
-      "headline": "Если рядом нет носителя, проговори вопрос самостоятельно и найди возможность для разговора.",
-      "narration": "Если рядом нет носителя, проговори вопрос самостоятельно и найди возможность для разговора. Завтра вспомни вопрос без подсказки и попробуй ответить. Так ты проверишь не только память, но и возможность использовать слово.",
-      "durationSec": 19,
+      "headline": "Слово в разговоре",
+      "narration": "Завтра попробуй вспомнить это слово без учебника.",
+      "durationSec": 3,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-7",
-          "cueText": "если рядом нет носителя",
-          "assetPath": "lesson-art/expert-real-conversation/shot-7.jpg",
-          "focalSubject": "desk with a voice recorder and empty chair",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-8",
-          "cueText": "завтра вспомни вопрос без",
-          "assetPath": "lesson-art/expert-real-conversation/shot-8.jpg",
-          "focalSubject": "closed textbook next to a single blank card",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-9",
-          "cueText": "так ты проверишь не",
-          "assetPath": "lesson-art/expert-real-conversation/shot-9.jpg",
-          "focalSubject": "open notebook in warm morning light",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-4",
+          "cueText": "завтра попробуй вспомнить",
+          "assetPath": "lesson-art/expert-real-conversation/shot-4.jpg",
+          "focalSubject": "closed book and single card",
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     }

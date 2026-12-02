@@ -7,7 +7,7 @@
   "title": "Калима дар суҳбат",
   "topic": "Калима дар суҳбат",
   "durationTargetSec": 50,
-  "caption": "Калима меомӯзӣ, аммо гап зада наметавонӣ?\nМаслиҳати амалӣ барои омӯзандагони забони чинӣ.",
+  "caption": "Калима меомӯзӣ, аммо гап зада наметавонӣ?",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
@@ -19,111 +19,66 @@
     {
       "id": "hook",
       "kind": "hook",
-      "headline": "Калима дар суҳбат",
+      "headline": "Калима меомӯзӣ, аммо гап зада наметавонӣ?",
       "narration": "Калима меомӯзӣ, аммо гап зада наметавонӣ?",
-      "durationSec": 3,
+      "durationSec": 2,
       "captionStyleId": "headline",
       "expertShots": [
         {
           "id": "shot-1",
-          "cueText": "калима меомӯзӣ аммо гап",
+          "cueText": "калима меомӯзӣ аммо",
           "assetPath": "lesson-art/expert-real-conversation/shot-1.jpg",
           "focalSubject": "phone beside vocabulary notebook",
-          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "action": "Show the relevant editorial visual at this spoken cue",
           "headline": "Калима дар суҳбат"
-        }
-      ]
-    },
-    {
-      "id": "problem",
-      "kind": "problem",
-      "headline": "Ҳолати шинос: дар барнома калимаро зуд мешиносӣ.",
-      "narration": "Ҳолати шинос: дар барнома калимаро зуд мешиносӣ. Аммо дар суҳбати воқеӣ калимаи лозим ба ёдат намеояд.",
-      "durationSec": 11,
-      "captionStyleId": "pill",
-      "expertShots": [
-        {
-          "id": "shot-2",
-          "cueText": "ҳолати шинос дар барнома",
-          "assetPath": "lesson-art/expert-real-conversation/shot-2.jpg",
-          "focalSubject": "blank flashcards neatly stacked",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-3",
-          "cueText": "аммо дар суҳбати воқеӣ",
-          "assetPath": "lesson-art/expert-real-conversation/shot-3.jpg",
-          "focalSubject": "quiet empty seat at a cafe table",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
         }
       ]
     },
     {
       "id": "solution",
       "kind": "solution",
-      "headline": "Имрӯз аз паси рӯйхати калони калимаҳо нарав.",
-      "narration": "Имрӯз аз паси рӯйхати калони калимаҳо нарав. Як калимаи наверо интихоб кун, ки дар зиндагӣ лозим мешавад. Бо он саволи одӣ тартиб деҳ ва аз ҳамсуҳбатат бипурс.",
-      "durationSec": 17,
+      "headline": "Калима дар суҳбат",
+      "narration": "Имрӯз як калимаи нав омӯз ва онро дар суҳбат бо шахси чинӣ истифода бар.",
+      "durationSec": 6,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-4",
-          "cueText": "имрӯз аз паси рӯйхати",
-          "assetPath": "lesson-art/expert-real-conversation/shot-4.jpg",
-          "focalSubject": "one card separated from a larger stack",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-2",
+          "cueText": "имрӯз як калимаи",
+          "assetPath": "lesson-art/expert-real-conversation/shot-2.jpg",
+          "focalSubject": "single card separated from stack",
+          "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
-          "id": "shot-5",
-          "cueText": "як калимаи наверо интихоб",
-          "assetPath": "lesson-art/expert-real-conversation/shot-5.jpg",
-          "focalSubject": "notebook open beside two cups",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-6",
-          "cueText": "бо он саволи одӣ",
-          "assetPath": "lesson-art/expert-real-conversation/shot-6.jpg",
-          "focalSubject": "two cups facing each other at a cafe table",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-3",
+          "cueText": "дар суҳбат бо",
+          "assetPath": "lesson-art/expert-real-conversation/shot-3.jpg",
+          "focalSubject": "two cups facing each other at cafe table",
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     },
     {
       "id": "takeaway",
       "kind": "takeaway",
-      "headline": "Агар ҳамсуҳбат надорӣ, саволро мустақилона бигӯ ва фурсати суҳбатро пайдо кун.",
-      "narration": "Агар ҳамсуҳбат надорӣ, саволро мустақилона бигӯ ва фурсати суҳбатро пайдо кун. Пагоҳ саволро бе ёрӣ ба ёд биёр ва ҷавоб деҳ. Ҳамин тавр ҳам хотираат ва ҳам истифодаи калимаро месанҷӣ.",
-      "durationSec": 19,
+      "headline": "Калима дар суҳбат",
+      "narration": "Пагоҳ кӯшиш кун онро бе китоб ба ёд биёрӣ.",
+      "durationSec": 4,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-7",
-          "cueText": "агар ҳамсуҳбат надорӣ саволро",
-          "assetPath": "lesson-art/expert-real-conversation/shot-7.jpg",
-          "focalSubject": "desk with a voice recorder and empty chair",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-8",
-          "cueText": "пагоҳ саволро бе ёрӣ",
-          "assetPath": "lesson-art/expert-real-conversation/shot-8.jpg",
-          "focalSubject": "closed textbook next to a single blank card",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-9",
-          "cueText": "ҳамин тавр ҳам хотираат",
-          "assetPath": "lesson-art/expert-real-conversation/shot-9.jpg",
-          "focalSubject": "open notebook in warm morning light",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-4",
+          "cueText": "пагоҳ кӯшиш кун",
+          "assetPath": "lesson-art/expert-real-conversation/shot-4.jpg",
+          "focalSubject": "closed book and single card",
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     }
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "c11dcee62c12d3508c64531b77e5fbd7405ae52a5cffcadd6ffa22db4543077f",
+    "sourceHash": "d9379d1079bdd4860ead2833e5f6dcc7b71ebe9234a0b029ac779fc2ccb45173",
     "sourceEpisodeId": "expert-real-conversation",
     "language": "tg"
   }

@@ -7,7 +7,7 @@
   "title": "Читай без подсказки",
   "topic": "Читай без подсказки",
   "durationTargetSec": 50,
-  "caption": "Не можешь читать по-китайски без пиньиня?\nПрактический совет для изучающих китайский.",
+  "caption": "Не можешь читать по-китайски без пиньиня?",
   "hashtags": [
     "#китайскийязык",
     "#HSK"
@@ -19,104 +19,59 @@
     {
       "id": "hook",
       "kind": "hook",
-      "headline": "Читай без подсказки",
+      "headline": "Не можешь читать по-китайски без пиньиня?",
       "narration": "Не можешь читать по-китайски без пиньиня?",
       "durationSec": 3,
       "captionStyleId": "headline",
       "expertShots": [
         {
           "id": "shot-1",
-          "cueText": "не можешь читать по",
+          "cueText": "не можешь читать",
           "assetPath": "lesson-art/expert-pinyin-independence/shot-1.jpg",
-          "focalSubject": "flashcards on a desk",
-          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "focalSubject": "flashcards and textbook",
+          "action": "Show the relevant editorial visual at this spoken cue",
           "headline": "Читай без подсказки"
-        }
-      ]
-    },
-    {
-      "id": "problem",
-      "kind": "problem",
-      "headline": "Пиньинь помогает понять, как произносится слово.",
-      "narration": "Пиньинь помогает понять, как произносится слово. Но если всегда смотреть на подсказку, ты не проверяешь чтение самого знака.",
-      "durationSec": 11,
-      "captionStyleId": "pill",
-      "expertShots": [
-        {
-          "id": "shot-2",
-          "cueText": "пиньинь помогает понять как",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-2.jpg",
-          "focalSubject": "two layers of blank study cards",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-3",
-          "cueText": "но если всегда смотреть",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-3.jpg",
-          "focalSubject": "small covered portion of a blank card",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
         }
       ]
     },
     {
       "id": "solution",
       "kind": "solution",
-      "headline": "Возьми несколько слов, которые уже проходил.",
-      "narration": "Возьми несколько слов, которые уже проходил. Закрой пиньинь, оставив перед собой только иероглифы. Попробуй вспомнить произношение и значение каждого слова.",
-      "durationSec": 17,
+      "headline": "Читай без подсказки",
+      "narration": "Закрой пиньинь нового слова и попробуй прочитать его, глядя только на иероглифы.",
+      "durationSec": 5,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-4",
-          "cueText": "возьми несколько слов которые",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-4.jpg",
-          "focalSubject": "several old cards beside a textbook",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-2",
+          "cueText": "закрой пиньинь нового",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-2.jpg",
+          "focalSubject": "paper strip covering part of blank card",
+          "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
-          "id": "shot-5",
-          "cueText": "закрой пиньинь оставив перед",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-5.jpg",
-          "focalSubject": "paper strip placed across blank flashcard",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-6",
-          "cueText": "попробуй вспомнить произношение и",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-6.jpg",
-          "focalSubject": "single blank flashcard in close-up",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-3",
+          "cueText": "прочитать его глядя",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-3.jpg",
+          "focalSubject": "single flashcard closeup",
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     },
     {
       "id": "takeaway",
       "kind": "takeaway",
-      "headline": "Потом открой подсказку и проверь, где ошибся.",
-      "narration": "Потом открой подсказку и проверь, где ошибся. Отложи трудные карточки отдельно, чтобы вернуться к ним завтра. Каждый день так проверяй пять или десять слов, не отказываясь от пиньиня полностью.",
-      "durationSec": 19,
+      "headline": "Читай без подсказки",
+      "narration": "Проверяй таким способом пять-десять слов каждый день.",
+      "durationSec": 3,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-7",
-          "cueText": "потом открой подсказку и",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-7.jpg",
-          "focalSubject": "uncovered card and open notebook",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-8",
-          "cueText": "отложи трудные карточки отдельно",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-8.jpg",
-          "focalSubject": "separate stack of difficult cards",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-9",
-          "cueText": "каждый день так проверяй",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-9.jpg",
-          "focalSubject": "balanced piles of practice and reference cards",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-4",
+          "cueText": "проверяй таким способом",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-4.jpg",
+          "focalSubject": "uncovered card beside notebook",
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     }

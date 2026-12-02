@@ -6,47 +6,22 @@
     {
       "name": "shot-1",
       "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of study cards on a wooden desk. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+      "prompt": "Vertical documentary editorial shot of study cards on desk. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
     },
     {
       "name": "shot-2",
       "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of open book with blank page. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+      "prompt": "Vertical documentary editorial shot of closed book and cards. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
     },
     {
       "name": "shot-3",
       "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of closed book beside a card. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+      "prompt": "Vertical documentary editorial shot of blank weekly planner. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
     },
     {
       "name": "shot-4",
       "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of morning light on one flashcard. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
-    },
-    {
-      "name": "shot-5",
-      "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of desk at dawn on a different day. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
-    },
-    {
-      "name": "shot-6",
-      "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of three small piles of blank cards. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
-    },
-    {
-      "name": "shot-7",
-      "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of weekly planner with completely blank squares. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
-    },
-    {
-      "name": "shot-8",
-      "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of one card moved to the front of a stack. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
-    },
-    {
-      "name": "shot-9",
-      "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of organized study cards beside a blank planner. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+      "prompt": "Vertical documentary editorial shot of single difficult card separated. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
     }
   ]
 }

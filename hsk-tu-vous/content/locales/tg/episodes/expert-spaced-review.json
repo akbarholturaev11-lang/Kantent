@@ -7,7 +7,7 @@
   "title": "Аз хотира такрор кун",
   "topic": "Аз хотира такрор кун",
   "durationTargetSec": 50,
-  "caption": "Дирӯз омӯхтӣ, имрӯз фаромӯш кардӣ?\nМаслиҳати амалӣ барои омӯзандагони забони чинӣ.",
+  "caption": "Дирӯз омӯхтӣ, имрӯз фаромӯш кардӣ?",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
@@ -19,111 +19,66 @@
     {
       "id": "hook",
       "kind": "hook",
-      "headline": "Аз хотира такрор кун",
+      "headline": "Дирӯз омӯхтӣ, имрӯз фаромӯш кардӣ?",
       "narration": "Дирӯз омӯхтӣ, имрӯз фаромӯш кардӣ?",
-      "durationSec": 3,
+      "durationSec": 2,
       "captionStyleId": "headline",
       "expertShots": [
         {
           "id": "shot-1",
-          "cueText": "дирӯз омӯхтӣ имрӯз фаромӯш",
+          "cueText": "дирӯз омӯхтӣ имрӯз",
           "assetPath": "lesson-art/expert-spaced-review/shot-1.jpg",
-          "focalSubject": "study cards on a wooden desk",
-          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "focalSubject": "study cards on desk",
+          "action": "Show the relevant editorial visual at this spoken cue",
           "headline": "Аз хотира такрор кун"
-        }
-      ]
-    },
-    {
-      "id": "problem",
-      "kind": "problem",
-      "headline": "Калимаро танҳо ҳангоми пеши чашм буданаш насанҷ.",
-      "narration": "Калимаро танҳо ҳангоми пеши чашм буданаш насанҷ. Китобро пӯшон ва аз хотира калимаро бигӯ.",
-      "durationSec": 11,
-      "captionStyleId": "pill",
-      "expertShots": [
-        {
-          "id": "shot-2",
-          "cueText": "калимаро танҳо ҳангоми пеши",
-          "assetPath": "lesson-art/expert-spaced-review/shot-2.jpg",
-          "focalSubject": "open book with blank page",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-3",
-          "cueText": "китобро пӯшон ва аз",
-          "assetPath": "lesson-art/expert-spaced-review/shot-3.jpg",
-          "focalSubject": "closed book beside a card",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
         }
       ]
     },
     {
       "id": "solution",
       "kind": "solution",
-      "headline": "Имрӯз пас аз омӯзиш санҷиши аввалро анҷом деҳ.",
-      "narration": "Имрӯз пас аз омӯзиш санҷиши аввалро анҷом деҳ. Пагоҳ пеш аз кушодани рӯйхат боз кӯшиш кун. Баъди се рӯз калимаро бе ёрӣ ба ёд биёр.",
-      "durationSec": 17,
+      "headline": "Аз хотира такрор кун",
+      "narration": "Кӯшиш кун калимаи навро имрӯз, пагоҳ, баъди се ва ҳафт рӯз бе китоб ба ёд биёрӣ.",
+      "durationSec": 6,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-4",
-          "cueText": "имрӯз пас аз омӯзиш",
-          "assetPath": "lesson-art/expert-spaced-review/shot-4.jpg",
-          "focalSubject": "morning light on one flashcard",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-2",
+          "cueText": "кӯшиш кун калимаи",
+          "assetPath": "lesson-art/expert-spaced-review/shot-2.jpg",
+          "focalSubject": "closed book and cards",
+          "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
-          "id": "shot-5",
-          "cueText": "пагоҳ пеш аз кушодани",
-          "assetPath": "lesson-art/expert-spaced-review/shot-5.jpg",
-          "focalSubject": "desk at dawn on a different day",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-6",
-          "cueText": "баъди се рӯз калимаро",
-          "assetPath": "lesson-art/expert-spaced-review/shot-6.jpg",
-          "focalSubject": "three small piles of blank cards",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-3",
+          "cueText": "ва ҳафт рӯз",
+          "assetPath": "lesson-art/expert-spaced-review/shot-3.jpg",
+          "focalSubject": "blank weekly planner",
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     },
     {
       "id": "takeaway",
       "kind": "takeaway",
-      "headline": "Баъди ҳафт рӯз онро дар ҷумлаи одӣ боз бисанҷ.",
-      "narration": "Баъди ҳафт рӯз онро дар ҷумлаи одӣ боз бисанҷ. Агар калима ба ёд наояд, зудтар такрор кун. Ин фосилаҳо намунаи қулай ҳастанд, на ҷадвали ҳатмии ҳама калимаҳо.",
-      "durationSec": 19,
+      "headline": "Аз хотира такрор кун",
+      "narration": "Калимаеро, ки ба ёд оварда натавонистӣ, зудтар такрор кун.",
+      "durationSec": 4,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-7",
-          "cueText": "баъди ҳафт рӯз онро",
-          "assetPath": "lesson-art/expert-spaced-review/shot-7.jpg",
-          "focalSubject": "weekly planner with completely blank squares",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-8",
-          "cueText": "агар калима ба ёд",
-          "assetPath": "lesson-art/expert-spaced-review/shot-8.jpg",
-          "focalSubject": "one card moved to the front of a stack",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-9",
-          "cueText": "ин фосилаҳо намунаи қулай",
-          "assetPath": "lesson-art/expert-spaced-review/shot-9.jpg",
-          "focalSubject": "organized study cards beside a blank planner",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-4",
+          "cueText": "калимаеро ки ба",
+          "assetPath": "lesson-art/expert-spaced-review/shot-4.jpg",
+          "focalSubject": "single difficult card separated",
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     }
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "c731336a4fdedcb8f3dc138d82a748e465dfc3103db8191816186c9d63abd689",
+    "sourceHash": "99929749d1c66fea0afcb2df7f2a9b7e5c50b916a7f02654f6672918124b0574",
     "sourceEpisodeId": "expert-spaced-review",
     "language": "tg"
   }

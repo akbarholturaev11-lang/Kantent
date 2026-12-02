@@ -7,7 +7,7 @@
   "title": "Тонҳо ва ҷуръат",
   "topic": "Тонҳо ва ҷуръат",
   "durationTargetSec": 50,
-  "caption": "Аз хато дар тонҳо тарсида, хомӯш мемонӣ?\nМаслиҳати амалӣ барои омӯзандагони забони чинӣ.",
+  "caption": "Аз хато дар тонҳо тарсида, хомӯш мемонӣ?",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
@@ -19,111 +19,66 @@
     {
       "id": "hook",
       "kind": "hook",
-      "headline": "Тонҳо ва ҷуръат",
+      "headline": "Аз хато дар тонҳо тарсида, хомӯш мемонӣ?",
       "narration": "Аз хато дар тонҳо тарсида, хомӯш мемонӣ?",
       "durationSec": 3,
       "captionStyleId": "headline",
       "expertShots": [
         {
           "id": "shot-1",
-          "cueText": "аз хато дар тонҳо",
+          "cueText": "аз хато дар",
           "assetPath": "lesson-art/expert-tone-confidence/shot-1.jpg",
-          "focalSubject": "headphones beside a study book",
-          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "focalSubject": "headphones and study book",
+          "action": "Show the relevant editorial visual at this spoken cue",
           "headline": "Тонҳо ва ҷуръат"
-        }
-      ]
-    },
-    {
-      "id": "problem",
-      "kind": "problem",
-      "headline": "Тонҳо муҳиманд ва омӯзиши онҳоро идома деҳ.",
-      "narration": "Тонҳо муҳиманд ва омӯзиши онҳоро идома деҳ. Аммо интизори талаффузи комил шудан метавонад оғози суҳбатро душвор кунад.",
-      "durationSec": 11,
-      "captionStyleId": "pill",
-      "expertShots": [
-        {
-          "id": "shot-2",
-          "cueText": "тонҳо муҳиманд ва омӯзиши",
-          "assetPath": "lesson-art/expert-tone-confidence/shot-2.jpg",
-          "focalSubject": "recording microphone on a quiet desk",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-3",
-          "cueText": "аммо интизори талаффузи комил",
-          "assetPath": "lesson-art/expert-tone-confidence/shot-3.jpg",
-          "focalSubject": "empty chair facing a second chair",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
         }
       ]
     },
     {
       "id": "solution",
       "kind": "solution",
-      "headline": "Ибораи кӯтоҳеро интихоб кун, ки аллакай медонӣ.",
-      "narration": "Ибораи кӯтоҳеро интихоб кун, ки аллакай медонӣ. Талаффузашро гӯш кун ва чанд бор такрор намо. Сипас онро дар вазъияти мувофиқ истифода бар, ҳама чизро якбора нагӯ.",
-      "durationSec": 17,
+      "headline": "Тонҳо ва ҷуръат",
+      "narration": "Тонҳоро омӯз, аммо барои гап задан талаффузи комилро мунтазир нашав. Агар туро нафаҳманд, талаффузатро ислоҳ карда, такрор кун.",
+      "durationSec": 7,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-4",
-          "cueText": "ибораи кӯтоҳеро интихоб кун",
-          "assetPath": "lesson-art/expert-tone-confidence/shot-4.jpg",
-          "focalSubject": "one flashcard beside headphones",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-2",
+          "cueText": "тонҳоро омӯз аммо",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-2.jpg",
+          "focalSubject": "voice recorder",
+          "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
-          "id": "shot-5",
-          "cueText": "талаффузашро гӯш кун ва",
-          "assetPath": "lesson-art/expert-tone-confidence/shot-5.jpg",
-          "focalSubject": "voice recorder and headphones",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-6",
-          "cueText": "сипас онро дар вазъияти",
-          "assetPath": "lesson-art/expert-tone-confidence/shot-6.jpg",
-          "focalSubject": "two cups on a restaurant table",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-3",
+          "cueText": "нашав агар туро",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-3.jpg",
+          "focalSubject": "two empty chairs facing each other",
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     },
     {
       "id": "takeaway",
       "kind": "takeaway",
-      "headline": "Агар ҳамсуҳбат нафаҳмид, сабаби хатогиро тахмин накун.",
-      "narration": "Агар ҳамсуҳбат нафаҳмид, сабаби хатогиро тахмин накун. Оҳистатар такрор кун ё талаффузи дурустро бипурс. Тонҳоро ҳамзамон бо суҳбат машқ кун, на ба ҷои он.",
-      "durationSec": 19,
+      "headline": "Тонҳо ва ҷуръат",
+      "narration": "Маънои суҳбат ёрӣ медиҳад, аммо тонҳо ҳам муҳиманд.",
+      "durationSec": 3,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-7",
-          "cueText": "агар ҳамсуҳбат нафаҳмид сабаби",
-          "assetPath": "lesson-art/expert-tone-confidence/shot-7.jpg",
-          "focalSubject": "empty conversation space at a cafe",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-8",
-          "cueText": "оҳистатар такрор кун ё",
-          "assetPath": "lesson-art/expert-tone-confidence/shot-8.jpg",
+          "id": "shot-4",
+          "cueText": "маънои суҳбат ёрӣ",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-4.jpg",
           "focalSubject": "microphone beside earphones",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-9",
-          "cueText": "тонҳоро ҳамзамон бо суҳбат",
-          "assetPath": "lesson-art/expert-tone-confidence/shot-9.jpg",
-          "focalSubject": "open book and microphone together",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     }
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "ad11d78f4be6a3e80835af309e1554cb128a4f860811fefd47395d9a760c5d9a",
+    "sourceHash": "27a298ed93d06fb18c2592825e90d11b0136415b4580416540b0cd9d840c8df0",
     "sourceEpisodeId": "expert-tone-confidence",
     "language": "tg"
   }

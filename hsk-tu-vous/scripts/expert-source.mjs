@@ -7,6 +7,11 @@ export function assertExpertSource(source, row, brief, language, canonical=sourc
  if(!locale||!row||!brief||source?.id!==row.id||source.id!==brief.id||source.kind!=="expert"||source.languageCode!==locale||source.date!==row.date||source.motionDesignStyle!==EXPERT_STYLE||source.motionDesign===true||source.briefHash!==sourceHash(brief)||!text(source.title)||!Array.isArray(source.scenes)||source.scenes.length<3||source.scenes[0].kind!=="hook")throw Error("Expert source is missing, stale or mismatched to its exact queue identity");
  if(language==="tg"&&(canonical.languageCode!=="ru-RU"||canonical.id!==source.id||canonical.briefHash!==source.briefHash||source.localization?.sourceHash!==sourceHash(canonical)||source.localization?.sourceEpisodeId!==source.id||source.localization?.language!=="tg"))throw Error("Expert Tajik source is stale or not localized from the canonical source");
  assertExpertNarration(source);
+ const approved=brief[language];
+ if(approved){
+  const expected=[approved.hook,approved.body,...(approved.brandClosing?[approved.brandClosing]:[])].join(" ");
+  if(source.scenes[0].narration!==approved.hook||source.scenes.map(s=>s.narration).join(" ")!==expected)throw Error("Expert narration differs from the original approved brief; never expand or rewrite to reach a duration target");
+ }
  return source;
 }
 export function assertExpertNarration(episode) {

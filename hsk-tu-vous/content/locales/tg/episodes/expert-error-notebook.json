@@ -7,7 +7,7 @@
   "title": "Хатоҳои худро омӯз",
   "topic": "Хатоҳои худро омӯз",
   "durationTargetSec": 50,
-  "caption": "Ҳамеша як хатогиро такрор мекунӣ?\nМаслиҳати амалӣ барои омӯзандагони забони чинӣ.",
+  "caption": "Ҳамеша як хатогиро такрор мекунӣ?",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
@@ -19,111 +19,83 @@
     {
       "id": "hook",
       "kind": "hook",
-      "headline": "Хатоҳои худро омӯз",
+      "headline": "Ҳамеша як хатогиро такрор мекунӣ?",
       "narration": "Ҳамеша як хатогиро такрор мекунӣ?",
-      "durationSec": 3,
+      "durationSec": 2,
       "captionStyleId": "headline",
       "expertShots": [
         {
           "id": "shot-1",
-          "cueText": "ҳамеша як хатогиро такрор",
+          "cueText": "ҳамеша як хатогиро",
           "assetPath": "lesson-art/expert-error-notebook/shot-1.jpg",
-          "focalSubject": "open workbook and red pencil",
-          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "focalSubject": "workbook and red pencil",
+          "action": "Show the relevant editorial visual at this spoken cue",
           "headline": "Хатоҳои худро омӯз"
-        }
-      ]
-    },
-    {
-      "id": "problem",
-      "kind": "problem",
-      "headline": "Пас аз машқ барои кушодани мавзӯи нав шитоб накун.",
-      "narration": "Пас аз машқ барои кушодани мавзӯи нав шитоб накун. Бубин, дар кадом калимаҳо ё ҷумлаҳо хато кардӣ.",
-      "durationSec": 11,
-      "captionStyleId": "pill",
-      "expertShots": [
-        {
-          "id": "shot-2",
-          "cueText": "пас аз машқ барои",
-          "assetPath": "lesson-art/expert-error-notebook/shot-2.jpg",
-          "focalSubject": "stack of completed blank worksheets",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-3",
-          "cueText": "бубин дар кадом калимаҳо",
-          "assetPath": "lesson-art/expert-error-notebook/shot-3.jpg",
-          "focalSubject": "notebook with a red paper marker",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
         }
       ]
     },
     {
       "id": "solution",
       "kind": "solution",
-      "headline": "Як хатои такроршавандаро алоҳида навис.",
-      "narration": "Як хатои такроршавандаро алоҳида навис. Дар паҳлӯяш варианти дуруст ва мисоли кӯтоҳро гузор. Ҷавобро пӯшон ва аз хотира барқарор кун.",
-      "durationSec": 17,
+      "headline": "Хатоҳои худро омӯз",
+      "narration": "Калимаҳоеро, ки дар онҳо хато кардӣ, дар рӯйхати алоҳида навис.",
+      "durationSec": 4,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-4",
-          "cueText": "як хатои такроршавандаро алоҳида",
-          "assetPath": "lesson-art/expert-error-notebook/shot-4.jpg",
-          "focalSubject": "one marked card separated from stack",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-2",
+          "cueText": "калимаҳоеро ки дар",
+          "assetPath": "lesson-art/expert-error-notebook/shot-2.jpg",
+          "focalSubject": "one marked card separate from stack",
+          "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
-          "id": "shot-5",
-          "cueText": "дар паҳлӯяш варианти дуруст",
-          "assetPath": "lesson-art/expert-error-notebook/shot-5.jpg",
+          "id": "shot-3",
+          "cueText": "кардӣ дар рӯйхати",
+          "assetPath": "lesson-art/expert-error-notebook/shot-3.jpg",
           "focalSubject": "two blank cards side by side",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-6",
-          "cueText": "ҷавобро пӯшон ва аз",
-          "assetPath": "lesson-art/expert-error-notebook/shot-6.jpg",
-          "focalSubject": "one card covered by another",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     },
     {
       "id": "takeaway",
       "kind": "takeaway",
-      "headline": "Рӯзи дигар маҳз ҳамин ҷойро боз бисанҷ.",
-      "narration": "Рӯзи дигар маҳз ҳамин ҷойро боз бисанҷ. Агар боз хато кардӣ, ду вариантро муқоиса карда, фарқашро фаҳм. Маҳз барои ҳамин ман ба HSK AI машқи хатогиҳои шахсиро илова кардам.",
-      "durationSec": 19,
+      "headline": "Хатоҳои худро омӯз",
+      "narration": "Барои ҳар хато як ҷумлаи дуруст тартиб деҳ ва рӯзи дигар худро бисанҷ.",
+      "durationSec": 5,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-7",
-          "cueText": "рӯзи дигар маҳз ҳамин",
-          "assetPath": "lesson-art/expert-error-notebook/shot-7.jpg",
-          "focalSubject": "same notebook under morning light",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
+          "id": "shot-4",
+          "cueText": "барои ҳар хато",
+          "assetPath": "lesson-art/expert-error-notebook/shot-4.jpg",
+          "focalSubject": "notebook under morning light",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "brand-ending",
+      "kind": "brand-ending",
+      "headline": "Хатоҳои худро омӯз",
+      "narration": "Маҳз барои ҳамин ман ба HSK AI машқи хатогиҳои шахсиро илова кардам.",
+      "durationSec": 5,
+      "captionStyleId": "pill",
+      "expertShots": [
         {
-          "id": "shot-8",
-          "cueText": "агар боз хато кардӣ",
-          "assetPath": "lesson-art/expert-error-notebook/shot-8.jpg",
-          "focalSubject": "two cards aligned for comparison",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-9",
-          "cueText": "маҳз барои ҳамин ман",
-          "assetPath": "lesson-art/expert-error-notebook/shot-9.jpg",
-          "focalSubject": "phone with blank dark screen beside review notebook",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-5",
+          "cueText": "маҳз барои ҳамин",
+          "assetPath": "lesson-art/expert-error-notebook/shot-5.jpg",
+          "focalSubject": "phone with dark screen beside review notebook",
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     }
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "9e77cf2ff64797885d5733d48a316de70b851a2a898dfd969a323c623a371f78",
+    "sourceHash": "376e238b7408c161e53564b4e615ce2066a4dff44dc2b1d9b6ec2dffdfe09c4a",
     "sourceEpisodeId": "expert-error-notebook",
     "language": "tg"
   }

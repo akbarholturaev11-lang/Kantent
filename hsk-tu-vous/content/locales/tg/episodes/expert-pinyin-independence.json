@@ -7,7 +7,7 @@
   "title": "Бе ёрӣ бихон",
   "topic": "Бе ёрӣ бихон",
   "durationTargetSec": 50,
-  "caption": "Бе пинйин ба чинӣ хонда наметавонӣ?\nМаслиҳати амалӣ барои омӯзандагони забони чинӣ.",
+  "caption": "Бе пинйин ба чинӣ хонда наметавонӣ?",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
@@ -19,111 +19,66 @@
     {
       "id": "hook",
       "kind": "hook",
-      "headline": "Бе ёрӣ бихон",
+      "headline": "Бе пинйин ба чинӣ хонда наметавонӣ?",
       "narration": "Бе пинйин ба чинӣ хонда наметавонӣ?",
-      "durationSec": 3,
+      "durationSec": 2,
       "captionStyleId": "headline",
       "expertShots": [
         {
           "id": "shot-1",
-          "cueText": "бе пинйин ба чинӣ",
+          "cueText": "бе пинйин ба",
           "assetPath": "lesson-art/expert-pinyin-independence/shot-1.jpg",
-          "focalSubject": "flashcards on a desk",
-          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "focalSubject": "flashcards and textbook",
+          "action": "Show the relevant editorial visual at this spoken cue",
           "headline": "Бе ёрӣ бихон"
-        }
-      ]
-    },
-    {
-      "id": "problem",
-      "kind": "problem",
-      "headline": "Пинйин барои фаҳмидани талаффузи калима ёрӣ медиҳад.",
-      "narration": "Пинйин барои фаҳмидани талаффузи калима ёрӣ медиҳад. Аммо агар ҳамеша ба ёрӣ нигоҳ кунӣ, хондани худи иероглифро намесанҷӣ.",
-      "durationSec": 11,
-      "captionStyleId": "pill",
-      "expertShots": [
-        {
-          "id": "shot-2",
-          "cueText": "пинйин барои фаҳмидани талаффузи",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-2.jpg",
-          "focalSubject": "two layers of blank study cards",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-3",
-          "cueText": "аммо агар ҳамеша ба",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-3.jpg",
-          "focalSubject": "small covered portion of a blank card",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
         }
       ]
     },
     {
       "id": "solution",
       "kind": "solution",
-      "headline": "Якчанд калимаи пештар омӯхтаатро гир.",
-      "narration": "Якчанд калимаи пештар омӯхтаатро гир. Пинйинро пӯшон, танҳо иероглифҳоро пеши чашм мон. Талаффуз ва маънои ҳар калимаро ба ёд биёр.",
-      "durationSec": 17,
+      "headline": "Бе ёрӣ бихон",
+      "narration": "Пинйини калимаи навро пӯшон ва кӯшиш кун танҳо аз рӯи иероглифҳо онро хонӣ.",
+      "durationSec": 5,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-4",
-          "cueText": "якчанд калимаи пештар омӯхтаатро",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-4.jpg",
-          "focalSubject": "several old cards beside a textbook",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-2",
+          "cueText": "пинйини калимаи навро",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-2.jpg",
+          "focalSubject": "paper strip covering part of blank card",
+          "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
-          "id": "shot-5",
-          "cueText": "пинйинро пӯшон танҳо иероглифҳоро",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-5.jpg",
-          "focalSubject": "paper strip placed across blank flashcard",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-6",
-          "cueText": "талаффуз ва маънои ҳар",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-6.jpg",
-          "focalSubject": "single blank flashcard in close-up",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-3",
+          "cueText": "кун танҳо аз",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-3.jpg",
+          "focalSubject": "single flashcard closeup",
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     },
     {
       "id": "takeaway",
       "kind": "takeaway",
-      "headline": "Сипас ёриро кушо ва ҷойи хатоятро бисанҷ.",
-      "narration": "Сипас ёриро кушо ва ҷойи хатоятро бисанҷ. Кортҳои душворро ҷудо гузор, то пагоҳ баргардӣ. Ҳар рӯз панҷ ё даҳ калимаро ҳамин тавр бисанҷ, аммо аз пинйин пурра даст накаш.",
-      "durationSec": 19,
+      "headline": "Бе ёрӣ бихон",
+      "narration": "Ҳар рӯз панҷ то даҳ калимаро бо ҳамин роҳ бисанҷ.",
+      "durationSec": 4,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-7",
-          "cueText": "сипас ёриро кушо ва",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-7.jpg",
-          "focalSubject": "uncovered card and open notebook",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-8",
-          "cueText": "кортҳои душворро ҷудо гузор",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-8.jpg",
-          "focalSubject": "separate stack of difficult cards",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-9",
-          "cueText": "ҳар рӯз панҷ ё",
-          "assetPath": "lesson-art/expert-pinyin-independence/shot-9.jpg",
-          "focalSubject": "balanced piles of practice and reference cards",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-4",
+          "cueText": "ҳар рӯз панҷ",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-4.jpg",
+          "focalSubject": "uncovered card beside notebook",
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     }
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "3d56ce59f87b2acbc61921fa6d172833eba8132f7bd95e0114d98507b9ba9313",
+    "sourceHash": "1ce1157371bbb779e87bbaab531f4f36d075e0ad3d0edf7cbd4f83e42942d313",
     "sourceEpisodeId": "expert-pinyin-independence",
     "language": "tg"
   }

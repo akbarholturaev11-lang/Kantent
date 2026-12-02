@@ -7,7 +7,7 @@
   "title": "Проверь активный словарь",
   "topic": "Проверь активный словарь",
   "durationTargetSec": 50,
-  "caption": "Знаешь тысячу слов, а говорить можешь?\nПрактический совет для изучающих китайский.",
+  "caption": "Знаешь тысячу слов, а говорить можешь?",
   "hashtags": [
     "#китайскийязык",
     "#HSK"
@@ -19,104 +19,59 @@
     {
       "id": "hook",
       "kind": "hook",
-      "headline": "Проверь активный словарь",
+      "headline": "Знаешь тысячу слов, а говорить можешь?",
       "narration": "Знаешь тысячу слов, а говорить можешь?",
-      "durationSec": 3,
+      "durationSec": 2,
       "captionStyleId": "headline",
       "expertShots": [
         {
           "id": "shot-1",
-          "cueText": "знаешь тысячу слов а",
+          "cueText": "знаешь тысячу слов",
           "assetPath": "lesson-art/expert-active-vocabulary/shot-1.jpg",
-          "focalSubject": "blank multiple choice worksheet and pencil",
-          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "focalSubject": "blank multiple choice worksheet",
+          "action": "Show the relevant editorial visual at this spoken cue",
           "headline": "Проверь активный словарь"
-        }
-      ]
-    },
-    {
-      "id": "problem",
-      "kind": "problem",
-      "headline": "Узнать слово в тесте и самому использовать его — разные задачи.",
-      "narration": "Узнать слово в тесте и самому использовать его — разные задачи. Проверь, что получается без списка готовых ответов.",
-      "durationSec": 11,
-      "captionStyleId": "pill",
-      "expertShots": [
-        {
-          "id": "shot-2",
-          "cueText": "узнать слово в тесте",
-          "assetPath": "lesson-art/expert-active-vocabulary/shot-2.jpg",
-          "focalSubject": "closed notebook beside a microphone",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-3",
-          "cueText": "проверь что получается без",
-          "assetPath": "lesson-art/expert-active-vocabulary/shot-3.jpg",
-          "focalSubject": "empty answer sheet on a study desk",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
         }
       ]
     },
     {
       "id": "solution",
       "kind": "solution",
-      "headline": "Выбери пять слов, которые считаешь знакомыми.",
-      "narration": "Выбери пять слов, которые считаешь знакомыми. С каждым придумай одно простое предложение из своей жизни. Произнеси предложения вслух, не подглядывая в учебник.",
-      "durationSec": 17,
+      "headline": "Проверь активный словарь",
+      "narration": "Выбери пять знакомых слов. Без учебника составь с ними пять предложений и произнеси вслух.",
+      "durationSec": 6,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-4",
-          "cueText": "выбери пять слов которые",
-          "assetPath": "lesson-art/expert-active-vocabulary/shot-4.jpg",
-          "focalSubject": "five blank flashcards arranged in a row",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-2",
+          "cueText": "выбери пять знакомых",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-2.jpg",
+          "focalSubject": "five blank cards in row",
+          "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
-          "id": "shot-5",
-          "cueText": "с каждым придумай одно",
-          "assetPath": "lesson-art/expert-active-vocabulary/shot-5.jpg",
-          "focalSubject": "everyday objects on a table",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-6",
-          "cueText": "произнеси предложения вслух не",
-          "assetPath": "lesson-art/expert-active-vocabulary/shot-6.jpg",
+          "id": "shot-3",
+          "cueText": "с ними пять",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-3.jpg",
           "focalSubject": "microphone and closed textbook",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     },
     {
       "id": "takeaway",
       "kind": "takeaway",
-      "headline": "Если не получается вспомнить слово, отметь его отдельно.",
-      "narration": "Если не получается вспомнить слово, отметь его отдельно. Затем проверь правильность предложений и повтори трудные места. Так ты увидишь, какие слова уже можешь использовать самостоятельно.",
-      "durationSec": 19,
+      "headline": "Проверь активный словарь",
+      "narration": "Так ты узнаешь, какие слова действительно умеешь использовать.",
+      "durationSec": 3,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-7",
-          "cueText": "если не получается вспомнить",
-          "assetPath": "lesson-art/expert-active-vocabulary/shot-7.jpg",
+          "id": "shot-4",
+          "cueText": "так ты узнаешь",
+          "assetPath": "lesson-art/expert-active-vocabulary/shot-4.jpg",
           "focalSubject": "one card set aside",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-8",
-          "cueText": "затем проверь правильность предложений",
-          "assetPath": "lesson-art/expert-active-vocabulary/shot-8.jpg",
-          "focalSubject": "two open notebooks for comparison",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-9",
-          "cueText": "так ты увидишь какие",
-          "assetPath": "lesson-art/expert-active-vocabulary/shot-9.jpg",
-          "focalSubject": "five organized cards in a neat stack",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     }

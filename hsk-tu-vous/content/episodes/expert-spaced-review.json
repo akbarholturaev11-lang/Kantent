@@ -7,7 +7,7 @@
   "title": "Повторяй по памяти",
   "topic": "Повторяй по памяти",
   "durationTargetSec": 50,
-  "caption": "Вчера выучил, сегодня уже забыл?\nПрактический совет для изучающих китайский.",
+  "caption": "Вчера выучил, сегодня уже забыл?",
   "hashtags": [
     "#китайскийязык",
     "#HSK"
@@ -19,104 +19,59 @@
     {
       "id": "hook",
       "kind": "hook",
-      "headline": "Повторяй по памяти",
+      "headline": "Вчера выучил, сегодня уже забыл?",
       "narration": "Вчера выучил, сегодня уже забыл?",
-      "durationSec": 3,
+      "durationSec": 2,
       "captionStyleId": "headline",
       "expertShots": [
         {
           "id": "shot-1",
-          "cueText": "вчера выучил сегодня уже",
+          "cueText": "вчера выучил сегодня",
           "assetPath": "lesson-art/expert-spaced-review/shot-1.jpg",
-          "focalSubject": "study cards on a wooden desk",
-          "action": "Show the distinct visual state corresponding to this spoken phrase",
+          "focalSubject": "study cards on desk",
+          "action": "Show the relevant editorial visual at this spoken cue",
           "headline": "Повторяй по памяти"
-        }
-      ]
-    },
-    {
-      "id": "problem",
-      "kind": "problem",
-      "headline": "Не проверяй слово только тогда, когда оно перед глазами.",
-      "narration": "Не проверяй слово только тогда, когда оно перед глазами. Закрой учебник и попробуй назвать его по памяти.",
-      "durationSec": 11,
-      "captionStyleId": "pill",
-      "expertShots": [
-        {
-          "id": "shot-2",
-          "cueText": "не проверяй слово только",
-          "assetPath": "lesson-art/expert-spaced-review/shot-2.jpg",
-          "focalSubject": "open book with blank page",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-3",
-          "cueText": "закрой учебник и попробуй",
-          "assetPath": "lesson-art/expert-spaced-review/shot-3.jpg",
-          "focalSubject": "closed book beside a card",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
         }
       ]
     },
     {
       "id": "solution",
       "kind": "solution",
-      "headline": "Сегодня сделай первую проверку после изучения.",
-      "narration": "Сегодня сделай первую проверку после изучения. Завтра повтори попытку до того, как откроешь список. Через три дня снова вспомни слово без подсказки.",
-      "durationSec": 17,
+      "headline": "Повторяй по памяти",
+      "narration": "Попробуй вспомнить новое слово без учебника сегодня, завтра, через три и через семь дней.",
+      "durationSec": 6,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-4",
-          "cueText": "сегодня сделай первую проверку",
-          "assetPath": "lesson-art/expert-spaced-review/shot-4.jpg",
-          "focalSubject": "morning light on one flashcard",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-2",
+          "cueText": "попробуй вспомнить новое",
+          "assetPath": "lesson-art/expert-spaced-review/shot-2.jpg",
+          "focalSubject": "closed book and cards",
+          "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
-          "id": "shot-5",
-          "cueText": "завтра повтори попытку до",
-          "assetPath": "lesson-art/expert-spaced-review/shot-5.jpg",
-          "focalSubject": "desk at dawn on a different day",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-6",
-          "cueText": "через три дня снова",
-          "assetPath": "lesson-art/expert-spaced-review/shot-6.jpg",
-          "focalSubject": "three small piles of blank cards",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-3",
+          "cueText": "завтра через три",
+          "assetPath": "lesson-art/expert-spaced-review/shot-3.jpg",
+          "focalSubject": "blank weekly planner",
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     },
     {
       "id": "takeaway",
       "kind": "takeaway",
-      "headline": "Через семь дней проверь его ещё раз в простом предложении.",
-      "narration": "Через семь дней проверь его ещё раз в простом предложении. Если слово не вспоминается, поставь его на более раннее повторение. Эти интервалы — удобный пример, а не обязательный график для всех слов.",
-      "durationSec": 19,
+      "headline": "Повторяй по памяти",
+      "narration": "Слово, которое не вспомнил, повтори раньше.",
+      "durationSec": 2,
       "captionStyleId": "pill",
       "expertShots": [
         {
-          "id": "shot-7",
-          "cueText": "через семь дней проверь",
-          "assetPath": "lesson-art/expert-spaced-review/shot-7.jpg",
-          "focalSubject": "weekly planner with completely blank squares",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-8",
-          "cueText": "если слово не вспоминается",
-          "assetPath": "lesson-art/expert-spaced-review/shot-8.jpg",
-          "focalSubject": "one card moved to the front of a stack",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
-        },
-        {
-          "id": "shot-9",
-          "cueText": "эти интервалы удобный пример",
-          "assetPath": "lesson-art/expert-spaced-review/shot-9.jpg",
-          "focalSubject": "organized study cards beside a blank planner",
-          "action": "Show the distinct visual state corresponding to this spoken phrase"
+          "id": "shot-4",
+          "cueText": "слово которое не",
+          "assetPath": "lesson-art/expert-spaced-review/shot-4.jpg",
+          "focalSubject": "single difficult card separated",
+          "action": "Show the relevant editorial visual at this spoken cue"
         }
       ]
     }

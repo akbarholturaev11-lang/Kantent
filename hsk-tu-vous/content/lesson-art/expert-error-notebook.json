@@ -6,47 +6,27 @@
     {
       "name": "shot-1",
       "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of open workbook and red pencil. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+      "prompt": "Vertical documentary editorial shot of workbook and red pencil. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
     },
     {
       "name": "shot-2",
       "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of stack of completed blank worksheets. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+      "prompt": "Vertical documentary editorial shot of one marked card separate from stack. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
     },
     {
       "name": "shot-3",
       "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of notebook with a red paper marker. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+      "prompt": "Vertical documentary editorial shot of two blank cards side by side. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
     },
     {
       "name": "shot-4",
       "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of one marked card separated from stack. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+      "prompt": "Vertical documentary editorial shot of notebook under morning light. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
     },
     {
       "name": "shot-5",
       "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of two blank cards side by side. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
-    },
-    {
-      "name": "shot-6",
-      "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of one card covered by another. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
-    },
-    {
-      "name": "shot-7",
-      "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of same notebook under morning light. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
-    },
-    {
-      "name": "shot-8",
-      "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of two cards aligned for comparison. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
-    },
-    {
-      "name": "shot-9",
-      "aspectRatio": "9:16",
-      "prompt": "Vertical documentary editorial shot of phone with blank dark screen beside review notebook. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
+      "prompt": "Vertical documentary editorial shot of phone with dark screen beside review notebook. Clear distinct framing and natural light; no legible writing, logos or recognizable faces."
     }
   ]
 }
