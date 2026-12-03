@@ -3,7 +3,7 @@
   "decidedOn": "2026-12-02",
   "status": "editorial-draft-not-production-ready",
   "purpose": "Owner-approved additional fourth format, never a replacement for existing advertisements.",
-  "policy": "Editorial briefs only. Expand into source-verified localized production scripts without changing the ten topics or order; ending policy lives in creative-formats.json#expertPolicy. No media or publishing approval.",
+  "policy": "Preserve the original ten editorial briefs and their order. The appended owner-requested 100-day plan is exact Uzbek editorial input, not a completed RU/TJ script. Expand each topic-plan into source-verified localized drafts before media preparation; its format and final phrase are source metadata, not permission to change the canonical Expert presentation or no-CTA rule. Before/after stories are illustrative unless independently verified. No media or publishing approval.",
   "items": [
     {
       "id": "expert-real-conversation",
@@ -188,6 +188,1406 @@
         "brandClosing": "Барои ҳамин ман HSK AI-ро сохтам, то омӯзиш ва амалияро якҷо кунам."
       },
       "closingMode": "natural-brand-mention"
+    },
+    {
+      "id": "expert-100day-001",
+      "order": 11,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 1,
+        "topic": "Хитой тилини қанча вақтда ўрганиш мумкин?",
+        "hook": "Хитой тилини ўрганишга неча йил керак?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Қанча вақтинг борлигини менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-002",
+      "order": 12,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 2,
+        "topic": "Бир вақтда кўп дарслик ва иловадан фойдаланиш хатоси",
+        "hook": "Телефонингда бешта илова бор, натижа-чи?",
+        "format": "Рўйхат",
+        "finalPhrase": "Қайсидан бошлашни билмасанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-003",
+      "order": 13,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 3,
+        "topic": "Бўш вақти йўқ талабанинг ўқиш тартибини ўзгартириши",
+        "hook": "Унинг ўқишга умуман вақти йўқ эди.",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Сенда ҳам шундай муаммо бўлса, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-004",
+      "order": 14,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 4,
+        "topic": "HSK AI дарслари қандай тайёрланади?",
+        "hook": "Битта дарс ортида нима бор?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Дарсларни кўрмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-005",
+      "order": 15,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 5,
+        "topic": "Хитойга боришнинг ўзи тил ўрганиш учун етарлими?",
+        "hook": "Хитойда яшаб ҳам хитойча билмаслик мумкин.",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Хитойга кетишни режалаштирган бўлсанг, ёз.",
+        "star": true
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-006",
+      "order": 16,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 6,
+        "topic": "Устозсиз тил ўрганиб бўлмайди деган миф",
+        "hook": "Устозинг бўлмаса, ўрганолмайсанми?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Мустақил бошламоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-007",
+      "order": 17,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 7,
+        "topic": "HSK 4 учун қанча вақт керак?",
+        "hook": "HSK 4 га қанча вақтда етасан?",
+        "format": "Рўйхат",
+        "finalPhrase": "Ҳозирги даражангни менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-008",
+      "order": 18,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 8,
+        "topic": "Хитойча сўзларнинг тўғри таржимасини текшириш жараёни",
+        "hook": "Битта нотўғри таржима сени чалғитиши мумкин.",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Тушунмаган сўзинг бўлса, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-009",
+      "order": 19,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 9,
+        "topic": "Фақат осон мавзуларни ўрганиш хатоси",
+        "hook": "Ўқиётгандексан, лекин олдинга силжимаяпсан.",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Қайси мавзуда тўхтаб қолганингни ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-010",
+      "order": 20,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 10,
+        "topic": "Ресторанда буюртма беришда қийналган талаба",
+        "hook": "Овқат буюртма қилиш ҳам муаммо эди.",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Шундай вазиятларга тайёрланмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-011",
+      "order": 21,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 11,
+        "topic": "Нега HSK AI дарсларида интерактив машқлар бор?",
+        "hook": "Нега фақат видео кўриш етарли эмас?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Машқларни синамоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-012",
+      "order": 22,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 12,
+        "topic": "Хитой тилини ўрганиш учун албатта қиммат курс керакми?",
+        "hook": "Қиммат курс ҳар доим яхшими?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Бюджетингга мос йўл излаётган бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-013",
+      "order": 23,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 13,
+        "topic": "Хитойча телефон суҳбатига тайёрланиш",
+        "hook": "Телефон жиринглади, у нима дейишни билмади.",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Телефонда гаплашиш қийин бўлса, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-014",
+      "order": 24,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 14,
+        "topic": "Иероглифларни қисмларга ажратиб тушуниш",
+        "hook": "Бу белгилар шунчаки чизиқлар эмас.",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Қийин иероглифингни менга юбор.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-015",
+      "order": 25,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 15,
+        "topic": "Бир кун дарс қолдириб, ўқишни бутунлай ташлаш хатоси",
+        "hook": "Бир кун ўқимадинг. Энди ҳаммасини ташлайсанми?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Ўқишга қайтишни истасанг, ёз.",
+        "star": true
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-016",
+      "order": 26,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 16,
+        "topic": "Фақат таржимонга ишониб қолиш хатоси",
+        "hook": "Телефонинг ўчса, қандай гаплашасан?",
+        "format": "Саҳнача",
+        "finalPhrase": "Мустақил гаплашишни истасанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-017",
+      "order": 27,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 17,
+        "topic": "Хитойлик сотувчи билан савдолашишни ўрганган харидор",
+        "hook": "Нархни тушириш учун нима дейиш керак?",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Савдо учун хитойча керак бўлса, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-018",
+      "order": 28,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 18,
+        "topic": "Хитой тилини ўрганиш учун алоҳида қобилият керакми?",
+        "hook": "Сенда тил ўрганиш қобилияти йўқми?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Нимада қийналаётганингни менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-019",
+      "order": 29,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 19,
+        "topic": "HSK AI учун реал ҳаётга мос диалог танлаш",
+        "hook": "Нега айнан шу гапни ўрганишинг керак?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Қайси вазият учун диалог кераклигини ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-020",
+      "order": 30,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 20,
+        "topic": "Хитойча гапларни эшитиб тушунишни қандай яхшилаш мумкин?",
+        "hook": "Сўзларни биласан, лекин эшитганда тушунмайсанми?",
+        "format": "Рўйхат",
+        "finalPhrase": "Эшитишда қийналсанг, менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-021",
+      "order": 31,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 21,
+        "topic": "Метродан мустақил фойдаланишни ўрганган талаба",
+        "hook": "Нотўғри бекатда тушиб қолсанг, нима қиласан?",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Хитойда йўл топишни ўрганмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-022",
+      "order": 32,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 22,
+        "topic": "HSK AI машқларини телефонда синаш жараёни",
+        "hook": "Дарсни телефонда ўқиш қанчалик қулай?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Ўзинг синаб кўрмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-023",
+      "order": 33,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 23,
+        "topic": "Дарс пайтида ижтимоий тармоқларга чалғиш хатоси",
+        "hook": "Беш дақиқа TikTok, қарасанг бир соат.",
+        "format": "Саҳнача",
+        "finalPhrase": "Диққатингни жамлашда қийналсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-024",
+      "order": 34,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 24,
+        "topic": "HSK AI'нинг $7,90 лик ойлик обунаси нимани беради?",
+        "hook": "Ойига 8 долларга нимани оласан?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Ичида нималар борлигини билмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-025",
+      "order": 35,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 25,
+        "topic": "Хитойга кетишдан олдин нималарни ўрганиш керак?",
+        "hook": "Хитойга кетишдан олдин буларни билиб ол.",
+        "format": "Рўйхат",
+        "finalPhrase": "Хитойга кетадиган бўлсанг, менга ёз.",
+        "star": true
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-026",
+      "order": 36,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 26,
+        "topic": "Хитой тилини нолдан нимадан бошлаш керак?",
+        "hook": "Бошида нимани ўрганишинг жуда муҳим.",
+        "format": "Рўйхат",
+        "finalPhrase": "Нолдан бошлаётган бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-027",
+      "order": 37,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 27,
+        "topic": "Кунига жуда кўп мавзу ўрганиш хатоси",
+        "hook": "Кўпроқ ўқиш ҳар доим яхшироқ эмас.",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Ўқиш режангни менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-028",
+      "order": 38,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 28,
+        "topic": "Хитойча менюни мустақил ўқишга ўтиш",
+        "hook": "Ҳар сафар менюни таржима қилишдан чарчадингми?",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Меню ўқишни ўрганмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-029",
+      "order": 39,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 29,
+        "topic": "HSK AI дарсларининг қийинлик даражаси қандай белгиланади?",
+        "hook": "Нега баъзи дарслар сенга қийин туюлади?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Даражангни танлашда қийналсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-030",
+      "order": 40,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 30,
+        "topic": "Хитой тили дунёдаги энг қийин тилми?",
+        "hook": "Ростдан ҳам хитой тили шунчалик қийинми?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Сени нима қўрқитаётганини ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-031",
+      "order": 41,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 31,
+        "topic": "Грамматикани тушунмасдан қоидаларни ёдлаш хатоси",
+        "hook": "Қоидани биласан, лекин қўллай олмайсан.",
+        "format": "Саҳнача",
+        "finalPhrase": "Қайси қоидада қийналаётганингни ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-032",
+      "order": 42,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 32,
+        "topic": "Хитой тилини ўрганиш учун ноутбук керакми?",
+        "hook": "Чўнтагингда бутун ўқув маркази бўлиши мумкин.",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Телефонда ўрганмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-033",
+      "order": 43,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 33,
+        "topic": "Хитойча манзилни тушунмайдиган талабанинг таксидаги вазияти",
+        "hook": "Ҳайдовчи сени тушунмаса, нима қиласан?",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Таксида гаплашишни ўрганмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-034",
+      "order": 44,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 34,
+        "topic": "HSK AI учун аудиоларни текшириш жараёни",
+        "hook": "Нотўғри аудио сени нотўғри ўргатади.",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Талаффуз бўйича саволинг бўлса, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-035",
+      "order": 45,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 35,
+        "topic": "Хитой тилини ўрганишда мотивацияга қарам бўлиш хатоси",
+        "hook": "Мотивациянг йўқолса, орзунг ҳам йўқоладими?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Ўқишни одатга айлантирмоқчи бўлсанг, ёз.",
+        "star": true
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-036",
+      "order": 46,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 36,
+        "topic": "HSK 3 ва HSK 4 ўртасидаги фарқ",
+        "hook": "Кейинги даражага ўтишга тайёрмисан?",
+        "format": "Рўйхат",
+        "finalPhrase": "Қайси даражада эканингни ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-037",
+      "order": 47,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 37,
+        "topic": "Катта ёшда янги тил ўрганиб бўлмайди деган миф",
+        "hook": "Тил ўрганиш учун кеч қолдингми?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Қачон бошламоқчи эканингни ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-038",
+      "order": 48,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 38,
+        "topic": "Хитойча хабар ёзишда қийналадиган инсоннинг ўзгариши",
+        "hook": "Битта хабар ёзишга ўн дақиқа кетяптими?",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Хитойча ёзишни ўрганмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-039",
+      "order": 49,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 39,
+        "topic": "HSK AI луғатида мисол гаплар нима учун керак?",
+        "hook": "Таржиманинг ўзи баъзан етарли эмас.",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Қийин сўзингни менга юбор.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-040",
+      "order": 50,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 40,
+        "topic": "Йиллик ва ойлик обуна: қайси бири фойдали?",
+        "hook": "Ҳар ой тўлаш ҳақиқатан арзонроқми?",
+        "format": "Рўйхат",
+        "finalPhrase": "Қайси тариф мослигини билмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-041",
+      "order": 51,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 41,
+        "topic": "Кунига 10 дақиқа ўқишдан фойда борми?",
+        "hook": "Ўн дақиқани ҳам бекорга ўтказяпсанми?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Кунлик бўш вақтингни менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-042",
+      "order": 52,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 42,
+        "topic": "HSK AI'да ўқиш натижаларини қандай кузатиш мумкин?",
+        "hook": "Ҳақиқатан ривожланаётганингни қаердан биласан?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Натижангни кузатмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-043",
+      "order": 53,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 43,
+        "topic": "Хитойлик етказиб берувчи билан мулоқотга тайёрланиш",
+        "hook": "Нотўғри тушуниш савдода қимматга тушиши мумкин.",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Бизнес учун хитойча керак бўлса, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-044",
+      "order": 54,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 44,
+        "topic": "Хитой тилини фақат сериал кўриб ўрганиш мумкинми?",
+        "hook": "Юзта сериал кўриб, тил ўрганса бўладими?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Қандай ўрганаётганингни менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-045",
+      "order": 55,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 45,
+        "topic": "Ўз натижангни бошқаларники билан солиштириш хатоси",
+        "hook": "У сендан тезроқ ўрганяпти. Хўш, нима бўпти?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Ўзингга мос режа керак бўлса, ёз.",
+        "star": true
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-046",
+      "order": 56,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 46,
+        "topic": "Хитой тилини дўст билан ўрганишнинг фойдаси",
+        "hook": "Бирга ўқисанг, ташлаб кетиш қийинроқ бўлиши мумкин.",
+        "format": "Рўйхат",
+        "finalPhrase": "Ўқиш учун шеригинг борми? Менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-047",
+      "order": 57,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 47,
+        "topic": "Янги сўзларни фақат битта мавзуда ўрганиш хатоси",
+        "hook": "Бир хил машқдан ташқарида ҳам тушуняпсанми?",
+        "format": "Саҳнача",
+        "finalPhrase": "Сўзларни турли вазиятларда машқ қилмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-048",
+      "order": 58,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 48,
+        "topic": "Хитой университетида ўқитувчига савол беришга тайёрланиш",
+        "hook": "Тушунмадинг, лекин савол беришга қийналяпсан.",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Хитойда ўқимоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-049",
+      "order": 59,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 49,
+        "topic": "HSK AI машқларида расмлардан қандай фойдаланилади?",
+        "hook": "Расмга қараб хитойча сўзни айта оласанми?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Шу усулни синамоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-050",
+      "order": 60,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 50,
+        "topic": "Бепул материаллар билан пуллик платформанинг фарқи",
+        "hook": "Интернетда ҳаммаси бепул. Унда нега пул тўлаймиз?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Қайси йўл сенга мослигини билмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-051",
+      "order": 61,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 51,
+        "topic": "Хитой тилини ўрганишда инглиз тилини билиш шартми?",
+        "hook": "Инглизча билмайсан. Хитойча ўргана оласанми?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Қайси тилда ўрганишни хоҳлашингни ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-052",
+      "order": 62,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 52,
+        "topic": "Фақат тест ишлаб, бошқа машқларни ташлаб кетиш хатоси",
+        "hook": "Тестдан ўтдинг. Лекин билиминг қанчалик мустаҳкам?",
+        "format": "Саҳнача",
+        "finalPhrase": "Қандай машқ қилаётганингни менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-053",
+      "order": 63,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 53,
+        "topic": "Хитойлик хона шериги билан мулоқот қилишга ўрганиш",
+        "hook": "Бир хонада яшайсиз, лекин гаплашолмайсиз.",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Шундай вазиятда бўлсанг, менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-054",
+      "order": 64,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 54,
+        "topic": "HSK AI'да AI билан суҳбат машқи қандай ўтади?",
+        "hook": "Гаплашиш учун шерик тополмаяпсанми?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Суҳбатни машқ қилмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-055",
+      "order": 65,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 55,
+        "topic": "Хитой тилини билиш автоматик равишда юқори даромад келтирадими?",
+        "hook": "Хитойча билсанг, бой бўласанми?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Хитой тилини нима учун ўрганаётганингни ёз.",
+        "star": true
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-056",
+      "order": 66,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 56,
+        "topic": "Нега хитойликлар жуда тез гапираётгандек туюлади?",
+        "hook": "Нега уларнинг гаплари бир-бирига қўшилиб кетади?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Эшитишни машқ қилмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-057",
+      "order": 67,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 57,
+        "topic": "Хитойча ҳар бир гапни сўзма-сўз таржима қилиш хатоси",
+        "hook": "Ҳар бир сўзни тушундинг, гапни эса йўқ.",
+        "format": "Саҳнача",
+        "finalPhrase": "Тушунмаган гапингни менга юбор.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-058",
+      "order": 68,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 58,
+        "topic": "Хитойча онлайн харид қилишга ўрганган талаба",
+        "hook": "Товарни олмоқчисан, лекин тавсифини тушунмайсан.",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Хитойдан харид қилмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-059",
+      "order": 69,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 59,
+        "topic": "HSK AI дарсларида сўзлар қандай танланади?",
+        "hook": "Ўрганаётган сўзларинг ҳаётда керак бўладими?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Қандай сўзлар кераклигини менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-060",
+      "order": 70,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 60,
+        "topic": "Хитой тилини уйқуда аудио эшитиб ўрганиш мумкинми?",
+        "hook": "Ухлаб ётиб тил ўрганса бўладими?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Ўрганиш усулингни менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-061",
+      "order": 71,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 61,
+        "topic": "HSK имтиҳонига тайёр эканингни қандай билиш мумкин?",
+        "hook": "Имтиҳонга тайёрмисан ёки шундай деб ўйлаяпсанми?",
+        "format": "Рўйхат",
+        "finalPhrase": "Қайси имтиҳонга тайёрланаётганингни ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-062",
+      "order": 72,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 62,
+        "topic": "Таржимани доим она тилидан бошлаш хатоси",
+        "hook": "Нега жавоб беришдан олдин узоқ ўйланасан?",
+        "format": "Саҳнача",
+        "finalPhrase": "Тезроқ жавоб беришни ўрганмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-063",
+      "order": 73,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 63,
+        "topic": "Хитойда шифохонага боришга тил жиҳатидан тайёрланиш",
+        "hook": "Касал бўлсанг, шифокорга қандай тушунтирасан?",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Керакли ибораларни билмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-064",
+      "order": 74,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 64,
+        "topic": "HSK AI'да янги функцияни чиқаришдан олдин текшириш",
+        "hook": "Янги функция сенга ҳақиқатан ёрдам берадими?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Қандай функция кераклигини менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-065",
+      "order": 75,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 65,
+        "topic": "Ҳар куни соатлаб ўқиш шарт деган миф",
+        "hook": "Бутун кунингни тил ўрганишга сарфлашинг шарт эмас.",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Кун тартибингга мос усул керак бўлса, ёз.",
+        "star": true
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-066",
+      "order": 76,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 66,
+        "topic": "Хитой тилида қанча сўз билиш етарли?",
+        "hook": "Гаплашиш учун нечта сўз билиш керак?",
+        "format": "Рўйхат",
+        "finalPhrase": "Мақсадингни менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-067",
+      "order": 77,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 67,
+        "topic": "Ўз овозини эшитиб текширмаслик хатоси",
+        "hook": "Ўзингнинг хитойча талаффузингни эшитиб кўрганмисан?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Талаффузингдаги муаммони менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-068",
+      "order": 78,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 68,
+        "topic": "Хитойда ижара уй қидиришга тайёрланиш",
+        "hook": "Уй топдинг, лекин шартларини тушунмадинг.",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Ижара учун хитойча керак бўлса, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-069",
+      "order": 79,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 69,
+        "topic": "HSK AI дарсларида грамматика қандай тушунтирилади?",
+        "hook": "Мураккаб қоидани оддий мисолда тушунса бўладими?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Тушунмаган қоиданги бўлса, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-070",
+      "order": 80,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 70,
+        "topic": "AI ҳақиқий хитой тили устозини тўлиқ алмаштира оладими?",
+        "hook": "Сунъий интеллект устознинг ўрнини боса оладими?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "AI билан ўқишга қизиқсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-071",
+      "order": 81,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 71,
+        "topic": "Хитой тилини ўрганишда танаффусдан кейин қаердан бошлаш керак?",
+        "hook": "Бир ой ўқимадинг. Энди нимадан бошлайсан?",
+        "format": "Рўйхат",
+        "finalPhrase": "Қаерда тўхтаганингни менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-072",
+      "order": 82,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 72,
+        "topic": "Савол бериш ўрнига тушунгандек бош ирғаш хатоси",
+        "hook": "Тушунмадинг, лекин тушундим дединг.",
+        "format": "Саҳнача",
+        "finalPhrase": "Қайта сўрашни ўрганмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-073",
+      "order": 83,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 73,
+        "topic": "Хитойча иш суҳбатига тайёрланаётган инсон",
+        "hook": "Эртага хитойча суҳбат. Ўзингни таништира оласанми?",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Иш суҳбатига тайёрланаётган бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-074",
+      "order": 84,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 74,
+        "topic": "HSK AI'да фойдаланувчилар фикри асосида дарсларни яхшилаш",
+        "hook": "Сенга ноқулай бўлган дарсни ўзгартириш мумкин.",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Нимани яхшилашимиз кераклигини ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-075",
+      "order": 85,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 75,
+        "topic": "Хитой тилини ўрганишга кетган пул ва вақтни ҳисоблаш",
+        "hook": "Хитой тилини ўрганиш аслида қанчага тушади?",
+        "format": "Рўйхат",
+        "finalPhrase": "Бюджетингни айт, вариантларни кўриб чиқамиз.",
+        "star": true
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-076",
+      "order": 86,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 76,
+        "topic": "Хитой тилини ўрганишда қайси кўникмадан бошлаш керак?",
+        "hook": "Ўқиш, эшитиш ёки гапириш — қайсидан бошлайсан?",
+        "format": "Рўйхат",
+        "finalPhrase": "Мақсадингни менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-077",
+      "order": 87,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 77,
+        "topic": "Доим янги мавзуга ўтиб, ўзини текширмаслик хатоси",
+        "hook": "Ўрганяпсан, лекин қанчасини ҳақиқатан биласан?",
+        "format": "Саҳнача",
+        "finalPhrase": "Билимингни текширмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-078",
+      "order": 88,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 78,
+        "topic": "Хитойда банк картасини очишга тайёрланаётган талаба",
+        "hook": "Банкка кирдинг. Энди нима дейсан?",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Банкда ишлатиладиган иборалар керак бўлса, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-079",
+      "order": 89,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 79,
+        "topic": "HSK AI'да диалогдан машққа ўтиш жараёни",
+        "hook": "Битта диалогдан қанча нарса ўрганиш мумкин?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Диалог орқали ўрганмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-080",
+      "order": 90,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 80,
+        "topic": "Хитой тилини ўрганиш учун Хитойга бориш шартми?",
+        "hook": "Хитойга бормасдан хитойча ўргана оласанми?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Қаердан ўрганаётганингни менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-081",
+      "order": 91,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 81,
+        "topic": "Хитой тилида акцент билан гапириш муаммоми?",
+        "hook": "Акцентинг борлиги учун гапиришдан уяласанми?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Талаффуз бўйича саволинг бўлса, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-082",
+      "order": 92,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 82,
+        "topic": "Реал мақсадсиз ўқишни бошлаш хатоси",
+        "hook": "Нима учун ўқиётганингни ўзинг биласанми?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Асосий мақсадингни менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-083",
+      "order": 93,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 83,
+        "topic": "Хитойлик дўстининг ҳазилларини тушунишга ўрганиш",
+        "hook": "Ҳамма куляпти, сен эса тушунмадинг.",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Кундалик хитойчага қизиқсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-084",
+      "order": 94,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 84,
+        "topic": "HSK AI дарсларини турли даражаларда текшириш",
+        "hook": "Жуда осон дарс ҳам муаммо бўлиши мумкин.",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Дарслар сенга қанчалик мослигини ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-085",
+      "order": 95,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 85,
+        "topic": "Хитой тилини уч ойда мукаммал ўрганиш ваъдалари",
+        "hook": "Уч ойда хитойча? Сен бунга ишонасанми?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Реал ўқиш режаси керак бўлса, ёз.",
+        "star": true
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-086",
+      "order": 96,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 86,
+        "topic": "Хитой тилини иш ёки ўқиш билан бирга ўрганиш",
+        "hook": "Кунинг банд бўлса ҳам ўрганиш мумкинми?",
+        "format": "Рўйхат",
+        "finalPhrase": "Кун тартибингни менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-087",
+      "order": 97,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 87,
+        "topic": "Фақат таниш овоздаги аудиоларни эшитиш хатоси",
+        "hook": "Устозингни тушунасан, бошқаларни-чи?",
+        "format": "Саҳнача",
+        "finalPhrase": "Эшитиш қобилиятингни яхшиламоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-088",
+      "order": 98,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 88,
+        "topic": "Хитойча етказиб бериш хизмати билан мулоқот қилиш",
+        "hook": "Курьер қўнғироқ қилди. Нима деб жавоб берасан?",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Шу вазиятда қийналсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-089",
+      "order": 99,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 89,
+        "topic": "HSK AI'да дарс давомийлигини танлаш жараёни",
+        "hook": "Нега дарслар ҳаддан ташқари узун бўлмаслиги керак?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Қанча дақиқалик дарс сенга қулайлигини ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-090",
+      "order": 100,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 90,
+        "topic": "Қиммат дарслик сотиб олишнинг ўзи натижа берадими?",
+        "hook": "Қиммат китоб сотиб олдинг. Кейин-чи?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Қандай материаллардан фойдаланаётганингни ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-091",
+      "order": 101,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 91,
+        "topic": "Хитой тилида мустақил фикрлашни қандай бошлаш мумкин?",
+        "hook": "Ичингда хитойча ўйлаб кўрганмисан?",
+        "format": "Рўйхат",
+        "finalPhrase": "Буни машқ қилмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-092",
+      "order": 102,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 92,
+        "topic": "Ҳар бир нотаниш сўзда матн ўқишни тўхтатиш хатоси",
+        "hook": "Битта сўзни билмадинг. Бутун матнни ташлайсанми?",
+        "format": "Саҳнача",
+        "finalPhrase": "Ўқишда қийналсанг, менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-093",
+      "order": 103,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 93,
+        "topic": "Хитойча тақдимот қилишга тайёрланган талаба",
+        "hook": "Аудитория олдида хитойча гапира оласанми?",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Тақдимотга тайёрланаётган бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-094",
+      "order": 104,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 94,
+        "topic": "HSK AI'да нотўғри жавобдан кейинги тушунтириш",
+        "hook": "Хато қилдинг. Лекин нега хато қилганингни биласанми?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Қийин саволингни менга юбор.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-095",
+      "order": 105,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 95,
+        "topic": "Хитой тилини бошлаш учун идеал вақтни кутиш",
+        "hook": "Бир йил олдин бошлаганингда, ҳозир қаерда бўлардин?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Бугун бошламоқчи бўлсанг, менга ёз.",
+        "star": true
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-096",
+      "order": 106,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 96,
+        "topic": "HSK имтиҳони олдидан ҳаяжонни қандай камайтириш мумкин?",
+        "hook": "Билиминг бор, лекин имтиҳондан қўрқяпсанми?",
+        "format": "Рўйхат",
+        "finalPhrase": "Қайси имтиҳонга тайёрланаётганингни ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-097",
+      "order": 107,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 97,
+        "topic": "Ўрганиш режасини ҳар ҳафта ўзгартириш хатоси",
+        "hook": "Ҳар душанба янги режа. Натижа қани?",
+        "format": "Саҳнача",
+        "finalPhrase": "Барқарор режа тузишни истасанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-098",
+      "order": 108,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 98,
+        "topic": "Хитойда йўқолган буюмини сўраб топишга тайёрланган талаба",
+        "hook": "Телефонинг йўқолди. Қандай ёрдам сўрайсан?",
+        "format": "Олдин / кейин",
+        "finalPhrase": "Шундай ибораларни ўрганмоқчи бўлсанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-099",
+      "order": 109,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 99,
+        "topic": "HSK AI'да бутун ўқиш жараёни қандай боғланган?",
+        "hook": "Бугунги дарсинг эртанги дарсга қандай ёрдам беради?",
+        "format": "Жараён + овоз",
+        "finalPhrase": "Тизимли ўрганишни истасанг, ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
+    },
+    {
+      "id": "expert-100day-100",
+      "order": 110,
+      "editorialStatus": "topic-plan",
+      "sourceUz": {
+        "day": 100,
+        "topic": "Тил ўрганишда тезликми ёки барқарорлик муҳим?",
+        "hook": "Тез бошлаш муҳимми ёки охирига етишми?",
+        "format": "Камерага гапириш",
+        "finalPhrase": "Ўзингнинг мақсадингни менга ёз.",
+        "star": false
+      },
+      "closingMode": "practical-conclusion-only"
     }
   ]
 }

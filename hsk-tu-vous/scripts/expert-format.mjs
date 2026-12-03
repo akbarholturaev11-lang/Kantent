@@ -21,8 +21,8 @@ export function validateExpertFoundation(calendar, policy, source) {
       if(policy.productionEnabled&&(!["ru","tg"].every(l=>/^[a-f0-9]{64}$/.test(proof?.firstPreviewHashes?.[l]??""))||!proof?.firstPreviewOwnerWording?.trim()))errors.push("Expert production requires both first preview hashes and owner approval");
     }
   }
-  if (source?.schemaVersion !== 1 || !Array.isArray(source.items) || source.items.length !== 10 || queue.items.length !== 10) return [...errors, "Expected exactly ten owner-approved expert briefs"];
-  const used = new Set((calendar.items ?? []).map(x => x.id)),reservedDates=new Set();
+  if (source?.schemaVersion !== 1 || !Array.isArray(source.items) || source.items.length < 10 || queue.items.length !== source.items.length) return [...errors, "Expert queue must include the ten original briefs and match every source item; no maximum size"];
+  const used = new Set((calendar.items ?? []).map(x => x.id)),reservedDates=new Set(),planDays=new Set();
   for (const [i, row] of queue.items.entries()) {
     const brief = source.items[i];
     if (!ID.test(row?.id ?? "") || used.has(row.id) || row.order !== i + 1 || !["queued","reserved"].includes(row.status) || (row.status==="queued"&&(row.date!==null||row.reservation)) || brief?.id !== row.id || brief.order !== row.order) errors.push("Invalid/duplicate or prematurely scheduled expert row " + (i + 1));
@@ -30,6 +30,15 @@ export function validateExpertFoundation(calendar, policy, source) {
     if(row?.status==="reserved")try{if(reservedDates.has(row.date))throw Error("Duplicate Expert date");validateExpertReservation(row,calendar);reservedDates.add(row.date);}catch(error){errors.push(error.message);}
     const brand = [8,10].includes(i+1);
     if (brief?.closingMode !== (brand ? "natural-brand-mention" : "practical-conclusion-only")) errors.push("Invalid expert ending " + (i+1));
+    if (brief?.sourceUz?.day !== undefined || brief?.editorialStatus === "topic-plan") {
+      const plan=brief.sourceUz??{};
+      if (i<10 || !Number.isSafeInteger(plan.day) || plan.day<1 || planDays.has(plan.day) || !["topic","hook","format","finalPhrase"].every(k=>typeof plan[k]==="string"&&plan[k].trim()) || plan.hook?.trim().split(/\s+/).length>10 || typeof plan.star!=="boolean") errors.push("Invalid exact Expert topic plan "+(i+1));
+      planDays.add(plan.day);
+    }
+    if (brief?.editorialStatus === "topic-plan") {
+      if(i<10 || brief.ru || brief.tg) errors.push("Unexpanded Expert plan must not masquerade as localized source "+(i+1));
+      continue;
+    }
     for (const locale of ["ru","tg"]) {
       const draft = brief?.[locale];
       if (!draft?.hook?.trim() || !draft?.body?.trim() || Boolean(draft.brandClosing?.trim()) !== brand || Object.hasOwn(draft ?? {}, "cta")) errors.push("Incomplete expert draft " + (i+1) + "/" + locale);
@@ -82,6 +91,8 @@ export function expertPreflight(calendar, policy, source, selector, languages, p
   const row=automatic?(eligible.filter(r=>r.status==="reserved").sort((a,b)=>a.date.localeCompare(b.date))[0]??eligible.find(r=>r.status==="queued")):DATE.test(selector)?rows.find(r=>r.date===selector):rows.find(r=>r.id===selector);
   if(row&&records.some(r=>r.content?.type==="expert"&&r.content.id===row.id&&languages.includes(r.content.language)&&["scheduled","processing","published","pending"].includes(r.status)))return {stage:"expert-publication-reconciliation-required",contentId:row.id,date:row.date,publishing:"nothing was published",nextAgentAction:"Read verified existing receipts; no new media or post for a protected language. Use explicit single-language selection only for an unposted locale."};
   if (!row) return {stage:"expert-slot-unassigned",selector,publishing:"nothing was published",nextAgentAction:"No expert video is registered for this selection. Do not select or replace a primary video."};
+  const brief=source.items.find(b=>b.id===row.id);
+  if(brief?.editorialStatus==="topic-plan")return {stage:"expert-authoring-required",contentId:row.id,date:row.date,languages,sourceUz:brief.sourceUz,independentPrimaryQueue:true,productionEnabled:policy.productionEnabled,publicationEnabled:policy.publicationEnabled,publishing:"nothing was published",nextAgentAction:"Expand this exact topic into verified RU/TJ briefs and normal localized episode sources with shared frame manifest before media preparation. Preserve original Uzbek plan metadata; verify actual facts and do not invent customer outcomes. The Expert no-CTA rule and presentation remain in force unless separately migrated."};
   return {...expertVoicePreflight(profiles,languages),contentId:row.id,date:row.date,languages,
     independentPrimaryQueue:true,
     productionEnabled:policy.productionEnabled,publicationEnabled:policy.publicationEnabled,publishing:"nothing was published"};

@@ -5,9 +5,10 @@ import { expertPreflight, validateExpertFoundation, isExpertRequest, expertVoice
 const read = f => JSON.parse(readFileSync(new URL("../content/"+f,import.meta.url),"utf8"));
 const calendar=read("calendar.json"), policy=read("creative-formats.json").expertPolicy, source=read("expert-videos-20261202.json");
 const profiles={ru:read("expert-voice-profile.json"),tg:read("locales/tg/expert-voice-profile.json")};
-test("ten additional briefs, primary schedule untouched and no date reservation",()=>{
+test("expandable Expert briefs, primary schedule untouched and no date reservation",()=>{
  assert.deepEqual(validateExpertFoundation(calendar,policy,source),[]);
- assert.equal(calendar.expertQueue.items.length,10);
+ assert.ok(calendar.expertQueue.items.length>=110);
+ assert.equal(calendar.expertQueue.items.length,source.items.length);
  assert.equal(calendar.weeklySchedule.days.length,7);
  assert.deepEqual(calendar.weeklySchedule.days.map(x=>x.contentType),["lesson","advertisement","lesson","advertisement","lesson","series-part","series-part"]);
  assert.ok(calendar.expertQueue.items.every(x=>x.date===null));
@@ -51,4 +52,26 @@ test("automatic Expert selection skips existing receipt and exact protected lang
  assert.equal(exact.stage,"expert-publication-reconciliation-required");
  const other=expertPreflight(calendar,policy,source,source.items[0].id,["tg"],profiles,{records});
  assert.equal(other.stage,"expert-voice-selection-required");
+});
+
+
+test("100 exact plan rows, preserved stars, expandable queue and safe authoring gate",()=>{
+ const plans=source.items.filter(b=>b.sourceUz?.day!==undefined);
+ const first=plans.filter(b=>b.sourceUz.day<=100);
+ assert.equal(first.length,100);
+ assert.deepEqual(first.map(b=>b.sourceUz.day),Array.from({length:100},(_,i)=>i+1));
+ assert.deepEqual(first.filter(b=>b.sourceUz.star).map(b=>b.sourceUz.day),[5,15,25,35,45,55,65,75,85,95]);
+ assert.equal(new Set(first.map(b=>b.sourceUz.topic)).size,100);
+ const pending=plans.find(b=>b.editorialStatus==="topic-plan");
+ assert.ok(pending);
+ const result=expertPreflight(calendar,policy,source,pending.id,["ru","tg"],profiles);
+ assert.equal(result.stage,"expert-authoring-required");
+ assert.deepEqual(result.sourceUz,pending.sourceUz);
+ const more=structuredClone(source),next=structuredClone(calendar);
+ const extra=structuredClone(pending);extra.id="expert-future-plan-test";extra.order=more.items.length+1;extra.sourceUz.day=Math.max(...plans.map(b=>b.sourceUz.day))+1;
+ more.items.push(extra);next.expertQueue.items.push({id:extra.id,order:extra.order,date:null,status:"queued"});
+ assert.deepEqual(validateExpertFoundation(next,policy,more),[]);
+ assert.ok(validateExpertFoundation(calendar,policy,more).length);
+ const broken=structuredClone(more);delete broken.items.at(-1).sourceUz.finalPhrase;
+ assert.ok(validateExpertFoundation(next,policy,broken).length);
 });

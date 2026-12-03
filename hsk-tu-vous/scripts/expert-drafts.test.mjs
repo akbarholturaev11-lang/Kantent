@@ -2,7 +2,7 @@ import test from "node:test";import assert from "node:assert/strict";import {rea
 const read=f=>JSON.parse(readFileSync(new URL("../content/"+f,import.meta.url),"utf8"));
 test("all ten actual localized editorial drafts preserve original brief identity and shared frames",()=>{
  const {items}=read("calendar.json").expertQueue,briefs=read("expert-videos-20261202.json").items;
- for(const row of items){const b=briefs.find(x=>x.id===row.id),ru=read("episodes/"+row.id+".json"),tg=read("locales/tg/episodes/"+row.id+".json"),art=read("lesson-art/"+row.id+".json");
+ for(const row of items){const b=briefs.find(x=>x.id===row.id);if(b.editorialStatus==="topic-plan")continue;const ru=read("episodes/"+row.id+".json"),tg=read("locales/tg/episodes/"+row.id+".json"),art=read("lesson-art/"+row.id+".json");
  assertExpertSource(ru,row,b,"ru");assertExpertSource(tg,row,b,"tg",ru);
  assert.equal(ru.scenes[0].narration,b.ru.hook);assert.equal(tg.scenes[0].narration,b.tg.hook);
  for(const [l,e] of [["ru",ru],["tg",tg]])assert.equal(e.scenes.map(s=>s.narration).join(" "),[b[l].hook,b[l].body,b[l].brandClosing].filter(Boolean).join(" "));
@@ -31,3 +31,9 @@ test("original wording is locked but a small useful addition is permitted",()=>{
  const bad=structuredClone(copy);bad.scenes[2].additionReason="filler";assert.throws(()=>assertExpertBriefNarration(bad,b));
  const brand=read("episodes/expert-error-notebook.json"),bb=read("expert-videos-20261202.json").items[7].ru;brand.scenes.push(added);assert.throws(()=>assertExpertBriefNarration(brand,bb));
 });
+
+ test("topic-only briefs cannot bypass editorial authoring",()=>{
+ const b=read("expert-videos-20261202.json").items.find(x=>x.editorialStatus==="topic-plan");
+ assert.ok(b);const row=read("calendar.json").expertQueue.items.find(x=>x.id===b.id);
+ assert.throws(()=>assertExpertSource({},row,b,"ru"),/requires localized editorial authoring/);
+ });
