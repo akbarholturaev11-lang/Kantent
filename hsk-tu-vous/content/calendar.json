@@ -892,8 +892,7 @@
         }
       ]
     }
-  ]
-,
+  ],
   "expertQueue": {
     "schemaVersion": 1,
     "sourceFile": "expert-videos-20261202.json",
@@ -955,6 +954,606 @@
       {
         "id": "expert-hsk-and-speaking",
         "order": 10,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-001",
+        "order": 11,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-002",
+        "order": 12,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-003",
+        "order": 13,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-004",
+        "order": 14,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-005",
+        "order": 15,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-006",
+        "order": 16,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-007",
+        "order": 17,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-008",
+        "order": 18,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-009",
+        "order": 19,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-010",
+        "order": 20,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-011",
+        "order": 21,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-012",
+        "order": 22,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-013",
+        "order": 23,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-014",
+        "order": 24,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-015",
+        "order": 25,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-016",
+        "order": 26,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-017",
+        "order": 27,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-018",
+        "order": 28,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-019",
+        "order": 29,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-020",
+        "order": 30,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-021",
+        "order": 31,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-022",
+        "order": 32,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-023",
+        "order": 33,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-024",
+        "order": 34,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-025",
+        "order": 35,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-026",
+        "order": 36,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-027",
+        "order": 37,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-028",
+        "order": 38,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-029",
+        "order": 39,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-030",
+        "order": 40,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-031",
+        "order": 41,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-032",
+        "order": 42,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-033",
+        "order": 43,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-034",
+        "order": 44,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-035",
+        "order": 45,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-036",
+        "order": 46,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-037",
+        "order": 47,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-038",
+        "order": 48,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-039",
+        "order": 49,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-040",
+        "order": 50,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-041",
+        "order": 51,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-042",
+        "order": 52,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-043",
+        "order": 53,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-044",
+        "order": 54,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-045",
+        "order": 55,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-046",
+        "order": 56,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-047",
+        "order": 57,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-048",
+        "order": 58,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-049",
+        "order": 59,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-050",
+        "order": 60,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-051",
+        "order": 61,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-052",
+        "order": 62,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-053",
+        "order": 63,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-054",
+        "order": 64,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-055",
+        "order": 65,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-056",
+        "order": 66,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-057",
+        "order": 67,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-058",
+        "order": 68,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-059",
+        "order": 69,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-060",
+        "order": 70,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-061",
+        "order": 71,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-062",
+        "order": 72,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-063",
+        "order": 73,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-064",
+        "order": 74,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-065",
+        "order": 75,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-066",
+        "order": 76,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-067",
+        "order": 77,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-068",
+        "order": 78,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-069",
+        "order": 79,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-070",
+        "order": 80,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-071",
+        "order": 81,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-072",
+        "order": 82,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-073",
+        "order": 83,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-074",
+        "order": 84,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-075",
+        "order": 85,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-076",
+        "order": 86,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-077",
+        "order": 87,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-078",
+        "order": 88,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-079",
+        "order": 89,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-080",
+        "order": 90,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-081",
+        "order": 91,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-082",
+        "order": 92,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-083",
+        "order": 93,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-084",
+        "order": 94,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-085",
+        "order": 95,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-086",
+        "order": 96,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-087",
+        "order": 97,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-088",
+        "order": 98,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-089",
+        "order": 99,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-090",
+        "order": 100,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-091",
+        "order": 101,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-092",
+        "order": 102,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-093",
+        "order": 103,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-094",
+        "order": 104,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-095",
+        "order": 105,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-096",
+        "order": 106,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-097",
+        "order": 107,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-098",
+        "order": 108,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-099",
+        "order": 109,
+        "date": null,
+        "status": "queued"
+      },
+      {
+        "id": "expert-100day-100",
+        "order": 110,
         "date": null,
         "status": "queued"
       }
