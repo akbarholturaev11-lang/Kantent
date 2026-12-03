@@ -3,6 +3,7 @@ import {validateMotionBeatNarration} from "./motion-design-plan.mjs";
 import {EXPERT_STYLE} from "./expert-presentation.mjs";
 const text=x=>typeof x==="string"&&x.trim().length>0;
 export function assertExpertSource(source, row, brief, language, canonical=source) {
+ if(brief?.editorialStatus==="topic-plan")throw Error("Expert topic plan requires localized editorial authoring before media work");
  const locale={ru:"ru-RU",tg:"tg-TJ"}[language];
  if(!locale||!row||!brief||source?.id!==row.id||source.id!==brief.id||source.kind!=="expert"||source.languageCode!==locale||source.date!==null||source.motionDesignStyle!==EXPERT_STYLE||source.motionDesign===true||source.briefHash!==sourceHash(brief)||!text(source.title)||!Array.isArray(source.scenes)||source.scenes.length<3||source.scenes[0].kind!=="hook")throw Error("Expert source is missing, stale or mismatched to its exact queue identity");
  if(language==="tg"&&(canonical.languageCode!=="ru-RU"||canonical.id!==source.id||canonical.briefHash!==source.briefHash||source.localization?.sourceHash!==sourceHash(canonical)||source.localization?.sourceEpisodeId!==source.id||source.localization?.language!=="tg"))throw Error("Expert Tajik source is stale or not localized from the canonical source");
