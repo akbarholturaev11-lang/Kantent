@@ -4299,15 +4299,15 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-08",
         "uz": {
-          "fullScript": "Бир ой ўқимадинг. Энди нимадан бошлайсан? Ҳаммасини нолдан бошлашга шошилма. Аввал охирги ўқиган мавзунгдан бир нечта саволни ёрдамсиз бажар. Қайси сўз ва қоидаларни эслаётганингни, қайсиларини унутганингни ажрат. Кейин фақат заиф жойларни такрорла. Масалан, аввалги диалогни эшитиб, унинг мазмунини тушунтириб кўр. Агар тушуна олсанг, кейинги мавзуга ўтишинг мумкин. Агар қийналсанг, шу дарсга қайт. Танаффусдан кейин режани тақвимга эмас, ҳозирги билимингга қараб туз. Ўтган бир ойни бир кунда қоплаш шарт эмас. Қаерда тўхтаганингни менга ёз."
+          "fullScript": "Бир ой ўқимадинг. Энди нимадан бошлайсан? Ҳаммасини нолдан бошлашга шошилма. Аввал охирги ўқиган мавзунгдан бир нечта саволни ёрдамсиз бажар. Қайси сўз ва қоидаларни эслаётганингни, қайсиларини унутганингни ажрат. Кейин фақат заиф жойларни такрорла. Масалан, аввалги диалогни эшитиб, унинг мазмунини тушунтириб кўр. Агар диалог ва бошқа синов вазифаларини бажара олсанг, кейинги мавзуга ўтишинг мумкин. Агар қийналсанг, шу дарсга қайт. Танаффусдан кейин режани тақвимга эмас, ҳозирги билимингга қараб туз. Ўтган бир ойни бир кунда қоплаш шарт эмас. Қаерда тўхтаганингни менга ёз."
         },
         "ru": {
           "hook": "Месяц не занимался. С чего начать теперь?",
-          "body": "Не спеши начинать с нуля. Сначала выполни без подсказок несколько заданий из последней изученной темы. Отдели то, что помнишь, от того, что забыл. Затем повтори именно слабые места. Например, послушай прежний диалог и попробуй объяснить его смысл. Если понимаешь, можешь двигаться дальше. Если трудно — вернись к этому уроку. После перерыва строй план по текущим знаниям, а не по календарю. Не нужно наверстывать целый месяц за один день."
+          "body": "Не спеши начинать с нуля. Сначала выполни без подсказок несколько заданий из последней изученной темы. Отдели то, что помнишь, от того, что забыл. Затем повтори именно слабые места. Например, послушай прежний диалог и попробуй объяснить его смысл. Если справляешься с диалогом и другими проверочными заданиями, можешь двигаться дальше. Если трудно — вернись к этому уроку. После перерыва строй план по текущим знаниям, а не по календарю. Не нужно наверстывать целый месяц за один день."
         },
         "tg": {
           "hook": "Як моҳ нахондӣ. Акнун аз чӣ оғоз мекунӣ?",
-          "body": "Барои аз сифр сар кардан шитоб накун. Аввал чанд вазифаи мавзӯи охирини омӯхтаатро бе ёрӣ иҷро кун. Чизҳои дар хотират мондаро аз чизҳои фаромӯшшуда ҷудо намо. Баъд маҳз ҷойҳои заифро такрор кун. Масалан, муколамаи пешинаро гӯш карда, маънояшро шарҳ доданӣ шав. Агар фаҳмидӣ, метавонӣ ба мавзӯи навбатӣ гузарӣ. Агар душвор бошад, ба ҳамон дарс баргард. Баъди танаффус нақшаро аз рӯи дониши ҳозираат соз, на тақвим. Ҷуброни як моҳ дар як рӯз шарт нест."
+          "body": "Барои аз сифр сар кардан шитоб накун. Аввал чанд вазифаи мавзӯи охирини омӯхтаатро бе ёрӣ иҷро кун. Чизҳои дар хотират мондаро аз чизҳои фаромӯшшуда ҷудо намо. Баъд маҳз ҷойҳои заифро такрор кун. Масалан, муколамаи пешинаро гӯш карда, маънояшро шарҳ доданӣ шав. Агар муколама ва вазифаҳои дигари санҷиширо иҷро карда тавонӣ, ба мавзӯи навбатӣ гузар. Агар душвор бошад, ба ҳамон дарс баргард. Баъди танаффус нақшаро аз рӯи дониши ҳозираат соз, на тақвим. Ҷуброни як моҳ дар як рӯз шарт нест."
         },
         "visualIntent": [
           "Closed notebook after break",
@@ -4335,7 +4335,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Diagnostic restart uses more than one familiar exercise; distinguishes long-break recovery from one missed day. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -4389,7 +4389,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Asks for explanation of meaning, not repetition; standard connected-speech pinyin and respectful conversational context checked. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -4413,15 +4413,15 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-08",
         "uz": {
-          "fullScript": "Эртага хитойча суҳбат. Ўзингни таништира оласанми? Тасаввур қил: иш суҳбатига бораётган талаба узун матн ёдлаяпти. Лекин савол ўзгарса, нима дейишини билмаслиги мумкин. Таништиришни уч қисмга ажрат: исминг, мутахассислигинг ва ишга тегишли ҳақиқий кўникманг. Масалан, 我学的是电子商务 — wǒ xué de shì diànzǐ shāngwù, мен электрон тижорат йўналишида ўқийман. Кейин фақат ҳақиқатда қила оладиган ишингни айт. Суҳбатни машқ қилаётганда шеригинг саволларни аралаш тартибда берсин. Тайёр матнни ёддан айтиш эмас, саволга аниқ ва рост жавоб бериш муҳим. Иш суҳбатига тайёрланаётган бўлсанг, ёз."
+          "fullScript": "Эртага хитойча суҳбат. Ўзингни таништира оласанми? Тасаввур қил: иш суҳбатига бораётган талаба узун матн ёдлаяпти. Лекин савол ўзгарса, нима дейишини билмаслиги мумкин. Таништиришни уч қисмга ажрат: исминг, мутахассислигинг ва ишга тегишли ҳақиқий кўникманг. Масалан, 我学的是电子商务 — wǒ xué de shì diànzǐ shāngwù, мен электрон тижорат йўналишида ўқийман. Агар бу сенинг мутахассислигинг бўлмаса, ўз йўналишингни айт. Кейин ҳақиқий кўникмангни тушунтир. Суҳбатни машқ қилаётганда шеригинг саволларни аралаш тартибда берсин. Тайёр матнни ёддан айтиш эмас, саволга аниқ ва рост жавоб бериш муҳим. Иш суҳбатига тайёрланаётган бўлсанг, ёз."
         },
         "ru": {
           "hook": "Завтра собеседование на китайском. Сможешь представиться?",
-          "body": "Представь студента: перед собеседованием он заучивает длинный текст. Но если вопрос изменится, ответить будет трудно. Раздели представление на три части: имя, специальность и реальный навык для работы. Например, 我学的是电子商务 — wǒ xué de shì diànzǐ shāngwù, я изучаю электронную коммерцию. Затем расскажи только о том, что действительно умеешь. При тренировке попроси партнёра задавать вопросы в разном порядке. Важно не прочитать заученный монолог, а ответить на вопрос точно и честно."
+          "body": "Представь студента: перед собеседованием он заучивает длинный текст. Но если вопрос изменится, ответить будет трудно. Раздели представление на три части: имя, специальность и реальный навык для работы. Например, 我学的是电子商务 — wǒ xué de shì diànzǐ shāngwù, я изучаю электронную коммерцию. Если специальность другая, назови свою. Затем расскажи, что действительно умеешь. При тренировке попроси партнёра задавать вопросы в разном порядке. Важно не прочитать заученный монолог, а ответить на вопрос точно и честно."
         },
         "tg": {
           "hook": "Пагоҳ мусоҳиба ба чинӣ. Худро муаррифӣ карда метавонӣ?",
-          "body": "Тасаввур кун: донишҷӯ пеш аз мусоҳиба матни дарозро аз ёд мекунад. Аммо агар савол дигар шавад, ҷавоб додан душвор мешавад. Муаррифиро ба се қисм ҷудо кун: ном, ихтисос ва малакаи воқеии вобаста ба кор. Масалан, 我学的是电子商务 — wǒ xué de shì diànzǐ shāngwù, ман тиҷорати электрониро меомӯзам. Баъд танҳо кореро бигӯ, ки воқеан карда метавонӣ. Ҳангоми машқ аз шарик хоҳиш кун, ки саволҳоро бо тартиби гуногун диҳад. Муҳим аз ёд гуфтани матн не, балки ҷавоби дақиқу рост аст."
+          "body": "Тасаввур кун: донишҷӯ пеш аз мусоҳиба матни дарозро аз ёд мекунад. Аммо агар савол дигар шавад, ҷавоб додан душвор мешавад. Муаррифиро ба се қисм ҷудо кун: ном, ихтисос ва малакаи воқеии вобаста ба кор. Масалан, 我学的是电子商务 — wǒ xué de shì diànzǐ shāngwù, ман тиҷорати электрониро меомӯзам. Агар ихтисосат дигар бошад, ихтисоси худро бигӯ. Баъд малакаи воқеиятро шарҳ деҳ. Ҳангоми машқ аз шарик хоҳиш кун, ки саволҳоро бо тартиби гуногун диҳад. Муҳим аз ёд гуфтани матн не, балки ҷавоби дақиқу рост аст."
         },
         "visualIntent": [
           "Interview preparation notebook with three blank sections",
@@ -4443,7 +4443,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Clearly labels illustrative specialty and instructs adapting to true qualifications; no job promise. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -4467,15 +4467,15 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-08",
         "uz": {
-          "fullScript": "Сенга ноқулай бўлган дарсни ўзгартириш мумкин. Масалан, ўқувчи «бу дарсни тушунмадим» дейди. Бу муҳим сигнал, лекин сабабини ҳали билмаймиз. Қоида қийинми, таржима ноаниқми ёки машқнинг кўрсатмасими? HSK AI дарсини яхшилашда аввал аниқ мисолни сўраш, кейин ўша жойни қайта текшириш керак. Агар муаммо тасдиқланса, фақат зарур қисмни ўзгартир. Сўнг бошқа ўқувчи ҳам янги тушунтиришни тушуна оладими, текшир. Фикр билдириш — муаммони топишнинг бошланиши, ўзгариш фойдали бўлганини исботлаш эса алоҳида вазифа. Нимани яхшилашимиз кераклигини ёз."
+          "fullScript": "Сенга ноқулай бўлган дарсни ўзгартириш мумкин. Масалан, ўқувчи «бу дарсни тушунмадим» дейди. Бу муҳим сигнал, лекин сабабини ҳали билмаймиз. Қоида қийинми, таржима ноаниқми ёки машқнинг кўрсатмасими? HSK AI дарсини яхшилашда аввал аниқ мисолни сўраш, кейин ўша жойни қайта текшириш керак. Агар муаммо тасдиқланса, фақат зарур қисмни ўзгартир. Сўнг янги тушунтиришни бир нечта ўқувчи билан сина. Улар вазифани ёрдамсиз бажара оладими? Фикр билдириш — муаммони топишнинг бошланиши, ўзгариш фойдали бўлганини исботлаш эса алоҳида вазифа. Нимани яхшилашимиз кераклигини ёз."
         },
         "ru": {
           "hook": "Неудобный для тебя урок можно изменить.",
-          "body": "Допустим, ученик говорит: «Я не понял этот урок». Это важный сигнал, но причина пока неизвестна. Сложное правило, неточный перевод или непонятная инструкция? При улучшении урока HSK AI сначала стоит попросить конкретный пример и проверить этот фрагмент. Если проблема подтверждается, изменить только нужную часть. Затем проверить, понимает ли новое объяснение другой ученик. Отзыв помогает обнаружить проблему, а проверка пользы изменения — отдельная задача."
+          "body": "Допустим, ученик говорит: «Я не понял этот урок». Это важный сигнал, но причина пока неизвестна. Сложное правило, неточный перевод или непонятная инструкция? При улучшении урока HSK AI сначала стоит попросить конкретный пример и проверить этот фрагмент. Если проблема подтверждается, изменить только нужную часть. Затем проверить новое объяснение с несколькими учениками: смогут ли они выполнить задание без подсказки? Отзыв помогает обнаружить проблему, а проверка пользы изменения — отдельная задача."
         },
         "tg": {
           "hook": "Дарсеро, ки бароят ноқулай аст, дигар кардан мумкин.",
-          "body": "Фарз кун, омӯзанда мегӯяд: «Ин дарсро нафаҳмидам». Ин нишонаи муҳим аст, аммо сабабаш ҳанӯз маълум нест. Қоида душвор аст, тарҷума нодақиқ ё дастури машқ нофаҳмо? Барои беҳтар кардани дарси HSK AI аввал мисоли мушаххасро пурсидан ва ҳамон қисмро санҷидан лозим. Агар мушкил тасдиқ шавад, танҳо қисми заруриро дигар кун. Баъд бисанҷ, ки омӯзандаи дигар шарҳи навро мефаҳмад ё не. Фикри омӯзанда барои ёфтани мушкил ёрӣ медиҳад, санҷиши фоидаи тағйир бошад вазифаи ҷудогона аст."
+          "body": "Фарз кун, омӯзанда мегӯяд: «Ин дарсро нафаҳмидам». Ин нишонаи муҳим аст, аммо сабабаш ҳанӯз маълум нест. Қоида душвор аст, тарҷума нодақиқ ё дастури машқ нофаҳмо? Барои беҳтар кардани дарси HSK AI аввал мисоли мушаххасро пурсидан ва ҳамон қисмро санҷидан лозим. Агар мушкил тасдиқ шавад, танҳо қисми заруриро дигар кун. Баъд шарҳи навро бо чанд омӯзанда бисанҷ: оё вазифаро бе ёрӣ иҷро карда метавонанд? Фикри омӯзанда барои ёфтани мушкил ёрӣ медиҳад, санҷиши фоидаи тағйир бошад вазифаи ҷудогона аст."
         },
         "visualIntent": [
           "Anonymous hypothetical feedback card, clearly illustrative",
@@ -4503,7 +4503,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Tests a specific complaint and checks revised explanation with multiple learners; actual workflow remains a production blocker. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -4549,11 +4549,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Hypothetical figures, not HSK AI prices: 10+5=15; 20×30=600 minutes=10 hours. No invented market or tuition rate."
+            "result": "Hypothetical figures, not HSK AI prices: 10+5=15; 20×30=600 minutes=10 hours. No invented market or tuition rate. Independent arithmetic rechecked."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Independent arithmetic: $10+$5=$15 and 20×30/60=10 hours, explicitly hypothetical. Distinct from day 40 tariff comparison. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -4587,15 +4587,15 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-08",
         "uz": {
-          "fullScript": "Ўқиш, эшитиш ёки гапириш — қайсидан бошлайсан? Бу сенга тил нима учун кераклигига боғлиқ. Хитойликлар билан мулоқот қилмоқчи бўлсанг, эшитиш ва жавоб беришга кўпроқ вақт ажрат. Хитойча ҳужжат ёки матн ўқиш керак бўлса, иероглиф ва ўқишни кўпроқ машқ қил. Лекин қолган кўникмаларни бутунлай ташлама. Масалан, аудиони эшитиб, матндан таниш сўзларни топ ва битта жавоб айт. Шунда бир машқда бир нечта кўникма ишлайди. Бошиданоқ ҳаммасини бир хил даражага етказиш шарт эмас. Асосий мақсадингга мос устуворликни танла. Мақсадингни менга ёз."
+          "fullScript": "Ўқиш, эшитиш ёки гапириш — қайсидан бошлайсан? Бу сенга тил нима учун кераклигига боғлиқ. Хитойликлар билан мулоқот қилмоқчи бўлсанг, эшитиш ва жавоб беришга кўпроқ вақт ажрат. Хитойча ҳужжат ёки матн ўқиш керак бўлса, иероглиф ва ўқишни кўпроқ машқ қил. Лекин қолган кўникмаларни, жумладан ёзишни ҳам бутунлай ташлама. Масалан, аудиони эшитиб, матндан таниш сўзларни топ ва битта жавоб айт. Шунда бир машқда бир нечта кўникма ишлайди. Бошиданоқ ҳаммасини бир хил даражага етказиш шарт эмас. Асосий мақсадингга мос устуворликни танла. Мақсадингни менга ёз."
         },
         "ru": {
           "hook": "Чтение, аудирование или разговор — с чего начать?",
-          "body": "Это зависит от того, зачем нужен язык. Если хочешь общаться с китайцами, уделяй больше времени пониманию речи и ответам. Если нужно читать документы или тексты, больше практикуй иероглифы и чтение. Но не отказывайся полностью от остальных навыков. Например, послушай запись, найди знакомые слова в тексте и произнеси один ответ. Так несколько навыков работают в одном задании. Необязательно сразу доводить их до одинакового уровня. Выбери приоритет под свою основную цель."
+          "body": "Это зависит от того, зачем нужен язык. Если хочешь общаться с китайцами, уделяй больше времени пониманию речи и ответам. Если нужно читать документы или тексты, больше практикуй иероглифы и чтение. Но не отказывайся от остальных навыков, включая письмо. Например, послушай запись, найди знакомые слова в тексте и произнеси один ответ. Так несколько навыков работают в одном задании. Необязательно сразу доводить их до одинакового уровня. Выбери приоритет под свою основную цель."
         },
         "tg": {
           "hook": "Хондан, шунидан ё гап задан — аз кадомаш оғоз мекунӣ?",
-          "body": "Ин аз он вобаста аст, ки забон барои чӣ лозим аст. Агар бо чиниҳо муошират кардан хоҳӣ, ба фаҳмидани нутқ ва ҷавоб додан бештар вақт ҷудо кун. Агар ҳуҷҷат ё матн хондан лозим бошад, иероглифҳо ва хонданро бештар машқ кун. Аммо аз малакаҳои дигар пурра даст накаш. Масалан, аудиоро гӯш кун, дар матн калимаҳои шиносро ёб ва як ҷавоб бигӯ. Ҳамин тавр чанд малака дар як машқ истифода мешавад. Аз аввал ба сатҳи якхела расонидани ҳамаашон шарт нест. Малакаи асосиро мувофиқи мақсадат интихоб кун."
+          "body": "Ин аз он вобаста аст, ки забон барои чӣ лозим аст. Агар бо чиниҳо муошират кардан хоҳӣ, ба фаҳмидани нутқ ва ҷавоб додан бештар вақт ҷудо кун. Агар ҳуҷҷат ё матн хондан лозим бошад, иероглифҳо ва хонданро бештар машқ кун. Аммо аз малакаҳои дигар, аз ҷумла навиштан, пурра даст накаш. Масалан, аудиоро гӯш кун, дар матн калимаҳои шиносро ёб ва як ҷавоб бигӯ. Ҳамин тавр чанд малака дар як машқ истифода мешавад. Аз аввал ба сатҳи якхела расонидани ҳамаашон шарт нест. Малакаи асосиро мувофиқи мақсадат интихоб кун."
         },
         "visualIntent": [
           "Conversation and document-reading objects",
@@ -4617,7 +4617,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Includes writing as a remaining skill; goal-driven prioritization rather than universal order or ignoring skills. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -4671,7 +4671,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Delayed self-check uses stored questions across lessons rather than immediate multiple-choice correction; no universal repetition schedule. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -4695,7 +4695,7 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-08",
         "uz": {
-          "fullScript": "Банкка кирдинг. Энди нима дейсан? Тасаввур қил: талаба Хитойда банк картаси олмоқчи. Аввал мақсадини аниқ айтади: 我想办一张银行卡 — wǒ xiǎng bàn yì zhāng yínhángkǎ, банк картаси очмоқчиман. Кейин сўрайди: 请问，开户需要什么？ — qǐngwèn, kāihù xūyào shénme? Кечирасиз, ҳисоб очиш учун нима керак? Банк ходимидан ҳужжатлар, тўловлар ва шартларни аниқлаштир. Талаблар банк ва шахсий ҳолатга қараб фарқ қилиши мумкин. Тушунмаган ҳужжатга имзо қўйма, зарур бўлса ишончли таржимондан ёрдам ол. Ибораларни билиш картанинг албатта очилишини кафолатламайди. Банкда ишлатиладиган иборалар керак бўлса, ёз."
+          "fullScript": "Банкка кирдинг. Энди нима дейсан? Тасаввур қил: талаба Хитойда банк картаси олмоқчи. Аввал мақсадини аниқ айтади: 我想办一张银行卡 — wǒ xiǎng bàn yì zhāng yínhángkǎ, банк картаси олмоқчиман. Кейин сўрайди: 请问，开户需要什么？ — qǐngwèn, kāihù xūyào shénme? Кечирасиз, ҳисоб очиш учун нима керак? Банк ходимидан ҳужжатлар, тўловлар ва шартларни аниқлаштир. Талаблар банк ва шахсий ҳолатга қараб фарқ қилиши мумкин. Тушунмаган ҳужжатга имзо қўйма, зарур бўлса ишончли таржимондан ёрдам ол. Ибораларни билиш картанинг албатта очилишини кафолатламайди. Банкда ишлатиладиган иборалар керак бўлса, ёз."
         },
         "ru": {
           "hook": "Зашёл в банк. Что скажешь?",
@@ -4727,11 +4727,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Illustrative student; phrase meanings and 一 yì before 张 checked. No current bank eligibility, document list or approval promise."
+            "result": "Illustrative student; phrase meanings and 一 yì before 张 checked. No current bank eligibility, document list or approval promise. Uzbek wording distinguishes getting a card from opening an account."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Distinguishes obtaining a card from opening an account, no guarantee or document requirements inferred. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -4755,20 +4755,20 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-08",
         "uz": {
-          "fullScript": "Битта диалогдан қанча нарса ўрганиш мумкин? Масалан, кутубхонада китоб олмоқчисан. Диалогда: 我想借这本书 — wǒ xiǎng jiè zhè běn shū, бу китобни вақтинча олмоқчиман. 可以借多久？ — kěyǐ jiè duōjiǔ? Қанча муддатга олиш мумкин? Энди диалогни машққа айлантир: аввал саволни эшит, кейин китобга қарамасдан айт. Кейин ўзинг бошқа китобни танлаб, ўша саволни янги вазиятда ишлат. HSK AI дарсларида диалогдан машққа ўтишнинг мақсади шундай бўлиши керак: тайёр матнни тушунишдан мустақил жавоб беришга ўтиш. Айнан шу кўникмани текшир. Диалог орқали ўрганмоқчи бўлсанг, ёз."
+          "fullScript": "Битта диалогдан қанча нарса ўрганиш мумкин? Масалан, кутубхонада сўрайсан: 这本书可以借多久？ — zhè běn shū kěyǐ jiè duōjiǔ? Бу китобни қанча муддатга олиш мумкин? Намуна жавоб: 可以借两个星期 — kěyǐ jiè liǎng ge xīngqī, икки ҳафтага олиш мумкин. Бу фақат машқ мисоли. Аввал жавобни эшитиб, муддатни аниқла. Кейин матнни ёп ва саволни ўзинг айт. Шеригинг бошқа муддатни айтсин. HSK AI учун диалогдан машққа ўтишнинг мақсади — тайёр матнни тушунишдан мустақил мулоқотга ўтиш. Диалог орқали ўрганмоқчи бўлсанг, ёз."
         },
         "ru": {
           "hook": "Сколько можно выучить из одного диалога?",
-          "body": "Допустим, хочешь взять книгу в библиотеке. В диалоге: 我想借这本书 — wǒ xiǎng jiè zhè běn shū, я хочу взять эту книгу. 可以借多久？ — kěyǐ jiè duōjiǔ? На какой срок можно взять? Теперь преврати диалог в упражнение: послушай вопрос, затем произнеси его без текста. Выбери другую книгу и используй тот же вопрос в новой ситуации. Цель перехода от диалога к упражнениям в HSK AI должна быть такой: от понимания готового текста к самостоятельному высказыванию. Проверяй именно это."
+          "body": "Например, в библиотеке спрашиваешь: 这本书可以借多久？ — zhè běn shū kěyǐ jiè duōjiǔ? На какой срок можно взять эту книгу? Пример ответа: 可以借两个星期 — kěyǐ jiè liǎng ge xīngqī, можно взять на две недели. Это учебный пример. Сначала послушай ответ и определи срок. Затем закрой текст и задай вопрос самостоятельно. Пусть партнёр назовёт другой срок. Цель перехода от диалога к упражнениям в HSK AI — от понимания текста к самостоятельному общению."
         },
         "tg": {
           "hook": "Аз як муколама чӣ қадар чиз омӯхтан мумкин?",
-          "body": "Фарз кун, аз китобхона китоб гирифтан мехоҳӣ. Дар муколама: 我想借这本书 — wǒ xiǎng jiè zhè běn shū, ман мехоҳам ин китобро муваққатан гирам. 可以借多久？ — kěyǐ jiè duōjiǔ? Ба чанд муддат гирифтан мумкин? Акнун муколамаро ба машқ табдил деҳ: саволро гӯш кун, баъд бе матн бигӯ. Китоби дигареро интихоб карда, ҳамон саволро дар вазъияти нав истифода бар. Мақсади гузариш аз муколама ба машқ дар HSK AI бояд чунин бошад: аз фаҳмидани матни тайёр ба гуфтори мустақил гузаштан. Маҳз ҳамин малакаро бисанҷ."
+          "body": "Масалан, дар китобхона мепурсӣ: 这本书可以借多久？ — zhè běn shū kěyǐ jiè duōjiǔ? Ин китобро ба чанд муддат гирифтан мумкин? Намунаи ҷавоб: 可以借两个星期 — kěyǐ jiè liǎng ge xīngqī, ба ду ҳафта гирифтан мумкин. Ин танҳо мисоли омӯзишист. Аввал ҷавобро гӯш карда, муҳлатро муайян кун. Баъд матнро пӯшон ва худат савол деҳ. Бигзор шарикат муҳлати дигарро гӯяд. Мақсади гузариш аз муколама ба машқ дар HSK AI — аз фаҳмидани матн ба муоширати мустақил гузаштан аст."
         },
         "visualIntent": [
-          "Library desk and book",
-          "Verified two-line Mandarin phrase overlay",
-          "Different book and hidden-text practice, genuine HSK AI footage only if verified"
+          "Library desk and a book with neutral cover",
+          "Verified question and sample response as text overlay; two-week duration explicitly hypothetical",
+          "Question with text hidden and a second changed duration; real app recording only if verified"
         ],
         "learningFactSources": [
           {
@@ -4787,11 +4787,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Natural library phrases; teaching example not asserted to exist in current app. Actual dialogue-to-exercise sequence must be verified."
+            "result": "Natural question and independently composed response; two weeks is a hypothetical exercise answer, not any library's actual rule. Mandarin classifiers and pinyin reviewed; actual app sequence unverified."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Replaced isolated phrases with question and sample answer plus changed-duration role-play; no real library rule or product implementation implied. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -4818,15 +4818,15 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-08",
         "uz": {
-          "fullScript": "Хитойга бормасдан хитойча ўргана оласанми? Хитойга бориш фойдали муҳит яратиши мумкин, лекин бошлаш учун сафар шарт эмас. Уйда учта имконият ярат: даражангга мос хитойча аудио, тушунарли матн ва ҳақиқий мулоқот қилиш имконияти. Масалан, онлайн тил алмашиш шериги билан битта таниш мавзуни муҳокама қил. Кейин тушунмаган ибораларни текшир. Хитойдаги кундалик вазиятларни тўлиқ такрорлаш қийин бўлиши мумкин, лекин кўп кўникмаларни масофадан ҳам машқ қилиш мумкин. Хитойга боришни кутиб ўтирма. Ҳозир қаерда бўлсанг, ўша ерда имкониятларингга мос ўқиш муҳитини ташкил қил. Қаердан ўрганаётганингни менга ёз."
+          "fullScript": "Хитойга бормасдан хитойча ўргана оласанми? Хитойга бориш фойдали муҳит яратиши мумкин, лекин бошлаш учун сафар шарт эмас. Уйда учта имконият ярат: даражангга мос хитойча аудио, тушунарли матн ва ҳақиқий мулоқот қилиш имконияти. Масалан, онлайн тил алмашиш шериги билан битта таниш мавзуни муҳокама қил, шахсий маълумотларингни ошкор қилиш шарт эмас. Кейин тушунмаган ибораларни текшир. Хитойдаги кундалик вазиятларни тўлиқ такрорлаш қийин бўлиши мумкин, лекин кўп кўникмаларни масофадан ҳам машқ қилиш мумкин. Хитойга боришни кутиб ўтирма. Ҳозир қаерда бўлсанг, ўша ерда имкониятларингга мос ўқиш муҳитини ташкил қил. Қаердан ўрганаётганингни менга ёз."
         },
         "ru": {
           "hook": "Можно выучить китайский, не приезжая в Китай?",
-          "body": "Поездка в Китай может дать полезную языковую среду, но для начала она необязательна. Создай дома три возможности: китайское аудио своего уровня, понятный текст и общение с реальным собеседником. Например, обсуди знакомую тему с партнёром по языковому обмену онлайн. Затем проверь непонятные выражения. Полностью воспроизвести повседневную жизнь в Китае трудно, но многие навыки можно тренировать дистанционно. Не откладывай начало до поездки. Организуй учебную среду там, где находишься сейчас, с учётом доступных возможностей."
+          "body": "Поездка в Китай может дать полезную языковую среду, но для начала она необязательна. Создай дома три возможности: китайское аудио своего уровня, понятный текст и общение с реальным собеседником. Например, обсуди знакомую тему с партнёром по языковому обмену онлайн, не раскрывая личные данные. Затем проверь непонятные выражения. Полностью воспроизвести повседневную жизнь в Китае трудно, но многие навыки можно тренировать дистанционно. Не откладывай начало до поездки. Организуй учебную среду там, где находишься сейчас, с учётом доступных возможностей."
         },
         "tg": {
           "hook": "Бе рафтан ба Чин забони чиниро омӯхта метавонӣ?",
-          "body": "Сафар ба Чин метавонад муҳити фоиданоки забонӣ фароҳам оварад, аммо барои оғоз шарт нест. Дар хона се имконият соз: аудиои чинии мувофиқ ба сатҳат, матни фаҳмо ва муошират бо ҳамсуҳбати воқеӣ. Масалан, бо шарики мубодилаи забон онлайн як мавзӯи шиносро муҳокима кун. Баъд ибораҳои нофаҳморо бисанҷ. Пурра такрор кардани зиндагии рӯзмарра дар Чин душвор буда метавонад, аммо бисёр малакаҳоро аз дур ҳам машқ кардан мумкин. Оғозро то сафар ба таъхир нагузор. Дар ҷое, ки ҳоло ҳастӣ, мувофиқи имкониятат муҳити омӯзишӣ соз."
+          "body": "Сафар ба Чин метавонад муҳити фоиданоки забонӣ фароҳам оварад, аммо барои оғоз шарт нест. Дар хона се имконият соз: аудиои чинии мувофиқ ба сатҳат, матни фаҳмо ва муошират бо ҳамсуҳбати воқеӣ. Масалан, бо шарики мубодилаи забон онлайн як мавзӯи шиносро бе ошкор кардани маълумоти шахсӣ муҳокима кун. Баъд ибораҳои нофаҳморо бисанҷ. Пурра такрор кардани зиндагии рӯзмарра дар Чин душвор буда метавонад, аммо бисёр малакаҳоро аз дур ҳам машқ кардан мумкин. Оғозро то сафар ба таъхир нагузор. Дар ҷое, ки ҳоло ҳастӣ, мувофиқи имкониятат муҳити омӯзишӣ соз."
         },
         "visualIntent": [
           "Home desk with headphones and reading material",
@@ -4854,7 +4854,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Home language environment and remote exchange distinct from day 5 residence alone; avoids personal-data exposure and fluency guarantee. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -5687,7 +5687,7 @@
       ],
       "reviewPasses": [
         "Fact and language review",
-        "Editorial and hook/payoff review pending readback"
+        "Editorial and hook/payoff review"
       ]
     }
   ]
