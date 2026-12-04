@@ -1999,7 +1999,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review pending separate readback."
+            "result": "Uses a concrete sentence substitution and a self-generated example; distinct from day 8 translation and day 39 word context. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -2053,7 +2053,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review pending separate readback."
+            "result": "Device-choice advice distinguished from day 22 app usability; includes passenger-only travel practice and laptop limitations. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -2113,7 +2113,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review pending separate readback."
+            "result": "Preserves taxi-specific obstacle and saved address plus repair phrase; explicitly hypothetical and no fabricated outcome. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -2167,7 +2167,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review pending separate readback."
+            "result": "Contrast 买/卖 has clear payoff, but describes intended QA rather than unverified actual workflow; production blocker retained. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -2194,19 +2194,19 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-04",
         "uz": {
-          "fullScript": "Мотивациянг йўқолса, орзунг ҳам йўқоладими? Мотивация бўлганда бир соат ўқиш осон. Лекин оддий кунда шу режани бажара оласанми? Ўқишни кайфиятга эмас, кундалик бир ишга боғлаб кўр. Масалан, нонуштадан кейин телефонни очиб, учта сўзни китобсиз эсла. Бу сенинг доимий бошланиш нуқтанг бўлсин. Вақтинг бўлса, дарсни давом эттир; бўлмаса, кичик машқнинг ўзи режага қайтишга ёрдам беради. Бир ҳафта шу тартибни сина ва қанча кун бошлай олганингни белгила. Мақсад ҳар куни қаҳрамонлик қилиш эмас, ўқишни кун тартибига киритиш. Ўқишни одатга айлантирмоқчи бўлсанг, ёз."
+          "fullScript": "Мотивациянг йўқолса, орзунг ҳам йўқоладими? Мотивация бўлганда бир соат ўқишни режалаштириш осон. Лекин оддий кунда шу режани бажара оласанми? Ўқишни кайфиятга эмас, кундалик бир ишга боғлаб кўр. Масалан, кечқурун тишингни ювгандан кейин битта хитойча гапни китобсиз айт. Бу сенинг доимий бошланиш нуқтанг бўлсин. Вақтинг бўлса, дарсни давом эттир; бўлмаса, кичик машқнинг ўзи режага қайтишга ёрдам беради. Бир ҳафта шу тартибни сина ва қанча кун бошлай олганингни белгила. Мақсад ҳар куни қаҳрамонлик қилиш эмас, ўқишни кун тартибига киритиш. Ўқишни одатга айлантирмоқчи бўлсанг, ёз."
         },
         "ru": {
           "hook": "Мотивация исчезнет — мечта тоже исчезнет?",
-          "body": "Когда есть мотивация, легко запланировать целый час. А получится ли выполнить такой план в обычный день? Попробуй привязать учёбу не к настроению, а к привычному действию. Например, после завтрака открой телефон и вспомни три слова без подсказки. Пусть это будет постоянным началом занятия. Есть время — продолжай урок; нет — небольшая практика поможет сохранить связь с планом. Неделю попробуй такой распорядок и отмечай дни, когда начал заниматься. Цель не подвиг каждый день, а место для учёбы в расписании."
+          "body": "Когда есть мотивация, легко запланировать целый час. А получится ли выполнить такой план в обычный день? Попробуй привязать учёбу не к настроению, а к привычному действию. Например, вечером после чистки зубов произнеси одну китайскую фразу без подсказки. Пусть это будет постоянным началом занятия. Есть время — продолжай урок; нет — небольшая практика поможет сохранить связь с планом. Неделю попробуй такой распорядок и отмечай дни, когда начал заниматься. Цель не подвиг каждый день, а место для учёбы в расписании."
         },
         "tg": {
           "hook": "Ангеза гум шавад, орзуят ҳам гум мешавад?",
-          "body": "Вақте ангеза ҳаст, як соат омӯзишро ба нақша гирифтан осон аст. Аммо дар рӯзи одӣ ҳам ин нақшаро иҷро карда метавонӣ? Омӯзишро на ба рӯҳия, балки ба кори ҳаррӯза пайваст кун. Масалан, баъди наҳорӣ телефонро кушо ва се калимаро бе ёрӣ ба ёд биёр. Ин оғози доимии дарсат шавад. Вақт дорӣ — идома деҳ; надорӣ — машқи хурд ба нигоҳ доштани робита бо нақша ёрӣ медиҳад. Як ҳафта ин тартибро санҷ ва рӯзҳои оғоз кардани омӯзишро қайд кун. Мақсад ҳар рӯз қаҳрамонӣ кардан не, балки дар реҷаи рӯз ҷой додани омӯзиш аст."
+          "body": "Вақте ангеза ҳаст, як соат омӯзишро ба нақша гирифтан осон аст. Аммо дар рӯзи одӣ ҳам ин нақшаро иҷро карда метавонӣ? Омӯзишро на ба рӯҳия, балки ба кори ҳаррӯза пайваст кун. Масалан, бегоҳ баъди шустани дандон як ҷумлаи чиниро бе ёрӣ бигӯ. Ин оғози доимии дарсат шавад. Вақт дорӣ — идома деҳ; надорӣ — машқи хурд ба нигоҳ доштани робита бо нақша ёрӣ медиҳад. Як ҳафта ин тартибро санҷ ва рӯзҳои оғоз кардани омӯзишро қайд кун. Мақсад ҳар рӯз қаҳрамонӣ кардан не, балки дар реҷаи рӯз ҷой додани омӯзиш аст."
         },
         "visualIntent": [
-          "Breakfast cup and phone arranged as a recurring cue",
-          "Three blank word cards and a short practice timer",
+          "Evening bathroom sink and toothbrush, suggesting a recurring cue",
+          "One blank phrase card beside the study notebook",
           "Seven-day paper tracker without invented streak or scores"
         ],
         "learningFactSources": [
@@ -2224,7 +2224,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review pending separate readback."
+            "result": "Separated stable evening cue from day 3 split schedule and day 15 missed-day recovery; no promised automatic habit in seven days. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -2284,7 +2284,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review pending separate readback."
+            "result": "Version-specific cumulative counts; avoid conflating 2021 proficiency standard with revised exam syllabus. Time-sensitive recheck retained. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -2319,7 +2319,7 @@
         },
         "tg": {
           "hook": "Барои омӯхтани забон дер шуд?",
-          "body": "Дар синни калонсолӣ ҳам забони нав омӯхтан мумкин аст. Аммо кӯдакон ва калонсолон ҳатман бо як суръат намеомӯзанд. Таҳқиқот нишон медиҳад, ки синну сол ба баъзе малакаҳои забонӣ таъсир мерасонад. Бо вуҷуди ин, ҳамеша мисли соҳиби забон гап задан шарт нест. Мақсадат муошират дар кор, роҳ ёфтан дар сафар ё китоб хондан аст? Машқро мувофиқи он интихоб кун. Масалан, ҳар рӯз як ҷумлаи вобаста ба коратро гӯш кун ва бигӯ. Синну солатро ҳукми натиҷаат нашумор. Малакаи лозимро қадам ба қадам инкишоф деҳ."
+          "body": "Дар синни калонсолӣ ҳам забони нав омӯхтан мумкин аст. Аммо кӯдакон ва калонсолон на ҳамеша бо як суръат меомӯзанд. Таҳқиқот нишон медиҳад, ки синну сол ба баъзе малакаҳои забонӣ таъсир мерасонад. Бо вуҷуди ин, ҳамеша мисли соҳиби забон гап задан шарт нест. Мақсадат муошират дар кор, роҳ ёфтан дар сафар ё китоб хондан аст? Машқро мувофиқи он интихоб кун. Масалан, ҳар рӯз як ҷумлаи вобаста ба коратро гӯш кун ва бигӯ. Синну солатро ҳукми натиҷаат нашумор. Малакаи лозимро қадам ба қадам инкишоф деҳ."
         },
         "visualIntent": [
           "Adult learner's hands at work desk and language notebook, no identifiable faces",
@@ -2347,7 +2347,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review pending separate readback."
+            "result": "Adjusted Tajik wording for age-dependent learning; practical goals, no claim of native-level attainment. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -2371,7 +2371,7 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-04",
         "uz": {
-          "fullScript": "Битта хабар ёзишга ўн дақиқа кетяптими? Тасаввур қил: бир талаба дўстига кечикишини ёзмоқчи, лекин ҳар бир сўзни алоҳида таржима қиляпти. Энди хабарни икки қисмга ажратсин: кечирим ва асосий маълумот. 不好意思 — bù hǎoyìsi, узр. 我晚一点到 — wǒ wǎn yìdiǎn dào, бироз кечроқ етиб бораман. Шу икки қисмдан қисқа хабар тузса бўлади. Кейин етказиш керак бўлган бошқа маълумотни аниқ қўш. Хабарни мураккаб қилиш шарт эмас. Аввал тушунарли фикр ёз, кейин зарур бўлса текшир. Хитойча ёзишни ўрганмоқчи бўлсанг, ёз."
+          "fullScript": "Битта хабар ёзишга ўн дақиқа кетяптими? Тасаввур қил: бир талаба дўстига кечикишини ёзмоқчи, лекин ҳар бир сўзни алоҳида таржима қиляпти. Энди хабарни икки қисмга ажратсин: кечирим ва асосий маълумот. 不好意思 — bù hǎoyìsi, узр. 我晚一点到 — wǒ wǎn yìdiǎn dào, бироз кечроқ етиб бораман. Шу икки қисмдан қисқа хабар тузса бўлади. Керак бўлса, етиб боришингнинг аниқ вақтини ҳам қўш. Хабарни мураккаб қилиш шарт эмас. Аввал тушунарли фикр ёз, кейин зарур бўлса текшир. Хитойча ёзишни ўрганмоқчи бўлсанг, ёз."
         },
         "ru": {
           "hook": "На одно сообщение уходит десять минут?",
@@ -2401,7 +2401,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review pending separate readback."
+            "result": "Aligned Uzbek with Russian and Tajik on optional exact arrival time; no real client or timed outcome claimed. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -2461,7 +2461,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review pending separate readback."
+            "result": "The same clock time has different expectations with 就/才; editorial product example remains conditional on feature verification. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -2507,11 +2507,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Conditional arithmetic verified: eight months cost $63.20, nine months $71.10, twelve months $94.80; annual $64.90 saves $29.90 versus 12 unchanged monthly payments. Owner interview supplies both prices; actual checkout, equivalent features and cancellation terms remain unverified. Block recording/release pending product verification."
+            "result": "Conditional arithmetic verified: eight months cost $63.20, nine months $71.10, twelve months $94.80; annual $64.90 saves $29.90 versus 12 unchanged monthly payments. Owner interview supplies both prices; actual checkout, equivalent features and cancellation terms remain unverified. Block recording/release pending product verification. Independent integer-cent arithmetic verified; no external source asserted for owner-supplied prices."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review pending separate readback."
+            "result": "Checked break-even at 9 months, exact $29.90 difference at 12 months and upfront payment distinction; no invented checkout or conditions. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -2519,7 +2519,7 @@
         "ownerInput": {
           "monthlyUsd": 7.9,
           "annualUsd": 64.9,
-          "source": "Owner interview in this conversation",
+          "source": "Owner-supplied monthly and annual offer in the earlier interview",
           "currentCheckoutVerified": false
         },
         "productionBlockers": [
@@ -3628,7 +3628,7 @@
       ],
       "reviewPasses": [
         "Fact and language review",
-        "Editorial and hook/payoff review pending readback"
+        "Editorial and hook/payoff review"
       ]
     }
   ]
