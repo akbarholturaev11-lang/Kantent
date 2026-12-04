@@ -3115,7 +3115,47 @@
         "finalPhrase": "Қайси тилда ўрганишни хоҳлашингни ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-06",
+        "uz": {
+          "fullScript": "Инглизча билмайсан. Хитойча ўргана оласанми? Инглиз тили хитойчани ўрганиш учун мажбурий босқич эмас. Агар тушунтиришлар сен биладиган тилда бўлса, дарсни тўғридан-тўғри хитой тилидан бошлашинг мумкин. Масалан, русча тушунтириладиган курслар ҳам мавжуд. Pinyin лотин ҳарфларидан фойдаланади, лекин уни инглизча ўқиш керак дегани эмас. Ҳар бир товушнинг хитойча намунасини эшит ва такрорла. Курс танлаганда тушунтириш тилини, аудиони ва машқларни текшир. Инглиз тилини ҳам ўрганиш фойдали бўлиши мумкин, лекин шу сабаб хитойчани бошлашни кечиктириш шарт эмас. Қайси тилда ўрганишни хоҳлашингни ёз."
+        },
+        "ru": {
+          "hook": "Не знаешь английский. Сможешь выучить китайский?",
+          "body": "Английский не является обязательной ступенью перед китайским. Если объяснения даются на знакомом языке, можно сразу начать заниматься китайским. Например, существуют курсы с русскими объяснениями. Пиньинь использует латинские буквы, но читать их по английским правилам не нужно. Слушай китайский образец каждого звука и повторяй. При выборе курса проверь язык объяснений, аудио и упражнения. Английский тоже может быть полезен, но откладывать китайский только из-за его незнания необязательно."
+        },
+        "tg": {
+          "hook": "Англисиро намедонӣ. Забони чиниро омӯхта метавонӣ?",
+          "body": "Забони англисӣ пеш аз омӯзиши забони чинӣ шарти ҳатмӣ нест. Агар шарҳҳо бо забони бароят фаҳмо бошанд, метавонӣ бевосита ба омӯзиши чинӣ оғоз кунӣ. Масалан, курсҳо бо шарҳи русӣ низ ҳастанд. Пинйин аз ҳарфҳои лотинӣ истифода мебарад, аммо онҳоро аз рӯи қоидаҳои англисӣ хондан лозим нест. Намунаи чинии ҳар садоро гӯш куну такрор намо. Ҳангоми интихоби курс забони шарҳ, аудио ва машқҳоро бисанҷ. Англисӣ ҳам фоиданок буда метавонад, вале танҳо аз сабаби надонистани он омӯзиши чиниро ба таъхир нагузор."
+        },
+        "visualIntent": [
+          "Two study notebooks with different explanation-language tabs",
+          "Headphones and pinyin practice cards; typography overlay only",
+          "Beginner study materials selected by understandable language"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://ichinese.cn/en",
+            "title": "iChinese: language options",
+            "supports": "Russian and other non-English interface languages are explicitly offered; English is not a prerequisite for all Chinese courses.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Non-English course availability verified; no claim that all languages have equivalent courses or that English is useless."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial second pass pending readback."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-052",
@@ -3129,7 +3169,47 @@
         "finalPhrase": "Қандай машқ қилаётганингни менга ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-06",
+        "uz": {
+          "fullScript": "Тестдан ўтдинг. Лекин билиминг қанчалик мустаҳкам? Тестда тўғри жавобни танлашинг яхши. Лекин жавоб вариантлари бўлмаса ҳам ўша билимни ишлата оласанми? Масалан, сўзнинг таржимасини тўртта вариантдан топдинг. Энди вариантларни ёп ва ўша сўзни ўзинг айт. Кейин янги гапда ишлатиб кўр. Эртаси куни худди шу сўзни бошқа саволда текшир. Тестларни ташлаш шарт эмас: улар фойдали машқ бўлиши мумкин. Фақат баллга қараб хулоса чиқарма. Танлаш, мустақил эслаш ва гапда ишлатишни бирга машқ қилсанг, нимани билишингни яхшироқ баҳолайсан. Қандай машқ қилаётганингни менга ёз."
+        },
+        "ru": {
+          "hook": "Тест прошёл. Но насколько прочны твои знания?",
+          "body": "Выбрать правильный ответ в тесте — хорошо. Но сможешь ли применить знания без вариантов ответа? Например, нашёл перевод слова среди четырёх вариантов. Теперь закрой варианты и произнеси слово самостоятельно. Затем попробуй употребить его в новом предложении. На следующий день проверь это слово другим вопросом. Отказываться от тестов не нужно: они могут быть полезной практикой. Просто не суди о знаниях только по баллу. Сочетай выбор, самостоятельное воспроизведение и применение в речи."
+        },
+        "tg": {
+          "hook": "Аз тест гузаштӣ. Аммо донишат то чӣ андоза устувор аст?",
+          "body": "Ҷавоби дурустро дар тест интихоб кардан хуб аст. Аммо бе вариантҳои ҷавоб ҳам донишатро истифода бурда метавонӣ? Масалан, тарҷумаи калимаро аз чор вариант ёфтӣ. Акнун вариантҳоро пӯшон ва калимаро худат бигӯ. Баъд дар ҷумлаи нав истифода бурданашро санҷ. Рӯзи дигар калимаро бо саволи дигар бисанҷ. Аз тестҳо даст кашидан шарт нест: онҳо машқи фоиданок буда метавонанд. Танҳо аз рӯи хол донишатро арзёбӣ накун. Интихоб, ба ёд овардани мустақилона ва истифода дар нутқро якҷоя машқ кун."
+        },
+        "visualIntent": [
+          "Four blank answer cards with one selected, no fake score",
+          "Cards turned face down for independent recall",
+          "New sentence task on paper"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://doi.org/10.1146/annurev-psych-010419-051019",
+            "title": "Practicing Retrieval Facilitates Learning",
+            "supports": "Recognition and free recall differ; multiple-choice practice can be useful but does not measure all productive skills.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Multiple-choice can support retrieval; distinction is scope of assessment and production, not that tests are worthless."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial second pass pending readback."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-053",
@@ -3143,7 +3223,47 @@
         "finalPhrase": "Шундай вазиятда бўлсанг, менга ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-06",
+        "uz": {
+          "fullScript": "Бир хонада яшайсиз, лекин гаплашолмайсиз. Тасаввур қил: талаба хона шериги билан бирга яшайди, лекин кечқурун чироқни қачон ўчиришни келиша олмаяпти. У икки оддий гапни тайёрлайди. 我明天有课 — wǒ míngtiān yǒu kè, эртага дарсим бор. 可以关灯吗？ — kěyǐ guān dēng ma? Чироқни ўчирса бўладими? Кейин шеригининг жавобини эшитиб, иккаласига ҳам мос вақтни келишишга ҳаракат қилади. Биринчи суҳбатданоқ узоқ гапириш шарт эмас. Биргаликда яшашда кичик, аниқ ва ҳурматли саволлардан бошлаш мумкин. Шундай вазиятда бўлсанг, менга ёз."
+        },
+        "ru": {
+          "hook": "Живёте в одной комнате, а поговорить не можете.",
+          "body": "Представь студента: он живёт с соседом, но не может договориться, когда вечером выключать свет. Он готовит две простые фразы. 我明天有课 — wǒ míngtiān yǒu kè, завтра у меня занятия. 可以关灯吗？ — kěyǐ guān dēng ma? Можно выключить свет? Затем слушает ответ соседа и пытается договориться об удобном для обоих времени. Не нужно сразу вести длинные разговоры. В совместном быту можно начать с небольших, конкретных и уважительных вопросов."
+        },
+        "tg": {
+          "hook": "Дар як ҳуҷра зиндагӣ мекунед, аммо суҳбат карда наметавонед.",
+          "body": "Тасаввур кун: донишҷӯ бо ҳамҳуҷрааш зиндагӣ мекунад, аммо дар бораи вақти хомӯш кардани чароғ бегоҳ ба мувофиқа омада наметавонад. Ӯ ду ҷумлаи одӣ омода мекунад. 我明天有课 — wǒ míngtiān yǒu kè, пагоҳ дарс дорам. 可以关灯吗？ — kěyǐ guān dēng ma? Чароғро хомӯш кардан мумкин? Баъд ҷавоби ҳамҳуҷраашро мешунавад ва кӯшиш мекунад вақти муносиб барои ҳар дуро муайян кунад. Аз аввал суҳбати дароз шарт нест. Дар зиндагии якҷоя аз саволҳои кӯтоҳ, мушаххас ва боэҳтиром оғоз кардан мумкин аст."
+        },
+        "visualIntent": [
+          "Dormitory with two desks and one desk lamp, no identifiable faces",
+          "Clock and lit lamp, two phrase cards as exact overlays",
+          "Two study spaces with a mutually discussed evening routine, no invented outcome"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://www.youtube.com/watch?v=NFd-T4NopRQ",
+            "title": "Open Chinese: How to Greet Your Roommate",
+            "supports": "Roommate introduction as a teaching context; the following practical request is independently composed.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Illustrative roommate, not a real testimonial. 我明天有课 and 可以关灯吗 natural, pinyin checked; request is not a unilateral instruction."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial second pass pending readback."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-054",
@@ -3157,7 +3277,50 @@
         "finalPhrase": "Суҳбатни машқ қилмоқчи бўлсанг, ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-06",
+        "uz": {
+          "fullScript": "Гаплашиш учун шерик тополмаяпсанми? Суҳбатни машқ қилиш учун AI'дан фойдаланиш мумкин. Масалан, мавзу — бўш вақт. AI сенга даражангга мос битта савол беради, сен эса хитойча жавоб беришга ҳаракат қиласан. 你周末做什么？ — nǐ zhōumò zuò shénme? Дам олиш кунлари нима қиласан? 我周末看书 — wǒ zhōumò kàn shū, дам олиш кунлари китоб ўқийман. Кейин жавобни текшириб, яна битта саволга ўт. HSK AI учун шундай машқнинг мақсади мустақил гап тузиш имконини бериш. AI ҳам хато қилиши мумкин, шунинг учун шубҳали тузатишни ишончли манбадан текшир. Суҳбатни машқ қилмоқчи бўлсанг, ёз."
+        },
+        "ru": {
+          "hook": "Не можешь найти собеседника для практики?",
+          "body": "Для дополнительной практики можно использовать ИИ. Например, тема — свободное время. ИИ задаёт один вопрос подходящей сложности, а ты пробуешь ответить по-китайски. 你周末做什么？ — nǐ zhōumò zuò shénme? Что делаешь по выходным? 我周末看书 — wǒ zhōumò kàn shū, по выходным я читаю. Затем проверь ответ и перейди к следующему вопросу. Для HSK AI цель такого упражнения — дать возможность самостоятельно строить фразы. ИИ тоже может ошибаться, поэтому сомнительные исправления проверяй по надёжному источнику."
+        },
+        "tg": {
+          "hook": "Барои машқи суҳбат ҳамсуҳбат ёфта наметавонӣ?",
+          "body": "Барои машқи иловагӣ аз зеҳни сунъӣ истифода бурдан мумкин аст. Масалан, мавзӯъ — вақти холӣ. Зеҳни сунъӣ як саволи мувофиқ ба сатҳат медиҳад ва ту кӯшиш мекунӣ ба чинӣ ҷавоб диҳӣ. 你周末做什么？ — nǐ zhōumò zuò shénme? Рӯзҳои истироҳат чӣ кор мекунӣ? 我周末看书 — wǒ zhōumò kàn shū, рӯзҳои истироҳат китоб мехонам. Баъд ҷавобро бисанҷ ва ба саволи навбатӣ гузар. Барои HSK AI мақсади чунин машқ имкони мустақилона сохтани ҷумлаҳост. Зеҳни сунъӣ низ хато карда метавонад, аз ин рӯ ислоҳи шубҳанокро аз манбаи боэътимод бисанҷ."
+        },
+        "visualIntent": [
+          "Question and answer cards in neutral editorial setting",
+          "Two independently authored Chinese phrases as overlay",
+          "Verified HSK AI conversation screen only after actual device check; no fabricated chat"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://doi.org/10.1016/j.amper.2025.100224",
+            "title": "AI-driven chatbots in second language education: A systematic review",
+            "supports": "Role-play and turn-taking can provide additional speaking practice; limitations include speech recognition and contextual understanding.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Role-play example is proposed, not a verified HSK AI UI or AI output. Check actual feature and interaction mode before showing it."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial second pass pending readback."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        },
+        "productionBlockers": [
+          "Verify actual HSK AI AI conversation feature, supported locale/device, voice/text input and correction behavior. Do not depict invented UI or response."
+        ]
+      }
     },
     {
       "id": "expert-100day-055",
@@ -3171,7 +3334,47 @@
         "finalPhrase": "Хитой тилини нима учун ўрганаётганингни ёз.",
         "star": true
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-06",
+        "uz": {
+          "fullScript": "Хитойча билсанг, бой бўласанми? Хитой тилини билишнинг ўзи юқори маошни кафолатламайди. Масалан, Хитой билан савдо қиладиган компанияга тилдан ташқари товар, ҳужжатлар ва музокарани тушунадиган одам керак бўлиши мумкин. Таржимонликда эса икки тилни яхши билиш ва маънони аниқ етказиш муҳим. Шунинг учун ўзингга савол бер: хитой тилини қайси касб билан бирлаштираман? Қизиққан соҳангдаги ҳақиқий иш эълонларини кўр ва талабларни ёзиб чиқ. Кейин тил режангни шу вазифаларга мослаштир. Тил — имкониятлардан бири, даромад эса кўп омилларга боғлиқ. Хитой тилини нима учун ўрганаётганингни ёз."
+        },
+        "ru": {
+          "hook": "Выучишь китайский — станешь богатым?",
+          "body": "Само знание китайского не гарантирует высокой зарплаты. Например, компании, работающей с Китаем, может быть нужен человек, который кроме языка разбирается в товарах, документах и переговорах. Переводчику важно хорошо владеть двумя языками и точно передавать смысл. Спроси себя: с какой профессией я хочу объединить китайский? Посмотри реальные вакансии в интересующей сфере и выпиши требования. Затем подстрой языковую практику под эти задачи. Язык — одна из возможностей, а доход зависит от множества факторов."
+        },
+        "tg": {
+          "hook": "Забони чиниро донӣ, бой мешавӣ?",
+          "body": "Танҳо донистани забони чинӣ маоши баландро кафолат намедиҳад. Масалан, ба ширкате, ки бо Чин кор мекунад, шояд шахсе лозим бошад, ки ғайр аз забон мол, ҳуҷҷатҳо ва музокиротро фаҳмад. Барои тарҷумон донистани хуби ду забон ва дақиқ расонидани маъно муҳим аст. Аз худ бипурс: забони чиниро бо кадом касб якҷоя кардан мехоҳам? Эълонҳои воқеии ҷойҳои кории соҳаи дилхоҳатро бин ва талаботашонро навис. Баъд машқҳои забониро ба ин вазифаҳо мутобиқ кун. Забон яке аз имкониятҳост, даромад бошад аз омилҳои зиёд вобаста аст."
+        },
+        "visualIntent": [
+          "Language notebook beside product samples and paperwork",
+          "Two distinct profession objects, translation notes and trade documents",
+          "Real vacancy requirements only if verified; otherwise blank checklist"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://www.oecd.org/en/publications/the-demand-for-language-skills-in-the-european-labour-market_e1a5abe0-en.html",
+            "title": "OECD: The demand for language skills in the European labour market",
+            "supports": "Language requirements vary across occupations and vacancies; European study does not establish a salary premium for Mandarin in target markets.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "No salary figures or causal claim for Mandarin earnings; occupation examples are hypothetical. OECD evidence scoped to Europe, not Tajikistan or Russia."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial second pass pending readback."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-056",
@@ -3185,7 +3388,53 @@
         "finalPhrase": "Эшитишни машқ қилмоқчи бўлсанг, ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-06",
+        "uz": {
+          "fullScript": "Нега уларнинг гаплари бир-бирига қўшилиб кетади? Табиий нутқда одам ҳар бир сўздан кейин тўхтамайди. Сен эса сўзни алоҳида эшитишга ўрганган бўлишинг мумкин. Масалан, 我今天没时间 — wǒ jīntiān méi shíjiān, бугун вақтим йўқ. Уни маъно бўйича уч қисмда эшитиб кўр: 我, 今天, 没时间. Кейин бутун гапни оддий тезликда эшит ва бирга такрорла. Мақсад ҳар бир иероглифдан кейин сунъий тўхташ эмас, маъно бўлакларини таниш. Қисқа гаплардан бошлаб, аста-секин табиий нутққа ўт. Ҳамма хитойлик бир хил тезликда гапирмайди. Эшитишни машқ қилмоқчи бўлсанг, ёз."
+        },
+        "ru": {
+          "hook": "Почему их слова будто сливаются в одно?",
+          "body": "В естественной речи человек не останавливается после каждого слова. А ты, возможно, привык слышать слова отдельно. Например, 我今天没时间 — wǒ jīntiān méi shíjiān, сегодня у меня нет времени. Попробуй услышать три смысловые части: 我, 今天, 没时间. Затем послушай всю фразу в обычном темпе и повтори. Цель не искусственная пауза после каждого иероглифа, а узнавание смысловых блоков. Начни с коротких предложений и постепенно переходи к естественной речи. Не все носители говорят с одинаковой скоростью."
+        },
+        "tg": {
+          "hook": "Чаро калимаҳояшон гӯё ба ҳам мепайванданд?",
+          "body": "Дар нутқи табиӣ шахс баъди ҳар калима таваққуф намекунад. Ту бошӣ, шояд ба шунидани калимаҳои ҷудогона одат кардаӣ. Масалан, 我今天没时间 — wǒ jīntiān méi shíjiān, имрӯз вақт надорам. Кӯшиш кун се қисми маъноиро бишнавӣ: 我, 今天, 没时间. Баъд тамоми ҷумларо бо суръати одӣ гӯш кун ва такрор намо. Мақсад таваққуфи сунъӣ баъди ҳар иероглиф не, балки шинохтани қисмҳои маъноист. Аз ҷумлаҳои кӯтоҳ оғоз карда, тадриҷан ба нутқи табиӣ гузар. Ҳамаи соҳибони забон бо як суръат гап намезананд."
+        },
+        "visualIntent": [
+          "One continuous phrase displayed as verified typography",
+          "Three meaning-group highlights, no fabricated audio waveform",
+          "Whole phrase returns with authentic recorded speech when available"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://eric.ed.gov/?id=EJ1329031",
+            "title": "From Sounds to Words: The Relation between Phonological and Lexical Processing of Tone in L2 Mandarin",
+            "supports": "Real-time word recognition depends on identifying relevant phonetic cues, including tone; does not establish a universal speech rate.",
+            "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://windowintochina.com/resources/mandarin-listening",
+            "title": "Mandarin Listening Difficulty Index",
+            "supports": "Examples of graded speech and native-speed material; no universal speed comparison.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Chunking is practical advice; study supports real-time sound-to-word processing, not a claim that chunking is a proven cure. Mandarin example correct."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial second pass pending readback."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-057",
@@ -3199,7 +3448,47 @@
         "finalPhrase": "Тушунмаган гапингни менга юбор.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-06",
+        "uz": {
+          "fullScript": "Ҳар бир сўзни тушундинг, гапни эса йўқ. Масалан, 马 — mǎ, от; 上 — shàng, юқорида деган маъноларни бериши мумкин. Лекин дўстинг 我马上来 — wǒ mǎshàng lái деса, у от ҳақида гапирмаяпти. Бу ерда 马上 — дарҳол, яъни ҳозир келаман. Хитойчада бир нечта иероглиф биргаликда алоҳида маънога эга сўзни ҳосил қилиши мумкин. Шунинг учун гапни тушунмасанг, ҳар бир иероглифни алоҳида таржима қилишдан олдин сўз чегараларини аниқла. Луғатдан бирикмани қидир ва бутун гапни вазият билан солиштир. Баъзан калит айнан шу ерда. Тушунмаган гапингни менга юбор."
+        },
+        "ru": {
+          "hook": "Каждое слово понял, а смысл фразы — нет.",
+          "body": "Например, 马 — mǎ, лошадь, а 上 — shàng, верх или на. Но если друг говорит 我马上来 — wǒ mǎshàng lái, речь не о лошади. Здесь 马上 означает сразу: сейчас приду. Несколько иероглифов в китайском могут образовывать слово с собственным значением. Поэтому, если не понимаешь предложение, прежде чем переводить каждый иероглиф отдельно, определи границы слов. Найди сочетание в словаре и сопоставь всю фразу с ситуацией. Иногда именно в этом ключ к смыслу."
+        },
+        "tg": {
+          "hook": "Ҳар калимаро фаҳмидӣ, аммо маънои ҷумларо не.",
+          "body": "Масалан, 马 — mǎ, асп ва 上 — shàng, боло. Аммо агар дӯстат 我马上来 — wǒ mǎshàng lái гӯяд, сухан дар бораи асп намеравад. Дар ин ҷо 马上 маънои фавран, яъне ҳозир меоямро дорад. Дар забони чинӣ чанд иероглиф якҷоя метавонанд калимаи дорои маънои хос созанд. Агар ҷумларо нафаҳмидӣ, пеш аз тарҷумаи ҳар иероглиф ҷудогона ҳудуди калимаҳоро муайян кун. Таркибро дар луғат ёб ва тамоми ҷумларо бо вазъият муқоиса намо. Баъзан калиди маъно маҳз ҳамин аст."
+        },
+        "visualIntent": [
+          "Horse symbol and upward arrow as separate character meanings",
+          "Clock and incoming arrival message as context, no fake chat",
+          "Verified 马上 highlighted as one word in a sentence"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E9%A9%AC%E4%B8%8A",
+            "title": "MDBG CC-CEDICT: 马上",
+            "supports": "马上 mǎshàng means immediately/right away in the example, despite other senses; independently composed sentence.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "马上 means right away in this sentence; other senses not denied. Distinguishes compound segmentation from day 8 polysemy."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial second pass pending readback."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-058",
@@ -3213,7 +3502,53 @@
         "finalPhrase": "Хитойдан харид қилмоқчи бўлсанг, ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-06",
+        "uz": {
+          "fullScript": "Товарни олмоқчисан, лекин тавсифини тушунмайсан. Тасаввур қил: талаба интернетдан футболка олмоқчи. Расмга қараб буюртма бериш ўрнига учта сўзни қидиради: 尺码 — chǐmǎ, ўлчам; 颜色 — yánsè, ранг; 运费 — yùnfèi, етказиш ҳақи. Кейин ўлчам жадвалини ўзининг мос кийими билан солиштиради. Фақат S ёки M белгисига ишониш шарт эмас, сотувчиларнинг ўлчамлари фарқ қилиши мумкин. Тўлашдан олдин танланган ранг, ўлчам ва якуний суммани яна текшир. Шу сўзларни билиш муҳим маълумотни топишга ёрдам беради, лекин товарнинг сифатини кафолатламайди. Хитойдан харид қилмоқчи бўлсанг, ёз."
+        },
+        "ru": {
+          "hook": "Хочешь купить товар, но не понимаешь описание?",
+          "body": "Представь студента, который хочет заказать футболку онлайн. Вместо покупки только по фотографии он ищет три слова: 尺码 — chǐmǎ, размер; 颜色 — yánsè, цвет; 运费 — yùnfèi, стоимость доставки. Затем сравнивает таблицу размеров с подходящей ему одеждой. Не стоит полагаться только на обозначение S или M: размеры у продавцов могут различаться. Перед оплатой ещё раз проверь выбранный цвет, размер и итоговую сумму. Эти слова помогут найти важную информацию, но не гарантируют качество товара."
+        },
+        "tg": {
+          "hook": "Мол харидан мехоҳӣ, аммо тавсифашро намефаҳмӣ?",
+          "body": "Тасаввур кун: донишҷӯ мехоҳад аз интернет футболка харад. Ба ҷойи фармоиш танҳо аз рӯи расм се калимаро меҷӯяд: 尺码 — chǐmǎ, андоза; 颜色 — yánsè, ранг; 运费 — yùnfèi, ҳаққи расонидани мол. Баъд ҷадвали андозаҳоро бо либоси мувофиқи худ муқоиса мекунад. Танҳо ба аломати S ё M такя накун: андозаҳои фурӯшандагон фарқ карда метавонанд. Пеш аз пардохт ранг, андоза ва маблағи ниҳоиро боз бисанҷ. Ин калимаҳо барои ёфтани маълумоти муҳим ёрӣ медиҳанд, вале сифати молро кафолат намедиҳанд."
+        },
+        "visualIntent": [
+          "Plain unbranded shirt and color swatches",
+          "Measuring tape and garment size comparison",
+          "Verified vocabulary overlay and checkout checklist; no fake platform screenshot"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://www.thatsmandarin.com/chinese-language/5-chinese-phrases-for-shopping-on-taobao/",
+            "title": "That's Mandarin: Shopping on Taobao",
+            "supports": "Color and size vocabulary in online shopping.",
+            "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://coppd.net/guides/chinese-listing-words",
+            "title": "Chinese words on Taobao and Weidian listings",
+            "supports": "尺码 chǐmǎ and 颜色 yánsè are listing vocabulary; compare actual measurements rather than relying on size labels.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Illustrative student; listing vocabulary correct. Compare garment measurement conventions and final fee; no guaranteed quality."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial second pass pending readback."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-059",
@@ -3227,7 +3562,50 @@
         "finalPhrase": "Қандай сўзлар кераклигини менга ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-06",
+        "uz": {
+          "fullScript": "Ўрганаётган сўзларинг ҳаётда керак бўладими? Масалан, Хитойда ўқишни режалаштиряпсан. Сенга дарс жадвали, аудитория ва вазифа ҳақидаги сўзлар керак бўлиши мумкин. 课表 — kèbiǎo, дарс жадвали; 教室 — jiàoshì, синф хонаси; 作业 — zuòyè, уй вазифаси. Сўз танлашда икки нарса муҳим: даражангга мос расмий HSK дастури ва ўша сўзни ишлатадиган вазият. HSK AI учун дарс сўзларини баҳолашда шу мезонлар фойдали. Фақат рўйхатни тўлдириш эмас, ўқувчи сўзни қаерда ишлатишини ҳам тушуниши керак. Ўрганган сўзинг билан битта ҳақиқий савол тузиб кўр. Қандай сўзлар кераклигини менга ёз."
+        },
+        "ru": {
+          "hook": "Пригодятся ли тебе слова, которые ты учишь?",
+          "body": "Допустим, собираешься учиться в Китае. Тебе могут пригодиться слова о расписании, аудитории и домашних заданиях. 课表 — kèbiǎo, расписание занятий; 教室 — jiàoshì, учебная аудитория; 作业 — zuòyè, домашнее задание. При подборе слов важны две вещи: официальная программа HSK твоего уровня и ситуация, в которой слово понадобится. Для оценки лексики уроков HSK AI это полезные критерии. Важно не просто заполнить список, а понимать, где ученик применит слово. Попробуй составить с новым словом один реальный вопрос."
+        },
+        "tg": {
+          "hook": "Калимаҳое, ки меомӯзӣ, дар зиндагӣ лозим мешаванд?",
+          "body": "Фарз кун, дар Чин таҳсил кардан мехоҳӣ. Калимаҳои вобаста ба ҷадвали дарс, синфхона ва вазифаи хонагӣ метавонанд лозим шаванд. 课表 — kèbiǎo, ҷадвали дарсҳо; 教室 — jiàoshì, синфхона; 作业 — zuòyè, вазифаи хонагӣ. Ҳангоми интихоби калима ду чиз муҳим аст: барномаи расмии HSK барои сатҳат ва вазъияте, ки калима дар он лозим мешавад. Барои арзёбии луғати дарсҳои HSK AI ин меъёрҳо фоиданоканд. Муҳим танҳо пур кардани рӯйхат не, балки фаҳмидани он аст, ки омӯзанда калимаро дар куҷо истифода мебарад. Бо калимаи нав як саволи воқеӣ сохта бин."
+        },
+        "visualIntent": [
+          "Campus timetable, classroom door and assignment notebook without generated text",
+          "Three verified vocabulary overlays",
+          "Official syllabus and practical scenario planning on desk"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://www.chinesetest.cn/HSK?lang=en",
+            "title": "Chinese Testing International: official HSK syllabus",
+            "supports": "The syllabus includes tasks, topics, vocabulary, grammar and characters; does not establish HSK AI's internal editorial process.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Vocabulary examples are illustrative, not claims all three occur at one HSK level or that current app uses a verified selection algorithm."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial second pass pending readback."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        },
+        "productionBlockers": [
+          "Verify actual HSK AI lesson vocabulary source and relevant HSK version before describing internal selection as implemented."
+        ]
+      }
     },
     {
       "id": "expert-100day-060",
@@ -3241,7 +3619,59 @@
         "finalPhrase": "Ўрганиш усулингни менга ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-06",
+        "uz": {
+          "fullScript": "Ухлаб ётиб тил ўрганса бўладими? Уйқу ҳақиқатан ўрганган маълумотингни хотирада мустаҳкамлашга ёрдам бериши мумкин. Лекин бу кечаси аудио қўйиб ухласанг, эрталаб хитойча гапира бошлайсан дегани эмас. Айрим лаборатория тажрибалари уйқуда оддий сўз боғланишларини ўрганиш мумкинлигини кўрсатган, аммо бу тўлиқ тил ўрганиш исботи эмас. Амалийроқ усул: ухлашдан олдин бир нечта сўзни эсла, кейин тинч ухла. Эрталаб уларни ёрдамсиз такрорлаб кўр. Уйқуни бузиб, бутун тун аудио эшитиш шарт эмас. Уйқу — уйғоқ пайтдаги ўқишга ёрдамчи, унинг ўрнини босмайди. Ўрганиш усулингни менга ёз."
+        },
+        "ru": {
+          "hook": "Можно учить язык прямо во сне?",
+          "body": "Сон действительно может помогать закреплять изученное в памяти. Но это не значит, что достаточно включить аудио на ночь и утром заговорить по-китайски. Некоторые лабораторные эксперименты показали возможность формирования простых словесных ассоциаций во сне, но это не доказательство полноценного изучения языка. Более практичный вариант: перед сном вспомни несколько слов, затем спокойно поспи. Утром попробуй повторить их без подсказок. Не нужно нарушать сон аудио на всю ночь. Сон помогает учёбе во время бодрствования, а не заменяет её."
+        },
+        "tg": {
+          "hook": "Ҳангоми хоб забон омӯхтан мумкин аст?",
+          "body": "Хоб воқеан метавонад ба мустаҳкам шудани маълумоти омӯхта дар хотира ёрӣ диҳад. Аммо ин маънои онро надорад, ки шаб аудио монӣ ва саҳар ба чинӣ гап занӣ. Баъзе озмоишҳои лабораторӣ имкони ташаккули робитаҳои одии калимаҳоро дар хоб нишон додаанд, аммо ин далели омӯзиши пурраи забон нест. Роҳи амалӣ: пеш аз хоб чанд калимаро ба ёд биёр, баъд ором бихоб. Саҳар кӯшиш кун онҳоро бе ёрӣ такрор намоӣ. Хобро бо аудиои тамоми шаб халалдор кардан шарт нест. Хоб ба омӯзиш дар вақти бедорӣ ёрӣ медиҳад, ҷойи онро намегирад."
+        },
+        "visualIntent": [
+          "Evening flashcards and closed textbook",
+          "Quiet dark bedroom with audio device turned off",
+          "Morning independent recall cards, no fake brain scan"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34549375/",
+            "title": "The effect of sleep on novel word learning in healthy adults: systematic review and meta-analysis",
+            "supports": "Sleep supports consolidation of newly learned words.",
+            "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30713104/",
+            "title": "Implicit Vocabulary Learning during Sleep Is Bound to Slow-Wave Peaks",
+            "supports": "Controlled nap experiment found implicit associations, not practical fluency or evidence for ordinary overnight audio lessons.",
+            "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://www.nature.com/articles/s41539-019-0044-2",
+            "title": "Effects of targeted memory reactivation during sleep at home depend on sleep disturbances and habituation",
+            "supports": "Home cueing effects depend on sleep disturbance; no recommendation to play audio all night.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Separates consolidation from laboratory implicit associations; no claim of overnight fluency, no encouragement to interrupt sleep."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial second pass pending readback."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-061",
@@ -4134,6 +4564,82 @@
       "reviewPasses": [
         "Fact and language review",
         "Editorial and hook/payoff review"
+      ]
+    },
+    {
+      "id": "expert-100day-06",
+      "days": [
+        51,
+        60
+      ],
+      "researchDate": "2026-12-04",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=NFd-T4NopRQ",
+          "creator": "Open Chinese",
+          "title": "How to Greet Your Roommate for the First Time",
+          "platform": "youtube",
+          "publishedAt": "2025-05-04",
+          "observedViews": 841,
+          "observedLikes": 21,
+          "format": "Roommate greeting and introduction; public title/description only."
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=GDDzga31TZY",
+          "creator": "mocochina",
+          "title": "What Kind of Person is Your Roommate!?",
+          "platform": "youtube",
+          "publishedAt": "2026-05-04",
+          "observedViews": 8056,
+          "observedLikes": 260,
+          "format": "Illustrative student dormitory drama with subtitles; public title/description only."
+        },
+        {
+          "url": "https://www.thatsmandarin.com/chinese-language/5-chinese-phrases-for-shopping-on-taobao/",
+          "creator": "That's Mandarin",
+          "platform": "website",
+          "title": "5 Chinese Phrases For Shopping on Taobao",
+          "publishedAt": null,
+          "observedViews": null,
+          "format": "Concrete online purchase situations and vocabulary."
+        },
+        {
+          "url": "https://shadowingchinese.com/",
+          "creator": "ShadowingChinese",
+          "platform": "website",
+          "title": "Shadowing, listening and AI Talk",
+          "publishedAt": null,
+          "observedViews": null,
+          "format": "Sentence-level listening and conversational task demonstration; product marketing, not evidence of efficacy."
+        },
+        {
+          "url": "https://windowintochina.com/resources/mandarin-listening",
+          "creator": "Window into China",
+          "platform": "website",
+          "title": "Mandarin Listening Difficulty Index",
+          "publishedAt": null,
+          "observedViews": null,
+          "format": "Curated examples of learner and native-speed speech."
+        },
+        {
+          "url": "https://ichinese.cn/en",
+          "creator": "iChinese",
+          "platform": "website",
+          "title": "Learn Chinese in the language you know best",
+          "publishedAt": null,
+          "observedViews": null,
+          "format": "Multilingual explanation as a product positioning approach."
+        }
+      ],
+      "evidenceLimits": "YouTube public indexed lifetime counts for two videos, not same-account medians or matched post ages; not-comparable. Public descriptions only, no playback. Instagram search returned no usable Reel evidence; TikTok blocked by robots.txt. Educational product pages are positioning evidence, not proof of effectiveness or virality.",
+      "hypotheses": [
+        "Use a specific dormitory conflict and a short polite request instead of a generic conversation.",
+        "Contrast word-by-word translation with a surprising contextual meaning, then demonstrate the whole phrase.",
+        "Turn a myth into a practical next action, explicitly separating scientific evidence from speculation."
+      ],
+      "reviewPasses": [
+        "Fact and language review",
+        "Editorial and hook/payoff review pending readback"
       ]
     }
   ]
