@@ -1377,7 +1377,53 @@
         "finalPhrase": "Хитойда йўл топишни ўрганмоқчи бўлсанг, ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-03",
+        "uz": {
+          "fullScript": "Нотўғри бекатда тушиб қолсанг, нима қиласан? Тасаввур қил: талаба метро бекатидан ўтиб кетди. У шошилиб тасодифий поездга ўтириш ўрнига кейинги бекатда тушади ва йўналиш харитасини текширади. Ходимдан сўраши мумкин: 我坐过站了 — wǒ zuò guò zhàn le, керакли бекатимдан ўтиб кетдим. Кейин қаерда алмашишни сўрайди: 在哪儿换乘？— zài nǎr huànchéng? Қаерда бошқа йўналишга ўтаман? Сафардан олдин шу икки иборани машқ қил. Метро қоидалари шаҳарга қараб фарқ қилиши мумкин, шунинг учун белгилар ва ходим кўрсатмасига амал қил. Хитойда йўл топишни ўрганмоқчи бўлсанг, ёз."
+        },
+        "ru": {
+          "hook": "Вышел не на той станции. Что будешь делать?",
+          "body": "Представь студента: он проехал нужную остановку метро. Вместо того чтобы садиться в первый попавшийся поезд, выходит на следующей станции и проверяет схему. Сотруднику можно сказать: 我坐过站了 — wǒ zuò guò zhàn le, я проехал свою остановку. Затем спросить: 在哪儿换乘？ — zài nǎr huànchéng? Где пересесть? Потренируй эти две фразы перед поездкой. Правила метро могут различаться в разных городах, поэтому ориентируйся на указатели и инструкции сотрудников."
+        },
+        "tg": {
+          "hook": "Дар истгоҳи нодуруст фаромадӣ. Чӣ кор мекунӣ?",
+          "body": "Тасаввур кун: донишҷӯ аз истгоҳи лозимаи метро гузаштааст. Ба ҷойи савор шудан ба қатори тасодуфӣ, дар истгоҳи навбатӣ мефарояд ва нақшаи роҳро месанҷад. Ба корманд гуфта метавонад: 我坐过站了 — wǒ zuò guò zhàn le, аз истгоҳам гузаштаам. Баъд мепурсад: 在哪儿换乘？ — zài nǎr huànchéng? Дар куҷо ба хатти дигар гузарам? Пеш аз сафар ин ду ибораро машқ кун. Қоидаҳои метро дар шаҳрҳо метавонанд фарқ кунанд, аз ин рӯ ба аломатҳо ва дастури кормандон аҳамият деҳ."
+        },
+        "visualIntent": [
+          "Metro platform with a stopped train, no identifiable faces",
+          "Hand consulting a schematic map without legible invented station names",
+          "Station information counter and directional icons"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://thechinesepath.com/l1-dialogues-zh",
+            "title": "The Chinese Path: beginner dialogues, metro",
+            "supports": "坐过站了 and 换乘 are used in metro situations.",
+            "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://chinesepod.com/lessons/changing-subway-lines",
+            "title": "ChinesePod: Changing Subway Lines",
+            "supports": "Asking about transit and changing subway lines.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Illustrative scene, not a testimonial; checked expressions and pinyin. Hook concerns wrong station, example covers missed stop as one instance; no fare or universal transfer guarantee."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-022",
@@ -1391,7 +1437,56 @@
         "finalPhrase": "Ўзинг синаб кўрмоқчи бўлсанг, ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-03",
+        "uz": {
+          "fullScript": "Дарсни телефонда ўқиш қанчалик қулай? Телефонда дарс қилиш қулайми, буни оддий вазифа билан текширса бўлади. HSK AI'ни очиб, битта қисқа машқни танла. Аввал саволни ўқи, жавобни мустақил топ ва натижани текшир. Қийналган жойингни кейин қайта кўриб чиқ. Агар шу пайтда экранни катталаштиришга ёки керакли тугмани қидиришга кўп вақт кетса, бу интерфейсни яхшилаш учун сигнал. Дарснинг қулайлиги фақат чиройли экран эмас: керакли машқни топиш ва уни диққат билан бажариш ҳам муҳим. Ўзинг синаб кўрмоқчи бўлсанг, ёз."
+        },
+        "ru": {
+          "hook": "Удобно ли заниматься прямо с телефона?",
+          "body": "Удобство можно проверить простой задачей. Открой HSK AI и выбери одно короткое упражнение. Прочитай вопрос, самостоятельно найди ответ и проверь результат. К трудному месту вернись позже. Если приходится долго искать нужную кнопку или увеличивать экран, это повод проверить удобство интерфейса. Хороший мобильный урок — не только красивая картинка: важно быстро найти нужное задание и выполнить его без лишних отвлечений. Такой тест полезнее, чем просто смотреть на дизайн."
+        },
+        "tg": {
+          "hook": "Дар телефон дарс хондан то чӣ андоза қулай аст?",
+          "body": "Қулайиро бо вазифаи одӣ санҷидан мумкин аст. HSK AI-ро кушо ва як машқи кӯтоҳро интихоб кун. Саволро хон, ҷавобро мустақилона ёб ва натиҷаро бисанҷ. Ба ҷойи душвор баъдтар баргард. Агар барои ёфтани тугмаи лозим ё калон кардани экран вақти зиёд равад, ин сабабест, ки қулайии интерфейсро бисанҷем. Дарси хуби мобилӣ танҳо намуди зебо нест: машқро зуд ёфтан ва бе парешонӣ иҷро кардан ҳам муҳим аст. Ин гуна санҷиш аз тамошои тарҳ фоиданоктар аст."
+        },
+        "visualIntent": [
+          "Actual current HSK AI phone recording only after owner verifies build and task; no mock screen",
+          "Hands using a phone at a quiet desk with screen obscured if real footage unavailable",
+          "Notebook recording observed friction, no invented timing or results"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/main/AGENTS.md",
+            "title": "HSK AI product repository instructions",
+            "supports": "Previously read repository guidance protects lesson order and quiz logic. Does not verify current app builds, plan features or pricing.",
+            "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+            "title": "A Meta-Analysis of Ten Learning Techniques",
+            "supports": "Practice testing and distributed practice support learning; no fixed universal daily schedule.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Proposed real usability demonstration, not a claim that testing was performed; requires genuine app recording and current exercise flow before release."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        },
+        "productionBlockers": [
+          "Verify actual current exercise flow on intended device; use real screen recording only if available."
+        ]
+      }
     },
     {
       "id": "expert-100day-023",
@@ -1405,7 +1500,53 @@
         "finalPhrase": "Диққатингни жамлашда қийналсанг, ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-03",
+        "uz": {
+          "fullScript": "Беш дақиқа TikTok, қарасанг бир соат. Дарсни бошладинг, хабар келди, видеони очдинг. Кейин яна дарсга қайтишга тўғри келади. Тажрибаларда ҳатто телефон хабарномалари ҳам диққат талаб қиладиган вазифага халақит бериши мумкинлиги кўрсатилган. Бугун битта синов қил: ўн беш дақиқага кераксиз хабарномаларни ўчир, фақат дарс учун керакли иловани очиқ қолдир. Охирида нимани ўрганганингни китобга қарамасдан айт. Муҳим қўнғироқлар учун истисно қолдиришинг мумкин. Телефонни бутунлай ташлаш эмас, ўқиш вақтида унинг вазифасини аниқлаш керак. Диққатингни жамлашда қийналсанг, ёз."
+        },
+        "ru": {
+          "hook": "Пять минут в TikTok — и уже прошёл час.",
+          "body": "Начал заниматься, пришло уведомление, открыл ролик. Потом приходится возвращаться к уроку. Исследования показывают, что даже уведомления могут мешать выполнению задач, требующих внимания. Проведи небольшой эксперимент: на пятнадцать минут отключи ненужные уведомления и оставь открытым только приложение для учёбы. В конце попробуй без подсказки рассказать, что изучил. Для важных звонков можно оставить исключения. Не нужно отказываться от телефона — достаточно определить, для чего используешь его во время занятия."
+        },
+        "tg": {
+          "hook": "Панҷ дақиқа TikTok, бинӣ, як соат гузашт.",
+          "body": "Ба омӯзиш оғоз кардӣ, огоҳинома омад, видеоро кушодӣ. Баъд боз ба дарс баргаштан лозим мешавад. Таҳқиқот нишон медиҳад, ки ҳатто огоҳиномаҳо метавонанд ба иҷрои вазифаҳои талабкунандаи диққат халал расонанд. Як озмоиши хурд кун: барои понздаҳ дақиқа огоҳиномаҳои нолозимро хомӯш кун ва танҳо барномаи омӯзиширо кушода мон. Дар охир бе ёрӣ бигӯ, ки чӣ омӯхтӣ. Барои зангҳои муҳим истисно гузоштан мумкин аст. Телефонро партофтан шарт нест — ҳангоми дарс вазифаи истифодаи онро муайян кун."
+        },
+        "visualIntent": [
+          "Phone lights up beside open lesson notebook, screen content not legible",
+          "Hand enables focus mode on verified device or phone turned face down",
+          "Fifteen-minute timer and closed study notes"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26121498/",
+            "title": "Stothart et al. (2015): The attentional cost of receiving a cell phone notification",
+            "supports": "Notifications disrupted performance in an attention-demanding task; no claim that every person loses an hour to TikTok.",
+            "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+            "title": "A Meta-Analysis of Ten Learning Techniques",
+            "supports": "Practice testing and distributed practice support learning; no fixed universal daily schedule.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Hook is a dramatization, not a quantified study result. Notifications evidence and 15-minute experiment distinguished; essential contact exceptions."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-024",
@@ -1419,7 +1560,55 @@
         "finalPhrase": "Ичида нималар борлигини билмоқчи бўлсанг, ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-03",
+        "uz": {
+          "fullScript": "Ойига 8 долларга нимани оласан? HSK AI учун айтилган ойлик нарх 7,90 доллар. Лекин пул тўлашдан олдин учта нарсани текшириш керак: сенга керакли курс борми, пуллик обуна қайси машқлар ва имкониятларни очади, улардан қанча фойдалана оласан? Бунинг учун аввал амалдаги тариф ойнасини кўр ва ўз қурилмангда намунавий дарсни сина. Мамлакат, платформа ёки акцияга қараб якуний нарх фарқ қилиши мумкин. Агар обуна сенга мунтазам ўқишда ёрдам берса, уни баҳолаш осонроқ. Фақат нархига эмас, ҳақиқатан ишлатадиган имкониятингга қара. Ичида нималар борлигини билмоқчи бўлсанг, ёз."
+        },
+        "ru": {
+          "hook": "Что получаешь за восемь долларов в месяц?",
+          "body": "Для HSK AI заявленная месячная цена — семь долларов девяносто центов. Но перед оплатой проверь три вещи: есть ли нужный курс, какие упражнения и возможности открывает подписка, и сколько ты действительно сможешь ими пользоваться. Сначала посмотри актуальный экран тарифа и попробуй доступный урок на своём устройстве. Итоговая цена может отличаться в зависимости от страны, платформы или акции. Оценивай не только цифру, но и те возможности, которыми будешь регулярно пользоваться."
+        },
+        "tg": {
+          "hook": "Бо ҳашт доллар дар як моҳ чӣ мегирӣ?",
+          "body": "Нархи эълоншудаи якмоҳаи HSK AI ҳафт доллару навад сент аст. Аммо пеш аз пардохт се чизро бисанҷ: оё курси лозим ҳаст, обуна кадом машқҳо ва имкониятҳоро мекушояд ва то чӣ андоза аз онҳо истифода карда метавонӣ? Аввал экрани ҷории тарифро бин ва дар дастгоҳат дарси дастрасро санҷ. Нархи ниҳоӣ вобаста ба кишвар, платформа ё тахфиф метавонад фарқ кунад. На танҳо нарх, балки имкониятҳоеро арзёбӣ кун, ки мунтазам истифода мебарӣ."
+        },
+        "visualIntent": [
+          "Genuine current region-specific subscription screen only after verification, no fabricated UI",
+          "Genuine current plan entitlements and example lesson if confirmed",
+          "Simple comparison of actual intended use and verified cost, no fake savings"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/main/AGENTS.md",
+            "title": "HSK AI product repository instructions",
+            "supports": "Previously read repository guidance protects lesson order and quiz logic. Does not verify current app builds, plan features or pricing.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Owner supplied $7.90/month in interview; actual checkout and paid feature list not verified. BLOCK recording/release of price and specific benefits until verified. Draft describes how to assess value, not invented inclusions."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        },
+        "ownerInput": {
+          "monthlyUsd": 7.9,
+          "source": "Owner interview in this conversation",
+          "currentCheckoutVerified": false
+        },
+        "productionBlockers": [
+          "Verify actual current checkout amount, currency, region/platform, included Pro entitlements and real product footage; revise narration from verified facts before authoring production source."
+        ]
+      }
     },
     {
       "id": "expert-100day-025",
@@ -1433,7 +1622,47 @@
         "finalPhrase": "Хитойга кетадиган бўлсанг, менга ёз.",
         "star": true
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-03",
+        "uz": {
+          "fullScript": "Хитойга кетишдан олдин буларни билиб ол. Боришдан олдин бутун дарсликни тугатиш шарт эмас. Аввал учта вазиятга тайёрлан: манзилни кўрсатиш, рақамларни тушуниш ва ёрдам сўраш. Масалан, 请帮我一下 — qǐng bāng wǒ yíxià, илтимос, ёрдам беринг. Уни аудиодан эшитиб, бир неча марта айт. Меҳмонхона ёки университет манзилини хитойча иероглифларда телефонга ва қоғозга сақла. Интернет бўлмаса ҳам фойдаланиш учун таржима воситасини олдиндан сина. Бу сафардаги ҳамма муаммони ҳал қилмайди, лекин биринчи кунги оддий вазифаларга тайёрлайди. Хитойга кетадиган бўлсанг, менга ёз."
+        },
+        "ru": {
+          "hook": "Перед поездкой в Китай выучи вот это.",
+          "body": "Не обязательно заканчивать весь учебник до поездки. Подготовься к трём ситуациям: показать адрес, понять числа и попросить помощи. Например, 请帮我一下 — qǐng bāng wǒ yíxià, пожалуйста, помогите мне. Послушай фразу и несколько раз повтори. Сохрани адрес гостиницы или университета китайскими иероглифами в телефоне и на бумаге. Заранее проверь переводчик, который работает без интернета. Это не решит всех проблем поездки, но поможет подготовиться к простым задачам первого дня."
+        },
+        "tg": {
+          "hook": "Пеш аз рафтан ба Чин инҳоро омӯз.",
+          "body": "Пеш аз сафар тамоми китобро тамом кардан шарт нест. Ба се ҳолат омода шав: нишон додани суроға, фаҳмидани рақамҳо ва ёрӣ пурсидан. Масалан, 请帮我一下 — qǐng bāng wǒ yíxià, илтимос, ба ман ёрӣ диҳед. Ибораро гӯш кун ва чанд бор такрор намо. Суроғаи меҳмонхона ё донишгоҳро бо иероглифҳои чинӣ дар телефон ва рӯи коғаз нигоҳ дор. Тарҷумонеро, ки бе интернет кор мекунад, пешакӣ санҷ. Ин ҳама мушкили сафарро ҳал намекунад, аммо ба вазифаҳои одии рӯзи аввал омода мекунад."
+        },
+        "visualIntent": [
+          "Travel bag and saved address on paper, text blurred",
+          "Number practice cards and headphones, correct digits supplied as overlay",
+          "Offline navigation setup and help desk, no simulated successful trip"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://introchinese.com/guides/first-trip-to-china",
+            "title": "IntroChinese: First Trip to China",
+            "supports": "Prepare Chinese addresses, practical phrases and offline language tools.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Practical travel prep, no guarantee or assumption every offline translator works; 一下 spoken yíxià."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-026",
@@ -1447,7 +1676,53 @@
         "finalPhrase": "Нолдан бошлаётган бўлсанг, ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-03",
+        "uz": {
+          "fullScript": "Бошида нимани ўрганишинг жуда муҳим. Хитой тилини нолдан бошласанг, аввал товушларни эшитиш ва pinyin орқали тўғри ўқишни ўрган. Тонлар сўз маъносини ўзгартириши мумкин: 妈 — mā, она; 马 — mǎ, от. Кейин бир нечта кундалик сўзни иероглифи ва аудиоси билан бирга ўрган. Масалан, 我 — wǒ, мен; 你 — nǐ, сен. Улардан оддий иборалар тузишни бошла. Ҳаммасини мукаммал ўрганиб кейин гапираман деб кутма. Бошиданоқ эшитиш, айтиш ва белгини танишни бирга машқ қил. Нолдан бошлаётган бўлсанг, ёз."
+        },
+        "ru": {
+          "hook": "Важно, с чего ты начнёшь учить китайский.",
+          "body": "Если начинаешь с нуля, сначала познакомься со звуками и чтением пиньиня. Тон может менять смысл: 妈 — mā, мама; 马 — mǎ, лошадь. Затем учи несколько повседневных слов вместе с иероглифами и аудио. Например, 我 — wǒ, я; 你 — nǐ, ты. Начни использовать их в простых фразах. Не жди, пока всё выучишь идеально, чтобы заговорить. С самого начала тренируй слух, произношение и узнавание иероглифов вместе."
+        },
+        "tg": {
+          "hook": "Муҳим аст, ки омӯзишро аз чӣ оғоз мекунӣ.",
+          "body": "Агар аз сифр сар кунӣ, аввал бо садоҳо ва хондани пинйин шинос шав. Тон метавонад маъноро дигар кунад: 妈 — mā, модар; 马 — mǎ, асп. Баъд чанд калимаи рӯзмарраро бо иероглиф ва аудио омӯз. Масалан, 我 — wǒ, ман; 你 — nǐ, ту. Онҳоро дар ибораҳои одӣ истифода бурданро оғоз кун. Барои гап задан мунтазир нашав, ки ҳама чизро комил омӯзӣ. Аз аввал шунидан, талаффуз ва шинохтани иероглифҳоро якҷоя машқ кун."
+        },
+        "visualIntent": [
+          "Two contrasting simple objects or illustrations for mother and horse, no recognizable human face",
+          "Audio and pinyin practice cards with verified text overlay",
+          "Two basic pronoun cards and beginner dialogue setup"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://goeastmandarin.com/beginner-chinese-course/",
+            "title": "GoEast Mandarin: Beginner Chinese Course",
+            "supports": "Pinyin, tones, basic characters and practical beginner topics.",
+            "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://www.britishcouncil.org/voices-magazine/chinese-complex-tones-characters-streamlined-grammar",
+            "title": "British Council: Chinese: complex tones and characters, streamlined grammar",
+            "supports": "Mandarin tones, writing and lack of conjugated verb endings; no objective ranking for all learners.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Correct tones 妈 mā, 马 mǎ, 我 wǒ, 你 nǐ. Does not present exclusive mandatory learning order or neglect characters."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-027",
@@ -1461,7 +1736,47 @@
         "finalPhrase": "Ўқиш режангни менга ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-03",
+        "uz": {
+          "fullScript": "Кўпроқ ўқиш ҳар доим яхшироқ эмас. Бугун бешта янги мавзуни очиб, ҳаммасини ўрганиб бўлдим деб ўйлашинг мумкин. Лекин эртага қанчасини мустақил эслайсан? Бир кунлик режангни бошқача тузиб кўр: битта янги мавзу танла, унинг асосий фикрини тушун ва икки мисол ишла. Кейин кечаги мавзу билан қисқа аралаш машқ қил. Агар осон бўлса, навбатдаги мавзуга ўт. Қийналсанг, шу жойни кейинроқ яна такрорла. Мавзулар сонини эмас, уларни қанчалик тушуниб ишлатаётганингни ўлча. Ўқиш режангни менга ёз."
+        },
+        "ru": {
+          "hook": "Больше учиться — не всегда значит учиться лучше.",
+          "body": "Сегодня можно открыть пять новых тем и решить, что ты всё выучил. Но сколько вспомнишь самостоятельно завтра? Попробуй устроить занятие иначе: выбери одну новую тему, пойми основную идею и разбери два примера. Затем сделай короткое смешанное упражнение с вчерашним материалом. Если справляешься, переходи к следующей теме. Если трудно — вернись к ней позже. Считай не только пройденные темы, а то, насколько хорошо понимаешь и применяешь изученное."
+        },
+        "tg": {
+          "hook": "Бештар хондан ҳамеша беҳтар нест.",
+          "body": "Имрӯз метавонӣ панҷ мавзӯи навро кушоӣ ва фикр кунӣ, ки ҳамаашро омӯхтӣ. Аммо пагоҳ чандтояшро мустақилона ба ёд меорӣ? Дарсро ба тарзи дигар соз: як мавзӯи навро интихоб кун, фикри асосиро фаҳм ва ду мисолро ҳал намо. Сипас бо маводи дирӯза машқи кӯтоҳи омехта кун. Агар аз уҳдааш бароӣ, ба мавзӯи навбатӣ гузар. Агар душвор бошад, баъдтар ба он баргард. На танҳо шумораи мавзӯъҳо, балки фаҳмидан ва истифода бурдани онҳоро чен кун."
+        },
+        "visualIntent": [
+          "Stack of five open study notebooks, no text",
+          "One notebook and two concrete example cards",
+          "Mixed practice cards from today and yesterday"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+            "title": "A Meta-Analysis of Ten Learning Techniques",
+            "supports": "Practice testing and distributed practice support learning; no fixed universal daily schedule.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "One-topic example is an experiment, not a universal maximum. Distinct from day 2 resource switching and day 9 skill imbalance."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-028",
@@ -1475,7 +1790,53 @@
         "finalPhrase": "Меню ўқишни ўрганмоқчи бўлсанг, ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-03",
+        "uz": {
+          "fullScript": "Ҳар сафар менюни таржима қилишдан чарчадингми? Тасаввур қил: менюдаги ҳамма таомни таржима қилиш ўрнига аввал учта калит сўзни қидирасан. 牛肉 — niúròu, мол гўшти; 鸡肉 — jīròu, товуқ гўшти; 米饭 — mǐfàn, пишган гуруч. Масалан, 牛肉面 — niúròumiàn, мол гўштли угра. Энди менюдан шу таниш қисмларни топишга ҳаракат қил. Ҳар бир таомнинг тўлиқ таркибини фақат номи орқали билиб бўлмайди. Аллергия ёки овқатланиш чекловинг бўлса, таркибини албатта аниқлаштир. Бу усул менюни ўқишни бошлашга ёрдам беради. Меню ўқишни ўрганмоқчи бўлсанг, ёз."
+        },
+        "ru": {
+          "hook": "Устал переводить всё меню каждый раз?",
+          "body": "Представь: вместо перевода каждого блюда ищешь знакомые слова. 牛肉 — niúròu, говядина; 鸡肉 — jīròu, курица; 米饭 — mǐfàn, варёный рис. Например, 牛肉面 — niúròumiàn, лапша с говядиной. Попробуй найти эти знакомые части в меню. Но название блюда не раскрывает всех ингредиентов. При аллергии или пищевых ограничениях обязательно уточняй состав. Так можно постепенно начать читать меню, не пытаясь сразу перевести каждую строку."
+        },
+        "tg": {
+          "hook": "Аз тарҷума кардани тамоми меню ҳар дафъа хаста шудӣ?",
+          "body": "Тасаввур кун: ба ҷойи тарҷумаи ҳар таом калимаҳои шиносро меҷӯӣ. 牛肉 — niúròu, гӯшти гов; 鸡肉 — jīròu, гӯшти мурғ; 米饭 — mǐfàn, биринҷи пухта. Масалан, 牛肉面 — niúròumiàn, угро бо гӯшти гов. Кӯшиш кун ин қисмҳои шиносро дар меню ёбӣ. Аммо номи таом ҳамаи таркибашро нишон намедиҳад. Агар аллергия ё маҳдудияти ғизоӣ дошта бошӣ, ҳатман таркибро дақиқ кун. Бо ин роҳ хондани менюро тадриҷан оғоз кардан мумкин аст."
+        },
+        "visualIntent": [
+          "Authentic restaurant menu with unreadable background and verified typographic overlay",
+          "Beef, chicken and cooked rice in three distinct dishes",
+          "Bowl of beef noodles and separate ingredient-check card"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://www.suremandarin.com/en/knowledge/chinese-culture/a-beginners-guide-to-chinese-food",
+            "title": "SureMandarin: A Beginner's Guide to Chinese Food",
+            "supports": "米饭 mǐfàn, 牛肉 niúròu, 鸡肉 jīròu and menu vocabulary; these words alone do not establish dietary safety.",
+            "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://www.hsk.guide/blog/reading-a-chinese-menu",
+            "title": "HSK Guide: Reading a Chinese Menu",
+            "supports": "Common ingredient and staple words in dish names.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Correct Hanzi and tone marks; illustrative menu task distinct from day 10 speaking to waiter. No implication of allergy/dietary safety from dish name."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-029",
@@ -1489,7 +1850,53 @@
         "finalPhrase": "Даражангни танлашда қийналсанг, ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-03",
+        "uz": {
+          "fullScript": "Нега баъзи дарслар сенга қийин туюлади? Дарс сенга қийин бўлса, сабабини аниқлаш керак. Масалан, матнни ўқийсан, лекин ҳар бир гапда янги сўз чиқади. Ёки сўзларни биласан, аммо гап тузиш қийин. Дарс даражасини танлашда HSK босқичи билан бирга шундай вазифаларни ҳам ҳисобга олиш муҳим. Бир намунавий машқни ёрдамсиз бажариб кўр. Умуман тушунмасанг, осонроқ материалдан бошла; осон бўлса, бироз мураккаброғини сина. HSK AI'даги даражаларни баҳолашда мақсад — тушунарли, аммо озгина ҳаракат талаб қиладиган машқ танлаш. Даражангни танлашда қийналсанг, ёз."
+        },
+        "ru": {
+          "hook": "Почему некоторые уроки кажутся такими трудными?",
+          "body": "Если урок сложный, выясни причину. Например, читаешь текст, но почти в каждой фразе встречается новое слово. Или слова знакомы, а составить предложение трудно. При подборе сложности важно учитывать не только уровень HSK, но и конкретные задания. Попробуй выполнить одно упражнение без подсказок. Если совсем не понимаешь материал, возьми более простой; если легко, попробуй чуть сложнее. Для оценки уровней уроков HSK AI это полезный принцип: задание должно быть понятным, но требовать некоторого усилия."
+        },
+        "tg": {
+          "hook": "Чаро баъзе дарсҳо бароят душвор менамоянд?",
+          "body": "Агар дарс душвор бошад, сабабашро муайян кун. Масалан, матнро мехонӣ, аммо қариб дар ҳар ҷумла калимаи нав ҳаст. Ё калимаҳоро медонӣ, вале ҷумла сохтан душвор аст. Ҳангоми интихоби душворӣ на танҳо сатҳи HSK, балки вазифаи мушаххасро ҳам ба назар гирифтан муҳим аст. Як машқро бе ёрӣ иҷро кун. Агар умуман нафаҳмӣ, маводи осонтар гир; агар осон бошад, каме душвортарро санҷ. Барои арзёбии сатҳҳои дарси HSK AI ин принсип фоиданок аст: машқ бояд фаҳмо бошад, аммо каме кӯшиш талаб кунад."
+        },
+        "visualIntent": [
+          "Three graded study cards without scores or artificial UI",
+          "Learner's hand trying a sample exercise and marking an unknown word",
+          "A moderate challenge represented by one reachable next step"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://goeastmandarin.com/beginner-chinese-course/",
+            "title": "GoEast Mandarin: Beginner Chinese Course",
+            "supports": "Pinyin, tones, basic characters and practical beginner topics.",
+            "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/main/AGENTS.md",
+            "title": "HSK AI product repository instructions",
+            "supports": "Previously read repository guidance protects lesson order and quiz logic. Does not verify current app builds, plan features or pricing.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "Editorial principle and practical self-check, not proof of a personalized difficulty algorithm or tested thresholds; no fake app screenshots."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-030",
@@ -1503,7 +1910,47 @@
         "finalPhrase": "Сени нима қўрқитаётганини ёз.",
         "star": false
       },
-      "closingMode": "practical-conclusion-only"
+      "closingMode": "practical-conclusion-only",
+      "editorialDraft": {
+        "status": "complete-spoken-text-pending-production-source",
+        "batch": "expert-100day-03",
+        "uz": {
+          "fullScript": "Ростдан ҳам хитой тили шунчалик қийинми? Хитой тилида тонлар ва иероглифлар кўпчилик учун янги қийинчилик бўлиши мумкин. Лекин ҳамма жиҳати мураккаб эмас. Масалан, 我今天去 — wǒ jīntiān qù, мен бугун бораман. 我明天去 — wǒ míngtiān qù, мен эртага бораман. Вақтни ўзгартирдик, лекин 去 — qù, бормоқ, ўз шаклини сақлади. Албатта, хитой тилида ўз грамматика қоидалари бор. Шунинг учун уни энг қийин ёки энг осон тил деб аташ ўрнига, сен учун қайси кўникма қийинлигини аниқла ва уни машқ қил. Сени нима қўрқитаётганини ёз."
+        },
+        "ru": {
+          "hook": "Китайский правда настолько сложный?",
+          "body": "Тоны и иероглифы для многих могут стать новой трудностью. Но сложны не все стороны языка. Например, 我今天去 — wǒ jīntiān qù, я иду сегодня. 我明天去 — wǒ míngtiān qù, я пойду завтра. Время изменилось, а 去 — qù, идти, осталось в той же форме. Конечно, в китайском есть собственные правила грамматики. Вместо спора о самом трудном или лёгком языке выясни, какой конкретный навык сложнее именно тебе, и тренируй его."
+        },
+        "tg": {
+          "hook": "Забони чинӣ воқеан ин қадар душвор аст?",
+          "body": "Тонҳо ва иероглифҳо барои бисёриҳо метавонанд душвории нав бошанд. Аммо ҳамаи ҷиҳатҳои забон душвор нестанд. Масалан, 我今天去 — wǒ jīntiān qù, ман имрӯз меравам. 我明天去 — wǒ míngtiān qù, ман пагоҳ меравам. Вақт дигар шуд, аммо 去 — qù, рафтан, дар ҳамон шакл монд. Албатта, забони чинӣ қоидаҳои грамматикии худро дорад. Ба ҷойи баҳс дар бораи душвортарин ё осонтарин забон муайян кун, ки кадом малака барои худат душвор аст ва онро машқ кун."
+        },
+        "visualIntent": [
+          "Tone practice cards and character notebook, no generated text",
+          "Two calendar cards for today and tomorrow with same walking symbol",
+          "One focused practice task rather than a difficulty ranking"
+        ],
+        "learningFactSources": [
+          {
+            "url": "https://www.britishcouncil.org/voices-magazine/chinese-complex-tones-characters-streamlined-grammar",
+            "title": "British Council: Chinese: complex tones and characters, streamlined grammar",
+            "supports": "Mandarin tones, writing and lack of conjugated verb endings; no objective ranking for all learners.",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "review": {
+          "pass1": {
+            "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
+            "result": "No universal difficulty ranking; correct Mandarin examples with unchanged verb, no claim of no tense/aspect or grammar."
+          },
+          "pass2": {
+            "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+          },
+          "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
+          "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
+        }
+      }
     },
     {
       "id": "expert-100day-031",
@@ -2612,6 +3059,66 @@
         "Open with a specific everyday obstacle and show one repair phrase or next action.",
         "Use a visual contrast to explain a character family, with verified typography rather than generated Hanzi.",
         "For learning advice, replace general motivation with a small repeatable exercise and a clear stopping point."
+      ],
+      "reviewPasses": [
+        "Fact and language review",
+        "Editorial and hook/payoff review"
+      ]
+    },
+    {
+      "id": "expert-100day-03",
+      "days": [
+        21,
+        30
+      ],
+      "researchDate": "2026-12-04",
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=hZ8-gPv5OBk",
+          "title": "Survive in China with These 12 Dialogues — Hotel, Taxi, Metro, Food & More! (HSK 1–2)",
+          "platform": "youtube",
+          "format": "Travel situations organized into dialogues; public title and description, not verified short or playback",
+          "publishedAt": null,
+          "observedViews": null
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=q7CXVhmOSRA",
+          "title": "Chinese for Taxi & Asking Directions: 15 Real Conversations for Travelers in China (HSK 1-2)",
+          "platform": "youtube",
+          "format": "Story of transport problems and Hanzi/pinyin/translation",
+          "publishedAt": null,
+          "observedViews": null
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=BgETVA-j7wM",
+          "title": "How to Start Learning Chinese",
+          "platform": "youtube",
+          "format": "First-week roadmap and limited number of pillars",
+          "publishedAt": null,
+          "observedViews": null
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=2Vy8O9duP9M",
+          "title": "How to Order at a Restaurant in Simple Chinese | Free Full-Length Lesson",
+          "platform": "youtube",
+          "format": "Menu and ingredient vocabulary grouped by category; long-form not comparable to Shorts",
+          "publishedAt": null,
+          "observedViews": null
+        },
+        {
+          "url": "https://chinesepod.com/blog/riding-the-subway-in-chinese-wfiona-tian/",
+          "title": "Riding the Subway in Chinese with Fiona Tian",
+          "platform": "ChinesePod",
+          "format": "Everyday transport context and essential words",
+          "publishedAt": null,
+          "observedViews": null
+        }
+      ],
+      "evidenceLimits": "YouTube public titles/descriptions and ChinesePod video-post description inspected, no confirmed view counts, exact dates or same-account medians. Instagram individual Reel evidence unavailable; TikTok blocked by robots.txt. No playback review or proven viral effect. All metrics not-comparable.",
+      "hypotheses": [
+        "Use a specific transport or food problem, then provide one short phrase or practical recognition task.",
+        "Open with an actionable limited beginner roadmap instead of a generic lecture.",
+        "Replace promises about learning speed or product value with a small measurable task or verified real-screen demonstration."
       ],
       "reviewPasses": [
         "Fact and language review",
