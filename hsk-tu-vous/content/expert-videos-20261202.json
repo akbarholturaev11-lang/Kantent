@@ -3141,6 +3141,12 @@
             "title": "iChinese: language options",
             "supports": "Russian and other non-English interface languages are explicitly offered; English is not a prerequisite for all Chinese courses.",
             "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://pages.ucsd.edu/~dkjordan/chin/pinyin1.html",
+            "title": "UC San Diego: Mandarin Pronunciation (Beginners)",
+            "supports": "Pinyin Latin letters do not consistently follow English pronunciation conventions.",
+            "checkedAt": "2026-12-04"
           }
         ],
         "review": {
@@ -3150,7 +3156,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Non-English course evidence and pronunciation convention source added; no unsupported claim about specific HSK AI localizations. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -3174,15 +3180,15 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-06",
         "uz": {
-          "fullScript": "Тестдан ўтдинг. Лекин билиминг қанчалик мустаҳкам? Тестда тўғри жавобни танлашинг яхши. Лекин жавоб вариантлари бўлмаса ҳам ўша билимни ишлата оласанми? Масалан, сўзнинг таржимасини тўртта вариантдан топдинг. Энди вариантларни ёп ва ўша сўзни ўзинг айт. Кейин янги гапда ишлатиб кўр. Эртаси куни худди шу сўзни бошқа саволда текшир. Тестларни ташлаш шарт эмас: улар фойдали машқ бўлиши мумкин. Фақат баллга қараб хулоса чиқарма. Танлаш, мустақил эслаш ва гапда ишлатишни бирга машқ қилсанг, нимани билишингни яхшироқ баҳолайсан. Қандай машқ қилаётганингни менга ёз."
+          "fullScript": "Тестдан ўтдинг. Лекин билиминг қанчалик мустаҳкам? Тестда тўғри жавобни танлашинг яхши. Лекин жавоб вариантлари бўлмаса ҳам ўша билимни ишлата оласанми? Масалан, тестда «Қаерда яшайсан?» саволининг тўғри жавобини танладинг. Энди вариантларни ёп: 你住在哪儿？ — nǐ zhù zài nǎr? Ўз манзилинг ҳақида мустақил жавоб бер. Кейин шунга ўхшаш янги саволга ҳам жавоб беришга ҳаракат қил. Тестларни ташлаш шарт эмас: улар фойдали машқ бўлиши мумкин. Фақат баллга қараб хулоса чиқарма. Танлаш, мустақил эслаш ва гапда ишлатишни бирга машқ қилсанг, нимани билишингни яхшироқ баҳолайсан. Қандай машқ қилаётганингни менга ёз."
         },
         "ru": {
           "hook": "Тест прошёл. Но насколько прочны твои знания?",
-          "body": "Выбрать правильный ответ в тесте — хорошо. Но сможешь ли применить знания без вариантов ответа? Например, нашёл перевод слова среди четырёх вариантов. Теперь закрой варианты и произнеси слово самостоятельно. Затем попробуй употребить его в новом предложении. На следующий день проверь это слово другим вопросом. Отказываться от тестов не нужно: они могут быть полезной практикой. Просто не суди о знаниях только по баллу. Сочетай выбор, самостоятельное воспроизведение и применение в речи."
+          "body": "Выбрать правильный ответ в тесте — хорошо. Но сможешь ли применить знания без вариантов ответа? Например, в тесте выбрал правильный ответ на вопрос о месте проживания. Теперь закрой варианты: 你住在哪儿？ — nǐ zhù zài nǎr? Где ты живёшь? Ответь самостоятельно о себе. Затем попробуй ответить на новый похожий вопрос. Отказываться от тестов не нужно: они могут быть полезной практикой. Просто не суди о знаниях только по баллу. Сочетай выбор, самостоятельное воспроизведение и применение в речи."
         },
         "tg": {
           "hook": "Аз тест гузаштӣ. Аммо донишат то чӣ андоза устувор аст?",
-          "body": "Ҷавоби дурустро дар тест интихоб кардан хуб аст. Аммо бе вариантҳои ҷавоб ҳам донишатро истифода бурда метавонӣ? Масалан, тарҷумаи калимаро аз чор вариант ёфтӣ. Акнун вариантҳоро пӯшон ва калимаро худат бигӯ. Баъд дар ҷумлаи нав истифода бурданашро санҷ. Рӯзи дигар калимаро бо саволи дигар бисанҷ. Аз тестҳо даст кашидан шарт нест: онҳо машқи фоиданок буда метавонанд. Танҳо аз рӯи хол донишатро арзёбӣ накун. Интихоб, ба ёд овардани мустақилона ва истифода дар нутқро якҷоя машқ кун."
+          "body": "Ҷавоби дурустро дар тест интихоб кардан хуб аст. Аммо бе вариантҳои ҷавоб ҳам донишатро истифода бурда метавонӣ? Масалан, дар тест ҷавоби дурустро ба савол дар бораи ҷойи зист интихоб кардӣ. Акнун вариантҳоро пӯшон: 你住在哪儿？ — nǐ zhù zài nǎr? Дар куҷо зиндагӣ мекунӣ? Дар бораи худат мустақилона ҷавоб деҳ. Баъд кӯшиш кун ба саволи нави монанд ҷавоб диҳӣ. Аз тестҳо даст кашидан шарт нест: онҳо машқи фоиданок буда метавонанд. Танҳо аз рӯи хол донишатро арзёбӣ накун. Интихоб, ба ёд овардани мустақилона ва истифода дар нутқро якҷоя машқ кун."
         },
         "visualIntent": [
           "Four blank answer cards with one selected, no fake score",
@@ -3200,11 +3206,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Multiple-choice can support retrieval; distinction is scope of assessment and production, not that tests are worthless."
+            "result": "Multiple-choice can support retrieval; distinction is scope of assessment and production, not that tests are worthless. Mandarin 你住在哪儿？ is a natural question; no private address needs to be shared publicly."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Changed example from isolated word recall (day 11) to independently answering a personal question after a multiple-choice test; no public disclosure requested. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -3258,7 +3264,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Roommate scenario uses a polite request and mutual discussion, not fictional customer results; distinct from day 19 meeting plans. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -3312,7 +3318,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Question-and-answer role-play is clear but actual AI feature, modality and corrections require product evidence; no fake screens. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -3369,7 +3375,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Star topic delivers practical career-plus-language strategy; no salary guarantee, current job demand claim or extrapolation of European evidence. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -3429,7 +3435,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Uses meaning groups in continuous speech, distinct from day 20's three-pass listening routine. No artificial claims about national speech speed. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -3453,37 +3459,43 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-06",
         "uz": {
-          "fullScript": "Ҳар бир сўзни тушундинг, гапни эса йўқ. Масалан, 马 — mǎ, от; 上 — shàng, юқорида деган маъноларни бериши мумкин. Лекин дўстинг 我马上来 — wǒ mǎshàng lái деса, у от ҳақида гапирмаяпти. Бу ерда 马上 — дарҳол, яъни ҳозир келаман. Хитойчада бир нечта иероглиф биргаликда алоҳида маънога эга сўзни ҳосил қилиши мумкин. Шунинг учун гапни тушунмасанг, ҳар бир иероглифни алоҳида таржима қилишдан олдин сўз чегараларини аниқла. Луғатдан бирикмани қидир ва бутун гапни вазият билан солиштир. Баъзан калит айнан шу ерда. Тушунмаган гапингни менга юбор."
+          "fullScript": "Ҳар бир сўзни тушундинг, гапни эса йўқ. Тасаввур қил: меҳмон уйдан чиқяпти, мезбон унга 慢走 — màn zǒu дейди. 慢 — màn, секин; 走 — zǒu, юрмоқ. Лекин бу вазиятда у меҳмонга юриш тезлигини ўргатмаяпти. 慢走 — хайрлашишда «яхши боринг» деган мулойим ибора. Шунинг учун сўзларни алоҳида тушуниш ҳар доим бутун гапни тушуниш дегани эмас. Янги иборани ўрганганда, ким кимга, қачон ва қандай мақсадда айтаётганига ҳам қара. Вазият ўзгарса, таржима ҳам ўзгариши мумкин. Тушунмаган гапингни менга юбор."
         },
         "ru": {
           "hook": "Каждое слово понял, а смысл фразы — нет.",
-          "body": "Например, 马 — mǎ, лошадь, а 上 — shàng, верх или на. Но если друг говорит 我马上来 — wǒ mǎshàng lái, речь не о лошади. Здесь 马上 означает сразу: сейчас приду. Несколько иероглифов в китайском могут образовывать слово с собственным значением. Поэтому, если не понимаешь предложение, прежде чем переводить каждый иероглиф отдельно, определи границы слов. Найди сочетание в словаре и сопоставь всю фразу с ситуацией. Иногда именно в этом ключ к смыслу."
+          "body": "Представь: гость уходит из дома, а хозяин говорит ему 慢走 — màn zǒu. 慢 — màn, медленно; 走 — zǒu, идти. Но здесь хозяин не объясняет гостю, с какой скоростью нужно идти. 慢走 — вежливая фраза при прощании: счастливого пути. Поэтому понимать отдельные слова не всегда значит понимать всю фразу. Когда учишь новое выражение, обращай внимание, кто кому, когда и зачем его говорит. В другой ситуации перевод может измениться."
         },
         "tg": {
           "hook": "Ҳар калимаро фаҳмидӣ, аммо маънои ҷумларо не.",
-          "body": "Масалан, 马 — mǎ, асп ва 上 — shàng, боло. Аммо агар дӯстат 我马上来 — wǒ mǎshàng lái гӯяд, сухан дар бораи асп намеравад. Дар ин ҷо 马上 маънои фавран, яъне ҳозир меоямро дорад. Дар забони чинӣ чанд иероглиф якҷоя метавонанд калимаи дорои маънои хос созанд. Агар ҷумларо нафаҳмидӣ, пеш аз тарҷумаи ҳар иероглиф ҷудогона ҳудуди калимаҳоро муайян кун. Таркибро дар луғат ёб ва тамоми ҷумларо бо вазъият муқоиса намо. Баъзан калиди маъно маҳз ҳамин аст."
+          "body": "Тасаввур кун: меҳмон аз хона меравад ва соҳибхона ба ӯ 慢走 — màn zǒu мегӯяд. 慢 — màn, оҳиста; 走 — zǒu, рафтан. Аммо дар ин ҳолат соҳибхона ба меҳмон суръати рафтанро намефаҳмонад. 慢走 ҳангоми хайрухуш ибораи боадабона аст: роҳи сафед. Барои ҳамин фаҳмидани калимаҳои ҷудогона на ҳамеша маънои фаҳмидани тамоми ибораро дорад. Ҳангоми омӯзиши ибораи нав аҳамият деҳ, ки кӣ ба кӣ, кай ва бо кадом мақсад онро мегӯяд. Бо иваз шудани вазъият тарҷума ҳам метавонад дигар шавад."
         },
         "visualIntent": [
-          "Horse symbol and upward arrow as separate character meanings",
-          "Clock and incoming arrival message as context, no fake chat",
-          "Verified 马上 highlighted as one word in a sentence"
+          "Guest's shoes and open doorway, no identifiable faces",
+          "Two verified literal meaning overlays, then a host's farewell gesture",
+          "Same phrase shown in the context of seeing a guest off"
         ],
         "learningFactSources": [
           {
-            "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E9%A9%AC%E4%B8%8A",
-            "title": "MDBG CC-CEDICT: 马上",
-            "supports": "马上 mǎshàng means immediately/right away in the example, despite other senses; independently composed sentence.",
+            "url": "https://dict.concised.moe.edu.tw/dictView.jsp?ID=4211&la=1&powerMode=0",
+            "title": "Ministry of Education Concised Mandarin Chinese Dictionary: 慢走",
+            "supports": "A polite expression addressed to someone departing; traditional entry uses the same characters.",
+            "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://www.trainchinese.com/v2/wordDetails.php?rAp=0&tcLanguage=en&wordId=98576",
+            "title": "Trainchinese: 请慢走",
+            "supports": "Polite farewell to a departing person, take care.",
             "checkedAt": "2026-12-04"
           }
         ],
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "马上 means right away in this sentence; other senses not denied. Distinguishes compound segmentation from day 8 polysemy."
+            "result": "慢走 màn zǒu is a polite farewell in this context; literal 'walk slowly' is not universally wrong. Context and communicative intent distinguish this from single-word polysemy in day 8."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Replaced isolated compound-word example with a contextual farewell to teach communicative intent and literal translation; dictionary checked. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -3534,6 +3546,12 @@
             "title": "Chinese words on Taobao and Weidian listings",
             "supports": "尺码 chǐmǎ and 颜色 yánsè are listing vocabulary; compare actual measurements rather than relying on size labels.",
             "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://www.mdbg.net/chinese/dictionary?wdqb=fee&wdrst=0",
+            "title": "MDBG CC-CEDICT: 运费",
+            "supports": "运费 yùnfèi means freight or shipping fee.",
+            "checkedAt": "2026-12-04"
           }
         ],
         "review": {
@@ -3543,7 +3561,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Verified size/color/shipping terms and distinguishes consumer order checks from day 43 supplier negotiation. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -3567,15 +3585,15 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-06",
         "uz": {
-          "fullScript": "Ўрганаётган сўзларинг ҳаётда керак бўладими? Масалан, Хитойда ўқишни режалаштиряпсан. Сенга дарс жадвали, аудитория ва вазифа ҳақидаги сўзлар керак бўлиши мумкин. 课表 — kèbiǎo, дарс жадвали; 教室 — jiàoshì, синф хонаси; 作业 — zuòyè, уй вазифаси. Сўз танлашда икки нарса муҳим: даражангга мос расмий HSK дастури ва ўша сўзни ишлатадиган вазият. HSK AI учун дарс сўзларини баҳолашда шу мезонлар фойдали. Фақат рўйхатни тўлдириш эмас, ўқувчи сўзни қаерда ишлатишини ҳам тушуниши керак. Ўрганган сўзинг билан битта ҳақиқий савол тузиб кўр. Қандай сўзлар кераклигини менга ёз."
+          "fullScript": "Ўрганаётган сўзларинг ҳаётда керак бўладими? Масалан, Хитойда ўқишни режалаштиряпсан. Сенга дарс жадвали, аудитория ва вазифа ҳақидаги сўзлар керак бўлиши мумкин. 课表 — kèbiǎo, дарс жадвали; 教室 — jiàoshì, синф хонаси; 作业 — zuòyè, уй вазифаси. Сўз танлашда икки нарса муҳим: даражангга мос расмий HSK дастури ва ўша сўзни ишлатадиган вазият. HSK AI учун дарс сўзларини баҳолашда шу мезонлар фойдали. Фақат рўйхатни тўлдириш эмас, ўқувчи сўзни қаерда ишлатишини ҳам тушуниши керак. Масалан, 今天有什么作业？ — jīntiān yǒu shénme zuòyè? Бугун қандай вазифа бор? Шу тарзда янги сўзни ҳаётга боғла. Қандай сўзлар кераклигини менга ёз."
         },
         "ru": {
           "hook": "Пригодятся ли тебе слова, которые ты учишь?",
-          "body": "Допустим, собираешься учиться в Китае. Тебе могут пригодиться слова о расписании, аудитории и домашних заданиях. 课表 — kèbiǎo, расписание занятий; 教室 — jiàoshì, учебная аудитория; 作业 — zuòyè, домашнее задание. При подборе слов важны две вещи: официальная программа HSK твоего уровня и ситуация, в которой слово понадобится. Для оценки лексики уроков HSK AI это полезные критерии. Важно не просто заполнить список, а понимать, где ученик применит слово. Попробуй составить с новым словом один реальный вопрос."
+          "body": "Допустим, собираешься учиться в Китае. Тебе могут пригодиться слова о расписании, аудитории и домашних заданиях. 课表 — kèbiǎo, расписание занятий; 教室 — jiàoshì, учебная аудитория; 作业 — zuòyè, домашнее задание. При подборе слов важны две вещи: официальная программа HSK твоего уровня и ситуация, в которой слово понадобится. Для оценки лексики уроков HSK AI это полезные критерии. Важно не просто заполнить список, а понимать, где ученик применит слово. Например, 今天有什么作业？ — jīntiān yǒu shénme zuòyè? Какое сегодня задание? Так свяжи новое слово с жизнью."
         },
         "tg": {
           "hook": "Калимаҳое, ки меомӯзӣ, дар зиндагӣ лозим мешаванд?",
-          "body": "Фарз кун, дар Чин таҳсил кардан мехоҳӣ. Калимаҳои вобаста ба ҷадвали дарс, синфхона ва вазифаи хонагӣ метавонанд лозим шаванд. 课表 — kèbiǎo, ҷадвали дарсҳо; 教室 — jiàoshì, синфхона; 作业 — zuòyè, вазифаи хонагӣ. Ҳангоми интихоби калима ду чиз муҳим аст: барномаи расмии HSK барои сатҳат ва вазъияте, ки калима дар он лозим мешавад. Барои арзёбии луғати дарсҳои HSK AI ин меъёрҳо фоиданоканд. Муҳим танҳо пур кардани рӯйхат не, балки фаҳмидани он аст, ки омӯзанда калимаро дар куҷо истифода мебарад. Бо калимаи нав як саволи воқеӣ сохта бин."
+          "body": "Фарз кун, дар Чин таҳсил кардан мехоҳӣ. Калимаҳои вобаста ба ҷадвали дарс, синфхона ва вазифаи хонагӣ метавонанд лозим шаванд. 课表 — kèbiǎo, ҷадвали дарсҳо; 教室 — jiàoshì, синфхона; 作业 — zuòyè, вазифаи хонагӣ. Ҳангоми интихоби калима ду чиз муҳим аст: барномаи расмии HSK барои сатҳат ва вазъияте, ки калима дар он лозим мешавад. Барои арзёбии луғати дарсҳои HSK AI ин меъёрҳо фоиданоканд. Муҳим танҳо пур кардани рӯйхат не, балки фаҳмидани он аст, ки омӯзанда калимаро дар куҷо истифода мебарад. Масалан, 今天有什么作业？ — jīntiān yǒu shénme zuòyè? Имрӯз чӣ вазифа дорем? Ҳамин тавр калимаи навро бо зиндагӣ пайваст кун."
         },
         "visualIntent": [
           "Campus timetable, classroom door and assignment notebook without generated text",
@@ -3588,6 +3606,18 @@
             "title": "Chinese Testing International: official HSK syllabus",
             "supports": "The syllabus includes tasks, topics, vocabulary, grammar and characters; does not establish HSK AI's internal editorial process.",
             "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=homework&wdrst=1",
+            "title": "MDBG CC-CEDICT: 作业",
+            "supports": "School assignment or homework; example question independently composed.",
+            "checkedAt": "2026-12-04"
+          },
+          {
+            "url": "https://zimai.app/word/%E8%AA%B2%E8%A1%A8/",
+            "title": "Zimai CC-CEDICT: 课表",
+            "supports": "School timetable.",
+            "checkedAt": "2026-12-04"
           }
         ],
         "review": {
@@ -3597,7 +3627,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Added concrete campus assignment question and lexical references; official syllabus and actual internal process distinguished; production blocker retained. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -3666,7 +3696,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass pending readback."
+            "result": "Sleep supports consolidation, limited laboratory implicit learning is not proof of overnight language acquisition; protects normal sleep. AI editorial second pass completed; actual voice timing and native-speaker review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -4639,7 +4669,7 @@
       ],
       "reviewPasses": [
         "Fact and language review",
-        "Editorial and hook/payoff review pending readback"
+        "Editorial and hook/payoff review"
       ]
     }
   ]
