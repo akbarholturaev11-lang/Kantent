@@ -968,15 +968,15 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-02",
         "uz": {
-          "fullScript": "Бу белгилар шунчаки чизиқлар эмас. Мана учта иероглиф: 清 — qīng, тоза; 晴 — qíng, очиқ ҳаво; 请 — qǐng, илтимос қилмоқ. Уларнинг ўнг қисмида бир хил 青 — qīng бор. Чапда эса сув, қуёш ва нутқ билан боғлиқ қисмлар турибди. Улар маънони тахмин қилишга ёрдам бериши мумкин, 青 эса талаффузга ишора қилади. Лекин тонлар бир хил эмас ва ҳар бир иероглифда бундай қоида ишлайвермайди. Янги белгини кўрсанг, аввал қисмларини ажрат, кейин луғатда текшир. Қийин иероглифингни менга юбор."
+          "fullScript": "Бу белгилар шунчаки чизиқлар эмас. Мана учта иероглиф: 清 — qīng, тиниқ; 晴 — qíng, очиқ ҳаво; 请 — qǐng, илтимос қилмоқ. Уларнинг ўнг қисмида бир хил 青 — qīng бор. Чапда эса сув, қуёш ва нутқ билан боғлиқ қисмлар турибди. Улар маънони тахмин қилишга ёрдам бериши мумкин, 青 эса талаффузга ишора қилади. Лекин тонлар бир хил эмас ва ҳар бир иероглифда бундай қоида ишлайвермайди. Янги белгини кўрсанг, аввал қисмларини ажрат, кейин луғатда текшир. Қийин иероглифингни менга юбор."
         },
         "ru": {
           "hook": "Эти знаки — не просто случайные линии.",
-          "body": "Посмотри на три иероглифа: 清 — qīng, чистый; 晴 — qíng, ясная погода; 请 — qǐng, просить. Справа у них одинаковый компонент 青, qīng. Слева — части, связанные с водой, солнцем и речью. Они могут подсказать смысл, а 青 — приблизительное звучание. Но тоны различаются, и такая подсказка работает не для каждого иероглифа. Когда увидишь новый знак, сначала рассмотри его части, а потом проверь чтение и значение в словаре."
+          "body": "Посмотри на три иероглифа: 清 — qīng, чистый, прозрачный; 晴 — qíng, ясная погода; 请 — qǐng, просить. Справа у них одинаковый компонент 青, qīng. Слева — части, связанные с водой, солнцем и речью. Они могут подсказать смысл, а 青 — приблизительное звучание. Но тоны различаются, и такая подсказка работает не для каждого иероглифа. Когда увидишь новый знак, сначала рассмотри его части, а потом проверь чтение и значение в словаре."
         },
         "tg": {
           "hook": "Ин аломатҳо танҳо хатҳои тасодуфӣ нестанд.",
-          "body": "Ба се иероглиф нигоҳ кун: 清 — qīng, тоза; 晴 — qíng, ҳавои соф; 请 — qǐng, хоҳиш кардан. Дар тарафи рости онҳо ҷузъи якхелаи 青, qīng, ҳаст. Дар чап ҷузъҳои вобаста ба об, офтоб ва нутқ ҷойгиранд. Онҳо метавонанд ба маъно ишора кунанд, 青 бошад ба садои тахминӣ. Аммо тонҳо гуногунанд ва чунин ишора барои ҳар иероглиф дуруст намеояд. Аломати навро дидӣ, аввал ҷузъҳояшро ҷудо кун, баъд хондану маънояшро дар луғат бисанҷ."
+          "body": "Ба се иероглиф нигоҳ кун: 清 — qīng, соф; 晴 — qíng, ҳавои соф; 请 — qǐng, хоҳиш кардан. Дар тарафи рости онҳо ҷузъи якхелаи 青, qīng, ҳаст. Дар чап ҷузъҳои вобаста ба об, офтоб ва нутқ ҷойгиранд. Онҳо метавонанд ба маъно ишора кунанд, 青 бошад ба садои тахминӣ. Аммо тонҳо гуногунанд ва чунин ишора барои ҳар иероглиф дуруст намеояд. Аломати навро дидӣ, аввал ҷузъҳояшро ҷудо кун, баъд хондану маънояшро дар луғат бисанҷ."
         },
         "visualIntent": [
           "Three blank vertical cards with separate colored component areas; verified characters supplied only as typography overlay",
@@ -1004,7 +1004,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed. Clarified the sense of 清 as clear/pure rather than implying any kind of cleanliness."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -1262,26 +1262,26 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-02",
         "uz": {
-          "fullScript": "Нега айнан шу гапни ўрганишинг керак? Тасаввур қил: сен Хитойда йўл сўрамоқчисан. Диалог тайёрлашда аввал шу вазиятни тасаввур қиламиз. Сенга фақат савол эмас, эҳтимолий жавобни тушуниш ҳам керак. Масалан, 洗手间在哪儿？ — xǐshǒujiān zài nǎr? Ҳожатхона қаерда? Кейин шу саволга жавоб беришни ҳам машқ қиласан. HSK AI учун диалог танлашда асосий мезон шундай бўлиши керак: ўрганилган гап аниқ вазифани бажаришга ёрдам берсин. Фақат мавзу номини ёдлаш билан чекланиб қолма. Қайси вазият учун диалог кераклигини ёз."
+          "fullScript": "Нега айнан шу гапни ўрганишинг керак? Тасаввур қил: хитойлик дўстинг билан учрашмоқчисан, лекин қачон бўшлигини билмайсан. Диалог танлашда аввал шу вазифани аниқлаймиз. Фақат саволни ёдлаш камлик қилади, жавобни ҳам тушуниш керак. 你什么时候有空？ — nǐ shénme shíhou yǒu kòng? Қачон бўшсан? Жавоб: 我下午有空 — wǒ xiàwǔ yǒu kòng, тушдан кейин бўшман. Энди иккала ролни ҳам машқ қил. HSK AI учун диалог танлашда мақсад шу: иборалар ёрдамида ҳаётий вазифани бажаришга ўрганиш. Қайси вазият учун диалог кераклигини ёз."
         },
         "ru": {
           "hook": "Зачем тебе учить именно эту фразу?",
-          "body": "Представь, что в Китае тебе нужно узнать, где находится нужное место. При выборе учебного диалога сначала определяем такую ситуацию. Нужно уметь не только спросить, но и попытаться понять ответ. Например: 洗手间在哪儿？ — xǐshǒujiān zài nǎr? Где туалет? Затем потренируй возможный ответ на вопрос. Для диалогов HSK AI это важный редакционный принцип: изученная фраза должна помогать решать конкретную задачу. Не ограничивайся названием темы."
+          "body": "Представь, что хочешь встретиться с китайским другом, но не знаешь, когда он свободен. При выборе учебного диалога сначала определяем такую задачу. Недостаточно выучить вопрос, нужно понимать и ответ. 你什么时候有空？ — nǐ shénme shíhou yǒu kòng? Когда ты свободен? Ответ: 我下午有空 — wǒ xiàwǔ yǒu kòng, я свободен после обеда. Теперь потренируй обе роли. При выборе диалогов для HSK AI важен этот принцип: учить фразы, которые помогают выполнять конкретную жизненную задачу."
         },
         "tg": {
           "hook": "Чаро маҳз ҳамин ҷумларо омӯхтан лозим?",
-          "body": "Тасаввур кун, ки дар Чин ҷойи лозимиро пайдо кардан мехоҳӣ. Ҳангоми интихоби муколамаи таълимӣ аввал ҳамин вазъиятро муайян мекунем. На танҳо савол додан, балки кӯшиши фаҳмидани ҷавоб ҳам лозим аст. Масалан: 洗手间在哪儿？ — xǐshǒujiān zài nǎr? Ҳоҷатхона дар куҷост? Баъд ҷавоби эҳтимолиро ба савол машқ кун. Барои муколамаҳои HSK AI ин як принсипи муҳими таҳририст: ҷумлаи омӯхта бояд дар иҷрои вазифаи мушаххас ёрӣ диҳад. Бо номи мавзӯъ маҳдуд нашав."
+          "body": "Тасаввур кун, ки бо дӯсти чинӣ вохӯрдан мехоҳӣ, аммо намедонӣ, кай вақташ холӣ аст. Ҳангоми интихоби муколамаи таълимӣ аввал ҳамин вазифаро муайян мекунем. Омӯхтани савол кофӣ нест, ҷавобро ҳам фаҳмидан лозим аст. 你什么时候有空？ — nǐ shénme shíhou yǒu kòng? Кай вақт дорӣ? Ҷавоб: 我下午有空 — wǒ xiàwǔ yǒu kòng, ман баъд аз нисфирӯзӣ вақти холӣ дорам. Акнун ҳар ду нақшро машқ кун. Барои муколамаҳои HSK AI ин принсип муҳим аст: ҷумлаҳоеро омӯз, ки ба иҷрои вазифаи мушаххаси зиндагӣ ёрӣ медиҳанд."
         },
         "visualIntent": [
-          "Public corridor with sign pictogram and a simple route",
-          "Hands arranging question and answer cards, all text added as overlays",
-          "Study notes next to authentic everyday location"
+          "Two cups and an empty appointment slot in a paper planner; no generated text",
+          "Two blank question-and-answer cards and an analog afternoon clock; verified text added only in overlay",
+          "Two chairs at a cafe table, suggesting a mutually agreed meeting"
         ],
         "learningFactSources": [
           {
-            "url": "https://www.chineseclass101.com/lesson/beginner-3-where-is-the-washroom",
-            "title": "ChineseClass101: Where is the Washroom",
-            "supports": "请问，洗手间在哪儿？ is a natural practical question.",
+            "url": "https://appleschineseschool.com/en/blog/hsk2-ask-time-mastering-and-for-fluent-conversations/",
+            "title": "Apple's Chinese School: Asking time in HSK2",
+            "supports": "你什么时候有空？ and an afternoon availability answer are natural for arranging a meeting; shorter answer independently composed.",
             "checkedAt": "2026-12-04"
           },
           {
@@ -1300,11 +1300,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Editorial principle, not proof every HSK AI lesson is implemented this way. Differentiates dialogue selection from day 16 translator reliance."
+            "result": "Reviewed scheduling phrases and pinyin: 有空 yǒu kòng, 下午 xiàwǔ, 什么时候 shénme shíhou. No invented user outcome; editorial principle, not proof of implementation across all lessons."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+            "result": "AI editorial second pass removed duplicate restroom question from day 16, supplied an actual answer for a two-role dialogue, retained original Uzbek hook and closing; voice timing and native review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
