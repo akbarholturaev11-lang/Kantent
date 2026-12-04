@@ -1382,15 +1382,15 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-03",
         "uz": {
-          "fullScript": "Нотўғри бекатда тушиб қолсанг, нима қиласан? Тасаввур қил: талаба метро бекатидан ўтиб кетди. У шошилиб тасодифий поездга ўтириш ўрнига кейинги бекатда тушади ва йўналиш харитасини текширади. Ходимдан сўраши мумкин: 我坐过站了 — wǒ zuò guò zhàn le, керакли бекатимдан ўтиб кетдим. Кейин қаерда алмашишни сўрайди: 在哪儿换乘？— zài nǎr huànchéng? Қаерда бошқа йўналишга ўтаман? Сафардан олдин шу икки иборани машқ қил. Метро қоидалари шаҳарга қараб фарқ қилиши мумкин, шунинг учун белгилар ва ходим кўрсатмасига амал қил. Хитойда йўл топишни ўрганмоқчи бўлсанг, ёз."
+          "fullScript": "Нотўғри бекатда тушиб қолсанг, нима қиласан? Тасаввур қил: талаба керакли бекатдан ўтиб кетди ва кейинги бекатда тушди. Тасодифий поездга ўтириш ўрнига йўналиш харитасини текширади. Ходимга айтади: 我坐过站了 — wǒ zuò guò zhàn le, керакли бекатимдан ўтиб кетдим. Кейин сўрайди: 怎么回去？ — zěnme huíqù? Қандай қайтиб бораман? Манзил номини харитадан кўрсатиш ҳам ёрдам беради. Сафардан олдин шу икки иборани машқ қил. Метро қоидалари шаҳарга қараб фарқ қилиши мумкин, шунинг учун белгилар ва ходим кўрсатмасига амал қил. Хитойда йўл топишни ўрганмоқчи бўлсанг, ёз."
         },
         "ru": {
           "hook": "Вышел не на той станции. Что будешь делать?",
-          "body": "Представь студента: он проехал нужную остановку метро. Вместо того чтобы садиться в первый попавшийся поезд, выходит на следующей станции и проверяет схему. Сотруднику можно сказать: 我坐过站了 — wǒ zuò guò zhàn le, я проехал свою остановку. Затем спросить: 在哪儿换乘？ — zài nǎr huànchéng? Где пересесть? Потренируй эти две фразы перед поездкой. Правила метро могут различаться в разных городах, поэтому ориентируйся на указатели и инструкции сотрудников."
+          "body": "Представь студента: он проехал нужную остановку и вышел на следующей станции. Вместо того чтобы садиться в первый попавшийся поезд, проверяет схему. Сотруднику говорит: 我坐过站了 — wǒ zuò guò zhàn le, я проехал свою остановку. Затем спрашивает: 怎么回去？ — zěnme huíqù? Как вернуться? Можно также показать название нужной станции на карте. Потренируй эти две фразы перед поездкой. Правила метро могут различаться в разных городах, поэтому ориентируйся на указатели и инструкции сотрудников."
         },
         "tg": {
           "hook": "Дар истгоҳи нодуруст фаромадӣ. Чӣ кор мекунӣ?",
-          "body": "Тасаввур кун: донишҷӯ аз истгоҳи лозимаи метро гузаштааст. Ба ҷойи савор шудан ба қатори тасодуфӣ, дар истгоҳи навбатӣ мефарояд ва нақшаи роҳро месанҷад. Ба корманд гуфта метавонад: 我坐过站了 — wǒ zuò guò zhàn le, аз истгоҳам гузаштаам. Баъд мепурсад: 在哪儿换乘？ — zài nǎr huànchéng? Дар куҷо ба хатти дигар гузарам? Пеш аз сафар ин ду ибораро машқ кун. Қоидаҳои метро дар шаҳрҳо метавонанд фарқ кунанд, аз ин рӯ ба аломатҳо ва дастури кормандон аҳамият деҳ."
+          "body": "Тасаввур кун: донишҷӯ аз истгоҳи лозима гузашта, дар истгоҳи навбатӣ фаромад. Ба ҷойи савор шудан ба қатори тасодуфӣ, нақшаи роҳро месанҷад. Ба корманд мегӯяд: 我坐过站了 — wǒ zuò guò zhàn le, аз истгоҳи лозима гузаштаам. Баъд мепурсад: 怎么回去？ — zěnme huíqù? Чӣ гуна баргардам? Номи истгоҳи лозимаро дар харита нишон додан ҳам мумкин аст. Пеш аз сафар ин ду ибораро машқ кун. Қоидаҳои метро дар шаҳрҳо метавонанд фарқ кунанд, аз ин рӯ ба аломатҳо ва дастури кормандон аҳамият деҳ."
         },
         "visualIntent": [
           "Metro platform with a stopped train, no identifiable faces",
@@ -1400,8 +1400,8 @@
         "learningFactSources": [
           {
             "url": "https://thechinesepath.com/l1-dialogues-zh",
-            "title": "The Chinese Path: beginner dialogues, metro",
-            "supports": "坐过站了 and 换乘 are used in metro situations.",
+            "title": "The Chinese Path: beginner dialogues, metro and bus",
+            "supports": "Metro dialogue concerns wrong direction; missed-stop expression 坐过站了 is shown in the bus dialogue and applies naturally to metro. The return question is independently composed.",
             "checkedAt": "2026-12-04"
           },
           {
@@ -1414,11 +1414,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Illustrative scene, not a testimonial; checked expressions and pinyin. Hook concerns wrong station, example covers missed stop as one instance; no fare or universal transfer guarantee."
+            "result": "Illustrative scene, not a testimonial; 坐过站了 is sourced from bus dialogue and valid for metro; 怎么回去？ zěnme huíqù is a natural independently composed return question. No fare or universal transfer guarantee."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+            "result": "AI second pass aligned hook with missed stop and exit at wrong station; replaced less useful transfer question with how to return, and added map confirmation. Voice timing and native review pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -1478,7 +1478,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed. A usability test is proposed, not reported as already performed; no artificial UI or claimed performance measurement."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -1595,7 +1595,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed. The title asks about subscription benefits, but a concrete list cannot be verified from available evidence. The body is a conditional assessment draft, not final advertising; this gap is an explicit production blocker."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -1795,15 +1795,15 @@
         "status": "complete-spoken-text-pending-production-source",
         "batch": "expert-100day-03",
         "uz": {
-          "fullScript": "Ҳар сафар менюни таржима қилишдан чарчадингми? Тасаввур қил: менюдаги ҳамма таомни таржима қилиш ўрнига аввал учта калит сўзни қидирасан. 牛肉 — niúròu, мол гўшти; 鸡肉 — jīròu, товуқ гўшти; 米饭 — mǐfàn, пишган гуруч. Масалан, 牛肉面 — niúròumiàn, мол гўштли угра. Энди менюдан шу таниш қисмларни топишга ҳаракат қил. Ҳар бир таомнинг тўлиқ таркибини фақат номи орқали билиб бўлмайди. Аллергия ёки овқатланиш чекловинг бўлса, таркибини албатта аниқлаштир. Бу усул менюни ўқишни бошлашга ёрдам беради. Меню ўқишни ўрганмоқчи бўлсанг, ёз."
+          "fullScript": "Ҳар сафар менюни таржима қилишдан чарчадингми? Тасаввур қил: менюдаги ҳамма таомни таржима қилиш ўрнига аввал учта калит сўзни қидирасан. 牛肉 — niúròu, мол гўшти; 鸡肉 — jīròu, товуқ гўшти; 米饭 — mǐfàn, пишган гуруч. Масалан, 牛肉面 — niúròu miàn, мол гўштли угра. Энди менюдан шу таниш қисмларни топишга ҳаракат қил. Ҳар бир таомнинг тўлиқ таркибини фақат номи орқали билиб бўлмайди. Аллергия ёки овқатланиш чекловинг бўлса, таркибини албатта аниқлаштир. Бу усул менюни ўқишни бошлашга ёрдам беради. Меню ўқишни ўрганмоқчи бўлсанг, ёз."
         },
         "ru": {
           "hook": "Устал переводить всё меню каждый раз?",
-          "body": "Представь: вместо перевода каждого блюда ищешь знакомые слова. 牛肉 — niúròu, говядина; 鸡肉 — jīròu, курица; 米饭 — mǐfàn, варёный рис. Например, 牛肉面 — niúròumiàn, лапша с говядиной. Попробуй найти эти знакомые части в меню. Но название блюда не раскрывает всех ингредиентов. При аллергии или пищевых ограничениях обязательно уточняй состав. Так можно постепенно начать читать меню, не пытаясь сразу перевести каждую строку."
+          "body": "Представь: вместо перевода каждого блюда ищешь знакомые слова. 牛肉 — niúròu, говядина; 鸡肉 — jīròu, курица; 米饭 — mǐfàn, варёный рис. Например, 牛肉面 — niúròu miàn, лапша с говядиной. Попробуй найти эти знакомые части в меню. Но название блюда не раскрывает всех ингредиентов. При аллергии или пищевых ограничениях обязательно уточняй состав. Так можно постепенно начать читать меню, не пытаясь сразу перевести каждую строку."
         },
         "tg": {
           "hook": "Аз тарҷума кардани тамоми меню ҳар дафъа хаста шудӣ?",
-          "body": "Тасаввур кун: ба ҷойи тарҷумаи ҳар таом калимаҳои шиносро меҷӯӣ. 牛肉 — niúròu, гӯшти гов; 鸡肉 — jīròu, гӯшти мурғ; 米饭 — mǐfàn, биринҷи пухта. Масалан, 牛肉面 — niúròumiàn, угро бо гӯшти гов. Кӯшиш кун ин қисмҳои шиносро дар меню ёбӣ. Аммо номи таом ҳамаи таркибашро нишон намедиҳад. Агар аллергия ё маҳдудияти ғизоӣ дошта бошӣ, ҳатман таркибро дақиқ кун. Бо ин роҳ хондани менюро тадриҷан оғоз кардан мумкин аст."
+          "body": "Тасаввур кун: ба ҷойи тарҷумаи ҳар таом калимаҳои шиносро меҷӯӣ. 牛肉 — niúròu, гӯшти гов; 鸡肉 — jīròu, гӯшти мурғ; 米饭 — mǐfàn, биринҷи пухта. Масалан, 牛肉面 — niúròu miàn, угро бо гӯшти гов. Кӯшиш кун ин қисмҳои шиносро дар меню ёбӣ. Аммо номи таом ҳамаи таркибашро нишон намедиҳад. Агар аллергия ё маҳдудияти ғизоӣ дошта бошӣ, ҳатман таркибро дақиқ кун. Бо ин роҳ хондани менюро тадриҷан оғоз кардан мумкин аст."
         },
         "visualIntent": [
           "Authentic restaurant menu with unreadable background and verified typographic overlay",
@@ -1831,7 +1831,7 @@
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed. Standardized the pinyin spacing of 牛肉面; distinguished menu reading from day 10 ordering and kept ingredient verification."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
