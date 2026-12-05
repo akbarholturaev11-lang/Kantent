@@ -163,8 +163,17 @@ test("isolated comparison protects all formats and exact locale despite reset re
    write([]);
    fs.writeFileSync(path.join(reviewRoot,"status.json"),JSON.stringify({stage:"rendered-pending-owner-approval",publicationRecords:[{status:"scheduled"}]}));
    assert.throws(()=>assertUnpostedComparison(input),/status publication history/);
+   fs.writeFileSync(path.join(reviewRoot,"status.json"),JSON.stringify({stage:"zernio-scheduled"}));
+   assert.throws(()=>assertUnpostedComparison(input),/protected review status/);
    fs.unlinkSync(path.join(reviewRoot,"status.json"));
    fs.mkdirSync(path.join(reviewRoot,"tiktok"));
+   const approval=path.join(reviewRoot,"tiktok","approvals");
+   fs.mkdirSync(approval);
+   assert.throws(()=>assertUnpostedComparison(input),/existing approval/);
+   fs.rmdirSync(approval);
+   fs.writeFileSync(path.join(reviewRoot,"approval.json"),"{}");
+   assert.throws(()=>assertUnpostedComparison(input),/existing approval/);
+   fs.unlinkSync(path.join(reviewRoot,"approval.json"));
    const local=path.join(reviewRoot,"tiktok","publications.json");
    fs.writeFileSync(local,JSON.stringify({schemaVersion:1,records:[{platforms:[]}]}));
    assert.throws(()=>assertUnpostedComparison(input),/local publication history/);

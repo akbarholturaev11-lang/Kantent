@@ -43,6 +43,8 @@ export function assertUnpostedComparison({root=ROOT,reviewRoot,id,language}) {
     let names;
     try{names=fs.readdirSync(dir);}
     catch(e){if(e.code==="ENOENT")continue;throw e;}
+    if(names.includes("approval.json")||names.includes("approvals"))
+      throw Error("Motion comparison refuses an existing approval/history");
     if(names.some(name=>/^codex-local-publication-[a-f0-9]{24}\.json$/.test(name)))
       throw Error("Motion comparison refuses existing local publication dispatch history; reconcile first");
     if(names.includes("publications.json")){
@@ -55,6 +57,9 @@ export function assertUnpostedComparison({root=ROOT,reviewRoot,id,language}) {
       const status=readJson(path.join(dir,"status.json"));
       if(Array.isArray(status.publicationRecords)&&status.publicationRecords.length)
         throw Error("Motion comparison refuses existing status publication history");
+      if(/approved|published|scheduled|publishing|publication-processing/i.test(status.stage??"") &&
+          status.stage!=="rendered-pending-owner-approval")
+        throw Error("Motion comparison refuses protected review status");
     }
   }
   return true;

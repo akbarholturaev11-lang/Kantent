@@ -13,6 +13,7 @@ import {assertCueTimelineMatches} from "./cue-timeline.mjs";
 import {buildCaptionSections} from "./caption-utils.mjs";
 import {assertMotionKitCuePlanMatches} from "./motion-kit-cue-plan.mjs";
 import {checkMix} from "./mix-check.mjs";
+import {assertUnpostedComparison} from "./publication-ledger.mjs";
 import visualSystem from "../content/visual-system.json" with {type:"json"};
 
 /**
@@ -40,9 +41,6 @@ const PUBLIC=path.join(ROOT,"public");
 const sha=x=>createHash("sha256").update(x).digest("hex");
 const safeId=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const platforms=new Set(["instagram","youtube","facebook","tiktok"]);
-const published=new Set(["owner-approved-for-zernio-publishing",
-  "zernio-published","zernio-scheduled","zernio-publication-processing"]);
-
 async function trustedFile(root,relative) {
   if(typeof relative!=="string"||!relative||path.isAbsolute(relative)||
      relative.split(/[\\/]+/).some(x=>!x||x==="."||x===".."))
@@ -51,18 +49,6 @@ async function trustedFile(root,relative) {
   if(!real.startsWith(path.resolve(root)+path.sep))
     throw Error("SoundKit P4 file escapes approved source root");
   return real;
-}
-async function noApproval(root,other) {
-  for(const dir of new Set([root,other])){
-    try {
-      await fs.access(path.join(dir,"approval.json"));
-      throw Error("SoundKit P4 will not change a previously approved video");
-    } catch(e){if(e.code!=="ENOENT")throw e}
-    try {
-      const state=JSON.parse(await fs.readFile(path.join(dir,"status.json"),"utf8"));
-      if(published.has(state.stage))throw Error("SoundKit P4 blocks published package");
-    }catch(e){if(e.code!=="ENOENT")throw e}
-  }
 }
 export async function renderSoundKitTest(key,{
   language=activeLanguage(),platform="instagram",
@@ -75,7 +61,8 @@ export async function renderSoundKitTest(key,{
   const {brief,decision}=await loadValidCodexSoundKitDecision(key,{language});
   const root=withLanguage(language,()=>reviewDir(brief.episodeId));
   const episodeDir=platform==="instagram"?root:path.join(root,platform);
-  await noApproval(root,episodeDir);
+  const publicationGuard=()=>assertUnpostedComparison({root:ROOT,reviewRoot:root,id:brief.episodeId,language});
+  publicationGuard();
   const episode=JSON.parse(await fs.readFile(path.join(episodeDir,"episode.json"),"utf8"));
   const timeline=JSON.parse(await fs.readFile(path.join(
     platform==="tiktok"?episodeDir:root,"cue-timeline.json"),"utf8"));
@@ -144,7 +131,7 @@ export async function renderSoundKitTest(key,{
       throw Error("SoundKit P4 preview rendering failed: "
         +String(result.error?.message??result.stderr??"").slice(-2000));
     const bytes=await fs.readFile(video);
-    await noApproval(root,episodeDir);
+    publicationGuard();
     if(!bytes.length||sha(await fs.readFile(voicePath))!==episode.audioSha256)
       throw Error("SoundKit P4 missing video or original voice tampering");
     const ceiling=visualSystem.proMotion.sound.maxTruePeakDbtp;

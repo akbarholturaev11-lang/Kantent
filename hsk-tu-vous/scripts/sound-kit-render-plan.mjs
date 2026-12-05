@@ -37,6 +37,15 @@ function assertBoundEffect(episode,timeline,selected){
      resolved.captionIndex!==selected.captionIndex||
      resolved.endMs!==selected.endCueMs)
     throw Error("SoundKit P4 chosen visual cue does not equal an imported word event");
+  // Do not trust the saved P3 deadline as the only limit. Recompute it
+  // from the same real cue/scene/CTA boundaries used by the P3 binder.
+  const nextAnchor=(match.motionBeats??[]).filter(beat=>beat.startMs>resolved.startMs)
+    .reduce((end,beat)=>Math.min(end,beat.startMs),scene.endMs);
+  const ctaStart=episode.scenes.find(s=>s.kind==="cta")?.startMs??scene.endMs;
+  const safeEnd=Math.min(scene.endMs,nextAnchor,ctaStart,episode.audioDurationMs??scene.endMs);
+  const deadline=Math.floor(safeEnd*timeline.fps/1000);
+  if(!Number.isFinite(deadline)||selected.hardDeadlineFrame!==deadline||selected.endFrame>deadline)
+    throw Error("SoundKit P4 effect crosses its exact next-cue deadline");
   if(!Number.isFinite(selected.volume)||selected.volume<=0||selected.volume>0.09)
     throw Error("SoundKit P4 requires voice-subordinate test gain");
   return true;
@@ -59,15 +68,17 @@ export function assertSoundKitRenderPlanMatches(episode,timeline,plan){
      !Array.isArray(plan.selected)||plan.selected.length>episode.scenes.length-1)
     throw Error("SoundKit P4 TEST-only plan does not match actual imported voice, timeline or approvals");
   assertCueTimelineMatches(episode,timeline,30);
-  const ids=new Set(),frames=new Set();
+  const ids=new Set(),frames=new Set(),scenes=new Set();
   let prev=-1;
   for(const selected of plan.selected){
     assertBoundEffect(episode,timeline,selected);
     const key=selected.sceneId+"/"+selected.eventId;
     if(ids.has(key)||frames.has(selected.startFrame)||selected.startFrame<=prev)
       throw Error("SoundKit P4 overlapping/repeated or unordered effect at spoken cue");
+    if(scenes.has(selected.sceneId))
+      throw Error("SoundKit P4 allows only one selected effect per scene");
     prev=selected.startFrame;
-    ids.add(key);frames.add(selected.startFrame);
+    ids.add(key);frames.add(selected.startFrame);scenes.add(selected.sceneId);
     if(plan.selected.some(other=>other!==selected&&
        selected.startFrame<other.endFrame&&other.startFrame<selected.endFrame))
       throw Error("SoundKit P4 overlapping effects may mask voice");

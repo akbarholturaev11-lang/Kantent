@@ -282,21 +282,6 @@ export async function renderMotionComparisonPair({episode,cueTimeline,workDir,mo
   return results;
 }
 
-async function assertUnapprovedComparison(root){
-  for(const dir of [root,...["youtube","facebook","tiktok"].map(p=>path.join(root,p))]){
-    for(const name of ["approval.json","approvals"]){
-      try{await fs.access(path.join(dir,name));throw Error("Motion comparison refuses an existing approval/history");}
-      catch(e){if(e.code!=="ENOENT")throw e;}
-    }
-    try{
-      const state=await readJson(path.join(dir,"status.json"));
-      if(/approved|published|scheduled|publishing|publication-processing/i.test(state.stage??"") &&
-          state.stage!=="rendered-pending-owner-approval")
-        throw Error("Motion comparison refuses protected review status");
-    }catch(e){if(e.code!=="ENOENT")throw e;}
-  }
-}
-
 /** Use the existing registered content identity, not a new format registry.
  * Current series parts intentionally share the illustrated lesson renderer. */
 export function motionComparisonFormat(episode) {
@@ -383,7 +368,6 @@ export async function renderReviewMotionComparison(id,{checkOnly=false,platform=
   const root=reviewDir(id);
   const publicationGuard=()=>assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:root,id,language:activeLanguage()});
   publicationGuard();
-  await assertUnapprovedComparison(root);
   const baseFile=path.join(root,"episode.json"),statusFile=path.join(root,"status.json");
   const base=await readJson(baseFile),status=await readJson(statusFile);
   if(base.id!==id || status.stage!=="rendered-pending-owner-approval" ||
@@ -471,7 +455,7 @@ export async function renderReviewMotionComparison(id,{checkOnly=false,platform=
   if(await fs.realpath(outputRoot)!==outputRoot)throw Error("Motion comparison output must be an isolated directory");
   const out=await fs.mkdtemp(path.join(outputRoot,id+"-"+activeLanguage()+"-"+platform+"-"));
   const results=await renderMotionComparisonPair({episode,cueTimeline,workDir:out,motionKitPlan:motionKit?.plan??null});
-  await assertUnapprovedComparison(root);
+  publicationGuard();
   assertNotPreviouslyPublished(id);
   if(JSON.stringify(before)!==JSON.stringify(await snapshot()) ||
       JSON.stringify(sourceIdentity)!==JSON.stringify(comparisonSourceIdentity()))
