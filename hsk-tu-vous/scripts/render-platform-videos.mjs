@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { assertProMotionV2Review } from "./pro-motion-plan.mjs";
+import { assertProMotionV2Review, proMotionActive } from "./pro-motion-plan.mjs";
 import visualSystem from "../content/visual-system.json" with {type:"json"};
 import { PROJECT_ROOT, FPS, writeJson, readJson, reviewDir, requireApprovedVoiceProfile, narrationHash, safeId } from "./lib.mjs";
 import { assertSharedLesson, sharedRenderRanges, expertExportIdentity, requirePlatformPackage, videoHash } from "./platform-exports.mjs";
@@ -269,6 +269,8 @@ export async function renderReviewMotionComparison(id) {
       status.contentHash!==episodeContentHash(episode))
     throw Error("Motion comparison requires the exact current unapproved review package");
   assertEpisodeLanguage(episode);
+  if (!proMotionActive(episode,visualSystem.proMotion))
+    throw Error("Motion comparison CLI currently requires the illustrated lesson route; other format asset verification is not integrated yet");
   assertProMotionV2Review(episode,cueTimeline,visualSystem.proMotion);
   await requirePlatformPackage(episode,status,"instagram");
   const voice=await requireApprovedVoiceProfile(id,{allowPendingSample:false});
