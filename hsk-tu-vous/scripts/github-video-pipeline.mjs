@@ -15,6 +15,7 @@ import { confirmedPublishedFor, confirmedPublishedInAllLanguages } from "./publi
 import { resolveTodayVideo } from "./resolve-production-date.mjs";
 import { platformPackagePaths } from "./platform-exports.mjs";
 import { verifyVideoCover } from "./video-cover.mjs";
+import {validateThreadsVideoProbe} from "./zernio-publication-core.mjs";
 import { PROJECT_ROOT, readJson, readStatus, reviewDir, safeId } from "./lib.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
@@ -113,13 +114,15 @@ export function validateProbe(value) {
   return { width: video.width, height: video.height, durationSec: duration };
 }
 
-function ffprobe(filename) {
+function ffprobe(filename,platform,bytes) {
   const proc = spawnSync("ffprobe", ["-v", "error", "-show_streams", "-show_format",
     "-of", "json", filename], { encoding: "utf8", maxBuffer: 2 * 1024 * 1024 });
   if (proc.error || proc.status !== 0) {
     throw new Error("ffprobe failed for a review MP4: " + String(proc.stderr || proc.error?.message).slice(0, 200));
   }
-  return validateProbe(JSON.parse(proc.stdout));
+  const probe=JSON.parse(proc.stdout);
+  if(platform==="threads")validateThreadsVideoProbe(probe,bytes);
+  return validateProbe(probe);
 }
 
 async function verifyReviewPackage(episodeId, language, platform) {
@@ -144,7 +147,9 @@ async function verifyReviewPackage(episodeId, language, platform) {
   if (!(await fs.readFile(paths.post, "utf8")).trim())
     throw new Error("Empty post text for " + language + "/" + platform);
   const postSha256 = createHash("sha256").update(await fs.readFile(paths.post)).digest("hex");
-  return { paths, sha256: hash, postSha256, coverSha256, bytes: size, ...ffprobe(paths.video),
+  if(platform==="threads"&&stored.platformPackages[platform].postSha256!==postSha256)
+    throw Error("Threads exact post preview changed since render; review again");
+  return { paths, sha256: hash, postSha256, coverSha256, bytes: size, ...ffprobe(paths.video,platform,size),
     ctaExperimentId: stored.platformPackages[platform].ctaExperimentId,
     contentHash: stored.platformPackages[platform].contentHash };
 }

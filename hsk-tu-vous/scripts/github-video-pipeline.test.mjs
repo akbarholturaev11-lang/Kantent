@@ -75,7 +75,8 @@ test("review verifier stages every mapped RU/TJ video destination and excludes T
           await fs.writeFile(files.cover, cover);
           await fs.writeFile(files.captions, "1\n00:00:00,100 --> 00:00:01,000\nТест\n");
           await fs.writeFile(files.post, "Synthetic technical test only - NOT A REAL LESSON\n");
-          platformPackages[platform] = { videoSha256: sha, coverSha256, ctaExperimentId: "fixture-v1", contentHash: "fixture-source" };
+          platformPackages[platform] = { videoSha256: sha, coverSha256, ctaExperimentId: "fixture-v1", contentHash: "fixture-source",
+            ...(platform==="threads"?{postSha256:createHash("sha256").update(await fs.readFile(files.post)).digest("hex")}:{}) };
         }
         await writeStatus(id, { stage: "rendered-pending-owner-approval", platformPackages });
       });
@@ -93,6 +94,12 @@ test("review verifier stages every mapped RU/TJ video destination and excludes T
     await assert.rejects(fs.stat(path.join(bundle,"tg","telegram","video.mp4")), {code:"ENOENT"});
     assert.equal(createHash("sha256").update(await fs.readFile(path.join(bundle, "ru", "instagram", "video.mp4"))).digest("hex"), sha);
     assert.equal((await fs.readFile(path.join(bundle, "manifest.json"), "utf8")).includes("published\": false"), true);
+    const threadsPost=path.join(sourceDir,"threads","post.md");
+    const originalThreadsPost=await fs.readFile(threadsPost);
+    await fs.appendFile(threadsPost,"tamper");
+    await assert.rejects(packageReview(id,["ru"],path.join(temp,"unsafe-threads")),/Threads exact post preview changed/);
+    await assert.rejects(fs.stat(path.join(temp,"unsafe-threads","manifest.json")),{code:"ENOENT"});
+    await fs.writeFile(threadsPost,originalThreadsPost);
     const tgCover = path.join(sourceDir, "tg", "cover.jpg");
     await fs.appendFile(tgCover, "tamper");
     await assert.rejects(packageReview(id, ["tg"], path.join(temp, "bad-cover")), /cover changed/);

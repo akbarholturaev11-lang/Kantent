@@ -195,3 +195,14 @@ test("Threads exact owner approval, RU account, limits and documented single-vid
  assert.equal(payload.content,raw.content);
  assert.equal(finalCoverDelivery("threads"),"review-only-not-platform-supported");
 });
+
+test("Threads verifies actual container, codec, streams, duration and size",async()=>{
+ const {validateThreadsVideoProbe}=await import("./zernio-publication-core.mjs");
+ const good={format:{format_name:"mov,mp4,m4a,3gp,3g2,mj2",duration:"300"},streams:[{codec_type:"video",codec_name:"h264"},{codec_type:"audio",codec_name:"aac"}]};
+ assert.equal(validateThreadsVideoProbe(good,1_000_000_000),true);
+ for(const format of [{...good.format,duration:"300.01"},{...good.format,duration:"NaN"},{...good.format,format_name:"matroska,webm"}])
+  assert.throws(()=>validateThreadsVideoProbe({...good,format},10000),/Threads requires/);
+ for(const streams of [[good.streams[0]],[...good.streams,good.streams[0]],[{...good.streams[0],codec_name:"hevc"},good.streams[1]],[good.streams[0],{...good.streams[1],codec_name:"opus"}]])
+  assert.throws(()=>validateThreadsVideoProbe({...good,streams},10000),/Threads requires/);
+ assert.throws(()=>validateThreadsVideoProbe(good,1_000_000_001),/Threads requires/);
+});

@@ -108,6 +108,12 @@ for (const target of publicationIntent.platforms) {
     target.platform,
   );
 }
+for(const target of publicationIntent.platforms.filter(t=>t.platform==="threads")){
+  const post=await fs.readFile(platformPackages[target.platform].post,"utf8");
+  const footer=/\n\nТема:/u.exec(post);
+  if(!footer||post.slice(0,footer.index)!==target.caption)
+    throw Error("Threads caption must match the exact rendered post preview including any lesson URL");
+}
 if(expert){
   const destinations=(await readJson(path.join(PROJECT_ROOT,"content/publication-destinations.json"))).videoDestinations;
   const calendar=await readJson(path.join(PROJECT_ROOT,"content/calendar.json"));

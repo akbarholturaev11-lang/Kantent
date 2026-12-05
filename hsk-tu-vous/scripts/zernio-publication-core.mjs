@@ -132,6 +132,18 @@ export function assertCoverBytes(bytes, identity) {
   if(width!==1080 || height!==1920)throw Error("Cover must be a 1080 x 1920 JPEG.");
   return approved;
 }
+/** Validate actual ffprobe output before either existing transfer route
+ * stages an approved Threads MP4; file extension and planned frames are not proof. */
+export function validateThreadsVideoProbe(probe,bytes){
+ const streams=probe?.streams??[],video=streams.filter(s=>s.codec_type==="video"),audio=streams.filter(s=>s.codec_type==="audio");
+ const duration=Number(probe?.format?.duration),container=String(probe?.format?.format_name??"").split(",");
+ if(video.length!==1||audio.length!==1||video[0].codec_name!=="h264"||audio[0].codec_name!=="aac"||
+    !container.includes("mp4")||!Number.isFinite(duration)||duration<=0||duration>300||
+    !Number.isSafeInteger(bytes)||bytes<8000||bytes>1_000_000_000)
+   throw Error("Threads requires one MP4 H.264 video with AAC audio, actual duration up to 300 seconds and size up to 1 GB");
+ return true;
+}
+
 export function selectApprovedArtifact(manifest, approval) {
   if(approval.target?.expertDuplicate || /^expert-/u.test(manifest?.episodeId??""))
     throw Error("Expert must use its exact local CTA-free approval path, not the legacy CTA artifact publisher");

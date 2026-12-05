@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { generateKeyPairSync, randomBytes } from "node:crypto";
-import { validateApprovedIntent, assertCoverBytes, validateCoverIdentity, safeSignedUploadUrl } from "./zernio-publication-core.mjs";
+import { validateApprovedIntent, assertCoverBytes, validateCoverIdentity, safeSignedUploadUrl, validateThreadsVideoProbe } from "./zernio-publication-core.mjs";
 import { exactCaptionFromPostPreview, requestEnv } from "./zernio-approved-publish.mjs";
 import { zernioTargetAccount } from "./video-credentials.mjs";
 import { LEDGER_PATH, syncPublicationLedger } from "./publication-ledger.mjs";
@@ -176,6 +176,10 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
       sha256(videoBytes) !== platformStatus.videoSha256)
     throw Error("Local MP4 is missing, altered or outside the 8 KB–350 MB transfer limit.");
 
+  if(platform==="threads"&&!reconcileRequestId){
+    const probe=JSON.parse(execFileSync("ffprobe",["-v","error","-show_streams","-show_format","-of","json",videoPath],{encoding:"utf8",timeout:30000,maxBuffer:2*1024*1024}));
+    validateThreadsVideoProbe(probe,videoBytes.length);
+  }
   const account = zernioTargetAccount(language, platform,process.env,opts["account-id"]);
   if(account.expertDuplicate&&!expert)throw Error("Expert secondary accounts reject non-format-4 media");
   if (!reconcileRequestId)
