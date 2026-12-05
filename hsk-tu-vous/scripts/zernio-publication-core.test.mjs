@@ -178,7 +178,7 @@ test("encrypted local ticket binds both media URLs, both hashes, and cover size"
 
 test("Threads exact owner approval, RU account, limits and documented single-video payload",async()=>{
  const {finalCoverDelivery}=await import("./zernio-publication-core.mjs");
- const raw={...fields,platform:"threads",accountId:"6b0e4c4607c1f06a91c319ed",content:"Урок\n\nhttps://hskai.app/download?utm_source=threads&utm_medium=social&utm_campaign=organic"};
+ const raw={...fields,platform:"threads",accountId:"6b0e4c4607c1f06a91c319ed",content:"Урок\n\nhttps://hskai.app/download"};
  const a=validateApprovedIntent(raw,env);
  assert.equal(a.target.credentialGroup,"ru-facebook-threads");
  assert.throws(()=>validateApprovedIntent({...raw,language:"tg"},env));

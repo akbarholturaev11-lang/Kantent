@@ -38,7 +38,7 @@ export function validatePlatformCtaConfig(lab) {
     if (platform === "threads") {
       if (item.copySource !== "platform" || item.deliveryMode !== "post-text-link" ||
           typeof item.postUrl !== "string" ||
-          !/^https:\/\/hskai\.app\/download\?utm_source=threads&utm_medium=social&utm_campaign=organic$/.test(item.postUrl))
+          item.postUrl !== "https://hskai.app/download")
         errors.push("Threads requires its own approved post-text-link CTA and exact download URL");
       if (item.sceneTemplate?.visualBeats?.some(beat=>beat.screenImage || ["comment","direct-message"].includes(beat.actionIcon)))
         errors.push("Threads CTA must not fabricate UI or request a comment/DM");

@@ -277,3 +277,9 @@ test("Threads shared endings preserve content goals, no lesson link injection",a
  assert.equal(usesSeparateCtaVoice({...base,contentIdentity:{type:"lesson"}},"threads"),true);
  assert.equal(usesSeparateCtaVoice({...base,contentIdentity:{type:"series-part"}},"threads"),false);
 });
+
+test("Threads uses the owner's plain download link until source analytics are implemented",()=>{
+ assert.equal(lab.platformVariants.threads.postUrl,"https://hskai.app/download");
+ const bad=structuredClone(lab);bad.platformVariants.threads.postUrl+="?utm_source=threads";
+ assert.match(validatePlatformCtaConfig(bad).join(" "),/exact download URL/);
+});

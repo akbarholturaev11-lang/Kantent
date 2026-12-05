@@ -181,7 +181,7 @@ test("RU Threads review destination has no TJ route and uses exact-preview publi
 });
 
 test("new Expert destinations are exact secondary accounts, never primary or TG routes",()=>{
- const id="6b145c28edc5856a8dab2afe",env={ZERNIO_RU_EXPERT_API_KEY:"fixture-expert",ZERNIO_RU_API_KEY:"fixture-primary"};
+ const id="6b145c28edc5856a8dab2afe",env={ZERNIO_EXPERT_API_KEY:"fixture-expert",ZERNIO_RU_API_KEY:"fixture-primary"};
  assert.equal(zernioTargetAccount("ru","instagram",env).accountId,"6a411e989d9472faae10a430");
  assert.equal(zernioTargetAccount("ru","instagram",env,id).expertDuplicate,true);
  assert.equal(zernioRoute("ru",env,"instagram",id).group,"ru-expert");
@@ -189,4 +189,10 @@ test("new Expert destinations are exact secondary accounts, never primary or TG 
  assert.throws(()=>zernioTargetAccount("tg","instagram",env,id),/differs/);
  assert.throws(()=>zernioTargetAccount("ru","tiktok",env,id),/differs/);
  assert.equal(zernioTargetAccount("ru","tiktok",env,"6b145e03f40382cce6b48cc2").credentialGroup,"ru-expert");
+});
+
+test("Expert uses the exact owner-created secret name, not the obsolete proposed name",()=>{
+ const id="6b145c28edc5856a8dab2afe";
+ assert.equal(zernioRoute("ru",{ZERNIO_EXPERT_API_KEY:"fixture-expert"},"instagram",id).secretName,"ZERNIO_EXPERT_API_KEY");
+ assert.throws(()=>zernioRoute("ru",{ZERNIO_RU_EXPERT_API_KEY:"obsolete-fixture"},"instagram",id),/No Zernio API key/);
 });

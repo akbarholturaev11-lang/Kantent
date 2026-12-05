@@ -120,3 +120,5 @@ Funksiyalar yozuv yaratadi, keyin chaqiruvchi uni tegishli massivga qo‘shib `w
 
 ### RU Threads (owner 2026-12-06)
 Lessons use `platformVariants.threads`: the actual post text contains its canonical download URL once and the spoken cue says the link is in the description. Reuse the existing separate-ending voice/cache path; no comment/DM or profile detour. Ads/series retain their existing ending; Expert stays CTA-free. Never apply the RU variant to TG. Exact post hash and platform limits apply.
+
+Owner correction: Threads lesson post URL is exactly `https://hskai.app/download` without query parameters until source statistics are implemented; spoken/visual CTA remains unchanged. M4 remains deferred.
