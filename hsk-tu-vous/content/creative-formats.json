@@ -273,7 +273,7 @@
       "lesson": {
         "goal": "direct-acquisition",
         "summary": "Bring the viewer straight into HSK AI and make them a user.",
-        "viewerAction": "Act now: request the link with the comment keyword / open HSK AI.",
+        "viewerAction": "Act now: use the one currently authorized language/platform lesson CTA to reach HSK AI. The current profile-link offer requests opening the profile link; do not promise keyword DM until that exact destination has an authorized matching CTA and verified automation.",
         "authoring": "For new unvoiced drafts, target a concrete problem faced by students already in China or preparing to arrive within a year (campus, shopping, transport, study or conversation). Open with the actual difficulty, deliver the promised answer early and completely, show a correct example and an independent practice task. Use verified learning sources and existing Hook Lab Discovery, 3,000-view threshold and retest rules; never guarantee fluency or invent results. The teaching body stays CTA-free and hands off to the existing platform-specific lesson CTA. Only claim HSK comment-to-DM on the independently verified account; keep the authorized route elsewhere.",
         "closing": "Instagram/YouTube/Facebook retain their content-type CTA. Every NEW TikTok lesson instead closes with the selected language's universal platformVariants.tiktok AI-install-help CTA (hskai.app).",
         "primaryMetric": "commentsPer1000Views",
@@ -291,7 +291,7 @@
         "goal": "brand-recall",
         "summary": "Make HSK AI remembered, and recalled when the viewer later needs Chinese.",
         "viewerAction": "Remember the name HSK AI, its look and the one situation where it helps.",
-        "authoring": "One recognisable life task for the target student, one checkable product benefit supported by existing PROMO_WORKFLOW evidence and an actual current localized demo. Show the real function rather than repeat the problem or generic praise; conditional trial/Pro terms require current eligibility evidence. The Hook promise must be fulfilled. Keep the spoken HSK AI name, logo, colours, panda and brand recall ending; no hard sell, fake urgency, invented UI, testimonial or claim.",
+        "authoring": "One recognisable life task for the target student, one checkable product benefit supported by existing PROMO_WORKFLOW evidence and a verified genuine localized demo (or an existing genuinely language-neutral crop permitted by promoCaptureLanguageMatches). Recheck current product behavior and relevant eligibility before media; code and a stored capture do not prove live availability. Show the real function rather than repeat the problem or generic praise; conditional trial/Pro terms require current eligibility evidence. The Hook promise must be fulfilled. Keep the spoken HSK AI name, logo, colours, panda and brand recall ending; no hard sell, fake urgency, invented UI, testimonial or claim.",
         "closing": "Brand ending from each language's contentTypeEndings on Instagram/YouTube/Facebook. Every NEW TikTok advertisement uses the universal AI-install-help CTA from platformVariants.tiktok instead, per owner decision 2026-11-19.",
         "primaryMetric": "reach",
         "primaryMetricNote": "Recall itself is not measured: reach (unique people who saw the brand) and averageWatchRatio (did they reach the brand ending) are proxies. Never claim a recall uplift.",
