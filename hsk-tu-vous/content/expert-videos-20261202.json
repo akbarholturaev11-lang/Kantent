@@ -2252,16 +2252,16 @@
         },
         "ru": {
           "hook": "Готов перейти на следующий уровень?",
-          "body": "Сначала уточни версию экзамена. В прежней программе HSK 2.0 для третьего уровня предусмотрено 600 слов всего, для четвёртого — 1200. В новой экзаменационной программе HSK 3.0 — соответственно 1000 и 2000. Не смешивай эти списки. Уровень — это не только словарь: важно выполнять задания на понимание текста, аудирование и письмо. Попробуй официальный образец именно той версии экзамена, которую собираешься сдавать. По нему оцени готовность к следующему уровню."
+          "body": "Сначала уточни, какую версию HSK собираешься сдавать. Открой её официальную программу и сравни требования своего уровня и следующего. Не смешивай словари разных версий. Затем выполни новый образец теста текущего уровня без подсказок. Отдельно отметь задания, которые не смог выполнить, и проверь, что изменится на следующем уровне. Например, если знакомые слова узнаёшь только в тексте, потренируй их на слух. Готовность оценивай по конкретным заданиям и официальным требованиям, а не только по количеству выученных слов."
         },
         "tg": {
           "hook": "Ба сатҳи навбатӣ гузаштан омодаӣ?",
-          "body": "Аввал нусхаи имтиҳонро муайян кун. Дар барномаи пешинаи HSK 2.0 барои сатҳи сеюм ҳамагӣ 600 калима ва барои чорум 1200 калима пешбинӣ шудааст. Дар барномаи нави имтиҳонии HSK 3.0 мутаносибан 1000 ва 2000 калима аст. Ин рӯйхатҳоро омехта накун. Сатҳ танҳо луғат нест: иҷрои вазифаҳои хондан, шунидан ва навиштан ҳам муҳим аст. Намунаи расмии ҳамон нусхаи имтиҳонеро, ки супоридан мехоҳӣ, санҷ. Аз рӯи он омодагиатро ба сатҳи навбатӣ арзёбӣ кун."
+          "body": "Аввал муайян кун, ки кадом нусхаи HSK-ро супоридан мехоҳӣ. Барномаи расмии онро кушо ва талаботи сатҳи худу сатҳи навбатиро муқоиса кун. Рӯйхати калимаҳои нусхаҳои гуногунро омехта накун. Баъд намунаи нави тестро барои сатҳи ҷорӣ бе ёрӣ иҷро кун. Вазифаҳоеро, ки иҷро карда натавонистӣ, алоҳида қайд кун ва бубин, ки дар сатҳи навбатӣ чӣ тағйир меёбад. Масалан, агар калимаҳои шиносро танҳо дар матн шиносӣ, онҳоро бо шунидан машқ кун. Омодагиро аз рӯи вазифаҳои мушаххасу талаботи расмӣ арзёбӣ кун, на танҳо аз рӯи шумораи калимаҳои омӯхта."
         },
         "visualIntent": [
-          "Two separate syllabus stacks, 2.0 and 3.0 labels supplied by verified overlay",
-          "Paired cumulative vocabulary bars with exact numbers 600/1200 and 1000/2000",
-          "Headphones and sample test checklist with no fabricated result"
+          "Separate official-version syllabus illustrations without current vocabulary totals or invented official documents",
+          "Blank checklist comparing current and next level requirements; no fabricated result",
+          "Headphones and an independent sample-task illustration"
         ],
         "learningFactSources": [
           {
@@ -2280,17 +2280,17 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Numbers are cumulative and version-specific; revised 2025 exam syllabus distinguished from 2021 proficiency standard. No assumption which test version the viewer will take; recheck current official version before release."
+            "result": "Numbers are cumulative and version-specific; revised 2025 exam syllabus distinguished from 2021 proficiency standard. No assumption which test version the viewer will take; recheck current official version before release.\n2026-12-06 follow-up: replaced volatile numerical requirements in future RU/TJ spoken drafts and visual intent with a version-specific official-syllabus and task-readiness method. Earlier numbers remain only in the archival Uzbek source and historical receipts."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "Version-specific cumulative counts; avoid conflating 2021 proficiency standard with revised exam syllabus. Time-sensitive recheck retained. AI editorial second pass completed; actual voice timing and native-speaker review pending."
+            "result": "Version-specific cumulative counts; avoid conflating 2021 proficiency standard with revised exam syllabus. Time-sensitive recheck retained. AI editorial second pass completed; actual voice timing and native-speaker review pending.\n2026-12-06 follow-up: kept the original readiness hook, practical payoff and no-CTA closing. No new claim about current official syllabus; actual pronunciation and voice duration remain unmeasured."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
         },
         "productionBlockers": [
-          "Recheck applicable official exam version and syllabus before time-sensitive release."
+          "Verify the applicable official syllabus/sample test before depicting any specific exam version, requirements or official material. Evergreen narration contains no current vocabulary totals."
         ]
       }
     },
