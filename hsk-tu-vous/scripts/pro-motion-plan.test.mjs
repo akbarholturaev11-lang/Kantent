@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { renderMotionComparisonPair } from "./render-platform-videos.mjs";
 import { cameraFor } from "./illustrated-layout.mjs";
 import { cueTimelineSource } from "./cue-timeline.mjs";
 import { resolveMotionBeats } from "./motion-design-plan.mjs";
@@ -197,18 +200,23 @@ test("V2 SFX shares the camera's short-cue decision and V1 is unchanged",()=>{
   assert.ok(!planProSfx({scenes,config,motionVersion:2}).some(effect=>effect.reason.endsWith(":whip")));
 });
 
-test("V2 composition guard requires current imported cues and unapproved source",()=>{
+function comparisonFixture(){
   const authored={...beat("one",0,scene("a")),kind:"phrase",cueText:"слово"};
   delete authored.localFrame;
   const episode={id:"review",date:config.effectiveFromDate,languageCode:"ru-RU",
     publishingStatus:"pending-owner-review",motionDesign:true,motionDesignStyle:"explain-actions-v1",
     captionSource:"gemini-word-timestamps",audioSha256:"a".repeat(64),audioSrc:"generated/review/voice.mp3",
     voiceTextHash:"b".repeat(64),captions:[{text:"слово",startMs:100,endMs:400}],
-    scenes:[{id:"hook",kind:"hook",narration:"слово",startMs:0,endMs:1000,motionBeats:[authored]}]};
+    scenes:[{id:"hook",kind:"hook",narration:"слово",startMs:0,endMs:1000,durationFrames:30,motionBeats:[authored]}]};
   const timeline={schemaVersion:1,episodeId:episode.id,languageCode:episode.languageCode,fps:30,
     voiceTextHash:episode.voiceTextHash,audioSha256:episode.audioSha256,wordCues:episode.captions,
     cueSource:cueTimelineSource(episode),scenes:[{sceneId:"hook",startMs:0,endMs:1000,
       motionBeats:resolveMotionBeats(episode.scenes[0],episode.captions,30,episode.languageCode)}]};
+  return {episode,timeline};
+}
+
+test("V2 composition guard requires current imported cues and unapproved source",()=>{
+  const {episode,timeline}=comparisonFixture();
   assert.equal(assertProMotionV2Review(episode,timeline,config),true);
   assert.throws(()=>assertProMotionV2Review({...episode,publishingStatus:"approved"},timeline,config),/unapproved/);
   assert.throws(()=>assertProMotionV2Review(episode,undefined,config),/imported voice/);
@@ -233,4 +241,30 @@ test("V2 scene transitions preserve same-art continuity and share quiet dissolve
   assert.deepEqual(sceneSfx.map(e=>e.reason),["scene:zoom-through","scene:wipe","scene:light-leak"]);
   assert.deepEqual(planProSfx({scenes,config}),planProSfx({scenes,config,motionVersion:1}));
   assert.throws(()=>planSceneTransitions(scenes,config,3),/Unsupported/);
+});
+
+
+test("isolated comparison uses identical source and encoding for V1/V2",async()=>{
+  const {episode,timeline}=comparisonFixture();
+  const workDir=fs.mkdtempSync(path.join(os.tmpdir(),"hsk-motion-pair-"));
+  const calls=[];
+  const execute=async(args)=>{
+    if(args[0]==="ffprobe")return JSON.stringify({streams:[
+      {codec_type:"video",codec_name:"h264",width:1080,height:1920,pix_fmt:"yuv420p",color_space:"bt709",r_frame_rate:"30/1",nb_frames:"30",duration:"1"},
+      {codec_type:"audio",codec_name:"aac",duration:"1"}]});
+    calls.push({options:args.slice(6),props:JSON.parse(fs.readFileSync(args[5],"utf8"))});
+    fs.writeFileSync(args[3],"fixture-not-a-real-video");
+    return "";
+  };
+  try{
+    const result=await renderMotionComparisonPair({episode,cueTimeline:timeline,workDir,execute});
+    assert.deepEqual(result.map(r=>r.motionVersion),[1,2]);
+    assert.deepEqual(calls.map(c=>c.props.motionVersion),[1,2]);
+    assert.deepEqual(calls[0].options,calls[1].options);
+    const strip=({motionVersion,...rest})=>rest;
+    assert.deepEqual(strip(calls[0].props),strip(calls[1].props));
+    await assert.rejects(renderMotionComparisonPair({episode,cueTimeline:timeline,workDir,execute}),/EEXIST/);
+    await assert.rejects(renderMotionComparisonPair({episode:{...episode,publishingStatus:"approved"},cueTimeline:timeline,workDir,execute}),/unapproved/);
+    assert.equal(calls.length,2);
+  }finally{fs.rmSync(workDir,{recursive:true,force:true});}
 });
