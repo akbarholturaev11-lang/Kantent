@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { renderMotionComparisonPair, motionComparisonFormat, promoComparisonAssets, loadComparisonMotionKit, parseRenderPeakRss } from "./render-platform-videos.mjs";
+import { renderMotionComparisonPair, motionComparisonFormat, promoComparisonAssets, loadComparisonMotionKit, parseRenderPeakRss, comparisonDestination } from "./render-platform-videos.mjs";
 import { cameraFor } from "./illustrated-layout.mjs";
 import { cueTimelineSource } from "./cue-timeline.mjs";
 import { resolveMotionBeats } from "./motion-design-plan.mjs";
@@ -358,4 +358,18 @@ test("comparison parses OS RSS units without inventing missing measurements",()=
  assert.equal(parseRenderPeakRss("missing output","darwin"),null);
  assert.equal(parseRenderPeakRss("HSK_RENDER_MAX_RSS_KIB=123","win32"),null);
  assert.equal(parseRenderPeakRss("HSK_RENDER_MAX_RSS_KIB=999999999999999999999999","linux"),null);
+});
+
+
+test("comparison uses the existing separate TikTok voice only for non-Expert formats",()=>{
+ for(const kind of ["lesson","advertisement","series-part","expert"]){
+   for(const languageCode of ["ru-RU","tg-TJ"]){
+     const episode={kind,languageCode};
+     for(const platform of ["instagram","youtube","facebook","tiktok"])
+       assert.deepEqual(comparisonDestination(episode,platform),{
+         separateVoice:platform==="tiktok"&&kind!=="expert",variant:platform!=="instagram"
+       });
+   }
+ }
+ assert.throws(()=>comparisonDestination({kind:"lesson"},"unknown"),/Unsupported/);
 });

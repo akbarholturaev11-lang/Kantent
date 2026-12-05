@@ -11,7 +11,8 @@ import { reviewPromoPlan } from "./promo-plan.mjs";
 import { assertUnpostedComparison } from "./publication-ledger.mjs";
 import { validateContentIdentity } from "./content-attribution.mjs";
 import { validateStorytellingWordTiming } from "./storytelling-timing.mjs";
-import { activeLanguage } from "./language-context.mjs";
+import { activeLanguage, withLanguage, requireLanguage } from "./language-context.mjs";
+import { APPROVED_PUBLICATION_PLATFORMS } from "./publication-policy.mjs";
 import visualSystem from "../content/visual-system.json" with {type:"json"};
 import { PROJECT_ROOT, FPS, writeJson, readJson, reviewDir, requireApprovedVoiceProfile, narrationHash, safeId } from "./lib.mjs";
 import { assertSharedLesson, sharedRenderRanges, expertExportIdentity, requirePlatformPackage, videoHash } from "./platform-exports.mjs";
@@ -339,23 +340,49 @@ export async function loadComparisonMotionKit({root,status,episode,cueTimeline})
   return {file,plan};
 }
 
-/** Manual review-only entry point: current unapproved Instagram package.
+/** Resolve the existing shared/separate voice routes; no new platform templates. */
+export function comparisonDestination(base,platform) {
+  if(!APPROVED_PUBLICATION_PLATFORMS.includes(platform))throw Error("Unsupported comparison platform");
+  return {separateVoice:platform==="tiktok"&&base.kind!=="expert",variant:platform!=="instagram"};
+}
+
+/** Manual review-only entry point: current unapproved platform package.
  * No TTS, CTA registration, invalidation, publish or package writes.
  * checkOnly runs the same source gates without creating any output. */
-export async function renderReviewMotionComparison(id,{checkOnly=false}={}) {
+export async function renderReviewMotionComparison(id,{checkOnly=false,platform="instagram"}={}) {
   safeId(id);
   assertNotPreviouslyPublished(id);
   const root=reviewDir(id);
   const publicationGuard=()=>assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:root,id,language:activeLanguage()});
   publicationGuard();
   await assertUnapprovedComparison(root);
-  const episodeFile=path.join(root,"episode.json"),timelineFile=path.join(root,"cue-timeline.json");
-  const statusFile=path.join(root,"status.json");
-  const episode=await readJson(episodeFile),cueTimeline=await readJson(timelineFile),status=await readJson(statusFile);
-  if(episode.id!==id || status.stage!=="rendered-pending-owner-approval" ||
-      status.contentHash!==episodeContentHash(episode))
+  const baseFile=path.join(root,"episode.json"),statusFile=path.join(root,"status.json");
+  const base=await readJson(baseFile),status=await readJson(statusFile);
+  if(base.id!==id || status.stage!=="rendered-pending-owner-approval" ||
+      status.contentHash!==episodeContentHash(base))
     throw Error("Motion comparison requires the exact current unapproved review package");
+  assertEpisodeLanguage(base);
+  const route=comparisonDestination(base,platform);
+  const variantRoot=route.variant?path.join(root,platform):root;
+  const episodeFile=path.join(variantRoot,"episode.json");
+  const timelineFile=path.join(route.separateVoice?variantRoot:root,"cue-timeline.json");
+  const episode=route.variant?await readJson(episodeFile):base;
+  const cueTimeline=await readJson(timelineFile);
   assertEpisodeLanguage(episode);
+  if(episode.id!==id)throw Error("Comparison platform source identity mismatch");
+  const existingPackage=await requirePlatformPackage(base,status,platform);
+  if(!status.platformPackages?.[platform]||
+      existingPackage.contentHash!==episodeContentHash(episode))
+    throw Error("Comparison requires exact registered platform media");
+  const variantStatusFile=route.separateVoice?path.join(variantRoot,"status.json"):null;
+  if(variantStatusFile){
+    const variantStatus=await readJson(variantStatusFile);
+    if(variantStatus.stage!=="rendered-pending-owner-approval"||
+        variantStatus.contentHash!==existingPackage.contentHash||
+        variantStatus.videoSha256!==existingPackage.videoSha256||
+        episode.ctaPlatform!=="tiktok"||episode.audioSha256===base.audioSha256)
+      throw Error("TikTok comparison requires its separately imported and rendered voice package");
+  }
   const format=motionComparisonFormat(episode);
   assertProMotionV2Review(episode,cueTimeline,visualSystem.proMotion,visualSystem.expertPresentation);
   if(format==="expert"){
@@ -374,8 +401,7 @@ export async function renderReviewMotionComparison(id,{checkOnly=false}={}) {
     const {assertMeaningVisualsCovered}=await import("./meaning-visual-preflight.mjs");
     await assertMeaningVisualsCovered(episode);
   }
-  const existingPackage=await requirePlatformPackage(episode,status,"instagram");
-  const motionKit=await loadComparisonMotionKit({root,status,episode,cueTimeline});
+  const motionKit=route.separateVoice?null:await loadComparisonMotionKit({root,status,episode,cueTimeline});
   const voice=await requireApprovedVoiceProfile(id,{allowPendingSample:false});
   if(voice.provider!==episode.voiceProvider||voice.profileId!==episode.voiceProfileId||voice.locale!==episode.languageCode||
       episode.voiceTextHash!==narrationHash(episode))
@@ -397,26 +423,26 @@ export async function renderReviewMotionComparison(id,{checkOnly=false}={}) {
       throw Error("Motion comparison asset escapes the public root or is not a file");
     return real;
   }));
-  const sourceFiles=[...new Set([episodeFile,timelineFile,statusFile,audio,existingPackage.video,
+  const sourceFiles=[...new Set([baseFile,episodeFile,timelineFile,statusFile,...(variantStatusFile?[variantStatusFile]:[]),audio,existingPackage.video,
     existingPackage.captions,existingPackage.post,...(motionKit?[motionKit.file]:[]),...assets])];
   const snapshot=async()=>Object.fromEntries(await Promise.all(sourceFiles.map(async file=>
     [path.relative(PROJECT_ROOT,file),await videoHash(file)])));
   const before=await snapshot();
-  if(checkOnly)return {mode:"READ_ONLY_PREFLIGHT",episodeId:id,format,languageCode:episode.languageCode,
+  if(checkOnly)return {mode:"READ_ONLY_PREFLIGHT",episodeId:id,format,languageCode:episode.languageCode,platform,
     sourceHashes:before,motionKitReviewApplied:Boolean(motionKit),readyForIsolatedRender:true,
     realVisualReviewRequired:true,productionEnabled:false,publishingAuthorized:false,ownerApproved:false};
   const reviewRoot=await fs.realpath(path.join(PROJECT_ROOT,"review"));
   const outputRoot=path.join(reviewRoot,".professional-motion-v2");
   await fs.mkdir(outputRoot,{recursive:true});
   if(await fs.realpath(outputRoot)!==outputRoot)throw Error("Motion comparison output must be an isolated directory");
-  const out=await fs.mkdtemp(path.join(outputRoot,id+"-"));
+  const out=await fs.mkdtemp(path.join(outputRoot,id+"-"+activeLanguage()+"-"+platform+"-"));
   const results=await renderMotionComparisonPair({episode,cueTimeline,workDir:out,motionKitPlan:motionKit?.plan??null});
   await assertUnapprovedComparison(root);
   assertNotPreviouslyPublished(id);
   if(JSON.stringify(before)!==JSON.stringify(await snapshot()))
     throw Error("Motion comparison source changed during render; discard this pair");
   publicationGuard();
-  const report={mode:"REVIEW_ONLY",episodeId:id,format,languageCode:episode.languageCode,platform:"instagram",
+  const report={mode:"REVIEW_ONLY",episodeId:id,format,languageCode:episode.languageCode,platform,
     sourceHashes:before,reviewedArtHashes:artHashes,originalVoiceSha256:episode.audioSha256,
     results,renderHost:{platform:process.platform,arch:process.arch,node:process.version,
       availableParallelism:os.availableParallelism(),totalMemoryBytes:os.totalmem()},
@@ -430,7 +456,15 @@ export async function renderReviewMotionComparison(id,{checkOnly=false}={}) {
 
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
   const [id,...args]=process.argv.slice(2);
-  if(!id||args.length>1||args.some(a=>a!=="--check"))throw Error("Usage: npm run content:motion:compare -- <unapproved-rendered-episode-id> [--check]");
-  renderReviewMotionComparison(id,{checkOnly:args.includes("--check")}).then(report=>console.log(JSON.stringify(report,null,2)))
+  const languages=args.filter(a=>a.startsWith("--language="));
+  const platforms=args.filter(a=>a.startsWith("--platform="));
+  const checks=args.filter(a=>a==="--check");
+  if(!id||languages.length>1||platforms.length>1||checks.length>1||
+      args.length!==languages.length+platforms.length+checks.length)
+    throw Error("Usage: npm run content:motion:compare -- <unapproved-rendered-episode-id> [--check] [--language=ru|tg] [--platform=instagram|youtube|facebook|tiktok]");
+  const language=requireLanguage(languages[0]?.slice("--language=".length)??activeLanguage());
+  const platform=platforms[0]?.slice("--platform=".length)??"instagram";
+  withLanguage(language,()=>renderReviewMotionComparison(id,{checkOnly:checks.length===1,platform}))
+    .then(report=>console.log(JSON.stringify(report,null,2)))
     .catch(error=>{console.error("Motion comparison BLOCKED: "+error.message);process.exitCode=1;});
 }
