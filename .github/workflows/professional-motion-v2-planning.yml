@@ -1,0 +1,85 @@
+name: Professional Motion V2 planning validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'hsk-tu-vous/plans/PROFESSIONAL_MOTION_V2_2026-12-05.md'
+      - '.github/workflows/professional-motion-v2-planning.yml'
+  push:
+    branches: ['planning/professional-motion-v2-20261205']
+permissions:
+  contents: read
+jobs:
+  openspec-plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: hsk-tu-vous
+    env:
+      CI: 'true'
+      OPENSPEC_TELEMETRY: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned official planning CLI only
+        run: |
+          node --version
+          npm install -g @fission-ai/openspec@2.3.0 --no-audit --no-fund
+          openspec --version
+      - name: Resolve explicitly authorized isolated planning root
+        run: |
+          test -f AGENTS.md && test -f content/visual-system.json && test -f scripts/pro-motion-plan.mjs
+          test ! -e openspec || { echo 'Existing OpenSpec project: stop and reconcile, do not overwrite'; exit 1; }
+          openspec init --tools none
+          openspec context --json > /tmp/pmv2-context.json
+          python3 -c 'import json,pathlib; j=json.load(open("/tmp/pmv2-context.json")); assert pathlib.Path(j["root"]["path"]).resolve()==pathlib.Path.cwd().resolve(),j'
+          test -f openspec/config.yaml
+          cat openspec/config.yaml
+          openspec list --specs
+          openspec new change professional-motion-v2
+          openspec status --change professional-motion-v2 --json
+      - name: Materialize reviewed planning source using actual CLI instructions
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, subprocess
+          source=pathlib.Path('plans/PROFESSIONAL_MOTION_V2_2026-12-05.md').read_text()
+          pieces=re.split(r'^<!-- artifact: ([a-z:-]+) -->\s*$',source,flags=re.M)
+          bodies={pieces[i]:pieces[i+1].strip()+'\n' for i in range(1,len(pieces),2)}
+          change='professional-motion-v2'
+          for artifact in ('proposal','specs','design','tasks'):
+              raw=subprocess.check_output(['openspec','instructions',artifact,'--change',change,'--json'],text=True)
+              info=json.loads(raw)
+              print(raw)
+              assert info['artifactId']==artifact and not info.get('skipped')
+              assert all(d['done'] for d in info['dependencies']), info['dependencies']
+              assert info['template']
+              root=pathlib.Path(info['changeDir']).resolve()
+              assert root==pathlib.Path('openspec/changes',change).resolve()
+              pattern=info['outputPath']
+              keys=[k for k in bodies if k.startswith('spec:')] if artifact=='specs' else [artifact]
+              for key in keys:
+                  if artifact=='specs':
+                      assert pattern=='specs/**/*.md',pattern
+                      path=root / pattern.replace('**/*',key.split(':',1)[1]+'/spec')
+                  else:
+                      assert '*' not in pattern
+                      path=root/pattern
+                  assert path.resolve().is_relative_to(root) and not path.exists(),path
+                  path.parent.mkdir(parents=True,exist_ok=True)
+                  path.write_text(bodies[key])
+          PY
+      - name: Validate OpenSpec change strictly
+        run: |
+          openspec status --change professional-motion-v2 --json
+          openspec validate professional-motion-v2 --strict
+          git status --short
+      - uses: actions/upload-artifact@v4
+        with:
+          name: professional-motion-v2-openspec
+          path: hsk-tu-vous/openspec/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
