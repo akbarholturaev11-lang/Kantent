@@ -33,10 +33,14 @@ test(
       await fs.cp(path.join(project, "content"), path.join(fixture, "content"), { recursive: true });
       // This isolated fixture has no GitHub remote; keep this test focused on
       // CTA invalidation rather than the separate live-remote freshness gate.
-      await fs.writeFile(
-        path.join(fixture, "scripts/git-freshness.mjs"),
-        "export function requireFreshGitMain() { return { checkedAt: new Date().toISOString() }; }\n",
-      );
+      const freshnessFile=path.join(fixture,"scripts/git-freshness.mjs");
+      const freshnessSource=await fs.readFile(freshnessFile,"utf8");
+      // Preserve the actual read-only source identity helper imported by the
+      // comparison module; mock only the live remote freshness check.
+      const signature="export function requireFreshGitMain(";
+      assert.equal(freshnessSource.split(signature).length,2);
+      await fs.writeFile(freshnessFile,freshnessSource.replace(signature,"function realRequireFreshGitMain(")+
+        "\nexport function requireFreshGitMain() { return { checkedAt: new Date().toISOString() }; }\n");
       // This integration exercises CTA gates and invalidation, not paid TTS.
       await fs.writeFile(path.join(fixture, "scripts/generate-voice-gemini.mjs"), `
 import fs from 'node:fs/promises';
