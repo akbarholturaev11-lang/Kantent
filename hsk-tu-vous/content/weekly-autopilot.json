@@ -39,7 +39,7 @@
         "timezone": "Asia/Dushanbe"
       }
     },
-    "manualPlatforms": "Platforms with zernioPublishingAuthorized false in publication-destinations.json (new RU Facebook HSK AI) are left for the owner and listed in the report. New RU Facebook and Threads are not covered by standing approval; no automatic news expansion."
+    "manualPlatforms": "Platforms disabled for Zernio or with weeklyStandingApproval false in publication-destinations.json are left for exact owner preview. New RU Facebook and Threads and all Expert accounts are not covered by standing approval; no automatic news expansion."
   },
   "retry": {
     "rule": "When a gate fails, diagnose the root cause, fix it and retry until it passes (owner 2026-11-17). Free steps (STT resume, re-render, source fixes, meaning visuals) retry without limit inside the run.",

@@ -117,3 +117,6 @@ Asosiy ko‘rsatkich: **profil havolasini ochgan noyob tomoshabinlar / ko‘rish
 - `createCtaPromotion({lab, candidateFormatId, changedVariable, evidenceReadbackIds, ownerWording, ownerConfirmed:true})` — faqat dalil yetarli va egasi tanlaganda `lab.promotions` yozuvi.
 
 Funksiyalar yozuv yaratadi, keyin chaqiruvchi uni tegishli massivga qo‘shib `writeCtaLab` bilan saqlaydi. Hech biri post yoki DM yubormaydi.
+
+### RU Threads (owner 2026-12-06)
+Lessons use `platformVariants.threads`: the actual post text contains its canonical download URL once and the spoken cue says the link is in the description. Reuse the existing separate-ending voice/cache path; no comment/DM or profile detour. Ads/series retain their existing ending; Expert stays CTA-free. Never apply the RU variant to TG. Exact post hash and platform limits apply.
