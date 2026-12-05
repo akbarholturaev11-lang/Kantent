@@ -172,16 +172,16 @@
         "verifiedAccountId": "6b145c28edc5856a8dab2afe",
         "credentialGroup": "ru-expert",
         "ownerAuthorized": true,
-        "zernioPublishingAuthorized": false
+        "zernioPublishingAuthorized": true
       },
       "tiktok": {
         "account": "@akbarshoh244",
         "verifiedAccountId": "6b145e03f40382cce6b48cc2",
         "credentialGroup": "ru-expert",
         "ownerAuthorized": true,
-        "zernioPublishingAuthorized": false
+        "zernioPublishingAuthorized": true
       }
     },
-    "notes": "Separate account-only destinations, not additional render variants or normal video/news targets. Owner requested delayed format-4 reposts. Existing Expert gates and exact preview must still pass; no actual scheduling while PR is draft."
+    "notes": "Separate account-only destinations, not additional render variants or normal video/news targets. GitHub Actions run 47561114654 verified both exact active accounts with ZERNIO_EXPERT_API_KEY. Exact owner preview, actual primary publication, 24–36 hour delay, existing Expert global gates and trusted-main dispatch remain mandatory. No actual scheduling while PR is draft."
   }
 }

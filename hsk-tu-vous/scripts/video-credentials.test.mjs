@@ -196,3 +196,12 @@ test("Expert uses the exact owner-created secret name, not the obsolete proposed
  assert.equal(zernioRoute("ru",{ZERNIO_EXPERT_API_KEY:"fixture-expert"},"instagram",id).secretName,"ZERNIO_EXPERT_API_KEY");
  assert.throws(()=>zernioRoute("ru",{ZERNIO_RU_EXPERT_API_KEY:"obsolete-fixture"},"instagram",id),/No Zernio API key/);
 });
+
+test("verified secondary account routes are enabled independently of normal destinations",()=>{
+ for(const [platform,id] of [["instagram","6b145c28edc5856a8dab2afe"],["tiktok","6b145e03f40382cce6b48cc2"]]){
+  assert.doesNotThrow(()=>assertZernioPublishingAuthorized("ru",platform,id));
+  assert.equal(zernioTargetAccount("ru",platform,{},id).expertDuplicate,true);
+  assert.notEqual(zernioTargetAccount("ru",platform,{}).accountId,id);
+ }
+ assert.throws(()=>zernioTargetAccount("tg","instagram",{},"6b145c28edc5856a8dab2afe"));
+});
