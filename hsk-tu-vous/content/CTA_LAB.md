@@ -122,3 +122,14 @@ Funksiyalar yozuv yaratadi, keyin chaqiruvchi uni tegishli massivga qo‘shib `w
 Lessons use `platformVariants.threads`: the actual post text contains its canonical download URL once and the spoken cue says the link is in the description. Reuse the existing separate-ending voice/cache path; no comment/DM or profile detour. Ads/series retain their existing ending; Expert stays CTA-free. Never apply the RU variant to TG. Exact post hash and platform limits apply.
 
 Owner correction: Threads lesson post URL is exactly `https://hskai.app/download` without query parameters until source statistics are implemented; spoken/visual CTA remains unchanged. M4 remains deferred.
+
+### 2026-12-06 — M1 independent RU/TJ readback (supersedes the earlier provider-access blocker)
+
+Authenticated `list_social_accounts(platform=instagram)` and unfiltered, connection-scoped `comment_automations_list_comment_automations` returned the following exact account/rule pairs. Profile-filtered calls returned 404 for both connections; the unfiltered readback is valid because each rule's accountId matches the corresponding independently read connected account. No write/send request was made.
+
+| Locale | Account / exact ID | Automation ID | Rule | Provider cumulative counters | Provider updatedAt |
+|---|---|---|---|---|---|
+| RU | hskai.app / 6a411e989d9472faae10a430 | 6b0da248947330ebfd5040b0 | active, comment, HSK exact, once, tracked button, no incoming DM matching | triggers 1, sent 1, delivered 1, read 1, failed 0, clicks 1, unique clicks 1 | 2026-12-05T19:41:57.413Z |
+| TJ | hskai.tj / 6ae0f16205fd6f5357f8503d | 6b0da3fe88cf5417c34af38c | same rule | triggers 1, sent 1, delivered 1, read 1, failed 0, clicks 2, unique clicks 1 | 2026-12-05T19:41:58.131Z |
+
+Both actual buttons point to the existing Instagram download URL with its unchanged bio UTM. Counters are cumulative provider evidence only; no causal install or payment claim. RU delivery evidence is now VERIFIED. TJ same-account username mismatch (`hskai.tj` vs canonical `@hskai.apptj`) still needs an exact owner-confirmed rename decision; never redirect to another ID. Existing owner-approved Instagram-only wording above can be used for future migration after its isolated assembly/voice/render/metric version and exact preview checks. Do not flip the existing profile-link variant's automationVerified field: that would mislabel the current CTA. Preserve YouTube/Facebook profile route and current TikTok/Threads endings. M4 remains deferred.
