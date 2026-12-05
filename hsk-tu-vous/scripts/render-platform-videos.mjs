@@ -356,7 +356,7 @@ export async function loadComparisonMotionKit({root,status,episode,cueTimeline})
 
 /** Resolve the existing shared/separate voice routes; no new platform templates. */
 export function comparisonDestination(base,platform) {
-  if(!APPROVED_PUBLICATION_PLATFORMS.includes(platform)&&!(platform==="threads"&&base.languageCode==="ru-RU"))throw Error("Unsupported comparison platform");
+  if(!APPROVED_PUBLICATION_PLATFORMS.includes(platform)||(platform==="threads"&&base.languageCode!=="ru-RU"))throw Error("Unsupported comparison platform");
   return {separateVoice:usesSeparateCtaVoice(base,platform),variant:platform!=="instagram"};
 }
 

@@ -162,8 +162,8 @@ export function prepareExportEpisodes(base, lab) {
 }
 
 export function platformPackagePaths(id, platform) {
-  if (!APPROVED_PUBLICATION_PLATFORMS.includes(platform) &&
-      !(platform==="threads"&&activeLanguage()==="ru"))
+  if (!APPROVED_PUBLICATION_PLATFORMS.includes(platform) ||
+      (platform==="threads"&&activeLanguage()!=="ru"))
     throw new Error("Unsupported export platform for the selected language.");
   const folder =
     platform === "instagram"

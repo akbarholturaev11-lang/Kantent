@@ -94,7 +94,7 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
             const scheduled = ledger.find((r) => r.content?.id === item.id && r.content?.language === language && r.platform === platform);
             let coverReady=false,coverBlocker=null;
             try {reviewedCoverIdentity(root,item.id,language,platform);coverReady=true;} catch(error) {coverBlocker=error.message;}
-            return { platform, account: spec.account, auto: spec.zernioPublishingAuthorized === true,
+            return { platform, account: spec.account, auto: spec.zernioPublishingAuthorized === true && spec.weeklyStandingApproval!==false,
               stage: tryJson(path.join(dir, "status.json"))?.stage ?? null, video: fs.existsSync(path.join(dir, "video.mp4")),
               scheduledFor: scheduledFor(date, autopilot.publishTimes.default[language]),
               coverReady, coverBlocker, coverSha256:scheduled?.coverSha256??null, coverDelivery:scheduled?.coverDelivery??null,

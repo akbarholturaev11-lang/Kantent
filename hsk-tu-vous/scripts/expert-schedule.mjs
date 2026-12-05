@@ -37,7 +37,7 @@ export function planExpertSlots({calendar,policy,autopilot,destinations,language
     const time=Date.parse(record?.scheduledFor??schedule(date,timing));
     if(!Number.isFinite(time))throw Error("Invalid main publication time");
     const account=targetKey(platform,spec);reserve(account,time);
-    targets.push({language,platform,account,accountName:spec.account,auto:spec.zernioPublishingAuthorized===true,mainTime:time});
+    targets.push({language,platform,account,accountName:spec.account,auto:spec.zernioPublishingAuthorized===true&&spec.expertPrimaryPublicationAuthorized!==false,mainTime:time});
    }
   }
   byDate.set(date,targets);

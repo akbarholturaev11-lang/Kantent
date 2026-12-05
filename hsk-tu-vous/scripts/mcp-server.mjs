@@ -1078,9 +1078,9 @@ export const createServer = () => {
           (platform) => languageDestinations[platform]?.ownerAuthorized === true,
         );
         const platformPackageErrors = {};
-        if (APPROVED_PUBLICATION_PLATFORMS.some(platform=>!requiredPlatforms.includes(platform))) {
+        if (APPROVED_PUBLICATION_PLATFORMS.some(platform=>(platform!=="threads"||activeLanguage()==="ru")&&!requiredPlatforms.includes(platform))) {
           platformPackageErrors.destinationMap =
-            "The canonical destination map does not authorize all four configured video platforms for this language.";
+            "The canonical destination map lacks a configured locale-specific video review platform.";
         }
         for (const platform of requiredPlatforms) {
           if(separateErrors[platform]){platformPackageErrors[platform]=separateErrors[platform];continue;}
@@ -1147,7 +1147,7 @@ export const createServer = () => {
     {
       title: "Prepare today's HSK video or the next planned episode",
       description:
-        "For «Бугунги видеони тайёрла» / bugungi videoni tayyorla: prepare BOTH Russian and Tajik versions by default for the selected calendar item (lesson, advertisement or series part). Finish all four mapped video exports per language: Instagram, YouTube, TikTok and Facebook; TikTok needs its separately voiced package. Skip an episode only when all requested languages have verified publication evidence. If no eligible today slot exists, use the nearest future planned slot and disclose its date; if none exists it returns stage authoring-required: author today's weeklySchedule slot (content/WORKFLOW.md §1.3), register it, and call again. An illustrated lesson returns stage lesson-art-required until Codex has generated and the review service has passed its frames. A professional-motion lesson returns stage meaning-visuals-required (brief review/<id>/meaning-visuals-codex-brief.md) until Codex has built and added every missing meaning visual to the library. Return ready only when every required language/platform package validates; otherwise return partial/blocked with exact missing outputs. Nothing is uploaded, scheduled or published. After QA, workflow requires one grouped exact-preview bundle, fresh account/platform timing evidence, owner confirmation, then a separate verified schedule per approved target.",
+        "For «Бугунги видеони тайёрла» / bugungi videoni tayyorla: prepare BOTH Russian and Tajik versions by default for the selected calendar item (lesson, advertisement or series part). Finish the four core exports for TJ and five for RU including Threads; TikTok and RU Threads lessons use their separately voiced ending. Skip an episode only when all requested languages have verified publication evidence. If no eligible today slot exists, use the nearest future planned slot and disclose its date; if none exists it returns stage authoring-required: author today's weeklySchedule slot (content/WORKFLOW.md §1.3), register it, and call again. An illustrated lesson returns stage lesson-art-required until Codex has generated and the review service has passed its frames. A professional-motion lesson returns stage meaning-visuals-required (brief review/<id>/meaning-visuals-codex-brief.md) until Codex has built and added every missing meaning visual to the library. Return ready only when every required language/platform package validates; otherwise return partial/blocked with exact missing outputs. Nothing is uploaded, scheduled or published. After QA, workflow requires one grouped exact-preview bundle, fresh account/platform timing evidence, owner confirmation, then a separate verified schedule per approved target.",
       inputSchema: z.object({ language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional() }),
     },
     async ({ language = "all", slot = "primary" }) =>

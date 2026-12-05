@@ -74,7 +74,7 @@ test("publish-now cannot carry a schedule at either level", () => {
 });
 
 test("all language-mapped video destinations are authorized while Telegram stays excluded", () => {
-  assert.deepEqual(APPROVED_PUBLICATION_PLATFORMS, ["instagram", "youtube", "tiktok", "facebook"]);
+  assert.deepEqual(APPROVED_PUBLICATION_PLATFORMS, ["instagram", "youtube", "tiktok", "facebook", "threads"]);
   assert.deepEqual(validatePublicationTarget(instagram), []);
   assert.deepEqual(validatePublicationTarget(youtube), []);
   assert.deepEqual(validatePublicationTarget(facebook), []);
@@ -105,4 +105,10 @@ test("YouTube preview requires its title, visibility, audience and synthetic-med
     ...youtube,
     youtubeSettings: { ...youtube.youtubeSettings, containsSyntheticMedia: null },
   }).some((error) => error.includes("synthetic-media")));
+});
+
+test("Threads uses the native 500-character limit",()=>{
+ const target={...facebook,platform:"threads",caption:"a".repeat(500)};
+ assert.deepEqual(validatePublicationTarget(target),[]);
+ assert.ok(validatePublicationTarget({...target,caption:"a".repeat(501)}).length);
 });

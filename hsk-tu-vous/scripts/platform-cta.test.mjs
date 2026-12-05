@@ -234,7 +234,7 @@ test("unknown platform and incompletely approved variants fail closed", () => {
 test("RU Threads lesson CTA is source-bound, invalidates mismatched speech and remains staged",async()=>{
  const state=getPlatformCtaStatus(lab,"threads");
  assert.equal(state.readyForDraft,true);
- assert.equal(state.readyForRendering,false);
+ assert.equal(state.readyForRendering,true);
  assert.equal(state.deliveryMode,"post-text-link");
  assert.equal(state.postUrl,lab.platformVariants.threads.postUrl);
  const draft=preparePlatformCtaDraft(baseEpisode,lab,"threads");

@@ -110,7 +110,7 @@ test("owner-authorized social destinations stay mapped to the correct language a
   const mapped = zernioTargetAccount("tg", "youtube", env);
   assert.equal(mapped.expectedUsername, "@hskai.app-tj");
   assert.equal(zernioTargetAccount("ru", "facebook", env).expectedUsername, "HSK AI");
-  assert.throws(() => assertZernioPublishingAuthorized("ru", "facebook"), /publishing is disabled/);
+  assert.doesNotThrow(() => assertZernioPublishingAuthorized("ru", "facebook"));
   assert.doesNotThrow(() => assertZernioPublishingAuthorized("tg", "facebook"));
   assert.equal(zernioTargetAccount("tg", "facebook", env).accountId, env.ZERNIO_TG_FACEBOOK_ACCOUNT_ID);
   assert.throws(()=>zernioTargetAccount("ru", "tiktok", {
@@ -170,14 +170,14 @@ test("RU Facebook migration refuses legacy shared-page override and wrong creden
  assert.equal(zernioTargetAccount("ru","facebook",{}).accountId,"6b145428ebb2edc0b5789da6");
  assert.throws(()=>zernioTargetAccount("ru","facebook",{ZERNIO_RU_FACEBOOK_ACCOUNT_ID:"6ae161de384955d3b3ff194b"}),/conflicts/);
  assert.throws(()=>zernioRoute("ru",{ZERNIO_TIKTOK_FACEBOOK_API_KEY:"old"},"facebook"),/No Zernio API key for ru-facebook-threads/);
- assert.throws(()=>assertZernioPublishingAuthorized("ru","facebook"),/publishing is disabled/);
+ assert.doesNotThrow(()=>assertZernioPublishingAuthorized("ru","facebook"));
 });
 
-test("RU Threads review destination has no TJ or automatic REST publication route",()=>{
+test("RU Threads review destination has no TJ route and uses exact-preview publishing",()=>{
  assert.equal(zernioTargetAccount("ru","threads",{}).accountId,"6b0e4c4607c1f06a91c319ed");
  assert.equal(zernioRoute("ru",{ZERNIO_RU_FACEBOOK_THREADS_API_KEY:"fixture"},"threads").group,"ru-facebook-threads");
  assert.throws(()=>zernioTargetAccount("tg","threads",{}),/not an owner-authorized/);
- assert.throws(()=>assertZernioPublishingAuthorized("ru","threads"),/publishing is disabled/);
+ assert.doesNotThrow(()=>assertZernioPublishingAuthorized("ru","threads"));
 });
 
 test("new Expert destinations are exact secondary accounts, never primary or TG routes",()=>{

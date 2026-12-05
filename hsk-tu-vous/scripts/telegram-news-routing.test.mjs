@@ -56,7 +56,8 @@ test("static photo news has exactly four language-strict owner-authorized accoun
 });
 
 test("latest MAIN Facebook TJ-only Zernio rule and independent video owner gate remain untouched",()=>{
-  assert.equal(routes.videoDestinations.ru.platforms.facebook.zernioPublishingAuthorized,false);
+  assert.equal(routes.videoDestinations.ru.platforms.facebook.zernioPublishingAuthorized,true);
+  assert.equal(routes.videoDestinations.ru.platforms.facebook.weeklyStandingApproval,false);
   assert.equal(routes.videoDestinations.tg.platforms.facebook.zernioPublishingAuthorized,true);
   assert.equal(routes.videoDestinations.tg.platforms.tiktok.account,"@hskai.tj");
   assert.equal(routes.videoDestinations.tg.platforms.tiktok.verifiedAccountId,"6ae16064ecf91092adba7d68");
@@ -68,7 +69,8 @@ test("latest MAIN Facebook TJ-only Zernio rule and independent video owner gate 
 });
 
 test("new Threads route does not extend static news permission",()=>{
- assert.equal(routes.videoDestinations.ru.platforms.threads.zernioPublishingAuthorized,false);
+ assert.equal(routes.videoDestinations.ru.platforms.threads.zernioPublishingAuthorized,true);
+ assert.equal(routes.videoDestinations.ru.platforms.threads.weeklyStandingApproval,false);
  assert.equal(routes.videoDestinations.tg.platforms.threads,undefined);
  assert.ok(!routes.newsPhotoDestinations.targets.some(x=>x.platform==="threads"));
 });

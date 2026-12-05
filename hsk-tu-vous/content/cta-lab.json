@@ -30633,8 +30633,8 @@
       "postUrl": "https://hskai.app/download?utm_source=threads&utm_medium=social&utm_campaign=organic",
       "destinationVerified": false,
       "automationVerified": null,
-      "publishingAuthorized": false,
-      "notes": "Owner-approved RU lesson wording only. Render/publish route still blocked pending existing pipeline integration and credential verification. No DM or profile detour; ads/series retain their existing ending; Expert stays CTA-free.",
+      "publishingAuthorized": true,
+      "notes": "Owner-approved RU lesson wording, exact-post preview required. Account and connection credential verified; native delivery still untested. No DM or profile detour; ads/series retain their existing ending; Expert stays CTA-free.",
       "sceneTemplate": {
         "id": "cta",
         "kind": "cta",

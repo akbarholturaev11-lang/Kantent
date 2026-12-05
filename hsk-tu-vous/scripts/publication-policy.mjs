@@ -3,6 +3,7 @@ export const APPROVED_PUBLICATION_PLATFORMS = Object.freeze([
   "youtube",
   "tiktok",
   "facebook",
+  "threads",
 ]);
 
 const isNonEmptyString = (value) =>
@@ -45,8 +46,8 @@ export function validatePublicationTarget(target) {
     errors.push("A valid social account ID is required.");
   if (!isNonEmptyString(target.accountName) || target.accountName.length > 180)
     errors.push("A valid social account name is required.");
-  if (!isNonEmptyString(target.caption) || target.caption.length > 2200)
-    errors.push("A non-empty caption/description of at most 2200 characters is required.");
+  if (!isNonEmptyString(target.caption) || [...target.caption].length > (target.platform==="threads"?500:2200))
+    errors.push("A non-empty caption/description within the platform character limit is required.");
   if (target.platform === "instagram" &&
       (!target.instagramSettings ||
        typeof target.instagramSettings.shareToFeed !== "boolean" ||

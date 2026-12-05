@@ -139,7 +139,7 @@ export function zernioTargetAccount(language, platform, env = process.env, accou
   const credentialGroup = destination.credentialGroup;
   if (!/^[a-f0-9]{24}$/.test(verified ?? "") || !ZERNIO_SECRET_NAMES[credentialGroup])
     throw Error("No verified Zernio account ID/credential group for " + language + "/" + platform);
-  if(accountId && accountId!==verified)throw Error("Requested account differs from verified owner account map");
+  if(accountId && accountId!==verified)throw Error("Requested account differs from verified owner account map; must exactly match");
   const variable = "ZERNIO_" + language.toUpperCase() + (duplicate?"_EXPERT_":"_") + platform.toUpperCase() + "_ACCOUNT_ID";
   const configured = typeof env[variable] === "string" ? env[variable].trim() : "";
   // Public account IDs (not API secrets) are bound to the owner's canonical map.
