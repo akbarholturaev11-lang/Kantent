@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "description": "RU YouTube genuine changed lifetime readings; provider post update timestamps.",
+  "collection": {
+    "collectedAt": "2026-12-05T01:53:20.914Z",
+    "window": "lifetime"
+  },
+  "observations": [
+    {
+      "platform": "youtube",
+      "platformPostId": "VpA3W9IfQYw",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai_app",
+      "locale": null,
+      "publishedAt": "2026-12-03T13:00:02.000Z",
+      "observedAt": "2026-12-04T23:56:51Z",
+      "collectedAt": "2026-12-05T01:53:20.914Z",
+      "window": "lifetime",
+      "postUrl": "https://www.youtube.com/watch?v=VpA3W9IfQYw",
+      "episodeId": null,
+      "contentType": null,
+      "content": null,
+      "videoSha256": null,
+      "series": null,
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b0d9942c2b380e8dec20883",
+      "providerRecordId": "6b119279e80740b8e426f1d8",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 202,
+        "reach": null,
+        "likes": 2,
+        "comments": 0,
+        "saves": null,
+        "shares": null,
+        "follows": 0,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": 30
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio_RU",
+        "endpoint": "analytics_get_analytics",
+        "accountId": "6ac96e053f8f4ffc10b0655f",
+        "syncedAt": "2026-12-04T23:56:51Z",
+        "providerMetricUpdatedAt": "2026-12-04T23:56:51Z",
+        "syncStatus": "synced",
+        "providerRecordId": "6b119279e80740b8e426f1d8",
+        "sourceUrl": "https://www.youtube.com/watch?v=VpA3W9IfQYw",
+        "windowEvidence": null,
+        "query": {
+          "account_id": "6ac96e053f8f4ffc10b0655f",
+          "from_date": "2026-11-05",
+          "to_date": "2026-12-05",
+          "limit": 40,
+          "page": 1
+        },
+        "attribution": null
+      }
+    },
+    {
+      "platform": "youtube",
+      "platformPostId": "oAGGUptylEM",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai_app",
+      "locale": "ru",
+      "publishedAt": "2026-11-30T13:00:37.000Z",
+      "observedAt": "2026-12-04T23:56:51Z",
+      "collectedAt": "2026-12-05T01:53:20.914Z",
+      "window": "lifetime",
+      "postUrl": "https://www.youtube.com/watch?v=oAGGUptylEM",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "contentType": "lesson",
+      "content": {
+        "id": "buyao-chili-kitchen-20261130",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "9f90fe0c18dcdaa5873b2c751ba16eb85bbb9b4e1d0fce8f97f987d11292b60c"
+      },
+      "videoSha256": "563e2299d0b496377a13cc22a0fa226411f791bdf6d4fb15a20f267110261795",
+      "series": null,
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b0c0bd9dce19b83e2d4aecc",
+      "providerRecordId": "6b0daaafb667d1932ea00422",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 304,
+        "reach": null,
+        "likes": 4,
+        "comments": 0,
+        "saves": null,
+        "shares": null,
+        "follows": 0,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": 35
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio_RU",
+        "endpoint": "analytics_get_analytics",
+        "accountId": "6ac96e053f8f4ffc10b0655f",
+        "syncedAt": "2026-12-04T23:56:51Z",
+        "providerMetricUpdatedAt": "2026-12-04T23:56:51Z",
+        "syncStatus": "synced",
+        "providerRecordId": "6b0daaafb667d1932ea00422",
+        "sourceUrl": "https://www.youtube.com/watch?v=oAGGUptylEM",
+        "windowEvidence": null,
+        "query": {
+          "account_id": "6ac96e053f8f4ffc10b0655f",
+          "from_date": "2026-11-05",
+          "to_date": "2026-12-05",
+          "limit": 40,
+          "page": 1
+        },
+        "attribution": {
+          "kind": "approved-ledger-exact-zernio-account-native",
+          "approvedVideoSha256": "563e2299d0b496377a13cc22a0fa226411f791bdf6d4fb15a20f267110261795",
+          "sourceHash": "9f90fe0c18dcdaa5873b2c751ba16eb85bbb9b4e1d0fce8f97f987d11292b60c",
+          "ledgerHead": "f9ba4f55ba53eb7a5ac123fb294064317687eb60"
+        }
+      }
+    }
+  ]
+}
