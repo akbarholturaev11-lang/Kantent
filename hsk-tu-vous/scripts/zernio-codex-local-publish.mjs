@@ -18,7 +18,7 @@ import {
   parseZernioPostReply,finalCoverDelivery,
 } from "./zernio-publication-core.mjs";
 import { zernioRoute, zernioTargetAccount } from "./video-credentials.mjs";
-import {publicationVersionFields,requireExpertPublicationGate,expertIntentHash} from "./expert-publication.mjs";
+import {publicationVersionFields,requireExpertPublicationGate,expertIntentHash,assertExpertDuplicateSchedule} from "./expert-publication.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
 import {
   MAX_LOCAL_VIDEO_BYTES, buildLocalTicketMetadata, encryptTicket, isSha256,
@@ -91,12 +91,18 @@ function actionInputs(env = process.env) {
 }
 
 async function assertExpertActionGate(values,approval){
+ if(approval.target.expertDuplicate&&!values.contentVersionId)throw Error("Expert secondary account refuses non-format-4 media");
  if(!values.contentVersionId)return;
  const formats=JSON.parse(await fs.readFile(new URL("../content/creative-formats.json",import.meta.url),"utf8"));
  requireExpertPublicationGate(formats.expertPolicy);
  if(approval.mode!=="scheduled")throw Error("Expert only supports exact scheduled previews");
  const calendar=JSON.parse(await fs.readFile(new URL("../content/calendar.json",import.meta.url),"utf8"));
- assertExpertReservedTarget(calendar,values.episodeId,approval.language,approval.platform,approval.target.accountId,approval.scheduledFor);
+ if(approval.target.expertDuplicate){
+   const {records}=JSON.parse(await fs.readFile(new URL("../content/feedback/publications.json",import.meta.url),"utf8"));
+   assertExpertDuplicateSchedule({episodeId:values.episodeId,language:approval.language,platform:approval.platform,
+     accountId:approval.target.accountId,contentVersionId:values.contentVersionId,contentHash:values.contentHash,
+     videoSha256:values.videoSha256,scheduledFor:approval.scheduledFor,mode:approval.mode,records});
+ }else assertExpertReservedTarget(calendar,values.episodeId,approval.language,approval.platform,approval.target.accountId,approval.scheduledFor);
 }
 
 async function prepareUpload(env = process.env) {

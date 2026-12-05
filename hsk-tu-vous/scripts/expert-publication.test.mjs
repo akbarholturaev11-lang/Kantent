@@ -59,3 +59,9 @@ test("secondary Expert route requires verified primary publication, exact bytes 
  assert.throws(()=>assertExpertDuplicateSchedule({...d,mode:"now"}),/format-4/);
  assert.throws(()=>assertExpertDuplicateSchedule({...d,records:[primary,{...primary,accountId:d.accountId}]}),/already has/);
 });
+
+test("secondary Expert approval filename binds version and target without overwriting original approval",async()=>{
+ const {expertDuplicateApprovalFilename}=await import("./expert-publication.mjs");
+ assert.equal(expertDuplicateApprovalFilename(version,"instagram","6b145c28edc5856a8dab2afe"),version+"-instagram-6b145c28edc5856a8dab2afe.json");
+ assert.throws(()=>expertDuplicateApprovalFilename(version,"instagram","6a411e989d9472faae10a430"));
+});

@@ -18,7 +18,8 @@ import {prepareCodexMotionKitTestBrief} from "./codex-motionkit-test.mjs";
 import {prepareCodexSoundKitTestBrief} from "./codex-soundkit-test.mjs";
 import { suggestSemanticShots } from "./semantic-shot-adviser.mjs";
 import { CTA_PLATFORMS, getPlatformCtaStatus, usesSeparateCtaVoice } from "./platform-cta.mjs";
-import {enabledVideoPlatforms} from "./video-credentials.mjs";
+import {enabledVideoPlatforms,expertDuplicateDestination} from "./video-credentials.mjs";
+import {expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {keepVerifiedCtas} from "./cta-voice-library.mjs";
 import { requirePlatformPackage, requireApprovedPlatformPackages } from "./platform-exports.mjs";
 import {
@@ -1820,6 +1821,12 @@ export const createServer = () => {
     const {episode}=await getEpisode(contentId,{seed:false,requireEditorialReview:true});
     if(episode.kind!=="expert")throw Error("Expected exact Expert identity");
     const result=await runScript("approve-package.mjs",contentId,JSON.stringify({...publicationIntent,exactExpertPreview}));
+    const duplicate=publicationIntent.platforms.filter(t=>expertDuplicateDestination(language,t.platform,t.accountId));
+    if(duplicate.length){
+      const approvals=await Promise.all(duplicate.map(t=>readJson(path.join(reviewDir(contentId),"approvals",
+        expertDuplicateApprovalFilename(exactExpertPreview[t.platform].contentVersionId,t.platform,t.accountId)))));
+      return {contentId,language,approvals,log:result.log,publishing:"nothing uploaded or published"};
+    }
     return {contentId,language,approval:await readJson(path.join(reviewDir(contentId),"approval.json")),log:result.log,publishing:"nothing uploaded or published"};
   })));
 

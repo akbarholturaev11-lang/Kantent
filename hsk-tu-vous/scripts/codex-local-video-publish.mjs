@@ -14,7 +14,7 @@ import { validateApprovedIntent, assertCoverBytes, validateCoverIdentity, safeSi
 import { exactCaptionFromPostPreview, requestEnv } from "./zernio-approved-publish.mjs";
 import { zernioTargetAccount } from "./video-credentials.mjs";
 import { LEDGER_PATH, syncPublicationLedger } from "./publication-ledger.mjs";
-import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval,expertIntentHash} from "./expert-publication.mjs";
+import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval,expertIntentHash,assertExpertDuplicateSchedule,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
 import {
   MAX_LOCAL_VIDEO_BYTES, decryptTicket, isSha256, localMediaSecretName,
@@ -176,7 +176,8 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
       sha256(videoBytes) !== platformStatus.videoSha256)
     throw Error("Local MP4 is missing, altered or outside the 8 KB–350 MB transfer limit.");
 
-  const account = zernioTargetAccount(language, platform);
+  const account = zernioTargetAccount(language, platform,process.env,opts["account-id"]);
+  if(account.expertDuplicate&&!expert)throw Error("Expert secondary accounts reject non-format-4 media");
   if (!reconcileRequestId)
     await assertNoDuplicatePublication(reviewDir, status, episode.id, platform, account.accountId, platformStatus.videoSha256);
   const postSha256 = sha256(postBytes);
@@ -220,12 +221,20 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   if (preview.details.content !== approval.content)
     throw Error("Approved caption does not exactly match the local platform post preview.");
   if(expert){
-    const storedApproval=JSON.parse(await fs.readFile(path.join(reviewDir,"approval.json"),"utf8"));
+    const approvalFile=account.expertDuplicate?path.join(reviewDir,"approvals",expertDuplicateApprovalFilename(version.contentVersionId,platform,account.accountId)):path.join(reviewDir,"approval.json");
+    const storedApproval=JSON.parse(await fs.readFile(approvalFile,"utf8"));
     const captions=await fs.readFile(pathInsideReview(platformStatus.captions,reviewDir,"platform captions"));
     if(sha256(captions)!==platformStatus.captionsSha256||postSha256!==platformStatus.postSha256)throw Error("Expert captions or post preview altered");
     assertExpertDispatchApproval({episode,status,storedApproval,platform,current:platformStatus,approval});
     const calendar=JSON.parse(await fs.readFile(path.join(PROJECT_ROOT,"content/calendar.json"),"utf8"));
-    assertExpertReservedTarget(calendar,episode.id,language,platform,account.accountId,approval.scheduledFor);
+    if(account.expertDuplicate){
+      if(!reconcileRequestId){
+        const {records}=JSON.parse(await fs.readFile(path.join(PROJECT_ROOT,"content/feedback/publications.json"),"utf8"));
+        assertExpertDuplicateSchedule({episodeId:episode.id,language,platform,accountId:account.accountId,
+          contentVersionId:version.contentVersionId,contentHash:platformStatus.contentHash,videoSha256:platformStatus.videoSha256,
+          scheduledFor:approval.scheduledFor,mode:approval.mode,records});
+      }
+    }else assertExpertReservedTarget(calendar,episode.id,language,platform,account.accountId,approval.scheduledFor);
   }
   const localSourceCommit = execFileSync("git", ["rev-parse", "HEAD"], {
     cwd: REPOSITORY_ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
