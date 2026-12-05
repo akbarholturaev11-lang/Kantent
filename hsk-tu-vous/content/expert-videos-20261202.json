@@ -2602,11 +2602,11 @@
         },
         "ru": {
           "hook": "Как понять, что ты действительно продвигаешься?",
-          "body": "Не смотри только на количество завершённых уроков. Пройденный урок не означает, что ты всё запомнил. Чтобы оценивать прогресс в HSK AI, сначала посмотри доступные результаты уроков и упражнений. Затем выбери один неправильный ответ. Выясни причину: не знал слово или не понял правило? Повтори материал и позже ответь без подсказки на новый похожий вопрос. Показатели приложения помогают ориентироваться в учебной активности, а самостоятельное задание позволяет проверить, что ты действительно умеешь."
+          "body": "Не смотри только на количество завершённых уроков. Пройденный урок не означает, что ты всё запомнил. Если в твоей версии HSK AI доступны результаты уроков и упражнений, посмотри их. Один неправильный ответ можно взять и из собственного конспекта. Выясни причину: не знал слово или не понял правило? Повтори материал и позже ответь без подсказки на новый похожий вопрос. Доступные показатели активности могут помочь ориентироваться, а самостоятельное задание позволяет проверить, что ты действительно умеешь."
         },
         "tg": {
           "hook": "Аз куҷо медонӣ, ки воқеан пеш рафта истодаӣ?",
-          "body": "Танҳо ба шумораи дарсҳои анҷомдода нигоҳ накун. Анҷоми дарс маънои онро надорад, ки ҳамааш дар ёдат мондааст. Барои арзёбии пешрафт дар HSK AI аввал натиҷаҳои дастраси дарсу машқҳоро бин. Баъд як ҷавоби нодурустро интихоб кун. Сабабашро муайян кун: калимаро намедонистӣ ё қоидаро нафаҳмидӣ? Маводро такрор кун ва баъдтар ба саволи нави монанд бе ёрӣ ҷавоб деҳ. Нишондиҳандаҳои барнома барои фаҳмидани фаъолияти омӯзишӣ ёрӣ медиҳанд, вазифаи мустақилона бошад имкон медиҳад дониши воқеиятро бисанҷӣ."
+          "body": "Танҳо ба шумораи дарсҳои анҷомдода нигоҳ накун. Анҷоми дарс маънои онро надорад, ки ҳамааш дар ёдат мондааст. Агар дар нусхаи HSK AI-и ту натиҷаҳои дарсу машқҳо дастрас бошанд, онҳоро бин. Як ҷавоби нодурустро аз дафтари худ ҳам интихоб кардан мумкин аст. Сабабашро муайян кун: калимаро намедонистӣ ё қоидаро нафаҳмидӣ? Маводро такрор кун ва баъдтар ба саволи нави монанд бе ёрӣ ҷавоб деҳ. Нишондиҳандаҳои дастраси фаъолият метавонанд барои арзёбӣ ёрӣ диҳанд, вазифаи мустақилона бошад имкон медиҳад дониши воқеиятро бисанҷӣ."
         },
         "visualIntent": [
           "Actual current HSK AI progress/results screen only if verified; otherwise notebook with completed task checkmarks",
@@ -2624,11 +2624,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Separates activity from ability. HSK AI exact progress display not verified this turn; requires actual device evidence and revision if unavailable."
+            "result": "Separates activity from ability. HSK AI exact progress display not verified this turn; requires actual device evidence and revision if unavailable.\n2026-12-06 substantive source readback: Conditional availability and a manual fallback; no claim that every build exposes progress or wrong-answer history. Existing device gate retained."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "Changed progress evaluation to error diagnosis and a new related question, distinct from day 45 self-comparison; actual product metric verification remains blocked. AI editorial second pass completed; actual voice timing and native-speaker review pending."
+            "result": "Changed progress evaluation to error diagnosis and a new related question, distinct from day 45 self-comparison; actual product metric verification remains blocked. AI editorial second pass completed; actual voice timing and native-speaker review pending.\n2026-12-06 localized correction preserves topic, practical payoff and no-CTA ending. Real voice duration and native-speaker review still pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -3063,11 +3063,11 @@
           "fullScript": "Интернетда ҳаммаси бепул. Унда нега пул тўлаймиз? Интернетда бепул дарсликлар ва машқлар ҳақиқатан бор. Агар ўзингга мос курс топиб, режа тузиб, натижангни текшира олсанг, пул тўламасдан ҳам ўқишинг мумкин. Пуллик платформани баҳолашда эса бошқа савол бер: у менга материал қидириш, машқларни танлаш ёки хатоларни текширишда ҳақиқатан ёрдам берадими? Бир ҳафта бепул режани сина, кейин имкони бўлса, пуллик вариантнинг намунасини ҳам шунга ўхшаш вазифаларда текшир. Қанча вақтни ўқишга, қанчасини материал қидиришга сарфлаганингни солиштир. Агар фарқ бўлмаса, пул тўлаш шарт эмас. Қийматни нарх эмас, сенга берган фойда белгилайди. Қайси йўл сенга мослигини билмоқчи бўлсанг, ёз."
         },
         "ru": {
-          "hook": "В интернете всё бесплатно. Зачем тогда платить?",
+          "hook": "Бесплатные уроки уже есть. Когда имеет смысл платить?",
           "body": "Бесплатные учебники и упражнения действительно существуют. Если можешь найти подходящий курс, составить план и проверять результат, можно заниматься без оплаты. При оценке платной платформы задай другой вопрос: помогает ли она мне искать материал, подбирать задания или проверять ошибки? Неделю попробуй бесплатный план, затем, если возможно, проверь образец платного варианта на похожих заданиях. Сравни, сколько времени уходит на учёбу и сколько на поиск материалов. Если ощутимой пользы нет, платить необязательно. Ценность определяется тем, что ты получаешь, а не самим фактом оплаты."
         },
         "tg": {
-          "hook": "Дар интернет ҳамааш ройгон. Пас чаро пул медиҳем?",
+          "hook": "Дарсҳои ройгон ҳастанд. Кай пардохт кардан маъно дорад?",
           "body": "Дар ҳақиқат китобу машқҳои ройгон мавҷуданд. Агар курси мувофиқ ёфта, нақша сохта, натиҷаатро санҷида тавонӣ, бе пардохт ҳам омӯхтан мумкин аст. Ҳангоми арзёбии платформаи пулакӣ саволи дигар деҳ: оё дар ёфтани мавод, интихоби машқ ё санҷидани хатоҳо воқеан ёрӣ медиҳад? Як ҳафта нақшаи ройгонро санҷ, баъд агар имкон бошад, намунаи варианти пулакиро дар вазифаҳои монанд бисанҷ. Муқоиса кун, ки чанд вақт ба омӯзишу чанд вақт ба ҷустуҷӯи мавод меравад. Агар фоидаи назаррас набошад, пардохт шарт нест. Арзишро фоидаи бадастоварда муайян мекунад, на худи пардохт."
         },
         "visualIntent": [
@@ -3092,11 +3092,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Free courses can already provide structure. Comparison measures own search/study time, not claim paid inherently better. Distinct from day 12 course quality and day 40 tariff arithmetic."
+            "result": "Free courses can already provide structure. Comparison measures own search/study time, not claim paid inherently better. Distinct from day 12 course quality and day 40 tariff arithmetic.\n2026-12-06 substantive source readback: Avoid the false absolute that everything online is free; keep the actual free versus paid comparison."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "Compared comparable tasks and search time, not just expensive versus cheap courses; free structured resources explicitly acknowledged. AI editorial second pass completed; actual voice timing and native-speaker review pending."
+            "result": "Compared comparable tasks and search time, not just expensive versus cheap courses; free structured resources explicitly acknowledged. AI editorial second pass completed; actual voice timing and native-speaker review pending.\n2026-12-06 localized correction preserves topic, practical payoff and no-CTA ending. Real voice duration and native-speaker review still pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -3292,11 +3292,11 @@
         },
         "ru": {
           "hook": "Не можешь найти собеседника для практики?",
-          "body": "Для дополнительной практики можно использовать ИИ. Например, тема — свободное время. ИИ задаёт один вопрос подходящей сложности, а ты пробуешь ответить по-китайски. 你周末做什么？ — nǐ zhōumò zuò shénme? Что делаешь по выходным? 我周末看书 — wǒ zhōumò kàn shū, по выходным я читаю. Затем проверь ответ и перейди к следующему вопросу. Для HSK AI цель такого упражнения — дать возможность самостоятельно строить фразы. ИИ тоже может ошибаться, поэтому сомнительные исправления проверяй по надёжному источнику."
+          "body": "Для дополнительной практики можно использовать ИИ. Например, тема — свободное время. ИИ задаёт один вопрос подходящей сложности, а ты пробуешь ответить по-китайски. 你周末做什么？ — nǐ zhōumò zuò shénme? Что делаешь по выходным? 我周末看书 — wǒ zhōumò kàn shū, по выходным я читаю. Затем проверь ответ и перейди к следующему вопросу. Для HSK AI это полезный принцип проектирования такого упражнения: дать возможность самостоятельно строить фразы. ИИ тоже может ошибаться, поэтому сомнительные исправления проверяй по надёжному источнику."
         },
         "tg": {
           "hook": "Барои машқи суҳбат ҳамсуҳбат ёфта наметавонӣ?",
-          "body": "Барои машқи иловагӣ аз зеҳни сунъӣ истифода бурдан мумкин аст. Масалан, мавзӯъ — вақти холӣ. Зеҳни сунъӣ як саволи мувофиқ ба сатҳат медиҳад ва ту кӯшиш мекунӣ ба чинӣ ҷавоб диҳӣ. 你周末做什么？ — nǐ zhōumò zuò shénme? Рӯзҳои истироҳат чӣ кор мекунӣ? 我周末看书 — wǒ zhōumò kàn shū, рӯзҳои истироҳат китоб мехонам. Баъд ҷавобро бисанҷ ва ба саволи навбатӣ гузар. Барои HSK AI мақсади чунин машқ имкони мустақилона сохтани ҷумлаҳост. Зеҳни сунъӣ низ хато карда метавонад, аз ин рӯ ислоҳи шубҳанокро аз манбаи боэътимод бисанҷ."
+          "body": "Барои машқи иловагӣ аз зеҳни сунъӣ истифода бурдан мумкин аст. Масалан, мавзӯъ — вақти холӣ. Зеҳни сунъӣ як саволи мувофиқ ба сатҳат медиҳад ва ту кӯшиш мекунӣ ба чинӣ ҷавоб диҳӣ. 你周末做什么？ — nǐ zhōumò zuò shénme? Рӯзҳои истироҳат чӣ кор мекунӣ? 我周末看书 — wǒ zhōumò kàn shū, рӯзҳои истироҳат китоб мехонам. Баъд ҷавобро бисанҷ ва ба саволи навбатӣ гузар. Барои HSK AI ин принсипи муфиди сохтани чунин машқ аст: имкони мустақилона сохтани ҷумлаҳо. Зеҳни сунъӣ низ хато карда метавонад, аз ин рӯ ислоҳи шубҳанокро аз манбаи боэътимод бисанҷ."
         },
         "visualIntent": [
           "Question and answer cards in neutral editorial setting",
@@ -3314,11 +3314,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Role-play example is proposed, not a verified HSK AI UI or AI output. Check actual feature and interaction mode before showing it."
+            "result": "Role-play example is proposed, not a verified HSK AI UI or AI output. Check actual feature and interaction mode before showing it.\n2026-12-06 substantive source readback: Describe a design principle, not confirmation of current AI chat input or feedback availability; retain the explicit platform/locale gate."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "Question-and-answer role-play is clear but actual AI feature, modality and corrections require product evidence; no fake screens. AI editorial second pass completed; actual voice timing and native-speaker review pending."
+            "result": "Question-and-answer role-play is clear but actual AI feature, modality and corrections require product evidence; no fake screens. AI editorial second pass completed; actual voice timing and native-speaker review pending.\n2026-12-06 localized correction preserves topic, practical payoff and no-CTA ending. Real voice duration and native-speaker review still pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -4759,11 +4759,11 @@
         },
         "ru": {
           "hook": "Сколько можно выучить из одного диалога?",
-          "body": "Например, в библиотеке спрашиваешь: 这本书可以借多久？ — zhè běn shū kěyǐ jiè duōjiǔ? На какой срок можно взять эту книгу? Пример ответа: 可以借两个星期 — kěyǐ jiè liǎng ge xīngqī, можно взять на две недели. Это учебный пример. Сначала послушай ответ и определи срок. Затем закрой текст и задай вопрос самостоятельно. Пусть партнёр назовёт другой срок. Цель перехода от диалога к упражнениям в HSK AI — от понимания текста к самостоятельному общению."
+          "body": "Например, в библиотеке спрашиваешь: 这本书可以借多久？ — zhè běn shū kěyǐ jiè duōjiǔ? На какой срок можно взять эту книгу? Пример ответа: 可以借两个星期 — kěyǐ jiè liǎng ge xīngqī, можно взять на две недели. Это учебный пример. Сначала послушай ответ и определи срок. Затем закрой текст и задай вопрос самостоятельно. Пусть партнёр назовёт другой срок. При оценке уроков HSK AI полезно проверять именно этот переход: от понимания текста к самостоятельному общению."
         },
         "tg": {
           "hook": "Аз як муколама чӣ қадар чиз омӯхтан мумкин?",
-          "body": "Масалан, дар китобхона мепурсӣ: 这本书可以借多久？ — zhè běn shū kěyǐ jiè duōjiǔ? Ин китобро ба чанд муддат гирифтан мумкин? Намунаи ҷавоб: 可以借两个星期 — kěyǐ jiè liǎng ge xīngqī, ба ду ҳафта гирифтан мумкин. Ин танҳо мисоли омӯзишист. Аввал ҷавобро гӯш карда, муҳлатро муайян кун. Баъд матнро пӯшон ва худат савол деҳ. Бигзор шарикат муҳлати дигарро гӯяд. Мақсади гузариш аз муколама ба машқ дар HSK AI — аз фаҳмидани матн ба муоширати мустақил гузаштан аст."
+          "body": "Масалан, дар китобхона мепурсӣ: 这本书可以借多久？ — zhè běn shū kěyǐ jiè duōjiǔ? Ин китобро ба чанд муддат гирифтан мумкин? Намунаи ҷавоб: 可以借两个星期 — kěyǐ jiè liǎng ge xīngqī, ба ду ҳафта гирифтан мумкин. Ин танҳо мисоли омӯзишист. Аввал ҷавобро гӯш карда, муҳлатро муайян кун. Баъд матнро пӯшон ва худат савол деҳ. Бигзор шарикат муҳлати дигарро гӯяд. Ҳангоми арзёбии дарсҳои HSK AI маҳз ҳамин гузаришро санҷидан фоиданок аст: аз фаҳмидани матн ба муоширати мустақил."
         },
         "visualIntent": [
           "Library desk and a book with neutral cover",
@@ -4787,11 +4787,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Natural question and independently composed response; two weeks is a hypothetical exercise answer, not any library's actual rule. Mandarin classifiers and pinyin reviewed; actual app sequence unverified."
+            "result": "Natural question and independently composed response; two weeks is a hypothetical exercise answer, not any library's actual rule. Mandarin classifiers and pinyin reviewed; actual app sequence unverified.\n2026-12-06 substantive source readback: Present the dialogue-to-task transition as an evaluation criterion, not verified existing app sequence; illustrative two-week duration remains clearly labeled."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "Replaced isolated phrases with question and sample answer plus changed-duration role-play; no real library rule or product implementation implied. AI editorial second pass completed; actual voice timing and native-speaker review pending."
+            "result": "Replaced isolated phrases with question and sample answer plus changed-duration role-play; no real library rule or product implementation implied. AI editorial second pass completed; actual voice timing and native-speaker review pending.\n2026-12-06 localized correction preserves topic, practical payoff and no-CTA ending. Real voice duration and native-speaker review still pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -5839,11 +5839,11 @@
         },
         "ru": {
           "hook": "Каждый понедельник новый план. Где результат?",
-          "body": "Если менять план каждую неделю, сложно понять, какой метод помог. Например, неделю слушал аудио, затем занимался только словами. Как узнать, почему изменился результат? Попробуй выбрать на две недели одну главную задачу и способ проверки. Например, понять основную мысль коротких записей похожей сложности. Записывай время занятий и результат. Затем измени один параметр тренировки, например число повторных прослушиваний. Критерий проверки оставь прежним. Не нужно сохранять неработающий план. Но меняй его по конкретной причине и проверяй результат."
+          "body": "Если менять план каждую неделю, сложно понять, какой метод помог. Например, неделю слушал аудио, затем занимался только словами. Как узнать, почему изменился результат? Попробуй выбрать на две недели одну главную задачу и способ проверки. Например, понять основную мысль коротких записей похожей сложности. Записывай время занятий и результат. Затем измени один параметр тренировки, например число повторных прослушиваний. Критерий проверки оставь прежним. Такое сравнение даёт ориентир, но не доказывает, что изменение метода стало причиной результата. Не нужно сохранять неработающий план. Но меняй его по конкретной причине и проверяй результат."
         },
         "tg": {
           "hook": "Ҳар душанбе нақшаи нав. Натиҷа куҷост?",
-          "body": "Агар ҳар ҳафта нақшаро дигар кунӣ, фаҳмидани он ки кадом усул фоида дод, душвор мешавад. Масалан, як ҳафта аудио гӯш кардӣ, ҳафтаи дигар танҳо калима омӯхтӣ. Чӣ гуна мефаҳмӣ, ки натиҷа аз чӣ дигар шуд? Барои ду ҳафта як вазифаи асосӣ ва роҳи санҷишро интихоб кун. Масалан, фикри асосии сабтҳои кӯтоҳи душвориашон монандро фаҳмидан. Вақти омӯзиш ва натиҷаро қайд намо. Баъд танҳо як ҷузъи машқро дигар кун, масалан шумораи такроран гӯш карданро. Меъёри санҷишро бетағйир мон. Нақшаи бесамарро нигоҳ доштан шарт нест. Аммо онро бо сабаби мушаххас дигар карда, натиҷаро бисанҷ."
+          "body": "Агар ҳар ҳафта нақшаро дигар кунӣ, фаҳмидани он ки кадом усул фоида дод, душвор мешавад. Масалан, як ҳафта аудио гӯш кардӣ, ҳафтаи дигар танҳо калима омӯхтӣ. Чӣ гуна мефаҳмӣ, ки натиҷа аз чӣ дигар шуд? Барои ду ҳафта як вазифаи асосӣ ва роҳи санҷишро интихоб кун. Масалан, фикри асосии сабтҳои кӯтоҳи душвориашон монандро фаҳмидан. Вақти омӯзиш ва натиҷаро қайд намо. Баъд танҳо як ҷузъи машқро дигар кун, масалан шумораи такроран гӯш карданро. Меъёри санҷишро бетағйир мон. Чунин муқоиса роҳнамо медиҳад, аммо исбот намекунад, ки тағйири усул сабаби натиҷа аст. Нақшаи бесамарро нигоҳ доштан шарт нест. Аммо онро бо сабаби мушаххас дигар карда, натиҷаро бисанҷ."
         },
         "visualIntent": [
           "Two different weekly schedules",
@@ -5861,11 +5861,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Single-person self-observation cannot establish causality; two weeks illustrative, not a fixed rule. Distinct from day 2 resource switching."
+            "result": "Single-person self-observation cannot establish causality; two weeks illustrative, not a fixed rule. Distinct from day 2 resource switching.\n2026-12-06 substantive source readback: A personal before/after comparison supports practical adjustment but does not establish causal attribution."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "Keep outcome metric fixed while changing one training variable; self-observation not causal proof. AI editorial second pass completed; actual voice timing and native-speaker review pending."
+            "result": "Keep outcome metric fixed while changing one training variable; self-observation not causal proof. AI editorial second pass completed; actual voice timing and native-speaker review pending.\n2026-12-06 localized correction preserves topic, practical payoff and no-CTA ending. Real voice duration and native-speaker review still pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -5947,11 +5947,11 @@
         },
         "ru": {
           "hook": "Как сегодняшний урок помогает завтрашнему?",
-          "body": "Сегодня ты выучил слово, а завтра можешь применить его в другом контексте. Например, сегодня учишь 买 — mǎi, покупать. Завтра попробуй узнать его в диалоге о покупках. Затем произнеси без текста: 我想买书 — wǒ xiǎng mǎi shū, хочу купить книгу. Если ошибся, снова проверь слово в следующем упражнении. Цель связанного обучения в HSK AI — соединять новый материал, прежние знания и повторную практику сложных мест. Важно не только закончить урок, но и применить изученное в новой задаче."
+          "body": "Сегодня ты выучил слово, а завтра можешь применить его в другом контексте. Например, сегодня учишь 买 — mǎi, покупать. Завтра попробуй узнать его в диалоге о покупках. Затем произнеси без текста: 我想买书 — wǒ xiǎng mǎi shū, хочу купить книгу. Если ошибся, снова проверь слово в следующем упражнении. При оценке связанных уроков HSK AI полезно проверить, соединяют ли они новый материал, прежние знания и повторную практику сложных мест. Важно не только закончить урок, но и применить изученное в новой задаче."
         },
         "tg": {
           "hook": "Дарси имрӯз ба дарси пагоҳ чӣ гуна ёрӣ медиҳад?",
-          "body": "Имрӯз калимаи нав омӯхтӣ ва пагоҳ метавонӣ онро дар ҳолати дигар истифода барӣ. Масалан, имрӯз 买 — mǎi, хариданро омӯз. Пагоҳ кӯшиш кун онро дар муколамаи харид шиносӣ. Баъд бе матн бигӯ: 我想买书 — wǒ xiǎng mǎi shū, китоб харидан мехоҳам. Агар хато кардӣ, калимаро дар машқи баъдӣ боз бисанҷ. Мақсади омӯзиши пайваста дар HSK AI — пайвастани маводи нав, дониши пешина ва машқи дубораи ҷойҳои душвор мебошад. Муҳим танҳо анҷоми дарс не, балки истифодаи дониши пешина дар вазифаи нав аст."
+          "body": "Имрӯз калимаи нав омӯхтӣ ва пагоҳ метавонӣ онро дар ҳолати дигар истифода барӣ. Масалан, имрӯз 买 — mǎi, хариданро омӯз. Пагоҳ кӯшиш кун онро дар муколамаи харид шиносӣ. Баъд бе матн бигӯ: 我想买书 — wǒ xiǎng mǎi shū, китоб харидан мехоҳам. Агар хато кардӣ, калимаро дар машқи баъдӣ боз бисанҷ. Ҳангоми арзёбии дарсҳои пайвастаи HSK AI санҷидан фоиданок аст, ки оё онҳо маводи нав, дониши пешина ва машқи дубораи ҷойҳои душворро мепайванданд. Муҳим танҳо анҷоми дарс не, балки истифодаи дониши пешина дар вазифаи нав аст."
         },
         "visualIntent": [
           "Day-one vocabulary card and day-two dialogue card",
@@ -5975,11 +5975,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Illustrative linked-learning principle, not evidence that app currently implements this exact sequence or next-day scheduling."
+            "result": "Illustrative linked-learning principle, not evidence that app currently implements this exact sequence or next-day scheduling.\n2026-12-06 substantive source readback: Editorial evaluation criterion instead of an assertion about actual algorithm or review schedule; existing verification blocker retained."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "Clarified reviewing difficult material rather than repeating mistakes; no claim of actual scheduling algorithm. AI editorial second pass completed; actual voice timing and native-speaker review pending."
+            "result": "Clarified reviewing difficult material rather than repeating mistakes; no claim of actual scheduling algorithm. AI editorial second pass completed; actual voice timing and native-speaker review pending.\n2026-12-06 localized correction preserves topic, practical payoff and no-CTA ending. Real voice duration and native-speaker review still pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."

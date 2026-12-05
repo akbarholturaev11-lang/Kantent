@@ -84,3 +84,74 @@ Read both localized narrations, hooks, and existing evidence scopes at `7663a6fa
 | 038 | PASS | 不好意思 / 我晚一点到 and optional exact arrival; illustrative message. |
 | 039 | BLOCKED FOR LIVE CLAIM | 就/才 relative expectation examples; dictionary design principle, actual product examples need verification. |
 | 040 | PREVIOUSLY CORRECTED / BLOCKED FOR LIVE CLAIM | Hypothetical annual=8 monthly, 9 months exceeds it under equal terms; no live tariff. |
+
+## 2026-12-06 — M3 substantive localized source pass, appended topics 041–100
+
+Read both localized narrations, hooks and the scope of existing evidence receipts at `dc26cbc6d211116cdd6ee7db9bebcfbdff08f9e5`. PASS means no material defect identified in this limited AI source readback; it is not fresh independent evidence verification, native-language certification, measured duration or production permission. LIVE/OFFICIAL GATE means the existing per-ID verification restriction remains; a proposed process cannot be depicted as completed. Six localized pairs corrected; all original Uzbek archive, IDs, order, topics, other entries and historic receipts retained. No actual product use, voice or video was inspected here.
+
+| Topic | Decision | Scope / concrete reason |
+| --- | --- | --- |
+| 041 | PASS | 3+4+3=10 minutes, 7×10=70; practical routine, not promised fluency. |
+| 042 | CORRECTED / LIVE GATE | Conditional access to results, own-notes fallback; independent task tests knowledge separately. |
+| 043 | PASS | Sample request and dispatch date distinction, 发货 versus arrival; written confirmation and translation. |
+| 044 | PASS | Captioned viewing supports exposure, not a substitute for speaking; short scene exercise. |
+| 045 | PASS | Repeat own introduction; no claim of measured comparative progress. |
+| 046 | PASS | Collaborative dialogue and independent fallback; no guaranteed accountability. |
+| 047 | PASS | 等公交车 / 等朋友 / 等消息; contextual retrieval, no guaranteed transfer. |
+| 048 | PASS | Classroom question 老师，我有一个问题 and specific example follow-up. |
+| 049 | LIVE GATE | 苹果 picture retrieval and 我吃苹果; specific proposed use, actual image-based exercise remains unverified. |
+| 050 | CORRECTED | Free resources exist, not everything online is free; conditional value comparison, no price quote. |
+| 051 | PASS | English not universal prerequisite; pinyin pronunciation not English; check course language. |
+| 052 | PASS | Recognition and free production differ; 你住在哪儿？ and independent answer. |
+| 053 | PASS | Fictional roommate; 我明天有课 / 可以关灯吗？; respectful negotiation. |
+| 054 | CORRECTED / LIVE GATE | Illustrative AI question/answer and design principle; actual modality, correction and access unverified. |
+| 055 | PASS | No income guarantee; job skills and language complement each other; no asserted salary premium. |
+| 056 | PASS | 我今天没时间, meaningful chunks; no universal native speech rate. |
+| 057 | PASS | 慢走 in departing-guest context; translation depends on situation. |
+| 058 | PASS | 尺码 / 颜色 / 运费; compare measurements and final cost, no quality guarantee. |
+| 059 | LIVE GATE | 课表 / 教室 / 作业 and practical question; check HSK version and actual product selection. |
+| 060 | PASS | Distinguishes memory consolidation and limited laboratory associations from fluency; does not recommend all-night audio. |
+| 061 | OFFICIAL GATE | Timed practice of applicable official version; no guaranteed pass; verify actual exam details. |
+| 062 | PASS | 你喜欢什么 / 我喜欢喝茶; direct response practice, no prohibition on translation. |
+| 063 | PASS | 我头疼 / 从昨天开始的; medical communication only; reliable interpreter and no emergency delay. |
+| 064 | LIVE GATE | Proposed usability comparison; task completion not knowledge growth, no fabricated before/after. |
+| 065 | PASS | 6×10=60 minutes, spaced practice with exam-length caveat. |
+| 066 | PASS | Vocabulary needs differ by conversation and recognition/production; no fixed fluency count. |
+| 067 | PASS | Compare own recording with reliable audio; competent feedback if self-check inadequate. |
+| 068 | PASS | 房租 and 押金 distinction, deposit conditions and contract review; no legal or eligibility guarantee. |
+| 069 | LIVE GATE | 这本书比那本书大, limited affirmative comparison; actual grammar sequence must be verified. |
+| 070 | PASS | AI may supplement practice, can err; verify, not universal teacher replacement. |
+| 071 | PASS | Restart after break by testing prior knowledge, no compulsory reset or catch-up deadline. |
+| 072 | PASS | 我不太明白 / 你能解释一下吗; clarification rather than pretending understanding. |
+| 073 | PASS | Illustrative interview and 我学的是电子商务; honest personal skill, no invented credentials. |
+| 074 | LIVE GATE | Proposed feedback and revision test, no actual learner outcome; privacy and evidence gate. |
+| 075 | PASS | Explicit hypothetical $10+$5=$15; 20×30=600 minutes=10 hours, not real tariff. |
+| 076 | PASS | Skill priority depends on goal; retains other skills including writing. |
+| 077 | PASS | Three recall/application questions and later review; no fixed effectiveness claim. |
+| 078 | PASS | 我想办一张银行卡 / 请问，开户需要什么; bank requirements variable, no eligibility promise. |
+| 079 | CORRECTED / LIVE GATE | Borrowing dialogue 这本书可以借多久; hypothetical two weeks; actual sequence verification retained. |
+| 080 | PASS | Remote practice and real language exchange; privacy caution, no guaranteed fluency. |
+| 081 | PASS | Accent versus intelligibility; meaningful tone/sound correction, no promise of native speech. |
+| 082 | PASS | Concrete study/business task with own check, no claimed external result. |
+| 083 | PASS | 冷笑话 / 好冷; context-dependent corny-joke interpretation, not universal. |
+| 084 | LIVE GATE | Proposed level comparison; no claim actual test or learner improvement occurred. |
+| 085 | PASS | 90×20 minutes=30 hours, 90×2 hours=180, 6×; hypothetical goal not guaranteed. |
+| 086 | PASS | Two schedules for busy and ordinary days; track own feasibility. |
+| 087 | PASS | Two reliable recordings; familiar language in new voices, no universal benefit. |
+| 088 | PASS | 我马上下去 / 请放在门口; conditional unattended delivery and safety. |
+| 089 | LIVE GATE | Compare task-equivalent durations; no claimed measured HSK AI outcomes. |
+| 090 | PASS | Use textbook actively and recall, no guarantee linked to cost. |
+| 091 | PASS | 我在喝水 / 我想休息; self-talk, no prohibition on native language. |
+| 092 | PASS | Context-first reading and selective dictionary use; no guessing in important documents. |
+| 093 | PASS | 大家好 / 今天我想介绍我的学校 / 谢谢大家; illustrative presentation, not claimed credentials. |
+| 094 | LIVE GATE | Explicitly marked incorrect 没买了 versus correct 没买, limited perfective 了 rule; product feedback unverified. |
+| 095 | PASS | Counterfactual not knowable; concrete small task, no invented outcome. |
+| 096 | OFFICIAL GATE | Version-specific exam prep, sleep and scoped calming advice; professional help if severe; verify actual instructions. |
+| 097 | CORRECTED | Same criterion and one change provide descriptive comparison, not causal proof. |
+| 098 | PASS | 我的手机丢了 / 请问，您看到我的手机了吗; assistance and account protection, no promised recovery. |
+| 099 | CORRECTED / LIVE GATE | 买 / 我想买书; linked learning as evaluation criterion, no unverified algorithm. |
+| 100 | PASS | Comparable fresh recordings and adaptive plan, no guaranteed progress. |
+
+### Combined M3 status
+
+The appended 100/100 now have a substantive RU/TJ source-level readback with per-ID reasons (001–040 above and 041–100 here), plus prior evergreen corrections 024/036/040 and ten prepared original-source expansion proposals. This completes the appended editorial readback only, not the entire M3 acceptance: local saved-media/approval eligibility of the original ten must be checked before applying proposals and rebinding hashes; exact voice choice, natural duration, native-language review and live product/official evidence/visual gates remain open. No source receipt was re-dated or represented as a fresh independent retrieval. No publication authorization.
