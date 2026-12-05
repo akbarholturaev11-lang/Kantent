@@ -628,14 +628,21 @@ export function createCtaReadback({
       ([name, value]) => [name, count(value, name, { optional: true })],
     ),
   );
-  const currentProfileOffer =
-    experiment.offerId === "hsk-ai-profile-link-download-v1";
-  const primaryCount = currentProfileOffer
+  // The immutable registration defines the metric, not a Russian-only
+  // offer ID or today's lab settings. Keep older known offer IDs readable.
+  const legacyMetric = ({
+    "hsk-ai-download-link-v1": LEGACY_CTA_PRIMARY_METRIC,
+    "hsk-ai-profile-link-download-v1": CTA_PRIMARY_METRIC,
+    "hsk-ai-tg-profile-link-download-v1": CTA_PRIMARY_METRIC,
+  })[experiment.offerId];
+  const primaryMetric = experiment.primaryMetric ?? legacyMetric;
+  if (![CTA_PRIMARY_METRIC, LEGACY_CTA_PRIMARY_METRIC].includes(primaryMetric))
+    throw new Error("CTA registration has no supported primary metric; reconcile the exact version.");
+  if (legacyMetric && primaryMetric !== legacyMetric)
+    throw new Error("CTA registration metric conflicts with its known historical offer.");
+  const primaryCount = primaryMetric === CTA_PRIMARY_METRIC
     ? profileLinkClickers
     : hskCommenters;
-  const primaryMetric = currentProfileOffer
-    ? CTA_PRIMARY_METRIC
-    : LEGACY_CTA_PRIMARY_METRIC;
   const prior = lab.readbacks.find((item) => item.id === supersedes);
   const samePostWindow = (entry) =>
     entry.platform === platform &&

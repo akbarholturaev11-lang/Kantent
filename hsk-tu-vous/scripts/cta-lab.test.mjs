@@ -314,3 +314,26 @@ test("only matched evidence can suggest a candidate; promotion needs an owner de
     ),
   );
 });
+
+test("readback uses the immutable RU/TJ registration metric rather than guessing from the RU offer ID",async()=>{
+ const {withLanguage}=await import("./language-context.mjs");
+ const tg=await withLanguage("tg",()=>readCtaLab());
+ const snapshot=tg.experiments.find(e=>e.offerId==="hsk-ai-tg-profile-link-download-v1");
+ assert.ok(snapshot);
+ const lab={...structuredClone(tg),readbacks:[]};
+ const publishedAt=new Date(Date.parse(snapshot.registeredAt)+86400000).toISOString();
+ const capturedAt=new Date(Date.parse(publishedAt)+86400000).toISOString();
+ const args={publishedAt,capturedAt,profileLinkClickers:12,hskCommenters:3,postReference:"fixture-tg"};
+ const report=readback(lab,snapshot,args);
+ assert.equal(report.primaryMetric,"profile-link-clickers-per-1000-views");
+ assert.equal(report.primaryMetricValue,12);
+ assert.equal(readback(lab,snapshot,{...args,profileLinkClickers:null}).primaryMetricValue,null);
+ const legacy=structuredClone(seed.experiments.find(e=>e.offerId==="hsk-ai-download-link-v1"));
+ assert.ok(legacy);
+ const legacyLab={...fresh(),experiments:[legacy]};
+ const legacyPublished=new Date(Date.parse(legacy.registeredAt)+86400000).toISOString();
+ assert.equal(readback(legacyLab,legacy,{...args,publishedAt:legacyPublished,capturedAt:new Date(Date.parse(legacyPublished)+86400000).toISOString()}).primaryMetricValue,3);
+ const bad={...snapshot,primaryMetric:"hsk-commenters-per-1000-views"};
+ assert.throws(()=>readback({...lab,experiments:[bad]},bad,args),/metric conflicts/);
+ assert.equal(lab.readbacks.length,0);
+});
