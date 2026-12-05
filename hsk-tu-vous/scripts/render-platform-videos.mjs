@@ -1,30 +1,68 @@
 import {assertMotionKitCuePlanMatches} from "./motion-kit-cue-plan.mjs";
 import fs from "node:fs/promises";
+import {existsSync} from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { PROJECT_ROOT, FPS, writeJson } from "./lib.mjs";
-import { assertSharedLesson, sharedRenderRanges, expertExportIdentity } from "./platform-exports.mjs";
+import { pathToFileURL } from "node:url";
+import { assertProMotionV2Review, proMotionActive } from "./pro-motion-plan.mjs";
+import { validatePromoMedia } from "./promo-production.mjs";
+import { reviewPromoPlan } from "./promo-plan.mjs";
+import { assertUnpostedComparison } from "./publication-ledger.mjs";
+import { validateContentIdentity } from "./content-attribution.mjs";
+import { validateStorytellingWordTiming } from "./storytelling-timing.mjs";
+import { activeLanguage } from "./language-context.mjs";
+import visualSystem from "../content/visual-system.json" with {type:"json"};
+import { PROJECT_ROOT, FPS, writeJson, readJson, reviewDir, requireApprovedVoiceProfile, narrationHash, safeId } from "./lib.mjs";
+import { assertSharedLesson, sharedRenderRanges, expertExportIdentity, requirePlatformPackage, videoHash } from "./platform-exports.mjs";
+import { assertNotPreviouslyPublished } from "./published-evidence.mjs";
+import { assertImportedAudioHash } from "./voice-import-state.mjs";
+import { assertEpisodeLanguage } from "./language-context.mjs";
 import {episodeContentHash} from "./lib.mjs";
 import { assertCueTimelineMatches } from "./cue-timeline.mjs";
 import { buildCaptionSections } from "./caption-utils.mjs";
+import { checkMix } from "./mix-check.mjs";
 
-function run(args) {
+/** OS-reported maximum RSS, not the concurrent sum of browser/worker RSS.
+ * GNU time reports KiB; macOS time -l reports bytes. Never guess missing data. */
+export function parseRenderPeakRss(log,platform) {
+  const match=platform==="linux"?String(log).match(/^HSK_RENDER_MAX_RSS_KIB=(\d+)\s*$/m):
+    platform==="darwin"?String(log).match(/^\s*(\d+)\s+maximum resident set size\s*$/m):null;
+  if(!match)return null;
+  const bytes=Number(match[1])*(platform==="linux"?1024:1);
+  return Number.isSafeInteger(bytes)&&bytes>0?bytes:null;
+}
+
+function run(args,{measurePeakRss=false}={}) {
   // Remotion handles composition; ffmpeg/ffprobe are separate executables.
   // Never invoke a nonexistent `remotion ffmpeg` or `remotion ffprobe`.
   const mediaTool = args[0] === "ffmpeg" || args[0] === "ffprobe";
   const binary = mediaTool ? args[0] :
     path.join(PROJECT_ROOT, "node_modules", ".bin", "remotion");
   const cliArgs = mediaTool ? args.slice(1) : args;
-  const result = spawnSync(binary, cliArgs, {
+  const timeArgs=measurePeakRss&&!mediaTool&&existsSync("/usr/bin/time")
+    ? process.platform==="linux"?["-f","HSK_RENDER_MAX_RSS_KIB=%M"]:
+      process.platform==="darwin"?["-l"]:null
+    :null;
+  const result = spawnSync(timeArgs?"/usr/bin/time":binary,
+    timeArgs?[...timeArgs,binary,...cliArgs]:cliArgs, {
     cwd: PROJECT_ROOT,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
+    ...(timeArgs?{env:{...process.env,LC_ALL:"C"}}:{}),
   });
   if (result.error) throw result.error;
   if (result.status !== 0)
     throw new Error(
       `Media export failed (${result.status}): ${(result.stderr || result.stdout || "").slice(-5000)}`,
     );
+  if(measurePeakRss){
+    const peakRssBytes=timeArgs?parseRenderPeakRss(result.stderr,process.platform):null;
+    return {peakRssBytes,peakRssMethod:peakRssBytes===null?null:
+      process.platform==="darwin"?"macOS time -l maximum RSS":"GNU time %M maximum RSS",
+      peakRssUnavailableReason:peakRssBytes!==null?null:
+        timeArgs?"OS timing output contained no valid RSS":"Supported OS timing utility unavailable"};
+  }
   return result.stdout;
 }
 
@@ -200,4 +238,199 @@ export async function renderSharedPlatformVideos({
   }
   await fs.rm(workDir, { recursive: true, force: true });
   return ranges;
+}
+
+
+/** Low-level matched preview render, not a production/package generator.
+ * Caller must check source package and use a newly created isolated directory.
+ * Both arms reuse the exact same composition, source props and encoder. */
+export async function renderMotionComparisonPair({episode,cueTimeline,workDir,motionKitPlan=null,execute=run,measureMix=checkMix}) {
+  if(motionKitPlan)assertMotionKitCuePlanMatches(episode,cueTimeline,motionKitPlan);
+  assertProMotionV2Review(episode,cueTimeline,visualSystem.proMotion,visualSystem.expertPresentation);
+  if (!episode.scenes.every(s=>Number.isSafeInteger(s.durationFrames)&&s.durationFrames>0))
+    throw Error("Motion comparison requires exact imported scene frame counts");
+  const frames=Math.max(episode.scenes.reduce((n,s)=>n+s.durationFrames,0),
+    Math.ceil((episode.audioDurationMs??0)*FPS/1000));
+  const common={episode,cueTimeline,captionSections:buildCaptionSections(episode.scenes,FPS),
+    ...(motionKitPlan?{motionKitPlan}:{})};
+  const browser=process.env.HSK_REMOTION_BROWSER_EXECUTABLE
+    ? ["--browser-executable",process.env.HSK_REMOTION_BROWSER_EXECUTABLE]:[];
+  const results=[];
+  for(const motionVersion of [1,2]){
+    const props=path.join(workDir,"v"+motionVersion+"-props.json");
+    const video=path.join(workDir,"v"+motionVersion+".mp4");
+    // Unique output directory; refuse to replace a prior comparison.
+    await fs.writeFile(props,JSON.stringify({...common,motionVersion}),{flag:"wx"});
+    const started=performance.now();
+    const performanceResult=await execute(["render","src/index.ts","HSKAI-Episode",video,"--props",props,
+      "--codec","h264","--image-format","png","--pixel-format","yuv420p",
+      "--color-space","bt709","--audio-codec","aac",...browser],{measurePeakRss:true});
+    const wallMs=Math.round(performance.now()-started);
+    await verifyPlatformVideo(video,frames,execute);
+    // Metadata alone cannot prove the entire output decodes.
+    await execute(["ffmpeg","-v","error","-xerror","-i",video,"-map","0:v:0","-map","0:a:0","-f","null","-"]);
+    const audioMix=await measureMix(video,visualSystem.proMotion.sound.maxTruePeakDbtp);
+    const rss=performanceResult?.peakRssBytes;
+    const validRss=Number.isSafeInteger(rss)&&rss>0&&typeof performanceResult.peakRssMethod==="string";
+    results.push({motionVersion,video:path.basename(video),wallMs,audioMix,decoded:true,
+      peakRssBytes:validRss?rss:null,peakRssMethod:validRss?performanceResult.peakRssMethod:null,
+      peakRssUnavailableReason:validRss?null:performanceResult?.peakRssUnavailableReason??"No measured RSS returned",
+      bytes:(await fs.stat(video)).size,sha256:await videoHash(video),frames});
+  }
+  return results;
+}
+
+async function assertUnapprovedComparison(root){
+  for(const dir of [root,...["youtube","facebook","tiktok"].map(p=>path.join(root,p))]){
+    for(const name of ["approval.json","approvals"]){
+      try{await fs.access(path.join(dir,name));throw Error("Motion comparison refuses an existing approval/history");}
+      catch(e){if(e.code!=="ENOENT")throw e;}
+    }
+    try{
+      const state=await readJson(path.join(dir,"status.json"));
+      if(/approved|published|scheduled|publishing|publication-processing/i.test(state.stage??"") &&
+          state.stage!=="rendered-pending-owner-approval")
+        throw Error("Motion comparison refuses protected review status");
+    }catch(e){if(e.code!=="ENOENT")throw e;}
+  }
+}
+
+/** Use the existing registered content identity, not a new format registry.
+ * Current series parts intentionally share the illustrated lesson renderer. */
+export function motionComparisonFormat(episode) {
+  const identity=episode.contentIdentity;
+  const errors=validateContentIdentity(identity);
+  if(errors.length || identity.id!==episode.id ||
+      identity.language!==(episode.languageCode==="tg-TJ"?"tg":"ru") ||
+      !["ru-RU","tg-TJ"].includes(episode.languageCode))
+    throw Error("Motion comparison requires a valid existing content identity");
+  if(identity.type==="expert" && episode.kind==="expert" &&
+      episode.motionDesignStyle===visualSystem.expertPresentation.styleId)return identity.type;
+  if(identity.type==="advertisement" && episode.kind==="advertisement" &&
+      episode.motionDesignStyle==="minimalist-promo-v1")return identity.type;
+  if(["lesson","series-part"].includes(identity.type) && !["expert","advertisement"].includes(episode.kind) &&
+      proMotionActive(episode,visualSystem.proMotion))return identity.type;
+  throw Error("Motion comparison content identity and renderer route do not match");
+}
+
+/** Only existing authored promo asset fields; never invent captures. */
+export function promoComparisonAssets(episode) {
+  return [...new Set(episode.scenes.flatMap(({promoVisual:v})=>v?[
+    v.assetPath,v.backdropPath,v.screenMotion?.leadInPath,v.screenImage,v.screenMotion?.previous?.screenImage
+  ].filter(Boolean).map(file=>file.replace(/^public\//,"")):[]))];
+}
+
+/** A saved plan alone cannot prove it was used in the original render.
+ * Legacy packages with ambiguous extra plan files must not silently change arms. */
+export async function loadComparisonMotionKit({root,status,episode,cueTimeline}) {
+  const file=path.join(root,"motion-kit-cue-plan.json");
+  let hash;
+  try {hash=await videoHash(file);}
+  catch(e){if(e.code!=="ENOENT")throw e;}
+  if(!hash){
+    if(status.motionKitPlanSha256)throw Error("Motion comparison missing recorded MotionKit plan");
+    return null;
+  }
+  if(status.motionKitPlanSha256!==hash)
+    throw Error("Motion comparison cannot establish original MotionKit plan identity; use an eligible unambiguous source package");
+  const plan=await readJson(file);
+  if(plan.selectionOwner!=="Codex")throw Error("Motion comparison requires a real Codex-selected MotionKit plan");
+  assertMotionKitCuePlanMatches(episode,cueTimeline,plan);
+  return {file,plan};
+}
+
+/** Manual review-only entry point: current unapproved Instagram package.
+ * No TTS, CTA registration, invalidation, publish or package writes.
+ * checkOnly runs the same source gates without creating any output. */
+export async function renderReviewMotionComparison(id,{checkOnly=false}={}) {
+  safeId(id);
+  assertNotPreviouslyPublished(id);
+  const root=reviewDir(id);
+  const publicationGuard=()=>assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:root,id,language:activeLanguage()});
+  publicationGuard();
+  await assertUnapprovedComparison(root);
+  const episodeFile=path.join(root,"episode.json"),timelineFile=path.join(root,"cue-timeline.json");
+  const statusFile=path.join(root,"status.json");
+  const episode=await readJson(episodeFile),cueTimeline=await readJson(timelineFile),status=await readJson(statusFile);
+  if(episode.id!==id || status.stage!=="rendered-pending-owner-approval" ||
+      status.contentHash!==episodeContentHash(episode))
+    throw Error("Motion comparison requires the exact current unapproved review package");
+  assertEpisodeLanguage(episode);
+  const format=motionComparisonFormat(episode);
+  assertProMotionV2Review(episode,cueTimeline,visualSystem.proMotion,visualSystem.expertPresentation);
+  if(format==="expert"){
+    const policy=await readJson(path.join(PROJECT_ROOT,"content","creative-formats.json"));
+    if(policy.expertPolicy.renderReviewEnabled!==true)throw Error("Expert review is disabled");
+  }else if(format==="advertisement"){
+    validatePromoMedia(episode);
+    const {plan}=reviewPromoPlan(id,{language:activeLanguage()});
+    const scenes=episode.scenes.filter(s=>s.kind!=="cta");
+    if(scenes.length!==plan.beats.length || scenes.some((scene,i)=>
+      scene.id!==plan.beats[i].id || JSON.stringify(scene.promoVisual)!==JSON.stringify(plan.beats[i].visual)))
+      throw Error("Motion comparison promo source visuals no longer match the reviewed plan");
+  }else{
+    if(format==="series-part"&&!episode.storytelling)throw Error("Series comparison needs the existing storytelling plan");
+    if(episode.storytelling)validateStorytellingWordTiming(episode);
+    const {assertMeaningVisualsCovered}=await import("./meaning-visual-preflight.mjs");
+    await assertMeaningVisualsCovered(episode);
+  }
+  const existingPackage=await requirePlatformPackage(episode,status,"instagram");
+  const motionKit=await loadComparisonMotionKit({root,status,episode,cueTimeline});
+  const voice=await requireApprovedVoiceProfile(id,{allowPendingSample:false});
+  if(voice.provider!==episode.voiceProvider||voice.profileId!==episode.voiceProfileId||voice.locale!==episode.languageCode||
+      episode.voiceTextHash!==narrationHash(episode))
+    throw Error("Motion comparison requires the original approved localized voice");
+  const publicRoot=await fs.realpath(path.join(PROJECT_ROOT,"public"));
+  const audio=await fs.realpath(path.resolve(publicRoot,episode.audioSrc));
+  if(!audio.startsWith(publicRoot+path.sep))throw Error("Motion comparison voice path escaped public");
+  assertImportedAudioHash(episode,await fs.readFile(audio));
+  const {assertLessonArtReviewed}=await import("./review-lesson-art.mjs");
+  const art=await assertLessonArtReviewed(episode,{persist:false});
+  const artHashes=Object.fromEntries((art?.frames??[]).map(f=>[f.name,f.sha256]));
+  if(!Object.keys(artHashes).length)throw Error("Motion comparison needs reviewed source frames");
+  // Read only the original package; output goes outside any episode package.
+  const relativeAssets=[...Object.keys(artHashes).map(name=>"lesson-art/"+id+"/"+name+".jpg"),
+    ...(format==="advertisement"?promoComparisonAssets(episode):[])];
+  const assets=await Promise.all([...new Set(relativeAssets)].map(async relative=>{
+    const real=await fs.realpath(path.resolve(publicRoot,relative));
+    if(!real.startsWith(publicRoot+path.sep)||!(await fs.stat(real)).isFile())
+      throw Error("Motion comparison asset escapes the public root or is not a file");
+    return real;
+  }));
+  const sourceFiles=[...new Set([episodeFile,timelineFile,statusFile,audio,existingPackage.video,
+    existingPackage.captions,existingPackage.post,...(motionKit?[motionKit.file]:[]),...assets])];
+  const snapshot=async()=>Object.fromEntries(await Promise.all(sourceFiles.map(async file=>
+    [path.relative(PROJECT_ROOT,file),await videoHash(file)])));
+  const before=await snapshot();
+  if(checkOnly)return {mode:"READ_ONLY_PREFLIGHT",episodeId:id,format,languageCode:episode.languageCode,
+    sourceHashes:before,motionKitReviewApplied:Boolean(motionKit),readyForIsolatedRender:true,
+    realVisualReviewRequired:true,productionEnabled:false,publishingAuthorized:false,ownerApproved:false};
+  const reviewRoot=await fs.realpath(path.join(PROJECT_ROOT,"review"));
+  const outputRoot=path.join(reviewRoot,".professional-motion-v2");
+  await fs.mkdir(outputRoot,{recursive:true});
+  if(await fs.realpath(outputRoot)!==outputRoot)throw Error("Motion comparison output must be an isolated directory");
+  const out=await fs.mkdtemp(path.join(outputRoot,id+"-"));
+  const results=await renderMotionComparisonPair({episode,cueTimeline,workDir:out,motionKitPlan:motionKit?.plan??null});
+  await assertUnapprovedComparison(root);
+  assertNotPreviouslyPublished(id);
+  if(JSON.stringify(before)!==JSON.stringify(await snapshot()))
+    throw Error("Motion comparison source changed during render; discard this pair");
+  publicationGuard();
+  const report={mode:"REVIEW_ONLY",episodeId:id,format,languageCode:episode.languageCode,platform:"instagram",
+    sourceHashes:before,reviewedArtHashes:artHashes,originalVoiceSha256:episode.audioSha256,
+    results,renderHost:{platform:process.platform,arch:process.arch,node:process.version,
+      availableParallelism:os.availableParallelism(),totalMemoryBytes:os.totalmem()},
+    peakRssScope:"OS-reported maximum RSS; not summed concurrent process-tree memory",
+    objectiveAudioPeakPassed:results.every(r=>r.audioMix.ok),
+    motionKitReviewApplied:Boolean(motionKit),realListeningRequired:true,productionEnabled:false,publishingAuthorized:false,ownerApproved:false,
+    realVisualReviewRequired:true,output:out};
+  await writeJson(path.join(out,"comparison-report.json"),report);
+  return report;
+}
+
+if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
+  const [id,...args]=process.argv.slice(2);
+  if(!id||args.length>1||args.some(a=>a!=="--check"))throw Error("Usage: npm run content:motion:compare -- <unapproved-rendered-episode-id> [--check]");
+  renderReviewMotionComparison(id,{checkOnly:args.includes("--check")}).then(report=>console.log(JSON.stringify(report,null,2)))
+    .catch(error=>{console.error("Motion comparison BLOCKED: "+error.message);process.exitCode=1;});
 }

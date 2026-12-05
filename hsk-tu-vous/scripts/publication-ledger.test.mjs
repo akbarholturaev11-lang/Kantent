@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { applyPublicationMappings, validatePublicationMapping } from "./content-attribution.mjs";
-import { creativeRecord, mergeLedger, reconcileProviderReadbacks, syncPublicationLedger } from "./publication-ledger.mjs";
+import { assertUnpostedComparison, creativeRecord, mergeLedger, reconcileProviderReadbacks, syncPublicationLedger } from "./publication-ledger.mjs";
 
 const identity = { id: "les-20261118", type: "lesson", language: "ru", sourceHash: "a".repeat(64) };
 const episode = { experiment: { id: "lesson-opening-v1", arm: "A" }, hookExperiment: { id: "h-v2", formatId: "question" },
@@ -137,5 +137,39 @@ test("verified cover evidence survives ledger sync without inventing history or 
   assert.equal(registry.records[0].coverSha256,coverSha256);
   assert.equal(mergeLedger(registry,[old]).registry.records[0].coverDelivery,coverDelivery);
   assert.throws(()=>mergeLedger(registry,[{...record,coverSha256:"e".repeat(64)}]),/Conflicting approved cover hash/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+
+test("isolated comparison protects all formats and exact locale despite reset review status",()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),"motion-publication-guard-"));
+ const reviewRoot=path.join(root,"review","example");
+ const ledger=path.join(root,"content","feedback","publications.json");
+ fs.mkdirSync(path.dirname(ledger),{recursive:true});
+ fs.mkdirSync(reviewRoot,{recursive:true});
+ const input={root,reviewRoot,id:"example",language:"ru"};
+ const write=records=>fs.writeFileSync(ledger,JSON.stringify({schemaVersion:1,records}));
+ try{
+   write([]);
+   assert.equal(assertUnpostedComparison(input),true);
+   for(const type of ["lesson","advertisement","series-part","expert"]){
+     for(const status of ["scheduled","processing","pending","published"]){
+       write([{content:{id:"example",language:"tg",type},status}]);
+       assert.equal(assertUnpostedComparison(input),true);
+       write([{content:{id:"example",language:"ru",type},status}]);
+       assert.throws(()=>assertUnpostedComparison(input),/provider receipt/);
+     }
+   }
+   write([]);
+   fs.writeFileSync(path.join(reviewRoot,"status.json"),JSON.stringify({stage:"rendered-pending-owner-approval",publicationRecords:[{status:"scheduled"}]}));
+   assert.throws(()=>assertUnpostedComparison(input),/status publication history/);
+   fs.unlinkSync(path.join(reviewRoot,"status.json"));
+   fs.mkdirSync(path.join(reviewRoot,"tiktok"));
+   const local=path.join(reviewRoot,"tiktok","publications.json");
+   fs.writeFileSync(local,JSON.stringify({schemaVersion:1,records:[{platforms:[]}]}));
+   assert.throws(()=>assertUnpostedComparison(input),/local publication history/);
+   fs.unlinkSync(local);
+   fs.writeFileSync(path.join(reviewRoot,"codex-local-publication-"+"a".repeat(24)+".json"),"{}");
+   assert.throws(()=>assertUnpostedComparison(input),/dispatch history/);
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });

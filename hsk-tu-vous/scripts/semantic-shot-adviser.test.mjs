@@ -100,3 +100,56 @@ test("canonical CLI reads planned lesson without mutating sources",()=>{
  else {assert.deepEqual(result.scenes,[]);assert.match(result.reason,/Protected/);}
  assert.equal(fs.readFileSync(sourcePath,"utf8"),before);
 });
+
+test("motion V2 preview frames actual intent, not scene position or identifiers",()=>{
+ const action={id:"walk",kind:"example",narration:"На улице человек приходит и уходит.",headline:"来 и 去",visualBeats:[{hero:"来"},{hero:"去"}]};
+ const repeated={...action,id:"contrast-unrelated-id"};
+ const noSubject={id:"cafe",kind:"context",narration:"В кафе можно учить слова.",visualBeats:[{hero:"茶"}]};
+ const contrast={id:"comparison",kind:"example",narration:"Сравните два предложения."};
+ const closed={id:"closed",kind:"context",narration:"Бассейн закрыт.",visualBeats:[{hero:"不能"}]};
+ const sceneList=[action,noSubject,repeated,contrast,closed];
+ const episode={id:"motion-v2",scenes:sceneList};
+ const before=JSON.stringify(episode);
+ const plan=suggestSemanticShots(episode,{motionVersion:2});
+ assert.equal(plan.motionVersion,2);
+ assert.equal(plan.autoApplied,false);
+ assert.equal(plan.productionEnabled,false);
+ assert.deepEqual(plan.scenes.map(x=>x.proposedShot.shotType),["medium","medium","medium","split-contrast","object-focus"]);
+ assert.deepEqual(plan.scenes[0].proposedShot,plan.scenes[2].proposedShot);
+ assert.deepEqual(plan.scenes[1].proposedShot.objectIds,[]);
+ assert.equal(plan.scenes[0].proposedShot.cameraStyle,"follow");
+ assert.equal(plan.scenes[4].proposedShot.cameraStyle,"static");
+ assert.ok(plan.scenes.flatMap(x=>x.actionCandidates).every(x=>x.status==="proposal-only-unverified-by-transcript"));
+ assert.equal(JSON.stringify(episode),before);
+});
+
+test("motion V2 fallback is static and existing V1 selection remains the default",()=>{
+ const episode={id:"fallback",topic:"Бассейн",scenes:[
+ {id:"hook",kind:"hook",narration:"Учите новые слова."},
+ {id:"negated",kind:"example",narration:"Он не приходит домой.",visualBeats:[{hero:"来"}]},
+ {id:"cta",kind:"cta",narration:"HSK AI"}]};
+ assert.deepEqual(suggestSemanticShots(episode),suggestSemanticShots(episode,{motionVersion:1}));
+ const v2=suggestSemanticShots(episode,{motionVersion:2});
+ assert.equal(v2.scenes.length,2);
+ assert.equal(v2.scenes[0].proposedShot.shotType,"closeup");
+ assert.ok(v2.scenes.every(x=>x.proposedShot.cameraStyle==="static"));
+ assert.ok(v2.scenes.every(x=>x.actionCandidates.length===0));
+ const protectedPlan=suggestSemanticShots(episode,{eligibility:"scheduled",motionVersion:2});
+ assert.equal(protectedPlan.eligible,false);
+ assert.equal(protectedPlan.motionVersion,2);
+ assert.deepEqual(protectedPlan.scenes,[]);
+ assert.throws(()=>suggestSemanticShots(episode,{motionVersion:3}),/Unsupported/);
+});
+
+test("existing CLI supports an explicit read-only V2 review without rewriting source",()=>{
+ const id="hui-vs-neng-pool-20261028";
+ const sourcePath=path.join(root,"content/episodes/"+id+".json");
+ const before=fs.readFileSync(sourcePath,"utf8");
+ const result=JSON.parse(execFileSync(process.execPath,[path.join(root,"scripts/preview-semantic-shots.mjs"),id,"--motion-v2"],
+  {cwd:root,encoding:"utf8"}));
+ assert.equal(result.episodeId,id);
+ assert.equal(result.motionVersion,2);
+ if(result.eligible)assert.equal(result.autoApplied,false);
+ else assert.deepEqual(result.scenes,[]);
+ assert.equal(fs.readFileSync(sourcePath,"utf8"),before);
+});

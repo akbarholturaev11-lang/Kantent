@@ -47,7 +47,8 @@ function probe(file) {
   return { width: w, height: h, lumaStdDev: Math.round(sd * 10) / 10 };
 }
 
-export async function reviewLessonArt(episodeId, { episode = null, confirmVisual = null } = {}) {
+export async function reviewLessonArt(episodeId, { episode = null, confirmVisual = null, persist = true } = {}) {
+  if (!persist && confirmVisual) throw Error("Read-only art review cannot record new visual confirmations");
   const manifest = validateArtManifest(JSON.parse(await fs.readFile(path.join(PROJECT_ROOT, "content", "lesson-art", episodeId + ".json"), "utf8")));
   const dir = path.join(PROJECT_ROOT, "public", "lesson-art", episodeId);
   let provenance = { assets: {} };
@@ -135,8 +136,10 @@ export async function reviewLessonArt(episodeId, { episode = null, confirmVisual
   const visualPass = frames.every((f) => f.visual);
   const result = { episodeId, reviewedAt: new Date().toISOString(), automatedPass, visualPass, pass: automatedPass && visualPass,
     visualChecks: VISUAL_CHECKS, frames, beats };
-  await fs.mkdir(path.dirname(reviewPath), { recursive: true });
-  await fs.writeFile(reviewPath, JSON.stringify(result, null, 2) + "\n");
+  if (persist) {
+    await fs.mkdir(path.dirname(reviewPath), { recursive: true });
+    await fs.writeFile(reviewPath, JSON.stringify(result, null, 2) + "\n");
+  }
   return result;
 }
 
@@ -171,9 +174,9 @@ export async function lessonArtPreflight(episode) {
 }
 
 /** Render gate: the illustrated lesson's current frames have a passing review. */
-export async function assertLessonArtReviewed(episode) {
+export async function assertLessonArtReviewed(episode, { persist = true } = {}) {
   if (!usesIllustration(episode)) return null;
-  const result = await reviewLessonArt(episode.id, { episode });
+  const result = await reviewLessonArt(episode.id, { episode, persist });
   if (!result.pass) {
     const problems = [...result.frames.flatMap((f) => f.failures.map((x) => `${f.name}: ${x}`)),
       ...result.beats.flatMap((b) => b.failures.map((x) => `${b.id}: ${x}`)),

@@ -16,6 +16,10 @@
  * poses (spring, swish, punch) are transient and settle back to that pose.
  */
 import { cameraFor, ILLUSTRATED_LAYOUT } from "./illustrated-layout.mjs";
+import { assertCueTimelineMatches } from "./cue-timeline.mjs";
+import { resolveMotionBeats } from "./motion-design-plan.mjs";
+import { resolvePromoCue } from "./promo-visual.mjs";
+import { compileExpertShots } from "./expert-presentation.mjs";
 
 const W = ILLUSTRATED_LAYOUT.width;
 const IMAGE_H = ILLUSTRATED_LAYOUT.sceneImageHeightPx;
@@ -30,6 +34,60 @@ export function proMotionActive(episode, policy) {
   if (episode.motionDesignStyle !== "explain-actions-v1") return false;
   return (episode.scenes ?? []).some((scene) =>
     (scene.motionBeats ?? []).some((beat) => Boolean(illOf(beat))));
+}
+
+/** Low-level composition review guard; file/package approval and output isolation
+ * remain the caller's responsibility. Never inferred from a proposal or scene ID. */
+export function assertProMotionV2Review(episode, timeline, policy, expertPolicy) {
+  const promo = episode?.kind === "advertisement" && episode.motionDesignStyle === "minimalist-promo-v1";
+  const expert = episode?.kind === "expert" && episode.motionDesignStyle === "expert-editorial-v1";
+  const illustrated = proMotionActive(episode, policy);
+  if (episode?.publishingStatus !== "pending-owner-review" ||
+      !policy?.enabled || !(promo || expert || illustrated) ||
+      (!expert && episode.motionDesign !== true) ||
+      episode.captionSource !== "gemini-word-timestamps" ||
+      !/^[a-f0-9]{64}$/i.test(episode.audioSha256 ?? "") ||
+      !episode.audioSrc || !timeline?.wordCues?.length)
+    throw Error("Professional Motion V2 requires an eligible unapproved review with imported voice");
+  assertCueTimelineMatches(episode, timeline, 30);
+  const expertShots = expert ? compileExpertShots(episode, expertPolicy, 30) : null;
+  for (const [index, scene] of episode.scenes.entries()) {
+    const timed = timeline.scenes[index];
+    const expected = resolveMotionBeats(scene, timeline.wordCues, 30, episode.languageCode);
+    if ((scene.kind === "cta" && expected.length) ||
+        expected.some(beat => !illOf(beat)?.images?.length) ||
+        timed.startMs !== (scene.startMs ?? null) || timed.endMs !== (scene.endMs ?? null) ||
+        JSON.stringify(expected) !== JSON.stringify(timed.motionBeats))
+      throw Error("Professional Motion V2 requires exact authored illustration/cue binding: " + scene.id);
+    if (promo && scene.kind !== "cta") {
+      if (!scene.promoVisual || !["illustration","product-capture"].includes(scene.promoVisual.type) ||
+          scene.promoVisual.limitations?.trim() || expected.length ||
+          JSON.stringify(resolvePromoCue(scene,timeline.wordCues,30,episode.languageCode)) !== JSON.stringify(timed.promoCue))
+        throw Error("Professional Motion V2 requires exact promo cue binding: " + scene.id);
+    }
+    if (expert && JSON.stringify(expertShots.get(scene.id)) !== JSON.stringify(timed.expertShots))
+      throw Error("Professional Motion V2 requires exact expert shot binding: " + scene.id);
+  }
+  return true;
+}
+
+/** Cue-bounded timing for existing promo screen motion. Reserve readable
+ * dwell time; never start the next genuine screen before the spoken cue. */
+export function promoMotionWindow(kind, cueFrame, durationFrames, settleFrames) {
+  if (!["entry","swipe-focus"].includes(kind) || ![cueFrame,durationFrames,settleFrames].every(Number.isFinite) ||
+      cueFrame<0 || durationFrames<=cueFrame || settleFrames<1)
+    throw Error("Invalid promo cue motion window");
+  const end = durationFrames-1;
+  const available = end-cueFrame;
+  const enterEnd = cueFrame+Math.min(settleFrames,Math.floor(available/3));
+  const focusEnd = kind==="swipe-focus" ? Math.min(end,enterEnd+Math.min(settleFrames,Math.floor(available/3))) : enterEnd;
+  return {start:cueFrame,enterEnd,focusEnd};
+}
+
+/** Expert hard cuts stay intact. Dense or headline-heavy shots are held
+ * steady for reading; longer shots retain the existing restrained zoom. */
+export function expertZoomTarget(span, hasHeadline, policy, fps=30) {
+  return !hasHeadline && span>=policy.shotTargetSec[0]*fps ? policy.zoomEnd : 1;
 }
 
 /** Damped spring step response (0 → 1, small overshoot when underdamped). */
@@ -56,7 +114,8 @@ function hash(text) {
 }
 
 /** Shot plan of one scene: how each beat arrives and how the camera holds. */
-export function planShots(beats, config) {
+export function planShots(beats, config, motionVersion = 1) {
+  if (motionVersion !== 1 && motionVersion !== 2) throw Error("Unsupported professional motion version");
   const camera = config.camera;
   const shots = [];
   beats.forEach((beat, index) => {
@@ -73,11 +132,31 @@ export function planShots(beats, config) {
         : travel >= camera.whipMinTravel && Math.min(a.scale, b.scale) >= 1.15 ? "whip" : "glide";
     } else if (ill.layout === "pair") transition = previous.focus !== ill.focus ? "focus-swap" : "punch";
     else transition = "morph";
-    const options = ill.layout === "scene"
-      ? (cameraFor(ill).scale > 1.05 ? ["push-in", "drift-left", "rise", "drift-right"] : ["push-in"])
-      : ill.layout === "board" ? ["push-in"] : ["none"];
-    let hold = options[hash(beat.id) % options.length];
-    if (options.length > 1 && shots[index - 1]?.hold === hold) hold = options[(options.indexOf(hold) + 1) % options.length];
+    let hold;
+    if (motionVersion === 2) {
+      // The author already selected the subject/anchor, layout and overlay
+      // on this exact spoken beat. Do not invent a crop or use ID-based drift.
+      const accent = Boolean(previous) && (
+        (["stamp", "cross"].includes(ill.overlay) && previous.overlay !== ill.overlay) ||
+        (POSITIVE_MOODS.has(ill.cast?.[0]?.mood) && ill.cast?.[0]?.mood !== previous.cast?.[0]?.mood)
+      );
+      const next = beats[index + 1];
+      const short = (index > 0 && beat.localFrame - beats[index - 1].localFrame < camera.settleFrames) ||
+        Boolean(next && next.localFrame - beat.localFrame < camera.settleFrames);
+      if (transition === "punch" && (!accent || short)) transition = "glide";
+      if (transition === "whip" && short) transition = "glide";
+      const changedFocus = !previous || previous.focus !== ill.focus || !sameImages(previous, ill);
+      // Focused art can breathe on a deliberately changed subject; repeated
+      // text, crowded/graphic states and short cues retain the authored pose.
+      hold = ill.layout === "scene" && ill.focus && ill.anchors?.[ill.focus] &&
+        changedFocus && !short && !beat.visual?.graphic ? "push-in" : "none";
+    } else {
+      const options = ill.layout === "scene"
+        ? (cameraFor(ill).scale > 1.05 ? ["push-in", "drift-left", "rise", "drift-right"] : ["push-in"])
+        : ill.layout === "board" ? ["push-in"] : ["none"];
+      hold = options[hash(beat.id) % options.length];
+      if (options.length > 1 && shots[index - 1]?.hold === hold) hold = options[(options.indexOf(hold) + 1) % options.length];
+    }
     shots.push({ beatId: beat.id, layout: ill.layout, transition, hold });
   });
   return shots;
@@ -163,7 +242,8 @@ export function cameraAt({ beats, shots = undefined, frame, fps = 30, config }) 
 }
 
 /** Scene-boundary transition types; index 0 (first scene) has none. */
-export function planSceneTransitions(scenes, config) {
+export function planSceneTransitions(scenes, config, motionVersion = 1) {
+  if (motionVersion !== 1 && motionVersion !== 2) throw Error("Unsupported professional motion version");
   const order = config.sceneTransition.order;
   const result = [null];
   for (let i = 1; i < scenes.length; i++) {
@@ -172,10 +252,12 @@ export function planSceneTransitions(scenes, config) {
     let type;
     if (b.kind === "cta" || !to) type = "light-leak";
     else if (!from) type = "zoom-through";
+    // Same authored art and layout need continuity, not an arbitrary new effect.
+    else if (motionVersion === 2 && from.layout === to.layout && sameImages(from, to)) type = "dissolve";
     else if ((from.layout === "board") !== (to.layout === "board") && from.layout !== "pair" && to.layout !== "pair") type = "wipe";
     else if (from.layout === "pair" || to.layout === "pair") type = "whip-up";
     else type = "zoom-through";
-    if (type !== "light-leak" && type === result[i - 1])
+    if (motionVersion === 1 && type !== "light-leak" && type === result[i - 1])
       type = order.find((candidate) => candidate !== result[i - 1] && candidate !== "light-leak") ?? type;
     result.push(type);
   }
@@ -385,12 +467,12 @@ const SCENE_SOUND = { "zoom-through": "whoosh-deep", wipe: "whoosh-soft", "whip-
  * Events never start before the first spoken word of the video and keep a
  * minimum gap so the narration stays dominant.
  */
-export function planProSfx({ scenes, config }) {
+export function planProSfx({ scenes, config, motionVersion = 1 }) {
   const sound = config.sound;
   if (!sound?.enabled) return [];
   const described = scenes.map((scene) => ({ ...scene,
     firstIll: illOf(scene.beats?.[0]), lastIll: illOf(scene.beats?.at(-1)) }));
-  const transitions = planSceneTransitions(described, config);
+  const transitions = planSceneTransitions(described, config, motionVersion);
   const focus = lessonFocus(described.flatMap((scene) => scene.beats ?? []));
   const candidates = [];
   const add = (id, frame, priority, volume, reason, group = id) =>
@@ -399,11 +481,15 @@ export function planProSfx({ scenes, config }) {
     if (sceneIndex > 0) {
       const type = transitions[sceneIndex];
       const id = SCENE_SOUND[type];
-      const lead = id.startsWith("whoosh") ? sound.leadFrames.whoosh : 0;
-      add(id, scene.from - lead, 5, sound.volume[id], "scene:" + type, "scene");
+      // A quiet continuity dissolve has no new sound; all other existing
+      // transitions retain their registered cue-linked effect.
+      if (id) {
+        const lead = id.startsWith("whoosh") ? sound.leadFrames.whoosh : 0;
+        add(id, scene.from - lead, 5, sound.volume[id], "scene:" + type, "scene");
+      }
     }
     if (!scene.beats?.length) return;
-    const shots = planShots(scene.beats, config);
+    const shots = planShots(scene.beats, config, motionVersion);
     const modes = planVisualModes(scene.beats, focus);
     let positiveSeen = false;
     scene.beats.forEach((beat, index) => {
