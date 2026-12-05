@@ -253,3 +253,16 @@ test("RU Threads lesson CTA is source-bound, invalidates mismatched speech and r
  const bad=structuredClone(lab);bad.platformVariants.threads.postUrl="https://example.invalid/";
  assert.match(validatePlatformCtaConfig(bad).join(" "),/exact download URL/);
 });
+
+test("Threads uses the existing separate-ending route only for RU lessons and exact post-text link",async()=>{
+ const {assertSeparateCtaReview,threadsLessonPostText}=await import("./platform-cta.mjs");
+ const source={...baseEpisode,languageCode:"ru-RU",contentIdentity:{type:"lesson"}};
+ const draft=preparePlatformCtaDraft(source,lab,"threads");
+ assert.equal(assertSeparateCtaReview(draft,"threads",{variant:true}),true);
+ assert.equal(threadsLessonPostText(draft,lab),"Учи китайский на реальных жизненных примерах с HSK AI.\n\n"+lab.platformVariants.threads.postUrl);
+ assert.throws(()=>assertSeparateCtaReview({...draft,languageCode:"tg-TJ"},"threads"),/RU lesson/);
+ assert.throws(()=>assertSeparateCtaReview({...draft,contentIdentity:{type:"expert"}},"threads"),/RU lesson/);
+ assert.throws(()=>assertSeparateCtaReview({...draft,ctaEnding:"advertisement"},"threads"),/RU lesson/);
+ assert.throws(()=>assertSeparateCtaReview({...draft,ctaPlatform:"tiktok"},"threads",{variant:true}),/RU lesson/);
+ assert.throws(()=>threadsLessonPostText({...draft,cta:"different"},lab),/approved wording/);
+});

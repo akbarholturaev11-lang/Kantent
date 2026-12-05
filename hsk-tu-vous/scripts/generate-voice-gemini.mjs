@@ -32,6 +32,9 @@ import {assertLessonArtReviewed} from "./review-lesson-art.mjs";
 import {expertVoiceProfilePath,assertExpertTransport,assertNoExpertSampleRepurchase} from "./expert-voice.mjs";
 import {assertExpertMediaUnposted} from "./expert-format.mjs";
 import { languageEnvironment, languageSettings } from "./language-context.mjs";
+import {assertSeparateCtaReview} from "./platform-cta.mjs";
+import {assertUnpostedComparison} from "./publication-ledger.mjs";
+import {activeLanguage} from "./language-context.mjs";
 import {
   assertReusableVoiceMetadata,
   assertVoiceEpisodeLanguage,
@@ -1582,7 +1585,7 @@ async function archiveRejectedFile(filePath) {
 }
 
 requireEpisodeId(EPISODE_ID);
-if (PLATFORM && PLATFORM !== "tiktok") {
+if (PLATFORM && !["tiktok","threads"].includes(PLATFORM)) {
   throw new Error("Only the local tiktok review variant is supported here.");
 }
 if (CLI_OPTIONS.includes("--resume") && !RESUME_FOLDER_NAME) {
@@ -1612,6 +1615,8 @@ const episodePath = PLATFORM
   : (await getEpisode(EPISODE_ID,{requireEditorialReview:voiceProfile.scope==="expert"})).filePath;
 const rawEpisode = await readJson(episodePath);
 const episode = normalizeEpisode(rawEpisode);
+if(PLATFORM)assertSeparateCtaReview(episode,PLATFORM,{variant:true});
+if(PLATFORM==="threads")assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:reviewDir(EPISODE_ID),id:EPISODE_ID,language:activeLanguage()});
 assertVoiceEpisodeLanguage(episode, voiceProfile);
 if (episode.id !== EPISODE_ID) {
   throw new Error("Review episode ID does not match the requested episode.");

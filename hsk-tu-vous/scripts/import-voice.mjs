@@ -8,6 +8,9 @@ import { spawnSync } from "node:child_process";
 import { readMediaDurationMs } from "./media-duration.mjs";
 import { assertCaptionsDoNotCrossBoundary } from "./voice-caption-boundary.mjs";
 import { generatedVoicePath } from "./language-context.mjs";
+import {assertSeparateCtaReview} from "./platform-cta.mjs";
+import {assertUnpostedComparison} from "./publication-ledger.mjs";
+import {activeLanguage} from "./language-context.mjs";
 import { assertVoiceEpisodeLanguage, normalizeVoiceToken } from "./voice-language.mjs";
 import {
   FPS,
@@ -33,7 +36,7 @@ for (let index = 0; index < options.length; index += 1) {
     throw new Error("Use [--platform tiktok] for a separate local TikTok review package.");
   }
 }
-if (platform && platform !== "tiktok") {
+if (platform && !["tiktok","threads"].includes(platform)) {
   throw new Error("Only the local tiktok review variant is supported here.");
 }
 if (!id || !audioInput || !captionsInput) {
@@ -67,6 +70,8 @@ const { episode, filePath } = platform
       filePath: path.join(targetReviewDir, "episode.json"),
     }
   : await getEpisode(id);
+if(platform)assertSeparateCtaReview(episode,platform,{variant:true});
+if(platform==="threads")assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage()});
 validateEpisode(episode);
 const visualSystem = JSON.parse(
   await fs.readFile(
@@ -133,7 +138,7 @@ if (ctaCaptionEndMs > durationMs + 250) {
 }
 
 let tiktokBaseScenes = null;
-if (platform === "tiktok") {
+if (platform) {
   const baseEpisode = await readJson(path.join(reviewDir(id), "episode.json"));
   tiktokBaseScenes = baseEpisode.scenes;
   if (baseEpisode.captionSource !== "gemini-word-timestamps" || !baseEpisode.captions?.length || !baseEpisode.audioSrc) {
@@ -343,7 +348,7 @@ const audioFilename = `voice${path.extname(audioPath).toLowerCase()}`;
 const destinationAudio = path.join(assetFolder, audioFilename);
 await fs.copyFile(audioPath, destinationAudio);
 const importedCaptionsPath = path.join(folder, `gemini-word-timestamps${captionsExtension}`);
-if (platform === "tiktok") {
+if (platform) {
   const vttTime = (ms) => {
     const value = Math.max(0, Math.round(ms));
     const hours = Math.floor(value / 3_600_000);

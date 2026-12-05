@@ -144,6 +144,28 @@ export function getPlatformCtaStatus(lab, platform) {
   };
 }
 
+/** Existing separate-ending review pipeline: TikTok retains its universal
+ * ending; RU Threads only needs new speech on ordinary lessons. */
+export function assertSeparateCtaReview(episode,platform,{variant=false}={}) {
+  if(!["tiktok","threads"].includes(platform))throw Error("Unsupported separate CTA review platform");
+  if(platform==="threads" && (episode?.languageCode!=="ru-RU" ||
+      episode?.contentIdentity?.type!=="lesson" || episode.ctaEnding!==undefined ||
+      (variant && episode.ctaPlatform!==platform)))
+    throw Error("Threads separate CTA review requires a current RU lesson");
+  return true;
+}
+
+/** The owner-approved link belongs in actual post text, never just video pixels.
+ * Reuse the canonical lab URL and existing caption/post file path. */
+export function threadsLessonPostText(episode,lab) {
+  assertSeparateCtaReview(episode,"threads",{variant:true});
+  const state=getPlatformCtaStatus(lab,"threads");
+  if(!state.readyForDraft || episode.cta!==state.copy)throw Error("Threads CTA must match approved wording");
+  const content="Учи китайский на реальных жизненных примерах с HSK AI.\n\n"+state.postUrl;
+  if([...content].length>500)throw Error("Threads post text exceeds 500 characters");
+  return content;
+}
+
 export function preparePlatformCtaDraft(baseEpisode, lab, platform) {
   const status = getPlatformCtaStatus(lab, platform);
   if (!status.readyForDraft) {
