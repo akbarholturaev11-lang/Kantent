@@ -208,7 +208,7 @@ export function reconcileProviderReadbacks(registry, readbacks) {
       throw Error(`Verified publishedAt and checkedAt are required for ${id}.`);
     if (Date.parse(r.checkedAt) < Date.parse(r.publishedAt))
       throw Error(`Readback for ${id} predates publication.`);
-    if (typeof r.platformPostUrl !== "string" || !/^https:\/\/(www\.)?(instagram\.com|youtube\.com|tiktok\.com|facebook\.com)\//.test(r.platformPostUrl))
+    if (typeof r.platformPostUrl !== "string" || !/^https:\/\/(www\.)?(instagram\.com|youtube\.com|tiktok\.com|facebook\.com|threads\.net|threads\.com)\//.test(r.platformPostUrl))
       throw Error(`Verified native platform URL required for ${id}.`);
     if (typeof r.providerEndpoint !== "string" || !r.providerEndpoint.trim())
       throw Error(`Provider endpoint required for ${id}.`);

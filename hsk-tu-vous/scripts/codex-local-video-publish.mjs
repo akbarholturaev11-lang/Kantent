@@ -26,7 +26,7 @@ const WORKFLOW = "zernio-codex-local-publish.yml";
 const PROJECT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPOSITORY_ROOT = path.resolve(PROJECT_ROOT, "..");
 const REVIEW_ROOT = path.join(PROJECT_ROOT, "review");
-const PLATFORMS = new Set(["instagram", "youtube", "tiktok", "facebook"]);
+const PLATFORMS = new Set(["instagram", "youtube", "tiktok", "facebook", "threads"]);
 const LOCAL_TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00$/;
 
 function parseFlags(args) {
@@ -180,6 +180,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   if (!reconcileRequestId)
     await assertNoDuplicatePublication(reviewDir, status, episode.id, platform, account.accountId, platformStatus.videoSha256);
   const postSha256 = sha256(postBytes);
+  if(platform==="threads"&&platformStatus.postSha256!==postSha256)throw Error("Threads exact reviewed post hash changed");
   const postPreviewBase64 = postBytes.toString("base64");
   if (postPreviewBase64.length > 48_000)
     throw Error("Exact post preview exceeds the safe workflow input size; shorten its internal preview before dispatch.");

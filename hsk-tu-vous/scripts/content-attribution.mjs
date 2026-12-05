@@ -23,7 +23,7 @@ export function validateContentIdentity(value) {
  return errors;
 }
 /** Platforms whose verified Zernio publications are tracked (RU Facebook is posted by hand and has no receipt). */
-export const TRACKED_PLATFORMS=['instagram','youtube','tiktok','facebook'];
+export const TRACKED_PLATFORMS=['instagram','youtube','tiktok','facebook','threads'];
 const postIdPattern=/^[A-Za-z0-9_-]{6,100}$/;
 export const normalizeUsername=value=>typeof value==='string'?value.trim().replace(/^@/,''):value;
 /**
@@ -45,7 +45,7 @@ export function validatePublicationMapping(mapping) {
   mapping?.source?.provider!=='Zernio'||typeof mapping?.source?.endpoint!=='string'||!mapping.source.endpoint.trim())
   errors.push('publication mapping needs exact approved media, account, verified Zernio post ID/status and provenance');
  if(mapping?.coverSha256!==undefined || mapping?.coverDelivery!==undefined) {
-  if(!hash.test(mapping?.coverSha256??'') || mapping?.coverDelivery!=='submitted-not-platform-verified')
+  if(!hash.test(mapping?.coverSha256??'') || mapping?.coverDelivery!==(mapping?.platform==="threads"?"review-only-not-platform-supported":"submitted-not-platform-verified"))
    errors.push('cover receipt needs exact SHA-256 and submitted-not-platform-verified status');
  }
  return errors;

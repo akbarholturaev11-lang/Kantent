@@ -69,11 +69,12 @@ test("Tajik destination can only receive an approved Tajik Instagram video",()=>
  assert.equal(selectApprovedArtifact(manifest,a).videoRel,"tg/instagram/video.mp4");
  assert.deepEqual(publicationBody(a,"https://media.zernio.com/temp/tg.mp4").platforms[0].platformSpecificData,{shareToFeed:false,isAiGenerated:true});
 });
-test("Facebook videos are prepared in both languages but Zernio publishing is TJ-only",()=>{
+test("Facebook publishing binds the distinct RU and TJ accounts",()=>{
  const ru={...fields,platform:"facebook",accountId:env.ZERNIO_RU_FACEBOOK_ACCOUNT_ID};
  const tg={...fields,language:"tg",platform:"facebook",accountId:env.ZERNIO_TG_FACEBOOK_ACCOUNT_ID,
    content:"Видео дар бораи дарси имрӯза"};
- assert.throws(()=>validateApprovedIntent(ru,env),/Zernio publishing is disabled for ru\/facebook/);
+ assert.equal(validateApprovedIntent(ru,env).target.accountId,env.ZERNIO_RU_FACEBOOK_ACCOUNT_ID);
+ assert.throws(()=>validateApprovedIntent({...ru,accountId:env.ZERNIO_TG_FACEBOOK_ACCOUNT_ID},env),/exactly match/);
  assert.equal(validateApprovedIntent(tg,env).target.accountId,env.ZERNIO_TG_FACEBOOK_ACCOUNT_ID);
 });
 test("YouTube settings must be explicitly selected and match YouTube route",()=>{
@@ -173,4 +174,24 @@ test("encrypted local ticket binds both media URLs, both hashes, and cover size"
  const envelope=encryptTicket(payload,keys.publicKeyBase64);
  assert.equal(JSON.stringify(envelope).includes(coverUrl),false);
  assert.deepEqual(decryptTicket(envelope,keys.privateKeyPem),payload);
+});
+
+test("Threads exact owner approval, RU account, limits and documented single-video payload",async()=>{
+ const {finalCoverDelivery}=await import("./zernio-publication-core.mjs");
+ const raw={...fields,platform:"threads",accountId:"6b0e4c4607c1f06a91c319ed",content:"Урок\n\nhttps://hskai.app/download?utm_source=threads&utm_medium=social&utm_campaign=organic"};
+ const a=validateApprovedIntent(raw,env);
+ assert.equal(a.target.credentialGroup,"ru-facebook-threads");
+ assert.throws(()=>validateApprovedIntent({...raw,language:"tg"},env));
+ assert.throws(()=>validateApprovedIntent({...raw,content:"a".repeat(501)},env));
+ const copy=structuredClone(manifest);
+ copy.languages.ru.threads={...copy.languages.ru.instagram,video:"ru/threads/video.mp4",durationSec:45,bytes:12000};
+ assert.equal(selectApprovedArtifact(copy,a).videoRel,"ru/threads/video.mp4");
+ assert.throws(()=>selectApprovedArtifact({...copy,episodeId:"expert-fixture"},a),/Expert must use/);
+ copy.languages.ru.threads.durationSec=301;assert.throws(()=>selectApprovedArtifact(copy,a),/duration and size/);
+ const cover={coverSha256:"c".repeat(64),coverBytes:10000};
+ const payload=publicationBody({...a,...cover},"https://media.zernio.com/temp/video.mp4","https://media.zernio.com/temp/cover.jpg");
+ assert.deepEqual(payload.mediaItems,[{type:"video",url:"https://media.zernio.com/temp/video.mp4"}]);
+ assert.deepEqual(payload.platforms,[{platform:"threads",accountId:raw.accountId}]);
+ assert.equal(payload.content,raw.content);
+ assert.equal(finalCoverDelivery("threads"),"review-only-not-platform-supported");
 });

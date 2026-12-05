@@ -15,7 +15,7 @@ import {
 } from "./zernio-approved-publish.mjs";
 import {
   validateApprovedIntent, publicationBody, safeSignedUploadUrl, validateCoverIdentity,
-  parseZernioPostReply,
+  parseZernioPostReply,finalCoverDelivery,
 } from "./zernio-publication-core.mjs";
 import { zernioRoute, zernioTargetAccount } from "./video-credentials.mjs";
 import {publicationVersionFields,requireExpertPublicationGate,expertIntentHash} from "./expert-publication.mjs";
@@ -359,7 +359,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
   const rawId = created.data?.post?._id ?? created.data?.post?.id ?? null;
   if (!/^[a-f0-9]{24}$/.test(rawId ?? ""))
     throw Error("Zernio create response did not return a real post ID. Check Zernio before retrying.");
-  await writeReceipt({ ...receiptBase, state: "post-created-awaiting-verification", coverDelivery:"submitted-not-platform-verified",
+  await writeReceipt({ ...receiptBase, state: "post-created-awaiting-verification", coverDelivery:finalCoverDelivery(approval.platform),
     postId: rawId, reportedStatus: created.data?.post?.status ?? null }, env);
   const stopAt = Date.now() + 120_000;
   let readbackPost;
@@ -383,7 +383,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
     post: { ...readbackPost, status: readbackPost?.status ?? readbackStatus },
   }, approval);
   const receipt = {
-    ...receiptBase, coverDelivery:"submitted-not-platform-verified", state: verified.status, postId: verified.postId,
+    ...receiptBase, coverDelivery:finalCoverDelivery(approval.platform), state: verified.status, postId: verified.postId,
     zernioPostId: verified.zernioPostId,
     platformStatus: verified.platformStatus,
     platformPostId: verified.platformPostId, platformPostUrl: verified.platformPostUrl,

@@ -11,7 +11,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { zernioRoute } from "./video-credentials.mjs";
 import {
   validateApprovedIntent,selectApprovedArtifact,publicationBody,assertCoverBytes,
-  deterministicPostKey,safeSignedUploadUrl,parseZernioPostReply,artifactAbsolutePath,
+  deterministicPostKey,safeSignedUploadUrl,parseZernioPostReply,artifactAbsolutePath,finalCoverDelivery,
 } from "./zernio-publication-core.mjs";
 
 export const API_ROOT = "https://zernio.com/api/v1";
@@ -242,7 +242,7 @@ export async function executeApprovedPublication(root,env=process.env) {
   const rawId=created.data?.post?._id??created.data?.post?.id??null;
   if(!/^[a-f0-9]{24}$/.test(rawId??""))
     throw Error("Zernio create response did not return a real post ID. Check Zernio before retrying.");
-  await writeReceipt({...safeReceipt,state:"post-created-awaiting-verification",coverDelivery:"submitted-not-platform-verified",
+  await writeReceipt({...safeReceipt,state:"post-created-awaiting-verification",coverDelivery:finalCoverDelivery(approval.platform),
     postId:rawId,zernioPostId:rawId,reportedStatus:created.data?.post?.status??null},env);
   // A 2xx or transient `publishing` response is not completion; verify this exact
   // post/account with GET until the approved mode reaches a terminal state.
@@ -264,7 +264,7 @@ export async function executeApprovedPublication(root,env=process.env) {
     await delay(5_000);
   }
   const validated=parseZernioPostReply({post:{...fromGet,status:fromGet?.status??readbackStatus}},approval);
-  const receipt={...safeReceipt,coverDelivery:"submitted-not-platform-verified",state:validated.status,postId:validated.postId,
+  const receipt={...safeReceipt,coverDelivery:finalCoverDelivery(approval.platform),state:validated.status,postId:validated.postId,
     zernioPostId:validated.zernioPostId,platformPostId:validated.platformPostId,
     platformPostUrl:validated.platformPostUrl,publishedAt:validated.publishedAt,
     scheduledFor:validated.scheduledFor,platformStatus:validated.platformStatus,

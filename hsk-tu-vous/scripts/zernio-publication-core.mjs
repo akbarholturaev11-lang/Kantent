@@ -33,7 +33,7 @@ export function validateApprovedIntent(raw, env = process.env, now = Date.now())
   if (!SHA256.test(videoSha256 ?? "") || !SHA256.test(postSha256 ?? ""))
     throw Error("Owner must supply exact 64-character video and post preview SHA-256 hashes.");
   const content = String(raw.content ?? "");
-  if (content !== content.trim() || !content || content.length > (platform === "youtube" ? 5000 : 2200) ||
+  if (content !== content.trim() || !content || [...content].length > (platform === "youtube" ? 5000 : platform==="threads"?500:2200) ||
       /пакет готов к ручной проверке|баста барои баррасии дастӣ|package ready for manual review/iu.test(content)) {
     throw Error("Approved post caption is empty, contains internal review labels or exceeds target length.");
   }
@@ -133,6 +133,8 @@ export function assertCoverBytes(bytes, identity) {
   return approved;
 }
 export function selectApprovedArtifact(manifest, approval) {
+  if(approval.target?.expertDuplicate || /^expert-/u.test(manifest?.episodeId??""))
+    throw Error("Expert must use its exact local CTA-free approval path, not the legacy CTA artifact publisher");
   if (manifest?.schemaVersion !== 1 || manifest?.published !== false ||
       manifest?.publicationAuthorized !== false ||
       manifest?.state !== "rendered-pending-owner-approval" ||
@@ -141,6 +143,9 @@ export function selectApprovedArtifact(manifest, approval) {
     throw Error("Untrusted or altered review manifest.");
   }
   const artifact = manifest.languages?.[approval.language]?.[approval.platform];
+  if(approval.platform==="threads"&&(!Number.isFinite(artifact?.durationSec)||artifact.durationSec>300||
+      !Number.isInteger(artifact?.bytes)||artifact.bytes>1_000_000_000))
+    throw Error("Threads requires a verified single video within the provider duration and size limits");
   if (!artifact || artifact.video !== approval.language + "/" + approval.platform + "/video.mp4" ||
       artifact.sha256 !== approval.videoSha256 ||
       artifact.postSha256 !== approval.postSha256 ||
@@ -184,7 +189,9 @@ export function publicationBody(approval, publicUrl, coverUrl) {
       body.platforms[0].platformSpecificData = { ...approval.settings, instagramThumbnail: url.toString() };
     else if (approval.platform === "tiktok") body.tiktokSettings.video_cover_image_url = url.toString();
     else if (["youtube", "facebook"].includes(approval.platform)) body.mediaItems[0].thumbnail = url.toString();
-    else throw Error("Unsupported cover platform.");
+    // Threads video payload has no documented custom-cover parameter.
+    // The local review cover remains hash-verified but is never submitted.
+    else if(approval.platform!=="threads")throw Error("Unsupported cover platform.");
   }
   if (approval.mode === "draft") body.isDraft = true;
   else if (approval.mode === "now") body.publishNow = true;
@@ -192,9 +199,14 @@ export function publicationBody(approval, publicUrl, coverUrl) {
   return body;
 }
 
+export function finalCoverDelivery(platform) {
+  return platform==="threads"?"review-only-not-platform-supported":"submitted-not-platform-verified";
+}
+
 export function deterministicPostKey(manifest, approval) {
   const data = [manifest.episodeId, approval.runId, approval.language, approval.platform,
-    approval.videoSha256, approval.postSha256, approval.content, approval.mode, approval.scheduledFor,JSON.stringify(approval.settings)].join("\n");
+    approval.videoSha256, approval.postSha256, approval.content, approval.mode, approval.scheduledFor,JSON.stringify(approval.settings),
+    ...(approval.target?.credentialGroup==="ru-facebook-threads"?[approval.target.accountId]:[])].join("\n");
   return "hsk-" + createHash("sha256").update(data).digest("hex").slice(0,56);
 }
 
@@ -242,7 +254,7 @@ export function parseZernioPostReply(value, approval) {
 }
 
 export function artifactAbsolutePath(root, relative) {
-  const allowed = /^[a-z]{2}\/(?:instagram|youtube|tiktok|facebook)\/(?:video\.mp4|post\.md|captions\.srt|cover\.jpg)$/;
+  const allowed = /^[a-z]{2}\/(?:instagram|youtube|tiktok|facebook|threads)\/(?:video\.mp4|post\.md|captions\.srt|cover\.jpg)$/;
   if (!allowed.test(relative)) throw Error("Unexpected artifact path");
   const resolved=path.resolve(root,relative);
   if (!resolved.startsWith(path.resolve(root)+path.sep))throw Error("Artifact escaped its root");
