@@ -26,6 +26,7 @@ export const ZERNIO_SECRET_NAMES = Object.freeze({
   "tiktok-telegram": ["ZERNIO_TIKTOK_TELEGRAM_API_KEY"],
   "tiktok-facebook": ["ZERNIO_TIKTOK_FACEBOOK_API_KEY"],
   "ru-facebook-threads": ["ZERNIO_RU_FACEBOOK_THREADS_API_KEY"],
+  "ru-expert": ["ZERNIO_RU_EXPERT_API_KEY"],
 });
 export const SOCIAL_CONNECTION_GROUPS = Object.freeze(Object.keys(ZERNIO_SECRET_NAMES));
 
@@ -123,22 +124,30 @@ export function enabledVideoPlatforms(language) {
   return [...platforms];
 }
 
-export function zernioTargetAccount(language, platform, env = process.env) {
-  const destination = PUBLICATION_DESTINATIONS.videoDestinations?.[language]?.platforms?.[platform];
+export function expertDuplicateDestination(language,platform,accountId) {
+  const config=PUBLICATION_DESTINATIONS.expertDuplicateDestinations;
+  const destination=config?.language===language?config.platforms?.[platform]:null;
+  return destination?.verifiedAccountId===accountId?destination:null;
+}
+
+export function zernioTargetAccount(language, platform, env = process.env, accountId) {
+  const duplicate=expertDuplicateDestination(language,platform,accountId);
+  const destination = duplicate ?? PUBLICATION_DESTINATIONS.videoDestinations?.[language]?.platforms?.[platform];
   if (!destination || destination.ownerAuthorized !== true || typeof destination.account !== "string")
     throw Error("Zernio " + language + "/" + platform + " is not an owner-authorized video destination.");
   const verified = destination.verifiedAccountId;
   const credentialGroup = destination.credentialGroup;
   if (!/^[a-f0-9]{24}$/.test(verified ?? "") || !ZERNIO_SECRET_NAMES[credentialGroup])
     throw Error("No verified Zernio account ID/credential group for " + language + "/" + platform);
-  const variable = "ZERNIO_" + language.toUpperCase() + "_" + platform.toUpperCase() + "_ACCOUNT_ID";
+  if(accountId && accountId!==verified)throw Error("Requested account differs from verified owner account map");
+  const variable = "ZERNIO_" + language.toUpperCase() + (duplicate?"_EXPERT_":"_") + platform.toUpperCase() + "_ACCOUNT_ID";
   const configured = typeof env[variable] === "string" ? env[variable].trim() : "";
   // Public account IDs (not API secrets) are bound to the owner's canonical map.
   // An Actions Variable may override only if it exactly matches the verified ID.
   if (configured && configured !== verified)
     throw Error(variable + " conflicts with the verified owner account map; refuse cross-language posting.");
   return { language, platform, accountId: verified, variable, expectedUsername: destination.account,
-    credentialGroup };
+    credentialGroup, ...(duplicate?{expertDuplicate:true}:{}) };
 }
 
 export function assertZernioPublishingAuthorized(language, platform) {
@@ -151,8 +160,8 @@ export function assertZernioPublishingAuthorized(language, platform) {
  * RU TikTok and TG Telegram are in one connection. TG TikTok and Facebook
  * are in another connection. Neither key may silently fall back to RU/TG primary.
  */
-export function zernioRoute(language, env = process.env, platform = "instagram") {
-  const destination = zernioTargetAccount(language, platform, env);
+export function zernioRoute(language, env = process.env, platform = "instagram",accountId) {
+  const destination = zernioTargetAccount(language, platform, env,accountId);
   const group = destination.credentialGroup;
   const names = ZERNIO_SECRET_NAMES[group];
   const matching = names.filter((name) => typeof env[name] === "string" && env[name].trim());

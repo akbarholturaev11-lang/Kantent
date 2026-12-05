@@ -179,3 +179,14 @@ test("RU Threads review destination has no TJ or automatic REST publication rout
  assert.throws(()=>zernioTargetAccount("tg","threads",{}),/not an owner-authorized/);
  assert.throws(()=>assertZernioPublishingAuthorized("ru","threads"),/publishing is disabled/);
 });
+
+test("new Expert destinations are exact secondary accounts, never primary or TG routes",()=>{
+ const id="6b145c28edc5856a8dab2afe",env={ZERNIO_RU_EXPERT_API_KEY:"fixture-expert",ZERNIO_RU_API_KEY:"fixture-primary"};
+ assert.equal(zernioTargetAccount("ru","instagram",env).accountId,"6a411e989d9472faae10a430");
+ assert.equal(zernioTargetAccount("ru","instagram",env,id).expertDuplicate,true);
+ assert.equal(zernioRoute("ru",env,"instagram",id).group,"ru-expert");
+ assert.throws(()=>zernioRoute("ru",{ZERNIO_RU_API_KEY:"primary"},"instagram",id),/No Zernio API key for ru-expert/);
+ assert.throws(()=>zernioTargetAccount("tg","instagram",env,id),/differs/);
+ assert.throws(()=>zernioTargetAccount("ru","tiktok",env,id),/differs/);
+ assert.equal(zernioTargetAccount("ru","tiktok",env,"6b145e03f40382cce6b48cc2").credentialGroup,"ru-expert");
+});

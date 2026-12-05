@@ -152,5 +152,32 @@
     ],
     "media": "One minimal original 4:3 photo/PNG/JPEG verified on immutable public GitHub RAW link; use language-neutral image for all or localized variants if image contains language-specific writing. No Adobe temporary URLs.",
     "delivery": "Read current main and actual 72h changes; match exact Zernio account and language; verify image/media+caption and de-dupe per account; publish only supported Feed/photo posts; verify remote post ID/status; skip failures without crossposting."
+  },
+  "expertDuplicateDestinations": {
+    "language": "ru",
+    "contentType": "expert",
+    "delayHours": {
+      "min": 24,
+      "preferred": 30,
+      "max": 36
+    },
+    "source": "Same-platform verified actual published primary RU Expert receipt with exact video hash; no paid generation or second render",
+    "platforms": {
+      "instagram": {
+        "account": "@hskai_app",
+        "verifiedAccountId": "6b145c28edc5856a8dab2afe",
+        "credentialGroup": "ru-expert",
+        "ownerAuthorized": true,
+        "zernioPublishingAuthorized": false
+      },
+      "tiktok": {
+        "account": "@akbarshoh244",
+        "verifiedAccountId": "6b145e03f40382cce6b48cc2",
+        "credentialGroup": "ru-expert",
+        "ownerAuthorized": true,
+        "zernioPublishingAuthorized": false
+      }
+    },
+    "notes": "Separate account-only destinations, not additional render variants or normal video/news targets. Owner requested delayed format-4 reposts. Existing Expert gates and exact preview must still pass; no actual scheduling while PR is draft."
   }
 }
