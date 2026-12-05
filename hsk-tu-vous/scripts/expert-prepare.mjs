@@ -7,7 +7,7 @@ import {lessonArtPreflight} from "./review-lesson-art.mjs";
 import {hasCurrentImportedVoice} from "./voice-import-state.mjs";
 import {verifyExpertAudition} from "./expert-audition.mjs";
 import {requirePlatformPackage} from "./platform-exports.mjs";
-import {APPROVED_PUBLICATION_PLATFORMS} from "./publication-policy.mjs";
+import {enabledVideoPlatforms} from "./video-credentials.mjs";
 
 const protectedStages=new Set(["owner-approved-for-zernio-publishing","zernio-publication-recorded","zernio-published","zernio-scheduled","zernio-publication-processing","zernio-publication-partial","zernio-publication-failed"]);
 
@@ -43,7 +43,7 @@ export async function prepareExpertLanguage({id,language,policy,loadEpisode,load
  }
  if(rendered.stage!=="rendered-pending-owner-approval")throw Error("Expert renderer did not complete preview");
  const platformPackages={};
- for(const platform of APPROVED_PUBLICATION_PLATFORMS)platformPackages[platform]=await checkPackage(episode,rendered,platform);
+ for(const platform of enabledVideoPlatforms(language))platformPackages[platform]=await checkPackage(episode,rendered,platform);
  return {stage:"ready-for-review",status:rendered,platformPackages,reviewFolder:reviewDir(id),publishing:"exact owner approval required; nothing published"};
 }
 

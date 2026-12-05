@@ -67,3 +67,8 @@ test("packageDir maps an advertisement to review/promos/<id>/<lang>", () => {
   assert.equal(packageDir(root, "ad-x", "ru", "instagram"), path.join(root, "review", "promos", "ad-x", "ru"));
   assert.equal(packageDir(root, "ad-x", "tg", "youtube"), path.join(root, "review", "promos", "ad-x", "tg", "youtube"));
 });
+
+test("weekly standing approval does not expand to new RU accounts",()=>{
+ for(const platform of ["facebook","threads"])
+  assert.throws(()=>postJson({date:"2026-12-06",language:"ru",platform}),/not covered by weekly standing approval/);
+});

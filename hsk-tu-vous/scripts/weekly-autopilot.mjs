@@ -111,6 +111,8 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
 
 /** The exact post JSON for the local Zernio publisher (caption = post.md up to its metadata footer). */
 export function postJson({ root = ROOT, date, language, platform }) {
+  if(platform==="threads"||(language==="ru"&&platform==="facebook"))
+    throw Error("New RU destination is not covered by weekly standing approval; exact owner preview required");
   const calendar = readJson(path.join(root, "content", "calendar.json"));
   const autopilot = readJson(path.join(root, "content", "weekly-autopilot.json"));
   const item = calendar.items.find((entry) => entry.date === date);

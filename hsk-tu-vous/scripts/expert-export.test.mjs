@@ -6,9 +6,9 @@ import {renderSharedPlatformVideos} from "./render-platform-videos.mjs";
 import {planVideoCover} from "./video-cover.mjs";
 import {cueTimelineSource} from "./cue-timeline.mjs";
 const base={id:"expert-export-fixture",kind:"expert",languageCode:"ru-RU",title:"Test",motionDesignStyle:"expert-editorial-v1",voiceTextHash:"test",scenes:["hook","body","end"].map(kind=>({id:kind,kind,headline:"Test",narration:"слово",durationFrames:30,expertShots:[{id:kind,cueText:"слово",assetPath:"lesson-art/expert-export-fixture/"+kind+".jpg",focalSubject:"book",action:"open"}]}))};
-test("four identical CTA-free packages, zero experiments, cover from real shot",async()=>{
+test("five identical RU CTA-free packages, zero experiments, cover from real shot",async()=>{
  const {episodes,registrations}=prepareExportEpisodes(base,null);
- assert.deepEqual(Object.keys(episodes).sort(),["facebook","instagram","tiktok","youtube"]);assert.deepEqual(registrations,[]);
+ assert.deepEqual(Object.keys(episodes).sort(),["facebook","instagram","threads","tiktok","youtube"]);assert.deepEqual(registrations,[]);
  for(const e of Object.values(episodes))assert.deepEqual(e,base);
  const identity=expertExportIdentity(base);assert.equal(identity.endingPolicy,"no-cta");assert.equal(identity.ctaExperimentId,undefined);
  assert.notEqual(expertExportIdentity({...base,title:"changed"}).contentVersionId,identity.contentVersionId);

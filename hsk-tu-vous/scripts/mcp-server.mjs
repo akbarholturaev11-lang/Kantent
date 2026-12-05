@@ -17,7 +17,9 @@ import { meaningVisualPreflight } from "./meaning-visual-preflight.mjs";
 import {prepareCodexMotionKitTestBrief} from "./codex-motionkit-test.mjs";
 import {prepareCodexSoundKitTestBrief} from "./codex-soundkit-test.mjs";
 import { suggestSemanticShots } from "./semantic-shot-adviser.mjs";
-import { CTA_PLATFORMS, getPlatformCtaStatus } from "./platform-cta.mjs";
+import { CTA_PLATFORMS, getPlatformCtaStatus, usesSeparateCtaVoice } from "./platform-cta.mjs";
+import {enabledVideoPlatforms} from "./video-credentials.mjs";
+import {keepVerifiedCtas} from "./cta-voice-library.mjs";
 import { requirePlatformPackage, requireApprovedPlatformPackages } from "./platform-exports.mjs";
 import {
   APPROVED_PUBLICATION_PLATFORMS,
@@ -1028,6 +1030,7 @@ export const createServer = () => {
         // Child renderer repeats the remote-main check immediately before rendering.
         const render = await runScript("render-episode.mjs", item.id);
         stages.push(render.script);
+        const separateErrors={};
         let tiktokError = null;
         try {
           const preparedTikTok = await runScript("prepare-tiktok-review.mjs", item.id);
@@ -1053,6 +1056,16 @@ export const createServer = () => {
         } catch (error) {
           tiktokError = error.message;
         }
+        if(usesSeparateCtaVoice(episode,"threads")&&enabledVideoPlatforms(activeLanguage()).includes("threads")){
+          try{
+            stages.push((await runScript("prepare-tiktok-review.mjs",item.id,"--platform","threads")).script);
+            const threadsEpisode=await readJson(path.join(folder,"threads","episode.json"));
+            if(!await hasCurrentImportedVoice(threadsEpisode,voiceProfile,{projectRoot:PROJECT_ROOT}))
+              stages.push((await runScript("generate-voice-gemini.mjs",item.id,"--platform","threads")).script);
+            await keepVerifiedCtas({language:activeLanguage(),episodeId:item.id});
+            stages.push((await runScript("render-tiktok-review.mjs",item.id,"--platform","threads")).script);
+          }catch(error){separateErrors.threads=error.message;}
+        }
 
         const renderedStatus = await readStatus(item.id);
         const renderedEpisode = await readJson(path.join(folder, "episode.json"));
@@ -1061,15 +1074,16 @@ export const createServer = () => {
         );
         const languageDestinations =
           destinations.videoDestinations?.[activeLanguage()]?.platforms ?? {};
-        const requiredPlatforms = APPROVED_PUBLICATION_PLATFORMS.filter(
+        const requiredPlatforms = enabledVideoPlatforms(activeLanguage()).filter(
           (platform) => languageDestinations[platform]?.ownerAuthorized === true,
         );
         const platformPackageErrors = {};
-        if (requiredPlatforms.length !== APPROVED_PUBLICATION_PLATFORMS.length) {
+        if (APPROVED_PUBLICATION_PLATFORMS.some(platform=>!requiredPlatforms.includes(platform))) {
           platformPackageErrors.destinationMap =
             "The canonical destination map does not authorize all four configured video platforms for this language.";
         }
         for (const platform of requiredPlatforms) {
+          if(separateErrors[platform]){platformPackageErrors[platform]=separateErrors[platform];continue;}
           if (platform === "tiktok" && tiktokError) {
             platformPackageErrors[platform] = tiktokError;
             continue;

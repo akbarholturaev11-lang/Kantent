@@ -14,7 +14,8 @@ import { keepVerifiedCtas } from "./cta-voice-library.mjs";
 import {prepareCodexMotionKitTestBrief} from "./codex-motionkit-test.mjs";
 import {prepareCodexSoundKitTestBrief} from "./codex-soundkit-test.mjs";
 import { requirePlatformPackage } from "./platform-exports.mjs";
-import { APPROVED_PUBLICATION_PLATFORMS } from "./publication-policy.mjs";
+import {enabledVideoPlatforms} from "./video-credentials.mjs";
+import {usesSeparateCtaVoice} from "./platform-cta.mjs";
 import {
   PROJECT_ROOT,
   CALENDAR_PATH,
@@ -132,16 +133,24 @@ const result = await prepareLanguagePackages(languages, async (language) => {
     tiktokEpisode.captions?.length;
   if (!hasTikTokVoice)
     runStage("generate-voice-gemini.mjs", "--platform", "tiktok");
+  const threadsSeparate=usesSeparateCtaVoice(episode,"threads")&&enabledVideoPlatforms(language).includes("threads");
+  if(threadsSeparate){
+    runStage("prepare-tiktok-review.mjs","--platform","threads");
+    const threadsEpisode=await readJson(path.join(folder,"threads","episode.json"));
+    if(!await hasCurrentImportedVoice(threadsEpisode,voiceProfile,{projectRoot:PROJECT_ROOT}))
+      runStage("generate-voice-gemini.mjs","--platform","threads");
+  }
   // Owner 2026-11-17: every verified CTA voice and its subtitles are kept, so the
   // next episode reuses them instead of voicing (and re-checking) them again.
   const ctas = await keepVerifiedCtas({ language, episodeId: item.id });
   if (ctas.failed.length) console.warn(`CTA voice could not be kept for ${ctas.failed.map((c) => c.platform ?? "main").join(", ")}; ` +
     "run node scripts/cta-voice-library.mjs --seed (content/WORKFLOW.md#reusable-cta-voice).");
   runStage("render-tiktok-review.mjs");
+  if(threadsSeparate)runStage("render-tiktok-review.mjs","--platform","threads");
   console.log("Пакет готов для ручной проверки: " + folder);
   const status = await readStatus(item.id);
   const renderedEpisode = await readJson(path.join(folder, "episode.json"));
-  for (const platform of APPROVED_PUBLICATION_PLATFORMS)
+  for (const platform of enabledVideoPlatforms(language))
     await requirePlatformPackage(renderedEpisode, status, platform, { requireCover: true });
   for (const [platform, exported] of Object.entries(status.platformPackages ?? {})) {
     console.log(`${platform}: ${exported.video}`);

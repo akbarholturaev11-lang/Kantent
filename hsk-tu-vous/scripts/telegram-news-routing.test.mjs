@@ -66,3 +66,9 @@ test("latest MAIN Facebook TJ-only Zernio rule and independent video owner gate 
   assert.equal(routes.newsPhotoDestinations.excluded.some(x=>x.includes("Russian Facebook")),true);
   assert.equal(routes.newsPhotoDestinations.excluded.some(x=>x.includes("video")),true);
 });
+
+test("new Threads route does not extend static news permission",()=>{
+ assert.equal(routes.videoDestinations.ru.platforms.threads.zernioPublishingAuthorized,false);
+ assert.equal(routes.videoDestinations.tg.platforms.threads,undefined);
+ assert.ok(!routes.newsPhotoDestinations.targets.some(x=>x.platform==="threads"));
+});

@@ -92,7 +92,7 @@ test("bounded Gemini fallback happens only on permitted failed standalone reques
 });
 
 test("owner-authorized social destinations stay mapped to the correct language and account", () => {
-  assert.deepEqual(enabledVideoPlatforms("ru"), ["instagram", "youtube", "tiktok", "facebook"]);
+  assert.deepEqual(enabledVideoPlatforms("ru"), ["instagram", "youtube", "tiktok", "facebook", "threads"]);
   assert.deepEqual(enabledVideoPlatforms("tg"), ["instagram", "youtube", "tiktok", "facebook"]);
   assert.throws(() => enabledVideoPlatforms("zh"));
   const env = {
@@ -171,4 +171,11 @@ test("RU Facebook migration refuses legacy shared-page override and wrong creden
  assert.throws(()=>zernioTargetAccount("ru","facebook",{ZERNIO_RU_FACEBOOK_ACCOUNT_ID:"6ae161de384955d3b3ff194b"}),/conflicts/);
  assert.throws(()=>zernioRoute("ru",{ZERNIO_TIKTOK_FACEBOOK_API_KEY:"old"},"facebook"),/No Zernio API key for ru-facebook-threads/);
  assert.throws(()=>assertZernioPublishingAuthorized("ru","facebook"),/publishing is disabled/);
+});
+
+test("RU Threads review destination has no TJ or automatic REST publication route",()=>{
+ assert.equal(zernioTargetAccount("ru","threads",{}).accountId,"6b0e4c4607c1f06a91c319ed");
+ assert.equal(zernioRoute("ru",{ZERNIO_RU_FACEBOOK_THREADS_API_KEY:"fixture"},"threads").group,"ru-facebook-threads");
+ assert.throws(()=>zernioTargetAccount("tg","threads",{}),/not an owner-authorized/);
+ assert.throws(()=>assertZernioPublishingAuthorized("ru","threads"),/publishing is disabled/);
 });
