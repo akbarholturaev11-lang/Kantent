@@ -18,6 +18,8 @@
 import { cameraFor, ILLUSTRATED_LAYOUT } from "./illustrated-layout.mjs";
 import { assertCueTimelineMatches } from "./cue-timeline.mjs";
 import { resolveMotionBeats } from "./motion-design-plan.mjs";
+import { resolvePromoCue } from "./promo-visual.mjs";
+import { compileExpertShots } from "./expert-presentation.mjs";
 
 const W = ILLUSTRATED_LAYOUT.width;
 const IMAGE_H = ILLUSTRATED_LAYOUT.sceneImageHeightPx;
@@ -36,14 +38,19 @@ export function proMotionActive(episode, policy) {
 
 /** Low-level composition review guard; file/package approval and output isolation
  * remain the caller's responsibility. Never inferred from a proposal or scene ID. */
-export function assertProMotionV2Review(episode, timeline, policy) {
+export function assertProMotionV2Review(episode, timeline, policy, expertPolicy) {
+  const promo = episode?.kind === "advertisement" && episode.motionDesignStyle === "minimalist-promo-v1";
+  const expert = episode?.kind === "expert" && episode.motionDesignStyle === "expert-editorial-v1";
+  const illustrated = proMotionActive(episode, policy);
   if (episode?.publishingStatus !== "pending-owner-review" ||
-      !proMotionActive(episode, policy) || episode.motionDesign !== true ||
+      !policy?.enabled || !(promo || expert || illustrated) ||
+      (!expert && episode.motionDesign !== true) ||
       episode.captionSource !== "gemini-word-timestamps" ||
       !/^[a-f0-9]{64}$/i.test(episode.audioSha256 ?? "") ||
       !episode.audioSrc || !timeline?.wordCues?.length)
-    throw Error("Professional Motion V2 requires an eligible unapproved illustrated review with imported voice");
+    throw Error("Professional Motion V2 requires an eligible unapproved review with imported voice");
   assertCueTimelineMatches(episode, timeline, 30);
+  const expertShots = expert ? compileExpertShots(episode, expertPolicy, 30) : null;
   for (const [index, scene] of episode.scenes.entries()) {
     const timed = timeline.scenes[index];
     const expected = resolveMotionBeats(scene, timeline.wordCues, 30, episode.languageCode);
@@ -52,8 +59,35 @@ export function assertProMotionV2Review(episode, timeline, policy) {
         timed.startMs !== (scene.startMs ?? null) || timed.endMs !== (scene.endMs ?? null) ||
         JSON.stringify(expected) !== JSON.stringify(timed.motionBeats))
       throw Error("Professional Motion V2 requires exact authored illustration/cue binding: " + scene.id);
+    if (promo && scene.kind !== "cta") {
+      if (!scene.promoVisual || !["illustration","product-capture"].includes(scene.promoVisual.type) ||
+          scene.promoVisual.limitations?.trim() || expected.length ||
+          JSON.stringify(resolvePromoCue(scene,timeline.wordCues,30,episode.languageCode)) !== JSON.stringify(timed.promoCue))
+        throw Error("Professional Motion V2 requires exact promo cue binding: " + scene.id);
+    }
+    if (expert && JSON.stringify(expertShots.get(scene.id)) !== JSON.stringify(timed.expertShots))
+      throw Error("Professional Motion V2 requires exact expert shot binding: " + scene.id);
   }
   return true;
+}
+
+/** Cue-bounded timing for existing promo screen motion. Reserve readable
+ * dwell time; never start the next genuine screen before the spoken cue. */
+export function promoMotionWindow(kind, cueFrame, durationFrames, settleFrames) {
+  if (!["entry","swipe-focus"].includes(kind) || ![cueFrame,durationFrames,settleFrames].every(Number.isFinite) ||
+      cueFrame<0 || durationFrames<=cueFrame || settleFrames<1)
+    throw Error("Invalid promo cue motion window");
+  const end = durationFrames-1;
+  const available = end-cueFrame;
+  const enterEnd = cueFrame+Math.min(settleFrames,Math.floor(available/3));
+  const focusEnd = kind==="swipe-focus" ? Math.min(end,enterEnd+Math.min(settleFrames,Math.floor(available/3))) : enterEnd;
+  return {start:cueFrame,enterEnd,focusEnd};
+}
+
+/** Expert hard cuts stay intact. Dense or headline-heavy shots are held
+ * steady for reading; longer shots retain the existing restrained zoom. */
+export function expertZoomTarget(span, hasHeadline, policy, fps=30) {
+  return !hasHeadline && span>=policy.shotTargetSec[0]*fps ? policy.zoomEnd : 1;
 }
 
 /** Damped spring step response (0 → 1, small overshoot when underdamped). */

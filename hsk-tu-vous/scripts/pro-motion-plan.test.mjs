@@ -8,7 +8,7 @@ import { cameraFor } from "./illustrated-layout.mjs";
 import { cueTimelineSource } from "./cue-timeline.mjs";
 import { resolveMotionBeats } from "./motion-design-plan.mjs";
 import {
-  PRO_SFX, assertProMotionV2Review, cameraAt, cardTokens, diffGraphicNodes, distinctCardBeats, formulaChips, lerpGraphicAttrs, lessonFocus,
+  PRO_SFX, assertProMotionV2Review, promoMotionWindow, expertZoomTarget, cameraAt, cardTokens, diffGraphicNodes, distinctCardBeats, formulaChips, lerpGraphicAttrs, lessonFocus,
   planProSfx, planSceneTransitions, planShots, planSlideThemes, planVisualModes, proMotionActive, slideFrameRanges, springProgress,
 } from "./pro-motion-plan.mjs";
 
@@ -267,4 +267,38 @@ test("isolated comparison uses identical source and encoding for V1/V2",async()=
     await assert.rejects(renderMotionComparisonPair({episode:{...episode,publishingStatus:"approved"},cueTimeline:timeline,workDir,execute}),/unapproved/);
     assert.equal(calls.length,2);
   }finally{fs.rmSync(workDir,{recursive:true,force:true});}
+});
+
+
+test("V2 promo movement starts on the cue and reserves a readable hold",()=>{
+ assert.deepEqual(promoMotionWindow("swipe-focus",20,90,20),{start:20,enterEnd:40,focusEnd:60});
+ assert.deepEqual(promoMotionWindow("entry",28,30,20),{start:28,enterEnd:28,focusEnd:28});
+ assert.throws(()=>promoMotionWindow("entry",30,30,20),/Invalid/);
+ const p=visual.expertPresentation;
+ assert.equal(expertZoomTarget(p.shotTargetSec[0]*30-1,false,p),1);
+ assert.equal(expertZoomTarget(150,true,p),1);
+ assert.equal(expertZoomTarget(150,false,p),p.zoomEnd);
+});
+
+test("V2 review validates actual promo and expert cues without changing their format",()=>{
+ const base=comparisonFixture().episode;
+ const promo={...base,kind:"advertisement",motionDesignStyle:"minimalist-promo-v1",
+   scenes:[{id:"hook",kind:"hook",narration:"слово",startMs:0,endMs:1000,durationFrames:30,
+     promoVisual:{type:"illustration",cueText:"слово",assetPath:"public/promo-art/example.jpg"}}]};
+ const makeTimeline=e=>({...comparisonFixture().timeline,episodeId:e.id,languageCode:e.languageCode,
+   cueSource:cueTimelineSource(e),scenes:[{sceneId:"hook",startMs:0,endMs:1000,motionBeats:[]}]});
+ const pt=makeTimeline(promo);
+ pt.scenes[0].promoCue=resolveMotionBeats({...promo.scenes[0],motionBeats:[{id:"promo-action",kind:"question",cueText:"слово"}]},promo.captions,30,promo.languageCode)[0];
+ assert.equal(assertProMotionV2Review(promo,pt,config,visual.expertPresentation),true);
+ const wrong=structuredClone(pt);wrong.scenes[0].promoCue.localFrame+=1;
+ assert.throws(()=>assertProMotionV2Review(promo,wrong,config,visual.expertPresentation),/promo cue/);
+ const expert={...base,id:"expert-fixture",kind:"expert",motionDesign:false,motionDesignStyle:"expert-editorial-v1",
+   scenes:[{id:"hook",kind:"hook",narration:"слово",startMs:0,endMs:1000,durationFrames:30,
+     expertShots:[{id:"one",cueText:"слово",assetPath:"lesson-art/expert-fixture/a.jpg",focalSubject:"student",action:"reading"}]}]};
+ const et=makeTimeline(expert);
+ et.scenes[0].expertShots=[{id:"one",assetPath:"lesson-art/expert-fixture/a.jpg",headline:undefined,startFrame:0}];
+ assert.equal(assertProMotionV2Review(expert,et,config,visual.expertPresentation),true);
+ const bad=structuredClone(et);bad.scenes[0].expertShots[0].startFrame=1;
+ assert.throws(()=>assertProMotionV2Review(expert,bad,config,visual.expertPresentation),/expert shot binding/);
+ assert.throws(()=>assertProMotionV2Review({...expert,cta:"HSK"},et,config,visual.expertPresentation),/CTA-free/);
 });

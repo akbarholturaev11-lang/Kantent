@@ -1012,6 +1012,7 @@ const ToneContour: React.FC<{
 
 const LessonSlide: React.FC<{
   episodeId: string;
+  motionVersion?:1|2;
   scene: LessonScene;
   index: number;
   sceneCount: number;
@@ -1028,7 +1029,7 @@ const LessonSlide: React.FC<{
   motionDesignStyle?: string;
   illustratedLesson?: boolean;
   proMotion?: { transitionIn: SceneTransition | null; transitionOut: SceneTransition | null; focus: { hanzi: string; pinyin: string | null } | null; theme?: string; motionVersion?: 1 | 2 };
-}> = ({ episodeId, scene, index, sceneCount, durationFrames, timelineStartMs, captions, semanticScene, motionBeats = [], promoCue, expertShots, motionKitScene, useLegacySfx = true, motionDesignEnabled = false, motionDesignStyle, illustratedLesson, proMotion }) => {
+}> = ({ episodeId, motionVersion=1, scene, index, sceneCount, durationFrames, timelineStartMs, captions, semanticScene, motionBeats = [], promoCue, expertShots, motionKitScene, useLegacySfx = true, motionDesignEnabled = false, motionDesignStyle, illustratedLesson, proMotion }) => {
   // A semantic scene must be bound to a compiled, exact-cue timeline.
   if (scene.semanticShot && (!semanticScene || semanticScene.sceneId !== scene.id))
     throw new Error("Semantic scene missing a matching audio-cue timeline: " + scene.id);
@@ -1039,14 +1040,14 @@ const LessonSlide: React.FC<{
   const narratedBeats = motionBeats;
   if(motionDesignStyle===visualSystem.expertPresentation.styleId) {
     if(!expertShots?.length)throw Error("Expert scene missing verified shot cues");
-    return <ExpertScene shots={expertShots} frame={frame} durationFrames={durationFrames}/>;
+    return <ExpertScene shots={expertShots} frame={frame} durationFrames={durationFrames} motionVersion={motionVersion}/>;
   }
   if (motionDesignStyle==="explain-actions-v1" && scene.kind!=="cta") validateActionLesson({scenes:[scene]});
   if (narratedBeats.length && (!motionDesign || !["le-context-v1","explain-actions-v1"].includes(motionDesignStyle??"")))
     throw new Error("Narrated beats need a supported explicit motion style.");
   if(scene.promoVisual) {
     if (!promoCue) throw new Error("Promo visual is missing its canonical word-cue timeline: " + scene.id);
-    return <PromoScene visual={scene.promoVisual} frame={frame} cueFrame={promoCue.localFrame} durationFrames={durationFrames} first={index===0}/>;
+    return <PromoScene visual={scene.promoVisual} frame={frame} cueFrame={promoCue.localFrame} durationFrames={durationFrames} first={index===0} motionVersion={motionVersion}/>;
   }
   // Professional motion (content/EDITING_SPEC.md#professional-motion-system):
   // the illustrated art carries its own scene transition; text never fades.
@@ -1412,7 +1413,7 @@ const ProFinish: React.FC = () => <FilmFinish frame={useCurrentFrame()}/>;
 const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPlan, soundKitRenderPlan, motionVersion = 1, captionSections: variantCaptionSections, semanticTimeline: legacySemanticTimeline }) => {
   const { durationInFrames } = useVideoConfig();
   if (motionVersion !== 1 && motionVersion !== 2) throw Error("Unsupported professional motion version");
-  if (motionVersion === 2) assertProMotionV2Review(episode, cueTimeline, PRO);
+  if (motionVersion === 2) assertProMotionV2Review(episode, cueTimeline, PRO, visualSystem.expertPresentation);
   else if (cueTimeline) assertCueTimelineMatches(episode, cueTimeline, FPS);
   if (soundKitRenderPlan) {
     if (!cueTimeline) throw Error("SoundKit P4 cannot render without real imported word-cue timeline");
@@ -1485,6 +1486,7 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
         >
           <LessonSlide
             episodeId={episode.id}
+            motionVersion={motionVersion}
             scene={scene}
             index={index}
             sceneCount={episode.scenes.length}
