@@ -183,3 +183,13 @@ test('each post carries its content-type goal and goal metrics (owner rule 2026-
  assert.equal(deriveMetrics({...source(),content:undefined}).goal,null);
  const bad=structuredClone(serial);bad.metrics.follows=-1;assert.ok(validateObservation(bad).includes('invalid metric follows'));
 });
+
+test("Threads video observations retain missing metrics as unknown and exclude text posts",async()=>{
+ const {validateObservation,deriveMetrics}=await import("./feedback-analyzer.mjs");
+ const o={platform:"threads",accountUsername:"hskai.app",platformPostId:"test123456",mediaType:"video",publishedAt:"2026-12-01T00:00:00Z",observedAt:"2026-12-02T00:00:00Z",window:"lifetime",source:{provider:"Zernio",endpoint:"posts_list",syncedAt:"2026-12-02T00:00:00Z"},metrics:{views:100,likes:5,comments:1,shares:1}};
+ assert.deepEqual(validateObservation(o),[]);
+ assert.equal(deriveMetrics(o).averageWatchRatio,null);
+ assert.equal(deriveMetrics(o).savesPer1000Views,null);
+ assert.ok(validateObservation({...o,mediaType:"text"}).length);
+ const {mediaType,...unknown}=o;assert.ok(validateObservation(unknown).length);
+});

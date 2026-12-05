@@ -72,3 +72,16 @@ test("weekly standing approval does not expand to new RU accounts",()=>{
  for(const platform of ["facebook","threads"])
   assert.throws(()=>postJson({date:"2026-12-06",language:"ru",platform}),/not covered by weekly standing approval/);
 });
+
+test("existing weekly plan proposes only a delayed identical RU Expert duplicate",async()=>{
+ const {expertDuplicateProposals}=await import("./weekly-autopilot.mjs");
+ const hash="a".repeat(64),id="expert-fixture",primary={content:{id,type:"expert",language:"ru",sourceHash:hash},platform:"instagram",accountId:"6a411e989d9472faae10a430",accountUsername:"hskai.app",zernioPostId:"1".repeat(24),platformPostId:"123456789",videoSha256:hash,approvedVideoSha256:hash,contentHash:hash,contentVersionId:id+"-"+hash.slice(0,24),endingPolicy:"no-cta",status:"published",publishedAt:"2026-12-05T00:00:00Z",approvedAt:"2026-12-04T00:00:00Z",verifiedAt:"2026-12-05T01:00:00Z",source:{provider:"Zernio",endpoint:"posts.get"}};
+ const config={language:"ru",contentType:"expert",platforms:{instagram:{account:"@hskai_app",verifiedAccountId:"6b145c28edc5856a8dab2afe",zernioPublishingAuthorized:false}}};
+ const args={config,records:[primary],now:Date.parse("2026-12-05T02:00:00Z")};
+ const p=expertDuplicateProposals(args);
+ assert.equal(p.length,1);assert.equal(p[0].delayHours,30);assert.equal(p[0].publicationAuthorized,false);
+ assert.equal(p[0].stage,"credential-verification-blocked");
+ assert.deepEqual(expertDuplicateProposals({...args,records:[{...primary,content:{...primary.content,type:"lesson"}}]}),[]);
+ assert.deepEqual(expertDuplicateProposals({...args,now:Date.parse("2026-12-07T00:00:00Z")}),[]);
+ assert.deepEqual(expertDuplicateProposals({...args,records:[primary,{...primary,accountId:config.platforms.instagram.verifiedAccountId}]}),[]);
+});

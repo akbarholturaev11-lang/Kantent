@@ -19,6 +19,7 @@ import { inspectDraftReadiness } from "./self-improvement-check.mjs";
 import { assignmentFor, readExperimentsIfPresent } from "./experiments.mjs";
 import { readDiscoveryWeek } from "./viral-plan.mjs";
 import {planExpertSlots,reserveExpertSlot} from "./expert-schedule.mjs";
+import {assertExpertDuplicateSchedule} from "./expert-publication.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
@@ -71,10 +72,37 @@ export function reviewedCoverIdentity(root,id,language,platform) {
   const cover=fs.readFileSync(path.join(dir,"cover.jpg"));
   return assertCoverBytes(cover,{coverSha256:registered.coverSha256,coverBytes:cover.length});
 }
+/** Read-only delayed duplicate proposals in the existing weekly plan.
+ * Existing owner approval/dispatch gates still apply; no new scheduler. */
+export function expertDuplicateProposals({records,config,now=Date.now()}){
+ const out=[];
+ if(!Array.isArray(records)||config?.language!=="ru"||config.contentType!=="expert")return out;
+ for(const primary of records){
+   const spec=config.platforms?.[primary.platform];
+   if(!spec||primary.content?.type!=="expert"||primary.content.language!=="ru"||primary.status!=="published"||
+      primary.accountId===spec.verifiedAccountId||!Number.isFinite(Date.parse(primary.publishedAt)))continue;
+   const anchor=Date.parse(primary.publishedAt);
+   const preferred=anchor+30*3600000;
+   const time=Math.max(preferred,Math.ceil((now+21*60000)/60000)*60000);
+   if(time>anchor+36*3600000)continue;
+   const scheduledFor=new Date(time+8*3600000).toISOString().slice(0,19)+"+08:00";
+   try{
+     const evidence=assertExpertDuplicateSchedule({episodeId:primary.content.id,language:"ru",platform:primary.platform,
+       accountId:spec.verifiedAccountId,contentVersionId:primary.contentVersionId,contentHash:primary.contentHash,
+       videoSha256:primary.videoSha256,scheduledFor,mode:"scheduled",records,now});
+     out.push({contentId:primary.content.id,contentVersionId:primary.contentVersionId,videoSha256:primary.videoSha256,
+       language:"ru",platform:primary.platform,account:spec.account,accountId:spec.verifiedAccountId,...evidence,
+       stage:spec.zernioPublishingAuthorized===true?"exact-preview-required":"credential-verification-blocked",publicationAuthorized:false});
+   }catch{/* No verified or already-accounted source: never manufacture a proposal. */}
+ }
+ return out;
+}
+
 export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
   const calendar = readJson(path.join(root, "content", "calendar.json"));
   const autopilot = readJson(path.join(root, "content", "weekly-autopilot.json"));
-  const destinations = readJson(path.join(root, "content", "publication-destinations.json")).videoDestinations;
+  const routeConfig = readJson(path.join(root, "content", "publication-destinations.json"));
+  const destinations = routeConfig.videoDestinations;
   const languages = readJson(path.join(root, "content", "languages.json")).defaultProductionLanguages ?? ["ru"];
   const ledger = tryJson(path.join(root, "content", "feedback", "publications.json"))?.records ?? [];
   const experiments = readExperimentsIfPresent(root);
@@ -91,7 +119,7 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
         languages: Object.fromEntries(languages.map((language) => {
           const targets = Object.entries(destinations[language]?.platforms ?? {}).map(([platform, spec]) => {
             const dir = packageDir(root, item.id, language, platform);
-            const scheduled = ledger.find((r) => r.content?.id === item.id && r.content?.language === language && r.platform === platform);
+            const scheduled = ledger.find((r) => r.content?.id === item.id && r.content?.language === language && r.platform === platform && r.accountId===spec.verifiedAccountId);
             let coverReady=false,coverBlocker=null;
             try {reviewedCoverIdentity(root,item.id,language,platform);coverReady=true;} catch(error) {coverBlocker=error.message;}
             return { platform, account: spec.account, auto: spec.zernioPublishingAuthorized === true && spec.weeklyStandingApproval!==false,
@@ -106,7 +134,8 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
   });
   const discoveryWeek=readDiscoveryWeek({projectRoot:root,calendar,today:addCalendarDays(weekStart,-1),now});
   const expert=calendar.expertQueue?planExpertSlots({calendar,policy:readJson(path.join(root,"content","creative-formats.json")).expertPolicy,autopilot,destinations,languages,dates,ledger,schedule:scheduledFor,now:now.valueOf()}):null;
-  return { weekStart, weekEnd: dates[6], days, ...(discoveryWeek?{discoveryWeek}:{}), ...(expert?{expert}:{} ) };
+  return { weekStart, weekEnd: dates[6], days, ...(discoveryWeek?{discoveryWeek}:{}), ...(expert?{expert}:{} ),
+    expertDuplicates:expertDuplicateProposals({records:ledger,config:routeConfig.expertDuplicateDestinations,now:now.valueOf()}) };
 }
 
 /** The exact post JSON for the local Zernio publisher (caption = post.md up to its metadata footer). */
@@ -146,6 +175,7 @@ function printPlan(plan) {
   console.log(fallback.fallbackEnabled && fallback.openRouterKey
     ? "Voice: Gemini first, OpenRouter fallback on quota (429) is configured."
     : "WARNING: OpenRouter voice fallback is NOT configured (HSK_AI_OPENROUTER_FALLBACK_ENABLED=true + OPENROUTER_API_KEY) — a Gemini quota stop will wait for the reset.");
+  for(const row of plan.expertDuplicates??[])console.log("Expert secondary "+row.platform+" "+row.contentId+" "+row.scheduledFor+" ("+row.delayHours+"h; "+row.stage+")");
   for(const row of plan.expert?.proposals??[])console.log("Expert proposal only (not authorized): "+row.date+" "+(row.contentId??row.stage));
   for(const slot of plan.discoveryWeek?.slots??[])if(slot.contentType==='lesson')console.log('Discovery ('+plan.discoveryWeek.mode+') '+slot.date+': '+slot.action+' '+(slot.discoveryFormatId??''));
   for (const day of plan.days) {

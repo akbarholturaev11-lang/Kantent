@@ -11,7 +11,7 @@ const iso = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(v) && !Numb
 export function validateObservation(o) {
   if (!o || typeof o !== 'object' || Array.isArray(o)) return ['observation must be object'];
   const errors=[];
-  if(!['instagram','tiktok','youtube','facebook'].includes(o.platform)) errors.push('invalid platform');
+  if(!['instagram','tiktok','youtube','facebook','threads'].includes(o.platform)) errors.push('invalid platform');
   if(typeof o.platformPostId!=='string' || !/^[a-zA-Z0-9_-]{6,100}$/.test(o.platformPostId)) errors.push('invalid platformPostId');
   if(typeof o.accountUsername!=='string' || !o.accountUsername.trim()) errors.push('missing accountUsername');
   if(!iso(o.publishedAt)||!iso(o.observedAt)) errors.push('invalid timestamps');
@@ -39,8 +39,10 @@ export function validateObservation(o) {
     }
   }
   if(o.source?.provider!=='Zernio'||!iso(o.source?.syncedAt)||!o.source?.endpoint) errors.push('missing Zernio provenance');
-  if(o.postUrl!=null && (typeof o.postUrl!=='string'||!/^https:\/\/(www\.)?(instagram\.com|tiktok\.com|youtube\.com|facebook\.com)\//.test(o.postUrl))) errors.push('invalid postUrl');
+  if(o.postUrl!=null && (typeof o.postUrl!=='string'||!/^https:\/\/(www\.)?(instagram\.com|tiktok\.com|youtube\.com|facebook\.com|threads\.net|threads\.com)\//.test(o.postUrl))) errors.push('invalid postUrl');
   if(o.episodeId!=null && (typeof o.episodeId!=='string'||!/^[a-z0-9-]+$/.test(o.episodeId))) errors.push('invalid episodeId');
+  if(o.platform==="threads" && o.mediaType!==undefined && o.mediaType!=="video")errors.push("Threads text/image posts are not video observations");
+  if(o.platform==="threads" && !o.content && o.mediaType!=="video")errors.push("Threads observation requires verified video identity or media type");
   if(o.content!=null) {
     errors.push(...validateContentIdentity(o.content));
     if(o.episodeId && o.content.id!==o.episodeId)errors.push('content ID conflicts with episodeId');
@@ -58,7 +60,8 @@ export function validateObservation(o) {
     // YouTube's provider omits reach and skip rate entirely; preserve them
     // as unknown rather than manufacturing zeros or rejecting sourced posts.
     const absent = !Object.hasOwn(o.metrics || {}, name);
-    const optionalYouTube = o.platform === 'youtube' && ['reach','skipRatePercent'].includes(name);
+    const optionalYouTube = (o.platform === 'youtube' && ['reach','skipRatePercent'].includes(name)) ||
+      (o.platform==="threads"&&['reach','saves','avgWatchMs','skipRatePercent','durationSeconds'].includes(name));
     if ((absent && !optionalYouTube) || (!absent && !(v===null || (typeof v==='number' && Number.isFinite(v) && v>=0)))) errors.push('invalid metric '+name);
     if(!absent && ['views','reach','likes','comments','saves','shares'].includes(name) && v!==null && !Number.isInteger(v)) errors.push('count not integer: '+name);
   }
@@ -75,7 +78,7 @@ export function validateDataset(data) {
   for(const [i,o] of data.observations.entries()){
     const errors=validateObservation(o);
     if(errors.length) throw Error('Observation '+i+': '+errors.join('; '));
-    const id=[o.platform,o.platformPostId,o.window,o.observedAt].join('/');
+    const id=[o.platform,o.accountUsername,o.platformPostId,o.window,o.observedAt].join('/');
     if(ids.has(id)) throw Error('Duplicate observation '+id);
     ids.add(id);
   }
@@ -108,7 +111,7 @@ export function deriveMetrics(o){
     hookFormat:o.hookFormat,hskLevel:o.hskLevel,creativeFormatId:o.creativeFormatId??null,
     storytellingPattern:o.storytellingPattern??null,window:o.window,
     observedAt:o.observedAt,publishedAt:o.publishedAt,
-    durationBand:durationBand(durationSeconds),views,skipRatePercent:skipRatePercent??null,
+    durationBand:durationBand(durationSeconds),views:views??null,skipRatePercent:skipRatePercent??null,
     averageWatchSeconds:avgWatchMs==null?null:+(avgWatchMs/1000).toFixed(3),
     averageWatchRatio:avgWatchMs==null||!durationSeconds?null:+(avgWatchMs/1000/durationSeconds).toFixed(4),
     savesPer1000Views:saves==null||!views?null:+(1000*saves/views).toFixed(2),
