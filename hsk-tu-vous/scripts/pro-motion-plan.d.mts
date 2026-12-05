@@ -24,7 +24,8 @@ export type CameraPose = {scale:number;cx:number;cy:number;tx:number;ty:number;b
 export function proMotionActive(episode:unknown, policy:ProMotionPolicy|undefined):boolean;
 export function springProgress(frames:number, fps:number, spring:{naturalHz:number;dampingRatio:number}):number;
 export function bell(frame:number, frames:number):number;
-export function planShots(beats:BeatLike[], config:ProMotionPolicy):Shot[];
+export function assertProMotionV2Review(episode:unknown, timeline:import("./cue-timeline.mjs").CueTimeline|undefined, policy:ProMotionPolicy):true;
+export function planShots(beats:BeatLike[], config:ProMotionPolicy, motionVersion?:1|2):Shot[];
 export function cameraAt(input:{beats:BeatLike[];shots?:Shot[];frame:number;fps?:number;config:ProMotionPolicy}):CameraPose;
 export function planSceneTransitions(scenes:{kind?:string;firstIll?:unknown;lastIll?:unknown}[], config:ProMotionPolicy):(SceneTransition|null)[];
 export function cardPhraseKey(text:string|undefined|null):string;
@@ -36,7 +37,7 @@ export function diffGraphicNodes(previous:GraphicScene|undefined|null, current:G
 export function lerpGraphicAttrs(a:GraphicNode["attrs"], b:GraphicNode["attrs"], t:number):GraphicNode["attrs"];
 export const PRO_SFX:Record<string,{file:string;frames:number}>;
 export type ProSfxEvent = {id:string;frame:number;priority:number;volume:number;reason:string;group:string;file:string;durationFrames:number};
-export function planProSfx(input:{scenes:{id:string;kind?:string;from:number;durationFrames?:number;beats?:BeatLike[]}[];config:ProMotionPolicy}):ProSfxEvent[];
+export function planProSfx(input:{scenes:{id:string;kind?:string;from:number;durationFrames?:number;beats?:BeatLike[]}[];config:ProMotionPolicy;motionVersion?:1|2}):ProSfxEvent[];
 export type FormulaChip = {hanzi:string;pinyin:string|null};
 export function formulaChips(copy:{hanzi?:string;pinyin?:string}|undefined):FormulaChip[];
 export type SlideTemplate = "hero"|"pair"|"contrast"|"formula"|"stack";

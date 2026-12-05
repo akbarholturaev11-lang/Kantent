@@ -2,8 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { cameraFor } from "./illustrated-layout.mjs";
+import { cueTimelineSource } from "./cue-timeline.mjs";
+import { resolveMotionBeats } from "./motion-design-plan.mjs";
 import {
-  PRO_SFX, cameraAt, cardTokens, diffGraphicNodes, distinctCardBeats, formulaChips, lerpGraphicAttrs, lessonFocus,
+  PRO_SFX, assertProMotionV2Review, cameraAt, cardTokens, diffGraphicNodes, distinctCardBeats, formulaChips, lerpGraphicAttrs, lessonFocus,
   planProSfx, planSceneTransitions, planShots, planSlideThemes, planVisualModes, proMotionActive, slideFrameRanges, springProgress,
 } from "./pro-motion-plan.mjs";
 
@@ -156,4 +158,60 @@ test("slide themes vary by scene, a wrong-form scene turns ember, and slide fram
   const ranges = slideFrameRanges([{ kind: "hook", from: 100, durationFrames: 120, beats: lesson },
     { kind: "cta", from: 220, durationFrames: 60, beats: lesson }], lessonFocus(lesson));
   assert.deepEqual(ranges, [{ from: 140, to: 220 }], "back-to-back slides merge up to the scene end; the CTA never has slides");
+});
+
+
+test("V2 camera follows authored focus, removes arbitrary holds and preserves V1 default", () => {
+  const beats = [beat("wide", 0, {layout:"scene"}), beat("focus", 60, scene("a")),
+    beat("repeat", 120, scene("a")), beat("other", 180, scene("b")),
+    beat("short", 184, scene("a")), beat("accent", 250, {...scene("a"),overlay:"stamp"})];
+  const before = JSON.stringify(beats);
+  const v2 = planShots(beats, config, 2);
+  assert.deepEqual(planShots(beats, config), planShots(beats, config, 1));
+  assert.deepEqual(v2.map(s=>s.transition), ["enter","glide","glide","glide","glide","punch"]);
+  assert.deepEqual(v2.map(s=>s.hold), ["none","push-in","none","none","none","none"]);
+  const renamed = beats.map((b,i)=>({...b,id:"renamed-"+i}));
+  assert.deepEqual(planShots(renamed,config,2).map(({transition,hold})=>({transition,hold})),
+    v2.map(({transition,hold})=>({transition,hold})));
+  assert.equal(JSON.stringify(beats), before);
+  const at = cameraAt({beats, shots:v2, frame:0, config});
+  assert.equal(at.scale, cameraFor(beats[0].visual.illustration).scale);
+  assert.equal(cameraAt({beats, shots:v2, frame:40, config}).scale, at.scale);
+  for(let f=1;f<300;f++){
+    const pose=cameraAt({beats,shots:v2,frame:f,config});
+    assert.ok([pose.scale,pose.cx,pose.cy,pose.tx,pose.ty,pose.blurX,pose.blurY].every(Number.isFinite));
+    assert.ok(pose.blurX<=config.camera.motionBlurMaxPx && pose.blurY<=config.camera.motionBlurMaxPx);
+  }
+  assert.throws(()=>planShots(beats,config,3),/Unsupported/);
+});
+
+test("V2 SFX shares the camera's short-cue decision and V1 is unchanged",()=>{
+  const beats=[beat("one",0,scene("a")),beat("other",80,scene("b")),beat("return",84,scene("a"))];
+  const scenes=[{id:"hook",kind:"hook",from:0,durationFrames:150,beats}];
+  assert.equal(planShots(beats,config)[1].transition,"whip");
+  assert.equal(planShots(beats,config,2)[1].transition,"glide");
+  const legacy=planProSfx({scenes,config});
+  assert.deepEqual(legacy,planProSfx({scenes,config,motionVersion:1}));
+  assert.ok(legacy.some(effect=>effect.reason==="other:whip"));
+  assert.ok(!planProSfx({scenes,config,motionVersion:2}).some(effect=>effect.reason.endsWith(":whip")));
+});
+
+test("V2 composition guard requires current imported cues and unapproved source",()=>{
+  const authored={...beat("one",0,scene("a")),kind:"phrase",cueText:"слово"};
+  delete authored.localFrame;
+  const episode={id:"review",date:config.effectiveFromDate,languageCode:"ru-RU",
+    publishingStatus:"pending-owner-review",motionDesign:true,motionDesignStyle:"explain-actions-v1",
+    captionSource:"gemini-word-timestamps",audioSha256:"a".repeat(64),audioSrc:"generated/review/voice.mp3",
+    voiceTextHash:"b".repeat(64),captions:[{text:"слово",startMs:100,endMs:400}],
+    scenes:[{id:"hook",kind:"hook",narration:"слово",startMs:0,endMs:1000,motionBeats:[authored]}]};
+  const timeline={schemaVersion:1,episodeId:episode.id,languageCode:episode.languageCode,fps:30,
+    voiceTextHash:episode.voiceTextHash,audioSha256:episode.audioSha256,wordCues:episode.captions,
+    cueSource:cueTimelineSource(episode),scenes:[{sceneId:"hook",startMs:0,endMs:1000,
+      motionBeats:resolveMotionBeats(episode.scenes[0],episode.captions,30,episode.languageCode)}]};
+  assert.equal(assertProMotionV2Review(episode,timeline,config),true);
+  assert.throws(()=>assertProMotionV2Review({...episode,publishingStatus:"approved"},timeline,config),/unapproved/);
+  assert.throws(()=>assertProMotionV2Review(episode,undefined,config),/imported voice/);
+  const changed=structuredClone(timeline);changed.scenes[0].motionBeats[0].localFrame+=1;
+  assert.throws(()=>assertProMotionV2Review(episode,changed,config),/exact authored/);
+  assert.throws(()=>assertProMotionV2Review({...episode,audioSha256:"c".repeat(64)},timeline,config),/does not match/);
 });

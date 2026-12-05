@@ -207,8 +207,8 @@ const KineticCard:React.FC<{beats:ResolvedMotionBeat[];index:number;frame:number
 };
 
 export const ProIllustratedLessonScene:React.FC<{episodeId:string;sceneId:string;frame:number;beats:ResolvedMotionBeat[];
-  focus:Focus;theme?:string;showText?:boolean;artMotion?:ArtTransition|null}>=({episodeId,sceneId,frame,beats,focus,theme="ink",showText=true,artMotion})=>{
-  const shots=useMemo(()=>planShots(beats,PRO),[beats]);
+  focus:Focus;theme?:string;showText?:boolean;artMotion?:ArtTransition|null;motionVersion?:1|2}>=({episodeId,sceneId,frame,beats,focus,theme="ink",showText=true,artMotion,motionVersion=1})=>{
+  const shots=useMemo(()=>planShots(beats,PRO,motionVersion),[beats,motionVersion]);
   const modes=useMemo(()=>planVisualModes(beats,focus),[beats,focus]);
   const active=activeNarratedBeat(beats,frame)??beats[0];
   if(!active?.visual)return <AbsoluteFill style={{background:"#08090B"}}/>;

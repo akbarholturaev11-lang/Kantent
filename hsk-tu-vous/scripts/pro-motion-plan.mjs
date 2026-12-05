@@ -16,6 +16,8 @@
  * poses (spring, swish, punch) are transient and settle back to that pose.
  */
 import { cameraFor, ILLUSTRATED_LAYOUT } from "./illustrated-layout.mjs";
+import { assertCueTimelineMatches } from "./cue-timeline.mjs";
+import { resolveMotionBeats } from "./motion-design-plan.mjs";
 
 const W = ILLUSTRATED_LAYOUT.width;
 const IMAGE_H = ILLUSTRATED_LAYOUT.sceneImageHeightPx;
@@ -30,6 +32,28 @@ export function proMotionActive(episode, policy) {
   if (episode.motionDesignStyle !== "explain-actions-v1") return false;
   return (episode.scenes ?? []).some((scene) =>
     (scene.motionBeats ?? []).some((beat) => Boolean(illOf(beat))));
+}
+
+/** Low-level composition review guard; file/package approval and output isolation
+ * remain the caller's responsibility. Never inferred from a proposal or scene ID. */
+export function assertProMotionV2Review(episode, timeline, policy) {
+  if (episode?.publishingStatus !== "pending-owner-review" ||
+      !proMotionActive(episode, policy) || episode.motionDesign !== true ||
+      episode.captionSource !== "gemini-word-timestamps" ||
+      !/^[a-f0-9]{64}$/i.test(episode.audioSha256 ?? "") ||
+      !episode.audioSrc || !timeline?.wordCues?.length)
+    throw Error("Professional Motion V2 requires an eligible unapproved illustrated review with imported voice");
+  assertCueTimelineMatches(episode, timeline, 30);
+  for (const [index, scene] of episode.scenes.entries()) {
+    const timed = timeline.scenes[index];
+    const expected = resolveMotionBeats(scene, timeline.wordCues, 30, episode.languageCode);
+    if ((scene.kind === "cta" && expected.length) ||
+        expected.some(beat => !illOf(beat)?.images?.length) ||
+        timed.startMs !== (scene.startMs ?? null) || timed.endMs !== (scene.endMs ?? null) ||
+        JSON.stringify(expected) !== JSON.stringify(timed.motionBeats))
+      throw Error("Professional Motion V2 requires exact authored illustration/cue binding: " + scene.id);
+  }
+  return true;
 }
 
 /** Damped spring step response (0 → 1, small overshoot when underdamped). */
@@ -56,7 +80,8 @@ function hash(text) {
 }
 
 /** Shot plan of one scene: how each beat arrives and how the camera holds. */
-export function planShots(beats, config) {
+export function planShots(beats, config, motionVersion = 1) {
+  if (motionVersion !== 1 && motionVersion !== 2) throw Error("Unsupported professional motion version");
   const camera = config.camera;
   const shots = [];
   beats.forEach((beat, index) => {
@@ -73,11 +98,31 @@ export function planShots(beats, config) {
         : travel >= camera.whipMinTravel && Math.min(a.scale, b.scale) >= 1.15 ? "whip" : "glide";
     } else if (ill.layout === "pair") transition = previous.focus !== ill.focus ? "focus-swap" : "punch";
     else transition = "morph";
-    const options = ill.layout === "scene"
-      ? (cameraFor(ill).scale > 1.05 ? ["push-in", "drift-left", "rise", "drift-right"] : ["push-in"])
-      : ill.layout === "board" ? ["push-in"] : ["none"];
-    let hold = options[hash(beat.id) % options.length];
-    if (options.length > 1 && shots[index - 1]?.hold === hold) hold = options[(options.indexOf(hold) + 1) % options.length];
+    let hold;
+    if (motionVersion === 2) {
+      // The author already selected the subject/anchor, layout and overlay
+      // on this exact spoken beat. Do not invent a crop or use ID-based drift.
+      const accent = Boolean(previous) && (
+        (["stamp", "cross"].includes(ill.overlay) && previous.overlay !== ill.overlay) ||
+        (POSITIVE_MOODS.has(ill.cast?.[0]?.mood) && ill.cast?.[0]?.mood !== previous.cast?.[0]?.mood)
+      );
+      const next = beats[index + 1];
+      const short = (index > 0 && beat.localFrame - beats[index - 1].localFrame < camera.settleFrames) ||
+        Boolean(next && next.localFrame - beat.localFrame < camera.settleFrames);
+      if (transition === "punch" && (!accent || short)) transition = "glide";
+      if (transition === "whip" && short) transition = "glide";
+      const changedFocus = !previous || previous.focus !== ill.focus || !sameImages(previous, ill);
+      // Focused art can breathe on a deliberately changed subject; repeated
+      // text, crowded/graphic states and short cues retain the authored pose.
+      hold = ill.layout === "scene" && ill.focus && ill.anchors?.[ill.focus] &&
+        changedFocus && !short && !beat.visual?.graphic ? "push-in" : "none";
+    } else {
+      const options = ill.layout === "scene"
+        ? (cameraFor(ill).scale > 1.05 ? ["push-in", "drift-left", "rise", "drift-right"] : ["push-in"])
+        : ill.layout === "board" ? ["push-in"] : ["none"];
+      hold = options[hash(beat.id) % options.length];
+      if (options.length > 1 && shots[index - 1]?.hold === hold) hold = options[(options.indexOf(hold) + 1) % options.length];
+    }
     shots.push({ beatId: beat.id, layout: ill.layout, transition, hold });
   });
   return shots;
@@ -385,7 +430,7 @@ const SCENE_SOUND = { "zoom-through": "whoosh-deep", wipe: "whoosh-soft", "whip-
  * Events never start before the first spoken word of the video and keep a
  * minimum gap so the narration stays dominant.
  */
-export function planProSfx({ scenes, config }) {
+export function planProSfx({ scenes, config, motionVersion = 1 }) {
   const sound = config.sound;
   if (!sound?.enabled) return [];
   const described = scenes.map((scene) => ({ ...scene,
@@ -403,7 +448,7 @@ export function planProSfx({ scenes, config }) {
       add(id, scene.from - lead, 5, sound.volume[id], "scene:" + type, "scene");
     }
     if (!scene.beats?.length) return;
-    const shots = planShots(scene.beats, config);
+    const shots = planShots(scene.beats, config, motionVersion);
     const modes = planVisualModes(scene.beats, focus);
     let positiveSeen = false;
     scene.beats.forEach((beat, index) => {
