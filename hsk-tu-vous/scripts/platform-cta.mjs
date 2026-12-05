@@ -6,6 +6,20 @@ export const CTA_PLATFORMS = Object.freeze([
 
 const isText = (value) => typeof value === "string" && value.trim().length > 0;
 
+// Only the independently verified Instagram lesson route can use a separate
+// HSK-comment offer. The shared profile offer and every other platform stay intact.
+export const INSTAGRAM_DM_FORMAT="instagram-hsk-keyword-dm";
+export function instagramDmOffer(lab,episode){
+  const variant=lab?.platformVariants?.instagram;
+  if(episode?.ctaPlatform!=="instagram"||episode.ctaEnding!==undefined||
+     episode.kind==="expert"||episode.contentIdentity?.type!=="lesson"||
+     variant?.deliveryMode!=="keyword-dm"||variant.copySource!=="platform"||
+     variant.status!=="approved"||variant.automationVerified!==true||
+     variant.keyword!=="HSK"||variant.offerId!==(lab.languageCode==="tg-TJ"?"hsk-ai-tg-instagram-hsk-dm-v1":"hsk-ai-ru-instagram-hsk-dm-v1"))
+    return null;
+  return variant;
+}
+
 export function validatePlatformCtaConfig(lab) {
   const errors = [];
   const variants = lab?.platformVariants;
@@ -33,8 +47,13 @@ export function validatePlatformCtaConfig(lab) {
         errors.push(`${platform} needs a cue-linked CTA sceneTemplate without duplicated narration or registrations`);
       }
     }
-    if (["instagram", "facebook"].includes(platform) && item.copySource !== "offer")
-      errors.push(`${platform} must reference the language's canonical offer; do not duplicate its wording`);
+    if (platform==="facebook" && item.copySource !== "offer")
+      errors.push("facebook must reference the language's canonical offer; do not duplicate its wording");
+    if(platform==="instagram" && item.copySource!=="offer"){
+      const expected=lab.languageCode==="tg-TJ"?"hsk-ai-tg-instagram-hsk-dm-v1":"hsk-ai-ru-instagram-hsk-dm-v1";
+      if(item.copySource!=="platform"||item.deliveryMode!=="keyword-dm"||item.keyword!=="HSK"||item.offerId!==expected)
+        errors.push("Instagram separate CTA requires an exact locale-specific HSK keyword offer");
+    }
     if (platform === "threads") {
       if (item.copySource !== "platform" || item.deliveryMode !== "post-text-link" ||
           typeof item.postUrl !== "string" ||

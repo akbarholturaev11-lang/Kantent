@@ -283,3 +283,13 @@ test("Threads uses the owner's plain download link until source analytics are im
  const bad=structuredClone(lab);bad.platformVariants.threads.postUrl+="?utm_source=threads";
  assert.match(validatePlatformCtaConfig(bad).join(" "),/exact download URL/);
 });
+
+test("Instagram separate verified keyword offer does not alter shared copy",()=>{
+ const draft=structuredClone(lab),variant=draft.platformVariants.instagram;
+ Object.assign(variant,{copySource:"platform",deliveryMode:"keyword-dm",canonicalRussian:"Напиши HSK в комментариях, и мы отправим ссылку в личные сообщения!",keyword:"HSK",offerId:"hsk-ai-ru-instagram-hsk-dm-v1",automationVerified:true,sceneTemplate:{...variant.sceneTemplate,screenCaption:"HSK → Direct",visualBeats:[{hero:"HSK",actionIcon:"comment",syncCueText:"комментариях"},{hero:"DIRECT",actionIcon:"direct-message",syncCueText:"личные сообщения"}]}});
+ assert.deepEqual(validatePlatformCtaConfig(draft),[]);
+ assert.equal(getPlatformCtaStatus(draft,"instagram").copy,variant.canonicalRussian);
+ for(const platform of ["youtube","facebook","tiktok","threads"])
+  assert.equal(getPlatformCtaStatus(draft,platform).copy,getPlatformCtaStatus(lab,platform).copy);
+ variant.automationVerified=false;assert.match(validatePlatformCtaConfig(draft).join(" "),/automation is verified/);
+});
