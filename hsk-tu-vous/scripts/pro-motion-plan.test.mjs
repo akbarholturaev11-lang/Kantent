@@ -186,7 +186,8 @@ test("V2 camera follows authored focus, removes arbitrary holds and preserves V1
 });
 
 test("V2 SFX shares the camera's short-cue decision and V1 is unchanged",()=>{
-  const beats=[beat("one",0,scene("a")),beat("other",80,scene("b")),beat("return",84,scene("a"))];
+  // Non-focus card stays in artwork mode; a focus card would intentionally become a slide.
+  const beats=[beat("one",0,scene("a"),"高"),beat("other",80,scene("b"),"高"),beat("return",84,scene("a"),"高")];
   const scenes=[{id:"hook",kind:"hook",from:0,durationFrames:150,beats}];
   assert.equal(planShots(beats,config)[1].transition,"whip");
   assert.equal(planShots(beats,config,2)[1].transition,"glide");
