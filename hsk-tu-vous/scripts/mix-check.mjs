@@ -16,7 +16,7 @@ export function parseEbur128Summary(log) {
   const summary = String(log).split("Summary:").at(-1) ?? "";
   const number = (pattern) => {
     const match = summary.match(pattern);
-    return match ? Number(match[1]) : null;
+    return match && match[1] !== "-inf" ? Number(match[1]) : null;
   };
   return {
     integratedLufs: number(/I:\s+(-?[\d.]+|-inf)\s+LUFS/),
@@ -25,12 +25,13 @@ export function parseEbur128Summary(log) {
   };
 }
 
-export function checkMix(file, maxTruePeakDbtp) {
-  const run = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", file, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"],
+export function checkMix(file, maxTruePeakDbtp, execute = spawnSync) {
+  if (!Number.isFinite(maxTruePeakDbtp)) throw Error("Invalid configured true-peak ceiling");
+  const run = execute("ffmpeg", ["-hide_banner", "-nostats", "-i", file, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"],
     { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
-  if (run.status !== 0) throw Error(file + ": ffmpeg could not measure the audio track.\n" + run.stderr.slice(-800));
+  if (run.error || run.status !== 0) throw Error(file + ": ffmpeg could not measure the audio track.\n" + String(run.error?.message ?? run.stderr ?? "").slice(-800));
   const result = parseEbur128Summary(run.stderr);
-  if (result.truePeakDbtp === null || result.integratedLufs === null) throw Error(file + ": no EBU R128 summary in ffmpeg output.");
+  if (!Number.isFinite(result.truePeakDbtp) || !Number.isFinite(result.integratedLufs)) throw Error(file + ": no finite EBU R128 summary in ffmpeg output (missing or silent audio).");
   return { file, ...result, maxTruePeakDbtp, ok: result.truePeakDbtp <= maxTruePeakDbtp };
 }
 

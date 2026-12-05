@@ -12,6 +12,7 @@ import {makeSoundKitRenderPlan} from "./sound-kit-render-plan.mjs";
 import {assertCueTimelineMatches} from "./cue-timeline.mjs";
 import {buildCaptionSections} from "./caption-utils.mjs";
 import {assertMotionKitCuePlanMatches} from "./motion-kit-cue-plan.mjs";
+import {checkMix} from "./mix-check.mjs";
 import visualSystem from "../content/visual-system.json" with {type:"json"};
 
 /**
@@ -86,7 +87,8 @@ export async function renderSoundKitTest(key,{
   if(voiceProfile.status!=="approved"||voiceProfile.provider!==episode.voiceProvider||
      voiceProfile.profileId!==episode.voiceProfileId||voiceProfile.locale!==episode.languageCode)
     throw Error("SoundKit P4 requires approved real localized voice");
-  const voiceBytes=await fs.readFile(await trustedFile(PUBLIC,episode.audioSrc));
+  const voicePath=await trustedFile(PUBLIC,episode.audioSrc);
+  const voiceBytes=await fs.readFile(voicePath);
   if(sha(voiceBytes)!==episode.audioSha256)
     throw Error("SoundKit P4 original narration hash mismatch");
   const candidates=new Map(brief.scenes.flatMap(scene=>
@@ -142,8 +144,11 @@ export async function renderSoundKitTest(key,{
       throw Error("SoundKit P4 preview rendering failed: "
         +String(result.error?.message??result.stderr??"").slice(-2000));
     const bytes=await fs.readFile(video);
-    if(!bytes.length||sha(voiceBytes)!==episode.audioSha256)
+    await noApproval(root,episodeDir);
+    if(!bytes.length||sha(await fs.readFile(voicePath))!==episode.audioSha256)
       throw Error("SoundKit P4 missing video or original voice tampering");
+    const ceiling=visualSystem.proMotion.sound.maxTruePeakDbtp;
+    const audioMix={originalVoice:checkMix(voicePath,ceiling),preview:checkMix(video,ceiling)};
     const report={schemaVersion:1,mode:"TEST_ONLY",phase:"P4_ISOLATED_MIX_REVIEW",
       language:brief.language,platform,episodeId:episode.id,
       originalVoiceSha256:episode.audioSha256,originalVoiceUnmodified:true,
@@ -154,7 +159,8 @@ export async function renderSoundKitTest(key,{
       motionKitReviewApplied:Boolean(motionKitPlan),
       legacyEffectsSuppressed:true,productionEffectsEnabled:false,
       publishingAuthorized:false,ownerApproved:false,externalAiApiCalls:0,
-      videoSha256:sha(bytes),output:video,
+      videoSha256:sha(bytes),output:video,audioMix,
+      objectiveAudioPeakPassed:audioMix.preview.ok,
       realListeningP5P6Required:true,
     };
     await fs.writeFile(path.join(out,"p4-report.json"),JSON.stringify(report,null,2)+"\n");

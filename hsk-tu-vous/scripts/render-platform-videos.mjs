@@ -19,6 +19,7 @@ import { assertEpisodeLanguage } from "./language-context.mjs";
 import {episodeContentHash} from "./lib.mjs";
 import { assertCueTimelineMatches } from "./cue-timeline.mjs";
 import { buildCaptionSections } from "./caption-utils.mjs";
+import { checkMix } from "./mix-check.mjs";
 
 function run(args) {
   // Remotion handles composition; ffmpeg/ffprobe are separate executables.
@@ -218,7 +219,7 @@ export async function renderSharedPlatformVideos({
 /** Low-level matched preview render, not a production/package generator.
  * Caller must check source package and use a newly created isolated directory.
  * Both arms reuse the exact same composition, source props and encoder. */
-export async function renderMotionComparisonPair({episode,cueTimeline,workDir,execute=run}) {
+export async function renderMotionComparisonPair({episode,cueTimeline,workDir,execute=run,measureMix=checkMix}) {
   assertProMotionV2Review(episode,cueTimeline,visualSystem.proMotion,visualSystem.expertPresentation);
   if (!episode.scenes.every(s=>Number.isSafeInteger(s.durationFrames)&&s.durationFrames>0))
     throw Error("Motion comparison requires exact imported scene frame counts");
@@ -239,7 +240,8 @@ export async function renderMotionComparisonPair({episode,cueTimeline,workDir,ex
       "--color-space","bt709","--audio-codec","aac",...browser]);
     const wallMs=Math.round(performance.now()-started);
     await verifyPlatformVideo(video,frames,execute);
-    results.push({motionVersion,video:path.basename(video),wallMs,
+    const audioMix=await measureMix(video,visualSystem.proMotion.sound.maxTruePeakDbtp);
+    results.push({motionVersion,video:path.basename(video),wallMs,audioMix,
       bytes:(await fs.stat(video)).size,sha256:await videoHash(video),frames});
   }
   return results;
@@ -357,7 +359,8 @@ export async function renderReviewMotionComparison(id) {
   if(format==="expert")await assertExpertMediaUnposted(PROJECT_ROOT,id,activeLanguage());
   const report={mode:"REVIEW_ONLY",episodeId:id,format,languageCode:episode.languageCode,platform:"instagram",
     sourceHashes:before,reviewedArtHashes:artHashes,originalVoiceSha256:episode.audioSha256,
-    results,peakRssBytes:null,productionEnabled:false,publishingAuthorized:false,ownerApproved:false,
+    results,peakRssBytes:null,objectiveAudioPeakPassed:results.every(r=>r.audioMix.ok),
+    realListeningRequired:true,productionEnabled:false,publishingAuthorized:false,ownerApproved:false,
     realVisualReviewRequired:true,output:out};
   await writeJson(path.join(out,"comparison-report.json"),report);
   return report;

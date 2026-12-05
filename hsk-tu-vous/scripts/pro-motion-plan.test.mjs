@@ -248,6 +248,8 @@ test("isolated comparison uses identical source and encoding for V1/V2",async()=
   const {episode,timeline}=comparisonFixture();
   const workDir=fs.mkdtempSync(path.join(os.tmpdir(),"hsk-motion-pair-"));
   const calls=[];
+  const measured=[];
+  const measureMix=(file,ceiling)=>{measured.push({file,ceiling});return {file,maxTruePeakDbtp:ceiling,integratedLufs:-17,loudnessRangeLu:3,truePeakDbtp:file.endsWith("v2.mp4")?-0.5:-2,ok:!file.endsWith("v2.mp4")};};
   const execute=async(args)=>{
     if(args[0]==="ffprobe")return JSON.stringify({streams:[
       {codec_type:"video",codec_name:"h264",width:1080,height:1920,pix_fmt:"yuv420p",color_space:"bt709",r_frame_rate:"30/1",nb_frames:"30",duration:"1"},
@@ -257,7 +259,9 @@ test("isolated comparison uses identical source and encoding for V1/V2",async()=
     return "";
   };
   try{
-    const result=await renderMotionComparisonPair({episode,cueTimeline:timeline,workDir,execute});
+    const result=await renderMotionComparisonPair({episode,cueTimeline:timeline,workDir,execute,measureMix});
+    assert.deepEqual(result.map(r=>r.audioMix.ok),[true,false]);
+    assert.deepEqual(measured.map(m=>m.ceiling),[config.sound.maxTruePeakDbtp,config.sound.maxTruePeakDbtp]);
     assert.deepEqual(result.map(r=>r.motionVersion),[1,2]);
     assert.deepEqual(calls.map(c=>c.props.motionVersion),[1,2]);
     assert.deepEqual(calls[0].options,calls[1].options);
