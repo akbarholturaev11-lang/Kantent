@@ -37,3 +37,50 @@ All 100 have both localized spoken drafts and the existing two editorial review 
 - EXISTING REVIEW ONLY (no explicit productionBlockers field; new substantive pass pending): 001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 023, 025, 026, 027, 028, 029, 030, 031, 032, 033, 035, 037, 038, 041, 043, 044, 045, 046, 047, 048, 050, 051, 052, 053, 055, 056, 057, 058, 060, 062, 063, 065, 066, 067, 068, 070, 071, 072, 073, 075, 076, 077, 078, 080, 081, 082, 083, 085, 086, 087, 088, 090, 091, 092, 093, 095, 097, 098, 100. This list is not a new PASS or media authorization.
 
 The 10 original decisions + 100 appended inventory cover all 110 IDs without deleting or reordering any. M3 remains partial: apply eligible original additions, complete actual substantive RU/TJ per-ID review and verify claims/media before voice. No CTA, prices, trial, product claim or publishing permission inferred from these notes.
+
+## 2026-12-06 — M3 substantive localized source pass, appended topics 001–040
+
+Read both localized narrations, hooks, and existing evidence scopes at `7663a6fa5ef99d0acd4e9dfef55987eee964d43d`. Decisions below concern editorial source content only. PASS means no material defect found in this limited AI readback, not a new factual source retrieval, native-language certification, measured duration, exact media approval, or production eligibility. Existing 2026-12-04 evidence receipts retained; independently recheck time-sensitive/product facts where required. Corrected four specific RU/TJ pairs, preserving their original Uzbek archive and all other items. Prior corrections and production blockers retained. No CTA, voice, art or calendar edits. The first ten original expansion proposals are still blocked for actual source mutation by local-media eligibility. Appended topics 041–100 remain for substantive readback.
+
+| Topic | Decision | Scope / concrete reason |
+| --- | --- | --- |
+| 001 | PASS | Concrete competing goals and 20×7=140 minutes; no universal fluency deadline. |
+| 002 | PASS | One-course trial and retrieval at end of week; practical suggestion, not guaranteed outcome. |
+| 003 | PASS | Explicit imagined student; 5+5+5 minutes, no observed customer result. |
+| 004 | CORRECTED | Aligned RU/TJ proposed lesson-design scope, no implemented-workflow claim. |
+| 005 | PASS | Residence versus interaction; concrete shop/direction tasks, no guaranteed result. |
+| 006 | PASS | Teacher can help; self-study beginning and external feedback, no claim of guaranteed independent mastery. |
+| 007 | PASS WITH GATE | Version-matched sample test and self-progress, no HSK4 deadline; official version must be checked before depicting a test. |
+| 008 | PASS | 会 in 我会游泳 and 开会; distinguishes contextual senses. |
+| 009 | PASS | Three tasks diagnose own weak skill; no measured improvement asserted. |
+| 010 | PASS | Fictional restaurant; 我要这个 and 这个多少钱, no reported transaction. |
+| 011 | PASS WITH GATE | Recognition versus recall and exercise purpose, no product outcome; actual footage must be verified. |
+| 012 | PASS | Price versus fit/feedback; accessible resource example, no competitor or price claims. |
+| 013 | PASS | Illustrative phone call and 请再说一遍, confirmation practice. |
+| 014 | PASS | 清/晴/请 share 青; approximate cues, not universal radical rule. |
+| 015 | PASS | Missed day is not an automatic loss of prior work; limited restart advice. |
+| 016 | PASS | 请问，洗手间在哪儿？; retains reliable translation for serious situations. |
+| 017 | PASS | 太贵了 / 便宜一点可以吗; no discount guarantee. |
+| 018 | PASS | Aptitude differs; single lesson not proof of inability; self-comparison. |
+| 019 | CORRECTED | Conditional dialogue design principle and intact 你什么时候有空 / 我下午有空. |
+| 020 | PASS | Three listening passes are suggested practice; no fixed efficacy claim. |
+| 021 | PASS | Missed stop, 我坐过站了 / 怎么回去; city-specific rules acknowledged. |
+| 022 | CORRECTED / BLOCKED FOR LIVE CLAIM | Conditional usability example, not product-opening CTA or observed test; keep device gate. |
+| 023 | CORRECTED | Remove exaggerated quantitative hook; retain suggested 15-minute experiment. |
+| 024 | PREVIOUSLY CORRECTED / BLOCKED FOR LIVE CLAIM | Evergreen subscription checklist; no current quote or entitlement. |
+| 025 | PASS | Address/numbers/help preparation; 请帮我一下; no guaranteed travel outcome. |
+| 026 | PASS | 妈 mā / 马 mǎ; sound, pinyin and characters together, practical starting method. |
+| 027 | PASS | One topic and recall with earlier material; no fixed study-speed claim. |
+| 028 | PASS | 牛肉/鸡肉/米饭 and 牛肉面; menu names not complete ingredients, allergy warning retained. |
+| 029 | PASS | Task difficulty versus nominal level; product evaluation principle, not proven implementation. |
+| 030 | PASS | 今天/明天 with unchanged 去; no universal ease ranking. |
+| 031 | PASS | 想 + verb phrase and two valid examples; own sentence task. |
+| 032 | PASS | Phone use depends on task; passenger-only example; no HSK AI capability assertion. |
+| 033 | PASS | Illustrative taxi address, 师傅，去这个地方 and map verification, no claimed ride outcome. |
+| 034 | BLOCKED FOR LIVE CLAIM | 买/卖 distinction correct; audio review is requirement, not proof completed; retain sample verification. |
+| 035 | PASS | Habit cue and one-week trial, no promised habit formation time. |
+| 036 | PREVIOUSLY CORRECTED / BLOCKED FOR OFFICIAL DEPICTION | Version-specific syllabus readiness, no volatile counts. |
+| 037 | PASS | Adults can learn, age-related differences scoped, no native-like guarantee. |
+| 038 | PASS | 不好意思 / 我晚一点到 and optional exact arrival; illustrative message. |
+| 039 | BLOCKED FOR LIVE CLAIM | 就/才 relative expectation examples; dictionary design principle, actual product examples need verification. |
+| 040 | PREVIOUSLY CORRECTED / BLOCKED FOR LIVE CLAIM | Hypothetical annual=8 monthly, 9 months exceeds it under equal terms; no live tariff. |

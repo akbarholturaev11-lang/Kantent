@@ -384,11 +384,11 @@
         },
         "ru": {
           "hook": "Что стоит за одним уроком?",
-          "body": "Представь, что тебе нужно спросить цену в Китае. Вот принцип, по которому мы хотим строить урок: сначала определить практическую задачу. Нужно задать вопрос и попробовать понять ответ. Затем подобрать слова, диалог и пример грамматики. В упражнении ты уже сам ищешь ответ. Главный вопрос при оценке урока — сможет ли ученик использовать изученное в жизни? Просто выдать много информации недостаточно."
+          "body": "Представь, что тебе нужно спросить цену в Китае. Вот принцип, по которому стоит строить урок: сначала определить практическую задачу. Нужно задать вопрос и попробовать понять ответ. Затем подобрать слова, диалог и пример грамматики. В упражнении ты уже сам ищешь ответ. Главный вопрос при оценке урока — сможет ли ученик использовать изученное в жизни? Просто выдать много информации недостаточно."
         },
         "tg": {
           "hook": "Дар паси як дарс чӣ меистад?",
-          "body": "Тасаввур кун, ки дар Чин нархи чизеро пурсидан мехоҳӣ. Принсипи сохтани дарс чунин аст: аввал вазифаи амалиро муайян мекунем. Ту бояд савол дода, ҷавобро фаҳмиданӣ шавӣ. Баъд калимаҳо, муколама ва мисоли грамматикиро интихоб мекунем. Дар машқ ҷавобро худат меҷӯӣ. Саволи асосӣ ҳангоми арзёбии дарс ин аст: оё омӯзанда метавонад чизи омӯхтаашро дар зиндагӣ истифода барад? Танҳо додани маълумоти зиёд кофӣ нест."
+          "body": "Тасаввур кун, ки дар Чин нархи чизеро пурсидан мехоҳӣ. Дарсро метавон аз рӯи чунин принсип сохт: аввал вазифаи амалиро муайян кун. Ту бояд савол дода, ҷавобро фаҳмиданӣ шавӣ. Баъд калимаҳо, муколама ва мисоли грамматикиро интихоб мекунем. Дар машқ ҷавобро худат меҷӯӣ. Саволи асосӣ ҳангоми арзёбии дарс ин аст: оё омӯзанда метавонад чизи омӯхтаашро дар зиндагӣ истифода барад? Танҳо додани маълумоти зиёд кофӣ нест."
         },
         "visualIntent": [
           "Hands arranging blank planning cards for a shopping dialogue",
@@ -412,11 +412,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Describes editorial intent, not an assertion that every actual lesson or automated check follows this sequence. Show actual screens only after verification."
+            "result": "Describes editorial intent, not an assertion that every actual lesson or automated check follows this sequence. Show actual screens only after verification.\n2026-12-06 substantive source readback: RU and TJ now both describe a proposed lesson-design principle, not completed current implementation."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review completed; real voice duration and native-speaker review not performed."
+            "result": "AI editorial review completed; real voice duration and native-speaker review not performed.\n2026-12-06 localized correction preserves topic, practical payoff and no-CTA ending. Real voice duration and native-speaker review still pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -1266,11 +1266,11 @@
         },
         "ru": {
           "hook": "Зачем тебе учить именно эту фразу?",
-          "body": "Представь, что хочешь встретиться с китайским другом, но не знаешь, когда он свободен. При выборе учебного диалога сначала определяем такую задачу. Недостаточно выучить вопрос, нужно понимать и ответ. 你什么时候有空？ — nǐ shénme shíhou yǒu kòng? Когда ты свободен? Ответ: 我下午有空 — wǒ xiàwǔ yǒu kòng, я свободен после обеда. Теперь потренируй обе роли. При выборе диалогов для HSK AI важен этот принцип: учить фразы, которые помогают выполнять конкретную жизненную задачу."
+          "body": "Представь, что хочешь встретиться с китайским другом, но не знаешь, когда он свободен. При выборе учебного диалога полезно сначала определить такую задачу. Недостаточно выучить вопрос, нужно понимать и ответ. 你什么时候有空？ — nǐ shénme shíhou yǒu kòng? Когда ты свободен? Ответ: 我下午有空 — wǒ xiàwǔ yǒu kòng, я свободен после обеда. Теперь потренируй обе роли. При выборе диалогов для HSK AI важен этот принцип: учить фразы, которые помогают выполнять конкретную жизненную задачу."
         },
         "tg": {
           "hook": "Чаро маҳз ҳамин ҷумларо омӯхтан лозим?",
-          "body": "Тасаввур кун, ки бо дӯсти чинӣ вохӯрдан мехоҳӣ, аммо намедонӣ, кай вақташ холӣ аст. Ҳангоми интихоби муколамаи таълимӣ аввал ҳамин вазифаро муайян мекунем. Омӯхтани савол кофӣ нест, ҷавобро ҳам фаҳмидан лозим аст. 你什么时候有空？ — nǐ shénme shíhou yǒu kòng? Кай вақт дорӣ? Ҷавоб: 我下午有空 — wǒ xiàwǔ yǒu kòng, ман баъд аз нисфирӯзӣ вақти холӣ дорам. Акнун ҳар ду нақшро машқ кун. Барои муколамаҳои HSK AI ин принсип муҳим аст: ҷумлаҳоеро омӯз, ки ба иҷрои вазифаи мушаххаси зиндагӣ ёрӣ медиҳанд."
+          "body": "Тасаввур кун, ки бо дӯсти чинӣ вохӯрдан мехоҳӣ, аммо намедонӣ, кай вақташ холӣ аст. Ҳангоми интихоби муколамаи таълимӣ аввал муайян кардани ҳамин вазифа фоиданок аст. Омӯхтани савол кофӣ нест, ҷавобро ҳам фаҳмидан лозим аст. 你什么时候有空？ — nǐ shénme shíhou yǒu kòng? Кай вақт дорӣ? Ҷавоб: 我下午有空 — wǒ xiàwǔ yǒu kòng, ман баъд аз нисфирӯзӣ вақти холӣ дорам. Акнун ҳар ду нақшро машқ кун. Барои муколамаҳои HSK AI ин принсип муҳим аст: ҷумлаҳоеро омӯз, ки ба иҷрои вазифаи мушаххаси зиндагӣ ёрӣ медиҳанд."
         },
         "visualIntent": [
           "Two cups and an empty appointment slot in a paper planner; no generated text",
@@ -1300,11 +1300,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Reviewed scheduling phrases and pinyin: 有空 yǒu kòng, 下午 xiàwǔ, 什么时候 shénme shíhou. No invented user outcome; editorial principle, not proof of implementation across all lessons."
+            "result": "Reviewed scheduling phrases and pinyin: 有空 yǒu kòng, 下午 xiàwǔ, 什么时候 shénme shíhou. No invented user outcome; editorial principle, not proof of implementation across all lessons.\n2026-12-06 substantive source readback: Avoid implying that this workflow has been verified across the current product. Existing natural two-role dialogue and scoped editorial principle remain."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial second pass removed duplicate restroom question from day 16, supplied an actual answer for a two-role dialogue, retained original Uzbek hook and closing; voice timing and native review pending."
+            "result": "AI editorial second pass removed duplicate restroom question from day 16, supplied an actual answer for a two-role dialogue, retained original Uzbek hook and closing; voice timing and native review pending.\n2026-12-06 localized correction preserves topic, practical payoff and no-CTA ending. Real voice duration and native-speaker review still pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -1446,11 +1446,11 @@
         },
         "ru": {
           "hook": "Удобно ли заниматься прямо с телефона?",
-          "body": "Удобство можно проверить простой задачей. Открой HSK AI и выбери одно короткое упражнение. Прочитай вопрос, самостоятельно найди ответ и проверь результат. К трудному месту вернись позже. Если приходится долго искать нужную кнопку или увеличивать экран, это повод проверить удобство интерфейса. Хороший мобильный урок — не только красивая картинка: важно быстро найти нужное задание и выполнить его без лишних отвлечений. Такой тест полезнее, чем просто смотреть на дизайн."
+          "body": "Удобство можно проверить простой задачей. Например, при проверке HSK AI на телефоне можно выбрать одно доступное короткое упражнение. Прочитай вопрос, самостоятельно найди ответ и проверь результат. К трудному месту вернись позже. Если приходится долго искать нужную кнопку или увеличивать экран, это повод проверить удобство интерфейса. Хороший мобильный урок — не только красивая картинка: важно быстро найти нужное задание и выполнить его без лишних отвлечений. Такой тест полезнее, чем просто смотреть на дизайн."
         },
         "tg": {
           "hook": "Дар телефон дарс хондан то чӣ андоза қулай аст?",
-          "body": "Қулайиро бо вазифаи одӣ санҷидан мумкин аст. HSK AI-ро кушо ва як машқи кӯтоҳро интихоб кун. Саволро хон, ҷавобро мустақилона ёб ва натиҷаро бисанҷ. Ба ҷойи душвор баъдтар баргард. Агар барои ёфтани тугмаи лозим ё калон кардани экран вақти зиёд равад, ин сабабест, ки қулайии интерфейсро бисанҷем. Дарси хуби мобилӣ танҳо намуди зебо нест: машқро зуд ёфтан ва бе парешонӣ иҷро кардан ҳам муҳим аст. Ин гуна санҷиш аз тамошои тарҳ фоиданоктар аст."
+          "body": "Қулайиро бо вазифаи одӣ санҷидан мумкин аст. Масалан, ҳангоми санҷиши HSK AI дар телефон як машқи кӯтоҳи дастрасро интихоб кардан мумкин аст. Саволро хон, ҷавобро мустақилона ёб ва натиҷаро бисанҷ. Ба ҷойи душвор баъдтар баргард. Агар барои ёфтани тугмаи лозим ё калон кардани экран вақти зиёд равад, ин сабабест, ки қулайии интерфейсро бисанҷем. Дарси хуби мобилӣ танҳо намуди зебо нест: машқро зуд ёфтан ва бе парешонӣ иҷро кардан ҳам муҳим аст. Ин гуна санҷиш аз тамошои тарҳ фоиданоктар аст."
         },
         "visualIntent": [
           "Actual current HSK AI phone recording only after owner verifies build and task; no mock screen",
@@ -1474,11 +1474,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Proposed real usability demonstration, not a claim that testing was performed; requires genuine app recording and current exercise flow before release."
+            "result": "Proposed real usability demonstration, not a claim that testing was performed; requires genuine app recording and current exercise flow before release.\n2026-12-06 substantive source readback: Keep the usability topic and product example as a conditional evaluation, not an instruction to open/download the app or a verified current feature entitlement. Existing real-device production blocker retained."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed. A usability test is proposed, not reported as already performed; no artificial UI or claimed performance measurement."
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed. A usability test is proposed, not reported as already performed; no artificial UI or claimed performance measurement.\n2026-12-06 localized correction preserves topic, practical payoff and no-CTA ending. Real voice duration and native-speaker review still pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -1508,11 +1508,11 @@
           "fullScript": "Беш дақиқа TikTok, қарасанг бир соат. Дарсни бошладинг, хабар келди, видеони очдинг. Кейин яна дарсга қайтишга тўғри келади. Тажрибаларда ҳатто телефон хабарномалари ҳам диққат талаб қиладиган вазифага халақит бериши мумкинлиги кўрсатилган. Бугун битта синов қил: ўн беш дақиқага кераксиз хабарномаларни ўчир, фақат дарс учун керакли иловани очиқ қолдир. Охирида нимани ўрганганингни китобга қарамасдан айт. Муҳим қўнғироқлар учун истисно қолдиришинг мумкин. Телефонни бутунлай ташлаш эмас, ўқиш вақтида унинг вазифасини аниқлаш керак. Диққатингни жамлашда қийналсанг, ёз."
         },
         "ru": {
-          "hook": "Пять минут в TikTok — и уже прошёл час.",
+          "hook": "Хотел посмотреть один ролик — и забыл про урок?",
           "body": "Начал заниматься, пришло уведомление, открыл ролик. Потом приходится возвращаться к уроку. Исследования показывают, что даже уведомления могут мешать выполнению задач, требующих внимания. Проведи небольшой эксперимент: на пятнадцать минут отключи ненужные уведомления и оставь открытым только приложение для учёбы. В конце попробуй без подсказки рассказать, что изучил. Для важных звонков можно оставить исключения. Не нужно отказываться от телефона — достаточно определить, для чего используешь его во время занятия."
         },
         "tg": {
-          "hook": "Панҷ дақиқа TikTok, бинӣ, як соат гузашт.",
+          "hook": "Мехостӣ як видео бинӣ, аммо дарсро фаромӯш кардӣ?",
           "body": "Ба омӯзиш оғоз кардӣ, огоҳинома омад, видеоро кушодӣ. Баъд боз ба дарс баргаштан лозим мешавад. Таҳқиқот нишон медиҳад, ки ҳатто огоҳиномаҳо метавонанд ба иҷрои вазифаҳои талабкунандаи диққат халал расонанд. Як озмоиши хурд кун: барои понздаҳ дақиқа огоҳиномаҳои нолозимро хомӯш кун ва танҳо барномаи омӯзиширо кушода мон. Дар охир бе ёрӣ бигӯ, ки чӣ омӯхтӣ. Барои зангҳои муҳим истисно гузоштан мумкин аст. Телефонро партофтан шарт нест — ҳангоми дарс вазифаи истифодаи онро муайян кун."
         },
         "visualIntent": [
@@ -1537,11 +1537,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Hook is a dramatization, not a quantified study result. Notifications evidence and 15-minute experiment distinguished; essential contact exceptions."
+            "result": "Hook is a dramatization, not a quantified study result. Notifications evidence and 15-minute experiment distinguished; essential contact exceptions.\n2026-12-06 substantive source readback: Replace dramatized numerical time-loss claim with a question. Retain the explicitly suggested 15-minute experiment and scoped notification-attention evidence."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed."
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed.\n2026-12-06 localized correction preserves topic, practical payoff and no-CTA ending. Real voice duration and native-speaker review still pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
