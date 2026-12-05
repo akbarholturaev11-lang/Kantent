@@ -28,6 +28,38 @@ const sha = (value) => createHash("sha256").update(value).digest("hex");
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const tryJson = (file) => { try { return readJson(file); } catch { return null; } };
 
+/** Read-only protection for isolated comparisons. Tracked provider receipts
+ * and local dispatch/history are authoritative even if status.json was reset.
+ * Do not interpret absence in the ledger as a fresh provider readback. */
+export function assertUnpostedComparison({root=ROOT,reviewRoot,id,language}) {
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id??"")||!["ru","tg"].includes(language)||!reviewRoot)
+    throw Error("Invalid motion comparison publication identity");
+  const registry=readJson(path.join(root,LEDGER_PATH));
+  if(registry.schemaVersion!==1||!Array.isArray(registry.records))
+    throw Error("Invalid publication ledger; reconcile before comparison");
+  if(registry.records.some(r=>r.content?.id===id&&r.content.language===language))
+    throw Error("Motion comparison refuses an existing provider receipt for this locale");
+  for(const dir of [reviewRoot,...["youtube","facebook","tiktok"].map(p=>path.join(reviewRoot,p))]){
+    let names;
+    try{names=fs.readdirSync(dir);}
+    catch(e){if(e.code==="ENOENT")continue;throw e;}
+    if(names.some(name=>/^codex-local-publication-[a-f0-9]{24}\.json$/.test(name)))
+      throw Error("Motion comparison refuses existing local publication dispatch history; reconcile first");
+    if(names.includes("publications.json")){
+      const local=readJson(path.join(dir,"publications.json"));
+      if(local.schemaVersion!==1||!Array.isArray(local.records))
+        throw Error("Invalid local publication ledger; reconcile before comparison");
+      if(local.records.length)throw Error("Motion comparison refuses existing local publication history");
+    }
+    if(names.includes("status.json")){
+      const status=readJson(path.join(dir,"status.json"));
+      if(Array.isArray(status.publicationRecords)&&status.publicationRecords.length)
+        throw Error("Motion comparison refuses existing status publication history");
+    }
+  }
+  return true;
+}
+
 /** The narration a viewer heard, in scene order (the script fingerprint). */
 export function scriptText(episode) {
   return (episode?.scenes ?? []).map((scene) => `${scene.id}: ${scene.narration ?? ""}`).join("\n");

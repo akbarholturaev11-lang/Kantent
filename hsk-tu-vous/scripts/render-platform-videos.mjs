@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 import { assertProMotionV2Review, proMotionActive } from "./pro-motion-plan.mjs";
 import { validatePromoMedia } from "./promo-production.mjs";
 import { reviewPromoPlan } from "./promo-plan.mjs";
-import { assertExpertMediaUnposted } from "./expert-format.mjs";
+import { assertUnpostedComparison } from "./publication-ledger.mjs";
 import { validateContentIdentity } from "./content-attribution.mjs";
 import { validateStorytellingWordTiming } from "./storytelling-timing.mjs";
 import { activeLanguage } from "./language-context.mjs";
@@ -346,6 +346,8 @@ export async function renderReviewMotionComparison(id,{checkOnly=false}={}) {
   safeId(id);
   assertNotPreviouslyPublished(id);
   const root=reviewDir(id);
+  const publicationGuard=()=>assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:root,id,language:activeLanguage()});
+  publicationGuard();
   await assertUnapprovedComparison(root);
   const episodeFile=path.join(root,"episode.json"),timelineFile=path.join(root,"cue-timeline.json");
   const statusFile=path.join(root,"status.json");
@@ -357,7 +359,6 @@ export async function renderReviewMotionComparison(id,{checkOnly=false}={}) {
   const format=motionComparisonFormat(episode);
   assertProMotionV2Review(episode,cueTimeline,visualSystem.proMotion,visualSystem.expertPresentation);
   if(format==="expert"){
-    await assertExpertMediaUnposted(PROJECT_ROOT,id,activeLanguage());
     const policy=await readJson(path.join(PROJECT_ROOT,"content","creative-formats.json"));
     if(policy.expertPolicy.renderReviewEnabled!==true)throw Error("Expert review is disabled");
   }else if(format==="advertisement"){
@@ -414,7 +415,7 @@ export async function renderReviewMotionComparison(id,{checkOnly=false}={}) {
   assertNotPreviouslyPublished(id);
   if(JSON.stringify(before)!==JSON.stringify(await snapshot()))
     throw Error("Motion comparison source changed during render; discard this pair");
-  if(format==="expert")await assertExpertMediaUnposted(PROJECT_ROOT,id,activeLanguage());
+  publicationGuard();
   const report={mode:"REVIEW_ONLY",episodeId:id,format,languageCode:episode.languageCode,platform:"instagram",
     sourceHashes:before,reviewedArtHashes:artHashes,originalVoiceSha256:episode.audioSha256,
     results,renderHost:{platform:process.platform,arch:process.arch,node:process.version,
