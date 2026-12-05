@@ -108,7 +108,7 @@ async function prepareUpload(env = process.env) {
   validateCoverIdentity(approval);
   if (String(approval.target.accountId) !== String(env.APPROVED_ACCOUNT_ID))
     throw Error("Target account differs from the canonical language/platform account.");
-  const route = zernioRoute(approval.language, approvedEnv, approval.platform);
+  const route = zernioRoute(approval.language, approvedEnv, approval.platform,approval.target.accountId);
   const account = await verifyAccount(route.secret, approval.target);
   if (approval.platform === "tiktok") {
     await verifyTikTokCoverConnection(route.secret, approval.target);
@@ -215,10 +215,10 @@ async function reconcileExistingPost(env = process.env) {
   const postId = String(env.CODEX_LOCAL_POST_ID ?? "");
   const expectedScheduledFor = String(env.APPROVED_SCHEDULED_FOR ?? "");
   if (!/^[a-f0-9]{24}$/.test(postId)) throw Error("A real Zernio post ID is required for reconciliation.");
-  const target = zernioTargetAccount(language, platform, env);
+  const target = zernioTargetAccount(language, platform, env,env.APPROVED_ACCOUNT_ID);
   if (String(env.APPROVED_ACCOUNT_ID ?? "") !== target.accountId)
     throw Error("Reconciliation account differs from the canonical language/platform route.");
-  const route = zernioRoute(language, env, platform);
+  const route = zernioRoute(language, env, platform,target.accountId);
   const account = await verifyAccount(route.secret, { ...target, platform });
 
   const stopAt = Date.now() + 120_000;
@@ -294,7 +294,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
   const mediaUrls = JSON.parse(env.CODEX_LOCAL_MEDIA_URL ?? "{}");
   const mediaUrl = safeZernioPublicUrl(mediaUrls.video);
   const coverUrl = safeZernioPublicUrl(mediaUrls.cover);
-  const route = zernioRoute(approval.language, approvedEnv, approval.platform);
+  const route = zernioRoute(approval.language, approvedEnv, approval.platform,approval.target.accountId);
   if (!ticketMacMatches(meta, mediaUrl, route.secret, coverUrl))
     throw Error("The temporary Zernio media URL does not match the signed upload ticket.");
   const expiresAt = Date.parse(meta.uploadExpiresAt);

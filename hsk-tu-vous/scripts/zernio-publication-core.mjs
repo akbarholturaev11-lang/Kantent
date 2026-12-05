@@ -23,8 +23,8 @@ export function validateApprovedIntent(raw, env = process.env, now = Date.now())
   if (!INT.test(String(runId ?? ""))) throw Error("Review run_id must be a numeric GitHub Actions run ID.");
   let target;
   try {
-    target = zernioTargetAccount(language, platform, env);
-    assertZernioPublishingAuthorized(language, platform);
+    target = zernioTargetAccount(language, platform, env,raw.accountId);
+    assertZernioPublishingAuthorized(language, platform,raw.accountId);
   }
   catch (error) { throw Error("This language/platform target is disabled: " + error.message); }
   if (!["draft", "scheduled", "now"].includes(mode)) throw Error("Choose draft, scheduled or now.");

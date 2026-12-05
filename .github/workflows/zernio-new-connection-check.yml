@@ -3,11 +3,13 @@ on:
   push:
     branches: [feat/professional-motion-v2]
     paths: [.github/workflows/zernio-new-connection-check.yml]
+  pull_request:
+    paths: [.github/workflows/zernio-new-connection-check.yml]
   workflow_dispatch:
 permissions: {}
 jobs:
   verify:
-    if: github.repository == 'akbarholturaev11-lang/Kantent' && github.actor == 'akbarholturaev11-lang' && github.ref == 'refs/heads/feat/professional-motion-v2'
+    if: github.repository == 'akbarholturaev11-lang/Kantent' && github.actor == 'akbarholturaev11-lang' && (github.ref == 'refs/heads/feat/professional-motion-v2' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/professional-motion-v2'))
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:

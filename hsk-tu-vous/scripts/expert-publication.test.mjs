@@ -46,3 +46,16 @@ test("Expert ticket MAC binds version and exact normalized approval without chan
  const legacy=buildLocalTicketMetadata({...fields,episodeId:"primary-fixture",contentVersionId:undefined,ctaExperimentId:"legacy"});
  assert.equal(legacy.ctaExperimentId,"legacy");assert.equal(legacy.approvedIntentSha256,undefined);
 });
+
+test("secondary Expert route requires verified primary publication, exact bytes and 24–36h window",async()=>{
+ const {assertExpertDuplicateSchedule}=await import("./expert-publication.mjs");
+ const primary={content:{id,type:"expert",language:"ru",sourceHash:hash},platform:"instagram",accountId:"6a411e989d9472faae10a430",accountUsername:"hskai.app",zernioPostId:"1".repeat(24),platformPostId:"123456789",videoSha256:hash,approvedVideoSha256:hash,contentHash:hash,contentVersionId:version,endingPolicy:"no-cta",status:"published",publishedAt:"2026-12-05T00:00:00Z",approvedAt:"2026-12-04T00:00:00Z",verifiedAt:"2026-12-05T01:00:00Z",source:{provider:"Zernio",endpoint:"posts.get"}};
+ const d={episodeId:id,language:"ru",platform:"instagram",accountId:"6b145c28edc5856a8dab2afe",contentVersionId:version,contentHash:hash,videoSha256:hash,mode:"scheduled",scheduledFor:"2026-12-06T14:00:00+08:00",records:[primary],now:Date.parse("2026-12-05T02:00:00Z")};
+ assert.equal(assertExpertDuplicateSchedule(d).delayHours,30);
+ for(const scheduledFor of ["2026-12-06T07:59:59+08:00","2026-12-06T20:00:01+08:00"])assert.throws(()=>assertExpertDuplicateSchedule({...d,scheduledFor}),/24–36/);
+ assert.throws(()=>assertExpertDuplicateSchedule({...d,records:[{...primary,status:"scheduled"}]}),/verified actual/);
+ assert.throws(()=>assertExpertDuplicateSchedule({...d,videoSha256:"b".repeat(64)}),/identical media/);
+ assert.throws(()=>assertExpertDuplicateSchedule({...d,language:"tg"}),/format-4/);
+ assert.throws(()=>assertExpertDuplicateSchedule({...d,mode:"now"}),/format-4/);
+ assert.throws(()=>assertExpertDuplicateSchedule({...d,records:[primary,{...primary,accountId:d.accountId}]}),/already has/);
+});

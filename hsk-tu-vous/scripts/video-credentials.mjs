@@ -150,8 +150,9 @@ export function zernioTargetAccount(language, platform, env = process.env, accou
     credentialGroup, ...(duplicate?{expertDuplicate:true}:{}) };
 }
 
-export function assertZernioPublishingAuthorized(language, platform) {
-  const destination = PUBLICATION_DESTINATIONS.videoDestinations?.[language]?.platforms?.[platform];
+export function assertZernioPublishingAuthorized(language, platform,accountId) {
+  const duplicate=expertDuplicateDestination(language,platform,accountId);
+  const destination = duplicate ?? PUBLICATION_DESTINATIONS.videoDestinations?.[language]?.platforms?.[platform];
   if (!destination || destination.ownerAuthorized !== true || destination.zernioPublishingAuthorized !== true)
     throw Error("Zernio publishing is disabled for " + language + "/" + platform + "; use its owner-directed manual publishing route.");
 }
