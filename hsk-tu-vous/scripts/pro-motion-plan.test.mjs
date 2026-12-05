@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { renderMotionComparisonPair } from "./render-platform-videos.mjs";
+import { renderMotionComparisonPair, motionComparisonFormat, promoComparisonAssets } from "./render-platform-videos.mjs";
 import { cameraFor } from "./illustrated-layout.mjs";
 import { cueTimelineSource } from "./cue-timeline.mjs";
 import { resolveMotionBeats } from "./motion-design-plan.mjs";
@@ -301,4 +301,27 @@ test("V2 review validates actual promo and expert cues without changing their fo
  const bad=structuredClone(et);bad.scenes[0].expertShots[0].startFrame=1;
  assert.throws(()=>assertProMotionV2Review(expert,bad,config,visual.expertPresentation),/expert shot binding/);
  assert.throws(()=>assertProMotionV2Review({...expert,cta:"HSK"},et,config,visual.expertPresentation),/CTA-free/);
+});
+
+
+test("comparison routes use existing four-format identity and series reuses illustrated motion",()=>{
+ const {episode,timeline}=comparisonFixture();
+ const identity=(type,id=episode.id,language="ru")=>({id,type,language,sourceHash:"a".repeat(64),
+   ...(type==="series-part"?{series:{id:"story",part:1,totalParts:2}}:{})});
+ const lesson={...episode,contentIdentity:identity("lesson")};
+ const series={...episode,contentIdentity:identity("series-part")};
+ assert.equal(motionComparisonFormat(lesson),"lesson");
+ assert.equal(motionComparisonFormat(series),"series-part");
+ assert.equal(assertProMotionV2Review(series,timeline,config),true);
+ assert.equal(motionComparisonFormat({...episode,kind:"advertisement",motionDesignStyle:"minimalist-promo-v1",
+   contentIdentity:identity("advertisement")}),"advertisement");
+ assert.equal(motionComparisonFormat({...episode,id:"expert-fixture",kind:"expert",motionDesignStyle:"expert-editorial-v1",
+   contentIdentity:identity("expert","expert-fixture")}),"expert");
+ assert.throws(()=>motionComparisonFormat({...series,contentIdentity:identity("series-part",episode.id,"tg")}),/identity/);
+ assert.throws(()=>motionComparisonFormat({...series,motionDesignStyle:"unsupported"}),/route/);
+ assert.throws(()=>motionComparisonFormat({...series,contentIdentity:{...series.contentIdentity,series:null}}),/identity/);
+ assert.deepEqual(promoComparisonAssets({scenes:[{promoVisual:{assetPath:"public/lesson-art/ad/a.jpg",
+   backdropPath:"public/lesson-art/ad/a.jpg",screenImage:"captures/current.png",
+   screenMotion:{leadInPath:"public/lesson-art/ad/b.jpg",previous:{screenImage:"captures/previous.png"}}}},{kind:"cta"}]}),
+   ["lesson-art/ad/a.jpg","lesson-art/ad/b.jpg","captures/current.png","captures/previous.png"]);
 });

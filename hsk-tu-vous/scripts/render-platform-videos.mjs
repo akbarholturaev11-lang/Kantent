@@ -4,6 +4,12 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { assertProMotionV2Review, proMotionActive } from "./pro-motion-plan.mjs";
+import { validatePromoMedia } from "./promo-production.mjs";
+import { reviewPromoPlan } from "./promo-plan.mjs";
+import { assertExpertMediaUnposted } from "./expert-format.mjs";
+import { validateContentIdentity } from "./content-attribution.mjs";
+import { validateStorytellingWordTiming } from "./storytelling-timing.mjs";
+import { activeLanguage } from "./language-context.mjs";
 import visualSystem from "../content/visual-system.json" with {type:"json"};
 import { PROJECT_ROOT, FPS, writeJson, readJson, reviewDir, requireApprovedVoiceProfile, narrationHash, safeId } from "./lib.mjs";
 import { assertSharedLesson, sharedRenderRanges, expertExportIdentity, requirePlatformPackage, videoHash } from "./platform-exports.mjs";
@@ -213,7 +219,7 @@ export async function renderSharedPlatformVideos({
  * Caller must check source package and use a newly created isolated directory.
  * Both arms reuse the exact same composition, source props and encoder. */
 export async function renderMotionComparisonPair({episode,cueTimeline,workDir,execute=run}) {
-  assertProMotionV2Review(episode,cueTimeline,visualSystem.proMotion);
+  assertProMotionV2Review(episode,cueTimeline,visualSystem.proMotion,visualSystem.expertPresentation);
   if (!episode.scenes.every(s=>Number.isSafeInteger(s.durationFrames)&&s.durationFrames>0))
     throw Error("Motion comparison requires exact imported scene frame counts");
   const frames=Math.max(episode.scenes.reduce((n,s)=>n+s.durationFrames,0),
@@ -254,9 +260,33 @@ async function assertUnapprovedComparison(root){
   }
 }
 
-/** Manual review-only entry point: use an existing rendered, unapproved
- * Instagram lesson package. No TTS, CTA registration, invalidation, publish
- * or package writes. Other format/platform comparison routes remain gated. */
+/** Use the existing registered content identity, not a new format registry.
+ * Current series parts intentionally share the illustrated lesson renderer. */
+export function motionComparisonFormat(episode) {
+  const identity=episode.contentIdentity;
+  const errors=validateContentIdentity(identity);
+  if(errors.length || identity.id!==episode.id ||
+      identity.language!==(episode.languageCode==="tg-TJ"?"tg":"ru") ||
+      !["ru-RU","tg-TJ"].includes(episode.languageCode))
+    throw Error("Motion comparison requires a valid existing content identity");
+  if(identity.type==="expert" && episode.kind==="expert" &&
+      episode.motionDesignStyle===visualSystem.expertPresentation.styleId)return identity.type;
+  if(identity.type==="advertisement" && episode.kind==="advertisement" &&
+      episode.motionDesignStyle==="minimalist-promo-v1")return identity.type;
+  if(["lesson","series-part"].includes(identity.type) && !["expert","advertisement"].includes(episode.kind) &&
+      proMotionActive(episode,visualSystem.proMotion))return identity.type;
+  throw Error("Motion comparison content identity and renderer route do not match");
+}
+
+/** Only existing authored promo asset fields; never invent captures. */
+export function promoComparisonAssets(episode) {
+  return [...new Set(episode.scenes.flatMap(({promoVisual:v})=>v?[
+    v.assetPath,v.backdropPath,v.screenMotion?.leadInPath,v.screenImage,v.screenMotion?.previous?.screenImage
+  ].filter(Boolean).map(file=>file.replace(/^public\//,"")):[]))];
+}
+
+/** Manual review-only entry point: current unapproved Instagram package.
+ * No TTS, CTA registration, invalidation, publish or package writes. */
 export async function renderReviewMotionComparison(id) {
   safeId(id);
   assertNotPreviouslyPublished(id);
@@ -269,9 +299,25 @@ export async function renderReviewMotionComparison(id) {
       status.contentHash!==episodeContentHash(episode))
     throw Error("Motion comparison requires the exact current unapproved review package");
   assertEpisodeLanguage(episode);
-  if (!proMotionActive(episode,visualSystem.proMotion))
-    throw Error("Motion comparison CLI currently requires the illustrated lesson route; other format asset verification is not integrated yet");
-  assertProMotionV2Review(episode,cueTimeline,visualSystem.proMotion);
+  const format=motionComparisonFormat(episode);
+  assertProMotionV2Review(episode,cueTimeline,visualSystem.proMotion,visualSystem.expertPresentation);
+  if(format==="expert"){
+    await assertExpertMediaUnposted(PROJECT_ROOT,id,activeLanguage());
+    const policy=await readJson(path.join(PROJECT_ROOT,"content","creative-formats.json"));
+    if(policy.expertPolicy.renderReviewEnabled!==true)throw Error("Expert review is disabled");
+  }else if(format==="advertisement"){
+    validatePromoMedia(episode);
+    const {plan}=reviewPromoPlan(id,{language:activeLanguage()});
+    const scenes=episode.scenes.filter(s=>s.kind!=="cta");
+    if(scenes.length!==plan.beats.length || scenes.some((scene,i)=>
+      scene.id!==plan.beats[i].id || JSON.stringify(scene.promoVisual)!==JSON.stringify(plan.beats[i].visual)))
+      throw Error("Motion comparison promo source visuals no longer match the reviewed plan");
+  }else{
+    if(format==="series-part"&&!episode.storytelling)throw Error("Series comparison needs the existing storytelling plan");
+    if(episode.storytelling)validateStorytellingWordTiming(episode);
+    const {assertMeaningVisualsCovered}=await import("./meaning-visual-preflight.mjs");
+    await assertMeaningVisualsCovered(episode);
+  }
   await requirePlatformPackage(episode,status,"instagram");
   const voice=await requireApprovedVoiceProfile(id,{allowPendingSample:false});
   if(voice.provider!==episode.voiceProvider||voice.profileId!==episode.voiceProfileId||voice.locale!==episode.languageCode||
@@ -286,8 +332,15 @@ export async function renderReviewMotionComparison(id) {
   const artHashes=Object.fromEntries((art?.frames??[]).map(f=>[f.name,f.sha256]));
   if(!Object.keys(artHashes).length)throw Error("Motion comparison needs reviewed source frames");
   // Read only the original package; output goes outside any episode package.
-  const sourceFiles=[episodeFile,timelineFile,statusFile,audio,...Object.keys(artHashes)
-    .map(name=>path.join(publicRoot,"lesson-art",id,name+".jpg"))];
+  const relativeAssets=[...Object.keys(artHashes).map(name=>"lesson-art/"+id+"/"+name+".jpg"),
+    ...(format==="advertisement"?promoComparisonAssets(episode):[])];
+  const assets=await Promise.all([...new Set(relativeAssets)].map(async relative=>{
+    const real=await fs.realpath(path.resolve(publicRoot,relative));
+    if(!real.startsWith(publicRoot+path.sep)||!(await fs.stat(real)).isFile())
+      throw Error("Motion comparison asset escapes the public root or is not a file");
+    return real;
+  }));
+  const sourceFiles=[episodeFile,timelineFile,statusFile,audio,...assets];
   const snapshot=async()=>Object.fromEntries(await Promise.all(sourceFiles.map(async file=>
     [path.relative(PROJECT_ROOT,file),await videoHash(file)])));
   const before=await snapshot();
@@ -301,7 +354,8 @@ export async function renderReviewMotionComparison(id) {
   assertNotPreviouslyPublished(id);
   if(JSON.stringify(before)!==JSON.stringify(await snapshot()))
     throw Error("Motion comparison source changed during render; discard this pair");
-  const report={mode:"REVIEW_ONLY",episodeId:id,languageCode:episode.languageCode,platform:"instagram",
+  if(format==="expert")await assertExpertMediaUnposted(PROJECT_ROOT,id,activeLanguage());
+  const report={mode:"REVIEW_ONLY",episodeId:id,format,languageCode:episode.languageCode,platform:"instagram",
     sourceHashes:before,reviewedArtHashes:artHashes,originalVoiceSha256:episode.audioSha256,
     results,peakRssBytes:null,productionEnabled:false,publishingAuthorized:false,ownerApproved:false,
     realVisualReviewRequired:true,output:out};
