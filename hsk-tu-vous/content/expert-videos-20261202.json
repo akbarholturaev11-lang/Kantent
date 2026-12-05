@@ -1568,17 +1568,17 @@
           "fullScript": "Ойига 8 долларга нимани оласан? HSK AI учун айтилган ойлик нарх 7,90 доллар. Лекин пул тўлашдан олдин учта нарсани текшириш керак: сенга керакли курс борми, пуллик обуна қайси машқлар ва имкониятларни очади, улардан қанча фойдалана оласан? Бунинг учун аввал амалдаги тариф ойнасини кўр ва ўз қурилмангда намунавий дарсни сина. Мамлакат, платформа ёки акцияга қараб якуний нарх фарқ қилиши мумкин. Агар обуна сенга мунтазам ўқишда ёрдам берса, уни баҳолаш осонроқ. Фақат нархига эмас, ҳақиқатан ишлатадиган имкониятингга қара. Ичида нималар борлигини билмоқчи бўлсанг, ёз."
         },
         "ru": {
-          "hook": "Что получаешь за восемь долларов в месяц?",
-          "body": "Для HSK AI заявленная месячная цена — семь долларов девяносто центов. Но перед оплатой проверь три вещи: есть ли нужный курс, какие упражнения и возможности открывает подписка, и сколько ты действительно сможешь ими пользоваться. Сначала посмотри актуальный экран тарифа и попробуй доступный урок на своём устройстве. Итоговая цена может отличаться в зависимости от страны, платформы или акции. Оценивай не только цифру, но и те возможности, которыми будешь регулярно пользоваться."
+          "hook": "Что проверять перед оплатой месячной подписки?",
+          "body": "Сначала определи свою задачу: подготовка к HSK, разговоры в Китае или повторение слов. Затем открой актуальный тариф на своём устройстве. Проверь, есть ли нужный курс, какие возможности доступны именно по этому тарифу и сколько ты действительно будешь ими пользоваться. Попробуй доступный урок и оцени, помогает ли он выполнить твою задачу. Цена и условия могут различаться по странам и платформам. Сравнивай не рекламную цифру, а текущую стоимость и пользу для своей цели."
         },
         "tg": {
-          "hook": "Бо ҳашт доллар дар як моҳ чӣ мегирӣ?",
-          "body": "Нархи эълоншудаи якмоҳаи HSK AI ҳафт доллару навад сент аст. Аммо пеш аз пардохт се чизро бисанҷ: оё курси лозим ҳаст, обуна кадом машқҳо ва имкониятҳоро мекушояд ва то чӣ андоза аз онҳо истифода карда метавонӣ? Аввал экрани ҷории тарифро бин ва дар дастгоҳат дарси дастрасро санҷ. Нархи ниҳоӣ вобаста ба кишвар, платформа ё тахфиф метавонад фарқ кунад. На танҳо нарх, балки имкониятҳоеро арзёбӣ кун, ки мунтазам истифода мебарӣ."
+          "hook": "Пеш аз пардохти обунаи якмоҳа чиро санҷидан лозим?",
+          "body": "Аввал мақсадатро муайян кун: омодагӣ ба HSK, суҳбат дар Чин ё такрори калимаҳо. Баъд тарифи ҷориро дар дастгоҳи худ бин. Бисанҷ, ки курси лозим ҳаст ё не, ҳамин тариф кадом имкониятҳоро медиҳад ва чӣ қадар аз онҳо истифода мебарӣ. Дарси дастрасро санҷ ва бубин, ки ба иҷрои мақсадат ёрӣ медиҳад ё не. Нарх ва шартҳо вобаста ба кишвару платформа фарқ карда метавонанд. На рақами рекламавӣ, балки арзиши ҷорӣ ва фоидаро барои мақсадат муқоиса кун."
         },
         "visualIntent": [
-          "Genuine current region-specific subscription screen only after verification, no fabricated UI",
-          "Genuine current plan entitlements and example lesson if confirmed",
-          "Simple comparison of actual intended use and verified cost, no fake savings"
+          "Neutral study-goal illustrations: HSK preparation, everyday conversation and word review",
+          "Actual current tariff/lesson screen only if independently confirmed; otherwise a neutral checklist with no prices or fake UI",
+          "Three checkable questions: suitable course, available features, likely use"
         ],
         "learningFactSources": [
           {
@@ -1591,11 +1591,11 @@
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Owner supplied $7.90/month in interview; actual checkout and paid feature list not verified. BLOCK recording/release of price and specific benefits until verified. Draft describes how to assess value, not invented inclusions."
+            "result": "Owner supplied $7.90/month in interview; actual checkout and paid feature list not verified. BLOCK recording/release of price and specific benefits until verified. Draft describes how to assess value, not invented inclusions.\n2026-12-06 correction: future RU/TJ spoken draft and visual intent no longer state owner-supplied prices or unverified entitlements. Original Uzbek archive and owner input remain historical, not current claims. Hook now asks what to verify and the body answers with a concrete checklist."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed. The title asks about subscription benefits, but a concrete list cannot be verified from available evidence. The body is a conditional assessment draft, not final advertising; this gap is an explicit production blocker."
+            "result": "AI editorial review completed; actual voice duration and native-speaker review not performed. The title asks about subscription benefits, but a concrete list cannot be verified from available evidence. The body is a conditional assessment draft, not final advertising; this gap is an explicit production blocker.\n2026-12-06 correction: the new localized Hook and practical conclusion match; no sales/comment/Direct CTA. Actual spoken duration and native-speaker check remain pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -1606,7 +1606,7 @@
           "currentCheckoutVerified": false
         },
         "productionBlockers": [
-          "Verify actual current checkout amount, currency, region/platform, included Pro entitlements and real product footage; revise narration from verified facts before authoring production source."
+          "Before using any actual HSK AI checkout or lesson footage, verify the current region/platform and displayed terms; otherwise use the neutral editorial example. No live price or entitlement claim is authorized."
         ]
       }
     },
@@ -2491,27 +2491,27 @@
           "fullScript": "Ҳар ой тўлаш ҳақиқатан арзонроқми? HSK AI учун айтилган тарифлар: ойига 7,90 доллар, йилига 64,90 доллар. Агар 12 ой давомида ҳар ой шу нархда тўласанг, 94,80 доллар бўлади. Йиллик тариф билан фарқ 29,90 доллар. Лекин агар фақат бир ёки икки ой синамоқчи бўлсанг, йиллик тўловни олдиндан қилиш сенга мос келмаслиги мумкин. Иккала тариф бир хил имкониятларни берса ва нарх ўзгармаса, тўққиз ойдан бошлаб йиллик вариант умумий ҳисобда арзонроқ. Қарордан олдин амалдаги нарх, имкониятлар ва бекор қилиш шартларини текшир. Фақат чегирмага эмас, қанча муддат фойдаланишингга қара. Қайси тариф мослигини билмоқчи бўлсанг, ёз."
         },
         "ru": {
-          "hook": "Платить каждый месяц действительно дешевле?",
-          "body": "Для HSK AI заявлены цены: 7 долларов 90 центов в месяц и 64 доллара 90 центов в год. При двенадцати платежах по этой цене получится 94 доллара 80 центов. Разница с годовым тарифом — 29 долларов 90 центов. Но если хочешь попробовать только месяц или два, платить за год заранее может быть невыгодно. При одинаковых возможностях и неизменной цене годовой вариант дешевле начиная с девяти месяцев. Перед решением проверь актуальные цены, условия отмены и состав подписки. Учитывай срок использования, а не только скидку."
+          "hook": "Когда годовая подписка выгоднее месячной?",
+          "body": "Сравни две действующие цены на одном устройстве и в одной валюте. Раздели стоимость годовой подписки на месячную: получишь число месяцев, после которого годовой вариант может стать дешевле. Например, если год стоит как восемь месячных платежей, при девяти месяцах одинакового использования он дешевле. Это условный пример, не тариф HSK AI. Если тебе нужен только месяц или два, предоплата за год может не подойти. Проверь, одинаковы ли возможности, есть ли комиссии, как работает продление и отмена. Решение зависит от реального срока использования, а не только от скидки."
         },
         "tg": {
-          "hook": "Ҳар моҳ пардохт кардан воқеан арзонтар аст?",
-          "body": "Нархҳои гуфташудаи HSK AI: моҳона 7 доллару 90 сент ва солона 64 доллару 90 сент. Агар дувоздаҳ моҳ бо ҳамин нарх пардохт кунӣ, 94 доллару 80 сент мешавад. Фарқ бо тарифи солона 29 доллару 90 сент аст. Аммо агар танҳо як ё ду моҳ санҷидан хоҳӣ, пешпардохти як сол шояд мувофиқ набошад. Агар имкониятҳо якхела ва нархҳо бетағйир бошанд, аз нӯҳ моҳ сар карда тарифи солона арзонтар мешавад. Пеш аз қарор нархи ҷорӣ, шартҳои бекоркунӣ ва имкониятҳои обунаро бисанҷ. Ба муҳлати истифода нигоҳ кун, на танҳо ба тахфиф."
+          "hook": "Обунаи солона кай аз моҳона арзонтар мешавад?",
+          "body": "Ду нархи ҷориро дар як дастгоҳ ва бо як асъор муқоиса кун. Арзиши солонаро ба нархи якмоҳа тақсим кун: мефаҳмӣ, ки баъд аз чанд моҳ варианти солона метавонад арзонтар шавад. Масалан, агар нархи як сол ба ҳашт пардохти моҳона баробар бошад, ҳангоми нӯҳ моҳ истифодаи якхела он арзонтар мешавад. Ин мисоли шартӣ аст, на тарифи HSK AI. Агар танҳо як ё ду моҳ лозим бошад, пешпардохти як сол шояд мувофиқ набошад. Якхела будани имкониятҳо, комиссияҳо, тамдид ва шартҳои бекоркуниро бисанҷ. Қарор аз муҳлати воқеии истифода вобаста аст, на танҳо ба тахфиф."
         },
         "visualIntent": [
-          "Two neutral calendar illustrations showing one month and twelve months",
-          "Verified arithmetic overlay: 7.90 × 12 = 94.80; 94.80 − 64.90 = 29.90",
-          "Actual regional checkout screen only once verified; no invented plan details"
+          "Neutral calendar: monthly versus annual payment",
+          "Clearly labeled hypothetical comparison: annual = 8 monthly payments; at 9 months annual is lower, if terms stay equal; no currency price",
+          "Checklist for equivalent features, fees, renewal and cancellation"
         ],
         "learningFactSources": [],
         "review": {
           "pass1": {
             "scope": "factual claims, Chinese accuracy, illustrative vs verified facts",
-            "result": "Conditional arithmetic verified: eight months cost $63.20, nine months $71.10, twelve months $94.80; annual $64.90 saves $29.90 versus 12 unchanged monthly payments. Owner interview supplies both prices; actual checkout, equivalent features and cancellation terms remain unverified. Block recording/release pending product verification. Independent integer-cent arithmetic verified; no external source asserted for owner-supplied prices."
+            "result": "Conditional arithmetic verified: eight months cost $63.20, nine months $71.10, twelve months $94.80; annual $64.90 saves $29.90 versus 12 unchanged monthly payments. Owner interview supplies both prices; actual checkout, equivalent features and cancellation terms remain unverified. Block recording/release pending product verification. Independent integer-cent arithmetic verified; no external source asserted for owner-supplied prices.\n2026-12-06 correction: future RU/TJ spoken draft and visual intent no longer state owner-supplied prices or unverified entitlements. Original Uzbek archive and owner input remain historical, not current claims. Illustrative ratio arithmetic: 8 monthly payments equals the hypothetical annual price, 9 exceeds it under equal terms."
           },
           "pass2": {
             "scope": "hook payoff, distinct topic, readable practical ending, exact original Uzbek hook and closing, RU/TJ language consistency",
-            "result": "Checked break-even at 9 months, exact $29.90 difference at 12 months and upfront payment distinction; no invented checkout or conditions. AI editorial second pass completed; actual voice timing and native-speaker review pending."
+            "result": "Checked break-even at 9 months, exact $29.90 difference at 12 months and upfront payment distinction; no invented checkout or conditions. AI editorial second pass completed; actual voice timing and native-speaker review pending.\n2026-12-06 correction: the new localized Hook and practical conclusion match; no sales/comment/Direct CTA. Actual spoken duration and native-speaker check remain pending."
           },
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
@@ -2523,7 +2523,7 @@
           "currentCheckoutVerified": false
         },
         "productionBlockers": [
-          "Verify actual monthly and annual checkout prices, currency, region/platform, feature equivalence and cancellation/renewal terms before recording. Recalculate if changed."
+          "If current product prices or checkout footage are later added, independently verify exact region/platform, currency, equivalent features, fees and renewal/cancellation; otherwise keep the explicitly hypothetical comparison."
         ]
       }
     },
