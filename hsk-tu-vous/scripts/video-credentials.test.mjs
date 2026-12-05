@@ -154,3 +154,13 @@ test("connection groups bind all 8 exact RU/TJ video targets without username-de
  assert.throws(()=>zernioRoute("tg",{ZERNIO_TG_API_KEY:"only-tg"},"tiktok"),/No Zernio API key for tiktok-facebook/);
  assert.throws(()=>zernioTargetAccount("tg","tiktok",{ZERNIO_TG_TIKTOK_ACCOUNT_ID:"6ae16327a2845fbdb07e5ccb"}),/conflicts/);
 });
+
+test("new RU Facebook/Threads connection has an independent secret slot, without exposing values",()=>{
+ const env={ZERNIO_RU_FACEBOOK_THREADS_API_KEY:"new-russian-only-secret",ZERNIO_TIKTOK_FACEBOOK_API_KEY:"old-tajik-only-secret"};
+ const readiness=credentialReadiness(env);
+ assert.deepEqual(readiness.zernio.groups["ru-facebook-threads"],["ZERNIO_RU_FACEBOOK_THREADS_API_KEY"]);
+ assert.deepEqual(readiness.zernio.groups["tiktok-facebook"],["ZERNIO_TIKTOK_FACEBOOK_API_KEY"]);
+ assert.doesNotMatch(JSON.stringify(readiness),/only-secret/);
+ assert.equal(zernioRoute("tg",env,"facebook").secret,"old-tajik-only-secret");
+ assert.throws(()=>zernioRoute("tg",{ZERNIO_RU_FACEBOOK_THREADS_API_KEY:"new"},"facebook"),/No Zernio API key for tiktok-facebook/);
+});

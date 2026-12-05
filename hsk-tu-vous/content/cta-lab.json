@@ -30624,6 +30624,42 @@
           }
         ]
       }
+    },
+    "threads": {
+      "status": "approved",
+      "copySource": "platform",
+      "canonicalRussian": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
+      "deliveryMode": "post-text-link",
+      "postUrl": "https://hskai.app/download?utm_source=threads&utm_medium=social&utm_campaign=organic",
+      "destinationVerified": false,
+      "automationVerified": null,
+      "publishingAuthorized": false,
+      "notes": "Owner-approved RU lesson wording only. Render/publish route still blocked pending existing pipeline integration and credential verification. No DM or profile detour; ads/series retain their existing ending; Expert stays CTA-free.",
+      "sceneTemplate": {
+        "id": "cta",
+        "kind": "cta",
+        "captionStyleId": "pill",
+        "durationSec": 7,
+        "headline": "HSK AI",
+        "screenCaption": "Ссылка в описании к видео",
+        "editPlan": "One central stage with HSK AI logo on the spoken HSK cue; on описании show the single label ССЫЛКА В ОПИСАНИИ. Actual clickable URL belongs in post text. No simulated Threads UI, taps, DM, profile or installation claims.",
+        "visualBeats": [
+          {
+            "hero": "HSK AI",
+            "brandLogo": true,
+            "motion": "reveal",
+            "syncCueText": "HSK",
+            "transitionStyle": "type-reveal"
+          },
+          {
+            "hero": "ССЫЛКА В ОПИСАНИИ",
+            "motion": "slide",
+            "syncCueText": "описании",
+            "transitionStyle": "slide-match"
+          }
+        ],
+        "cards": []
+      }
     }
   },
   "sourcePolicy": {

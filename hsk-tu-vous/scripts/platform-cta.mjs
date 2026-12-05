@@ -12,7 +12,11 @@ export function validatePlatformCtaConfig(lab) {
   if (!variants || typeof variants !== "object" || Array.isArray(variants)) {
     return ["platformVariants is required in content/cta-lab.json"];
   }
-  for (const platform of CTA_PLATFORMS) {
+  // Threads is RU-only and is staged independently of the active four-platform
+  // production matrix. Do not require a fictitious TJ variant.
+  if (lab.languageCode === "tg-TJ" && Object.hasOwn(variants,"threads"))
+    errors.push("Threads CTA is authorized for RU only");
+  for (const platform of [...CTA_PLATFORMS,...(Object.hasOwn(variants,"threads")?["threads"]:[])]) {
     const item = variants[platform];
     if (!item || typeof item !== "object") {
       errors.push(`Missing CTA variant: ${platform}`);
@@ -31,6 +35,14 @@ export function validatePlatformCtaConfig(lab) {
     }
     if (["instagram", "facebook"].includes(platform) && item.copySource !== "offer")
       errors.push(`${platform} must reference the language's canonical offer; do not duplicate its wording`);
+    if (platform === "threads") {
+      if (item.copySource !== "platform" || item.deliveryMode !== "post-text-link" ||
+          typeof item.postUrl !== "string" ||
+          !/^https:\/\/hskai\.app\/download\?utm_source=threads&utm_medium=social&utm_campaign=organic$/.test(item.postUrl))
+        errors.push("Threads requires its own approved post-text-link CTA and exact download URL");
+      if (item.sceneTemplate?.visualBeats?.some(beat=>beat.screenImage || ["comment","direct-message"].includes(beat.actionIcon)))
+        errors.push("Threads CTA must not fabricate UI or request a comment/DM");
+    }
     if (platform === "tiktok" && item.copySource !== "platform")
       errors.push(`${platform} needs its own platform CTA wording in the same lab`);
     if (platform === "youtube" && !["offer", "platform"].includes(item.copySource))
@@ -81,7 +93,8 @@ export function validatePlatformCtaConfig(lab) {
 }
 
 export function getPlatformCtaStatus(lab, platform) {
-  if (!CTA_PLATFORMS.includes(platform)) {
+  if (!CTA_PLATFORMS.includes(platform) &&
+      !(platform==="threads" && lab.languageCode!=="tg-TJ" && lab.platformVariants?.threads)) {
     throw new Error(`Unsupported video platform "${platform}"`);
   }
   const errors = validatePlatformCtaConfig(lab);
@@ -115,6 +128,7 @@ export function getPlatformCtaStatus(lab, platform) {
     copySource: `${ctaLabPath}#${copySourcePath}`,
     copy: missing.length === 0 ? text : null,
     deliveryMode: variant.deliveryMode,
+    ...(platform==="threads"?{postUrl:variant.postUrl}:{}),
     requiresVoiceAndWordCues: true,
     missing,
     publishingAuthorized: variant.publishingAuthorized,

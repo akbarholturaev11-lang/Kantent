@@ -25,6 +25,7 @@ export const ZERNIO_SECRET_NAMES = Object.freeze({
   "tg-primary": ["ZERNIO_TG_API_KEY"],
   "tiktok-telegram": ["ZERNIO_TIKTOK_TELEGRAM_API_KEY"],
   "tiktok-facebook": ["ZERNIO_TIKTOK_FACEBOOK_API_KEY"],
+  "ru-facebook-threads": ["ZERNIO_RU_FACEBOOK_THREADS_API_KEY"],
 });
 export const SOCIAL_CONNECTION_GROUPS = Object.freeze(Object.keys(ZERNIO_SECRET_NAMES));
 

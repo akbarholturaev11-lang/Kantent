@@ -230,3 +230,26 @@ test("unknown platform and incompletely approved variants fail closed", () => {
   bad.platformVariants.youtube.sceneTemplate = null;
   assert.ok(validatePlatformCtaConfig(bad).length > 0);
 });
+
+test("RU Threads lesson CTA is source-bound, invalidates mismatched speech and remains staged",async()=>{
+ const state=getPlatformCtaStatus(lab,"threads");
+ assert.equal(state.readyForDraft,true);
+ assert.equal(state.readyForRendering,false);
+ assert.equal(state.deliveryMode,"post-text-link");
+ assert.equal(state.postUrl,lab.platformVariants.threads.postUrl);
+ const draft=preparePlatformCtaDraft(baseEpisode,lab,"threads");
+ assert.equal(draft.ctaPlatform,"threads");
+ assert.equal(draft.cta,state.copy);
+ assert.equal(draft.audioSrc,undefined);
+ assert.equal(draft.captions,undefined);
+ assert.equal(baseEpisode.audioSrc,"generated/voice.mp3");
+ assert.equal(draft.scenes[0].narration,baseEpisode.scenes[0].narration);
+ const {validateCtaEpisode}=await import("./cta-lab.mjs");
+ assert.equal(validateCtaEpisode(draft,lab,{requireRegistration:false}).valid,true);
+ const wrong=structuredClone(draft);wrong.scenes.at(-1).narration="Напиши комментарий";
+ assert.equal(validateCtaEpisode(wrong,lab,{requireRegistration:false}).valid,false);
+ const tg=await withLanguage("tg",()=>readCtaLab());
+ assert.throws(()=>getPlatformCtaStatus(tg,"threads"),/Unsupported/);
+ const bad=structuredClone(lab);bad.platformVariants.threads.postUrl="https://example.invalid/";
+ assert.match(validatePlatformCtaConfig(bad).join(" "),/exact download URL/);
+});

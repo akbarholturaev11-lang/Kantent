@@ -54,7 +54,10 @@ export function lessonSourceHash(episode) {
   return createHash("sha256").update(JSON.stringify(episode)).digest("hex");
 }
 export function ctaSourceHash(lab) {
-  return lessonSourceHash({ offer: lab.offer, policy: lab.policy, platformVariants: lab.platformVariants,
+  // The localization binding covers shared RU/TJ platforms only. A RU-only
+  // Threads variant must not invalidate unchanged Tajik drafts or receipts.
+  const {threads:ruOnlyThreads,...sharedVariants}=lab.platformVariants??{};
+  return lessonSourceHash({ offer: lab.offer, policy: lab.policy, platformVariants: sharedVariants,
     sourcePolicy: lab.sourcePolicy, activeRules: (lab.corrections ?? []).map(({id,rule,supersedes,scope}) => ({id,rule,supersedes,scope})) });
 }
 export function assertEpisodeLanguage(episode, language = activeLanguage()) {

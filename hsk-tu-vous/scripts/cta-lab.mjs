@@ -361,6 +361,15 @@ export function validateCtaEpisode(
     if (!/hskai\.app/iu.test(spoken) || !/HSK\s+AI/u.test(spoken) ||
         !(tajik ? /зеҳни сунъ/iu : /(?:^|[^\p{L}])ИИ(?:$|[^\p{L}])/u).test(spoken))
       errors.push("TikTok CTA must name the site, app and viewer's AI assistant.");
+  } else if (!ending && episode.ctaPlatform === "threads") {
+    const variant=lab.platformVariants?.threads;
+    if (tajik || variant?.status!=="approved" || variant.deliveryMode!=="post-text-link" ||
+        snapshot.cta!==clean(variant.canonicalRussian) || clean(spoken)!==clean(variant.canonicalRussian))
+      errors.push("Threads lesson CTA must use the exact owner-approved RU post-text-link wording.");
+    if (stable(snapshot.scenes[0]?.visualBeats ?? [])!==stable(variant?.sceneTemplate?.visualBeats ?? []))
+      errors.push("Threads CTA must use the approved cue-linked visual template.");
+    if (experiment && experiment.formatId!=="threads-post-text-link")
+      errors.push("Threads lesson CTA must register as threads-post-text-link.");
   } else if (!ending) for (const [field, text] of [
     ["cta", snapshot.cta],
     ["CTA narration", spoken],
@@ -461,7 +470,9 @@ export function validateCtaEpisode(
   );
   warnings.push(episode.ctaPlatform === "tiktok"
     ? "TikTok asks viewers to ask their AI how to install HSK AI from hskai.app; no successful AI answer or installation is guaranteed. Exact-preview approval and language-matched account verification remain required."
-    : "The CTA directs viewers to the profile link and website; text checks do not verify current site availability or actual downloads.");
+    : episode.ctaPlatform==="threads" && !ending
+      ? "Threads requires its download link in the actual post text; CTA script validation does not establish native delivery or downloads."
+      : "The CTA directs viewers to the profile link and website; text checks do not verify current site availability or actual downloads.");
   return {
     valid: errors.length === 0,
     errors,
