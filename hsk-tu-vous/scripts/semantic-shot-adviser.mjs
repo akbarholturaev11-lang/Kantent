@@ -95,7 +95,7 @@ function selectV2Shot(scene, context, actionCandidates) {
   const supported = actionCandidates.filter(candidate => candidate.assetSupported);
   const hasActor = supported.some(candidate => candidate.subjectId === "traveler");
   const hasObject = supported.some(candidate => candidate.subjectId && candidate.subjectId !== "traveler");
-  const contrast = /contrast|сравни|разниц|≠/iu.test([scene.id,scene.headline,scene.screenCaption,scene.narration].join(" "));
+  const contrast = /contrast|сравни|разниц|≠/iu.test([scene.headline,scene.screenCaption,scene.narration].join(" "));
   if (contrast) return "split-contrast";
   if (hasActor) return "medium"; // leave room for the authored movement
   if (hasObject) return "object-focus";
