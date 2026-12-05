@@ -153,3 +153,16 @@ test("existing CLI supports an explicit read-only V2 review without rewriting so
  else assert.deepEqual(result.scenes,[]);
  assert.equal(fs.readFileSync(sourcePath,"utf8"),before);
 });
+
+test("motion V2 keeps unsupported asset suggestions for review without placing the object",()=>{
+ const episode={id:"unsupported-gate",topic:"Бассейн",scenes:[{id:"one",kind:"example",narration:"Сегодня закрыли.",visualBeats:[{hero:"不能"}]}]};
+ const v1=suggestSemanticShots(episode).scenes[0];
+ const v2=suggestSemanticShots(episode,{motionVersion:2}).scenes[0];
+ assert.equal(v2.actionCandidates.length,1);
+ assert.equal(v2.actionCandidates[0].assetSupported,false);
+ assert.deepEqual(v1.proposedShot.objectIds,["pool-gate"]);
+ assert.deepEqual(v2.proposedShot.objectIds,[]);
+ assert.equal(v2.proposedShot.cameraStyle,"static");
+ assert.equal(v2.proposedShot.shotType,"closeup");
+ assert.match(v2.warnings.join(" "),/Unsupported asset excluded/);
+});

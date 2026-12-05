@@ -160,6 +160,21 @@ await writeJson(filePath,episode); await writeStatus(id,{stage:'voice-script-rea
         "promote_cta_pattern",
       ])
         assert(listed.includes(name));
+      // Existing stdio/CLI entrypoints must use the same read-only adviser
+      // and the same explicit version. No production, media or CTA writes.
+      const sourceFile=path.join(fixture,"content",item.episodeFile);
+      const sourceBefore=await fs.readFile(sourceFile,"utf8");
+      for(const motionVersion of [1,2]){
+        const cli=spawnSync(process.execPath,[path.join(fixture,"scripts/preview-semantic-shots.mjs"),item.id,
+          ...(motionVersion===2?["--motion-v2"]:[])],{cwd:fixture,encoding:"utf8"});
+        assert.equal(cli.status,0,cli.stderr);
+        const mcp=await call("preview_semantic_shots",{date:item.date,motionVersion});
+        assert.deepEqual(mcp,JSON.parse(cli.stdout));
+        if(motionVersion===2)assert.equal(mcp.motionVersion,2);
+      }
+      assert.deepEqual(await call("preview_semantic_shots",{date:item.date}),
+        await call("preview_semantic_shots",{date:item.date,motionVersion:1}));
+      assert.equal(await fs.readFile(sourceFile,"utf8"),sourceBefore);
       const oldPlan = await call("get_production_plan", { date: item.date });
       assert.equal(oldPlan.ctaLearning.validation.valid, false);
       assert.match(

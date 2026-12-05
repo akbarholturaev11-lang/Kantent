@@ -138,8 +138,13 @@ export function suggestSemanticShots(episode, {eligibility="planned", motionVers
     const shotType=motionVersion===2
       ? selectV2Shot(scene,context,actionCandidates)
       : selectLegacyShot(scene,context,index,previous);
-    const actorNeeded=actionCandidates.some(c=>c.subjectId==="traveler");
-    const objectIds=[...new Set(actionCandidates.filter(c=>c.subjectId!=="traveler").map(c=>c.subjectId))];
+    // V2 retains unsupported candidates for human diagnosis, but does not
+    // place their subjects or request camera movement in the proposed shot.
+    const shotCandidates=motionVersion===2?actionCandidates.filter(c=>c.assetSupported):actionCandidates;
+    if(motionVersion===2&&shotCandidates.length!==actionCandidates.length)
+      warnings.push("Unsupported asset excluded from proposed shot; review the action candidate manually");
+    const actorNeeded=shotCandidates.some(c=>c.subjectId==="traveler");
+    const objectIds=[...new Set(shotCandidates.filter(c=>c.subjectId!=="traveler").map(c=>c.subjectId))];
     const shot={
       environmentId:context.environmentId,
       shotType,

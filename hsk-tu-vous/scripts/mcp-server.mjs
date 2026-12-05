@@ -468,14 +468,14 @@ export const createServer = () => {
     {
       title: "Review semantic shot candidates without editing lesson files",
       description:
-        "P3 read-only suggestions: scene-specific environments, framing, and narration-supported action candidates. Never writes episodes, creates Gemini cues, changes CTA or permits publication. Human review plus imported word cue verification required.",
-      inputSchema: z.object({date: dateSchema}),
+        "P3 read-only suggestions: scene-specific environments, framing, and narration-supported action candidates. motionVersion=2 explicitly selects the opt-in Professional Motion V2 adviser, not a render or activation. Never writes episodes, creates Gemini cues, changes CTA or permits publication. Human review plus imported word cue verification required.",
+      inputSchema: z.object({date: dateSchema,motionVersion:z.union([z.literal(1),z.literal(2)]).optional()}),
     },
-    async ({date}) => withToolErrors(async () => {
+    async ({date,motionVersion=1}) => withToolErrors(async () => {
       const {item,episode} = await getPlannedEpisode(date);
       const status = await readStatus(item.id);
       const eligibility = item.status === "planned" ? status.stage : item.status;
-      return suggestSemanticShots(episode,{eligibility});
+      return suggestSemanticShots(episode,{eligibility,motionVersion});
     }),
   );
 

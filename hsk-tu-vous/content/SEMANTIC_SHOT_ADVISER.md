@@ -45,6 +45,10 @@ npm run content:semantic-plan -- hui-vs-neng-pool-20261028
 
 Connected local HSK AI MCP: `preview_semantic_shots({date:"2026-10-28"})`.
 Both entrypoints **read** canonical planned lessons; they do not change them.
+Professional Motion V2 is an explicit read-only preview: add `--motion-v2` to
+the CLI or `motionVersion:2` to the same MCP call. V1 remains the default.
+V2 retains unsupported action candidates for diagnosis but does not put their
+subjects into the proposed shot; neither entrypoint activates V2 rendering.
 Automatic semantic **review video** rendering is now wired for eligible clean future drafts; social publishing is now eligible under the owner-authorized 2026-10-20 rollout, but each exact destination/video still requires separate final-preview owner approval.
 
 ## Editorial QA example
