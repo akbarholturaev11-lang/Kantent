@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { renderMotionComparisonPair, motionComparisonFormat, promoComparisonAssets, loadComparisonMotionKit } from "./render-platform-videos.mjs";
+import { renderMotionComparisonPair, motionComparisonFormat, promoComparisonAssets, loadComparisonMotionKit, parseRenderPeakRss } from "./render-platform-videos.mjs";
 import { cameraFor } from "./illustrated-layout.mjs";
 import { cueTimelineSource } from "./cue-timeline.mjs";
 import { resolveMotionBeats } from "./motion-design-plan.mjs";
@@ -250,17 +250,23 @@ test("isolated comparison uses identical source and encoding for V1/V2",async()=
   const calls=[];
   const measured=[];
   const measureMix=(file,ceiling)=>{measured.push({file,ceiling});return {file,maxTruePeakDbtp:ceiling,integratedLufs:-17,loudnessRangeLu:3,truePeakDbtp:file.endsWith("v2.mp4")?-0.5:-2,ok:!file.endsWith("v2.mp4")};};
-  const execute=async(args)=>{
+  const decoded=[];
+  const execute=async(args,options)=>{
+    if(args[0]==="ffmpeg"){decoded.push(args);return "";}
     if(args[0]==="ffprobe")return JSON.stringify({streams:[
       {codec_type:"video",codec_name:"h264",width:1080,height:1920,pix_fmt:"yuv420p",color_space:"bt709",r_frame_rate:"30/1",nb_frames:"30",duration:"1"},
       {codec_type:"audio",codec_name:"aac",duration:"1"}]});
     calls.push({options:args.slice(6),props:JSON.parse(fs.readFileSync(args[5],"utf8"))});
     fs.writeFileSync(args[3],"fixture-not-a-real-video");
-    return "";
+    assert.equal(options?.measurePeakRss,true);
+    return {peakRssBytes:calls.length*1024,peakRssMethod:"synthetic fixture only"};
   };
   try{
     const result=await renderMotionComparisonPair({episode,cueTimeline:timeline,workDir,execute,measureMix});
     assert.deepEqual(result.map(r=>r.audioMix.ok),[true,false]);
+    assert.deepEqual(result.map(r=>r.peakRssBytes),[1024,2048]);
+    assert.equal(decoded.length,2);
+    assert.ok(decoded.every(args=>args.includes("-xerror")));
     assert.deepEqual(measured.map(m=>m.ceiling),[config.sound.maxTruePeakDbtp,config.sound.maxTruePeakDbtp]);
     assert.deepEqual(result.map(r=>r.motionVersion),[1,2]);
     assert.deepEqual(calls.map(c=>c.props.motionVersion),[1,2]);
@@ -342,4 +348,14 @@ test("comparison refuses ambiguous or missing saved MotionKit identity",async()=
    await assert.rejects(loadComparisonMotionKit({root,status:{},episode,cueTimeline}),/cannot establish/);
    await assert.rejects(loadComparisonMotionKit({root,status:{motionKitPlanSha256:null},episode,cueTimeline}),/cannot establish/);
  }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+
+test("comparison parses OS RSS units without inventing missing measurements",()=>{
+ assert.equal(parseRenderPeakRss("HSK_RENDER_MAX_RSS_KIB=123456\n","linux"),123456*1024);
+ assert.equal(parseRenderPeakRss("  123456789  maximum resident set size\n","darwin"),123456789);
+ assert.equal(parseRenderPeakRss("HSK_RENDER_MAX_RSS_KIB=0","linux"),null);
+ assert.equal(parseRenderPeakRss("missing output","darwin"),null);
+ assert.equal(parseRenderPeakRss("HSK_RENDER_MAX_RSS_KIB=123","win32"),null);
+ assert.equal(parseRenderPeakRss("HSK_RENDER_MAX_RSS_KIB=999999999999999999999999","linux"),null);
 });

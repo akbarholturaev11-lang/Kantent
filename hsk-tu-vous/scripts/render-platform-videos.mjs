@@ -1,5 +1,7 @@
 import {assertMotionKitCuePlanMatches} from "./motion-kit-cue-plan.mjs";
 import fs from "node:fs/promises";
+import {existsSync} from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
@@ -21,23 +23,46 @@ import { assertCueTimelineMatches } from "./cue-timeline.mjs";
 import { buildCaptionSections } from "./caption-utils.mjs";
 import { checkMix } from "./mix-check.mjs";
 
-function run(args) {
+/** OS-reported maximum RSS, not the concurrent sum of browser/worker RSS.
+ * GNU time reports KiB; macOS time -l reports bytes. Never guess missing data. */
+export function parseRenderPeakRss(log,platform) {
+  const match=platform==="linux"?String(log).match(/^HSK_RENDER_MAX_RSS_KIB=(\d+)\s*$/m):
+    platform==="darwin"?String(log).match(/^\s*(\d+)\s+maximum resident set size\s*$/m):null;
+  if(!match)return null;
+  const bytes=Number(match[1])*(platform==="linux"?1024:1);
+  return Number.isSafeInteger(bytes)&&bytes>0?bytes:null;
+}
+
+function run(args,{measurePeakRss=false}={}) {
   // Remotion handles composition; ffmpeg/ffprobe are separate executables.
   // Never invoke a nonexistent `remotion ffmpeg` or `remotion ffprobe`.
   const mediaTool = args[0] === "ffmpeg" || args[0] === "ffprobe";
   const binary = mediaTool ? args[0] :
     path.join(PROJECT_ROOT, "node_modules", ".bin", "remotion");
   const cliArgs = mediaTool ? args.slice(1) : args;
-  const result = spawnSync(binary, cliArgs, {
+  const timeArgs=measurePeakRss&&!mediaTool&&existsSync("/usr/bin/time")
+    ? process.platform==="linux"?["-f","HSK_RENDER_MAX_RSS_KIB=%M"]:
+      process.platform==="darwin"?["-l"]:null
+    :null;
+  const result = spawnSync(timeArgs?"/usr/bin/time":binary,
+    timeArgs?[...timeArgs,binary,...cliArgs]:cliArgs, {
     cwd: PROJECT_ROOT,
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
+    ...(timeArgs?{env:{...process.env,LC_ALL:"C"}}:{}),
   });
   if (result.error) throw result.error;
   if (result.status !== 0)
     throw new Error(
       `Media export failed (${result.status}): ${(result.stderr || result.stdout || "").slice(-5000)}`,
     );
+  if(measurePeakRss){
+    const peakRssBytes=timeArgs?parseRenderPeakRss(result.stderr,process.platform):null;
+    return {peakRssBytes,peakRssMethod:peakRssBytes===null?null:
+      process.platform==="darwin"?"macOS time -l maximum RSS":"GNU time %M maximum RSS",
+      peakRssUnavailableReason:peakRssBytes!==null?null:
+        timeArgs?"OS timing output contained no valid RSS":"Supported OS timing utility unavailable"};
+  }
   return result.stdout;
 }
 
@@ -237,13 +262,19 @@ export async function renderMotionComparisonPair({episode,cueTimeline,workDir,mo
     // Unique output directory; refuse to replace a prior comparison.
     await fs.writeFile(props,JSON.stringify({...common,motionVersion}),{flag:"wx"});
     const started=performance.now();
-    await execute(["render","src/index.ts","HSKAI-Episode",video,"--props",props,
+    const performanceResult=await execute(["render","src/index.ts","HSKAI-Episode",video,"--props",props,
       "--codec","h264","--image-format","png","--pixel-format","yuv420p",
-      "--color-space","bt709","--audio-codec","aac",...browser]);
+      "--color-space","bt709","--audio-codec","aac",...browser],{measurePeakRss:true});
     const wallMs=Math.round(performance.now()-started);
     await verifyPlatformVideo(video,frames,execute);
+    // Metadata alone cannot prove the entire output decodes.
+    await execute(["ffmpeg","-v","error","-xerror","-i",video,"-map","0:v:0","-map","0:a:0","-f","null","-"]);
     const audioMix=await measureMix(video,visualSystem.proMotion.sound.maxTruePeakDbtp);
-    results.push({motionVersion,video:path.basename(video),wallMs,audioMix,
+    const rss=performanceResult?.peakRssBytes;
+    const validRss=Number.isSafeInteger(rss)&&rss>0&&typeof performanceResult.peakRssMethod==="string";
+    results.push({motionVersion,video:path.basename(video),wallMs,audioMix,decoded:true,
+      peakRssBytes:validRss?rss:null,peakRssMethod:validRss?performanceResult.peakRssMethod:null,
+      peakRssUnavailableReason:validRss?null:performanceResult?.peakRssUnavailableReason??"No measured RSS returned",
       bytes:(await fs.stat(video)).size,sha256:await videoHash(video),frames});
   }
   return results;
@@ -386,7 +417,10 @@ export async function renderReviewMotionComparison(id,{checkOnly=false}={}) {
   if(format==="expert")await assertExpertMediaUnposted(PROJECT_ROOT,id,activeLanguage());
   const report={mode:"REVIEW_ONLY",episodeId:id,format,languageCode:episode.languageCode,platform:"instagram",
     sourceHashes:before,reviewedArtHashes:artHashes,originalVoiceSha256:episode.audioSha256,
-    results,peakRssBytes:null,objectiveAudioPeakPassed:results.every(r=>r.audioMix.ok),
+    results,renderHost:{platform:process.platform,arch:process.arch,node:process.version,
+      availableParallelism:os.availableParallelism(),totalMemoryBytes:os.totalmem()},
+    peakRssScope:"OS-reported maximum RSS; not summed concurrent process-tree memory",
+    objectiveAudioPeakPassed:results.every(r=>r.audioMix.ok),
     motionKitReviewApplied:Boolean(motionKit),realListeningRequired:true,productionEnabled:false,publishingAuthorized:false,ownerApproved:false,
     realVisualReviewRequired:true,output:out};
   await writeJson(path.join(out,"comparison-report.json"),report);
