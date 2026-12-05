@@ -77,7 +77,7 @@ function suggestedActionCandidates(scene, context) {
   return {actionCandidates:output, warnings};
 }
 
-function selectShot(scene, context, index, previous) {
+function selectLegacyShot(scene, context, index, previous) {
   let shotType=scene.kind==="hook"?"wide":
     /contrast|сравни|разниц|≠/iu.test([scene.id,scene.headline,scene.screenCaption,scene.narration].join(" "))?"split-contrast":
     scene.kind==="vocabulary"?"closeup":
@@ -88,11 +88,32 @@ function selectShot(scene, context, index, previous) {
   return shotType;
 }
 
+// Professional Motion V2 preview: preserve the existing registry and action
+// proposals. Framing is driven by actual scene intent, never an ID/index or
+// forced variation. This is not authorization to apply motion or infer cues.
+function selectV2Shot(scene, context, actionCandidates) {
+  const supported = actionCandidates.filter(candidate => candidate.assetSupported);
+  const hasActor = supported.some(candidate => candidate.subjectId === "traveler");
+  const hasObject = supported.some(candidate => candidate.subjectId && candidate.subjectId !== "traveler");
+  const contrast = /contrast|сравни|разниц|≠/iu.test([scene.id,scene.headline,scene.screenCaption,scene.narration].join(" "));
+  if (contrast) return "split-contrast";
+  if (hasActor) return "medium"; // leave room for the authored movement
+  if (hasObject) return "object-focus";
+  if (scene.kind === "vocabulary") return "closeup";
+  // Topic/headline hints alone are not sufficient evidence for a new subject.
+  if (context.confidence !== "narration-evidence") return "closeup";
+  const hint = registry.contexts.find(item => item.id === context.environmentId)?.shotHint;
+  if (hint === "wide" || hint === "medium") return hint;
+  // Object-focus needs an actual supported object; never fabricate one.
+  return "medium";
+}
+
 /**
  * Evidence-linked, read-only P3 adviser. Suggestions are NOT executable
  * semantic metadata, TTS cues or reviewed Chinese teaching facts.
  */
-export function suggestSemanticShots(episode, {eligibility="planned"}={}) {
+export function suggestSemanticShots(episode, {eligibility="planned", motionVersion=1}={}) {
+  if (motionVersion !== 1 && motionVersion !== 2) throw Error("Unsupported semantic shot motion version");
   if(!episode || !Array.isArray(episode.scenes) || !episode.id)
     throw Error("Semantic adviser needs an identified episode with scenes");
   const source=JSON.stringify(episode);
@@ -108,8 +129,10 @@ export function suggestSemanticShots(episode, {eligibility="planned"}={}) {
   for(const [index,scene] of episode.scenes.entries()){
     if(scene.kind==="cta") continue;
     const context=bestContext(episode,scene);
-    const shotType=selectShot(scene,context,index,previous);
     const {actionCandidates,warnings}=suggestedActionCandidates(scene,context);
+    const shotType=motionVersion===2
+      ? selectV2Shot(scene,context,actionCandidates)
+      : selectLegacyShot(scene,context,index,previous);
     const actorNeeded=actionCandidates.some(c=>c.subjectId==="traveler");
     const objectIds=[...new Set(actionCandidates.filter(c=>c.subjectId!=="traveler").map(c=>c.subjectId))];
     const shot={
