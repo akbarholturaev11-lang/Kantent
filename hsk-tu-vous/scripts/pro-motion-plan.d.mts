@@ -27,6 +27,7 @@ export function bell(frame:number, frames:number):number;
 export function assertProMotionV2Review(episode:unknown, timeline:import("./cue-timeline.mjs").CueTimeline|undefined, policy:ProMotionPolicy, expertPolicy?:unknown):true;
 export function promoMotionWindow(kind:"entry"|"swipe-focus", cueFrame:number, durationFrames:number, settleFrames:number):{start:number;enterEnd:number;focusEnd:number};
 export function expertZoomTarget(span:number,hasHeadline:boolean,policy:{shotTargetSec:number[];zoomEnd:number},fps?:number):number;
+export function cueTransitionFrames(beats:BeatLike[],index:number,maxFrames:number,durationFrames:number):number;
 export function planShots(beats:BeatLike[], config:ProMotionPolicy, motionVersion?:1|2):Shot[];
 export function cameraAt(input:{beats:BeatLike[];shots?:Shot[];frame:number;fps?:number;config:ProMotionPolicy}):CameraPose;
 export function planSceneTransitions(scenes:{kind?:string;firstIll?:unknown;lastIll?:unknown}[], config:ProMotionPolicy, motionVersion?:1|2):(SceneTransition|null)[];

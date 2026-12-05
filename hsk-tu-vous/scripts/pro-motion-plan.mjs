@@ -113,6 +113,17 @@ function hash(text) {
   return value;
 }
 
+/** V2 visual transitions must finish before the next authored beat or scene
+ * boundary. A one-frame span uses a direct cut rather than a partial dissolve.
+ * The existing central transition duration remains the upper bound. */
+export function cueTransitionFrames(beats,index,maxFrames,durationFrames) {
+  const start=beats[index]?.localFrame;
+  const end=Math.min(beats[index+1]?.localFrame??durationFrames,durationFrames);
+  if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||
+      !Number.isSafeInteger(maxFrames)||maxFrames<0||end<=start)return 0;
+  return Math.min(maxFrames,Math.max(0,end-start-1));
+}
+
 /** Shot plan of one scene: how each beat arrives and how the camera holds. */
 export function planShots(beats, config, motionVersion = 1) {
   if (motionVersion !== 1 && motionVersion !== 2) throw Error("Unsupported professional motion version");

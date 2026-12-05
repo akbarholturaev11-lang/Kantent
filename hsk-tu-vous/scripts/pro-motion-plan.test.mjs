@@ -8,7 +8,7 @@ import { cameraFor } from "./illustrated-layout.mjs";
 import { cueTimelineSource } from "./cue-timeline.mjs";
 import { resolveMotionBeats } from "./motion-design-plan.mjs";
 import {
-  PRO_SFX, assertProMotionV2Review, promoMotionWindow, expertZoomTarget, cameraAt, cardTokens, diffGraphicNodes, distinctCardBeats, formulaChips, lerpGraphicAttrs, lessonFocus,
+  PRO_SFX, assertProMotionV2Review, promoMotionWindow, expertZoomTarget, cueTransitionFrames, cameraAt, cardTokens, diffGraphicNodes, distinctCardBeats, formulaChips, lerpGraphicAttrs, lessonFocus,
   planProSfx, planSceneTransitions, planShots, planSlideThemes, planVisualModes, proMotionActive, slideFrameRanges, springProgress,
 } from "./pro-motion-plan.mjs";
 
@@ -401,4 +401,14 @@ test("comparison identifies actual checkout without fetching or mutating it",()=
  assert.deepEqual(comparisonSourceIdentity({runGit}),{commit:"a".repeat(40),sourceTreeClean:true});
  assert.deepEqual(calls.map(([,args])=>args[0]),["rev-parse","status"]);
  assert.throws(()=>comparisonSourceIdentity({runGit:()=>({status:1,stdout:""})}),/verifiable local Git commit/);
+});
+
+test("V2 transition windows finish before the next cue or scene end",()=>{
+ const beats=[{localFrame:5},{localFrame:30},{localFrame:31},{localFrame:34}];
+ assert.deepEqual(beats.map((_,i)=>cueTransitionFrames(beats,i,12,39)),[12,0,2,4]);
+ assert.equal(cueTransitionFrames(beats,3,12,35),0);
+ assert.equal(cueTransitionFrames(beats,3,12,34),0);
+ assert.equal(cueTransitionFrames(beats,0,12,20),12);
+ assert.equal(cueTransitionFrames(beats,0,12,8),2);
+ assert.equal(cueTransitionFrames(beats,9,12,39),0);
 });

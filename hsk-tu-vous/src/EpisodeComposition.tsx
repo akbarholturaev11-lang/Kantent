@@ -1236,7 +1236,7 @@ const LessonSlide: React.FC<{
         narratedBeats.some((beat) => (beat.visual as {illustration?: unknown} | undefined)?.illustration)
           ? proIllustrated && proMotion
             ? <ProIllustratedLessonScene episodeId={episodeId} sceneId={scene.id} frame={frame} beats={narratedBeats}
-                focus={proMotion.focus} theme={proMotion.theme} showText={frame < durationFrames} artMotion={proArtTransition} motionVersion={proMotion.motionVersion}/>
+                focus={proMotion.focus} theme={proMotion.theme} showText={frame < durationFrames} artMotion={proArtTransition} motionVersion={proMotion.motionVersion} durationFrames={durationFrames}/>
             : <IllustratedLessonScene episodeId={episodeId} frame={frame} beats={narratedBeats} motionKitScene={motionKitScene} showText={frame < durationFrames}/>
           : <NarratedActionScene frame={frame} beats={narratedBeats} tone={referenceTone(index)}/>
       ) : motionDesign && narratedBeats.length ? (
