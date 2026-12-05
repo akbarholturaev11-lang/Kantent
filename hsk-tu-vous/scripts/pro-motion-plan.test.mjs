@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { renderMotionComparisonPair, motionComparisonFormat, promoComparisonAssets, loadComparisonMotionKit, parseRenderPeakRss, comparisonDestination } from "./render-platform-videos.mjs";
+import { renderMotionComparisonPair, motionComparisonFormat, promoComparisonAssets, loadComparisonMotionKit, parseRenderPeakRss, comparisonDestination, comparisonRenderAssets, comparisonSourceIdentity } from "./render-platform-videos.mjs";
 import { cameraFor } from "./illustrated-layout.mjs";
 import { cueTimelineSource } from "./cue-timeline.mjs";
 import { resolveMotionBeats } from "./motion-design-plan.mjs";
@@ -372,4 +372,33 @@ test("comparison uses the existing separate TikTok voice only for non-Expert for
    }
  }
  assert.throws(()=>comparisonDestination({kind:"lesson"},"unknown"),/Unsupported/);
+});
+
+test("comparison fingerprints CTA assets and the existing motion sound inventory",()=>{
+ const episode={scenes:[{visualBeats:[{screenImage:"cta/profile.png",aiAssistantLogos:true},
+   {screenImage:"cta/profile.png"}]}]};
+ const lesson=comparisonRenderAssets(episode,"lesson");
+ assert.ok(lesson.includes("branding/hsk-ai-logo-1024.png"));
+ assert.equal(lesson.filter(file=>file==="cta/profile.png").length,1);
+ assert.ok(lesson.includes("branding/ai-assistants/chatgpt.svg"));
+ assert.ok(Object.values(PRO_SFX).every(effect=>lesson.includes(effect.file)));
+ const ad=comparisonRenderAssets({scenes:[{promoVisual:{screenImage:"captures/current.png",
+   screenMotion:{previous:{screenImage:"captures/previous.png"}}}}]},"advertisement");
+ assert.ok(ad.includes("captures/current.png"));
+ assert.ok(ad.includes("captures/previous.png"));
+ assert.ok(ad.includes("sfx/soft-cut.wav"));
+ assert.ok(!ad.some(file=>file.startsWith("sfx/pro/")));
+});
+test("comparison identifies actual checkout without fetching or mutating it",()=>{
+ const calls=[];
+ const runGit=(command,args)=>{
+   calls.push([command,args]);
+   if(args[0]==="rev-parse")return {status:0,stdout:"a".repeat(40)+"\n"};
+   if(args[0]==="status")return {status:0,stdout:""};
+   throw Error("Unexpected git call");
+ };
+ // A newline is intentionally supplied by git, not part of the commit.
+ assert.deepEqual(comparisonSourceIdentity({runGit}),{commit:"a".repeat(40),sourceTreeClean:true});
+ assert.deepEqual(calls.map(([,args])=>args[0]),["rev-parse","status"]);
+ assert.throws(()=>comparisonSourceIdentity({runGit:()=>({status:1,stdout:""})}),/verifiable local Git commit/);
 });

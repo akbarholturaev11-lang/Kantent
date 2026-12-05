@@ -5,7 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { assertProMotionV2Review, proMotionActive } from "./pro-motion-plan.mjs";
+import { assertProMotionV2Review, proMotionActive, PRO_SFX } from "./pro-motion-plan.mjs";
+import { describeSourceTree } from "./git-freshness.mjs";
 import { validatePromoMedia } from "./promo-production.mjs";
 import { reviewPromoPlan } from "./promo-plan.mjs";
 import { assertUnpostedComparison } from "./publication-ledger.mjs";
@@ -321,6 +322,33 @@ export function promoComparisonAssets(episode) {
   ].filter(Boolean).map(file=>file.replace(/^public\//,"")):[]))];
 }
 
+/** Authored public assets and shared renderer media, not a second registry.
+ * The existing SFX inventory is shared by both arms; include every possible
+ * pro effect because V1 and V2 can intentionally select different variants. */
+export function comparisonRenderAssets(episode,format) {
+  const visualBeats=episode.scenes.flatMap(scene=>scene.visualBeats??[]);
+  return [...new Set([
+    "branding/hsk-ai-logo-1024.png",
+    ...(visualBeats.some(beat=>beat.aiAssistantLogos)?["branding/ai-assistants/chatgpt.svg",
+      "branding/ai-assistants/claude.svg","branding/ai-assistants/deepseek.svg"]:[]),
+    ...visualBeats.map(beat=>beat.screenImage),
+    ...(format==="advertisement"?promoComparisonAssets(episode):[]),
+    ...(format==="lesson"||format==="series-part"?Object.values(PRO_SFX).map(effect=>effect.file):
+      ["sfx/soft-cut.wav","sfx/soft-tap.wav"]),
+    ...(visualSystem.sound.backgroundMusic.enabled?[episode.backgroundMusicSrc]:[])
+  ].filter(Boolean))];
+}
+
+/** Reuse the repository's existing local source-tree evidence. No fetch,
+ * pull, checkout or merge in this read-only comparison. */
+export function comparisonSourceIdentity({runGit=spawnSync,cwd=PROJECT_ROOT}={}) {
+  const result=runGit("git",["rev-parse","--verify","HEAD"],{cwd,encoding:"utf8",timeout:30000,windowsHide:true});
+  const commit=String(result.stdout??"").trim();
+  if(result.error||result.status!==0||!/^[a-f0-9]{40}$/i.test(commit))
+    throw Error("Motion comparison requires a verifiable local Git commit");
+  return {commit,...describeSourceTree({run:runGit,cwd})};
+}
+
 /** A saved plan alone cannot prove it was used in the original render.
  * Legacy packages with ambiguous extra plan files must not silently change arms. */
 export async function loadComparisonMotionKit({root,status,episode,cueTimeline}) {
@@ -416,7 +444,7 @@ export async function renderReviewMotionComparison(id,{checkOnly=false,platform=
   if(!Object.keys(artHashes).length)throw Error("Motion comparison needs reviewed source frames");
   // Read only the original package; output goes outside any episode package.
   const relativeAssets=[...Object.keys(artHashes).map(name=>"lesson-art/"+id+"/"+name+".jpg"),
-    ...(format==="advertisement"?promoComparisonAssets(episode):[])];
+    ...comparisonRenderAssets(episode,format)];
   const assets=await Promise.all([...new Set(relativeAssets)].map(async relative=>{
     const real=await fs.realpath(path.resolve(publicRoot,relative));
     if(!real.startsWith(publicRoot+path.sep)||!(await fs.stat(real)).isFile())
@@ -424,12 +452,18 @@ export async function renderReviewMotionComparison(id,{checkOnly=false,platform=
     return real;
   }));
   const sourceFiles=[...new Set([baseFile,episodeFile,timelineFile,statusFile,...(variantStatusFile?[variantStatusFile]:[]),audio,existingPackage.video,
-    existingPackage.captions,existingPackage.post,...(motionKit?[motionKit.file]:[]),...assets])];
+    existingPackage.captions,existingPackage.post,...(motionKit?[motionKit.file]:[]),...assets,
+    ...["package.json","package-lock.json","remotion.config.ts","content/visual-system.json",
+      "content/creative-formats.json","src/index.ts","src/EpisodeComposition.tsx"].map(file=>path.join(PROJECT_ROOT,file))])];
   const snapshot=async()=>Object.fromEntries(await Promise.all(sourceFiles.map(async file=>
     [path.relative(PROJECT_ROOT,file),await videoHash(file)])));
+  const sourceIdentity=comparisonSourceIdentity();
   const before=await snapshot();
+  if(before[path.relative(PROJECT_ROOT,audio)]!==episode.audioSha256 ||
+      Object.entries(artHashes).some(([name,hash])=>before[path.join("public","lesson-art",id,name+".jpg")]!==hash))
+    throw Error("Motion comparison verified voice or reviewed art changed before rendering");
   if(checkOnly)return {mode:"READ_ONLY_PREFLIGHT",episodeId:id,format,languageCode:episode.languageCode,platform,
-    sourceHashes:before,motionKitReviewApplied:Boolean(motionKit),readyForIsolatedRender:true,
+    sourceIdentity,sourceHashes:before,motionKitReviewApplied:Boolean(motionKit),readyForIsolatedRender:true,
     realVisualReviewRequired:true,productionEnabled:false,publishingAuthorized:false,ownerApproved:false};
   const reviewRoot=await fs.realpath(path.join(PROJECT_ROOT,"review"));
   const outputRoot=path.join(reviewRoot,".professional-motion-v2");
@@ -439,11 +473,12 @@ export async function renderReviewMotionComparison(id,{checkOnly=false,platform=
   const results=await renderMotionComparisonPair({episode,cueTimeline,workDir:out,motionKitPlan:motionKit?.plan??null});
   await assertUnapprovedComparison(root);
   assertNotPreviouslyPublished(id);
-  if(JSON.stringify(before)!==JSON.stringify(await snapshot()))
+  if(JSON.stringify(before)!==JSON.stringify(await snapshot()) ||
+      JSON.stringify(sourceIdentity)!==JSON.stringify(comparisonSourceIdentity()))
     throw Error("Motion comparison source changed during render; discard this pair");
   publicationGuard();
   const report={mode:"REVIEW_ONLY",episodeId:id,format,languageCode:episode.languageCode,platform,
-    sourceHashes:before,reviewedArtHashes:artHashes,originalVoiceSha256:episode.audioSha256,
+    sourceIdentity,sourceHashes:before,reviewedArtHashes:artHashes,originalVoiceSha256:episode.audioSha256,
     results,renderHost:{platform:process.platform,arch:process.arch,node:process.version,
       availableParallelism:os.availableParallelism(),totalMemoryBytes:os.totalmem()},
     peakRssScope:"OS-reported maximum RSS; not summed concurrent process-tree memory",
