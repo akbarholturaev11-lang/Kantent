@@ -10,7 +10,7 @@ test("proposal retains main calendar, separates accounts and respects existing m
  assert.equal(result.publicationAuthorized,false);assert.equal(result.proposals.length,3);
  for(const p of result.proposals){assert.equal(p.stage,"proposal-only");assert.equal(p.targets.length,8);
   for(const t of p.targets){assert.ok(t.gapHours>=4&&t.gapHours<=6);assert.equal(t.scheduledFor.slice(0,10),p.date);}
-  const shared=p.targets.filter(t=>t.platform==="facebook");assert.equal(shared.length,2);assert.notEqual(shared[0].scheduledFor,shared[1].scheduledFor);assert.equal(shared.find(t=>t.language==="ru").auto,false);
+  const shared=p.targets.filter(t=>t.platform==="facebook");assert.equal(shared.length,2);assert.notEqual(shared[0].accountKey,shared[1].accountKey);assert.equal(shared.find(t=>t.language==="ru").auto,false);
  }
 });
 test("missing primary slot, past day and an already attributed Expert do not silently reserve",()=>{

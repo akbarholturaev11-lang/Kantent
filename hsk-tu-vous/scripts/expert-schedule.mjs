@@ -67,7 +67,7 @@ export function planExpertSlots({calendar,policy,autopilot,destinations,language
   out.push({date,contentId:row.id,stage:"proposal-only",targets:proposals});index++;
  }
  return {stage:"disabled-proposal-only",publicationAuthorized:false,primaryPriority:true,proposals:out,remainingUnassigned:pending.slice(index).filter(r=>!accounted.has(r.id)).length,
-  note:"Not a calendar reservation or publication approval. Reconcile live account schedules and verify the exact preview before activation. Shared Facebook manual RU remains manual."};
+  note:"Not a calendar reservation or publication approval. Reconcile live account schedules and verify the exact preview before activation. RU Facebook remains manual on its distinct verified account."};
 }
 
 const nonempty=x=>typeof x==="string"&&x.trim().length>0;

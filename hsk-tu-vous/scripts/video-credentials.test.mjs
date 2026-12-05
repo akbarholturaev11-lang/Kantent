@@ -100,7 +100,7 @@ test("owner-authorized social destinations stay mapped to the correct language a
     ZERNIO_RU_YOUTUBE_ACCOUNT_ID: "6ac96e053f8f4ffc10b0655f",
     ZERNIO_TG_INSTAGRAM_ACCOUNT_ID: "6ae0f16205fd6f5357f8503d",
     ZERNIO_TG_YOUTUBE_ACCOUNT_ID: "6ae160123787e4c71b522d64",
-    ZERNIO_RU_FACEBOOK_ACCOUNT_ID: "6ae161de384955d3b3ff194b",
+    ZERNIO_RU_FACEBOOK_ACCOUNT_ID: "6b145428ebb2edc0b5789da6",
     ZERNIO_TG_FACEBOOK_ACCOUNT_ID: "6ae161de384955d3b3ff194b",
   };
   assert.equal(zernioTargetAccount("ru", "youtube", env).accountId, env.ZERNIO_RU_YOUTUBE_ACCOUNT_ID);
@@ -109,7 +109,7 @@ test("owner-authorized social destinations stay mapped to the correct language a
   assert.equal(zernioTargetAccount("tg", "instagram", env).expectedUsername, "@hskai.apptj");
   const mapped = zernioTargetAccount("tg", "youtube", env);
   assert.equal(mapped.expectedUsername, "@hskai.app-tj");
-  assert.equal(zernioTargetAccount("ru", "facebook", env).expectedUsername, "Akbarholturaev");
+  assert.equal(zernioTargetAccount("ru", "facebook", env).expectedUsername, "HSK AI");
   assert.throws(() => assertZernioPublishingAuthorized("ru", "facebook"), /publishing is disabled/);
   assert.doesNotThrow(() => assertZernioPublishingAuthorized("tg", "facebook"));
   assert.equal(zernioTargetAccount("tg", "facebook", env).accountId, env.ZERNIO_TG_FACEBOOK_ACCOUNT_ID);
@@ -132,12 +132,13 @@ test("connection groups bind all 8 exact RU/TJ video targets without username-de
  const env={
   ZERNIO_API_KEY:"ru-ig-youtube",ZERNIO_TG_API_KEY:"tj-ig-youtube",
   ZERNIO_TIKTOK_TELEGRAM_API_KEY:"ru-tiktok",ZERNIO_TIKTOK_FACEBOOK_API_KEY:"tj-tiktok-facebook",
+  ZERNIO_RU_FACEBOOK_THREADS_API_KEY:"ru-new-social",
  };
  for(const [lang,platform,id,group,secret] of [
    ["ru","instagram","6a411e989d9472faae10a430","ru-primary","ru-ig-youtube"],
    ["ru","youtube","6ac96e053f8f4ffc10b0655f","ru-primary","ru-ig-youtube"],
    ["ru","tiktok","6ae16327a2845fbdb07e5ccb","tiktok-telegram","ru-tiktok"],
-   ["ru","facebook","6ae161de384955d3b3ff194b","tiktok-facebook","tj-tiktok-facebook"],
+   ["ru","facebook","6b145428ebb2edc0b5789da6","ru-facebook-threads","ru-new-social"],
    ["tg","instagram","6ae0f16205fd6f5357f8503d","tg-primary","tj-ig-youtube"],
    ["tg","youtube","6ae160123787e4c71b522d64","tg-primary","tj-ig-youtube"],
    ["tg","tiktok","6ae16064ecf91092adba7d68","tiktok-facebook","tj-tiktok-facebook"],
@@ -163,4 +164,11 @@ test("new RU Facebook/Threads connection has an independent secret slot, without
  assert.doesNotMatch(JSON.stringify(readiness),/only-secret/);
  assert.equal(zernioRoute("tg",env,"facebook").secret,"old-tajik-only-secret");
  assert.throws(()=>zernioRoute("tg",{ZERNIO_RU_FACEBOOK_THREADS_API_KEY:"new"},"facebook"),/No Zernio API key for tiktok-facebook/);
+});
+
+test("RU Facebook migration refuses legacy shared-page override and wrong credential fallback",()=>{
+ assert.equal(zernioTargetAccount("ru","facebook",{}).accountId,"6b145428ebb2edc0b5789da6");
+ assert.throws(()=>zernioTargetAccount("ru","facebook",{ZERNIO_RU_FACEBOOK_ACCOUNT_ID:"6ae161de384955d3b3ff194b"}),/conflicts/);
+ assert.throws(()=>zernioRoute("ru",{ZERNIO_TIKTOK_FACEBOOK_API_KEY:"old"},"facebook"),/No Zernio API key for ru-facebook-threads/);
+ assert.throws(()=>assertZernioPublishingAuthorized("ru","facebook"),/publishing is disabled/);
 });

@@ -26,12 +26,12 @@
           "credentialGroup": "tiktok-telegram"
         },
         "facebook": {
-          "account": "Akbarholturaev",
+          "account": "HSK AI",
           "ownerAuthorized": true,
           "zernioPublishingAuthorized": false,
-          "sharedLanguageAccount": true,
-          "verifiedAccountId": "6ae161de384955d3b3ff194b",
-          "credentialGroup": "tiktok-facebook"
+          "verifiedAccountId": "6b145428ebb2edc0b5789da6",
+          "credentialGroup": "ru-facebook-threads",
+          "notes": "New verified RU page. Exact-preview manual route only; REST publishing remains blocked until connection credential and transport verification. Historical shared-page receipts are immutable."
         }
       }
     },
@@ -86,8 +86,8 @@
       "publisher": "ChatGPT Planned Agent"
     }
   },
-  "routingGuard": "RU is Russian video, TJ is Tajik video: TikTok @hskai.tj is TJ; the same verified account ID previously used @hskai.ru. Prepare all eight language/platform video review packages. Facebook is the same bilingual page with separate RU/TJ packages, but its Zernio publication workflow is authorized only for TJ; RU Facebook videos are prepared for the owner to publish manually in Facebook. Verify exact account ID, username and credential group for each permitted upload. Every video publication still requires exact-preview owner approval. Telegram @hskaiapp is TJ news text with 4:3 image via a separate scheduled agent, never video. The independently owner-authorized 3-day factual NEWS PHOTO task may auto-publish static caption+photo to exactly Telegram TJ, Instagram RU, Instagram TJ and Facebook TJ as listed in newsPhotoDestinations; this does NOT authorize RU Facebook news, any video, Reels, Stories, or change the separate manual video-preview publication rules.",
-  "verifiedBy": "Live connected Zernio accounts across four distinct Zernio connections on 2026-10-28; TJ TikTok same ID and credential group reverified with username @hskai.tj on 2026-11-30; readback before every external action.",
+  "routingGuard": "RU is Russian video, TJ is Tajik video: TikTok @hskai.tj is TJ; the same verified account ID previously used @hskai.ru. Prepare all eight language/platform video review packages. Future RU Facebook uses the separate verified HSK AI page; TJ stays on Akbarholturaev. Preserve historical bilingual-page receipts. Zernio publication remains enabled only for TJ until the new RU connection credential and transport are verified; RU Facebook is exact-preview manual only. Verify exact account ID, username and credential group for each permitted upload. Every video publication still requires exact-preview owner approval. Telegram @hskaiapp is TJ news text with 4:3 image via a separate scheduled agent, never video. The independently owner-authorized 3-day factual NEWS PHOTO task may auto-publish static caption+photo to exactly Telegram TJ, Instagram RU, Instagram TJ and Facebook TJ as listed in newsPhotoDestinations; this does NOT authorize RU Facebook news, any video, Reels, Stories, or change the separate manual video-preview publication rules.",
+  "verifiedBy": "Live connected Zernio accounts across four distinct Zernio connections on 2026-10-28; TJ TikTok same ID and credential group reverified with username @hskai.tj on 2026-11-30; readback before every external action. RU Facebook HSK AI and RU Threads hskai.app were connected and account-level health confirmed on 2026-12-06; Actions credential readiness is not established.",
   "newsPhotoDestinations": {
     "scope": "3-day source-verified HSK AI product news only; photo/feed posts, NOT VIDEO nor Stories",
     "authorizedDate": "2026-10-28",
@@ -139,7 +139,8 @@
       "any video",
       "TikTok",
       "YouTube",
-      "auto DMs"
+      "auto DMs",
+      "Threads automatic news publication"
     ],
     "media": "One minimal original 4:3 photo/PNG/JPEG verified on immutable public GitHub RAW link; use language-neutral image for all or localized variants if image contains language-specific writing. No Adobe temporary URLs.",
     "delivery": "Read current main and actual 72h changes; match exact Zernio account and language; verify image/media+caption and de-dupe per account; publish only supported Feed/photo posts; verify remote post ID/status; skip failures without crossposting."
