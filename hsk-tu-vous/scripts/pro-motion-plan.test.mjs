@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { renderMotionComparisonPair, motionComparisonFormat, promoComparisonAssets } from "./render-platform-videos.mjs";
+import { renderMotionComparisonPair, motionComparisonFormat, promoComparisonAssets, loadComparisonMotionKit } from "./render-platform-videos.mjs";
 import { cameraFor } from "./illustrated-layout.mjs";
 import { cueTimelineSource } from "./cue-timeline.mjs";
 import { resolveMotionBeats } from "./motion-design-plan.mjs";
@@ -328,4 +328,18 @@ test("comparison routes use existing four-format identity and series reuses illu
    backdropPath:"public/lesson-art/ad/a.jpg",screenImage:"captures/current.png",
    screenMotion:{leadInPath:"public/lesson-art/ad/b.jpg",previous:{screenImage:"captures/previous.png"}}}},{kind:"cta"}]}),
    ["lesson-art/ad/a.jpg","lesson-art/ad/b.jpg","captures/current.png","captures/previous.png"]);
+});
+
+
+test("comparison refuses ambiguous or missing saved MotionKit identity",async()=>{
+ const {episode,timeline:cueTimeline}=comparisonFixture();
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),"hsk-motion-kit-identity-"));
+ try{
+   assert.equal(await loadComparisonMotionKit({root,status:{},episode,cueTimeline}),null);
+   assert.equal(await loadComparisonMotionKit({root,status:{motionKitPlanSha256:null},episode,cueTimeline}),null);
+   await assert.rejects(loadComparisonMotionKit({root,status:{motionKitPlanSha256:"a".repeat(64)},episode,cueTimeline}),/missing recorded/);
+   fs.writeFileSync(path.join(root,"motion-kit-cue-plan.json"),"{}");
+   await assert.rejects(loadComparisonMotionKit({root,status:{},episode,cueTimeline}),/cannot establish/);
+   await assert.rejects(loadComparisonMotionKit({root,status:{motionKitPlanSha256:null},episode,cueTimeline}),/cannot establish/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
 });

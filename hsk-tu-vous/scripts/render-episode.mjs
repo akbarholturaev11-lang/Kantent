@@ -233,6 +233,7 @@ await writeStatus(id, {
   cover: paths.instagram.cover,
   platformPackages,
   sharedLessonRenderedOnce: true,
+  motionKitPlanSha256: motionKitPlan ? await videoHash(path.join(folder,"motion-kit-cue-plan.json")) : null,
   semanticReviewRendered: Boolean(semanticTimeline) && !motionTimeline,
   motionDesignRendered: Boolean(motionTimeline),
   motionBeatCount: motionTimeline?.scenes.reduce((sum,scene)=>sum+scene.beats.length,0) ?? 0,

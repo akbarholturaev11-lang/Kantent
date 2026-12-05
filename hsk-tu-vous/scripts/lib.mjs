@@ -170,6 +170,7 @@ export async function invalidateReviewArtifacts(
     "motion-timeline.json",
     "promo-timeline.json",
     "cue-timeline.json",
+    "motion-kit-cue-plan.json",
     "approval.json",
   ];
   if (narrationChanged) files.push("tts-input.txt");

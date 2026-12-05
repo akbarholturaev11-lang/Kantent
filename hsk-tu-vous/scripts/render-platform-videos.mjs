@@ -219,13 +219,15 @@ export async function renderSharedPlatformVideos({
 /** Low-level matched preview render, not a production/package generator.
  * Caller must check source package and use a newly created isolated directory.
  * Both arms reuse the exact same composition, source props and encoder. */
-export async function renderMotionComparisonPair({episode,cueTimeline,workDir,execute=run,measureMix=checkMix}) {
+export async function renderMotionComparisonPair({episode,cueTimeline,workDir,motionKitPlan=null,execute=run,measureMix=checkMix}) {
+  if(motionKitPlan)assertMotionKitCuePlanMatches(episode,cueTimeline,motionKitPlan);
   assertProMotionV2Review(episode,cueTimeline,visualSystem.proMotion,visualSystem.expertPresentation);
   if (!episode.scenes.every(s=>Number.isSafeInteger(s.durationFrames)&&s.durationFrames>0))
     throw Error("Motion comparison requires exact imported scene frame counts");
   const frames=Math.max(episode.scenes.reduce((n,s)=>n+s.durationFrames,0),
     Math.ceil((episode.audioDurationMs??0)*FPS/1000));
-  const common={episode,cueTimeline,captionSections:buildCaptionSections(episode.scenes,FPS)};
+  const common={episode,cueTimeline,captionSections:buildCaptionSections(episode.scenes,FPS),
+    ...(motionKitPlan?{motionKitPlan}:{})};
   const browser=process.env.HSK_REMOTION_BROWSER_EXECUTABLE
     ? ["--browser-executable",process.env.HSK_REMOTION_BROWSER_EXECUTABLE]:[];
   const results=[];
@@ -287,9 +289,29 @@ export function promoComparisonAssets(episode) {
   ].filter(Boolean).map(file=>file.replace(/^public\//,"")):[]))];
 }
 
+/** A saved plan alone cannot prove it was used in the original render.
+ * Legacy packages with ambiguous extra plan files must not silently change arms. */
+export async function loadComparisonMotionKit({root,status,episode,cueTimeline}) {
+  const file=path.join(root,"motion-kit-cue-plan.json");
+  let hash;
+  try {hash=await videoHash(file);}
+  catch(e){if(e.code!=="ENOENT")throw e;}
+  if(!hash){
+    if(status.motionKitPlanSha256)throw Error("Motion comparison missing recorded MotionKit plan");
+    return null;
+  }
+  if(status.motionKitPlanSha256!==hash)
+    throw Error("Motion comparison cannot establish original MotionKit plan identity; use an eligible unambiguous source package");
+  const plan=await readJson(file);
+  if(plan.selectionOwner!=="Codex")throw Error("Motion comparison requires a real Codex-selected MotionKit plan");
+  assertMotionKitCuePlanMatches(episode,cueTimeline,plan);
+  return {file,plan};
+}
+
 /** Manual review-only entry point: current unapproved Instagram package.
- * No TTS, CTA registration, invalidation, publish or package writes. */
-export async function renderReviewMotionComparison(id) {
+ * No TTS, CTA registration, invalidation, publish or package writes.
+ * checkOnly runs the same source gates without creating any output. */
+export async function renderReviewMotionComparison(id,{checkOnly=false}={}) {
   safeId(id);
   assertNotPreviouslyPublished(id);
   const root=reviewDir(id);
@@ -320,7 +342,8 @@ export async function renderReviewMotionComparison(id) {
     const {assertMeaningVisualsCovered}=await import("./meaning-visual-preflight.mjs");
     await assertMeaningVisualsCovered(episode);
   }
-  await requirePlatformPackage(episode,status,"instagram");
+  const existingPackage=await requirePlatformPackage(episode,status,"instagram");
+  const motionKit=await loadComparisonMotionKit({root,status,episode,cueTimeline});
   const voice=await requireApprovedVoiceProfile(id,{allowPendingSample:false});
   if(voice.provider!==episode.voiceProvider||voice.profileId!==episode.voiceProfileId||voice.locale!==episode.languageCode||
       episode.voiceTextHash!==narrationHash(episode))
@@ -342,16 +365,20 @@ export async function renderReviewMotionComparison(id) {
       throw Error("Motion comparison asset escapes the public root or is not a file");
     return real;
   }));
-  const sourceFiles=[episodeFile,timelineFile,statusFile,audio,...assets];
+  const sourceFiles=[...new Set([episodeFile,timelineFile,statusFile,audio,existingPackage.video,
+    existingPackage.captions,existingPackage.post,...(motionKit?[motionKit.file]:[]),...assets])];
   const snapshot=async()=>Object.fromEntries(await Promise.all(sourceFiles.map(async file=>
     [path.relative(PROJECT_ROOT,file),await videoHash(file)])));
   const before=await snapshot();
+  if(checkOnly)return {mode:"READ_ONLY_PREFLIGHT",episodeId:id,format,languageCode:episode.languageCode,
+    sourceHashes:before,motionKitReviewApplied:Boolean(motionKit),readyForIsolatedRender:true,
+    realVisualReviewRequired:true,productionEnabled:false,publishingAuthorized:false,ownerApproved:false};
   const reviewRoot=await fs.realpath(path.join(PROJECT_ROOT,"review"));
   const outputRoot=path.join(reviewRoot,".professional-motion-v2");
   await fs.mkdir(outputRoot,{recursive:true});
   if(await fs.realpath(outputRoot)!==outputRoot)throw Error("Motion comparison output must be an isolated directory");
   const out=await fs.mkdtemp(path.join(outputRoot,id+"-"));
-  const results=await renderMotionComparisonPair({episode,cueTimeline,workDir:out});
+  const results=await renderMotionComparisonPair({episode,cueTimeline,workDir:out,motionKitPlan:motionKit?.plan??null});
   await assertUnapprovedComparison(root);
   assertNotPreviouslyPublished(id);
   if(JSON.stringify(before)!==JSON.stringify(await snapshot()))
@@ -360,7 +387,7 @@ export async function renderReviewMotionComparison(id) {
   const report={mode:"REVIEW_ONLY",episodeId:id,format,languageCode:episode.languageCode,platform:"instagram",
     sourceHashes:before,reviewedArtHashes:artHashes,originalVoiceSha256:episode.audioSha256,
     results,peakRssBytes:null,objectiveAudioPeakPassed:results.every(r=>r.audioMix.ok),
-    realListeningRequired:true,productionEnabled:false,publishingAuthorized:false,ownerApproved:false,
+    motionKitReviewApplied:Boolean(motionKit),realListeningRequired:true,productionEnabled:false,publishingAuthorized:false,ownerApproved:false,
     realVisualReviewRequired:true,output:out};
   await writeJson(path.join(out,"comparison-report.json"),report);
   return report;
@@ -368,7 +395,7 @@ export async function renderReviewMotionComparison(id) {
 
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
   const [id,...args]=process.argv.slice(2);
-  if(!id||args.length)throw Error("Usage: npm run content:motion:compare -- <unapproved-rendered-episode-id>");
-  renderReviewMotionComparison(id).then(report=>console.log(JSON.stringify(report,null,2)))
+  if(!id||args.length>1||args.some(a=>a!=="--check"))throw Error("Usage: npm run content:motion:compare -- <unapproved-rendered-episode-id> [--check]");
+  renderReviewMotionComparison(id,{checkOnly:args.includes("--check")}).then(report=>console.log(JSON.stringify(report,null,2)))
     .catch(error=>{console.error("Motion comparison BLOCKED: "+error.message);process.exitCode=1;});
 }
