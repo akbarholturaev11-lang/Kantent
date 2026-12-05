@@ -216,3 +216,21 @@ test("V2 composition guard requires current imported cues and unapproved source"
   assert.throws(()=>assertProMotionV2Review(episode,changed,config),/exact authored/);
   assert.throws(()=>assertProMotionV2Review({...episode,audioSha256:"c".repeat(64)},timeline,config),/does not match/);
 });
+
+
+test("V2 scene transitions preserve same-art continuity and share quiet dissolve with SFX",()=>{
+  const make=(layout,images)=>({layout,images});
+  const art=make("scene",["shop"]), other=make("scene",["street"]), board=make("board",["board"]);
+  const scenes=[art,art,art,other,board,null].map((ill,index)=>({
+    kind:index===5?"cta":"example",firstIll:ill,lastIll:ill,
+    id:"s"+index,from:index*150,durationFrames:150,
+    beats:ill?[beat("b"+index,0,ill,"高")]:[]
+  }));
+  assert.deepEqual(planSceneTransitions(scenes,config),planSceneTransitions(scenes,config,1));
+  assert.deepEqual(planSceneTransitions(scenes,config,2),[null,"dissolve","dissolve","zoom-through","wipe","light-leak"]);
+  const v2=planProSfx({scenes,config,motionVersion:2});
+  const sceneSfx=v2.filter(e=>e.group==="scene");
+  assert.deepEqual(sceneSfx.map(e=>e.reason),["scene:zoom-through","scene:wipe","scene:light-leak"]);
+  assert.deepEqual(planProSfx({scenes,config}),planProSfx({scenes,config,motionVersion:1}));
+  assert.throws(()=>planSceneTransitions(scenes,config,3),/Unsupported/);
+});

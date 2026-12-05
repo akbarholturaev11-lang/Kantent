@@ -208,7 +208,8 @@ export function cameraAt({ beats, shots = undefined, frame, fps = 30, config }) 
 }
 
 /** Scene-boundary transition types; index 0 (first scene) has none. */
-export function planSceneTransitions(scenes, config) {
+export function planSceneTransitions(scenes, config, motionVersion = 1) {
+  if (motionVersion !== 1 && motionVersion !== 2) throw Error("Unsupported professional motion version");
   const order = config.sceneTransition.order;
   const result = [null];
   for (let i = 1; i < scenes.length; i++) {
@@ -217,10 +218,12 @@ export function planSceneTransitions(scenes, config) {
     let type;
     if (b.kind === "cta" || !to) type = "light-leak";
     else if (!from) type = "zoom-through";
+    // Same authored art and layout need continuity, not an arbitrary new effect.
+    else if (motionVersion === 2 && from.layout === to.layout && sameImages(from, to)) type = "dissolve";
     else if ((from.layout === "board") !== (to.layout === "board") && from.layout !== "pair" && to.layout !== "pair") type = "wipe";
     else if (from.layout === "pair" || to.layout === "pair") type = "whip-up";
     else type = "zoom-through";
-    if (type !== "light-leak" && type === result[i - 1])
+    if (motionVersion === 1 && type !== "light-leak" && type === result[i - 1])
       type = order.find((candidate) => candidate !== result[i - 1] && candidate !== "light-leak") ?? type;
     result.push(type);
   }
@@ -435,7 +438,7 @@ export function planProSfx({ scenes, config, motionVersion = 1 }) {
   if (!sound?.enabled) return [];
   const described = scenes.map((scene) => ({ ...scene,
     firstIll: illOf(scene.beats?.[0]), lastIll: illOf(scene.beats?.at(-1)) }));
-  const transitions = planSceneTransitions(described, config);
+  const transitions = planSceneTransitions(described, config, motionVersion);
   const focus = lessonFocus(described.flatMap((scene) => scene.beats ?? []));
   const candidates = [];
   const add = (id, frame, priority, volume, reason, group = id) =>
@@ -444,8 +447,12 @@ export function planProSfx({ scenes, config, motionVersion = 1 }) {
     if (sceneIndex > 0) {
       const type = transitions[sceneIndex];
       const id = SCENE_SOUND[type];
-      const lead = id.startsWith("whoosh") ? sound.leadFrames.whoosh : 0;
-      add(id, scene.from - lead, 5, sound.volume[id], "scene:" + type, "scene");
+      // A quiet continuity dissolve has no new sound; all other existing
+      // transitions retain their registered cue-linked effect.
+      if (id) {
+        const lead = id.startsWith("whoosh") ? sound.leadFrames.whoosh : 0;
+        add(id, scene.from - lead, 5, sound.volume[id], "scene:" + type, "scene");
+      }
     }
     if (!scene.beats?.length) return;
     const shots = planShots(scene.beats, config, motionVersion);

@@ -19,7 +19,7 @@ export type ProMotionPolicy = {
 type BeatLike = {id:string;localFrame:number;visual?:unknown};
 export type ShotTransition = "enter"|"cross-zoom"|"whip"|"glide"|"punch"|"focus-swap"|"morph";
 export type Shot = {beatId:string;layout:"scene"|"pair"|"board";transition:ShotTransition;hold:string};
-export type SceneTransition = "zoom-through"|"wipe"|"whip-up"|"light-leak";
+export type SceneTransition = "zoom-through"|"wipe"|"whip-up"|"light-leak"|"dissolve";
 export type CameraPose = {scale:number;cx:number;cy:number;tx:number;ty:number;blurX:number;blurY:number;transition:ShotTransition;beatIndex:number};
 export function proMotionActive(episode:unknown, policy:ProMotionPolicy|undefined):boolean;
 export function springProgress(frames:number, fps:number, spring:{naturalHz:number;dampingRatio:number}):number;
@@ -27,7 +27,7 @@ export function bell(frame:number, frames:number):number;
 export function assertProMotionV2Review(episode:unknown, timeline:import("./cue-timeline.mjs").CueTimeline|undefined, policy:ProMotionPolicy):true;
 export function planShots(beats:BeatLike[], config:ProMotionPolicy, motionVersion?:1|2):Shot[];
 export function cameraAt(input:{beats:BeatLike[];shots?:Shot[];frame:number;fps?:number;config:ProMotionPolicy}):CameraPose;
-export function planSceneTransitions(scenes:{kind?:string;firstIll?:unknown;lastIll?:unknown}[], config:ProMotionPolicy):(SceneTransition|null)[];
+export function planSceneTransitions(scenes:{kind?:string;firstIll?:unknown;lastIll?:unknown}[], config:ProMotionPolicy, motionVersion?:1|2):(SceneTransition|null)[];
 export function cardPhraseKey(text:string|undefined|null):string;
 export function distinctCardBeats<T extends BeatLike>(beats:T[], activeIndex:number):T[];
 export function lessonFocus(beats:BeatLike[]):{hanzi:string;pinyin:string|null}|null;
