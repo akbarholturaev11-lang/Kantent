@@ -77,9 +77,15 @@ function suggestedActionCandidates(scene, context) {
   return {actionCandidates:output, warnings};
 }
 
+function hasContrast(scene, includeLegacyId = false) {
+  const sources = [scene.headline, scene.screenCaption, scene.narration];
+  if (includeLegacyId) sources.unshift(scene.id);
+  return /contrast|сравни|разниц|≠/iu.test(sources.join(" "));
+}
+
 function selectLegacyShot(scene, context, index, previous) {
   let shotType=scene.kind==="hook"?"wide":
-    /contrast|сравни|разниц|≠/iu.test([scene.id,scene.headline,scene.screenCaption,scene.narration].join(" "))?"split-contrast":
+    hasContrast(scene,true)?"split-contrast":
     scene.kind==="vocabulary"?"closeup":
     context.environmentId==="neutral"?"closeup":
     index%2 ? "medium":"object-focus";
@@ -95,8 +101,7 @@ function selectV2Shot(scene, context, actionCandidates) {
   const supported = actionCandidates.filter(candidate => candidate.assetSupported);
   const hasActor = supported.some(candidate => candidate.subjectId === "traveler");
   const hasObject = supported.some(candidate => candidate.subjectId && candidate.subjectId !== "traveler");
-  const contrast = /contrast|сравни|разниц|≠/iu.test([scene.headline,scene.screenCaption,scene.narration].join(" "));
-  if (contrast) return "split-contrast";
+  if (hasContrast(scene)) return "split-contrast";
   if (hasActor) return "medium"; // leave room for the authored movement
   if (hasObject) return "object-focus";
   if (scene.kind === "vocabulary") return "closeup";
@@ -120,7 +125,7 @@ export function suggestSemanticShots(episode, {eligibility="planned", motionVers
   const protectedState=eligibility!=="planned" && eligibility!=="plan-ready";
   const published=["published","scheduled","owner-approved-for-zernio-publishing","zernio-published"];
   if(protectedState || published.includes(episode.publishingStatus)){
-    return {episodeId:episode.id,schemaVersion:1,mode:"suggestions-only",eligible:false,
+    return {episodeId:episode.id,schemaVersion:1,...(motionVersion===2?{motionVersion:2}:{}),mode:"suggestions-only",eligible:false,
       reason:"Protected or nonplanned episode: never reauthor historical/reviewed content",
       scenes:[],requiresOwnerReview:true};
   }
@@ -169,6 +174,7 @@ export function suggestSemanticShots(episode, {eligibility="planned", motionVers
     throw Error("P3 adviser mutated source episode; refusing output");
   return {
     episodeId:episode.id,date:episode.date??null,schemaVersion:registry.schemaVersion,
+    ...(motionVersion===2?{motionVersion:2}:{}),
     mode:registry.mode,eligible:true,productionEnabled:false,autoApplied:false,
     requiresOwnerReview:true,
     caveats:[
