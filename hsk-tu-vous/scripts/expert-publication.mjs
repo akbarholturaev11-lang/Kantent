@@ -65,7 +65,7 @@ export function assertExpertDuplicateSchedule({episodeId,language,platform,accou
  const matches=records.filter(r=>r.content?.id===episodeId&&r.content?.language===language&&r.content?.type==="expert"&&
    r.platform===platform&&r.accountId===primary&&r.status==="published"&&r.endingPolicy==="no-cta"&&r.contentVersionId===contentVersionId&&
    r.contentHash===contentHash&&r.videoSha256===videoSha256&&r.approvedVideoSha256===videoSha256&&
-   r.platformPostId&&r.zernioPostId&&Number.isFinite(Date.parse(r.publishedAt))&&
+   /^[A-Za-z0-9_-]{6,100}$/.test(r.platformPostId??"")&&/^[a-f0-9]{24}$/.test(r.zernioPostId??"")&&Number.isFinite(Date.parse(r.publishedAt))&&
    Date.parse(r.publishedAt)<=Date.parse(r.source?.lastReadback?.verifiedAt??r.verifiedAt)&&
    Date.parse(r.source?.lastReadback?.verifiedAt??r.verifiedAt)<=now&&
    (!r.source?.lastReadback||(r.source.lastReadback.accountId===primary&&r.source.lastReadback.zernioPostId===r.zernioPostId))&&
@@ -76,7 +76,32 @@ export function assertExpertDuplicateSchedule({episodeId,language,platform,accou
  const anchor=Date.parse(matches[0].publishedAt),scheduled=Date.parse(scheduledFor),gap=(scheduled-anchor)/3600000;
  if(!Number.isFinite(scheduled)||scheduled<=now+20*60000||gap<24||gap>36)
    throw Error("Expert duplicate must be 24–36 hours after verified primary publication and 20+ minutes in the future");
- return {primaryAccountId:primary,primaryPostId:matches[0].zernioPostId,primaryPublishedAt:matches[0].publishedAt,delayHours:gap,scheduledFor};
+ return {primaryAccountId:primary,primaryPostId:matches[0].zernioPostId,primaryNativePostId:matches[0].platformPostId,primaryPublishedAt:matches[0].publishedAt,delayHours:gap,scheduledFor};
+}
+
+/** Verify the live source post again before presigning and before creation.
+ * A ledger receipt binds the approved bytes; the API binds current actual status. */
+export function assertExpertPrimaryReadback(evidence,platform,value){
+ const post=value?.post??value,rows=post?.platforms;
+ const entry=Array.isArray(rows)&&rows.length===1?rows[0]:null;
+ const account=typeof entry?.accountId==="string"?entry.accountId:entry?.accountId?._id??entry?.accountId?.id;
+ const publishedAt=entry?.publishedAt??post?.publishedAt;
+ if((post?._id??post?.id)!==evidence.primaryPostId||post?.status!=="published"||
+    entry?.platform!==platform||account!==evidence.primaryAccountId||
+    (entry?.status!=null&&entry.status!=="published")||
+    String(entry?.platformPostId??"")!==String(evidence.primaryNativePostId)||
+    !Number.isFinite(Date.parse(publishedAt))||
+    Date.parse(publishedAt)!==Date.parse(evidence.primaryPublishedAt))
+   throw Error("Live primary Expert publication no longer matches the verified account, native post, actual time or published status");
+ return true;
+}
+
+/** One secondary post per Expert episode/account. Rescheduling or changing
+ * metadata must not mint another provider idempotency key. */
+export function expertDuplicatePostKey({episodeId,language,platform,accountId}){
+ if(!/^expert-[a-z0-9-]+$/.test(episodeId??"")||!expertDuplicateDestination(language,platform,accountId))
+   throw Error("Invalid Expert secondary post identity");
+ return "codex-"+createHash("sha256").update(["expert-secondary",episodeId,language,platform,accountId].join("\n")).digest("hex").slice(0,56);
 }
 
 export function assertExpertDispatchApproval({episode,status,storedApproval,platform,current,approval}){

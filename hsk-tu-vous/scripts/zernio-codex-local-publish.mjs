@@ -18,7 +18,7 @@ import {
   parseZernioPostReply,finalCoverDelivery,
 } from "./zernio-publication-core.mjs";
 import { zernioRoute, zernioTargetAccount } from "./video-credentials.mjs";
-import {publicationVersionFields,requireExpertPublicationGate,expertIntentHash,assertExpertDuplicateSchedule} from "./expert-publication.mjs";
+import {publicationVersionFields,requireExpertPublicationGate,expertIntentHash,assertExpertDuplicateSchedule,assertExpertPrimaryReadback,expertDuplicatePostKey} from "./expert-publication.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
 import {
   MAX_LOCAL_VIDEO_BYTES, buildLocalTicketMetadata, encryptTicket, isSha256,
@@ -90,7 +90,7 @@ function actionInputs(env = process.env) {
   return {...values,...version};
 }
 
-async function assertExpertActionGate(values,approval){
+async function assertExpertActionGate(values,approval,env){
  if(approval.target.expertDuplicate&&!values.contentVersionId)throw Error("Expert secondary account refuses non-format-4 media");
  if(!values.contentVersionId)return;
  const formats=JSON.parse(await fs.readFile(new URL("../content/creative-formats.json",import.meta.url),"utf8"));
@@ -99,9 +99,12 @@ async function assertExpertActionGate(values,approval){
  const calendar=JSON.parse(await fs.readFile(new URL("../content/calendar.json",import.meta.url),"utf8"));
  if(approval.target.expertDuplicate){
    const {records}=JSON.parse(await fs.readFile(new URL("../content/feedback/publications.json",import.meta.url),"utf8"));
-   assertExpertDuplicateSchedule({episodeId:values.episodeId,language:approval.language,platform:approval.platform,
+   const evidence=assertExpertDuplicateSchedule({episodeId:values.episodeId,language:approval.language,platform:approval.platform,
      accountId:approval.target.accountId,contentVersionId:values.contentVersionId,contentHash:values.contentHash,
      videoSha256:values.videoSha256,scheduledFor:approval.scheduledFor,mode:approval.mode,records});
+   const primary=zernioRoute(approval.language,env,approval.platform,evidence.primaryAccountId);
+   const {data}=await jsonRequest(API_ROOT+"/posts/"+encodeURIComponent(evidence.primaryPostId),{token:primary.secret});
+   assertExpertPrimaryReadback(evidence,approval.platform,data);
  }else assertExpertReservedTarget(calendar,values.episodeId,approval.language,approval.platform,approval.target.accountId,approval.scheduledFor);
 }
 
@@ -110,7 +113,7 @@ async function prepareUpload(env = process.env) {
   if (env.CODEX_LOCAL_PHASE !== "prepare") throw Error("Wrong phase for upload-ticket preparation.");
   const values = actionInputs(env);
   const { approval, approvedEnv } = approvalFrom(env, env.GITHUB_RUN_ID);
-  await assertExpertActionGate(values,approval);
+  await assertExpertActionGate(values,approval,approvedEnv);
   validateCoverIdentity(approval);
   if (String(approval.target.accountId) !== String(env.APPROVED_ACCOUNT_ID))
     throw Error("Target account differs from the canonical language/platform account.");
@@ -281,7 +284,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
   const ticketRunId = String(env.CODEX_LOCAL_TICKET_RUN_ID ?? "");
   if (!/^[1-9]\d{6,15}$/.test(ticketRunId)) throw Error("A verified ticket workflow run ID is required.");
   const { approval, approvedEnv } = approvalFrom(env, ticketRunId);
-  await assertExpertActionGate(values,approval);
+  await assertExpertActionGate(values,approval,approvedEnv);
   validateCoverIdentity(approval);
   const meta = JSON.parse(await fs.readFile(path.join(ticketRoot, "metadata.json"), "utf8"));
   if (meta.schemaVersion !== 1 || meta.requestId !== values.requestId ||
@@ -320,7 +323,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
   if (remoteCover.sha256 !== approval.coverSha256)
     throw Error("Uploaded cover differs from the exact approved JPEG.");
 
-  const postKey = "codex-" + createHash("sha256").update([
+  const postKey = approval.target.expertDuplicate?expertDuplicatePostKey({episodeId:values.episodeId,language:approval.language,platform:approval.platform,accountId:approval.target.accountId}):"codex-" + createHash("sha256").update([
     values.episodeId, approval.language, approval.platform, approval.target.accountId,
     approval.videoSha256, approval.postSha256, approval.content, approval.mode,
     approval.scheduledFor, JSON.stringify(approval.settings),

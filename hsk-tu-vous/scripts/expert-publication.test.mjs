@@ -65,3 +65,18 @@ test("secondary Expert approval filename binds version and target without overwr
  assert.equal(expertDuplicateApprovalFilename(version,"instagram","6b145c28edc5856a8dab2afe"),version+"-instagram-6b145c28edc5856a8dab2afe.json");
  assert.throws(()=>expertDuplicateApprovalFilename(version,"instagram","6a411e989d9472faae10a430"));
 });
+
+test("live primary readback rejects stale, mismatched and unpublished sources",async()=>{
+ const {assertExpertPrimaryReadback,expertDuplicatePostKey}=await import("./expert-publication.mjs");
+ const evidence={primaryAccountId:"6a411e989d9472faae10a430",primaryPostId:"1".repeat(24),primaryNativePostId:"123456789",primaryPublishedAt:"2026-12-05T00:00:00Z"};
+ const entry={platform:"instagram",accountId:{_id:evidence.primaryAccountId},platformPostId:evidence.primaryNativePostId,status:"published",publishedAt:evidence.primaryPublishedAt};
+ const post={_id:evidence.primaryPostId,status:"published",platforms:[entry]};
+ assert.equal(assertExpertPrimaryReadback(evidence,"instagram",{post}),true);
+ for(const patch of [{status:"scheduled"},{_id:"2".repeat(24)},{platforms:[entry,entry]}])assert.throws(()=>assertExpertPrimaryReadback(evidence,"instagram",{...post,...patch}),/Live primary/);
+ for(const patch of [{accountId:"2".repeat(24)},{platformPostId:"other123"},{publishedAt:"2026-12-05T01:00:00Z"},{status:"failed"},{platform:"tiktok"}])assert.throws(()=>assertExpertPrimaryReadback(evidence,"instagram",{...post,platforms:[{...entry,...patch}]}),/Live primary/);
+ const key={episodeId:id,language:"ru",platform:"instagram",accountId:"6b145c28edc5856a8dab2afe"};
+ assert.match(expertDuplicatePostKey(key),/^codex-[a-f0-9]{56}$/);
+ assert.equal(expertDuplicatePostKey({...key,scheduledFor:"first"}),expertDuplicatePostKey({...key,scheduledFor:"second"}));
+ assert.notEqual(expertDuplicatePostKey(key),expertDuplicatePostKey({...key,episodeId:"expert-other"}));
+ assert.throws(()=>expertDuplicatePostKey({...key,episodeId:"lesson-fixture"}));
+});

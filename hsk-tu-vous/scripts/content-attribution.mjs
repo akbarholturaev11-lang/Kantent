@@ -22,7 +22,7 @@ export function validateContentIdentity(value) {
  } else if(value?.series!==undefined) errors.push('only series-part can carry series metadata');
  return errors;
 }
-/** Platforms whose verified Zernio publications are tracked (RU Facebook is posted by hand and has no receipt). */
+/** Platforms whose verified Zernio publications are tracked. */
 export const TRACKED_PLATFORMS=['instagram','youtube','tiktok','facebook','threads'];
 const postIdPattern=/^[A-Za-z0-9_-]{6,100}$/;
 export const normalizeUsername=value=>typeof value==='string'?value.trim().replace(/^@/,''):value;
@@ -62,9 +62,17 @@ export function applyPublicationMappings(observations,mappings) {
   }
  }
  return observations.map(o=>{
-  const m=byPost.get(zernioKey(o)??'')??byPost.get(nativeKey(o)??'');
+  const byZernio=byPost.get(zernioKey(o)??''),byNative=byPost.get(nativeKey(o)??'');
+  if(byZernio&&byNative&&byZernio!==byNative)throw Error('Observation native and Zernio identities conflict');
+  const m=byZernio??byNative;
   if(!m)return o;
   if(m.platform!==o.platform)throw Error('Observation platform conflicts with publication mapping');
+  if(o.accountId!=null&&o.accountId!==m.accountId)throw Error('Observation account ID conflicts with publication mapping');
+  // New destinations and Expert duplicates must never attribute another
+  // account's metrics through a copied Zernio ID. Legacy rename history stays valid.
+  if((m.content.type==='expert'||m.platform==='threads'||m.accountId==='6b145428ebb2edc0b5789da6')&&
+     normalizeUsername(o.accountUsername)?.toLowerCase()!==normalizeUsername(m.accountUsername)?.toLowerCase())
+    throw Error('Observation account username conflicts with publication mapping');
   if(o.content&&JSON.stringify(o.content)!==JSON.stringify(m.content))throw Error('Observation conflicts with publication mapping');
   if(o.episodeId&&o.episodeId!==m.content.id)throw Error('Episode ID conflicts with publication mapping');
   return {...o,content:m.content,videoSha256:m.videoSha256,...(m.creative?{creative:m.creative}:{})};
