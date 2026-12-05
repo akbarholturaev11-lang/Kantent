@@ -14,6 +14,7 @@ import { validateContentIdentity } from "./content-attribution.mjs";
 import { validateStorytellingWordTiming } from "./storytelling-timing.mjs";
 import { activeLanguage, withLanguage, requireLanguage } from "./language-context.mjs";
 import { APPROVED_PUBLICATION_PLATFORMS } from "./publication-policy.mjs";
+import {usesSeparateCtaVoice} from "./platform-cta.mjs";
 import visualSystem from "../content/visual-system.json" with {type:"json"};
 import { PROJECT_ROOT, FPS, writeJson, readJson, reviewDir, requireApprovedVoiceProfile, narrationHash, safeId } from "./lib.mjs";
 import { assertSharedLesson, sharedRenderRanges, expertExportIdentity, requirePlatformPackage, videoHash } from "./platform-exports.mjs";
@@ -355,8 +356,8 @@ export async function loadComparisonMotionKit({root,status,episode,cueTimeline})
 
 /** Resolve the existing shared/separate voice routes; no new platform templates. */
 export function comparisonDestination(base,platform) {
-  if(!APPROVED_PUBLICATION_PLATFORMS.includes(platform))throw Error("Unsupported comparison platform");
-  return {separateVoice:platform==="tiktok"&&base.kind!=="expert",variant:platform!=="instagram"};
+  if(!APPROVED_PUBLICATION_PLATFORMS.includes(platform)&&!(platform==="threads"&&base.languageCode==="ru-RU"))throw Error("Unsupported comparison platform");
+  return {separateVoice:usesSeparateCtaVoice(base,platform),variant:platform!=="instagram"};
 }
 
 /** Manual review-only entry point: current unapproved platform package.
@@ -392,7 +393,7 @@ export async function renderReviewMotionComparison(id,{checkOnly=false,platform=
     if(variantStatus.stage!=="rendered-pending-owner-approval"||
         variantStatus.contentHash!==existingPackage.contentHash||
         variantStatus.videoSha256!==existingPackage.videoSha256||
-        episode.ctaPlatform!=="tiktok"||episode.audioSha256===base.audioSha256)
+        episode.ctaPlatform!==platform||episode.audioSha256===base.audioSha256)
       throw Error("TikTok comparison requires its separately imported and rendered voice package");
   }
   const format=motionComparisonFormat(episode);
@@ -480,7 +481,7 @@ if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.m
   const checks=args.filter(a=>a==="--check");
   if(!id||languages.length>1||platforms.length>1||checks.length>1||
       args.length!==languages.length+platforms.length+checks.length)
-    throw Error("Usage: npm run content:motion:compare -- <unapproved-rendered-episode-id> [--check] [--language=ru|tg] [--platform=instagram|youtube|facebook|tiktok]");
+    throw Error("Usage: npm run content:motion:compare -- <unapproved-rendered-episode-id> [--check] [--language=ru|tg] [--platform=instagram|youtube|facebook|tiktok|threads]");
   const language=requireLanguage(languages[0]?.slice("--language=".length)??activeLanguage());
   const platform=platforms[0]?.slice("--platform=".length)??"instagram";
   withLanguage(language,()=>renderReviewMotionComparison(id,{checkOnly:checks.length===1,platform}))

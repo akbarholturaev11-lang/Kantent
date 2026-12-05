@@ -266,3 +266,14 @@ test("Threads uses the existing separate-ending route only for RU lessons and ex
  assert.throws(()=>assertSeparateCtaReview({...draft,ctaPlatform:"tiktok"},"threads",{variant:true}),/RU lesson/);
  assert.throws(()=>threadsLessonPostText({...draft,cta:"different"},lab),/approved wording/);
 });
+
+test("Threads shared endings preserve content goals, no lesson link injection",async()=>{
+ const {threadsSharedPostText,usesSeparateCtaVoice}=await import("./platform-cta.mjs");
+ const base={languageCode:"ru-RU",caption:"Caption",cta:"Ending"};
+ assert.equal(threadsSharedPostText({...base,contentIdentity:{type:"advertisement"}}),"Caption\n\nEnding");
+ assert.equal(threadsSharedPostText({...base,kind:"expert",cta:undefined}),"Caption");
+ assert.throws(()=>threadsSharedPostText({...base,kind:"expert",caption:"https://hskai.app/download"}),/must not be added/);
+ assert.throws(()=>threadsSharedPostText({...base,kind:"expert",caption:"a".repeat(501)}),/500/);
+ assert.equal(usesSeparateCtaVoice({...base,contentIdentity:{type:"lesson"}},"threads"),true);
+ assert.equal(usesSeparateCtaVoice({...base,contentIdentity:{type:"series-part"}},"threads"),false);
+});

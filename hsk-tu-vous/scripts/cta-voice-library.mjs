@@ -33,7 +33,7 @@ async function knownCtaTexts(root) {
   const texts = new Set();
   const review = path.join(root, "review");
   for (const id of await fs.readdir(review).catch(() => []))
-    for (const sub of ["", "tiktok", "tg", "tg/tiktok"]) {
+    for (const sub of ["", "tiktok", "threads", "tg", "tg/tiktok"]) {
       const cta = (await readJson(path.join(review, id, sub, "episode.json")).catch(() => null))?.scenes?.at(-1);
       if (cta?.kind === "cta" && cta.narration) texts.add(cta.narration);
     }
@@ -75,7 +75,7 @@ export async function missingSavedCtas(root = ROOT) {
   const review = path.join(root, "review");
   const missing = [];
   for (const id of (await fs.readdir(review).catch(() => [])).sort()) {
-    for (const lang of Object.keys(profiles)) for (const platform of [null, "tiktok"]) {
+    for (const lang of Object.keys(profiles)) for (const platform of (lang==="ru"?[null,"tiktok","threads"]:[null,"tiktok"])) {
       const profile = profiles[lang];
       if (profile?.status !== "approved") continue;
       const folder = path.join(review, id, ...(lang === "ru" ? [] : [lang]), ...(platform ? [platform] : []));

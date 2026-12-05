@@ -13,6 +13,7 @@ import {
   videoHash,
 } from "./platform-exports.mjs";
 import { renderSharedPlatformVideos } from "./render-platform-videos.mjs";
+import {threadsSharedPostText} from "./platform-cta.mjs";
 import { prepareSemanticRender } from "./semantic-review-integration.mjs";
 import { validateProductionDuration } from "./duration-policy.mjs";
 import { compileMotionDesignTimeline } from "./motion-design-plan.mjs";
@@ -202,7 +203,9 @@ try {
     const labels = variant.languageCode === "tg-TJ"
       ? { topic: "Мавзӯъ", platform: "Платформа", status: "Ҳолат", ready: "баста барои баррасии дастӣ омода аст" }
       : { topic: "Тема", platform: "Платформа", status: "Статус", ready: "пакет готов к ручной проверке" };
-    const postText = expert?`${variant.caption || variant.title}\n\n${hashtags}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:`${variant.caption || variant.title}\n\n${hashtags}\n\n${variant.cta}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`;
+    if(platform==="threads" && (Math.max(variant.scenes.reduce((n,s)=>n+s.durationFrames,0),Math.ceil((variant.audioDurationMs??0)*30/1000))>300*30 || (await fs.stat(files.video)).size>1_000_000_000))
+      throw Error("Threads shared review exceeds video limits");
+    const postText = platform==="threads"?`${threadsSharedPostText(variant)}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:expert?`${variant.caption || variant.title}\n\n${hashtags}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:`${variant.caption || variant.title}\n\n${hashtags}\n\n${variant.cta}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`;
     await fs.writeFile(files.post, `${postText}\n`, "utf8");
     platformPackages[platform] = {
       ...files,
@@ -210,6 +213,7 @@ try {
       contentHash: episodeContentHash(variant),
       baseContentHash: episodeContentHash(episode),
       ...(expert?{...expertExportIdentity(variant),postSha256:await videoHash(files.post),captionsSha256:await videoHash(files.captions)}:{ctaExperimentId:variant.ctaExperiment.id,ctaCopyHash:variant.ctaExperiment.copyHash,ctaRuleVersion:variant.ctaExperiment.ruleVersion}),
+      ...(platform==="threads"?{postSha256:await videoHash(files.post)}:{}),
       videoSha256: await videoHash(files.video),
       coverSha256: cover.coverSha256,
     };

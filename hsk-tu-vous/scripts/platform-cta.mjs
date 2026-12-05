@@ -146,6 +146,12 @@ export function getPlatformCtaStatus(lab, platform) {
 
 /** Existing separate-ending review pipeline: TikTok retains its universal
  * ending; RU Threads only needs new speech on ordinary lessons. */
+export function usesSeparateCtaVoice(episode,platform) {
+  return episode?.kind!=="expert" && (platform==="tiktok" ||
+    (platform==="threads" && episode?.languageCode==="ru-RU" &&
+      episode?.contentIdentity?.type==="lesson" && episode.ctaEnding===undefined));
+}
+
 export function assertSeparateCtaReview(episode,platform,{variant=false}={}) {
   if(!["tiktok","threads"].includes(platform))throw Error("Unsupported separate CTA review platform");
   if(platform==="threads" && (episode?.languageCode!=="ru-RU" ||
@@ -163,6 +169,18 @@ export function threadsLessonPostText(episode,lab) {
   if(!state.readyForDraft || episode.cta!==state.copy)throw Error("Threads CTA must match approved wording");
   const content="Учи китайский на реальных жизненных примерах с HSK AI.\n\n"+state.postUrl;
   if([...content].length>500)throw Error("Threads post text exceeds 500 characters");
+  return content;
+}
+
+export function threadsSharedPostText(episode) {
+  if(episode?.languageCode!=="ru-RU" ||
+    !(episode.kind==="expert" || ["advertisement","series-part"].includes(episode.contentIdentity?.type)))
+    throw Error("Threads shared export requires RU ad, series or Expert");
+  const content=[episode.caption||episode.title,(episode.hashtags??[]).join(" "),
+    ...(episode.kind==="expert"?[]:[episode.cta])].filter(Boolean).join("\n\n").trim();
+  if(!content||[...content].length>500)throw Error("Threads post text must contain 1–500 characters");
+  if(/https?:\/\/hskai\.app\/download|utm_source=threads/i.test(content))
+    throw Error("Threads lesson download CTA must not be added to ad, series or Expert");
   return content;
 }
 
