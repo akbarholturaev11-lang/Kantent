@@ -125,7 +125,7 @@ The repository is public. The temporary workflow artifacts contain no MP4 or cle
 
 ## Separate 3-day HSK AI static photo news distribution (owner 2026-10-28)
 
-Current canonical destination map is authoritative: RU Facebook and RU Threads have exact-preview-only video routes, not standing weekly or static news authorization. Do not revive older bilingual-Facebook routing.
+Current canonical destination map is authoritative: RU Facebook and RU Threads use the existing exact-preview video routes and owner-authorized primary-video weekly schedule; no static news authorization. Do not revive older bilingual-Facebook routing.
 
 The **single existing ChatGPT Scheduled Task** `6ae1893b53a08191803177bea34d82b5`, every three days at 09:00 Asia/Shanghai, is separately authorized for *fact-checked, real user-facing* HSK AI product-news **PHOTO FEED** posts, without per-post owner approval, on exactly four destinations:
 
