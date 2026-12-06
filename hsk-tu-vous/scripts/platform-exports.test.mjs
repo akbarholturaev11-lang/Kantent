@@ -499,8 +499,12 @@ test("shared private-message production is gated and projects one media owner wi
  assert.equal(sharedPrivateMessageProductionEnabled(lab,base),false);
  const selected=structuredClone(lab);
  selected.platformVariants.instagram.reviewVariant.productionEnabled=true;
- assert.throws(()=>sharedPrivateMessageProductionEnabled(selected,base),/actual delivery on facebook/);
- selected.platformVariants.instagram.reviewVariant.destinations.facebook.deliveryVerified=true;
+ const fbEvidence=selected.platformVariants.instagram.reviewVariant.destinations.facebook;
+ const confirmation=fbEvidence.ownerDeliveryConfirmation;
+ delete fbEvidence.ownerDeliveryConfirmation;
+ assert.throws(()=>sharedPrivateMessageProductionEnabled(selected,base),/actual delivery evidence on facebook/);
+ fbEvidence.ownerDeliveryConfirmation=confirmation;
+ assert.equal(fbEvidence.deliveryVerified,false);
  assert.equal(sharedPrivateMessageProductionEnabled(selected,base),true);
  assert.throws(()=>sharedPrivateMessageProductionEnabled(selected,{...base,languageCode:"tg-TJ"}),/locale mismatch/);
  assert.equal(sharedPrivateMessageProductionEnabled(selected,{...base,contentIdentity:{type:"series-part"}}),false);

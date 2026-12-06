@@ -347,6 +347,13 @@ test("RU/TJ shared private-message candidate has one creative source and separat
   assert.notEqual(ig.accountEvidence.automationId,fb.accountEvidence.automationId);
   assert.notEqual(ig.accountEvidence.downloadUrl,fb.accountEvidence.downloadUrl);
   assert.equal(ig.deliveryVerified,true);assert.equal(fb.deliveryVerified,false);
+  assert.equal(ig.deliveryEvidence,"provider-observed");
+  assert.equal(fb.deliveryAccepted,true);assert.equal(fb.deliveryEvidence,"owner-confirmation");
+  assert.equal(fb.accountEvidence.sent,0);
+  assert.equal(fb.accountEvidence.linkClicks,null);
+  const stale=structuredClone(selected);
+  stale.platformVariants.instagram.reviewVariant.destinations.facebook.ownerDeliveryConfirmation.automationId="0".repeat(24);
+  assert.equal(getPlatformCtaStatus(stale,"facebook",{reviewOnly:true}).deliveryAccepted,false);
   assert.equal(fb.readyForRendering,false);assert.equal(fb.publishingAuthorized,false);
   assert.deepEqual(preparePlatformCtaDraft(source,selected,"instagram",{reviewOnly:true}),preparePlatformCtaDraft(source,selected,"facebook",{reviewOnly:true}));
   const bad=structuredClone(selected);bad.platformVariants.instagram.reviewVariant.destinations.facebook.active=false;

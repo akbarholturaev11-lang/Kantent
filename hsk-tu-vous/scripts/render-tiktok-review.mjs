@@ -190,7 +190,8 @@ await writeJson(path.join(folder, "status.json"), {
       const state=getPlatformCtaStatus(lab,target,{reviewOnly:true});
       if(!state.readyForDraft)throw Error("Shared private-message destination configuration changed");
       return [target,{accountId:state.accountEvidence.accountId,automationId:state.accountEvidence.automationId,
-        deliveryVerified:state.deliveryVerified,publicationAuthorized:false,videoSha256}];
+        deliveryVerified:state.deliveryVerified,deliveryAccepted:state.deliveryAccepted,
+        deliveryEvidence:state.deliveryEvidence,publicationAuthorized:false,videoSha256}];
     }))}:{}),
   ctaExperimentId: episode.ctaExperiment.id,
   ctaRuleVersion: ctaValidation.ruleVersion,

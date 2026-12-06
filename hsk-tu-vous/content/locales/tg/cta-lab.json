@@ -16428,7 +16428,7 @@
         "automationVerified": true,
         "destinationVerified": true,
         "publishingAuthorized": false,
-        "notes": "One shared review-only creative source for Instagram/Facebook. Existing Instagram review folder is the media owner; Facebook references that exact artifact. Separate verified destination evidence below; Facebook actual delivery remains unobserved.",
+        "notes": "One shared review-only creative source for Instagram/Facebook. Existing Instagram review folder is the media owner; Facebook references that exact artifact. Separate verified destination evidence below; Facebook delivery confirmed by the owner on 2026-12-06; independent provider delivery counters remain zero.",
         "sceneTemplate": {
           "id": "cta",
           "kind": "cta",
@@ -16482,6 +16482,15 @@
             "active": true,
             "configuredVerified": true,
             "deliveryVerified": false,
+            "ownerDeliveryConfirmation": {
+              "source": "owner-confirmation",
+              "confirmedAt": "2026-12-06",
+              "accountId": "6ae161de384955d3b3ff194b",
+              "automationId": "6b146599db761b29f0f1fd08",
+              "keyword": "HSK",
+              "matchMode": "word",
+              "downloadUrl": "https://hskai.app/download?utm_source=facebook&utm_medium=social&utm_campaign=bio"
+            },
             "sent": 0,
             "failed": 0,
             "linkClicks": null,

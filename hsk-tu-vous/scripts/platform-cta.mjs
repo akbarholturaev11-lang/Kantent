@@ -29,8 +29,19 @@ export function sharedPrivateMessageEvidence(lab,platform){
  }catch{return null;}
  return e;
 }
-/** Explicit owner rollout of the same creative after actual preview QA and
- * observed private-message delivery on both independent destinations. */
+/** Accept owner-attested delivery for the exact configured route without
+ * pretending the provider independently observed a send. */
+function sharedDeliveryEvidence(e){
+  if(!e)return null;
+  if(e.deliveryVerified===true)return "provider-observed";
+  const a=e.ownerDeliveryConfirmation;
+  if(a?.source==="owner-confirmation"&&/^\d{4}-\d{2}-\d{2}$/.test(a.confirmedAt??"")&&
+     ["accountId","automationId","keyword","matchMode","downloadUrl"].every(key=>a[key]===e[key]))
+    return "owner-confirmation";
+  return null;
+}
+/** Explicit owner rollout after actual preview QA and accepted delivery
+ * evidence on both independent destinations. */
 export function sharedPrivateMessageProductionEnabled(lab,episode){
   if(lab?.platformVariants?.instagram?.reviewVariant?.productionEnabled!==true||
      episode?.kind==="expert"||episode?.contentIdentity?.type!=="lesson"||episode.ctaEnding!==undefined)return false;
@@ -39,8 +50,8 @@ export function sharedPrivateMessageProductionEnabled(lab,episode){
   if((lab.languageCode??"ru-RU")!==episode.languageCode)throw Error("Shared private-message production locale mismatch");
   for(const platform of SHARED_PRIVATE_MESSAGE_PLATFORMS){
     const state=getPlatformCtaStatus(lab,platform,{reviewOnly:true});
-    if(!state.readyForDraft||state.deliveryVerified!==true)
-      throw Error("Shared private-message production requires verified configuration and actual delivery on "+platform);
+    if(!state.readyForDraft||state.deliveryAccepted!==true)
+      throw Error("Shared private-message production requires verified configuration and actual delivery evidence on "+platform);
   }
   return true;
 }
@@ -206,7 +217,8 @@ export function getPlatformCtaStatus(lab, platform,{reviewOnly=false}={}) {
     copy: missing.length === 0 ? text : null,
     deliveryMode: variant.deliveryMode,
     ...(platform==="threads"?{postUrl:variant.postUrl}:{}),
-    ...(reviewOnly?{mediaOwner:"instagram",accountEvidence:evidence,deliveryVerified:evidence?.deliveryVerified===true}:{}),
+    ...(reviewOnly?{mediaOwner:"instagram",accountEvidence:evidence,deliveryVerified:evidence?.deliveryVerified===true,
+      deliveryAccepted:Boolean(sharedDeliveryEvidence(evidence)),deliveryEvidence:sharedDeliveryEvidence(evidence)}:{}),
     requiresVoiceAndWordCues: true,
     missing,
     publishingAuthorized: variant.publishingAuthorized,
