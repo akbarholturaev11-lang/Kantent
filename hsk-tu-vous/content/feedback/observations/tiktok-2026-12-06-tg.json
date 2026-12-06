@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "description": "TG TikTok changed lifetime observations",
+  "collection": {
+    "collectedAt": "2026-12-06T03:04:15.345Z",
+    "window": "lifetime"
+  },
+  "observations": [
+    {
+      "platform": "tiktok",
+      "platformPostId": "7714289212530494734",
+      "accountId": "6ae16064ecf91092adba7d68",
+      "accountUsername": "hskai.tj",
+      "locale": "tg",
+      "publishedAt": "2026-12-01T11:02:18.104Z",
+      "observedAt": "2026-12-06T03:04:15.345Z",
+      "collectedAt": "2026-12-06T03:04:15.345Z",
+      "window": "lifetime",
+      "postUrl": "https://www.tiktok.com/@hskai.tj/video/7714289212530494734",
+      "episodeId": "train-voice-practice-20261201",
+      "contentType": "advertisement",
+      "content": {
+        "id": "train-voice-practice-20261201",
+        "type": "advertisement",
+        "language": "tg",
+        "sourceHash": "074f1f037c72e756a535935ecb039ed1850d4773065d9ef5a23888b95bf512e6"
+      },
+      "videoSha256": "25954e969098bcf53908e67b387a4c0e2993f17a6522b39c277b118b44931edc",
+      "series": null,
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b0c557987101b9fdde752a6",
+      "providerRecordId": null,
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 69,
+        "reach": 68,
+        "likes": 0,
+        "comments": 0,
+        "saves": 0,
+        "shares": 0,
+        "follows": null,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": null
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio",
+        "endpoint": "get_post_analytics",
+        "accountId": "6ae16064ecf91092adba7d68",
+        "syncedAt": "2026-12-06T00:07:02.637Z",
+        "syncedAtScope": "platform-dashboard-watermark",
+        "providerMetricUpdatedAt": null,
+        "syncStatus": "synced",
+        "sourceUrl": "https://www.tiktok.com/@hskai.tj/video/7714289212530494734?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+        "windowEvidence": null,
+        "attribution": {
+          "kind": "approved-ledger-exact-zernio-account-permalink",
+          "approvedVideoSha256": "25954e969098bcf53908e67b387a4c0e2993f17a6522b39c277b118b44931edc",
+          "sourceHash": "074f1f037c72e756a535935ecb039ed1850d4773065d9ef5a23888b95bf512e6",
+          "ledgerHead": "dda9ee3394d91e7efc94051f1ae8ef7e0d6cadd7"
+        }
+      }
+    },
+    {
+      "platform": "tiktok",
+      "platformPostId": "7715772937940258062",
+      "accountId": "6ae16064ecf91092adba7d68",
+      "accountUsername": "hskai.tj",
+      "locale": "tg",
+      "publishedAt": "2026-12-05T11:01:14.451Z",
+      "observedAt": "2026-12-06T03:04:15.345Z",
+      "collectedAt": "2026-12-06T03:04:15.345Z",
+      "window": "lifetime",
+      "postUrl": "https://www.tiktok.com/@hskai.tj/video/7715772937940258062",
+      "episodeId": "sheide-bag-metro-20261205",
+      "contentType": "series-part",
+      "content": {
+        "id": "sheide-bag-metro-20261205",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "77bc26f4af5256130e19d6acd6d81ada01222b23685bd74f4fecaf8d128b4e14",
+        "series": {
+          "id": "metro-bag-mystery-20261205",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "videoSha256": "b69d12dbbb59bef76a7f132c6df6015af50c4c88870ec023837a787b33b25151",
+      "series": {
+        "id": "metro-bag-mystery-20261205",
+        "part": 1,
+        "totalParts": 2
+      },
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b0c587957868dcf5db2ffec",
+      "providerRecordId": null,
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 87,
+        "reach": null,
+        "likes": 2,
+        "comments": 0,
+        "saves": 0,
+        "shares": 0,
+        "follows": null,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": null
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio",
+        "endpoint": "get_post_analytics",
+        "accountId": "6ae16064ecf91092adba7d68",
+        "syncedAt": "2026-12-06T00:07:02.637Z",
+        "syncedAtScope": "platform-dashboard-watermark",
+        "providerMetricUpdatedAt": null,
+        "syncStatus": "synced",
+        "sourceUrl": "https://www.tiktok.com/@hskai.tj/video/7715772937940258062?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+        "windowEvidence": null,
+        "attribution": {
+          "kind": "approved-ledger-exact-zernio-account-permalink",
+          "approvedVideoSha256": "b69d12dbbb59bef76a7f132c6df6015af50c4c88870ec023837a787b33b25151",
+          "sourceHash": "77bc26f4af5256130e19d6acd6d81ada01222b23685bd74f4fecaf8d128b4e14",
+          "ledgerHead": "dda9ee3394d91e7efc94051f1ae8ef7e0d6cadd7"
+        }
+      }
+    }
+  ]
+}
