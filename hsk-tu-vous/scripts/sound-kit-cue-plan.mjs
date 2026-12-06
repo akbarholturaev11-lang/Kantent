@@ -65,8 +65,9 @@ function assertRealImportedTimeline(episode,timeline,audioBytes) {
 export function compileSoundKitCuePlan(episode,timeline,{
   brief,decision,audioBytes,assetHashes,platform="shared",
 }={}) {
-  if(!["shared","tiktok"].includes(platform))
-    throw Error("SoundKit P3 platform must be shared or tiktok");
+  if(!["shared","tiktok","instagram","threads"].includes(platform))
+    throw Error("SoundKit P3 unsupported voice route");
+  if(platform==="threads"&&episode.languageCode!=="ru-RU")throw Error("Threads is RU-only");
   assertRealImportedTimeline(episode,timeline,audioBytes);
   validateCodexSoundKitDecision(decision,brief);
   if(brief.episodeId!==episode.id||brief.languageCode!==episode.languageCode||

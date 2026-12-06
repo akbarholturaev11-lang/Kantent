@@ -365,29 +365,17 @@ export function comparisonDestination(base,platform,registered) {
   return {separateVoice:usesSeparateCtaVoice(base,platform),variant:platform!=="instagram"};
 }
 
-/** Manual review-only entry point: current unapproved platform package.
- * No TTS, CTA registration, invalidation, publish or package writes.
- * checkOnly runs the same source gates without creating any output. */
-export async function renderReviewMotionComparison(id,{checkOnly=false,platform="instagram"}={}) {
-  safeId(id);
-  assertNotPreviouslyPublished(id);
-  const root=reviewDir(id);
-  const publicationGuard=()=>assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:root,id,language:activeLanguage()});
-  publicationGuard();
-  const baseFile=path.join(root,"episode.json"),statusFile=path.join(root,"status.json");
-  const base=await readJson(baseFile),status=await readJson(statusFile);
-  if(base.id!==id || status.stage!=="rendered-pending-owner-approval" ||
-      status.contentHash!==episodeContentHash(base))
-    throw Error("Motion comparison requires the exact current unapproved review package");
-  assertEpisodeLanguage(base);
+/** Shared exact voice/timeline resolver for motion and isolated sound review.
+ * Caller independently guards the locale-wide publication history. */
+export async function loadRegisteredReviewVoice(base,status,platform){
+  const root=reviewDir(base.id);
   const route=comparisonDestination(base,platform,status.platformPackages?.[platform]);
   const variantRoot=route.variant?path.join(root,route.mediaOwner??platform):root;
   const episodeFile=path.join(variantRoot,"episode.json");
   const timelineFile=path.join(route.separateVoice?variantRoot:root,"cue-timeline.json");
   const episode=route.variant?await readJson(episodeFile):base;
-  const cueTimeline=await readJson(timelineFile);
   assertEpisodeLanguage(episode);
-  if(episode.id!==id)throw Error("Comparison platform source identity mismatch");
+  if(episode.id!==base.id)throw Error("Comparison platform source identity mismatch");
   const existingPackage=await requirePlatformPackage(base,status,platform);
   const productionEpisodeFile=route.sharedPrivateMessage?existingPackage.episode:episodeFile;
   const productionEpisode=route.sharedPrivateMessage?await readJson(productionEpisodeFile):episode;
@@ -404,6 +392,26 @@ export async function renderReviewMotionComparison(id,{checkOnly=false,platform=
         (route.sharedPrivateMessage&&episode.ctaReviewOnly!==true))
       throw Error("Comparison requires its exact separately imported and rendered voice package");
   }
+  return {route,episode,episodeFile,timelineFile,productionEpisodeFile,variantStatusFile,existingPackage};
+}
+
+/** Manual review-only entry point: current unapproved platform package.
+ * No TTS, CTA registration, invalidation, publish or package writes.
+ * checkOnly runs the same source gates without creating any output. */
+export async function renderReviewMotionComparison(id,{checkOnly=false,platform="instagram"}={}) {
+  safeId(id);
+  assertNotPreviouslyPublished(id);
+  const root=reviewDir(id);
+  const publicationGuard=()=>assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:root,id,language:activeLanguage()});
+  publicationGuard();
+  const baseFile=path.join(root,"episode.json"),statusFile=path.join(root,"status.json");
+  const base=await readJson(baseFile),status=await readJson(statusFile);
+  if(base.id!==id || status.stage!=="rendered-pending-owner-approval" ||
+      status.contentHash!==episodeContentHash(base))
+    throw Error("Motion comparison requires the exact current unapproved review package");
+  assertEpisodeLanguage(base);
+  const {route,episode,episodeFile,timelineFile,productionEpisodeFile,variantStatusFile,existingPackage}=await loadRegisteredReviewVoice(base,status,platform);
+  const cueTimeline=await readJson(timelineFile);
   const format=motionComparisonFormat(episode);
   assertProMotionV2Review(episode,cueTimeline,visualSystem.proMotion,visualSystem.expertPresentation);
   if(format==="expert"){

@@ -6,6 +6,7 @@ import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {activeLanguage,languageSettings,withLanguage} from "./language-context.mjs";
 import {reviewDir} from "./lib.mjs";
+import {loadRegisteredReviewVoice} from "./render-platform-videos.mjs";
 import {loadValidCodexSoundKitDecision,soundKitTestPaths} from "./codex-soundkit-test.mjs";
 import {compileSoundKitCuePlan} from "./sound-kit-cue-plan.mjs";
 import {makeSoundKitRenderPlan} from "./sound-kit-render-plan.mjs";
@@ -23,8 +24,8 @@ import visualSystem from "../content/visual-system.json" with {type:"json"};
  * TEST preview differs from the review package by its sound track alone.
  */
 export async function loadReviewMotionKitPlan({root,platform,episode,timeline,
-  env=process.env,readFile=fs.readFile}) {
-  if((env.HSK_AI_MOTION_KIT_REVIEW??"0")!=="1"||platform==="tiktok")return null;
+  env=process.env,readFile=fs.readFile,separateVoice=false}) {
+  if((env.HSK_AI_MOTION_KIT_REVIEW??"0")!=="1"||platform==="tiktok"||separateVoice)return null;
   let plan;
   try{plan=JSON.parse(await readFile(path.join(root,"motion-kit-cue-plan.json"),"utf8"))}
   catch(e){
@@ -40,7 +41,7 @@ const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const PUBLIC=path.join(ROOT,"public");
 const sha=x=>createHash("sha256").update(x).digest("hex");
 const safeId=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const platforms=new Set(["instagram","youtube","facebook","tiktok"]);
+const platforms=new Set(["instagram","youtube","facebook","tiktok","threads"]);
 async function trustedFile(root,relative) {
   if(typeof relative!=="string"||!relative||path.isAbsolute(relative)||
      relative.split(/[\\/]+/).some(x=>!x||x==="."||x===".."))
@@ -68,12 +69,12 @@ export async function renderSoundKitTest(key,{
   const lang=languageSettings(language);
   const {brief,decision}=await loadValidCodexSoundKitDecision(key,{language});
   const root=withLanguage(language,()=>reviewDir(brief.episodeId));
-  const episodeDir=platform==="instagram"?root:path.join(root,platform);
   const publicationGuard=()=>assertUnpostedComparison({root:ROOT,reviewRoot:root,id:brief.episodeId,language});
   publicationGuard();
-  const episode=JSON.parse(await fs.readFile(path.join(episodeDir,"episode.json"),"utf8"));
-  const timeline=JSON.parse(await fs.readFile(path.join(
-    platform==="tiktok"?episodeDir:root,"cue-timeline.json"),"utf8"));
+  const base=JSON.parse(await fs.readFile(path.join(root,"episode.json"),"utf8"));
+  const status=JSON.parse(await fs.readFile(path.join(root,"status.json"),"utf8"));
+  const {route,episode,timelineFile}=await withLanguage(language,()=>loadRegisteredReviewVoice(base,status,platform));
+  const timeline=JSON.parse(await fs.readFile(timelineFile,"utf8"));
   if(episode.id!==brief.episodeId||episode.languageCode!==lang.languageCode||
      ["approved","published"].includes(episode.publishingStatus))
     throw Error("SoundKit P4 source identity/locale/approval mismatch");
@@ -97,13 +98,13 @@ export async function renderSoundKitTest(key,{
     if(sha(bytes)!==entry.sha256)throw Error("SoundKit P4 altered Kenney CC0 WAV bytes");
     fileBytes[id]=bytes;assetHashes[id]=entry.sha256;
   }
-  const sourcePlatform=platform==="tiktok"?"tiktok":"shared";
+  const sourcePlatform=route.separateVoice?(route.mediaOwner??platform):"shared";
   const recomputed=compileSoundKitCuePlan(episode,timeline,{
     brief,decision,audioBytes:voiceBytes,assetHashes,platform:sourcePlatform,
   });
   const soundFolder=soundKitTestPaths(brief.episodeId,language).dir;
   const storedPath=path.join(soundFolder,
-    sourcePlatform==="shared"?"cue-plan-shared.json":"cue-plan-tiktok.json");
+    "cue-plan-"+sourcePlatform+".json");
   const prior=JSON.parse(await fs.readFile(storedPath,"utf8"));
   if(JSON.stringify(recomputed)!==JSON.stringify(prior))
     throw Error("SoundKit P4 stale P3 plan; rerun exact real-voice cue binding");
@@ -125,7 +126,7 @@ export async function renderSoundKitTest(key,{
     const out=await fs.mkdtemp(path.join(outRoot,"attempt-"));
     const propsFile=path.join(temp,"props.json");
     const video=path.join(out,"p4-audio-test.mp4");
-    const motionKitPlan=await loadReviewMotionKitPlan({root,platform,episode,timeline});
+    const motionKitPlan=await loadReviewMotionKitPlan({root,platform,episode,timeline,separateVoice:route.separateVoice});
     await fs.writeFile(propsFile,JSON.stringify({episode,
       cueTimeline:timeline,soundKitRenderPlan,
       // Same caption pages as the review package render.
@@ -174,7 +175,7 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
   if(!key||args.some(x=>!x.startsWith("--language=")&&!x.startsWith("--platform="))||
      args.filter(x=>x.startsWith("--language=")).length>1||
      args.filter(x=>x.startsWith("--platform=")).length>1){
-    console.error("Usage: HSK_AI_SOUND_DESIGN_TEST=1 node scripts/codex-soundkit-render-test.mjs <id> --language=ru|tg --platform=instagram|youtube|facebook|tiktok");
+    console.error("Usage: HSK_AI_SOUND_DESIGN_TEST=1 node scripts/codex-soundkit-render-test.mjs <id> --language=ru|tg --platform=instagram|youtube|facebook|tiktok|threads");
     process.exitCode=2;
   }else{
     renderSoundKitTest(key,{
