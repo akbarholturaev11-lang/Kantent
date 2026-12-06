@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import {
- validateApprovedIntent,selectApprovedArtifact,publicationBody,assertCoverBytes,
+ validateApprovedIntent,validateHistoricalApprovalForReadback,selectApprovedArtifact,publicationBody,assertCoverBytes,
  deterministicPostKey,safeSignedUploadUrl,parseZernioPostReply,artifactAbsolutePath,
 } from "./zernio-publication-core.mjs";
 
@@ -205,4 +205,15 @@ test("Threads verifies actual container, codec, streams, duration and size",asyn
  for(const streams of [[good.streams[0]],[...good.streams,good.streams[0]],[{...good.streams[0],codec_name:"hevc"},good.streams[1]],[good.streams[0],{...good.streams[1],codec_name:"opus"}]])
   assert.throws(()=>validateThreadsVideoProbe({...good,streams},10000),/Threads requires/);
  assert.throws(()=>validateThreadsVideoProbe(good,1_000_000_001),/Threads requires/);
+});
+
+test("expired exact schedule can reconcile only; never authorize another create",()=>{
+ const raw={...fields,mode:"scheduled",confirmation:"APPROVE_EXACT_VIDEO_AND_SCHEDULE",scheduledFor:"2020-01-02T13:30:00+08:00"};
+ assert.throws(()=>validateApprovedIntent(raw,env),/future/);
+ const readback=validateHistoricalApprovalForReadback(raw,env);
+ assert.equal(readback.publicationAuthorized,false);
+ assert.equal(readback.scheduledFor,raw.scheduledFor);
+ assert.throws(()=>publicationBody(readback,"https://media.zernio.com/temp/s.mp4"),/cannot create/);
+ assert.throws(()=>validateHistoricalApprovalForReadback({...raw,accountId:env.ZERNIO_TG_INSTAGRAM_ACCOUNT_ID},env),/exactly match/);
+ assert.throws(()=>validateHistoricalApprovalForReadback({...raw,scheduledFor:"2020-01-02T13:30:00Z"},env),/Shanghai/);
 });

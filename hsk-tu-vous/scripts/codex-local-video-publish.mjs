@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { generateKeyPairSync, randomBytes } from "node:crypto";
-import { validateApprovedIntent, assertCoverBytes, validateCoverIdentity, safeSignedUploadUrl, validateThreadsVideoProbe } from "./zernio-publication-core.mjs";
+import { validateApprovedIntent, validateHistoricalApprovalForReadback, assertCoverBytes, validateCoverIdentity, safeSignedUploadUrl, validateThreadsVideoProbe } from "./zernio-publication-core.mjs";
 import { exactCaptionFromPostPreview, requestEnv } from "./zernio-approved-publish.mjs";
 import { zernioTargetAccount } from "./video-credentials.mjs";
 import {withLanguage} from "./language-context.mjs";
@@ -224,7 +224,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
     APPROVED_ACCOUNT_ID: account.accountId,
   };
   const raw = requestEnv(approvedEnv);
-  const approval = validateApprovedIntent(raw, approvedEnv);
+  const approval = reconcileRequestId?validateHistoricalApprovalForReadback(raw,approvedEnv):validateApprovedIntent(raw, approvedEnv);
   let coverBytes = null;
   if (!reconcileRequestId || approval.coverSha256) {
     validateCoverIdentity(approval);
@@ -497,7 +497,11 @@ async function reconcileLocalPublication(opts) {
   const state = JSON.parse(await fs.readFile(localStatePath, "utf8"));
   if (state.status !== "post-dispatched-needs-reconciliation" || state.requestId !== requestId ||
       state.platform !== data.platform || state.language !== data.language || state.accountId !== data.accountId ||
-      state.videoSha256 !== data.videoSha256 || state.postSha256 !== data.postSha256 || state.coverSha256 !== data.coverSha256)
+      state.videoSha256 !== data.videoSha256 || state.postSha256 !== data.postSha256 || state.coverSha256 !== data.coverSha256 ||
+      state.episodeId!==data.episodeId||state.contentHash!==data.contentHash||state.mode!==data.mode||
+      (state.scheduledFor??"")!==data.scheduledFor||
+      state.approvedCaptionSha256!==data.approvedCaptionSha256||
+      JSON.stringify(state.approvedPlatformSettings)!==JSON.stringify(data.approvedPlatformSettings))
     throw Error("Only a matching post-dispatched-needs-reconciliation state can be reconciled.");
   if(data.contentVersionId){assertSamePublicationVersion(state,data);if(state.approvedIntentSha256!==data.approvedIntentSha256)throw Error("Expert reconciliation intent changed");}
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "hsk-codex-zernio-"));

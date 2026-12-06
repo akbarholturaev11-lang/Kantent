@@ -18,6 +18,14 @@ export const APPROVAL_SENTENCES = Object.freeze({
 });
 
 export function validateApprovedIntent(raw, env = process.env, now = Date.now()) {
+  return validateIntent(raw,env,now,false);
+}
+/** Inspect an expired exact approval only to recover an existing local
+ * dispatch receipt. The returned intent cannot construct a new post. */
+export function validateHistoricalApprovalForReadback(raw,env=process.env){
+  return validateIntent(raw,env,Date.now(),true);
+}
+function validateIntent(raw,env,now,readbackOnly){
   if (!raw || typeof raw !== "object") throw Error("Missing publication approval intent.");
   const { runId, language, platform, mode, videoSha256, postSha256, confirmation } = raw;
   if (!INT.test(String(runId ?? ""))) throw Error("Review run_id must be a numeric GitHub Actions run ID.");
@@ -40,7 +48,7 @@ export function validateApprovedIntent(raw, env = process.env, now = Date.now())
   const scheduledFor = String(raw.scheduledFor ?? "");
   if (mode === "scheduled") {
     if (!LOCAL_TIME.test(scheduledFor) || !Number.isFinite(Date.parse(scheduledFor)) ||
-        Date.parse(scheduledFor) <= now + 20 * 60 * 1000)
+        (!readbackOnly&&Date.parse(scheduledFor) <= now + 20 * 60 * 1000))
       throw Error("Scheduled approval needs exact future Asia/Shanghai YYYY-MM-DDTHH:mm:ss+08:00, 20+ min ahead.");
     if (new Date(Date.parse(scheduledFor)).toLocaleString("sv-SE", { timeZone: "Asia/Shanghai", hour12: false }).replace(" ", "T") !== scheduledFor.slice(0,19))
       throw Error("Scheduled timestamp must match Asia/Shanghai local time.");
@@ -95,7 +103,7 @@ export function validateApprovedIntent(raw, env = process.env, now = Date.now())
     ...(cover ?? {}),
     videoSha256, postSha256, scheduledFor,
     // Never put an unverified untrusted publication mode in a render job.
-    publicationAuthorized: true, ownerExplicitlyConfirmed: true };
+    publicationAuthorized: !readbackOnly, ownerExplicitlyConfirmed: true };
 }
 
 // The common 5 MiB limit stays within all four platform cover limits.
@@ -178,6 +186,7 @@ export function selectApprovedArtifact(manifest, approval) {
 }
 
 export function publicationBody(approval, publicUrl, coverUrl) {
+  if(approval.publicationAuthorized!==true)throw Error("Readback-only or unapproved intent cannot create a post.");
   if (!/^https:\/\/media\.zernio\.com\/[^\s?#]+(?:\?[^\s#]+)?$/i.test(publicUrl))
     throw Error("Invalid Zernio public media URL; refuse post.");
   const body = {
