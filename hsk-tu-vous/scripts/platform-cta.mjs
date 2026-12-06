@@ -29,15 +29,30 @@ export function sharedPrivateMessageEvidence(lab,platform){
  }catch{return null;}
  return e;
 }
+/** Explicit owner rollout of the same creative after actual preview QA and
+ * observed private-message delivery on both independent destinations. */
+export function sharedPrivateMessageProductionEnabled(lab,episode){
+  if(lab?.platformVariants?.instagram?.reviewVariant?.productionEnabled!==true||
+     episode?.kind==="expert"||episode?.contentIdentity?.type!=="lesson"||episode.ctaEnding!==undefined)return false;
+  if(lab.languageCode!==episode.languageCode)throw Error("Shared private-message production locale mismatch");
+  for(const platform of SHARED_PRIVATE_MESSAGE_PLATFORMS){
+    const state=getPlatformCtaStatus(lab,platform,{reviewOnly:true});
+    if(!state.readyForDraft||state.deliveryVerified!==true)
+      throw Error("Shared private-message production requires verified configuration and actual delivery on "+platform);
+  }
+  return true;
+}
 export function instagramDmOffer(lab,episode){
-  const variant=episode?.ctaReviewOnly===true?lab?.platformVariants?.instagram?.reviewVariant:lab?.platformVariants?.instagram;
-  if(episode?.ctaPlatform!=="instagram"||episode.ctaEnding!==undefined||
+  const production=episode?.ctaSharedPrivateMessage===true;
+  const shared=production||episode?.ctaReviewOnly===true;
+  const variant=shared?lab?.platformVariants?.instagram?.reviewVariant:lab?.platformVariants?.instagram;
+  if((production?(!SHARED_PRIVATE_MESSAGE_PLATFORMS.includes(episode.ctaPlatform)||episode.ctaReviewOnly===true||!sharedPrivateMessageProductionEnabled(lab,episode)):episode?.ctaPlatform!=="instagram")||episode.ctaEnding!==undefined||
      episode.kind==="expert"||episode.contentIdentity?.type!=="lesson"||
      variant?.deliveryMode!=="keyword-dm"||variant.copySource!=="platform"||
      variant.status!=="approved"||variant.automationVerified!==true||
-     (episode.ctaReviewOnly===true&&(variant.destinationVerified!==true||variant.publishingAuthorized!==false))||
-     variant.keyword!=="HSK"||variant.offerId!==(episode.ctaReviewOnly===true?sharedPrivateMessageOfferId(lab):(lab.languageCode==="tg-TJ"?"hsk-ai-tg-instagram-hsk-dm-v1":"hsk-ai-ru-instagram-hsk-dm-v1"))||
-     (episode.ctaReviewOnly===true&&(!sharedPrivateMessageEvidence(lab,"instagram")||!sharedPrivateMessageEvidence(lab,"facebook"))))
+     (shared&&(variant.destinationVerified!==true||variant.publishingAuthorized!==false))||
+     variant.keyword!=="HSK"||variant.offerId!==(shared?sharedPrivateMessageOfferId(lab):(lab.languageCode==="tg-TJ"?"hsk-ai-tg-instagram-hsk-dm-v1":"hsk-ai-ru-instagram-hsk-dm-v1"))||
+     (shared&&(!sharedPrivateMessageEvidence(lab,"instagram")||!sharedPrivateMessageEvidence(lab,"facebook"))))
     return null;
   return variant;
 }

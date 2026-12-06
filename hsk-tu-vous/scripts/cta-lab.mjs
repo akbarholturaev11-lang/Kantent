@@ -336,8 +336,8 @@ export function validateCtaEpisode(
     errors.push("CTA lab language must match the episode language.");
   const ending = episode.ctaEnding === undefined ? null : ctaEndingByKind(lab, episode.ctaEnding);
   const dm=instagramDmOffer(lab,episode);
-  if(episode.ctaReviewOnly===true&&!dm)
-    errors.push("Isolated Instagram review requires the verified non-publishable locale-specific candidate.");
+  if((episode.ctaReviewOnly===true||episode.ctaSharedPrivateMessage===true)&&!dm)
+    errors.push("Shared private-message CTA requires its verified locale-specific creative and rollout mode.");
   if (episode.ctaEnding !== undefined) {
     // Owner rule 2026-11-09: advertisement / serial-part endings are checked
     // against their approved copy and cue visuals, not the download CTA.
@@ -377,6 +377,9 @@ export function validateCtaEpisode(
     if(snapshot.cta!==clean(dm.canonicalRussian)||clean(spoken)!==clean(dm.canonicalRussian))
       errors.push("Instagram HSK CTA requires exact verified locale wording.");
     const beats=snapshot.scenes[0]?.visualBeats??[];
+    if((episode.ctaReviewOnly===true||episode.ctaSharedPrivateMessage===true)&&
+       stable(beats)!==stable(dm.sceneTemplate?.visualBeats??[]))
+      errors.push("Shared private-message visuals must match the one canonical cue template.");
     const comment=beats.findIndex(b=>b.actionIcon==="comment"&&/\bHSK\b/u.test(b.hero??""));
     const direct=beats.findIndex(b=>b.actionIcon==="direct-message");
     const cueAt=b=>clean(spoken).toLocaleLowerCase("und").indexOf(clean(b?.syncCueText).toLocaleLowerCase("und"));

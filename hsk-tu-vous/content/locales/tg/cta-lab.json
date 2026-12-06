@@ -16423,6 +16423,7 @@
         "deliveryMode": "keyword-dm",
         "keyword": "HSK",
         "offerId": "hsk-ai-tg-shared-private-message-v1",
+        "productionEnabled": false,
         "canonicalRussian": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
         "automationVerified": true,
         "destinationVerified": true,

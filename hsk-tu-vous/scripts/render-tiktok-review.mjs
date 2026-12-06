@@ -185,6 +185,7 @@ await writeJson(path.join(folder, "status.json"), {
   publicationAuthorized: false,
   ...(platform==="instagram"?{ctaReviewOnly:true,ctaReviewBaseHash:episode.ctaReviewBaseHash,
     sharedReviewPlatforms:["instagram","facebook"],sharedMediaOwner:"instagram",
+    captionsSha256:createHash("sha256").update(await fs.readFile(path.join(folder,"captions.srt"))).digest("hex"),
     sharedReviewTargets:Object.fromEntries(["instagram","facebook"].map(target=>{
       const state=getPlatformCtaStatus(lab,target,{reviewOnly:true});
       if(!state.readyForDraft)throw Error("Shared private-message destination configuration changed");

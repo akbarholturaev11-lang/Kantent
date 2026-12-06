@@ -30444,6 +30444,7 @@
         "deliveryMode": "keyword-dm",
         "keyword": "HSK",
         "offerId": "hsk-ai-ru-shared-private-message-v1",
+        "productionEnabled": false,
         "canonicalRussian": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
         "automationVerified": true,
         "destinationVerified": true,
