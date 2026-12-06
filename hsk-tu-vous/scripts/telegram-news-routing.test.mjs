@@ -30,7 +30,7 @@ test("static photo news has exactly four language-strict owner-authorized accoun
   const expected=[
     ["telegram","tg","@hskaiapp","6ae1661bf80a20df8f31158e","tiktok-telegram"],
     ["instagram","ru","@hskai.app","6a411e989d9472faae10a430","ru-primary"],
-    ["instagram","tg","@hskai.apptj","6ae0f16205fd6f5357f8503d","tg-primary"],
+    ["instagram","tg","@hskai.tj","6ae0f16205fd6f5357f8503d","tg-primary"],
     ["facebook","tg","Akbarholturaev","6ae161de384955d3b3ff194b","tiktok-facebook"],
   ];
   const targets=routes.newsPhotoDestinations.targets;
@@ -62,7 +62,7 @@ test("latest MAIN Facebook TJ-only Zernio rule and independent video owner gate 
   assert.equal(routes.videoDestinations.tg.platforms.tiktok.account,"@hskai.tj");
   assert.equal(routes.videoDestinations.tg.platforms.tiktok.verifiedAccountId,"6ae16064ecf91092adba7d68");
   assert.equal(routes.videoDestinations.ru.platforms.instagram.account,"@hskai.app");
-  assert.equal(routes.videoDestinations.tg.platforms.instagram.account,"@hskai.apptj");
+  assert.equal(routes.videoDestinations.tg.platforms.instagram.account,"@hskai.tj");
   assert.equal(news.socialNewsDistribution.videoPolicy.includes("owner-approval gates"),true);
   assert.equal(routes.newsPhotoDestinations.excluded.some(x=>x.includes("Russian Facebook")),true);
   assert.equal(routes.newsPhotoDestinations.excluded.some(x=>x.includes("video")),true);

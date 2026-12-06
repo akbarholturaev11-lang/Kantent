@@ -106,7 +106,7 @@ test("owner-authorized social destinations stay mapped to the correct language a
   assert.equal(zernioTargetAccount("ru", "youtube", env).accountId, env.ZERNIO_RU_YOUTUBE_ACCOUNT_ID);
   assert.equal(zernioTargetAccount("ru", "youtube", env).expectedUsername, "@hskai_app");
   assert.equal(zernioTargetAccount("tg", "instagram", env).accountId, env.ZERNIO_TG_INSTAGRAM_ACCOUNT_ID);
-  assert.equal(zernioTargetAccount("tg", "instagram", env).expectedUsername, "@hskai.apptj");
+  assert.equal(zernioTargetAccount("tg", "instagram", env).expectedUsername, "@hskai.tj");
   const mapped = zernioTargetAccount("tg", "youtube", env);
   assert.equal(mapped.expectedUsername, "@hskai.app-tj");
   assert.equal(zernioTargetAccount("ru", "facebook", env).expectedUsername, "HSK AI");

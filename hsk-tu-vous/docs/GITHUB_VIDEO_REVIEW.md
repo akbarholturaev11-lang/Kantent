@@ -35,7 +35,7 @@ The GitHub UI lists only secret names, not validity; branch/PR CI uses synthetic
 
 The live Zernio connector currently returns eight connected accounts. Video routing is language-scoped in `content/publication-destinations.json`:
 - RU: Instagram `@hskai.app`, YouTube `@hskai_app`, TikTok `@hskai.app`, Facebook `HSK AI`, Threads `@hskai.app`.
-- TJ: Instagram `@hskai.apptj`, YouTube `@hskai.app-tj`, TikTok `@hskai.tj`, Facebook `Akbarholturaev`.
+- TJ: Instagram `@hskai.tj`, YouTube `@hskai.app-tj`, TikTok `@hskai.tj`, Facebook `Akbarholturaev`.
 - Telegram `@hskaiapp` is a separate TJ news channel: short factual text plus a 4:3 original image every three days, with no per-post approval; it never receives video.
 
 Future RU Facebook uses HSK AI; TJ stays on Akbarholturaev. Configure optional account ID variables only if they exactly match the canonical IDs. Historical bilingual page receipts stay unchanged. Never store API keys or tokens in these variables. `VIDEO_PLATFORM_TARGETS` is derived from the canonical destination file, while `zernioTargetAccount` uses the verified IDs there; optional Actions account-ID Variables must match them exactly. The actual posting flow independently verifies the live username via the account-specific **Zernio connection group**, not simply RU/TJ language. GitHub Secrets presence and connector readback do not prove the REST key is valid until a future live authenticated GET succeeds.
@@ -131,7 +131,7 @@ The **single existing ChatGPT Scheduled Task** `6ae1893b53a08191803177bea34d82b5
 
 - Telegram TJ: `@hskaiapp`, account `6ae1661bf80a20df8f31158e`, TikTok+Telegram Zernio connection
 - Instagram RU: `@hskai.app`, account `6a411e989d9472faae10a430`, `Zernio_RU` connection
-- Instagram TJ: `@hskai.apptj`, account `6ae0f16205fd6f5357f8503d`, Tajik Instagram+YouTube Zernio connection
+- Instagram TJ: `@hskai.tj`, account `6ae0f16205fd6f5357f8503d`, Tajik Instagram+YouTube Zernio connection
 - Facebook TJ: `Akbarholturaev`, account `6ae161de384955d3b3ff194b`, TikTok+Facebook Zernio connection
 
 Read `content/telegram-agent.json#socialNewsDistribution` and `content/publication-destinations.json#newsPhotoDestinations` on EVERY run; the older `channel` entry remains the original Telegram destination and has not been removed. Validate user-facing `HSK-AI-Bot/main` changes from the previous 72h and a minimal original 4:3 PNG/JPG hosted on an isolated GitHub media branch with an immutable raw image URL. Independently validate and de-duplicate the exact account/caption/image at each Zernio connection and require per-platform published readback. Use Russian caption ONLY for Instagram RU and Tajik Cyrillic for the other three. A missing image is not permission to publish text alone. If no real release, do not post anywhere.
@@ -140,7 +140,7 @@ This narrowly approved static image+caption workflow is NOT an Instagram Reel, v
 
 ## Verified account groups and separate Telegram news agent (owner policy 2026-10-28)
 
-RU-language videos: Instagram `@hskai.app` ID `6a411e989d9472faae10a430`, YouTube `@hskai_app` ID `6ac96e053f8f4ffc10b0655f`, TikTok `@hskai.app` ID `6ae16327a2845fbdb07e5ccb`. TJ-language videos: Instagram `@hskai.apptj` ID `6ae0f16205fd6f5357f8503d`, YouTube `@hskai.app-tj` ID `6ae160123787e4c71b522d64`, TikTok **`@hskai.tj`** ID `6ae16064ecf91092adba7d68`. Future RU Facebook HSK AI ID 6b145428ebb2edc0b5789da6 and RU Threads @hskai.app ID 6b0e4c4607c1f06a91c319ed are distinct from TJ Facebook Akbarholturaev ID 6ae161de384955d3b3ff194b. The same TJ TikTok account ID formerly used @hskai.ru; the current username was verified through Zernio on 2026-11-30.
+RU-language videos: Instagram `@hskai.app` ID `6a411e989d9472faae10a430`, YouTube `@hskai_app` ID `6ac96e053f8f4ffc10b0655f`, TikTok `@hskai.app` ID `6ae16327a2845fbdb07e5ccb`. TJ-language videos: Instagram `@hskai.tj` ID `6ae0f16205fd6f5357f8503d`, YouTube `@hskai.app-tj` ID `6ae160123787e4c71b522d64`, TikTok **`@hskai.tj`** ID `6ae16064ecf91092adba7d68`. Future RU Facebook HSK AI ID 6b145428ebb2edc0b5789da6 and RU Threads @hskai.app ID 6b0e4c4607c1f06a91c319ed are distinct from TJ Facebook Akbarholturaev ID 6ae161de384955d3b3ff194b. The same TJ TikTok account ID formerly used @hskai.ru; the current username was verified through Zernio on 2026-11-30.
 
 Account credentials are **separate Zernio connections**, not language-based; see the canonical registry. Original groups: `ZERNIO_API_KEY` for RU Instagram/YouTube, `ZERNIO_TG_API_KEY` for TJ Instagram/YouTube, `ZERNIO_TIKTOK_TELEGRAM_API_KEY` for RU TikTok + TJ Telegram, `ZERNIO_TIKTOK_FACEBOOK_API_KEY` for TJ TikTok + TJ Facebook. Keys are encrypted GitHub Actions Secrets, never code or Variables. If account-ID Variables are used they must match the verified ID in `content/publication-destinations.json`. User confirmation of Secret creation does not by itself prove live REST access. Every video requires exact preview, owner approval and live account readback before upload.
 

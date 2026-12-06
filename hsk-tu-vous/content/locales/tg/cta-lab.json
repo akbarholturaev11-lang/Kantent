@@ -16425,9 +16425,9 @@
         "offerId": "hsk-ai-tg-instagram-hsk-dm-v1",
         "canonicalRussian": "Дар комментария „HSK“ навис, мо пайванди барномаро ба Direct мефиристем!",
         "automationVerified": true,
-        "destinationVerified": false,
+        "destinationVerified": true,
         "publishingAuthorized": false,
-        "notes": "Same-ID active automation verified; current connected username hskai.tj differs from canonical @hskai.apptj; block new CTA preparation until owner-confirmed reconciliation.",
+        "notes": "Exact existing TJ account ID and live username reconciled to @hskai.tj on 2026-12-06; active exact-HSK automation and successful delivery verified. Isolated review only; no production activation.",
         "sceneTemplate": {
           "id": "cta",
           "kind": "cta",

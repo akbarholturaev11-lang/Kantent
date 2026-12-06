@@ -311,12 +311,17 @@ test("explicit isolated Instagram candidate preserves active offer and non-Insta
   assert.equal(preparePlatformCtaDraft(root,lab,platform).cta,getPlatformCtaStatus(lab,platform).copy);
  assert.throws(()=>preparePlatformCtaDraft({...root,kind:"expert"},lab,"instagram",{reviewOnly:true}),/review-only lesson/);
 });
-test("TJ Instagram candidate remains blocked until exact username reconciliation",async()=>{
+test("same-ID TJ Instagram rename unlocks isolated candidate, not active publication",async()=>{
  const tg=await withLanguage("tg",()=>readCtaLab());
  const state=getPlatformCtaStatus(tg,"instagram",{reviewOnly:true});
- assert.equal(state.readyForDraft,false);
- assert.ok(state.missing.includes("exact Instagram account username reconciliation"));
+ assert.equal(state.readyForDraft,true);
+ assert.equal(state.readyForRendering,false);
+ assert.equal(state.publishingAuthorized,false);
  assert.equal(getPlatformCtaStatus(tg,"instagram").copy,tg.offer.canonicalRussian);
+ const root={...baseEpisode,languageCode:"tg-TJ",contentIdentity:{type:"lesson"}};
+ const candidate=preparePlatformCtaDraft(root,tg,"instagram",{reviewOnly:true});
+ assert.equal(candidate.ctaReviewOnly,true);
+ assert.equal(candidate.cta,tg.platformVariants.instagram.reviewVariant.canonicalRussian);
 });
 
 test("isolated Instagram candidate cannot bypass account or review-only authorization",async()=>{

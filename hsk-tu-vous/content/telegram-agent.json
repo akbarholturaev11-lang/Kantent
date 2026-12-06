@@ -173,7 +173,7 @@
         "id": "instagram-tg",
         "platform": "instagram",
         "languageCode": "tg",
-        "account": "@hskai.apptj",
+        "account": "@hskai.tj",
         "accountId": "6ae0f16205fd6f5357f8503d",
         "credentialGroup": "tg-primary",
         "connector": "Zernio",
@@ -202,7 +202,7 @@
     "videoPolicy": "No effect on existing RU/TJ video/CTA accounts, workflows, or owner-approval gates. No Instagram Reels, Facebook Reels, TikTok, YouTube, Stories, auto-DM, or Russian Facebook Zernio publishing.",
     "copyPolicy": {
       "evidence": "Read actual HSK-AI-Bot/main HEAD, last 72h commits/diffs and release/deploy evidence; mention only genuinely user-facing launched changes. If no verified news, skip all destinations.",
-      "languages": "Write independent Russian text for @hskai.app; independent Tajik Cyrillic text for @hskai.apptj, Facebook Akbarholturaev and Telegram @hskaiapp; never translate hashtags or make up features.",
+      "languages": "Write independent Russian text for @hskai.app; independent Tajik Cyrillic text for @hskai.tj, Facebook Akbarholturaev and Telegram @hskaiapp; never translate hashtags or make up features.",
       "formatting": "Brief human copy, one main news point or short fact-backed summary; no hype, no fake version claims. If platform requires caption, provide the caption separately from image."
     },
     "imagePolicy": {
