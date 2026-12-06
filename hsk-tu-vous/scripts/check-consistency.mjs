@@ -333,6 +333,11 @@ export function validateConsistency(root = projectRoot) {
     errors.push("package.json: missing consistency script");
   }
   errors.push(...validateContentGoals(root));
+  try {
+    errors.push(...validateActiveExperience(fs.readFileSync(asPath(root, "docs/audits/WORK_CONTEXT.md"), "utf8")));
+  } catch (error) {
+    errors.push("WORK_CONTEXT.md: " + error.message);
+  }
 
   return errors;
 }
@@ -341,6 +346,25 @@ export function validateConsistency(root = projectRoot) {
  * Owner rule 2026-11-09: every weekly content type has exactly one, distinct
  * goal (creative-formats.json#contentGoals) that agents author and judge by.
  */
+export function validateActiveExperience(text) {
+  const section = text.split(/^## Active experience — read first\s*$/m)[1]?.split(/^## /m)[0];
+  if (!section) return ["WORK_CONTEXT.md: missing active experience"];
+  const entries = [...section.matchAll(/^### (EXP-\d+) — [^\n]+\n([\s\S]*?)(?=^### |$)/gm)];
+  // Split by headings instead of relying on the multiline end anchor.
+  const chunks = section.split(/^### /m).slice(1).filter(part=>part.startsWith("EXP-"));
+  const seen = new Set(), errors = [];
+  if (!entries.length || !chunks.length) errors.push("WORK_CONTEXT.md: no experience entries");
+  for (const chunk of chunks) {
+    const id = chunk.match(/^(EXP-\d+) — /)?.[1];
+    if (!id || seen.has(id)) errors.push("WORK_CONTEXT.md: missing or duplicate experience ID " + (id??""));
+    seen.add(id);
+    for (const field of ["Symptom","Cause","Remedy","Evidence","Prevention","Status"]) {
+      if (!new RegExp("^- "+field+":\\s*\\S","m").test(chunk)) errors.push("WORK_CONTEXT.md: "+id+" missing "+field);
+    }
+  }
+  return errors;
+}
+
 export function validateContentGoals(root = projectRoot) {
   const errors = [];
   const formats = readJson(root, "content/creative-formats.json", errors);
