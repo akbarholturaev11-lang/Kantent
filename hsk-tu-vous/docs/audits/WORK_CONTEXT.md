@@ -1,6 +1,6 @@
 # WORK_CONTEXT.md — Kantent engineering continuation
 
-**Updated:** 2026-11-08 (UTC), after merging the owner-requested OpenRouter backup (PR #56) and the paid-API first-take fixes. **Working branch:** `agent/continue-p0-p1-20261108` (dependent PR #59, unmerged).
+**Active handoff updated:** 2026-12-06. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
 
 This is the **one persistent task/handoff context file**. Update this file as part of each meaningful agent work session. It records progress and evidence, *not* a second source of production policy. Canonical sources: [root AGENTS](../../../AGENTS.md), [project AGENTS](../../AGENTS.md), [AI_RULES](../../AI_RULES.md), [WORKFLOW](../../content/WORKFLOW.md), [CURRENT_TASKS](CURRENT_TASKS.md), [full V1–V7 audit](KANTENT_FULL_TECHNICAL_AUDIT_V5_2026-11-05.md).
 
@@ -25,6 +25,24 @@ Updated 2026-12-06: compact entry point; earlier evidence below is historical, n
 - Evidence: historical code and synthetic checks in the related work context below; revalidate actual revision before relying on it.
 - Prevention: existing render-sfx-step regressions cover success, nonzero exit, missing status and missing tool.
 - Status: historical regression evidence; current runtime not revalidated by this entry.
+
+### EXP-003 — mixed-language STT recovery
+
+- Symptom: mixed RU/TJ/Mandarin clip missing words, zero-length or reversed provider timestamps.
+- Cause: provider word boundaries or transcript spellings invalid; a single malformed word previously aborted recovery.
+- Remedy: resume the same saved take, use existing cached window/span evidence and alignment recovery; leave unverified words blocked, never invent timings or buy replacement speech for STT failure.
+- Evidence: historical real run 2026-11-08 and 2026-11-09 V9-01 below; commits `762c7d8d`, `50abac88`; not a complete successful TJ import.
+- Prevention: reuse existing window cache and alignment regressions; add reproduction for newly observed malformed timing.
+- Status: historical partial real-run verification; recheck current code and unresolved spans.
+
+### EXP-004 — frame review before paid voice
+
+- Symptom: missing frames discovered after paid voice, or confirmed frames unavailable to GitHub render.
+- Cause: frame validation was too late; confirmations existed only in ignored local review output.
+- Remedy: run existing lesson-art preflight before voice; preserve passing frames and persist exact hash-bound provenance.
+- Evidence: historical 2026-11-09 audit and format merge recorded below (`7e0e14c3`, `9f25bac6`); reverify current preflight and manifest.
+- Prevention: existing manifest/readiness and review gates; never bypass frame review to save time.
+- Status: historical implementation evidence; current runtime not revalidated by this entry.
 
 ### Entry and handoff contract
 
@@ -229,7 +247,7 @@ See `CURRENT_TASKS.md` (owner actions first). Engineering-wise the next real pro
 
 ## Operating rules
 
-- Pushes to `main` only with green CI and on owner instruction (owner instructed merging the approved format and its follow-ups to `main` on 2026-11-09).
+- Historical November engineering push rule: green CI and owner instruction. Current bounded weekly technical repair authority is defined exclusively in `content/weekly-autopilot.json#technicalRepair`; all other agents retain their existing merge boundaries.
 - On each session update: base/head SHAs, verified changes, tests with exact run IDs/status, unresolved blockers and next **single** task. Do not label a test `passed` without observable CI evidence.
 - Use no real API key, no `OPENROUTER_API_KEY` or `GEMINI_API_KEY` in commits, logs or test fixtures. Do not run a paid voice or social publish operation without the owner's request.
 - When a bug cannot be reproduced without original audio/visual artifacts, distinguish **code fix / synthetic CI / real-media QA needed**.
