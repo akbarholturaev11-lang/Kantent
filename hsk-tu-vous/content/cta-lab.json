@@ -30443,20 +30443,20 @@
         "copySource": "platform",
         "deliveryMode": "keyword-dm",
         "keyword": "HSK",
-        "offerId": "hsk-ai-ru-instagram-hsk-dm-v1",
+        "offerId": "hsk-ai-ru-shared-private-message-v1",
         "canonicalRussian": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
         "automationVerified": true,
         "destinationVerified": true,
         "publishingAuthorized": false,
-        "notes": "Read-only exact-HSK automation evidence confirmed in CTA_LAB.md; explicit isolated review only, no production activation.",
+        "notes": "One shared review-only creative source for Instagram/Facebook. Existing Instagram review folder is the media owner; Facebook references that exact artifact. Separate verified destination evidence below; Facebook actual delivery remains unobserved.",
         "sceneTemplate": {
           "id": "cta",
           "kind": "cta",
           "captionStyleId": "pill",
           "durationSec": 9,
-          "headline": "HSK → DIRECT",
+          "headline": "HSK → ЛИЧНЫЕ СООБЩЕНИЯ",
           "screenCaption": "HSK → личные сообщения",
-          "editPlan": "Script-specific illustrative cue instructions only: show the HSK comment action, then the HSK AI Direct instruction. Never claim the illustrative scene is proof of delivery, reuse a rendered CTA frame, fabricate a product screenshot or show completed download. Per-episode visual QA required.",
+          "editPlan": "One shared Instagram/Facebook lesson ending. Show only the neutral HSK comment and private-message instruction at the exact spoken cues. No platform logo, named messaging service, fake UI, delivery or install demonstration. Review the real frames before activation.",
           "visualBeats": [
             {
               "hero": "HSK",
@@ -30473,6 +30473,42 @@
               "transitionStyle": "slide-match"
             }
           ]
+        },
+        "destinations": {
+          "instagram": {
+            "accountId": "6a411e989d9472faae10a430",
+            "username": "hskai.app",
+            "automationId": "6b0da248947330ebfd5040b0",
+            "matchMode": "exact",
+            "keyword": "HSK",
+            "trigger": "comment",
+            "active": true,
+            "configuredVerified": true,
+            "deliveryVerified": true,
+            "sent": 1,
+            "failed": 0,
+            "linkClicks": 1,
+            "linkTracking": true,
+            "downloadUrl": "https://hskai.app/download?utm_source=instagram&utm_medium=social&utm_campaign=bio",
+            "checkedAt": "2026-12-06"
+          },
+          "facebook": {
+            "accountId": "6b145428ebb2edc0b5789da6",
+            "username": "HSK AI",
+            "automationId": "6b1465988539c6cd1fe19456",
+            "matchMode": "word",
+            "keyword": "HSK",
+            "trigger": "comment",
+            "active": true,
+            "configuredVerified": true,
+            "deliveryVerified": false,
+            "sent": 0,
+            "failed": 0,
+            "linkClicks": null,
+            "linkTracking": false,
+            "downloadUrl": "https://hskai.app/download?utm_source=facebook&utm_medium=social&utm_campaign=bio",
+            "checkedAt": "2026-12-06"
+          }
         }
       }
     },
@@ -30660,6 +30696,11 @@
             "brandLogo": true
           }
         ]
+      },
+      "reviewVariant": {
+        "source": "platformVariants.instagram.reviewVariant",
+        "mediaOwner": "instagram",
+        "publishingAuthorized": false
       }
     },
     "threads": {

@@ -334,3 +334,24 @@ test("isolated Instagram candidate cannot bypass account or review-only authoriz
   assert.equal(validateCtaEpisode(candidate,altered,{requireRegistration:false}).valid,false);
  }
 });
+
+test("RU/TJ shared private-message candidate has one creative source and separate account evidence",async()=>{
+ for(const locale of ["ru","tg"]){
+  const selected=await withLanguage(locale,()=>readCtaLab());
+  const source={...baseEpisode,languageCode:locale==="ru"?"ru-RU":"tg-TJ",contentIdentity:{type:"lesson"}};
+  const ig=getPlatformCtaStatus(selected,"instagram",{reviewOnly:true}),fb=getPlatformCtaStatus(selected,"facebook",{reviewOnly:true});
+  assert.equal(ig.readyForDraft,true);assert.equal(fb.readyForDraft,true);
+  assert.equal(ig.copy,fb.copy);assert.equal(ig.copySource,fb.copySource);
+  assert.equal(ig.mediaOwner,fb.mediaOwner);
+  assert.notEqual(ig.accountEvidence.accountId,fb.accountEvidence.accountId);
+  assert.notEqual(ig.accountEvidence.automationId,fb.accountEvidence.automationId);
+  assert.notEqual(ig.accountEvidence.downloadUrl,fb.accountEvidence.downloadUrl);
+  assert.equal(ig.deliveryVerified,true);assert.equal(fb.deliveryVerified,false);
+  assert.equal(fb.readyForRendering,false);assert.equal(fb.publishingAuthorized,false);
+  assert.deepEqual(preparePlatformCtaDraft(source,selected,"instagram",{reviewOnly:true}),preparePlatformCtaDraft(source,selected,"facebook",{reviewOnly:true}));
+  const bad=structuredClone(selected);bad.platformVariants.instagram.reviewVariant.destinations.facebook.active=false;
+  assert.equal(getPlatformCtaStatus(bad,"facebook",{reviewOnly:true}).readyForDraft,false);
+  assert.equal(getPlatformCtaStatus(bad,"instagram",{reviewOnly:true}).readyForDraft,false);
+  assert.equal(getPlatformCtaStatus(selected,"facebook").copy,selected.offer.canonicalRussian);
+ }
+});

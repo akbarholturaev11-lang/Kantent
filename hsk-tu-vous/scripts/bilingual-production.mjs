@@ -50,8 +50,12 @@ export async function prepareInstagramKeywordReview({requested=false,episode,fol
       !/^[a-f0-9]{64}$/.test(status.videoSha256??"")||!/^[a-f0-9]{64}$/.test(status.postSha256??"")||
       !/^[a-f0-9]{64}$/.test(status.ctaReviewBaseHash??""))
       throw Error("Instagram candidate did not return an isolated hash-bound review");
-    return {...safety,stage:"ready-for-isolated-review",status,
-      files:{video:path.join(candidateFolder,"video.mp4"),postText:path.join(candidateFolder,"post.md"),
-        subtitles:path.join(candidateFolder,"captions.srt"),cover:path.join(candidateFolder,"cover.jpg")}};
+    const files={video:path.join(candidateFolder,"video.mp4"),postText:path.join(candidateFolder,"post.md"),
+        subtitles:path.join(candidateFolder,"captions.srt"),cover:path.join(candidateFolder,"cover.jpg")};
+    // One media artifact, two future destinations; never prepare/render a
+    // second Facebook take and never add this candidate to active exports.
+    return {...safety,stage:"ready-for-isolated-review",status,files,
+      sharedReviewTargets:{instagram:{video:files.video,videoSha256:status.videoSha256,publicationAuthorized:false},
+        facebook:{video:files.video,videoSha256:status.videoSha256,publicationAuthorized:false}}};
   }catch(error){return {...safety,stage:"blocked",reason:error.message};}
 }

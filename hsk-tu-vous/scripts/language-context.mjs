@@ -59,9 +59,11 @@ export function ctaSourceHash(lab) {
   const {threads:ruOnlyThreads,...sharedVariants}=lab.platformVariants??{};
   // A non-production Instagram review candidate is not a change to the
   // shared localized offer or its existing production templates.
-  if(sharedVariants.instagram?.reviewVariant){
-    const {reviewVariant,...active}=sharedVariants.instagram;
-    sharedVariants.instagram=active;
+  for(const platform of ["instagram","facebook"]){
+    if(sharedVariants[platform]?.reviewVariant){
+      const {reviewVariant,...active}=sharedVariants[platform];
+      sharedVariants[platform]=active;
+    }
   }
   return lessonSourceHash({ offer: lab.offer, policy: lab.policy, platformVariants: sharedVariants,
     sourcePolicy: lab.sourcePolicy, activeRules: (lab.corrections ?? []).map(({id,rule,supersedes,scope}) => ({id,rule,supersedes,scope})) });

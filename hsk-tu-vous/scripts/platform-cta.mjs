@@ -8,7 +8,22 @@ const isText = (value) => typeof value === "string" && value.trim().length > 0;
 
 // Only the independently verified Instagram lesson route can use a separate
 // HSK-comment offer. The shared profile offer and every other platform stay intact.
+// Retain the existing format ID for compatibility with the registration machinery.
 export const INSTAGRAM_DM_FORMAT="instagram-hsk-keyword-dm";
+export const SHARED_PRIVATE_MESSAGE_PLATFORMS=Object.freeze(["instagram","facebook"]);
+export function sharedPrivateMessageOfferId(lab){
+ return "hsk-ai-"+(lab.languageCode==="tg-TJ"?"tg":"ru")+"-shared-private-message-v1";
+}
+export function sharedPrivateMessageEvidence(lab,platform){
+ const shared=lab?.platformVariants?.instagram?.reviewVariant;
+ const e=shared?.destinations?.[platform];
+ if(!SHARED_PRIVATE_MESSAGE_PLATFORMS.includes(platform)||!e||
+    e.configuredVerified!==true||e.active!==true||e.keyword!=="HSK"||e.trigger!=="comment"||
+    !["exact","word"].includes(e.matchMode)||!(/^[a-f0-9]{24}$/).test(e.accountId??"")||
+    !(/^[a-f0-9]{24}$/).test(e.automationId??"")||
+    e.downloadUrl!=="https://hskai.app/download?utm_source="+platform+"&utm_medium=social&utm_campaign=bio")return null;
+ return e;
+}
 export function instagramDmOffer(lab,episode){
   const variant=episode?.ctaReviewOnly===true?lab?.platformVariants?.instagram?.reviewVariant:lab?.platformVariants?.instagram;
   if(episode?.ctaPlatform!=="instagram"||episode.ctaEnding!==undefined||
@@ -16,7 +31,8 @@ export function instagramDmOffer(lab,episode){
      variant?.deliveryMode!=="keyword-dm"||variant.copySource!=="platform"||
      variant.status!=="approved"||variant.automationVerified!==true||
      (episode.ctaReviewOnly===true&&(variant.destinationVerified!==true||variant.publishingAuthorized!==false))||
-     variant.keyword!=="HSK"||variant.offerId!==(lab.languageCode==="tg-TJ"?"hsk-ai-tg-instagram-hsk-dm-v1":"hsk-ai-ru-instagram-hsk-dm-v1"))
+     variant.keyword!=="HSK"||variant.offerId!==(episode.ctaReviewOnly===true?sharedPrivateMessageOfferId(lab):(lab.languageCode==="tg-TJ"?"hsk-ai-tg-instagram-hsk-dm-v1":"hsk-ai-ru-instagram-hsk-dm-v1"))||
+     (episode.ctaReviewOnly===true&&(!sharedPrivateMessageEvidence(lab,"instagram")||!sharedPrivateMessageEvidence(lab,"facebook"))))
     return null;
   return variant;
 }
@@ -52,7 +68,7 @@ export function validatePlatformCtaConfig(lab) {
       errors.push("facebook must reference the language's canonical offer; do not duplicate its wording");
     if(platform==="instagram" && item.copySource!=="offer"){
       const expected=lab.languageCode==="tg-TJ"?"hsk-ai-tg-instagram-hsk-dm-v1":"hsk-ai-ru-instagram-hsk-dm-v1";
-      if(item.copySource!=="platform"||item.deliveryMode!=="keyword-dm"||item.keyword!=="HSK"||item.offerId!==expected)
+      if(item.copySource!=="platform"||item.deliveryMode!=="keyword-dm"||item.keyword!=="HSK"||![expected,sharedPrivateMessageOfferId(lab)].includes(item.offerId))
         errors.push("Instagram separate CTA requires an exact locale-specific HSK keyword offer");
     }
     if (platform === "threads") {
@@ -119,8 +135,10 @@ export function getPlatformCtaStatus(lab, platform,{reviewOnly=false}={}) {
   }
   const errors = validatePlatformCtaConfig(lab);
   if (errors.length) throw new Error(errors.join("; "));
-  if(reviewOnly&&(platform!=="instagram"||!lab.platformVariants.instagram.reviewVariant))
-    throw Error("No explicit Instagram keyword review variant");
+  if(reviewOnly&&(!SHARED_PRIVATE_MESSAGE_PLATFORMS.includes(platform)||!lab.platformVariants.instagram.reviewVariant))
+    throw Error("No explicit shared private-message review variant");
+  if(reviewOnly&&platform==="facebook"&&(lab.platformVariants.facebook.reviewVariant?.source!=="platformVariants.instagram.reviewVariant"||lab.platformVariants.facebook.reviewVariant?.mediaOwner!=="instagram"||lab.platformVariants.facebook.reviewVariant?.publishingAuthorized!==false))
+    throw Error("Facebook must reference the shared Instagram media source");
   const variant = reviewOnly?lab.platformVariants.instagram.reviewVariant:lab.platformVariants[platform];
   if(reviewOnly){
     const overlay={...lab,platformVariants:{...lab.platformVariants,instagram:variant}};
@@ -149,6 +167,12 @@ export function getPlatformCtaStatus(lab, platform,{reviewOnly=false}={}) {
     missing.push("real keyword-DM automation verification");
   if(reviewOnly && variant.destinationVerified!==true)
     missing.push("exact Instagram account username reconciliation");
+  const evidence=reviewOnly?sharedPrivateMessageEvidence(lab,platform):null;
+  if(reviewOnly&&!evidence)missing.push("exact account-specific HSK rule and link");
+  if(reviewOnly&&(!sharedPrivateMessageEvidence(lab,"instagram")||!sharedPrivateMessageEvidence(lab,"facebook")))
+    missing.push("both shared destinations must have independently verified configuration");
+  if(reviewOnly&&(/\b(?:direct|messenger|instagram|facebook)\b/i.test([text,template.headline,template.screenCaption,...(template.visualBeats??[]).map(b=>[b.hero,b.meaning,b.syncCueText].join(" "))].join(" "))))
+    missing.push("platform-neutral private-message creative");
   return {
     platform,
     status: variant.status,
@@ -158,6 +182,7 @@ export function getPlatformCtaStatus(lab, platform,{reviewOnly=false}={}) {
     copy: missing.length === 0 ? text : null,
     deliveryMode: variant.deliveryMode,
     ...(platform==="threads"?{postUrl:variant.postUrl}:{}),
+    ...(reviewOnly?{mediaOwner:"instagram",accountEvidence:evidence,deliveryVerified:evidence?.deliveryVerified===true}:{}),
     requiresVoiceAndWordCues: true,
     missing,
     publishingAuthorized: variant.publishingAuthorized,
@@ -217,7 +242,7 @@ export function threadsSharedPostText(episode) {
 
 export function preparePlatformCtaDraft(baseEpisode, lab, platform,{reviewOnly=false}={}) {
   const status = getPlatformCtaStatus(lab, platform,{reviewOnly});
-  if(reviewOnly)assertSeparateCtaReview(baseEpisode,platform);
+  if(reviewOnly)assertSeparateCtaReview(baseEpisode,"instagram");
   if (!status.readyForDraft) {
     throw new Error(`${platform} CTA is not ready: ${status.missing.join(", ")}. Do not substitute Instagram's CTA or fabricate wording.`);
   }
@@ -256,7 +281,7 @@ export function preparePlatformCtaDraft(baseEpisode, lab, platform,{reviewOnly=f
   scene.editPlan = template.editPlan;
   scene.visualBeats = structuredClone(template.visualBeats);
   scene.cards = structuredClone(template.cards ?? []);
-  source.ctaPlatform = platform;
+  source.ctaPlatform = reviewOnly?"instagram":platform;
   if(reviewOnly)source.ctaReviewOnly=true;
   const nextNarration = source.scenes
     .map((item) => item.narration.trim())

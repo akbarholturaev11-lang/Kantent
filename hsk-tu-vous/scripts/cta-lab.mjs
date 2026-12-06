@@ -658,9 +658,13 @@ export function createCtaReadback({
     "hsk-ai-tg-profile-link-download-v1": CTA_PRIMARY_METRIC,
     "hsk-ai-ru-instagram-hsk-dm-v1": LEGACY_CTA_PRIMARY_METRIC,
     "hsk-ai-tg-instagram-hsk-dm-v1": LEGACY_CTA_PRIMARY_METRIC,
+    "hsk-ai-ru-shared-private-message-v1": LEGACY_CTA_PRIMARY_METRIC,
+    "hsk-ai-tg-shared-private-message-v1": LEGACY_CTA_PRIMARY_METRIC,
   })[experiment.offerId];
   if([ "hsk-ai-ru-instagram-hsk-dm-v1","hsk-ai-tg-instagram-hsk-dm-v1" ].includes(experiment.offerId)&&platform!=="instagram")
     throw Error("Instagram HSK offer readback cannot be attributed to another platform.");
+  if(["hsk-ai-ru-shared-private-message-v1","hsk-ai-tg-shared-private-message-v1"].includes(experiment.offerId)&&!["instagram","facebook"].includes(platform))
+    throw Error("Shared private-message offer readback requires Instagram or Facebook.");
   const primaryMetric = experiment.primaryMetric ?? legacyMetric;
   if (![CTA_PRIMARY_METRIC, LEGACY_CTA_PRIMARY_METRIC].includes(primaryMetric))
     throw new Error("CTA registration has no supported primary metric; reconcile the exact version.");
