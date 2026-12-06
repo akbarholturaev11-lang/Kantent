@@ -358,3 +358,12 @@ test("RU/TJ shared private-message candidate has one creative source and separat
   assert.equal(getPlatformCtaStatus(selected,"facebook").copy,selected.offer.canonicalRussian);
  }
 });
+
+test("TJ shared keyword CTA uses owner-approved conversational words and exact ordered cues", async()=>{
+ const tg=await withLanguage("tg",()=>readCtaLab());
+ const shared=tg.platformVariants.instagram.reviewVariant;
+ assert.equal(shared.canonicalRussian,"Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!");
+ assert.deepEqual(shared.sceneTemplate.visualBeats.map(b=>b.syncCueText),["комментария","личка"]);
+ assert.equal(shared.sceneTemplate.screenCaption,"HSK → личка");
+ assert.equal(tg.platformVariants.facebook.reviewVariant.source,"platformVariants.instagram.reviewVariant");
+});

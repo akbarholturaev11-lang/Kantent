@@ -16423,7 +16423,7 @@
         "deliveryMode": "keyword-dm",
         "keyword": "HSK",
         "offerId": "hsk-ai-tg-shared-private-message-v1",
-        "canonicalRussian": "Дар шарҳ „HSK“ навис, мо пайванди барномаро ба паёми шахсӣ мефиристем!",
+        "canonicalRussian": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
         "automationVerified": true,
         "destinationVerified": true,
         "publishingAuthorized": false,
@@ -16433,21 +16433,21 @@
           "kind": "cta",
           "captionStyleId": "pill",
           "durationSec": 9,
-          "headline": "HSK → ПАЁМИ ШАХСӢ",
-          "screenCaption": "HSK → паёми шахсӣ",
+          "headline": "HSK → ЛИЧКА",
+          "screenCaption": "HSK → личка",
           "editPlan": "One shared Instagram/Facebook lesson ending. Show only the neutral HSK comment and private-message instruction at the exact spoken cues. No platform logo, named messaging service, fake UI, delivery or install demonstration. Review the real frames before activation.",
           "visualBeats": [
             {
               "hero": "HSK",
               "actionIcon": "comment",
-              "syncCueText": "шарҳ",
+              "syncCueText": "комментария",
               "motion": "reveal",
               "transitionStyle": "type-reveal"
             },
             {
               "hero": "HSK AI",
               "actionIcon": "direct-message",
-              "syncCueText": "паёми шахсӣ",
+              "syncCueText": "личка",
               "motion": "slide",
               "transitionStyle": "slide-match"
             }
