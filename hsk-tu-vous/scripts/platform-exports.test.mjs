@@ -502,6 +502,7 @@ test("shared private-message production is gated and projects one media owner wi
  assert.throws(()=>sharedPrivateMessageProductionEnabled(selected,base),/actual delivery on facebook/);
  selected.platformVariants.instagram.reviewVariant.destinations.facebook.deliveryVerified=true;
  assert.equal(sharedPrivateMessageProductionEnabled(selected,base),true);
+ assert.throws(()=>sharedPrivateMessageProductionEnabled(selected,{...base,languageCode:"tg-TJ"}),/locale mismatch/);
  assert.equal(sharedPrivateMessageProductionEnabled(selected,{...base,contentIdentity:{type:"series-part"}}),false);
  const candidate=preparePlatformCtaDraft(base,selected,"instagram",{reviewOnly:true});
  const ig=projectSharedPrivateMessageEpisode(candidate,"instagram"),fb=projectSharedPrivateMessageEpisode(candidate,"facebook");

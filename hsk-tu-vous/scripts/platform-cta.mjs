@@ -34,7 +34,9 @@ export function sharedPrivateMessageEvidence(lab,platform){
 export function sharedPrivateMessageProductionEnabled(lab,episode){
   if(lab?.platformVariants?.instagram?.reviewVariant?.productionEnabled!==true||
      episode?.kind==="expert"||episode?.contentIdentity?.type!=="lesson"||episode.ctaEnding!==undefined)return false;
-  if(lab.languageCode!==episode.languageCode)throw Error("Shared private-message production locale mismatch");
+  // The canonical original RU lab predates an explicit languageCode field.
+  // Its legacy default is RU, never a fallback for a Tajik source.
+  if((lab.languageCode??"ru-RU")!==episode.languageCode)throw Error("Shared private-message production locale mismatch");
   for(const platform of SHARED_PRIVATE_MESSAGE_PLATFORMS){
     const state=getPlatformCtaStatus(lab,platform,{reviewOnly:true});
     if(!state.readyForDraft||state.deliveryVerified!==true)
