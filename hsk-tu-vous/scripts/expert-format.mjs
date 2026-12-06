@@ -2,6 +2,10 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import {expertVoiceProfilePath} from "./expert-voice.mjs";
 import {validateExpertReservation} from "./expert-schedule.mjs";
+import {assertExpertSource,assertExpertEditorialReady} from "./expert-source.mjs";
+import {sourceHash} from "./content-attribution.mjs";
+import {assertUnpostedComparison} from "./publication-ledger.mjs";
+import {readLanguages} from "./language-context.mjs";
 
 const ID = /^expert-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -124,4 +128,77 @@ export async function assertExpertMediaUnposted(projectRoot,id,language){
  if(!ID.test(id??""))return;
  const records=await readExpertPublicationRecords(projectRoot);
  if(records.some(r=>r.content?.type==="expert"&&r.content.id===id&&r.content.language===language&&["scheduled","processing","published","pending"].includes(r.status)))throw Error("Expert media has an existing provider receipt. Reconcile; never regenerate or rerender.");
+}
+
+/** Read-only M3 authoring preflight on the actual media-owning checkout.
+ * Existing local copies (even an unfinished draft), art, voice, or a reserved
+ * sample protect both locales because TJ binds the canonical RU source hash.
+ * Never equate a clean CI/remote checkout with the owner's local media state.
+ * No draft seeding, file mutation, TTS, or publication authorization. */
+export async function inspectExpertEditorialEligibility(projectRoot,selector){
+ const read=async file=>JSON.parse(await fs.readFile(path.join(projectRoot,file),"utf8"));
+ const calendar=await read("content/calendar.json");
+ const policy=(await read("content/creative-formats.json")).expertPolicy;
+ if(calendar.expertQueue?.sourceFile!=="expert-videos-20261202.json")throw Error("Invalid Expert source path");
+ const source=await read("content/"+calendar.expertQueue.sourceFile);
+ const errors=validateExpertFoundation(calendar,policy,source);
+ if(errors.length)throw Error(errors.join("; "));
+ const originals=calendar.expertQueue.items.slice(0,10);
+ const rows=selector==="expert"?originals:originals.filter(row=>row.id===selector);
+ if(!rows.length)throw Error("Editorial expansion check requires expert or exact original-ten Expert ID");
+ const languages=readLanguages(projectRoot);
+ const localeRoots=Object.fromEntries(["ru","tg"].map(language=>{
+   const relative=languages.languages[language]?.contentRoot;
+   const content=path.resolve(projectRoot,"content"),target=path.resolve(projectRoot,relative??"");
+   if(language==="ru"?target!==content:!target.startsWith(path.join(content,"locales")+path.sep))
+     throw Error("Invalid Expert locale content root");
+   return [language,path.relative(projectRoot,target)];
+ }));
+ const profiles={};
+ for(const language of ["ru","tg"]){
+   profiles[language]=await read(path.join(localeRoots[language],"expert-voice-profile.json"));
+   const errors=validateExpertVoiceChoice(profiles[language],language);
+   if(errors.length)throw Error(errors.join("; "));
+ }
+ const results=[];
+ for(const row of rows){
+   const id=row.id,reasons=[];
+   const brief=source.items.find(b=>b.id===id);
+   if(row.status!=="queued"||row.date!==null||row.reservation)reasons.push("Existing Expert reservation");
+   const ru=await read(path.join(localeRoots.ru,"episodes",id+".json"));
+   const tg=await read(path.join(localeRoots.tg,"episodes",id+".json"));
+   for(const [language,episode] of [["ru",ru],["tg",tg]]){
+     assertExpertSource(episode,row,brief,language,ru);
+     assertExpertEditorialReady(episode);
+     if(episode.publishingStatus!=="draft"||episode.audioSrc||episode.audioSha256||episode.voiceTextHash||episode.captions?.length)
+       reasons.push(language+": protected source media/status");
+     if(episode.scenes.some(s=>s.kind==="expert-addition"))reasons.push(language+": expansion already present; do not duplicate");
+     if(profiles[language].sampleEpisodeId===id)reasons.push(language+": designated Expert voice sample");
+     const reviewRoot=path.join(projectRoot,"review",id,...(language==="tg"?["tg"]:[]));
+     try{assertUnpostedComparison({root:projectRoot,reviewRoot,id,language});}
+     catch(error){reasons.push(language+": "+error.message);}
+   }
+   const protectedPaths=["review/"+id,"public/generated/"+id,"public/generated/tg/"+id,"public/lesson-art/"+id,
+     "review/sound-design-tests/"+id,"review/motion-kit-tests/"+id];
+   for(const relative of protectedPaths){
+     try{await fs.lstat(path.join(projectRoot,relative));reasons.push("Existing local artifact path: "+relative);}
+     catch(error){if(error.code!=="ENOENT")throw error;}
+   }
+   const comparisonDir=path.join(projectRoot,"review",".professional-motion-v2");
+   try{if((await fs.readdir(comparisonDir)).some(name=>name.startsWith(id+"-ru-")||name.startsWith(id+"-tg-")))
+     reasons.push("Existing isolated motion comparison");}
+   catch(error){if(error.code!=="ENOENT")throw error;}
+   const manifest=await read("content/lesson-art/"+id+".json");
+   const paths=episode=>episode.scenes.flatMap(scene=>scene.expertShots.map(shot=>shot.assetPath));
+   const authored=paths(ru),expected=manifest.assets?.map(asset=>"lesson-art/"+id+"/"+asset.name+".jpg")??[];
+   if(manifest.episodeId!==id||JSON.stringify(authored)!==JSON.stringify(paths(tg))||
+      new Set(authored).size!==authored.length||expected.length!==authored.length||
+      authored.some(asset=>!expected.includes(asset)))throw Error("Expert RU/TJ shared art manifest mismatch: "+id);
+   results.push({id,status:reasons.length?"blocked":"no-local-protection-found",reasons,
+     sourceHashes:{ru:sourceHash(ru),tg:sourceHash(tg),manifest:sourceHash(manifest),brief:sourceHash(brief)}});
+ }
+ return {mode:"READ_ONLY_EDITORIAL_PREFLIGHT",scope:"Only the actual checked-out filesystem; an empty CI/cloud checkout is NOT the owner's media state",
+   requiresMediaOwningCheckout:true,requiresFreshCheckImmediatelyBeforeEditing:true,
+   requiresIndependentEditorialReviewAfterAnyEdit:true,results,
+   modified:false,productionAuthorized:false,publishingAuthorized:false};
 }

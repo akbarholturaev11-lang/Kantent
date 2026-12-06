@@ -3,7 +3,7 @@ import { requireFreshGitMain } from './git-freshness.mjs';
 import { requestedLanguages, prepareLanguagePackages, prepareInstagramKeywordReview } from "./bilingual-production.mjs";
 import { languageEnvironment, languageSettings } from "./language-context.mjs";
 import { resolveTodayVideo } from "./resolve-production-date.mjs";
-import { isExpertRequest } from "./expert-format.mjs";
+import { isExpertRequest, inspectExpertEditorialEligibility } from "./expert-format.mjs";
 import {prepareExpertReview} from "./expert-prepare.mjs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -37,6 +37,15 @@ if (!input) {
 }
 
 const rawArgs=process.argv.slice(3);
+// An explicit editorial-only preflight never enters normal media production.
+if(rawArgs.includes("--expert-editorial-check")){
+  if(rawArgs.length!==1||!isExpertRequest(input))throw Error("Usage: content:make -- expert|<original-expert-id> --expert-editorial-check");
+  const revision=requireFreshGitMain();
+  if(!revision.sourceTreeClean)throw Error("Expert editorial preflight requires a clean source checkout; reconcile edits first");
+  const result=await inspectExpertEditorialEligibility(PROJECT_ROOT,input);
+  console.log(JSON.stringify({...result,revision},null,2));
+  process.exit(result.results.some(row=>row.status==="blocked")?2:0);
+}
 const instagramKeywordReview=rawArgs.includes("--instagram-dm-review");
 if(rawArgs.filter(a=>a==="--instagram-dm-review").length>1)throw Error("Duplicate --instagram-dm-review");
 const args=rawArgs.filter(a=>a!=="--instagram-dm-review");

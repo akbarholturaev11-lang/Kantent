@@ -155,3 +155,6 @@ Read both localized narrations, hooks and the scope of existing evidence receipt
 ### Combined M3 status
 
 The appended 100/100 now have a substantive RU/TJ source-level readback with per-ID reasons (001–040 above and 041–100 here), plus prior evergreen corrections 024/036/040 and ten prepared original-source expansion proposals. This completes the appended editorial readback only, not the entire M3 acceptance: local saved-media/approval eligibility of the original ten must be checked before applying proposals and rebinding hashes; exact voice choice, natural duration, native-language review and live product/official evidence/visual gates remain open. No source receipt was re-dated or represented as a fresh independent retrieval. No publication authorization.
+
+### Original-ten eligibility execution
+The existing `content:make -- expert --expert-editorial-check` option now performs the local read-only original-ten gate and returns exact RU/TJ, manifest and brief source hashes. It refuses protected local copies/voice/art, source review drift, reservations and publication evidence, and requires the actual media-owning checkout. This code was not executed on the owner's Mac in this remote session; all ten actual source mutations remain blocked until that check. No candidate narration is automatically applied.

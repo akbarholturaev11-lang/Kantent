@@ -1,7 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { expertPreflight, validateExpertFoundation, isExpertRequest, expertVoicePreflight, validateExpertVoiceChoice } from "./expert-format.mjs";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { expertPreflight, validateExpertFoundation, isExpertRequest, expertVoicePreflight, validateExpertVoiceChoice, inspectExpertEditorialEligibility } from "./expert-format.mjs";
 const read = f => JSON.parse(readFileSync(new URL("../content/"+f,import.meta.url),"utf8"));
 const calendar=read("calendar.json"), policy=read("creative-formats.json").expertPolicy, source=read("expert-videos-20261202.json");
 const profiles={ru:read("expert-voice-profile.json"),tg:read("locales/tg/expert-voice-profile.json")};
@@ -78,4 +81,39 @@ test("100 exact plan rows, preserved stars, expandable queue and safe authoring 
  assert.ok(validateExpertFoundation(calendar,policy,more).length);
  const broken=structuredClone(more);delete broken.items.at(-1).sourceUz.finalPhrase;
  assert.ok(validateExpertFoundation(next,policy,broken).length);
+});
+
+ test("M3 editorial preflight is read-only and protects both locales, saved takes, reservations and media",async()=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),"expert-editorial-"));
+ const id=source.items[0].id;
+ const put=async(name,value)=>{const file=path.join(root,"content",name);await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,JSON.stringify(value));};
+ try{
+  for(const name of ["calendar.json","creative-formats.json","expert-videos-20261202.json","languages.json","expert-voice-profile.json","locales/tg/expert-voice-profile.json","episodes/"+id+".json","locales/tg/episodes/"+id+".json","lesson-art/"+id+".json"])await put(name,read(name));
+  await put("feedback/publications.json",{schemaVersion:1,records:[]});
+  const initial=await inspectExpertEditorialEligibility(root,id);
+  assert.equal(initial.results[0].status,"no-local-protection-found");
+  assert.equal(initial.modified,false);
+  assert.equal(initial.productionAuthorized,false);
+  assert.equal(initial.publishingAuthorized,false);
+  assert.equal(initial.requiresMediaOwningCheckout,true);
+  assert.match(initial.results[0].sourceHashes.ru,/^[a-f0-9]{64}$/);
+  assert.deepEqual(await fs.readdir(root),["content"]);
+  for(const protectedPath of ["review/"+id+"/tg/gemini-production/take","public/generated/"+id,"public/generated/tg/"+id,"public/lesson-art/"+id]){
+   await fs.mkdir(path.join(root,protectedPath),{recursive:true});
+   const result=await inspectExpertEditorialEligibility(root,id);
+   assert.equal(result.results[0].status,"blocked");
+   assert.match(result.results[0].reasons.join(" "),/Existing local artifact path/);
+   await fs.rm(path.join(root,protectedPath.split("/")[0]),{recursive:true,force:true});
+  }
+  await put("feedback/publications.json",{schemaVersion:1,records:[{status:"published",content:{id,language:"tg",type:"expert"}}]});
+  assert.equal((await inspectExpertEditorialEligibility(root,id)).results[0].status,"blocked");
+  await put("feedback/publications.json",{schemaVersion:1,records:[]});
+  await put("expert-voice-profile.json",{...profiles.ru,sampleEpisodeId:id});
+  assert.match((await inspectExpertEditorialEligibility(root,id)).results[0].reasons.join(" "),/designated Expert voice sample/);
+  await assert.rejects(inspectExpertEditorialEligibility(root,"expert-100day-001"),/original-ten/);
+  await put("expert-voice-profile.json",profiles.ru);
+  const local=read("locales/tg/episodes/"+id+".json");local.localization.sourceHash="0".repeat(64);
+  await put("locales/tg/episodes/"+id+".json",local);
+  await assert.rejects(inspectExpertEditorialEligibility(root,id),/stale or not localized/);
+ }finally{await fs.rm(root,{recursive:true,force:true});}
 });
