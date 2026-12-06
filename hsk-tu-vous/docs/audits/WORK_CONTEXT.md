@@ -44,6 +44,15 @@ Updated 2026-12-06: compact entry point; earlier evidence below is historical, n
 - Prevention: existing manifest/readiness and review gates; never bypass frame review to save time.
 - Status: historical implementation evidence; current runtime not revalidated by this entry.
 
+### EXP-005 — PR #87 (`feat/professional-motion-v2`) audit and 4-format comparison
+
+- Symptom: `renderReviewMotionComparison` threw `"Motion comparison needs reviewed source frames"` for `advertisement` and `expert` formats; `npm run lint` failed when temporary `review/*/design-check/*.tsx` files existed; `content-schedule.test.mjs` failed when `targetFutureEpisodes = 4` was below `minimumFutureEpisodes`.
+- Cause: `render-platform-videos.mjs` gated all formats on reviewed lesson art instead of `lesson` and `series-part` only; `tsconfig.json` lacked `review/**` exclude; schedule test mutated target without minimum.
+- Remedy: added `requiresReviewedLessonArt(format)` in `scripts/render-platform-videos.mjs`, excluded `review/**` in `tsconfig.json`, and updated `scripts/content-schedule.test.mjs`.
+- Evidence: commit `3e358da0` on `feat/professional-motion-v2`; `npm run check:consistency`, `npm run lint`, `scripts/pro-motion-plan.test.mjs` (28/28), and publishing/reconcile/dedupe tests (57/57) passed; saved-voice V1 vs V2 comparison renders succeeded in `review/.professional-motion-v2/` for `lesson` (`shenme-ma-bookshop-20261202`), `series-part` (`sheide-bag-metro-20261205`), and `advertisement` (`library-hanzi-recognition-20261203`). `expert` format comparison was not rendered (no local saved `expert` voice; paid TTS prohibited). Separate `remocn` / clause-level sync improvements were explicitly deferred out of PR #87 into a follow-up PR.
+- Prevention: regression test for `requiresReviewedLessonArt` across all 4 formats in `scripts/pro-motion-plan.test.mjs`.
+- Status: verified for PR #87 scope; voice-to-event sync enhancement deferred to follow-up PR.
+
 ### Entry and handoff contract
 
 For each meaningful run, update the applicable EXP-ID (or add a new unique EXP-ID only for a distinct failure): Symptom, Cause, Remedy, Evidence, Prevention, Status. Evidence must name the actual revision, test/run/result or artifact, or explicitly say unverified. If a fix is not verified, status is OPEN/conditional, never fixed. Record unresolved task IDs in CURRENT_TASKS; in the weekly report link the affected EXP-ID, PR/commit and exact next action, not copied rules. Keep this active index compact; move superseded detail into the historical sections without rewriting evidence. Record actual retry count, elapsed time and token usage if exposed in the existing weekly report; report unavailable metrics as unavailable, never estimate savings.
