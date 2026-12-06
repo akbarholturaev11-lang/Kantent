@@ -43,7 +43,7 @@ import {
 } from "./voice-language.mjs";
 import {
   PROJECT_ROOT,
-  assertInstagramReviewBase,
+  assertSeparateCtaReviewBase,
   narrationHash,
   normalizeEpisode,
   readJson,
@@ -1683,11 +1683,11 @@ const currentNarrationHash = narrationHash(episode);
 if (episode.voiceTextHash && episode.voiceTextHash !== currentNarrationHash) {
   throw new Error("Saved voice script fingerprint no longer matches the narration.");
 }
-if(PLATFORM==="instagram"){
+if(PLATFORM){
   const base=await readJson(path.join(reviewDir(EPISODE_ID),"episode.json"));
-  assertInstagramReviewBase(base,episode);
+  assertSeparateCtaReviewBase(base,episode,PLATFORM);
   if(!await hasCurrentImportedVoice(base,voiceProfile,{projectRoot:PROJECT_ROOT}))
-    throw Error("Instagram review needs a verified original lesson voice and cues before any provider call or reuse.");
+    throw Error(PLATFORM+" review needs a verified original lesson voice and cues before any provider call or reuse.");
 }
 if (!RESUME_FOLDER_NAME && !CLI_OPTIONS.includes("--resume") &&
     await hasCurrentImportedVoice(episode, voiceProfile, { projectRoot: PROJECT_ROOT })) {

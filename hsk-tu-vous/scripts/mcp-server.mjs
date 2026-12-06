@@ -1217,9 +1217,11 @@ export const createServer = () => {
         const { episode } = await currentEpisode(date);
         const ctaValidation = validateCtaEpisode(episode, await readCtaLab());
         const platformPackageErrors = {};
-        for (const platform of Object.keys(status.platformPackages ?? {})) {
+        // A missing registration cannot be a complete current package.
+        for (const platform of enabledVideoPlatforms(activeLanguage())) {
           try {
-            await requirePlatformPackage(episode, status, platform);
+            if(!status.platformPackages?.[platform])throw Error(platform+" export registration is missing");
+            await requirePlatformPackage(episode, status, platform,{requireCover:true});
           } catch (error) {
             platformPackageErrors[platform] = error.message;
           }

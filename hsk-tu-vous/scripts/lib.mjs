@@ -168,6 +168,18 @@ export function assertInstagramReviewBase(base,candidate){
   return true;
 }
 
+/** Every separately voiced CTA must keep the authored body of the same locale.
+ * Instagram additionally pins the exact original audio/timing snapshot. */
+export function assertSeparateCtaReviewBase(base,candidate,platform){
+  if(platform==="instagram")return assertInstagramReviewBase(base,candidate);
+  if(!["threads","tiktok"].includes(platform)||candidate?.ctaPlatform!==platform||
+     base?.id!==candidate.id||base.languageCode!==candidate.languageCode||
+     JSON.stringify(base.contentIdentity)!==JSON.stringify(candidate.contentIdentity)||
+     ctaContextSnapshot(base).nonCtaContentHash!==ctaContextSnapshot(candidate).nonCtaContentHash)
+    throw Error("Separate CTA review source changed or is unbound; prepare again from the verified shared lesson");
+  return true;
+}
+
 export async function invalidateReviewArtifacts(
   id,
   { narrationChanged = false } = {},

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
 import { assertImportedAudioHash, hasCurrentImportedVoice } from "./voice-import-state.mjs";
-import { narrationHash, episodeContentHash, assertInstagramReviewBase } from "./lib.mjs";
+import { narrationHash, episodeContentHash, assertInstagramReviewBase, assertSeparateCtaReviewBase } from "./lib.mjs";
 
 const profile = { provider: "gemini-api", profileId: "ru-v1", locale: "ru-RU" };
 const bytes = Buffer.from("voice");
@@ -73,4 +73,16 @@ test("isolated Instagram reuse binds exact shared source while allowing imported
  assert.throws(()=>assertInstagramReviewBase(base,{...candidate,ctaReviewBaseHash:undefined}),/unbound/);
  const altered=structuredClone(candidate);altered.scenes[0].narration="changed body";
  assert.throws(()=>assertInstagramReviewBase(base,altered),/source changed/);
+});
+
+test("TikTok and Threads cannot reuse a different locale or changed authored body",()=>{
+  const base={...episode(),contentIdentity:{type:"lesson",sourceHash:"a".repeat(64)}};
+  for(const platform of ["tiktok","threads"]){
+    const candidate={...structuredClone(base),ctaPlatform:platform};
+    assert.equal(assertSeparateCtaReviewBase(base,candidate,platform),true);
+    assert.throws(()=>assertSeparateCtaReviewBase(base,{...candidate,languageCode:"tg-TJ"},platform),/source changed/);
+    const changed=structuredClone(candidate);changed.scenes[0].narration="changed";
+    assert.throws(()=>assertSeparateCtaReviewBase(base,changed,platform),/source changed/);
+    assert.throws(()=>assertSeparateCtaReviewBase(base,{...candidate,ctaPlatform:"facebook"},platform),/source changed/);
+  }
 });

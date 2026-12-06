@@ -220,6 +220,10 @@ await writeJson(filePath,episode); await writeStatus(id,{stage:'voice-script-rea
         });
       const first = await register("smoke-cta-v1");
       assert.equal(first.ctaValidation.valid, true);
+      const incomplete=await call("get_video_status",{date:item.date});
+      assert.equal(incomplete.packageCurrent,false);
+      for(const platform of ["instagram","youtube","facebook","tiktok","threads"])
+        assert.match(incomplete.platformPackageErrors[platform],/export registration is missing/);
       const approvedAt = new Date().toISOString();
       await write(path.join(folder, "approvals/smoke-cta-v1.json"), {
         state: "approved-for-manual-publishing",
@@ -406,7 +410,20 @@ await writeJson(filePath,episode); await writeStatus(id,{stage:'voice-script-rea
           { encoding: "utf8" },
         );
         assert.notEqual(result.status, 0);
-        assert.match(result.stderr, /CTA rejasi/);
+        if(name==="render-episode.mjs"){
+          // The historical approval in this fixture is now protected before
+          // render mutates anything. Check that gate and independently verify
+          // stale CTA rejection in the isolated fixture without its archive.
+          assert.match(result.stderr,/existing approval\/history/);
+          const archive=path.join(folder,"approvals");
+          const held=path.join(fixture,"held-approval-archive");
+          await fs.rename(archive,held);
+          try{
+            const stale=spawnSync(process.execPath,[path.join(fixture,"scripts",name),item.id,...args],{encoding:"utf8"});
+            assert.notEqual(stale.status,0);
+            assert.match(stale.stderr,/CTA rejasi/);
+          }finally{await fs.rename(held,archive);}
+        }else assert.match(result.stderr, /CTA rejasi/);
       }
       const revised = await call("update_production_plan", {
         date: item.date,

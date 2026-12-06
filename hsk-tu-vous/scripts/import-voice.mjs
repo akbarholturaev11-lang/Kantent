@@ -15,7 +15,7 @@ import {activeLanguage} from "./language-context.mjs";
 import { assertVoiceEpisodeLanguage, normalizeVoiceToken } from "./voice-language.mjs";
 import {
   FPS,
-  assertInstagramReviewBase,
+  assertSeparateCtaReviewBase,
   getEpisode,
   narrationHash,
   requireCurrentCta,
@@ -143,12 +143,10 @@ if (ctaCaptionEndMs > durationMs + 250) {
 let tiktokBaseScenes = null;
 if (platform) {
   const baseEpisode = await readJson(path.join(reviewDir(id), "episode.json"));
-  if(platform==="instagram"){
-    assertInstagramReviewBase(baseEpisode,episode);
-    await requireCurrentCta(episode);
-    if(!await hasCurrentImportedVoice(baseEpisode,voiceProfile,{projectRoot:PROJECT_ROOT}))
-      throw Error("Instagram review needs a verified original lesson voice and cues; do not regenerate the body.");
-  }
+  assertSeparateCtaReviewBase(baseEpisode,episode,platform);
+  await requireCurrentCta(episode);
+  if(!await hasCurrentImportedVoice(baseEpisode,voiceProfile,{projectRoot:PROJECT_ROOT}))
+    throw Error(platform+" review needs a verified original lesson voice and cues; do not regenerate the body.");
   tiktokBaseScenes = baseEpisode.scenes;
   if (baseEpisode.captionSource !== "gemini-word-timestamps" || !baseEpisode.captions?.length || !baseEpisode.audioSrc) {
     throw new Error("TikTok review needs the existing verified lesson audio and word cues.");
@@ -386,8 +384,8 @@ episode.audioTrimAfterFrames = audioTrimAfterFrames;
 episode.captions = captions;
 episode.captionSource = "gemini-word-timestamps";
 episode.publishingStatus = "pending-owner-review";
-if(platform==="instagram")
-  assertInstagramReviewBase(await readJson(path.join(reviewDir(id),"episode.json")),episode);
+if(platform)
+  assertSeparateCtaReviewBase(await readJson(path.join(reviewDir(id),"episode.json")),episode,platform);
 await writeJson(filePath, episode);
 
 const durationSec = Number(outputDurationSec.toFixed(2));
