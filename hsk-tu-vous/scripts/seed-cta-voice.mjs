@@ -12,7 +12,7 @@ import {assertSeparateCtaReview} from "./platform-cta.mjs";
 
 const [id, take, platform, ...extra] = process.argv.slice(2);
 if (!id || !/^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z$/u.test(take ?? "") ||
-    (platform && !["tiktok","threads"].includes(platform)) || extra.length)
+    (platform && !["tiktok","threads","instagram"].includes(platform)) || extra.length)
   throw new Error("Usage: node scripts/seed-cta-voice.mjs <episode-id> <take-folder> [tiktok]");
 const folder = path.join(reviewDir(safeId(id)), ...(platform ? [platform] : []));
 const episode = await readJson(path.join(folder, "episode.json"));

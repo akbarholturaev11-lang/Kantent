@@ -1585,7 +1585,7 @@ async function archiveRejectedFile(filePath) {
 }
 
 requireEpisodeId(EPISODE_ID);
-if (PLATFORM && !["tiktok","threads"].includes(PLATFORM)) {
+if (PLATFORM && !["tiktok","threads","instagram"].includes(PLATFORM)) {
   throw new Error("Only the local tiktok review variant is supported here.");
 }
 if (CLI_OPTIONS.includes("--resume") && !RESUME_FOLDER_NAME) {
@@ -1616,7 +1616,7 @@ const episodePath = PLATFORM
 const rawEpisode = await readJson(episodePath);
 const episode = normalizeEpisode(rawEpisode);
 if(PLATFORM)assertSeparateCtaReview(episode,PLATFORM,{variant:true});
-if(PLATFORM==="threads")assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:reviewDir(EPISODE_ID),id:EPISODE_ID,language:activeLanguage()});
+if(PLATFORM==="threads"||PLATFORM==="instagram")assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:reviewDir(EPISODE_ID),id:EPISODE_ID,language:activeLanguage()});
 assertVoiceEpisodeLanguage(episode, voiceProfile);
 if (episode.id !== EPISODE_ID) {
   throw new Error("Review episode ID does not match the requested episode.");

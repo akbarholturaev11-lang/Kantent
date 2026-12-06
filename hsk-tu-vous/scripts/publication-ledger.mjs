@@ -39,7 +39,7 @@ export function assertUnpostedComparison({root=ROOT,reviewRoot,id,language}) {
     throw Error("Invalid publication ledger; reconcile before comparison");
   if(registry.records.some(r=>r.content?.id===id&&r.content.language===language))
     throw Error("Motion comparison refuses an existing provider receipt for this locale");
-  for(const dir of [reviewRoot,...["youtube","facebook","tiktok","threads"].map(p=>path.join(reviewRoot,p))]){
+  for(const dir of [reviewRoot,...["youtube","facebook","tiktok","threads","instagram"].map(p=>path.join(reviewRoot,p))]){
     let names;
     try{names=fs.readdirSync(dir);}
     catch(e){if(e.code==="ENOENT")continue;throw e;}

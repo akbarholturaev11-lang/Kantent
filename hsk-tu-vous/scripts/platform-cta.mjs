@@ -10,7 +10,7 @@ const isText = (value) => typeof value === "string" && value.trim().length > 0;
 // HSK-comment offer. The shared profile offer and every other platform stay intact.
 export const INSTAGRAM_DM_FORMAT="instagram-hsk-keyword-dm";
 export function instagramDmOffer(lab,episode){
-  const variant=lab?.platformVariants?.instagram;
+  const variant=episode?.ctaReviewOnly===true?lab?.platformVariants?.instagram?.reviewVariant:lab?.platformVariants?.instagram;
   if(episode?.ctaPlatform!=="instagram"||episode.ctaEnding!==undefined||
      episode.kind==="expert"||episode.contentIdentity?.type!=="lesson"||
      variant?.deliveryMode!=="keyword-dm"||variant.copySource!=="platform"||
@@ -111,14 +111,21 @@ export function validatePlatformCtaConfig(lab) {
   return errors;
 }
 
-export function getPlatformCtaStatus(lab, platform) {
+export function getPlatformCtaStatus(lab, platform,{reviewOnly=false}={}) {
   if (!CTA_PLATFORMS.includes(platform) &&
       !(platform==="threads" && lab.languageCode!=="tg-TJ" && lab.platformVariants?.threads)) {
     throw new Error(`Unsupported video platform "${platform}"`);
   }
   const errors = validatePlatformCtaConfig(lab);
   if (errors.length) throw new Error(errors.join("; "));
-  const variant = lab.platformVariants[platform];
+  if(reviewOnly&&(platform!=="instagram"||!lab.platformVariants.instagram.reviewVariant))
+    throw Error("No explicit Instagram keyword review variant");
+  const variant = reviewOnly?lab.platformVariants.instagram.reviewVariant:lab.platformVariants[platform];
+  if(reviewOnly){
+    const overlay={...lab,platformVariants:{...lab.platformVariants,instagram:variant}};
+    const invalid=validatePlatformCtaConfig(overlay);
+    if(invalid.length)throw Error(invalid.join("; "));
+  }
   const text = variant.copySource === "offer"
     ? lab.offer.canonicalRussian : variant.canonicalRussian;
   const ctaLabPath = lab.languageCode === "tg-TJ"
@@ -126,7 +133,7 @@ export function getPlatformCtaStatus(lab, platform) {
     : "content/cta-lab.json";
   const copySourcePath = variant.copySource === "offer"
     ? "offer.canonicalRussian"
-    : `platformVariants.${platform}.canonicalRussian`;
+    : reviewOnly?"platformVariants.instagram.reviewVariant.canonicalRussian":`platformVariants.${platform}.canonicalRussian`;
   const template = variant.sceneTemplate ?? variant;
   const missing = [];
   if (variant.status !== "approved") missing.push("owner approval of platform CTA");
@@ -139,11 +146,13 @@ export function getPlatformCtaStatus(lab, platform) {
     missing.push("approved CTA scene layout and cue instructions");
   if (variant.deliveryMode === "keyword-dm" && variant.automationVerified !== true)
     missing.push("real keyword-DM automation verification");
+  if(reviewOnly && variant.destinationVerified!==true)
+    missing.push("exact Instagram account username reconciliation");
   return {
     platform,
     status: variant.status,
     readyForDraft: missing.length === 0,
-    readyForRendering: missing.length === 0 && variant.publishingAuthorized === true,
+    readyForRendering: !reviewOnly && missing.length === 0 && variant.publishingAuthorized === true,
     copySource: `${ctaLabPath}#${copySourcePath}`,
     copy: missing.length === 0 ? text : null,
     deliveryMode: variant.deliveryMode,
@@ -172,7 +181,9 @@ export function usesSeparateCtaVoice(episode,platform) {
 }
 
 export function assertSeparateCtaReview(episode,platform,{variant=false}={}) {
-  if(!["tiktok","threads"].includes(platform))throw Error("Unsupported separate CTA review platform");
+  if(!["tiktok","threads","instagram"].includes(platform))throw Error("Unsupported separate CTA review platform");
+  if(platform==="instagram"&&(!["ru-RU","tg-TJ"].includes(episode?.languageCode)||episode?.contentIdentity?.type!=="lesson"||episode.kind==="expert"||episode.ctaEnding!==undefined||(variant&&(episode.ctaPlatform!=="instagram"||episode.ctaReviewOnly!==true))))
+    throw Error("Instagram separate CTA is an explicit review-only lesson");
   if(platform==="threads" && (episode?.languageCode!=="ru-RU" ||
       episode?.contentIdentity?.type!=="lesson" || episode.ctaEnding!==undefined ||
       (variant && episode.ctaPlatform!==platform)))
@@ -203,8 +214,9 @@ export function threadsSharedPostText(episode) {
   return content;
 }
 
-export function preparePlatformCtaDraft(baseEpisode, lab, platform) {
-  const status = getPlatformCtaStatus(lab, platform);
+export function preparePlatformCtaDraft(baseEpisode, lab, platform,{reviewOnly=false}={}) {
+  const status = getPlatformCtaStatus(lab, platform,{reviewOnly});
+  if(reviewOnly)assertSeparateCtaReview(baseEpisode,platform);
   if (!status.readyForDraft) {
     throw new Error(`${platform} CTA is not ready: ${status.missing.join(", ")}. Do not substitute Instagram's CTA or fabricate wording.`);
   }
@@ -226,12 +238,12 @@ export function preparePlatformCtaDraft(baseEpisode, lab, platform) {
     return source;
   }
   if (platform === "tiktok") delete source.ctaEnding;
-  if (platform === "instagram") {
+  if (platform === "instagram"&&!reviewOnly) {
     if (source.cta !== status.copy || scene.narration !== status.copy)
       throw new Error("Instagram episode CTA does not match the canonical approved offer. Register a new version in the working copy before rendering.");
     return source;
   }
-  const variant = lab.platformVariants[platform];
+  const variant = reviewOnly?lab.platformVariants.instagram.reviewVariant:lab.platformVariants[platform];
   const template = variant.sceneTemplate ?? variant;
   const previousNarration = source.scenes
     .map((item) => item.narration.trim())
@@ -244,6 +256,7 @@ export function preparePlatformCtaDraft(baseEpisode, lab, platform) {
   scene.visualBeats = structuredClone(template.visualBeats);
   scene.cards = structuredClone(template.cards ?? []);
   source.ctaPlatform = platform;
+  if(reviewOnly)source.ctaReviewOnly=true;
   const nextNarration = source.scenes
     .map((item) => item.narration.trim())
     .join("\n\n");
@@ -259,6 +272,7 @@ export function preparePlatformCtaDraft(baseEpisode, lab, platform) {
   source.publishingStatus = "pending-owner-review";
   if (narrationChanged) {
     delete source.audioSrc;
+    if(reviewOnly)delete source.audioSha256;
     delete source.audioDurationMs;
     delete source.sourceAudioDurationMs;
     delete source.audioTrimAfterFrames;

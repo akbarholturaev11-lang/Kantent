@@ -30437,6 +30437,43 @@
             "meaning": "ПРОСТО • ЛЕГКО"
           }
         ]
+      },
+      "reviewVariant": {
+        "status": "approved",
+        "copySource": "platform",
+        "deliveryMode": "keyword-dm",
+        "keyword": "HSK",
+        "offerId": "hsk-ai-ru-instagram-hsk-dm-v1",
+        "canonicalRussian": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+        "automationVerified": true,
+        "destinationVerified": true,
+        "publishingAuthorized": false,
+        "notes": "Read-only exact-HSK automation evidence confirmed in CTA_LAB.md; explicit isolated review only, no production activation.",
+        "sceneTemplate": {
+          "id": "cta",
+          "kind": "cta",
+          "captionStyleId": "pill",
+          "durationSec": 9,
+          "headline": "HSK → DIRECT",
+          "screenCaption": "HSK → личные сообщения",
+          "editPlan": "Script-specific illustrative cue instructions only: show the HSK comment action, then the HSK AI Direct instruction. Never claim the illustrative scene is proof of delivery, reuse a rendered CTA frame, fabricate a product screenshot or show completed download. Per-episode visual QA required.",
+          "visualBeats": [
+            {
+              "hero": "HSK",
+              "actionIcon": "comment",
+              "syncCueText": "комментариях",
+              "motion": "reveal",
+              "transitionStyle": "type-reveal"
+            },
+            {
+              "hero": "HSK AI",
+              "actionIcon": "direct-message",
+              "syncCueText": "личные сообщения",
+              "motion": "slide",
+              "transitionStyle": "slide-match"
+            }
+          ]
+        }
       }
     },
     "tiktok": {

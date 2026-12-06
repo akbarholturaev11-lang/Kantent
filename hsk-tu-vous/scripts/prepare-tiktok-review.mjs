@@ -11,7 +11,7 @@ import {
   validateCtaEpisode,
   writeCtaLab,
 } from "./cta-lab.mjs";
-import { getPlatformCtaStatus, preparePlatformCtaDraft, assertSeparateCtaReview } from "./platform-cta.mjs";
+import { getPlatformCtaStatus, preparePlatformCtaDraft, assertSeparateCtaReview, INSTAGRAM_DM_FORMAT } from "./platform-cta.mjs";
 import {assertUnpostedComparison} from "./publication-ledger.mjs";
 import {activeLanguage} from "./language-context.mjs";
 import {
@@ -23,7 +23,7 @@ import {
 
 const [id,...args]=process.argv.slice(2);
 const platform=args.length===0?"tiktok":args.length===2&&args[0]==="--platform"?args[1]:null;
-if(!["tiktok","threads"].includes(platform))throw Error("Use <episode-ID> [--platform tiktok|threads]");
+if(!["tiktok","threads","instagram"].includes(platform))throw Error("Use <episode-ID> [--platform tiktok|threads]");
 if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id ?? "")) {
   throw new Error("Foydalanish: node scripts/prepare-tiktok-review.mjs <episode-ID>");
 }
@@ -32,11 +32,12 @@ assertNotPreviouslyPublished(id);
 const basePath = path.join(reviewDir(id), "episode.json");
 const base = await readJson(basePath);
 assertSeparateCtaReview(base,platform);
-if(platform==="threads")assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage()});
+if(platform==="threads"||platform==="instagram")assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage()});
 const folder = path.join(reviewDir(id), platform);
 const episodePath = path.join(folder, "episode.json");
 const lab = await readCtaLab();
-const status = getPlatformCtaStatus(lab, platform);
+const reviewOnly=platform==="instagram";
+const status = getPlatformCtaStatus(lab, platform,{reviewOnly});
 if (!status.readyForDraft) {
   throw new Error(`${platform} CTA is not ready: ${status.missing.join(", ")}.`);
 }
@@ -51,7 +52,7 @@ try {
     return JSON.stringify({visualBeats: scene?.visualBeats, editPlan: scene?.editPlan});
   };
   const sameCta = validation.valid &&
-    ctaTemplate(saved) === ctaTemplate(preparePlatformCtaDraft(base, lab, platform));
+    ctaTemplate(saved) === ctaTemplate(preparePlatformCtaDraft(base, lab, platform,{reviewOnly}));
   // A draft is reusable only while its lesson part still equals the base copy.
   // After an authored visual fix to the unapproved base, keeping the old draft
   // left the export permanently "no longer matches"; archive and rebuild it.
@@ -70,9 +71,9 @@ try {
   if (error?.code !== "ENOENT") throw error;
 }
 
-const episode = preparePlatformCtaDraft(base, lab, platform);
+const episode = preparePlatformCtaDraft(base, lab, platform,{reviewOnly});
 // All newly produced TikTok video types use the universal AI-install-help ending.
-const formatId = platform==="threads"?"threads-post-text-link":"tiktok-ai-install";
+const formatId = reviewOnly?INSTAGRAM_DM_FORMAT:platform==="threads"?"threads-post-text-link":"tiktok-ai-install";
 const active = getActiveCtaCorrections(lab, {
   episodeId: episode.id,
   formatId,
@@ -87,7 +88,7 @@ const registration = createCtaExperiment({
   id: `${id}-${platform}-cta-v${version}`,
   formatId,
   comparisonGroupId: formatId+"-v1",
-  keyword: null,
+  keyword: reviewOnly?"HSK":null,
   hypothesis: "Bind the owner-approved "+platform+" CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
   changedVariable: "baseline",
   acknowledgedCorrectionIds: active.map((item) => item.id),

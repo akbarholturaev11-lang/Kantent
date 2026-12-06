@@ -57,6 +57,12 @@ export function ctaSourceHash(lab) {
   // The localization binding covers shared RU/TJ platforms only. A RU-only
   // Threads variant must not invalidate unchanged Tajik drafts or receipts.
   const {threads:ruOnlyThreads,...sharedVariants}=lab.platformVariants??{};
+  // A non-production Instagram review candidate is not a change to the
+  // shared localized offer or its existing production templates.
+  if(sharedVariants.instagram?.reviewVariant){
+    const {reviewVariant,...active}=sharedVariants.instagram;
+    sharedVariants.instagram=active;
+  }
   return lessonSourceHash({ offer: lab.offer, policy: lab.policy, platformVariants: sharedVariants,
     sourcePolicy: lab.sourcePolicy, activeRules: (lab.corrections ?? []).map(({id,rule,supersedes,scope}) => ({id,rule,supersedes,scope})) });
 }

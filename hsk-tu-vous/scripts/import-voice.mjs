@@ -36,7 +36,7 @@ for (let index = 0; index < options.length; index += 1) {
     throw new Error("Use [--platform tiktok] for a separate local TikTok review package.");
   }
 }
-if (platform && !["tiktok","threads"].includes(platform)) {
+if (platform && !["tiktok","threads","instagram"].includes(platform)) {
   throw new Error("Only the local tiktok review variant is supported here.");
 }
 if (!id || !audioInput || !captionsInput) {
@@ -71,7 +71,7 @@ const { episode, filePath } = platform
     }
   : await getEpisode(id);
 if(platform)assertSeparateCtaReview(episode,platform,{variant:true});
-if(platform==="threads")assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage()});
+if(platform==="threads"||platform==="instagram")assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage()});
 validateEpisode(episode);
 const visualSystem = JSON.parse(
   await fs.readFile(

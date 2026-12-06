@@ -36,7 +36,7 @@ import { renderVideoCover } from "./video-cover.mjs";
 
 const [id,...args]=process.argv.slice(2);
 const platform=args.length===0?"tiktok":args.length===2&&args[0]==="--platform"?args[1]:null;
-if(!["tiktok","threads"].includes(platform))throw Error("Use <episode-ID> [--platform tiktok|threads]");
+if(!["tiktok","threads","instagram"].includes(platform))throw Error("Use <episode-ID> [--platform tiktok|threads]");
 if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id ?? "")) {
   throw new Error("Foydalanish: node scripts/render-tiktok-review.mjs <episode-ID>");
 }
@@ -46,7 +46,7 @@ const folder = path.join(reviewDir(id), platform);
 const episodePath = path.join(folder, "episode.json");
 const episode = await readJson(episodePath);
 assertSeparateCtaReview(episode,platform,{variant:true});
-const reviewGuard=()=>{if(platform==="threads")assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage()});};
+const reviewGuard=()=>{if(platform==="threads"||platform==="instagram")assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage()});};
 reviewGuard();
 const visualSystem = await readJson(path.join(PROJECT_ROOT, "content", "visual-system.json"));
 validateLessonPresentation(episode, visualSystem.lessonPresentation);
@@ -54,9 +54,9 @@ validateLessonPresentation(episode, visualSystem.lessonPresentation);
 await assertLessonArtReviewed(episode);
 await assertMeaningVisualsCovered(episode);
 const lab = await readCtaLab();
-const platformCta = getPlatformCtaStatus(lab, platform);
+const platformCta = getPlatformCtaStatus(lab, platform,{reviewOnly:platform==="instagram"});
 // Explicit Threads review is staged; production publishing remains disabled.
-if (!platformCta.readyForDraft || (platform!=="threads"&&!platformCta.publishingAuthorized)) {
+if (!platformCta.readyForDraft || (platform==="tiktok"&&!platformCta.publishingAuthorized)) {
   throw new Error("TikTok CTA or owner destination authorization is not ready.");
 }
 const ctaValidation = validateCtaEpisode(episode, lab);
@@ -184,6 +184,12 @@ await writeJson(path.join(folder, "status.json"), {
   voiceProfileId: voiceProfile.profileId,
   timingSource: episode.captionSource,
 });
+if(platform==="instagram"){
+  // The candidate must never replace the root Instagram package or become
+  // eligible for the existing production/approval/publish paths.
+  console.log("Instagram keyword CTA isolated review only: "+videoPath);
+  process.exit(0);
+}
 const rootStatus = await readStatus(id);
 const baseEpisode = await readJson(path.join(reviewDir(id), "episode.json"));
 rootStatus.platformPackages = {

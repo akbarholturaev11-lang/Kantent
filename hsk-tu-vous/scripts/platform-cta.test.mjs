@@ -293,3 +293,28 @@ test("Instagram separate verified keyword offer does not alter shared copy",()=>
   assert.equal(getPlatformCtaStatus(draft,platform).copy,getPlatformCtaStatus(lab,platform).copy);
  variant.automationVerified=false;assert.match(validatePlatformCtaConfig(draft).join(" "),/automation is verified/);
 });
+
+test("explicit isolated Instagram candidate preserves active offer and non-Instagram routes",()=>{
+ const state=getPlatformCtaStatus(lab,"instagram",{reviewOnly:true});
+ assert.equal(state.readyForDraft,true);
+ assert.equal(state.readyForRendering,false);
+ assert.equal(getPlatformCtaStatus(lab,"instagram").copy,lab.offer.canonicalRussian);
+ const root={...baseEpisode,languageCode:"ru-RU",contentIdentity:{type:"lesson"},audioSha256:"a".repeat(64)};
+ const candidate=preparePlatformCtaDraft(root,lab,"instagram",{reviewOnly:true});
+ assert.equal(candidate.ctaReviewOnly,true);
+ assert.equal(candidate.ctaPlatform,"instagram");
+ assert.equal(candidate.audioSrc,undefined);
+ assert.equal(candidate.audioSha256,undefined);
+ assert.equal(root.audioSrc,"generated/voice.mp3");
+ assert.equal(candidate.scenes[0].narration,root.scenes[0].narration);
+ for(const platform of ["youtube","facebook","tiktok","threads"])
+  assert.equal(preparePlatformCtaDraft(root,lab,platform).cta,getPlatformCtaStatus(lab,platform).copy);
+ assert.throws(()=>preparePlatformCtaDraft({...root,kind:"expert"},lab,"instagram",{reviewOnly:true}),/review-only lesson/);
+});
+test("TJ Instagram candidate remains blocked until exact username reconciliation",async()=>{
+ const tg=await withLanguage("tg",()=>readCtaLab());
+ const state=getPlatformCtaStatus(tg,"instagram",{reviewOnly:true});
+ assert.equal(state.readyForDraft,false);
+ assert.ok(state.missing.includes("exact Instagram account username reconciliation"));
+ assert.equal(getPlatformCtaStatus(tg,"instagram").copy,tg.offer.canonicalRussian);
+});

@@ -16416,6 +16416,43 @@
             "meaning": "ОДДӢ • ОСОН"
           }
         ]
+      },
+      "reviewVariant": {
+        "status": "approved",
+        "copySource": "platform",
+        "deliveryMode": "keyword-dm",
+        "keyword": "HSK",
+        "offerId": "hsk-ai-tg-instagram-hsk-dm-v1",
+        "canonicalRussian": "Дар комментария „HSK“ навис, мо пайванди барномаро ба Direct мефиристем!",
+        "automationVerified": true,
+        "destinationVerified": false,
+        "publishingAuthorized": false,
+        "notes": "Same-ID active automation verified; current connected username hskai.tj differs from canonical @hskai.apptj; block new CTA preparation until owner-confirmed reconciliation.",
+        "sceneTemplate": {
+          "id": "cta",
+          "kind": "cta",
+          "captionStyleId": "pill",
+          "durationSec": 9,
+          "headline": "HSK → DIRECT",
+          "screenCaption": "HSK → Direct",
+          "editPlan": "Script-specific illustrative cue instructions only: show the HSK comment action, then the HSK AI Direct instruction. Never claim the illustrative scene is proof of delivery, reuse a rendered CTA frame, fabricate a product screenshot or show completed download. Per-episode visual QA required.",
+          "visualBeats": [
+            {
+              "hero": "HSK",
+              "actionIcon": "comment",
+              "syncCueText": "комментария",
+              "motion": "reveal",
+              "transitionStyle": "type-reveal"
+            },
+            {
+              "hero": "HSK AI",
+              "actionIcon": "direct-message",
+              "syncCueText": "Direct",
+              "motion": "slide",
+              "transitionStyle": "slide-match"
+            }
+          ]
+        }
       }
     },
     "youtube": {
