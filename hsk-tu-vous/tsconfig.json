@@ -18,6 +18,7 @@
   "exclude": [
     "remotion.config.ts",
     "vendor-catalog/**",
-    "node_modules/**"
+    "node_modules/**",
+    "review/**"
   ]
 }

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { renderMotionComparisonPair, motionComparisonFormat, promoComparisonAssets, loadComparisonMotionKit, saveMotionComparisonReport, loadRegisteredReviewVoice, parseRenderPeakRss, comparisonDestination, comparisonRenderAssets, comparisonSourceIdentity } from "./render-platform-videos.mjs";
+import { renderMotionComparisonPair, motionComparisonFormat, promoComparisonAssets, loadComparisonMotionKit, saveMotionComparisonReport, loadRegisteredReviewVoice, parseRenderPeakRss, comparisonDestination, comparisonRenderAssets, comparisonSourceIdentity, requiresReviewedLessonArt } from "./render-platform-videos.mjs";
 import { cameraFor } from "./illustrated-layout.mjs";
 import { cueTimelineSource } from "./cue-timeline.mjs";
 import { resolveMotionBeats } from "./motion-design-plan.mjs";
@@ -437,4 +437,11 @@ test("motion comparison preserves failed peak diagnostics and rejects stale root
    assert.deepEqual(await saveMotionComparisonReport(next,passed),passed);
    await assert.rejects(loadRegisteredReviewVoice({id:"test"},{stage:"approved"},"instagram"),/pending root review identity/);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
+});
+
+test("motion comparison requires lesson-art only for lesson and series-part formats",()=>{
+ assert.equal(requiresReviewedLessonArt("lesson"),true);
+ assert.equal(requiresReviewedLessonArt("series-part"),true);
+ assert.equal(requiresReviewedLessonArt("advertisement"),false);
+ assert.equal(requiresReviewedLessonArt("expert"),false);
 });

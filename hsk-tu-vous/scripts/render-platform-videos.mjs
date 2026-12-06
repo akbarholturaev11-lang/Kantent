@@ -244,6 +244,10 @@ export async function renderSharedPlatformVideos({
 }
 
 
+export function requiresReviewedLessonArt(format) {
+  return format === "lesson" || format === "series-part";
+}
+
 /** Low-level matched preview render, not a production/package generator.
  * Caller must check source package and use a newly created isolated directory.
  * Both arms reuse the exact same composition, source props and encoder. */
@@ -444,7 +448,7 @@ export async function renderReviewMotionComparison(id,{checkOnly=false,platform=
   const {assertLessonArtReviewed}=await import("./review-lesson-art.mjs");
   const art=await assertLessonArtReviewed(episode,{persist:false});
   const artHashes=Object.fromEntries((art?.frames??[]).map(f=>[f.name,f.sha256]));
-  if(!Object.keys(artHashes).length)throw Error("Motion comparison needs reviewed source frames");
+  if(requiresReviewedLessonArt(format)&&!Object.keys(artHashes).length)throw Error("Motion comparison needs reviewed source frames");
   // Read only the original package; output goes outside any episode package.
   const relativeAssets=[...Object.keys(artHashes).map(name=>"lesson-art/"+id+"/"+name+".jpg"),
     ...comparisonRenderAssets(episode,format)];
