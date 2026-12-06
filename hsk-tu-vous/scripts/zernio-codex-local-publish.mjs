@@ -238,7 +238,7 @@ async function reconcileExistingPost(env = process.env) {
     const platforms = Array.isArray(post?.platforms) ? post.platforms : [];
     const entry = platforms.find(item => item?.platform === platform) ?? null;
     const observedAccountId = responseAccountId(entry?.accountId);
-    const targetVerified = platforms.length === 1 && observedAccountId === target.accountId;
+    const targetVerified = (post?._id??post?.id)===postId && platforms.length === 1 && observedAccountId === target.accountId;
     const status = post?.status ?? entry?.status ?? "unknown";
     const scheduledFor = entry?.scheduledFor ?? post?.scheduledFor ?? null;
     const scheduleVerified = !expectedScheduledFor ||
@@ -378,8 +378,8 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
     readbackPost = readback.data?.post ?? readback.data;
     const platforms = Array.isArray(readbackPost?.platforms) ? readbackPost.platforms : [];
     const entry = platforms.find(item => item?.platform === approval.platform) ?? null;
-    if (platforms.length !== 1 || responseAccountId(entry?.accountId) !== approval.target.accountId)
-      throw Error("Zernio GET readback did not prove the exact target account; do not retry or repost.");
+    if ((readbackPost?._id??readbackPost?.id)!==rawId||platforms.length !== 1 || responseAccountId(entry?.accountId) !== approval.target.accountId)
+      throw Error("Zernio GET readback did not prove the exact post ID and target account; do not retry or repost.");
     readbackStatus = readbackPost?.status ?? entry?.status ?? "unknown";
     const expectedStatus = approval.mode === "draft" ? "draft"
       : approval.mode === "scheduled" ? ["scheduled", "pending_approval"].includes(readbackStatus)

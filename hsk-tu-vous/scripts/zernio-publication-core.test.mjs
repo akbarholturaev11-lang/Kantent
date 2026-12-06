@@ -143,7 +143,7 @@ test("verified cover routes to each platform without mutating approved settings"
  assert.equal(artifactAbsolutePath("/tmp/review","ru/instagram/cover.jpg"),"/tmp/review/ru/instagram/cover.jpg");
  const videoUrl="https://media.zernio.com/temp/video.mp4",coverUrl="https://media.zernio.com/temp/cover.jpg";
  for(const platform of ["instagram","youtube","facebook","tiktok"]){
-   const approval={platform,mode:"draft",target:{accountId:"example"},content:"lesson",settings:platform==="tiktok"?{tiktokSettings:{allow_comment:true}}:{},...identity};
+   const approval={platform,mode:"draft",target:{accountId:"example"},content:"lesson",publicationAuthorized:true,settings:platform==="tiktok"?{tiktokSettings:{allow_comment:true}}:{},...identity};
    const before=JSON.stringify(approval.settings);
    const body=publicationBody(approval,videoUrl,coverUrl);
    if(platform==="instagram")assert.equal(body.platforms[0].platformSpecificData.instagramThumbnail,coverUrl);

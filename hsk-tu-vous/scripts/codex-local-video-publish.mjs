@@ -452,7 +452,13 @@ async function finishFromPublishRun({ data, state, localStatePath, requestId, te
   if (receipt.sourceType !== "codex-local" || receipt.localRequestId !== requestId ||
       receipt.videoSha256 !== data.videoSha256 || receipt.postPreviewSha256 !== data.postSha256 ||
       receipt.accountId !== data.accountId || receipt.language !== data.language ||
-      receipt.platform !== data.platform || (data.coverSha256 && receipt.coverSha256 !== data.coverSha256) || !receipt.postId)
+      receipt.platform !== data.platform || (data.coverSha256 && receipt.coverSha256 !== data.coverSha256) ||
+      !/^[a-f0-9]{24}$/.test(receipt.postId??"")||receipt.zernioPostId!==receipt.postId||
+      receipt.approvalConfirmed!==true||receipt.resultVerifiedBy!=="Zernio GET /v1/posts/{id}"||
+      receipt.episodeId!==data.episodeId||receipt.approvedMode!==data.mode||
+      (receipt.approvedSchedule??"")!==data.scheduledFor||
+      receipt.approvedCaptionSha256!==data.approvedCaptionSha256||
+      JSON.stringify(receipt.approvedPlatformSettings)!==JSON.stringify(data.approvedPlatformSettings))
     throw Error("Zernio audit receipt does not match this local video request.");
   if(data.contentVersionId){
     assertSamePublicationVersion(receipt,data);
