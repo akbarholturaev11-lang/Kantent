@@ -3052,14 +3052,14 @@
       "accountId": "6ae0f16205fd6f5357f8503d",
       "accountUsername": "hskai.apptj",
       "zernioPostId": "6b0c572be48c9b08568f953d",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "18072807599794100",
+      "status": "published",
       "videoSha256": "2643fd4ac945c6575106dfbcaa32ec6ef4dd5557a7860f92f7651bfd7956ec55",
       "approvedVideoSha256": "2643fd4ac945c6575106dfbcaa32ec6ef4dd5557a7860f92f7651bfd7956ec55",
       "approvedAt": "2026-11-29T16:46:12.079Z",
       "verifiedAt": "2026-11-29T16:47:40.559Z",
       "scheduledFor": "2026-12-05T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-05T11:01:40.853Z",
       "ctaExperimentId": "sheide-bag-metro-20261205-v5-20261130",
       "postPreviewSha256": "fe8b47bd67b6089bd9b0cc840ddc1934cfdb51d71b8ccafb6656da36068d63b5",
       "creative": {
@@ -3080,8 +3080,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "349386f1ff57e5cf7d16aa73",
-        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d"
-      }
+        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts (explicit native ID)",
+          "verifiedAt": "2026-12-06T03:01:42.679Z",
+          "accountId": "6ae0f16205fd6f5357f8503d",
+          "zernioPostId": "6b0c572be48c9b08568f953d"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DgkH6LXBHtg/"
     },
     {
       "content": {
@@ -3099,14 +3107,14 @@
       "accountId": "6ae160123787e4c71b522d64",
       "accountUsername": "hskai.app-tj",
       "zernioPostId": "6b0c578fa533c2c6bb297a4f",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "Iwcw3cG1HJ4",
+      "status": "published",
       "videoSha256": "43ac923a7dbf356e62a70679f00883d16d94f20b97ab8eaf891f4ba45d48d79b",
       "approvedVideoSha256": "43ac923a7dbf356e62a70679f00883d16d94f20b97ab8eaf891f4ba45d48d79b",
       "approvedAt": "2026-11-29T16:47:59.618Z",
       "verifiedAt": "2026-11-29T16:49:20.975Z",
       "scheduledFor": "2026-12-05T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-05T11:00:00.000Z",
       "ctaExperimentId": "sheide-bag-metro-20261205-v5-20261130",
       "postPreviewSha256": "08780f81f0fae5ab3ec669106a2e0e13b013a5f87fa7477c7014f6795f011574",
       "creative": {
@@ -3127,8 +3135,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "972ba186b42bf09349c16cad",
-        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d"
-      }
+        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts (explicit native ID)",
+          "verifiedAt": "2026-12-06T03:01:42.679Z",
+          "accountId": "6ae160123787e4c71b522d64",
+          "zernioPostId": "6b0c578fa533c2c6bb297a4f"
+        }
+      },
+      "platformPostUrl": "https://www.youtube.com/watch?v=Iwcw3cG1HJ4"
     },
     {
       "content": {
@@ -3146,14 +3162,14 @@
       "accountId": "6ae161de384955d3b3ff194b",
       "accountUsername": "Akbarholturaev",
       "zernioPostId": "6b0c57fee4a0f7fdd233324c",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "1159152280609531_122124690855319062",
+      "status": "published",
       "videoSha256": "d6ef61284dc755bd27114a251f720b5e014e2fa4f76d43fc215388fa92cc58ad",
       "approvedVideoSha256": "d6ef61284dc755bd27114a251f720b5e014e2fa4f76d43fc215388fa92cc58ad",
       "approvedAt": "2026-11-29T16:49:50.094Z",
       "verifiedAt": "2026-11-29T16:51:12.526Z",
       "scheduledFor": "2026-12-05T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-05T11:01:10.067Z",
       "ctaExperimentId": "sheide-bag-metro-20261205-v5-20261130",
       "postPreviewSha256": "16f827ae75b2ebcd97673d0b5814e66b17ea198836fb8ec568dbef4d55634102",
       "creative": {
@@ -3174,8 +3190,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "05551f246524269e365f9e50",
-        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d"
-      }
+        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts (explicit native ID)",
+          "verifiedAt": "2026-12-06T03:01:42.679Z",
+          "accountId": "6ae161de384955d3b3ff194b",
+          "zernioPostId": "6b0c57fee4a0f7fdd233324c"
+        }
+      },
+      "platformPostUrl": "https://www.facebook.com/watch/?v=999282629472244"
     },
     {
       "content": {
@@ -3193,14 +3217,14 @@
       "accountId": "6ae16064ecf91092adba7d68",
       "accountUsername": "hskai.ru",
       "zernioPostId": "6b0c587957868dcf5db2ffec",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7715772937940258062",
+      "status": "published",
       "videoSha256": "b69d12dbbb59bef76a7f132c6df6015af50c4c88870ec023837a787b33b25151",
       "approvedVideoSha256": "b69d12dbbb59bef76a7f132c6df6015af50c4c88870ec023837a787b33b25151",
       "approvedAt": "2026-11-29T16:51:36.208Z",
       "verifiedAt": "2026-11-29T16:53:15.845Z",
       "scheduledFor": "2026-12-05T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-05T11:01:14.451Z",
       "ctaExperimentId": "sheide-bag-metro-20261205-tiktok-cta-v1",
       "postPreviewSha256": "82e39706300a619aca4a04ff556897ead9ed31bc8adfc6f1223a0eb7f6851fa3",
       "creative": {
@@ -3221,8 +3245,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "e5330252c6e265a9c41fa846",
-        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d"
-      }
+        "sourceCommit": "86c3e674c6ae65eb0b1d516e3068ecbadaaf7e3d",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts (explicit native ID)",
+          "verifiedAt": "2026-12-06T03:01:42.679Z",
+          "accountId": "6ae16064ecf91092adba7d68",
+          "zernioPostId": "6b0c587957868dcf5db2ffec"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@hskai.tj/video/7715772937940258062"
     },
     {
       "content": {
