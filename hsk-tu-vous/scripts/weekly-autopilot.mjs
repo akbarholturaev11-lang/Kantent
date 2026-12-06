@@ -149,8 +149,11 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
 
 /** The exact post JSON for the local Zernio publisher (caption = post.md up to its metadata footer). */
 export function postJson({ root = ROOT, date, language, platform }) {
-  if(platform==="threads"||(language==="ru"&&platform==="facebook"))
-    throw Error("New RU destination is not covered by weekly standing approval; exact owner preview required");
+  // Canonical route flags are authoritative; no hardcoded new-account denial.
+  const destinations=readJson(path.join(root,"content","publication-destinations.json")).videoDestinations;
+  const spec=destinations?.[language]?.platforms?.[platform];
+  if(!spec?.ownerAuthorized||spec.zernioPublishingAuthorized!==true||spec.weeklyStandingApproval===false)
+    throw Error("Destination is not covered by weekly standing approval; exact owner preview required");
   const calendar = readJson(path.join(root, "content", "calendar.json"));
   const autopilot = readJson(path.join(root, "content", "weekly-autopilot.json"));
   const item = calendar.items.find((entry) => entry.date === date);
@@ -206,6 +209,12 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
       const plan = weekPlan({ weekStart: opt("--week-start") ?? nextWeekStart(today) });
       if (args.includes("--json")) console.log(JSON.stringify(plan, null, 2)); else printPlan(plan);
+    } else if(command==="expert-duplicates"){
+      // Reuse the same deterministic plan after each verified primary receipt,
+      // not only on Sunday. No posting or reservation from this command.
+      const routes=readJson(path.join(ROOT,"content","publication-destinations.json"));
+      const ledger=readJson(path.join(ROOT,"content","feedback","publications.json"));
+      console.log(JSON.stringify({publicationAuthorized:false,proposals:expertDuplicateProposals({records:ledger.records,config:routes.expertDuplicateDestinations})},null,2));
     } else if(command==="expert-reservation"){
       const [id,date,evidenceFile]=args;
       if(!id||!date||!evidenceFile)throw Error("expert-reservation <id> <date> <verified-evidence.json>");
@@ -219,6 +228,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       const body = postJson({ date, language, platform });
       fs.writeFileSync(out, JSON.stringify(body, null, 1));
       console.log(`${out}: ${language}/${platform} ${body.scheduledFor}`);
-    } else throw Error("usage: plan [--week-start YYYY-MM-DD] [--json] | post-json <date> <language> <platform> <out.json>");
+    } else throw Error("usage: plan [--week-start YYYY-MM-DD] [--json] | expert-duplicates | post-json <date> <language> <platform> <out.json>");
   } catch (error) { console.error(`AUTOPILOT: ${error.message}`); process.exitCode = 1; }
 }

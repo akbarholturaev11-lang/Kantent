@@ -29,6 +29,7 @@ test("postJson strips the metadata footer and sets platform settings", () => {
     fs.writeFileSync(path.join(root, rel), typeof data === "string" ? data : JSON.stringify(data)); };
   write("content/calendar.json", { items: [{ id: "ep", date: "2026-11-23", topic: "T" }] });
   write("content/weekly-autopilot.json", { publishTimes: { default: { tg: { localTime: "16:00", timezone: "Asia/Dushanbe" } } } });
+  write("content/publication-destinations.json",{videoDestinations:{tg:{platforms:Object.fromEntries(["youtube","tiktok"].map(p=>[p,{ownerAuthorized:true,zernioPublishingAuthorized:true}]))}}});
   write("review/ep/tg/youtube/post.md", "Caption line\n#hsk\n\nМавзӯъ: meta");
   write("review/ep/tg/youtube/episode.json", { title: "Ю".repeat(150) });
   write("review/ep/tg/tiktok/post.md", "Other\n\nМавзӯъ: x");
@@ -68,9 +69,29 @@ test("packageDir maps an advertisement to review/promos/<id>/<lang>", () => {
   assert.equal(packageDir(root, "ad-x", "tg", "youtube"), path.join(root, "review", "promos", "ad-x", "tg", "youtube"));
 });
 
-test("weekly standing approval does not expand to new RU accounts",()=>{
- for(const platform of ["facebook","threads"])
-  assert.throws(()=>postJson({date:"2026-12-06",language:"ru",platform}),/not covered by weekly standing approval/);
+test("owner-enabled RU Facebook and Threads reuse the primary weekly schedule; unapproved routes fail closed",()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),"autopilot-new-accounts-"));
+ try{
+  const write=(rel,data)=>{const file=path.join(root,rel);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,typeof data==="string"||Buffer.isBuffer(data)?data:JSON.stringify(data));};
+  const real=JSON.parse(fs.readFileSync(new URL("../content/publication-destinations.json",import.meta.url),"utf8"));
+  write("content/publication-destinations.json",real);
+  write("content/calendar.json",{items:[{id:"ep",date:"2026-12-07",topic:"Fixture"}]});
+  write("content/weekly-autopilot.json",{publishTimes:{default:{ru:{localTime:"16:00",timezone:"Europe/Moscow"}}}});
+  const jpeg=Buffer.from([255,216,255,192,0,11,8,7,128,4,56,1,1,17,0,255,217]),coverSha256=createHash("sha256").update(jpeg).digest("hex");
+  write("review/ep/status.json",{platformPackages:Object.fromEntries(["facebook","threads"].map(platform=>[platform,{platform,coverSha256}]))});
+  for(const platform of ["facebook","threads"]){
+   assert.equal(real.videoDestinations.ru.platforms[platform].weeklyStandingApproval,true);
+   const dir="review/ep/"+platform+"/";
+   write(dir+"post.md","Caption\\n\\nТема: fixture".replaceAll("\\n","\n"));write(dir+"episode.json",{title:"Fixture"});write(dir+"cover.jpg",jpeg);
+   const body=postJson({root,date:"2026-12-07",language:"ru",platform});
+   assert.equal(body.content,"Caption");assert.equal(body.scheduledFor,"2026-12-07T21:00:00+08:00");assert.equal(body.coverSha256,coverSha256);
+   const blocked=structuredClone(real);blocked.videoDestinations.ru.platforms[platform].weeklyStandingApproval=false;
+   write("content/publication-destinations.json",blocked);
+   assert.throws(()=>postJson({root,date:"2026-12-07",language:"ru",platform}),/not covered by weekly standing approval/);
+   write("content/publication-destinations.json",real);
+  }
+  assert.throws(()=>postJson({root,date:"2026-12-07",language:"tg",platform:"threads"}),/not covered by weekly standing approval/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
 
 test("existing weekly plan proposes only a delayed identical RU Expert duplicate",async()=>{
