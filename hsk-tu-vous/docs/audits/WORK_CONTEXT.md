@@ -4,6 +4,32 @@
 
 This is the **one persistent task/handoff context file**. Update this file as part of each meaningful agent work session. It records progress and evidence, *not* a second source of production policy. Canonical sources: [root AGENTS](../../../AGENTS.md), [project AGENTS](../../AGENTS.md), [AI_RULES](../../AI_RULES.md), [WORKFLOW](../../content/WORKFLOW.md), [CURRENT_TASKS](CURRENT_TASKS.md), [full V1–V7 audit](KANTENT_FULL_TECHNICAL_AUDIT_V5_2026-11-05.md).
 
+## Active experience — read first
+
+Updated 2026-12-06: compact entry point; earlier evidence below is historical, not proof of today's runtime. Verify applicable fixes against current main before reuse. Do not copy all historic notes into chat. Search the relevant stable ID or symptom, then read only the referenced evidence. Keep one current entry per failure class; supersede a stale entry rather than adding a duplicate. Pending engineering work remains in [CURRENT_TASKS.md](CURRENT_TASKS.md); do not duplicate the task list here.
+
+### EXP-001 — saved audio provenance
+
+- Symptom: saved audio or checkpoint reused despite missing or mismatched integrity metadata.
+- Cause: legacy hashless audio acceptance in automatic reuse and incomplete checkpoint SHA verification.
+- Remedy: preserve existing bytes, require matching recorded SHA and current identity before reuse; use the existing resume path; never purchase a replacement merely because verification failed.
+- Evidence: historical code/regression verification, commit `4c2939afccc230f96d8673d21308cab0b4c05903`, [CI](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/42449569954); see detailed history below. Recheck current code before applying; not real-media QA.
+- Prevention: existing voice-import-state and voice-checkpoint regressions; add a targeted regression for any newly reproduced failure.
+- Status: historically verified; current runtime not revalidated by this entry.
+
+### EXP-002 — render failure status
+
+- Symptom: SFX subprocess failure left the package marked rendering.
+- Cause: SFX invocation outside the render error-status catch.
+- Remedy: inspect existing render-sfx-step helper and preserve the original error while recording render-failed.
+- Evidence: historical code and synthetic checks in the related work context below; revalidate actual revision before relying on it.
+- Prevention: existing render-sfx-step regressions cover success, nonzero exit, missing status and missing tool.
+- Status: historical regression evidence; current runtime not revalidated by this entry.
+
+### Entry and handoff contract
+
+For each meaningful run, update the applicable EXP-ID (or add a new unique EXP-ID only for a distinct failure): Symptom, Cause, Remedy, Evidence, Prevention, Status. Evidence must name the actual revision, test/run/result or artifact, or explicitly say unverified. If a fix is not verified, status is OPEN/conditional, never fixed. Record unresolved task IDs in CURRENT_TASKS; in the weekly report link the affected EXP-ID, PR/commit and exact next action, not copied rules. Keep this active index compact; move superseded detail into the historical sections without rewriting evidence. Record actual retry count, elapsed time and token usage if exposed in the existing weekly report; report unavailable metrics as unavailable, never estimate savings.
+
 ## User objective
 
 Continue fixing the most important, independently verified code bugs first: voice/audio preservation and first-take quality; one locale-bound spoken-cue timeline, visually truthful and synced graphics, real phone-size frame QA; unapproved RU/TG lesson/CTA bindings, PWA capture only from genuine current product; independent agent root-cause recovery without blind retries. Do **not** ask for permission at each technical failure when an authorized bounded fix is possible. Never invent a claim of successful render or provider voice audition.
