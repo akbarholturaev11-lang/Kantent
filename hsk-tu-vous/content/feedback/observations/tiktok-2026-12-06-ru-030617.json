@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "description": "Unmapped RU TikTok changed lifetime video reading; native ID verified, content identity unknown",
+  "collection": {
+    "collectedAt": "2026-12-06T03:06:17.737Z",
+    "window": "lifetime"
+  },
+  "observations": [
+    {
+      "platform": "tiktok",
+      "platformPostId": "7715061988715465985",
+      "accountId": "6ae16327a2845fbdb07e5ccb",
+      "accountUsername": "hskai.app",
+      "locale": null,
+      "publishedAt": "2026-12-03T13:00:59.000Z",
+      "observedAt": "2026-12-06T03:06:17.737Z",
+      "collectedAt": "2026-12-06T03:06:17.737Z",
+      "window": "lifetime",
+      "postUrl": "https://www.tiktok.com/@hskai.app/video/7715061988715465985?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "episodeId": null,
+      "contentType": null,
+      "content": null,
+      "videoSha256": null,
+      "series": null,
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b0d99c97287f801ee6ad346",
+      "providerRecordId": "6b1189e368a5f44e32f5e980",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 97,
+        "reach": 90,
+        "likes": 6,
+        "comments": 0,
+        "saves": 0,
+        "shares": 0,
+        "follows": null,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": null
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio",
+        "endpoint": "get_post_analytics + accounts_get_account_posts",
+        "accountId": "6ae16327a2845fbdb07e5ccb",
+        "syncedAt": "2026-12-06T01:13:51.730Z",
+        "syncedAtScope": "platform-dashboard-watermark",
+        "providerMetricUpdatedAt": null,
+        "syncStatus": "synced",
+        "providerRecordId": "6b1189e368a5f44e32f5e980",
+        "sourceUrl": "https://www.tiktok.com/@hskai.app/video/7715061988715465985?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+        "windowEvidence": null,
+        "attribution": null
+      }
+    }
+  ]
+}
