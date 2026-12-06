@@ -62,3 +62,5 @@ Approved/published snapshots and CTA histories remain untouchable. Any
 owner-selected visual edit invalidates old video and exact preview approval,
 but voice/caption timing is reusable if narration and its fingerprint stay
 unchanged. A planned draft's review MP4 is not social publication approval. Production was enabled by explicit owner authorization, not merely proposal tests; exact-final-preview approval remains mandatory.
+
+V2 supports explicit `--language=ru|tg` through the same language context as the MCP tool. V2 uses exact localized narration tokens and explicit Russian inflection stems, not arbitrary substring matches; Tajik context/action vocabulary lives in the existing intent registry. Repeated, negated, unsupported or unbound candidates are retained only for diagnosis; no moving subject is proposed until a unique authored beat is established. The legacy V1 default and automatic production applicator are unchanged.

@@ -12,7 +12,15 @@ const contains = (body, term) => normalized(body).includes(normalized(term));
 const allowed = new Set(visual.previewSupportedActions);
 const negativeWords = new Set(["не","нет","ни","никогда","нельзя","невозможно","без"]);
 
-function bestContext(episode, scene) {
+// V1 is historical. V2 uses actual tokens and explicitly configured
+// inflection stems, rather than substring matches such as чай in случай.
+const v2ContextMatch=(body,term,prefix=false)=>{
+  if(/^\p{Script=Han}+$/u.test(term))return contains(body,term);
+  const words=tokenize(body),tokens=tokenize(term);
+  if(!tokens.length)return false;
+  return words.some((_,i)=>tokens.every((token,k)=>prefix?words[i+k]?.startsWith(token):words[i+k]===token));
+};
+function bestContext(episode, scene, motionVersion=1) {
   const sources = [
     ["narration", scene.narration ?? ""],
     ["headline", scene.headline ?? ""],
@@ -22,25 +30,35 @@ function bestContext(episode, scene) {
   ];
   for (const [sourceField, body] of sources) {
     for (const context of registry.contexts) {
-      const found = context.terms.find(term => contains(body, term));
+      const isTajik=episode.languageCode==="tg-TJ";
+      const terms=motionVersion===2&&isTajik
+        ?[...context.v2TajikTerms??[],...context.terms.filter(term=>/^\p{Script=Han}+$/u.test(term))]
+        :context.terms;
+      const found=motionVersion===1?terms.find(term=>contains(body,term)):
+        terms.find(term=>v2ContextMatch(body,term))??
+          (!isTajik?context.v2RussianPrefixTerms?.find(term=>v2ContextMatch(body,term,true)):undefined);
       if (found) return {environmentId:context.id,sourceField,evidenceTerm:found,confidence:sourceField==="narration"?"narration-evidence":"review-required"};
     }
   }
   return {environmentId:"neutral",sourceField:"none",evidenceTerm:null,confidence:"review-required"};
 }
 
-function suggestedActionCandidates(scene, context) {
+function suggestedActionCandidates(scene, context,{motionVersion=1,locale="ru-RU"}={}) {
   const words=tokenize(scene.narration);
   const output=[];
   const warnings=[];
   for (const rule of registry.actions) {
     if(!allowed.has(rule.id)) continue;
     if(rule.needsContext && rule.needsContext !== context.environmentId) continue;
+    const forms=motionVersion===2&&locale==="tg-TJ"?(rule.v2TajikCueForms??[]):rule.cueForms;
+    const negation=motionVersion===2&&locale==="tg-TJ"?new Set(registry.policy.v2TajikNegationTokens):negativeWords;
     const matched=[];
     for(let i=0;i<words.length;i++) {
-      if(!rule.cueForms.includes(words[i])) continue;
+      if(!forms.includes(words[i])) continue;
       const preceding=words.slice(Math.max(0,i-2),i);
-      if(preceding.some(word=>negativeWords.has(word))){
+      const following=words.slice(i+1,i+3);
+      if(preceding.some(word=>negation.has(word))||
+         (motionVersion===2&&locale==="tg-TJ"&&following.some(word=>["нест","нестанд"].includes(word)))){
         warnings.push("Negated motion token excluded: "+words[i]);
         continue;
       }
@@ -54,8 +72,9 @@ function suggestedActionCandidates(scene, context) {
           other.id!==rule.id && other.hanzi.some(term=>hanzi.includes(term)));
       });
       const linkedIndex=matchingBeats.length===1 ? matchingBeats[0].index : null;
-      const needsAsset=rule.id==="show-blocked" && !contains(scene.narration,"бассейн")
-        && !contains(scene.narration,"закрыт");
+      const needsAsset=rule.id==="show-blocked" && (motionVersion===2
+        ?context.confidence!=="narration-evidence"
+        :!contains(scene.narration,"бассейн")&&!contains(scene.narration,"закрыт"));
       output.push({
         proposedAction:rule.id,
         proposedCueText:match.scriptToken,
@@ -77,10 +96,11 @@ function suggestedActionCandidates(scene, context) {
   return {actionCandidates:output, warnings};
 }
 
-function hasContrast(scene, includeLegacyId = false) {
+function hasContrast(scene, includeLegacyId = false, locale="ru-RU") {
   const sources = [scene.headline, scene.screenCaption, scene.narration];
   if (includeLegacyId) sources.unshift(scene.id);
-  return /contrast|сравни|разниц|≠/iu.test(sources.join(" "));
+  return /contrast|сравни|разниц|≠/iu.test(sources.join(" "))||
+    (locale==="tg-TJ"&&/муқоиса|фарқ/iu.test(sources.join(" ")));
 }
 
 function selectLegacyShot(scene, context, index, previous) {
@@ -97,11 +117,11 @@ function selectLegacyShot(scene, context, index, previous) {
 // Professional Motion V2 preview: preserve the existing registry and action
 // proposals. Framing is driven by actual scene intent, never an ID/index or
 // forced variation. This is not authorization to apply motion or infer cues.
-function selectV2Shot(scene, context, actionCandidates) {
-  const supported = actionCandidates.filter(candidate => candidate.assetSupported);
+function selectV2Shot(scene, context, actionCandidates,locale) {
+  const supported = actionCandidates;
   const hasActor = supported.some(candidate => candidate.subjectId === "traveler");
   const hasObject = supported.some(candidate => candidate.subjectId && candidate.subjectId !== "traveler");
-  if (hasContrast(scene)) return "split-contrast";
+  if (hasContrast(scene,false,locale)) return "split-contrast";
   if (hasActor) return "medium"; // leave room for the authored movement
   if (hasObject) return "object-focus";
   if (scene.kind === "vocabulary") return "closeup";
@@ -133,16 +153,19 @@ export function suggestSemanticShots(episode, {eligibility="planned", motionVers
   let previous=null;
   for(const [index,scene] of episode.scenes.entries()){
     if(scene.kind==="cta") continue;
-    const context=bestContext(episode,scene);
-    const {actionCandidates,warnings}=suggestedActionCandidates(scene,context);
-    const shotType=motionVersion===2
-      ? selectV2Shot(scene,context,actionCandidates)
-      : selectLegacyShot(scene,context,index,previous);
-    // V2 retains unsupported candidates for human diagnosis, but does not
-    // place their subjects or request camera movement in the proposed shot.
-    const shotCandidates=motionVersion===2?actionCandidates.filter(c=>c.assetSupported):actionCandidates;
-    if(motionVersion===2&&shotCandidates.length!==actionCandidates.length)
+    const context=bestContext(episode,scene,motionVersion);
+    const {actionCandidates,warnings}=suggestedActionCandidates(scene,context,{motionVersion,locale:episode.languageCode});
+    // A real spoken cue can still be ambiguous, unbound to a unique authored
+    // beat, or unsupported. Keep it visible for review without proposing motion.
+    const shotCandidates=motionVersion===2?actionCandidates.filter(c=>c.assetSupported&&!c.cueOccurrenceNeedsReview&&
+      c.suggestedBeatIndex!==null&&actionCandidates.filter(other=>other.suggestedBeatIndex===c.suggestedBeatIndex).length===1):actionCandidates;
+    if(motionVersion===2&&actionCandidates.some(c=>!c.assetSupported))
       warnings.push("Unsupported asset excluded from proposed shot; review the action candidate manually");
+    if(motionVersion===2&&actionCandidates.some(c=>c.assetSupported&&!shotCandidates.includes(c)))
+      warnings.push("Ambiguous or unbound action excluded from proposed shot; choose static framing until exact cue review");
+    const shotType=motionVersion===2
+      ? selectV2Shot(scene,context,shotCandidates,episode.languageCode)
+      : selectLegacyShot(scene,context,index,previous);
     const actorNeeded=shotCandidates.some(c=>c.subjectId==="traveler");
     const objectIds=[...new Set(shotCandidates.filter(c=>c.subjectId!=="traveler").map(c=>c.subjectId))];
     const shot={

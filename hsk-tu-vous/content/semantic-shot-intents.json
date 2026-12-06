@@ -13,7 +13,12 @@
         "плавать",
         "плавания"
       ],
-      "shotHint": "wide"
+      "shotHint": "wide",
+      "v2TajikTerms": [
+        "ҳавз",
+        "шиноварӣ"
+      ],
+      "v2RussianPrefixTerms": []
     },
     {
       "id": "transport-stop",
@@ -24,7 +29,15 @@
         "метро",
         "车站"
       ],
-      "shotHint": "wide"
+      "shotHint": "wide",
+      "v2TajikTerms": [
+        "автобус",
+        "истгоҳ",
+        "метро"
+      ],
+      "v2RussianPrefixTerms": [
+        "остановк"
+      ]
     },
     {
       "id": "cafe",
@@ -37,7 +50,16 @@
         "茶",
         "чашк"
       ],
-      "shotHint": "object-focus"
+      "shotHint": "object-focus",
+      "v2TajikTerms": [
+        "қаҳвахона",
+        "қаҳва",
+        "чой",
+        "пиёла"
+      ],
+      "v2RussianPrefixTerms": [
+        "чашк"
+      ]
     },
     {
       "id": "campus",
@@ -48,7 +70,15 @@
         "学校",
         "学生"
       ],
-      "shotHint": "wide"
+      "shotHint": "wide",
+      "v2TajikTerms": [
+        "мактаб",
+        "донишгоҳ"
+      ],
+      "v2RussianPrefixTerms": [
+        "школ",
+        "учеб"
+      ]
     },
     {
       "id": "home",
@@ -60,7 +90,11 @@
         "在家",
         "我的家"
       ],
-      "shotHint": "medium"
+      "shotHint": "medium",
+      "v2TajikTerms": [
+        "хона"
+      ],
+      "v2RussianPrefixTerms": []
     },
     {
       "id": "street",
@@ -73,7 +107,15 @@
         "街",
         "走路"
       ],
-      "shotHint": "medium"
+      "shotHint": "medium",
+      "v2TajikTerms": [
+        "кӯча",
+        "роҳ"
+      ],
+      "v2RussianPrefixTerms": [
+        "улиц",
+        "дорог"
+      ]
     }
   ],
   "actions": [
@@ -90,6 +132,10 @@
       "actor": true,
       "hanzi": [
         "来"
+      ],
+      "v2TajikCueForms": [
+        "меояд",
+        "омад"
       ]
     },
     {
@@ -104,6 +150,10 @@
       "actor": true,
       "hanzi": [
         "去"
+      ],
+      "v2TajikCueForms": [
+        "меравад",
+        "рафт"
       ]
     },
     {
@@ -117,6 +167,10 @@
       "actor": true,
       "hanzi": [
         "进"
+      ],
+      "v2TajikCueForms": [
+        "медарояд",
+        "даромад"
       ]
     },
     {
@@ -128,6 +182,10 @@
       "actor": true,
       "hanzi": [
         "出"
+      ],
+      "v2TajikCueForms": [
+        "мебарояд",
+        "баромад"
       ]
     },
     {
@@ -143,6 +201,9 @@
       "objectId": "pool-gate",
       "hanzi": [
         "不能"
+      ],
+      "v2TajikCueForms": [
+        "баста"
       ]
     }
   ],
@@ -153,6 +214,14 @@
     "requireHumanReviewForNegation": true,
     "avoidUniformCharacterDefault": true,
     "maxSuggestionsPerScene": 3,
-    "requireOwnerFinalPreview": true
+    "requireOwnerFinalPreview": true,
+    "v2TajikNegationTokens": [
+      "на",
+      "не",
+      "нест",
+      "нестанд",
+      "ҳеҷ",
+      "бе"
+    ]
   }
 }
