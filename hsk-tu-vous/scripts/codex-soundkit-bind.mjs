@@ -10,7 +10,7 @@ import path from "node:path";
 import {createHash} from "node:crypto";
 import {fileURLToPath} from "node:url";
 import {activeLanguage,languageSettings,withLanguage} from "./language-context.mjs";
-import {reviewDir} from "./lib.mjs";
+import {reviewDir,requireApprovedVoiceProfile} from "./lib.mjs";
 import {loadRegisteredReviewVoice} from "./render-platform-videos.mjs";
 import {loadValidCodexSoundKitDecision,soundKitTestPaths}
   from "./codex-soundkit-test.mjs";
@@ -58,7 +58,7 @@ export async function prepareSoundKitCuePlan(key,{
   if(episode.id!==brief.episodeId||episode.languageCode!==lang.languageCode||
      ["approved","published"].includes(episode.publishingStatus))
     throw Error("SoundKit P3 cannot rebind wrong locale or approved/published historical media");
-  const profile=JSON.parse(await fs.readFile(lang.voiceProfilePath,"utf8"));
+  const profile=await withLanguage(language,()=>requireApprovedVoiceProfile(episode.id,{allowPendingSample:false}));
   if(profile.status!=="approved"||
      episode.voiceProfileId!==profile.profileId||
      episode.voiceProvider!==profile.provider||

@@ -1,5 +1,6 @@
 /** P4, browser-safe REMOTION AUDIO ONLY TEST plan gate. NO implicit audio or API. */
 import {assertCueTimelineMatches} from "./cue-timeline.mjs";
+import {resolveExpertCutAnchors} from "./expert-presentation.mjs";
 export const SOUNDKIT_P4_MODE="TEST_ONLY";
 const SHA=/^[a-f0-9]{64}$/;
 const FILE=/^soundkit-p4-preview-[a-z0-9-]+\/[a-f0-9]{64}\.wav$/;
@@ -30,7 +31,8 @@ function assertBoundEffect(episode,timeline,selected){
      selected.startMs<scene.startMs||selected.startMs>=scene.endMs||
      selected.endFrame>Math.floor(scene.endMs*timeline.fps/1000))
     throw Error("SoundKit P4 word anchor is not the imported scene cue");
-  const resolved=(match.motionBeats??[]).find(b=>b.id===selected.eventId)
+  const anchors=episode.kind==="expert"?resolveExpertCutAnchors(scene,match,timeline,episode.languageCode):(match.motionBeats??[]);
+  const resolved=anchors.find(b=>b.id===selected.eventId)
     ??(selected.eventId===selected.sceneId+"-visual"?match.promoCue:null);
   if(!resolved||resolved.startFrame!==selected.startFrame||
      resolved.startMs!==selected.startMs||
@@ -39,7 +41,7 @@ function assertBoundEffect(episode,timeline,selected){
     throw Error("SoundKit P4 chosen visual cue does not equal an imported word event");
   // Do not trust the saved P3 deadline as the only limit. Recompute it
   // from the same real cue/scene/CTA boundaries used by the P3 binder.
-  const nextAnchor=(match.motionBeats??[]).filter(beat=>beat.startMs>resolved.startMs)
+  const nextAnchor=anchors.filter(beat=>beat.startMs>resolved.startMs)
     .reduce((end,beat)=>Math.min(end,beat.startMs),scene.endMs);
   const ctaStart=episode.scenes.find(s=>s.kind==="cta")?.startMs??scene.endMs;
   const safeEnd=Math.min(scene.endMs,nextAnchor,ctaStart,episode.audioDurationMs??scene.endMs);

@@ -5,7 +5,7 @@ import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {activeLanguage,languageSettings,withLanguage} from "./language-context.mjs";
-import {reviewDir} from "./lib.mjs";
+import {reviewDir,requireApprovedVoiceProfile} from "./lib.mjs";
 import {loadRegisteredReviewVoice} from "./render-platform-videos.mjs";
 import {loadValidCodexSoundKitDecision,soundKitTestPaths} from "./codex-soundkit-test.mjs";
 import {compileSoundKitCuePlan} from "./sound-kit-cue-plan.mjs";
@@ -79,7 +79,7 @@ export async function renderSoundKitTest(key,{
      ["approved","published"].includes(episode.publishingStatus))
     throw Error("SoundKit P4 source identity/locale/approval mismatch");
   assertCueTimelineMatches(episode,timeline,30);
-  const voiceProfile=JSON.parse(await fs.readFile(lang.voiceProfilePath,"utf8"));
+  const voiceProfile=await withLanguage(language,()=>requireApprovedVoiceProfile(episode.id,{allowPendingSample:false}));
   if(voiceProfile.status!=="approved"||voiceProfile.provider!==episode.voiceProvider||
      voiceProfile.profileId!==episode.voiceProfileId||voiceProfile.locale!==episode.languageCode)
     throw Error("SoundKit P4 requires approved real localized voice");

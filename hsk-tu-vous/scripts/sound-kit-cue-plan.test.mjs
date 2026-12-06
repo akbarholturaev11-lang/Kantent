@@ -231,3 +231,31 @@ test("SYNTHETIC: all 3 modes remain local data-only outputs",()=>{
     assert.equal(p.voiceSourceUnmodified,true);
   }
 });
+
+test("SYNTHETIC Expert sound binds only the non-initial editorial cut, not opening frame zero",async()=>{
+ const {makeSoundKitRenderPlan}=await import("./sound-kit-render-plan.mjs");
+ const f=fixture();
+ f.episode.id="expert-synthetic-soundkit";f.episode.kind="expert";f.episode.motionDesign=false;f.episode.motionDesignStyle="expert-editorial-v1";
+ f.episode.scenes.pop();
+ f.episode.captions=f.episode.captions.filter(w=>w.startMs<3500);
+ f.episode.audioDurationMs=3500;
+ for(const s of f.episode.scenes){
+  s.expertShots=s.motionBeats.map(b=>({id:b.id,cueText:b.cueText,action:"Editorial cut",focalSubject:b.id,assetPath:"lesson-art/"+f.episode.id+"/"+b.id+".jpg"}));
+  delete s.motionBeats;
+ }
+ f.episode.voiceTextHash=sha(f.episode.scenes.map(s=>s.narration.trim()).join("\n\n")+"\n");
+ f.timeline.episodeId=f.episode.id;f.timeline.voiceTextHash=f.episode.voiceTextHash;
+ f.timeline.wordCues=structuredClone(f.episode.captions);f.timeline.cueSource=cueTimelineSource(f.episode);
+ f.timeline.scenes=f.episode.scenes.map(s=>({sceneId:s.id,startMs:s.startMs,endMs:s.endMs,motionBeats:[],promoCue:null,
+   expertShots:resolveMotionBeats({...s,motionBeats:s.expertShots.map(x=>({...x,kind:"example"}))},f.episode.captions,30,f.episode.languageCode).map((x,i)=>({id:x.id,assetPath:x.assetPath,startFrame:i===0?0:x.localFrame}))}));
+ f.brief.episodeId=f.episode.id;f.brief.contentType="expert";f.decision.episodeId=f.episode.id;f.decision.contentType="expert";
+ for(let i=0;i<f.brief.scenes.length;i++)f.brief.scenes[i].visualEvents=authoredSoundEvents(f.episode.scenes[i],"expert");
+ const event=f.brief.scenes[1].visualEvents[0];assert.equal(event.eventId,"new-state");
+ Object.assign(f.decision.scenes[1],{eventId:event.eventId,visualEvidence:event.visualEvidence,narrationEvidence:"next"});
+ const bound=bind(f);assert.equal(bound.selected[0].startFrame,83);
+ const id=bound.selected[0].soundId,hash=bound.selected[0].assetSha256;
+ const staged={[id]:"soundkit-p4-preview-tests/"+hash+".wav"};
+ assert.equal(makeSoundKitRenderPlan(f.episode,f.timeline,bound,staged,{sceneCueVolume:0.08,beatCueVolume:0.09}).selected[0].startFrame,83);
+ f.timeline.scenes[1].expertShots[1].startFrame++;
+ assert.throws(()=>bind(f),/forged Expert cut/);
+});
