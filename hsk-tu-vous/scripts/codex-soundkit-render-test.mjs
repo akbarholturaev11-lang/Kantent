@@ -50,6 +50,14 @@ async function trustedFile(root,relative) {
     throw Error("SoundKit P4 file escapes approved source root");
   return real;
 }
+/** Preserve failed measurements for diagnosis, but never return a passing
+ * CLI result for a failed or missing objective peak measurement. */
+export async function saveSoundKitPeakReport(out,report){
+  await fs.writeFile(path.join(out,"p4-report.json"),JSON.stringify(report,null,2)+"\n",{flag:"wx"});
+  if(report.objectiveAudioPeakPassed!==true)
+    throw Error("SoundKit P4/P5 objective true-peak check failed; diagnostic report: "+path.join(out,"p4-report.json"));
+  return report;
+}
 export async function renderSoundKitTest(key,{
   language=activeLanguage(),platform="instagram",
 }={}) {
@@ -100,7 +108,7 @@ export async function renderSoundKitTest(key,{
   if(JSON.stringify(recomputed)!==JSON.stringify(prior))
     throw Error("SoundKit P4 stale P3 plan; rerun exact real-voice cue binding");
   const temp=await fs.mkdtemp(path.join(PUBLIC,"soundkit-p4-preview-"));
-  const out=path.join(soundFolder,"p4-preview",platform);
+  const outRoot=path.join(soundFolder,"p4-preview",platform);
   try {
     const stage={};
     for(const id of chosen){
@@ -111,7 +119,10 @@ export async function renderSoundKitTest(key,{
     }
     const soundKitRenderPlan=makeSoundKitRenderPlan(
       episode,timeline,prior,stage,visualSystem.sound);
-    await fs.mkdir(out,{recursive:true});
+    // Each attempt owns its own directory: an interrupted retry cannot
+    // leave a new MP4 beside a successful report from the previous attempt.
+    await fs.mkdir(outRoot,{recursive:true});
+    const out=await fs.mkdtemp(path.join(outRoot,"attempt-"));
     const propsFile=path.join(temp,"props.json");
     const video=path.join(out,"p4-audio-test.mp4");
     const motionKitPlan=await loadReviewMotionKitPlan({root,platform,episode,timeline});
@@ -150,8 +161,8 @@ export async function renderSoundKitTest(key,{
       objectiveAudioPeakPassed:audioMix.preview.ok,
       realListeningP5P6Required:true,
     };
-    await fs.writeFile(path.join(out,"p4-report.json"),JSON.stringify(report,null,2)+"\n");
-    return report;
+    publicationGuard();
+    return await saveSoundKitPeakReport(out,report);
   }finally{
     await fs.rm(temp,{recursive:true,force:true});
   }

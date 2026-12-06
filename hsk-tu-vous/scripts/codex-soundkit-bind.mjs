@@ -14,6 +14,7 @@ import {reviewDir} from "./lib.mjs";
 import {loadValidCodexSoundKitDecision,soundKitTestPaths}
   from "./codex-soundkit-test.mjs";
 import {compileSoundKitCuePlan} from "./sound-kit-cue-plan.mjs";
+import {assertUnpostedComparison} from "./publication-ledger.mjs";
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const sha=buf=>createHash("sha256").update(buf).digest("hex");
@@ -41,24 +42,10 @@ export async function prepareSoundKitCuePlan(key,{
   const {brief,decision}=await loadValidCodexSoundKitDecision(key,{language});
   const dir=withLanguage(language,()=>reviewDir(brief.episodeId));
   const realDir=platform==="shared"?dir:path.join(dir,"tiktok");
-  // The P3 plan is derived metadata, but even so do not create a new
-  // experimental variant for already owner-approved historical content.
-  for(const protectedDir of [dir,realDir]){
-    try {
-      await fs.access(path.join(protectedDir,"approval.json"));
-      throw Error("SoundKit P3 refuses owner-approved review package");
-    } catch(e) {
-      if(e.code!=="ENOENT")throw e;
-    }
-  }
-  for(const statusPath of [path.join(dir,"status.json"),path.join(realDir,"status.json")]){
-    try {
-      const status=JSON.parse(await fs.readFile(statusPath,"utf8"));
-      if(["owner-approved-for-zernio-publishing","zernio-published",
-          "zernio-scheduled","zernio-publication-processing"].includes(status.stage))
-        throw Error("SoundKit P3 cannot create test plans for approved/published historical packages");
-    }catch(e){if(e.code!=="ENOENT")throw e;}
-  }
+  // Reuse the same locale-wide guard as P4 and the motion comparison,
+  // including receipt, dispatch and approval history on other destinations.
+  const publicationGuard=()=>assertUnpostedComparison({root:ROOT,reviewRoot:dir,id:brief.episodeId,language});
+  publicationGuard();
   const episode=JSON.parse(await fs.readFile(path.join(realDir,"episode.json"),"utf8"));
   const timeline=JSON.parse(await fs.readFile(path.join(realDir,"cue-timeline.json"),"utf8"));
   if(episode.id!==brief.episodeId||episode.languageCode!==lang.languageCode||
@@ -92,6 +79,7 @@ export async function prepareSoundKitCuePlan(key,{
   const out=soundKitTestPaths(brief.episodeId,language);
   const filename=platform==="shared"?"cue-plan-shared.json":"cue-plan-tiktok.json";
   await fs.mkdir(out.dir,{recursive:true});
+  publicationGuard();
   await fs.writeFile(path.join(out.dir,filename),JSON.stringify(plan,null,2)+"\n");
   return {
     mode:"TEST_ONLY",phase:"P3_EXACT_CUE_BINDING",episodeId:brief.episodeId,

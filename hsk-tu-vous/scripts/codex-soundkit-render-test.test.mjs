@@ -4,7 +4,10 @@ import {createHash} from "node:crypto";
 import {cueTimelineSource} from "./cue-timeline.mjs";
 import {resolveMotionBeats} from "./motion-design-plan.mjs";
 import {compileMotionKitCuePlan} from "./motion-kit-cue-plan.mjs";
-import {loadReviewMotionKitPlan} from "./codex-soundkit-render-test.mjs";
+import {loadReviewMotionKitPlan,saveSoundKitPeakReport} from "./codex-soundkit-render-test.mjs";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 
 function fixture() {
   const scenes=[{
@@ -49,4 +52,19 @@ test("P4 MotionKit opt-in fails closed on a missing or stale review plan", async
   stale.scenes[0].beats[0].localFrame+=9;
   await assert.rejects(loadReviewMotionKitPlan({root:"/review",platform:"instagram",episode,timeline,env,
     readFile:reader(JSON.stringify(stale))}));
+});
+
+test("P4/P5 failed peak retains diagnostic evidence and fails the command, never overwrites a prior report",async()=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),"soundkit-peak-report-"));
+ try{
+  const failed={mode:"TEST_ONLY",objectiveAudioPeakPassed:false,audioMix:{preview:{truePeakDbtp:-0.5,maxTruePeakDbtp:-1,ok:false}},ownerApproved:false};
+  await assert.rejects(saveSoundKitPeakReport(root,failed),/objective true-peak check failed/);
+  assert.deepEqual(JSON.parse(await fs.readFile(path.join(root,"p4-report.json"),"utf8")),failed);
+  await assert.rejects(saveSoundKitPeakReport(root,{...failed,objectiveAudioPeakPassed:true}),{code:"EEXIST"});
+  const next=await fs.mkdtemp(path.join(root,"attempt-"));
+  const passed={...failed,objectiveAudioPeakPassed:true,audioMix:{preview:{truePeakDbtp:-1.2,maxTruePeakDbtp:-1,ok:true}}};
+  assert.deepEqual(await saveSoundKitPeakReport(next,passed),passed);
+  const unknown=await fs.mkdtemp(path.join(root,"attempt-"));
+  await assert.rejects(saveSoundKitPeakReport(unknown,{...failed,objectiveAudioPeakPassed:null}),/objective true-peak check failed/);
+ }finally{await fs.rm(root,{recursive:true,force:true});}
 });

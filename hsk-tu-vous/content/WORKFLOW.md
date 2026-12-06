@@ -107,7 +107,10 @@ voice profile, bound real word frames, validated Codex decision and every
 selected CC0 WAV SHA-256. Temporary audio files stage under ignored
 `public/soundkit-p4-preview-*/` and are removed even on render failure.
 P4 outputs only to
-`review/sound-design-tests/<id>/<ru|tg>/p4-preview/<platform>/`.
+`review/sound-design-tests/<id>/<ru|tg>/p4-preview/<platform>/attempt-*/`.
+Each attempt has its own MP4 and report. A failed objective true-peak check
+preserves its diagnostic report but exits nonzero; it is not a passing preview.
+P3 and P4 reuse the locale-wide existing publication-history guard.
 The candidate **replaces, never doubles** the old soft-cut/soft-tap cues;
 default Remotion output without P4 props keeps the original audio unchanged.
 Existing music remains optional according to the canonical tokens in
