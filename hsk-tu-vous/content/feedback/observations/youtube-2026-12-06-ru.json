@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "description": "Changed lifetime metrics with provider post timestamps",
+  "collection": {
+    "collectedAt": "2026-12-06T03:02:32.562Z",
+    "window": "lifetime"
+  },
+  "observations": [
+    {
+      "platform": "youtube",
+      "platformPostId": "VpA3W9IfQYw",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai_app",
+      "locale": null,
+      "publishedAt": "2026-12-03T13:00:02.000Z",
+      "observedAt": "2026-12-06T00:12:44Z",
+      "collectedAt": "2026-12-06T03:02:32.562Z",
+      "window": "lifetime",
+      "postUrl": "https://www.youtube.com/watch?v=VpA3W9IfQYw",
+      "episodeId": null,
+      "contentType": null,
+      "content": null,
+      "videoSha256": null,
+      "series": null,
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b0d9942c2b380e8dec20883",
+      "providerRecordId": "6b119279e80740b8e426f1d8",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 211,
+        "reach": null,
+        "likes": 2,
+        "comments": 0,
+        "saves": null,
+        "shares": null,
+        "follows": 0,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": 30
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio_RU",
+        "endpoint": "analytics_get_analytics",
+        "accountId": "6ac96e053f8f4ffc10b0655f",
+        "syncedAt": "2026-12-06T00:12:44Z",
+        "providerMetricUpdatedAt": "2026-12-06T00:12:44Z",
+        "syncStatus": "synced",
+        "providerRecordId": "6b119279e80740b8e426f1d8",
+        "sourceUrl": "https://www.youtube.com/watch?v=VpA3W9IfQYw",
+        "windowEvidence": null,
+        "query": {
+          "account_id": "6ac96e053f8f4ffc10b0655f",
+          "from_date": "2026-11-07",
+          "to_date": "2026-12-06",
+          "limit": 40,
+          "page": 1
+        },
+        "attribution": null
+      }
+    }
+  ]
+}
