@@ -66,8 +66,8 @@ export function planExpertSlots({calendar,policy,autopilot,destinations,language
   chosen.forEach(t=>reserve(t.account,t.time));
   out.push({date,contentId:row.id,stage:"proposal-only",targets:proposals});index++;
  }
- return {stage:"disabled-proposal-only",publicationAuthorized:false,primaryPriority:true,proposals:out,remainingUnassigned:pending.slice(index).filter(r=>!accounted.has(r.id)).length,
-  note:"Not a calendar reservation or publication approval. Reconcile live account schedules and verify the exact preview before activation. RU Facebook remains manual on its distinct verified account."};
+ return {stage:policy.productionEnabled===true&&policy.publicationEnabled===true?"enabled-proposal-only":"disabled-proposal-only",publicationAuthorized:false,primaryPriority:true,proposals:out,remainingUnassigned:pending.slice(index).filter(r=>!accounted.has(r.id)).length,
+  note:"Planning is read-only, not a calendar reservation or publication approval. Reconcile live account schedules and verify the exact preview. RU Facebook and Threads are not new primary Expert reservations."};
 }
 
 const nonempty=x=>typeof x==="string"&&x.trim().length>0;

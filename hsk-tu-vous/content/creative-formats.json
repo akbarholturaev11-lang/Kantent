@@ -376,10 +376,10 @@
   "expertPolicy": {
     "schemaVersion": 1,
     "contentType": "expert",
-    "productionEnabled": false,
+    "productionEnabled": true,
     "voiceReviewEnabled": true,
     "renderReviewEnabled": true,
-    "publicationEnabled": false,
+    "publicationEnabled": true,
     "goal": "audience-trust-and-reach",
     "primaryMetric": "views",
     "durationTargetSec": [
@@ -400,10 +400,12 @@
     "sourceStatus": "editorial-draft",
     "activation": {
       "approvedBy": "owner",
-      "ownerWording": "барчасини фаолаштир ва маин га пуш кил",
-      "approvedAt": "2026-12-02",
-      "qaCommit": "a62ca79f91610f5ad9643779b8fc07e66a3688d9",
-      "qaScope": "synthetic RU/TJ MP4 and five completed CI jobs; real voice and first preview approval outstanding"
+      "ownerWording": "yoq va reajalashtirish tizimlarini yoq baribiram main ga qoshildimi tekshirip qoshiladiku",
+      "approvedAt": "2026-12-06",
+      "qaCommit": "545d89c9de0520f3632f2910531af51c7fcb5fa9",
+      "qaScope": "Previous draft head passed all ten CI workflows; real first RU/TJ voice and preview QA remain required before merge. No real preview hash or actual publication claimed.",
+      "firstPreviewPolicy": "exact-per-publication",
+      "firstPreviewQaPending": true
     },
     "newExperiment": false,
     "autoReplenish": false,

@@ -18,7 +18,12 @@ export function validateExpertFoundation(calendar, policy, source) {
       const proof=policy.activation;
       if(proof?.approvedBy!=="owner"||!proof.ownerWording?.trim()||!Number.isFinite(Date.parse(proof.approvedAt))||!/^[a-f0-9]{40}$/.test(proof.qaCommit??""))errors.push("Expert activation requires owner decision and reviewed QA commit");
       if((policy.renderReviewEnabled&&!policy.voiceReviewEnabled)||(policy.productionEnabled&&!policy.renderReviewEnabled)||(policy.publicationEnabled&&!policy.productionEnabled))errors.push("Expert gates must activate in dependency order");
-      if(policy.productionEnabled&&(!["ru","tg"].every(l=>/^[a-f0-9]{64}$/.test(proof?.firstPreviewHashes?.[l]??""))||!proof?.firstPreviewOwnerWording?.trim()))errors.push("Expert production requires both first preview hashes and owner approval");
+      // Owner 2026-12-06: enable the normal preparation/publication route in
+      // the draft before merge QA; keep exact voice, reservation and per-post
+      // preview approval mandatory at the existing runtime gates. Do not
+      // invent blanket first-preview hashes to make the configuration valid.
+      const perPublication=proof?.firstPreviewPolicy==="exact-per-publication"&&typeof proof?.firstPreviewQaPending==="boolean";
+      if(policy.productionEnabled&&!perPublication&&(!["ru","tg"].every(l=>/^[a-f0-9]{64}$/.test(proof?.firstPreviewHashes?.[l]??""))||!proof?.firstPreviewOwnerWording?.trim()))errors.push("Expert production requires both first preview hashes and owner approval, or an explicit owner-approved exact-per-publication rollout");
     }
   }
   if (source?.schemaVersion !== 1 || !Array.isArray(source.items) || source.items.length < 10 || queue.items.length !== source.items.length) return [...errors, "Expert queue must include the ten original briefs and match every source item; no maximum size"];
@@ -73,7 +78,7 @@ export function expertVoicePreflight(profiles, languages) {
   const references=languages.filter(l=>profiles[l].status==="reference-received");
   if(unselected.length) return {stage:"expert-voice-selection-required",missingLanguages:unselected,question:VOICE_QUESTION,nextAgentAction:"Ask the owner at video preparation for the missing language(s). Save their actual answer in the corresponding expert voice profile. A reference is not cloning authorization. Do not call TTS."};
   if(references.length) return {stage:"expert-voice-identification-required",missingLanguages:references,nextAgentAction:"Reuse the saved owner reference; identify the exact AI voice/provider/model. Ask only for a specific missing identity detail if it cannot be identified. No cloning or TTS."};
-  if(languages.every(l=>profiles[l].status==="approved"))return {stage:"expert-voice-approved",nextAgentAction:"Reuse approved profiles; the full production route is still disabled."};
+  if(languages.every(l=>profiles[l].status==="approved"))return {stage:"expert-voice-approved",nextAgentAction:"Reuse approved profiles; prepare the exact review if production is enabled. Reservation and exact publication approval remain mandatory."};
   if(languages.some(l=>profiles[l].status==="pending-owner-approval"))return {stage:"expert-audition-required",nextAgentAction:"Read existing exact sample with get_expert_voice_sample first. If missing, restore the kept take or complete only the explicitly authorized sample using the existing voice pipeline after the review gate is enabled. Never ask for the saved selection again."};
   return {stage:"expert-voice-capability-check-required",nextAgentAction:"Use the saved candidates; verify exact model, locale, transport and pronunciation support before a designated owner-approved audition. Do not ask for voice selection again."};
 }

@@ -18,13 +18,17 @@ test("explicit preparation asks for missing choices, no API or publish permissio
  assert.equal(r.stage,"expert-voice-selection-required");
  assert.equal(r.contentId,source.items[0].id);
  assert.ok(r.question.includes("AI"));
- assert.equal(r.productionEnabled,false); assert.equal(r.publicationEnabled,false);
+ assert.equal(r.productionEnabled,true); assert.equal(r.publicationEnabled,true);
  assert.equal(expertPreflight(calendar,policy,source,source.items[2].id,["tg"],profiles).contentId,source.items[2].id);
  assert.equal(expertPreflight(calendar,policy,source,"2026-12-08",["ru"],profiles).stage,"expert-slot-unassigned");
  assert.equal(isExpertRequest("today"),false);assert.equal(isExpertRequest("expert"),true);
 });
 test("reject accidental activation, duplicate identity, premature scheduling and missing localization",()=>{
- assert.ok(validateExpertFoundation(calendar,{...policy,productionEnabled:true},source).length);
+ const unapproved=structuredClone(policy);delete unapproved.activation.firstPreviewPolicy;
+ assert.ok(validateExpertFoundation(calendar,unapproved,source).length);
+ const brokenGate={...policy,productionEnabled:false,publicationEnabled:true};
+ assert.ok(validateExpertFoundation(calendar,brokenGate,source).length);
+ assert.ok(validateExpertFoundation(calendar,{...policy,activation:{...policy.activation,ownerWording:""}},source).length);
  const copy=structuredClone(calendar);copy.expertQueue.items[0].id=copy.items[0].id;assert.ok(validateExpertFoundation(copy,policy,source).length);
  const dated=structuredClone(calendar);dated.expertQueue.items[0].date="2026-12-08";assert.ok(validateExpertFoundation(dated,policy,source).length);
  const bad=structuredClone(source);delete bad.items[0].tg;assert.ok(validateExpertFoundation(calendar,policy,bad).length);

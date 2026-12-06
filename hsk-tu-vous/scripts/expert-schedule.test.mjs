@@ -7,7 +7,7 @@ const calendar=read("calendar.json"),policy=read("creative-formats.json").expert
 const dates=calendar.items.slice(-3).map(x=>x.date),args={calendar,policy,autopilot,destinations,languages:["ru","tg"],dates,now:0,schedule:scheduledFor};
 test("proposal retains main calendar, separates accounts and respects existing manual Facebook",()=>{
  const before=JSON.stringify(calendar),result=planExpertSlots(args);assert.equal(JSON.stringify(calendar),before);
- assert.equal(result.publicationAuthorized,false);assert.equal(result.proposals.length,3);
+ assert.equal(result.stage,"enabled-proposal-only");assert.equal(result.publicationAuthorized,false);assert.equal(result.proposals.length,3);
  for(const p of result.proposals){assert.equal(p.stage,"proposal-only");assert.equal(p.targets.length,9);assert.equal(p.targets.find(t=>t.platform==="threads").auto,false);
   for(const t of p.targets){assert.ok(t.gapHours>=4&&t.gapHours<=6);assert.equal(t.scheduledFor.slice(0,10),p.date);}
   const shared=p.targets.filter(t=>t.platform==="facebook");assert.equal(shared.length,2);assert.notEqual(shared[0].accountKey,shared[1].accountKey);assert.equal(shared.find(t=>t.language==="ru").auto,false);
