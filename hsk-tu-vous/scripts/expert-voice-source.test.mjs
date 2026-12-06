@@ -30,12 +30,13 @@ test("canonical and localized sources bind brief and exact ID; no CTA or stale t
  assert.throws(()=>assertExpertSource({...ru,cta:"test"},row,brief,"ru"));assert.throws(()=>assertExpertSource({...ru,id:"expert-other"},row,brief,"ru"));
 });
 
-test("saved expert audition cannot be purchased again and full production remains disabled",()=>{
+test("saved Expert audition cannot be purchased again; approved profile works when production is enabled",()=>{
  const p=resolveExpertCandidate(choice,primary,"ru"),id="expert-x";
  const profile={...p,status:"approved",sampleEpisodeId:id,capabilityEvidence:{configHash:p.configHash,source:"test",finding:"test",checkedAt:"2026-12-02T00:00:00Z"},approval:{approvedBy:"owner",configHash:p.configHash,audioSha256:"a".repeat(64),captionsSha256:"b".repeat(64),ownerWording:"test fixture",approvedAt:"2026-12-02T00:00:00Z"}};
  const enabled={...policy,voiceReviewEnabled:true};
  assert.equal(requireExpertVoiceReview(profile,primary,"ru",id,enabled).profileId,p.profileId);
- assert.throws(()=>requireExpertVoiceReview(profile,primary,"ru","expert-other",enabled));
+ assert.equal(requireExpertVoiceReview(profile,primary,"ru","expert-other",enabled).profileId,p.profileId);
+ assert.throws(()=>requireExpertVoiceReview(profile,primary,"ru","expert-other",{...enabled,productionEnabled:false}));
  assert.throws(()=>assertNoExpertSampleRepurchase(profile,id));
  assert.doesNotThrow(()=>assertNoExpertSampleRepurchase(p,id));
 });

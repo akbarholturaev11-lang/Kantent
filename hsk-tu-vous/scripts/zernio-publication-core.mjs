@@ -18,13 +18,21 @@ export const APPROVAL_SENTENCES = Object.freeze({
 });
 
 export function validateApprovedIntent(raw, env = process.env, now = Date.now()) {
+  return validateIntent(raw,env,now,false);
+}
+/** Inspect an expired exact approval only to recover an existing local
+ * dispatch receipt. The returned intent cannot construct a new post. */
+export function validateHistoricalApprovalForReadback(raw,env=process.env){
+  return validateIntent(raw,env,Date.now(),true);
+}
+function validateIntent(raw,env,now,readbackOnly){
   if (!raw || typeof raw !== "object") throw Error("Missing publication approval intent.");
   const { runId, language, platform, mode, videoSha256, postSha256, confirmation } = raw;
   if (!INT.test(String(runId ?? ""))) throw Error("Review run_id must be a numeric GitHub Actions run ID.");
   let target;
   try {
-    target = zernioTargetAccount(language, platform, env);
-    assertZernioPublishingAuthorized(language, platform);
+    target = zernioTargetAccount(language, platform, env,raw.accountId);
+    assertZernioPublishingAuthorized(language, platform,raw.accountId);
   }
   catch (error) { throw Error("This language/platform target is disabled: " + error.message); }
   if (!["draft", "scheduled", "now"].includes(mode)) throw Error("Choose draft, scheduled or now.");
@@ -33,14 +41,14 @@ export function validateApprovedIntent(raw, env = process.env, now = Date.now())
   if (!SHA256.test(videoSha256 ?? "") || !SHA256.test(postSha256 ?? ""))
     throw Error("Owner must supply exact 64-character video and post preview SHA-256 hashes.");
   const content = String(raw.content ?? "");
-  if (content !== content.trim() || !content || content.length > (platform === "youtube" ? 5000 : 2200) ||
+  if (content !== content.trim() || !content || [...content].length > (platform === "youtube" ? 5000 : platform==="threads"?500:2200) ||
       /пакет готов к ручной проверке|баста барои баррасии дастӣ|package ready for manual review/iu.test(content)) {
     throw Error("Approved post caption is empty, contains internal review labels or exceeds target length.");
   }
   const scheduledFor = String(raw.scheduledFor ?? "");
   if (mode === "scheduled") {
     if (!LOCAL_TIME.test(scheduledFor) || !Number.isFinite(Date.parse(scheduledFor)) ||
-        Date.parse(scheduledFor) <= now + 20 * 60 * 1000)
+        (!readbackOnly&&Date.parse(scheduledFor) <= now + 20 * 60 * 1000))
       throw Error("Scheduled approval needs exact future Asia/Shanghai YYYY-MM-DDTHH:mm:ss+08:00, 20+ min ahead.");
     if (new Date(Date.parse(scheduledFor)).toLocaleString("sv-SE", { timeZone: "Asia/Shanghai", hour12: false }).replace(" ", "T") !== scheduledFor.slice(0,19))
       throw Error("Scheduled timestamp must match Asia/Shanghai local time.");
@@ -95,7 +103,7 @@ export function validateApprovedIntent(raw, env = process.env, now = Date.now())
     ...(cover ?? {}),
     videoSha256, postSha256, scheduledFor,
     // Never put an unverified untrusted publication mode in a render job.
-    publicationAuthorized: true, ownerExplicitlyConfirmed: true };
+    publicationAuthorized: !readbackOnly, ownerExplicitlyConfirmed: true };
 }
 
 // The common 5 MiB limit stays within all four platform cover limits.
@@ -132,7 +140,21 @@ export function assertCoverBytes(bytes, identity) {
   if(width!==1080 || height!==1920)throw Error("Cover must be a 1080 x 1920 JPEG.");
   return approved;
 }
+/** Validate actual ffprobe output before either existing transfer route
+ * stages an approved Threads MP4; file extension and planned frames are not proof. */
+export function validateThreadsVideoProbe(probe,bytes){
+ const streams=probe?.streams??[],video=streams.filter(s=>s.codec_type==="video"),audio=streams.filter(s=>s.codec_type==="audio");
+ const duration=Number(probe?.format?.duration),container=String(probe?.format?.format_name??"").split(",");
+ if(video.length!==1||audio.length!==1||video[0].codec_name!=="h264"||audio[0].codec_name!=="aac"||
+    !container.includes("mp4")||!Number.isFinite(duration)||duration<=0||duration>300||
+    !Number.isSafeInteger(bytes)||bytes<8000||bytes>1_000_000_000)
+   throw Error("Threads requires one MP4 H.264 video with AAC audio, actual duration up to 300 seconds and size up to 1 GB");
+ return true;
+}
+
 export function selectApprovedArtifact(manifest, approval) {
+  if(approval.target?.expertDuplicate || /^expert-/u.test(manifest?.episodeId??""))
+    throw Error("Expert must use its exact local CTA-free approval path, not the legacy CTA artifact publisher");
   if (manifest?.schemaVersion !== 1 || manifest?.published !== false ||
       manifest?.publicationAuthorized !== false ||
       manifest?.state !== "rendered-pending-owner-approval" ||
@@ -141,6 +163,9 @@ export function selectApprovedArtifact(manifest, approval) {
     throw Error("Untrusted or altered review manifest.");
   }
   const artifact = manifest.languages?.[approval.language]?.[approval.platform];
+  if(approval.platform==="threads"&&(!Number.isFinite(artifact?.durationSec)||artifact.durationSec>300||
+      !Number.isInteger(artifact?.bytes)||artifact.bytes>1_000_000_000))
+    throw Error("Threads requires a verified single video within the provider duration and size limits");
   if (!artifact || artifact.video !== approval.language + "/" + approval.platform + "/video.mp4" ||
       artifact.sha256 !== approval.videoSha256 ||
       artifact.postSha256 !== approval.postSha256 ||
@@ -161,6 +186,7 @@ export function selectApprovedArtifact(manifest, approval) {
 }
 
 export function publicationBody(approval, publicUrl, coverUrl) {
+  if(approval.publicationAuthorized!==true)throw Error("Readback-only or unapproved intent cannot create a post.");
   if (!/^https:\/\/media\.zernio\.com\/[^\s?#]+(?:\?[^\s#]+)?$/i.test(publicUrl))
     throw Error("Invalid Zernio public media URL; refuse post.");
   const body = {
@@ -184,7 +210,9 @@ export function publicationBody(approval, publicUrl, coverUrl) {
       body.platforms[0].platformSpecificData = { ...approval.settings, instagramThumbnail: url.toString() };
     else if (approval.platform === "tiktok") body.tiktokSettings.video_cover_image_url = url.toString();
     else if (["youtube", "facebook"].includes(approval.platform)) body.mediaItems[0].thumbnail = url.toString();
-    else throw Error("Unsupported cover platform.");
+    // Threads video payload has no documented custom-cover parameter.
+    // The local review cover remains hash-verified but is never submitted.
+    else if(approval.platform!=="threads")throw Error("Unsupported cover platform.");
   }
   if (approval.mode === "draft") body.isDraft = true;
   else if (approval.mode === "now") body.publishNow = true;
@@ -192,9 +220,14 @@ export function publicationBody(approval, publicUrl, coverUrl) {
   return body;
 }
 
+export function finalCoverDelivery(platform) {
+  return platform==="threads"?"review-only-not-platform-supported":"submitted-not-platform-verified";
+}
+
 export function deterministicPostKey(manifest, approval) {
   const data = [manifest.episodeId, approval.runId, approval.language, approval.platform,
-    approval.videoSha256, approval.postSha256, approval.content, approval.mode, approval.scheduledFor,JSON.stringify(approval.settings)].join("\n");
+    approval.videoSha256, approval.postSha256, approval.content, approval.mode, approval.scheduledFor,JSON.stringify(approval.settings),
+    ...(approval.target?.credentialGroup==="ru-facebook-threads"?[approval.target.accountId]:[])].join("\n");
   return "hsk-" + createHash("sha256").update(data).digest("hex").slice(0,56);
 }
 
@@ -242,7 +275,7 @@ export function parseZernioPostReply(value, approval) {
 }
 
 export function artifactAbsolutePath(root, relative) {
-  const allowed = /^[a-z]{2}\/(?:instagram|youtube|tiktok|facebook)\/(?:video\.mp4|post\.md|captions\.srt|cover\.jpg)$/;
+  const allowed = /^[a-z]{2}\/(?:instagram|youtube|tiktok|facebook|threads)\/(?:video\.mp4|post\.md|captions\.srt|cover\.jpg)$/;
   if (!allowed.test(relative)) throw Error("Unexpected artifact path");
   const resolved=path.resolve(root,relative);
   if (!resolved.startsWith(path.resolve(root)+path.sep))throw Error("Artifact escaped its root");

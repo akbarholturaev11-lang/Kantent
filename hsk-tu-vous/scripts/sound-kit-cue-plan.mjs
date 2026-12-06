@@ -8,6 +8,7 @@ import {createHash} from "node:crypto";
 import {assertCueTimelineMatches} from "./cue-timeline.mjs";
 import {resolveMotionBeats} from "./motion-design-plan.mjs";
 import {resolvePromoCue} from "./promo-visual.mjs";
+import {resolveExpertCutAnchors} from "./expert-presentation.mjs";
 import {authoredSoundEvents,validateCodexSoundKitDecision,SOUNDKIT_SILENCE}
   from "./codex-soundkit-selection.mjs";
 
@@ -65,12 +66,14 @@ function assertRealImportedTimeline(episode,timeline,audioBytes) {
 export function compileSoundKitCuePlan(episode,timeline,{
   brief,decision,audioBytes,assetHashes,platform="shared",
 }={}) {
-  if(!["shared","tiktok"].includes(platform))
-    throw Error("SoundKit P3 platform must be shared or tiktok");
+  if(!["shared","tiktok","instagram","threads"].includes(platform))
+    throw Error("SoundKit P3 unsupported voice route");
+  if(platform==="threads"&&episode.languageCode!=="ru-RU")throw Error("Threads is RU-only");
   assertRealImportedTimeline(episode,timeline,audioBytes);
   validateCodexSoundKitDecision(decision,brief);
   if(brief.episodeId!==episode.id||brief.languageCode!==episode.languageCode||
-     !["lesson","advertisement","series-part"].includes(brief.contentType)||
+     !["lesson","advertisement","series-part","expert"].includes(brief.contentType)||
+     (brief.contentType==="expert"&&(episode.kind!=="expert"||platform!=="shared"||episode.scenes.some(s=>s.kind==="cta")))||
      brief.productionEffectsEnabled!==false||
      !assetHashes||typeof assetHashes!=="object")
     throw Error("SoundKit P3 brief/voice/locale/platform identity mismatch");
@@ -111,8 +114,12 @@ export function compileSoundKitCuePlan(episode,timeline,{
     if(!sound||!visual||!SHA.test(sound.sha256??"")||
        assetHashes[sound.id]!==sound.sha256)
       throw Error("SoundKit P3 chosen sound has missing/mismatched audited asset bytes");
-    let resolved;
-    if(brief.contentType==="advertisement"){
+    let resolved,expertAnchors;
+    if(brief.contentType==="expert"){
+      expertAnchors=resolveExpertCutAnchors(scene,timed,timeline,episode.languageCode);
+      resolved=expertAnchors.find(b=>b.id===choice.eventId);
+      if(!resolved||resolved.cueText!==visual.cueText)throw Error("SoundKit P3 Expert effect needs an exact non-initial editorial cut");
+    }else if(brief.contentType==="advertisement"){
       if(!scene.promoVisual||scene.promoVisual.cueText!==visual.cueText)
         throw Error("SoundKit P3 promo cue text differs from actual approved product scene");
       const expected=resolvePromoCue(scene,timeline.wordCues,fps,episode.languageCode);
@@ -149,7 +156,7 @@ export function compileSoundKitCuePlan(episode,timeline,{
     if(startFrame!==resolved.startFrame)
       throw Error("SoundKit P3 start frame is not the real word cue frame");
     const allSpokenAnchors=brief.contentType==="advertisement"
-      ?[resolved]:timed.motionBeats;
+      ?[resolved]:(expertAnchors??timed.motionBeats);
     const nextAnchor=allSpokenAnchors
       .filter(b=>b.startMs>resolved.startMs)
       .map(b=>b.startMs).sort((a,b)=>a-b)[0]??scene.endMs;

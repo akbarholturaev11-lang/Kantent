@@ -30437,6 +30437,89 @@
             "meaning": "ПРОСТО • ЛЕГКО"
           }
         ]
+      },
+      "reviewVariant": {
+        "status": "approved",
+        "copySource": "platform",
+        "deliveryMode": "keyword-dm",
+        "keyword": "HSK",
+        "offerId": "hsk-ai-ru-shared-private-message-v1",
+        "productionEnabled": true,
+        "canonicalRussian": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+        "automationVerified": true,
+        "destinationVerified": true,
+        "publishingAuthorized": false,
+        "notes": "One shared production-enabled creative source for Instagram/Facebook; individual rendered previews remain review-only until exact approval. Existing Instagram review folder is the media owner; Facebook references that exact artifact. Separate verified destination evidence below; Facebook delivery confirmed by the owner on 2026-12-06; independent provider delivery counters remain zero.",
+        "sceneTemplate": {
+          "id": "cta",
+          "kind": "cta",
+          "captionStyleId": "pill",
+          "durationSec": 9,
+          "headline": "HSK → ЛИЧНЫЕ СООБЩЕНИЯ",
+          "screenCaption": "HSK → личные сообщения",
+          "editPlan": "One shared Instagram/Facebook lesson ending. Show only the neutral HSK comment and private-message instruction at the exact spoken cues. No platform logo, named messaging service, fake UI, delivery or install demonstration. Review the real frames before approving publication.",
+          "visualBeats": [
+            {
+              "hero": "HSK",
+              "actionIcon": "comment",
+              "syncCueText": "комментариях",
+              "motion": "reveal",
+              "transitionStyle": "type-reveal"
+            },
+            {
+              "hero": "HSK AI",
+              "actionIcon": "direct-message",
+              "syncCueText": "личные сообщения",
+              "motion": "slide",
+              "transitionStyle": "slide-match"
+            }
+          ]
+        },
+        "destinations": {
+          "instagram": {
+            "accountId": "6a411e989d9472faae10a430",
+            "username": "hskai.app",
+            "automationId": "6b0da248947330ebfd5040b0",
+            "matchMode": "exact",
+            "keyword": "HSK",
+            "trigger": "comment",
+            "active": true,
+            "configuredVerified": true,
+            "deliveryVerified": true,
+            "sent": 1,
+            "failed": 0,
+            "linkClicks": 1,
+            "linkTracking": true,
+            "downloadUrl": "https://hskai.app/download?utm_source=instagram&utm_medium=social&utm_campaign=bio",
+            "checkedAt": "2026-12-06"
+          },
+          "facebook": {
+            "accountId": "6b145428ebb2edc0b5789da6",
+            "username": "HSK AI",
+            "automationId": "6b1465988539c6cd1fe19456",
+            "matchMode": "word",
+            "keyword": "HSK",
+            "trigger": "comment",
+            "active": true,
+            "configuredVerified": true,
+            "deliveryVerified": false,
+            "ownerDeliveryConfirmation": {
+              "source": "owner-confirmation",
+              "confirmedAt": "2026-12-06",
+              "accountId": "6b145428ebb2edc0b5789da6",
+              "automationId": "6b1465988539c6cd1fe19456",
+              "keyword": "HSK",
+              "matchMode": "word",
+              "downloadUrl": "https://hskai.app/download?utm_source=facebook&utm_medium=social&utm_campaign=bio"
+            },
+            "sent": 0,
+            "failed": 0,
+            "linkClicks": null,
+            "linkTracking": false,
+            "downloadUrl": "https://hskai.app/download?utm_source=facebook&utm_medium=social&utm_campaign=bio",
+            "checkedAt": "2026-12-06"
+          }
+        }
       }
     },
     "tiktok": {
@@ -30623,6 +30706,47 @@
             "brandLogo": true
           }
         ]
+      },
+      "reviewVariant": {
+        "source": "platformVariants.instagram.reviewVariant",
+        "mediaOwner": "instagram",
+        "publishingAuthorized": false
+      }
+    },
+    "threads": {
+      "status": "approved",
+      "copySource": "platform",
+      "canonicalRussian": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
+      "deliveryMode": "post-text-link",
+      "postUrl": "https://hskai.app/download",
+      "destinationVerified": false,
+      "automationVerified": null,
+      "publishingAuthorized": true,
+      "notes": "Owner-approved RU lesson wording, exact-post preview required. Account and connection credential verified; native delivery still untested. No DM or profile detour; ads/series retain their existing ending; Expert stays CTA-free.",
+      "sceneTemplate": {
+        "id": "cta",
+        "kind": "cta",
+        "captionStyleId": "pill",
+        "durationSec": 7,
+        "headline": "HSK AI",
+        "screenCaption": "Ссылка в описании к видео",
+        "editPlan": "One central stage with HSK AI logo on the spoken HSK cue; on описании show the single label ССЫЛКА В ОПИСАНИИ. Actual clickable URL belongs in post text. No simulated Threads UI, taps, DM, profile or installation claims.",
+        "visualBeats": [
+          {
+            "hero": "HSK AI",
+            "brandLogo": true,
+            "motion": "reveal",
+            "syncCueText": "HSK",
+            "transitionStyle": "type-reveal"
+          },
+          {
+            "hero": "ССЫЛКА В ОПИСАНИИ",
+            "motion": "slide",
+            "syncCueText": "описании",
+            "transitionStyle": "slide-match"
+          }
+        ],
+        "cards": []
       }
     }
   },

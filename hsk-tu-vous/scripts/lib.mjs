@@ -12,7 +12,7 @@ import {
   buildCaptionSections,
   groupTimedCaptions,
 } from "./caption-utils.mjs";
-import { readCtaLab, validateCtaEpisode } from "./cta-lab.mjs";
+import { readCtaLab, validateCtaEpisode, ctaContextSnapshot } from "./cta-lab.mjs";
 import { assertCanonicalLessonSource, composeLessonCta } from "./episode-cta-assembly.mjs";
 import { decorateCanonicalLesson, compareAuthorialContent } from "./auto-storyboard.mjs";
 import { validateStoryboardScene } from "./storyboard-validation.mjs";
@@ -155,6 +155,31 @@ export function episodeContentHash(episode) {
   return createHash("sha256").update(JSON.stringify(content)).digest("hex");
 }
 
+/** An isolated Instagram candidate is bound to one exact shared lesson
+ * snapshot. Timing fields on the candidate may legitimately change on import;
+ * do not compare raw timed candidate scenes with the root to decide reuse. */
+export function assertInstagramReviewBase(base,candidate){
+  if(candidate?.ctaReviewOnly!==true||candidate.ctaPlatform!=="instagram"||
+     base?.id!==candidate.id||base.languageCode!==candidate.languageCode||
+     candidate.ctaReviewBaseHash!==episodeContentHash(base)||
+     JSON.stringify(base.contentIdentity)!==JSON.stringify(candidate.contentIdentity)||
+     ctaContextSnapshot(base).nonCtaContentHash!==ctaContextSnapshot(candidate).nonCtaContentHash)
+    throw Error("Instagram isolated review source changed or is unbound; prepare again from the verified shared lesson");
+  return true;
+}
+
+/** Every separately voiced CTA must keep the authored body of the same locale.
+ * Instagram additionally pins the exact original audio/timing snapshot. */
+export function assertSeparateCtaReviewBase(base,candidate,platform){
+  if(platform==="instagram")return assertInstagramReviewBase(base,candidate);
+  if(!["threads","tiktok"].includes(platform)||candidate?.ctaPlatform!==platform||
+     base?.id!==candidate.id||base.languageCode!==candidate.languageCode||
+     JSON.stringify(base.contentIdentity)!==JSON.stringify(candidate.contentIdentity)||
+     ctaContextSnapshot(base).nonCtaContentHash!==ctaContextSnapshot(candidate).nonCtaContentHash)
+    throw Error("Separate CTA review source changed or is unbound; prepare again from the verified shared lesson");
+  return true;
+}
+
 export async function invalidateReviewArtifacts(
   id,
   { narrationChanged = false } = {},
@@ -170,6 +195,7 @@ export async function invalidateReviewArtifacts(
     "motion-timeline.json",
     "promo-timeline.json",
     "cue-timeline.json",
+    "motion-kit-cue-plan.json",
     "approval.json",
   ];
   if (narrationChanged) files.push("tts-input.txt");

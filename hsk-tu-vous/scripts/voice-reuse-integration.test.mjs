@@ -22,6 +22,9 @@ test("direct voice generation reuses an intact imported take before loading API 
     await fs.writeFile(path.join(fixture, "scripts/git-freshness.mjs"), "export function requireFreshGitMain(){return {remoteMainSha:'fixture'}};\n");
     await fs.writeFile(path.join(fixture, "scripts/published-evidence.mjs"), "export function assertNotPreviouslyPublished(){return []};\n");
 
+    // This is a new synthetic review, not the actual historical post.
+    const ledgerFile=path.join(fixture,"content/feedback/publications.json");
+    await fs.writeFile(ledgerFile,JSON.stringify({schemaVersion:1,records:[]}));
     const item = await getCalendarItem("youdianr-vs-yidianr-price-20261111");
     let episode;
     await withLanguage("ru", async () => { episode = (await getPlannedEpisode(item.date)).episode; });
@@ -67,6 +70,13 @@ test("direct voice generation reuses an intact imported take before loading API 
     assert.deepEqual(await fs.readFile(audioPath), bytes);
     await assert.rejects(fs.access(path.join(review, "gemini-production")), { code: "ENOENT" });
     await assert.rejects(fs.access(path.join(review, "tts-input.txt")), { code: "ENOENT" });
+    await fs.writeFile(ledgerFile,JSON.stringify({schemaVersion:1,records:[{content:{id:episode.id,language:"ru"}}]}));
+    const protectedResult=spawnSync(process.execPath,[path.join(fixture,"scripts/generate-voice-gemini.mjs"),episode.id],{
+      cwd:fixture,encoding:"utf8",env:{...process.env,HSK_CONTENT_LANGUAGE:"ru",OPENROUTER_API_KEY:"",GEMINI_API_KEY:""}
+    });
+    assert.notEqual(protectedResult.status,0);
+    assert.match(protectedResult.stderr,/existing provider receipt/);
+    assert.deepEqual(await fs.readFile(audioPath),bytes);
   } finally {
     await fs.rm(fixture, { recursive: true, force: true });
   }

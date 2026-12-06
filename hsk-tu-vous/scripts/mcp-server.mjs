@@ -17,8 +17,12 @@ import { meaningVisualPreflight } from "./meaning-visual-preflight.mjs";
 import {prepareCodexMotionKitTestBrief} from "./codex-motionkit-test.mjs";
 import {prepareCodexSoundKitTestBrief} from "./codex-soundkit-test.mjs";
 import { suggestSemanticShots } from "./semantic-shot-adviser.mjs";
-import { CTA_PLATFORMS, getPlatformCtaStatus } from "./platform-cta.mjs";
-import { requirePlatformPackage, requireApprovedPlatformPackages } from "./platform-exports.mjs";
+import { CTA_PLATFORMS, getPlatformCtaStatus, usesSeparateCtaVoice, sharedPrivateMessageProductionEnabled } from "./platform-cta.mjs";
+import {enabledVideoPlatforms,expertDuplicateDestination} from "./video-credentials.mjs";
+import {expertDuplicateApprovalFilename} from "./expert-publication.mjs";
+import {keepVerifiedCtas} from "./cta-voice-library.mjs";
+import { requirePlatformPackage, requireApprovedPlatformPackages,materializeSharedPrivateMessagePackages } from "./platform-exports.mjs";
+import {connectedPublicationReceipt,summarizeLocalPublications,syncPublicationLedger} from "./publication-ledger.mjs";
 import {
   APPROVED_PUBLICATION_PLATFORMS,
   publicationScheduledFor,
@@ -34,7 +38,7 @@ import { verifiedPublishedRecords, confirmedPublishedIds, confirmedPublishedFor 
 import { requireFreshGitMain } from "./git-freshness.mjs";
 import { hasCurrentImportedVoice } from "./voice-import-state.mjs";
 import { activeLanguage, languageSettings, languageEnvironment, withLanguage, assertEpisodeLanguage } from "./language-context.mjs";
-import { requestedLanguages, prepareLanguagePackages } from "./bilingual-production.mjs";
+import { requestedLanguages, prepareLanguagePackages, prepareInstagramKeywordReview } from "./bilingual-production.mjs";
 import { confirmedPublishedInAllLanguages } from "./published-evidence.mjs";
 import * as z from "zod/v4";
 import {
@@ -43,7 +47,6 @@ import {
   getCalendarItemByDate,
   getEpisode,
   episodeContentHash,
-  narrationHash,
   getPlannedEpisode,
   getRunEpisodeByDate,
   synchronizeAutoStoryboard,
@@ -90,7 +93,7 @@ export const createServer = () => {
       "При написании новых учебных сценариев выбирайте структуру по content/creative-formats.json#storytellingPolicy и задаче ученика, а не по длине: никаких обязательных восьми блоков. Серии планируйте по content/calendar.json#seriesPolicy и content/WORKFLOW.md. Для новой двухчастной серии следуйте content/creative-formats.json#storytellingPolicy.seriesPartPolicy: обе части пишутся как одна связанная история, тизер части 1 подтверждён полной зарегистрированной частью 2, а каждая часть всё равно полностью решает свою учебную задачу; центральный CTA остаётся отдельным. " +
       "Для новых рисунков и действий читайте content/GRAPHIC_SCENES.md. Сценарий и рисунки пишет агент по content/WORKFLOW.md: Calendar Reserve для резерва, вызывающий AI-агент для ручного запроса; не используйте отдельную Gemini-модель сценариста. Используйте kind:graphic и декларативные nodes/tracks, когда готовых объектов недостаточно; автор обязан нарисовать смысловой кадр и привязать его к словам выбранного языка до озвучки. Смена метаданных не считается сменой видимого кадра. " +
       "Перед подготовкой нового HSK-урока читайте content/EDITING_SPEC.md и content/EPISODE_SCHEMA.md. Утверждённый формат выбирается из content/visual-system.json#lessonPresentation. Автор должен заполнить смысловые motionBeats каждой сцены (с visual.illustration и HSK AI cast для уроков с illustratedFormatFromDate; content/EDITING_SPEC.md#illustrated-glass-lesson-format) через update_production_plan до voice/render и зарегистрировать изменившийся CTA-контекст. Пошаговый порядок — runbook в начале content/WORKFLOW.md. Если prepare_today_video вернул action-plan-required, продолжайте планирование самостоятельно по указанным правилам и повторите подготовку после заполнения плана. " +
-      "На команду «Бугунги видеони тайёрла» вызывайте prepare_today_video: по умолчанию он подготавливает выбранный календарный материал (урок, рекламу или часть серии) на всех языках из content/languages.json и для каждого языка создаёт пакеты всех owner-authorized видео-площадок из content/publication-destinations.json: Instagram, YouTube, TikTok и Facebook. TikTok — отдельный голосовой пакет; не считайте язык готовым, пока не проверены все его четыре экспорта. Если на сегодня нет слота, берите ближайший следующий planned по timezone календаря и сообщайте дату; если его тоже нет, prepare_today_video вернёт authoring-required: напишите урок/рекламу на сегодняшний слот weeklySchedule по content/WORKFLOW.md §1.3, зарегистрируйте его в календаре и повторите. Если вернулся lesson-art-required, Codex сам генерирует кадры по брифу, регистрирует их и проходит review-lesson-art, затем повторите. Если вернулся meaning-visuals-required, Codex сам создаёт недостающий компонент смысла (запись лексикона, новую анимированную иконку или новую сцену паттерна) по review/<id>/meaning-visuals-codex-brief.md, добавляет его в библиотеку, проходит meaning-visual-check --strict и тесты, смотрит HSKAI-MeaningGallery, затем повторите. Явно названную дату обрабатывайте строго. Для чтения, редактирования, регистрации и approval версии указывайте language ru или tg; не подменяйте перевод, аудио или approval другим языком. До voice/render продолжайте авторство, если вернулся action-plan-required или незавершённый TikTok; partial/blocker сообщайте точно. После полного QA покажите один сгруппированный preview всех готовых RU/TJ × платформенных вариантов: точное видео, аккаунт, caption/hashtags, настройки/disclosure и собственное предложение времени для каждого аккаунта/площадки. Возьмите свежую статистику и активность из Zernio по процедуре content/WORKFLOW.md; если её не хватает, спросите конкретное решение о времени, не подставляйте общий слот. Один недвусмысленный ответ владельца может подтвердить весь показанный набор; пропущенные или заблокированные варианты не считать одобренными. После этого отдельно планируйте каждый одобренный пост, проверяйте Zernio GET/readback и сохраняйте ID. До такого подтверждения ничего не загружайте и не планируйте; команда не означает публикацию. Для точных CTA и аккаунтов читайте отдельные language CTA Lab и content/publication-destinations.json; Telegram остаётся текстом с изображением и никогда не получает видео. Перед видео вызывайте recommend_skills и читайте выбранный SKILL.md с content/SKILLS.md; обычный урок остаётся Remotion. Ovoz faqat tanlangan tilning voice-profile.json profilidan tayyorlanadi. modelDecisionRequired bo‘lsa egasining aniq model qarorisiz API chaqirmang; pending-owner-approval faqat designated sample uchun. Exact-token tekshiruvi va haqiqiy word timestamp saqlansin. Boshqa TTS/transkripsiya provayderiga o‘tmang. Har bir tilning to‘liq review paketini tekshiring; qisman natijani to‘liq deb aytmang. Use connected Zernio MCP only when exact account and accessible media URL are available; for Codex-local MP4 use the owner-only GitHub Actions handoff in AI_RULES.md, never the GitHub-render artifact route.",
+      "На команду «Бугунги видеони тайёрла» вызывайте prepare_today_video: по умолчанию он подготавливает выбранный календарный материал (урок, рекламу или часть серии) на всех языках из content/languages.json и для каждого языка создаёт пакеты всех owner-authorized видео-площадок из content/publication-destinations.json: Instagram, YouTube, TikTok и Facebook, а для RU также Threads. Новые уроки Instagram/Facebook используют один общий проверенный private-message MP4 с отдельными metadata и approvals; TikTok и RU Threads lesson имеют свои voice/cue packages. Не считайте язык готовым до проверки всех активных экспортов из canonical account map. Если на сегодня нет слота, берите ближайший следующий planned по timezone календаря и сообщайте дату; если его тоже нет, prepare_today_video вернёт authoring-required: напишите урок/рекламу на сегодняшний слот weeklySchedule по content/WORKFLOW.md §1.3, зарегистрируйте его в календаре и повторите. Если вернулся lesson-art-required, Codex сам генерирует кадры по брифу, регистрирует их и проходит review-lesson-art, затем повторите. Если вернулся meaning-visuals-required, Codex сам создаёт недостающий компонент смысла (запись лексикона, новую анимированную иконку или новую сцену паттерна) по review/<id>/meaning-visuals-codex-brief.md, добавляет его в библиотеку, проходит meaning-visual-check --strict и тесты, смотрит HSKAI-MeaningGallery, затем повторите. Явно названную дату обрабатывайте строго. Для чтения, редактирования, регистрации и approval версии указывайте language ru или tg; не подменяйте перевод, аудио или approval другим языком. До voice/render продолжайте авторство, если вернулся action-plan-required или незавершённый TikTok; partial/blocker сообщайте точно. После полного QA покажите один сгруппированный preview всех готовых RU/TJ × платформенных вариантов: точное видео, аккаунт, caption/hashtags, настройки/disclosure и собственное предложение времени для каждого аккаунта/площадки. Возьмите свежую статистику и активность из Zernio по процедуре content/WORKFLOW.md; если её не хватает, спросите конкретное решение о времени, не подставляйте общий слот. Один недвусмысленный ответ владельца может подтвердить весь показанный набор; пропущенные или заблокированные варианты не считать одобренными. После этого отдельно планируйте каждый одобренный пост, проверяйте Zernio GET/readback и сохраняйте ID. До такого подтверждения ничего не загружайте и не планируйте; команда не означает публикацию. Для точных CTA и аккаунтов читайте отдельные language CTA Lab и content/publication-destinations.json; Telegram остаётся текстом с изображением и никогда не получает видео. Перед видео вызывайте recommend_skills и читайте выбранный SKILL.md с content/SKILLS.md; обычный урок остаётся Remotion. Ovoz faqat tanlangan tilning voice-profile.json profilidan tayyorlanadi. modelDecisionRequired bo‘lsa egasining aniq model qarorisiz API chaqirmang; pending-owner-approval faqat designated sample uchun. Exact-token tekshiruvi va haqiqiy word timestamp saqlansin. Boshqa TTS/transkripsiya provayderiga o‘tmang. Har bir tilning to‘liq review paketini tekshiring; qisman natijani to‘liq deb aytmang. Use connected Zernio MCP only when exact account and accessible media URL are available; for Codex-local MP4 use the owner-only GitHub Actions handoff in AI_RULES.md, never the GitHub-render artifact route.",
     },
   );
 
@@ -282,7 +285,7 @@ export const createServer = () => {
       mode: z.enum(["now", "scheduled"]),
       timezone: z.literal("Asia/Shanghai"),
       scheduledFor: z.iso.datetime({ offset: true }).optional(),
-      platforms: z.array(publicationTargetSchema).min(1).max(4),
+      platforms: z.array(publicationTargetSchema).min(1).max(5),
     })
     .superRefine((intent, context) => {
       const platforms = intent.platforms.map((target) => target.platform);
@@ -313,8 +316,12 @@ export const createServer = () => {
       platform: z.enum(APPROVED_PUBLICATION_PLATFORMS),
       accountId: z.string().min(1).max(180),
       accountName: z.string().min(1).max(180),
-      postId: z.string().min(1).max(180).optional(),
+      postId: z.string().regex(/^[a-f0-9]{24}$/).optional(),
+      platformPostId: z.string().min(6).max(100).nullable().optional(),
       postUrl: z.string().url().optional(),
+      publishedAt: z.iso.datetime({offset:true}).optional(),
+      verifiedAt: z.iso.datetime({offset:true}).optional(),
+      resultVerifiedBy: z.enum(["Zernio posts_get","Zernio GET /v1/posts/{id}"]).optional(),
       status: z.enum(["published", "scheduled", "processing", "pending", "failed"]),
       scheduledFor: z.iso.datetime({ offset: true }).optional(),
     })
@@ -468,14 +475,14 @@ export const createServer = () => {
     {
       title: "Review semantic shot candidates without editing lesson files",
       description:
-        "P3 read-only suggestions: scene-specific environments, framing, and narration-supported action candidates. Never writes episodes, creates Gemini cues, changes CTA or permits publication. Human review plus imported word cue verification required.",
-      inputSchema: z.object({date: dateSchema}),
+        "P3 read-only suggestions: scene-specific environments, framing, and narration-supported action candidates. motionVersion=2 explicitly selects the opt-in Professional Motion V2 adviser, not a render or activation. Never writes episodes, creates Gemini cues, changes CTA or permits publication. Human review plus imported word cue verification required.",
+      inputSchema: z.object({date: dateSchema,motionVersion:z.union([z.literal(1),z.literal(2)]).optional()}),
     },
-    async ({date}) => withToolErrors(async () => {
+    async ({date,motionVersion=1}) => withToolErrors(async () => {
       const {item,episode} = await getPlannedEpisode(date);
       const status = await readStatus(item.id);
       const eligibility = item.status === "planned" ? status.stage : item.status;
-      return suggestSemanticShots(episode,{eligibility});
+      return suggestSemanticShots(episode,{eligibility,motionVersion});
     }),
   );
 
@@ -806,6 +813,7 @@ export const createServer = () => {
           episode.captions = [];
           episode.captionSource = "pending-gemini-generation";
           delete episode.audioSrc;
+          delete episode.audioSha256;
           delete episode.audioDurationMs;
           delete episode.sourceAudioDurationMs;
           delete episode.audioTrimAfterFrames;
@@ -955,7 +963,7 @@ export const createServer = () => {
 
   // Same exact-date preparation routine powers explicit and relative commands.
   // Gemini voice generation, import and rendering run automatically; nothing is published.
-  async function prepareReviewForDate(date) {
+  async function prepareReviewForDate(date,{instagramKeywordReview=false}={}) {
         // Provider-confirmed publication overrides the calendar's stale
         // "planned" status. Never re-render or re-publish the same post ID.
         const plannedItem = await getCalendarItemByDate(date);
@@ -1015,11 +1023,7 @@ export const createServer = () => {
           return { date, episodeId: item.id, reviewFolder: folder, motionKitTest, soundKitTest, ...meaning, publishing: "nothing was published" };
         }
         const voiceProfile = await requireApprovedVoiceProfile(item.id);
-        const needsVoice =
-          !episode.audioSrc ||
-          episode.voiceProfileId !== voiceProfile.profileId ||
-          episode.captionSource !== "gemini-word-timestamps" ||
-          !episode.captions?.length;
+        const needsVoice=!await hasCurrentImportedVoice(episode,voiceProfile,{projectRoot:PROJECT_ROOT});
         const stages = [];
         if (needsVoice) {
           const voice = await runScript("generate-voice-gemini.mjs", runItem.id);
@@ -1028,17 +1032,13 @@ export const createServer = () => {
         // Child renderer repeats the remote-main check immediately before rendering.
         const render = await runScript("render-episode.mjs", item.id);
         stages.push(render.script);
+        const separateErrors={};
         let tiktokError = null;
         try {
           const preparedTikTok = await runScript("prepare-tiktok-review.mjs", item.id);
           stages.push(preparedTikTok.script);
           const tiktokEpisode = await readJson(path.join(folder, "tiktok", "episode.json"));
-          const hasTikTokVoice =
-            tiktokEpisode.audioSrc &&
-            tiktokEpisode.voiceProfileId === voiceProfile.profileId &&
-            tiktokEpisode.voiceTextHash === narrationHash(tiktokEpisode) &&
-            tiktokEpisode.captionSource === "gemini-word-timestamps" &&
-            tiktokEpisode.captions?.length;
+          const hasTikTokVoice=await hasCurrentImportedVoice(tiktokEpisode,voiceProfile,{projectRoot:PROJECT_ROOT});
           if (!hasTikTokVoice) {
             const voice = await runScript(
               "generate-voice-gemini.mjs",
@@ -1053,23 +1053,44 @@ export const createServer = () => {
         } catch (error) {
           tiktokError = error.message;
         }
+        if(usesSeparateCtaVoice(episode,"threads")&&enabledVideoPlatforms(activeLanguage()).includes("threads")){
+          try{
+            stages.push((await runScript("prepare-tiktok-review.mjs",item.id,"--platform","threads")).script);
+            const threadsEpisode=await readJson(path.join(folder,"threads","episode.json"));
+            if(!await hasCurrentImportedVoice(threadsEpisode,voiceProfile,{projectRoot:PROJECT_ROOT}))
+              stages.push((await runScript("generate-voice-gemini.mjs",item.id,"--platform","threads")).script);
+            await keepVerifiedCtas({language:activeLanguage(),episodeId:item.id});
+            stages.push((await runScript("render-tiktok-review.mjs",item.id,"--platform","threads")).script);
+          }catch(error){separateErrors.threads=error.message;}
+        }
 
-        const renderedStatus = await readStatus(item.id);
+        let renderedStatus = await readStatus(item.id);
         const renderedEpisode = await readJson(path.join(folder, "episode.json"));
+        const sharedProduction=sharedPrivateMessageProductionEnabled(await readCtaLab(),renderedEpisode);
+        let instagramReview=null;
+        if(sharedProduction){
+          instagramReview=await prepareInstagramKeywordReview({requested:true,episode:renderedEpisode,folder,readJson,
+            runStage:async(script,...args)=>{stages.push((await runScript(script,item.id,...args)).script);}});
+          try{
+            if(instagramReview?.stage!=="ready-for-isolated-review")throw Error(instagramReview?.reason??"Missing shared review");
+            renderedStatus=await materializeSharedPrivateMessagePackages(renderedEpisode);
+          }catch(error){separateErrors.instagram=error.message;separateErrors.facebook=error.message;}
+        }
         const destinations = await readJson(
           path.join(PROJECT_ROOT, "content", "publication-destinations.json"),
         );
         const languageDestinations =
           destinations.videoDestinations?.[activeLanguage()]?.platforms ?? {};
-        const requiredPlatforms = APPROVED_PUBLICATION_PLATFORMS.filter(
+        const requiredPlatforms = enabledVideoPlatforms(activeLanguage()).filter(
           (platform) => languageDestinations[platform]?.ownerAuthorized === true,
         );
         const platformPackageErrors = {};
-        if (requiredPlatforms.length !== APPROVED_PUBLICATION_PLATFORMS.length) {
+        if (APPROVED_PUBLICATION_PLATFORMS.some(platform=>(platform!=="threads"||activeLanguage()==="ru")&&!requiredPlatforms.includes(platform))) {
           platformPackageErrors.destinationMap =
-            "The canonical destination map does not authorize all four configured video platforms for this language.";
+            "The canonical destination map lacks a configured locale-specific video review platform.";
         }
         for (const platform of requiredPlatforms) {
+          if(separateErrors[platform]){platformPackageErrors[platform]=separateErrors[platform];continue;}
           if (platform === "tiktok" && tiktokError) {
             platformPackageErrors[platform] = tiktokError;
             continue;
@@ -1081,19 +1102,25 @@ export const createServer = () => {
           }
         }
         const platformPackagesComplete = Object.keys(platformPackageErrors).length === 0;
+        if(!sharedProduction)instagramReview=platformPackagesComplete?await prepareInstagramKeywordReview({requested:instagramKeywordReview,
+          episode:renderedEpisode,folder,readJson,runStage:async(script,...args)=>{
+            stages.push((await runScript(script,item.id,...args)).script);
+          }}):null;
+        const complete=platformPackagesComplete&&instagramReview?.stage!=="blocked";
         return {
           date,
           episodeId: item.id,
-          stage: platformPackagesComplete ? "ready-for-review" : "partial",
+          stage: complete ? "ready-for-review" : "partial",
+          ...(instagramReview?{instagramKeywordReview:instagramReview}:{}),
           reviewFolder: folder,
           motionKitTest,
           soundKitTest,
           sourceRevision,
           files: {
-            video: path.join(folder, "video.mp4"),
-            subtitles: path.join(folder, "captions.srt"),
-            postText: path.join(folder, "post.md"),
-            script: path.join(folder, "episode.json"),
+            video: renderedStatus.platformPackages?.instagram?.video??(sharedProduction?null:path.join(folder,"video.mp4")),
+            subtitles: renderedStatus.platformPackages?.instagram?.captions??(sharedProduction?null:path.join(folder,"captions.srt")),
+            postText: renderedStatus.platformPackages?.instagram?.post??(sharedProduction?null:path.join(folder,"post.md")),
+            script: renderedStatus.platformPackages?.instagram?.episode??path.join(folder,"episode.json"),
             status: path.join(folder, "status.json"),
             platforms: renderedStatus.platformPackages,
           },
@@ -1101,9 +1128,9 @@ export const createServer = () => {
           stages,
           ...(platformPackagesComplete ? {} : { platformPackageErrors }),
           voiceApproval: { status: voiceProfile.status, sampleOnly: voiceProfile.status !== "approved" },
-          publishing: platformPackagesComplete
+          publishing: complete
             ? "manual-review-required; nothing was uploaded, scheduled or published"
-            : "blocked until every required language/platform export is complete; nothing was uploaded, scheduled or published",
+            : "partial review; complete requested outputs before approval; nothing was uploaded, scheduled or published",
         };
   }
 
@@ -1120,12 +1147,14 @@ export const createServer = () => {
     {
       title: "Prepare complete video package for a date",
       description:
-        "Defaults to Russian AND Tajik versions of the same dated calendar item (lesson, advertisement or series part). Each language gets its own source, voice profile, exact word cues and CTA, with separate review exports for every authorized Instagram, YouTube, TikTok and Facebook destination. TikTok has its own voice/cues. Reports missing translation, voice, action plans or platform exports; never calls a language complete until all four exports validate. language ru/tg selects one version. Nothing is uploaded, scheduled or published.",
-      inputSchema: z.object({ date: dateSchema, language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional() }),
+        "Defaults to Russian AND Tajik versions of the same dated calendar item (lesson, advertisement or series part). Each language gets its own source, voice profile, exact word cues and CTA; four TJ exports and five RU exports including Threads. TikTok and RU Threads lessons have separate voice/cues. Optional instagramKeywordReview=true creates the isolated shared Instagram/Facebook HSK-to-private-message lesson preview via the same existing CTA stages, never a publishable package. Reports missing translation, voice, action plans or requested exports. language ru/tg selects one version. Nothing is uploaded, scheduled or published.",
+      inputSchema: z.object({ date: dateSchema, language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional(), instagramKeywordReview:z.boolean().optional() }),
     },
-    async ({ date, language = "all", slot = "primary" }) => withToolErrors(async () => slot === "expert"
-      ? prepareExpertReview(date, requestedLanguages(language),(script,id)=>runScript(script,id))
-      : ({ date, ...await prepareLanguagePackages(requestedLanguages(language), () => prepareReviewForDate(date)) })),
+    async ({ date, language = "all", slot = "primary",instagramKeywordReview=false }) => withToolErrors(async () => {
+      if(slot==="expert"&&instagramKeywordReview)throw Error("Instagram keyword review applies only to lessons, never Expert");
+      return slot==="expert"?prepareExpertReview(date, requestedLanguages(language),(script,id)=>runScript(script,id))
+      : ({ date, ...await prepareLanguagePackages(requestedLanguages(language), () => prepareReviewForDate(date,{instagramKeywordReview})) });
+    }),
   );
 
   server.registerTool(
@@ -1133,11 +1162,12 @@ export const createServer = () => {
     {
       title: "Prepare today's HSK video or the next planned episode",
       description:
-        "For «Бугунги видеони тайёрла» / bugungi videoni tayyorla: prepare BOTH Russian and Tajik versions by default for the selected calendar item (lesson, advertisement or series part). Finish all four mapped video exports per language: Instagram, YouTube, TikTok and Facebook; TikTok needs its separately voiced package. Skip an episode only when all requested languages have verified publication evidence. If no eligible today slot exists, use the nearest future planned slot and disclose its date; if none exists it returns stage authoring-required: author today's weeklySchedule slot (content/WORKFLOW.md §1.3), register it, and call again. An illustrated lesson returns stage lesson-art-required until Codex has generated and the review service has passed its frames. A professional-motion lesson returns stage meaning-visuals-required (brief review/<id>/meaning-visuals-codex-brief.md) until Codex has built and added every missing meaning visual to the library. Return ready only when every required language/platform package validates; otherwise return partial/blocked with exact missing outputs. Nothing is uploaded, scheduled or published. After QA, workflow requires one grouped exact-preview bundle, fresh account/platform timing evidence, owner confirmation, then a separate verified schedule per approved target.",
-      inputSchema: z.object({ language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional() }),
+        "For «Бугунги видеони тайёрла» / bugungi videoni tayyorla: prepare BOTH Russian and Tajik versions by default for the selected calendar item (lesson, advertisement or series part). Finish the four core exports for TJ and five for RU including Threads; TikTok and RU Threads lessons use their separately voiced ending. Optional instagramKeywordReview=true creates a single non-publishable Instagram/Facebook HSK-to-private-message lesson preview. Skip an episode only when all requested languages have verified publication evidence. If no eligible today slot exists, use the nearest future planned slot and disclose its date; if none exists it returns stage authoring-required: author today's weeklySchedule slot (content/WORKFLOW.md §1.3), register it, and call again. An illustrated lesson returns stage lesson-art-required until Codex has generated and the review service has passed its frames. A professional-motion lesson returns stage meaning-visuals-required (brief review/<id>/meaning-visuals-codex-brief.md) until Codex has built and added every missing meaning visual to the library. Return ready only when every required language/platform package validates; otherwise return partial/blocked with exact missing outputs. Nothing is uploaded, scheduled or published. After QA, workflow requires one grouped exact-preview bundle, fresh account/platform timing evidence, owner confirmation, then a separate verified schedule per approved target.",
+      inputSchema: z.object({ language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional(), instagramKeywordReview:z.boolean().optional() }),
     },
-    async ({ language = "all", slot = "primary" }) =>
+    async ({ language = "all", slot = "primary",instagramKeywordReview=false }) =>
       withToolErrors(async () => {
+        if(slot==="expert"&&instagramKeywordReview)throw Error("Instagram keyword review applies only to lessons, never Expert");
         const languages = requestedLanguages(language);
         if (slot === "expert") return prepareExpertReview("today",languages,(script,id)=>runScript(script,id));
         let resolved;
@@ -1150,7 +1180,7 @@ export const createServer = () => {
           return { stage: "authoring-required", ...error.authoring, nextAgentAction: error.message,
             procedure: "content/WORKFLOW.md §1.3", publishing: "nothing was published" };
         }
-        const prepared = await prepareLanguagePackages(languages, () => prepareReviewForDate(resolved.selectedDate));
+        const prepared = await prepareLanguagePackages(languages, () => prepareReviewForDate(resolved.selectedDate,{instagramKeywordReview}));
         return {
           ...prepared,
           requestedDate: resolved.requestedDate,
@@ -1192,9 +1222,11 @@ export const createServer = () => {
         const { episode } = await currentEpisode(date);
         const ctaValidation = validateCtaEpisode(episode, await readCtaLab());
         const platformPackageErrors = {};
-        for (const platform of Object.keys(status.platformPackages ?? {})) {
+        // A missing registration cannot be a complete current package.
+        for (const platform of enabledVideoPlatforms(activeLanguage())) {
           try {
-            await requirePlatformPackage(episode, status, platform);
+            if(!status.platformPackages?.[platform])throw Error(platform+" export registration is missing");
+            await requirePlatformPackage(episode, status, platform,{requireCover:true});
           } catch (error) {
             platformPackageErrors[platform] = error.message;
           }
@@ -1251,7 +1283,12 @@ export const createServer = () => {
         return {
           canonicalSource: "content/cta-lab.json",
           variants: (platform ? [platform] : CTA_PLATFORMS).map(
-            (name) => getPlatformCtaStatus(lab, name),
+            (name) => {
+              const state=getPlatformCtaStatus(lab,name);
+              if(["instagram","facebook"].includes(name)&&lab.platformVariants.instagram.reviewVariant?.productionEnabled===true)
+                return {...state,lesson:{...getPlatformCtaStatus(lab,name,{reviewOnly:true}),productionEnabled:true,publicationRequiresExactReview:true},note:"Default fields describe the legacy/internal or non-lesson route; lesson fields describe the active common private-message creative."};
+              return state;
+            },
           ),
           note: "The normal render produces every authorized language-matched destination package: shared-voice platforms reuse one lesson render and receive cue-synced CTA endings; TikTok keeps its dedicated spoken AI-install-help ending with hskai.app on every new video type. Each destination is bound to its exact exported file, CTA registration and owner-approved preview. Telegram receives text updates only.",
         };
@@ -1800,12 +1837,18 @@ export const createServer = () => {
 
   server.registerTool("approve_expert_video_package",{
     title:"Approve exact Expert preview (no upload)",
-    description:"Only after explicit owner approval of every displayed Expert video/cover/caption/account/time hash. Expert gates remain disabled until integration QA. No standing weekly approval, no API upload.",
+    description:"Only after explicit owner approval of every displayed Expert video/cover/caption/account/time hash. Expert route is enabled; actual voice, reservation and exact preview must pass QA before publishing. No standing weekly approval, no API upload.",
     inputSchema:z.object({contentId:z.string().regex(/^expert-[a-z0-9-]+$/),language:z.enum(["ru","tg"]),publicationIntent:publicationIntentSchema,exactExpertPreview:z.record(z.string(),z.object({contentVersionId:z.string(),endingPolicy:z.literal("no-cta"),contentHash:z.string(),baseContentHash:z.string(),videoSha256:z.string(),postSha256:z.string(),captionsSha256:z.string(),coverSha256:z.string(),caption:z.string(),accountId:z.string(),scheduledFor:z.string()}))}),
   },async({contentId,language,publicationIntent,exactExpertPreview})=>withToolErrors(()=>withLanguage(language,async()=>{
     const {episode}=await getEpisode(contentId,{seed:false,requireEditorialReview:true});
     if(episode.kind!=="expert")throw Error("Expected exact Expert identity");
     const result=await runScript("approve-package.mjs",contentId,JSON.stringify({...publicationIntent,exactExpertPreview}));
+    const duplicate=publicationIntent.platforms.filter(t=>expertDuplicateDestination(language,t.platform,t.accountId));
+    if(duplicate.length){
+      const approvals=await Promise.all(duplicate.map(t=>readJson(path.join(reviewDir(contentId),"approvals",
+        expertDuplicateApprovalFilename(exactExpertPreview[t.platform].contentVersionId,t.platform,t.accountId)))));
+      return {contentId,language,approvals,log:result.log,publishing:"nothing uploaded or published"};
+    }
     return {contentId,language,approval:await readJson(path.join(reviewDir(contentId),"approval.json")),log:result.log,publishing:"nothing uploaded or published"};
   })));
 
@@ -1852,10 +1895,10 @@ export const createServer = () => {
     {
       title: "Record a Zernio publishing result",
       description:
-        "After an owner-approved Zernio create/schedule call succeeds, records the returned post ID, account, URL, status, and scheduled time in the dated review package. It never calls Zernio or publishes by itself. Use the same post ID to update a scheduled/processing result later; do not record a new ID for the same package/platform/account.",
+        "After an owner-approved Zernio create/schedule AND actual posts_get readback, record the returned post ID, account, provider status, verifiedAt, resultVerifiedBy, exact scheduledFor when scheduled, publishedAt when published, and native platformPostId only if returned. No inferred GET evidence. Saves the existing local registry and syncs verified mappings; never calls Zernio or publishes. Record each result independently, use the same post ID on later readback.",
       inputSchema: z.object({
         date: dateSchema,
-        platforms: z.array(publicationResultSchema).min(1).max(4),
+        platforms: z.array(publicationResultSchema).min(1).max(5),
       }),
     },
     async ({ date, platforms }) =>
@@ -1893,13 +1936,12 @@ export const createServer = () => {
           if (error?.code !== "ENOENT") throw error;
           publications = { schemaVersion: 1, episodeId: item.id, records: [] };
         }
+        if(publications.schemaVersion!==1||!Array.isArray(publications.records)||publications.records.some(r=>!Array.isArray(r.platforms)))
+          throw Error("Invalid local publication ledger; reconcile first");
+        const allResults=publications.records.flatMap(entry=>entry.platforms);
         let record = publications.records.find(
           (entry) => entry.contentHash === status.contentHash,
         );
-        if (!record && platforms.length !== approvedTargets.length)
-          throw new Error(
-            "Initial Zernio results must cover every platform in the approved preview.",
-          );
         if (!record) {
           record = {
             contentHash: status.contentHash,
@@ -1921,7 +1963,7 @@ export const createServer = () => {
           );
           if (!target)
             throw new Error("The Zernio result account is not part of the approved preview.");
-          const existing = record.platforms.find(
+          const existing = allResults.find(
             (entry) =>
               entry.platform === result.platform &&
               entry.accountId === result.accountId,
@@ -1953,63 +1995,35 @@ export const createServer = () => {
         if (!publications.records.includes(record))
           publications.records.push(record);
         for (const result of platforms) {
-          const existing = record.platforms.find(
-            (entry) =>
-              entry.platform === result.platform &&
-              entry.accountId === result.accountId,
-          );
-          if (
-            existing?.postId &&
-            result.postId &&
-            existing.postId !== result.postId
-          )
-            throw new Error("A different Zernio post ID is already recorded for this package and account.");
-          const savedResult = {
-            ...result,
-            contentIdentity: episode.contentIdentity,
-            ...(approval.platformPackages?.[result.platform] ? {
-              contentHash: approval.platformPackages[result.platform].contentHash,
-              ctaExperimentId: approval.platformPackages[result.platform].ctaExperimentId,
-              video: approval.platformPackages[result.platform].video,
-              videoSha256: approval.platformPackages[result.platform].videoSha256,
-            } : {}),
-            ...(approval.publicationIntent.mode === "scheduled" &&
-            !result.scheduledFor
-              ? { scheduledFor: publicationScheduledFor(approval.publicationIntent, result.platform) }
-              : {}),
-            updatedAt: new Date().toISOString(),
-          };
-          if (existing)
-            Object.assign(existing, savedResult);
+          const existing=allResults.find(entry=>entry.platform===result.platform&&entry.accountId===result.accountId);
+          const target=approvedTargets.find(entry=>entry.platform===result.platform&&entry.accountId===result.accountId);
+          const savedResult=connectedPublicationReceipt({result,target,approval,exported:approval.platformPackages?.[result.platform],
+            contentIdentity:episode.contentIdentity,existing});
+          if(existing)Object.assign(existing,savedResult);
           else record.platforms.push(savedResult);
         }
         record.updatedAt = new Date().toISOString();
         publications.updatedAt = record.updatedAt;
         await writeJson(publicationsPath, publications);
 
-        const statuses = record.platforms.map((entry) => entry.status);
-        const stage = statuses.every((value) => value === "published")
-          ? "zernio-published"
-          : statuses.every((value) => value === "scheduled")
-            ? "zernio-scheduled"
-            : statuses.some((value) => value === "processing" || value === "pending")
-              ? "zernio-publication-processing"
-              : statuses.every((value) => value === "failed")
-                ? "zernio-publication-failed"
-                : "zernio-publication-partial";
+        const {stage,publicationRecords}=summarizeLocalPublications(publications,status.platformPackages);
         await writeStatus(item.id, {
           ...status,
           stage,
-          publicationRecords: record.platforms,
+          publicationRecords,
           updatedAt: record.updatedAt,
         });
         episode.publishingStatus = stage;
         await writeJson(filePath, episode);
+        let ledger;
+        try{ledger=syncPublicationLedger({dirs:[folder],write:true});}
+        catch(error){ledger={error:error.message,needsReconciliation:true};}
         return {
           date,
           episodeId: item.id,
           status: await readStatus(item.id),
           publications,
+          ledger,
           message: "Zernio natijasi joriy video versiyasiga biriktirildi.",
         };
       }),

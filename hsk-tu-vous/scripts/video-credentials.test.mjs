@@ -92,7 +92,7 @@ test("bounded Gemini fallback happens only on permitted failed standalone reques
 });
 
 test("owner-authorized social destinations stay mapped to the correct language and account", () => {
-  assert.deepEqual(enabledVideoPlatforms("ru"), ["instagram", "youtube", "tiktok", "facebook"]);
+  assert.deepEqual(enabledVideoPlatforms("ru"), ["instagram", "youtube", "tiktok", "facebook", "threads"]);
   assert.deepEqual(enabledVideoPlatforms("tg"), ["instagram", "youtube", "tiktok", "facebook"]);
   assert.throws(() => enabledVideoPlatforms("zh"));
   const env = {
@@ -100,17 +100,17 @@ test("owner-authorized social destinations stay mapped to the correct language a
     ZERNIO_RU_YOUTUBE_ACCOUNT_ID: "6ac96e053f8f4ffc10b0655f",
     ZERNIO_TG_INSTAGRAM_ACCOUNT_ID: "6ae0f16205fd6f5357f8503d",
     ZERNIO_TG_YOUTUBE_ACCOUNT_ID: "6ae160123787e4c71b522d64",
-    ZERNIO_RU_FACEBOOK_ACCOUNT_ID: "6ae161de384955d3b3ff194b",
+    ZERNIO_RU_FACEBOOK_ACCOUNT_ID: "6b145428ebb2edc0b5789da6",
     ZERNIO_TG_FACEBOOK_ACCOUNT_ID: "6ae161de384955d3b3ff194b",
   };
   assert.equal(zernioTargetAccount("ru", "youtube", env).accountId, env.ZERNIO_RU_YOUTUBE_ACCOUNT_ID);
   assert.equal(zernioTargetAccount("ru", "youtube", env).expectedUsername, "@hskai_app");
   assert.equal(zernioTargetAccount("tg", "instagram", env).accountId, env.ZERNIO_TG_INSTAGRAM_ACCOUNT_ID);
-  assert.equal(zernioTargetAccount("tg", "instagram", env).expectedUsername, "@hskai.apptj");
+  assert.equal(zernioTargetAccount("tg", "instagram", env).expectedUsername, "@hskai.tj");
   const mapped = zernioTargetAccount("tg", "youtube", env);
   assert.equal(mapped.expectedUsername, "@hskai.app-tj");
-  assert.equal(zernioTargetAccount("ru", "facebook", env).expectedUsername, "Akbarholturaev");
-  assert.throws(() => assertZernioPublishingAuthorized("ru", "facebook"), /publishing is disabled/);
+  assert.equal(zernioTargetAccount("ru", "facebook", env).expectedUsername, "HSK AI");
+  assert.doesNotThrow(() => assertZernioPublishingAuthorized("ru", "facebook"));
   assert.doesNotThrow(() => assertZernioPublishingAuthorized("tg", "facebook"));
   assert.equal(zernioTargetAccount("tg", "facebook", env).accountId, env.ZERNIO_TG_FACEBOOK_ACCOUNT_ID);
   assert.throws(()=>zernioTargetAccount("ru", "tiktok", {
@@ -132,12 +132,13 @@ test("connection groups bind all 8 exact RU/TJ video targets without username-de
  const env={
   ZERNIO_API_KEY:"ru-ig-youtube",ZERNIO_TG_API_KEY:"tj-ig-youtube",
   ZERNIO_TIKTOK_TELEGRAM_API_KEY:"ru-tiktok",ZERNIO_TIKTOK_FACEBOOK_API_KEY:"tj-tiktok-facebook",
+  ZERNIO_RU_FACEBOOK_THREADS_API_KEY:"ru-new-social",
  };
  for(const [lang,platform,id,group,secret] of [
    ["ru","instagram","6a411e989d9472faae10a430","ru-primary","ru-ig-youtube"],
    ["ru","youtube","6ac96e053f8f4ffc10b0655f","ru-primary","ru-ig-youtube"],
    ["ru","tiktok","6ae16327a2845fbdb07e5ccb","tiktok-telegram","ru-tiktok"],
-   ["ru","facebook","6ae161de384955d3b3ff194b","tiktok-facebook","tj-tiktok-facebook"],
+   ["ru","facebook","6b145428ebb2edc0b5789da6","ru-facebook-threads","ru-new-social"],
    ["tg","instagram","6ae0f16205fd6f5357f8503d","tg-primary","tj-ig-youtube"],
    ["tg","youtube","6ae160123787e4c71b522d64","tg-primary","tj-ig-youtube"],
    ["tg","tiktok","6ae16064ecf91092adba7d68","tiktok-facebook","tj-tiktok-facebook"],
@@ -153,4 +154,54 @@ test("connection groups bind all 8 exact RU/TJ video targets without username-de
  assert.throws(()=>zernioRoute("ru",{ZERNIO_API_KEY:"only-ru"},"tiktok"),/No Zernio API key for tiktok-telegram/);
  assert.throws(()=>zernioRoute("tg",{ZERNIO_TG_API_KEY:"only-tg"},"tiktok"),/No Zernio API key for tiktok-facebook/);
  assert.throws(()=>zernioTargetAccount("tg","tiktok",{ZERNIO_TG_TIKTOK_ACCOUNT_ID:"6ae16327a2845fbdb07e5ccb"}),/conflicts/);
+});
+
+test("new RU Facebook/Threads connection has an independent secret slot, without exposing values",()=>{
+ const env={ZERNIO_RU_FACEBOOK_THREADS_API_KEY:"new-russian-only-secret",ZERNIO_TIKTOK_FACEBOOK_API_KEY:"old-tajik-only-secret"};
+ const readiness=credentialReadiness(env);
+ assert.deepEqual(readiness.zernio.groups["ru-facebook-threads"],["ZERNIO_RU_FACEBOOK_THREADS_API_KEY"]);
+ assert.deepEqual(readiness.zernio.groups["tiktok-facebook"],["ZERNIO_TIKTOK_FACEBOOK_API_KEY"]);
+ assert.doesNotMatch(JSON.stringify(readiness),/only-secret/);
+ assert.equal(zernioRoute("tg",env,"facebook").secret,"old-tajik-only-secret");
+ assert.throws(()=>zernioRoute("tg",{ZERNIO_RU_FACEBOOK_THREADS_API_KEY:"new"},"facebook"),/No Zernio API key for tiktok-facebook/);
+});
+
+test("RU Facebook migration refuses legacy shared-page override and wrong credential fallback",()=>{
+ assert.equal(zernioTargetAccount("ru","facebook",{}).accountId,"6b145428ebb2edc0b5789da6");
+ assert.throws(()=>zernioTargetAccount("ru","facebook",{ZERNIO_RU_FACEBOOK_ACCOUNT_ID:"6ae161de384955d3b3ff194b"}),/conflicts/);
+ assert.throws(()=>zernioRoute("ru",{ZERNIO_TIKTOK_FACEBOOK_API_KEY:"old"},"facebook"),/No Zernio API key for ru-facebook-threads/);
+ assert.doesNotThrow(()=>assertZernioPublishingAuthorized("ru","facebook"));
+});
+
+test("RU Threads review destination has no TJ route and uses exact-preview publishing",()=>{
+ assert.equal(zernioTargetAccount("ru","threads",{}).accountId,"6b0e4c4607c1f06a91c319ed");
+ assert.equal(zernioRoute("ru",{ZERNIO_RU_FACEBOOK_THREADS_API_KEY:"fixture"},"threads").group,"ru-facebook-threads");
+ assert.throws(()=>zernioTargetAccount("tg","threads",{}),/not an owner-authorized/);
+ assert.doesNotThrow(()=>assertZernioPublishingAuthorized("ru","threads"));
+});
+
+test("new Expert destinations are exact secondary accounts, never primary or TG routes",()=>{
+ const id="6b145c28edc5856a8dab2afe",env={ZERNIO_EXPERT_API_KEY:"fixture-expert",ZERNIO_RU_API_KEY:"fixture-primary"};
+ assert.equal(zernioTargetAccount("ru","instagram",env).accountId,"6a411e989d9472faae10a430");
+ assert.equal(zernioTargetAccount("ru","instagram",env,id).expertDuplicate,true);
+ assert.equal(zernioRoute("ru",env,"instagram",id).group,"ru-expert");
+ assert.throws(()=>zernioRoute("ru",{ZERNIO_RU_API_KEY:"primary"},"instagram",id),/No Zernio API key for ru-expert/);
+ assert.throws(()=>zernioTargetAccount("tg","instagram",env,id),/differs/);
+ assert.throws(()=>zernioTargetAccount("ru","tiktok",env,id),/differs/);
+ assert.equal(zernioTargetAccount("ru","tiktok",env,"6b145e03f40382cce6b48cc2").credentialGroup,"ru-expert");
+});
+
+test("Expert uses the exact owner-created secret name, not the obsolete proposed name",()=>{
+ const id="6b145c28edc5856a8dab2afe";
+ assert.equal(zernioRoute("ru",{ZERNIO_EXPERT_API_KEY:"fixture-expert"},"instagram",id).secretName,"ZERNIO_EXPERT_API_KEY");
+ assert.throws(()=>zernioRoute("ru",{ZERNIO_RU_EXPERT_API_KEY:"obsolete-fixture"},"instagram",id),/No Zernio API key/);
+});
+
+test("verified secondary account routes are enabled independently of normal destinations",()=>{
+ for(const [platform,id] of [["instagram","6b145c28edc5856a8dab2afe"],["tiktok","6b145e03f40382cce6b48cc2"]]){
+  assert.doesNotThrow(()=>assertZernioPublishingAuthorized("ru",platform,id));
+  assert.equal(zernioTargetAccount("ru",platform,{},id).expertDuplicate,true);
+  assert.notEqual(zernioTargetAccount("ru",platform,{}).accountId,id);
+ }
+ assert.throws(()=>zernioTargetAccount("tg","instagram",{},"6b145c28edc5856a8dab2afe"));
 });

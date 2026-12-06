@@ -6,7 +6,7 @@ import {
   activeLanguage, withLanguage, generatedVoicePath, languageSettings,
   lessonSourceHash, assertLocalizedLessonSource, languageEnvironment,
 } from "./language-context.mjs";
-import { requestedLanguages, prepareLanguagePackages } from "./bilingual-production.mjs";
+import { requestedLanguages, prepareLanguagePackages, prepareInstagramKeywordReview } from "./bilingual-production.mjs";
 import { PROJECT_ROOT, getPlannedEpisode, readVoiceProfile, reviewDir, invalidateReviewArtifacts, normalizeEpisode } from "./lib.mjs";
 import { readCtaLab, validateCtaEpisode } from "./cta-lab.mjs";
 import { validateActionLesson } from "./action-design-plan.mjs";
@@ -111,6 +111,8 @@ test("MCP exposes both-language production and separately scoped read/approval s
   try {
     const tools = server._registeredTools;
     assert.ok(tools.prepare_today_video.inputSchema.safeParse({ language: "all" }).success);
+    assert.ok(tools.prepare_today_video.inputSchema.safeParse({ language:"all",instagramKeywordReview:true }).success);
+    assert.ok(tools.prepare_video_for_date.inputSchema.safeParse({ date:"2026-10-26",language:"tg",instagramKeywordReview:true }).success);
     assert.ok(tools.prepare_video_for_date.inputSchema.safeParse({ date: "2026-10-26", language: "all" }).success);
     const results = await Promise.all(["ru", "tg"].map(language => tools.get_voice_profile.handler({ language })));
     assert.equal(results[0].structuredContent.profile.locale, "ru-RU");
@@ -126,4 +128,32 @@ test("MCP exposes both-language production and separately scoped read/approval s
     assert.ok(pinyinEdit.success, JSON.stringify(pinyinEdit.error));
     assert.equal(tools.approve_voice_profile.inputSchema.safeParse({ language: "all", confirmation: "Tasdiqlayman" }).success, false);
   } finally { await server.close(); }
+});
+
+test("explicit Instagram keyword preview reuses existing stages, not the primary publication map",async()=>{
+ const calls=[],status={stage:"rendered-pending-owner-approval",platform:"instagram",ctaReviewOnly:true,publicationAuthorized:false,videoSha256:"a".repeat(64),postSha256:"b".repeat(64),ctaReviewBaseHash:"c".repeat(64),sharedMediaOwner:"instagram",sharedReviewTargets:{
+   instagram:{accountId:"1".repeat(24),automationId:"3".repeat(24),videoSha256:"a".repeat(64),publicationAuthorized:false,deliveryVerified:true},
+   facebook:{accountId:"2".repeat(24),automationId:"4".repeat(24),videoSha256:"a".repeat(64),publicationAuthorized:false,deliveryVerified:false}}};
+ const opts={episode:{contentIdentity:{type:"lesson"}},folder:"review/fixture/tg",runStage:async(...args)=>calls.push(args),readJson:async()=>status};
+ assert.equal(await prepareInstagramKeywordReview(opts),null);
+ assert.equal(calls.length,0);
+ assert.equal((await prepareInstagramKeywordReview({...opts,requested:true,episode:{kind:"expert"}})).stage,"not-applicable");
+ assert.equal(calls.length,0);
+ const result=await prepareInstagramKeywordReview({...opts,requested:true});
+ assert.equal(result.stage,"ready-for-isolated-review");
+ assert.equal(result.publicationAuthorized,false);
+ assert.equal(result.files.video,path.join(opts.folder,"instagram","video.mp4"));
+ assert.equal(result.platformPackages,undefined);
+ assert.equal(result.sharedReviewTargets.instagram.video,result.sharedReviewTargets.facebook.video);
+ assert.equal(result.sharedReviewTargets.instagram.videoSha256,result.sharedReviewTargets.facebook.videoSha256);
+ assert.notEqual(result.sharedReviewTargets.instagram.accountId,result.sharedReviewTargets.facebook.accountId);
+ assert.equal(result.sharedReviewTargets.facebook.deliveryVerified,false);
+ const expectedStages=[["prepare-tiktok-review.mjs","--platform","instagram"],["generate-voice-gemini.mjs","--platform","instagram"],["render-tiktok-review.mjs","--platform","instagram"]];
+ assert.deepEqual(calls,expectedStages);
+ calls.length=0;
+ const mismatch=structuredClone(status);mismatch.sharedReviewTargets.facebook.videoSha256="f".repeat(64);
+ assert.equal((await prepareInstagramKeywordReview({...opts,requested:true,readJson:async()=>mismatch})).stage,"blocked");
+ assert.deepEqual(calls,expectedStages);
+ assert.equal((await prepareInstagramKeywordReview({...opts,requested:true,readJson:async()=>({...status,publicationAuthorized:true})})).stage,"blocked");
+ assert.equal((await prepareInstagramKeywordReview({...opts,requested:true,runStage:async()=>{throw Error("missing original audio")}})).reason,"missing original audio");
 });

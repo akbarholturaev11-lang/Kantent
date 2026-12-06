@@ -4,7 +4,9 @@ import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { assertNotPreviouslyPublished } from "./published-evidence.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
-import { getPlatformCtaStatus } from "./platform-cta.mjs";
+import { getPlatformCtaStatus, assertSeparateCtaReview, threadsLessonPostText } from "./platform-cta.mjs";
+import {assertReviewMediaMutable} from "./publication-ledger.mjs";
+import {activeLanguage} from "./language-context.mjs";
 import { readCtaLab, validateCtaEpisode } from "./cta-lab.mjs";
 import { prepareSemanticRender } from "./semantic-review-integration.mjs";
 import { validateProductionDuration } from "./duration-policy.mjs";
@@ -15,9 +17,10 @@ import { compileMotionDesignTimeline } from "./motion-design-plan.mjs";
 import { compileCueTimeline } from "./compile-cue-timeline.mjs";
 import { groupTimedCaptions } from "./caption-utils.mjs";
 import { buildActionCaptionScenes, validateActionSubtitlePages } from "./action-text-layout.mjs";
-import { assertImportedAudioHash } from "./voice-import-state.mjs";
+import { assertImportedAudioHash, hasCurrentImportedVoice } from "./voice-import-state.mjs";
 import {
   captionsToSrt,
+  assertInstagramReviewBase,
   episodeContentHash,
   narrationHash,
   PROJECT_ROOT,
@@ -32,23 +35,29 @@ import {
 import { verifyPlatformVideo } from "./render-platform-videos.mjs";
 import { renderVideoCover } from "./video-cover.mjs";
 
-const id = process.argv[2];
+const [id,...args]=process.argv.slice(2);
+const platform=args.length===0?"tiktok":args.length===2&&args[0]==="--platform"?args[1]:null;
+if(!["tiktok","threads","instagram"].includes(platform))throw Error("Use <episode-ID> [--platform tiktok|threads|instagram]");
 if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id ?? "")) {
   throw new Error("Foydalanish: node scripts/render-tiktok-review.mjs <episode-ID>");
 }
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(id);
-const folder = path.join(reviewDir(id), "tiktok");
+const folder = path.join(reviewDir(id), platform);
 const episodePath = path.join(folder, "episode.json");
 const episode = await readJson(episodePath);
+assertSeparateCtaReview(episode,platform,{variant:true});
+const reviewGuard=()=>assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage(),platform});
+reviewGuard();
 const visualSystem = await readJson(path.join(PROJECT_ROOT, "content", "visual-system.json"));
 validateLessonPresentation(episode, visualSystem.lessonPresentation);
 // Lesson-art review service: current frames must pass before any render.
 await assertLessonArtReviewed(episode);
 await assertMeaningVisualsCovered(episode);
 const lab = await readCtaLab();
-const platformCta = getPlatformCtaStatus(lab, "tiktok");
-if (!platformCta.readyForDraft || !platformCta.publishingAuthorized) {
+const platformCta = getPlatformCtaStatus(lab, platform,{reviewOnly:platform==="instagram"});
+// Explicit Threads review is staged; production publishing remains disabled.
+if (!platformCta.readyForDraft || (platform==="tiktok"&&!platformCta.publishingAuthorized)) {
   throw new Error("TikTok CTA or owner destination authorization is not ready.");
 }
 const ctaValidation = validateCtaEpisode(episode, lab);
@@ -57,6 +66,14 @@ if (!ctaValidation.valid) {
 }
 validateEpisode(episode);
 const voiceProfile = await requireApprovedVoiceProfile(id);
+const verifyInstagramBase=async()=>{
+  if(platform!=="instagram")return;
+  const base=await readJson(path.join(reviewDir(id),"episode.json"));
+  assertInstagramReviewBase(base,episode);
+  if(!await hasCurrentImportedVoice(base,voiceProfile,{projectRoot:PROJECT_ROOT}))
+    throw Error("Instagram review original lesson audio or word cues are no longer verified");
+};
+await verifyInstagramBase();
 if (episode.voiceProvider !== voiceProfile.provider || episode.voiceProfileId !== voiceProfile.profileId) {
   throw new Error("TikTok review voice does not match the approved profile.");
 }
@@ -145,36 +162,60 @@ await fs.writeFile(
   "utf8",
 );
 const hashtags = (episode.hashtags ?? []).join(" ");
+const postText=platform==="threads"?threadsLessonPostText(episode,lab):
+  `${episode.caption || episode.title}\n\n${hashtags}\n\n${episode.cta}`;
 await fs.writeFile(
   path.join(folder, "post.md"),
-  `${episode.caption || episode.title}\n\n${hashtags}\n\n${episode.cta}\n\nТема: ${episode.title}\nПлатформа: TikTok\nСтатус: только локальная проверка; точное одобрение публикации ещё не дано\n`,
+  `${postText}\n\nТема: ${episode.title}\nПлатформа: ${platform}\nСтатус: только локальная проверка; точное одобрение публикации ещё не дано\n`,
   "utf8",
 );
 await fs.rm(propsPath, { force: true });
 const videoSha256 = createHash("sha256").update(await fs.readFile(videoPath)).digest("hex");
 const cover = await renderVideoCover({ episode, video: videoPath, output: path.join(folder, "cover.jpg") });
+const postSha256=createHash("sha256").update(await fs.readFile(path.join(folder,"post.md"))).digest("hex");
+if(platform==="threads"&&(totalFrames>300*30||(await fs.stat(videoPath)).size>1_000_000_000))
+  throw Error("Threads review exceeds video limits");
+reviewGuard();
+await verifyInstagramBase();
 await writeJson(path.join(folder, "status.json"), {
   stage: "rendered-pending-owner-approval",
   sourceRevision,
   updatedAt: new Date().toISOString(),
-  platform: "tiktok",
+  platform,
   publicationAuthorized: false,
+  ...(platform==="instagram"?{ctaReviewOnly:true,ctaReviewBaseHash:episode.ctaReviewBaseHash,
+    sharedReviewPlatforms:["instagram","facebook"],sharedMediaOwner:"instagram",
+    captionsSha256:createHash("sha256").update(await fs.readFile(path.join(folder,"captions.srt"))).digest("hex"),
+    sharedReviewTargets:Object.fromEntries(["instagram","facebook"].map(target=>{
+      const state=getPlatformCtaStatus(lab,target,{reviewOnly:true});
+      if(!state.readyForDraft)throw Error("Shared private-message destination configuration changed");
+      return [target,{accountId:state.accountEvidence.accountId,automationId:state.accountEvidence.automationId,
+        deliveryVerified:state.deliveryVerified,deliveryAccepted:state.deliveryAccepted,
+        deliveryEvidence:state.deliveryEvidence,publicationAuthorized:false,videoSha256}];
+    }))}:{}),
   ctaExperimentId: episode.ctaExperiment.id,
   ctaRuleVersion: ctaValidation.ruleVersion,
   contentHash: episodeContentHash(episode),
   videoSha256,
+  postSha256,
   ...cover,
   durationSec: Number((totalFrames / 30).toFixed(2)),
   durationValidation,
   voiceProfileId: voiceProfile.profileId,
   timingSource: episode.captionSource,
 });
+if(platform==="instagram"){
+  // The candidate must never replace the root Instagram package or become
+  // eligible for the existing production/approval/publish paths.
+  console.log("Instagram keyword CTA isolated review only: "+videoPath);
+  process.exit(0);
+}
 const rootStatus = await readStatus(id);
 const baseEpisode = await readJson(path.join(reviewDir(id), "episode.json"));
 rootStatus.platformPackages = {
   ...(rootStatus.platformPackages ?? {}),
-  tiktok: {
-    platform: "tiktok",
+  [platform]: {
+    platform,
     folder,
     episode: episodePath,
     video: videoPath,
@@ -186,10 +227,11 @@ rootStatus.platformPackages = {
     ctaCopyHash: episode.ctaExperiment.copyHash,
     ctaRuleVersion: ctaValidation.ruleVersion,
     videoSha256,
+  postSha256,
     ...cover,
   },
 };
 await writeStatus(id, rootStatus);
-console.log(`TikTok video tayyor, faqat ko‘rib chiqish uchun: ${videoPath}`);
+console.log(`${platform} video tayyor, faqat ko‘rib chiqish uchun: ${videoPath}`);
 console.log(`CTA: ${episode.ctaExperiment.id}; davomiylik: ${(totalFrames / 30).toFixed(2)} s.`);
-console.log("TikTok nashr qilinmadi; aniq video, post, sozlamalar va vaqt hali tasdiqlanmagan.");
+console.log(platform+" nashr qilinmadi; aniq video, post, sozlamalar va vaqt hali tasdiqlanmagan.");

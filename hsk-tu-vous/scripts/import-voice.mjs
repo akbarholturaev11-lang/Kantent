@@ -7,12 +7,18 @@ import { sha256 } from "./voice-checkpoint.mjs";
 import { spawnSync } from "node:child_process";
 import { readMediaDurationMs } from "./media-duration.mjs";
 import { assertCaptionsDoNotCrossBoundary } from "./voice-caption-boundary.mjs";
+import {hasCurrentImportedVoice} from "./voice-import-state.mjs";
 import { generatedVoicePath } from "./language-context.mjs";
+import {assertSeparateCtaReview} from "./platform-cta.mjs";
+import {assertReviewMediaMutable} from "./publication-ledger.mjs";
+import {activeLanguage} from "./language-context.mjs";
 import { assertVoiceEpisodeLanguage, normalizeVoiceToken } from "./voice-language.mjs";
 import {
   FPS,
+  assertSeparateCtaReviewBase,
   getEpisode,
   narrationHash,
+  requireCurrentCta,
   PROJECT_ROOT,
   requireApprovedVoiceProfile,
   normalizeEpisode,
@@ -33,7 +39,7 @@ for (let index = 0; index < options.length; index += 1) {
     throw new Error("Use [--platform tiktok] for a separate local TikTok review package.");
   }
 }
-if (platform && platform !== "tiktok") {
+if (platform && !["tiktok","threads","instagram"].includes(platform)) {
   throw new Error("Only the local tiktok review variant is supported here.");
 }
 if (!id || !audioInput || !captionsInput) {
@@ -58,6 +64,7 @@ if (![".srt", ".vtt"].includes(captionsExtension)) {
 
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(id);
+assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage(),platform:platform??null});
 const targetReviewDir = platform
   ? path.join(reviewDir(id), platform)
   : reviewDir(id);
@@ -67,6 +74,7 @@ const { episode, filePath } = platform
       filePath: path.join(targetReviewDir, "episode.json"),
     }
   : await getEpisode(id);
+if(platform)assertSeparateCtaReview(episode,platform,{variant:true});
 validateEpisode(episode);
 const visualSystem = JSON.parse(
   await fs.readFile(
@@ -133,8 +141,12 @@ if (ctaCaptionEndMs > durationMs + 250) {
 }
 
 let tiktokBaseScenes = null;
-if (platform === "tiktok") {
+if (platform) {
   const baseEpisode = await readJson(path.join(reviewDir(id), "episode.json"));
+  assertSeparateCtaReviewBase(baseEpisode,episode,platform);
+  await requireCurrentCta(episode);
+  if(!await hasCurrentImportedVoice(baseEpisode,voiceProfile,{projectRoot:PROJECT_ROOT}))
+    throw Error(platform+" review needs a verified original lesson voice and cues; do not regenerate the body.");
   tiktokBaseScenes = baseEpisode.scenes;
   if (baseEpisode.captionSource !== "gemini-word-timestamps" || !baseEpisode.captions?.length || !baseEpisode.audioSrc) {
     throw new Error("TikTok review needs the existing verified lesson audio and word cues.");
@@ -343,7 +355,7 @@ const audioFilename = `voice${path.extname(audioPath).toLowerCase()}`;
 const destinationAudio = path.join(assetFolder, audioFilename);
 await fs.copyFile(audioPath, destinationAudio);
 const importedCaptionsPath = path.join(folder, `gemini-word-timestamps${captionsExtension}`);
-if (platform === "tiktok") {
+if (platform) {
   const vttTime = (ms) => {
     const value = Math.max(0, Math.round(ms));
     const hours = Math.floor(value / 3_600_000);
@@ -372,6 +384,8 @@ episode.audioTrimAfterFrames = audioTrimAfterFrames;
 episode.captions = captions;
 episode.captionSource = "gemini-word-timestamps";
 episode.publishingStatus = "pending-owner-review";
+if(platform)
+  assertSeparateCtaReviewBase(await readJson(path.join(reviewDir(id),"episode.json")),episode,platform);
 await writeJson(filePath, episode);
 
 const durationSec = Number(outputDurationSec.toFixed(2));

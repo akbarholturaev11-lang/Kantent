@@ -8,13 +8,15 @@ import { sha256 } from "./voice-checkpoint.mjs";
 import { PROJECT_ROOT, readJson, requireApprovedVoiceProfile, reviewDir, safeId } from "./lib.mjs";
 import { assertReusableVoiceMetadata, normalizeVoiceToken } from "./voice-language.mjs";
 import { hasCurrentImportedVoice } from "./voice-import-state.mjs";
+import {assertSeparateCtaReview} from "./platform-cta.mjs";
 
 const [id, take, platform, ...extra] = process.argv.slice(2);
 if (!id || !/^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z$/u.test(take ?? "") ||
-    (platform && platform !== "tiktok") || extra.length)
+    (platform && !["tiktok","threads","instagram"].includes(platform)) || extra.length)
   throw new Error("Usage: node scripts/seed-cta-voice.mjs <episode-id> <take-folder> [tiktok]");
 const folder = path.join(reviewDir(safeId(id)), ...(platform ? [platform] : []));
 const episode = await readJson(path.join(folder, "episode.json"));
+if(platform)assertSeparateCtaReview(episode,platform,{variant:true});
 const profile = await requireApprovedVoiceProfile(id);
 const dir = path.join(folder, "gemini-production", take);
 const meta = await readJson(path.join(dir, "metadata.json"));

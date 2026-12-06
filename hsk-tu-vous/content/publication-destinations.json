@@ -26,12 +26,24 @@
           "credentialGroup": "tiktok-telegram"
         },
         "facebook": {
-          "account": "Akbarholturaev",
+          "account": "HSK AI",
           "ownerAuthorized": true,
-          "zernioPublishingAuthorized": false,
-          "sharedLanguageAccount": true,
-          "verifiedAccountId": "6ae161de384955d3b3ff194b",
-          "credentialGroup": "tiktok-facebook"
+          "zernioPublishingAuthorized": true,
+          "verifiedAccountId": "6b145428ebb2edc0b5789da6",
+          "credentialGroup": "ru-facebook-threads",
+          "notes": "Connection-scoped GitHub Actions credential and exact account verified read-only. Owner enabled the existing weekly video schedule on 2026-12-06; all existing QA/credential/trusted-main gates remain. Primary Expert reservations now allowed under exact account/time/preview gates; no automatic news authority.",
+          "weeklyStandingApproval": true,
+          "expertPrimaryPublicationAuthorized": true
+        },
+        "threads": {
+          "account": "@hskai.app",
+          "ownerAuthorized": true,
+          "zernioPublishingAuthorized": true,
+          "verifiedAccountId": "6b0e4c4607c1f06a91c319ed",
+          "credentialGroup": "ru-facebook-threads",
+          "notes": "Connection-scoped GitHub Actions credential and exact account verified read-only. Owner enabled the existing weekly video schedule on 2026-12-06; all existing QA/credential/trusted-main gates remain. Primary Expert reservations now allowed under exact account/time/preview gates; no automatic news authority.",
+          "weeklyStandingApproval": true,
+          "expertPrimaryPublicationAuthorized": true
         }
       }
     },
@@ -39,11 +51,12 @@
       "language": "Tajik",
       "platforms": {
         "instagram": {
-          "account": "@hskai.apptj",
+          "account": "@hskai.tj",
           "ownerAuthorized": true,
           "zernioPublishingAuthorized": true,
           "verifiedAccountId": "6ae0f16205fd6f5357f8503d",
-          "credentialGroup": "tg-primary"
+          "credentialGroup": "tg-primary",
+          "notes": "Same verified Instagram account ID, connection and permissions; username reverified 2026-12-06 as hskai.tj (formerly hskai.apptj). Preserve historical receipts under their original names."
         },
         "youtube": {
           "account": "@hskai.app-tj",
@@ -86,8 +99,8 @@
       "publisher": "ChatGPT Planned Agent"
     }
   },
-  "routingGuard": "RU is Russian video, TJ is Tajik video: TikTok @hskai.tj is TJ; the same verified account ID previously used @hskai.ru. Prepare all eight language/platform video review packages. Facebook is the same bilingual page with separate RU/TJ packages, but its Zernio publication workflow is authorized only for TJ; RU Facebook videos are prepared for the owner to publish manually in Facebook. Verify exact account ID, username and credential group for each permitted upload. Every video publication still requires exact-preview owner approval. Telegram @hskaiapp is TJ news text with 4:3 image via a separate scheduled agent, never video. The independently owner-authorized 3-day factual NEWS PHOTO task may auto-publish static caption+photo to exactly Telegram TJ, Instagram RU, Instagram TJ and Facebook TJ as listed in newsPhotoDestinations; this does NOT authorize RU Facebook news, any video, Reels, Stories, or change the separate manual video-preview publication rules.",
-  "verifiedBy": "Live connected Zernio accounts across four distinct Zernio connections on 2026-10-28; TJ TikTok same ID and credential group reverified with username @hskai.tj on 2026-11-30; readback before every external action.",
+  "routingGuard": "RU is Russian video, TJ is Tajik video: TikTok @hskai.tj is TJ; the same verified account ID previously used @hskai.ru. Prepare nine language/platform video review packages (five RU, four TJ). Threads RU has an exact-preview route and joins the existing owner-authorized weekly primary-video schedule; no TJ Threads route or static news approval. Future RU Facebook uses the separate verified HSK AI page; TJ stays on Akbarholturaev. Preserve historical bilingual-page receipts. RU Facebook joins the existing owner-authorized weekly primary-video schedule and exact-preview Zernio route; no automatic static news authorization. Verify exact account ID, username and credential group for each permitted upload. Every video publication requires exact-preview owner approval, or the existing weekly primary-video standing approval with all QA gates. Telegram @hskaiapp is TJ news text with 4:3 image via a separate scheduled agent, never video. The independently owner-authorized 3-day factual NEWS PHOTO task may auto-publish static caption+photo to exactly Telegram TJ, Instagram RU, Instagram TJ and Facebook TJ as listed in newsPhotoDestinations; this does NOT authorize RU Facebook news, any video, Reels, Stories, or change the separate manual video-preview publication rules.",
+  "verifiedBy": "Live connected Zernio accounts across four distinct Zernio connections on 2026-10-28; TJ TikTok same ID and credential group reverified with username @hskai.tj on 2026-11-30; readback before every external action. RU Facebook HSK AI and RU Threads hskai.app were connected and account-level health confirmed on 2026-12-06; Actions credential readiness is not established. GitHub Actions read-only run 47557820046 confirmed both exact RU Facebook/Threads accounts using ZERNIO_RU_FACEBOOK_THREADS_API_KEY; Expert key missing/unavailable under expected name. Corrected Expert key probe 47561114654 confirmed both Expert accounts. TJ Instagram read-only account list, exact-ID health and active HSK automation reverified 2026-12-06: same existing account ID, username @hskai.tj; not a different destination.",
   "newsPhotoDestinations": {
     "scope": "3-day source-verified HSK AI product news only; photo/feed posts, NOT VIDEO nor Stories",
     "authorizedDate": "2026-10-28",
@@ -116,7 +129,7 @@
       {
         "platform": "instagram",
         "language": "tg",
-        "account": "@hskai.apptj",
+        "account": "@hskai.tj",
         "verifiedAccountId": "6ae0f16205fd6f5357f8503d",
         "credentialGroup": "tg-primary",
         "linkId": "link_6ae0f28880308191a999a34c05960945",
@@ -139,9 +152,37 @@
       "any video",
       "TikTok",
       "YouTube",
-      "auto DMs"
+      "auto DMs",
+      "Threads automatic news publication"
     ],
     "media": "One minimal original 4:3 photo/PNG/JPEG verified on immutable public GitHub RAW link; use language-neutral image for all or localized variants if image contains language-specific writing. No Adobe temporary URLs.",
     "delivery": "Read current main and actual 72h changes; match exact Zernio account and language; verify image/media+caption and de-dupe per account; publish only supported Feed/photo posts; verify remote post ID/status; skip failures without crossposting."
+  },
+  "expertDuplicateDestinations": {
+    "language": "ru",
+    "contentType": "expert",
+    "delayHours": {
+      "min": 24,
+      "preferred": 30,
+      "max": 36
+    },
+    "source": "Same-platform verified actual published primary RU Expert receipt with exact video hash; no paid generation or second render",
+    "platforms": {
+      "instagram": {
+        "account": "@hskai_app",
+        "verifiedAccountId": "6b145c28edc5856a8dab2afe",
+        "credentialGroup": "ru-expert",
+        "ownerAuthorized": true,
+        "zernioPublishingAuthorized": true
+      },
+      "tiktok": {
+        "account": "@akbarshoh244",
+        "verifiedAccountId": "6b145e03f40382cce6b48cc2",
+        "credentialGroup": "ru-expert",
+        "ownerAuthorized": true,
+        "zernioPublishingAuthorized": true
+      }
+    },
+    "notes": "Separate account-only destinations, not additional render variants or normal video/news targets. GitHub Actions run 47561114654 verified both exact active accounts with ZERNIO_EXPERT_API_KEY. Exact owner preview, actual primary publication, 24–36 hour delay, existing Expert global gates and trusted-main dispatch remain mandatory. No actual scheduling while PR is draft."
   }
 }

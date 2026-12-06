@@ -11,14 +11,20 @@ import {
   validateCtaEpisode,
   writeCtaLab,
 } from "./cta-lab.mjs";
-import { getPlatformCtaStatus, preparePlatformCtaDraft } from "./platform-cta.mjs";
+import { getPlatformCtaStatus, preparePlatformCtaDraft, assertSeparateCtaReview, INSTAGRAM_DM_FORMAT } from "./platform-cta.mjs";
+import {assertReviewMediaMutable} from "./publication-ledger.mjs";
+import {activeLanguage} from "./language-context.mjs";
 import {
+  PROJECT_ROOT,
+  episodeContentHash, assertInstagramReviewBase,
   readJson,
   reviewDir,
   writeJson,
 } from "./lib.mjs";
 
-const id = process.argv[2];
+const [id,...args]=process.argv.slice(2);
+const platform=args.length===0?"tiktok":args.length===2&&args[0]==="--platform"?args[1]:null;
+if(!["tiktok","threads","instagram"].includes(platform))throw Error("Use <episode-ID> [--platform tiktok|threads|instagram]");
 if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id ?? "")) {
   throw new Error("Foydalanish: node scripts/prepare-tiktok-review.mjs <episode-ID>");
 }
@@ -26,12 +32,15 @@ const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(id);
 const basePath = path.join(reviewDir(id), "episode.json");
 const base = await readJson(basePath);
-const folder = path.join(reviewDir(id), "tiktok");
+assertSeparateCtaReview(base,platform);
+assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage(),platform});
+const folder = path.join(reviewDir(id), platform);
 const episodePath = path.join(folder, "episode.json");
 const lab = await readCtaLab();
-const status = getPlatformCtaStatus(lab, "tiktok");
+const reviewOnly=platform==="instagram";
+const status = getPlatformCtaStatus(lab, platform,{reviewOnly});
 if (!status.readyForDraft) {
-  throw new Error(`TikTok CTA is not ready: ${status.missing.join(", ")}.`);
+  throw new Error(`${platform} CTA is not ready: ${status.missing.join(", ")}.`);
 }
 
 try {
@@ -44,44 +53,50 @@ try {
     return JSON.stringify({visualBeats: scene?.visualBeats, editPlan: scene?.editPlan});
   };
   const sameCta = validation.valid &&
-    ctaTemplate(saved) === ctaTemplate(preparePlatformCtaDraft(base, lab, "tiktok"));
+    ctaTemplate(saved) === ctaTemplate(preparePlatformCtaDraft(base, lab, platform,{reviewOnly}));
   // A draft is reusable only while its lesson part still equals the base copy.
   // After an authored visual fix to the unapproved base, keeping the old draft
   // left the export permanently "no longer matches"; archive and rebuild it.
-  const sameLesson = JSON.stringify(ctaContextSnapshot(saved).nonCtaContentHash) ===
-    JSON.stringify(ctaContextSnapshot(base).nonCtaContentHash) &&
-    JSON.stringify(base.scenes.filter((s) => s.kind !== "cta")) ===
-    JSON.stringify(saved.scenes.filter((s) => s.kind !== "cta"));
+  let sameLesson;
+  if(reviewOnly){
+    try{sameLesson=assertInstagramReviewBase(base,saved);}catch{sameLesson=false;}
+  }else{
+    sameLesson=JSON.stringify(ctaContextSnapshot(saved).nonCtaContentHash) ===
+      JSON.stringify(ctaContextSnapshot(base).nonCtaContentHash) &&
+      JSON.stringify(base.scenes.filter((s) => s.kind !== "cta")) ===
+      JSON.stringify(saved.scenes.filter((s) => s.kind !== "cta"));
+  }
   if (sameLesson && sameCta) {
-    console.log(`TikTok review draft already exists: ${episodePath}`);
+    console.log(`${platform} review draft already exists: ${episodePath}`);
     process.exit(0);
   }
   const archived = episodePath.replace(/\.json$/, `.stale-${Date.now()}.json`);
   await fs.rename(episodePath, archived);
-  console.log(`TikTok draft ${sameLesson ? "CTA is stale" : "lesson differs from the base copy"}; archived ${archived} and rebuilding.`);
+  console.log(`${platform} draft ${sameLesson ? "CTA is stale" : "lesson differs from the base copy"}; archived ${archived} and rebuilding.`);
 } catch (error) {
   if (error?.code !== "ENOENT") throw error;
 }
 
-const episode = preparePlatformCtaDraft(base, lab, "tiktok");
+const episode = preparePlatformCtaDraft(base, lab, platform,{reviewOnly});
+if(reviewOnly)episode.ctaReviewBaseHash=episodeContentHash(base);
 // All newly produced TikTok video types use the universal AI-install-help ending.
-const formatId = "tiktok-ai-install";
+const formatId = reviewOnly?INSTAGRAM_DM_FORMAT:platform==="threads"?"threads-post-text-link":"tiktok-ai-install";
 const active = getActiveCtaCorrections(lab, {
   episodeId: episode.id,
   formatId,
 });
 let version = 1;
-while (lab.experiments.some((entry) => entry.id === `${id}-tiktok-cta-v${version}`)) {
+while (lab.experiments.some((entry) => entry.id === `${id}-${platform}-cta-v${version}`)) {
   version += 1;
 }
 const registration = createCtaExperiment({
   lab,
   episode,
-  id: `${id}-tiktok-cta-v${version}`,
+  id: `${id}-${platform}-cta-v${version}`,
   formatId,
-  comparisonGroupId: "tiktok-ai-install-v1",
-  keyword: null,
-  hypothesis: "Bind the owner-approved TikTok AI-install-help CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+  comparisonGroupId: formatId+"-v1",
+  keyword: reviewOnly?"HSK":null,
+  hypothesis: "Bind the owner-approved "+platform+" CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
   changedVariable: "baseline",
   acknowledgedCorrectionIds: active.map((item) => item.id),
 });
@@ -90,18 +105,18 @@ const savedLab = await writeCtaLab(lab);
 episode.ctaExperiment = ctaExperimentMetadata(registration);
 const validation = validateCtaEpisode(episode, savedLab);
 if (!validation.valid) {
-  throw new Error(`TikTok CTA registration failed validation:\n${validation.errors.join("\n")}`);
+  throw new Error(`${platform} CTA registration failed validation:\n${validation.errors.join("\n")}`);
 }
 await fs.mkdir(folder, { recursive: true });
 await writeJson(episodePath, episode);
 await writeJson(path.join(folder, "status.json"), {
-  stage: "tiktok-review-prepared",
+  stage: platform+"-review-prepared",
   updatedAt: new Date().toISOString(),
   sourceRevision,
   ctaExperimentId: registration.id,
   ctaRuleVersion: registration.ruleVersion,
   publicationAuthorized: false,
 });
-console.log(`TikTok review draft prepared: ${episodePath}`);
+console.log(`${platform} review draft prepared: ${episodePath}`);
 console.log(`CTA registration: ${registration.id} (CTA Lab revision ${savedLab.revision}).`);
-console.log(`TikTok destination authorization: ${status.publishingAuthorized}; exact video/post preview approval is still required before publishing.`);
+console.log(`${platform} destination authorization: ${status.publishingAuthorized}; exact video/post preview approval is still required before publishing.`);

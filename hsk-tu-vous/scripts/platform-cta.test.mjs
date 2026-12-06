@@ -230,3 +230,153 @@ test("unknown platform and incompletely approved variants fail closed", () => {
   bad.platformVariants.youtube.sceneTemplate = null;
   assert.ok(validatePlatformCtaConfig(bad).length > 0);
 });
+
+test("RU Threads lesson CTA is source-bound, invalidates mismatched speech and remains staged",async()=>{
+ const state=getPlatformCtaStatus(lab,"threads");
+ assert.equal(state.readyForDraft,true);
+ assert.equal(state.readyForRendering,true);
+ assert.equal(state.deliveryMode,"post-text-link");
+ assert.equal(state.postUrl,lab.platformVariants.threads.postUrl);
+ const draft=preparePlatformCtaDraft(baseEpisode,lab,"threads");
+ assert.equal(draft.ctaPlatform,"threads");
+ assert.equal(draft.cta,state.copy);
+ assert.equal(draft.audioSrc,undefined);
+ assert.equal(draft.captions,undefined);
+ assert.equal(baseEpisode.audioSrc,"generated/voice.mp3");
+ assert.equal(draft.scenes[0].narration,baseEpisode.scenes[0].narration);
+ const {validateCtaEpisode}=await import("./cta-lab.mjs");
+ assert.equal(validateCtaEpisode(draft,lab,{requireRegistration:false}).valid,true);
+ const wrong=structuredClone(draft);wrong.scenes.at(-1).narration="Напиши комментарий";
+ assert.equal(validateCtaEpisode(wrong,lab,{requireRegistration:false}).valid,false);
+ const tg=await withLanguage("tg",()=>readCtaLab());
+ assert.throws(()=>getPlatformCtaStatus(tg,"threads"),/Unsupported/);
+ const bad=structuredClone(lab);bad.platformVariants.threads.postUrl="https://example.invalid/";
+ assert.match(validatePlatformCtaConfig(bad).join(" "),/exact download URL/);
+});
+
+test("Threads uses the existing separate-ending route only for RU lessons and exact post-text link",async()=>{
+ const {assertSeparateCtaReview,threadsLessonPostText}=await import("./platform-cta.mjs");
+ const source={...baseEpisode,languageCode:"ru-RU",contentIdentity:{type:"lesson"}};
+ const draft=preparePlatformCtaDraft(source,lab,"threads");
+ assert.equal(assertSeparateCtaReview(draft,"threads",{variant:true}),true);
+ assert.equal(threadsLessonPostText(draft,lab),"Учи китайский на реальных жизненных примерах с HSK AI.\n\n"+lab.platformVariants.threads.postUrl);
+ assert.throws(()=>assertSeparateCtaReview({...draft,languageCode:"tg-TJ"},"threads"),/RU lesson/);
+ assert.throws(()=>assertSeparateCtaReview({...draft,contentIdentity:{type:"expert"}},"threads"),/RU lesson/);
+ assert.throws(()=>assertSeparateCtaReview({...draft,ctaEnding:"advertisement"},"threads"),/RU lesson/);
+ assert.throws(()=>assertSeparateCtaReview({...draft,ctaPlatform:"tiktok"},"threads",{variant:true}),/RU lesson/);
+ assert.throws(()=>threadsLessonPostText({...draft,cta:"different"},lab),/approved wording/);
+});
+
+test("Threads shared endings preserve content goals, no lesson link injection",async()=>{
+ const {threadsSharedPostText,usesSeparateCtaVoice}=await import("./platform-cta.mjs");
+ const base={languageCode:"ru-RU",caption:"Caption",cta:"Ending"};
+ assert.equal(threadsSharedPostText({...base,contentIdentity:{type:"advertisement"}}),"Caption\n\nEnding");
+ assert.equal(threadsSharedPostText({...base,kind:"expert",cta:undefined}),"Caption");
+ assert.throws(()=>threadsSharedPostText({...base,kind:"expert",caption:"https://hskai.app/download"}),/must not be added/);
+ assert.throws(()=>threadsSharedPostText({...base,kind:"expert",caption:"a".repeat(501)}),/500/);
+ assert.equal(usesSeparateCtaVoice({...base,contentIdentity:{type:"lesson"}},"threads"),true);
+ assert.equal(usesSeparateCtaVoice({...base,contentIdentity:{type:"series-part"}},"threads"),false);
+});
+
+test("Threads uses the owner's plain download link until source analytics are implemented",()=>{
+ assert.equal(lab.platformVariants.threads.postUrl,"https://hskai.app/download");
+ const bad=structuredClone(lab);bad.platformVariants.threads.postUrl+="?utm_source=threads";
+ assert.match(validatePlatformCtaConfig(bad).join(" "),/exact download URL/);
+});
+
+test("Instagram separate verified keyword offer does not alter shared copy",()=>{
+ const draft=structuredClone(lab),variant=draft.platformVariants.instagram;
+ Object.assign(variant,{copySource:"platform",deliveryMode:"keyword-dm",canonicalRussian:"Напиши HSK в комментариях, и мы отправим ссылку в личные сообщения!",keyword:"HSK",offerId:"hsk-ai-ru-instagram-hsk-dm-v1",automationVerified:true,sceneTemplate:{...variant.sceneTemplate,screenCaption:"HSK → Direct",visualBeats:[{hero:"HSK",actionIcon:"comment",syncCueText:"комментариях"},{hero:"DIRECT",actionIcon:"direct-message",syncCueText:"личные сообщения"}]}});
+ assert.deepEqual(validatePlatformCtaConfig(draft),[]);
+ assert.equal(getPlatformCtaStatus(draft,"instagram").copy,variant.canonicalRussian);
+ for(const platform of ["youtube","facebook","tiktok","threads"])
+  assert.equal(getPlatformCtaStatus(draft,platform).copy,getPlatformCtaStatus(lab,platform).copy);
+ variant.automationVerified=false;assert.match(validatePlatformCtaConfig(draft).join(" "),/automation is verified/);
+});
+
+test("explicit isolated Instagram candidate preserves active offer and non-Instagram routes",()=>{
+ const state=getPlatformCtaStatus(lab,"instagram",{reviewOnly:true});
+ assert.equal(state.readyForDraft,true);
+ assert.equal(state.readyForRendering,false);
+ assert.equal(getPlatformCtaStatus(lab,"instagram").copy,lab.offer.canonicalRussian);
+ const root={...baseEpisode,languageCode:"ru-RU",contentIdentity:{type:"lesson"},audioSha256:"a".repeat(64)};
+ const candidate=preparePlatformCtaDraft(root,lab,"instagram",{reviewOnly:true});
+ assert.equal(candidate.ctaReviewOnly,true);
+ assert.equal(candidate.ctaPlatform,"instagram");
+ assert.equal(candidate.audioSrc,undefined);
+ assert.equal(candidate.audioSha256,undefined);
+ assert.equal(root.audioSrc,"generated/voice.mp3");
+ assert.equal(candidate.scenes[0].narration,root.scenes[0].narration);
+ for(const platform of ["youtube","facebook","tiktok","threads"]){
+  const next=preparePlatformCtaDraft(root,lab,platform);
+  assert.equal(next.cta,getPlatformCtaStatus(lab,platform).copy);
+  if(["tiktok","threads"].includes(platform)){
+   assert.equal(next.audioSrc,undefined);assert.equal(next.audioSha256,undefined);
+   assert.equal(next.voiceTextHash,undefined);assert.equal(next.captions,undefined);
+  }else assert.equal(next.audioSha256,root.audioSha256);
+ }
+ assert.throws(()=>preparePlatformCtaDraft({...root,kind:"expert"},lab,"instagram",{reviewOnly:true}),/review-only lesson/);
+});
+test("same-ID TJ Instagram rename unlocks isolated candidate, not active publication",async()=>{
+ const tg=await withLanguage("tg",()=>readCtaLab());
+ const state=getPlatformCtaStatus(tg,"instagram",{reviewOnly:true});
+ assert.equal(state.readyForDraft,true);
+ assert.equal(state.readyForRendering,false);
+ assert.equal(state.publishingAuthorized,false);
+ assert.equal(getPlatformCtaStatus(tg,"instagram").copy,tg.offer.canonicalRussian);
+ const root={...baseEpisode,languageCode:"tg-TJ",contentIdentity:{type:"lesson"}};
+ const candidate=preparePlatformCtaDraft(root,tg,"instagram",{reviewOnly:true});
+ assert.equal(candidate.ctaReviewOnly,true);
+ assert.equal(candidate.cta,tg.platformVariants.instagram.reviewVariant.canonicalRussian);
+});
+
+test("isolated Instagram candidate cannot bypass account or review-only authorization",async()=>{
+ const {validateCtaEpisode}=await import("./cta-lab.mjs");
+ const root={...baseEpisode,languageCode:"ru-RU",contentIdentity:{type:"lesson"}};
+ const candidate=preparePlatformCtaDraft(root,lab,"instagram",{reviewOnly:true});
+ assert.equal(validateCtaEpisode(candidate,lab,{requireRegistration:false}).valid,true);
+ for(const change of [{destinationVerified:false},{publishingAuthorized:true},{automationVerified:false}]){
+  const altered=structuredClone(lab);Object.assign(altered.platformVariants.instagram.reviewVariant,change);
+  assert.equal(validateCtaEpisode(candidate,altered,{requireRegistration:false}).valid,false);
+ }
+});
+
+test("RU/TJ shared private-message candidate has one creative source and separate account evidence",async()=>{
+ for(const locale of ["ru","tg"]){
+  const selected=await withLanguage(locale,()=>readCtaLab());
+  const source={...baseEpisode,languageCode:locale==="ru"?"ru-RU":"tg-TJ",contentIdentity:{type:"lesson"}};
+  const ig=getPlatformCtaStatus(selected,"instagram",{reviewOnly:true}),fb=getPlatformCtaStatus(selected,"facebook",{reviewOnly:true});
+  assert.equal(ig.readyForDraft,true);assert.equal(fb.readyForDraft,true);
+  assert.equal(ig.copy,fb.copy);assert.equal(ig.copySource,fb.copySource);
+  assert.equal(ig.mediaOwner,fb.mediaOwner);
+  assert.notEqual(ig.accountEvidence.accountId,fb.accountEvidence.accountId);
+  assert.notEqual(ig.accountEvidence.automationId,fb.accountEvidence.automationId);
+  assert.notEqual(ig.accountEvidence.downloadUrl,fb.accountEvidence.downloadUrl);
+  assert.equal(ig.deliveryVerified,true);assert.equal(fb.deliveryVerified,false);
+  assert.equal(ig.deliveryEvidence,"provider-observed");
+  assert.equal(fb.deliveryAccepted,true);assert.equal(fb.deliveryEvidence,"owner-confirmation");
+  assert.equal(fb.accountEvidence.sent,0);
+  assert.equal(fb.accountEvidence.linkClicks,null);
+  const stale=structuredClone(selected);
+  stale.platformVariants.instagram.reviewVariant.destinations.facebook.ownerDeliveryConfirmation.automationId="0".repeat(24);
+  assert.equal(getPlatformCtaStatus(stale,"facebook",{reviewOnly:true}).deliveryAccepted,false);
+  assert.equal(fb.readyForRendering,false);assert.equal(fb.publishingAuthorized,false);
+  assert.deepEqual(preparePlatformCtaDraft(source,selected,"instagram",{reviewOnly:true}),preparePlatformCtaDraft(source,selected,"facebook",{reviewOnly:true}));
+  const bad=structuredClone(selected);bad.platformVariants.instagram.reviewVariant.destinations.facebook.active=false;
+  assert.equal(getPlatformCtaStatus(bad,"facebook",{reviewOnly:true}).readyForDraft,false);
+  assert.equal(getPlatformCtaStatus(bad,"instagram",{reviewOnly:true}).readyForDraft,false);
+  const mismatch=structuredClone(selected);
+  mismatch.platformVariants.instagram.reviewVariant.destinations.facebook.accountId=ig.accountEvidence.accountId;
+  assert.equal(getPlatformCtaStatus(mismatch,"facebook",{reviewOnly:true}).readyForDraft,false);
+  assert.equal(getPlatformCtaStatus(selected,"facebook").copy,selected.offer.canonicalRussian);
+ }
+});
+
+test("TJ shared keyword CTA uses owner-approved conversational words and exact ordered cues", async()=>{
+ const tg=await withLanguage("tg",()=>readCtaLab());
+ const shared=tg.platformVariants.instagram.reviewVariant;
+ assert.equal(shared.canonicalRussian,"Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!");
+ assert.deepEqual(shared.sceneTemplate.visualBeats.map(b=>b.syncCueText),["комментария","личка"]);
+ assert.equal(shared.sceneTemplate.screenCaption,"HSK → личка");
+ assert.equal(tg.platformVariants.facebook.reviewVariant.source,"platformVariants.instagram.reviewVariant");
+});

@@ -28,6 +28,93 @@ const sha = (value) => createHash("sha256").update(value).digest("hex");
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
 const tryJson = (file) => { try { return readJson(file); } catch { return null; } };
 
+/** Read-only protection for isolated comparisons. Tracked provider receipts
+ * and local dispatch/history are authoritative even if status.json was reset.
+ * Do not interpret absence in the ledger as a fresh provider readback. */
+const protectedReviewStage=stage=>/approved|published|scheduled|publishing|publication-(?:processing|partial|failed)/i.test(stage??"")&&stage!=="rendered-pending-owner-approval";
+export function assertUnpostedComparison({root=ROOT,reviewRoot,id,language}) {
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id??"")||!["ru","tg"].includes(language)||!reviewRoot)
+    throw Error("Invalid motion comparison publication identity");
+  const registry=readJson(path.join(root,LEDGER_PATH));
+  if(registry.schemaVersion!==1||!Array.isArray(registry.records))
+    throw Error("Invalid publication ledger; reconcile before comparison");
+  if(registry.records.some(r=>r.content?.id===id&&r.content.language===language))
+    throw Error("Motion comparison refuses an existing provider receipt for this locale");
+  for(const dir of [reviewRoot,...["youtube","facebook","tiktok","threads","instagram"].map(p=>path.join(reviewRoot,p))]){
+    let names;
+    try{names=fs.readdirSync(dir);}
+    catch(e){if(e.code==="ENOENT")continue;throw e;}
+    if(names.includes("approval.json")||names.includes("approvals"))
+      throw Error("Motion comparison refuses an existing approval/history");
+    if(names.some(name=>/^codex-local-publication-[a-f0-9]{24}\.json$/.test(name)))
+      throw Error("Motion comparison refuses existing local publication dispatch history; reconcile first");
+    if(names.includes("publications.json")){
+      const local=readJson(path.join(dir,"publications.json"));
+      if(local.schemaVersion!==1||!Array.isArray(local.records))
+        throw Error("Invalid local publication ledger; reconcile before comparison");
+      if(local.records.length)throw Error("Motion comparison refuses existing local publication history");
+    }
+    if(names.includes("status.json")){
+      const status=readJson(path.join(dir,"status.json"));
+      if(Array.isArray(status.publicationRecords)&&status.publicationRecords.length)
+        throw Error("Motion comparison refuses existing status publication history");
+      if(protectedReviewStage(status.stage))
+        throw Error("Motion comparison refuses protected review status");
+    }
+  }
+  return true;
+}
+
+/** Guard destructive render/voice paths. The original strict locale-wide
+ * guard remains authoritative for shared media and comparisons. A first
+ * independent TikTok take may still be made when only other platforms were
+ * approved; consult the root approval archive, not just TikTok's own folder.
+ * Explicit manual source edits remain a separate workflow. */
+export function assertReviewMediaMutable({root=ROOT,reviewRoot,id,language,platform=null}){
+  if(platform!=="tiktok")return assertUnpostedComparison({root,reviewRoot,id,language});
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id??"")||!["ru","tg"].includes(language)||!reviewRoot)
+    throw Error("Invalid separate review media identity");
+  const registry=readJson(path.join(root,LEDGER_PATH));
+  if(registry.schemaVersion!==1||!Array.isArray(registry.records))throw Error("Invalid publication ledger");
+  const exact=record=>record.platform==="tiktok";
+  if(registry.records.some(r=>r.content?.id===id&&r.content.language===language&&exact(r)))
+    throw Error("TikTok media has an existing provider receipt; reconcile first");
+  const optional=file=>{try{return readJson(file);}catch(e){if(e.code==="ENOENT")return null;throw e;}};
+  const list=dir=>{try{return fs.readdirSync(dir);}catch(e){if(e.code==="ENOENT")return [];throw e;}};
+  const variant=path.join(reviewRoot,"tiktok");
+  const names=list(variant);
+  if(names.includes("approval.json")||names.includes("approvals")||names.includes("publications.json")||
+     names.some(name=>/^codex-local-publication-[a-f0-9]{24}\.json$/.test(name)))
+    throw Error("TikTok media has existing local approval/publication history");
+  const localStatus=optional(path.join(variant,"status.json"));
+  if(protectedReviewStage(localStatus?.stage)||localStatus?.publicationRecords?.length)
+    throw Error("TikTok media has a protected review status");
+  const active=optional(path.join(reviewRoot,"approval.json"));
+  const archived=list(path.join(reviewRoot,"approvals")).filter(name=>name.endsWith(".json"))
+    .map(name=>readJson(path.join(reviewRoot,"approvals",name)));
+  const approvalTargets=approval=>{
+    const targets=approval?.publicationIntent?.platforms;
+    if(!Array.isArray(targets)||!targets.length)throw Error("Cannot establish platform of previous approval; reconcile first");
+    return targets;
+  };
+  if([...(active?[active]:[]),...archived].some(approval=>approvalTargets(approval).some(exact)))
+    throw Error("TikTok media has an existing exact approval in the root archive");
+  const status=optional(path.join(reviewRoot,"status.json"));
+  const publications=optional(path.join(reviewRoot,"publications.json"));
+  if(publications&&(publications.schemaVersion!==1||!Array.isArray(publications.records)||
+      publications.records.some(r=>!Array.isArray(r.platforms))))
+    throw Error("Invalid local publication ledger; reconcile first");
+  const receipts=[...(status?.publicationRecords??[]),...(publications?.records??[]).flatMap(r=>r.platforms)];
+  if(receipts.some(exact))throw Error("TikTok media has existing local publication history");
+  if(protectedReviewStage(status?.stage)&&!receipts.length&&!active&&!archived.length)
+    throw Error("Root protected review status has no exact platform evidence; reconcile first");
+  for(const name of list(reviewRoot).filter(n=>/^codex-local-publication-[a-f0-9]{24}\.json$/.test(n))){
+    const record=readJson(path.join(reviewRoot,name));
+    if(!record.platform||exact(record))throw Error("TikTok media may have existing dispatch history; reconcile first");
+  }
+  return true;
+}
+
 /** The narration a viewer heard, in scene order (the script fingerprint). */
 export function scriptText(episode) {
   return (episode?.scenes ?? []).map((scene) => `${scene.id}: ${scene.narration ?? ""}`).join("\n");
@@ -61,12 +148,101 @@ export function publicationPackages(root = ROOT) {
   const review = path.join(root, "review");
   const out = [];
   for (const id of fs.existsSync(review) ? fs.readdirSync(review).sort() : []) {
+    if(id==="promos"){
+      const promos=path.join(review,id);
+      for(const promo of fs.readdirSync(promos,{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name).sort())
+        for(const language of ["ru","tg"]){
+          const dir=path.join(promos,promo,language);
+          if(fs.existsSync(path.join(dir,"publications.json")))out.push(dir);
+        }
+      continue;
+    }
     for (const sub of ["", "tg"]) {
       const dir = path.join(review, id, sub);
       if (fs.existsSync(path.join(dir, "publications.json"))) out.push(dir);
     }
   }
   return out;
+}
+
+/** Resolve the exact registered variant for modern receipts. Missing creative
+ * evidence remains unknown; do not attach the obsolete root Instagram CTA. */
+function episodeForReceipt(dir,item){
+  const files=item.platform==="instagram"
+    ? ["instagram/production-episode.json","episode.json"]
+    : [item.platform+"/episode.json","episode.json"];
+  if(item.contentHash!==undefined){
+    if(!/^[a-f0-9]{64}$/.test(item.contentHash??""))return null;
+    return files.map(file=>tryJson(path.join(dir,file))).filter(Boolean).find(value=>{
+      const {publishingStatus:_status,...content}=value;
+      return value.ctaReviewOnly!==true&&sha(JSON.stringify(content))===item.contentHash&&
+        value.contentIdentity?.id===item.contentIdentity?.id&&value.contentIdentity?.language===item.contentIdentity?.language&&
+        (item.contentIdentity?.type==="expert"?value.kind==="expert":value.ctaExperiment?.id===item.ctaExperimentId);
+    })??null;
+  }
+  return tryJson(path.join(dir,item.platform==="instagram"?"":item.platform,"episode.json"))??tryJson(path.join(dir,"episode.json"));
+}
+
+/** Connected MCP is a recording path, not a provider client. It may save
+ * agent-supplied evidence from a real GET only; never infer a verified time,
+ * native ID or cover submission from a successful create call. */
+export function connectedPublicationReceipt({result,target,approval,exported,contentIdentity,existing=null,now=Date.now()}){
+  if(!exported||!TRACKED_PLATFORMS.includes(result.platform)||target.platform!==result.platform||
+     target.accountId!==result.accountId||target.accountName!==result.accountName||
+     !/^[a-f0-9]{64}$/.test(exported.videoSha256??"")||!/^[a-f0-9]{64}$/.test(exported.contentHash??"")||
+     typeof exported.ctaExperimentId!=="string"||!exported.ctaExperimentId)
+    throw Error("Connected publication requires an exact owner-approved destination and media");
+  const postId=result.postId,priorId=existing?.zernioPostId??existing?.postId;
+  if(priorId&&postId!==priorId)throw Error("A different Zernio post ID is already recorded; reconcile first");
+  if(existing?.contentHash&&existing.contentHash!==exported.contentHash||existing?.videoSha256&&existing.videoSha256!==exported.videoSha256)
+    throw Error("Connected publication receipt cannot replace existing approved media");
+  if(existing?.status==="published"&&result.status!=="published")throw Error("Cannot downgrade a published receipt");
+  const failedWithoutPost=result.status==="failed"&&!postId;
+  const approvedAt=approval.approvedAt,verifiedAt=result.verifiedAt;
+  if(!failedWithoutPost&&(!/^[a-f0-9]{24}$/.test(postId??"")||
+    !["Zernio posts_get","Zernio GET /v1/posts/{id}"].includes(result.resultVerifiedBy)||
+    !Number.isFinite(Date.parse(verifiedAt))||!Number.isFinite(Date.parse(approvedAt))||
+    Date.parse(verifiedAt)<Date.parse(approvedAt)||Date.parse(verifiedAt)>now+60000))
+    throw Error("Record actual Zernio GET evidence and its verification time, not an inferred create result");
+  if(existing?.verifiedAt&&verifiedAt&&Date.parse(verifiedAt)<Date.parse(existing.verifiedAt))
+    throw Error("Cannot replace a newer provider readback with an older one");
+  const mode=approval.publicationIntent.mode;
+  const schedule=target.scheduledFor??approval.publicationIntent.scheduledFor;
+  if(!failedWithoutPost&&mode==="scheduled"&&(!result.scheduledFor||Date.parse(result.scheduledFor)!==Date.parse(schedule)))
+    throw Error("Connected GET must confirm the exact approved scheduled time");
+  if(mode==="now"&&(result.status==="scheduled"||result.scheduledFor))throw Error("GET result conflicts with publish-now approval");
+  if(result.status==="published"&&(!Number.isFinite(Date.parse(result.publishedAt))||
+     Date.parse(result.publishedAt)>Date.parse(verifiedAt)||Date.parse(result.publishedAt)<Date.parse(approvedAt)))
+    throw Error("Published receipt requires actual provider publication time");
+  if(existing?.platformPostId&&result.platformPostId&&existing.platformPostId!==result.platformPostId)
+    throw Error("Native platform post ID changed");
+  if(existing?.publishedAt&&result.publishedAt&&Date.parse(existing.publishedAt)!==Date.parse(result.publishedAt))
+    throw Error("Provider publication time changed");
+  return {...result,contentIdentity,contentHash:exported.contentHash,ctaExperimentId:exported.ctaExperimentId,
+    video:exported.video,videoSha256:exported.videoSha256,
+    ...(exported.postSha256?{postPreviewSha256:exported.postSha256}:{}),
+    ...(postId?{zernioPostId:postId,platformPostId:result.platformPostId??existing?.platformPostId??null}:{}),
+    approvalConfirmed:!failedWithoutPost,approvedAt,approvedMode:mode,
+    approvedCaptionSha256:sha(target.caption),approvedPlatformSettings:target.instagramSettings??target.youtubeSettings??(target.tiktokSettings?{tiktokSettings:target.tiktokSettings}:{}),
+    ...(mode==="scheduled"?{scheduledTimezone:approval.publicationIntent.timezone}:{}),
+    updatedAt:new Date(now).toISOString()};
+}
+
+/** Keep all local destination receipts, not only the most recent CTA group. */
+export function summarizeLocalPublications(publications,platformPackages={}){
+  if(publications?.schemaVersion!==1||!Array.isArray(publications.records)||
+    publications.records.some(r=>!Array.isArray(r.platforms)))throw Error("Invalid local publication ledger; reconcile first");
+  const publicationRecords=publications.records.flatMap(record=>record.platforms);
+  const statuses=publicationRecords.map(item=>item.status);
+  if(!statuses.length||statuses.some(s=>!["published","scheduled","processing","pending","failed"].includes(s)))
+    throw Error("Missing or unsupported local publication status");
+  const complete=Object.entries(platformPackages).every(([platform,pkg])=>publicationRecords.some(r=>
+    r.platform===platform&&(!pkg.contentHash||r.contentHash===pkg.contentHash)&&(!pkg.accountId||r.accountId===pkg.accountId)));
+  const stage=statuses.some(s=>s==="processing"||s==="pending")?"zernio-publication-processing":
+    statuses.every(s=>s==="failed")?"zernio-publication-failed":
+    complete&&statuses.every(s=>s==="published")?"zernio-published":
+    complete&&statuses.every(s=>s==="scheduled")?"zernio-scheduled":"zernio-publication-partial";
+  return {stage,publicationRecords};
 }
 
 /** Ledger mappings from one package's verified receipts, plus why any receipt was skipped. */
@@ -80,8 +256,7 @@ export function mappingsFromPackage(dir, experiments = null) {
     if (!TRACKED_PLATFORMS.includes(item.platform)) { skipped.push({ dir: label, reason: "untracked platform" }); continue; }
     if (item.approvalConfirmed !== true) { skipped.push({ dir: label, reason: "no recorded exact-preview approval" }); continue; }
     if (!["scheduled", "published", "processing"].includes(item.status)) { skipped.push({ dir: label, reason: `status ${item.status}` }); continue; }
-    const platformEpisode = tryJson(path.join(dir, item.platform === "instagram" ? "" : item.platform, "episode.json"))
-      ?? tryJson(path.join(dir, "episode.json"));
+    const platformEpisode = episodeForReceipt(dir,item);
     const mapping = {
       content: item.contentIdentity,
       platform: item.platform,
@@ -171,7 +346,7 @@ export function reconcileProviderReadbacks(registry, readbacks) {
       throw Error(`Verified publishedAt and checkedAt are required for ${id}.`);
     if (Date.parse(r.checkedAt) < Date.parse(r.publishedAt))
       throw Error(`Readback for ${id} predates publication.`);
-    if (typeof r.platformPostUrl !== "string" || !/^https:\/\/(www\.)?(instagram\.com|youtube\.com|tiktok\.com|facebook\.com)\//.test(r.platformPostUrl))
+    if (typeof r.platformPostUrl !== "string" || !/^https:\/\/(www\.)?(instagram\.com|youtube\.com|tiktok\.com|facebook\.com|threads\.net|threads\.com)\//.test(r.platformPostUrl))
       throw Error(`Verified native platform URL required for ${id}.`);
     if (typeof r.providerEndpoint !== "string" || !r.providerEndpoint.trim())
       throw Error(`Provider endpoint required for ${id}.`);
@@ -208,7 +383,9 @@ export function readExperimentsFile(root = ROOT) {
 
 export function syncPublicationLedger({ root = ROOT, write = false, dirs = null } = {}) {
   const file = path.join(root, LEDGER_PATH);
-  const registry = tryJson(file) ?? { schemaVersion: 1, records: [] };
+  let registry;
+  try{registry=readJson(file);}catch(error){if(error.code!=="ENOENT")throw error;registry={schemaVersion:1,records:[]};}
+  if(registry?.schemaVersion!==1||!Array.isArray(registry.records))throw Error("Invalid publication ledger; preserve and reconcile before sync");
   const experiments = readExperimentsFile(root);
   const mappings = [];
   const skipped = [];

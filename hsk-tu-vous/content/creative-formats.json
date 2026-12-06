@@ -273,11 +273,11 @@
       "lesson": {
         "goal": "direct-acquisition",
         "summary": "Bring the viewer straight into HSK AI and make them a user.",
-        "viewerAction": "Act now: request the link with the comment keyword / open HSK AI.",
-        "authoring": "Solve one real HSK problem early and completely so the viewer feels how HSK AI helps; the teaching body stays CTA-free and hands off to the central lesson CTA.",
-        "closing": "Instagram/YouTube/Facebook retain their content-type CTA. Every NEW TikTok lesson instead closes with the selected language's universal platformVariants.tiktok AI-install-help CTA (hskai.app).",
+        "viewerAction": "Act now: use the one currently authorized language/platform lesson CTA resolved from the selected language's CTA lab. New Instagram/Facebook lessons use the enabled common keyword/private-message route with exact-account delivery evidence; never infer delivery on another account. YouTube retains the profile-link offer, TikTok and RU Threads retain their distinct approved routes.",
+        "authoring": "For new unvoiced drafts, target a concrete problem faced by students already in China or preparing to arrive within a year (campus, shopping, transport, study or conversation). Open with the actual difficulty, deliver the promised answer early and completely, show a correct example and an independent practice task. Use verified learning sources and existing Hook Lab Discovery, 3,000-view threshold and retest rules; never guarantee fluency or invent results. The teaching body stays CTA-free and hands off to the existing platform-specific lesson CTA. Only claim HSK comment-to-DM on the independently verified account; keep the authorized route elsewhere.",
+        "closing": "Resolve the authorized lesson ending from the selected language's active CTA lab and platform variant. New Instagram/Facebook lessons share the enabled Instagram reviewVariant creative, voice, cues and exact MP4, with independent account/CTA/post approval records. YouTube retains its existing offer; TikTok retains its universal AI-install-help ending. RU Threads uses its authorized post-text-link ending and the actual post URL from its active variant. No TJ Threads route. Never substitute the internal profile-link base for an enabled private-message destination.",
         "primaryMetric": "commentsPer1000Views",
-        "primaryMetricNote": "Comments measured historical CTA link requests. The new TikTok CTA requests no comment or DM. Measure verified TikTok-attributed site visits, installs or activations only when separately available; else unmeasured, never inferred from views. Business acquisition remains separate from the weekly lesson Discovery view threshold.",
+        "primaryMetricNote": "Comments per 1000 views are a descriptive lesson engagement proxy, not acquisition. Evaluate the exact CTA version with its existing immutable registered metric: historical profile-link requests remain distinct from HSK keyword commenters. TikTok and RU Threads do not request keyword comments; their link/installation results remain unmeasured unless separately verified under existing evidence. No inferred conversion or advanced attribution requirement (M4 deferred). Business acquisition remains separate from the weekly lesson Discovery view threshold.",
         "supportingMetrics": [
           "averageWatchRatio",
           "savesPer1000Views"
@@ -291,8 +291,8 @@
         "goal": "brand-recall",
         "summary": "Make HSK AI remembered, and recalled when the viewer later needs Chinese.",
         "viewerAction": "Remember the name HSK AI, its look and the one situation where it helps.",
-        "authoring": "One recognisable life situation tied to one real product benefit (content/PROMO_WORKFLOW.md). The same brand cues every time: the spoken name HSK AI, the logo, the brand colours and the HSK AI panda; the brand appears early and again at the end. No hard sell, fake urgency or invented claims.",
-        "closing": "Brand ending from each language's contentTypeEndings on Instagram/YouTube/Facebook. Every NEW TikTok advertisement uses the universal AI-install-help CTA from platformVariants.tiktok instead, per owner decision 2026-11-19.",
+        "authoring": "One recognisable life task for the target student, one checkable product benefit supported by existing PROMO_WORKFLOW evidence and a verified genuine localized demo (or an existing genuinely language-neutral crop permitted by promoCaptureLanguageMatches). Recheck current product behavior and relevant eligibility before media; code and a stored capture do not prove live availability. Show the real function rather than repeat the problem or generic praise; conditional trial/Pro terms require current eligibility evidence. The Hook promise must be fulfilled. Keep the spoken HSK AI name, logo, colours, panda and brand recall ending; no hard sell, fake urgency, invented UI, testimonial or claim.",
+        "closing": "Brand ending from the selected language's contentTypeEndings on Instagram/YouTube/Facebook and RU Threads. Every NEW TikTok advertisement retains the universal AI-install-help CTA from platformVariants.tiktok, per owner decision 2026-11-19. Do not insert the Threads lesson download CTA into advertisements.",
         "primaryMetric": "reach",
         "primaryMetricNote": "Recall itself is not measured: reach (unique people who saw the brand) and averageWatchRatio (did they reach the brand ending) are proxies. Never claim a recall uplift.",
         "supportingMetrics": [
@@ -309,8 +309,8 @@
         "goal": "audience-growth",
         "summary": "Grow followers/subscribers on each social account.",
         "viewerAction": "Follow/subscribe so the next part is not missed.",
-        "authoring": "Follow storytellingPolicy.seriesPartPolicy for connected two-part stories, the specific part-1 teaser and part-2 payoff. Each part still teaches a complete useful point; never withhold the current answer to force a follow.",
-        "closing": "Follow invitation from each language's contentTypeEndings on Instagram/YouTube/Facebook. Every NEW TikTok serial video uses the universal AI-install-help CTA; keep the next-part teaser in the CTA-free story body.",
+        "authoring": "Follow storytellingPolicy.seriesPartPolicy and narrativeDiscovery: begin with a concrete event, character goal and consequence; show progress, a truthful next-part question and earned resolution in the registered pair. Deliver the promised Chinese answer early and completely and a practical example in each part. Keep the existing separate follow CTA and current TikTok override; never manufacture intrigue by withholding the answer.",
+        "closing": "Follow invitation from the selected language's contentTypeEndings on Instagram/YouTube/Facebook and RU Threads. Every NEW TikTok serial video retains the universal AI-install-help CTA; keep the next-part teaser in the CTA-free story body. Do not insert the Threads lesson download CTA into serials.",
         "primaryMetric": "followsPer1000Views",
         "primaryMetricNote": "Uses the provider-reported follows from the post (observation metrics.follows) when available; otherwise partContinuationRatio = next-part views / previous-part views on the same account, language and fixed window, reported as descriptive only.",
         "supportingMetrics": [
@@ -376,10 +376,10 @@
   "expertPolicy": {
     "schemaVersion": 1,
     "contentType": "expert",
-    "productionEnabled": false,
+    "productionEnabled": true,
     "voiceReviewEnabled": true,
     "renderReviewEnabled": true,
-    "publicationEnabled": false,
+    "publicationEnabled": true,
     "goal": "audience-trust-and-reach",
     "primaryMetric": "views",
     "durationTargetSec": [
@@ -400,10 +400,12 @@
     "sourceStatus": "editorial-draft",
     "activation": {
       "approvedBy": "owner",
-      "ownerWording": "барчасини фаолаштир ва маин га пуш кил",
-      "approvedAt": "2026-12-02",
-      "qaCommit": "a62ca79f91610f5ad9643779b8fc07e66a3688d9",
-      "qaScope": "synthetic RU/TJ MP4 and five completed CI jobs; real voice and first preview approval outstanding"
+      "ownerWording": "yoq va reajalashtirish tizimlarini yoq baribiram main ga qoshildimi tekshirip qoshiladiku",
+      "approvedAt": "2026-12-06",
+      "qaCommit": "545d89c9de0520f3632f2910531af51c7fcb5fa9",
+      "qaScope": "Previous draft head passed all ten CI workflows; real first RU/TJ voice and preview QA remain required before merge. No real preview hash or actual publication claimed.",
+      "firstPreviewPolicy": "exact-per-publication",
+      "firstPreviewQaPending": true
     },
     "newExperiment": false,
     "autoReplenish": false,

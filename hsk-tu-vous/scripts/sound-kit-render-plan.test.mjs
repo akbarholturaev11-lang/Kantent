@@ -102,3 +102,30 @@ test("P4 does not accept unbound P3, wrong cue ownership or invalid volume polic
   assert.throws(()=>makeSoundKitRenderPlan(f.episode,f.timeline,f.p3,{},soundTokens),/staging missing/);
   assert.throws(()=>makeSoundKitRenderPlan(f.episode,f.timeline,f.p3,f.stage,{sceneCueVolume:4,beatCueVolume:4}),/safe SFX volume/);
 });
+
+test("P4 independently checks exact next-cue deadline and one effect per scene",()=>{
+  const f=fixture();
+  const scene=f.episode.scenes[1];
+  scene.motionBeats.push({id:"next",kind:"meaning",cueText:"ещё",visual:{title:"Next"}});
+  scene.narration+=" ещё";
+  f.episode.captions.splice(3,0,{text:"ещё",startMs:2500,endMs:2800});
+  f.episode.voiceTextHash=sha(f.episode.scenes.map(s=>s.narration.trim()).join("\n\n")+"\n");
+  f.timeline.voiceTextHash=f.episode.voiceTextHash;
+  f.timeline.wordCues=structuredClone(f.episode.captions);
+  f.timeline.scenes[1].motionBeats=resolveMotionBeats(scene,f.episode.captions,30,"ru-RU");
+  f.timeline.cueSource=cueTimelineSource(f.episode);
+  f.p3.voiceTextHash=f.episode.voiceTextHash;
+  f.p3.selected[0].hardDeadlineFrame=75;
+  const p=makeSoundKitRenderPlan(f.episode,f.timeline,f.p3,f.stage,soundTokens);
+  const forged=structuredClone(p);
+  forged.selected[0].hardDeadlineFrame=90;
+  forged.selected[0].clipFrames=20;
+  forged.selected[0].endFrame=79;
+  assert.throws(()=>assertSoundKitRenderPlanMatches(f.episode,f.timeline,forged),/exact next-cue deadline/);
+  const next=f.timeline.scenes[1].motionBeats[1];
+  const repeated=structuredClone(p);
+  repeated.selected.push({...repeated.selected[0],eventId:next.id,
+    captionIndex:next.captionIndex,startMs:next.startMs,endCueMs:next.endMs,startFrame:next.startFrame,
+    clipFrames:5,endFrame:next.startFrame+5,hardDeadlineFrame:90});
+  assert.throws(()=>assertSoundKitRenderPlanMatches(f.episode,f.timeline,repeated),/one selected effect per scene/);
+});

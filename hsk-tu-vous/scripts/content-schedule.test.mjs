@@ -66,6 +66,7 @@ test('weekly reserve never becomes an 8-day rolling plan between runs',()=>{
   assert.deepEqual([monday.targetWeekStart,monday.targetWeekEnd],['2026-11-30','2026-12-06']);
   assert.deepEqual([thursday.targetWeekStart,thursday.targetWeekEnd],['2026-11-30','2026-12-06']);
   assert.equal(monday.expectedFutureSlots,7);
+  c.planningBuffer.minimumFutureEpisodes=4;
   c.planningBuffer.targetFutureEpisodes=4;
   assert.throws(()=>auditPlanningBuffer(c,{today:'2026-11-22'}),/exactly 7/);
 });

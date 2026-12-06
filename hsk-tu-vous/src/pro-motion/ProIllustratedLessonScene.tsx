@@ -5,14 +5,14 @@ import {activeNarratedBeat} from "../../scripts/narrated-beat-state.mjs";
 import {ILLUSTRATED_LAYOUT as LAY} from "../../scripts/illustrated-layout.mjs";
 import type {GraphicScene as GraphicPlan} from "../../scripts/graphic-scene.mjs";
 import type {ResolvedMotionBeat} from "../../scripts/motion-design-plan.mjs";
-import {bell, cameraAt, cardPhraseKey, cardTokens, distinctCardBeats, 
+import {bell, cameraAt, cardPhraseKey, cardTokens, distinctCardBeats, cueTransitionFrames, 
   planShots, planVisualModes, springProgress} from "../../scripts/pro-motion-plan.mjs";
 import type {CameraPose, Shot} from "../../scripts/pro-motion-plan.mjs";
 import {LiquidGlass, LiquidGlassDefs, art, aspect, svgUri} from "../IllustratedLessonScene";
 import type {CastMember, Illustration} from "../IllustratedLessonScene";
 import {BlurFilter, PRO, blurStyle, clamp01, easeInOut, easeOut} from "./SceneTransitions";
 import type {ArtTransition} from "./SceneTransitions";
-import {SlideBackground, SlideContent} from "./MotionSlide";
+import {fitHanziPx, SlideBackground, SlideContent} from "./MotionSlide";
 import {ArtMeaningBadge} from "./ArtMeaningBadge";
 import {slideIcon} from "../../scripts/meaning-visual-plan.mjs";
 import lexiconBadge from "../../content/meaning-visuals.json";
@@ -140,13 +140,15 @@ const BoardArt:React.FC<{episodeId:string;ill:Illustration;frame:number}>=({epis
 
 
 /** One glass teaching card whose new form assembles on its spoken cue. */
-const KineticCard:React.FC<{beats:ResolvedMotionBeat[];index:number;frame:number;focus:Focus}>=({beats,index,frame,focus})=>{
+const KineticCard:React.FC<{beats:ResolvedMotionBeat[];index:number;frame:number;focus:Focus;motionVersion:1|2}>=({beats,index,frame,focus,motionVersion})=>{
   const rows=distinctCardBeats(beats,index);
   if(!rows.length)return null;
   const lead=4;
   const startOf=(beat:ResolvedMotionBeat)=>Math.max(0,beat.localFrame-lead);
   const newest=rows[rows.length-1];
   const newestIndex=beats.indexOf(newest);
+  const next=beats[newestIndex+1];
+  const compactCue=motionVersion===2 && Boolean(next && next.localFrame-newest.localFrame<PRO.camera.settleFrames);
   const before=newestIndex>0?distinctCardBeats(beats,newestIndex-1):[];
   const age=frame-startOf(newest);
   const first=distinctCardBeats(beats,0)[0]??rows[0];
@@ -174,9 +176,9 @@ const KineticCard:React.FC<{beats:ResolvedMotionBeat[];index:number;frame:number
           let han=0;
           return <div key={key+rowIndex} style={{display:"flex",alignItems:"baseline",justifyContent:"center",flexWrap:"wrap",
             columnGap:compact?14:20,rowGap:0,translate:`0 ${shift}px`}}>
-            {copy.hanzi&&<span style={{fontFamily:G.hanziFontFamily,fontSize:size(66,56),fontWeight:800,whiteSpace:"nowrap"}}>
+            {copy.hanzi&&<span style={{fontFamily:G.hanziFontFamily,fontSize:motionVersion===2?fitHanziPx(copy.hanzi,840,size(66,56)):size(66,56),fontWeight:800,whiteSpace:"nowrap"}}>
               {tokens.chars.map((token,i)=>{
-                const t=isNew?age-(token.han?han++:Math.max(0,han-1))*PRO.card.charStaggerFrames:99;
+                const t=isNew?age-(token.han?han++:Math.max(0,han-1))*(compactCue?0:PRO.card.charStaggerFrames):99;
                 const p=springProgress(t,FPS,cardSpring);
                 const glow=token.focus?(.35+.65*(isNew?bell(t-6,20):0)):0;
                 return <span key={i} style={{display:"inline-block",whiteSpace:"pre",opacity:clamp01(p*1.6),
@@ -188,14 +190,14 @@ const KineticCard:React.FC<{beats:ResolvedMotionBeat[];index:number;frame:number
             </span>}
             {copy.pinyin&&<span style={{fontSize:size(36,30),fontWeight:700,color:C.brandGold,whiteSpace:"nowrap"}}>
               {tokens.words.map((word,i)=>{
-                const p=isNew?springProgress(age-PRO.card.pinyinDelayFrames-i*2,FPS,cardSpring):1;
+                const p=isNew?springProgress(age-(compactCue?0:PRO.card.pinyinDelayFrames+i*2),FPS,cardSpring):1;
                 return <span key={i} style={{display:"inline-block",marginRight:i<tokens.words.length-1?".28em":0,
                   opacity:clamp01(p*1.6),translate:`0 ${(1-Math.min(1,p))*12}px`,
                   color:word.focus?"#FFE7A3":undefined,textShadow:word.focus?"0 0 12px rgba(255,200,80,.55)":undefined}}>{word.word}</span>;
               })}
             </span>}
             {copy.meaning&&(()=>{
-              const p=isNew?easeOut((age-PRO.card.meaningDelayFrames)/12):1;
+              const p=isNew?easeOut((age-(compactCue?0:PRO.card.meaningDelayFrames))/12):1;
               return <span style={{fontSize:size(34,29),fontWeight:600,color:"rgba(255,255,255,.9)",opacity:clamp01(p*1.4),
                 clipPath:`inset(-20% ${(1-p)*100}% -20% 0)`}}>{copy.meaning}</span>;
             })()}
@@ -207,10 +209,11 @@ const KineticCard:React.FC<{beats:ResolvedMotionBeat[];index:number;frame:number
 };
 
 export const ProIllustratedLessonScene:React.FC<{episodeId:string;sceneId:string;frame:number;beats:ResolvedMotionBeat[];
-  focus:Focus;theme?:string;showText?:boolean;artMotion?:ArtTransition|null}>=({episodeId,sceneId,frame,beats,focus,theme="ink",showText=true,artMotion})=>{
-  const shots=useMemo(()=>planShots(beats,PRO),[beats]);
+  focus:Focus;theme?:string;showText?:boolean;artMotion?:ArtTransition|null;motionVersion?:1|2;durationFrames:number}>=({episodeId,sceneId,frame,beats,focus,theme="ink",showText=true,artMotion,motionVersion=1,durationFrames})=>{
+  const shots=useMemo(()=>planShots(beats,PRO,motionVersion),[beats,motionVersion]);
   const modes=useMemo(()=>planVisualModes(beats,focus),[beats,focus]);
   const active=activeNarratedBeat(beats,frame)??beats[0];
+  const textCueReached=motionVersion===1 || frame>=(beats[0]?.localFrame??0);
   if(!active?.visual)return <AbsoluteFill style={{background:"#08090B"}}/>;
   const ill=illOf(active);
   if(!ill)throw Error(active.id+": illustrated lesson beat needs an illustration.");
@@ -223,11 +226,13 @@ export const ProIllustratedLessonScene:React.FC<{episodeId:string;sceneId:string
   // Shot language: art alternates with clean motion slides (planVisualModes).
   const mode=modes[index], previousMode=index>0?modes[index-1]:undefined;
   const isSlide=mode.mode==="slide", wasSlide=previousMode?.mode==="slide";
-  const switching=Boolean(previousMode)&&isSlide!==wasSlide&&local<PRO.slide.dissolveFrames;
-  const dissolve=switching?easeInOut(local/PRO.slide.dissolveFrames):1;
+  const window=(max:number)=>motionVersion===2?cueTransitionFrames(beats,index,max,durationFrames):max;
+  const dissolveFrames=window(PRO.slide.dissolveFrames),exitFrames=window(PRO.slide.exitFrames);
+  const switching=Boolean(previousMode)&&isSlide!==wasSlide&&local<dissolveFrames;
+  const dissolve=switching?easeInOut(local/dissolveFrames):1;
   const slideOpacity=isSlide?dissolve:switching?1-dissolve:0;
-  const swapping=isSlide&&wasSlide&&previousMode!.content!==mode.content&&local<PRO.slide.exitFrames;
-  const crossFrames=PRO.beatTransition.crossZoomFrames;
+  const swapping=isSlide&&wasSlide&&previousMode!.content!==mode.content&&local<exitFrames;
+  const crossFrames=window(PRO.beatTransition.crossZoomFrames);
   const crossing=shot.transition==="cross-zoom"&&Boolean(previousIll)&&!wasSlide&&local<crossFrames;
   const cross=crossing?easeInOut(local/crossFrames):1;
   // Entrance age of the current run of beats on the same art (scene start or cross-zoom).
@@ -252,7 +257,7 @@ export const ProIllustratedLessonScene:React.FC<{episodeId:string;sceneId:string
   const artBeatIndex=isSlide?(switching?index-1:-1):index;
   const artBeat=artBeatIndex>=0?beats[artBeatIndex]:undefined;
   const transitionId=`st-${sceneId}`;
-  const exit=swapping?easeInOut(local/PRO.slide.exitFrames):1;
+  const exit=swapping?easeInOut(local/exitFrames):1;
   const slideIndex=isSlide?index:index-1;
   // Transparent root: during a scene transition the outgoing scene shows
   // through wherever the incoming art has not arrived yet.
@@ -261,6 +266,7 @@ export const ProIllustratedLessonScene:React.FC<{episodeId:string;sceneId:string
     {artMotion?.blur&&<BlurFilter id={transitionId} x={artMotion.blur.x} y={artMotion.blur.y}/>}
     <div style={{position:"absolute",inset:0,...artMotion?.style,...blurStyle(transitionId,artMotion?.blur)}}>
       <div style={{position:"absolute",inset:0,background:"#08090B"}}/>
+      {!textCueReached&&isSlide&&<SlideBackground theme={theme} frame={frame} episodeId={episodeId} image={ill.images[0]}/>}
       {artBeat&&artBeatIndex===index&&crossing&&previousBeat&&previousIll&&<div style={{position:"absolute",inset:0,
         scale:`${1+PRO.beatTransition.crossZoomScale*cross}`,filter:`blur(${PRO.beatTransition.crossZoomBlurPx*cross}px)`}}>
         {renderArt(previousBeat,index-1,active.localFrame-1)}
@@ -268,11 +274,11 @@ export const ProIllustratedLessonScene:React.FC<{episodeId:string;sceneId:string
       </div>}
       {artBeat&&<div style={{position:"absolute",inset:0,opacity:artBeatIndex===index?cross:1,
         ...(crossing&&artBeatIndex===index?{scale:`${1+PRO.beatTransition.crossZoomScale*(1-cross)}`,filter:`blur(${PRO.beatTransition.crossZoomBlurPx*(1-cross)}px)`}:{})}}>
-        {renderArt(artBeat,artBeatIndex,frame)}
-        {artBeatIndex===index&&graphic&&ill.layout!=="pair"&&<ArtMeaningBadge hanzi={(active.visual as {hanzi?:string}|undefined)?.hanzi}
+        {renderArt(artBeat,artBeatIndex,motionVersion===2&&artBeatIndex!==index?active.localFrame-1:frame)}
+        {textCueReached&&artBeatIndex===index&&graphic&&ill.layout!=="pair"&&<ArtMeaningBadge hanzi={(active.visual as {hanzi?:string}|undefined)?.hanzi}
           local={sameStage&&slideIcon((previousBeat?.visual as {hanzi?:string}|undefined)?.hanzi,LEX_BADGE)===slideIcon((active.visual as {hanzi?:string}|undefined)?.hanzi,LEX_BADGE)?local+previousLocal+30:local}/>}
       </div>}
-      {slideOpacity>0&&slideIndex>=0&&<div data-motion-slide={modes[slideIndex].template} style={{position:"absolute",inset:0,opacity:slideOpacity,
+      {textCueReached&&slideOpacity>0&&slideIndex>=0&&<div data-motion-slide={modes[slideIndex].template} style={{position:"absolute",inset:0,opacity:slideOpacity,
         scale:`${isSlide?1.035-.035*dissolve:1+.06*(1-slideOpacity)}`,
         filter:slideOpacity<.99?`blur(${(1-slideOpacity)*PRO.slide.dissolveBlurPx}px)`:undefined}}>
         <SlideBackground theme={theme} frame={frame} episodeId={episodeId} image={illOf(beats[slideIndex])?.images[0]}/>
@@ -296,8 +302,8 @@ export const ProIllustratedLessonScene:React.FC<{episodeId:string;sceneId:string
           </div>
         </LiquidGlass>
       </div>
-      {slideOpacity<1&&<div style={{position:"absolute",inset:0,opacity:1-slideOpacity}}>
-        <KineticCard beats={beats} index={isSlide?Math.max(0,index-1):index} frame={frame} focus={focus}/>
+      {textCueReached&&slideOpacity<1&&<div style={{position:"absolute",inset:0,opacity:1-slideOpacity}}>
+        <KineticCard beats={beats} index={isSlide?Math.max(0,index-1):index} frame={frame} focus={focus} motionVersion={motionVersion}/>
       </div>}
     </>}
   </AbsoluteFill>;

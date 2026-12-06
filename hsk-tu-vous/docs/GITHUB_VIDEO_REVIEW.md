@@ -15,7 +15,7 @@ This opt-in pipeline uses the existing Gemini + Remotion lesson renderer. It doe
 3. Keep both existing approved language voice profiles unchanged.
 4. After this feature is merged to default branch, open Actions → HSK AI video review automation → Run workflow. Enter episode ID er-vs-liang-cafe-20261026 and choose language ru for an initial independent test. Later use all after the protected Tajik audio issue is resolved; other input forms are today or exact YYYY-MM-DD.
 
-## GitHub Secrets: current OpenRouter default, optional direct Gemini and four Zernio connections
+## GitHub Secrets: current OpenRouter default, optional direct Gemini and connection-scoped Zernio keys
 
 The configured voice API secret names (never values) are:
 - Default: `OPENROUTER_API_KEY` for OpenRouter transport using the unchanged approved Gemini TTS/STT models.
@@ -23,7 +23,7 @@ The configured voice API secret names (never values) are:
 - ZERNIO_API_KEY is the legacy **Russian Zernio** key. ZERNIO_TG_API_KEY is the separate **Tajik Zernio** key. No renaming is required.
 - Optional ZERNIO_RU_API_KEY takes precedence only if equal to the legacy credential. Conflicting RU keys block the routing helper; never silently mix accounts.
 - The new video-credentials module guarantees no RU-to-TG fallback and never displays credential contents.
-- All eight RU/TJ video language-and-platform routes have canonical IDs and connection groups in `content/publication-destinations.json`, based on connected Zernio readbacks on 2026-10-28. **Before every future upload, independently verify the current exact account ID, username and active connection using the selected credential group**; neither a historical readback nor a GitHub Secret name proves current API authorization.
+- All nine RU/TJ primary video language-and-platform routes have canonical IDs and connection groups in `content/publication-destinations.json`, based on connected Zernio readbacks on 2026-10-28. **Before every future upload, independently verify the current exact account ID, username and active connection using the selected credential group**; neither a historical readback nor a GitHub Secret name proves current API authorization.
 
 The review workflow passes the configured voice transport and its encrypted secrets **only to the authorized render job**; its default `HSK_AI_VOICE_API_PROVIDER` is `openrouter`, requiring `OPENROUTER_API_KEY`. Direct Gemini variables are optional only for the explicitly selected direct transport. This workflow never consumes Zernio publishing credentials and never initiates Zernio upload, draft, schedule or post. The preview's exact language, platform, account ID, CTA and video hash are still approval prerequisites.
 
@@ -34,11 +34,11 @@ The GitHub UI lists only secret names, not validity; branch/PR CI uses synthetic
 ## Active language/social destinations
 
 The live Zernio connector currently returns eight connected accounts. Video routing is language-scoped in `content/publication-destinations.json`:
-- RU: Instagram `@hskai.app`, YouTube `@hskai_app`, TikTok `@hskai.app`, Facebook `Akbarholturaev`.
-- TJ: Instagram `@hskai.apptj`, YouTube `@hskai.app-tj`, TikTok `@hskai.tj`, Facebook `Akbarholturaev`.
+- RU: Instagram `@hskai.app`, YouTube `@hskai_app`, TikTok `@hskai.app`, Facebook `HSK AI`, Threads `@hskai.app`.
+- TJ: Instagram `@hskai.tj`, YouTube `@hskai.app-tj`, TikTok `@hskai.tj`, Facebook `Akbarholturaev`.
 - Telegram `@hskaiapp` is a separate TJ news channel: short factual text plus a 4:3 original image every three days, with no per-post approval; it never receives video.
 
-Facebook is one shared page and receives separate Russian and Tajik videos. For the manual GitHub REST workflow, configure the corresponding `ZERNIO_RU_*_ACCOUNT_ID` and `ZERNIO_TG_*_ACCOUNT_ID` Actions variables; Facebook's live account ID is the same destination for both languages. Never store API keys or tokens in these variables. `VIDEO_PLATFORM_TARGETS` is derived from the canonical destination file, while `zernioTargetAccount` uses the verified IDs there; optional Actions account-ID Variables must match them exactly. The actual posting flow independently verifies the live username via the account-specific **Zernio connection group**, not simply RU/TJ language. GitHub Secrets presence and connector readback do not prove the REST key is valid until a future live authenticated GET succeeds.
+Future RU Facebook uses HSK AI; TJ stays on Akbarholturaev. Configure optional account ID variables only if they exactly match the canonical IDs. Historical bilingual page receipts stay unchanged. Never store API keys or tokens in these variables. `VIDEO_PLATFORM_TARGETS` is derived from the canonical destination file, while `zernioTargetAccount` uses the verified IDs there; optional Actions account-ID Variables must match them exactly. The actual posting flow independently verifies the live username via the account-specific **Zernio connection group**, not simply RU/TJ language. GitHub Secrets presence and connector readback do not prove the REST key is valid until a future live authenticated GET succeeds.
 
 ## Protected audio for 26 October 二 / 两
 
@@ -125,13 +125,13 @@ The repository is public. The temporary workflow artifacts contain no MP4 or cle
 
 ## Separate 3-day HSK AI static photo news distribution (owner 2026-10-28)
 
-Current `main` is authoritative: the Zernio Facebook publishing route is explicitly **Tajik only**; RU Facebook video packages may be prepared for the owner's MANUAL Facebook posting, but neither Russian Facebook static news nor Russian Facebook video is an authorized automatic Zernio action. Do not revive older bilingual-Facebook auto-publish guidance.
+Current canonical destination map is authoritative: RU Facebook and RU Threads use the existing exact-preview video routes and owner-authorized primary-video weekly schedule; no static news authorization. Do not revive older bilingual-Facebook routing.
 
 The **single existing ChatGPT Scheduled Task** `6ae1893b53a08191803177bea34d82b5`, every three days at 09:00 Asia/Shanghai, is separately authorized for *fact-checked, real user-facing* HSK AI product-news **PHOTO FEED** posts, without per-post owner approval, on exactly four destinations:
 
 - Telegram TJ: `@hskaiapp`, account `6ae1661bf80a20df8f31158e`, TikTok+Telegram Zernio connection
 - Instagram RU: `@hskai.app`, account `6a411e989d9472faae10a430`, `Zernio_RU` connection
-- Instagram TJ: `@hskai.apptj`, account `6ae0f16205fd6f5357f8503d`, Tajik Instagram+YouTube Zernio connection
+- Instagram TJ: `@hskai.tj`, account `6ae0f16205fd6f5357f8503d`, Tajik Instagram+YouTube Zernio connection
 - Facebook TJ: `Akbarholturaev`, account `6ae161de384955d3b3ff194b`, TikTok+Facebook Zernio connection
 
 Read `content/telegram-agent.json#socialNewsDistribution` and `content/publication-destinations.json#newsPhotoDestinations` on EVERY run; the older `channel` entry remains the original Telegram destination and has not been removed. Validate user-facing `HSK-AI-Bot/main` changes from the previous 72h and a minimal original 4:3 PNG/JPG hosted on an isolated GitHub media branch with an immutable raw image URL. Independently validate and de-duplicate the exact account/caption/image at each Zernio connection and require per-platform published readback. Use Russian caption ONLY for Instagram RU and Tajik Cyrillic for the other three. A missing image is not permission to publish text alone. If no real release, do not post anywhere.
@@ -140,8 +140,10 @@ This narrowly approved static image+caption workflow is NOT an Instagram Reel, v
 
 ## Verified account groups and separate Telegram news agent (owner policy 2026-10-28)
 
-RU-language videos: Instagram `@hskai.app` ID `6a411e989d9472faae10a430`, YouTube `@hskai_app` ID `6ac96e053f8f4ffc10b0655f`, TikTok `@hskai.app` ID `6ae16327a2845fbdb07e5ccb`. TJ-language videos: Instagram `@hskai.apptj` ID `6ae0f16205fd6f5357f8503d`, YouTube `@hskai.app-tj` ID `6ae160123787e4c71b522d64`, TikTok **`@hskai.tj`** ID `6ae16064ecf91092adba7d68`. Facebook `Akbarholturaev` ID `6ae161de384955d3b3ff194b` is a **shared bilingual RU/TJ page**, with separate videos and owner review for each language. The same TJ TikTok account ID formerly used @hskai.ru; the current username was verified through Zernio on 2026-11-30.
+RU-language videos: Instagram `@hskai.app` ID `6a411e989d9472faae10a430`, YouTube `@hskai_app` ID `6ac96e053f8f4ffc10b0655f`, TikTok `@hskai.app` ID `6ae16327a2845fbdb07e5ccb`. TJ-language videos: Instagram `@hskai.tj` ID `6ae0f16205fd6f5357f8503d`, YouTube `@hskai.app-tj` ID `6ae160123787e4c71b522d64`, TikTok **`@hskai.tj`** ID `6ae16064ecf91092adba7d68`. Future RU Facebook HSK AI ID 6b145428ebb2edc0b5789da6 and RU Threads @hskai.app ID 6b0e4c4607c1f06a91c319ed are distinct from TJ Facebook Akbarholturaev ID 6ae161de384955d3b3ff194b. The same TJ TikTok account ID formerly used @hskai.ru; the current username was verified through Zernio on 2026-11-30.
 
-Account credentials are **four separate Zernio connections**, not language-based: `ZERNIO_API_KEY` for RU Instagram/YouTube, `ZERNIO_TG_API_KEY` for TJ Instagram/YouTube, `ZERNIO_TIKTOK_TELEGRAM_API_KEY` for RU TikTok + TJ Telegram, `ZERNIO_TIKTOK_FACEBOOK_API_KEY` for TJ TikTok + shared Facebook. Keys are encrypted GitHub Actions Secrets, never code or Variables. If account-ID Variables are used they must match the verified ID in `content/publication-destinations.json`. User confirmation of Secret creation does not by itself prove live REST access. Every video requires exact preview, owner approval and live account readback before upload.
+Account credentials are **separate Zernio connections**, not language-based; see the canonical registry. Original groups: `ZERNIO_API_KEY` for RU Instagram/YouTube, `ZERNIO_TG_API_KEY` for TJ Instagram/YouTube, `ZERNIO_TIKTOK_TELEGRAM_API_KEY` for RU TikTok + TJ Telegram, `ZERNIO_TIKTOK_FACEBOOK_API_KEY` for TJ TikTok + TJ Facebook. Keys are encrypted GitHub Actions Secrets, never code or Variables. If account-ID Variables are used they must match the verified ID in `content/publication-destinations.json`. User confirmation of Secret creation does not by itself prove live REST access. Every video requires exact preview, owner approval and live account readback before upload.
 
 **Telegram @hskaiapp** ID `6ae1661bf80a20df8f31158e` receives **one short factual Tajik Cyrillic product update plus an original 4:3 picture every three days**, based only on real user-facing changes verified from the **previous 72 hours of `akbarholturaev11-lang/HSK-AI-Bot` `main`**. This particular Telegram message+image is authorized for **automatic sending without individual owner confirmation**, as requested 2026-10-28. Never send video, never invent release claims, and skip if no real news, public-hosted image or matching live account. A **separate ChatGPT scheduled agent** owns it (not GitHub video workflows). The ChatGPT Scheduled Tasks agent **`6ae1893b53a08191803177bea34d82b5`** was verified enabled on 2026-10-28, scheduled from **2026-10-29 09:00 Asia/Shanghai** every three days. See `content/telegram-agent.json`. The enabled task does not establish that any Telegram post was delivered; require a Zernio post readback for each claim.
+
+New key names: ZERNIO_RU_FACEBOOK_THREADS_API_KEY (verified both exact accounts in Actions run 47557820046) and ZERNIO_EXPERT_API_KEY (both exact Expert accounts verified in read-only Actions run 47561114654). Never disclose values. Secondary Expert account-only publishing uses the existing local exact-preview archive and account selection, not the legacy CTA artifact route; requires verified primary publication +24–36h and unchanged MP4 hash. Threads native payload excludes undocumented cover fields; receipt retains reviewed cover hash, marked review-only-not-platform-supported.

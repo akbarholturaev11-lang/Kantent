@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import {
- validateApprovedIntent,selectApprovedArtifact,publicationBody,assertCoverBytes,
+ validateApprovedIntent,validateHistoricalApprovalForReadback,selectApprovedArtifact,publicationBody,assertCoverBytes,
  deterministicPostKey,safeSignedUploadUrl,parseZernioPostReply,artifactAbsolutePath,
 } from "./zernio-publication-core.mjs";
 
@@ -10,7 +10,7 @@ const env={
  ZERNIO_RU_INSTAGRAM_ACCOUNT_ID:"6a411e989d9472faae10a430",
  ZERNIO_RU_YOUTUBE_ACCOUNT_ID:"6ac96e053f8f4ffc10b0655f",
  ZERNIO_TG_INSTAGRAM_ACCOUNT_ID:"6ae0f16205fd6f5357f8503d",
- ZERNIO_RU_FACEBOOK_ACCOUNT_ID:"6ae161de384955d3b3ff194b",
+ ZERNIO_RU_FACEBOOK_ACCOUNT_ID:"6b145428ebb2edc0b5789da6",
  ZERNIO_TG_FACEBOOK_ACCOUNT_ID:"6ae161de384955d3b3ff194b",
 };
 const video="a".repeat(64),post="b".repeat(64),source="d".repeat(40),contentHash="c".repeat(64);
@@ -69,11 +69,12 @@ test("Tajik destination can only receive an approved Tajik Instagram video",()=>
  assert.equal(selectApprovedArtifact(manifest,a).videoRel,"tg/instagram/video.mp4");
  assert.deepEqual(publicationBody(a,"https://media.zernio.com/temp/tg.mp4").platforms[0].platformSpecificData,{shareToFeed:false,isAiGenerated:true});
 });
-test("Facebook videos are prepared in both languages but Zernio publishing is TJ-only",()=>{
+test("Facebook publishing binds the distinct RU and TJ accounts",()=>{
  const ru={...fields,platform:"facebook",accountId:env.ZERNIO_RU_FACEBOOK_ACCOUNT_ID};
  const tg={...fields,language:"tg",platform:"facebook",accountId:env.ZERNIO_TG_FACEBOOK_ACCOUNT_ID,
    content:"Видео дар бораи дарси имрӯза"};
- assert.throws(()=>validateApprovedIntent(ru,env),/Zernio publishing is disabled for ru\/facebook/);
+ assert.equal(validateApprovedIntent(ru,env).target.accountId,env.ZERNIO_RU_FACEBOOK_ACCOUNT_ID);
+ assert.throws(()=>validateApprovedIntent({...ru,accountId:env.ZERNIO_TG_FACEBOOK_ACCOUNT_ID},env),/exactly match/);
  assert.equal(validateApprovedIntent(tg,env).target.accountId,env.ZERNIO_TG_FACEBOOK_ACCOUNT_ID);
 });
 test("YouTube settings must be explicitly selected and match YouTube route",()=>{
@@ -142,7 +143,7 @@ test("verified cover routes to each platform without mutating approved settings"
  assert.equal(artifactAbsolutePath("/tmp/review","ru/instagram/cover.jpg"),"/tmp/review/ru/instagram/cover.jpg");
  const videoUrl="https://media.zernio.com/temp/video.mp4",coverUrl="https://media.zernio.com/temp/cover.jpg";
  for(const platform of ["instagram","youtube","facebook","tiktok"]){
-   const approval={platform,mode:"draft",target:{accountId:"example"},content:"lesson",settings:platform==="tiktok"?{tiktokSettings:{allow_comment:true}}:{},...identity};
+   const approval={platform,mode:"draft",target:{accountId:"example"},content:"lesson",publicationAuthorized:true,settings:platform==="tiktok"?{tiktokSettings:{allow_comment:true}}:{},...identity};
    const before=JSON.stringify(approval.settings);
    const body=publicationBody(approval,videoUrl,coverUrl);
    if(platform==="instagram")assert.equal(body.platforms[0].platformSpecificData.instagramThumbnail,coverUrl);
@@ -173,4 +174,46 @@ test("encrypted local ticket binds both media URLs, both hashes, and cover size"
  const envelope=encryptTicket(payload,keys.publicKeyBase64);
  assert.equal(JSON.stringify(envelope).includes(coverUrl),false);
  assert.deepEqual(decryptTicket(envelope,keys.privateKeyPem),payload);
+});
+
+test("Threads exact owner approval, RU account, limits and documented single-video payload",async()=>{
+ const {finalCoverDelivery}=await import("./zernio-publication-core.mjs");
+ const raw={...fields,platform:"threads",accountId:"6b0e4c4607c1f06a91c319ed",content:"Урок\n\nhttps://hskai.app/download"};
+ const a=validateApprovedIntent(raw,env);
+ assert.equal(a.target.credentialGroup,"ru-facebook-threads");
+ assert.throws(()=>validateApprovedIntent({...raw,language:"tg"},env));
+ assert.throws(()=>validateApprovedIntent({...raw,content:"a".repeat(501)},env));
+ const copy=structuredClone(manifest);
+ copy.languages.ru.threads={...copy.languages.ru.instagram,video:"ru/threads/video.mp4",durationSec:45,bytes:12000};
+ assert.equal(selectApprovedArtifact(copy,a).videoRel,"ru/threads/video.mp4");
+ assert.throws(()=>selectApprovedArtifact({...copy,episodeId:"expert-fixture"},a),/Expert must use/);
+ copy.languages.ru.threads.durationSec=301;assert.throws(()=>selectApprovedArtifact(copy,a),/duration and size/);
+ const cover={coverSha256:"c".repeat(64),coverBytes:10000};
+ const payload=publicationBody({...a,...cover},"https://media.zernio.com/temp/video.mp4","https://media.zernio.com/temp/cover.jpg");
+ assert.deepEqual(payload.mediaItems,[{type:"video",url:"https://media.zernio.com/temp/video.mp4"}]);
+ assert.deepEqual(payload.platforms,[{platform:"threads",accountId:raw.accountId}]);
+ assert.equal(payload.content,raw.content);
+ assert.equal(finalCoverDelivery("threads"),"review-only-not-platform-supported");
+});
+
+test("Threads verifies actual container, codec, streams, duration and size",async()=>{
+ const {validateThreadsVideoProbe}=await import("./zernio-publication-core.mjs");
+ const good={format:{format_name:"mov,mp4,m4a,3gp,3g2,mj2",duration:"300"},streams:[{codec_type:"video",codec_name:"h264"},{codec_type:"audio",codec_name:"aac"}]};
+ assert.equal(validateThreadsVideoProbe(good,1_000_000_000),true);
+ for(const format of [{...good.format,duration:"300.01"},{...good.format,duration:"NaN"},{...good.format,format_name:"matroska,webm"}])
+  assert.throws(()=>validateThreadsVideoProbe({...good,format},10000),/Threads requires/);
+ for(const streams of [[good.streams[0]],[...good.streams,good.streams[0]],[{...good.streams[0],codec_name:"hevc"},good.streams[1]],[good.streams[0],{...good.streams[1],codec_name:"opus"}]])
+  assert.throws(()=>validateThreadsVideoProbe({...good,streams},10000),/Threads requires/);
+ assert.throws(()=>validateThreadsVideoProbe(good,1_000_000_001),/Threads requires/);
+});
+
+test("expired exact schedule can reconcile only; never authorize another create",()=>{
+ const raw={...fields,mode:"scheduled",confirmation:"APPROVE_EXACT_VIDEO_AND_SCHEDULE",scheduledFor:"2020-01-02T13:30:00+08:00"};
+ assert.throws(()=>validateApprovedIntent(raw,env),/future/);
+ const readback=validateHistoricalApprovalForReadback(raw,env);
+ assert.equal(readback.publicationAuthorized,false);
+ assert.equal(readback.scheduledFor,raw.scheduledFor);
+ assert.throws(()=>publicationBody(readback,"https://media.zernio.com/temp/s.mp4"),/cannot create/);
+ assert.throws(()=>validateHistoricalApprovalForReadback({...raw,accountId:env.ZERNIO_TG_INSTAGRAM_ACCOUNT_ID},env),/exactly match/);
+ assert.throws(()=>validateHistoricalApprovalForReadback({...raw,scheduledFor:"2020-01-02T13:30:00Z"},env),/Shanghai/);
 });

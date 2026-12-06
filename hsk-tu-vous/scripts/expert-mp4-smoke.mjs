@@ -7,6 +7,7 @@ import {createHash} from "node:crypto";
 import {PROJECT_ROOT,narrationHash} from "./lib.mjs";
 import {compileCueTimeline} from "./compile-cue-timeline.mjs";
 import {prepareExportEpisodes} from "./platform-exports.mjs";
+import {enabledVideoPlatforms} from "./video-credentials.mjs";
 import {renderSharedPlatformVideos,verifyPlatformVideo} from "./render-platform-videos.mjs";
 const output=process.argv[2];
 if(!output||!path.isAbsolute(output))throw Error("Usage: expert-mp4-smoke.mjs /absolute/output");
@@ -35,13 +36,13 @@ try{
   const cueTimeline=compileCueTimeline(episode);
   if(cueTimeline.scenes[1].expertShots.length!==2||cueTimeline.scenes[1].expertShots[1].startFrame<=0)throw Error("Missing speech-bound shot change");
   const {episodes,registrations}=prepareExportEpisodes(episode,null);
-  if(registrations.length||Object.keys(episodes).length!==4)throw Error("Unexpected CTA or export count");
+  if(registrations.length||JSON.stringify(Object.keys(episodes))!==JSON.stringify(enabledVideoPlatforms(locale==="ru-RU"?"ru":"tg")))throw Error("Unexpected CTA or export count");
   const folder=path.join(output,locale),outputs=Object.fromEntries(Object.keys(episodes).map(p=>[p,path.join(folder,p+".mp4")]));
   const result=await renderSharedPlatformVideos({episodes,outputs,workDir:path.join(folder,"work"),cueTimeline,renderOptions:["--concurrency","1"]});
   if(result.totalFrames!==120)throw Error("Unexpected Expert frame count");
   const hashes=[];
   for(const file of Object.values(outputs)){await verifyPlatformVideo(file,120);const bytes=await fs.readFile(file);if(bytes.length<8000)throw Error("Missing real MP4");hashes.push(hash(bytes));}
   if(new Set(hashes).size!==1)throw Error("Expert platform video bytes differ");
-  console.log(locale+": real synthetic Expert MP4, 120 frames, four byte-identical platform exports; no API or publication.");
+  console.log(locale+": real synthetic Expert MP4, 120 frames, "+Object.keys(episodes).length+" byte-identical platform exports; no API or publication.");
  }
 }finally{await fs.rm(art,{recursive:true,force:true});await fs.rm(tone,{force:true});}

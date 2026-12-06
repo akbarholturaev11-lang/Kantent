@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { validatePlatformCtaConfig } from "./platform-cta.mjs";
+import { validatePlatformCtaConfig, instagramDmOffer, INSTAGRAM_DM_FORMAT } from "./platform-cta.mjs";
 import { languageSettings, activeLanguage, ctaSourceHash } from "./language-context.mjs";
 
 export const CTA_LAB_PATH = path.resolve(
@@ -335,6 +335,9 @@ export function validateCtaEpisode(
   if (lab.languageCode && episode.languageCode !== lab.languageCode)
     errors.push("CTA lab language must match the episode language.");
   const ending = episode.ctaEnding === undefined ? null : ctaEndingByKind(lab, episode.ctaEnding);
+  const dm=instagramDmOffer(lab,episode);
+  if((episode.ctaReviewOnly===true||episode.ctaSharedPrivateMessage===true)&&!dm)
+    errors.push("Shared private-message CTA requires its verified locale-specific creative and rollout mode.");
   if (episode.ctaEnding !== undefined) {
     // Owner rule 2026-11-09: advertisement / serial-part endings are checked
     // against their approved copy and cue visuals, not the download CTA.
@@ -361,6 +364,31 @@ export function validateCtaEpisode(
     if (!/hskai\.app/iu.test(spoken) || !/HSK\s+AI/u.test(spoken) ||
         !(tajik ? /зеҳни сунъ/iu : /(?:^|[^\p{L}])ИИ(?:$|[^\p{L}])/u).test(spoken))
       errors.push("TikTok CTA must name the site, app and viewer's AI assistant.");
+  } else if (!ending && episode.ctaPlatform === "threads") {
+    const variant=lab.platformVariants?.threads;
+    if (tajik || variant?.status!=="approved" || variant.deliveryMode!=="post-text-link" ||
+        snapshot.cta!==clean(variant.canonicalRussian) || clean(spoken)!==clean(variant.canonicalRussian))
+      errors.push("Threads lesson CTA must use the exact owner-approved RU post-text-link wording.");
+    if (stable(snapshot.scenes[0]?.visualBeats ?? [])!==stable(variant?.sceneTemplate?.visualBeats ?? []))
+      errors.push("Threads CTA must use the approved cue-linked visual template.");
+    if (experiment && experiment.formatId!=="threads-post-text-link")
+      errors.push("Threads lesson CTA must register as threads-post-text-link.");
+  } else if (dm) {
+    if(snapshot.cta!==clean(dm.canonicalRussian)||clean(spoken)!==clean(dm.canonicalRussian))
+      errors.push("Instagram HSK CTA requires exact verified locale wording.");
+    const beats=snapshot.scenes[0]?.visualBeats??[];
+    if((episode.ctaReviewOnly===true||episode.ctaSharedPrivateMessage===true)&&
+       stable(beats)!==stable(dm.sceneTemplate?.visualBeats??[]))
+      errors.push("Shared private-message visuals must match the one canonical cue template.");
+    const comment=beats.findIndex(b=>b.actionIcon==="comment"&&/\bHSK\b/u.test(b.hero??""));
+    const direct=beats.findIndex(b=>b.actionIcon==="direct-message");
+    const cueAt=b=>clean(spoken).toLocaleLowerCase("und").indexOf(clean(b?.syncCueText).toLocaleLowerCase("und"));
+    if(comment<0||direct<=comment||!clean(beats[comment]?.syncCueText)||!clean(beats[direct]?.syncCueText)||
+       cueAt(beats[comment])<0||cueAt(beats[direct])<=cueAt(beats[comment])||
+       beats.some(b=>b.screenImage))
+      errors.push("Instagram HSK CTA requires ordered keyword-comment and Direct cues; no reused or simulated UI screenshot.");
+    if(experiment&&(experiment.formatId!==INSTAGRAM_DM_FORMAT||experiment.offerId!==dm.offerId||experiment.keyword!=="HSK"))
+      errors.push("Instagram HSK CTA requires its own immutable offer, keyword and format.");
   } else if (!ending) for (const [field, text] of [
     ["cta", snapshot.cta],
     ["CTA narration", spoken],
@@ -388,9 +416,9 @@ export function validateCtaEpisode(
         `${field}: remove unverified automation, speed, guarantee, or free-offer claims.`,
       );
   }
-  if ((tajik ? /шарҳ\s+навис|директ|паём[иӣ]?\s+шахс|пайванд.*мефирист/iu : /(коммент|директ|личн.*сообщ|пришл.*ссылк|отправл.*ссылк)/iu).test(spoken))
+  if (!dm && (tajik ? /шарҳ\s+навис|директ|паём[иӣ]?\s+шахс|пайванд.*мефирист/iu : /(коммент|директ|личн.*сообщ|пришл.*ссылк|отправл.*ссылк)/iu).test(spoken))
     errors.push("CTA narration: remove the superseded comment/DM route.");
-  if (!ending && active.some((item) => item.id === "cta-correction-0008")) {
+  if (!ending && !dm && active.some((item) => item.id === "cta-correction-0008")) {
     const screenshots = snapshot.scenes[0]?.visualBeats
       .filter((beat) => beat.screenImage)
       .map((beat) => ({ image: beat.screenImage, cue: beat.syncCueText }));
@@ -461,7 +489,10 @@ export function validateCtaEpisode(
   );
   warnings.push(episode.ctaPlatform === "tiktok"
     ? "TikTok asks viewers to ask their AI how to install HSK AI from hskai.app; no successful AI answer or installation is guaranteed. Exact-preview approval and language-matched account verification remain required."
-    : "The CTA directs viewers to the profile link and website; text checks do not verify current site availability or actual downloads.");
+    : dm ? "Instagram uses the verified HSK keyword rule; delivery counters are not evidence of this video's downloads. Inspect exact cue visuals and approve the preview."
+    : episode.ctaPlatform==="threads" && !ending
+      ? "Threads requires its download link in the actual post text; CTA script validation does not establish native delivery or downloads."
+      : "The CTA directs viewers to the profile link and website; text checks do not verify current site availability or actual downloads.");
   return {
     valid: errors.length === 0,
     errors,
@@ -540,6 +571,11 @@ export function createCtaExperiment({
     throw new Error(
       "A revised CTA must supersede an existing registration for the same episode.",
     );
+  const dm=instagramDmOffer(lab,episode);
+  if(dm && (formatId!==INSTAGRAM_DM_FORMAT||keyword!==dm.keyword))
+    throw Error("Register Instagram HSK CTA using its exact distinct format and keyword.");
+  if(!dm && formatId===INSTAGRAM_DM_FORMAT)
+    throw Error("Instagram HSK CTA registration requires verified matching platform/locale/lesson.");
   const copySnapshot = ctaCopySnapshot(episode);
   return {
     id,
@@ -547,7 +583,7 @@ export function createCtaExperiment({
     date: episode.date,
     formatId,
     ruleVersion: currentCtaRuleVersion(lab),
-    offerId: lab.offer.id,
+    offerId: dm?.offerId??lab.offer.id,
     keyword,
     hypothesis: clean(hypothesis),
     changedVariable,
@@ -559,7 +595,7 @@ export function createCtaExperiment({
     copySnapshot,
     placementHash: digest(copySnapshot.placement),
     contextSnapshot: ctaContextSnapshot(episode),
-    primaryMetric: CTA_PRIMARY_METRIC,
+    primaryMetric: dm?LEGACY_CTA_PRIMARY_METRIC:CTA_PRIMARY_METRIC,
     evidenceStatus: "unmeasured",
   };
 }
@@ -617,14 +653,29 @@ export function createCtaReadback({
       ([name, value]) => [name, count(value, name, { optional: true })],
     ),
   );
-  const currentProfileOffer =
-    experiment.offerId === "hsk-ai-profile-link-download-v1";
-  const primaryCount = currentProfileOffer
+  // The immutable registration defines the metric, not a Russian-only
+  // offer ID or today's lab settings. Keep older known offer IDs readable.
+  const legacyMetric = ({
+    "hsk-ai-download-link-v1": LEGACY_CTA_PRIMARY_METRIC,
+    "hsk-ai-profile-link-download-v1": CTA_PRIMARY_METRIC,
+    "hsk-ai-tg-profile-link-download-v1": CTA_PRIMARY_METRIC,
+    "hsk-ai-ru-instagram-hsk-dm-v1": LEGACY_CTA_PRIMARY_METRIC,
+    "hsk-ai-tg-instagram-hsk-dm-v1": LEGACY_CTA_PRIMARY_METRIC,
+    "hsk-ai-ru-shared-private-message-v1": LEGACY_CTA_PRIMARY_METRIC,
+    "hsk-ai-tg-shared-private-message-v1": LEGACY_CTA_PRIMARY_METRIC,
+  })[experiment.offerId];
+  if([ "hsk-ai-ru-instagram-hsk-dm-v1","hsk-ai-tg-instagram-hsk-dm-v1" ].includes(experiment.offerId)&&platform!=="instagram")
+    throw Error("Instagram HSK offer readback cannot be attributed to another platform.");
+  if(["hsk-ai-ru-shared-private-message-v1","hsk-ai-tg-shared-private-message-v1"].includes(experiment.offerId)&&!["instagram","facebook"].includes(platform))
+    throw Error("Shared private-message offer readback requires Instagram or Facebook.");
+  const primaryMetric = experiment.primaryMetric ?? legacyMetric;
+  if (![CTA_PRIMARY_METRIC, LEGACY_CTA_PRIMARY_METRIC].includes(primaryMetric))
+    throw new Error("CTA registration has no supported primary metric; reconcile the exact version.");
+  if (legacyMetric && primaryMetric !== legacyMetric)
+    throw new Error("CTA registration metric conflicts with its known historical offer.");
+  const primaryCount = primaryMetric === CTA_PRIMARY_METRIC
     ? profileLinkClickers
     : hskCommenters;
-  const primaryMetric = currentProfileOffer
-    ? CTA_PRIMARY_METRIC
-    : LEGACY_CTA_PRIMARY_METRIC;
   const prior = lab.readbacks.find((item) => item.id === supersedes);
   const samePostWindow = (entry) =>
     entry.platform === platform &&

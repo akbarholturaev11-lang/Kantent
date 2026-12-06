@@ -1,4 +1,6 @@
 import {assertExpertMediaUnposted} from "./expert-format.mjs";
+import {assertReviewMediaMutable} from "./publication-ledger.mjs";
+import {activeLanguage} from "./language-context.mjs";
 import {compilePromoTimeline} from './promo-production.mjs';
 import { assertNotPreviouslyPublished } from "./published-evidence.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
@@ -13,6 +15,7 @@ import {
   videoHash,
 } from "./platform-exports.mjs";
 import { renderSharedPlatformVideos } from "./render-platform-videos.mjs";
+import {threadsSharedPostText,sharedPrivateMessageProductionEnabled} from "./platform-cta.mjs";
 import { prepareSemanticRender } from "./semantic-review-integration.mjs";
 import { validateProductionDuration } from "./duration-policy.mjs";
 import { compileMotionDesignTimeline } from "./motion-design-plan.mjs";
@@ -48,6 +51,8 @@ const id = process.argv[2];
 if (!id) throw new Error("Foydalanish: npm run content:render -- <mavzu-ID>");
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(id);
+const mediaGuard=()=>assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage()});
+mediaGuard();
 const { episode, filePath } = await getEpisode(id,{requireEditorialReview:true});
 const visualSystem = await readJson(
   path.join(PROJECT_ROOT, "content", "visual-system.json"),
@@ -132,6 +137,7 @@ validateActionSubtitlePages(
   30,
 );
 const folder = reviewDir(id);
+mediaGuard();
 await fs.mkdir(folder, { recursive: true });
 episode.publishingStatus = "pending-owner-review";
 const lab = expert?null:await readCtaLab();
@@ -183,6 +189,7 @@ try {
     cueTimeline,
     motionKitPlan,
   });
+  mediaGuard();
   const cover = await renderVideoCover({ episode, video: paths.instagram.video, output: paths.instagram.cover });
   for (const [platform, variant] of Object.entries(episodes)) {
     const files = paths[platform];
@@ -202,7 +209,9 @@ try {
     const labels = variant.languageCode === "tg-TJ"
       ? { topic: "Мавзӯъ", platform: "Платформа", status: "Ҳолат", ready: "баста барои баррасии дастӣ омода аст" }
       : { topic: "Тема", platform: "Платформа", status: "Статус", ready: "пакет готов к ручной проверке" };
-    const postText = expert?`${variant.caption || variant.title}\n\n${hashtags}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:`${variant.caption || variant.title}\n\n${hashtags}\n\n${variant.cta}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`;
+    if(platform==="threads" && (Math.max(variant.scenes.reduce((n,s)=>n+s.durationFrames,0),Math.ceil((variant.audioDurationMs??0)*30/1000))>300*30 || (await fs.stat(files.video)).size>1_000_000_000))
+      throw Error("Threads shared review exceeds video limits");
+    const postText = platform==="threads"?`${threadsSharedPostText(variant)}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:expert?`${variant.caption || variant.title}\n\n${hashtags}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:`${variant.caption || variant.title}\n\n${hashtags}\n\n${variant.cta}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`;
     await fs.writeFile(files.post, `${postText}\n`, "utf8");
     platformPackages[platform] = {
       ...files,
@@ -210,6 +219,7 @@ try {
       contentHash: episodeContentHash(variant),
       baseContentHash: episodeContentHash(episode),
       ...(expert?{...expertExportIdentity(variant),postSha256:await videoHash(files.post),captionsSha256:await videoHash(files.captions)}:{ctaExperimentId:variant.ctaExperiment.id,ctaCopyHash:variant.ctaExperiment.copyHash,ctaRuleVersion:variant.ctaExperiment.ruleVersion}),
+      ...(platform==="threads"?{postSha256:await videoHash(files.post)}:{}),
       videoSha256: await videoHash(files.video),
       coverSha256: cover.coverSha256,
     };
@@ -223,6 +233,9 @@ try {
   });
   throw error;
 }
+// The legacy root profile video is only an internal review/base for YouTube
+// when the shared rollout is enabled. Never leave it eligible for Instagram.
+if(!expert&&sharedPrivateMessageProductionEnabled(lab,episode))delete platformPackages.instagram;
 await writeStatus(id, {
   stage: "rendered-pending-owner-approval",
   sourceRevision,
@@ -233,6 +246,7 @@ await writeStatus(id, {
   cover: paths.instagram.cover,
   platformPackages,
   sharedLessonRenderedOnce: true,
+  motionKitPlanSha256: motionKitPlan ? await videoHash(path.join(folder,"motion-kit-cue-plan.json")) : null,
   semanticReviewRendered: Boolean(semanticTimeline) && !motionTimeline,
   motionDesignRendered: Boolean(motionTimeline),
   motionBeatCount: motionTimeline?.scenes.reduce((sum,scene)=>sum+scene.beats.length,0) ?? 0,

@@ -1,4 +1,5 @@
 import { ctaEndingByKind, validateCtaEndings } from "./cta-endings.mjs";
+import { zernioTargetAccount } from "./video-credentials.mjs";
 
 export const CTA_PLATFORMS = Object.freeze([
   "instagram", "youtube", "tiktok", "facebook",
@@ -6,13 +7,80 @@ export const CTA_PLATFORMS = Object.freeze([
 
 const isText = (value) => typeof value === "string" && value.trim().length > 0;
 
+// Only the independently verified Instagram lesson route can use a separate
+// HSK-comment offer. The shared profile offer and every other platform stay intact.
+// Retain the existing format ID for compatibility with the registration machinery.
+export const INSTAGRAM_DM_FORMAT="instagram-hsk-keyword-dm";
+export const SHARED_PRIVATE_MESSAGE_PLATFORMS=Object.freeze(["instagram","facebook"]);
+export function sharedPrivateMessageOfferId(lab){
+ return "hsk-ai-"+(lab.languageCode==="tg-TJ"?"tg":"ru")+"-shared-private-message-v1";
+}
+export function sharedPrivateMessageEvidence(lab,platform){
+ const shared=lab?.platformVariants?.instagram?.reviewVariant;
+ const e=shared?.destinations?.[platform];
+ if(!SHARED_PRIVATE_MESSAGE_PLATFORMS.includes(platform)||!e||
+    e.configuredVerified!==true||e.active!==true||e.keyword!=="HSK"||e.trigger!=="comment"||
+    !["exact","word"].includes(e.matchMode)||!(/^[a-f0-9]{24}$/).test(e.accountId??"")||
+    !(/^[a-f0-9]{24}$/).test(e.automationId??"")||
+    e.downloadUrl!=="https://hskai.app/download?utm_source="+platform+"&utm_medium=social&utm_campaign=bio")return null;
+ try{
+   const target=zernioTargetAccount(lab.languageCode==="tg-TJ"?"tg":"ru",platform,{});
+   if(e.accountId!==target.accountId||String(e.username).replace(/^@/,"").toLowerCase()!==target.expectedUsername.replace(/^@/,"").toLowerCase())return null;
+ }catch{return null;}
+ return e;
+}
+/** Accept owner-attested delivery for the exact configured route without
+ * pretending the provider independently observed a send. */
+function sharedDeliveryEvidence(e){
+  if(!e)return null;
+  if(e.deliveryVerified===true)return "provider-observed";
+  const a=e.ownerDeliveryConfirmation;
+  if(a?.source==="owner-confirmation"&&/^\d{4}-\d{2}-\d{2}$/.test(a.confirmedAt??"")&&
+     ["accountId","automationId","keyword","matchMode","downloadUrl"].every(key=>a[key]===e[key]))
+    return "owner-confirmation";
+  return null;
+}
+/** Explicit owner rollout after actual preview QA and accepted delivery
+ * evidence on both independent destinations. */
+export function sharedPrivateMessageProductionEnabled(lab,episode){
+  if(lab?.platformVariants?.instagram?.reviewVariant?.productionEnabled!==true||
+     episode?.kind==="expert"||episode?.contentIdentity?.type!=="lesson"||episode.ctaEnding!==undefined)return false;
+  // The canonical original RU lab predates an explicit languageCode field.
+  // Its legacy default is RU, never a fallback for a Tajik source.
+  if((lab.languageCode??"ru-RU")!==episode.languageCode)throw Error("Shared private-message production locale mismatch");
+  for(const platform of SHARED_PRIVATE_MESSAGE_PLATFORMS){
+    const state=getPlatformCtaStatus(lab,platform,{reviewOnly:true});
+    if(!state.readyForDraft||state.deliveryAccepted!==true)
+      throw Error("Shared private-message production requires verified configuration and actual delivery evidence on "+platform);
+  }
+  return true;
+}
+export function instagramDmOffer(lab,episode){
+  const production=episode?.ctaSharedPrivateMessage===true;
+  const shared=production||episode?.ctaReviewOnly===true;
+  const variant=shared?lab?.platformVariants?.instagram?.reviewVariant:lab?.platformVariants?.instagram;
+  if((production?(!SHARED_PRIVATE_MESSAGE_PLATFORMS.includes(episode.ctaPlatform)||episode.ctaReviewOnly===true||!sharedPrivateMessageProductionEnabled(lab,episode)):episode?.ctaPlatform!=="instagram")||episode.ctaEnding!==undefined||
+     episode.kind==="expert"||episode.contentIdentity?.type!=="lesson"||
+     variant?.deliveryMode!=="keyword-dm"||variant.copySource!=="platform"||
+     variant.status!=="approved"||variant.automationVerified!==true||
+     (shared&&(variant.destinationVerified!==true||variant.publishingAuthorized!==false))||
+     variant.keyword!=="HSK"||variant.offerId!==(shared?sharedPrivateMessageOfferId(lab):(lab.languageCode==="tg-TJ"?"hsk-ai-tg-instagram-hsk-dm-v1":"hsk-ai-ru-instagram-hsk-dm-v1"))||
+     (shared&&(!sharedPrivateMessageEvidence(lab,"instagram")||!sharedPrivateMessageEvidence(lab,"facebook"))))
+    return null;
+  return variant;
+}
+
 export function validatePlatformCtaConfig(lab) {
   const errors = [];
   const variants = lab?.platformVariants;
   if (!variants || typeof variants !== "object" || Array.isArray(variants)) {
     return ["platformVariants is required in content/cta-lab.json"];
   }
-  for (const platform of CTA_PLATFORMS) {
+  // Threads is RU-only and is staged independently of the active four-platform
+  // production matrix. Do not require a fictitious TJ variant.
+  if (lab.languageCode === "tg-TJ" && Object.hasOwn(variants,"threads"))
+    errors.push("Threads CTA is authorized for RU only");
+  for (const platform of [...CTA_PLATFORMS,...(Object.hasOwn(variants,"threads")?["threads"]:[])]) {
     const item = variants[platform];
     if (!item || typeof item !== "object") {
       errors.push(`Missing CTA variant: ${platform}`);
@@ -29,8 +97,21 @@ export function validatePlatformCtaConfig(lab) {
         errors.push(`${platform} needs a cue-linked CTA sceneTemplate without duplicated narration or registrations`);
       }
     }
-    if (["instagram", "facebook"].includes(platform) && item.copySource !== "offer")
-      errors.push(`${platform} must reference the language's canonical offer; do not duplicate its wording`);
+    if (platform==="facebook" && item.copySource !== "offer")
+      errors.push("facebook must reference the language's canonical offer; do not duplicate its wording");
+    if(platform==="instagram" && item.copySource!=="offer"){
+      const expected=lab.languageCode==="tg-TJ"?"hsk-ai-tg-instagram-hsk-dm-v1":"hsk-ai-ru-instagram-hsk-dm-v1";
+      if(item.copySource!=="platform"||item.deliveryMode!=="keyword-dm"||item.keyword!=="HSK"||![expected,sharedPrivateMessageOfferId(lab)].includes(item.offerId))
+        errors.push("Instagram separate CTA requires an exact locale-specific HSK keyword offer");
+    }
+    if (platform === "threads") {
+      if (item.copySource !== "platform" || item.deliveryMode !== "post-text-link" ||
+          typeof item.postUrl !== "string" ||
+          item.postUrl !== "https://hskai.app/download")
+        errors.push("Threads requires its own approved post-text-link CTA and exact download URL");
+      if (item.sceneTemplate?.visualBeats?.some(beat=>beat.screenImage || ["comment","direct-message"].includes(beat.actionIcon)))
+        errors.push("Threads CTA must not fabricate UI or request a comment/DM");
+    }
     if (platform === "tiktok" && item.copySource !== "platform")
       errors.push(`${platform} needs its own platform CTA wording in the same lab`);
     if (platform === "youtube" && !["offer", "platform"].includes(item.copySource))
@@ -80,13 +161,23 @@ export function validatePlatformCtaConfig(lab) {
   return errors;
 }
 
-export function getPlatformCtaStatus(lab, platform) {
-  if (!CTA_PLATFORMS.includes(platform)) {
+export function getPlatformCtaStatus(lab, platform,{reviewOnly=false}={}) {
+  if (!CTA_PLATFORMS.includes(platform) &&
+      !(platform==="threads" && lab.languageCode!=="tg-TJ" && lab.platformVariants?.threads)) {
     throw new Error(`Unsupported video platform "${platform}"`);
   }
   const errors = validatePlatformCtaConfig(lab);
   if (errors.length) throw new Error(errors.join("; "));
-  const variant = lab.platformVariants[platform];
+  if(reviewOnly&&(!SHARED_PRIVATE_MESSAGE_PLATFORMS.includes(platform)||!lab.platformVariants.instagram.reviewVariant))
+    throw Error("No explicit shared private-message review variant");
+  if(reviewOnly&&platform==="facebook"&&(lab.platformVariants.facebook.reviewVariant?.source!=="platformVariants.instagram.reviewVariant"||lab.platformVariants.facebook.reviewVariant?.mediaOwner!=="instagram"||lab.platformVariants.facebook.reviewVariant?.publishingAuthorized!==false))
+    throw Error("Facebook must reference the shared Instagram media source");
+  const variant = reviewOnly?lab.platformVariants.instagram.reviewVariant:lab.platformVariants[platform];
+  if(reviewOnly){
+    const overlay={...lab,platformVariants:{...lab.platformVariants,instagram:variant}};
+    const invalid=validatePlatformCtaConfig(overlay);
+    if(invalid.length)throw Error(invalid.join("; "));
+  }
   const text = variant.copySource === "offer"
     ? lab.offer.canonicalRussian : variant.canonicalRussian;
   const ctaLabPath = lab.languageCode === "tg-TJ"
@@ -94,7 +185,7 @@ export function getPlatformCtaStatus(lab, platform) {
     : "content/cta-lab.json";
   const copySourcePath = variant.copySource === "offer"
     ? "offer.canonicalRussian"
-    : `platformVariants.${platform}.canonicalRussian`;
+    : reviewOnly?"platformVariants.instagram.reviewVariant.canonicalRussian":`platformVariants.${platform}.canonicalRussian`;
   const template = variant.sceneTemplate ?? variant;
   const missing = [];
   if (variant.status !== "approved") missing.push("owner approval of platform CTA");
@@ -107,14 +198,27 @@ export function getPlatformCtaStatus(lab, platform) {
     missing.push("approved CTA scene layout and cue instructions");
   if (variant.deliveryMode === "keyword-dm" && variant.automationVerified !== true)
     missing.push("real keyword-DM automation verification");
+  if(reviewOnly && variant.destinationVerified!==true)
+    missing.push("exact Instagram account username reconciliation");
+  const evidence=reviewOnly?sharedPrivateMessageEvidence(lab,platform):null;
+  if(reviewOnly&&!evidence)missing.push("exact account-specific HSK rule and link");
+  if(reviewOnly&&(!sharedPrivateMessageEvidence(lab,"instagram")||!sharedPrivateMessageEvidence(lab,"facebook")))
+    missing.push("both shared destinations must have independently verified configuration");
+  if(reviewOnly&&(variant.offerId!==sharedPrivateMessageOfferId(lab)||variant.publishingAuthorized!==false))
+    missing.push("shared private-message review-only offer identity");
+  if(reviewOnly&&(/\b(?:direct|messenger|instagram|facebook)\b/i.test([text,template.headline,template.screenCaption,...(template.visualBeats??[]).map(b=>[b.hero,b.meaning,b.syncCueText].join(" "))].join(" "))))
+    missing.push("platform-neutral private-message creative");
   return {
     platform,
     status: variant.status,
     readyForDraft: missing.length === 0,
-    readyForRendering: missing.length === 0 && variant.publishingAuthorized === true,
+    readyForRendering: !reviewOnly && missing.length === 0 && variant.publishingAuthorized === true,
     copySource: `${ctaLabPath}#${copySourcePath}`,
     copy: missing.length === 0 ? text : null,
     deliveryMode: variant.deliveryMode,
+    ...(platform==="threads"?{postUrl:variant.postUrl}:{}),
+    ...(reviewOnly?{mediaOwner:"instagram",accountEvidence:evidence,deliveryVerified:evidence?.deliveryVerified===true,
+      deliveryAccepted:Boolean(sharedDeliveryEvidence(evidence)),deliveryEvidence:sharedDeliveryEvidence(evidence)}:{}),
     requiresVoiceAndWordCues: true,
     missing,
     publishingAuthorized: variant.publishingAuthorized,
@@ -130,8 +234,51 @@ export function getPlatformCtaStatus(lab, platform) {
   };
 }
 
-export function preparePlatformCtaDraft(baseEpisode, lab, platform) {
-  const status = getPlatformCtaStatus(lab, platform);
+/** Existing separate-ending review pipeline: TikTok retains its universal
+ * ending; RU Threads only needs new speech on ordinary lessons. */
+export function usesSeparateCtaVoice(episode,platform) {
+  return episode?.kind!=="expert" && (platform==="tiktok" ||
+    (platform==="threads" && episode?.languageCode==="ru-RU" &&
+      episode?.contentIdentity?.type==="lesson" && episode.ctaEnding===undefined));
+}
+
+export function assertSeparateCtaReview(episode,platform,{variant=false}={}) {
+  if(!["tiktok","threads","instagram"].includes(platform))throw Error("Unsupported separate CTA review platform");
+  if(platform==="instagram"&&(!["ru-RU","tg-TJ"].includes(episode?.languageCode)||episode?.contentIdentity?.type!=="lesson"||episode.kind==="expert"||episode.ctaEnding!==undefined||(variant&&(episode.ctaPlatform!=="instagram"||episode.ctaReviewOnly!==true))))
+    throw Error("Instagram separate CTA is an explicit review-only lesson");
+  if(platform==="threads" && (episode?.languageCode!=="ru-RU" ||
+      episode?.contentIdentity?.type!=="lesson" || episode.ctaEnding!==undefined ||
+      (variant && episode.ctaPlatform!==platform)))
+    throw Error("Threads separate CTA review requires a current RU lesson");
+  return true;
+}
+
+/** The owner-approved link belongs in actual post text, never just video pixels.
+ * Reuse the canonical lab URL and existing caption/post file path. */
+export function threadsLessonPostText(episode,lab) {
+  assertSeparateCtaReview(episode,"threads",{variant:true});
+  const state=getPlatformCtaStatus(lab,"threads");
+  if(!state.readyForDraft || episode.cta!==state.copy)throw Error("Threads CTA must match approved wording");
+  const content="Учи китайский на реальных жизненных примерах с HSK AI.\n\n"+state.postUrl;
+  if([...content].length>500)throw Error("Threads post text exceeds 500 characters");
+  return content;
+}
+
+export function threadsSharedPostText(episode) {
+  if(episode?.languageCode!=="ru-RU" ||
+    !(episode.kind==="expert" || ["advertisement","series-part"].includes(episode.contentIdentity?.type)))
+    throw Error("Threads shared export requires RU ad, series or Expert");
+  const content=[episode.caption||episode.title,(episode.hashtags??[]).join(" "),
+    ...(episode.kind==="expert"?[]:[episode.cta])].filter(Boolean).join("\n\n").trim();
+  if(!content||[...content].length>500)throw Error("Threads post text must contain 1–500 characters");
+  if(/https?:\/\/hskai\.app\/download|utm_source=threads/i.test(content))
+    throw Error("Threads lesson download CTA must not be added to ad, series or Expert");
+  return content;
+}
+
+export function preparePlatformCtaDraft(baseEpisode, lab, platform,{reviewOnly=false}={}) {
+  const status = getPlatformCtaStatus(lab, platform,{reviewOnly});
+  if(reviewOnly)assertSeparateCtaReview(baseEpisode,"instagram");
   if (!status.readyForDraft) {
     throw new Error(`${platform} CTA is not ready: ${status.missing.join(", ")}. Do not substitute Instagram's CTA or fabricate wording.`);
   }
@@ -153,12 +300,12 @@ export function preparePlatformCtaDraft(baseEpisode, lab, platform) {
     return source;
   }
   if (platform === "tiktok") delete source.ctaEnding;
-  if (platform === "instagram") {
+  if (platform === "instagram"&&!reviewOnly) {
     if (source.cta !== status.copy || scene.narration !== status.copy)
       throw new Error("Instagram episode CTA does not match the canonical approved offer. Register a new version in the working copy before rendering.");
     return source;
   }
-  const variant = lab.platformVariants[platform];
+  const variant = reviewOnly?lab.platformVariants.instagram.reviewVariant:lab.platformVariants[platform];
   const template = variant.sceneTemplate ?? variant;
   const previousNarration = source.scenes
     .map((item) => item.narration.trim())
@@ -170,7 +317,8 @@ export function preparePlatformCtaDraft(baseEpisode, lab, platform) {
   scene.editPlan = template.editPlan;
   scene.visualBeats = structuredClone(template.visualBeats);
   scene.cards = structuredClone(template.cards ?? []);
-  source.ctaPlatform = platform;
+  source.ctaPlatform = reviewOnly?"instagram":platform;
+  if(reviewOnly)source.ctaReviewOnly=true;
   const nextNarration = source.scenes
     .map((item) => item.narration.trim())
     .join("\n\n");
@@ -186,6 +334,7 @@ export function preparePlatformCtaDraft(baseEpisode, lab, platform) {
   source.publishingStatus = "pending-owner-review";
   if (narrationChanged) {
     delete source.audioSrc;
+    delete source.audioSha256;
     delete source.audioDurationMs;
     delete source.sourceAudioDurationMs;
     delete source.audioTrimAfterFrames;

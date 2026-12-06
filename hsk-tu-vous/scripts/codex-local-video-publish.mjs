@@ -10,11 +10,15 @@ import { execFileSync } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { generateKeyPairSync, randomBytes } from "node:crypto";
-import { validateApprovedIntent, assertCoverBytes, validateCoverIdentity, safeSignedUploadUrl } from "./zernio-publication-core.mjs";
+import { validateApprovedIntent, validateHistoricalApprovalForReadback, assertCoverBytes, validateCoverIdentity, safeSignedUploadUrl, validateThreadsVideoProbe } from "./zernio-publication-core.mjs";
 import { exactCaptionFromPostPreview, requestEnv } from "./zernio-approved-publish.mjs";
 import { zernioTargetAccount } from "./video-credentials.mjs";
-import { LEDGER_PATH, syncPublicationLedger } from "./publication-ledger.mjs";
-import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval,expertIntentHash} from "./expert-publication.mjs";
+import {withLanguage} from "./language-context.mjs";
+import {readCtaLab} from "./cta-lab.mjs";
+import {requirePlatformPackage,assertSharedPrivateMessageDispatchApproval} from "./platform-exports.mjs";
+import {reviewDir as canonicalReviewDir} from "./lib.mjs";
+import { LEDGER_PATH, syncPublicationLedger,summarizeLocalPublications } from "./publication-ledger.mjs";
+import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval,expertIntentHash,assertExpertDuplicateSchedule,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
 import {
   MAX_LOCAL_VIDEO_BYTES, decryptTicket, isSha256, localMediaSecretName,
@@ -26,7 +30,7 @@ const WORKFLOW = "zernio-codex-local-publish.yml";
 const PROJECT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPOSITORY_ROOT = path.resolve(PROJECT_ROOT, "..");
 const REVIEW_ROOT = path.join(PROJECT_ROOT, "review");
-const PLATFORMS = new Set(["instagram", "youtube", "tiktok", "facebook"]);
+const PLATFORMS = new Set(["instagram", "youtube", "tiktok", "facebook", "threads"]);
 const LOCAL_TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00$/;
 
 function parseFlags(args) {
@@ -149,6 +153,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
       ["published", "scheduled"].includes(episode.publishingStatus))
     throw Error("Only a current, unposted local review package can enter this handoff.");
 
+  if(episode.ctaReviewOnly===true)throw Error("Isolated shared private-message preview cannot be dispatched directly");
   const expert=episode.kind==="expert";
   if(expert){
     const formats=JSON.parse(await fs.readFile(path.join(PROJECT_ROOT,"content/creative-formats.json"),"utf8"));
@@ -160,6 +165,15 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
       !isSha256(platformStatus.videoSha256) || !isSha256(platformStatus.contentHash) ||
       (!expert && (typeof platformStatus.ctaExperimentId !== "string" || !platformStatus.ctaExperimentId)))
     throw Error("The selected language/platform does not have a registered rendered MP4 and CTA package.");
+  if(!expert&&["instagram","facebook"].includes(platform)){
+    await withLanguage(language,async()=>{
+      const lab=await readCtaLab();
+      if(platformStatus.sharedMediaOwner||lab.platformVariants.instagram.reviewVariant?.productionEnabled===true){
+        if(path.resolve(canonicalReviewDir(episode.id))!==reviewDir)throw Error("Shared private-message dispatch requires the canonical root review");
+        await requirePlatformPackage(episode,status,platform,{lab,requireCover:true});
+      }
+    });
+  }
   const version=publicationVersionFields({episodeId:episode.id,contentHash:platformStatus.contentHash,ctaExperimentId:platformStatus.ctaExperimentId,contentVersionId:platformStatus.contentVersionId});
   const videoPath = pathInsideReview(platformStatus.video, reviewDir, "platform video path");
   const postPath = pathInsideReview(platformStatus.post, reviewDir, "platform post preview path");
@@ -167,6 +181,8 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   const [videoBytes, postBytes, platformEpisode] = await Promise.all([
     fs.readFile(videoPath), fs.readFile(postPath), fs.readFile(platformEpisodePath, "utf8").then(JSON.parse),
   ]);
+  if(platformEpisode.ctaReviewOnly===true||(platformEpisode.ctaSharedPrivateMessage===true&&!platformStatus.sharedMediaOwner))
+    throw Error("Unpromoted shared private-message media cannot be dispatched");
   if (platformEpisode.id !== episode.id || localPackageLanguage(platformEpisode) !== language ||
       platformEpisode.contentIdentity?.language !== language ||
       localEpisodeHash(platformEpisode) !== platformStatus.contentHash ||
@@ -176,10 +192,16 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
       sha256(videoBytes) !== platformStatus.videoSha256)
     throw Error("Local MP4 is missing, altered or outside the 8 KB–350 MB transfer limit.");
 
-  const account = zernioTargetAccount(language, platform);
+  if(platform==="threads"&&!reconcileRequestId){
+    const probe=JSON.parse(execFileSync("ffprobe",["-v","error","-show_streams","-show_format","-of","json",videoPath],{encoding:"utf8",timeout:30000,maxBuffer:2*1024*1024}));
+    validateThreadsVideoProbe(probe,videoBytes.length);
+  }
+  const account = zernioTargetAccount(language, platform,process.env,opts["account-id"]);
+  if(account.expertDuplicate&&!expert)throw Error("Expert secondary accounts reject non-format-4 media");
   if (!reconcileRequestId)
     await assertNoDuplicatePublication(reviewDir, status, episode.id, platform, account.accountId, platformStatus.videoSha256);
   const postSha256 = sha256(postBytes);
+  if((platform==="threads"||platformStatus.sharedMediaOwner)&&platformStatus.postSha256!==postSha256)throw Error("Exact reviewed post hash changed");
   const postPreviewBase64 = postBytes.toString("base64");
   if (postPreviewBase64.length > 48_000)
     throw Error("Exact post preview exceeds the safe workflow input size; shorten its internal preview before dispatch.");
@@ -202,7 +224,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
     APPROVED_ACCOUNT_ID: account.accountId,
   };
   const raw = requestEnv(approvedEnv);
-  const approval = validateApprovedIntent(raw, approvedEnv);
+  const approval = reconcileRequestId?validateHistoricalApprovalForReadback(raw,approvedEnv):validateApprovedIntent(raw, approvedEnv);
   let coverBytes = null;
   if (!reconcileRequestId || approval.coverSha256) {
     validateCoverIdentity(approval);
@@ -218,13 +240,25 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   });
   if (preview.details.content !== approval.content)
     throw Error("Approved caption does not exactly match the local platform post preview.");
+  if(platformStatus.sharedMediaOwner){
+    const saved=JSON.parse(await fs.readFile(path.join(reviewDir,"approvals",platformStatus.ctaExperimentId+".json"),"utf8"));
+    assertSharedPrivateMessageDispatchApproval({episodeId:episode.id,storedApproval:saved,current:platformStatus,approval});
+  }
   if(expert){
-    const storedApproval=JSON.parse(await fs.readFile(path.join(reviewDir,"approval.json"),"utf8"));
+    const approvalFile=account.expertDuplicate?path.join(reviewDir,"approvals",expertDuplicateApprovalFilename(version.contentVersionId,platform,account.accountId)):path.join(reviewDir,"approval.json");
+    const storedApproval=JSON.parse(await fs.readFile(approvalFile,"utf8"));
     const captions=await fs.readFile(pathInsideReview(platformStatus.captions,reviewDir,"platform captions"));
     if(sha256(captions)!==platformStatus.captionsSha256||postSha256!==platformStatus.postSha256)throw Error("Expert captions or post preview altered");
     assertExpertDispatchApproval({episode,status,storedApproval,platform,current:platformStatus,approval});
     const calendar=JSON.parse(await fs.readFile(path.join(PROJECT_ROOT,"content/calendar.json"),"utf8"));
-    assertExpertReservedTarget(calendar,episode.id,language,platform,account.accountId,approval.scheduledFor);
+    if(account.expertDuplicate){
+      if(!reconcileRequestId){
+        const {records}=JSON.parse(await fs.readFile(path.join(PROJECT_ROOT,"content/feedback/publications.json"),"utf8"));
+        assertExpertDuplicateSchedule({episodeId:episode.id,language,platform,accountId:account.accountId,
+          contentVersionId:version.contentVersionId,contentHash:platformStatus.contentHash,videoSha256:platformStatus.videoSha256,
+          scheduledFor:approval.scheduledFor,mode:approval.mode,records});
+      }
+    }else assertExpertReservedTarget(calendar,episode.id,language,platform,account.accountId,approval.scheduledFor);
   }
   const localSourceCommit = execFileSync("git", ["rev-parse", "HEAD"], {
     cwd: REPOSITORY_ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
@@ -384,16 +418,11 @@ async function savePublicationRecord(data, receipt) {
   record.updatedAt = now;
   publications.updatedAt = now;
 
-  const statuses = record.platforms.map(item => item.status);
-  const stage = statuses.every(item => item === "published") ? "zernio-published"
-    : statuses.every(item => item === "scheduled") ? "zernio-scheduled"
-      : statuses.some(item => item === "processing" || item === "pending") ? "zernio-publication-processing"
-        : statuses.every(item => item === "failed") ? "zernio-publication-failed"
-          : "zernio-publication-partial";
+  const {stage,publicationRecords}=summarizeLocalPublications(publications,data.status.platformPackages);
   const nextStatus = {
     ...data.status,
     stage,
-    publicationRecords: record.platforms,
+    publicationRecords,
     updatedAt: now,
   };
   const nextEpisode = { ...data.episode, publishingStatus: stage };
@@ -423,7 +452,13 @@ async function finishFromPublishRun({ data, state, localStatePath, requestId, te
   if (receipt.sourceType !== "codex-local" || receipt.localRequestId !== requestId ||
       receipt.videoSha256 !== data.videoSha256 || receipt.postPreviewSha256 !== data.postSha256 ||
       receipt.accountId !== data.accountId || receipt.language !== data.language ||
-      receipt.platform !== data.platform || (data.coverSha256 && receipt.coverSha256 !== data.coverSha256) || !receipt.postId)
+      receipt.platform !== data.platform || (data.coverSha256 && receipt.coverSha256 !== data.coverSha256) ||
+      !/^[a-f0-9]{24}$/.test(receipt.postId??"")||receipt.zernioPostId!==receipt.postId||
+      receipt.approvalConfirmed!==true||receipt.resultVerifiedBy!=="Zernio GET /v1/posts/{id}"||
+      receipt.episodeId!==data.episodeId||receipt.approvedMode!==data.mode||
+      (receipt.approvedSchedule??"")!==data.scheduledFor||
+      receipt.approvedCaptionSha256!==data.approvedCaptionSha256||
+      JSON.stringify(receipt.approvedPlatformSettings)!==JSON.stringify(data.approvedPlatformSettings))
     throw Error("Zernio audit receipt does not match this local video request.");
   if(data.contentVersionId){
     assertSamePublicationVersion(receipt,data);
@@ -468,7 +503,11 @@ async function reconcileLocalPublication(opts) {
   const state = JSON.parse(await fs.readFile(localStatePath, "utf8"));
   if (state.status !== "post-dispatched-needs-reconciliation" || state.requestId !== requestId ||
       state.platform !== data.platform || state.language !== data.language || state.accountId !== data.accountId ||
-      state.videoSha256 !== data.videoSha256 || state.postSha256 !== data.postSha256 || state.coverSha256 !== data.coverSha256)
+      state.videoSha256 !== data.videoSha256 || state.postSha256 !== data.postSha256 || state.coverSha256 !== data.coverSha256 ||
+      state.episodeId!==data.episodeId||state.contentHash!==data.contentHash||state.mode!==data.mode||
+      (state.scheduledFor??"")!==data.scheduledFor||
+      state.approvedCaptionSha256!==data.approvedCaptionSha256||
+      JSON.stringify(state.approvedPlatformSettings)!==JSON.stringify(data.approvedPlatformSettings))
     throw Error("Only a matching post-dispatched-needs-reconciliation state can be reconciled.");
   if(data.contentVersionId){assertSamePublicationVersion(state,data);if(state.approvedIntentSha256!==data.approvedIntentSha256)throw Error("Expert reconciliation intent changed");}
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "hsk-codex-zernio-"));

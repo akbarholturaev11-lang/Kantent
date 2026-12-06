@@ -14,7 +14,8 @@ import {
 } from "./lib.mjs";
 import { validatePublicationSchedule, validatePublicationTarget } from "./publication-policy.mjs";
 import { requirePlatformPackage,expertExportIdentity } from "./platform-exports.mjs";
-import {requireExpertPublicationGate,assertExpertPublicationIntent} from "./expert-publication.mjs";
+import {requireExpertPublicationGate,assertExpertPublicationIntent,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
+import {expertDuplicateDestination,zernioTargetAccount,assertZernioPublishingAuthorized} from "./video-credentials.mjs";
 
 const id = process.argv[2];
 const publicationIntentJson = process.argv[3];
@@ -35,7 +36,7 @@ if (
   publicationIntent.timezone !== "Asia/Shanghai" ||
   !Array.isArray(publicationIntent.platforms) ||
   publicationIntent.platforms.length < 1 ||
-  publicationIntent.platforms.length > (expertId?4:2)
+  publicationIntent.platforms.length > (expertId?5:2)
 )
   throw new Error("Zernio publication intent maydoni noto‘g‘ri.");
 const selectedPlatforms = new Set();
@@ -55,7 +56,20 @@ const scheduleErrors = validatePublicationSchedule(publicationIntent);
 if (scheduleErrors.length) throw new Error(scheduleErrors.join("; "));
 
 const { episode } = await getEpisode(id, { seed: false, requireEditorialReview:expertId });
+if(episode.ctaReviewOnly===true)throw Error("Isolated Instagram CTA candidate cannot be approved for publication.");
 const expert=episode.kind==="expert";
+const language=episode.languageCode==="tg-TJ"?"tg":"ru";
+const duplicateTargets=publicationIntent.platforms.filter(target=>expertDuplicateDestination(language,target.platform,target.accountId));
+const duplicateOnly=duplicateTargets.length>0;
+if(duplicateOnly&&(!expert||duplicateTargets.length!==publicationIntent.platforms.length))
+  throw Error("Expert secondary accounts require a separate exact format-4 preview; do not mix with primary approval");
+for(const target of publicationIntent.platforms){
+  if(!duplicateOnly && target.platform!=="threads" && !(language==="ru"&&target.platform==="facebook"))continue;
+  const route=zernioTargetAccount(language,target.platform,{},target.accountId);
+  assertZernioPublishingAuthorized(language,target.platform,route.accountId);
+  if(route.expectedUsername.replace(/^@/,"").toLowerCase()!==target.accountName.replace(/^@/,"").toLowerCase())
+    throw Error("Preview account name differs from the exact verified account");
+}
 if(expert)requireExpertPublicationGate((await readJson(path.join(PROJECT_ROOT,"content/creative-formats.json"))).expertPolicy);
 const ctaValidation = expert?null:await requireCurrentCta(episode);
 if (!episode.learningFactSources?.length) {
@@ -65,7 +79,8 @@ if (!episode.learningFactSources?.length) {
 }
 const folder = reviewDir(id);
 const status = await readStatus(id);
-if (status.stage !== "rendered-pending-owner-approval") {
+if (status.stage !== "rendered-pending-owner-approval" &&
+    !(duplicateOnly&&["zernio-published","zernio-scheduled","zernio-publication-processing","zernio-publication-partial"].includes(status.stage))) {
   throw new Error(
     "Текущая версия сценария ещё не собрана в пакет для проверки. Сначала обновите озвучку и субтитры, затем соберите Remotion.",
   );
@@ -94,10 +109,24 @@ for (const target of publicationIntent.platforms) {
     target.platform,
   );
 }
+for(const target of publicationIntent.platforms.filter(t=>t.platform==="threads"||platformPackages[t.platform]?.sharedMediaOwner)){
+  const exported=platformPackages[target.platform];
+  const post=await fs.readFile(exported.post,"utf8");
+  const footer=/\n\n(?:Тема|Мавзӯъ):/u.exec(post);
+  if(!footer||post.slice(0,footer.index)!==target.caption)
+    throw Error("Caption must match the exact rendered destination post preview");
+  if(exported.sharedMediaOwner){
+    const route=zernioTargetAccount(language,target.platform,{},target.accountId);
+    if(route.accountId!==exported.accountId||route.expectedUsername.replace(/^@/,"").toLowerCase()!==target.accountName.replace(/^@/,"").toLowerCase())
+      throw Error("Shared private-message approval requires the exact verified destination");
+    assertZernioPublishingAuthorized(language,target.platform,route.accountId);
+  }
+}
 if(expert){
   const destinations=(await readJson(path.join(PROJECT_ROOT,"content/publication-destinations.json"))).videoDestinations;
   const calendar=await readJson(path.join(PROJECT_ROOT,"content/calendar.json"));
-  assertExpertPublicationIntent({episode,intent:publicationIntent,packages:platformPackages,destinations,preview:publicationIntent.exactExpertPreview,calendar});
+  const records=duplicateOnly?(await readJson(path.join(PROJECT_ROOT,"content/feedback/publications.json"))).records:[];
+  assertExpertPublicationIntent({episode,intent:publicationIntent,packages:platformPackages,destinations,preview:publicationIntent.exactExpertPreview,calendar,records});
   for(const target of publicationIntent.platforms){
     const post=await fs.readFile(platformPackages[target.platform].post,"utf8");
     const footer=/\n\n(?:Тема|Мавзӯъ):/u.exec(post);
@@ -132,6 +161,20 @@ const approval = {
   platformPackages,
   note: "Владелец подтвердил показанный Zernio preview. Для фактической публикации нужен отдельный owner-approved вызов Zernio MCP или source-specific GitHub Actions workflow.",
 };
+if(duplicateOnly){
+  const archive=path.join(folder,"approvals");
+  await fs.mkdir(archive,{recursive:true});
+  // Separate append-only exact approval in the existing archive. Never
+  // replace the primary approval or alter the original episode/status.
+  for(const target of publicationIntent.platforms){
+    const exported=platformPackages[target.platform];
+    const file=path.join(archive,expertDuplicateApprovalFilename(exported.contentVersionId,target.platform,target.accountId));
+    await fs.writeFile(file,JSON.stringify({...approval,platformPackages:{[target.platform]:exported},
+      publicationIntent:{...publicationIntent,platforms:[target]}},null,2)+"\n",{flag:"wx"});
+    console.log("Expert secondary exact preview approval recorded: "+file);
+  }
+  process.exit(0);
+}
 await writeJson(path.join(folder, "approval.json"), approval);
 // Archive each selected CTA/video version separately for honest attribution.
 for (const target of publicationIntent.platforms) {

@@ -117,3 +117,16 @@ test("production keeps every verified CTA after voice, and Git keeps the cache",
   const ignore = readFileSync(new URL("../.gitignore", import.meta.url), "utf8");
   assert.doesNotMatch(ignore, /^\.cta-voice-cache\/?\s*$/mu);
 });
+
+test("existing voice library discovers separate Instagram review takes for both locales",async()=>{
+ const root=await sandbox();
+ try{
+ for(const [lang,voice] of [["ru",RU],["tg",TG]]){
+  const folder=path.join(root,"review","ep-ig",...(lang==="tg"?["tg"]:[]),"instagram");
+  await writeJson(path.join(folder,"episode.json"),{audioSha256:"fixture",voiceProfileId:voice.profileId,scenes:[{kind:"cta",narration:"HSK "+lang}]});
+  await writeJson(path.join(folder,"gemini-production","2026-12-06T01-00-00-000Z","metadata.json"),{episodeId:"ep-ig",production:true,ttsTransport:"openrouter",platform:"instagram",status:"imported",captionWordCount:2});
+ }
+ const missing=await missingSavedCtas(root);
+ assert.deepEqual(missing.map(x=>[x.language,x.platform]),[["ru","instagram"],["tg","instagram"]]);
+ }finally{await fs.rm(root,{recursive:true,force:true});}
+});

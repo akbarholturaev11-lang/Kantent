@@ -39,7 +39,7 @@
     "localizedGuardrails": [
       "One central stage and one visible HSK AI wordmark at a time. No duplicate logo or moving focus marker.",
       "Use profile, profile-links screenshot and branded download card at their exact spoken Tajik cues. Close on the HSK AI mark only; keep the full spoken Tajik benefit in the single timed subtitle and do not repeat it as a tagline. No website screenshot or simulated download completion.",
-      "Instagram and YouTube keep the authorized profile-link/download direction. TikTok uses its own owner-requested Tajik localization of the approved manual-DM CTA: ask viewers to send HSK and say the owner will manually send the HSK AI download link. Never imply automatic DM, simulate a sent message, or claim the link/app was independently verified.",
+      "Instagram and YouTube follow their own currently authorized platformVariants. TikTok uses its separately approved Tajik AI-install-help CTA from platformVariants.tiktok: ask the AI assistant how to install HSK AI from hskai.app. Do not request HSK or DM, simulate an AI answer or completed installation, or claim independent verification.",
       "Russian performance is not Tajik evidence. Keep measurements language-scoped and do not auto-promote."
     ]
   },
@@ -16416,6 +16416,89 @@
             "meaning": "ОДДӢ • ОСОН"
           }
         ]
+      },
+      "reviewVariant": {
+        "status": "approved",
+        "copySource": "platform",
+        "deliveryMode": "keyword-dm",
+        "keyword": "HSK",
+        "offerId": "hsk-ai-tg-shared-private-message-v1",
+        "productionEnabled": true,
+        "canonicalRussian": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
+        "automationVerified": true,
+        "destinationVerified": true,
+        "publishingAuthorized": false,
+        "notes": "One shared production-enabled creative source for Instagram/Facebook; individual rendered previews remain review-only until exact approval. Existing Instagram review folder is the media owner; Facebook references that exact artifact. Separate verified destination evidence below; Facebook delivery confirmed by the owner on 2026-12-06; independent provider delivery counters remain zero.",
+        "sceneTemplate": {
+          "id": "cta",
+          "kind": "cta",
+          "captionStyleId": "pill",
+          "durationSec": 9,
+          "headline": "HSK → ЛИЧКА",
+          "screenCaption": "HSK → личка",
+          "editPlan": "One shared Instagram/Facebook lesson ending. Show only the neutral HSK comment and private-message instruction at the exact spoken cues. No platform logo, named messaging service, fake UI, delivery or install demonstration. Review the real frames before approving publication.",
+          "visualBeats": [
+            {
+              "hero": "HSK",
+              "actionIcon": "comment",
+              "syncCueText": "комментария",
+              "motion": "reveal",
+              "transitionStyle": "type-reveal"
+            },
+            {
+              "hero": "HSK AI",
+              "actionIcon": "direct-message",
+              "syncCueText": "личка",
+              "motion": "slide",
+              "transitionStyle": "slide-match"
+            }
+          ]
+        },
+        "destinations": {
+          "instagram": {
+            "accountId": "6ae0f16205fd6f5357f8503d",
+            "username": "hskai.tj",
+            "automationId": "6b0da3fe88cf5417c34af38c",
+            "matchMode": "exact",
+            "keyword": "HSK",
+            "trigger": "comment",
+            "active": true,
+            "configuredVerified": true,
+            "deliveryVerified": true,
+            "sent": 1,
+            "failed": 0,
+            "linkClicks": 2,
+            "linkTracking": true,
+            "downloadUrl": "https://hskai.app/download?utm_source=instagram&utm_medium=social&utm_campaign=bio",
+            "checkedAt": "2026-12-06"
+          },
+          "facebook": {
+            "accountId": "6ae161de384955d3b3ff194b",
+            "username": "Akbarholturaev",
+            "automationId": "6b146599db761b29f0f1fd08",
+            "matchMode": "word",
+            "keyword": "HSK",
+            "trigger": "comment",
+            "active": true,
+            "configuredVerified": true,
+            "deliveryVerified": false,
+            "ownerDeliveryConfirmation": {
+              "source": "owner-confirmation",
+              "confirmedAt": "2026-12-06",
+              "accountId": "6ae161de384955d3b3ff194b",
+              "automationId": "6b146599db761b29f0f1fd08",
+              "keyword": "HSK",
+              "matchMode": "word",
+              "downloadUrl": "https://hskai.app/download?utm_source=facebook&utm_medium=social&utm_campaign=bio"
+            },
+            "sent": 0,
+            "failed": 0,
+            "linkClicks": null,
+            "linkTracking": false,
+            "downloadUrl": "https://hskai.app/download?utm_source=facebook&utm_medium=social&utm_campaign=bio",
+            "checkedAt": "2026-12-06"
+          }
+        }
       }
     },
     "youtube": {
@@ -16602,6 +16685,11 @@
             "brandLogo": true
           }
         ]
+      },
+      "reviewVariant": {
+        "source": "platformVariants.instagram.reviewVariant",
+        "mediaOwner": "instagram",
+        "publishingAuthorized": false
       }
     }
   },

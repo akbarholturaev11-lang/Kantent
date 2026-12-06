@@ -7,13 +7,18 @@ import {
   ctaContextSnapshot,
   ctaCopySnapshot,
   readCtaLab,
+  writeCtaLab,
   validateCtaEpisode,
 } from "./cta-lab.mjs";
 import {
   getPlatformCtaStatus,
-  preparePlatformCtaDraft,
+  preparePlatformCtaDraft, usesSeparateCtaVoice, threadsLessonPostText, threadsSharedPostText,
+  sharedPrivateMessageProductionEnabled, SHARED_PRIVATE_MESSAGE_PLATFORMS, INSTAGRAM_DM_FORMAT,
 } from "./platform-cta.mjs";
-import { APPROVED_PUBLICATION_PLATFORMS } from "./publication-policy.mjs";
+import {enabledVideoPlatforms} from "./video-credentials.mjs";
+import {activeLanguage} from "./language-context.mjs";
+import {assertUnpostedComparison} from "./publication-ledger.mjs";
+import { APPROVED_PUBLICATION_PLATFORMS, publicationScheduledFor } from "./publication-policy.mjs";
 import { verifyVideoCover } from "./video-cover.mjs";
 import { assertExpertNarration } from "./expert-source.mjs";
 import {requireExpertPublicationGate,assertExpertApprovedPackage} from "./expert-publication.mjs";
@@ -25,7 +30,11 @@ const SHARED_VOICE_PLATFORMS = Object.freeze([
 ]);
 import {
   episodeContentHash,
+  assertInstagramReviewBase,
   narrationHash,
+  readStatus,
+  writeStatus,
+  writeJson,
   readJson,
   reviewDir,
   FPS,
@@ -89,9 +98,11 @@ export function expertExportIdentity(episode) {
 }
 
 export function prepareExportEpisodes(base, lab) {
+  const language=base.languageCode==="tg-TJ"?"tg":base.languageCode==="ru-RU"?"ru":activeLanguage();
+  const reviewPlatforms=enabledVideoPlatforms(language);
   if(base.kind==="expert"){
     expertExportIdentity(base);
-    return {episodes:Object.fromEntries(APPROVED_PUBLICATION_PLATFORMS.map(platform=>[platform,structuredClone(base)])),registrations:[]};
+    return {episodes:Object.fromEntries(reviewPlatforms.map(platform=>[platform,structuredClone(base)])),registrations:[]};
   }
   if (base.ctaPlatform && base.ctaPlatform !== "instagram")
     throw new Error(
@@ -105,10 +116,15 @@ export function prepareExportEpisodes(base, lab) {
   sharedRenderRanges(base);
   const registrations = [];
   const episodes = {};
-  for (const platform of SHARED_VOICE_PLATFORMS) {
+  const sharedProduction=sharedPrivateMessageProductionEnabled(lab,base);
+  // Keep the legacy internal base used by the YouTube shared-voice renderer,
+  // but do not render a second, obsolete Facebook ending in the active lesson route.
+  const sharedPlatforms=[...SHARED_VOICE_PLATFORMS.filter(p=>!sharedProduction||p!=="facebook"),
+    ...(reviewPlatforms.includes("threads") && base.ctaEnding!==undefined ? ["threads"]:[])];
+  for (const platform of sharedPlatforms) {
     const platformStatus = getPlatformCtaStatus(lab, platform);
-    if (!platformStatus.publishingAuthorized) continue;
-    if (!platformStatus.readyForRendering)
+    if (!platformStatus.publishingAuthorized && platform!=="threads") continue;
+    if (!(platform==="threads"?platformStatus.readyForDraft:platformStatus.readyForRendering))
       throw new Error(`${platform} CTA is not approved for rendering.`);
     const episode = preparePlatformCtaDraft(base, lab, platform);
     assertSharedLesson(base, episode);
@@ -155,9 +171,19 @@ export function prepareExportEpisodes(base, lab) {
   return { episodes, registrations };
 }
 
-export function platformPackagePaths(id, platform) {
-  if (!APPROVED_PUBLICATION_PLATFORMS.includes(platform))
-    throw new Error("Unsupported export platform.");
+export function platformPackagePaths(id, platform,{sharedMediaOwner=null}={}) {
+  if (!APPROVED_PUBLICATION_PLATFORMS.includes(platform) ||
+      (platform==="threads"&&activeLanguage()!=="ru"))
+    throw new Error("Unsupported export platform for the selected language.");
+  if(sharedMediaOwner!==null){
+    if(sharedMediaOwner!=="instagram"||!SHARED_PRIVATE_MESSAGE_PLATFORMS.includes(platform))
+      throw Error("Invalid shared private-message media owner");
+    const media=path.join(reviewDir(id),"instagram");
+    const folder=path.join(reviewDir(id),platform);
+    return {platform,folder,episode:path.join(folder,platform==="instagram"?"production-episode.json":"episode.json"),
+      video:path.join(media,"video.mp4"),captions:path.join(media,"captions.srt"),
+      post:path.join(folder,"post.md"),cover:path.join(media,"cover.jpg")};
+  }
   const folder =
     platform === "instagram"
       ? reviewDir(id)
@@ -177,6 +203,146 @@ export async function videoHash(file) {
   return createHash("sha256")
     .update(await fs.readFile(file))
     .digest("hex");
+}
+
+/** Project only publication metadata from the one already rendered creative.
+ * No voice, cue, visual, or MP4 is copied into another renderer. */
+export function projectSharedPrivateMessageEpisode(candidate,platform){
+  if(candidate?.ctaReviewOnly!==true||candidate.ctaPlatform!=="instagram"||
+      !SHARED_PRIVATE_MESSAGE_PLATFORMS.includes(platform))
+    throw Error("Shared production requires the original isolated creative");
+  const episode=structuredClone(candidate);
+  delete episode.ctaReviewOnly;
+  episode.ctaSharedPrivateMessage=true;
+  episode.ctaPlatform=platform;
+  if(platform==="facebook")delete episode.ctaExperiment;
+  return episode;
+}
+
+function sharedFacebookPost(text){
+  const marker="\nПлатформа: instagram\n";
+  if(text.split(marker).length!==2)throw Error("Missing exact shared preview platform footer");
+  return text.replace(marker,"\nПлатформа: facebook\n");
+}
+
+async function sharedReviewEvidence(base,lab){
+  if(!sharedPrivateMessageProductionEnabled(lab,base))throw Error("Shared private-message production is not activated");
+  const root=reviewDir(base.id),folder=path.join(root,"instagram");
+  const candidate=await readJson(path.join(folder,"episode.json"));
+  const rendered=await readJson(path.join(folder,"status.json"));
+  assertInstagramReviewBase(base,candidate);
+  const valid=validateCtaEpisode(candidate,lab);
+  if(!valid.valid||candidate.voiceTextHash!==narrationHash(candidate)||
+     candidate.captionSource!=="gemini-word-timestamps"||!candidate.captions?.length||
+     !candidate.audioSrc||!candidate.audioSha256||
+     rendered.stage!=="rendered-pending-owner-approval"||rendered.ctaReviewOnly!==true||
+     rendered.publicationAuthorized!==false||rendered.sharedMediaOwner!=="instagram"||
+     rendered.contentHash!==episodeContentHash(candidate)||rendered.ctaReviewBaseHash!==episodeContentHash(base)||
+     rendered.ctaExperimentId!==candidate.ctaExperiment.id)
+    throw Error("Shared private-message preview is stale or unverified");
+  const publicRoot=await fs.realpath(path.join(PROJECT_ROOT,"public"));
+  const audio=await fs.realpath(path.resolve(publicRoot,candidate.audioSrc));
+  if(!audio.startsWith(publicRoot+path.sep)||await videoHash(audio)!==candidate.audioSha256)
+    throw Error("Shared private-message imported voice changed");
+  const files=platformPackagePaths(base.id,"instagram",{sharedMediaOwner:"instagram"});
+  const [videoSha256,postSha256,captionsSha256,coverSha256]=await Promise.all([
+    videoHash(files.video),videoHash(files.post),videoHash(files.captions),verifyVideoCover(files.cover,rendered.coverSha256)]);
+  if(videoSha256!==rendered.videoSha256||postSha256!==rendered.postSha256||
+     captionsSha256!==rendered.captionsSha256||coverSha256!==rendered.coverSha256)
+    throw Error("Shared private-message preview media or text changed");
+  const accounts={};
+  for(const platform of SHARED_PRIVATE_MESSAGE_PLATFORMS){
+    const state=getPlatformCtaStatus(lab,platform,{reviewOnly:true});
+    const old=rendered.sharedReviewTargets?.[platform];
+    if(!old||old.accountId!==state.accountEvidence.accountId||
+       old.automationId!==state.accountEvidence.automationId||
+       old.videoSha256!==videoSha256||old.publicationAuthorized!==false)
+      throw Error("Shared private-message preview destination changed: "+platform);
+    accounts[platform]=state.accountEvidence;
+  }
+  return {candidate,accounts,videoSha256,postSha256,captionsSha256,coverSha256,
+    instagramPost:await fs.readFile(files.post,"utf8")};
+}
+
+function sharedPackageRecord(base,episode,platform,evidence,postSha256){
+  const paths=platformPackagePaths(base.id,platform,{sharedMediaOwner:"instagram"});
+  return {...paths,sharedMediaOwner:"instagram",contentHash:episodeContentHash(episode),
+    baseContentHash:episodeContentHash(base),ctaExperimentId:episode.ctaExperiment.id,
+    ctaCopyHash:episode.ctaExperiment.copyHash,ctaRuleVersion:episode.ctaExperiment.ruleVersion,
+    videoSha256:evidence.videoSha256,coverSha256:evidence.coverSha256,captionsSha256:evidence.captionsSha256,
+    postSha256,accountId:evidence.accounts[platform].accountId,automationId:evidence.accounts[platform].automationId};
+}
+
+/** Root status remains the sole production registry. Preserve the isolated
+ * candidate and share its exact media. Metadata/registrations are per target. */
+export async function materializeSharedPrivateMessagePackages(base,{lab}={}){
+  lab??=await readCtaLab();
+  const root=reviewDir(base.id),guard=()=>assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:root,id:base.id,language:activeLanguage()});
+  guard();
+  const status=await readStatus(base.id);
+  if(status.stage!=="rendered-pending-owner-approval"||status.contentHash!==episodeContentHash(base))
+    throw Error("Shared private-message production requires the current root review");
+  const evidence=await sharedReviewEvidence(base,lab);
+  const ig=projectSharedPrivateMessageEpisode(evidence.candidate,"instagram");
+  const fb=projectSharedPrivateMessageEpisode(evidence.candidate,"facebook");
+  const prefix=base.id+"-facebook-shared-cta-v";
+  for(const record of [...lab.experiments].reverse().filter(e=>e.episodeId===base.id&&e.id.startsWith(prefix))){
+    fb.ctaExperiment=ctaExperimentMetadata(record);
+    if(validateCtaEpisode(fb,lab).valid)break;
+    delete fb.ctaExperiment;
+  }
+  if(!fb.ctaExperiment){
+    let version=1;while(lab.experiments.some(e=>e.id===prefix+version))version++;
+    const record=createCtaExperiment({lab,episode:fb,id:prefix+version,formatId:INSTAGRAM_DM_FORMAT,keyword:"HSK",
+      hypothesis:"Same verified shared creative, separate Facebook publication and native observations; no performance claim.",
+      comparisonGroupId:evidence.candidate.ctaExperiment.comparisonGroupId+"-facebook",
+      acknowledgedCorrectionIds:[...evidence.candidate.ctaExperiment.acknowledgedCorrectionIds]});
+    lab.experiments.push(record);lab=await writeCtaLab(lab);fb.ctaExperiment=ctaExperimentMetadata(record);
+  }
+  for(const episode of [ig,fb]){
+    const validation=validateCtaEpisode(episode,lab);
+    if(!validation.valid)throw Error(validation.errors.join("; "));
+  }
+  const facebookPost=sharedFacebookPost(evidence.instagramPost);
+  const igFiles=platformPackagePaths(base.id,"instagram",{sharedMediaOwner:"instagram"});
+  const fbFiles=platformPackagePaths(base.id,"facebook",{sharedMediaOwner:"instagram"});
+  guard();
+  await fs.mkdir(fbFiles.folder,{recursive:true});
+  await writeJson(igFiles.episode,ig);
+  await writeJson(fbFiles.episode,fb);
+  await fs.writeFile(fbFiles.post,facebookPost,"utf8");
+  const packages={instagram:sharedPackageRecord(base,ig,"instagram",evidence,evidence.postSha256),
+    facebook:sharedPackageRecord(base,fb,"facebook",evidence,await videoHash(fbFiles.post))};
+  const next={...status,sharedPrivateMessageProduction:true,platformPackages:{...status.platformPackages,...packages},
+    video:igFiles.video,captions:igFiles.captions,post:igFiles.post,cover:igFiles.cover};
+  guard();
+  await writeStatus(base.id,next);
+  return next;
+}
+
+async function requireSharedPrivateMessagePackage(base,status,platform,lab){
+  const evidence=await sharedReviewEvidence(base,lab);
+  const exports={};
+  for(const target of SHARED_PRIVATE_MESSAGE_PLATFORMS){
+    const stored=status.platformPackages?.[target],paths=platformPackagePaths(base.id,target,{sharedMediaOwner:"instagram"});
+    if(!stored||stored.sharedMediaOwner!=="instagram"||status.sharedPrivateMessageProduction!==true||
+       status.contentHash!==episodeContentHash(base))throw Error("Missing activated shared private-message export");
+    const episode=await readJson(paths.episode);
+    const expected=projectSharedPrivateMessageEpisode(evidence.candidate,target);
+    if(target==="facebook")expected.ctaExperiment=episode.ctaExperiment;
+    if(episodeContentHash(expected)!==episodeContentHash(episode)||!validateCtaEpisode(episode,lab).valid)
+      throw Error("Shared private-message production metadata changed");
+    const post=await fs.readFile(paths.post,"utf8");
+    if(post!==(target==="instagram"?evidence.instagramPost:sharedFacebookPost(evidence.instagramPost)))
+      throw Error("Shared private-message exact destination post changed");
+    const current=sharedPackageRecord(base,episode,target,evidence,await videoHash(paths.post));
+    if(Object.keys(current).some(key=>current[key]!==stored[key]))
+      throw Error("Shared private-message export no longer matches exact review");
+    exports[target]=current;
+  }
+  if(exports.instagram.ctaExperimentId===exports.facebook.ctaExperimentId)
+    throw Error("Shared creative requires separate platform approval registrations");
+  return exports[platform];
 }
 
 /** Bind a destination to its actual rendered ending, never to the other video. */
@@ -199,6 +365,9 @@ export async function requirePlatformPackage(
   }
   lab ??= await readCtaLab();
   const stored = status.platformPackages?.[platform];
+  if(SHARED_PRIVATE_MESSAGE_PLATFORMS.includes(platform)&&
+     (stored?.sharedMediaOwner||sharedPrivateMessageProductionEnabled(lab,base)))
+    return requireSharedPrivateMessagePackage(base,status,platform,lab);
   // Historical single-Instagram packages remain readable; they cannot
   // authorize YouTube using an Instagram file.
   if (!stored && platform !== "instagram")
@@ -213,7 +382,8 @@ export async function requirePlatformPackage(
     expected.ctaExperiment = episode.ctaExperiment;
     // TikTok imports a separately voiced ending. The platform draft has
     // pending audio by design; compare authored content separately there.
-    const matchesDraft = platform === "tiktok"
+    const separateVoice=usesSeparateCtaVoice(base,platform);
+    const matchesDraft = separateVoice
       ? JSON.stringify(ctaCopySnapshot(expected)) === JSON.stringify(ctaCopySnapshot(episode)) &&
         JSON.stringify(ctaContextSnapshot(expected)) === JSON.stringify(ctaContextSnapshot(episode)) &&
         episode.voiceTextHash === narrationHash(episode) &&
@@ -230,7 +400,7 @@ export async function requirePlatformPackage(
       throw new Error(
         `${platform} export no longer matches the current lesson/CTA. Render again.`,
       );
-    if (platform !== "tiktok") assertSharedLesson(base, episode);
+    if (!separateVoice) assertSharedLesson(base, episode);
   }
   const validation = validateCtaEpisode(episode, lab);
   if (!validation.valid)
@@ -247,6 +417,14 @@ export async function requirePlatformPackage(
   const coverSha256 = requireCover || stored?.coverSha256
     ? await verifyVideoCover(paths.cover, stored?.coverSha256)
     : undefined;
+  let postSha256;
+  if(platform==="threads"){
+    postSha256=await videoHash(paths.post);
+    if(stored?.postSha256!==postSha256)throw Error("Threads exact post text changed; review again");
+    const text=(await fs.readFile(paths.post,"utf8")).split(/\n\nТема:/u)[0].trim();
+    const expected=usesSeparateCtaVoice(base,platform)?threadsLessonPostText(episode,lab):threadsSharedPostText(episode);
+    if(text!==expected)throw Error("Threads post text does not match the approved CTA/format");
+  }
   return {
     ...paths,
     ...(coverSha256 ? { coverSha256 } : {}),
@@ -256,9 +434,36 @@ export async function requirePlatformPackage(
     ctaCopyHash: episode.ctaExperiment.copyHash,
     ctaRuleVersion: validation.ruleVersion,
     videoSha256: hash,
+    ...(postSha256?{postSha256}:{}),
   };
 }
 
+/** The common video does not mean common account/post approval. Bind every
+ * exact destination field, including the independent registration and cues. */
+export function assertSharedPrivateMessageApprovedExport(approved,current,target){
+  const keys=["platform","sharedMediaOwner","baseContentHash","contentHash","ctaExperimentId","ctaCopyHash","ctaRuleVersion",
+    "videoSha256","coverSha256","captionsSha256","postSha256","accountId","automationId"];
+  if(current?.sharedMediaOwner!=="instagram"||!["instagram","facebook"].includes(current.platform)||
+     !approved||!target||target.platform!==current.platform||target.accountId!==current.accountId||
+     keys.some(key=>current[key]===undefined||current[key]===null||approved[key]!==current[key]))
+    throw Error("Shared private-message destination lacks its exact owner-approved export");
+  return true;
+}
+export function assertSharedPrivateMessageDispatchApproval({episodeId,storedApproval,current,approval}){
+  const intent=storedApproval?.publicationIntent;
+  const target=intent?.platforms?.find(t=>t.platform===current.platform);
+  if(storedApproval?.state!=="approved-for-zernio-publishing"||
+     storedApproval.episodeId!==episodeId||storedApproval.contentHash!==current.contentHash||
+     storedApproval.ctaExperimentId!==current.ctaExperimentId||!target||
+     target.accountId!==approval.target.accountId||target.caption!==approval.content||
+     intent.mode!==approval.mode||current.videoSha256!==approval.videoSha256||
+     current.postSha256!==approval.postSha256||current.coverSha256!==approval.coverSha256||
+     (approval.mode==="scheduled"&&Date.parse(publicationScheduledFor(intent,current.platform))!==Date.parse(approval.scheduledFor))||
+     (current.platform==="instagram"&&(target.instagramSettings?.shareToFeed!==approval.settings?.shareToFeed||
+       target.instagramSettings?.isAiGenerated!==approval.settings?.isAiGenerated)))
+    throw Error("Shared private-message dispatch requires its own exact owner approval, including platform settings");
+  return assertSharedPrivateMessageApprovedExport(storedApproval.platformPackages?.[current.platform],current,target);
+}
 export async function requireApprovedPlatformPackages(
   base,
   status,
@@ -291,12 +496,14 @@ export async function requireApprovedPlatformPackages(
       { lab },
     );
     const approved = approval.platformPackages?.[target.platform];
+    if(current.sharedMediaOwner)assertSharedPrivateMessageApprovedExport(approved,current,target);
     if (
       (!approved && target.platform !== "instagram") ||
       (approved &&
         (approved.contentHash !== current.contentHash ||
           approved.videoSha256 !== current.videoSha256 ||
-          approved.coverSha256 !== current.coverSha256))
+          approved.coverSha256 !== current.coverSha256 ||
+          (target.platform==="threads"&&approved.postSha256!==current.postSha256)))
     )
       throw new Error(
         `${target.platform} video or cover is not the exact owner-approved export.`,

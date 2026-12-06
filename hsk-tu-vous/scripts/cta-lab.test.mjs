@@ -314,3 +314,63 @@ test("only matched evidence can suggest a candidate; promotion needs an owner de
     ),
   );
 });
+
+test("readback uses the immutable RU/TJ registration metric rather than guessing from the RU offer ID",async()=>{
+ const {withLanguage}=await import("./language-context.mjs");
+ const tg=await withLanguage("tg",()=>readCtaLab());
+ const snapshot=tg.experiments.find(e=>e.offerId==="hsk-ai-tg-profile-link-download-v1");
+ assert.ok(snapshot);
+ const lab={...structuredClone(tg),readbacks:[]};
+ const publishedAt=new Date(Date.parse(snapshot.registeredAt)+86400000).toISOString();
+ const capturedAt=new Date(Date.parse(publishedAt)+86400000).toISOString();
+ const args={publishedAt,capturedAt,profileLinkClickers:12,hskCommenters:3,postReference:"fixture-tg"};
+ const report=readback(lab,snapshot,args);
+ assert.equal(report.primaryMetric,"profile-link-clickers-per-1000-views");
+ assert.equal(report.primaryMetricValue,12);
+ assert.equal(readback(lab,snapshot,{...args,profileLinkClickers:null}).primaryMetricValue,null);
+ const legacy=structuredClone(seed.experiments.find(e=>e.offerId==="hsk-ai-download-link-v1"));
+ assert.ok(legacy);
+ const legacyLab={...fresh(),experiments:[legacy]};
+ const legacyPublished=new Date(Date.parse(legacy.registeredAt)+86400000).toISOString();
+ assert.equal(readback(legacyLab,legacy,{...args,publishedAt:legacyPublished,capturedAt:new Date(Date.parse(legacyPublished)+86400000).toISOString()}).primaryMetricValue,3);
+ const bad={...snapshot,primaryMetric:"hsk-commenters-per-1000-views"};
+ assert.throws(()=>readback({...lab,experiments:[bad]},bad,args),/metric conflicts/);
+ assert.equal(lab.readbacks.length,0);
+});
+
+test("future verified Instagram HSK registration isolates offer and metric from shared profile CTA",()=>{
+ const lab=fresh(),copy="Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!";
+ const old=register(lab,episodeFor(lab,"legacy-profile")).record;
+ lab.platformVariants.instagram={...lab.platformVariants.instagram,copySource:"platform",deliveryMode:"keyword-dm",canonicalRussian:copy,automationVerified:true,keyword:"HSK",offerId:"hsk-ai-ru-instagram-hsk-dm-v1"};
+ const ep={...episodeFor(lab,"new-instagram"),languageCode:"ru-RU",ctaPlatform:"instagram",contentIdentity:{type:"lesson"},cta:copy,scenes:[{id:"cta",kind:"cta",narration:copy,visualBeats:[{hero:"HSK",actionIcon:"comment",syncCueText:"комментариях"},{hero:"DIRECT",actionIcon:"direct-message",syncCueText:"личные сообщения"}]}]};
+ assert.equal(validateCtaEpisode(ep,lab,{requireRegistration:false}).valid,true);
+ const {record}=register(lab,ep,{formatId:"instagram-hsk-keyword-dm",keyword:"HSK"});
+ assert.equal(record.offerId,"hsk-ai-ru-instagram-hsk-dm-v1");
+ assert.equal(record.primaryMetric,"hsk-commenters-per-1000-views");
+ assert.equal(validateCtaEpisode(ep,lab).valid,true);
+ assert.equal(old.offerId,lab.offer.id);
+ assert.equal(readback(lab,old).primaryMetric,"profile-link-clickers-per-1000-views");
+ assert.equal(readback(lab,record,{hskCommenters:7}).primaryMetricValue,7);
+ assert.throws(()=>readback(lab,record,{platform:"youtube"}),/another platform/);
+ const wrong=structuredClone(ep);wrong.ctaPlatform="facebook";
+ assert.equal(validateCtaEpisode(wrong,lab).valid,false);
+ const changed=structuredClone(ep);changed.scenes[0].visualBeats.reverse();
+ assert.equal(validateCtaEpisode(changed,lab,{requireRegistration:false}).valid,false);
+ const blocked=structuredClone(lab);blocked.platformVariants.instagram.automationVerified=false;
+ assert.equal(validateCtaEpisode(ep,blocked,{requireRegistration:false}).valid,false);
+});
+
+test("shared private-message registration keeps per-platform native readbacks separate",async()=>{
+ const {preparePlatformCtaDraft}=await import("./platform-cta.mjs");
+ const lab=fresh(),root={...episodeFor(lab,"shared-message-fixture"),languageCode:"ru-RU",contentIdentity:{type:"lesson"}};
+ const episode=preparePlatformCtaDraft(root,lab,"instagram",{reviewOnly:true});
+ const {record}=register(lab,episode,{formatId:"instagram-hsk-keyword-dm",keyword:"HSK"});
+ assert.equal(record.offerId,"hsk-ai-ru-shared-private-message-v1");
+ const ig=readback(lab,record,{platform:"instagram",hskCommenters:7});
+ lab.readbacks.push(ig);
+ const fb=readback(lab,record,{platform:"facebook",hskCommenters:3,deliveredDms:null,linkClicks:null});
+ assert.equal(ig.primaryMetricValue,7);
+ assert.equal(fb.primaryMetricValue,3);
+ assert.equal(fb.platform,"facebook");
+ assert.throws(()=>readback(lab,record,{platform:"youtube"}),/requires Instagram or Facebook/);
+});

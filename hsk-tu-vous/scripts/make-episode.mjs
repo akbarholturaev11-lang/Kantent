@@ -1,9 +1,9 @@
 import { confirmedPublishedFor, confirmedPublishedInAllLanguages } from "./published-evidence.mjs";
 import { requireFreshGitMain } from './git-freshness.mjs';
-import { requestedLanguages, prepareLanguagePackages } from "./bilingual-production.mjs";
+import { requestedLanguages, prepareLanguagePackages, prepareInstagramKeywordReview } from "./bilingual-production.mjs";
 import { languageEnvironment, languageSettings } from "./language-context.mjs";
 import { resolveTodayVideo } from "./resolve-production-date.mjs";
-import { isExpertRequest } from "./expert-format.mjs";
+import { isExpertRequest, inspectExpertEditorialEligibility } from "./expert-format.mjs";
 import {prepareExpertReview} from "./expert-prepare.mjs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -13,8 +13,10 @@ import { meaningVisualPreflight } from "./meaning-visual-preflight.mjs";
 import { keepVerifiedCtas } from "./cta-voice-library.mjs";
 import {prepareCodexMotionKitTestBrief} from "./codex-motionkit-test.mjs";
 import {prepareCodexSoundKitTestBrief} from "./codex-soundkit-test.mjs";
-import { requirePlatformPackage } from "./platform-exports.mjs";
-import { APPROVED_PUBLICATION_PLATFORMS } from "./publication-policy.mjs";
+import { requirePlatformPackage,materializeSharedPrivateMessagePackages } from "./platform-exports.mjs";
+import {readCtaLab} from "./cta-lab.mjs";
+import {enabledVideoPlatforms} from "./video-credentials.mjs";
+import {usesSeparateCtaVoice,sharedPrivateMessageProductionEnabled} from "./platform-cta.mjs";
 import {
   PROJECT_ROOT,
   CALENDAR_PATH,
@@ -25,7 +27,6 @@ import {
   readStatus,
   readJson,
   reviewDir,
-  narrationHash,
   writeJson,
 } from "./lib.mjs";
 
@@ -34,12 +35,24 @@ if (!input) {
   throw new Error("Foydalanish: npm run content:make -- today|YYYY-MM-DD|episode-ID [--language all|ru|tg]");
 }
 
-const args = process.argv.slice(3);
+const rawArgs=process.argv.slice(3);
+// An explicit editorial-only preflight never enters normal media production.
+if(rawArgs.includes("--expert-editorial-check")){
+  if(rawArgs.length!==1||!isExpertRequest(input))throw Error("Usage: content:make -- expert|<original-expert-id> --expert-editorial-check");
+  const revision=requireFreshGitMain();
+  if(!revision.sourceTreeClean)throw Error("Expert editorial preflight requires a clean source checkout; reconcile edits first");
+  const result=await inspectExpertEditorialEligibility(PROJECT_ROOT,input);
+  console.log(JSON.stringify({...result,revision},null,2));
+  process.exit(result.results.some(row=>row.status==="blocked")?2:0);
+}
+const instagramKeywordReview=rawArgs.includes("--instagram-dm-review");
+if(rawArgs.filter(a=>a==="--instagram-dm-review").length>1)throw Error("Duplicate --instagram-dm-review");
+const args=rawArgs.filter(a=>a!=="--instagram-dm-review");
 let selectedLanguage = process.env.HSK_CONTENT_LANGUAGE ?? "all";
 if (args.length) {
   if (args.length === 2 && args[0] === "--language") selectedLanguage = args[1];
   else if (args.length === 1 && args[0].startsWith("--language=")) selectedLanguage = args[0].slice(11);
-  else throw new Error("Only --language all|ru|tg is supported after the date/ID.");
+  else throw new Error("Only --language all|ru|tg and optional --instagram-dm-review are supported after the date/ID.");
 }
 const languages = requestedLanguages(selectedLanguage);
 
@@ -47,6 +60,7 @@ const sourceRevision = requireFreshGitMain();
 console.log('GitHub source verified:', sourceRevision.remoteMainSha);
 
 if (isExpertRequest(input)) {
+  if(instagramKeywordReview)throw Error("Instagram keyword review applies only to lessons, never Expert");
   const result=await prepareExpertReview(input,languages,(script,id,language)=>{
     const run=spawnSync(process.execPath,[path.join(PROJECT_ROOT,"scripts",script),id],{cwd:PROJECT_ROOT,stdio:"inherit",env:languageEnvironment(language)});
     if(run.error)throw run.error;if(run.status!==0)throw Error(script+" failed");
@@ -125,28 +139,41 @@ const result = await prepareLanguagePackages(languages, async (language) => {
   runStage("render-episode.mjs");
   runStage("prepare-tiktok-review.mjs");
   const tiktokEpisode = await readJson(path.join(folder, "tiktok", "episode.json"));
-  const hasTikTokVoice = tiktokEpisode.audioSrc &&
-    tiktokEpisode.voiceProfileId === voiceProfile.profileId &&
-    tiktokEpisode.voiceTextHash === narrationHash(tiktokEpisode) &&
-    tiktokEpisode.captionSource === "gemini-word-timestamps" &&
-    tiktokEpisode.captions?.length;
+  const hasTikTokVoice=await hasCurrentImportedVoice(tiktokEpisode,voiceProfile,{projectRoot:PROJECT_ROOT});
   if (!hasTikTokVoice)
     runStage("generate-voice-gemini.mjs", "--platform", "tiktok");
+  const threadsSeparate=usesSeparateCtaVoice(episode,"threads")&&enabledVideoPlatforms(language).includes("threads");
+  if(threadsSeparate){
+    runStage("prepare-tiktok-review.mjs","--platform","threads");
+    const threadsEpisode=await readJson(path.join(folder,"threads","episode.json"));
+    if(!await hasCurrentImportedVoice(threadsEpisode,voiceProfile,{projectRoot:PROJECT_ROOT}))
+      runStage("generate-voice-gemini.mjs","--platform","threads");
+  }
   // Owner 2026-11-17: every verified CTA voice and its subtitles are kept, so the
   // next episode reuses them instead of voicing (and re-checking) them again.
   const ctas = await keepVerifiedCtas({ language, episodeId: item.id });
   if (ctas.failed.length) console.warn(`CTA voice could not be kept for ${ctas.failed.map((c) => c.platform ?? "main").join(", ")}; ` +
     "run node scripts/cta-voice-library.mjs --seed (content/WORKFLOW.md#reusable-cta-voice).");
   runStage("render-tiktok-review.mjs");
+  if(threadsSeparate)runStage("render-tiktok-review.mjs","--platform","threads");
   console.log("Пакет готов для ручной проверки: " + folder);
-  const status = await readStatus(item.id);
+  let status = await readStatus(item.id);
   const renderedEpisode = await readJson(path.join(folder, "episode.json"));
-  for (const platform of APPROVED_PUBLICATION_PLATFORMS)
+  const sharedProduction=sharedPrivateMessageProductionEnabled(await readCtaLab(),renderedEpisode);
+  const instagramReview=await prepareInstagramKeywordReview({requested:instagramKeywordReview||sharedProduction,episode:renderedEpisode,
+    folder,runStage,readJson});
+  if(sharedProduction){
+    if(instagramReview?.stage!=="ready-for-isolated-review")return {stage:"partial",reviewFolder:folder,status,instagramKeywordReview:instagramReview};
+    try{status=await materializeSharedPrivateMessagePackages(renderedEpisode);}
+    catch(error){return {stage:"partial",reviewFolder:folder,status,instagramKeywordReview:instagramReview,sharedPrivateMessageError:error.message};}
+  }
+  for (const platform of enabledVideoPlatforms(language))
     await requirePlatformPackage(renderedEpisode, status, platform, { requireCover: true });
   for (const [platform, exported] of Object.entries(status.platformPackages ?? {})) {
     console.log(`${platform}: ${exported.video}`);
   }
-  return { stage: "ready-for-review", motionKitTest, soundKitTest, reviewFolder: folder, status, sourceRevision };
+  return { stage: instagramReview?.stage==="blocked"?"partial":"ready-for-review", motionKitTest, soundKitTest,
+    reviewFolder: folder, status, sourceRevision,...(instagramReview?{instagramKeywordReview:instagramReview}:{}) };
 });
 await writeJson(path.join(PROJECT_ROOT, "review", item.id, "languages-status.json"), { date: item.date, episodeId: item.id, ...result });
 console.log(JSON.stringify(result, null, 2));

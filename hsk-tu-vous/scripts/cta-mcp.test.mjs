@@ -33,10 +33,14 @@ test(
       await fs.cp(path.join(project, "content"), path.join(fixture, "content"), { recursive: true });
       // This isolated fixture has no GitHub remote; keep this test focused on
       // CTA invalidation rather than the separate live-remote freshness gate.
-      await fs.writeFile(
-        path.join(fixture, "scripts/git-freshness.mjs"),
-        "export function requireFreshGitMain() { return { checkedAt: new Date().toISOString() }; }\n",
-      );
+      const freshnessFile=path.join(fixture,"scripts/git-freshness.mjs");
+      const freshnessSource=await fs.readFile(freshnessFile,"utf8");
+      // Preserve the actual read-only source identity helper imported by the
+      // comparison module; mock only the live remote freshness check.
+      const signature="export function requireFreshGitMain(";
+      assert.equal(freshnessSource.split(signature).length,2);
+      await fs.writeFile(freshnessFile,freshnessSource.replace(signature,"function realRequireFreshGitMain(")+
+        "\nexport function requireFreshGitMain() { return { checkedAt: new Date().toISOString() }; }\n");
       // This integration exercises CTA gates and invalidation, not paid TTS.
       await fs.writeFile(path.join(fixture, "scripts/generate-voice-gemini.mjs"), `
 import fs from 'node:fs/promises';
@@ -160,6 +164,21 @@ await writeJson(filePath,episode); await writeStatus(id,{stage:'voice-script-rea
         "promote_cta_pattern",
       ])
         assert(listed.includes(name));
+      // Existing stdio/CLI entrypoints must use the same read-only adviser
+      // and the same explicit version. No production, media or CTA writes.
+      const sourceFile=path.join(fixture,"content",item.episodeFile);
+      const sourceBefore=await fs.readFile(sourceFile,"utf8");
+      for(const motionVersion of [1,2]){
+        const cli=spawnSync(process.execPath,[path.join(fixture,"scripts/preview-semantic-shots.mjs"),item.id,
+          ...(motionVersion===2?["--motion-v2"]:[])],{cwd:fixture,encoding:"utf8"});
+        assert.equal(cli.status,0,cli.stderr);
+        const mcp=await call("preview_semantic_shots",{date:item.date,motionVersion});
+        assert.deepEqual(mcp,JSON.parse(cli.stdout));
+        if(motionVersion===2)assert.equal(mcp.motionVersion,2);
+      }
+      assert.deepEqual(await call("preview_semantic_shots",{date:item.date}),
+        await call("preview_semantic_shots",{date:item.date,motionVersion:1}));
+      assert.equal(await fs.readFile(sourceFile,"utf8"),sourceBefore);
       const oldPlan = await call("get_production_plan", { date: item.date });
       assert.equal(oldPlan.ctaLearning.validation.valid, false);
       assert.match(
@@ -201,6 +220,10 @@ await writeJson(filePath,episode); await writeStatus(id,{stage:'voice-script-rea
         });
       const first = await register("smoke-cta-v1");
       assert.equal(first.ctaValidation.valid, true);
+      const incomplete=await call("get_video_status",{date:item.date});
+      assert.equal(incomplete.packageCurrent,false);
+      for(const platform of ["instagram","youtube","facebook","tiktok","threads"])
+        assert.match(incomplete.platformPackageErrors[platform],/export registration is missing/);
       const approvedAt = new Date().toISOString();
       await write(path.join(folder, "approvals/smoke-cta-v1.json"), {
         state: "approved-for-manual-publishing",
@@ -387,7 +410,20 @@ await writeJson(filePath,episode); await writeStatus(id,{stage:'voice-script-rea
           { encoding: "utf8" },
         );
         assert.notEqual(result.status, 0);
-        assert.match(result.stderr, /CTA rejasi/);
+        if(name==="render-episode.mjs"){
+          // The historical approval in this fixture is now protected before
+          // render mutates anything. Check that gate and independently verify
+          // stale CTA rejection in the isolated fixture without its archive.
+          assert.match(result.stderr,/existing approval\/history/);
+          const archive=path.join(folder,"approvals");
+          const held=path.join(fixture,"held-approval-archive");
+          await fs.rename(archive,held);
+          try{
+            const stale=spawnSync(process.execPath,[path.join(fixture,"scripts",name),item.id,...args],{encoding:"utf8"});
+            assert.notEqual(stale.status,0);
+            assert.match(stale.stderr,/CTA rejasi/);
+          }finally{await fs.rename(held,archive);}
+        }else assert.match(result.stderr, /CTA rejasi/);
       }
       const revised = await call("update_production_plan", {
         date: item.date,

@@ -15,10 +15,10 @@ import {
 } from "./zernio-approved-publish.mjs";
 import {
   validateApprovedIntent, publicationBody, safeSignedUploadUrl, validateCoverIdentity,
-  parseZernioPostReply,
+  parseZernioPostReply,finalCoverDelivery,
 } from "./zernio-publication-core.mjs";
 import { zernioRoute, zernioTargetAccount } from "./video-credentials.mjs";
-import {publicationVersionFields,requireExpertPublicationGate,expertIntentHash} from "./expert-publication.mjs";
+import {publicationVersionFields,requireExpertPublicationGate,expertIntentHash,assertExpertDuplicateSchedule,assertExpertPrimaryReadback,expertDuplicatePostKey} from "./expert-publication.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
 import {
   MAX_LOCAL_VIDEO_BYTES, buildLocalTicketMetadata, encryptTicket, isSha256,
@@ -90,13 +90,22 @@ function actionInputs(env = process.env) {
   return {...values,...version};
 }
 
-async function assertExpertActionGate(values,approval){
+async function assertExpertActionGate(values,approval,env){
+ if(approval.target.expertDuplicate&&!values.contentVersionId)throw Error("Expert secondary account refuses non-format-4 media");
  if(!values.contentVersionId)return;
  const formats=JSON.parse(await fs.readFile(new URL("../content/creative-formats.json",import.meta.url),"utf8"));
  requireExpertPublicationGate(formats.expertPolicy);
  if(approval.mode!=="scheduled")throw Error("Expert only supports exact scheduled previews");
  const calendar=JSON.parse(await fs.readFile(new URL("../content/calendar.json",import.meta.url),"utf8"));
- assertExpertReservedTarget(calendar,values.episodeId,approval.language,approval.platform,approval.target.accountId,approval.scheduledFor);
+ if(approval.target.expertDuplicate){
+   const {records}=JSON.parse(await fs.readFile(new URL("../content/feedback/publications.json",import.meta.url),"utf8"));
+   const evidence=assertExpertDuplicateSchedule({episodeId:values.episodeId,language:approval.language,platform:approval.platform,
+     accountId:approval.target.accountId,contentVersionId:values.contentVersionId,contentHash:values.contentHash,
+     videoSha256:values.videoSha256,scheduledFor:approval.scheduledFor,mode:approval.mode,records});
+   const primary=zernioRoute(approval.language,env,approval.platform,evidence.primaryAccountId);
+   const {data}=await jsonRequest(API_ROOT+"/posts/"+encodeURIComponent(evidence.primaryPostId),{token:primary.secret});
+   assertExpertPrimaryReadback(evidence,approval.platform,data);
+ }else assertExpertReservedTarget(calendar,values.episodeId,approval.language,approval.platform,approval.target.accountId,approval.scheduledFor);
 }
 
 async function prepareUpload(env = process.env) {
@@ -104,11 +113,11 @@ async function prepareUpload(env = process.env) {
   if (env.CODEX_LOCAL_PHASE !== "prepare") throw Error("Wrong phase for upload-ticket preparation.");
   const values = actionInputs(env);
   const { approval, approvedEnv } = approvalFrom(env, env.GITHUB_RUN_ID);
-  await assertExpertActionGate(values,approval);
+  await assertExpertActionGate(values,approval,approvedEnv);
   validateCoverIdentity(approval);
   if (String(approval.target.accountId) !== String(env.APPROVED_ACCOUNT_ID))
     throw Error("Target account differs from the canonical language/platform account.");
-  const route = zernioRoute(approval.language, approvedEnv, approval.platform);
+  const route = zernioRoute(approval.language, approvedEnv, approval.platform,approval.target.accountId);
   const account = await verifyAccount(route.secret, approval.target);
   if (approval.platform === "tiktok") {
     await verifyTikTokCoverConnection(route.secret, approval.target);
@@ -215,10 +224,10 @@ async function reconcileExistingPost(env = process.env) {
   const postId = String(env.CODEX_LOCAL_POST_ID ?? "");
   const expectedScheduledFor = String(env.APPROVED_SCHEDULED_FOR ?? "");
   if (!/^[a-f0-9]{24}$/.test(postId)) throw Error("A real Zernio post ID is required for reconciliation.");
-  const target = zernioTargetAccount(language, platform, env);
+  const target = zernioTargetAccount(language, platform, env,env.APPROVED_ACCOUNT_ID);
   if (String(env.APPROVED_ACCOUNT_ID ?? "") !== target.accountId)
     throw Error("Reconciliation account differs from the canonical language/platform route.");
-  const route = zernioRoute(language, env, platform);
+  const route = zernioRoute(language, env, platform,target.accountId);
   const account = await verifyAccount(route.secret, { ...target, platform });
 
   const stopAt = Date.now() + 120_000;
@@ -229,7 +238,7 @@ async function reconcileExistingPost(env = process.env) {
     const platforms = Array.isArray(post?.platforms) ? post.platforms : [];
     const entry = platforms.find(item => item?.platform === platform) ?? null;
     const observedAccountId = responseAccountId(entry?.accountId);
-    const targetVerified = platforms.length === 1 && observedAccountId === target.accountId;
+    const targetVerified = (post?._id??post?.id)===postId && platforms.length === 1 && observedAccountId === target.accountId;
     const status = post?.status ?? entry?.status ?? "unknown";
     const scheduledFor = entry?.scheduledFor ?? post?.scheduledFor ?? null;
     const scheduleVerified = !expectedScheduledFor ||
@@ -275,7 +284,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
   const ticketRunId = String(env.CODEX_LOCAL_TICKET_RUN_ID ?? "");
   if (!/^[1-9]\d{6,15}$/.test(ticketRunId)) throw Error("A verified ticket workflow run ID is required.");
   const { approval, approvedEnv } = approvalFrom(env, ticketRunId);
-  await assertExpertActionGate(values,approval);
+  await assertExpertActionGate(values,approval,approvedEnv);
   validateCoverIdentity(approval);
   const meta = JSON.parse(await fs.readFile(path.join(ticketRoot, "metadata.json"), "utf8"));
   if (meta.schemaVersion !== 1 || meta.requestId !== values.requestId ||
@@ -294,7 +303,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
   const mediaUrls = JSON.parse(env.CODEX_LOCAL_MEDIA_URL ?? "{}");
   const mediaUrl = safeZernioPublicUrl(mediaUrls.video);
   const coverUrl = safeZernioPublicUrl(mediaUrls.cover);
-  const route = zernioRoute(approval.language, approvedEnv, approval.platform);
+  const route = zernioRoute(approval.language, approvedEnv, approval.platform,approval.target.accountId);
   if (!ticketMacMatches(meta, mediaUrl, route.secret, coverUrl))
     throw Error("The temporary Zernio media URL does not match the signed upload ticket.");
   const expiresAt = Date.parse(meta.uploadExpiresAt);
@@ -314,7 +323,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
   if (remoteCover.sha256 !== approval.coverSha256)
     throw Error("Uploaded cover differs from the exact approved JPEG.");
 
-  const postKey = "codex-" + createHash("sha256").update([
+  const postKey = approval.target.expertDuplicate?expertDuplicatePostKey({episodeId:values.episodeId,language:approval.language,platform:approval.platform,accountId:approval.target.accountId}):"codex-" + createHash("sha256").update([
     values.episodeId, approval.language, approval.platform, approval.target.accountId,
     approval.videoSha256, approval.postSha256, approval.content, approval.mode,
     approval.scheduledFor, JSON.stringify(approval.settings),
@@ -359,7 +368,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
   const rawId = created.data?.post?._id ?? created.data?.post?.id ?? null;
   if (!/^[a-f0-9]{24}$/.test(rawId ?? ""))
     throw Error("Zernio create response did not return a real post ID. Check Zernio before retrying.");
-  await writeReceipt({ ...receiptBase, state: "post-created-awaiting-verification", coverDelivery:"submitted-not-platform-verified",
+  await writeReceipt({ ...receiptBase, state: "post-created-awaiting-verification", coverDelivery:finalCoverDelivery(approval.platform),
     postId: rawId, reportedStatus: created.data?.post?.status ?? null }, env);
   const stopAt = Date.now() + 120_000;
   let readbackPost;
@@ -369,8 +378,8 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
     readbackPost = readback.data?.post ?? readback.data;
     const platforms = Array.isArray(readbackPost?.platforms) ? readbackPost.platforms : [];
     const entry = platforms.find(item => item?.platform === approval.platform) ?? null;
-    if (platforms.length !== 1 || responseAccountId(entry?.accountId) !== approval.target.accountId)
-      throw Error("Zernio GET readback did not prove the exact target account; do not retry or repost.");
+    if ((readbackPost?._id??readbackPost?.id)!==rawId||platforms.length !== 1 || responseAccountId(entry?.accountId) !== approval.target.accountId)
+      throw Error("Zernio GET readback did not prove the exact post ID and target account; do not retry or repost.");
     readbackStatus = readbackPost?.status ?? entry?.status ?? "unknown";
     const expectedStatus = approval.mode === "draft" ? "draft"
       : approval.mode === "scheduled" ? ["scheduled", "pending_approval"].includes(readbackStatus)
@@ -383,7 +392,7 @@ async function publishLocalUpload(ticketRoot, env = process.env) {
     post: { ...readbackPost, status: readbackPost?.status ?? readbackStatus },
   }, approval);
   const receipt = {
-    ...receiptBase, coverDelivery:"submitted-not-platform-verified", state: verified.status, postId: verified.postId,
+    ...receiptBase, coverDelivery:finalCoverDelivery(approval.platform), state: verified.status, postId: verified.postId,
     zernioPostId: verified.zernioPostId,
     platformStatus: verified.platformStatus,
     platformPostId: verified.platformPostId, platformPostUrl: verified.platformPostUrl,

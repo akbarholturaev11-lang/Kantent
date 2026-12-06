@@ -9,6 +9,7 @@ import {createHash} from "node:crypto";
 import {fileURLToPath} from "node:url";
 import {activeLanguage,languageSettings,lessonSourceHash} from "./language-context.mjs";
 import {previewVideoComponentPlan} from "./preview-video-component-plan.mjs";
+import {assertExpertSource,assertExpertEditorialReady} from "./expert-source.mjs";
 import {
   SOUNDKIT_TEST_MODE,SOUNDKIT_SILENCE,
   soundCandidatesForScene,validateCodexSoundKitDecision,
@@ -31,10 +32,12 @@ async function readSource(file) {
   return {raw,data:JSON.parse(raw)};
 }
 export async function buildCodexSoundKitTestBrief(key,{language=activeLanguage()}={}){
-  const preview=await previewVideoComponentPlan(key);
   const calendar=JSON.parse(await fs.readFile(path.join(ROOT,"content","calendar.json"),"utf8"));
-  const item=calendar.items.find(x=>x.id===preview.plan.episodeId);
-  if(!item||!["planned","draft"].includes(item.status))
+  const expert=calendar.expertQueue?.items?.find(x=>x.id===key);
+  // Expert IDs are explicitly selected, never inferred from a primary date.
+  const preview=expert?{plan:{episodeId:expert.id,contentType:"expert"},sourcePath:"episodes/"+expert.id+".json",recentCompared:[]}:await previewVideoComponentPlan(key);
+  const item=expert??calendar.items.find(x=>x.id===preview.plan.episodeId);
+  if(!item||!(expert?["queued","reserved"]:["planned","draft"]).includes(item.status))
     throw Error("SoundKit TEST requires a planned, unapproved and unpublished calendar item");
   const selected=languageSettings(language);
   const canonical=await readSource(path.join(ROOT,"content",preview.sourcePath));
@@ -43,7 +46,13 @@ export async function buildCodexSoundKitTestBrief(key,{language=activeLanguage()
   if(source.data.id!==item.id||source.data.date&&source.data.date!==item.date||
      source.data.languageCode!==selected.languageCode)
     throw Error("SoundKit source ID/date/language does not match registered locale");
-  if(selected.language==="tg"){
+  if(expert){
+    const briefs=JSON.parse(await fs.readFile(path.join(ROOT,"content",calendar.expertQueue.sourceFile),"utf8"));
+    const original=briefs.items.find(x=>x.id===expert.id);
+    assertExpertSource(source.data,expert,original,selected.language,canonical.data);
+    assertExpertEditorialReady(source.data);
+    if(source.data.publishingStatus!=="draft")throw Error("SoundKit Expert source must be an unapproved draft");
+  }else if(selected.language==="tg"){
     const binding=source.data.localization;
     if(binding?.language!=="tg" ||binding.sourceHash!==lessonSourceHash(canonical.data)||
       (preview.plan.contentType==="advertisement"?

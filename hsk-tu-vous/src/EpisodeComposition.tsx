@@ -24,7 +24,7 @@ import { NarratedActionScene, referenceTone } from "./NarratedActionScene";
 import { IllustratedLessonScene } from "./IllustratedLessonScene";
 import { ProIllustratedLessonScene } from "./pro-motion/ProIllustratedLessonScene";
 import { FilmFinish, LightLeak, PRO, WipeEdge, sceneTransitionArt } from "./pro-motion/SceneTransitions";
-import { lessonFocus, planProSfx, planSceneTransitions, planSlideThemes, proMotionActive, slideFrameRanges } from "../scripts/pro-motion-plan.mjs";
+import { assertProMotionV2Review, lessonFocus, planProSfx, planSceneTransitions, planSlideThemes, proMotionActive, slideFrameRanges } from "../scripts/pro-motion-plan.mjs";
 import type { SceneTransition } from "../scripts/pro-motion-plan.mjs";
 import {assertMotionKitCuePlanMatches} from "../scripts/motion-kit-cue-plan.mjs";
 import {assertSoundKitRenderPlanMatches} from "../scripts/sound-kit-render-plan.mjs";
@@ -89,6 +89,8 @@ type LessonEpisode = {
 
 type EpisodeProps = {
   episode: LessonEpisode;
+  /** Explicit review composition input only; normal production never supplies V2. */
+  motionVersion?: 1 | 2;
   cueTimeline?: CueTimeline;
   motionKitPlan?: BoundMotionKitPlan;
   soundKitRenderPlan?: BoundSoundKitRenderPlan;
@@ -1010,6 +1012,7 @@ const ToneContour: React.FC<{
 
 const LessonSlide: React.FC<{
   episodeId: string;
+  motionVersion?:1|2;
   scene: LessonScene;
   index: number;
   sceneCount: number;
@@ -1025,8 +1028,8 @@ const LessonSlide: React.FC<{
   motionDesignEnabled?: boolean;
   motionDesignStyle?: string;
   illustratedLesson?: boolean;
-  proMotion?: { transitionIn: SceneTransition | null; transitionOut: SceneTransition | null; focus: { hanzi: string; pinyin: string | null } | null; theme?: string };
-}> = ({ episodeId, scene, index, sceneCount, durationFrames, timelineStartMs, captions, semanticScene, motionBeats = [], promoCue, expertShots, motionKitScene, useLegacySfx = true, motionDesignEnabled = false, motionDesignStyle, illustratedLesson, proMotion }) => {
+  proMotion?: { transitionIn: SceneTransition | null; transitionOut: SceneTransition | null; focus: { hanzi: string; pinyin: string | null } | null; theme?: string; motionVersion?: 1 | 2 };
+}> = ({ episodeId, motionVersion=1, scene, index, sceneCount, durationFrames, timelineStartMs, captions, semanticScene, motionBeats = [], promoCue, expertShots, motionKitScene, useLegacySfx = true, motionDesignEnabled = false, motionDesignStyle, illustratedLesson, proMotion }) => {
   // A semantic scene must be bound to a compiled, exact-cue timeline.
   if (scene.semanticShot && (!semanticScene || semanticScene.sceneId !== scene.id))
     throw new Error("Semantic scene missing a matching audio-cue timeline: " + scene.id);
@@ -1037,14 +1040,14 @@ const LessonSlide: React.FC<{
   const narratedBeats = motionBeats;
   if(motionDesignStyle===visualSystem.expertPresentation.styleId) {
     if(!expertShots?.length)throw Error("Expert scene missing verified shot cues");
-    return <ExpertScene shots={expertShots} frame={frame} durationFrames={durationFrames}/>;
+    return <ExpertScene shots={expertShots} frame={frame} durationFrames={durationFrames} motionVersion={motionVersion}/>;
   }
   if (motionDesignStyle==="explain-actions-v1" && scene.kind!=="cta") validateActionLesson({scenes:[scene]});
   if (narratedBeats.length && (!motionDesign || !["le-context-v1","explain-actions-v1"].includes(motionDesignStyle??"")))
     throw new Error("Narrated beats need a supported explicit motion style.");
   if(scene.promoVisual) {
     if (!promoCue) throw new Error("Promo visual is missing its canonical word-cue timeline: " + scene.id);
-    return <PromoScene visual={scene.promoVisual} frame={frame} cueFrame={promoCue.localFrame} durationFrames={durationFrames} first={index===0}/>;
+    return <PromoScene visual={scene.promoVisual} frame={frame} cueFrame={promoCue.localFrame} durationFrames={durationFrames} first={index===0} motionVersion={motionVersion}/>;
   }
   // Professional motion (content/EDITING_SPEC.md#professional-motion-system):
   // the illustrated art carries its own scene transition; text never fades.
@@ -1233,7 +1236,7 @@ const LessonSlide: React.FC<{
         narratedBeats.some((beat) => (beat.visual as {illustration?: unknown} | undefined)?.illustration)
           ? proIllustrated && proMotion
             ? <ProIllustratedLessonScene episodeId={episodeId} sceneId={scene.id} frame={frame} beats={narratedBeats}
-                focus={proMotion.focus} theme={proMotion.theme} showText={frame < durationFrames} artMotion={proArtTransition}/>
+                focus={proMotion.focus} theme={proMotion.theme} showText={frame < durationFrames} artMotion={proArtTransition} motionVersion={proMotion.motionVersion} durationFrames={durationFrames}/>
             : <IllustratedLessonScene episodeId={episodeId} frame={frame} beats={narratedBeats} motionKitScene={motionKitScene} showText={frame < durationFrames}/>
           : <NarratedActionScene frame={frame} beats={narratedBeats} tone={referenceTone(index)}/>
       ) : motionDesign && narratedBeats.length ? (
@@ -1407,9 +1410,11 @@ const LessonSlide: React.FC<{
 
 const ProFinish: React.FC = () => <FilmFinish frame={useCurrentFrame()}/>;
 
-const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPlan, soundKitRenderPlan, captionSections: variantCaptionSections, semanticTimeline: legacySemanticTimeline }) => {
+const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPlan, soundKitRenderPlan, motionVersion = 1, captionSections: variantCaptionSections, semanticTimeline: legacySemanticTimeline }) => {
   const { durationInFrames } = useVideoConfig();
-  if (cueTimeline) assertCueTimelineMatches(episode, cueTimeline, FPS);
+  if (motionVersion !== 1 && motionVersion !== 2) throw Error("Unsupported professional motion version");
+  if (motionVersion === 2) assertProMotionV2Review(episode, cueTimeline, PRO, visualSystem.expertPresentation);
+  else if (cueTimeline) assertCueTimelineMatches(episode, cueTimeline, FPS);
   if (soundKitRenderPlan) {
     if (!cueTimeline) throw Error("SoundKit P4 cannot render without real imported word-cue timeline");
     assertSoundKitRenderPlanMatches(episode, cueTimeline, soundKitRenderPlan);
@@ -1458,13 +1463,13 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
       beats: cueTimeline.scenes.find((item) => item.sceneId === scene.id)?.motionBeats ?? [] }));
     const illustration = (beat?: { visual?: unknown }) => (beat?.visual as { illustration?: unknown } | undefined)?.illustration;
     const transitions = planSceneTransitions(scenes.map((scene) => ({ kind: scene.kind,
-      firstIll: illustration(scene.beats[0]), lastIll: illustration(scene.beats[scene.beats.length - 1]) })), PRO);
+      firstIll: illustration(scene.beats[0]), lastIll: illustration(scene.beats[scene.beats.length - 1]) })), PRO, motionVersion);
     const focus = lessonFocus(scenes.flatMap((scene) => scene.beats));
     return { transitions, focus, themes: planSlideThemes(scenes, PRO), slides: slideFrameRanges(scenes, focus),
-      sfx: soundKitRenderPlan ? [] : planProSfx({ scenes, config: PRO }),
+      sfx: soundKitRenderPlan ? [] : planProSfx({ scenes, config: PRO, motionVersion }),
       finishFrames: timeline.find(({ scene }) => scene.kind === "cta")?.from ?? durationInFrames };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cueTimeline, episode, soundKitRenderPlan, durationInFrames]);
+  }, [cueTimeline, episode, soundKitRenderPlan, durationInFrames, motionVersion]);
 
   return (
     <AbsoluteFill>
@@ -1481,6 +1486,7 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
         >
           <LessonSlide
             episodeId={episode.id}
+            motionVersion={motionVersion}
             scene={scene}
             index={index}
             sceneCount={episode.scenes.length}
@@ -1496,7 +1502,7 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
             motionDesignEnabled={episode.motionDesign === true}
             motionDesignStyle={episode.motionDesignStyle}
             illustratedLesson={illustratedLesson}
-            proMotion={pro ? { transitionIn: pro.transitions[index] ?? null, transitionOut: pro.transitions[index + 1] ?? null, focus: pro.focus, theme: pro.themes[index] } : undefined}
+            proMotion={pro ? { transitionIn: pro.transitions[index] ?? null, transitionOut: pro.transitions[index + 1] ?? null, focus: pro.focus, theme: pro.themes[index], motionVersion } : undefined}
           />
         </Sequence>
       ))}

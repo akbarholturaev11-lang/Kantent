@@ -4,7 +4,7 @@ Website: https://bencho.dev/
 Licensing: https://bencho.dev/licence
 Pricing: https://bencho.dev/pricing
 
-**Status:** Publicly documented block titles can guide visual research. Full source code, all blocks and MCP access are gated by Bencho Pro. No owner entitlement or source license was supplied, so do not copy proprietary block source into this public repository. Links are catalog references, **not installable components**.
+**Status:** Publicly documented block titles can guide visual research. As checked 2026-12-06, the official about page explicitly lists MIT-licensed free blocks; the full catalog, all sounds for download and MCP access require Pro. No individual free source was obtained in this audit. No owner entitlement or source license was supplied, so do not copy proprietary block source into this public repository. Links are catalog references, **not installable components**.
 
 Publicly listed examples, grouped for editorial search:
 
@@ -19,3 +19,5 @@ Publicly listed examples, grouped for editorial search:
 Full changing directory and current availability must be inspected on the vendor's own site before use. This is a discovery summary, not a claim that the above names comprise the entire current catalog.
 
 No dependency changes, no vendor source, no images or sounds are imported from Bencho.
+
+Official current distinction: https://bencho.dev/about and https://bencho.dev/pricing. Audit only free blocks with an accessible per-block source and license before importing. If source or license cannot be read, keep it reference-only, do not claim a download. No paid access authorized.

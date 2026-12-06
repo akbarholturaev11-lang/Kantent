@@ -28,3 +28,14 @@ test('mapping requires a verified Zernio result and exact approved video hash',(
  assert.throws(()=>applyPublicationMappings([original],[m,m]),/Duplicate/);
  const unknown={...original,accountUsername:'different'};assert.equal(applyPublicationMappings([unknown],[m])[0].content,undefined);
 });
+
+test('Expert secondary and Threads observations cannot borrow a different account receipt',()=>{
+ const h='a'.repeat(64),content={id:'expert-test',type:'expert',language:'ru',sourceHash:h};
+ const primary={content,platform:'instagram',accountId:'6a411e989d9472faae10a430',accountUsername:'hskai.app',zernioPostId:'1'.repeat(24),platformPostId:'native01',status:'published',videoSha256:h,approvedVideoSha256:h,contentHash:h,contentVersionId:content.id+'-'+h.slice(0,24),endingPolicy:'no-cta',approvedAt:'2026-10-01T00:00:00Z',verifiedAt:'2026-10-01T01:00:00Z',source:{provider:'Zernio',endpoint:'posts_get'}};
+ const secondary={...primary,accountId:'6b145c28edc5856a8dab2afe',accountUsername:'hskai_app',zernioPostId:'2'.repeat(24),platformPostId:'native02'};
+ const o={...observation(content),accountId:secondary.accountId,accountUsername:secondary.accountUsername,platformPostId:secondary.platformPostId,zernioPostId:secondary.zernioPostId};
+ assert.equal(applyPublicationMappings([o],[primary,secondary])[0].content.id,content.id);
+ assert.throws(()=>applyPublicationMappings([{...o,zernioPostId:primary.zernioPostId}],[primary,secondary]),/identities conflict/);
+ assert.throws(()=>applyPublicationMappings([{...o,accountId:primary.accountId}],[primary,secondary]),/account ID conflicts/);
+ assert.throws(()=>applyPublicationMappings([{...o,accountUsername:primary.accountUsername}],[primary,secondary]),/username conflicts/);
+});

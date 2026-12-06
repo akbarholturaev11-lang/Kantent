@@ -46,3 +46,37 @@ test("Expert ticket MAC binds version and exact normalized approval without chan
  const legacy=buildLocalTicketMetadata({...fields,episodeId:"primary-fixture",contentVersionId:undefined,ctaExperimentId:"legacy"});
  assert.equal(legacy.ctaExperimentId,"legacy");assert.equal(legacy.approvedIntentSha256,undefined);
 });
+
+test("secondary Expert route requires verified primary publication, exact bytes and 24–36h window",async()=>{
+ const {assertExpertDuplicateSchedule}=await import("./expert-publication.mjs");
+ const primary={content:{id,type:"expert",language:"ru",sourceHash:hash},platform:"instagram",accountId:"6a411e989d9472faae10a430",accountUsername:"hskai.app",zernioPostId:"1".repeat(24),platformPostId:"123456789",videoSha256:hash,approvedVideoSha256:hash,contentHash:hash,contentVersionId:version,endingPolicy:"no-cta",status:"published",publishedAt:"2026-12-05T00:00:00Z",approvedAt:"2026-12-04T00:00:00Z",verifiedAt:"2026-12-05T01:00:00Z",source:{provider:"Zernio",endpoint:"posts.get"}};
+ const d={episodeId:id,language:"ru",platform:"instagram",accountId:"6b145c28edc5856a8dab2afe",contentVersionId:version,contentHash:hash,videoSha256:hash,mode:"scheduled",scheduledFor:"2026-12-06T14:00:00+08:00",records:[primary],now:Date.parse("2026-12-05T02:00:00Z")};
+ assert.equal(assertExpertDuplicateSchedule(d).delayHours,30);
+ for(const scheduledFor of ["2026-12-06T07:59:59+08:00","2026-12-06T20:00:01+08:00"])assert.throws(()=>assertExpertDuplicateSchedule({...d,scheduledFor}),/24–36/);
+ assert.throws(()=>assertExpertDuplicateSchedule({...d,records:[{...primary,status:"scheduled"}]}),/verified actual/);
+ assert.throws(()=>assertExpertDuplicateSchedule({...d,videoSha256:"b".repeat(64)}),/identical media/);
+ assert.throws(()=>assertExpertDuplicateSchedule({...d,language:"tg"}),/format-4/);
+ assert.throws(()=>assertExpertDuplicateSchedule({...d,mode:"now"}),/format-4/);
+ for(const status of ["scheduled","processing","published","pending","failed"])assert.throws(()=>assertExpertDuplicateSchedule({...d,records:[primary,{...primary,accountId:d.accountId,status}]}),/already has/);
+});
+
+test("secondary Expert approval filename binds version and target without overwriting original approval",async()=>{
+ const {expertDuplicateApprovalFilename}=await import("./expert-publication.mjs");
+ assert.equal(expertDuplicateApprovalFilename(version,"instagram","6b145c28edc5856a8dab2afe"),version+"-instagram-6b145c28edc5856a8dab2afe.json");
+ assert.throws(()=>expertDuplicateApprovalFilename(version,"instagram","6a411e989d9472faae10a430"));
+});
+
+test("live primary readback rejects stale, mismatched and unpublished sources",async()=>{
+ const {assertExpertPrimaryReadback,expertDuplicatePostKey}=await import("./expert-publication.mjs");
+ const evidence={primaryAccountId:"6a411e989d9472faae10a430",primaryPostId:"1".repeat(24),primaryNativePostId:"123456789",primaryPublishedAt:"2026-12-05T00:00:00Z"};
+ const entry={platform:"instagram",accountId:{_id:evidence.primaryAccountId},platformPostId:evidence.primaryNativePostId,status:"published",publishedAt:evidence.primaryPublishedAt};
+ const post={_id:evidence.primaryPostId,status:"published",platforms:[entry]};
+ assert.equal(assertExpertPrimaryReadback(evidence,"instagram",{post}),true);
+ for(const patch of [{status:"scheduled"},{_id:"2".repeat(24)},{platforms:[entry,entry]}])assert.throws(()=>assertExpertPrimaryReadback(evidence,"instagram",{...post,...patch}),/Live primary/);
+ for(const patch of [{accountId:"2".repeat(24)},{platformPostId:"other123"},{publishedAt:"2026-12-05T01:00:00Z"},{status:"failed"},{platform:"tiktok"}])assert.throws(()=>assertExpertPrimaryReadback(evidence,"instagram",{...post,platforms:[{...entry,...patch}]}),/Live primary/);
+ const key={episodeId:id,language:"ru",platform:"instagram",accountId:"6b145c28edc5856a8dab2afe"};
+ assert.match(expertDuplicatePostKey(key),/^codex-[a-f0-9]{56}$/);
+ assert.equal(expertDuplicatePostKey({...key,scheduledFor:"first"}),expertDuplicatePostKey({...key,scheduledFor:"second"}));
+ assert.notEqual(expertDuplicatePostKey(key),expertDuplicatePostKey({...key,episodeId:"expert-other"}));
+ assert.throws(()=>expertDuplicatePostKey({...key,episodeId:"lesson-fixture"}));
+});

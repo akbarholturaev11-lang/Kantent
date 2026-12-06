@@ -32,6 +32,9 @@ import {assertLessonArtReviewed} from "./review-lesson-art.mjs";
 import {expertVoiceProfilePath,assertExpertTransport,assertNoExpertSampleRepurchase} from "./expert-voice.mjs";
 import {assertExpertMediaUnposted} from "./expert-format.mjs";
 import { languageEnvironment, languageSettings } from "./language-context.mjs";
+import {assertSeparateCtaReview} from "./platform-cta.mjs";
+import {assertReviewMediaMutable} from "./publication-ledger.mjs";
+import {activeLanguage} from "./language-context.mjs";
 import {
   assertReusableVoiceMetadata,
   assertVoiceEpisodeLanguage,
@@ -40,6 +43,7 @@ import {
 } from "./voice-language.mjs";
 import {
   PROJECT_ROOT,
+  assertSeparateCtaReviewBase,
   narrationHash,
   normalizeEpisode,
   readJson,
@@ -1582,7 +1586,7 @@ async function archiveRejectedFile(filePath) {
 }
 
 requireEpisodeId(EPISODE_ID);
-if (PLATFORM && PLATFORM !== "tiktok") {
+if (PLATFORM && !["tiktok","threads","instagram"].includes(PLATFORM)) {
   throw new Error("Only the local tiktok review variant is supported here.");
 }
 if (CLI_OPTIONS.includes("--resume") && !RESUME_FOLDER_NAME) {
@@ -1598,6 +1602,7 @@ if (
 }
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(EPISODE_ID);
+assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(EPISODE_ID),id:EPISODE_ID,language:activeLanguage(),platform:PLATFORM??null});
 const voiceProfile = await requireApprovedVoiceProfile(EPISODE_ID);
 if(voiceProfile.scope==="expert")await assertExpertMediaUnposted(PROJECT_ROOT,EPISODE_ID,voiceProfile.locale==="tg-TJ"?"tg":"ru");
 if (voiceProfile.scope==="expert" && PLATFORM) throw Error("Expert uses a single CTA-free take; no platform-specific voice");
@@ -1612,6 +1617,7 @@ const episodePath = PLATFORM
   : (await getEpisode(EPISODE_ID,{requireEditorialReview:voiceProfile.scope==="expert"})).filePath;
 const rawEpisode = await readJson(episodePath);
 const episode = normalizeEpisode(rawEpisode);
+if(PLATFORM)assertSeparateCtaReview(episode,PLATFORM,{variant:true});
 assertVoiceEpisodeLanguage(episode, voiceProfile);
 if (episode.id !== EPISODE_ID) {
   throw new Error("Review episode ID does not match the requested episode.");
@@ -1677,6 +1683,12 @@ const currentNarrationHash = narrationHash(episode);
 if (episode.voiceTextHash && episode.voiceTextHash !== currentNarrationHash) {
   throw new Error("Saved voice script fingerprint no longer matches the narration.");
 }
+if(PLATFORM){
+  const base=await readJson(path.join(reviewDir(EPISODE_ID),"episode.json"));
+  assertSeparateCtaReviewBase(base,episode,PLATFORM);
+  if(!await hasCurrentImportedVoice(base,voiceProfile,{projectRoot:PROJECT_ROOT}))
+    throw Error(PLATFORM+" review needs a verified original lesson voice and cues before any provider call or reuse.");
+}
 if (!RESUME_FOLDER_NAME && !CLI_OPTIONS.includes("--resume") &&
     await hasCurrentImportedVoice(episode, voiceProfile, { projectRoot: PROJECT_ROOT })) {
   await new Promise((resolve) => process.stdout.write(
@@ -1686,6 +1698,7 @@ if (!RESUME_FOLDER_NAME && !CLI_OPTIONS.includes("--resume") &&
   process.exit(0);
 }
 assertNoExpertSampleRepurchase(voiceProfile,EPISODE_ID);
+
 const config = await loadVoiceEnvironment(voiceProfile);
 // Downstream import/render use system FFmpeg/FFprobe: prove they exist first.
 requireSystemMediaTools();

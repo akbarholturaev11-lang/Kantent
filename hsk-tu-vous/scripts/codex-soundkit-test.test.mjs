@@ -180,3 +180,17 @@ test("catalogue cannot opt into production or quietly swap source ID",()=>{
   chosen.sha256="invalid";
   assert.throws(()=>soundCandidatesForScene(row,"lesson",policy,altered,1),/no longer matches/);
 });
+
+test("real RU/TJ Expert editorial sources yield a separate SoundKit brief; opening shots remain silent",async()=>{
+ for(const language of ["ru","tg"]){
+  const b=await buildCodexSoundKitTestBrief("expert-real-conversation",{language});
+  assert.equal(b.contentType,"expert");
+  assert.equal(b.language,language);
+  assert.equal(b.scenes[0].candidates.length,1);
+  assert.deepEqual(b.scenes[1].visualEvents.map(e=>e.eventId),["shot-3"]);
+  assert.ok(b.scenes[1].candidates.length>1);
+  assert.equal(b.scenes.at(-1).candidates.length,1);
+  assert.equal(validateCodexSoundKitDecision(silentDecision(b),b),true);
+ }
+ await assert.rejects(buildCodexSoundKitTestBrief("expert-100day-001",{language:"ru"}));
+});

@@ -5,12 +5,12 @@ import {validateObservation,analyzeObservations} from "./feedback-analyzer.mjs";
 const read=f=>JSON.parse(readFileSync(new URL("../content/"+f,import.meta.url),"utf8"));
 const calendar=read("calendar.json"),policy=read("creative-formats.json").expertPolicy,autopilot=read("weekly-autopilot.json"),destinations=read("publication-destinations.json").videoDestinations;
 const dates=calendar.items.slice(-3).map(x=>x.date),args={calendar,policy,autopilot,destinations,languages:["ru","tg"],dates,now:0,schedule:scheduledFor};
-test("proposal retains main calendar, separates accounts and respects existing manual Facebook",()=>{
+test("proposal retains main calendar, separates accounts and includes enabled RU Facebook and Threads",()=>{
  const before=JSON.stringify(calendar),result=planExpertSlots(args);assert.equal(JSON.stringify(calendar),before);
- assert.equal(result.publicationAuthorized,false);assert.equal(result.proposals.length,3);
- for(const p of result.proposals){assert.equal(p.stage,"proposal-only");assert.equal(p.targets.length,8);
+ assert.equal(result.stage,"enabled-proposal-only");assert.equal(result.publicationAuthorized,false);assert.equal(result.proposals.length,3);
+ for(const p of result.proposals){assert.equal(p.stage,"proposal-only");assert.equal(p.targets.length,9);assert.equal(p.targets.find(t=>t.platform==="threads").auto,true);
   for(const t of p.targets){assert.ok(t.gapHours>=4&&t.gapHours<=6);assert.equal(t.scheduledFor.slice(0,10),p.date);}
-  const shared=p.targets.filter(t=>t.platform==="facebook");assert.equal(shared.length,2);assert.notEqual(shared[0].scheduledFor,shared[1].scheduledFor);assert.equal(shared.find(t=>t.language==="ru").auto,false);
+  const shared=p.targets.filter(t=>t.platform==="facebook");assert.equal(shared.length,2);assert.notEqual(shared[0].accountKey,shared[1].accountKey);assert.equal(shared.find(t=>t.language==="ru").auto,true);
  }
 });
 test("missing primary slot, past day and an already attributed Expert do not silently reserve",()=>{

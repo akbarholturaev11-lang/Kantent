@@ -18,6 +18,6 @@ test("authorized sample generates once, waits for listening approval, never rend
  const missing=fixture({sampleFields:{sampleAudio:"kept"}});assert.equal((await prepareExpertLanguage(missing.args)).stage,"expert-recovery-required");assert.deepEqual(missing.calls,[]);
 });
 test("approved imported sample renders once and checks every platform; kept previews are not rerendered",async()=>{
- const f=fixture({voice:"approved",imported:true});const result=await prepareExpertLanguage(f.args);assert.equal(result.stage,"ready-for-review");assert.equal(Object.keys(result.platformPackages).length,4);assert.deepEqual(f.calls,["render-episode.mjs"]);
+ const f=fixture({voice:"approved",imported:true});const result=await prepareExpertLanguage(f.args);assert.equal(result.stage,"ready-for-review");assert.equal(Object.keys(result.platformPackages).length,5);assert.deepEqual(f.calls,["render-episode.mjs"]);
  const again=fixture({voice:"approved",imported:true,status:"rendered-pending-owner-approval"});assert.equal((await prepareExpertLanguage(again.args)).stage,"ready-for-review");assert.deepEqual(again.calls,[]);
 });

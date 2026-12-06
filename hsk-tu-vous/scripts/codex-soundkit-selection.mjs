@@ -48,6 +48,17 @@ export function authoredSoundEvents(scene,contentType) {
         timingStatus:"AUTHOR_INTENT_ONLY",
       });
     }
+  } else if(contentType==="expert") {
+    // The opening editorial shot starts at the scene boundary, not at its
+    // spoken cue. Only subsequent, actually cue-linked cuts are eligible.
+    for(const shot of (scene.expertShots??[]).slice(1)){
+      if(!safeId.test(shot?.id??"")||typeof shot.cueText!=="string"||!shot.cueText.trim()||
+         typeof shot.action!=="string"||!shot.action.trim()||typeof shot.focalSubject!=="string"||!shot.focalSubject.trim()||
+         !/^lesson-art\/[a-z0-9-]+\/[a-z0-9-]+\.jpg$/.test(shot.assetPath??""))continue;
+      events.push({eventId:shot.id,visualEvidence:shot.action+" — "+shot.focalSubject,cueText:shot.cueText,
+        visualType:"authored-lesson-art",realProductCapture:false,provenTap:false,provenSuccess:false,
+        timingStatus:"AUTHOR_INTENT_ONLY"});
+    }
   } else {
     for(const beat of scene.motionBeats??[]) {
       const evidence=beat?.visual?.explains??beat?.visual?.title??beat?.explains??beat?.cueText;
