@@ -17,9 +17,10 @@ import { compileMotionDesignTimeline } from "./motion-design-plan.mjs";
 import { compileCueTimeline } from "./compile-cue-timeline.mjs";
 import { groupTimedCaptions } from "./caption-utils.mjs";
 import { buildActionCaptionScenes, validateActionSubtitlePages } from "./action-text-layout.mjs";
-import { assertImportedAudioHash } from "./voice-import-state.mjs";
+import { assertImportedAudioHash, hasCurrentImportedVoice } from "./voice-import-state.mjs";
 import {
   captionsToSrt,
+  assertInstagramReviewBase,
   episodeContentHash,
   narrationHash,
   PROJECT_ROOT,
@@ -65,6 +66,14 @@ if (!ctaValidation.valid) {
 }
 validateEpisode(episode);
 const voiceProfile = await requireApprovedVoiceProfile(id);
+const verifyInstagramBase=async()=>{
+  if(platform!=="instagram")return;
+  const base=await readJson(path.join(reviewDir(id),"episode.json"));
+  assertInstagramReviewBase(base,episode);
+  if(!await hasCurrentImportedVoice(base,voiceProfile,{projectRoot:PROJECT_ROOT}))
+    throw Error("Instagram review original lesson audio or word cues are no longer verified");
+};
+await verifyInstagramBase();
 if (episode.voiceProvider !== voiceProfile.provider || episode.voiceProfileId !== voiceProfile.profileId) {
   throw new Error("TikTok review voice does not match the approved profile.");
 }
@@ -167,12 +176,14 @@ const postSha256=createHash("sha256").update(await fs.readFile(path.join(folder,
 if(platform==="threads"&&(totalFrames>300*30||(await fs.stat(videoPath)).size>1_000_000_000))
   throw Error("Threads review exceeds video limits");
 reviewGuard();
+await verifyInstagramBase();
 await writeJson(path.join(folder, "status.json"), {
   stage: "rendered-pending-owner-approval",
   sourceRevision,
   updatedAt: new Date().toISOString(),
   platform,
   publicationAuthorized: false,
+  ...(platform==="instagram"?{ctaReviewOnly:true,ctaReviewBaseHash:episode.ctaReviewBaseHash}:{}),
   ctaExperimentId: episode.ctaExperiment.id,
   ctaRuleVersion: ctaValidation.ruleVersion,
   contentHash: episodeContentHash(episode),

@@ -43,6 +43,7 @@ import {
 } from "./voice-language.mjs";
 import {
   PROJECT_ROOT,
+  assertInstagramReviewBase,
   narrationHash,
   normalizeEpisode,
   readJson,
@@ -1682,6 +1683,12 @@ const currentNarrationHash = narrationHash(episode);
 if (episode.voiceTextHash && episode.voiceTextHash !== currentNarrationHash) {
   throw new Error("Saved voice script fingerprint no longer matches the narration.");
 }
+if(PLATFORM==="instagram"){
+  const base=await readJson(path.join(reviewDir(EPISODE_ID),"episode.json"));
+  assertInstagramReviewBase(base,episode);
+  if(!await hasCurrentImportedVoice(base,voiceProfile,{projectRoot:PROJECT_ROOT}))
+    throw Error("Instagram review needs a verified original lesson voice and cues before any provider call or reuse.");
+}
 if (!RESUME_FOLDER_NAME && !CLI_OPTIONS.includes("--resume") &&
     await hasCurrentImportedVoice(episode, voiceProfile, { projectRoot: PROJECT_ROOT })) {
   await new Promise((resolve) => process.stdout.write(
@@ -1691,11 +1698,7 @@ if (!RESUME_FOLDER_NAME && !CLI_OPTIONS.includes("--resume") &&
   process.exit(0);
 }
 assertNoExpertSampleRepurchase(voiceProfile,EPISODE_ID);
-if(PLATFORM==="instagram"){
-  const base=await readJson(path.join(reviewDir(EPISODE_ID),"episode.json"));
-  if(!await hasCurrentImportedVoice(base,voiceProfile,{projectRoot:PROJECT_ROOT}))
-    throw Error("Instagram review needs a verified original lesson voice and cues before any provider call.");
-}
+
 const config = await loadVoiceEnvironment(voiceProfile);
 // Downstream import/render use system FFmpeg/FFprobe: prove they exist first.
 requireSystemMediaTools();

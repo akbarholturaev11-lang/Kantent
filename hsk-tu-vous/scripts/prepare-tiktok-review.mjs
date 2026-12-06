@@ -16,6 +16,7 @@ import {assertUnpostedComparison} from "./publication-ledger.mjs";
 import {activeLanguage} from "./language-context.mjs";
 import {
   PROJECT_ROOT,
+  episodeContentHash, assertInstagramReviewBase,
   readJson,
   reviewDir,
   writeJson,
@@ -56,10 +57,15 @@ try {
   // A draft is reusable only while its lesson part still equals the base copy.
   // After an authored visual fix to the unapproved base, keeping the old draft
   // left the export permanently "no longer matches"; archive and rebuild it.
-  const sameLesson = JSON.stringify(ctaContextSnapshot(saved).nonCtaContentHash) ===
-    JSON.stringify(ctaContextSnapshot(base).nonCtaContentHash) &&
-    JSON.stringify(base.scenes.filter((s) => s.kind !== "cta")) ===
-    JSON.stringify(saved.scenes.filter((s) => s.kind !== "cta"));
+  let sameLesson;
+  if(reviewOnly){
+    try{sameLesson=assertInstagramReviewBase(base,saved);}catch{sameLesson=false;}
+  }else{
+    sameLesson=JSON.stringify(ctaContextSnapshot(saved).nonCtaContentHash) ===
+      JSON.stringify(ctaContextSnapshot(base).nonCtaContentHash) &&
+      JSON.stringify(base.scenes.filter((s) => s.kind !== "cta")) ===
+      JSON.stringify(saved.scenes.filter((s) => s.kind !== "cta"));
+  }
   if (sameLesson && sameCta) {
     console.log(`${platform} review draft already exists: ${episodePath}`);
     process.exit(0);
@@ -72,6 +78,7 @@ try {
 }
 
 const episode = preparePlatformCtaDraft(base, lab, platform,{reviewOnly});
+if(reviewOnly)episode.ctaReviewBaseHash=episodeContentHash(base);
 // All newly produced TikTok video types use the universal AI-install-help ending.
 const formatId = reviewOnly?INSTAGRAM_DM_FORMAT:platform==="threads"?"threads-post-text-link":"tiktok-ai-install";
 const active = getActiveCtaCorrections(lab, {
