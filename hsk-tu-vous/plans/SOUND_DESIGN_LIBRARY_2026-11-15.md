@@ -211,3 +211,5 @@ The original first development milestone (historical intent, now largely satisfi
 3. Zero change to default video audio and zero additional paid API calls.
 
 Only then move to a real cue-bound render and professional audio mix A/B. A full stock library without this selection/timing/QA contract would add bloat and reduce educational quality rather than improve it.
+
+2026-12-06 engineering update: all four formats use the same P2/P3/P4 selection and exact cue binding, including separately approved Expert voice and actual non-initial editorial cuts. P4 uses the existing Remotion AAC-only route, then FFmpeg stream copy of the exact registered baseline H.264 video. It verifies unchanged video-stream SHA, codec/frame count, audio duration, full decode, original source hashes, baseline/candidate EBU R128 LUFS and true peak. No unnecessary visual rerender. Real listening, masking/mono/phone and exact owner acceptance remain P5/P6; no production default change.

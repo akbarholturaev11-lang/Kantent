@@ -6,7 +6,8 @@ import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {activeLanguage,languageSettings,withLanguage} from "./language-context.mjs";
 import {reviewDir,requireApprovedVoiceProfile} from "./lib.mjs";
-import {loadRegisteredReviewVoice} from "./render-platform-videos.mjs";
+import {loadRegisteredReviewVoice,loadComparisonMotionKit,verifyPlatformVideo} from "./render-platform-videos.mjs";
+import {videoHash} from "./platform-exports.mjs";
 import {loadValidCodexSoundKitDecision,soundKitTestPaths} from "./codex-soundkit-test.mjs";
 import {compileSoundKitCuePlan} from "./sound-kit-cue-plan.mjs";
 import {makeSoundKitRenderPlan} from "./sound-kit-render-plan.mjs";
@@ -51,6 +52,34 @@ async function trustedFile(root,relative) {
     throw Error("SoundKit P4 file escapes approved source root");
   return real;
 }
+/** Reuse the proven audio-only Remotion route and preserve the exact
+ * registered H.264 stream. Compare compressed video packets as well as the
+ * existing canonical frame-count/codec/audio-duration contract. */
+function executeMedia(binary,args){
+ const result=spawnSync(binary,args,{cwd:ROOT,encoding:"utf8",maxBuffer:3_000_000,timeout:1200000});
+ if(result.error||result.status!==0)throw Error("SoundKit media check failed: "+String(result.error?.message??result.stderr??"").slice(-2000));
+ return result.stdout;
+}
+export function videoStreamFingerprint(file,execute=executeMedia){
+ const output=execute("ffmpeg",["-v","error","-i",file,"-map","0:v:0","-c","copy","-f","streamhash","-hash","sha256","-"]);
+ const match=String(output).trim().match(/^0,v,SHA256=([a-f0-9]{64})$/i);
+ if(!match)throw Error("SoundKit cannot establish encoded video stream identity");
+ return match[1].toLowerCase();
+}
+export async function muxSoundKitAudio({baseline,audio,output,frames,execute=executeMedia}){
+ if(!Number.isSafeInteger(frames)||frames<=0||new Set([baseline,audio,output].map(x=>path.resolve(x))).size!==3)
+   throw Error("SoundKit requires a separate output and exact source duration");
+ const verify=(file)=>verifyPlatformVideo(file,frames,args=>execute(args[0],args.slice(1)));
+ await verify(baseline);
+ const sourceStream=videoStreamFingerprint(baseline,execute);
+ // No -shortest or silent truncation. Reject an incompatible duration.
+ execute("ffmpeg",["-v","error","-n","-i",baseline,"-i",audio,"-map","0:v:0","-map","1:a:0","-c","copy","-movflags","+faststart",output]);
+ await verify(output);
+ const candidateStream=videoStreamFingerprint(output,execute);
+ if(sourceStream!==candidateStream)throw Error("SoundKit output changed the exact registered video stream");
+ execute("ffmpeg",["-v","error","-xerror","-i",output,"-map","0:v:0","-map","0:a:0","-f","null","-"]);
+ return {encodedVideoStreamSha256:sourceStream,encodedVideoUnmodified:true,frames,decoded:true};
+}
 /** Preserve failed measurements for diagnosis, but never return a passing
  * CLI result for a failed or missing objective peak measurement. */
 export async function saveSoundKitPeakReport(out,report){
@@ -73,7 +102,7 @@ export async function renderSoundKitTest(key,{
   publicationGuard();
   const base=JSON.parse(await fs.readFile(path.join(root,"episode.json"),"utf8"));
   const status=JSON.parse(await fs.readFile(path.join(root,"status.json"),"utf8"));
-  const {route,episode,timelineFile}=await withLanguage(language,()=>loadRegisteredReviewVoice(base,status,platform));
+  const {route,episode,episodeFile,timelineFile,productionEpisodeFile,variantStatusFile,existingPackage}=await withLanguage(language,()=>loadRegisteredReviewVoice(base,status,platform));
   const timeline=JSON.parse(await fs.readFile(timelineFile,"utf8"));
   if(episode.id!==brief.episodeId||episode.languageCode!==lang.languageCode||
      ["approved","published"].includes(episode.publishingStatus))
@@ -108,6 +137,16 @@ export async function renderSoundKitTest(key,{
   const prior=JSON.parse(await fs.readFile(storedPath,"utf8"));
   if(JSON.stringify(recomputed)!==JSON.stringify(prior))
     throw Error("SoundKit P4 stale P3 plan; rerun exact real-voice cue binding");
+  // Bind the A/B to the original package and actual recorded MotionKit plan,
+  // not a new environment flag or a freshly rendered approximation.
+  const motionKit=route.separateVoice?null:await loadComparisonMotionKit({root,status,episode,cueTimeline:timeline});
+  const originals=[...new Set([path.join(root,"episode.json"),path.join(root,"status.json"),episodeFile,timelineFile,productionEpisodeFile,
+    ...(variantStatusFile?[variantStatusFile]:[]),existingPackage.video,existingPackage.captions,existingPackage.post,voicePath,
+    ...(motionKit?[motionKit.file]:[])])];
+  const snapshot=()=>Promise.all(originals.map(videoHash));
+  const before=await snapshot();
+  if(await videoHash(existingPackage.video)!==existingPackage.videoSha256)throw Error("SoundKit registered baseline video changed");
+  const frames=Math.max(episode.scenes.reduce((n,x)=>n+x.durationFrames,0),Math.ceil((episode.audioDurationMs??0)*30/1000));
   const temp=await fs.mkdtemp(path.join(PUBLIC,"soundkit-p4-preview-"));
   const outRoot=path.join(soundFolder,"p4-preview",platform);
   try {
@@ -125,29 +164,33 @@ export async function renderSoundKitTest(key,{
     await fs.mkdir(outRoot,{recursive:true});
     const out=await fs.mkdtemp(path.join(outRoot,"attempt-"));
     const propsFile=path.join(temp,"props.json");
-    const video=path.join(out,"p4-audio-test.mp4");
-    const motionKitPlan=await loadReviewMotionKitPlan({root,platform,episode,timeline,separateVoice:route.separateVoice});
+    const video=path.join(out,"p4-audio-test.mp4"),mixedAudio=path.join(out,"p4-audio-test.aac");
+    const motionKitPlan=motionKit?.plan??null;
     await fs.writeFile(propsFile,JSON.stringify({episode,
       cueTimeline:timeline,soundKitRenderPlan,
       // Same caption pages as the review package render.
       captionSections:buildCaptionSections(episode.scenes,30),
       ...(motionKitPlan?{motionKitPlan}:{})}));
     const command=path.join(ROOT,"node_modules/.bin/remotion");
+    const browser=process.env.HSK_REMOTION_BROWSER_EXECUTABLE?["--browser-executable",process.env.HSK_REMOTION_BROWSER_EXECUTABLE]:[];
     const result=spawnSync(command,["render","src/index.ts","HSKAI-Episode",
-      video,"--props",propsFile,"--codec","h264",
-      "--pixel-format","yuv420p","--color-space","bt709"],{
+      mixedAudio,"--props",propsFile,"--codec","aac",...browser],{
       cwd:ROOT,encoding:"utf8",maxBuffer:3_000_000,timeout:1200000,
       env:{...process.env,HSK_AI_SOUND_DESIGN_TEST:"1"},
     });
     if(result.error||result.status!==0)
       throw Error("SoundKit P4 preview rendering failed: "
         +String(result.error?.message??result.stderr??"").slice(-2000));
+    const visualIdentity=await muxSoundKitAudio({baseline:existingPackage.video,audio:mixedAudio,output:video,frames});
+    await fs.rm(mixedAudio,{force:true});
     const bytes=await fs.readFile(video);
     publicationGuard();
+    if(JSON.stringify(before)!==JSON.stringify(await snapshot()))throw Error("SoundKit original review source changed during A/B");
     if(!bytes.length||sha(await fs.readFile(voicePath))!==episode.audioSha256)
       throw Error("SoundKit P4 missing video or original voice tampering");
     const ceiling=visualSystem.proMotion.sound.maxTruePeakDbtp;
-    const audioMix={originalVoice:checkMix(voicePath,ceiling),preview:checkMix(video,ceiling)};
+    const audioMix={originalVoice:checkMix(voicePath,ceiling),baseline:checkMix(existingPackage.video,ceiling),preview:checkMix(video,ceiling)};
+    const loudnessDeltaLufs=audioMix.preview.integratedLufs-audioMix.baseline.integratedLufs;
     const report={schemaVersion:1,mode:"TEST_ONLY",phase:"P4_ISOLATED_MIX_REVIEW",
       language:brief.language,platform,episodeId:episode.id,
       originalVoiceSha256:episode.audioSha256,originalVoiceUnmodified:true,
@@ -156,6 +199,9 @@ export async function renderSoundKitTest(key,{
         startFrame:x.startFrame,clipFrames:x.clipFrames,volume:x.volume,
       })),
       motionKitReviewApplied:Boolean(motionKitPlan),
+      baselineVideoSha256:existingPackage.videoSha256,
+      ...visualIdentity,loudnessDeltaLufs,
+      sourceHashes:Object.fromEntries(originals.map((file,i)=>[path.relative(ROOT,file),before[i]])),
       legacyEffectsSuppressed:true,productionEffectsEnabled:false,
       publishingAuthorized:false,ownerApproved:false,externalAiApiCalls:0,
       videoSha256:sha(bytes),output:video,audioMix,
