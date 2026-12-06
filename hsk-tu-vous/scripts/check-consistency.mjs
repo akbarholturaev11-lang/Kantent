@@ -349,11 +349,9 @@ export function validateConsistency(root = projectRoot) {
 export function validateActiveExperience(text) {
   const section = text.split(/^## Active experience — read first\s*$/m)[1]?.split(/^## /m)[0];
   if (!section) return ["WORK_CONTEXT.md: missing active experience"];
-  const entries = [...section.matchAll(/^### (EXP-\d+) — [^\n]+\n([\s\S]*?)(?=^### |$)/gm)];
-  // Split by headings instead of relying on the multiline end anchor.
   const chunks = section.split(/^### /m).slice(1).filter(part=>part.startsWith("EXP-"));
   const seen = new Set(), errors = [];
-  if (!entries.length || !chunks.length) errors.push("WORK_CONTEXT.md: no experience entries");
+  if (!chunks.length) errors.push("WORK_CONTEXT.md: no experience entries");
   for (const chunk of chunks) {
     const id = chunk.match(/^(EXP-\d+) — /)?.[1];
     if (!id || seen.has(id)) errors.push("WORK_CONTEXT.md: missing or duplicate experience ID " + (id??""));
