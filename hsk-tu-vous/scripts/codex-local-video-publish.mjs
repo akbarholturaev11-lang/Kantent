@@ -17,7 +17,7 @@ import {withLanguage} from "./language-context.mjs";
 import {readCtaLab} from "./cta-lab.mjs";
 import {requirePlatformPackage,assertSharedPrivateMessageDispatchApproval} from "./platform-exports.mjs";
 import {reviewDir as canonicalReviewDir} from "./lib.mjs";
-import { LEDGER_PATH, syncPublicationLedger } from "./publication-ledger.mjs";
+import { LEDGER_PATH, syncPublicationLedger,summarizeLocalPublications } from "./publication-ledger.mjs";
 import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval,expertIntentHash,assertExpertDuplicateSchedule,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
 import {
@@ -418,16 +418,11 @@ async function savePublicationRecord(data, receipt) {
   record.updatedAt = now;
   publications.updatedAt = now;
 
-  const statuses = record.platforms.map(item => item.status);
-  const stage = statuses.every(item => item === "published") ? "zernio-published"
-    : statuses.every(item => item === "scheduled") ? "zernio-scheduled"
-      : statuses.some(item => item === "processing" || item === "pending") ? "zernio-publication-processing"
-        : statuses.every(item => item === "failed") ? "zernio-publication-failed"
-          : "zernio-publication-partial";
+  const {stage,publicationRecords}=summarizeLocalPublications(publications,data.status.platformPackages);
   const nextStatus = {
     ...data.status,
     stage,
-    publicationRecords: record.platforms,
+    publicationRecords,
     updatedAt: now,
   };
   const nextEpisode = { ...data.episode, publishingStatus: stage };

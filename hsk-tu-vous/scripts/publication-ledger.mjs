@@ -148,12 +148,56 @@ export function publicationPackages(root = ROOT) {
   const review = path.join(root, "review");
   const out = [];
   for (const id of fs.existsSync(review) ? fs.readdirSync(review).sort() : []) {
+    if(id==="promos"){
+      const promos=path.join(review,id);
+      for(const promo of fs.readdirSync(promos,{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name).sort())
+        for(const language of ["ru","tg"]){
+          const dir=path.join(promos,promo,language);
+          if(fs.existsSync(path.join(dir,"publications.json")))out.push(dir);
+        }
+      continue;
+    }
     for (const sub of ["", "tg"]) {
       const dir = path.join(review, id, sub);
       if (fs.existsSync(path.join(dir, "publications.json"))) out.push(dir);
     }
   }
   return out;
+}
+
+/** Resolve the exact registered variant for modern receipts. Missing creative
+ * evidence remains unknown; do not attach the obsolete root Instagram CTA. */
+function episodeForReceipt(dir,item){
+  const files=item.platform==="instagram"
+    ? ["instagram/production-episode.json","episode.json"]
+    : [item.platform+"/episode.json","episode.json"];
+  if(item.contentHash!==undefined){
+    if(!/^[a-f0-9]{64}$/.test(item.contentHash??""))return null;
+    return files.map(file=>tryJson(path.join(dir,file))).filter(Boolean).find(value=>{
+      const {publishingStatus:_status,...content}=value;
+      return value.ctaReviewOnly!==true&&sha(JSON.stringify(content))===item.contentHash&&
+        value.contentIdentity?.id===item.contentIdentity?.id&&value.contentIdentity?.language===item.contentIdentity?.language&&
+        (item.contentIdentity?.type==="expert"?value.kind==="expert":value.ctaExperiment?.id===item.ctaExperimentId);
+    })??null;
+  }
+  return tryJson(path.join(dir,item.platform==="instagram"?"":item.platform,"episode.json"))??tryJson(path.join(dir,"episode.json"));
+}
+
+/** Keep all local destination receipts, not only the most recent CTA group. */
+export function summarizeLocalPublications(publications,platformPackages={}){
+  if(publications?.schemaVersion!==1||!Array.isArray(publications.records)||
+    publications.records.some(r=>!Array.isArray(r.platforms)))throw Error("Invalid local publication ledger; reconcile first");
+  const publicationRecords=publications.records.flatMap(record=>record.platforms);
+  const statuses=publicationRecords.map(item=>item.status);
+  if(!statuses.length||statuses.some(s=>!["published","scheduled","processing","pending","failed"].includes(s)))
+    throw Error("Missing or unsupported local publication status");
+  const complete=Object.entries(platformPackages).every(([platform,pkg])=>publicationRecords.some(r=>
+    r.platform===platform&&(!pkg.contentHash||r.contentHash===pkg.contentHash)&&(!pkg.accountId||r.accountId===pkg.accountId)));
+  const stage=statuses.some(s=>s==="processing"||s==="pending")?"zernio-publication-processing":
+    statuses.every(s=>s==="failed")?"zernio-publication-failed":
+    complete&&statuses.every(s=>s==="published")?"zernio-published":
+    complete&&statuses.every(s=>s==="scheduled")?"zernio-scheduled":"zernio-publication-partial";
+  return {stage,publicationRecords};
 }
 
 /** Ledger mappings from one package's verified receipts, plus why any receipt was skipped. */
@@ -167,8 +211,7 @@ export function mappingsFromPackage(dir, experiments = null) {
     if (!TRACKED_PLATFORMS.includes(item.platform)) { skipped.push({ dir: label, reason: "untracked platform" }); continue; }
     if (item.approvalConfirmed !== true) { skipped.push({ dir: label, reason: "no recorded exact-preview approval" }); continue; }
     if (!["scheduled", "published", "processing"].includes(item.status)) { skipped.push({ dir: label, reason: `status ${item.status}` }); continue; }
-    const platformEpisode = tryJson(path.join(dir, item.platform === "instagram" ? "" : item.platform, "episode.json"))
-      ?? tryJson(path.join(dir, "episode.json"));
+    const platformEpisode = episodeForReceipt(dir,item);
     const mapping = {
       content: item.contentIdentity,
       platform: item.platform,
@@ -295,7 +338,9 @@ export function readExperimentsFile(root = ROOT) {
 
 export function syncPublicationLedger({ root = ROOT, write = false, dirs = null } = {}) {
   const file = path.join(root, LEDGER_PATH);
-  const registry = tryJson(file) ?? { schemaVersion: 1, records: [] };
+  let registry;
+  try{registry=readJson(file);}catch(error){if(error.code!=="ENOENT")throw error;registry={schemaVersion:1,records:[]};}
+  if(registry?.schemaVersion!==1||!Array.isArray(registry.records))throw Error("Invalid publication ledger; preserve and reconcile before sync");
   const experiments = readExperimentsFile(root);
   const mappings = [];
   const skipped = [];

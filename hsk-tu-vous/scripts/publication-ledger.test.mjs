@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import {createHash} from "node:crypto";
 import { applyPublicationMappings, validatePublicationMapping } from "./content-attribution.mjs";
-import { assertUnpostedComparison, assertReviewMediaMutable, creativeRecord, mergeLedger, reconcileProviderReadbacks, syncPublicationLedger } from "./publication-ledger.mjs";
+import { assertUnpostedComparison, assertReviewMediaMutable, creativeRecord, mergeLedger, reconcileProviderReadbacks, syncPublicationLedger, summarizeLocalPublications } from "./publication-ledger.mjs";
 
 const identity = { id: "les-20261118", type: "lesson", language: "ru", sourceHash: "a".repeat(64) };
 const episode = { experiment: { id: "lesson-opening-v1", arm: "A" }, hookExperiment: { id: "h-v2", formatId: "question" },
@@ -210,4 +211,49 @@ test("media mutation guard protects exact root approval while permitting an inde
   put(ledger,{schemaVersion:1,records:[{content:{id:"example",language:"ru"},platform:"tiktok",status:"pending"}]});
   assert.throws(()=>assertReviewMediaMutable(tiktok),/provider receipt/);
  }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+test("ledger uses exact common Instagram production episode, never old root script or isolated candidate",()=>{
+ const root=sandbox([]),dir=path.join(root,"review",identity.id);
+ const shared={...episode,contentIdentity:identity,ctaPlatform:"instagram",ctaSharedPrivateMessage:true,ctaExperiment:{id:"cta-v2"},
+   scenes:[...episode.scenes,{id:"cta",kind:"cta",narration:"HSK in comments"}]};
+ const contentHash=createHash("sha256").update(JSON.stringify(shared)).digest("hex");
+ const write=(file,value)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,JSON.stringify(value));};
+ try{
+  write(path.join(dir,"instagram/production-episode.json"),{...shared,publishingStatus:"scheduled"});
+  write(path.join(dir,"instagram/episode.json"),{...shared,ctaReviewOnly:true});
+  write(path.join(dir,"publications.json"),{schemaVersion:1,records:[{platforms:[receipt({contentHash})]}]});
+  assert.equal(syncPublicationLedger({root}).registry.records[0].creative.scriptSha256,creativeRecord(shared).scriptSha256);
+  fs.rmSync(path.join(dir,"instagram/production-episode.json"));
+  const stale=syncPublicationLedger({root});
+  assert.equal(stale.registry.records.length,1);
+  assert.equal(stale.registry.records[0].creative.scriptSha256,null);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+test("full ledger sync discovers standalone ad locale packages and never overwrites a malformed ledger",()=>{
+ const root=sandbox([]),file=path.join(root,"content/feedback/publications.json");
+ try{
+  const dir=path.join(root,"review/promos/ad-x/tg");
+  fs.mkdirSync(dir,{recursive:true});
+  const contentIdentity={...identity,id:"ad-x",type:"advertisement",language:"tg"};
+  fs.writeFileSync(path.join(dir,"publications.json"),JSON.stringify({schemaVersion:1,records:[{platforms:[receipt({contentIdentity})]}]}));
+  assert.equal(syncPublicationLedger({root,write:true}).registry.records[0].content.id,"ad-x");
+  fs.writeFileSync(file,"broken");
+  assert.throws(()=>syncPublicationLedger({root,write:true}));
+  assert.equal(fs.readFileSync(file,"utf8"),"broken");
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+test("per-platform CTA hashes and secondary accounts retain all local publication records",()=>{
+ const ig=receipt({contentHash:"a".repeat(64)}),fb=receipt({platform:"facebook",accountId:"fb",contentHash:"c".repeat(64)});
+ const packages={instagram:{contentHash:ig.contentHash},facebook:{contentHash:fb.contentHash}};
+ const wrap=(...rows)=>({schemaVersion:1,records:rows.map(r=>({contentHash:r.contentHash,platforms:[r]}))});
+ assert.equal(summarizeLocalPublications(wrap(ig),packages).stage,"zernio-publication-partial");
+ const both=summarizeLocalPublications(wrap(ig,fb),packages);
+ assert.equal(both.stage,"zernio-scheduled");assert.deepEqual(both.publicationRecords,[ig,fb]);
+ const secondary={...ig,accountId:"secondary",status:"pending"};
+ assert.equal(summarizeLocalPublications(wrap(ig,fb,secondary),packages).stage,"zernio-publication-processing");
+ assert.equal(summarizeLocalPublications(wrap(ig,fb,secondary),packages).publicationRecords.length,3);
+ assert.throws(()=>summarizeLocalPublications({schemaVersion:1,records:[{}]},packages),/Invalid local publication ledger/);
 });
