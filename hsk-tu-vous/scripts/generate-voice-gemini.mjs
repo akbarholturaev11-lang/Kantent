@@ -33,7 +33,7 @@ import {expertVoiceProfilePath,assertExpertTransport,assertNoExpertSampleRepurch
 import {assertExpertMediaUnposted} from "./expert-format.mjs";
 import { languageEnvironment, languageSettings } from "./language-context.mjs";
 import {assertSeparateCtaReview} from "./platform-cta.mjs";
-import {assertUnpostedComparison} from "./publication-ledger.mjs";
+import {assertReviewMediaMutable} from "./publication-ledger.mjs";
 import {activeLanguage} from "./language-context.mjs";
 import {
   assertReusableVoiceMetadata,
@@ -1602,6 +1602,7 @@ if (
 }
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(EPISODE_ID);
+assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(EPISODE_ID),id:EPISODE_ID,language:activeLanguage(),platform:PLATFORM??null});
 const voiceProfile = await requireApprovedVoiceProfile(EPISODE_ID);
 if(voiceProfile.scope==="expert")await assertExpertMediaUnposted(PROJECT_ROOT,EPISODE_ID,voiceProfile.locale==="tg-TJ"?"tg":"ru");
 if (voiceProfile.scope==="expert" && PLATFORM) throw Error("Expert uses a single CTA-free take; no platform-specific voice");
@@ -1617,7 +1618,6 @@ const episodePath = PLATFORM
 const rawEpisode = await readJson(episodePath);
 const episode = normalizeEpisode(rawEpisode);
 if(PLATFORM)assertSeparateCtaReview(episode,PLATFORM,{variant:true});
-if(PLATFORM==="threads"||PLATFORM==="instagram")assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:reviewDir(EPISODE_ID),id:EPISODE_ID,language:activeLanguage()});
 assertVoiceEpisodeLanguage(episode, voiceProfile);
 if (episode.id !== EPISODE_ID) {
   throw new Error("Review episode ID does not match the requested episode.");

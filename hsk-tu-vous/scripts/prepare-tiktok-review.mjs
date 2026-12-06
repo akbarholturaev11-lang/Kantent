@@ -12,7 +12,7 @@ import {
   writeCtaLab,
 } from "./cta-lab.mjs";
 import { getPlatformCtaStatus, preparePlatformCtaDraft, assertSeparateCtaReview, INSTAGRAM_DM_FORMAT } from "./platform-cta.mjs";
-import {assertUnpostedComparison} from "./publication-ledger.mjs";
+import {assertReviewMediaMutable} from "./publication-ledger.mjs";
 import {activeLanguage} from "./language-context.mjs";
 import {
   PROJECT_ROOT,
@@ -33,7 +33,7 @@ assertNotPreviouslyPublished(id);
 const basePath = path.join(reviewDir(id), "episode.json");
 const base = await readJson(basePath);
 assertSeparateCtaReview(base,platform);
-if(platform==="threads"||platform==="instagram")assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage()});
+assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage(),platform});
 const folder = path.join(reviewDir(id), platform);
 const episodePath = path.join(folder, "episode.json");
 const lab = await readCtaLab();

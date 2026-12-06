@@ -49,6 +49,8 @@ test("reuses only a matching imported voice whose current file hash is intact", 
 test("rejects changed imported audio when its recorded hash no longer matches", () => {
   const value = { audioSha256: createHash("sha256").update(Buffer.from("first take")).digest("hex") };
   assertImportedAudioHash(value, Buffer.from("first take"));
+  for(const audioSha256 of [undefined,null,"","x","a".repeat(63)])
+    assert.throws(()=>assertImportedAudioHash({audioSha256},bytes),/missing its verified SHA/);
   assert.throws(() => assertImportedAudioHash(value, Buffer.from("replacement")), /hash does not match/);
 });
 

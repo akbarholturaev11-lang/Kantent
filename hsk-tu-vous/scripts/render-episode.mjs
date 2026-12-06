@@ -1,4 +1,6 @@
 import {assertExpertMediaUnposted} from "./expert-format.mjs";
+import {assertReviewMediaMutable} from "./publication-ledger.mjs";
+import {activeLanguage} from "./language-context.mjs";
 import {compilePromoTimeline} from './promo-production.mjs';
 import { assertNotPreviouslyPublished } from "./published-evidence.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
@@ -49,6 +51,8 @@ const id = process.argv[2];
 if (!id) throw new Error("Foydalanish: npm run content:render -- <mavzu-ID>");
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(id);
+const mediaGuard=()=>assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage()});
+mediaGuard();
 const { episode, filePath } = await getEpisode(id,{requireEditorialReview:true});
 const visualSystem = await readJson(
   path.join(PROJECT_ROOT, "content", "visual-system.json"),
@@ -133,6 +137,7 @@ validateActionSubtitlePages(
   30,
 );
 const folder = reviewDir(id);
+mediaGuard();
 await fs.mkdir(folder, { recursive: true });
 episode.publishingStatus = "pending-owner-review";
 const lab = expert?null:await readCtaLab();
@@ -184,6 +189,7 @@ try {
     cueTimeline,
     motionKitPlan,
   });
+  mediaGuard();
   const cover = await renderVideoCover({ episode, video: paths.instagram.video, output: paths.instagram.cover });
   for (const [platform, variant] of Object.entries(episodes)) {
     const files = paths[platform];

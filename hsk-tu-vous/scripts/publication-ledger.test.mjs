@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { applyPublicationMappings, validatePublicationMapping } from "./content-attribution.mjs";
-import { assertUnpostedComparison, creativeRecord, mergeLedger, reconcileProviderReadbacks, syncPublicationLedger } from "./publication-ledger.mjs";
+import { assertUnpostedComparison, assertReviewMediaMutable, creativeRecord, mergeLedger, reconcileProviderReadbacks, syncPublicationLedger } from "./publication-ledger.mjs";
 
 const identity = { id: "les-20261118", type: "lesson", language: "ru", sourceHash: "a".repeat(64) };
 const episode = { experiment: { id: "lesson-opening-v1", arm: "A" }, hookExperiment: { id: "h-v2", formatId: "question" },
@@ -180,5 +180,34 @@ test("isolated comparison protects all formats and exact locale despite reset re
    fs.unlinkSync(local);
    fs.writeFileSync(path.join(reviewRoot,"codex-local-publication-"+"a".repeat(24)+".json"),"{}");
    assert.throws(()=>assertUnpostedComparison(input),/dispatch history/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+test("media mutation guard protects exact root approval while permitting an independent first TikTok take",()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),"review-media-protection-"));
+ const reviewRoot=path.join(root,"review","example"),ledger=path.join(root,"content","feedback","publications.json");
+ const put=(file,value)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,JSON.stringify(value));};
+ const args={root,reviewRoot,id:"example",language:"ru"},tiktok={...args,platform:"tiktok"};
+ const approval=platform=>({publicationIntent:{platforms:[{platform}]}});
+ try{
+  put(ledger,{schemaVersion:1,records:[]});
+  assert.equal(assertReviewMediaMutable(args),true);
+  assert.equal(assertReviewMediaMutable(tiktok),true);
+  put(path.join(reviewRoot,"approval.json"),approval("youtube"));
+  assert.throws(()=>assertReviewMediaMutable(args),/existing approval/);
+  assert.equal(assertReviewMediaMutable(tiktok),true);
+  put(path.join(reviewRoot,"approval.json"),approval("tiktok"));
+  assert.throws(()=>assertReviewMediaMutable(tiktok),/root archive/);
+  fs.rmSync(path.join(reviewRoot,"approval.json"));
+  put(path.join(reviewRoot,"approvals","old.json"),approval("tiktok"));
+  assert.throws(()=>assertReviewMediaMutable(tiktok),/root archive/);
+  fs.rmSync(path.join(reviewRoot,"approvals"),{recursive:true});
+  put(path.join(reviewRoot,"status.json"),{stage:"zernio-publication-failed"});
+  assert.throws(()=>assertReviewMediaMutable(args),/protected review status/);
+  assert.throws(()=>assertReviewMediaMutable(tiktok),/no exact platform evidence/);
+  put(path.join(reviewRoot,"status.json"),{stage:"zernio-scheduled",publicationRecords:[{platform:"youtube"}]});
+  assert.equal(assertReviewMediaMutable(tiktok),true);
+  put(ledger,{schemaVersion:1,records:[{content:{id:"example",language:"ru"},platform:"tiktok",status:"pending"}]});
+  assert.throws(()=>assertReviewMediaMutable(tiktok),/provider receipt/);
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });

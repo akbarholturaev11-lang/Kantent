@@ -46,7 +46,6 @@ import {
   getCalendarItemByDate,
   getEpisode,
   episodeContentHash,
-  narrationHash,
   getPlannedEpisode,
   getRunEpisodeByDate,
   synchronizeAutoStoryboard,
@@ -809,6 +808,7 @@ export const createServer = () => {
           episode.captions = [];
           episode.captionSource = "pending-gemini-generation";
           delete episode.audioSrc;
+          delete episode.audioSha256;
           delete episode.audioDurationMs;
           delete episode.sourceAudioDurationMs;
           delete episode.audioTrimAfterFrames;
@@ -1018,11 +1018,7 @@ export const createServer = () => {
           return { date, episodeId: item.id, reviewFolder: folder, motionKitTest, soundKitTest, ...meaning, publishing: "nothing was published" };
         }
         const voiceProfile = await requireApprovedVoiceProfile(item.id);
-        const needsVoice =
-          !episode.audioSrc ||
-          episode.voiceProfileId !== voiceProfile.profileId ||
-          episode.captionSource !== "gemini-word-timestamps" ||
-          !episode.captions?.length;
+        const needsVoice=!await hasCurrentImportedVoice(episode,voiceProfile,{projectRoot:PROJECT_ROOT});
         const stages = [];
         if (needsVoice) {
           const voice = await runScript("generate-voice-gemini.mjs", runItem.id);
@@ -1037,12 +1033,7 @@ export const createServer = () => {
           const preparedTikTok = await runScript("prepare-tiktok-review.mjs", item.id);
           stages.push(preparedTikTok.script);
           const tiktokEpisode = await readJson(path.join(folder, "tiktok", "episode.json"));
-          const hasTikTokVoice =
-            tiktokEpisode.audioSrc &&
-            tiktokEpisode.voiceProfileId === voiceProfile.profileId &&
-            tiktokEpisode.voiceTextHash === narrationHash(tiktokEpisode) &&
-            tiktokEpisode.captionSource === "gemini-word-timestamps" &&
-            tiktokEpisode.captions?.length;
+          const hasTikTokVoice=await hasCurrentImportedVoice(tiktokEpisode,voiceProfile,{projectRoot:PROJECT_ROOT});
           if (!hasTikTokVoice) {
             const voice = await runScript(
               "generate-voice-gemini.mjs",

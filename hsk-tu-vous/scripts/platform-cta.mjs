@@ -334,7 +334,7 @@ export function preparePlatformCtaDraft(baseEpisode, lab, platform,{reviewOnly=f
   source.publishingStatus = "pending-owner-review";
   if (narrationChanged) {
     delete source.audioSrc;
-    if(reviewOnly)delete source.audioSha256;
+    delete source.audioSha256;
     delete source.audioDurationMs;
     delete source.sourceAudioDurationMs;
     delete source.audioTrimAfterFrames;

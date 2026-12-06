@@ -307,8 +307,14 @@ test("explicit isolated Instagram candidate preserves active offer and non-Insta
  assert.equal(candidate.audioSha256,undefined);
  assert.equal(root.audioSrc,"generated/voice.mp3");
  assert.equal(candidate.scenes[0].narration,root.scenes[0].narration);
- for(const platform of ["youtube","facebook","tiktok","threads"])
-  assert.equal(preparePlatformCtaDraft(root,lab,platform).cta,getPlatformCtaStatus(lab,platform).copy);
+ for(const platform of ["youtube","facebook","tiktok","threads"]){
+  const next=preparePlatformCtaDraft(root,lab,platform);
+  assert.equal(next.cta,getPlatformCtaStatus(lab,platform).copy);
+  if(["tiktok","threads"].includes(platform)){
+   assert.equal(next.audioSrc,undefined);assert.equal(next.audioSha256,undefined);
+   assert.equal(next.voiceTextHash,undefined);assert.equal(next.captions,undefined);
+  }else assert.equal(next.audioSha256,root.audioSha256);
+ }
  assert.throws(()=>preparePlatformCtaDraft({...root,kind:"expert"},lab,"instagram",{reviewOnly:true}),/review-only lesson/);
 });
 test("same-ID TJ Instagram rename unlocks isolated candidate, not active publication",async()=>{

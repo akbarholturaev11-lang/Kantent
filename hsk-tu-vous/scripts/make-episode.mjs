@@ -27,7 +27,6 @@ import {
   readStatus,
   readJson,
   reviewDir,
-  narrationHash,
   writeJson,
 } from "./lib.mjs";
 
@@ -140,11 +139,7 @@ const result = await prepareLanguagePackages(languages, async (language) => {
   runStage("render-episode.mjs");
   runStage("prepare-tiktok-review.mjs");
   const tiktokEpisode = await readJson(path.join(folder, "tiktok", "episode.json"));
-  const hasTikTokVoice = tiktokEpisode.audioSrc &&
-    tiktokEpisode.voiceProfileId === voiceProfile.profileId &&
-    tiktokEpisode.voiceTextHash === narrationHash(tiktokEpisode) &&
-    tiktokEpisode.captionSource === "gemini-word-timestamps" &&
-    tiktokEpisode.captions?.length;
+  const hasTikTokVoice=await hasCurrentImportedVoice(tiktokEpisode,voiceProfile,{projectRoot:PROJECT_ROOT});
   if (!hasTikTokVoice)
     runStage("generate-voice-gemini.mjs", "--platform", "tiktok");
   const threadsSeparate=usesSeparateCtaVoice(episode,"threads")&&enabledVideoPlatforms(language).includes("threads");

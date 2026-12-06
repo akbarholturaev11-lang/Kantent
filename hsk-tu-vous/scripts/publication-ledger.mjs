@@ -31,6 +31,7 @@ const tryJson = (file) => { try { return readJson(file); } catch { return null; 
 /** Read-only protection for isolated comparisons. Tracked provider receipts
  * and local dispatch/history are authoritative even if status.json was reset.
  * Do not interpret absence in the ledger as a fresh provider readback. */
+const protectedReviewStage=stage=>/approved|published|scheduled|publishing|publication-(?:processing|partial|failed)/i.test(stage??"")&&stage!=="rendered-pending-owner-approval";
 export function assertUnpostedComparison({root=ROOT,reviewRoot,id,language}) {
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id??"")||!["ru","tg"].includes(language)||!reviewRoot)
     throw Error("Invalid motion comparison publication identity");
@@ -57,10 +58,59 @@ export function assertUnpostedComparison({root=ROOT,reviewRoot,id,language}) {
       const status=readJson(path.join(dir,"status.json"));
       if(Array.isArray(status.publicationRecords)&&status.publicationRecords.length)
         throw Error("Motion comparison refuses existing status publication history");
-      if(/approved|published|scheduled|publishing|publication-processing/i.test(status.stage??"") &&
-          status.stage!=="rendered-pending-owner-approval")
+      if(protectedReviewStage(status.stage))
         throw Error("Motion comparison refuses protected review status");
     }
+  }
+  return true;
+}
+
+/** Guard destructive render/voice paths. The original strict locale-wide
+ * guard remains authoritative for shared media and comparisons. A first
+ * independent TikTok take may still be made when only other platforms were
+ * approved; consult the root approval archive, not just TikTok's own folder.
+ * Explicit manual source edits remain a separate workflow. */
+export function assertReviewMediaMutable({root=ROOT,reviewRoot,id,language,platform=null}){
+  if(platform!=="tiktok")return assertUnpostedComparison({root,reviewRoot,id,language});
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id??"")||!["ru","tg"].includes(language)||!reviewRoot)
+    throw Error("Invalid separate review media identity");
+  const registry=readJson(path.join(root,LEDGER_PATH));
+  if(registry.schemaVersion!==1||!Array.isArray(registry.records))throw Error("Invalid publication ledger");
+  const exact=record=>record.platform==="tiktok";
+  if(registry.records.some(r=>r.content?.id===id&&r.content.language===language&&exact(r)))
+    throw Error("TikTok media has an existing provider receipt; reconcile first");
+  const optional=file=>{try{return readJson(file);}catch(e){if(e.code==="ENOENT")return null;throw e;}};
+  const list=dir=>{try{return fs.readdirSync(dir);}catch(e){if(e.code==="ENOENT")return [];throw e;}};
+  const variant=path.join(reviewRoot,"tiktok");
+  const names=list(variant);
+  if(names.includes("approval.json")||names.includes("approvals")||names.includes("publications.json")||
+     names.some(name=>/^codex-local-publication-[a-f0-9]{24}\.json$/.test(name)))
+    throw Error("TikTok media has existing local approval/publication history");
+  const localStatus=optional(path.join(variant,"status.json"));
+  if(protectedReviewStage(localStatus?.stage)||localStatus?.publicationRecords?.length)
+    throw Error("TikTok media has a protected review status");
+  const active=optional(path.join(reviewRoot,"approval.json"));
+  const archived=list(path.join(reviewRoot,"approvals")).filter(name=>name.endsWith(".json"))
+    .map(name=>readJson(path.join(reviewRoot,"approvals",name)));
+  const approvalTargets=approval=>{
+    const targets=approval?.publicationIntent?.platforms;
+    if(!Array.isArray(targets)||!targets.length)throw Error("Cannot establish platform of previous approval; reconcile first");
+    return targets;
+  };
+  if([...(active?[active]:[]),...archived].some(approval=>approvalTargets(approval).some(exact)))
+    throw Error("TikTok media has an existing exact approval in the root archive");
+  const status=optional(path.join(reviewRoot,"status.json"));
+  const publications=optional(path.join(reviewRoot,"publications.json"));
+  if(publications&&(publications.schemaVersion!==1||!Array.isArray(publications.records)||
+      publications.records.some(r=>!Array.isArray(r.platforms))))
+    throw Error("Invalid local publication ledger; reconcile first");
+  const receipts=[...(status?.publicationRecords??[]),...(publications?.records??[]).flatMap(r=>r.platforms)];
+  if(receipts.some(exact))throw Error("TikTok media has existing local publication history");
+  if(protectedReviewStage(status?.stage)&&!receipts.length&&!active&&!archived.length)
+    throw Error("Root protected review status has no exact platform evidence; reconcile first");
+  for(const name of list(reviewRoot).filter(n=>/^codex-local-publication-[a-f0-9]{24}\.json$/.test(n))){
+    const record=readJson(path.join(reviewRoot,name));
+    if(!record.platform||exact(record))throw Error("TikTok media may have existing dispatch history; reconcile first");
   }
   return true;
 }

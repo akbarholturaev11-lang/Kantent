@@ -8,8 +8,9 @@ function episodeNarrationHash(episode) {
 }
 
 export function assertImportedAudioHash(episode, bytes) {
-  if (!episode?.audioSha256) return true;
-  if (!Buffer.isBuffer(bytes) || createHash("sha256").update(bytes).digest("hex") !== episode.audioSha256) {
+  if (!/^[a-f0-9]{64}$/.test(episode?.audioSha256??""))
+    throw Error("Imported voice is missing its verified SHA-256; restore the original take and cues");
+  if (!Buffer.isBuffer(bytes) || !bytes.length || createHash("sha256").update(bytes).digest("hex") !== episode.audioSha256) {
     throw new Error("Imported voice file hash does not match the episode record.");
   }
   return true;

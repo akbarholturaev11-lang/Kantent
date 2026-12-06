@@ -10,7 +10,7 @@ import { assertCaptionsDoNotCrossBoundary } from "./voice-caption-boundary.mjs";
 import {hasCurrentImportedVoice} from "./voice-import-state.mjs";
 import { generatedVoicePath } from "./language-context.mjs";
 import {assertSeparateCtaReview} from "./platform-cta.mjs";
-import {assertUnpostedComparison} from "./publication-ledger.mjs";
+import {assertReviewMediaMutable} from "./publication-ledger.mjs";
 import {activeLanguage} from "./language-context.mjs";
 import { assertVoiceEpisodeLanguage, normalizeVoiceToken } from "./voice-language.mjs";
 import {
@@ -64,6 +64,7 @@ if (![".srt", ".vtt"].includes(captionsExtension)) {
 
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(id);
+assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage(),platform:platform??null});
 const targetReviewDir = platform
   ? path.join(reviewDir(id), platform)
   : reviewDir(id);
@@ -74,7 +75,6 @@ const { episode, filePath } = platform
     }
   : await getEpisode(id);
 if(platform)assertSeparateCtaReview(episode,platform,{variant:true});
-if(platform==="threads"||platform==="instagram")assertUnpostedComparison({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage()});
 validateEpisode(episode);
 const visualSystem = JSON.parse(
   await fs.readFile(
