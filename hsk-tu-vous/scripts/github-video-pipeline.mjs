@@ -13,7 +13,8 @@ import { enabledVideoPlatforms } from "./video-credentials.mjs";
 import { requestedLanguages } from "./bilingual-production.mjs";
 import { confirmedPublishedFor, confirmedPublishedInAllLanguages } from "./published-evidence.mjs";
 import { resolveTodayVideo } from "./resolve-production-date.mjs";
-import { platformPackagePaths } from "./platform-exports.mjs";
+import { platformPackagePaths,requirePlatformPackage } from "./platform-exports.mjs";
+import {readCtaLab} from "./cta-lab.mjs";
 import { verifyVideoCover } from "./video-cover.mjs";
 import {validateThreadsVideoProbe} from "./zernio-publication-core.mjs";
 import { PROJECT_ROOT, readJson, readStatus, reviewDir, safeId } from "./lib.mjs";
@@ -131,7 +132,15 @@ async function verifyReviewPackage(episodeId, language, platform) {
       stored.platformPackages?.[platform]?.videoSha256 === undefined) {
     throw new Error(language + "/" + platform + ": no complete unapproved review package exists.");
   }
-  const paths = platformPackagePaths(episodeId, platform);
+  let paths = platformPackagePaths(episodeId, platform);
+  if(["instagram","facebook"].includes(platform)){
+    const lab=await readCtaLab();
+    if(stored.platformPackages[platform].sharedMediaOwner||
+       lab.platformVariants.instagram.reviewVariant?.productionEnabled===true){
+      const base=await readJson(path.join(reviewDir(episodeId),"episode.json"));
+      paths=await requirePlatformPackage(base,stored,platform,{lab,requireCover:true});
+    }
+  }
   const coverSha256 = await verifyVideoCover(paths.cover, stored.platformPackages[platform].coverSha256);
   const expectedHash = stored.platformPackages[platform].videoSha256;
   if (!SHA.test(expectedHash)) throw new Error("Invalid stored video SHA-256 for " + language + "/" + platform);
@@ -147,7 +156,7 @@ async function verifyReviewPackage(episodeId, language, platform) {
   if (!(await fs.readFile(paths.post, "utf8")).trim())
     throw new Error("Empty post text for " + language + "/" + platform);
   const postSha256 = createHash("sha256").update(await fs.readFile(paths.post)).digest("hex");
-  if(platform==="threads"&&stored.platformPackages[platform].postSha256!==postSha256)
+  if((platform==="threads"||stored.platformPackages[platform].sharedMediaOwner)&&stored.platformPackages[platform].postSha256!==postSha256)
     throw Error("Threads exact post preview changed since render; review again");
   return { paths, sha256: hash, postSha256, coverSha256, bytes: size, ...ffprobe(paths.video,platform,size),
     ctaExperimentId: stored.platformPackages[platform].ctaExperimentId,

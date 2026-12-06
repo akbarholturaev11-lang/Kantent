@@ -13,7 +13,7 @@ import {
   videoHash,
 } from "./platform-exports.mjs";
 import { renderSharedPlatformVideos } from "./render-platform-videos.mjs";
-import {threadsSharedPostText} from "./platform-cta.mjs";
+import {threadsSharedPostText,sharedPrivateMessageProductionEnabled} from "./platform-cta.mjs";
 import { prepareSemanticRender } from "./semantic-review-integration.mjs";
 import { validateProductionDuration } from "./duration-policy.mjs";
 import { compileMotionDesignTimeline } from "./motion-design-plan.mjs";
@@ -227,6 +227,9 @@ try {
   });
   throw error;
 }
+// The legacy root profile video is only an internal review/base for YouTube
+// when the shared rollout is enabled. Never leave it eligible for Instagram.
+if(!expert&&sharedPrivateMessageProductionEnabled(lab,episode))delete platformPackages.instagram;
 await writeStatus(id, {
   stage: "rendered-pending-owner-approval",
   sourceRevision,

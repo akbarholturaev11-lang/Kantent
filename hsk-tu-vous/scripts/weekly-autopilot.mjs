@@ -52,6 +52,11 @@ export function nextWeekStart(today) {
   return date;
 }
 
+function sharedPrivateMessageManualOnly(root,item,language,platform){
+  if(!["instagram","facebook"].includes(platform)||contentTypeOf(item)!=="lesson")return false;
+  const lab=tryJson(path.join(root,"content",...(language==="tg"?["locales","tg"]:[]),"cta-lab.json"));
+  return lab?.platformVariants?.instagram?.reviewVariant?.productionEnabled===true;
+}
 /** Package folder of a language/platform: review/<id>[/<lang>] for lessons,
  * review/promos/<id>/<lang> for advertisements (promo-production.mjs layout). */
 export function packageDir(root, id, language, platform) {
@@ -69,7 +74,7 @@ export function reviewedCoverIdentity(root,id,language,platform) {
   const registered=status.platformPackages?.[platform];
   if(registered?.platform!==platform || !/^[a-f0-9]{64}$/.test(registered.coverSha256??""))
     throw Error("Missing registered review cover for "+language+"/"+platform);
-  const cover=fs.readFileSync(path.join(dir,"cover.jpg"));
+  const cover=fs.readFileSync(registered.sharedMediaOwner==="instagram"?path.join(base,"instagram","cover.jpg"):path.join(dir,"cover.jpg"));
   return assertCoverBytes(cover,{coverSha256:registered.coverSha256,coverBytes:cover.length});
 }
 /** Read-only delayed duplicate proposals in the existing weekly plan.
@@ -122,8 +127,12 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
             const scheduled = ledger.find((r) => r.content?.id === item.id && r.content?.language === language && r.platform === platform && r.accountId===spec.verifiedAccountId);
             let coverReady=false,coverBlocker=null;
             try {reviewedCoverIdentity(root,item.id,language,platform);coverReady=true;} catch(error) {coverBlocker=error.message;}
-            return { platform, account: spec.account, auto: spec.zernioPublishingAuthorized === true && spec.weeklyStandingApproval!==false,
-              stage: tryJson(path.join(dir, "status.json"))?.stage ?? null, video: fs.existsSync(path.join(dir, "video.mp4")),
+            const sharedManual=sharedPrivateMessageManualOnly(root,item,language,platform);
+            const base=packageDir(root,item.id,language,"instagram"),rootStatus=tryJson(path.join(base,"status.json"));
+            const sharedReady=rootStatus?.platformPackages?.[platform]?.sharedMediaOwner==="instagram";
+            return { platform, account: spec.account, auto: spec.zernioPublishingAuthorized === true && spec.weeklyStandingApproval!==false&&!sharedManual,
+              stage: sharedManual?(sharedReady?rootStatus.stage:"shared-preview-required"):(tryJson(path.join(dir,"status.json"))?.stage??null),
+              video: sharedManual?(sharedReady&&fs.existsSync(path.join(base,"instagram","video.mp4"))):fs.existsSync(path.join(dir,"video.mp4")),
               scheduledFor: scheduledFor(date, autopilot.publishTimes.default[language]),
               coverReady, coverBlocker, coverSha256:scheduled?.coverSha256??null, coverDelivery:scheduled?.coverDelivery??null,
               zernioPostId: scheduled?.zernioPostId ?? null };
@@ -146,6 +155,7 @@ export function postJson({ root = ROOT, date, language, platform }) {
   const autopilot = readJson(path.join(root, "content", "weekly-autopilot.json"));
   const item = calendar.items.find((entry) => entry.date === date);
   if (!item) throw Error(`no calendar item on ${date}`);
+  if(sharedPrivateMessageManualOnly(root,item,language,platform))throw Error("Shared private-message rollout requires exact owner approval, not weekly standing approval");
   const dir = packageDir(root, item.id, language, platform);
   const text = fs.readFileSync(path.join(dir, "post.md"), "utf8");
   const footer = /\n\n(?:Тема|Мавзӯъ):/u.exec(text);

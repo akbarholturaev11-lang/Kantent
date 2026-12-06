@@ -109,11 +109,18 @@ for (const target of publicationIntent.platforms) {
     target.platform,
   );
 }
-for(const target of publicationIntent.platforms.filter(t=>t.platform==="threads")){
-  const post=await fs.readFile(platformPackages[target.platform].post,"utf8");
-  const footer=/\n\nТема:/u.exec(post);
+for(const target of publicationIntent.platforms.filter(t=>t.platform==="threads"||platformPackages[t.platform]?.sharedMediaOwner)){
+  const exported=platformPackages[target.platform];
+  const post=await fs.readFile(exported.post,"utf8");
+  const footer=/\n\n(?:Тема|Мавзӯъ):/u.exec(post);
   if(!footer||post.slice(0,footer.index)!==target.caption)
-    throw Error("Threads caption must match the exact rendered post preview including any lesson URL");
+    throw Error("Caption must match the exact rendered destination post preview");
+  if(exported.sharedMediaOwner){
+    const route=zernioTargetAccount(language,target.platform,{},target.accountId);
+    if(route.accountId!==exported.accountId||route.expectedUsername.replace(/^@/,"").toLowerCase()!==target.accountName.replace(/^@/,"").toLowerCase())
+      throw Error("Shared private-message approval requires the exact verified destination");
+    assertZernioPublishingAuthorized(language,target.platform,route.accountId);
+  }
 }
 if(expert){
   const destinations=(await readJson(path.join(PROJECT_ROOT,"content/publication-destinations.json"))).videoDestinations;

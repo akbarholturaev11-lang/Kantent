@@ -13,6 +13,11 @@ import { generateKeyPairSync, randomBytes } from "node:crypto";
 import { validateApprovedIntent, assertCoverBytes, validateCoverIdentity, safeSignedUploadUrl, validateThreadsVideoProbe } from "./zernio-publication-core.mjs";
 import { exactCaptionFromPostPreview, requestEnv } from "./zernio-approved-publish.mjs";
 import { zernioTargetAccount } from "./video-credentials.mjs";
+import {withLanguage} from "./language-context.mjs";
+import {readCtaLab} from "./cta-lab.mjs";
+import {requirePlatformPackage} from "./platform-exports.mjs";
+import {reviewDir as canonicalReviewDir} from "./lib.mjs";
+import {publicationScheduledFor} from "./publication-policy.mjs";
 import { LEDGER_PATH, syncPublicationLedger } from "./publication-ledger.mjs";
 import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval,expertIntentHash,assertExpertDuplicateSchedule,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
@@ -149,6 +154,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
       ["published", "scheduled"].includes(episode.publishingStatus))
     throw Error("Only a current, unposted local review package can enter this handoff.");
 
+  if(episode.ctaReviewOnly===true)throw Error("Isolated shared private-message preview cannot be dispatched directly");
   const expert=episode.kind==="expert";
   if(expert){
     const formats=JSON.parse(await fs.readFile(path.join(PROJECT_ROOT,"content/creative-formats.json"),"utf8"));
@@ -160,6 +166,15 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
       !isSha256(platformStatus.videoSha256) || !isSha256(platformStatus.contentHash) ||
       (!expert && (typeof platformStatus.ctaExperimentId !== "string" || !platformStatus.ctaExperimentId)))
     throw Error("The selected language/platform does not have a registered rendered MP4 and CTA package.");
+  if(!expert&&["instagram","facebook"].includes(platform)){
+    await withLanguage(language,async()=>{
+      const lab=await readCtaLab();
+      if(platformStatus.sharedMediaOwner||lab.platformVariants.instagram.reviewVariant?.productionEnabled===true){
+        if(path.resolve(canonicalReviewDir(episode.id))!==reviewDir)throw Error("Shared private-message dispatch requires the canonical root review");
+        await requirePlatformPackage(episode,status,platform,{lab,requireCover:true});
+      }
+    });
+  }
   const version=publicationVersionFields({episodeId:episode.id,contentHash:platformStatus.contentHash,ctaExperimentId:platformStatus.ctaExperimentId,contentVersionId:platformStatus.contentVersionId});
   const videoPath = pathInsideReview(platformStatus.video, reviewDir, "platform video path");
   const postPath = pathInsideReview(platformStatus.post, reviewDir, "platform post preview path");
@@ -167,6 +182,8 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   const [videoBytes, postBytes, platformEpisode] = await Promise.all([
     fs.readFile(videoPath), fs.readFile(postPath), fs.readFile(platformEpisodePath, "utf8").then(JSON.parse),
   ]);
+  if(platformEpisode.ctaReviewOnly===true||(platformEpisode.ctaSharedPrivateMessage===true&&!platformStatus.sharedMediaOwner))
+    throw Error("Unpromoted shared private-message media cannot be dispatched");
   if (platformEpisode.id !== episode.id || localPackageLanguage(platformEpisode) !== language ||
       platformEpisode.contentIdentity?.language !== language ||
       localEpisodeHash(platformEpisode) !== platformStatus.contentHash ||
@@ -185,7 +202,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   if (!reconcileRequestId)
     await assertNoDuplicatePublication(reviewDir, status, episode.id, platform, account.accountId, platformStatus.videoSha256);
   const postSha256 = sha256(postBytes);
-  if(platform==="threads"&&platformStatus.postSha256!==postSha256)throw Error("Threads exact reviewed post hash changed");
+  if((platform==="threads"||platformStatus.sharedMediaOwner)&&platformStatus.postSha256!==postSha256)throw Error("Exact reviewed post hash changed");
   const postPreviewBase64 = postBytes.toString("base64");
   if (postPreviewBase64.length > 48_000)
     throw Error("Exact post preview exceeds the safe workflow input size; shorten its internal preview before dispatch.");
@@ -224,6 +241,18 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   });
   if (preview.details.content !== approval.content)
     throw Error("Approved caption does not exactly match the local platform post preview.");
+  if(platformStatus.sharedMediaOwner){
+    const saved=JSON.parse(await fs.readFile(path.join(reviewDir,"approvals",platformStatus.ctaExperimentId+".json"),"utf8"));
+    const target=saved.publicationIntent?.platforms?.find(t=>t.platform===platform);
+    const approved=saved.platformPackages?.[platform];
+    if(saved.state!=="approved-for-zernio-publishing"||saved.contentHash!==platformStatus.contentHash||
+       !target||target.accountId!==account.accountId||target.caption!==approval.content||
+       saved.publicationIntent.mode!==approval.mode||!approved||
+       (approval.mode==="scheduled"&&Date.parse(publicationScheduledFor(saved.publicationIntent,platform))!==Date.parse(approval.scheduledFor))||
+       approved.videoSha256!==platformStatus.videoSha256||approved.postSha256!==postSha256||
+       approved.coverSha256!==approval.coverSha256)
+      throw Error("Shared private-message dispatch requires its own exact owner approval");
+  }
   if(expert){
     const approvalFile=account.expertDuplicate?path.join(reviewDir,"approvals",expertDuplicateApprovalFilename(version.contentVersionId,platform,account.accountId)):path.join(reviewDir,"approval.json");
     const storedApproval=JSON.parse(await fs.readFile(approvalFile,"utf8"));

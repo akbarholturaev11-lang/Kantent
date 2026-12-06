@@ -17,11 +17,11 @@ import { meaningVisualPreflight } from "./meaning-visual-preflight.mjs";
 import {prepareCodexMotionKitTestBrief} from "./codex-motionkit-test.mjs";
 import {prepareCodexSoundKitTestBrief} from "./codex-soundkit-test.mjs";
 import { suggestSemanticShots } from "./semantic-shot-adviser.mjs";
-import { CTA_PLATFORMS, getPlatformCtaStatus, usesSeparateCtaVoice } from "./platform-cta.mjs";
+import { CTA_PLATFORMS, getPlatformCtaStatus, usesSeparateCtaVoice, sharedPrivateMessageProductionEnabled } from "./platform-cta.mjs";
 import {enabledVideoPlatforms,expertDuplicateDestination} from "./video-credentials.mjs";
 import {expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {keepVerifiedCtas} from "./cta-voice-library.mjs";
-import { requirePlatformPackage, requireApprovedPlatformPackages } from "./platform-exports.mjs";
+import { requirePlatformPackage, requireApprovedPlatformPackages,materializeSharedPrivateMessagePackages } from "./platform-exports.mjs";
 import {
   APPROVED_PUBLICATION_PLATFORMS,
   publicationScheduledFor,
@@ -1068,8 +1068,18 @@ export const createServer = () => {
           }catch(error){separateErrors.threads=error.message;}
         }
 
-        const renderedStatus = await readStatus(item.id);
+        let renderedStatus = await readStatus(item.id);
         const renderedEpisode = await readJson(path.join(folder, "episode.json"));
+        const sharedProduction=sharedPrivateMessageProductionEnabled(await readCtaLab(),renderedEpisode);
+        let instagramReview=null;
+        if(sharedProduction){
+          instagramReview=await prepareInstagramKeywordReview({requested:true,episode:renderedEpisode,folder,readJson,
+            runStage:async(script,...args)=>{stages.push((await runScript(script,item.id,...args)).script);}});
+          try{
+            if(instagramReview?.stage!=="ready-for-isolated-review")throw Error(instagramReview?.reason??"Missing shared review");
+            renderedStatus=await materializeSharedPrivateMessagePackages(renderedEpisode);
+          }catch(error){separateErrors.instagram=error.message;separateErrors.facebook=error.message;}
+        }
         const destinations = await readJson(
           path.join(PROJECT_ROOT, "content", "publication-destinations.json"),
         );
@@ -1096,7 +1106,7 @@ export const createServer = () => {
           }
         }
         const platformPackagesComplete = Object.keys(platformPackageErrors).length === 0;
-        const instagramReview=platformPackagesComplete?await prepareInstagramKeywordReview({requested:instagramKeywordReview,
+        if(!sharedProduction)instagramReview=platformPackagesComplete?await prepareInstagramKeywordReview({requested:instagramKeywordReview,
           episode:renderedEpisode,folder,readJson,runStage:async(script,...args)=>{
             stages.push((await runScript(script,item.id,...args)).script);
           }}):null;
@@ -1111,10 +1121,10 @@ export const createServer = () => {
           soundKitTest,
           sourceRevision,
           files: {
-            video: path.join(folder, "video.mp4"),
-            subtitles: path.join(folder, "captions.srt"),
-            postText: path.join(folder, "post.md"),
-            script: path.join(folder, "episode.json"),
+            video: renderedStatus.platformPackages?.instagram?.video??(sharedProduction?null:path.join(folder,"video.mp4")),
+            subtitles: renderedStatus.platformPackages?.instagram?.captions??(sharedProduction?null:path.join(folder,"captions.srt")),
+            postText: renderedStatus.platformPackages?.instagram?.post??(sharedProduction?null:path.join(folder,"post.md")),
+            script: renderedStatus.platformPackages?.instagram?.episode??path.join(folder,"episode.json"),
             status: path.join(folder, "status.json"),
             platforms: renderedStatus.platformPackages,
           },

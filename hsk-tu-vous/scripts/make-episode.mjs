@@ -13,9 +13,10 @@ import { meaningVisualPreflight } from "./meaning-visual-preflight.mjs";
 import { keepVerifiedCtas } from "./cta-voice-library.mjs";
 import {prepareCodexMotionKitTestBrief} from "./codex-motionkit-test.mjs";
 import {prepareCodexSoundKitTestBrief} from "./codex-soundkit-test.mjs";
-import { requirePlatformPackage } from "./platform-exports.mjs";
+import { requirePlatformPackage,materializeSharedPrivateMessagePackages } from "./platform-exports.mjs";
+import {readCtaLab} from "./cta-lab.mjs";
 import {enabledVideoPlatforms} from "./video-credentials.mjs";
-import {usesSeparateCtaVoice} from "./platform-cta.mjs";
+import {usesSeparateCtaVoice,sharedPrivateMessageProductionEnabled} from "./platform-cta.mjs";
 import {
   PROJECT_ROOT,
   CALENDAR_PATH,
@@ -152,15 +153,21 @@ const result = await prepareLanguagePackages(languages, async (language) => {
   runStage("render-tiktok-review.mjs");
   if(threadsSeparate)runStage("render-tiktok-review.mjs","--platform","threads");
   console.log("Пакет готов для ручной проверки: " + folder);
-  const status = await readStatus(item.id);
+  let status = await readStatus(item.id);
   const renderedEpisode = await readJson(path.join(folder, "episode.json"));
+  const sharedProduction=sharedPrivateMessageProductionEnabled(await readCtaLab(),renderedEpisode);
+  const instagramReview=await prepareInstagramKeywordReview({requested:instagramKeywordReview||sharedProduction,episode:renderedEpisode,
+    folder,runStage,readJson});
+  if(sharedProduction){
+    if(instagramReview?.stage!=="ready-for-isolated-review")return {stage:"partial",reviewFolder:folder,status,instagramKeywordReview:instagramReview};
+    try{status=await materializeSharedPrivateMessagePackages(renderedEpisode);}
+    catch(error){return {stage:"partial",reviewFolder:folder,status,instagramKeywordReview:instagramReview,sharedPrivateMessageError:error.message};}
+  }
   for (const platform of enabledVideoPlatforms(language))
     await requirePlatformPackage(renderedEpisode, status, platform, { requireCover: true });
   for (const [platform, exported] of Object.entries(status.platformPackages ?? {})) {
     console.log(`${platform}: ${exported.video}`);
   }
-  const instagramReview=await prepareInstagramKeywordReview({requested:instagramKeywordReview,episode:renderedEpisode,
-    folder,runStage,readJson});
   return { stage: instagramReview?.stage==="blocked"?"partial":"ready-for-review", motionKitTest, soundKitTest,
     reviewFolder: folder, status, sourceRevision,...(instagramReview?{instagramKeywordReview:instagramReview}:{}) };
 });
