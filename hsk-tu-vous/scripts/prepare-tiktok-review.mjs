@@ -24,7 +24,7 @@ import {
 
 const [id,...args]=process.argv.slice(2);
 const platform=args.length===0?"tiktok":args.length===2&&args[0]==="--platform"?args[1]:null;
-if(!["tiktok","threads","instagram"].includes(platform))throw Error("Use <episode-ID> [--platform tiktok|threads]");
+if(!["tiktok","threads","instagram"].includes(platform))throw Error("Use <episode-ID> [--platform tiktok|threads|instagram]");
 if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id ?? "")) {
   throw new Error("Foydalanish: node scripts/prepare-tiktok-review.mjs <episode-ID>");
 }

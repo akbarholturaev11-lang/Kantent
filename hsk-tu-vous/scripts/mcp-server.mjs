@@ -37,7 +37,7 @@ import { verifiedPublishedRecords, confirmedPublishedIds, confirmedPublishedFor 
 import { requireFreshGitMain } from "./git-freshness.mjs";
 import { hasCurrentImportedVoice } from "./voice-import-state.mjs";
 import { activeLanguage, languageSettings, languageEnvironment, withLanguage, assertEpisodeLanguage } from "./language-context.mjs";
-import { requestedLanguages, prepareLanguagePackages } from "./bilingual-production.mjs";
+import { requestedLanguages, prepareLanguagePackages, prepareInstagramKeywordReview } from "./bilingual-production.mjs";
 import { confirmedPublishedInAllLanguages } from "./published-evidence.mjs";
 import * as z from "zod/v4";
 import {
@@ -958,7 +958,7 @@ export const createServer = () => {
 
   // Same exact-date preparation routine powers explicit and relative commands.
   // Gemini voice generation, import and rendering run automatically; nothing is published.
-  async function prepareReviewForDate(date) {
+  async function prepareReviewForDate(date,{instagramKeywordReview=false}={}) {
         // Provider-confirmed publication overrides the calendar's stale
         // "planned" status. Never re-render or re-publish the same post ID.
         const plannedItem = await getCalendarItemByDate(date);
@@ -1096,10 +1096,16 @@ export const createServer = () => {
           }
         }
         const platformPackagesComplete = Object.keys(platformPackageErrors).length === 0;
+        const instagramReview=platformPackagesComplete?await prepareInstagramKeywordReview({requested:instagramKeywordReview,
+          episode:renderedEpisode,folder,readJson,runStage:async(script,...args)=>{
+            stages.push((await runScript(script,item.id,...args)).script);
+          }}):null;
+        const complete=platformPackagesComplete&&instagramReview?.stage!=="blocked";
         return {
           date,
           episodeId: item.id,
-          stage: platformPackagesComplete ? "ready-for-review" : "partial",
+          stage: complete ? "ready-for-review" : "partial",
+          ...(instagramReview?{instagramKeywordReview:instagramReview}:{}),
           reviewFolder: folder,
           motionKitTest,
           soundKitTest,
@@ -1116,9 +1122,9 @@ export const createServer = () => {
           stages,
           ...(platformPackagesComplete ? {} : { platformPackageErrors }),
           voiceApproval: { status: voiceProfile.status, sampleOnly: voiceProfile.status !== "approved" },
-          publishing: platformPackagesComplete
+          publishing: complete
             ? "manual-review-required; nothing was uploaded, scheduled or published"
-            : "blocked until every required language/platform export is complete; nothing was uploaded, scheduled or published",
+            : "partial review; complete requested outputs before approval; nothing was uploaded, scheduled or published",
         };
   }
 
@@ -1135,12 +1141,14 @@ export const createServer = () => {
     {
       title: "Prepare complete video package for a date",
       description:
-        "Defaults to Russian AND Tajik versions of the same dated calendar item (lesson, advertisement or series part). Each language gets its own source, voice profile, exact word cues and CTA, with separate review exports for every authorized Instagram, YouTube, TikTok and Facebook destination. TikTok has its own voice/cues. Reports missing translation, voice, action plans or platform exports; never calls a language complete until all four exports validate. language ru/tg selects one version. Nothing is uploaded, scheduled or published.",
-      inputSchema: z.object({ date: dateSchema, language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional() }),
+        "Defaults to Russian AND Tajik versions of the same dated calendar item (lesson, advertisement or series part). Each language gets its own source, voice profile, exact word cues and CTA; four TJ exports and five RU exports including Threads. TikTok and RU Threads lessons have separate voice/cues. Optional instagramKeywordReview=true creates the isolated HSK-to-Direct lesson preview via the same existing CTA stages, never a publishable package. Reports missing translation, voice, action plans or requested exports. language ru/tg selects one version. Nothing is uploaded, scheduled or published.",
+      inputSchema: z.object({ date: dateSchema, language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional(), instagramKeywordReview:z.boolean().optional() }),
     },
-    async ({ date, language = "all", slot = "primary" }) => withToolErrors(async () => slot === "expert"
-      ? prepareExpertReview(date, requestedLanguages(language),(script,id)=>runScript(script,id))
-      : ({ date, ...await prepareLanguagePackages(requestedLanguages(language), () => prepareReviewForDate(date)) })),
+    async ({ date, language = "all", slot = "primary",instagramKeywordReview=false }) => withToolErrors(async () => {
+      if(slot==="expert"&&instagramKeywordReview)throw Error("Instagram keyword review applies only to lessons, never Expert");
+      return slot==="expert"?prepareExpertReview(date, requestedLanguages(language),(script,id)=>runScript(script,id))
+      : ({ date, ...await prepareLanguagePackages(requestedLanguages(language), () => prepareReviewForDate(date,{instagramKeywordReview})) });
+    }),
   );
 
   server.registerTool(
@@ -1148,11 +1156,12 @@ export const createServer = () => {
     {
       title: "Prepare today's HSK video or the next planned episode",
       description:
-        "For «Бугунги видеони тайёрла» / bugungi videoni tayyorla: prepare BOTH Russian and Tajik versions by default for the selected calendar item (lesson, advertisement or series part). Finish the four core exports for TJ and five for RU including Threads; TikTok and RU Threads lessons use their separately voiced ending. Skip an episode only when all requested languages have verified publication evidence. If no eligible today slot exists, use the nearest future planned slot and disclose its date; if none exists it returns stage authoring-required: author today's weeklySchedule slot (content/WORKFLOW.md §1.3), register it, and call again. An illustrated lesson returns stage lesson-art-required until Codex has generated and the review service has passed its frames. A professional-motion lesson returns stage meaning-visuals-required (brief review/<id>/meaning-visuals-codex-brief.md) until Codex has built and added every missing meaning visual to the library. Return ready only when every required language/platform package validates; otherwise return partial/blocked with exact missing outputs. Nothing is uploaded, scheduled or published. After QA, workflow requires one grouped exact-preview bundle, fresh account/platform timing evidence, owner confirmation, then a separate verified schedule per approved target.",
-      inputSchema: z.object({ language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional() }),
+        "For «Бугунги видеони тайёрла» / bugungi videoni tayyorla: prepare BOTH Russian and Tajik versions by default for the selected calendar item (lesson, advertisement or series part). Finish the four core exports for TJ and five for RU including Threads; TikTok and RU Threads lessons use their separately voiced ending. Optional instagramKeywordReview=true creates a separate non-publishable HSK-to-Direct lesson preview. Skip an episode only when all requested languages have verified publication evidence. If no eligible today slot exists, use the nearest future planned slot and disclose its date; if none exists it returns stage authoring-required: author today's weeklySchedule slot (content/WORKFLOW.md §1.3), register it, and call again. An illustrated lesson returns stage lesson-art-required until Codex has generated and the review service has passed its frames. A professional-motion lesson returns stage meaning-visuals-required (brief review/<id>/meaning-visuals-codex-brief.md) until Codex has built and added every missing meaning visual to the library. Return ready only when every required language/platform package validates; otherwise return partial/blocked with exact missing outputs. Nothing is uploaded, scheduled or published. After QA, workflow requires one grouped exact-preview bundle, fresh account/platform timing evidence, owner confirmation, then a separate verified schedule per approved target.",
+      inputSchema: z.object({ language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional(), instagramKeywordReview:z.boolean().optional() }),
     },
-    async ({ language = "all", slot = "primary" }) =>
+    async ({ language = "all", slot = "primary",instagramKeywordReview=false }) =>
       withToolErrors(async () => {
+        if(slot==="expert"&&instagramKeywordReview)throw Error("Instagram keyword review applies only to lessons, never Expert");
         const languages = requestedLanguages(language);
         if (slot === "expert") return prepareExpertReview("today",languages,(script,id)=>runScript(script,id));
         let resolved;
@@ -1165,7 +1174,7 @@ export const createServer = () => {
           return { stage: "authoring-required", ...error.authoring, nextAgentAction: error.message,
             procedure: "content/WORKFLOW.md §1.3", publishing: "nothing was published" };
         }
-        const prepared = await prepareLanguagePackages(languages, () => prepareReviewForDate(resolved.selectedDate));
+        const prepared = await prepareLanguagePackages(languages, () => prepareReviewForDate(resolved.selectedDate,{instagramKeywordReview}));
         return {
           ...prepared,
           requestedDate: resolved.requestedDate,

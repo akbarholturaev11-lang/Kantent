@@ -1,6 +1,6 @@
 import { confirmedPublishedFor, confirmedPublishedInAllLanguages } from "./published-evidence.mjs";
 import { requireFreshGitMain } from './git-freshness.mjs';
-import { requestedLanguages, prepareLanguagePackages } from "./bilingual-production.mjs";
+import { requestedLanguages, prepareLanguagePackages, prepareInstagramKeywordReview } from "./bilingual-production.mjs";
 import { languageEnvironment, languageSettings } from "./language-context.mjs";
 import { resolveTodayVideo } from "./resolve-production-date.mjs";
 import { isExpertRequest } from "./expert-format.mjs";
@@ -35,12 +35,15 @@ if (!input) {
   throw new Error("Foydalanish: npm run content:make -- today|YYYY-MM-DD|episode-ID [--language all|ru|tg]");
 }
 
-const args = process.argv.slice(3);
+const rawArgs=process.argv.slice(3);
+const instagramKeywordReview=rawArgs.includes("--instagram-dm-review");
+if(rawArgs.filter(a=>a==="--instagram-dm-review").length>1)throw Error("Duplicate --instagram-dm-review");
+const args=rawArgs.filter(a=>a!=="--instagram-dm-review");
 let selectedLanguage = process.env.HSK_CONTENT_LANGUAGE ?? "all";
 if (args.length) {
   if (args.length === 2 && args[0] === "--language") selectedLanguage = args[1];
   else if (args.length === 1 && args[0].startsWith("--language=")) selectedLanguage = args[0].slice(11);
-  else throw new Error("Only --language all|ru|tg is supported after the date/ID.");
+  else throw new Error("Only --language all|ru|tg and optional --instagram-dm-review are supported after the date/ID.");
 }
 const languages = requestedLanguages(selectedLanguage);
 
@@ -48,6 +51,7 @@ const sourceRevision = requireFreshGitMain();
 console.log('GitHub source verified:', sourceRevision.remoteMainSha);
 
 if (isExpertRequest(input)) {
+  if(instagramKeywordReview)throw Error("Instagram keyword review applies only to lessons, never Expert");
   const result=await prepareExpertReview(input,languages,(script,id,language)=>{
     const run=spawnSync(process.execPath,[path.join(PROJECT_ROOT,"scripts",script),id],{cwd:PROJECT_ROOT,stdio:"inherit",env:languageEnvironment(language)});
     if(run.error)throw run.error;if(run.status!==0)throw Error(script+" failed");
@@ -155,7 +159,10 @@ const result = await prepareLanguagePackages(languages, async (language) => {
   for (const [platform, exported] of Object.entries(status.platformPackages ?? {})) {
     console.log(`${platform}: ${exported.video}`);
   }
-  return { stage: "ready-for-review", motionKitTest, soundKitTest, reviewFolder: folder, status, sourceRevision };
+  const instagramReview=await prepareInstagramKeywordReview({requested:instagramKeywordReview,episode:renderedEpisode,
+    folder,runStage,readJson});
+  return { stage: instagramReview?.stage==="blocked"?"partial":"ready-for-review", motionKitTest, soundKitTest,
+    reviewFolder: folder, status, sourceRevision,...(instagramReview?{instagramKeywordReview:instagramReview}:{}) };
 });
 await writeJson(path.join(PROJECT_ROOT, "review", item.id, "languages-status.json"), { date: item.date, episodeId: item.id, ...result });
 console.log(JSON.stringify(result, null, 2));
