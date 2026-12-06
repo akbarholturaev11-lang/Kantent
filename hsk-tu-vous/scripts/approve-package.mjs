@@ -56,6 +56,7 @@ const scheduleErrors = validatePublicationSchedule(publicationIntent);
 if (scheduleErrors.length) throw new Error(scheduleErrors.join("; "));
 
 const { episode } = await getEpisode(id, { seed: false, requireEditorialReview:expertId });
+if(episode.ctaReviewOnly===true)throw Error("Isolated Instagram CTA candidate cannot be approved for publication.");
 const expert=episode.kind==="expert";
 const language=episode.languageCode==="tg-TJ"?"tg":"ru";
 const duplicateTargets=publicationIntent.platforms.filter(target=>expertDuplicateDestination(language,target.platform,target.accountId));

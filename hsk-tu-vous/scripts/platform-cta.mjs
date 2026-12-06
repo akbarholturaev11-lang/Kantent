@@ -15,6 +15,7 @@ export function instagramDmOffer(lab,episode){
      episode.kind==="expert"||episode.contentIdentity?.type!=="lesson"||
      variant?.deliveryMode!=="keyword-dm"||variant.copySource!=="platform"||
      variant.status!=="approved"||variant.automationVerified!==true||
+     (episode.ctaReviewOnly===true&&(variant.destinationVerified!==true||variant.publishingAuthorized!==false))||
      variant.keyword!=="HSK"||variant.offerId!==(lab.languageCode==="tg-TJ"?"hsk-ai-tg-instagram-hsk-dm-v1":"hsk-ai-ru-instagram-hsk-dm-v1"))
     return null;
   return variant;

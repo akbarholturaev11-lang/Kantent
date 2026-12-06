@@ -7,6 +7,7 @@ import { sha256 } from "./voice-checkpoint.mjs";
 import { spawnSync } from "node:child_process";
 import { readMediaDurationMs } from "./media-duration.mjs";
 import { assertCaptionsDoNotCrossBoundary } from "./voice-caption-boundary.mjs";
+import {hasCurrentImportedVoice} from "./voice-import-state.mjs";
 import { generatedVoicePath } from "./language-context.mjs";
 import {assertSeparateCtaReview} from "./platform-cta.mjs";
 import {assertUnpostedComparison} from "./publication-ledger.mjs";
@@ -16,6 +17,7 @@ import {
   FPS,
   getEpisode,
   narrationHash,
+  requireCurrentCta,
   PROJECT_ROOT,
   requireApprovedVoiceProfile,
   normalizeEpisode,
@@ -140,6 +142,11 @@ if (ctaCaptionEndMs > durationMs + 250) {
 let tiktokBaseScenes = null;
 if (platform) {
   const baseEpisode = await readJson(path.join(reviewDir(id), "episode.json"));
+  if(platform==="instagram"){
+    await requireCurrentCta(episode);
+    if(!await hasCurrentImportedVoice(baseEpisode,voiceProfile,{projectRoot:PROJECT_ROOT}))
+      throw Error("Instagram review needs a verified original lesson voice and cues; do not regenerate the body.");
+  }
   tiktokBaseScenes = baseEpisode.scenes;
   if (baseEpisode.captionSource !== "gemini-word-timestamps" || !baseEpisode.captions?.length || !baseEpisode.audioSrc) {
     throw new Error("TikTok review needs the existing verified lesson audio and word cues.");

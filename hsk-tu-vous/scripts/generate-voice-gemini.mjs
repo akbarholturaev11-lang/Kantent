@@ -1691,6 +1691,11 @@ if (!RESUME_FOLDER_NAME && !CLI_OPTIONS.includes("--resume") &&
   process.exit(0);
 }
 assertNoExpertSampleRepurchase(voiceProfile,EPISODE_ID);
+if(PLATFORM==="instagram"){
+  const base=await readJson(path.join(reviewDir(EPISODE_ID),"episode.json"));
+  if(!await hasCurrentImportedVoice(base,voiceProfile,{projectRoot:PROJECT_ROOT}))
+    throw Error("Instagram review needs a verified original lesson voice and cues before any provider call.");
+}
 const config = await loadVoiceEnvironment(voiceProfile);
 // Downstream import/render use system FFmpeg/FFprobe: prove they exist first.
 requireSystemMediaTools();

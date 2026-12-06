@@ -318,3 +318,14 @@ test("TJ Instagram candidate remains blocked until exact username reconciliation
  assert.ok(state.missing.includes("exact Instagram account username reconciliation"));
  assert.equal(getPlatformCtaStatus(tg,"instagram").copy,tg.offer.canonicalRussian);
 });
+
+test("isolated Instagram candidate cannot bypass account or review-only authorization",async()=>{
+ const {validateCtaEpisode}=await import("./cta-lab.mjs");
+ const root={...baseEpisode,languageCode:"ru-RU",contentIdentity:{type:"lesson"}};
+ const candidate=preparePlatformCtaDraft(root,lab,"instagram",{reviewOnly:true});
+ assert.equal(validateCtaEpisode(candidate,lab,{requireRegistration:false}).valid,true);
+ for(const change of [{destinationVerified:false},{publishingAuthorized:true},{automationVerified:false}]){
+  const altered=structuredClone(lab);Object.assign(altered.platformVariants.instagram.reviewVariant,change);
+  assert.equal(validateCtaEpisode(candidate,altered,{requireRegistration:false}).valid,false);
+ }
+});

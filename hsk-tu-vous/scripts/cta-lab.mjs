@@ -336,6 +336,8 @@ export function validateCtaEpisode(
     errors.push("CTA lab language must match the episode language.");
   const ending = episode.ctaEnding === undefined ? null : ctaEndingByKind(lab, episode.ctaEnding);
   const dm=instagramDmOffer(lab,episode);
+  if(episode.ctaReviewOnly===true&&!dm)
+    errors.push("Isolated Instagram review requires the verified non-publishable locale-specific candidate.");
   if (episode.ctaEnding !== undefined) {
     // Owner rule 2026-11-09: advertisement / serial-part endings are checked
     // against their approved copy and cue visuals, not the download CTA.
