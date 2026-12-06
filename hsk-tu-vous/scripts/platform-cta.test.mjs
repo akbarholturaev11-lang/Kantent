@@ -352,6 +352,9 @@ test("RU/TJ shared private-message candidate has one creative source and separat
   const bad=structuredClone(selected);bad.platformVariants.instagram.reviewVariant.destinations.facebook.active=false;
   assert.equal(getPlatformCtaStatus(bad,"facebook",{reviewOnly:true}).readyForDraft,false);
   assert.equal(getPlatformCtaStatus(bad,"instagram",{reviewOnly:true}).readyForDraft,false);
+  const mismatch=structuredClone(selected);
+  mismatch.platformVariants.instagram.reviewVariant.destinations.facebook.accountId=ig.accountEvidence.accountId;
+  assert.equal(getPlatformCtaStatus(mismatch,"facebook",{reviewOnly:true}).readyForDraft,false);
   assert.equal(getPlatformCtaStatus(selected,"facebook").copy,selected.offer.canonicalRussian);
  }
 });

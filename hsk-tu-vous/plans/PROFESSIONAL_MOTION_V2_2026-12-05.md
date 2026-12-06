@@ -262,3 +262,6 @@ Motion V1/V2 SHALL retain identical scenario, original voice, CTA variant, asset
 
 ## Workflow follow-up
 - Owner-authorized staged rollout only; keep V1 rollback available. Measure actual platform retention and format-specific goal metrics only after separately approved publication; archive when implementation and owner acceptance are verified.
+
+## Owner M1 scope amendment (2026-12-06)
+Facebook RU/TJ configured the HSK comment-to-private-message rules too. Reuse one existing locale-specific CTA reviewVariant, one voice/cue timeline and exact same MP4 for Instagram/Facebook; neutral private-message copy, no named messaging service. Independently validate canonical account/automation IDs, delivery evidence, links, post approvals and metrics. Facebook rules verified active but no observed sends yet. Existing explicit Instagram review option is the shared media-owner path, not a second renderer. Preserve YouTube/TikTok/Threads, format endings, history, existing authorization and M4 deferral. Actual media/owner acceptance and safe production promotion remain open.

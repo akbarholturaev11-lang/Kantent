@@ -359,3 +359,18 @@ test("future verified Instagram HSK registration isolates offer and metric from 
  const blocked=structuredClone(lab);blocked.platformVariants.instagram.automationVerified=false;
  assert.equal(validateCtaEpisode(ep,blocked,{requireRegistration:false}).valid,false);
 });
+
+test("shared private-message registration keeps per-platform native readbacks separate",async()=>{
+ const {preparePlatformCtaDraft}=await import("./platform-cta.mjs");
+ const lab=fresh(),root={...episodeFor(lab,"shared-message-fixture"),languageCode:"ru-RU",contentIdentity:{type:"lesson"}};
+ const episode=preparePlatformCtaDraft(root,lab,"instagram",{reviewOnly:true});
+ const {record}=register(lab,episode,{formatId:"instagram-hsk-keyword-dm",keyword:"HSK"});
+ assert.equal(record.offerId,"hsk-ai-ru-shared-private-message-v1");
+ const ig=readback(lab,record,{platform:"instagram",hskCommenters:7});
+ lab.readbacks.push(ig);
+ const fb=readback(lab,record,{platform:"facebook",hskCommenters:3,deliveredDms:null,linkClicks:null});
+ assert.equal(ig.primaryMetricValue,7);
+ assert.equal(fb.primaryMetricValue,3);
+ assert.equal(fb.platform,"facebook");
+ assert.throws(()=>readback(lab,record,{platform:"youtube"}),/requires Instagram or Facebook/);
+});

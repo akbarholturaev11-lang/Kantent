@@ -1,4 +1,5 @@
 import { ctaEndingByKind, validateCtaEndings } from "./cta-endings.mjs";
+import { zernioTargetAccount } from "./video-credentials.mjs";
 
 export const CTA_PLATFORMS = Object.freeze([
   "instagram", "youtube", "tiktok", "facebook",
@@ -22,6 +23,10 @@ export function sharedPrivateMessageEvidence(lab,platform){
     !["exact","word"].includes(e.matchMode)||!(/^[a-f0-9]{24}$/).test(e.accountId??"")||
     !(/^[a-f0-9]{24}$/).test(e.automationId??"")||
     e.downloadUrl!=="https://hskai.app/download?utm_source="+platform+"&utm_medium=social&utm_campaign=bio")return null;
+ try{
+   const target=zernioTargetAccount(lab.languageCode==="tg-TJ"?"tg":"ru",platform,{});
+   if(e.accountId!==target.accountId||String(e.username).replace(/^@/,"").toLowerCase()!==target.expectedUsername.replace(/^@/,"").toLowerCase())return null;
+ }catch{return null;}
  return e;
 }
 export function instagramDmOffer(lab,episode){
@@ -171,6 +176,8 @@ export function getPlatformCtaStatus(lab, platform,{reviewOnly=false}={}) {
   if(reviewOnly&&!evidence)missing.push("exact account-specific HSK rule and link");
   if(reviewOnly&&(!sharedPrivateMessageEvidence(lab,"instagram")||!sharedPrivateMessageEvidence(lab,"facebook")))
     missing.push("both shared destinations must have independently verified configuration");
+  if(reviewOnly&&(variant.offerId!==sharedPrivateMessageOfferId(lab)||variant.publishingAuthorized!==false))
+    missing.push("shared private-message review-only offer identity");
   if(reviewOnly&&(/\b(?:direct|messenger|instagram|facebook)\b/i.test([text,template.headline,template.screenCaption,...(template.visualBeats??[]).map(b=>[b.hero,b.meaning,b.syncCueText].join(" "))].join(" "))))
     missing.push("platform-neutral private-message creative");
   return {

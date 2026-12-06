@@ -48,14 +48,20 @@ export async function prepareInstagramKeywordReview({requested=false,episode,fol
     if(status.stage!=="rendered-pending-owner-approval"||status.platform!=="instagram"||
       status.ctaReviewOnly!==true||status.publicationAuthorized!==false||
       !/^[a-f0-9]{64}$/.test(status.videoSha256??"")||!/^[a-f0-9]{64}$/.test(status.postSha256??"")||
-      !/^[a-f0-9]{64}$/.test(status.ctaReviewBaseHash??""))
+      !/^[a-f0-9]{64}$/.test(status.ctaReviewBaseHash??"")||
+      status.sharedMediaOwner!=="instagram"||
+      !["instagram","facebook"].every(target=>status.sharedReviewTargets?.[target]?.publicationAuthorized===false&&
+        /^[a-f0-9]{24}$/.test(status.sharedReviewTargets[target].accountId??"")&&
+        /^[a-f0-9]{24}$/.test(status.sharedReviewTargets[target].automationId??"")&&
+        status.sharedReviewTargets[target].videoSha256===status.videoSha256)||
+      status.sharedReviewTargets.instagram.accountId===status.sharedReviewTargets.facebook.accountId||
+      status.sharedReviewTargets.instagram.automationId===status.sharedReviewTargets.facebook.automationId)
       throw Error("Instagram candidate did not return an isolated hash-bound review");
     const files={video:path.join(candidateFolder,"video.mp4"),postText:path.join(candidateFolder,"post.md"),
         subtitles:path.join(candidateFolder,"captions.srt"),cover:path.join(candidateFolder,"cover.jpg")};
     // One media artifact, two future destinations; never prepare/render a
     // second Facebook take and never add this candidate to active exports.
     return {...safety,stage:"ready-for-isolated-review",status,files,
-      sharedReviewTargets:{instagram:{video:files.video,videoSha256:status.videoSha256,publicationAuthorized:false},
-        facebook:{video:files.video,videoSha256:status.videoSha256,publicationAuthorized:false}}};
+      sharedReviewTargets:Object.fromEntries(["instagram","facebook"].map(target=>[target,{...status.sharedReviewTargets[target],video:files.video}]))};
   }catch(error){return {...safety,stage:"blocked",reason:error.message};}
 }

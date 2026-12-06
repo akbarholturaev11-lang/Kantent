@@ -184,7 +184,13 @@ await writeJson(path.join(folder, "status.json"), {
   platform,
   publicationAuthorized: false,
   ...(platform==="instagram"?{ctaReviewOnly:true,ctaReviewBaseHash:episode.ctaReviewBaseHash,
-    sharedReviewPlatforms:["instagram","facebook"],sharedMediaOwner:"instagram"}:{}),
+    sharedReviewPlatforms:["instagram","facebook"],sharedMediaOwner:"instagram",
+    sharedReviewTargets:Object.fromEntries(["instagram","facebook"].map(target=>{
+      const state=getPlatformCtaStatus(lab,target,{reviewOnly:true});
+      if(!state.readyForDraft)throw Error("Shared private-message destination configuration changed");
+      return [target,{accountId:state.accountEvidence.accountId,automationId:state.accountEvidence.automationId,
+        deliveryVerified:state.deliveryVerified,publicationAuthorized:false,videoSha256}];
+    }))}:{}),
   ctaExperimentId: episode.ctaExperiment.id,
   ctaRuleVersion: ctaValidation.ruleVersion,
   contentHash: episodeContentHash(episode),
