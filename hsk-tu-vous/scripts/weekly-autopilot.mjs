@@ -11,6 +11,7 @@
  *        for scripts/codex-local-video-publish.mjs under the standing approval
  */
 import fs from "node:fs";
+import {createHash} from "node:crypto";
 import { assertCoverBytes } from "./zernio-publication-core.mjs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -52,10 +53,41 @@ export function nextWeekStart(today) {
   return date;
 }
 
-function sharedPrivateMessageManualOnly(root,item,language,platform){
+function usesSharedPrivateMessage(root,item,language,platform){
   if(!["instagram","facebook"].includes(platform)||contentTypeOf(item)!=="lesson")return false;
   const lab=tryJson(path.join(root,"content",...(language==="tg"?["locales","tg"]:[]),"cta-lab.json"));
   return lab?.platformVariants?.instagram?.reviewVariant?.productionEnabled===true;
+}
+/** Resolve the existing shared export registry, not a second media system.
+ * Only the canonical common MP4 is eligible. Local dispatch independently
+ * revalidates the full review and exact archived approval. */
+function sharedWeeklyPackage(root,id,language,platform){
+  const base=packageDir(root,id,language,"instagram"),status=readJson(path.join(base,"status.json"));
+  const packages=status.platformPackages,ig=packages?.instagram,fb=packages?.facebook;
+  const sha=f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+  const media=path.join(base,"instagram");
+  const video=path.join(media,"video.mp4"),captions=path.join(media,"captions.srt"),cover=path.join(media,"cover.jpg");
+  if(status.sharedPrivateMessageProduction!==true||
+     !["rendered-pending-owner-approval","owner-approved-for-zernio-publishing","zernio-publication-partial","zernio-scheduled","zernio-published","zernio-publication-processing"].includes(status.stage)||
+     !ig||!fb||ig.sharedMediaOwner!=="instagram"||fb.sharedMediaOwner!=="instagram"||
+     ig.ctaExperimentId===fb.ctaExperimentId||
+     !["videoSha256","coverSha256","captionsSha256"].every(k=>/^[a-f0-9]{64}$/.test(ig[k]??"")&&ig[k]===fb[k])||
+     sha(video)!==ig.videoSha256||sha(captions)!==ig.captionsSha256||sha(cover)!==ig.coverSha256)
+    throw Error("Current common Instagram/Facebook preview is required; never fall back to the old profile-link video");
+  for(const p of ["instagram","facebook"]){
+    const row=packages[p],folder=path.join(base,p);
+    const post=path.join(folder,"post.md"),episode=path.join(folder,p==="instagram"?"production-episode.json":"episode.json");
+    const route=readJson(path.join(root,"content","publication-destinations.json")).videoDestinations?.[language]?.platforms?.[p];
+    if(row.platform!==p||row.accountId!==route?.verifiedAccountId||
+       row.baseContentHash!==status.contentHash||sha(post)!==row.postSha256)
+      throw Error("Shared destination preview or exact account changed: "+p);
+    const value=readJson(episode);
+    if(value.id!==id||value.contentIdentity?.language!==language||value.ctaPlatform!==p||
+       value.ctaSharedPrivateMessage!==true||value.ctaReviewOnly===true||value.ctaExperiment?.id!==row.ctaExperimentId)
+      throw Error("Shared destination episode metadata changed: "+p);
+  }
+  const folder=path.join(base,platform);
+  return {folder,episode:path.join(folder,platform==="instagram"?"production-episode.json":"episode.json"),post:path.join(folder,"post.md")};
 }
 /** Package folder of a language/platform: review/<id>[/<lang>] for lessons,
  * review/promos/<id>/<lang> for advertisements (promo-production.mjs layout). */
@@ -127,12 +159,13 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
             const scheduled = ledger.find((r) => r.content?.id === item.id && r.content?.language === language && r.platform === platform && r.accountId===spec.verifiedAccountId);
             let coverReady=false,coverBlocker=null;
             try {reviewedCoverIdentity(root,item.id,language,platform);coverReady=true;} catch(error) {coverBlocker=error.message;}
-            const sharedManual=sharedPrivateMessageManualOnly(root,item,language,platform);
+            const sharedActive=usesSharedPrivateMessage(root,item,language,platform);
             const base=packageDir(root,item.id,language,"instagram"),rootStatus=tryJson(path.join(base,"status.json"));
             const sharedReady=rootStatus?.platformPackages?.[platform]?.sharedMediaOwner==="instagram";
-            return { platform, account: spec.account, auto: spec.zernioPublishingAuthorized === true && spec.weeklyStandingApproval!==false&&!sharedManual,
-              stage: sharedManual?(sharedReady?rootStatus.stage:"shared-preview-required"):(tryJson(path.join(dir,"status.json"))?.stage??null),
-              video: sharedManual?(sharedReady&&fs.existsSync(path.join(base,"instagram","video.mp4"))):fs.existsSync(path.join(dir,"video.mp4")),
+            return { platform, account: spec.account, auto: spec.zernioPublishingAuthorized === true && spec.weeklyStandingApproval!==false,
+              ...(sharedActive?{requiresSharedExactApprovalArchive:true}:{}),
+              stage: sharedActive?(sharedReady?rootStatus.stage:"shared-preview-required"):(tryJson(path.join(dir,"status.json"))?.stage??null),
+              video: sharedActive?(sharedReady&&fs.existsSync(path.join(base,"instagram","video.mp4"))):fs.existsSync(path.join(dir,"video.mp4")),
               scheduledFor: scheduledFor(date, autopilot.publishTimes.default[language]),
               coverReady, coverBlocker, coverSha256:scheduled?.coverSha256??null, coverDelivery:scheduled?.coverDelivery??null,
               zernioPostId: scheduled?.zernioPostId ?? null };
@@ -158,12 +191,13 @@ export function postJson({ root = ROOT, date, language, platform }) {
   const autopilot = readJson(path.join(root, "content", "weekly-autopilot.json"));
   const item = calendar.items.find((entry) => entry.date === date);
   if (!item) throw Error(`no calendar item on ${date}`);
-  if(sharedPrivateMessageManualOnly(root,item,language,platform))throw Error("Shared private-message rollout requires exact owner approval, not weekly standing approval");
+  const shared=usesSharedPrivateMessage(root,item,language,platform);
   const dir = packageDir(root, item.id, language, platform);
-  const text = fs.readFileSync(path.join(dir, "post.md"), "utf8");
+  const files=shared?sharedWeeklyPackage(root,item.id,language,platform):{post:path.join(dir,"post.md"),episode:path.join(dir,"episode.json")};
+  const text = fs.readFileSync(files.post, "utf8");
   const footer = /\n\n(?:Тема|Мавзӯъ):/u.exec(text);
   const content = (footer ? text.slice(0, footer.index) : text).trim();
-  const episode = readJson(path.join(dir, "episode.json"));
+  const episode = readJson(files.episode);
   const settings = platform === "instagram" ? { shareToFeed: true, isAiGenerated: true }
     : platform === "youtube" ? { title: String(episode.title ?? item.topic ?? item.id).slice(0, 100), visibility: "public", madeForKids: false, containsSyntheticMedia: true }
       : platform === "tiktok" ? { tiktokSettings: { privacy_level: "PUBLIC_TO_EVERYONE", allow_comment: true, allow_duet: false, allow_stitch: false,
@@ -171,6 +205,28 @@ export function postJson({ root = ROOT, date, language, platform }) {
         : {};
   const coverIdentity = reviewedCoverIdentity(root,item.id,language,platform);
   return { content, ...settings, ...coverIdentity, scheduledFor: scheduledFor(date, autopilot.publishTimes.default[language]) };
+}
+
+/** Build the exact two-target intent for the EXISTING content:approve
+ * command. Read-only. The weekly agent invokes approval only after every
+ * standing QA gate has actually passed, never merely from this proposal. */
+export function sharedWeeklyApprovalIntent({root=ROOT,date,language,now=Date.now()}){
+  const autopilot=readJson(path.join(root,"content","weekly-autopilot.json"));
+  if(autopilot.enabled!==true||autopilot.approval?.standingOwnerApproval!==true)
+    throw Error("Existing weekly standing approval is disabled");
+  const calendar=readJson(path.join(root,"content","calendar.json"));
+  const item=calendar.items.find(x=>x.date===date);
+  if(!item||!usesSharedPrivateMessage(root,item,language,"instagram"))
+    throw Error("No active shared lesson on this calendar date");
+  const routes=readJson(path.join(root,"content","publication-destinations.json")).videoDestinations?.[language]?.platforms;
+  const platforms=["instagram","facebook"].map(platform=>{
+    const post=postJson({root,date,language,platform}),route=routes[platform];
+    if(Date.parse(post.scheduledFor)<=now)throw Error("Weekly shared exact preview time is not in the future");
+    return {platform,accountId:route.verifiedAccountId,accountName:route.account,caption:post.content,scheduledFor:post.scheduledFor,
+      ...(platform==="instagram"?{instagramSettings:{shareToFeed:post.shareToFeed,isAiGenerated:post.isAiGenerated}}:{})};
+  });
+  return {episodeId:item.id,language,publicationIntent:{mode:"scheduled",timezone:"Asia/Shanghai",platforms},publicationAuthorized:false,
+    nextAction:"After actual weekly QA and exact account readback, record this intent with existing content:approve; then use existing post-json and local publisher. This proposal does not approve or post."};
 }
 
 /** Whether the owner-approved OpenRouter voice fallback is configured (names only; values are never read out). */
@@ -223,11 +279,14 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       const calendar=read("calendar.json");
       const proposed=reserveExpertSlot({calendar,policy:read("creative-formats.json").expertPolicy,autopilot:read("weekly-autopilot.json"),destinations:read("publication-destinations.json").videoDestinations,languages:read("languages.json").defaultProductionLanguages,dates:[date],ledger:tryJson(path.join(ROOT,"content/feedback/publications.json"))?.records??[],schedule:scheduledFor},{id,date,evidence,ownerWording:evidence.ownerWording});
       console.log(JSON.stringify(proposed,null,2)); // proposed canonical update only; no writes or provider calls
+    } else if(command==="shared-approval-intent"){
+      const [date,language]=args;
+      console.log(JSON.stringify(sharedWeeklyApprovalIntent({date,language}),null,2));
     } else if (command === "post-json") {
       const [date, language, platform, out] = args;
       const body = postJson({ date, language, platform });
       fs.writeFileSync(out, JSON.stringify(body, null, 1));
       console.log(`${out}: ${language}/${platform} ${body.scheduledFor}`);
-    } else throw Error("usage: plan [--week-start YYYY-MM-DD] [--json] | expert-duplicates | post-json <date> <language> <platform> <out.json>");
+    } else throw Error("usage: plan [--week-start YYYY-MM-DD] [--json] | expert-duplicates | shared-approval-intent <date> <language> | post-json <date> <language> <platform> <out.json>");
   } catch (error) { console.error(`AUTOPILOT: ${error.message}`); process.exitCode = 1; }
 }

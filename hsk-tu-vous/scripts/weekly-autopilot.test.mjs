@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {createHash} from "node:crypto";
-import { scheduledFor, nextWeekStart, packageDir, postJson, voiceFallbackReady } from "./weekly-autopilot.mjs";
+import { scheduledFor, nextWeekStart, packageDir, postJson, voiceFallbackReady, sharedWeeklyApprovalIntent } from "./weekly-autopilot.mjs";
 
 test("scheduledFor converts audience local time into the +08:00 calendar zone", () => {
   assert.equal(scheduledFor("2026-11-23", { localTime: "16:00", timezone: "Europe/Moscow" }), "2026-11-23T21:00:00+08:00");
@@ -105,4 +105,35 @@ test("existing weekly plan proposes only a delayed identical RU Expert duplicate
  assert.deepEqual(expertDuplicateProposals({...args,records:[{...primary,content:{...primary.content,type:"lesson"}}]}),[]);
  assert.deepEqual(expertDuplicateProposals({...args,now:Date.parse("2026-12-07T00:00:00Z")}),[]);
  assert.deepEqual(expertDuplicateProposals({...args,records:[primary,{...primary,accountId:config.platforms.instagram.verifiedAccountId}]}),[]);
+});
+
+test("active shared weekly lesson uses one MP4 and two exact approval targets; no legacy fallback",()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),"autopilot-shared-"));
+ try{
+  const write=(rel,data)=>{const file=path.join(root,rel);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,typeof data==="string"||Buffer.isBuffer(data)?data:JSON.stringify(data));};
+  const routes=JSON.parse(fs.readFileSync(new URL("../content/publication-destinations.json",import.meta.url),"utf8"));
+  write("content/publication-destinations.json",routes);
+  write("content/cta-lab.json",{platformVariants:{instagram:{reviewVariant:{productionEnabled:true}}}});
+  write("content/calendar.json",{items:[{id:"ep",date:"2099-12-07",contentType:"lesson"}]});
+  write("content/weekly-autopilot.json",{enabled:true,approval:{standingOwnerApproval:true},publishTimes:{default:{ru:{localTime:"16:00",timezone:"Europe/Moscow"}}}});
+  const args={root,date:"2099-12-07",language:"ru"},base="review/ep/",hash=x=>createHash("sha256").update(x).digest("hex");
+  const video=Buffer.from("synthetic video"),captions=Buffer.from("synthetic captions"),cover=Buffer.from([255,216,255,192,0,11,8,7,128,4,56,1,1,17,0,255,217]);
+  write(base+"video.mp4","OLD PROFILE LINK");
+  write(base+"instagram/video.mp4",video);write(base+"instagram/captions.srt",captions);write(base+"instagram/cover.jpg",cover);
+  const packages={};
+  for(const p of ["instagram","facebook"]){
+   const post="HSK in comments\n\nТема: fixture\nПлатформа: "+p+"\n",id="fixture-"+p;
+   write(base+p+"/post.md",post);
+   write(base+p+"/"+(p==="instagram"?"production-episode.json":"episode.json"),{id:"ep",contentIdentity:{language:"ru"},ctaPlatform:p,ctaSharedPrivateMessage:true,ctaExperiment:{id}});
+   packages[p]={platform:p,sharedMediaOwner:"instagram",accountId:routes.videoDestinations.ru.platforms[p].verifiedAccountId,baseContentHash:"fixture",ctaExperimentId:id,videoSha256:hash(video),captionsSha256:hash(captions),coverSha256:hash(cover),postSha256:hash(post)};
+  }
+  write(base+"status.json",{stage:"rendered-pending-owner-approval",sharedPrivateMessageProduction:true,contentHash:"fixture",platformPackages:packages});
+  const intent=sharedWeeklyApprovalIntent({...args,now:0});
+  assert.equal(intent.publicationAuthorized,false);assert.equal(intent.publicationIntent.platforms.length,2);
+  assert.notEqual(intent.publicationIntent.platforms[0].accountId,intent.publicationIntent.platforms[1].accountId);
+  for(const p of ["instagram","facebook"]){const body=postJson({...args,platform:p});assert.equal(body.content,"HSK in comments");assert.equal(body.coverSha256,hash(cover));}
+  write(base+"instagram/video.mp4","tampered");
+  assert.throws(()=>postJson({...args,platform:"facebook"}),/Current common/);
+  assert.throws(()=>postJson({...args,platform:"instagram"}),/Current common/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
