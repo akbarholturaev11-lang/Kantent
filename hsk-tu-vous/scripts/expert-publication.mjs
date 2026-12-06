@@ -18,7 +18,7 @@ export function expertDuplicateApprovalFilename(contentVersionId,platform,accoun
  return contentVersionId+"-"+platform+"-"+accountId+".json";
 }
 export function assertExpertPublicationIntent({episode,intent,packages,destinations,preview,calendar,records=[],now=Date.now()}){
- if(episode.kind!=="expert"||episode.contentIdentity?.type!=="expert"||episode.contentIdentity?.id!==episode.id||!["ru","tg"].includes(episode.contentIdentity?.language)||!SHA.test(episode.contentIdentity.sourceHash??"")||intent?.mode!=="scheduled"||intent.timezone!=="Asia/Shanghai"||!Array.isArray(intent.platforms)||intent.platforms.length<1||intent.platforms.length>4)throw Error("Expert requires exact scheduled owner preview, never an unassigned immediate post");
+ if(episode.kind!=="expert"||episode.contentIdentity?.type!=="expert"||episode.contentIdentity?.id!==episode.id||!["ru","tg"].includes(episode.contentIdentity?.language)||!SHA.test(episode.contentIdentity.sourceHash??"")||intent?.mode!=="scheduled"||intent.timezone!=="Asia/Shanghai"||!Array.isArray(intent.platforms)||intent.platforms.length<1||intent.platforms.length>(episode.contentIdentity.language==="ru"?5:4))throw Error("Expert requires exact scheduled owner preview, never an unassigned immediate post");
  const errors=validatePublicationSchedule(intent,now),seen=new Set();
  for(const target of intent.platforms){
   errors.push(...validatePublicationTarget(target));

@@ -116,7 +116,10 @@ export function prepareExportEpisodes(base, lab) {
   sharedRenderRanges(base);
   const registrations = [];
   const episodes = {};
-  const sharedPlatforms=[...SHARED_VOICE_PLATFORMS,
+  const sharedProduction=sharedPrivateMessageProductionEnabled(lab,base);
+  // Keep the legacy internal base used by the YouTube shared-voice renderer,
+  // but do not render a second, obsolete Facebook ending in the active lesson route.
+  const sharedPlatforms=[...SHARED_VOICE_PLATFORMS.filter(p=>!sharedProduction||p!=="facebook"),
     ...(reviewPlatforms.includes("threads") && base.ctaEnding!==undefined ? ["threads"]:[])];
   for (const platform of sharedPlatforms) {
     const platformStatus = getPlatformCtaStatus(lab, platform);

@@ -15,6 +15,7 @@ import { confirmedPublishedFor, confirmedPublishedInAllLanguages } from "./publi
 import { resolveTodayVideo } from "./resolve-production-date.mjs";
 import { platformPackagePaths,requirePlatformPackage } from "./platform-exports.mjs";
 import {readCtaLab} from "./cta-lab.mjs";
+import {sharedPrivateMessageProductionEnabled} from "./platform-cta.mjs";
 import { verifyVideoCover } from "./video-cover.mjs";
 import {validateThreadsVideoProbe} from "./zernio-publication-core.mjs";
 import { PROJECT_ROOT, readJson, readStatus, reviewDir, safeId } from "./lib.mjs";
@@ -138,7 +139,8 @@ async function verifyReviewPackage(episodeId, language, platform) {
     if(stored.platformPackages[platform].sharedMediaOwner||
        lab.platformVariants.instagram.reviewVariant?.productionEnabled===true){
       const base=await readJson(path.join(reviewDir(episodeId),"episode.json"));
-      paths=await requirePlatformPackage(base,stored,platform,{lab,requireCover:true});
+      if(stored.platformPackages[platform].sharedMediaOwner||sharedPrivateMessageProductionEnabled(lab,base))
+        paths=await requirePlatformPackage(base,stored,platform,{lab,requireCover:true});
     }
   }
   const coverSha256 = await verifyVideoCover(paths.cover, stored.platformPackages[platform].coverSha256);

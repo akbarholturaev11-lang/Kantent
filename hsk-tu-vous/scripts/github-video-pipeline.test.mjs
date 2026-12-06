@@ -67,6 +67,9 @@ test("review verifier stages every mapped RU/TJ video destination and excludes T
     const coverSha256 = createHash("sha256").update(cover).digest("hex");
     for (const language of ["ru", "tg"]) {
       await withLanguage(language, async () => {
+        // Synthetic non-lesson fixture: common CTA migration is lesson-only.
+        await fs.mkdir(reviewDir(id),{recursive:true});
+        await fs.writeFile(path.join(reviewDir(id),"episode.json"),JSON.stringify({id,languageCode:language==="ru"?"ru-RU":"tg-TJ",contentIdentity:{id,type:"advertisement",language}}));
         const platformPackages = {};
         for (const platform of enabledVideoPlatforms(language)) {
           const files = platformPackagePaths(id, platform);

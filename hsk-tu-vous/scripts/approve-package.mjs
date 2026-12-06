@@ -36,7 +36,7 @@ if (
   publicationIntent.timezone !== "Asia/Shanghai" ||
   !Array.isArray(publicationIntent.platforms) ||
   publicationIntent.platforms.length < 1 ||
-  publicationIntent.platforms.length > (expertId?4:2)
+  publicationIntent.platforms.length > (expertId?5:2)
 )
   throw new Error("Zernio publication intent maydoni noto‘g‘ri.");
 const selectedPlatforms = new Set();

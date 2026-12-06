@@ -285,7 +285,7 @@ export const createServer = () => {
       mode: z.enum(["now", "scheduled"]),
       timezone: z.literal("Asia/Shanghai"),
       scheduledFor: z.iso.datetime({ offset: true }).optional(),
-      platforms: z.array(publicationTargetSchema).min(1).max(4),
+      platforms: z.array(publicationTargetSchema).min(1).max(5),
     })
     .superRefine((intent, context) => {
       const platforms = intent.platforms.map((target) => target.platform);
@@ -1285,7 +1285,12 @@ export const createServer = () => {
         return {
           canonicalSource: "content/cta-lab.json",
           variants: (platform ? [platform] : CTA_PLATFORMS).map(
-            (name) => getPlatformCtaStatus(lab, name),
+            (name) => {
+              const state=getPlatformCtaStatus(lab,name);
+              if(["instagram","facebook"].includes(name)&&lab.platformVariants.instagram.reviewVariant?.productionEnabled===true)
+                return {...state,lesson:{...getPlatformCtaStatus(lab,name,{reviewOnly:true}),productionEnabled:true,publicationRequiresExactReview:true},note:"Default fields describe the legacy/internal or non-lesson route; lesson fields describe the active common private-message creative."};
+              return state;
+            },
           ),
           note: "The normal render produces every authorized language-matched destination package: shared-voice platforms reuse one lesson render and receive cue-synced CTA endings; TikTok keeps its dedicated spoken AI-install-help ending with hskai.app on every new video type. Each destination is bound to its exact exported file, CTA registration and owner-approved preview. Telegram receives text updates only.",
         };
@@ -1834,7 +1839,7 @@ export const createServer = () => {
 
   server.registerTool("approve_expert_video_package",{
     title:"Approve exact Expert preview (no upload)",
-    description:"Only after explicit owner approval of every displayed Expert video/cover/caption/account/time hash. Expert gates remain disabled until integration QA. No standing weekly approval, no API upload.",
+    description:"Only after explicit owner approval of every displayed Expert video/cover/caption/account/time hash. Expert route is enabled; actual voice, reservation and exact preview must pass QA before publishing. No standing weekly approval, no API upload.",
     inputSchema:z.object({contentId:z.string().regex(/^expert-[a-z0-9-]+$/),language:z.enum(["ru","tg"]),publicationIntent:publicationIntentSchema,exactExpertPreview:z.record(z.string(),z.object({contentVersionId:z.string(),endingPolicy:z.literal("no-cta"),contentHash:z.string(),baseContentHash:z.string(),videoSha256:z.string(),postSha256:z.string(),captionsSha256:z.string(),coverSha256:z.string(),caption:z.string(),accountId:z.string(),scheduledFor:z.string()}))}),
   },async({contentId,language,publicationIntent,exactExpertPreview})=>withToolErrors(()=>withLanguage(language,async()=>{
     const {episode}=await getEpisode(contentId,{seed:false,requireEditorialReview:true});
@@ -1895,7 +1900,7 @@ export const createServer = () => {
         "After an owner-approved Zernio create/schedule call succeeds, records the returned post ID, account, URL, status, and scheduled time in the dated review package. It never calls Zernio or publishes by itself. Use the same post ID to update a scheduled/processing result later; do not record a new ID for the same package/platform/account.",
       inputSchema: z.object({
         date: dateSchema,
-        platforms: z.array(publicationResultSchema).min(1).max(4),
+        platforms: z.array(publicationResultSchema).min(1).max(5),
       }),
     },
     async ({ date, platforms }) =>
