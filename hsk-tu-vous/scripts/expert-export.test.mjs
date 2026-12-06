@@ -14,7 +14,8 @@ test("five identical RU CTA-free packages, zero experiments, cover from real sho
  assert.notEqual(expertExportIdentity({...base,title:"changed"}).contentVersionId,identity.contentVersionId);
  assert.throws(()=>prepareExportEpisodes({...base,cta:"bad"},null));
  assert.equal(planVideoCover(base).background,base.scenes[0].expertShots[0].assetPath);
- await assert.rejects(requireApprovedPlatformPackages(base,{},{}),/disabled/);
+ // The owner enabled the route; an absent exact approval must still fail.
+ await assert.rejects(requireApprovedPlatformPackages(base,{},{}),/Expert approval identity is stale/);
 });
 test("shared renderer invokes one master render and copies exact bytes to each platform",async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),"expert-export-"));
