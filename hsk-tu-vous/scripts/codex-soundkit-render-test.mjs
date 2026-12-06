@@ -13,30 +13,9 @@ import {compileSoundKitCuePlan} from "./sound-kit-cue-plan.mjs";
 import {makeSoundKitRenderPlan} from "./sound-kit-render-plan.mjs";
 import {assertCueTimelineMatches} from "./cue-timeline.mjs";
 import {buildCaptionSections} from "./caption-utils.mjs";
-import {assertMotionKitCuePlanMatches} from "./motion-kit-cue-plan.mjs";
 import {checkMix} from "./mix-check.mjs";
 import {assertUnpostedComparison} from "./publication-ledger.mjs";
 import visualSystem from "../content/visual-system.json" with {type:"json"};
-
-/**
- * The shared review render stores its validated MotionKit plan only when it
- * ran with the explicit HSK_AI_MOTION_KIT_REVIEW=1 opt-in. A P4 preview of a
- * shared-voice platform reuses that exact plan under the same opt-in, so the
- * TEST preview differs from the review package by its sound track alone.
- */
-export async function loadReviewMotionKitPlan({root,platform,episode,timeline,
-  env=process.env,readFile=fs.readFile,separateVoice=false}) {
-  if((env.HSK_AI_MOTION_KIT_REVIEW??"0")!=="1"||platform==="tiktok"||separateVoice)return null;
-  let plan;
-  try{plan=JSON.parse(await readFile(path.join(root,"motion-kit-cue-plan.json"),"utf8"))}
-  catch(e){
-    if(e.code==="ENOENT")
-      throw Error("SoundKit P4 MotionKit opt-in needs the review render's motion-kit-cue-plan.json");
-    throw e;
-  }
-  assertMotionKitCuePlanMatches(episode,timeline,plan);
-  return plan;
-}
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const PUBLIC=path.join(ROOT,"public");

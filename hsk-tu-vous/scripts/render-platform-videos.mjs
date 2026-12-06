@@ -368,6 +368,8 @@ export function comparisonDestination(base,platform,registered) {
 /** Shared exact voice/timeline resolver for motion and isolated sound review.
  * Caller independently guards the locale-wide publication history. */
 export async function loadRegisteredReviewVoice(base,status,platform){
+  if(status?.stage!=="rendered-pending-owner-approval"||status.contentHash!==episodeContentHash(base))
+    throw Error("Comparison requires exact pending root review identity");
   const root=reviewDir(base.id);
   const route=comparisonDestination(base,platform,status.platformPackages?.[platform]);
   const variantRoot=route.variant?path.join(root,route.mediaOwner??platform):root;
@@ -486,7 +488,15 @@ export async function renderReviewMotionComparison(id,{checkOnly=false,platform=
     objectiveAudioPeakPassed:results.every(r=>r.audioMix.ok),
     motionKitReviewApplied:Boolean(motionKit),realListeningRequired:true,productionEnabled:false,publishingAuthorized:false,ownerApproved:false,
     realVisualReviewRequired:true,output:out};
-  await writeJson(path.join(out,"comparison-report.json"),report);
+  return await saveMotionComparisonReport(out,report);
+}
+
+/** Preserve failed measurements without reporting a successful QA command. */
+export async function saveMotionComparisonReport(out,report){
+  const file=path.join(out,"comparison-report.json");
+  await fs.writeFile(file,JSON.stringify(report,null,2)+"\n",{flag:"wx"});
+  if(report.objectiveAudioPeakPassed!==true)
+    throw Error("Motion comparison objective true-peak check failed; diagnostic report: "+file);
   return report;
 }
 

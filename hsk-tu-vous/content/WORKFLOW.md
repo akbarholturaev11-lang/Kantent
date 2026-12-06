@@ -73,13 +73,15 @@ exists for the exact RU or TJ review and Codex's P2 `codex-decision.json`
 has passed validation, run:
 `npm run content:soundkit:bind -- <id> --language=ru --platform=shared`;
 repeat `--language=tg` with its OWN voice and timeline and, if there is a
-genuinely different existing TikTok voice take, use `--platform=tiktok`
-for each language separately. This **explicit, optional CLI** reads the
+genuinely different existing registered voice take, use its exact route:
+`--platform=tiktok`, shared IG/FB `--platform=instagram`, or RU
+`--platform=threads`. Expert uses its own approved CTA-free voice and
+non-initial editorial cuts as eligible anchors. This **explicit, optional CLI** reads the
 existing `review` package, checks imported source voice bytes SHA-256
 against `episode.audioSha256`, confirms the current approved language voice
 profile, uses exactly the saved canonical 30 fps cue timeline and validates
 source visual events and audited chosen SFX bytes. It either saves
-`review/sound-design-tests/<id>/<ru|tg>/cue-plan-<shared|tiktok>.json`
+`review/sound-design-tests/<id>/<ru|tg>/cue-plan-<shared|tiktok|instagram|threads>.json`
 or FAILS CLOSED with an exact error. Missing Codex decision, voice, timeline,
 source SFX file, word cue, or stale/altered audio MUST block P3; never
 regenerate the voice or guess a timestamp to satisfy the test.
@@ -94,14 +96,20 @@ Only AFTER P2 Codex choices and P3 have passed for the exact already-imported
 voice and canonical cue timeline, explicitly invoke
 `HSK_AI_SOUND_DESIGN_TEST=1 npm run content:soundkit:render:test -- <id> --language=ru --platform=instagram`.
 Repeat for `tg` and only the platforms with current review packages:
-`instagram`, `youtube`, `facebook`, `tiktok`. TikTok requires its separate
-already-imported voice and own P3 `cue-plan-tiktok.json`. DO NOT create or
+`instagram`, `youtube`, `facebook`, `tiktok`, and RU `threads`. Each separate
+registered voice requires its corresponding P3 cue plan; a shared voice uses
+its actual media-owner route. DO NOT create or
 replace missing audio to satisfy this experiment. Default without the
 environment flag MUST REFUSE to run. No standard `content:render`,
 `content:make`, MCP or scheduled publication routine sets this flag or passes
 the experimental `soundKitRenderPlan`.
 
-P4 uses the same Remotion composition with one explicit optional SOUND track,
+P4 uses the same Remotion composition to render AAC only, then stream-copies
+the registered original H.264 video without rerendering images. It verifies
+video packet hash, codec, frame count, duration and full decode, and reuses the
+original recorded MotionKit plan rather than the current environment flag.
+The report includes baseline/preview EBU R128 measurements and source hashes.
+P4 mixes one explicit optional SOUND track,
 after checking original voice SHA-256, actual source locale, current approved
 voice profile, bound real word frames, validated Codex decision and every
 selected CC0 WAV SHA-256. Temporary audio files stage under ignored
@@ -130,7 +138,7 @@ The short path for the owner's daily command. Each line names the stage the tool
 0. **Start right.** Work in `hsk-tu-vous/` (its `.codex/config.toml` starts the project MCP server) on a checkout whose `HEAD` contains the latest remote `main`; production refuses a stale checkout. Run `npm ci` when `package-lock.json` changed, then `npm run check:consistency`. Call `recommend_skills`; a lesson stays on Remotion.
    **⚠️ MotionKit TEST ONLY.** Codex reads the notice above; the job automatically produces separate RU/TJ source-bound briefs. Codex itself evaluates narration and visual meaning and writes per-language choices. No separate selection AI API is allowed. The optional test may not block established production, add an extra teaching card, alter voice/CTA, or bypass exact preview approval.
    **⚠️ SoundKit P2 TEST ONLY.** Read the SoundKit section above and each automatically prepared `soundKitTest` brief. Codex separately decides SOUND or SILENCE for RU/TJ, records exact source evidence, and validates its decision. Nothing is mixed or published by P2; keep the existing real audio untouched.
-   **⚠️ SoundKit P3 TEST ONLY.** Only after the real imported voice and the matching `cue-timeline.json` exist, run `content:soundkit:bind` separately for both languages and the real TikTok variant if applicable. Save cue intent only; never enable an SFX in the final MP4 or modify the approved Gemini voice.
+   **⚠️ SoundKit P3 TEST ONLY.** Only after the real imported voice and the matching `cue-timeline.json` exist, run `content:soundkit:bind` separately for both languages and each actual registered separate-voice route if applicable. Save cue intent only; never enable an SFX in the final MP4 or modify the approved Gemini voice.
    **⚠️ SoundKit P4 TEST ONLY.** A separate explicit `content:soundkit:render:test` can create an isolated A/B audio preview after verified P3. Never activate it in the normal producer, replace official packages, or publish this test.
 1. **Call `prepare_today_video`** (CLI: `npm run content:make -- today`). Act on the returned stage, then call it again:
    - `authoring-required` — the calendar has nothing for today or later: author today's `weeklySchedule` slot (§1.3).

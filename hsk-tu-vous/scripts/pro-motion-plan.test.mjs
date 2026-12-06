@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { renderMotionComparisonPair, motionComparisonFormat, promoComparisonAssets, loadComparisonMotionKit, parseRenderPeakRss, comparisonDestination, comparisonRenderAssets, comparisonSourceIdentity } from "./render-platform-videos.mjs";
+import { renderMotionComparisonPair, motionComparisonFormat, promoComparisonAssets, loadComparisonMotionKit, saveMotionComparisonReport, loadRegisteredReviewVoice, parseRenderPeakRss, comparisonDestination, comparisonRenderAssets, comparisonSourceIdentity } from "./render-platform-videos.mjs";
 import { cameraFor } from "./illustrated-layout.mjs";
 import { cueTimelineSource } from "./cue-timeline.mjs";
 import { resolveMotionBeats } from "./motion-design-plan.mjs";
@@ -422,4 +422,19 @@ test("active common private-message QA resolves one exact voice owner for both p
  assert.throws(()=>comparisonDestination(base,"youtube",shared),/Invalid common/);
  assert.equal(comparisonDestination(base,"threads").separateVoice,true);
  assert.throws(()=>comparisonDestination({...base,languageCode:"tg-TJ"},"threads"),/Unsupported/);
+});
+
+
+test("motion comparison preserves failed peak diagnostics and rejects stale root review",async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),"hsk-motion-peak-"));
+ try{
+   const failed={objectiveAudioPeakPassed:false,ownerApproved:false};
+   await assert.rejects(saveMotionComparisonReport(dir,failed),/objective true-peak check failed/);
+   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir,"comparison-report.json"),"utf8")),failed);
+   await assert.rejects(saveMotionComparisonReport(dir,{objectiveAudioPeakPassed:true}),{code:"EEXIST"});
+   const next=fs.mkdtempSync(path.join(dir,"attempt-"));
+   const passed={objectiveAudioPeakPassed:true,ownerApproved:false};
+   assert.deepEqual(await saveMotionComparisonReport(next,passed),passed);
+   await assert.rejects(loadRegisteredReviewVoice({id:"test"},{stage:"approved"},"instagram"),/pending root review identity/);
+ }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });

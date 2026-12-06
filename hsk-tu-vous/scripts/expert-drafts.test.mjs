@@ -5,7 +5,7 @@ test("all ten actual localized editorial drafts preserve original brief identity
  for(const row of items){const b=briefs.find(x=>x.id===row.id);if(b.editorialStatus==="topic-plan")continue;const ru=read("episodes/"+row.id+".json"),tg=read("locales/tg/episodes/"+row.id+".json"),art=read("lesson-art/"+row.id+".json");
  assertExpertSource(ru,row,b,"ru");assertExpertSource(tg,row,b,"tg",ru);
  assert.equal(ru.scenes[0].narration,b.ru.hook);assert.equal(tg.scenes[0].narration,b.tg.hook);
- for(const [l,e] of [["ru",ru],["tg",tg]])assert.equal(e.scenes.map(s=>s.narration).join(" "),[b[l].hook,b[l].body,b[l].brandClosing].filter(Boolean).join(" "));
+ for(const [l,e] of [["ru",ru],["tg",tg]])assert.equal(assertExpertBriefNarration(e,b[l]),true);
  assert.equal(ru.scenes.flatMap(s=>s.expertShots).length,art.assets.length);
  assert.deepEqual(ru.scenes.flatMap(s=>s.expertShots.map(x=>x.assetPath)),tg.scenes.flatMap(s=>s.expertShots.map(x=>x.assetPath)));
  for(const e of [ru,tg]){assert.equal(assertExpertEditorialReady(e),true);assert.throws(()=>assertExpertEditorialReady({...e,title:"tampered"}));assert.equal(e.publishingStatus,"draft");}
