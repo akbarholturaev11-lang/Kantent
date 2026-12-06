@@ -75,5 +75,12 @@
     "retry": "Send a single retry prompt file containing only missing or failed frames, with exact rejection reason and a corrected prompt. Do not repeat passing assets. Reuse reference frames; if the canonical prompt changes, revalidate affected source/context and dependencies without rewriting approved history. Repeat review after replacements. No automatic switch to paid API after owner chooses manual; ask explicitly before any paid fallback.",
     "paid": "A clear owner choice for the exact current batch is required before --paid. Record the owner's actual response and scope in the run report; use the existing paid caps, no Codex API calls, never regenerate passing frames. Report actual cost.",
     "publication": "This image choice is not a new per-video publication approval. The existing standing weekly publishing authority and every QA gate remain unchanged; blocked dates remain unscheduled, never shifted silently."
+  },
+  "technicalRepair": {
+    "decidedOn": "2026-12-06",
+    "scope": "Hafta Rejachisi only: independently repair reproduced, policy-neutral technical defects in the narrow scope enforced by scripts/weekly-autopilot.mjs repair-check. Use a separate branch and PR; never mix repairs with weekly content commits or another active PR.",
+    "merge": "Run targeted regression, full applicable checks, check:consistency, and repair-check on clean candidate HEAD against freshly fetched origin/main. Inspect the complete diff; require the exact PR head's mandatory CI checks to succeed, no skipped mandatory checks, no bypass, no direct main code push. Recheck scope and current main/head before merging. If any protection, check, scope or evidence is uncertain, do not merge; report blocker.",
+    "protected": "Architecture, voice and AI model/provider choices, CTA, costs/paid caps, publishing/account/schedule/approval policy, credentials, CI/guard changes and any ambiguous change require explicit owner approval. Path validation alone is not semantic authorization. Never weaken or remove existing tests, guards, or approved media.",
+    "handoff": "Use AI_RULES.md shared verified experience, docs/audits/WORK_CONTEXT.md and CURRENT_TASKS.md. Continue independent safe production only after the repaired revision is actually merged and fetched; otherwise preserve artifacts and report the blocker."
   }
 }

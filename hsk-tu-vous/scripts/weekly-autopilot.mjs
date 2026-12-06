@@ -11,6 +11,7 @@
  *        for scripts/codex-local-video-publish.mjs under the standing approval
  */
 import fs from "node:fs";
+import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import { assertCoverBytes } from "./zernio-publication-core.mjs";
 import path from "node:path";
@@ -238,6 +239,56 @@ export function voiceFallbackReady(root = ROOT, env = process.env) {
   return { fallbackEnabled: has("HSK_AI_OPENROUTER_FALLBACK_ENABLED", /true/), openRouterKey: has("OPENROUTER_API_KEY", /\S+/) };
 }
 
+// Deliberately narrow: a passing path check is NOT semantic authorization or CI proof.
+// The owner must approve scope expansion; protected production paths fail closed.
+const repairSources = new Set([
+  "hsk-tu-vous/scripts/render-sfx-step.mjs",
+  "hsk-tu-vous/scripts/cue-frame-review.mjs",
+  "hsk-tu-vous/scripts/voice-checkpoint.mjs",
+]);
+const repairEvidence = new Set([
+  "hsk-tu-vous/docs/audits/WORK_CONTEXT.md",
+  "hsk-tu-vous/docs/audits/CURRENT_TASKS.md",
+]);
+export function validateRepairDiff(entries) {
+  const errors = [];
+  if (!Array.isArray(entries) || !entries.length) return ["No repair diff"];
+  const files = new Map();
+  for (const {status, file} of entries) {
+    if (files.has(file)) errors.push("Duplicate path: " + file);
+    files.set(file, status);
+    const isTest = file.endsWith(".test.mjs") && repairSources.has(file.replace(/\.test\.mjs$/, ".mjs"));
+    const allowed = (status === "M" && (repairSources.has(file) || repairEvidence.has(file))) ||
+      (isTest && (status === "A" || status === "M"));
+    if (!allowed) errors.push("Owner approval required: " + status + " " + file);
+  }
+  const sources = [...repairSources].filter(file => files.has(file));
+  if (!sources.length) errors.push("No authorized technical source repair");
+  for (const source of sources) {
+    const test = source.replace(/\.mjs$/, ".test.mjs");
+    if (!["A","M"].includes(files.get(test))) errors.push("Missing targeted regression: " + test);
+  }
+  if (files.get("hsk-tu-vous/docs/audits/WORK_CONTEXT.md") !== "M") errors.push("Missing shared experience evidence update");
+  return errors;
+}
+
+export function checkRepairBranch(root = ROOT) {
+  const git = (...args) => execFileSync("git", ["-C", root, ...args], {encoding:"utf8", stdio:["ignore","pipe","pipe"]});
+  const branch = git("branch", "--show-current").trim();
+  if (!branch || branch === "main") throw Error("Use a separate repair branch");
+  if (git("status", "--porcelain", "--untracked-files=all").trim()) throw Error("Repair candidate must be clean and committed");
+  git("fetch", "origin", "refs/heads/main:refs/remotes/origin/main");
+  try { git("merge-base", "--is-ancestor", "origin/main", "HEAD"); }
+  catch { throw Error("Repair branch does not contain current origin/main"); }
+  const fields = git("diff", "--no-relative", "--no-renames", "--name-status", "-z", "origin/main...HEAD").split("\0");
+  if (fields.pop() !== "" || fields.length % 2 !== 0) throw Error("Unexpected git diff format");
+  const entries = [];
+  for (let i=0;i<fields.length;i+=2) entries.push({status:fields[i],file:fields[i+1]});
+  const errors = validateRepairDiff(entries);
+  if (errors.length) throw Error(errors.join("\n"));
+  return {head:git("rev-parse","HEAD").trim(),base:git("rev-parse","origin/main").trim(),entries};
+}
+
 function printPlan(plan) {
   console.log(`Week ${plan.weekStart} … ${plan.weekEnd}`);
   const fallback = voiceFallbackReady();
@@ -265,6 +316,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
       const plan = weekPlan({ weekStart: opt("--week-start") ?? nextWeekStart(today) });
       if (args.includes("--json")) console.log(JSON.stringify(plan, null, 2)); else printPlan(plan);
+    } else if (command === "repair-check") {
+      const result = checkRepairBranch();
+      console.log(JSON.stringify(result,null,2));
+      console.log("Path scope only; full diff review and mandatory CI on exact PR HEAD still required.");
     } else if(command==="expert-duplicates"){
       // Reuse the same deterministic plan after each verified primary receipt,
       // not only on Sunday. No posting or reservation from this command.
@@ -287,6 +342,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       const body = postJson({ date, language, platform });
       fs.writeFileSync(out, JSON.stringify(body, null, 1));
       console.log(`${out}: ${language}/${platform} ${body.scheduledFor}`);
-    } else throw Error("usage: plan [--week-start YYYY-MM-DD] [--json] | expert-duplicates | shared-approval-intent <date> <language> | post-json <date> <language> <platform> <out.json>");
+    } else throw Error("usage: plan [--week-start YYYY-MM-DD] [--json] | repair-check | expert-duplicates | shared-approval-intent <date> <language> | post-json <date> <language> <platform> <out.json>");
   } catch (error) { console.error(`AUTOPILOT: ${error.message}`); process.exitCode = 1; }
 }

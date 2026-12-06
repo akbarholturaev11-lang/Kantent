@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "description": "TG YouTube changed lifetime observations",
+  "collection": {
+    "collectedAt": "2026-12-06T03:03:56.804Z",
+    "window": "lifetime"
+  },
+  "observations": [
+    {
+      "platform": "youtube",
+      "platformPostId": "Iwcw3cG1HJ4",
+      "accountId": "6ae160123787e4c71b522d64",
+      "accountUsername": "hskai.app-tj",
+      "locale": "tg",
+      "publishedAt": "2026-12-05T11:00:00.000Z",
+      "observedAt": "2026-12-06T03:03:56.803Z",
+      "collectedAt": "2026-12-06T03:03:56.803Z",
+      "window": "lifetime",
+      "postUrl": "https://www.youtube.com/watch?v=Iwcw3cG1HJ4",
+      "episodeId": "sheide-bag-metro-20261205",
+      "contentType": "series-part",
+      "content": {
+        "id": "sheide-bag-metro-20261205",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "77bc26f4af5256130e19d6acd6d81ada01222b23685bd74f4fecaf8d128b4e14",
+        "series": {
+          "id": "metro-bag-mystery-20261205",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "videoSha256": "43ac923a7dbf356e62a70679f00883d16d94f20b97ab8eaf891f4ba45d48d79b",
+      "series": {
+        "id": "metro-bag-mystery-20261205",
+        "part": 1,
+        "totalParts": 2
+      },
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b0c578fa533c2c6bb297a4f",
+      "providerRecordId": null,
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 0,
+        "reach": null,
+        "likes": 0,
+        "comments": 0,
+        "saves": null,
+        "shares": null,
+        "follows": null,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": null
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio",
+        "endpoint": "get_post_analytics",
+        "accountId": "6ae160123787e4c71b522d64",
+        "syncedAt": "2026-12-05T23:50:50.815Z",
+        "syncedAtScope": "platform-dashboard-watermark",
+        "providerMetricUpdatedAt": null,
+        "syncStatus": "synced",
+        "sourceUrl": "https://www.youtube.com/watch?v=Iwcw3cG1HJ4",
+        "windowEvidence": null,
+        "attribution": {
+          "kind": "approved-ledger-exact-zernio-account-permalink",
+          "approvedVideoSha256": "43ac923a7dbf356e62a70679f00883d16d94f20b97ab8eaf891f4ba45d48d79b",
+          "sourceHash": "77bc26f4af5256130e19d6acd6d81ada01222b23685bd74f4fecaf8d128b4e14",
+          "ledgerHead": "0c303984dd5cf1dac324a01be8fed6f32819b41b"
+        }
+      }
+    }
+  ]
+}

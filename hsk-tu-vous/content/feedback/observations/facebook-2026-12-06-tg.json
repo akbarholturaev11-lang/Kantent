@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "description": "TG Facebook changed lifetime observations",
+  "collection": {
+    "collectedAt": "2026-12-06T03:04:34.210Z",
+    "window": "lifetime"
+  },
+  "observations": [
+    {
+      "platform": "facebook",
+      "platformPostId": "1159152280609531_122124690855319062",
+      "accountId": "6ae161de384955d3b3ff194b",
+      "accountUsername": "Akbarholturaev",
+      "locale": "tg",
+      "publishedAt": "2026-12-05T11:01:10.067Z",
+      "observedAt": "2026-12-06T03:04:34.210Z",
+      "collectedAt": "2026-12-06T03:04:34.210Z",
+      "window": "lifetime",
+      "postUrl": "https://www.facebook.com/watch/?v=999282629472244",
+      "episodeId": "sheide-bag-metro-20261205",
+      "contentType": "series-part",
+      "content": {
+        "id": "sheide-bag-metro-20261205",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "77bc26f4af5256130e19d6acd6d81ada01222b23685bd74f4fecaf8d128b4e14",
+        "series": {
+          "id": "metro-bag-mystery-20261205",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "videoSha256": "d6ef61284dc755bd27114a251f720b5e014e2fa4f76d43fc215388fa92cc58ad",
+      "series": {
+        "id": "metro-bag-mystery-20261205",
+        "part": 1,
+        "totalParts": 2
+      },
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b0c57fee4a0f7fdd233324c",
+      "providerRecordId": null,
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 138,
+        "reach": 130,
+        "likes": 0,
+        "comments": 0,
+        "saves": 0,
+        "shares": 0,
+        "follows": null,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": null
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio",
+        "endpoint": "get_post_analytics",
+        "accountId": "6ae161de384955d3b3ff194b",
+        "syncedAt": "2026-12-05T23:57:40.371Z",
+        "syncedAtScope": "platform-dashboard-watermark",
+        "providerMetricUpdatedAt": null,
+        "syncStatus": "synced",
+        "sourceUrl": "https://www.facebook.com/reel/999282629472244/",
+        "windowEvidence": null,
+        "attribution": {
+          "kind": "approved-ledger-exact-zernio-account-permalink",
+          "approvedVideoSha256": "d6ef61284dc755bd27114a251f720b5e014e2fa4f76d43fc215388fa92cc58ad",
+          "sourceHash": "77bc26f4af5256130e19d6acd6d81ada01222b23685bd74f4fecaf8d128b4e14",
+          "ledgerHead": "49937f0bd2b1a26b384a358fa445bd22a3e7bf0a"
+        }
+      }
+    }
+  ]
+}

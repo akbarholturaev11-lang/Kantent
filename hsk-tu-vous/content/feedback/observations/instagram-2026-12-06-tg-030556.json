@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "description": "Unmapped TG Instagram changed lifetime video reading; native ID verified, content identity unknown",
+  "collection": {
+    "collectedAt": "2026-12-06T03:05:56.903Z",
+    "window": "lifetime"
+  },
+  "observations": [
+    {
+      "platform": "instagram",
+      "platformPostId": "17928968709205236",
+      "accountId": "6ae0f16205fd6f5357f8503d",
+      "accountUsername": "hskai.tj",
+      "locale": null,
+      "publishedAt": "2026-11-23T16:53:31.000Z",
+      "observedAt": "2026-12-06T03:05:56.903Z",
+      "collectedAt": "2026-12-06T03:05:56.903Z",
+      "window": "lifetime",
+      "postUrl": "https://www.instagram.com/reel/DgF2LDUsxZn/",
+      "episodeId": null,
+      "contentType": null,
+      "content": null,
+      "videoSha256": null,
+      "series": null,
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": null,
+      "providerRecordId": "6b048a6c7d18294ed6448160",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 334,
+        "reach": 216,
+        "likes": 8,
+        "comments": 0,
+        "saves": 4,
+        "shares": 0,
+        "follows": null,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": null
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio",
+        "endpoint": "get_post_analytics + accounts_get_account_posts",
+        "accountId": "6ae0f16205fd6f5357f8503d",
+        "syncedAt": "2026-12-06T01:02:08.018Z",
+        "syncedAtScope": "platform-dashboard-watermark",
+        "providerMetricUpdatedAt": null,
+        "syncStatus": "synced",
+        "providerRecordId": "6b048a6c7d18294ed6448160",
+        "sourceUrl": "https://www.instagram.com/reel/DgF2LDUsxZn/",
+        "windowEvidence": null,
+        "attribution": null
+      }
+    }
+  ]
+}
