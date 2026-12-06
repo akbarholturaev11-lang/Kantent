@@ -357,7 +357,9 @@ export function validateActiveExperience(text) {
     if (!id || seen.has(id)) errors.push("WORK_CONTEXT.md: missing or duplicate experience ID " + (id??""));
     seen.add(id);
     for (const field of ["Symptom","Cause","Remedy","Evidence","Prevention","Status"]) {
-      if (!new RegExp("^- "+field+":\\s*\\S","m").test(chunk)) errors.push("WORK_CONTEXT.md: "+id+" missing "+field);
+      const values = [...chunk.matchAll(new RegExp("^- "+field+":([^\\r\\n]*)$", "gm"))];
+      if (!values.length || !values[0][1].trim()) errors.push("WORK_CONTEXT.md: "+id+" missing "+field);
+      if (values.length > 1) errors.push("WORK_CONTEXT.md: "+id+" duplicate "+field);
     }
   }
   return errors;
