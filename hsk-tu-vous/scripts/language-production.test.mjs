@@ -148,9 +148,12 @@ test("explicit Instagram keyword preview reuses existing stages, not the primary
  assert.equal(result.sharedReviewTargets.instagram.videoSha256,result.sharedReviewTargets.facebook.videoSha256);
  assert.notEqual(result.sharedReviewTargets.instagram.accountId,result.sharedReviewTargets.facebook.accountId);
  assert.equal(result.sharedReviewTargets.facebook.deliveryVerified,false);
+ const expectedStages=[["prepare-tiktok-review.mjs","--platform","instagram"],["generate-voice-gemini.mjs","--platform","instagram"],["render-tiktok-review.mjs","--platform","instagram"]];
+ assert.deepEqual(calls,expectedStages);
+ calls.length=0;
  const mismatch=structuredClone(status);mismatch.sharedReviewTargets.facebook.videoSha256="f".repeat(64);
  assert.equal((await prepareInstagramKeywordReview({...opts,requested:true,readJson:async()=>mismatch})).stage,"blocked");
- assert.deepEqual(calls,[["prepare-tiktok-review.mjs","--platform","instagram"],["generate-voice-gemini.mjs","--platform","instagram"],["render-tiktok-review.mjs","--platform","instagram"]]);
+ assert.deepEqual(calls,expectedStages);
  assert.equal((await prepareInstagramKeywordReview({...opts,requested:true,readJson:async()=>({...status,publicationAuthorized:true})})).stage,"blocked");
  assert.equal((await prepareInstagramKeywordReview({...opts,requested:true,runStage:async()=>{throw Error("missing original audio")}})).reason,"missing original audio");
 });
