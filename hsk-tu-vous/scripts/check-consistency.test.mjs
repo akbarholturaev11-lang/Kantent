@@ -78,5 +78,7 @@ test("active experience requires stable unique IDs and complete evidence fields"
   assert.deepEqual(validateActiveExperience(heading+entry),[]);
   assert.match(validateActiveExperience(heading+entry+entry).join(" "),/duplicate experience ID/);
   assert.match(validateActiveExperience(heading+entry.replace("- Evidence: unverified","")).join(" "),/missing Evidence/);
+  assert.match(validateActiveExperience(heading+entry.replace("- Evidence: unverified","- Evidence:   ")).join(" "),/missing Evidence/);
+  assert.match(validateActiveExperience(heading+entry.replace("- Status: OPEN","- Status: OPEN\n- Status: fixed")).join(" "),/duplicate Status/);
   assert.match(validateActiveExperience("# old").join(" "),/missing active experience/);
 });
