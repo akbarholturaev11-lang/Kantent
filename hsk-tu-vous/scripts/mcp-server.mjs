@@ -22,6 +22,7 @@ import {enabledVideoPlatforms,expertDuplicateDestination} from "./video-credenti
 import {expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {keepVerifiedCtas} from "./cta-voice-library.mjs";
 import { requirePlatformPackage, requireApprovedPlatformPackages,materializeSharedPrivateMessagePackages } from "./platform-exports.mjs";
+import {connectedPublicationReceipt,summarizeLocalPublications,syncPublicationLedger} from "./publication-ledger.mjs";
 import {
   APPROVED_PUBLICATION_PLATFORMS,
   publicationScheduledFor,
@@ -315,8 +316,12 @@ export const createServer = () => {
       platform: z.enum(APPROVED_PUBLICATION_PLATFORMS),
       accountId: z.string().min(1).max(180),
       accountName: z.string().min(1).max(180),
-      postId: z.string().min(1).max(180).optional(),
+      postId: z.string().regex(/^[a-f0-9]{24}$/).optional(),
+      platformPostId: z.string().min(6).max(100).nullable().optional(),
       postUrl: z.string().url().optional(),
+      publishedAt: z.iso.datetime({offset:true}).optional(),
+      verifiedAt: z.iso.datetime({offset:true}).optional(),
+      resultVerifiedBy: z.enum(["Zernio posts_get","Zernio GET /v1/posts/{id}"]).optional(),
       status: z.enum(["published", "scheduled", "processing", "pending", "failed"]),
       scheduledFor: z.iso.datetime({ offset: true }).optional(),
     })
@@ -1890,7 +1895,7 @@ export const createServer = () => {
     {
       title: "Record a Zernio publishing result",
       description:
-        "After an owner-approved Zernio create/schedule call succeeds, records the returned post ID, account, URL, status, and scheduled time in the dated review package. It never calls Zernio or publishes by itself. Use the same post ID to update a scheduled/processing result later; do not record a new ID for the same package/platform/account.",
+        "After an owner-approved Zernio create/schedule AND actual posts_get readback, record the returned post ID, account, provider status, verifiedAt, resultVerifiedBy, exact scheduledFor when scheduled, publishedAt when published, and native platformPostId only if returned. No inferred GET evidence. Saves the existing local registry and syncs verified mappings; never calls Zernio or publishes. Record each result independently, use the same post ID on later readback.",
       inputSchema: z.object({
         date: dateSchema,
         platforms: z.array(publicationResultSchema).min(1).max(5),
@@ -1931,13 +1936,12 @@ export const createServer = () => {
           if (error?.code !== "ENOENT") throw error;
           publications = { schemaVersion: 1, episodeId: item.id, records: [] };
         }
+        if(publications.schemaVersion!==1||!Array.isArray(publications.records)||publications.records.some(r=>!Array.isArray(r.platforms)))
+          throw Error("Invalid local publication ledger; reconcile first");
+        const allResults=publications.records.flatMap(entry=>entry.platforms);
         let record = publications.records.find(
           (entry) => entry.contentHash === status.contentHash,
         );
-        if (!record && platforms.length !== approvedTargets.length)
-          throw new Error(
-            "Initial Zernio results must cover every platform in the approved preview.",
-          );
         if (!record) {
           record = {
             contentHash: status.contentHash,
@@ -1959,7 +1963,7 @@ export const createServer = () => {
           );
           if (!target)
             throw new Error("The Zernio result account is not part of the approved preview.");
-          const existing = record.platforms.find(
+          const existing = allResults.find(
             (entry) =>
               entry.platform === result.platform &&
               entry.accountId === result.accountId,
@@ -1991,63 +1995,35 @@ export const createServer = () => {
         if (!publications.records.includes(record))
           publications.records.push(record);
         for (const result of platforms) {
-          const existing = record.platforms.find(
-            (entry) =>
-              entry.platform === result.platform &&
-              entry.accountId === result.accountId,
-          );
-          if (
-            existing?.postId &&
-            result.postId &&
-            existing.postId !== result.postId
-          )
-            throw new Error("A different Zernio post ID is already recorded for this package and account.");
-          const savedResult = {
-            ...result,
-            contentIdentity: episode.contentIdentity,
-            ...(approval.platformPackages?.[result.platform] ? {
-              contentHash: approval.platformPackages[result.platform].contentHash,
-              ctaExperimentId: approval.platformPackages[result.platform].ctaExperimentId,
-              video: approval.platformPackages[result.platform].video,
-              videoSha256: approval.platformPackages[result.platform].videoSha256,
-            } : {}),
-            ...(approval.publicationIntent.mode === "scheduled" &&
-            !result.scheduledFor
-              ? { scheduledFor: publicationScheduledFor(approval.publicationIntent, result.platform) }
-              : {}),
-            updatedAt: new Date().toISOString(),
-          };
-          if (existing)
-            Object.assign(existing, savedResult);
+          const existing=allResults.find(entry=>entry.platform===result.platform&&entry.accountId===result.accountId);
+          const target=approvedTargets.find(entry=>entry.platform===result.platform&&entry.accountId===result.accountId);
+          const savedResult=connectedPublicationReceipt({result,target,approval,exported:approval.platformPackages?.[result.platform],
+            contentIdentity:episode.contentIdentity,existing});
+          if(existing)Object.assign(existing,savedResult);
           else record.platforms.push(savedResult);
         }
         record.updatedAt = new Date().toISOString();
         publications.updatedAt = record.updatedAt;
         await writeJson(publicationsPath, publications);
 
-        const statuses = record.platforms.map((entry) => entry.status);
-        const stage = statuses.every((value) => value === "published")
-          ? "zernio-published"
-          : statuses.every((value) => value === "scheduled")
-            ? "zernio-scheduled"
-            : statuses.some((value) => value === "processing" || value === "pending")
-              ? "zernio-publication-processing"
-              : statuses.every((value) => value === "failed")
-                ? "zernio-publication-failed"
-                : "zernio-publication-partial";
+        const {stage,publicationRecords}=summarizeLocalPublications(publications,status.platformPackages);
         await writeStatus(item.id, {
           ...status,
           stage,
-          publicationRecords: record.platforms,
+          publicationRecords,
           updatedAt: record.updatedAt,
         });
         episode.publishingStatus = stage;
         await writeJson(filePath, episode);
+        let ledger;
+        try{ledger=syncPublicationLedger({dirs:[folder],write:true});}
+        catch(error){ledger={error:error.message,needsReconciliation:true};}
         return {
           date,
           episodeId: item.id,
           status: await readStatus(item.id),
           publications,
+          ledger,
           message: "Zernio natijasi joriy video versiyasiga biriktirildi.",
         };
       }),

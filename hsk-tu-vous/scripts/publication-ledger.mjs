@@ -183,6 +183,51 @@ function episodeForReceipt(dir,item){
   return tryJson(path.join(dir,item.platform==="instagram"?"":item.platform,"episode.json"))??tryJson(path.join(dir,"episode.json"));
 }
 
+/** Connected MCP is a recording path, not a provider client. It may save
+ * agent-supplied evidence from a real GET only; never infer a verified time,
+ * native ID or cover submission from a successful create call. */
+export function connectedPublicationReceipt({result,target,approval,exported,contentIdentity,existing=null,now=Date.now()}){
+  if(!exported||!TRACKED_PLATFORMS.includes(result.platform)||target.platform!==result.platform||
+     target.accountId!==result.accountId||target.accountName!==result.accountName||
+     !/^[a-f0-9]{64}$/.test(exported.videoSha256??"")||!/^[a-f0-9]{64}$/.test(exported.contentHash??"")||
+     typeof exported.ctaExperimentId!=="string"||!exported.ctaExperimentId)
+    throw Error("Connected publication requires an exact owner-approved destination and media");
+  const postId=result.postId,priorId=existing?.zernioPostId??existing?.postId;
+  if(priorId&&postId!==priorId)throw Error("A different Zernio post ID is already recorded; reconcile first");
+  if(existing?.contentHash&&existing.contentHash!==exported.contentHash||existing?.videoSha256&&existing.videoSha256!==exported.videoSha256)
+    throw Error("Connected publication receipt cannot replace existing approved media");
+  if(existing?.status==="published"&&result.status!=="published")throw Error("Cannot downgrade a published receipt");
+  const failedWithoutPost=result.status==="failed"&&!postId;
+  const approvedAt=approval.approvedAt,verifiedAt=result.verifiedAt;
+  if(!failedWithoutPost&&(!/^[a-f0-9]{24}$/.test(postId??"")||
+    !["Zernio posts_get","Zernio GET /v1/posts/{id}"].includes(result.resultVerifiedBy)||
+    !Number.isFinite(Date.parse(verifiedAt))||!Number.isFinite(Date.parse(approvedAt))||
+    Date.parse(verifiedAt)<Date.parse(approvedAt)||Date.parse(verifiedAt)>now+60000))
+    throw Error("Record actual Zernio GET evidence and its verification time, not an inferred create result");
+  if(existing?.verifiedAt&&verifiedAt&&Date.parse(verifiedAt)<Date.parse(existing.verifiedAt))
+    throw Error("Cannot replace a newer provider readback with an older one");
+  const mode=approval.publicationIntent.mode;
+  const schedule=target.scheduledFor??approval.publicationIntent.scheduledFor;
+  if(!failedWithoutPost&&mode==="scheduled"&&(!result.scheduledFor||Date.parse(result.scheduledFor)!==Date.parse(schedule)))
+    throw Error("Connected GET must confirm the exact approved scheduled time");
+  if(mode==="now"&&(result.status==="scheduled"||result.scheduledFor))throw Error("GET result conflicts with publish-now approval");
+  if(result.status==="published"&&(!Number.isFinite(Date.parse(result.publishedAt))||
+     Date.parse(result.publishedAt)>Date.parse(verifiedAt)||Date.parse(result.publishedAt)<Date.parse(approvedAt)))
+    throw Error("Published receipt requires actual provider publication time");
+  if(existing?.platformPostId&&result.platformPostId&&existing.platformPostId!==result.platformPostId)
+    throw Error("Native platform post ID changed");
+  if(existing?.publishedAt&&result.publishedAt&&Date.parse(existing.publishedAt)!==Date.parse(result.publishedAt))
+    throw Error("Provider publication time changed");
+  return {...result,contentIdentity,contentHash:exported.contentHash,ctaExperimentId:exported.ctaExperimentId,
+    video:exported.video,videoSha256:exported.videoSha256,
+    ...(exported.postSha256?{postPreviewSha256:exported.postSha256}:{}),
+    ...(postId?{zernioPostId:postId,platformPostId:result.platformPostId??existing?.platformPostId??null}:{}),
+    approvalConfirmed:!failedWithoutPost,approvedAt,approvedMode:mode,
+    approvedCaptionSha256:sha(target.caption),approvedPlatformSettings:target.instagramSettings??target.youtubeSettings??(target.tiktokSettings?{tiktokSettings:target.tiktokSettings}:{}),
+    ...(mode==="scheduled"?{scheduledTimezone:approval.publicationIntent.timezone}:{}),
+    updatedAt:new Date(now).toISOString()};
+}
+
 /** Keep all local destination receipts, not only the most recent CTA group. */
 export function summarizeLocalPublications(publications,platformPackages={}){
   if(publications?.schemaVersion!==1||!Array.isArray(publications.records)||

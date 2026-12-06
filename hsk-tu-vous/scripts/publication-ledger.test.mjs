@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import {createHash} from "node:crypto";
 import { applyPublicationMappings, validatePublicationMapping } from "./content-attribution.mjs";
-import { assertUnpostedComparison, assertReviewMediaMutable, creativeRecord, mergeLedger, reconcileProviderReadbacks, syncPublicationLedger, summarizeLocalPublications } from "./publication-ledger.mjs";
+import { assertUnpostedComparison, assertReviewMediaMutable, creativeRecord, mergeLedger, reconcileProviderReadbacks, syncPublicationLedger, summarizeLocalPublications, connectedPublicationReceipt } from "./publication-ledger.mjs";
 
 const identity = { id: "les-20261118", type: "lesson", language: "ru", sourceHash: "a".repeat(64) };
 const episode = { experiment: { id: "lesson-opening-v1", arm: "A" }, hookExperiment: { id: "h-v2", formatId: "question" },
@@ -256,4 +256,27 @@ test("per-platform CTA hashes and secondary accounts retain all local publicatio
  assert.equal(summarizeLocalPublications(wrap(ig,fb,secondary),packages).stage,"zernio-publication-processing");
  assert.equal(summarizeLocalPublications(wrap(ig,fb,secondary),packages).publicationRecords.length,3);
  assert.throws(()=>summarizeLocalPublications({schemaVersion:1,records:[{}]},packages),/Invalid local publication ledger/);
+});
+
+test("connected MCP receipt records exact preview and actual provider GET without inventing timestamps or native IDs",()=>{
+ const target={platform:"instagram",accountId:"acc1",accountName:"@hskai.app",caption:"Exact caption",
+   scheduledFor:"2026-11-18T19:00:00+08:00",instagramSettings:{shareToFeed:true,isAiGenerated:true}};
+ const approval={approvedAt:"2026-11-17T03:00:00Z",publicationIntent:{mode:"scheduled",timezone:"Asia/Shanghai"}};
+ const exported={videoSha256:"b".repeat(64),contentHash:"c".repeat(64),postSha256:"d".repeat(64),ctaExperimentId:"cta-v2",video:"instagram/video.mp4"};
+ const result={platform:target.platform,accountId:target.accountId,accountName:target.accountName,
+   postId:"6afbc4294a8ecfab59d2fdd2",status:"scheduled",scheduledFor:target.scheduledFor,
+   verifiedAt:"2026-11-17T03:04:00Z",resultVerifiedBy:"Zernio posts_get"};
+ const args={result,target,approval,exported,contentIdentity:identity,now:Date.parse("2026-11-17T03:05:00Z")};
+ const saved=connectedPublicationReceipt(args);
+ assert.equal(saved.approvalConfirmed,true);assert.equal(saved.zernioPostId,result.postId);assert.equal(saved.platformPostId,null);
+ assert.equal(saved.postPreviewSha256,exported.postSha256);
+ assert.equal(saved.coverDelivery,undefined);
+ assert.throws(()=>connectedPublicationReceipt({...args,result:{...result,verifiedAt:undefined}}),/actual Zernio GET/);
+ assert.throws(()=>connectedPublicationReceipt({...args,result:{...result,scheduledFor:undefined}}),/exact approved scheduled/);
+ assert.throws(()=>connectedPublicationReceipt({...args,result:{...result,status:"published"}}),/publication time/);
+ assert.throws(()=>connectedPublicationReceipt({...args,existing:{...saved,status:"published"}}),/downgrade/);
+ assert.throws(()=>connectedPublicationReceipt({...args,existing:{...saved,postId:"1".repeat(24),zernioPostId:"1".repeat(24)}}),/different Zernio post ID/);
+ const root=sandbox([saved]);
+ try{assert.equal(syncPublicationLedger({root}).registry.records[0].zernioPostId,result.postId);}
+ finally{fs.rmSync(root,{recursive:true,force:true});}
 });
