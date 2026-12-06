@@ -71,7 +71,7 @@ export function assertExpertDuplicateSchedule({episodeId,language,platform,accou
    (!r.source?.lastReadback||(r.source.lastReadback.accountId===primary&&r.source.lastReadback.zernioPostId===r.zernioPostId))&&
    validatePublicationMapping(r).length===0);
  if(matches.length!==1)throw Error("Expert duplicate requires one verified actual same-platform primary publication with identical media");
- if(records.some(r=>r.content?.id===episodeId&&r.content?.language===language&&r.platform===platform&&r.accountId===accountId&&["scheduled","processing","published"].includes(r.status)))
+ if(records.some(r=>r.content?.id===episodeId&&r.content?.language===language&&r.platform===platform&&r.accountId===accountId))
    throw Error("Expert duplicate already has provider receipt; reconcile, never repost");
  const anchor=Date.parse(matches[0].publishedAt),scheduled=Date.parse(scheduledFor),gap=(scheduled-anchor)/3600000;
  if(!Number.isFinite(scheduled)||scheduled<=now+20*60000||gap<24||gap>36)

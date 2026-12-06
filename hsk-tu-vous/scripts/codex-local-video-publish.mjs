@@ -15,9 +15,8 @@ import { exactCaptionFromPostPreview, requestEnv } from "./zernio-approved-publi
 import { zernioTargetAccount } from "./video-credentials.mjs";
 import {withLanguage} from "./language-context.mjs";
 import {readCtaLab} from "./cta-lab.mjs";
-import {requirePlatformPackage} from "./platform-exports.mjs";
+import {requirePlatformPackage,assertSharedPrivateMessageDispatchApproval} from "./platform-exports.mjs";
 import {reviewDir as canonicalReviewDir} from "./lib.mjs";
-import {publicationScheduledFor} from "./publication-policy.mjs";
 import { LEDGER_PATH, syncPublicationLedger } from "./publication-ledger.mjs";
 import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval,expertIntentHash,assertExpertDuplicateSchedule,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
@@ -243,15 +242,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
     throw Error("Approved caption does not exactly match the local platform post preview.");
   if(platformStatus.sharedMediaOwner){
     const saved=JSON.parse(await fs.readFile(path.join(reviewDir,"approvals",platformStatus.ctaExperimentId+".json"),"utf8"));
-    const target=saved.publicationIntent?.platforms?.find(t=>t.platform===platform);
-    const approved=saved.platformPackages?.[platform];
-    if(saved.state!=="approved-for-zernio-publishing"||saved.contentHash!==platformStatus.contentHash||
-       !target||target.accountId!==account.accountId||target.caption!==approval.content||
-       saved.publicationIntent.mode!==approval.mode||!approved||
-       (approval.mode==="scheduled"&&Date.parse(publicationScheduledFor(saved.publicationIntent,platform))!==Date.parse(approval.scheduledFor))||
-       approved.videoSha256!==platformStatus.videoSha256||approved.postSha256!==postSha256||
-       approved.coverSha256!==approval.coverSha256)
-      throw Error("Shared private-message dispatch requires its own exact owner approval");
+    assertSharedPrivateMessageDispatchApproval({episodeId:episode.id,storedApproval:saved,current:platformStatus,approval});
   }
   if(expert){
     const approvalFile=account.expertDuplicate?path.join(reviewDir,"approvals",expertDuplicateApprovalFilename(version.contentVersionId,platform,account.accountId)):path.join(reviewDir,"approval.json");

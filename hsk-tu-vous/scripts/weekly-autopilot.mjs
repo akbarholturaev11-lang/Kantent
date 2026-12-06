@@ -22,6 +22,7 @@ import { assignmentFor, readExperimentsIfPresent } from "./experiments.mjs";
 import { readDiscoveryWeek } from "./viral-plan.mjs";
 import {planExpertSlots,reserveExpertSlot} from "./expert-schedule.mjs";
 import {assertExpertDuplicateSchedule} from "./expert-publication.mjs";
+import {sharedPrivateMessageProductionEnabled} from "./platform-cta.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
@@ -56,8 +57,17 @@ export function nextWeekStart(today) {
 
 function usesSharedPrivateMessage(root,item,language,platform){
   if(!["instagram","facebook"].includes(platform)||contentTypeOf(item)!=="lesson")return false;
-  const lab=tryJson(path.join(root,"content",...(language==="tg"?["locales","tg"]:[]),"cta-lab.json"));
-  return lab?.platformVariants?.instagram?.reviewVariant?.productionEnabled===true;
+  if(!["ru","tg"].includes(language))throw Error("Invalid weekly lesson locale");
+  // A missing or unreadable canonical CTA lab is a blocker, never permission
+  // to fall back to the historical profile-link package.
+  const lab=readJson(path.join(root,"content",...(language==="tg"?["locales","tg"]:[]),"cta-lab.json"));
+  if(!lab?.platformVariants?.instagram||!lab?.platformVariants?.facebook)
+    throw Error("Missing canonical weekly CTA variants");
+  return sharedPrivateMessageProductionEnabled(lab,{languageCode:language==="tg"?"tg-TJ":"ru-RU",contentIdentity:{type:"lesson"}});
+}
+function standingApprovalEnabled(policy){
+  return policy?.enabled===true&&policy.approval?.standingOwnerApproval===true;
+
 }
 /** Resolve the existing shared export registry, not a second media system.
  * Only the canonical common MP4 is eligible. Local dispatch independently
@@ -142,7 +152,9 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
   const routeConfig = readJson(path.join(root, "content", "publication-destinations.json"));
   const destinations = routeConfig.videoDestinations;
   const languages = readJson(path.join(root, "content", "languages.json")).defaultProductionLanguages ?? ["ru"];
-  const ledger = tryJson(path.join(root, "content", "feedback", "publications.json"))?.records ?? [];
+  const registry=readJson(path.join(root,"content","feedback","publications.json"));
+  if(registry.schemaVersion!==1||!Array.isArray(registry.records))throw Error("Invalid weekly publication ledger; reconcile before planning");
+  const ledger=registry.records;
   const experiments = readExperimentsIfPresent(root);
   const dates = Array.from({ length: 7 }, (_, i) => addCalendarDays(weekStart, i));
   const days = dates.map((date) => {
@@ -163,7 +175,7 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
             const sharedActive=usesSharedPrivateMessage(root,item,language,platform);
             const base=packageDir(root,item.id,language,"instagram"),rootStatus=tryJson(path.join(base,"status.json"));
             const sharedReady=rootStatus?.platformPackages?.[platform]?.sharedMediaOwner==="instagram";
-            return { platform, account: spec.account, auto: spec.zernioPublishingAuthorized === true && spec.weeklyStandingApproval!==false,
+            return { platform, account: spec.account, auto: standingApprovalEnabled(autopilot)&&spec.ownerAuthorized===true&&spec.zernioPublishingAuthorized === true && spec.weeklyStandingApproval!==false,
               ...(sharedActive?{requiresSharedExactApprovalArchive:true}:{}),
               stage: sharedActive?(sharedReady?rootStatus.stage:"shared-preview-required"):(tryJson(path.join(dir,"status.json"))?.stage??null),
               video: sharedActive?(sharedReady&&fs.existsSync(path.join(base,"instagram","video.mp4"))):fs.existsSync(path.join(dir,"video.mp4")),
@@ -190,6 +202,7 @@ export function postJson({ root = ROOT, date, language, platform }) {
     throw Error("Destination is not covered by weekly standing approval; exact owner preview required");
   const calendar = readJson(path.join(root, "content", "calendar.json"));
   const autopilot = readJson(path.join(root, "content", "weekly-autopilot.json"));
+  if(!standingApprovalEnabled(autopilot))throw Error("Existing weekly standing approval is disabled");
   const item = calendar.items.find((entry) => entry.date === date);
   if (!item) throw Error(`no calendar item on ${date}`);
   const shared=usesSharedPrivateMessage(root,item,language,platform);
@@ -213,7 +226,7 @@ export function postJson({ root = ROOT, date, language, platform }) {
  * standing QA gate has actually passed, never merely from this proposal. */
 export function sharedWeeklyApprovalIntent({root=ROOT,date,language,now=Date.now()}){
   const autopilot=readJson(path.join(root,"content","weekly-autopilot.json"));
-  if(autopilot.enabled!==true||autopilot.approval?.standingOwnerApproval!==true)
+  if(!standingApprovalEnabled(autopilot))
     throw Error("Existing weekly standing approval is disabled");
   const calendar=readJson(path.join(root,"content","calendar.json"));
   const item=calendar.items.find(x=>x.date===date);
@@ -222,7 +235,7 @@ export function sharedWeeklyApprovalIntent({root=ROOT,date,language,now=Date.now
   const routes=readJson(path.join(root,"content","publication-destinations.json")).videoDestinations?.[language]?.platforms;
   const platforms=["instagram","facebook"].map(platform=>{
     const post=postJson({root,date,language,platform}),route=routes[platform];
-    if(Date.parse(post.scheduledFor)<=now)throw Error("Weekly shared exact preview time is not in the future");
+    if(Date.parse(post.scheduledFor)<=now+20*60000)throw Error("Weekly shared exact preview requires 20+ minutes before dispatch");
     return {platform,accountId:route.verifiedAccountId,accountName:route.account,caption:post.content,scheduledFor:post.scheduledFor,
       ...(platform==="instagram"?{instagramSettings:{shareToFeed:post.shareToFeed,isAiGenerated:post.isAiGenerated}}:{})};
   });

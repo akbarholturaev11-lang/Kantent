@@ -28,7 +28,7 @@ test("postJson strips the metadata footer and sets platform settings", () => {
   const write = (rel, data) => { fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
     fs.writeFileSync(path.join(root, rel), typeof data === "string" ? data : JSON.stringify(data)); };
   write("content/calendar.json", { items: [{ id: "ep", date: "2026-11-23", topic: "T" }] });
-  write("content/weekly-autopilot.json", { publishTimes: { default: { tg: { localTime: "16:00", timezone: "Asia/Dushanbe" } } } });
+  write("content/weekly-autopilot.json", { enabled:true,approval:{standingOwnerApproval:true},publishTimes: { default: { tg: { localTime: "16:00", timezone: "Asia/Dushanbe" } } } });
   write("content/publication-destinations.json",{videoDestinations:{tg:{platforms:Object.fromEntries(["youtube","tiktok"].map(p=>[p,{ownerAuthorized:true,zernioPublishingAuthorized:true}]))}}});
   write("review/ep/tg/youtube/post.md", "Caption line\n#hsk\n\nМавзӯъ: meta");
   write("review/ep/tg/youtube/episode.json", { title: "Ю".repeat(150) });
@@ -90,8 +90,8 @@ test("owner-enabled RU Facebook and Threads reuse the primary weekly schedule; u
   const write=(rel,data)=>{const file=path.join(root,rel);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,typeof data==="string"||Buffer.isBuffer(data)?data:JSON.stringify(data));};
   const real=JSON.parse(fs.readFileSync(new URL("../content/publication-destinations.json",import.meta.url),"utf8"));
   write("content/publication-destinations.json",real);
-  write("content/calendar.json",{items:[{id:"ep",date:"2026-12-07",topic:"Fixture"}]});
-  write("content/weekly-autopilot.json",{publishTimes:{default:{ru:{localTime:"16:00",timezone:"Europe/Moscow"}}}});
+  write("content/calendar.json",{items:[{id:"ep",date:"2026-12-07",topic:"Fixture",contentType:"advertisement"}]});
+  write("content/weekly-autopilot.json",{enabled:true,approval:{standingOwnerApproval:true},publishTimes:{default:{ru:{localTime:"16:00",timezone:"Europe/Moscow"}}}});
   const jpeg=Buffer.from([255,216,255,192,0,11,8,7,128,4,56,1,1,17,0,255,217]),coverSha256=createHash("sha256").update(jpeg).digest("hex");
   write("review/ep/status.json",{platformPackages:Object.fromEntries(["facebook","threads"].map(platform=>[platform,{platform,coverSha256}]))});
   for(const platform of ["facebook","threads"]){
@@ -128,7 +128,8 @@ test("active shared weekly lesson uses one MP4 and two exact approval targets; n
   const write=(rel,data)=>{const file=path.join(root,rel);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,typeof data==="string"||Buffer.isBuffer(data)?data:JSON.stringify(data));};
   const routes=JSON.parse(fs.readFileSync(new URL("../content/publication-destinations.json",import.meta.url),"utf8"));
   write("content/publication-destinations.json",routes);
-  write("content/cta-lab.json",{platformVariants:{instagram:{reviewVariant:{productionEnabled:true}}}});
+  const lab=JSON.parse(fs.readFileSync(new URL("../content/cta-lab.json",import.meta.url),"utf8"));
+  write("content/cta-lab.json",lab);
   write("content/calendar.json",{items:[{id:"ep",date:"2099-12-07",contentType:"lesson"}]});
   write("content/weekly-autopilot.json",{enabled:true,approval:{standingOwnerApproval:true},publishTimes:{default:{ru:{localTime:"16:00",timezone:"Europe/Moscow"}}}});
   const args={root,date:"2099-12-07",language:"ru"},base="review/ep/",hash=x=>createHash("sha256").update(x).digest("hex");
@@ -147,6 +148,15 @@ test("active shared weekly lesson uses one MP4 and two exact approval targets; n
   assert.equal(intent.publicationAuthorized,false);assert.equal(intent.publicationIntent.platforms.length,2);
   assert.notEqual(intent.publicationIntent.platforms[0].accountId,intent.publicationIntent.platforms[1].accountId);
   for(const p of ["instagram","facebook"]){const body=postJson({...args,platform:p});assert.equal(body.content,"HSK in comments");assert.equal(body.coverSha256,hash(cover));}
+  write("content/weekly-autopilot.json",{enabled:false,approval:{standingOwnerApproval:true}});
+  assert.throws(()=>postJson({...args,platform:"instagram"}),/standing approval is disabled/);
+  write("content/weekly-autopilot.json",{enabled:true,approval:{standingOwnerApproval:true},publishTimes:{default:{ru:{localTime:"16:00",timezone:"Europe/Moscow"}}}});
+  const badLab=structuredClone(lab);delete badLab.platformVariants.instagram.reviewVariant.destinations.facebook.ownerDeliveryConfirmation;
+  write("content/cta-lab.json",badLab);
+  assert.throws(()=>postJson({...args,platform:"facebook"}),/actual delivery evidence/);
+  fs.rmSync(path.join(root,"content/cta-lab.json"));
+  assert.throws(()=>postJson({...args,platform:"instagram"}),/ENOENT/);
+  write("content/cta-lab.json",lab);
   write(base+"instagram/video.mp4","tampered");
   assert.throws(()=>postJson({...args,platform:"facebook"}),/Current common/);
   assert.throws(()=>postJson({...args,platform:"instagram"}),/Current common/);

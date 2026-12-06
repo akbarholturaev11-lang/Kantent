@@ -57,7 +57,7 @@ test("secondary Expert route requires verified primary publication, exact bytes 
  assert.throws(()=>assertExpertDuplicateSchedule({...d,videoSha256:"b".repeat(64)}),/identical media/);
  assert.throws(()=>assertExpertDuplicateSchedule({...d,language:"tg"}),/format-4/);
  assert.throws(()=>assertExpertDuplicateSchedule({...d,mode:"now"}),/format-4/);
- assert.throws(()=>assertExpertDuplicateSchedule({...d,records:[primary,{...primary,accountId:d.accountId}]}),/already has/);
+ for(const status of ["scheduled","processing","published","pending","failed"])assert.throws(()=>assertExpertDuplicateSchedule({...d,records:[primary,{...primary,accountId:d.accountId,status}]}),/already has/);
 });
 
 test("secondary Expert approval filename binds version and target without overwriting original approval",async()=>{

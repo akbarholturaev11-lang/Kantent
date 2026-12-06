@@ -526,3 +526,24 @@ test("shared private-message production is gated and projects one media owner wi
  selected.platformVariants.instagram.reviewVariant.productionEnabled=false;
  assert.equal(validateCtaEpisode(ig,selected,{requireRegistration:false}).valid,false);
 });
+
+ test("shared exact approval refuses missing archive, changed caption cues/account and AI settings",async()=>{
+ const {assertSharedPrivateMessageApprovedExport,assertSharedPrivateMessageDispatchApproval}=await import("./platform-exports.mjs");
+ const hash="a".repeat(64),current={platform:"instagram",sharedMediaOwner:"instagram",baseContentHash:hash,contentHash:hash,
+  ctaExperimentId:"ig-fixture",ctaCopyHash:hash,ctaRuleVersion:1,videoSha256:hash,coverSha256:hash,captionsSha256:hash,
+  postSha256:hash,accountId:"b".repeat(24),automationId:"c".repeat(24)};
+ const target={platform:"instagram",accountId:current.accountId,caption:"Fixture",instagramSettings:{shareToFeed:true,isAiGenerated:true}};
+ const storedApproval={episodeId:"fixture",state:"approved-for-zernio-publishing",contentHash:hash,ctaExperimentId:current.ctaExperimentId,
+  platformPackages:{instagram:current},publicationIntent:{mode:"now",platforms:[target]}};
+ const approval={mode:"now",target:{accountId:current.accountId},content:target.caption,videoSha256:hash,postSha256:hash,coverSha256:hash,
+  settings:{...target.instagramSettings}};
+ const args={episodeId:"fixture",storedApproval,current,approval};
+ assert.equal(assertSharedPrivateMessageApprovedExport(current,current,target),true);
+ assert.equal(assertSharedPrivateMessageDispatchApproval(args),true);
+ assert.throws(()=>assertSharedPrivateMessageApprovedExport(undefined,current,target),/exact owner-approved/);
+ for(const key of ["captionsSha256","ctaExperimentId","automationId","postSha256","accountId"]){
+   assert.throws(()=>assertSharedPrivateMessageApprovedExport({...current,[key]:"changed"},current,target),/exact owner-approved/);
+ }
+ assert.throws(()=>assertSharedPrivateMessageDispatchApproval({...args,approval:{...approval,settings:{...approval.settings,isAiGenerated:false}}}),/platform settings/);
+ assert.throws(()=>assertSharedPrivateMessageDispatchApproval({...args,storedApproval:{...storedApproval,episodeId:"other"}}),/exact owner approval/);
+});

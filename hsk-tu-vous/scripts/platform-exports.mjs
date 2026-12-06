@@ -18,7 +18,7 @@ import {
 import {enabledVideoPlatforms} from "./video-credentials.mjs";
 import {activeLanguage} from "./language-context.mjs";
 import {assertUnpostedComparison} from "./publication-ledger.mjs";
-import { APPROVED_PUBLICATION_PLATFORMS } from "./publication-policy.mjs";
+import { APPROVED_PUBLICATION_PLATFORMS, publicationScheduledFor } from "./publication-policy.mjs";
 import { verifyVideoCover } from "./video-cover.mjs";
 import { assertExpertNarration } from "./expert-source.mjs";
 import {requireExpertPublicationGate,assertExpertApprovedPackage} from "./expert-publication.mjs";
@@ -438,6 +438,32 @@ export async function requirePlatformPackage(
   };
 }
 
+/** The common video does not mean common account/post approval. Bind every
+ * exact destination field, including the independent registration and cues. */
+export function assertSharedPrivateMessageApprovedExport(approved,current,target){
+  const keys=["platform","sharedMediaOwner","baseContentHash","contentHash","ctaExperimentId","ctaCopyHash","ctaRuleVersion",
+    "videoSha256","coverSha256","captionsSha256","postSha256","accountId","automationId"];
+  if(current?.sharedMediaOwner!=="instagram"||!["instagram","facebook"].includes(current.platform)||
+     !approved||!target||target.platform!==current.platform||target.accountId!==current.accountId||
+     keys.some(key=>current[key]===undefined||current[key]===null||approved[key]!==current[key]))
+    throw Error("Shared private-message destination lacks its exact owner-approved export");
+  return true;
+}
+export function assertSharedPrivateMessageDispatchApproval({episodeId,storedApproval,current,approval}){
+  const intent=storedApproval?.publicationIntent;
+  const target=intent?.platforms?.find(t=>t.platform===current.platform);
+  if(storedApproval?.state!=="approved-for-zernio-publishing"||
+     storedApproval.episodeId!==episodeId||storedApproval.contentHash!==current.contentHash||
+     storedApproval.ctaExperimentId!==current.ctaExperimentId||!target||
+     target.accountId!==approval.target.accountId||target.caption!==approval.content||
+     intent.mode!==approval.mode||current.videoSha256!==approval.videoSha256||
+     current.postSha256!==approval.postSha256||current.coverSha256!==approval.coverSha256||
+     (approval.mode==="scheduled"&&Date.parse(publicationScheduledFor(intent,current.platform))!==Date.parse(approval.scheduledFor))||
+     (current.platform==="instagram"&&(target.instagramSettings?.shareToFeed!==approval.settings?.shareToFeed||
+       target.instagramSettings?.isAiGenerated!==approval.settings?.isAiGenerated)))
+    throw Error("Shared private-message dispatch requires its own exact owner approval, including platform settings");
+  return assertSharedPrivateMessageApprovedExport(storedApproval.platformPackages?.[current.platform],current,target);
+}
 export async function requireApprovedPlatformPackages(
   base,
   status,
@@ -470,14 +496,14 @@ export async function requireApprovedPlatformPackages(
       { lab },
     );
     const approved = approval.platformPackages?.[target.platform];
+    if(current.sharedMediaOwner)assertSharedPrivateMessageApprovedExport(approved,current,target);
     if (
       (!approved && target.platform !== "instagram") ||
       (approved &&
         (approved.contentHash !== current.contentHash ||
           approved.videoSha256 !== current.videoSha256 ||
           approved.coverSha256 !== current.coverSha256 ||
-          (current.sharedMediaOwner&&(approved.postSha256!==current.postSha256||
-            approved.accountId!==current.accountId||approved.automationId!==current.automationId))))
+          (target.platform==="threads"&&approved.postSha256!==current.postSha256)))
     )
       throw new Error(
         `${target.platform} video or cover is not the exact owner-approved export.`,
