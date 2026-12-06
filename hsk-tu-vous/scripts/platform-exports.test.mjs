@@ -496,7 +496,9 @@ test("shared private-message production is gated and projects one media owner wi
  const {sharedPrivateMessageProductionEnabled,preparePlatformCtaDraft}=await import("./platform-cta.mjs");
  const {base,lab}=await fixture("shared-private-message-production-test");
  base.contentIdentity={id:base.id,type:"lesson",language:"ru"};
- assert.equal(sharedPrivateMessageProductionEnabled(lab,base),false);
+ assert.equal(sharedPrivateMessageProductionEnabled(lab,base),true);
+ const disabled=structuredClone(lab);disabled.platformVariants.instagram.reviewVariant.productionEnabled=false;
+ assert.equal(sharedPrivateMessageProductionEnabled(disabled,base),false);
  const selected=structuredClone(lab);
  selected.platformVariants.instagram.reviewVariant.productionEnabled=true;
  const fbEvidence=selected.platformVariants.instagram.reviewVariant.destinations.facebook;

@@ -30444,12 +30444,12 @@
         "deliveryMode": "keyword-dm",
         "keyword": "HSK",
         "offerId": "hsk-ai-ru-shared-private-message-v1",
-        "productionEnabled": false,
+        "productionEnabled": true,
         "canonicalRussian": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
         "automationVerified": true,
         "destinationVerified": true,
         "publishingAuthorized": false,
-        "notes": "One shared review-only creative source for Instagram/Facebook. Existing Instagram review folder is the media owner; Facebook references that exact artifact. Separate verified destination evidence below; Facebook delivery confirmed by the owner on 2026-12-06; independent provider delivery counters remain zero.",
+        "notes": "One shared production-enabled creative source for Instagram/Facebook; individual rendered previews remain review-only until exact approval. Existing Instagram review folder is the media owner; Facebook references that exact artifact. Separate verified destination evidence below; Facebook delivery confirmed by the owner on 2026-12-06; independent provider delivery counters remain zero.",
         "sceneTemplate": {
           "id": "cta",
           "kind": "cta",
@@ -30457,7 +30457,7 @@
           "durationSec": 9,
           "headline": "HSK → ЛИЧНЫЕ СООБЩЕНИЯ",
           "screenCaption": "HSK → личные сообщения",
-          "editPlan": "One shared Instagram/Facebook lesson ending. Show only the neutral HSK comment and private-message instruction at the exact spoken cues. No platform logo, named messaging service, fake UI, delivery or install demonstration. Review the real frames before activation.",
+          "editPlan": "One shared Instagram/Facebook lesson ending. Show only the neutral HSK comment and private-message instruction at the exact spoken cues. No platform logo, named messaging service, fake UI, delivery or install demonstration. Review the real frames before approving publication.",
           "visualBeats": [
             {
               "hero": "HSK",

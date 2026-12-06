@@ -31,9 +31,9 @@
           "zernioPublishingAuthorized": true,
           "verifiedAccountId": "6b145428ebb2edc0b5789da6",
           "credentialGroup": "ru-facebook-threads",
-          "notes": "Connection-scoped GitHub Actions credential and exact account verified read-only. Owner enabled the existing weekly video schedule on 2026-12-06; all existing QA/credential/trusted-main gates remain. No automatic news authority or new primary Expert reservation.",
+          "notes": "Connection-scoped GitHub Actions credential and exact account verified read-only. Owner enabled the existing weekly video schedule on 2026-12-06; all existing QA/credential/trusted-main gates remain. Primary Expert reservations now allowed under exact account/time/preview gates; no automatic news authority.",
           "weeklyStandingApproval": true,
-          "expertPrimaryPublicationAuthorized": false
+          "expertPrimaryPublicationAuthorized": true
         },
         "threads": {
           "account": "@hskai.app",
@@ -41,9 +41,9 @@
           "zernioPublishingAuthorized": true,
           "verifiedAccountId": "6b0e4c4607c1f06a91c319ed",
           "credentialGroup": "ru-facebook-threads",
-          "notes": "Connection-scoped GitHub Actions credential and exact account verified read-only. Owner enabled the existing weekly video schedule on 2026-12-06; all existing QA/credential/trusted-main gates remain. No automatic news authority or new primary Expert reservation.",
+          "notes": "Connection-scoped GitHub Actions credential and exact account verified read-only. Owner enabled the existing weekly video schedule on 2026-12-06; all existing QA/credential/trusted-main gates remain. Primary Expert reservations now allowed under exact account/time/preview gates; no automatic news authority.",
           "weeklyStandingApproval": true,
-          "expertPrimaryPublicationAuthorized": false
+          "expertPrimaryPublicationAuthorized": true
         }
       }
     },
