@@ -412,3 +412,14 @@ test("V2 transition windows finish before the next cue or scene end",()=>{
  assert.equal(cueTransitionFrames(beats,0,12,8),2);
  assert.equal(cueTransitionFrames(beats,9,12,39),0);
 });
+
+test("active common private-message QA resolves one exact voice owner for both platforms",()=>{
+ const base={languageCode:"ru-RU",contentIdentity:{type:"lesson"}};
+ const shared={sharedMediaOwner:"instagram"};
+ const route={separateVoice:true,variant:true,mediaOwner:"instagram",sharedPrivateMessage:true};
+ assert.deepEqual(comparisonDestination(base,"instagram",shared),route);
+ assert.deepEqual(comparisonDestination(base,"facebook",shared),route);
+ assert.throws(()=>comparisonDestination(base,"youtube",shared),/Invalid common/);
+ assert.equal(comparisonDestination(base,"threads").separateVoice,true);
+ assert.throws(()=>comparisonDestination({...base,languageCode:"tg-TJ"},"threads"),/Unsupported/);
+});

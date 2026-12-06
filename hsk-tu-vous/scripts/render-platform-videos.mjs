@@ -355,8 +355,13 @@ export async function loadComparisonMotionKit({root,status,episode,cueTimeline})
 }
 
 /** Resolve the existing shared/separate voice routes; no new platform templates. */
-export function comparisonDestination(base,platform) {
+export function comparisonDestination(base,platform,registered) {
   if(!APPROVED_PUBLICATION_PLATFORMS.includes(platform)||(platform==="threads"&&base.languageCode!=="ru-RU"))throw Error("Unsupported comparison platform");
+  if(registered?.sharedMediaOwner!==undefined){
+    if(registered.sharedMediaOwner!=="instagram"||!["instagram","facebook"].includes(platform))
+      throw Error("Invalid common review media owner");
+    return {separateVoice:true,variant:true,mediaOwner:"instagram",sharedPrivateMessage:true};
+  }
   return {separateVoice:usesSeparateCtaVoice(base,platform),variant:platform!=="instagram"};
 }
 
@@ -375,8 +380,8 @@ export async function renderReviewMotionComparison(id,{checkOnly=false,platform=
       status.contentHash!==episodeContentHash(base))
     throw Error("Motion comparison requires the exact current unapproved review package");
   assertEpisodeLanguage(base);
-  const route=comparisonDestination(base,platform);
-  const variantRoot=route.variant?path.join(root,platform):root;
+  const route=comparisonDestination(base,platform,status.platformPackages?.[platform]);
+  const variantRoot=route.variant?path.join(root,route.mediaOwner??platform):root;
   const episodeFile=path.join(variantRoot,"episode.json");
   const timelineFile=path.join(route.separateVoice?variantRoot:root,"cue-timeline.json");
   const episode=route.variant?await readJson(episodeFile):base;
@@ -384,17 +389,20 @@ export async function renderReviewMotionComparison(id,{checkOnly=false,platform=
   assertEpisodeLanguage(episode);
   if(episode.id!==id)throw Error("Comparison platform source identity mismatch");
   const existingPackage=await requirePlatformPackage(base,status,platform);
+  const productionEpisodeFile=route.sharedPrivateMessage?existingPackage.episode:episodeFile;
+  const productionEpisode=route.sharedPrivateMessage?await readJson(productionEpisodeFile):episode;
   if(!status.platformPackages?.[platform]||
-      existingPackage.contentHash!==episodeContentHash(episode))
+      existingPackage.contentHash!==episodeContentHash(productionEpisode))
     throw Error("Comparison requires exact registered platform media");
   const variantStatusFile=route.separateVoice?path.join(variantRoot,"status.json"):null;
   if(variantStatusFile){
     const variantStatus=await readJson(variantStatusFile);
     if(variantStatus.stage!=="rendered-pending-owner-approval"||
-        variantStatus.contentHash!==existingPackage.contentHash||
+        variantStatus.contentHash!==episodeContentHash(episode)||
         variantStatus.videoSha256!==existingPackage.videoSha256||
-        episode.ctaPlatform!==platform||episode.audioSha256===base.audioSha256)
-      throw Error("TikTok comparison requires its separately imported and rendered voice package");
+        episode.ctaPlatform!==(route.mediaOwner??platform)||episode.audioSha256===base.audioSha256||
+        (route.sharedPrivateMessage&&episode.ctaReviewOnly!==true))
+      throw Error("Comparison requires its exact separately imported and rendered voice package");
   }
   const format=motionComparisonFormat(episode);
   assertProMotionV2Review(episode,cueTimeline,visualSystem.proMotion,visualSystem.expertPresentation);
@@ -436,7 +444,7 @@ export async function renderReviewMotionComparison(id,{checkOnly=false,platform=
       throw Error("Motion comparison asset escapes the public root or is not a file");
     return real;
   }));
-  const sourceFiles=[...new Set([baseFile,episodeFile,timelineFile,statusFile,...(variantStatusFile?[variantStatusFile]:[]),audio,existingPackage.video,
+  const sourceFiles=[...new Set([baseFile,episodeFile,productionEpisodeFile,timelineFile,statusFile,...(variantStatusFile?[variantStatusFile]:[]),audio,existingPackage.video,
     existingPackage.captions,existingPackage.post,...(motionKit?[motionKit.file]:[]),...assets,
     ...["package.json","package-lock.json","remotion.config.ts","content/visual-system.json",
       "content/creative-formats.json","src/index.ts","src/EpisodeComposition.tsx"].map(file=>path.join(PROJECT_ROOT,file))])];
