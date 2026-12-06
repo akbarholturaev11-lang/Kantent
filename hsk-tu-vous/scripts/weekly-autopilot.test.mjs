@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {createHash} from "node:crypto";
-import { scheduledFor, nextWeekStart, packageDir, postJson, voiceFallbackReady } from "./weekly-autopilot.mjs";
+import { scheduledFor, nextWeekStart, packageDir, postJson, voiceFallbackReady, validateRepairDiff } from "./weekly-autopilot.mjs";
 
 test("scheduledFor converts audience local time into the +08:00 calendar zone", () => {
   assert.equal(scheduledFor("2026-11-23", { localTime: "16:00", timezone: "Europe/Moscow" }), "2026-11-23T21:00:00+08:00");
@@ -66,4 +66,19 @@ test("packageDir maps an advertisement to review/promos/<id>/<lang>", () => {
   fs.mkdirSync(path.join(root, "review", "promos", "ad-x", "ru"), { recursive: true });
   assert.equal(packageDir(root, "ad-x", "ru", "instagram"), path.join(root, "review", "promos", "ad-x", "ru"));
   assert.equal(packageDir(root, "ad-x", "tg", "youtube"), path.join(root, "review", "promos", "ad-x", "tg", "youtube"));
+});
+
+test("weekly technical repair requires a narrow source, paired regression and experience evidence", () => {
+  const source = "hsk-tu-vous/scripts/render-sfx-step.mjs";
+  const evidence = "hsk-tu-vous/docs/audits/WORK_CONTEXT.md";
+  const valid = [{status:"M",file:source},{status:"M",file:source.replace(".mjs",".test.mjs")},{status:"M",file:evidence}];
+  assert.deepEqual(validateRepairDiff(valid), []);
+  assert.match(validateRepairDiff(valid.slice(0,1)).join(" "), /Missing targeted regression/);
+  assert.match(validateRepairDiff(valid.slice(0,2)).join(" "), /Missing shared experience/);
+  assert.match(validateRepairDiff([]).join(" "), /No repair diff/);
+  for (const file of ["hsk-tu-vous/content/voice-profile.json","hsk-tu-vous/content/cta-lab.json","hsk-tu-vous/content/weekly-autopilot.json","hsk-tu-vous/scripts/weekly-autopilot.mjs",".github/workflows/ci.yml","hsk-tu-vous/src/EpisodeComposition.tsx","hsk-tu-vous/content/publication-destinations.json","hsk-tu-vous/scripts/generate-voice-gemini.mjs"]) {
+    assert.match(validateRepairDiff([...valid,{status:"M",file}]).join(" "), /Owner approval required/);
+  }
+  assert.match(validateRepairDiff([...valid,{status:"D",file:"hsk-tu-vous/scripts/voice-checkpoint.mjs"}]).join(" "), /Owner approval required/);
+  assert.match(validateRepairDiff([...valid,{status:"R100",file:source}]).join(" "), /Owner approval required/);
 });

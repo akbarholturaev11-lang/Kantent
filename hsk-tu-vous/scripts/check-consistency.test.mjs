@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { findDuplicatedValues, validateContentGoals, validateFutureContentReadiness } from "./check-consistency.mjs";
+import { findDuplicatedValues, validateContentGoals, validateFutureContentReadiness, validateActiveExperience } from "./check-consistency.mjs";
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -70,4 +70,15 @@ test("every weekly content type has its own goal (owner rule 2026-11-09)", () =>
   const errors = validateContentGoals(dir);
   assert.ok(errors.some((e) => /missing goal for weekly content type series-part/.test(e)));
   assert.ok(errors.some((e) => /distinct goal/.test(e)));
+});
+
+test("active experience requires stable unique IDs and complete evidence fields", () => {
+  const heading = "## Active experience — read first\n\n";
+  const entry = "### EXP-001 — example\n\n- Symptom: failure\n- Cause: unknown\n- Remedy: investigate\n- Evidence: unverified\n- Prevention: pending\n- Status: OPEN\n";
+  assert.deepEqual(validateActiveExperience(heading+entry),[]);
+  assert.match(validateActiveExperience(heading+entry+entry).join(" "),/duplicate experience ID/);
+  assert.match(validateActiveExperience(heading+entry.replace("- Evidence: unverified","")).join(" "),/missing Evidence/);
+  assert.match(validateActiveExperience(heading+entry.replace("- Evidence: unverified","- Evidence:   ")).join(" "),/missing Evidence/);
+  assert.match(validateActiveExperience(heading+entry.replace("- Status: OPEN","- Status: OPEN\n- Status: fixed")).join(" "),/duplicate Status/);
+  assert.match(validateActiveExperience("# old").join(" "),/missing active experience/);
 });
