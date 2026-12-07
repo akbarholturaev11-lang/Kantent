@@ -3272,14 +3272,14 @@
       "accountId": "6ae160123787e4c71b522d64",
       "accountUsername": "hskai.app-tj",
       "zernioPostId": "6b0c5c503e6debf5efdf4f1e",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "W6A3Vm-m_z0",
+      "status": "published",
       "videoSha256": "8d686c6996f7e5d1301bc3e88f25fba0230018632318af7d0284be436c69910e",
       "approvedVideoSha256": "8d686c6996f7e5d1301bc3e88f25fba0230018632318af7d0284be436c69910e",
       "approvedAt": "2026-11-29T17:08:17.947Z",
       "verifiedAt": "2026-11-29T17:09:38.744Z",
       "scheduledFor": "2026-12-06T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-06T11:00:00.000Z",
       "ctaExperimentId": "zai-ni-nar-bag-return-20261206-v25-20261130",
       "postPreviewSha256": "1afce32088fc8c5edd971d039f13b72b79f4d44e53225fcd4774c2369fab4b1b",
       "creative": {
@@ -3300,8 +3300,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "3f95608d58de0d94ed87b7d7",
-        "sourceCommit": "5838618e55e61a3936539ee5e7c37f04761e6085"
-      }
+        "sourceCommit": "5838618e55e61a3936539ee5e7c37f04761e6085",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts",
+          "verifiedAt": "2026-12-07T02:05:32.805Z",
+          "accountId": "6ae160123787e4c71b522d64",
+          "zernioPostId": "6b0c5c503e6debf5efdf4f1e"
+        }
+      },
+      "platformPostUrl": "https://www.youtube.com/watch?v=W6A3Vm-m_z0"
     },
     {
       "content": {
@@ -3319,14 +3327,14 @@
       "accountId": "6ae161de384955d3b3ff194b",
       "accountUsername": "Akbarholturaev",
       "zernioPostId": "6b0c5cf8a442c00bf46dc67f",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "1159152280609531_122124774087319062",
+      "status": "published",
       "videoSha256": "8d686c6996f7e5d1301bc3e88f25fba0230018632318af7d0284be436c69910e",
       "approvedVideoSha256": "8d686c6996f7e5d1301bc3e88f25fba0230018632318af7d0284be436c69910e",
       "approvedAt": "2026-11-29T17:09:59.133Z",
       "verifiedAt": "2026-11-29T17:12:26.280Z",
       "scheduledFor": "2026-12-06T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-06T11:00:52.649Z",
       "ctaExperimentId": "zai-ni-nar-bag-return-20261206-v25-20261130",
       "postPreviewSha256": "162f6141fcbf14ab542949b1ba9c13249c42b1d4fe55e52492f01cb40cf964ba",
       "creative": {
@@ -3347,8 +3355,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "cb2f0dff988b0951932542c0",
-        "sourceCommit": "5838618e55e61a3936539ee5e7c37f04761e6085"
-      }
+        "sourceCommit": "5838618e55e61a3936539ee5e7c37f04761e6085",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts",
+          "verifiedAt": "2026-12-07T02:05:32.805Z",
+          "accountId": "6ae161de384955d3b3ff194b",
+          "zernioPostId": "6b0c5cf8a442c00bf46dc67f"
+        }
+      },
+      "platformPostUrl": "https://www.facebook.com/watch/?v=29998704239715576"
     },
     {
       "content": {
@@ -3366,14 +3382,14 @@
       "accountId": "6ae16064ecf91092adba7d68",
       "accountUsername": "hskai.ru",
       "zernioPostId": "6b0c5d5cacef86d723975667",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7716144186612911374",
+      "status": "published",
       "videoSha256": "86299dd135eaf4edd9fd01c5b3b14fb72b3bb2451b064f1b75c3f3d5eb84d45f",
       "approvedVideoSha256": "86299dd135eaf4edd9fd01c5b3b14fb72b3bb2451b064f1b75c3f3d5eb84d45f",
       "approvedAt": "2026-11-29T17:12:44.853Z",
       "verifiedAt": "2026-11-29T17:14:06.092Z",
       "scheduledFor": "2026-12-06T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-06T11:00:57.619Z",
       "ctaExperimentId": "zai-ni-nar-bag-return-20261206-tiktok-cta-v1",
       "postPreviewSha256": "d01e6759b16e8d4dbd45f9472fb207072c5242c9160b795f9a8d87dd7808b4f5",
       "creative": {
@@ -3394,8 +3410,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "7f11b25769bb974855db8949",
-        "sourceCommit": "5838618e55e61a3936539ee5e7c37f04761e6085"
-      }
+        "sourceCommit": "5838618e55e61a3936539ee5e7c37f04761e6085",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts",
+          "verifiedAt": "2026-12-07T02:05:32.805Z",
+          "accountId": "6ae16064ecf91092adba7d68",
+          "zernioPostId": "6b0c5d5cacef86d723975667"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@hskai.tj/video/7716144186612911374"
     },
     {
       "content": {
@@ -3413,14 +3437,14 @@
       "accountId": "6a411e989d9472faae10a430",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b0c5dc3a87894e57b644412",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "18172624225516239",
+      "status": "published",
       "videoSha256": "4b7a6fb22eb1eab46095ce1067f9404c0058a9599f094d31d105122465e0f139",
       "approvedVideoSha256": "4b7a6fb22eb1eab46095ce1067f9404c0058a9599f094d31d105122465e0f139",
       "approvedAt": "2026-11-29T17:14:31.109Z",
       "verifiedAt": "2026-11-29T17:15:49.456Z",
       "scheduledFor": "2026-12-06T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-06T13:03:22.831Z",
       "ctaExperimentId": "zai-ni-nar-bag-return-20261206-v25-20261130",
       "postPreviewSha256": "18f8f325c068f29fbfed89d1ed65b32918b81aa026fadf0456e73e47a61e2fc5",
       "creative": {
@@ -3441,8 +3465,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "e6eacf424669091d178e4888",
-        "sourceCommit": "5838618e55e61a3936539ee5e7c37f04761e6085"
-      }
+        "sourceCommit": "5838618e55e61a3936539ee5e7c37f04761e6085",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio_RU posts_get + analytics_get_analytics",
+          "verifiedAt": "2026-12-07T02:05:32.805Z",
+          "accountId": "6a411e989d9472faae10a430",
+          "zernioPostId": "6b0c5dc3a87894e57b644412"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/Dgm6fkyBnoH/"
     },
     {
       "content": {
@@ -3460,14 +3492,14 @@
       "accountId": "6ac96e053f8f4ffc10b0655f",
       "accountUsername": "hskai_app",
       "zernioPostId": "6b0c5e27a196e32be87b9e15",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "9lSrHsCIzCI",
+      "status": "published",
       "videoSha256": "4b7a6fb22eb1eab46095ce1067f9404c0058a9599f094d31d105122465e0f139",
       "approvedVideoSha256": "4b7a6fb22eb1eab46095ce1067f9404c0058a9599f094d31d105122465e0f139",
       "approvedAt": "2026-11-29T17:16:10.069Z",
       "verifiedAt": "2026-11-29T17:17:29.323Z",
       "scheduledFor": "2026-12-06T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-06T13:00:00.000Z",
       "ctaExperimentId": "zai-ni-nar-bag-return-20261206-v25-20261130",
       "postPreviewSha256": "3632cb8e722cdab6e8f36e5d6be53f610fcaa3ffe9358cd01ed0c41cb9f78fba",
       "creative": {
@@ -3488,8 +3520,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "b2ceb5762fe9695a739e99c6",
-        "sourceCommit": "5838618e55e61a3936539ee5e7c37f04761e6085"
-      }
+        "sourceCommit": "5838618e55e61a3936539ee5e7c37f04761e6085",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio_RU posts_get + analytics_get_analytics",
+          "verifiedAt": "2026-12-07T02:05:32.805Z",
+          "accountId": "6ac96e053f8f4ffc10b0655f",
+          "zernioPostId": "6b0c5e27a196e32be87b9e15"
+        }
+      },
+      "platformPostUrl": "https://www.youtube.com/watch?v=9lSrHsCIzCI"
     },
     {
       "content": {
@@ -3507,14 +3547,14 @@
       "accountId": "6ae16327a2845fbdb07e5ccb",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b0c5e8da196e32be87b9fa7",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7716175459217673492",
+      "status": "published",
       "videoSha256": "e56a5144797b494a87164f31983bb59a5a6ee0127c5f950f04e921ba7311d043",
       "approvedVideoSha256": "e56a5144797b494a87164f31983bb59a5a6ee0127c5f950f04e921ba7311d043",
       "approvedAt": "2026-11-29T17:17:47.091Z",
       "verifiedAt": "2026-11-29T17:19:11.809Z",
       "scheduledFor": "2026-12-06T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-06T13:01:45.820Z",
       "ctaExperimentId": "zai-ni-nar-bag-return-20261206-tiktok-cta-v1",
       "postPreviewSha256": "c45ec8602ee729db873cfd47533c3f65eea7ca68baa761f15640cbb08bd014d0",
       "creative": {
@@ -3535,8 +3575,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "300277760f5c9a9d4f80d566",
-        "sourceCommit": "5838618e55e61a3936539ee5e7c37f04761e6085"
-      }
+        "sourceCommit": "5838618e55e61a3936539ee5e7c37f04761e6085",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts",
+          "verifiedAt": "2026-12-07T02:05:32.805Z",
+          "accountId": "6ae16327a2845fbdb07e5ccb",
+          "zernioPostId": "6b0c5e8da196e32be87b9fa7"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@hskai.app/video/7716175459217673492"
     },
     {
       "content": {
@@ -3554,14 +3602,14 @@
       "accountId": "6ae0f16205fd6f5357f8503d",
       "accountUsername": "hskai.apptj",
       "zernioPostId": "6b0c5f49242a4ddd2cf9b67a",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "18103304975560287",
+      "status": "published",
       "videoSha256": "8d686c6996f7e5d1301bc3e88f25fba0230018632318af7d0284be436c69910e",
       "approvedVideoSha256": "8d686c6996f7e5d1301bc3e88f25fba0230018632318af7d0284be436c69910e",
       "approvedAt": "2026-11-29T17:20:54.022Z",
       "verifiedAt": "2026-11-29T17:22:19.505Z",
       "scheduledFor": "2026-12-06T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-06T11:01:27.386Z",
       "ctaExperimentId": "zai-ni-nar-bag-return-20261206-v25-20261130",
       "postPreviewSha256": "bbe1baaee5d6590e194cdaf0d29db77b3e7b0e5038ce6b628789ea7e14e4604f",
       "creative": {
@@ -3582,8 +3630,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "e4e3942faf53011c60f86c8f",
-        "sourceCommit": "5838618e55e61a3936539ee5e7c37f04761e6085"
-      }
+        "sourceCommit": "5838618e55e61a3936539ee5e7c37f04761e6085",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + get_post_analytics + accounts_get_account_posts",
+          "verifiedAt": "2026-12-07T02:05:32.805Z",
+          "accountId": "6ae0f16205fd6f5357f8503d",
+          "zernioPostId": "6b0c5f49242a4ddd2cf9b67a"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DgmsrTDggmb/"
     }
   ]
 }
