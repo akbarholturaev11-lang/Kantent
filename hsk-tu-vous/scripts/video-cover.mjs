@@ -8,8 +8,17 @@ import { liveEventActive, liveEventPolicy } from "./live-event-plan.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const hanzi = /^\p{Script=Han}{1,8}$/u;
 const clean = (text) => String(text ?? "").replace(/\s+/gu, " ").trim();
+const displayTitle = (text, languageCode) => {
+  const trimmed = clean(text);
+  return languageCode === "tg-TJ" ? trimmed : trimmed.replace(/[\u0300\u0301]/gu, "");
+};
 const artName = /^[a-z][a-z0-9-]{1,40}$/;
 const lessonArt = (id, name) => `lesson-art/${id}/${name}.jpg`;
+const STAGE_SPOTLIGHT = {
+  dark: "#3B82F6", night: "#2F5BD8", blue: "#2F6BFF", sky: "#38BDF8",
+  red: "#EF4444", green: "#22C55E", warm: "#E9A916", purple: "#8B5CF6",
+  light: "#60A5FA", brand: "#E9A916",
+};
 
 /** Pick one real scene and one compact teaching contrast, never a CTA. */
 export function planVideoCover(episode) {
@@ -25,13 +34,17 @@ export function planVideoCover(episode) {
   const promoArt = scenes.map(s => s.promoVisual?.assetPath)
     .find(src => /^public\/promo-art\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:jpg|png)$/u.test(src ?? ""));
   if(episode.kind==="expert"){
-    const shot=scenes[0]?.expertShots?.[0],title=clean(scenes[0]?.headline||episode.title);
+    const shot=scenes[0]?.expertShots?.[0];
+    const hookHeadline = displayTitle(scenes[0]?.headline, episode.languageCode);
+    const mainTitle = displayTitle(episode.coverTitle || episode.title, episode.languageCode);
+    const title = episode.coverTitle ? mainTitle
+      : (mainTitle && [...mainTitle].length <= 28 && [...hookHeadline].length > 28 ? mainTitle : hookHeadline || mainTitle);
     if(!title||!shot||!/^lesson-art\/[a-z0-9-]+\/[a-z0-9-]+\.jpg$/.test(shot.assetPath)||!shot.assetPath.startsWith("lesson-art/"+episode.id+"/"))throw Error("Expert cover requires a registered opening frame");
     return {title,terms:[],images:[],background:shot.assetPath,pandaMood:null};
   }
   const isPromo = episode.kind === "advertisement";
-  const headline = clean(isPromo ? episode.title : scenes[0]?.headline);
-  const title = headline && [...headline].length <= 52 ? headline : clean(episode.title);
+  const headline = displayTitle(episode.coverTitle || (isPromo ? episode.title : scenes[0]?.headline), episode.languageCode);
+  const title = headline && [...headline].length <= 52 ? headline : displayTitle(episode.title, episode.languageCode);
   if (!title) throw new Error("Cover requires a title in the episode language.");
 
   const cardGroups = scenes.map(s => [...new Set((s.cards ?? [])
@@ -48,6 +61,54 @@ export function planVideoCover(episode) {
       : null };
 }
 
+async function resolveLiveEventCoverVisual(episode, plan, publicDir) {
+  const lang = episode.languageCode === "tg-TJ" ? "tg" : "ru";
+  let track;
+  try {
+    track = JSON.parse(await fs.readFile(path.join(root, "content", "live-events", `${episode.id}.${lang}.json`), "utf8"));
+  } catch (error) {
+    if (error.code === "ENOENT") return;
+    throw error;
+  }
+  const nonHookIds = episode.scenes.filter((s) => s.kind !== "hook" && s.kind !== "cta").map((s) => s.id);
+  const orderedIds = [...nonHookIds, ...Object.keys(track.scenes ?? {}).filter((id) => !nonHookIds.includes(id))];
+  const events = orderedIds.flatMap((id) => track.scenes?.[id] ?? []);
+  if (!events.length) return;
+  if (episode.kind === "advertisement") {
+    const screenEvent = events.find((e) => e.stage?.type === "screen" && typeof e.stage?.image === "string");
+    if (screenEvent) {
+      await fs.access(path.join(publicDir, screenEvent.stage.image));
+      plan.screenCard = { image: screenEvent.stage.image, crop: screenEvent.stage.crop ?? null };
+      plan.spotlight = STAGE_SPOTLIGHT[screenEvent.mood] ?? STAGE_SPOTLIGHT.dark;
+    }
+  }
+  const objectEvent = events.find((e) => e.stage?.type === "object" && typeof e.stage?.kind === "string");
+  const chatEvent = !plan.terms.length
+    ? events.find((e) => e.stage?.type === "chat" && Array.isArray(e.stage?.messages) &&
+      e.stage.messages.some((m) => /[\p{Script=Han}]/u.test(m?.text ?? "") && [...clean(m.text)].length <= 8))
+    : null;
+  const chatLine = chatEvent?.stage?.messages?.find((m) => /[\p{Script=Han}]/u.test(m?.text ?? "") && [...clean(m.text)].length <= 8)?.text;
+  const hanziEvent = !plan.terms.length ? events.find((e) => e.stage?.type === "hanzi" && e.stage?.text) : null;
+  const linkEvent = !plan.terms.length ? events.find((e) => e.stage?.type === "link" && e.stage?.left?.hanzi && e.stage?.right?.hanzi) : null;
+  if (linkEvent && !plan.terms.length) plan.terms = [linkEvent.stage.left.hanzi, linkEvent.stage.right.hanzi];
+  if (!plan.screenCard && (chatLine || objectEvent || hanziEvent)) {
+    const focalEvent = (!plan.terms.length && chatLine ? chatEvent : objectEvent) ?? chatEvent ?? hanziEvent;
+    plan.coverVisual = {
+      ...(chatLine && !plan.terms.length ? { hanziBubble: clean(chatLine) }
+        : objectEvent ? { objectKind: objectEvent.stage.kind }
+        : hanziEvent ? { hanziBubble: clean(hanziEvent.stage.text) } : {}),
+      spotlight: STAGE_SPOTLIGHT[focalEvent?.mood] ?? STAGE_SPOTLIGHT.dark,
+    };
+  }
+  if (!plan.pandaMood) {
+    if (episode.kind !== "advertisement") {
+      plan.pandaMood = plan.terms.length === 2 ? "dismissive" : plan.title.endsWith("?") ? "talk" : "proud";
+    } else if (events.some((e) => e.cast?.id === "panda")) {
+      plan.pandaMood = events.find((e) => e.cast?.id === "panda")?.cast?.mood ?? "proud";
+    }
+  }
+}
+
 const digest = bytes => createHash("sha256").update(bytes).digest("hex");
 
 export async function verifyVideoCover(filename, expectedHash) {
@@ -58,20 +119,30 @@ export async function verifyVideoCover(filename, expectedHash) {
   return actual;
 }
 
-/** Resolve cover background/assets, using a rendered video frame for live-event episodes without static art. */
+/** Resolve cover background/assets, using native stage vectors or a safe stage frame for live-event episodes. */
 export async function prepareCoverPlan(episode, publicDir = path.join(root, "public")) {
   const plan = planVideoCover(episode);
+  let liveMotion = null;
+  const isLiveMotion = async () => {
+    if (liveMotion === null) {
+      const visualSystem = JSON.parse(await fs.readFile(path.join(root, "content", "visual-system.json"), "utf8"));
+      liveMotion = liveEventActive(episode, liveEventPolicy(visualSystem));
+    }
+    return liveMotion;
+  };
   if (plan.background) {
     try {
       await fs.access(path.join(publicDir, plan.background));
     } catch (error) {
-      const visualSystem = JSON.parse(await fs.readFile(path.join(root, "content", "visual-system.json"), "utf8"));
-      if (error.code === "ENOENT" && liveEventActive(episode, liveEventPolicy(visualSystem))) plan.background = null;
+      if (error.code === "ENOENT" && await isLiveMotion()) plan.background = null;
       else throw error;
     }
   }
   for (const asset of new Set([plan.background, ...plan.images].filter(Boolean)))
     await fs.access(path.join(publicDir, asset));
+  if (!plan.background && !plan.images.length && await isLiveMotion()) {
+    await resolveLiveEventCoverVisual(episode, plan, publicDir);
+  }
   return plan;
 }
 
@@ -85,15 +156,14 @@ export async function renderVideoCover({ episode, video, output }) {
     if (proc.status !== 0) throw new Error("Cover render failed: " + (proc.stderr || proc.stdout || executable).slice(-2500));
   };
   try {
-    if (!plan.background) {
-      // Use an actual teaching frame for legacy drawings or promos without
-      // separate illustration files. Skip openings and stay before the CTA.
+    if (!plan.background && !plan.coverVisual && !plan.screenCard) {
+      // Fallback for bare legacy drawings/promos: crop strictly below the top headline and above captions.
       const scene = episode.scenes.find(s => s.kind !== "hook" && s.kind !== "cta") ?? episode.scenes[0];
       const start = (scene.startMs ?? 0) / 1000;
       const end = (scene.endMs ?? (start + 1) * 1000) / 1000;
       const frame = path.join(work, "context.jpg");
       run("ffmpeg", ["-nostdin", "-v", "error", "-ss", String(start + (end - start) / 2), "-i", video,
-        "-frames:v", "1", "-vf", "crop=iw:ih*0.55:0:ih*0.17,scale=540:-2", frame]);
+        "-frames:v", "1", "-vf", "crop=iw:ih*0.40:0:ih*0.325,scale=900:-2", frame]);
       plan.frameData = "data:image/jpeg;base64," + (await fs.readFile(frame)).toString("base64");
     }
     const props = path.join(work, "props.json");
