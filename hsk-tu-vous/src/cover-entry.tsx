@@ -131,11 +131,12 @@ const Cover = ({ kicker, title, terms, badTermIndex, images, background, frameDa
       opacity: 0.92,
     }} />)}
 
-    {/* Genuine app capture for ads */}
+    {/* Genuine app capture for ads (centered cleanly alone, or paired right when ad story includes a character) */}
     {screenCard && <div style={{
-      position: "absolute", left: 0, right: 0, top: 720, display: "flex", justifyContent: "center",
+      position: "absolute", left: svg ? undefined : 0, right: svg ? 88 : 0, top: svg ? 745 : 720,
+      display: "flex", justifyContent: "center",
     }}>
-      <PhoneFrame screen={screenCard.image} crop={screenCard.crop ?? undefined} width={385} />
+      <PhoneFrame screen={screenCard.image} crop={screenCard.crop ?? undefined} width={svg ? 345 : 385} />
     </div>}
 
     {/* Sharp stage-only video crop fallback */}
@@ -166,11 +167,11 @@ const Cover = ({ kicker, title, terms, badTermIndex, images, background, frameDa
     </div>}
 
     {/* Large reaction character rising cleanly from bottom edge */}
-    {!screenCard && svg && <Img src={"data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg)} style={{
+    {svg && <Img src={"data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg)} style={{
       position: "absolute",
-      left: isSideProp ? 45 : split ? 180 : 150,
-      top: isBackdropStage ? 925 : split ? 895 : isSideProp ? 890 : 840,
-      width: isSideProp ? 720 : split ? 720 : 780,
+      left: screenCard ? 45 : isSideProp ? 45 : split ? 180 : 150,
+      top: screenCard ? 885 : isBackdropStage ? 925 : split ? 895 : isSideProp ? 890 : 840,
+      width: screenCard ? 610 : isSideProp ? 720 : split ? 720 : 780,
       height: "auto",
       filter: "drop-shadow(0 32px 48px rgba(0,0,0,0.78))",
     }} />}

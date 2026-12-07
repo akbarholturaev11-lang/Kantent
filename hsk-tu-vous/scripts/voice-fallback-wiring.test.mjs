@@ -13,13 +13,13 @@ const between = (from, to) => {
 };
 
 test("PR #56 fallback: Direct TTS may switch to OpenRouter only before any saved chunk", () => {
-  const tts = between("async function generateTtsWav(config, text) {", "async function uploadForTranscription");
+  const tts = between("async function generateTtsWav(config, rawText) {", "async function uploadForTranscription");
   assert.match(tts, /if \(config\.ttsTransport === "openrouter"\) return synthesizeWithOpenRouter\(config, text\);/);
   assert.match(tts, /withOpenRouterBackup\(\{\s*stage: "tts",\s*enabled: Boolean\(config\.openRouterBackupKey\),\s*allowFallback: config\.completedTtsChunks === 0,/);
   assert.match(tts, /config\.ttsTransport = "openrouter";\s*config\.transcriptionTransport = "openrouter";\s*config\.fallbackEvents\.push\(event\);/);
   assert.match(tts, /primary: \(\) => withGeminiKeyFailover\(/, "Google key rotation stays inside the Direct primary");
   const loop = between("for (const [index, chunk] of ttsChunks.entries()) {", "if (ttsChunks.length > 1) {");
-  assert.match(loop, /config\.completedTtsChunks = completedTtsChunks;\s*const generated = await generateTtsWav/);
+  assert.match(loop, /config\.completedTtsChunks = completedTtsChunks;\s*(?:const|let) generated = await generateTtsWav/);
   assert.match(loop, /transport: chunkTransport/);
 });
 
@@ -43,10 +43,10 @@ test("STT and clip recovery fall back on the SAME saved audio; per-run budget", 
 test("resume and checkpoints carry the actual transports; no OpenRouter key -> no silent resume", () => {
   const resume = between("if (RESUME_FOLDER_NAME) {\n  try {", "} else {\n  metadata = {");
   assert.match(resume, /config\.ttsTransport = metadata\.ttsTransport \?\? config\.apiProvider;/);
-  assert.match(resume, /config\.transcriptionTransport = config\.apiProvider;/,
-    "STT on saved audio asks the requested transport first again on resume");
+  assert.match(resume, /config\.transcriptionTransport = useWhisperStt \? "whisper" : config\.apiProvider;/,
+    "STT on saved audio prioritizes local Whisper when enabled for RU, else requested transport");
   const cache = between("async function cachedClipTranscription(", "async function recoverActualWordClips(");
-  assert.match(cache, /if \(saved && \(saved\.provider !== "openrouter" \|\| config\.transcriptionTransport === "openrouter"\)\)/);
+  assert.match(cache, /if \(saved && \(saved\.provider !== "openrouter" \|\| config\.transcriptionTransport === "openrouter"\) &&\s*\(config\.transcriptionTransport !== "whisper" \|\| saved\.provider === "whisper"\)\)/);
   assert.match(cache, /result = await request\(\{ allowBackup: !saved \}\);/, "no second paid backup call for a clip already answered");
   assert.match(cache, /await fs\.writeFile\(alternatePath, JSON\.stringify\(saved/, "the backup answer is kept as evidence");
   assert.match(resume, /requires HSK_AI_OPENROUTER_FALLBACK_ENABLED=true and OPENROUTER_API_KEY/);
@@ -130,13 +130,13 @@ test("X-10 wiring: single-hint passes only for missing languages, only in window
   const replan = recovery.indexOf("plan = buildRecoveryPlan(expected, blocks, durationMs, { match });", passes);
   const clips = recovery.indexOf("for (const gap of plan.gaps) {");
   assert.ok(first > 0 && passes > first && replan > passes && clips > replan, "plan -> passes on gap windows -> re-plan -> gap clips");
-  assert.match(recovery, /if \(plan\.gaps\.length && transcriptionLanguages\.length > 1\)/);
+  assert.match(recovery, /if \(plan\.gaps\.length && transcriptionLanguages\.length > 1 && config\.transcriptionTransport !== "whisper"\)/);
   const saved = between("async function transcribeSavedAudio(", "async function cachedClipTranscription(");
   assert.match(saved, /language: openRouterHint,/, "OpenRouter passes get their single ISO hint");
   assert.match(recovery, /transcribeSavedAudio\(clipPath, \[code\],/);
   assert.match(recovery, /language-passes\.json/);
   assert.match(recovery, /cachedClipTranscription\(path\.join\(directory, name \+ "\.json"\)/, "a paid pass is saved and reused");
-  assert.match(recovery, /if \(plan\.gaps\.length > 8 \* windows\.length\)/);
+  assert.match(recovery, /if \(plan\.gaps\.length > maxRecoveryGaps\)/);
 });
 
 test("one-take is the default; long takes are transcribed in saved silence-bounded windows", () => {

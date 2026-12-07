@@ -28,12 +28,14 @@ await withLanguage(language, async () => {
 
 async function check() {
   const {episode} = await getEpisode(id, {seed: false});
-  const errors = liveEventTrackErrors(episode, await readLiveEventTrack(episode));
+  const plan = await readLiveEventTrack(episode);
+  const errors = liveEventTrackErrors(episode, plan);
   if (errors.length) {
     console.error(`${path.relative(PROJECT_ROOT, liveEventTrackPath(episode))}:\n- ${errors.join("\n- ")}`);
     process.exit(1);
   }
-  console.log(`${id} (${episode.languageCode}): event track matches the current narration.`);
+  console.log(`${id} (${episode.languageCode}): event track + cover match the current narration.`);
+  if (plan?.cover) console.log(`Cover: "${plan.cover.title}" (${plan.cover.kicker ?? "no kicker"}; cast=${plan.cover.cast?.mood ?? "none"}; stage=${plan.cover.stage?.kind ?? plan.cover.stage?.type})`);
   if (!args.includes("--stills")) return;
   const folder = reviewDir(id);
   const cueTimeline = await readJson(path.join(folder, "cue-timeline.json")).catch(() => null);

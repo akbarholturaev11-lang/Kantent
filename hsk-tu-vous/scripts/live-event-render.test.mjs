@@ -26,6 +26,8 @@ const episode = (date, ctaText = "Подпишитесь.") => ({
   ],
 });
 const track = (ep) => ({schemaVersion: 1, episodeId: ep.id, language: ep.languageCode, lessonTextHash: lessonTextHash(ep),
+  cover: {kicker: "На сумке нет ленты", title: "ЧЬЯ СУМКА?", mood: "red",
+    cast: {id: "panda", mood: "wrong"}, stage: {type: "object", kind: "bag", state: "missing-x"}},
   scenes: {hook: [{cue: "На", mood: "red", headline: "на сумке нет красной ленты", stage: {type: "object", kind: "bag"},
     steps: [{cue: "нет", set: {ribbon: "missing"}}]}]},
   cta: [ctaEvents(ep.scenes.at(-1).narration), ctaEvents(TIKTOK)]});
@@ -93,6 +95,7 @@ test("the brief lists the stage types and the policy limits it must respect", ()
   assert.match(brief, new RegExp(`${LIVE_POLICY.maxEventHoldMs} ms`));
   assert.match(brief, /`object` \(needs kind\)|`object`/);
   assert.match(brief, /safe band/);
+  assert.match(brief, /Minimalist grid cover/);
 });
 
 test("a CTA-free episode (Expert) needs no CTA events", async () => {

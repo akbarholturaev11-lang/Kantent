@@ -149,11 +149,16 @@ export function liveEventsBrief(episode, errors, policy = LIVE_POLICY, ctaCopies
   const scenes = episode.scenes.filter((scene) => scene.kind !== "cta")
     .map((scene) => `### ${scene.id} (${scene.kind})\n\n> ${String(scene.narration ?? "").trim()}`).join("\n\n");
   const stages = Object.entries(LIVE_STAGE_TYPES).map(([type, keys]) => `\`${type}\`${keys.length ? ` (needs ${keys.join(", ")})` : ""}`).join(", ");
+  const isAd = episode.kind === "advertisement";
+  const coverCastRule = isAd
+    ? `  "cover.cast": optional for ads (include only if a character belongs to the story); "cover.stage" may use genuine app \`screen\`.`
+    : `  "cover.cast": required matching reaction character (e.g. \`{"id": "panda", "mood": "wrong"|"dismissive"|"talk"|"proud"}\`).`;
   return `# Live event track to author — ${episode.id} (${episode.languageCode})
 
 Owner rule 2026-12-07: whatever the voice says is shown at that word as one large, understandable
 live event — never a frozen picture, a slow zoom on one image or a small corner badge.
-Rules: content/EDITING_SPEC.md#live-event-motion. Write \`content/live-events/${episode.id}.${lang}.json\`.
+Cover rule (all 4 formats: lesson, series-part, advertisement, expert): content/EDITING_SPEC.md#video-cover.
+Write \`content/live-events/${episode.id}.${lang}.json\`.
 
 ## Why preparation stopped
 
@@ -176,6 +181,13 @@ ${ctas}
 \`\`\`json
 {"schemaVersion": 1, "episodeId": "${episode.id}", "language": "${episode.languageCode}",
  "lessonTextHash": "${lessonTextHash(episode)}",
+ "cover": {
+   "kicker": "<short intrigue lead-in matching script tension, <= 36 chars>",
+   "title": "<1-LINE punchy uppercase hook, 1–3 words, <= 24 chars>",
+   "hanzi": ["<target Chinese term or contrast under headline>"],
+   "mood": "<${Object.keys(policy.moods).join("|")}>",
+   ${isAd ? `"stage": {"type": "screen|object", ...}` : `"cast": {"id": "panda", "mood": "<wrong|dismissive|talk|proud>"},\n   "stage": {"type": "object", "kind": "<open-book|cup|bag|...>", "state": "<confused|spilled|wrong|...>"}`}
+ },
  "cta": [{"copy": "<exact CTA text from the list above>", "events": [<events, same schema>]}],
  "scenes": {"<scene id>": [
    {"cue": "<spoken word the event starts on>", "mood": "<${Object.keys(policy.moods).join("|")}>",
@@ -187,6 +199,8 @@ ${ctas}
  ]}}
 \`\`\`
 
+- **Minimalist grid cover (\`cover\`):** concise single-line hook \`title\` (<= 24 chars) + optional \`kicker\` + Chinese focus pill(s) directly below + story-matching \`stage\` prop (\`open-book\`, \`cup\`, etc.) and matching-reaction character rising cleanly from the bottom of the 3:4 grid.
+${coverCastRule}
 - One event per spoken idea, in narration order; every scene and every CTA text above has at least one.
 - A step changes the same picture on a later word (the ribbon disappears on «нет», the waveform plays on the word
   for "sound", the phone rings on "ring", a cursor presses the answer). The stage may not stay unchanged longer

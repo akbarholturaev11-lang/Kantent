@@ -16,8 +16,13 @@ test("expandable Expert briefs, primary schedule untouched and no date reservati
  assert.deepEqual(calendar.weeklySchedule.days.map(x=>x.contentType),["lesson","advertisement","lesson","advertisement","lesson","series-part","series-part"]);
  assert.ok(calendar.expertQueue.items.every(x=>x.date===null));
 });
+const unselectedProfiles = {
+  ru: { schemaVersion: 1, scope: "expert", locale: "ru-RU", status: "unselected" },
+  tg: { schemaVersion: 1, scope: "expert", locale: "tg-TJ", status: "unselected" },
+};
+
 test("explicit preparation asks for missing choices, no API or publish permission",()=>{
- const r=expertPreflight(calendar,policy,source,"today",["ru","tg"],profiles);
+ const r=expertPreflight(calendar,policy,source,"today",["ru","tg"],unselectedProfiles);
  assert.equal(r.stage,"expert-voice-selection-required");
  assert.equal(r.contentId,source.items[0].id);
  assert.ok(r.question.includes("AI"));
@@ -40,12 +45,12 @@ test("reject accidental activation, duplicate identity, premature scheduling and
 test("old calendar fixtures remain valid without an expert section",()=>assert.deepEqual(validateExpertFoundation({items:[]},undefined,undefined),[]));
 
 test("saved owner choice is not re-requested; reference and candidate remain blocked",()=>{
- const candidate={...profiles.ru,status:"selected-unverified",voiceName:"owner-selected",provider:"candidate-provider",ttsModel:"candidate-model",ownerDecision:"test fixture"};
- const reference={...profiles.tg,status:"reference-received",reference:"owner-reference",ownerDecision:"test fixture"};
+ const candidate={...unselectedProfiles.ru,status:"selected-unverified",voiceName:"owner-selected",provider:"candidate-provider",ttsModel:"candidate-model",ownerDecision:"test fixture"};
+ const reference={...unselectedProfiles.tg,status:"reference-received",reference:"owner-reference",ownerDecision:"test fixture"};
  assert.equal(expertVoicePreflight({ru:candidate,tg:reference},["ru","tg"]).stage,"expert-voice-identification-required");
  const two={ru:candidate,tg:{...candidate,locale:"tg-TJ"}};
  assert.equal(expertVoicePreflight(two,["ru","tg"]).stage,"expert-voice-capability-check-required");
- assert.deepEqual(expertVoicePreflight({ru:candidate,tg:profiles.tg},["ru","tg"]).missingLanguages,["tg"]);
+ assert.deepEqual(expertVoicePreflight({ru:candidate,tg:unselectedProfiles.tg},["ru","tg"]).missingLanguages,["tg"]);
  assert.ok(validateExpertVoiceChoice({...candidate,status:"approved"},"ru").length);
  assert.ok(validateExpertVoiceChoice(candidate,"tg").length);
  assert.ok(validateExpertVoiceChoice({...candidate,approval:{}},"ru").length);
@@ -88,7 +93,8 @@ test("100 exact plan rows, preserved stars, expandable queue and safe authoring 
  const id=source.items[0].id;
  const put=async(name,value)=>{const file=path.join(root,"content",name);await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,JSON.stringify(value));};
  try{
-  for(const name of ["calendar.json","creative-formats.json","expert-videos-20261202.json","languages.json","expert-voice-profile.json","locales/tg/expert-voice-profile.json","episodes/"+id+".json","locales/tg/episodes/"+id+".json","lesson-art/"+id+".json"])await put(name,read(name));
+  for(const name of ["calendar.json","creative-formats.json","expert-videos-20261202.json","languages.json","locales/tg/expert-voice-profile.json","episodes/"+id+".json","locales/tg/episodes/"+id+".json","lesson-art/"+id+".json"])await put(name,read(name));
+  await put("expert-voice-profile.json", unselectedProfiles.ru);
   await put("feedback/publications.json",{schemaVersion:1,records:[]});
   const initial=await inspectExpertEditorialEligibility(root,id);
   assert.equal(initial.results[0].status,"no-local-protection-found");

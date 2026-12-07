@@ -183,6 +183,35 @@ function validateEventList(authored, narration, where0, policy, errors) {
   });
 }
 
+/** Validate the episode's cover plan (`content/EDITING_SPEC.md#video-cover`). */
+export function validateLiveEventCover(cover, episode, policy, errors = []) {
+  if (!cover || typeof cover !== "object" || Array.isArray(cover)) {
+    if (liveEventActive(episode, policy))
+      errors.push("cover: missing {kicker, title (1-line intrigue hook <= 24 chars), hanzi, mood, stage, cast} for minimalist video cover");
+    return errors;
+  }
+  const cleanTitle = String(cover.title ?? "").trim();
+  if (!cleanTitle || [...cleanTitle].length > 24 || /[\r\n]/u.test(cleanTitle))
+    errors.push("cover: title must be a single concise line (1–3 words, <= 24 chars)");
+  if (cover.kicker !== undefined && (typeof cover.kicker !== "string" || !cover.kicker.trim() || [...cover.kicker.trim()].length > 36))
+    errors.push("cover: kicker must be a concise string (<= 36 chars)");
+  if (cover.hanzi !== undefined) {
+    if (!Array.isArray(cover.hanzi) || cover.hanzi.length > 2 || cover.hanzi.some((h) => typeof h !== "string" || !h.trim() || [...h.trim()].length > 10))
+      errors.push("cover: hanzi must be at most 2 concise tags (<= 10 chars each)");
+  }
+  if (cover.badIndex !== undefined && (!Number.isInteger(cover.badIndex) || cover.badIndex < 0 || !Array.isArray(cover.hanzi) || cover.badIndex >= cover.hanzi.length))
+    errors.push("cover: badIndex must reference an existing cover.hanzi entry");
+  if (cover.mood !== undefined && !Object.keys(policy.moods ?? {}).includes(cover.mood))
+    errors.push(`cover: unknown mood "${cover.mood}"`);
+  try { validateStage(cover.stage, "cover"); } catch (error) { errors.push(error.message); }
+  if (cover.cast) {
+    try { validateCast(cover.cast, "cover"); } catch (error) { errors.push(error.message); }
+  } else if (episode?.kind !== "advertisement") {
+    errors.push("cover: cast reaction (e.g. {id: \"panda\", mood: \"wrong\"}) is required for lessons, series parts, and expert covers");
+  }
+  return errors;
+}
+
 /**
  * Static checks that need no voice: run before paid TTS. `ctaCopies` are the
  * spoken CTA texts the episode will be rendered with (every platform ending);
@@ -192,6 +221,7 @@ export function validateLiveEventSource(episode, plan, policy, { ctaCopies } = {
   const errors = [];
   if (plan?.schemaVersion !== 1) errors.push("schemaVersion must be 1");
   if (plan?.episodeId !== episode.id) errors.push("episodeId does not match the episode");
+  if (liveEventActive(episode, policy) || plan?.cover !== undefined) validateLiveEventCover(plan?.cover, episode, policy, errors);
   const scenes = episode.scenes.filter((scene) => scene.kind !== "cta");
   for (const scene of scenes) {
     const authored = plan?.scenes?.[scene.id];

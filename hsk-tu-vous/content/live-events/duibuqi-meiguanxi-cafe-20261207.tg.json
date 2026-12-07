@@ -3,6 +3,15 @@
   "episodeId": "duibuqi-meiguanxi-cafe-20261207",
   "language": "tg-TJ",
   "lessonTextHash": "c56434e7a18cac09cf3b8ef2a585ff20f1fcf6b1aefeefc7a76365130f049461",
+  "cover": {
+    "kicker": "Гуфтанд 对不起 — 不客气",
+    "title": "МУВОФИҚ НЕСТ!",
+    "hanzi": ["对不起", "✕ 不客气"],
+    "badIndex": 1,
+    "mood": "red",
+    "cast": {"id": "panda", "mood": "wrong"},
+    "stage": {"type": "object", "kind": "cup", "state": "spilled"}
+  },
   "scenes": {
     "hook": [
       {"cue": "Ба", "mood": "light", "headline": "Ба ту 谢谢 мегӯянд — ту 不客气 ҷавоб медиҳӣ", "highlight": "不客气", "highlightTone": "good", "caption": false,

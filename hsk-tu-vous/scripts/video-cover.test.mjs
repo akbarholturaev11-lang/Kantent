@@ -59,3 +59,14 @@ test("live-event lesson cover keeps single-line trap hook, Chinese pills, spille
   assert.equal(plan.coverVisual?.stageState, "spilled");
   assert.equal(plan.pandaMood, "wrong");
 });
+
+test("Tajik lesson and series-part covers follow the exact same single-line intrigue + spilled cup + reaction contract", async () => {
+  const tgCafe = JSON.parse(await fs.readFile(new URL("../content/locales/tg/episodes/duibuqi-meiguanxi-cafe-20261207.json", import.meta.url)));
+  const tgPlan = await prepareCoverPlan(tgCafe);
+  assert.equal(tgPlan.kicker, "Гуфтанд 对不起 — 不客气");
+  assert.equal(tgPlan.title, "МУВОФИҚ НЕСТ!");
+  assert.deepEqual(tgPlan.terms, ["对不起", "✕ 不客气"]);
+  assert.equal(tgPlan.coverVisual?.objectKind, "cup");
+  assert.equal(tgPlan.coverVisual?.stageState, "spilled");
+  assert.equal(tgPlan.pandaMood, "wrong");
+});

@@ -32,6 +32,10 @@ function fixture() {
   };
   const plan = {
     schemaVersion: 1, episodeId: episode.id, language: "ru-RU", lessonTextHash: lessonTextHash(episode),
+    cover: {
+      kicker: "На сумке нет ленты", title: "ЧЬЯ ЭТО СУМКА?", hanzi: ["这是谁的包？"],
+      mood: "red", cast: {id: "panda", mood: "wrong"}, stage: {type: "object", kind: "bag", state: "missing-x"},
+    },
     scenes: {
       hook: [
         {cue: "На", mood: "red", headline: "на сумке нет красной ленты", highlight: "нет", caption: false,
@@ -147,6 +151,7 @@ test("authored tracks use known stage types and are bound to their episode", () 
     assert.ok(file.startsWith(plan.episodeId + "."), file);
     assert.match(plan.lessonTextHash, /^[0-9a-f]{64}$/);
     assert.equal(plan.voiceTextHash, undefined, `${file}: tracks bind to the lesson narration, not one voice take`);
+    if (plan.cover) assert.ok([...String(plan.cover.title ?? "")].length <= 24, `${file}: cover title fits 1 line`);
     for (const events of Object.values(plan.scenes)) for (const event of events) {
       assert.ok(LIVE_STAGE_TYPES[event.stage.type], `${file}: ${event.stage.type}`);
       for (const key of LIVE_STAGE_TYPES[event.stage.type]) assert.ok(event.stage[key] !== undefined, `${file}: ${event.cue} needs ${key}`);
@@ -208,4 +213,25 @@ test("owner rule 2026-12-07: the CTA is part of the video and is compiled from i
   assert.ok(other.some((e) => e.includes("Спроси у ИИ")), "every platform ending needs its own events");
   assert.equal(ctaEntryFor(plan, "подпишитесь").copy, "Подпишитесь.", "copy match ignores case and punctuation");
   assert.equal(normToken("Учи́шь"), "учишь", "combining acute stress marks are ignored when matching cues");
+});
+
+test("owner cover rule: every active format (lesson, series-part, advertisement, expert) validates 1-line hook cover", () => {
+  const {episode, plan} = fixture();
+  for (const kind of ["lesson", "series-part", "advertisement", "expert"]) {
+    const typed = kind === "expert"
+      ? {...episode, date: null, kind, scenes: episode.scenes.slice(0, 2)}
+      : kind === "series-part"
+        ? {...episode, kind, endingPolicy: "no-cta", scenes: episode.scenes.slice(0, 2)}
+        : {...episode, kind};
+    const typedPlan = kind === "advertisement"
+      ? {...plan, cover: {title: "РЕПЕТИЦИЯ!", stage: {type: "object", kind: "cup"}}}
+      : plan;
+    assert.deepEqual(validateLiveEventSource(typed, typedPlan, policy), [], kind);
+    const missing = structuredClone(typedPlan);
+    delete missing.cover;
+    assert.ok(validateLiveEventSource(typed, missing, policy).some((e) => e.includes("cover:")), `${kind} requires cover`);
+    const tooLong = structuredClone(typedPlan);
+    tooLong.cover.title = "Слишком длинный заголовок в две строки";
+    assert.ok(validateLiveEventSource(typed, tooLong, policy).some((e) => e.includes("<= 24 chars")), `${kind} enforces 1-line title`);
+  }
 });

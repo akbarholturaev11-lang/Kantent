@@ -98,15 +98,15 @@ function eventStageState(event) {
 
 async function resolveLiveEventCoverVisual(episode, plan, publicDir) {
   const lang = episode.languageCode === "tg-TJ" ? "tg" : "ru";
-  let track;
+  let track = episode.liveEvents ?? null;
   try {
     track = JSON.parse(await fs.readFile(path.join(root, "content", "live-events", `${episode.id}.${lang}.json`), "utf8"));
   } catch (error) {
-    if (error.code === "ENOENT") return;
-    throw error;
+    if (error.code !== "ENOENT") throw error;
   }
-  if (track.cover && typeof track.cover === "object") {
-    const { kicker, title, hanzi: coverHanzi, badIndex, mood, cast, stage } = track.cover;
+  const authoredCover = track?.cover ?? episode.cover;
+  if (authoredCover && typeof authoredCover === "object") {
+    const { kicker, title, hanzi: coverHanzi, badIndex, mood, cast, stage } = authoredCover;
     if (title) plan.title = displayTitle(title, episode.languageCode);
     if (kicker) plan.kicker = displayTitle(kicker, episode.languageCode);
     if (Array.isArray(coverHanzi) && coverHanzi.length) plan.terms = coverHanzi.map(clean).filter(Boolean);
@@ -127,6 +127,7 @@ async function resolveLiveEventCoverVisual(episode, plan, publicDir) {
     if (!plan.pandaMood && episode.kind !== "advertisement") plan.pandaMood = "wrong";
     return;
   }
+  if (!track) return;
   const hookEvents = track.scenes?.[episode.scenes[0]?.id] ?? [];
   const otherEvents = episode.scenes.filter((s) => s.kind !== "hook" && s.kind !== "cta").flatMap((s) => track.scenes?.[s.id] ?? []);
   const events = [...hookEvents, ...otherEvents];
