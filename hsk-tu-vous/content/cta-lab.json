@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 263,
+  "revision": 265,
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
     "id": "hsk-ai-profile-link-download-v1",
@@ -31045,6 +31045,202 @@
               }
             ],
             "editPlan": "Brand ending for brand recall: one central stage, one HSK AI wordmark at a time. On «HSK» reveal the HSK AI logo; on «китайский» keep the logo and add the single line «китайский, когда он нужен». No download card, profile, link, follow request, screenshot or claim; the spoken line stays in one synced subtitle."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "confusion",
+              "recognition-grid",
+              "answer-reveal"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "64567a4541475dfcc8bca3848b0085dde8602837202ab7ecd4a1bce366360830",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "В HSK AI можно тренировать узнавание иероглифа среди похожих вариантов и сразу видеть правильный ответ.",
+        "hookFormatId": null,
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "a38b1af0725621f46bd66b5b8b23f2b7f615b641e4ca8382d502659a8933f6cb"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "lookalike-hanzi-sign-20261208-tiktok-cta-v1",
+      "episodeId": "lookalike-hanzi-sign-20261208",
+      "date": "2026-12-08",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved tiktok CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-12-07T15:07:37.768Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0020",
+        "cta-correction-0021",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "b8ea88ac33178a9bf300594abe6274199e4940a08dd5681090c28b339889e350",
+      "copySnapshot": {
+        "cta": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+            "headline": "УСТАНОВКА HSK AI",
+            "screenCaption": "hskai.app",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "СПРОСИТЕ У ИИ",
+                "motion": "reveal",
+                "syncCueText": "спросите",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "AI",
+                "meaning": "ВАШ ИИ",
+                "motion": "slide",
+                "syncCueText": "ИИ",
+                "transitionStyle": "slide-match",
+                "aiAssistantLogos": true
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "УСТАНОВИТЬ ПРИЛОЖЕНИЕ",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "установить",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "АДРЕС САЙТА",
+                "motion": "slide",
+                "syncCueText": "сайта",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One central brand stage, one word-timed subtitle. On \"спросите\" show the question action, on \"ИИ\" the ChatGPT, Claude and DeepSeek app icons (owner 2026-11-29; logo files only, no copied UI or fake answer), on \"установить\" the HSK AI mark and install cue, and on \"сайта\" show readable hskai.app. No competing overlays, fake AI answer, fake DM, installation guarantee or completed-install animation."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "confusion",
+              "recognition-grid",
+              "answer-reveal"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "64567a4541475dfcc8bca3848b0085dde8602837202ab7ecd4a1bce366360830",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "В HSK AI можно тренировать узнавание иероглифа среди похожих вариантов и сразу видеть правильный ответ.",
+        "hookFormatId": null,
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "a38b1af0725621f46bd66b5b8b23f2b7f615b641e4ca8382d502659a8933f6cb"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "lookalike-hanzi-sign-20261208-tiktok-cta-v2",
+      "episodeId": "lookalike-hanzi-sign-20261208",
+      "date": "2026-12-08",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved tiktok CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-12-07T15:11:48.221Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0020",
+        "cta-correction-0021",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "b8ea88ac33178a9bf300594abe6274199e4940a08dd5681090c28b339889e350",
+      "copySnapshot": {
+        "cta": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+            "headline": "УСТАНОВКА HSK AI",
+            "screenCaption": "hskai.app",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "СПРОСИТЕ У ИИ",
+                "motion": "reveal",
+                "syncCueText": "спросите",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "AI",
+                "meaning": "ВАШ ИИ",
+                "motion": "slide",
+                "syncCueText": "ИИ",
+                "transitionStyle": "slide-match",
+                "aiAssistantLogos": true
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "УСТАНОВИТЬ ПРИЛОЖЕНИЕ",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "установить",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "АДРЕС САЙТА",
+                "motion": "slide",
+                "syncCueText": "сайта",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One central brand stage, one word-timed subtitle. On \"спросите\" show the question action, on \"ИИ\" the ChatGPT, Claude and DeepSeek app icons (owner 2026-11-29; logo files only, no copied UI or fake answer), on \"установить\" the HSK AI mark and install cue, and on \"сайта\" show readable hskai.app. No competing overlays, fake AI answer, fake DM, installation guarantee or completed-install animation."
           }
         ],
         "placement": [

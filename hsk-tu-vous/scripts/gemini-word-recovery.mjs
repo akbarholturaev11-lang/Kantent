@@ -3,6 +3,8 @@
  * a timestamp: every accepted word keeps its provider-reported time.
  * The source narration is only used as an exact-token validation gate.
  */
+import { phoneticFold, pinyinCyrillicCandidates, tonelessPinyin } from "./spoken-token-match.mjs";
+
 export function selectExactBlocks(expected, blocks, match = (wanted, heard) => wanted === heard) {
   if (!Array.isArray(expected) || !Array.isArray(blocks)) throw Error("Expected tokens and timed annotation blocks are required.");
   const n = expected.length, m = blocks.length;
@@ -63,6 +65,43 @@ export function selectExactBlocks(expected, blocks, match = (wanted, heard) => w
               // clean exact pairing must win over a merged span.
               set(i+blockCount,j+expectedCount,score+expectedCount-0.001,
                 {i,j,matched:true,count:blockCount,sequenceWidth:expectedCount});
+          }
+        }
+        // Hanzi-only or Hanzi+pinyin gloss spoken once (e.g. 哪个 → "Нага",
+        // 哪 nǎ → "На", 那个 nàge → "那个" / "Нага"). Exact 1:1 still wins (-0.002).
+        if (match.readings) {
+          for (const expectedCount of [2, 3]) {
+            if (j + expectedCount > n) continue;
+            const span = expected.slice(j, j + expectedCount).map((x) => x.text);
+            const last = span[expectedCount - 1];
+            const isGloss = expectedCount >= 2 && /^[a-zÀ-ɏ]+$/iu.test(last) && last !== tonelessPinyin(last);
+            const hanziSpan = isGloss ? span.slice(0, -1) : (expectedCount === 2 ? span : null);
+            if (!hanziSpan || !hanziSpan.every((t) => /^\p{Script=Han}$/u.test(t) && match.readings.has(t))) continue;
+            if (isGloss) {
+              let combos = [""];
+              for (const ch of hanziSpan) combos = combos.flatMap((p) => [...match.readings.get(ch)].map((s) => p + s));
+              if (!combos.includes(tonelessPinyin(last))) continue;
+            }
+            if (i + 1 <= m && (blocks[i].tokens ?? []).length === 1) {
+              const heard = blocks[i].tokens[0];
+              let cyrCombos = [""];
+              for (const ch of hanziSpan) {
+                const opts = [...match.readings.get(ch)].flatMap((s) => [...pinyinCyrillicCandidates(s)]);
+                cyrCombos = cyrCombos.flatMap((p) => opts.map((o) => p + o));
+              }
+              const singleHit = (hanziSpan.length === 1 && match(hanziSpan[0], heard)) ||
+                (isGloss && match(last, heard)) || cyrCombos.includes(phoneticFold(heard));
+              if (singleHit) set(i + 1, j + expectedCount, score + expectedCount - 0.002, { i, j, matched: true, count: 1, sequenceWidth: expectedCount });
+            }
+            if (isGloss && hanziSpan.length === 2 && i + 1 <= m && (blocks[i].tokens ?? []).length === 2 &&
+                match(hanziSpan[0], blocks[i].tokens[0]) && match(hanziSpan[1], blocks[i].tokens[1])) {
+              set(i + 1, j + expectedCount, score + expectedCount - 0.002, { i, j, matched: true, count: 1, sequenceWidth: expectedCount });
+            }
+            if (isGloss && hanziSpan.length === 2 && i + 2 <= m &&
+                (blocks[i].tokens ?? []).length === 1 && (blocks[i + 1].tokens ?? []).length === 1 &&
+                match(hanziSpan[0], blocks[i].tokens[0]) && match(hanziSpan[1], blocks[i + 1].tokens[0])) {
+              set(i + 2, j + expectedCount, score + expectedCount - 0.002, { i, j, matched: true, count: 2, sequenceWidth: expectedCount });
+            }
           }
         }
         set(i+1,j,score,{i,j,matched:false});
@@ -159,7 +198,7 @@ export function selectRecoveredBlocks(tokens,blocks,{ match } = {}) {
 export function spanBlock(blocks,m) {
   const count=m.blockCount??1;
   const covered=m.to-m.from;
-  if(count===1)return covered>1&&(blocks[m.blockIndex].tokens??[]).length===1
+  if(count===1)return covered>(blocks[m.blockIndex].tokens??[]).length
     ?{...blocks[m.blockIndex],covers:covered}:blocks[m.blockIndex];
   const span=blocks.slice(m.blockIndex,m.blockIndex+count);
   return {...span[0],text:span.map(b=>b.text).join(""),tokens:[span.map(b=>b.tokens[0]).join("")],

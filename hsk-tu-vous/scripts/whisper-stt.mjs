@@ -133,6 +133,7 @@ function buildWhisperArgs({ model, wavPath, lang, prompt, outPrefix, dtw, noGpu 
   return [
     ...(noGpu ? ["-ng"] : []),
     ...(dtw ? ["-nfa", "-dtw", "large.v3.turbo"] : []),
+    "-sns",
     "-m", model,
     "-f", wavPath,
     "-l", lang,

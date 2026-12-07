@@ -109,7 +109,7 @@
         {
           "id": "answer-radical",
           "kind": "choice",
-          "cueText": "даҳончаи 口 ҳаст",
+          "cueText": "тарафи чапи иероглиф",
           "explains": "Қисми 口 дар тарафи чап саволро нишон медиҳад.",
           "visual": {
             "title": "Аломати «даҳон» 口",
@@ -126,7 +126,7 @@
         {
           "id": "answer-tone-question",
           "kind": "choice",
-          "cueText": "Даҳон савол медиҳад",
+          "cueText": "даҳончаи 口 ҳаст",
           "explains": "Оҳанги сеюми nǎ бо саволи кушод садо медиҳад.",
           "visual": {
             "title": "Оҳанги сеюм nǎ",
@@ -138,6 +138,23 @@
               "nà"
             ],
             "selected": "nǎ"
+          }
+        },
+        {
+          "id": "answer-third-tone",
+          "kind": "choice",
+          "cueText": "оҳанги сеюми nǎ",
+          "explains": "Бо оҳанги сеюми nǎ саволи «кадом?» мустаҳкам мешавад.",
+          "visual": {
+            "title": "Оҳанги 3 ↓↑",
+            "hanzi": "哪",
+            "pinyin": "nǎ",
+            "meaning": "кадом?",
+            "choices": [
+              "哪 nǎ",
+              "那 nà"
+            ],
+            "selected": "哪 nǎ"
           }
         }
       ]
@@ -178,7 +195,7 @@
         {
           "id": "example-tone-curve",
           "kind": "choice",
-          "cueText": "овоз поён рафта боло мебарояд",
+          "cueText": "nǎge — кадом, кадомаш",
           "explains": "Ҳаракати оҳанги сеюм дар 哪个 аввал поён ва баъд боло меравад.",
           "visual": {
             "title": "Шакли оҳанги 3",
