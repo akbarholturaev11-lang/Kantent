@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "description": "2026-12-07 verified lifetime publication readback; dashboard watermark not post sync or exact 24h/7d",
+  "collection": {
+    "collectedAt": "2026-12-07T02:07:58.478Z"
+  },
+  "observations": [
+    {
+      "platform": "tiktok",
+      "platformPostId": "7716144186612911374",
+      "accountId": "6ae16064ecf91092adba7d68",
+      "accountUsername": "hskai.ru",
+      "locale": "tg",
+      "publishedAt": "2026-12-06T11:00:57.619Z",
+      "observedAt": "2026-12-07T02:07:58.478Z",
+      "collectedAt": "2026-12-07T02:07:58.478Z",
+      "window": "lifetime",
+      "postUrl": "https://www.tiktok.com/@hskai.tj/video/7716144186612911374",
+      "episodeId": "zai-ni-nar-bag-return-20261206",
+      "contentType": "series-part",
+      "content": {
+        "id": "zai-ni-nar-bag-return-20261206",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "d6260bc475f1dccad6673d5ce7b52975f5b877eb3ebf69bf3f646a934104ef84",
+        "series": {
+          "id": "metro-bag-mystery-20261205",
+          "part": 2,
+          "totalParts": 2
+        }
+      },
+      "videoSha256": "86299dd135eaf4edd9fd01c5b3b14fb72b3bb2451b064f1b75c3f3d5eb84d45f",
+      "series": {
+        "id": "metro-bag-mystery-20261205",
+        "part": 2,
+        "totalParts": 2
+      },
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b0c5d5cacef86d723975667",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 154,
+        "reach": null,
+        "likes": 2,
+        "comments": 0,
+        "saves": 0,
+        "shares": 0,
+        "follows": null,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": null
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio",
+        "endpoint": "get_post_analytics",
+        "accountId": "6ae16064ecf91092adba7d68",
+        "syncedAt": "2026-12-06T22:44:11.758Z",
+        "syncedAtScope": "platform-dashboard-watermark-not-per-post",
+        "dashboardDataAsOf": "2026-12-06T22:44:11.758Z",
+        "providerMetricUpdatedAt": null,
+        "syncStatus": "synced",
+        "sourceUrl": "https://www.tiktok.com/@hskai.tj/video/7716144186612911374",
+        "windowEvidence": null,
+        "query": {
+          "post_id": "6b0c5d5cacef86d723975667"
+        },
+        "attribution": "exact approved ledger + authenticated get_post and native account-post permalink; video/source hashes"
+      }
+    }
+  ]
+}
