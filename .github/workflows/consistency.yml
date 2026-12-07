@@ -56,7 +56,7 @@ jobs:
           node --check scripts/live-event-render.mjs
           node --check scripts/live-event-check.mjs
           node --check scripts/live-event-details.mjs
-          node --test scripts/live-event-plan.test.mjs scripts/live-event-render.test.mjs scripts/live-event-details.test.mjs scripts/video-cover.test.mjs scripts/series-no-cta.test.mjs scripts/frame-handoff.test.mjs
+          node --test scripts/live-event-plan.test.mjs scripts/live-event-render.test.mjs scripts/live-event-details.test.mjs scripts/video-cover.test.mjs scripts/series-no-cta.test.mjs
       - name: Ensure SFX subprocess failures persist a non-stuck render status
         run: |
           node --check scripts/render-episode.mjs
@@ -94,6 +94,8 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
           ffmpeg -version | head -n 1
           ffprobe -version | head -n 1
+      - name: Test owner frame handoff import (decodes frames with FFmpeg, so it runs after the install)
+        run: node --test scripts/frame-handoff.test.mjs
       - name: Verify exact decoded phone-size cue frames and hash-bound review without Gemini
         run: node --test scripts/cue-frame-review.integration.test.mjs
       - name: Test the kept CTA voice and subtitle library (every verified CTA is reused)
