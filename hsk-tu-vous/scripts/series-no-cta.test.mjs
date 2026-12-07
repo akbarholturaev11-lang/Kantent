@@ -10,6 +10,10 @@ import {composeLessonCta} from "./episode-cta-assembly.mjs";
 import {validateCtaEpisode} from "./cta-lab.mjs";
 import {prepareExportEpisodes, ctaFreeExportIdentity} from "./platform-exports.mjs";
 import {liveCtaCopies} from "./live-event-render.mjs";
+import {publicationVersionFields} from "./expert-publication.mjs";
+import {selectApprovedArtifact} from "./zernio-publication-core.mjs";
+import {connectedPublicationReceipt} from "./publication-ledger.mjs";
+import {validatePublicationMapping} from "./content-attribution.mjs";
 
 const read = async (file) => JSON.parse(await fs.readFile(path.join(PROJECT_ROOT, file), "utf8"));
 const ru = await read("content/cta-lab.json");
@@ -73,4 +77,50 @@ test("the post description starts with the part's end line in each language", ()
 test("a CTA-free serial part needs no CTA live events", async () => {
   const base = identity(composeLessonCta(part("2026-12-12"), ru, {contentType: "series-part", series: {id: "serial-test", part: 1, totalParts: 2}}));
   assert.deepEqual(await liveCtaCopies(base), []);
+});
+
+test("CTA-free serial part supports publication version, artifact selection, receipt and attribution", () => {
+  const base = identity(composeLessonCta(part("2026-12-12"), ru, {contentType: "series-part", series: {id: "serial-test", part: 1, totalParts: 2}}));
+  const id = ctaFreeExportIdentity(base);
+  const contentHash = "c".repeat(64);
+  const contentVersionId = `${base.id}-${contentHash.slice(0, 24)}`;
+  assert.deepEqual(publicationVersionFields({episodeId: base.id, contentHash, contentVersionId}), {contentVersionId, endingPolicy: "no-cta"});
+  assert.throws(() => publicationVersionFields({episodeId: base.id, contentHash, contentVersionId, ctaExperimentId: "cta-v1"}), /Invalid CTA-free transfer identity/);
+
+  const videoSha256 = "d".repeat(64);
+  const postSha256 = "e".repeat(64);
+  const manifest = {
+    schemaVersion: 1, episodeId: base.id, sourceCommit: "f".repeat(40), published: false,
+    publicationAuthorized: false, state: "rendered-pending-owner-approval",
+    languages: {ru: {instagram: {video: "ru/instagram/video.mp4", sha256: videoSha256, postSha256, contentHash, contentVersionId, endingPolicy: "no-cta"}}},
+  };
+  const selected = selectApprovedArtifact(manifest, {language: "ru", platform: "instagram", videoSha256, postSha256});
+  assert.equal(selected.contentVersionId, contentVersionId);
+  assert.equal(selected.endingPolicy, "no-cta");
+  assert.equal(selected.ctaExperimentId, undefined);
+
+  const now = Date.parse("2026-12-12T10:00:00Z");
+  const receipt = connectedPublicationReceipt({
+    result: {platform: "instagram", accountId: "acc1", accountName: "hskai.app", postId: "a".repeat(24), status: "scheduled", scheduledFor: "2026-12-12T20:00:00+08:00", resultVerifiedBy: "Zernio GET /v1/posts/{id}", verifiedAt: "2026-12-12T10:00:00Z"},
+    target: {platform: "instagram", accountId: "acc1", accountName: "hskai.app", caption: "Чья сумка?", scheduledFor: "2026-12-12T20:00:00+08:00"},
+    approval: {approvedAt: "2026-12-12T09:55:00Z", publicationIntent: {mode: "scheduled", timezone: "Asia/Shanghai"}},
+    exported: {video: "instagram/video.mp4", videoSha256, postSha256, contentHash, contentVersionId, endingPolicy: "no-cta"},
+    contentIdentity: base.contentIdentity,
+    now,
+  });
+  assert.equal(receipt.contentVersionId, contentVersionId);
+  assert.equal(receipt.endingPolicy, "no-cta");
+  assert.equal(receipt.ctaExperimentId, undefined);
+
+  const mapping = {
+    content: base.contentIdentity, platform: "instagram", accountId: "acc1", accountUsername: "hskai.app",
+    zernioPostId: "a".repeat(24), platformPostId: null, status: "scheduled",
+    videoSha256, approvedVideoSha256: videoSha256,
+    approvedAt: "2026-12-12T09:55:00Z", verifiedAt: "2026-12-12T10:00:00Z",
+    contentHash, contentVersionId, endingPolicy: "no-cta",
+    source: {provider: "Zernio", endpoint: "Zernio GET /v1/posts/{id}"},
+  };
+  assert.deepEqual(validatePublicationMapping(mapping), []);
+  assert.ok(validatePublicationMapping({...mapping, ctaExperimentId: "cta-v1"}).some((e) => e.includes("CTA-free receipt")));
+  assert.ok(id.contentVersionId.startsWith(`${base.id}-`));
 });

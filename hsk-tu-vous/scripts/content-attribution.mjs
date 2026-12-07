@@ -33,7 +33,7 @@ export const normalizeUsername=value=>typeof value==='string'?value.trim().repla
  */
 export function validatePublicationMapping(mapping) {
  const errors=validateContentIdentity(mapping?.content);
- if(mapping?.content?.type==="expert"&&(!hash.test(mapping.contentHash??"")||mapping.contentVersionId!==mapping.content.id+"-"+mapping.contentHash.slice(0,24)||mapping.endingPolicy!=="no-cta"||mapping.ctaExperimentId!=null))errors.push("Expert receipt requires exact CTA-free version");
+ if((mapping?.content?.type==="expert"||mapping?.endingPolicy==="no-cta")&&(!hash.test(mapping.contentHash??"")||mapping.contentVersionId!==mapping.content.id+"-"+mapping.contentHash.slice(0,24)||mapping.endingPolicy!=="no-cta"||mapping.ctaExperimentId!=null))errors.push("CTA-free receipt requires exact contentVersionId, contentHash and endingPolicy");
  const zernio=mapping?.zernioPostId, native=mapping?.platformPostId;
  if(!TRACKED_PLATFORMS.includes(mapping?.platform)||!/^[A-Za-z0-9_-]{1,100}$/.test(mapping?.accountId??'')||
   typeof mapping?.accountUsername!=='string'||!mapping.accountUsername.trim()||

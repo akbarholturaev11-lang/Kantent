@@ -177,7 +177,7 @@ function episodeForReceipt(dir,item){
       const {publishingStatus:_status,...content}=value;
       return value.ctaReviewOnly!==true&&sha(JSON.stringify(content))===item.contentHash&&
         value.contentIdentity?.id===item.contentIdentity?.id&&value.contentIdentity?.language===item.contentIdentity?.language&&
-        (item.contentIdentity?.type==="expert"?value.kind==="expert":value.ctaExperiment?.id===item.ctaExperimentId);
+        (item.contentIdentity?.type==="expert"?value.kind==="expert":item.endingPolicy==="no-cta"?value.endingPolicy==="no-cta":value.ctaExperiment?.id===item.ctaExperimentId);
     })??null;
   }
   return tryJson(path.join(dir,item.platform==="instagram"?"":item.platform,"episode.json"))??tryJson(path.join(dir,"episode.json"));
@@ -187,10 +187,11 @@ function episodeForReceipt(dir,item){
  * agent-supplied evidence from a real GET only; never infer a verified time,
  * native ID or cover submission from a successful create call. */
 export function connectedPublicationReceipt({result,target,approval,exported,contentIdentity,existing=null,now=Date.now()}){
+  const ctaFree=exported?.endingPolicy==="no-cta";
   if(!exported||!TRACKED_PLATFORMS.includes(result.platform)||target.platform!==result.platform||
      target.accountId!==result.accountId||target.accountName!==result.accountName||
      !/^[a-f0-9]{64}$/.test(exported.videoSha256??"")||!/^[a-f0-9]{64}$/.test(exported.contentHash??"")||
-     typeof exported.ctaExperimentId!=="string"||!exported.ctaExperimentId)
+     (ctaFree?(typeof exported.contentVersionId!=="string"||!exported.contentVersionId||exported.ctaExperimentId!=null):(typeof exported.ctaExperimentId!=="string"||!exported.ctaExperimentId)))
     throw Error("Connected publication requires an exact owner-approved destination and media");
   const postId=result.postId,priorId=existing?.zernioPostId??existing?.postId;
   if(priorId&&postId!==priorId)throw Error("A different Zernio post ID is already recorded; reconcile first");
@@ -218,7 +219,8 @@ export function connectedPublicationReceipt({result,target,approval,exported,con
     throw Error("Native platform post ID changed");
   if(existing?.publishedAt&&result.publishedAt&&Date.parse(existing.publishedAt)!==Date.parse(result.publishedAt))
     throw Error("Provider publication time changed");
-  return {...result,contentIdentity,contentHash:exported.contentHash,ctaExperimentId:exported.ctaExperimentId,
+  return {...result,contentIdentity,contentHash:exported.contentHash,
+    ...(ctaFree?{contentVersionId:exported.contentVersionId,endingPolicy:"no-cta"}:{ctaExperimentId:exported.ctaExperimentId}),
     video:exported.video,videoSha256:exported.videoSha256,
     ...(exported.postSha256?{postPreviewSha256:exported.postSha256}:{}),
     ...(postId?{zernioPostId:postId,platformPostId:result.platformPostId??existing?.platformPostId??null}:{}),
@@ -271,7 +273,7 @@ export function mappingsFromPackage(dir, experiments = null) {
       verifiedAt: item.verifiedAt,
       scheduledFor: item.scheduledFor ?? null,
       publishedAt: item.publishedAt ?? null,
-      ...(item.contentIdentity?.type==="expert"?{contentVersionId:item.contentVersionId,endingPolicy:item.endingPolicy,contentHash:item.contentHash}:{ctaExperimentId:item.ctaExperimentId??null}),
+      ...(item.contentIdentity?.type==="expert"||item.endingPolicy==="no-cta"?{contentVersionId:item.contentVersionId,endingPolicy:item.endingPolicy,contentHash:item.contentHash}:{ctaExperimentId:item.ctaExperimentId??null}),
       postPreviewSha256: item.postPreviewSha256 ?? null,
       ...(item.coverSha256 !== undefined || item.coverDelivery !== undefined ? {coverSha256:item.coverSha256,coverDelivery:item.coverDelivery} : {}),
       creative: creativeRecord(platformEpisode, experiments),

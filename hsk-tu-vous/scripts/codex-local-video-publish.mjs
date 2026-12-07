@@ -155,6 +155,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
 
   if(episode.ctaReviewOnly===true)throw Error("Isolated shared private-message preview cannot be dispatched directly");
   const expert=episode.kind==="expert";
+  const ctaFree=expert||episode.endingPolicy==="no-cta";
   if(expert){
     const formats=JSON.parse(await fs.readFile(path.join(PROJECT_ROOT,"content/creative-formats.json"),"utf8"));
     requireExpertPublicationGate(formats.expertPolicy);
@@ -163,9 +164,9 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   const platformStatus = status.platformPackages?.[platform];
   if (!platformStatus || platformStatus.platform !== platform ||
       !isSha256(platformStatus.videoSha256) || !isSha256(platformStatus.contentHash) ||
-      (!expert && (typeof platformStatus.ctaExperimentId !== "string" || !platformStatus.ctaExperimentId)))
+      (!ctaFree && (typeof platformStatus.ctaExperimentId !== "string" || !platformStatus.ctaExperimentId)))
     throw Error("The selected language/platform does not have a registered rendered MP4 and CTA package.");
-  if(!expert&&["instagram","facebook"].includes(platform)){
+  if(!ctaFree&&["instagram","facebook"].includes(platform)){
     await withLanguage(language,async()=>{
       const lab=await readCtaLab();
       if(platformStatus.sharedMediaOwner||lab.platformVariants.instagram.reviewVariant?.productionEnabled===true){
@@ -186,7 +187,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   if (platformEpisode.id !== episode.id || localPackageLanguage(platformEpisode) !== language ||
       platformEpisode.contentIdentity?.language !== language ||
       localEpisodeHash(platformEpisode) !== platformStatus.contentHash ||
-      (expert?(platformEpisode.kind!=="expert"||platformEpisode.ctaExperiment!==undefined||localEpisodeHash(episode)!==platformStatus.contentHash||platformStatus.endingPolicy!=="no-cta") : platformEpisode.ctaExperiment?.id !== platformStatus.ctaExperimentId))
+      (ctaFree?((expert?platformEpisode.kind!=="expert":platformEpisode.endingPolicy!=="no-cta")||platformEpisode.ctaExperiment!==undefined||localEpisodeHash(episode)!==platformStatus.contentHash||platformStatus.endingPolicy!=="no-cta") : platformEpisode.ctaExperiment?.id !== platformStatus.ctaExperimentId))
     throw Error("Platform episode, language, content hash and registered CTA do not match the review package.");
   if (videoBytes.length < 8_000 || videoBytes.length > MAX_LOCAL_VIDEO_BYTES ||
       sha256(videoBytes) !== platformStatus.videoSha256)
@@ -462,7 +463,9 @@ async function finishFromPublishRun({ data, state, localStatePath, requestId, te
     throw Error("Zernio audit receipt does not match this local video request.");
   if(data.contentVersionId){
     assertSamePublicationVersion(receipt,data);
-    if(receipt.contentHash!==data.contentHash||receipt.targetVerified!==true||receipt.scheduleVerified!==true||receipt.approvedIntentSha256!==data.approvedIntentSha256||receipt.approvalConfirmed!==true||receipt.resultVerifiedBy!=="Zernio GET /v1/posts/{id}")throw Error("Expert receipt lacks exact provider readback identity");
+    if(receipt.contentHash!==data.contentHash||receipt.approvalConfirmed!==true||receipt.resultVerifiedBy!=="Zernio GET /v1/posts/{id}"||
+       (data.approvedIntentSha256&&(receipt.targetVerified!==true||receipt.scheduleVerified!==true||receipt.approvedIntentSha256!==data.approvedIntentSha256)))
+      throw Error("CTA-free receipt lacks exact provider readback identity");
   }
   const saved = await savePublicationRecord(data, {
     ...receipt,
@@ -509,7 +512,7 @@ async function reconcileLocalPublication(opts) {
       state.approvedCaptionSha256!==data.approvedCaptionSha256||
       JSON.stringify(state.approvedPlatformSettings)!==JSON.stringify(data.approvedPlatformSettings))
     throw Error("Only a matching post-dispatched-needs-reconciliation state can be reconciled.");
-  if(data.contentVersionId){assertSamePublicationVersion(state,data);if(state.approvedIntentSha256!==data.approvedIntentSha256)throw Error("Expert reconciliation intent changed");}
+  if(data.contentVersionId){assertSamePublicationVersion(state,data);if(data.approvedIntentSha256&&state.approvedIntentSha256!==data.approvedIntentSha256)throw Error("Expert reconciliation intent changed");}
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "hsk-codex-zernio-"));
   try {
     const receipt = await finishFromPublishRun({ data, state, localStatePath, requestId, tempRoot });
@@ -590,7 +593,7 @@ async function runLocalPublication(opts) {
         meta.accountId !== data.accountId || meta.videoSha256 !== data.videoSha256 ||
         meta.videoBytes !== data.videoBytes.length || meta.postSha256 !== data.postSha256 ||
         meta.coverSha256 !== data.coverSha256 || meta.coverBytes !== data.coverBytes.length ||
-        meta.contentHash !== data.contentHash || meta.ctaExperimentId !== data.ctaExperimentId || meta.contentVersionId!==data.contentVersionId || meta.endingPolicy!==data.endingPolicy || (data.contentVersionId&&meta.approvedIntentSha256!==data.approvedIntentSha256) ||
+        meta.contentHash !== data.contentHash || meta.ctaExperimentId !== data.ctaExperimentId || meta.contentVersionId!==data.contentVersionId || meta.endingPolicy!==data.endingPolicy || (data.approvedIntentSha256&&meta.approvedIntentSha256!==data.approvedIntentSha256) ||
         meta.mode !== data.mode || meta.scheduledFor !== data.scheduledFor ||
         meta.mediaUrlSecretName !== mediaUrlSecretName || ticket.requestId !== requestId ||
         ticket.uploadExpiresAt !== meta.uploadExpiresAt)

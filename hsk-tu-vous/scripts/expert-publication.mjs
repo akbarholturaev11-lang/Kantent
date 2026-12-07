@@ -47,7 +47,11 @@ export function publicationVersionFields({episodeId,contentHash,ctaExperimentId,
   if(ctaExperimentId||!SHA.test(contentHash??"")||contentVersionId!==episodeId+"-"+contentHash.slice(0,24))throw Error("Invalid CTA-free Expert transfer identity");
   return {contentVersionId,endingPolicy:"no-cta"};
  }
- if(contentVersionId||typeof ctaExperimentId!=="string"||!ctaExperimentId.trim())throw Error("Invalid legacy CTA transfer identity");
+ if(contentVersionId){
+  if(ctaExperimentId||!SHA.test(contentHash??"")||contentVersionId!==episodeId+"-"+contentHash.slice(0,24))throw Error("Invalid CTA-free transfer identity");
+  return {contentVersionId,endingPolicy:"no-cta"};
+ }
+ if(typeof ctaExperimentId!=="string"||!ctaExperimentId.trim())throw Error("Invalid legacy CTA transfer identity");
  return {ctaExperimentId};
 }
 export function assertSamePublicationVersion(a,b){

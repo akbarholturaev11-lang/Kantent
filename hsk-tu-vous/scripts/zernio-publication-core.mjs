@@ -166,11 +166,16 @@ export function selectApprovedArtifact(manifest, approval) {
   if(approval.platform==="threads"&&(!Number.isFinite(artifact?.durationSec)||artifact.durationSec>300||
       !Number.isInteger(artifact?.bytes)||artifact.bytes>1_000_000_000))
     throw Error("Threads requires a verified single video within the provider duration and size limits");
+  const ctaFree = artifact?.endingPolicy === "no-cta" &&
+      typeof artifact?.contentVersionId === "string" &&
+      SHA256.test(artifact?.contentHash ?? "") &&
+      artifact.contentVersionId === manifest.episodeId + "-" + artifact.contentHash.slice(0, 24) &&
+      artifact.ctaExperimentId == null;
   if (!artifact || artifact.video !== approval.language + "/" + approval.platform + "/video.mp4" ||
       artifact.sha256 !== approval.videoSha256 ||
       artifact.postSha256 !== approval.postSha256 ||
       !SHA256.test(artifact.contentHash ?? "") ||
-      typeof artifact.ctaExperimentId !== "string" || !artifact.ctaExperimentId)
+      (!ctaFree && (typeof artifact.ctaExperimentId !== "string" || !artifact.ctaExperimentId)))
     throw Error("Owner-approved hashes do not match an exact verified language/platform review package.");
   const hasCover = artifact.cover != null || artifact.coverSha256 != null || approval.coverSha256 != null;
   if (hasCover && (artifact.cover !== approval.language + "/" + approval.platform + "/cover.jpg" ||
@@ -181,7 +186,8 @@ export function selectApprovedArtifact(manifest, approval) {
     episodeId: manifest.episodeId, sourceCommit: manifest.sourceCommit,
     videoRel: artifact.video,
     postRel: approval.language + "/" + approval.platform + "/post.md",
-    contentHash: artifact.contentHash, ctaExperimentId: artifact.ctaExperimentId,
+    contentHash: artifact.contentHash,
+    ...(ctaFree ? { contentVersionId: artifact.contentVersionId, endingPolicy: "no-cta" } : { ctaExperimentId: artifact.ctaExperimentId }),
   };
 }
 
