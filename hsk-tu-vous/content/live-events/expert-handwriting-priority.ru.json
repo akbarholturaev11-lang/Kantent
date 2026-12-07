@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-handwriting-priority",
+  "language": "ru",
+  "contentType": "expert",
+  "title": "Приоритет письма иероглифов",
+  "hook": "Не обязательно часами выписывать иероглифы!",
+  "layout": {
+    "canvas": "portrait-1080x1920",
+    "stageZone": "bottom-safe",
+    "captionZone": "center",
+    "maxSimultaneousOverlays": 2
+  },
+  "cover": {
+    "hookLine": "Хватит писать по 30 раз!",
+    "focusText": "Читать > Писать",
+    "focusSub": "узнавание и речь",
+    "layout": "split-mascot-stage",
+    "stage": {
+      "kind": "compare-card",
+      "left": "20× в тетради",
+      "right": "4× в фразах",
+      "badge": "Быстрее результат"
+    },
+    "cast": [
+      {
+        "asset": "panda-confused",
+        "pose": "thinking"
+      }
+    ],
+    "safeArea": "top-bottom-feed-safe"
+  },
+  "events": [
+    {
+      "id": "evt-hook",
+      "kind": "hook-title",
+      "cueText": "не обязательно часами",
+      "durationMs": 3200,
+      "headline": "Не обязательно часами выписывать иероглифы!",
+      "detailAudit": {
+        "ownDetail": "handwriting-overload-hook",
+        "whyRelevant": "Challenges the habit of spending hours copying single characters"
+      }
+    },
+    {
+      "id": "evt-notebook-trap",
+      "kind": "compare-card",
+      "cueText": "многие новички сразу",
+      "durationMs": 6000,
+      "leftTitle": "20–30 повторов",
+      "leftBody": "Рука устаёт, время уходит",
+      "rightTitle": "Через неделю",
+      "rightBody": "Знак в тексте не узнаётся",
+      "detailAudit": {
+        "ownDetail": "copying-vs-recognition-gap",
+        "whyRelevant": "Shows why rote copying doesn't build real reading recognition"
+      }
+    },
+    {
+      "id": "evt-goal-reading",
+      "kind": "callout",
+      "cueText": "если твоя цель",
+      "durationMs": 6000,
+      "title": "Цель — говорить и читать",
+      "subtitle": "Тренируй узнавание и слово в фразе",
+      "detailAudit": {
+        "ownDetail": "speaking-reading-priority",
+        "whyRelevant": "Redirects effort toward recognition, reading, and sentence usage"
+      }
+    },
+    {
+      "id": "evt-pinyin-typing",
+      "kind": "step-badge",
+      "cueText": "сегодня на телефоне",
+      "durationMs": 5500,
+      "badge": "Реальность",
+      "headline": "Печатаем через пиньинь",
+      "detailAudit": {
+        "ownDetail": "modern-pinyin-input",
+        "whyRelevant": "Points out that phones and computers use pinyin input, so visual recognition comes first"
+      }
+    },
+    {
+      "id": "evt-3-4-sentences",
+      "kind": "scene-card",
+      "cueText": "вместо того чтобы",
+      "durationMs": 6000,
+      "title": "Вместо строчек в тетради",
+      "bullets": [
+        "Прочитай в 3–4 фразах",
+        "Проговори вслух",
+        "Запомни звучание"
+      ],
+      "detailAudit": {
+        "ownDetail": "contextual-reading-routine",
+        "whyRelevant": "Gives the concrete 3-4 short sentences + aloud practice replacement"
+      }
+    },
+    {
+      "id": "evt-takeaway",
+      "kind": "takeaway-card",
+      "cueText": "письмо от руки",
+      "durationMs": 6000,
+      "headline": "Письмо от руки — по задаче",
+      "footer": "Если нужно для экзамена или работы",
+      "detailAudit": {
+        "ownDetail": "goal-based-handwriting-conclusion",
+        "whyRelevant": "Closes with practical advice to learn handwriting only when the goal requires it"
+      }
+    }
+  ]
+}
