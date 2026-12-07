@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Луғати фаъолро бисанҷ",
   "topic": "Луғати фаъолро бисанҷ",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Ҳазор калима медонӣ, аммо гап зада метавонӣ?",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
   ],
-  "briefHash": "08e264dfa5f300f46e833cad2d4f399c2b45ac7579f2b929fd927f6212d88792",
+  "briefHash": "bdb7376a39570e91c0e1166b08882a06bef4b2bdb5b9433d3813e94ed2548240",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Ҳазор калима медонӣ, аммо гап зада метавонӣ?",
       "narration": "Ҳазор калима медонӣ, аммо гап зада метавонӣ?",
-      "durationSec": 3,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,20 +38,20 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Луғати фаъолро бисанҷ",
-      "narration": "Панҷ калимаи шиносро интихоб кун. Бе китоб бо онҳо панҷ ҷумла соз ва бо овози баланд бигӯ.",
-      "durationSec": 7,
+      "narration": "Вақте мехонӣ ё гӯш мекунӣ, бисёр чизро мефаҳмӣ, аммо дар лаҳзаи гап задан танҳо бист калимаи одӣ ба ёд меояд. Ин фарқи байни захираи ғайрифаъол ва фаъол аст: калимаҳо дар хотир ҳастанд, аммо дар нутқи зинда ба кор намедароянд.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-2",
-          "cueText": "панҷ калимаи шиносро",
+          "cueText": "вақте мехонӣ ё",
           "assetPath": "lesson-art/expert-active-vocabulary/shot-2.jpg",
           "focalSubject": "five blank cards in row",
           "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
           "id": "shot-3",
-          "cueText": "онҳо панҷ ҷумла",
+          "cueText": "меояд ин фарқи",
           "assetPath": "lesson-art/expert-active-vocabulary/shot-3.jpg",
           "focalSubject": "microphone and closed textbook",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -62,13 +62,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Луғати фаъолро бисанҷ",
-      "narration": "Ҳамин тавр мефаҳмӣ, ки кадом калимаҳоро истифода бурда метавонӣ.",
-      "durationSec": 4,
+      "narration": "Барои бедор кардани онҳо панҷ дақиқа кифоя аст. Панҷ калимаи шиносро интихоб кун. Бе китоб бо онҳо панҷ ҷумлаи воқеӣ аз ҳаёти рӯзмарра соз ва бо овози баланд бигӯ. Дар кадом калима банд шавӣ, маҳз ҳамон калима машқ металабад. Ҳамин тавр мефаҳмӣ, ки кадом калимаҳоро истифода бурда метавонӣ.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "ҳамин тавр мефаҳмӣ",
+          "cueText": "барои бедор кардани",
           "assetPath": "lesson-art/expert-active-vocabulary/shot-4.jpg",
           "focalSubject": "one card set aside",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -78,7 +78,7 @@
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "19f7e8cb9ae221a52aa2411841d798f369f2194c0b8f450c6234fa42dea3d3df",
+    "sourceHash": "8929aad9375ee6ba842241cae804c0d59296f6845a525c41184169623aabc0fa",
     "sourceEpisodeId": "expert-active-vocabulary",
     "language": "tg"
   },
@@ -103,9 +103,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "c40b255b2e77b696f0bcdb71c93532cf18ef4df9cebfa127db4e6198b2a8141b",
+    "sourceHash": "0c719a0090de6a5eaf3eae115bfc363fd2daed9956579f798aaa4faab04fcedb",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Тоны и уверенность",
   "topic": "Тоны и уверенность",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Боишься ошибиться в тонах и молчишь?",
   "hashtags": [
     "#китайскийязык",
     "#HSK"
   ],
-  "briefHash": "0313ae49eeb63c2baf747f4225195d10cb05229398107b28712a65421f34933a",
+  "briefHash": "0e81943240d580dbf3971bb87637005bd3a36ea1912d3463bd5f23aa007ca3bf",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Боишься ошибиться в тонах и молчишь?",
       "narration": "Боишься ошибиться в тонах и молчишь?",
-      "durationSec": 2,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,8 +38,8 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Тоны и уверенность",
-      "narration": "Учи тоны, но не жди идеального произношения, чтобы начать говорить. Если тебя не поняли, поправь произношение и повтори.",
-      "durationSec": 7,
+      "narration": "Учи тоны, но не жди идеального произношения, чтобы начать говорить. Многие месяцами молчат только из-за страха перепутать второй тон с третьим и показаться смешными. Но молчание тормозит прогресс сильнее любых ошибок. В китайском языке тоны действительно важны, потому что меняют смысл похожих слогов.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
@@ -51,7 +51,7 @@
         },
         {
           "id": "shot-3",
-          "cueText": "говорить если тебя",
+          "cueText": "и показаться смешными",
           "assetPath": "lesson-art/expert-tone-confidence/shot-3.jpg",
           "focalSubject": "two empty chairs facing each other",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -62,13 +62,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Тоны и уверенность",
-      "narration": "Контекст помогает, но тоны тоже важны.",
-      "durationSec": 2,
+      "narration": "Однако в живом разговоре ты говоришь не одним слогом в пустоте — тебя слышат в ситуации и в целом предложении. Если тебя не поняли, не закрывайся: просто поправь произношение и повтори фразу ещё раз, чуть чётче выделяя мелодию тона. Контекст помогает, но тоны тоже важны — и оттачиваются они именно тогда, когда ты уже говоришь вслух.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "контекст помогает но",
+          "cueText": "однако в живом",
           "assetPath": "lesson-art/expert-tone-confidence/shot-4.jpg",
           "focalSubject": "microphone beside earphones",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -92,9 +92,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "34f094b027b34e2a91266e45751d51584c68b80e5da9ae162f6241d1c0d3e1e1",
+    "sourceHash": "8b60087aaa33e6cff9264332cee08f458b8231cb80814c734f167b497777357e",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

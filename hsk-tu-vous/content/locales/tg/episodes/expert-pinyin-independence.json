@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Бе ёрӣ бихон",
   "topic": "Бе ёрӣ бихон",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Бе пинйин ба чинӣ хонда наметавонӣ?",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
   ],
-  "briefHash": "15bb0746cb7c9e3a7c105277586e5a86fcbdc3945258be03ebe9407e004d6154",
+  "briefHash": "31f645b327f4d9b124c86a46a66c28e24534720e6131f80032b5ea67612a355a",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Бе пинйин ба чинӣ хонда наметавонӣ?",
       "narration": "Бе пинйин ба чинӣ хонда наметавонӣ?",
-      "durationSec": 2,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,20 +38,20 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Бе ёрӣ бихон",
-      "narration": "Пинйини калимаи навро пӯшон ва кӯшиш кун танҳо аз рӯи иероглифҳо онро хонӣ.",
-      "durationSec": 5,
+      "narration": "Бисёриҳо моҳҳо чинӣ меомӯзанд, аммо вақте пинйинро бардорӣ, ҳатто менюи одӣ ё паёми кӯтоҳро хонда наметавонанд. Ин барои он рӯй медиҳад, ки чашм ҳамеша ба ҳарфҳои лотинӣ мегурезад ва мағз ба шакли иероглиф аҳамият намедиҳад.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-2",
-          "cueText": "пинйини калимаи навро",
+          "cueText": "бисёриҳо моҳҳо чинӣ",
           "assetPath": "lesson-art/expert-pinyin-independence/shot-2.jpg",
           "focalSubject": "paper strip covering part of blank card",
           "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
           "id": "shot-3",
-          "cueText": "кун танҳо аз",
+          "cueText": "барои он рӯй",
           "assetPath": "lesson-art/expert-pinyin-independence/shot-3.jpg",
           "focalSubject": "single flashcard closeup",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -62,13 +62,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Бе ёрӣ бихон",
-      "narration": "Ҳар рӯз панҷ то даҳ калимаро бо ҳамин роҳ бисанҷ.",
-      "durationSec": 4,
+      "narration": "Барои шикастани ин одат машқи кӯтоҳи ҳаррӯза лозим аст. Пинйини калимаи навро пӯшон ва кӯшиш кун танҳо аз рӯи иероглифҳо онро хонӣ. Дар аввал оҳистатар мешавад, аммо маҳз дар ҳамин лаҳза шакли аломат бо овозаш пайваст мегардад. Ҳар рӯз панҷ то даҳ калимаро бо ҳамин роҳ бисанҷ — дере нагузашта матни бе пинйин дигар душвор намемонад.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "ҳар рӯз панҷ",
+          "cueText": "барои шикастани ин",
           "assetPath": "lesson-art/expert-pinyin-independence/shot-4.jpg",
           "focalSubject": "uncovered card beside notebook",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -78,7 +78,7 @@
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "4388e50c898a4ec4fab6f7dcd4a4acccb2585c09bbcd8c3288fe828d2c8ea224",
+    "sourceHash": "2886b95863800635c9a5c52ae9a32d1d0c27b4a486f1366ab8f6df28970f8268",
     "sourceEpisodeId": "expert-pinyin-independence",
     "language": "tg"
   },
@@ -97,9 +97,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "cfc2b2a2f2c0752b8baae00c5c2f4a2eec83ebaddb98841c20447010865a8a73",
+    "sourceHash": "3c133f537fa17b1ad00f3fdcde18add1072a78096f01b80b4f9bcd9a04e386ca",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "HSK ва суҳбати зинда",
   "topic": "HSK ва суҳбати зинда",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Шаҳодатномаи HSK дорӣ, аммо гап зада метавонӣ?",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
   ],
-  "briefHash": "1f4869c016567e88addbf8d481822f2ad93dc15951e8630950777dcb45c817e1",
+  "briefHash": "e5f9abfc12893417a6a596d52a030684dfea12b1faeded61725b17aa7e6e16bb",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Шаҳодатномаи HSK дорӣ, аммо гап зада метавонӣ?",
       "narration": "Шаҳодатномаи HSK дорӣ, аммо гап зада метавонӣ?",
-      "durationSec": 3,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,20 +38,20 @@
       "id": "solution",
       "kind": "solution",
       "headline": "HSK ва суҳбати зинда",
-      "narration": "Баъд аз сӣ дақиқа омӯзиш аз китоби HSK, даҳ дақиқаи дигар маводи омӯхтаатро дар суҳбати овозӣ истифода бар.",
-      "durationSec": 7,
+      "narration": "Бисёриҳо танҳо барои тест омода мешаванд: машқҳоро ҳал мекунанд, қоида меомӯзанд ва ҳатто балли баланд мегиранд, аммо дар суҳбати зинда баъди ду дақиқа оҷиз мемонанд. Зеро имтиҳон шинохтани маводро месанҷад, вале гуфтугӯ зуд фикр ронданро талаб мекунад.",
+      "durationSec": 19,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-2",
-          "cueText": "баъд аз сӣ",
+          "cueText": "бисёриҳо танҳо барои",
           "assetPath": "lesson-art/expert-hsk-and-speaking/shot-2.jpg",
           "focalSubject": "open textbook and pencil",
           "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
           "id": "shot-3",
-          "cueText": "дақиқаи дигар маводи",
+          "cueText": "суҳбати зинда баъди",
           "assetPath": "lesson-art/expert-hsk-and-speaking/shot-3.jpg",
           "focalSubject": "closed textbook beside microphone",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -62,13 +62,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "HSK ва суҳбати зинда",
-      "narration": "На танҳо натиҷаи тест, балки қобилияти мустақилона гап заданро ҳам бисанҷ.",
-      "durationSec": 4,
+      "narration": "Барои он ки танҳо дар назария намонӣ, ҳар ду маҳоратро якҷоя пеш бар. Баъд аз сӣ дақиқа омӯзиш аз китоби HSK, даҳ дақиқаи дигар маводи омӯхтаатро дар суҳбати овозӣ истифода бар — бо ибораҳои нав вазъияти кӯтоҳро нақл кун. На танҳо натиҷаи тест, балки қобилияти мустақилона гап заданро ҳам бисанҷ.",
+      "durationSec": 19,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "на танҳо натиҷаи",
+          "cueText": "барои он ки",
           "assetPath": "lesson-art/expert-hsk-and-speaking/shot-4.jpg",
           "focalSubject": "two empty chairs and cups",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -80,7 +80,7 @@
       "kind": "brand-ending",
       "headline": "HSK ва суҳбати зинда",
       "narration": "Барои ҳамин ман HSK AI-ро сохтам, то омӯзиш ва амалияро якҷо кунам.",
-      "durationSec": 5,
+      "durationSec": 6,
       "captionStyleId": "pill",
       "expertShots": [
         {
@@ -95,7 +95,7 @@
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "24d607549a82fb3dbe78d47e8624420e0ba10b259660d1e4af754d3a123b7147",
+    "sourceHash": "a421649ef96926ca7c46f7d4229ff76251d293870a531b8d3a9659afc17ba7b3",
     "sourceEpisodeId": "expert-hsk-and-speaking",
     "language": "tg"
   },
@@ -126,9 +126,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "228d6ed2df9565725e2e6a9add2605a24fbe21020ffca7389e5a41116c0350a4",
+    "sourceHash": "444f8f599bcc8ca67e8136acb8acada9a2b4d72cc7dba1b31986c8033aeb6f8c",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

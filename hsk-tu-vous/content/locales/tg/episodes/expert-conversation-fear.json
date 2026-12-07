@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Ҳар рӯз як савол",
   "topic": "Ҳар рӯз як савол",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Дар хона гап мезанӣ, назди чинӣ хомӯшӣ?",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
   ],
-  "briefHash": "805deb0664cb12c7ca458898dec382228bf2136a3df17434c7e895c63de41670",
+  "briefHash": "229e155caf66b7ed3a2df59638bc0c105a86609fccf7626d4c7be53a75f9287f",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Дар хона гап мезанӣ, назди чинӣ хомӯшӣ?",
       "narration": "Дар хона гап мезанӣ, назди чинӣ хомӯшӣ?",
-      "durationSec": 3,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,20 +38,20 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Ҳар рӯз як савол",
-      "narration": "Ҳар рӯз ба як шахси чинӣ саволи одӣ деҳ. Масалан, 这个多少钱？ (zhège duōshao qián — ин чанд пул аст?).",
-      "durationSec": 7,
+      "narration": "Вақте дар хона танҳо машқ мекунӣ, ҷумлаҳо осон мебароянд, аммо дар назди соҳибзабон ногаҳон тарс пайдо шуда, ҳама чиз аз ёд меравад. Ин тарсро танҳо бо қоида хондан наметавонӣ бартараф кунӣ — ба мағз таҷрибаи ором лозим аст, ки гап задан хатарнок нест.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-2",
-          "cueText": "ҳар рӯз ба",
+          "cueText": "вақте дар хона",
           "assetPath": "lesson-art/expert-conversation-fear/shot-2.jpg",
           "focalSubject": "two chairs in a cafe",
           "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
           "id": "shot-3",
-          "cueText": "масалан 这个多少钱 zhège",
+          "cueText": "меравад ин тарсро",
           "assetPath": "lesson-art/expert-conversation-fear/shot-3.jpg",
           "focalSubject": "shop counter with item and coins",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -69,13 +69,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Ҳар рӯз як савол",
-      "narration": "Кӯшиш кун ҷавобро фаҳмӣ ва рӯзи дигар боз машқ кун.",
-      "durationSec": 4,
+      "narration": "Рӯзеро интизор нашав, ки суҳбати дароз карда тавонӣ. Ҳар рӯз ба як шахси чинӣ саволи одӣ деҳ. Масалан, 这个多少钱？ (zhège duōshao qián — ин чанд пул аст?). Кӯшиш кун ҷавобро умуман фаҳмӣ, на ҳар як калимаашро, ва рӯзи дигар боз машқ кун. Баъд аз як ҳафта тарс ба одат мубаддал мешавад.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "кӯшиш кун ҷавобро",
+          "cueText": "рӯзеро интизор нашав",
           "assetPath": "lesson-art/expert-conversation-fear/shot-4.jpg",
           "focalSubject": "empty calculator screen",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -85,7 +85,7 @@
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "6804801a154eb4d592bc537c223bc8dcfde98d3a528b1a3f57256e470fe13072",
+    "sourceHash": "cca06aa7ca6ef59608f23342cdef70d78d1e3ea15b20aa6c945247f9fe017fa0",
     "sourceEpisodeId": "expert-conversation-fear",
     "language": "tg"
   },
@@ -104,9 +104,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "2512bd5d0796b021a45d490bff1a44e541b84c159f9d6d057a40dd6812908056",
+    "sourceHash": "ec719df6b1cd4dc31e6cb51e320fd187e28e011eafcff88bb49732a1af29c34f",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

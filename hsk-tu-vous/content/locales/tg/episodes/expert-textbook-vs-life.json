@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Забони китоб ва суҳбат",
   "topic": "Забони китоб ва суҳбат",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Чиниҳо на ҳамеша мисли китоб гап мезананд!",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
   ],
-  "briefHash": "199ab803f514ebe5cf4f788cfe616fbe515a23ae5af8d825427ea9e37c097bae",
+  "briefHash": "c8d1004d0e873483476c27908a968119a10deab0cfc7da4ea64f79446c11305e",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Чиниҳо на ҳамеша мисли китоб гап мезананд!",
       "narration": "Чиниҳо на ҳамеша мисли китоб гап мезананд!",
-      "durationSec": 3,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,8 +38,8 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Забони китоб ва суҳбат",
-      "narration": "Дар китоб 你好 (nǐ hǎo — салом) меомӯзӣ. Дар байни шиносҳо баъзан 吃了吗？ (chī le ma — хӯрок хӯрдӣ?) ҳамчун салом шунида мешавад.",
-      "durationSec": 8,
+      "narration": "Дар китоб 你好 (nǐ hǎo — салом) меомӯзӣ, аммо дар кӯча ва суҳбатҳои рӯзмарра аксар вақт ибораҳои дигар мешунавӣ. Дар байни шиносҳо, ҳамсояҳо ё ҳамкорон баъзан 吃了吗？ (chī le ma — хӯрок хӯрдӣ?) ҳамчун салом шунида мешавад. Агар онро айнан тарҷума кунӣ, ҳайрон мешавӣ: ин саволи хӯрок не, балки тарзи самимии салом додан аст.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
@@ -51,7 +51,7 @@
         },
         {
           "id": "shot-3",
-          "cueText": "баъзан 吃了吗 chī",
+          "cueText": "chī le ma",
           "assetPath": "lesson-art/expert-textbook-vs-life/shot-3.jpg",
           "focalSubject": "Chinese courtyard gate",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -74,13 +74,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Забони китоб ва суҳбат",
-      "narration": "Ба суҳбатҳои воқеӣ гӯш кун.",
-      "durationSec": 2,
+      "narration": "Чунин фарқият дар бисёр ҷойҳо ҳаст: ба ҷои хайрухуши расмии китоб одамон зуд-зуд 拜拜 ё 慢走 мегӯянд ва ба ҷои посухҳои дароз кӯтоҳ 没事 истифода мебаранд. Агар танҳо ба ибораҳои китобӣ такя кунӣ, суҳбати зинда душвор менамояд. Барои ҳамин ба суҳбатҳои воқеӣ гӯш кун — дар мағоза, видеоҳои кӯтоҳ ё мукотиба — ва ибораҳои воқеиро ёд гир.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "ба суҳбатҳои воқеӣ",
+          "cueText": "чунин фарқият дар",
           "assetPath": "lesson-art/expert-textbook-vs-life/shot-4.jpg",
           "focalSubject": "restaurant table with bowls",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -90,7 +90,7 @@
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "caa3513f695859a9ebbc884a1fe49db815bdcb3173573ed3e398357612593968",
+    "sourceHash": "dab24535cd0f1f38c8620339fa6c7bb27deee1d3d50ab72e856c9f215e47441a",
     "sourceEpisodeId": "expert-textbook-vs-life",
     "language": "tg"
   },
@@ -109,9 +109,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "5588de8808d11c4d75781855455c1ec9fa5a92057a0062d5c48e21e32530ce8c",
+    "sourceHash": "b4a36b5648fecc8ed00f5681d2ad5dd379916ae89025cf6ed4a9235fd543ea0f",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Проверь активный словарь",
   "topic": "Проверь активный словарь",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Знаешь тысячу слов, а говорить можешь?",
   "hashtags": [
     "#китайскийязык",
     "#HSK"
   ],
-  "briefHash": "08e264dfa5f300f46e833cad2d4f399c2b45ac7579f2b929fd927f6212d88792",
+  "briefHash": "bdb7376a39570e91c0e1166b08882a06bef4b2bdb5b9433d3813e94ed2548240",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Знаешь тысячу слов, а говорить можешь?",
       "narration": "Знаешь тысячу слов, а говорить можешь?",
-      "durationSec": 2,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,20 +38,20 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Проверь активный словарь",
-      "narration": "Выбери пять знакомых слов. Без учебника составь с ними пять предложений и произнеси вслух.",
-      "durationSec": 6,
+      "narration": "Когда читаешь или слушаешь, понимаешь многое, но в момент разговора в голове крутятся одни и те же двадцать простых слов. Это разница между пассивным и активным запасом: слова лежат на полке памяти, но ты не умеешь быстро собирать их в речь.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-2",
-          "cueText": "выбери пять знакомых",
+          "cueText": "когда читаешь или",
           "assetPath": "lesson-art/expert-active-vocabulary/shot-2.jpg",
           "focalSubject": "five blank cards in row",
           "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
           "id": "shot-3",
-          "cueText": "с ними пять",
+          "cueText": "это разница между",
           "assetPath": "lesson-art/expert-active-vocabulary/shot-3.jpg",
           "focalSubject": "microphone and closed textbook",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -62,13 +62,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Проверь активный словарь",
-      "narration": "Так ты узнаешь, какие слова действительно умеешь использовать.",
-      "durationSec": 3,
+      "narration": "Проверить и разбудить их можно за пять минут. Выбери пять знакомых слов, которые давно понимаешь, но редко говоришь сам. Без учебника составь с ними пять предложений из своей обычной жизни и произнеси вслух. Где запнёшься — там и есть точка роста. Так ты узнаешь, какие слова действительно умеешь использовать.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "так ты узнаешь",
+          "cueText": "проверить и разбудить",
           "assetPath": "lesson-art/expert-active-vocabulary/shot-4.jpg",
           "focalSubject": "one card set aside",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -98,9 +98,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "4b96ae957407a96683c757350c49d55f4249548459aab0c843617516ea2cbdb7",
+    "sourceHash": "1e621430b0caa9da072ca9a1be5380958058e91df9534ba79144f495444af840",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

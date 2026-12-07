@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Хатоҳои худро омӯз",
   "topic": "Хатоҳои худро омӯз",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Ҳамеша як хатогиро такрор мекунӣ?",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
   ],
-  "briefHash": "c2ee307b2cb59298a77ae2dfa1d9d5f716d14971f1bcfc3b1ff2d1bbc2b36861",
+  "briefHash": "0875179f221f81609f8acead1927e16d3af2782a11495f5191cf8417e5889ef0",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Ҳамеша як хатогиро такрор мекунӣ?",
       "narration": "Ҳамеша як хатогиро такрор мекунӣ?",
-      "durationSec": 2,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,20 +38,20 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Хатоҳои худро омӯз",
-      "narration": "Калимаҳоеро, ки дар онҳо хато кардӣ, дар рӯйхати алоҳида навис.",
-      "durationSec": 4,
+      "narration": "Ту дарсҳоро пеш мебарӣ, аммо хатогиҳои кӯҳна аз пасат меоянд: боз ҳамон тон ё тартиби калимаро дар ҷумла иштибоҳ мекунӣ. Дар дафтари умумӣ ин хатогиҳо дар байни садҳо калимаи дигар гум мешаванд ва мағз онҳоро такрор мекунад.",
+      "durationSec": 19,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-2",
-          "cueText": "калимаҳоеро ки дар",
+          "cueText": "ту дарсҳоро пеш",
           "assetPath": "lesson-art/expert-error-notebook/shot-2.jpg",
           "focalSubject": "one marked card separate from stack",
           "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
           "id": "shot-3",
-          "cueText": "кардӣ дар рӯйхати",
+          "cueText": "иштибоҳ мекунӣ дар",
           "assetPath": "lesson-art/expert-error-notebook/shot-3.jpg",
           "focalSubject": "two blank cards side by side",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -62,13 +62,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Хатоҳои худро омӯз",
-      "narration": "Барои ҳар хато як ҷумлаи дуруст тартиб деҳ ва рӯзи дигар худро бисанҷ.",
-      "durationSec": 5,
+      "narration": "Роҳи ҳал одӣ аст: калимаҳоеро, ки дар онҳо хато кардӣ, дар рӯйхати алоҳида навис. Барои ҳар хато танҳо тарҷума не, як ҷумлаи дуруст тартиб деҳ, то калима дар маънои воқеӣ дар ёд монад, ва рӯзи дигар пеш аз дарси нав худро бисанҷ.",
+      "durationSec": 19,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "барои ҳар хато",
+          "cueText": "роҳи ҳал одӣ",
           "assetPath": "lesson-art/expert-error-notebook/shot-4.jpg",
           "focalSubject": "notebook under morning light",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -80,7 +80,7 @@
       "kind": "brand-ending",
       "headline": "Хатоҳои худро омӯз",
       "narration": "Маҳз барои ҳамин ман ба HSK AI машқи хатогиҳои шахсиро илова кардам.",
-      "durationSec": 5,
+      "durationSec": 6,
       "captionStyleId": "pill",
       "expertShots": [
         {
@@ -95,7 +95,7 @@
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "7d9d2d4b224a58d1bae4affff0f687596ee333ca59083a5e4457d2fd0bbc685b",
+    "sourceHash": "e06d722fbf100da4d361e28d7dbba3f41166e068e6ba9b1a3c8630656c0c7abf",
     "sourceEpisodeId": "expert-error-notebook",
     "language": "tg"
   },
@@ -126,9 +126,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "36f40a9248ad4776749289208610c74413b63439f5a86dd0eddd602dffcb0f8d",
+    "sourceHash": "a58d45fc3c46bffaa8469d4293be6b4511a071d48a277bc44f2649feadeb5507",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

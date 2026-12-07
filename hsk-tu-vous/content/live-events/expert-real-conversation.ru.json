@@ -1,169 +1,138 @@
 {
   "schemaVersion": 1,
   "episodeId": "expert-real-conversation",
-  "language": "ru-RU",
-  "lessonTextHash": "cf927aad98c1da73afcab4971b8bed659d630ce67c5b27e3d66db8fadd3a34d0",
+  "language": "ru",
+  "contentType": "expert",
+  "title": "Слово в разговоре",
+  "hook": "Учишь слова, но не можешь говорить?",
+  "layout": {
+    "canvas": "portrait-1080x1920",
+    "stageZone": "bottom-safe",
+    "captionZone": "center",
+    "maxSimultaneousOverlays": 2
+  },
   "cover": {
-    "kicker": "Учишь слова, а завтра",
-    "title": "НЕ ВСПОМНИШЬ?",
-    "hanzi": [
-      "你好?"
-    ],
-    "mood": "red",
-    "cast": {
-      "id": "panda",
-      "mood": "wrong"
-    },
+    "hookLine": "Учишь слова, а говорить сложно?",
+    "focusText": "打包 / 换一下",
+    "focusSub": "dǎbāo · huàn yíxià",
+    "layout": "split-mascot-stage",
     "stage": {
-      "type": "object",
-      "kind": "open-book",
-      "chars": [
-        "词",
-        "说",
-        "记",
-        "好"
+      "kind": "vocab-card",
+      "word": "打包",
+      "pinyin": "dǎbāo",
+      "translation": "забрать с собой",
+      "badge": "1 слово в деле"
+    },
+    "cast": [
+      {
+        "asset": "panda-confused",
+        "pose": "thinking"
+      }
+    ],
+    "safeArea": "top-bottom-feed-safe"
+  },
+  "events": [
+    {
+      "id": "evt-hook",
+      "kind": "hook-title",
+      "cueText": "учи́шь слова но",
+      "durationMs": 3200,
+      "headline": "Учишь слова, но не можешь говорить?",
+      "detailAudit": {
+        "ownDetail": "hook-title-card",
+        "whyRelevant": "Opens with the core learner pain point: knowing words passively without speaking"
+      }
+    },
+    {
+      "id": "evt-notebook",
+      "kind": "compare-card",
+      "cueText": "многие записывают десятки",
+      "durationMs": 5500,
+      "leftTitle": "В тетради",
+      "leftBody": "Десятки слов и карточки",
+      "rightTitle": "В кафе",
+      "rightBody": "Пауза и молчание",
+      "detailAudit": {
+        "ownDetail": "notebook-vs-cafe-contrast",
+        "whyRelevant": "Contrasts passive notebook study with freezing in a real cafe or shop"
+      }
+    },
+    {
+      "id": "evt-brain-habit",
+      "kind": "callout",
+      "cueText": "причина простая мозг",
+      "durationMs": 6000,
+      "title": "Узнаёшь глазами",
+      "subtitle": "Но не достаёшь в живой речи",
+      "detailAudit": {
+        "ownDetail": "passive-recognition-callout",
+        "whyRelevant": "Explains why eye recognition in textbooks fails under real-time speaking pressure"
+      }
+    },
+    {
+      "id": "evt-one-word",
+      "kind": "step-badge",
+      "cueText": "выбери всего одно",
+      "durationMs": 4500,
+      "badge": "Шаг 1",
+      "headline": "Одно слово на день",
+      "detailAudit": {
+        "ownDetail": "single-word-rule",
+        "whyRelevant": "Focuses the learner on choosing just one practical word instead of a long list"
+      }
+    },
+    {
+      "id": "evt-example-dabao",
+      "kind": "vocab-pill",
+      "cueText": "например 打包 dǎbāo",
+      "durationMs": 4800,
+      "hanzi": "打包 / 换一下",
+      "pinyin": "dǎbāo · huàn yíxià",
+      "meaning": "забрать с собой / поменять",
+      "detailAudit": {
+        "ownDetail": "dabao-huanyixia-examples",
+        "whyRelevant": "Shows the exact two real-life Chinese examples spoken in the script"
+      }
+    },
+    {
+      "id": "evt-use-today",
+      "kind": "scene-card",
+      "cueText": "поставь себе цель",
+      "durationMs": 6000,
+      "title": "Скажи хотя бы 1 раз",
+      "bullets": [
+        "На кассе",
+        "В доставке",
+        "В сообщении"
       ],
-      "state": "confused"
+      "detailAudit": {
+        "ownDetail": "real-situation-checklist",
+        "whyRelevant": "Gives three concrete everyday places to use the chosen word immediately"
+      }
+    },
+    {
+      "id": "evt-live-memory",
+      "kind": "callout",
+      "cueText": "когда собеседник поймёт",
+      "durationMs": 5500,
+      "title": "Живой опыт",
+      "subtitle": "Слово закрепляется само",
+      "detailAudit": {
+        "ownDetail": "live-experience-lock",
+        "whyRelevant": "Highlights the moment a native speaker understands and replies"
+      }
+    },
+    {
+      "id": "evt-next-day",
+      "kind": "takeaway-card",
+      "cueText": "завтра попробуй вспомнить",
+      "durationMs": 6500,
+      "headline": "Завтра без учебника",
+      "footer": "1 слово в деле > 20 на бумаге",
+      "detailAudit": {
+        "ownDetail": "next-day-recall-conclusion",
+        "whyRelevant": "Delivers the practical next-day recall test and final takeaway without any CTA"
+      }
     }
-  },
-  "scenes": {
-    "hook": [
-      {
-        "cue": "Учишь",
-        "mood": "dark",
-        "headline": "Учишь слова, но не можешь говорить?",
-        "highlight": "говорить",
-        "highlightTone": "bad",
-        "caption": false,
-        "stage": {
-          "type": "object",
-          "kind": "book"
-        },
-        "steps": [
-          {
-            "cue": "говорить",
-            "set": {
-              "state": "missing-x"
-            },
-            "sfx": "impact"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "idle",
-          "moods": [
-            {
-              "cue": "говорить",
-              "mood": "wrong"
-            }
-          ]
-        }
-      }
-    ],
-    "solution": [
-      {
-        "cue": "Выучи",
-        "mood": "blue",
-        "headline": "Выучи сегодня одно новое слово",
-        "highlight": "новое",
-        "highlightTone": "info",
-        "caption": false,
-        "stage": {
-          "type": "hanzi",
-          "text": "新词",
-          "pinyin": "xīn cí",
-          "size": 280
-        },
-        "steps": [
-          {
-            "cue": "слово",
-            "set": {
-              "state": "correct",
-              "meaning": "новое слово",
-              "meaningTone": "info"
-            },
-            "sfx": "pop"
-          }
-        ]
-      },
-      {
-        "cue": "используй",
-        "mood": "green",
-        "headline": "используй его в разговоре с китайцем",
-        "highlight": "разговоре",
-        "highlightTone": "good",
-        "caption": false,
-        "stage": {
-          "type": "chat",
-          "count": 0,
-          "typing": true,
-          "messages": [
-            {
-              "side": "left",
-              "cast": "panda",
-              "mood": "talk",
-              "text": "你好！",
-              "pinyin": "Nǐ hǎo!"
-            }
-          ]
-        },
-        "steps": [
-          {
-            "cue": "китайцем",
-            "set": {
-              "count": 1,
-              "typing": false
-            },
-            "sfx": "chime"
-          }
-        ]
-      }
-    ],
-    "takeaway": [
-      {
-        "cue": "Завтра",
-        "mood": "warm",
-        "headline": "Завтра попробуй вспомнить это слово без учебника",
-        "highlight": "без",
-        "highlightTone": "gold",
-        "caption": false,
-        "stage": {
-          "type": "progress",
-          "label": "Завтра без учебника",
-          "items": [
-            "新",
-            "词"
-          ]
-        },
-        "steps": [
-          {
-            "cue": "учебника",
-            "set": {
-              "items": [
-                "新",
-                "词",
-                "✓"
-              ]
-            },
-            "sfx": "chime"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "proud",
-          "cue": "учебника"
-        }
-      }
-    ]
-  },
-  "detailAudit": {
-    "auditedBy": "antigravity",
-    "trackHash": "46f05abd5194b6ad28c9e70027ce7e424c150568c66621ea67b0663c954cf6e5",
-    "events": [
-      {"ref": "hook#1", "says": "Учи́шь слова, но не можешь говорить?", "shows": "Книга со словами и красный крестик ошибки с расстроенным пандой на слове «говорить»", "fit": "exact"},
-      {"ref": "solution#1", "says": "Выучи сегодня одно новое слово и", "shows": "Крупный иероглиф 新词 (xīn cí) со значением «новое слово»", "fit": "exact"},
-      {"ref": "solution#2", "says": "используй его в разговоре с китайцем.", "shows": "Сообщение в чате от панды: 你好！ (Nǐ hǎo!)", "fit": "exact"},
-      {"ref": "takeaway#1", "says": "Завтра попробуй вспомнить это слово без учебника.", "shows": "Трекер повторения «Завтра без учебника» с карточками 新, 词 и отметкой ✓ и гордым пандой", "fit": "exact"}
-    ]
-  }
+  ]
 }

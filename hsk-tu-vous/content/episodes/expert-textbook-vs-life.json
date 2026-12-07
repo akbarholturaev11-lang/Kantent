@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Книжный и живой китайский",
   "topic": "Книжный и живой китайский",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Китайцы не всегда говорят как в учебнике!",
   "hashtags": [
     "#китайскийязык",
     "#HSK"
   ],
-  "briefHash": "199ab803f514ebe5cf4f788cfe616fbe515a23ae5af8d825427ea9e37c097bae",
+  "briefHash": "c8d1004d0e873483476c27908a968119a10deab0cfc7da4ea64f79446c11305e",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Китайцы не всегда говорят как в учебнике!",
       "narration": "Китайцы не всегда говорят как в учебнике!",
-      "durationSec": 3,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,8 +38,8 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Книжный и живой китайский",
-      "narration": "В учебнике ты учишь 你好 (nǐ hǎo — привет). Между знакомыми иногда можно услышать 吃了吗？ (chī le ma — ты уже поел?) как приветствие.",
-      "durationSec": 9,
+      "narration": "В учебнике ты учишь 你好 (nǐ hǎo — привет), но когда выходишь на улицу, слышишь совсем другую речь. Между знакомыми, соседями или коллегами иногда можно услышать 吃了吗？ (chī le ma — ты уже поел?) как приветствие. Если переводить это буквально, легко растеряться: человек не зовёт тебя обедать, он просто тепло здоровается и показывает внимание.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
@@ -51,7 +51,7 @@
         },
         {
           "id": "shot-3",
-          "cueText": "можно услышать 吃了吗",
+          "cueText": "chī le ma",
           "assetPath": "lesson-art/expert-textbook-vs-life/shot-3.jpg",
           "focalSubject": "Chinese courtyard gate",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -74,13 +74,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Книжный и живой китайский",
-      "narration": "Прислушивайся к живым разговорам.",
-      "durationSec": 2,
+      "narration": "То же самое происходит и в других мелочах: вместо сухого учебникового прощания чаще звучит 拜拜 или 慢走, а вместо длинных вежливых ответов — короткое 没事. Если держаться только за книжные фразы, живой разговор кажется слишком быстрым и чужим. Поэтому прислушивайся к живым разговорам вокруг — в кафе, коротких видео или переписке — и отмечай реальные фразы, которыми люди говорят каждый день.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "прислушивайся к живым",
+          "cueText": "то же самое",
           "assetPath": "lesson-art/expert-textbook-vs-life/shot-4.jpg",
           "focalSubject": "restaurant table with bowls",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -104,9 +104,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "c405d43c38a6079a61c98182e0ec29dbe8da236f33830020d4c404eb47c42d24",
+    "sourceHash": "2adc164847ad5d77ceb2a6ccac429a07a289e8c8847418d099a82de965a157fc",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

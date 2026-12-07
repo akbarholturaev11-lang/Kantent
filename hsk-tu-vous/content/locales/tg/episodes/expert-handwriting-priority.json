@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Иероглифҳо ва мақсад",
   "topic": "Иероглифҳо ва мақсад",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Соатҳо навиштани иероглифҳо шарт нест!",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
   ],
-  "briefHash": "3f53bcfb5a01387fb5fdebebf83f50dd3e4ab950b74a7358018580ee4d689584",
+  "briefHash": "f1df945a81da3be68e1e2527ed3a6a5f940d1ee6b12523521de7ec8e2099064b",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Соатҳо навиштани иероглифҳо шарт нест!",
       "narration": "Соатҳо навиштани иероглифҳо шарт нест!",
-      "durationSec": 2,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,20 +38,20 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Иероглифҳо ва мақсад",
-      "narration": "Агар мақсадат хондану гап задан бошад, ба ҷои бист бор навиштани ҳар иероглиф, шинохтан, хондан ва дар ҷумла истифода бурдани онро машқ кун.",
-      "durationSec": 9,
+      "narration": "Бисёр шурӯъкунандагон як дафтар гирифта, як иероглифро бисту сӣ бор пай дар пай менависанд. Даст хаста мешавад, вақт меравад, аммо баъди як ҳафта дар матни воқеӣ ҳамон аломатро боз намешиносанд. Агар мақсадат хондану гап задан бошад, ба ҷои бист бор навиштани ҳар иероглиф, шинохтан, хондан ва дар ҷумла истифода бурдани онро машқ кун.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-2",
-          "cueText": "агар мақсадат хондану",
+          "cueText": "бисёр шурӯъкунандагон як",
           "assetPath": "lesson-art/expert-handwriting-priority/shot-2.jpg",
           "focalSubject": "repeated blank practice pages",
           "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
           "id": "shot-3",
-          "cueText": "ҳар иероглиф шинохтан",
+          "cueText": "ҳамон аломатро боз",
           "assetPath": "lesson-art/expert-handwriting-priority/shot-3.jpg",
           "focalSubject": "single flashcard and book",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -62,13 +62,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Иероглифҳо ва мақсад",
-      "narration": "Навиштанро бо даст мувофиқи мақсадат омӯз.",
-      "durationSec": 2,
+      "narration": "Имрӯз дар телефон ва компютер мо тавассути пинйин менависем, бинобар ин маҳорати асосӣ бо чашм зуд шинохтани иероглиф ва дар ҷумла фаҳмидани он аст. Ба ҷои сатр-сатр навиштани як аломат, онро дар се-чор ҷумлаи кӯтоҳ хон ва бо овози баланд бигӯ. Навиштанро бо даст мувофиқи мақсадат омӯз, танҳо вақте ки барои имтиҳон ё кор лозим бошад.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "навиштанро бо даст",
+          "cueText": "имрӯз дар телефон",
           "assetPath": "lesson-art/expert-handwriting-priority/shot-4.jpg",
           "focalSubject": "microphone beside notebook",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -78,7 +78,7 @@
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "360a344f015938b654b9029d7a82836b986149211f0339ab90a9a0df3d693e92",
+    "sourceHash": "4653ac676dd203a615b33db2450fec8cd26956608d86d909502944858996a376",
     "sourceEpisodeId": "expert-handwriting-priority",
     "language": "tg"
   },
@@ -97,9 +97,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "3e3a66e3ce495064471884313343cf32f6f61b2a8939fa26bf8309fc7163118d",
+    "sourceHash": "f8d177d78d5cc91397807a91b36f9af0bef8bea8730e30d1186e9260f7f45108",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
