@@ -3889,6 +3889,669 @@
         "localRequestId": "046cea58654edf83a0f952fb",
         "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0"
       }
+    },
+    {
+      "content": {
+        "id": "na-choice-platform-20261212",
+        "type": "series-part",
+        "language": "ru",
+        "sourceHash": "eeac36ce5b2247409f2e624d1488e21f36ff065beaf2b9a4e999dad75073409a",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b16fcf2810195e457428a08",
+      "platformPostId": "18115970639239629",
+      "status": "published",
+      "videoSha256": "94da0f608bc14c2aae146b50fb7b74bee138e32c12339059122a6c7c573540a3",
+      "approvedVideoSha256": "94da0f608bc14c2aae146b50fb7b74bee138e32c12339059122a6c7c573540a3",
+      "approvedAt": "2026-12-07T18:36:14.223Z",
+      "verifiedAt": "2026-12-07T18:38:22.771Z",
+      "scheduledFor": null,
+      "publishedAt": "2026-12-07T18:38:22.156Z",
+      "contentVersionId": "na-choice-platform-20261212-4d94d98d993d9f9067c960b1",
+      "endingPolicy": "no-cta",
+      "contentHash": "4d94d98d993d9f9067c960b11a23766084c8e877fb7599b68b5fc040456f436e",
+      "postPreviewSha256": "8c7bdfd36c2379b83c0a04b697b89b1792df4c837d6ba26c4c552de3d407878f",
+      "coverSha256": "d36fbae438f86d136bb720ad50d6a4591ef02fc844906d6ae3f79e608cebe9cd",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-choice-platform-20261212-ru-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "На вокзале два поезда. Кролик крикнул: 那个 — или 哪个? Панда перепутал тон.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "743699b73ed72ef24011dfea78c7da1b33510d530096eab05057b53e8180daae",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "57b8ec96da68a6f30a195e9f",
+        "sourceCommit": "9d1fc9b7f424b8642161cbeaf07fb6bc6a6b28d2"
+      }
+    },
+    {
+      "content": {
+        "id": "na-choice-platform-20261212",
+        "type": "series-part",
+        "language": "ru",
+        "sourceHash": "eeac36ce5b2247409f2e624d1488e21f36ff065beaf2b9a4e999dad75073409a",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai_app",
+      "zernioPostId": "6b16ff06258646301bea15d6",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "94da0f608bc14c2aae146b50fb7b74bee138e32c12339059122a6c7c573540a3",
+      "approvedVideoSha256": "94da0f608bc14c2aae146b50fb7b74bee138e32c12339059122a6c7c573540a3",
+      "approvedAt": "2026-12-07T18:44:52.133Z",
+      "verifiedAt": "2026-12-07T18:46:32.081Z",
+      "scheduledFor": "2026-12-12T21:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-choice-platform-20261212-4d94d98d993d9f9067c960b1",
+      "endingPolicy": "no-cta",
+      "contentHash": "4d94d98d993d9f9067c960b11a23766084c8e877fb7599b68b5fc040456f436e",
+      "postPreviewSha256": "38d6296ed26e417277b0951bbf1b41f7726a8bba9ff03e2ca9bb2a9d286ed9de",
+      "coverSha256": "d36fbae438f86d136bb720ad50d6a4591ef02fc844906d6ae3f79e608cebe9cd",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-choice-platform-20261212-ru-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "На вокзале два поезда. Кролик крикнул: 那个 — или 哪个? Панда перепутал тон.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "743699b73ed72ef24011dfea78c7da1b33510d530096eab05057b53e8180daae",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "c3c1eb7eb7445a3af240efaf",
+        "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23"
+      }
+    },
+    {
+      "content": {
+        "id": "na-choice-platform-20261212",
+        "type": "series-part",
+        "language": "ru",
+        "sourceHash": "eeac36ce5b2247409f2e624d1488e21f36ff065beaf2b9a4e999dad75073409a",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16327a2845fbdb07e5ccb",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b16ff6234946a3f82e55e45",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "94da0f608bc14c2aae146b50fb7b74bee138e32c12339059122a6c7c573540a3",
+      "approvedVideoSha256": "94da0f608bc14c2aae146b50fb7b74bee138e32c12339059122a6c7c573540a3",
+      "approvedAt": "2026-12-07T18:46:49.625Z",
+      "verifiedAt": "2026-12-07T18:48:04.093Z",
+      "scheduledFor": "2026-12-12T21:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-choice-platform-20261212-4d94d98d993d9f9067c960b1",
+      "endingPolicy": "no-cta",
+      "contentHash": "4d94d98d993d9f9067c960b11a23766084c8e877fb7599b68b5fc040456f436e",
+      "postPreviewSha256": "04f5c2bf2e777b4ce848af63e80304c703f7f8ead4459c3096867311f9464107",
+      "coverSha256": "d36fbae438f86d136bb720ad50d6a4591ef02fc844906d6ae3f79e608cebe9cd",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-choice-platform-20261212-ru-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "На вокзале два поезда. Кролик крикнул: 那个 — или 哪个? Панда перепутал тон.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "743699b73ed72ef24011dfea78c7da1b33510d530096eab05057b53e8180daae",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "2dc015d27ab71937a98fa4b4",
+        "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23"
+      }
+    },
+    {
+      "content": {
+        "id": "na-choice-platform-20261212",
+        "type": "series-part",
+        "language": "ru",
+        "sourceHash": "eeac36ce5b2247409f2e624d1488e21f36ff065beaf2b9a4e999dad75073409a",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "platform": "facebook",
+      "accountId": "6b145428ebb2edc0b5789da6",
+      "accountUsername": "HSK AI",
+      "zernioPostId": "6b16ffcf587b8c7d86ecca21",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "94da0f608bc14c2aae146b50fb7b74bee138e32c12339059122a6c7c573540a3",
+      "approvedVideoSha256": "94da0f608bc14c2aae146b50fb7b74bee138e32c12339059122a6c7c573540a3",
+      "approvedAt": "2026-12-07T18:48:24.639Z",
+      "verifiedAt": "2026-12-07T18:49:53.127Z",
+      "scheduledFor": "2026-12-12T21:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-choice-platform-20261212-4d94d98d993d9f9067c960b1",
+      "endingPolicy": "no-cta",
+      "contentHash": "4d94d98d993d9f9067c960b11a23766084c8e877fb7599b68b5fc040456f436e",
+      "postPreviewSha256": "3c1eae24639c8a2ccb0f5cb047c81e877f03c173db5121690e5dd2491003da0a",
+      "coverSha256": "d36fbae438f86d136bb720ad50d6a4591ef02fc844906d6ae3f79e608cebe9cd",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-choice-platform-20261212-ru-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "На вокзале два поезда. Кролик крикнул: 那个 — или 哪个? Панда перепутал тон.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "743699b73ed72ef24011dfea78c7da1b33510d530096eab05057b53e8180daae",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "186297e52672ab079d729f08",
+        "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23"
+      }
+    },
+    {
+      "content": {
+        "id": "na-choice-platform-20261212",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "32408fef5f6a4e248a7abd907b2b465ee33ebff8a82c73ee98cbaf4662b71aa8",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "platform": "instagram",
+      "accountId": "6ae0f16205fd6f5357f8503d",
+      "accountUsername": "hskai.tj",
+      "zernioPostId": "6b1700b87006002fc8bf5921",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "68b129b88b4af04bbff98b076354aa5c99db6df395745d225bf36b5f0ad3f822",
+      "approvedVideoSha256": "68b129b88b4af04bbff98b076354aa5c99db6df395745d225bf36b5f0ad3f822",
+      "approvedAt": "2026-12-07T18:52:20.959Z",
+      "verifiedAt": "2026-12-07T18:53:45.912Z",
+      "scheduledFor": "2026-12-12T19:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-choice-platform-20261212-a463826bb5cbf1e446c7c245",
+      "endingPolicy": "no-cta",
+      "contentHash": "a463826bb5cbf1e446c7c245193b7cbbfdce88a381b7e6b73374131b1d8c5c0c",
+      "postPreviewSha256": "7acc366919760d48e47fb1ae4cb6924431e420803aeada8a65dbf61b6366c3f9",
+      "coverSha256": "1fccf27db5a837616497636074c5bee93dd5cc051a578b297f8615bfbfdb30ba",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-choice-platform-20261212-tg-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Дар истгоҳ ду қатор аст. Харгӯш 那个 гуфт ё 哪个? Панда оҳангро омехта кард.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "421c520fc795a3483572937b6d594e6313c4576c70684318824152df5523486a",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "c3a1237ca621de0185668a18",
+        "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23"
+      }
+    },
+    {
+      "content": {
+        "id": "na-choice-platform-20261212",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "32408fef5f6a4e248a7abd907b2b465ee33ebff8a82c73ee98cbaf4662b71aa8",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16064ecf91092adba7d68",
+      "accountUsername": "hskai.tj",
+      "zernioPostId": "6b17012882e261f7a7d80701",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "68b129b88b4af04bbff98b076354aa5c99db6df395745d225bf36b5f0ad3f822",
+      "approvedVideoSha256": "68b129b88b4af04bbff98b076354aa5c99db6df395745d225bf36b5f0ad3f822",
+      "approvedAt": "2026-12-07T18:54:04.904Z",
+      "verifiedAt": "2026-12-07T18:55:38.798Z",
+      "scheduledFor": "2026-12-12T19:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-choice-platform-20261212-a463826bb5cbf1e446c7c245",
+      "endingPolicy": "no-cta",
+      "contentHash": "a463826bb5cbf1e446c7c245193b7cbbfdce88a381b7e6b73374131b1d8c5c0c",
+      "postPreviewSha256": "8a2c8adc916642ff41a7d9b1ba4f8d8ebc72d01921735e8fc118d11c548b1aec",
+      "coverSha256": "1fccf27db5a837616497636074c5bee93dd5cc051a578b297f8615bfbfdb30ba",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-choice-platform-20261212-tg-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Дар истгоҳ ду қатор аст. Харгӯш 那个 гуфт ё 哪个? Панда оҳангро омехта кард.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "421c520fc795a3483572937b6d594e6313c4576c70684318824152df5523486a",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "e9837956ec08ed5fe3795780",
+        "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23"
+      }
+    },
+    {
+      "content": {
+        "id": "na-choice-platform-20261212",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "32408fef5f6a4e248a7abd907b2b465ee33ebff8a82c73ee98cbaf4662b71aa8",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "platform": "facebook",
+      "accountId": "6ae161de384955d3b3ff194b",
+      "accountUsername": "Akbarholturaev",
+      "zernioPostId": "6b17019fdbe9140984d1cf7d",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "68b129b88b4af04bbff98b076354aa5c99db6df395745d225bf36b5f0ad3f822",
+      "approvedVideoSha256": "68b129b88b4af04bbff98b076354aa5c99db6df395745d225bf36b5f0ad3f822",
+      "approvedAt": "2026-12-07T18:56:03.154Z",
+      "verifiedAt": "2026-12-07T18:57:36.403Z",
+      "scheduledFor": "2026-12-12T19:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-choice-platform-20261212-a463826bb5cbf1e446c7c245",
+      "endingPolicy": "no-cta",
+      "contentHash": "a463826bb5cbf1e446c7c245193b7cbbfdce88a381b7e6b73374131b1d8c5c0c",
+      "postPreviewSha256": "bb23e26b19b94872b3a0ff23aa8a9ba5e63a5013ce96205ca75600b83e64096a",
+      "coverSha256": "1fccf27db5a837616497636074c5bee93dd5cc051a578b297f8615bfbfdb30ba",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-choice-platform-20261212-tg-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Дар истгоҳ ду қатор аст. Харгӯш 那个 гуфт ё 哪个? Панда оҳангро омехта кард.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "421c520fc795a3483572937b6d594e6313c4576c70684318824152df5523486a",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "9231335b495a83ac2b886b19",
+        "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23"
+      }
+    },
+    {
+      "content": {
+        "id": "na-answer-platform-20261213",
+        "type": "series-part",
+        "language": "ru",
+        "sourceHash": "0c5c2cb751a2eb20cf8369ddbc62aefe1cc5ffb0181e23705b1b56a4b8707105",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 2,
+          "totalParts": 2
+        }
+      },
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b1701fe47b2b97fb50c59f3",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "d8fc9f83ffc78f393f2265276cfd07e33f397b86a1b8439333c624a045d8e515",
+      "approvedVideoSha256": "d8fc9f83ffc78f393f2265276cfd07e33f397b86a1b8439333c624a045d8e515",
+      "approvedAt": "2026-12-07T18:57:56.236Z",
+      "verifiedAt": "2026-12-07T18:59:11.888Z",
+      "scheduledFor": "2026-12-13T21:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-answer-platform-20261213-9d34cf9dbadf77a73f1600a0",
+      "endingPolicy": "no-cta",
+      "contentHash": "9d34cf9dbadf77a73f1600a0bcb45f09d218e5d1d57c6966cada11831d0a4d4c",
+      "postPreviewSha256": "e77d71f651d76816766bbcde6b3b58e9a2818f0b3de5a10f7a6ef656b409f972",
+      "coverSha256": "ec2b593eb83d7d714aeb0583e2cf6b309ef2da5218ba4063ffc5ac61ead821a1",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-answer-platform-20261213-ru-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Кролик перезванивает: 那个！ Четвёртый тон и без ротика — это не вопрос «какой?», а «вон тот!»",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "94c8d1a0269b532ab42ae776b04c08cf59393bc5481407637274ad82ac9e8728",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "micro-series"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "323d57fd7bd8b4e6fdc6223a",
+        "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23"
+      }
+    },
+    {
+      "content": {
+        "id": "na-answer-platform-20261213",
+        "type": "series-part",
+        "language": "ru",
+        "sourceHash": "0c5c2cb751a2eb20cf8369ddbc62aefe1cc5ffb0181e23705b1b56a4b8707105",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 2,
+          "totalParts": 2
+        }
+      },
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai_app",
+      "zernioPostId": "6b1702704377d8b848a9c8f7",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "d8fc9f83ffc78f393f2265276cfd07e33f397b86a1b8439333c624a045d8e515",
+      "approvedVideoSha256": "d8fc9f83ffc78f393f2265276cfd07e33f397b86a1b8439333c624a045d8e515",
+      "approvedAt": "2026-12-07T18:59:31.090Z",
+      "verifiedAt": "2026-12-07T19:01:06.253Z",
+      "scheduledFor": "2026-12-13T21:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-answer-platform-20261213-9d34cf9dbadf77a73f1600a0",
+      "endingPolicy": "no-cta",
+      "contentHash": "9d34cf9dbadf77a73f1600a0bcb45f09d218e5d1d57c6966cada11831d0a4d4c",
+      "postPreviewSha256": "cc17c0db0b8d761753aeb1149008cbaa99bea4b291425446166978eb6cfacab6",
+      "coverSha256": "ec2b593eb83d7d714aeb0583e2cf6b309ef2da5218ba4063ffc5ac61ead821a1",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-answer-platform-20261213-ru-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Кролик перезванивает: 那个！ Четвёртый тон и без ротика — это не вопрос «какой?», а «вон тот!»",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "94c8d1a0269b532ab42ae776b04c08cf59393bc5481407637274ad82ac9e8728",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "micro-series"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "b3977e268d822f11c295035d",
+        "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23"
+      }
+    },
+    {
+      "content": {
+        "id": "na-answer-platform-20261213",
+        "type": "series-part",
+        "language": "ru",
+        "sourceHash": "0c5c2cb751a2eb20cf8369ddbc62aefe1cc5ffb0181e23705b1b56a4b8707105",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 2,
+          "totalParts": 2
+        }
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16327a2845fbdb07e5ccb",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b1702d2e0037bd230661483",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "d8fc9f83ffc78f393f2265276cfd07e33f397b86a1b8439333c624a045d8e515",
+      "approvedVideoSha256": "d8fc9f83ffc78f393f2265276cfd07e33f397b86a1b8439333c624a045d8e515",
+      "approvedAt": "2026-12-07T19:01:22.072Z",
+      "verifiedAt": "2026-12-07T19:02:44.310Z",
+      "scheduledFor": "2026-12-13T21:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-answer-platform-20261213-9d34cf9dbadf77a73f1600a0",
+      "endingPolicy": "no-cta",
+      "contentHash": "9d34cf9dbadf77a73f1600a0bcb45f09d218e5d1d57c6966cada11831d0a4d4c",
+      "postPreviewSha256": "3bb6907e4f9862462f7192b44ea4bca0e8145b000644d008765df7e678dae842",
+      "coverSha256": "ec2b593eb83d7d714aeb0583e2cf6b309ef2da5218ba4063ffc5ac61ead821a1",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-answer-platform-20261213-ru-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Кролик перезванивает: 那个！ Четвёртый тон и без ротика — это не вопрос «какой?», а «вон тот!»",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "94c8d1a0269b532ab42ae776b04c08cf59393bc5481407637274ad82ac9e8728",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "micro-series"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "c730af282334ee15b4dc4364",
+        "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23"
+      }
+    },
+    {
+      "content": {
+        "id": "na-answer-platform-20261213",
+        "type": "series-part",
+        "language": "ru",
+        "sourceHash": "0c5c2cb751a2eb20cf8369ddbc62aefe1cc5ffb0181e23705b1b56a4b8707105",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 2,
+          "totalParts": 2
+        }
+      },
+      "platform": "facebook",
+      "accountId": "6b145428ebb2edc0b5789da6",
+      "accountUsername": "HSK AI",
+      "zernioPostId": "6b170340296fbae53f719011",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "d8fc9f83ffc78f393f2265276cfd07e33f397b86a1b8439333c624a045d8e515",
+      "approvedVideoSha256": "d8fc9f83ffc78f393f2265276cfd07e33f397b86a1b8439333c624a045d8e515",
+      "approvedAt": "2026-12-07T19:03:00.881Z",
+      "verifiedAt": "2026-12-07T19:04:34.438Z",
+      "scheduledFor": "2026-12-13T21:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-answer-platform-20261213-9d34cf9dbadf77a73f1600a0",
+      "endingPolicy": "no-cta",
+      "contentHash": "9d34cf9dbadf77a73f1600a0bcb45f09d218e5d1d57c6966cada11831d0a4d4c",
+      "postPreviewSha256": "f1bb661b8799155e4adb364e8b62b181a9e137952f5660051c2976eada3dc0ff",
+      "coverSha256": "ec2b593eb83d7d714aeb0583e2cf6b309ef2da5218ba4063ffc5ac61ead821a1",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-answer-platform-20261213-ru-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Кролик перезванивает: 那个！ Четвёртый тон и без ротика — это не вопрос «какой?», а «вон тот!»",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "94c8d1a0269b532ab42ae776b04c08cf59393bc5481407637274ad82ac9e8728",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "micro-series"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "f35a3d50c8cdea75df5dd5b0",
+        "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23"
+      }
+    },
+    {
+      "content": {
+        "id": "na-answer-platform-20261213",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "da5cd31fbd530a46284bd9ab2a9956ef56dedbc04cb26c4822898f515dd1e4ae",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 2,
+          "totalParts": 2
+        }
+      },
+      "platform": "instagram",
+      "accountId": "6ae0f16205fd6f5357f8503d",
+      "accountUsername": "hskai.tj",
+      "zernioPostId": "6b17042997c8d8978891387f",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "88a9ff02d396187887b22f161f82e3715020bdf15afd61e709462fa9bd595b96",
+      "approvedVideoSha256": "88a9ff02d396187887b22f161f82e3715020bdf15afd61e709462fa9bd595b96",
+      "approvedAt": "2026-12-07T19:06:48.701Z",
+      "verifiedAt": "2026-12-07T19:08:26.937Z",
+      "scheduledFor": "2026-12-13T19:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-answer-platform-20261213-9de995251ce3c42f1ca1dd3a",
+      "endingPolicy": "no-cta",
+      "contentHash": "9de995251ce3c42f1ca1dd3a850ef7fe8f48b9e835f944b9d3baed2433a3d7e5",
+      "postPreviewSha256": "bcb84c81b64b312760ad93bb1f17f83ab890d190ba7ae0ba4df0929379861c1a",
+      "coverSha256": "4ad49a395947cae71d85ca21fe4fa11582796d137184fa944f279f7dc65d9da0",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-answer-platform-20261213-tg-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Харгӯш боз занг мезанад: 那个！ Оҳанги чорум ва бе даҳонча — ин саволи «кадом?» не, ин «ана ҳамон!»",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "1462f5e0582c7fc724e6334f8c940fed2d5247e1bee71cee76d3cc57e0f6d9ff",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "micro-series"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "9bfd7d1865f7a14fc745a8bc",
+        "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23"
+      }
+    },
+    {
+      "content": {
+        "id": "na-answer-platform-20261213",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "da5cd31fbd530a46284bd9ab2a9956ef56dedbc04cb26c4822898f515dd1e4ae",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 2,
+          "totalParts": 2
+        }
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16064ecf91092adba7d68",
+      "accountUsername": "hskai.tj",
+      "zernioPostId": "6b17048e439d726fec430c58",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "88a9ff02d396187887b22f161f82e3715020bdf15afd61e709462fa9bd595b96",
+      "approvedVideoSha256": "88a9ff02d396187887b22f161f82e3715020bdf15afd61e709462fa9bd595b96",
+      "approvedAt": "2026-12-07T19:08:46.023Z",
+      "verifiedAt": "2026-12-07T19:10:09.047Z",
+      "scheduledFor": "2026-12-13T19:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-answer-platform-20261213-9de995251ce3c42f1ca1dd3a",
+      "endingPolicy": "no-cta",
+      "contentHash": "9de995251ce3c42f1ca1dd3a850ef7fe8f48b9e835f944b9d3baed2433a3d7e5",
+      "postPreviewSha256": "b9360a58ce8944c63822e5784872f676816e3290ea4a138e0e4bbb879ae7a95b",
+      "coverSha256": "4ad49a395947cae71d85ca21fe4fa11582796d137184fa944f279f7dc65d9da0",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-answer-platform-20261213-tg-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Харгӯш боз занг мезанад: 那个！ Оҳанги чорум ва бе даҳонча — ин саволи «кадом?» не, ин «ана ҳамон!»",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "1462f5e0582c7fc724e6334f8c940fed2d5247e1bee71cee76d3cc57e0f6d9ff",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "micro-series"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "4861b3a52221614eca103fbb",
+        "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23"
+      }
     }
   ]
 }
