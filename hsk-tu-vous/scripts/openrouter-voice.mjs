@@ -9,6 +9,10 @@ import path from "node:path";
 import { isPreConnectFailure } from "./voice-transport-backup.mjs";
 
 const ROOT = "https://openrouter.ai/api/v1";
+export const EXPERT_FREE_TTS_MODELS = new Set([
+  "fish-audio/s3-pro:free",
+  "fish-audio/s2.1-pro-free:free",
+]);
 const MODELS = new Set([
   "gemini-3.8-flash-lite-tts",
   "gemini-3.8-flash-tts",
@@ -91,6 +95,7 @@ export function requireOpenRouterKey(env = process.env) {
 }
 
 export function openRouterModel(model) {
+  if (EXPERT_FREE_TTS_MODELS.has(model)) return model;
   if (!MODELS.has(model)) throw new Error("OpenRouter model is not approved for this voice profile.");
   return "google/" + model;
 }
@@ -193,7 +198,7 @@ export async function synthesizeOpenRouterWav({
   if (!text?.trim() || !voice?.trim()) throw new Error("OpenRouter needs text and approved voice.");
   if (style) throw new Error("OpenRouter Gemini style pass-through is not verified; refusing to ignore it.");
   const slug = openRouterModel(model);
-  if (!slug.endsWith("-tts")) throw new Error("The requested model is not a TTS model.");
+  if (!slug.endsWith("-tts") && !EXPERT_FREE_TTS_MODELS.has(slug)) throw new Error("The requested model is not a TTS model.");
   let response;
   for (let attempt = 1; ; attempt += 1) {
     onAttempt();

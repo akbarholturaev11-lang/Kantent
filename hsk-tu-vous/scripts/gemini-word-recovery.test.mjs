@@ -167,3 +167,19 @@ test("owner 2026-11-23: timed translation or one-letter miss takes the script fo
   assert.equal(selectTimedSubstitution(["калимаи", "个", "бигӯ"], blocks, { gap }), null);
   assert.equal(selectTimedSubstitution(["калимаи", "个", "нагӯ"], blocks, { gap: { startMs: 1500, endMs: 2000 } }), null);
 });
+
+test("pure Hanzi phrase matches one provider-timed phonetic transliteration block inside verified gap", async () => {
+  const { selectTimedSubstitution } = await import("./gemini-word-recovery.mjs");
+  const gap = { startMs: 1170, endMs: 1790 };
+  const blocks = [
+    { text: "Говорят,", tokens: ["говорят"], startMs: 470, endMs: 1100 },
+    { text: "сессия,", tokens: ["сессия"], startMs: 1100, endMs: 1790 },
+    { text: "ты", tokens: ["ты"], startMs: 1790, endMs: 1800 },
+  ];
+  const result = selectTimedSubstitution(["谢", "谢"], blocks, { gap });
+  assert.equal(result.blocks.length, 1);
+  assert.equal(result.blocks[0].text, "谢谢");
+  assert.equal(result.blocks[0].covers, 2);
+  assert.equal(result.blocks[0].startMs, 1100);
+  assert.equal(result.blocks[0].endMs, 1790);
+});

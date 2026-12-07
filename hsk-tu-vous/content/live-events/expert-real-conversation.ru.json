@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-real-conversation",
+  "language": "ru-RU",
+  "lessonTextHash": "cf927aad98c1da73afcab4971b8bed659d630ce67c5b27e3d66db8fadd3a34d0",
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Учишь",
+        "mood": "dark",
+        "headline": "Учишь слова, но не можешь говорить?",
+        "highlight": "говорить",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book"
+        },
+        "steps": [
+          {
+            "cue": "говорить",
+            "set": {
+              "state": "missing-x"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "idle",
+          "moods": [
+            {
+              "cue": "говорить",
+              "mood": "wrong"
+            }
+          ]
+        }
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Выучи",
+        "mood": "blue",
+        "headline": "Выучи сегодня одно новое слово",
+        "highlight": "новое",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "新词",
+          "pinyin": "xīn cí",
+          "size": 280
+        },
+        "steps": [
+          {
+            "cue": "слово",
+            "set": {
+              "state": "correct",
+              "meaning": "новое слово",
+              "meaningTone": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "используй",
+        "mood": "green",
+        "headline": "используй его в разговоре с китайцем",
+        "highlight": "разговоре",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "count": 0,
+          "typing": true,
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "你好！",
+              "pinyin": "Nǐ hǎo!"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "китайцем",
+            "set": {
+              "count": 1,
+              "typing": false
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Завтра",
+        "mood": "warm",
+        "headline": "Завтра попробуй вспомнить это слово без учебника",
+        "highlight": "без",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book"
+        },
+        "steps": [
+          {
+            "cue": "учебника",
+            "set": {
+              "state": "ok"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud",
+          "cue": "учебника"
+        }
+      }
+    ]
+  }
+}

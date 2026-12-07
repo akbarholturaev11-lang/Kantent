@@ -86,7 +86,7 @@ const beatEntryLeadFrames = visualSystem.motion.beatEntryLeadFrames;
 const voiceProfile = await requireApprovedVoiceProfile(id);
 if(voiceProfile.scope==="expert"&&platform)throw Error("Expert does not import a separate platform CTA");
 assertVoiceEpisodeLanguage(episode, voiceProfile);
-if (voiceProfile.provider !== "gemini-api") {
+if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.scope === "expert" && voiceProfile.provider === "openrouter-fish-audio")) {
   throw new Error("Faol ovoz profili Gemini API provayderiga mos emas.");
 }
 // A separate TikTok review episode may be created after the base lesson has

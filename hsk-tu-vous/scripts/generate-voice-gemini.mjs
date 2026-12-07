@@ -14,6 +14,7 @@ import { buildRecoveryPlan, selectRecoveredBlocks, mergeRecoveredBlocks, dedupeS
 import { createContinuousTtsChunks } from "./continuous-tts-plan.mjs";
 import { saveCtaVoice, extractCtaWav, findCtaVoiceForTake } from "./cta-voice-cache.mjs";
 import { offsetAnnotations, parseSilences, planSttWindows, windowsTouching } from "./stt-windows.mjs";
+import { shouldUseWhisperStt, transcribeWithWhisper, whisperLanguageCode } from "./whisper-stt.mjs";
 import { redactCredentials, requireGeminiKeySlots, withGeminiKeyFailover } from "./video-credentials.mjs";
 import {
   resolveVoiceApi, requireOpenRouterKey, synthesizeOpenRouterWav,
@@ -117,8 +118,8 @@ async function loadVoiceEnvironment(profile) {
       if (error?.code !== "ENOENT") throw error;
     }
   }
-  const apiProvider = resolveVoiceApi(process.env);
-  assertExpertTransport(profile,apiProvider);
+  const apiProvider = profile?.scope === "expert" && profile.transport ? profile.transport : resolveVoiceApi(process.env);
+  assertExpertTransport(profile, apiProvider);
   let apiKey;
   let credentialState = null;
   if (apiProvider === "openrouter") {
@@ -135,10 +136,11 @@ async function loadVoiceEnvironment(profile) {
   // Google key rotation on quota; only a separate, explicitly enabled transport.
   const backupKey = profile.scope==="expert" ? null : openRouterBackupKey(process.env, apiProvider);
   return {
+    provider: profile.provider,
     apiProvider, apiKey, credentialState,
     openRouterBackupKey: backupKey,
     ttsTransport: apiProvider,
-    transcriptionTransport: apiProvider,
+    transcriptionTransport: shouldUseWhisperStt({ locale: profile.locale }) ? "whisper" : apiProvider,
     fallbackEvents: [],
     completedTtsChunks: 0,
     ttsRequestCount: 0,
@@ -244,7 +246,7 @@ function parseOffsetMs(offset) {
   throw new Error(`Gemini word timestamp format not recognized: ${offset}`);
 }
 
-const wordTokenPattern = /[\p{L}\p{N}]+(?:[-‐‑‒–—][\p{L}\p{N}]+)*/gu;
+const wordTokenPattern = /[\p{L}\p{M}\p{N}]+(?:[-‐‑‒–—][\p{L}\p{M}\p{N}]+)*/gu;
 
 function tokenParts(value) {
   return tokenPartsDetailed(value).map((part) => part.text);
@@ -702,7 +704,8 @@ function synthesizeWithOpenRouter(config, text) {
   });
 }
 
-async function generateTtsWav(config, text) {
+async function generateTtsWav(config, rawText) {
+  const text = voiceProfile.locale === "ru-RU" ? String(rawText ?? "").replace(/[\u0300\u0301]/gu, "") : rawText;
   // Primary OpenRouter, or a take that already switched to the recorded
   // backup. Completed chunks are never regenerated.
   if (config.ttsTransport === "openrouter") return synthesizeWithOpenRouter(config, text);
@@ -950,7 +953,18 @@ function measureSilences(sourcePath, ffmpegRuntime) {
  * OpenRouter transport with the first code as its single ISO hint. Same saved audio
  * either way; speech is never regenerated here.
  */
-async function transcribeSavedAudio(filePath, languageCodes, displayName, { stage, chunk, allowBackup = true }) {
+async function transcribeSavedAudio(filePath, languageCodes, displayName, { stage, chunk, allowBackup = true, prompt = "", ffmpegRuntime = null }) {
+  if (config.transcriptionTransport === "whisper") {
+    const lang = whisperLanguageCode(languageCodes[0]);
+    const res = await transcribeWithWhisper({
+      audioPath: filePath,
+      language: lang,
+      prompt,
+      dtw: lang !== "zh",
+      ffmpegRuntime,
+    });
+    return { annotations: res.wordAnnotations, provider: "whisper", languageCodes: [lang] };
+  }
   const openRouterHint = openRouterLanguage(languageCodes[0]);
   // A clip in which OpenRouter heard no words is an empty answer, exactly like
   // Direct's empty annotation list: callers already handle it (it is not cached,
@@ -1014,7 +1028,8 @@ async function cachedClipTranscription(cachePath, key, request) {
     return alternate ? { ...record, alternates: [alternate.annotations] } : record;
   };
   const saved = await readRecord(cachePath);
-  if (saved && (saved.provider !== "openrouter" || config.transcriptionTransport === "openrouter"))
+  if (saved && (saved.provider !== "openrouter" || config.transcriptionTransport === "openrouter") &&
+      (config.transcriptionTransport !== "whisper" || saved.provider === "whisper"))
     return withAlternates(saved);
   let result;
   try {
@@ -1065,7 +1080,7 @@ async function recoverActualWordClips({
     const clipEndMs = record?.clipEndMs;
     const clipDurationMs = record?.actualClipDurationMs ?? clipEndMs - clipStartMs;
     if (record?.alignmentEvidence !== true || record.sourceAudioSha256 !== metadata.wavSha256 ||
-        !["gemini-direct", "openrouter"].includes(record.provider) ||
+        !["gemini-direct", "openrouter", "whisper"].includes(record.provider) ||
         record.model !== config.transcribeModel || !Array.isArray(record.annotations) || !record.annotations.length ||
         !Number.isFinite(clipStartMs) || !Number.isFinite(clipEndMs) || clipStartMs < 0 ||
         clipEndMs <= clipStartMs || clipEndMs > durationMs + 100 ||
@@ -1083,6 +1098,18 @@ async function recoverActualWordClips({
   }
   blocks.sort(byTime);
   blocks.splice(0, blocks.length, ...dedupeSameWordBlocks(blocks));
+  const chunkMandarinPhrases = [...new Set(
+    (chunkText.match(/\p{Script=Han}+/gu) ?? []).map((p) => Array.from(p, simplifiedHan).join("")),
+  )];
+  const whisperPromptFor = (hints, tokens = []) => {
+    const code = whisperLanguageCode(hints[0]);
+    if (code === "zh") {
+      const gapPhrase = Array.from(tokens.filter((t) => /\p{Script=Han}/u.test(t)).join(""), simplifiedHan).join("");
+      const vocab = [...new Set([gapPhrase, ...chunkMandarinPhrases].filter(Boolean))];
+      return vocab.length ? `以下是普通话的句子：${vocab.join("，")}。` : "";
+    }
+    return tokens.join(" ");
+  };
   let plan = buildRecoveryPlan(expected, blocks, durationMs, { match });
   // X-10 (real 2026-11-08 runs): a mixed-hint pass drops one language — RU
   // lost every Mandarin sentence, TG chunk 2 kept only the Mandarin. One
@@ -1091,7 +1118,7 @@ async function recoverActualWordClips({
   // The strict DP then selects one time-ordered exact cover. Direct only:
   // On OpenRouter each pass sends its single ISO hint.
   const languagePasses = [];
-  if (plan.gaps.length && transcriptionLanguages.length > 1) {
+  if (plan.gaps.length && transcriptionLanguages.length > 1 && config.transcriptionTransport !== "whisper") {
     const codesFor = (gap) => gap.language === "zh" ? [transcriptionLanguages.at(-1)]
       : gap.language === "locale" ? [transcriptionLanguages[0]] : transcriptionLanguages;
     for (const windowIndex of windowsTouching(windows, plan.gaps)) {
@@ -1133,8 +1160,9 @@ async function recoverActualWordClips({
   }
   const chunkAudioSha256 = ownerExceptions ? sha256(await fs.readFile(audioPath)) : null;
   // Bounded: at most 8 independently bounded spans per STT window.
-  if (plan.gaps.length > 8 * windows.length)
-    throw new Error(`Recovery allows at most ${8 * windows.length} bounded missing speech spans; found ${plan.gaps.length}.`);
+  const maxRecoveryGaps = 8 * Math.max(windows.length, config.transcriptionTransport === "whisper" ? Math.ceil(durationMs / 15_000) : 1);
+  if (plan.gaps.length > maxRecoveryGaps)
+    throw new Error(`Recovery allows at most ${maxRecoveryGaps} bounded missing speech spans; found ${plan.gaps.length}.`);
   await fs.writeFile(path.join(directory, "plan.json"), JSON.stringify({
     sourceAudio: path.basename(audioPath), windows, originalAnnotations,
     missingGaps: plan.gaps, matchedTokenCount: plan.matchedTokenCount,
@@ -1172,7 +1200,7 @@ async function recoverActualWordClips({
         try { record = await readJson(path.join(directory, name)); }
         catch (error) { if (error?.code !== "ENOENT" && !(error instanceof SyntaxError)) throw error; continue; }
         if (!Array.isArray(record?.annotations) || !record.annotations.length ||
-            !["gemini-direct", "openrouter"].includes(record.provider) ||
+            !["gemini-direct", "openrouter", "whisper"].includes(record.provider) ||
             record.model !== config.transcribeModel ||
             !Number.isFinite(record.clipStartMs) || !Number.isFinite(record.clipEndMs) ||
             record.clipStartMs < 0 || record.clipEndMs <= record.clipStartMs || record.clipEndMs > durationMs + 100)
@@ -1195,7 +1223,8 @@ async function recoverActualWordClips({
           `${gap.startMs}-${gap.endMs}-${label}`, async ({ allowBackup }) => {
             const actualMs = cutWavClip(audioPath, gap.startMs, gap.endMs, clipPath, ffmpegRuntime);
             return { ...(await transcribeSavedAudio(clipPath, hints.length ? hints : transcriptionLanguages,
-              `hsk-recovery-${EPISODE_ID}-${chunkNumber}-${clipName}-${label}`, { stage: "stt-recovery", chunk, allowBackup })),
+              `hsk-recovery-${EPISODE_ID}-${chunkNumber}-${clipName}-${label}`,
+              { stage: "stt-recovery", chunk, allowBackup, prompt: whisperPromptFor(hints, gap.tokens), ffmpegRuntime })),
             clipStartMs: gap.startMs, clipEndMs: gap.endMs, actualClipDurationMs: actualMs };
           });
         const clipMs = record.actualClipDurationMs ?? (gap.endMs - gap.startMs);
@@ -1276,7 +1305,7 @@ async function recoverActualWordClips({
                 const actualMs = cutWavClip(audioPath, clipStartMs, clipEndMs, runPath, ffmpegRuntime);
                 return { ...(await transcribeSavedAudio(runPath, [code],
                   `hsk-language-run-${EPISODE_ID}-${chunkNumber}-${runIndex + 1}-${code}`,
-                  { stage: "stt-language-run", chunk, allowBackup })),
+                  { stage: "stt-language-run", chunk, allowBackup, prompt: whisperPromptFor([code], run.tokens), ffmpegRuntime })),
                 clipStartMs, clipEndMs, actualClipDurationMs: actualMs };
               });
             const runBlocks = [record.annotations, ...(record.alternates ?? [])]
@@ -1348,7 +1377,7 @@ async function recoverActualWordClips({
                   const actualMs = cutWavClip(audioPath, tailStartMs, gap.endMs, tailPath, ffmpegRuntime);
                   return { ...(await transcribeSavedAudio(tailPath, [code],
                     `hsk-verified-tail-${EPISODE_ID}-${chunkNumber}-${code}`,
-                    { stage: "stt-language-tail", chunk, allowBackup })),
+                    { stage: "stt-language-tail", chunk, allowBackup, prompt: whisperPromptFor([code], tailTokens), ffmpegRuntime })),
                   clipStartMs: tailStartMs, clipEndMs: gap.endMs, actualClipDurationMs: actualMs };
                 });
               const tailBlocks = [record.annotations, ...(record.alternates ?? [])]
@@ -1388,7 +1417,8 @@ async function recoverActualWordClips({
               `${contextStart}-${contextEnd}-${label}`, async ({ allowBackup }) => {
                 const actualMs = cutWavClip(audioPath, contextStart, contextEnd, contextPath, ffmpegRuntime);
                 return { ...(await transcribeSavedAudio(contextPath, hints.length ? hints : transcriptionLanguages,
-                  `hsk-recovery-${EPISODE_ID}-${chunkNumber}-${contextName}-${label}`, { stage: "stt-recovery", chunk, allowBackup })),
+                  `hsk-recovery-${EPISODE_ID}-${chunkNumber}-${contextName}-${label}`,
+                  { stage: "stt-recovery", chunk, allowBackup, prompt: whisperPromptFor(hints, gap.tokens), ffmpegRuntime })),
                 clipStartMs: contextStart, clipEndMs: contextEnd, actualClipDurationMs: actualMs };
               });
             const inside = [record.annotations, ...(record.alternates ?? [])]
@@ -1540,11 +1570,11 @@ async function findVerifiedSampleFallback({ episodeId, episode, narration, textH
     })
     .join(" ");
   const words = (value) =>
-    (value.match(/[\p{L}\p{N}]+/gu) ?? [])
+    (value.match(/[\p{L}\p{M}\p{N}]+/gu) ?? [])
       .map((word) => tokenParts(word)[0])
       .join(" ");
   const wordCueCount = cueTexts.split(/\s+/).filter(Boolean).length;
-  const sourceWordCount = narration.match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
+  const sourceWordCount = narration.match(/[\p{L}\p{M}\p{N}]+/gu)?.length ?? 0;
   if (
     words(cueTexts) !== words(narration) ||
     wordCueCount === 0 ||
@@ -1606,7 +1636,7 @@ assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(EPISODE_ID),id:
 const voiceProfile = await requireApprovedVoiceProfile(EPISODE_ID);
 if(voiceProfile.scope==="expert")await assertExpertMediaUnposted(PROJECT_ROOT,EPISODE_ID,voiceProfile.locale==="tg-TJ"?"tg":"ru");
 if (voiceProfile.scope==="expert" && PLATFORM) throw Error("Expert uses a single CTA-free take; no platform-specific voice");
-if (voiceProfile.provider !== "gemini-api") {
+if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.scope === "expert" && voiceProfile.provider === "openrouter-fish-audio")) {
   throw new Error("Faol ovoz profili Gemini API provayderiga mos emas.");
 }
 const targetReviewDir = PLATFORM
@@ -1847,7 +1877,7 @@ if (RESUME_FOLDER_NAME) {
     metadata?.production !== true ||
     metadata.episodeId !== EPISODE_ID ||
     (metadata.platform ?? undefined) !== PLATFORM ||
-    metadata.provider !== "gemini-api" ||
+    metadata.provider !== config.provider ||
     metadata.narrationTextHash !== textHash
   ) {
     throw new Error(
@@ -1871,20 +1901,18 @@ if (RESUME_FOLDER_NAME) {
   // transport first again (a spent Direct daily quota resets); it may fall
   // back again on its own 429/5xx. Real TG one-take 2026-11-08: Tajik STT on
   // the backup was far noisier than Direct with tg-TJ + Mandarin hints.
-  config.transcriptionTransport = config.apiProvider;
+  const useWhisperStt = shouldUseWhisperStt({ locale: voiceProfile.locale });
+  config.transcriptionTransport = useWhisperStt ? "whisper" : config.apiProvider;
   config.fallbackEvents = Array.isArray(metadata.fallbackEvents) ? metadata.fallbackEvents : [];
   if (config.apiProvider === "gemini-direct" && !config.openRouterBackupKey &&
       config.ttsTransport === "openrouter") {
     throw new Error("Resuming an OpenRouter-backed take requires HSK_AI_OPENROUTER_FALLBACK_ENABLED=true and OPENROUTER_API_KEY.");
   }
-  // If a saved take already has a complete timed transcript and its bounded
-  // clip recovery failed on this same audio, rerunning whole-audio STT cannot
-  // repair those exact gaps. Reuse the immutable transcript and retry measured
-  // recovery clips through the owner's enabled OpenRouter transport.
   const previousRecoveryBlocked =
     metadata.lastRecoveryError?.startsWith("Recovered words still failed exact whole-narration word alignment:") ||
     metadata.lastRecoveryError?.startsWith("Recovery could not confirm ");
   retrySavedRecoveryOnly = Boolean(
+    !useWhisperStt &&
     previousRecoveryBlocked &&
     (metadata.transcriptionAttempts?.[0] ?? 0) > 0 &&
     config.openRouterBackupKey,
@@ -1917,7 +1945,7 @@ if (RESUME_FOLDER_NAME) {
     sourceRevision,
     createdAt: new Date().toISOString(),
     ...(NEW_TAKE ? { newTakeRequested: true } : {}),
-    provider: "gemini-api",
+    provider: config.provider,
     apiTransport: config.apiProvider,
     ttsTransport: config.ttsTransport,
     transcriptionTransport: config.transcriptionTransport,
@@ -2002,7 +2030,7 @@ const persistCheckpoint = () => atomicWriteJson(checkpointPath, {
   status: metadata.status,
   episodeId: EPISODE_ID,
   platform: PLATFORM ?? null,
-  provider: "gemini-api",
+  provider: config.provider,
   apiTransport: config.apiProvider,
   ttsTransport: config.ttsTransport,
   transcriptionTransport: config.transcriptionTransport,
@@ -2081,9 +2109,29 @@ try {
     if (!chunkBytes) {
       // Backup is allowed only while no chunk of this take exists yet.
       config.completedTtsChunks = completedTtsChunks;
-      const generated = await generateTtsWav(config, chunk.text);
+      let generated = await generateTtsWav(config, chunk.text);
       if (!isValidWavBuffer(generated))
         throw new Error(`TTS chunk ${index + 1} is not a complete RIFF/WAVE audio file.`);
+      if (generated.readUInt32LE(24) !== config.sampleRateHz || generated.readUInt16LE(22) !== config.channels) {
+        const rawTmp = chunkPath + ".raw.wav";
+        const resampledTmp = chunkPath + ".resampled.wav";
+        await atomicWriteFile(rawTmp, generated);
+        try {
+          execFileSync(
+            ffmpegRuntime.ffmpegPath,
+            [
+              "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
+              "-i", rawTmp, "-ar", String(config.sampleRateHz), "-ac", String(config.channels),
+              "-c:a", "pcm_s16le", resampledTmp,
+            ],
+            { env: ffmpegRuntime.env, stdio: ["ignore", "pipe", "pipe"] },
+          );
+          generated = await fs.readFile(resampledTmp);
+        } finally {
+          await fs.rm(rawTmp, { force: true });
+          await fs.rm(resampledTmp, { force: true });
+        }
+      }
       await atomicWriteFile(chunkPath, generated);
       chunkBytes = generated;
       chunkTransport = config.ttsTransport;
@@ -2277,7 +2325,7 @@ try {
       metadata.sttWindows[index] = sttWindows;
       await persistMetadata();
     }
-    const windowedStt = sttWindows.length > 1;
+    const windowedStt = config.transcriptionTransport !== "whisper" && sttWindows.length > 1;
     async function transcribeWindows(attempt) {
       const windowDir = path.join(outputDir, "stt-windows");
       await fs.mkdir(windowDir, { recursive: true });
@@ -2405,6 +2453,18 @@ try {
           await persistCheckpoint();
         },
         transcribe: async (attempt) => {
+          if (config.transcriptionTransport === "whisper") {
+            return {
+              provider: "whisper",
+              ...(await transcribeWithWhisper({
+                audioPath: transcriptionAudioPath,
+                language: whisperLanguageCode(voiceProfile.locale),
+                prompt: ttsChunks[index].text,
+                dtw: true,
+                ffmpegRuntime,
+              })),
+            };
+          }
           if (windowedStt) return transcribeWindows(attempt);
           // A malformed/empty 200 retries this STT request only. The saved
           // TTS WAV/MP3 remain the immutable input to every attempt.
@@ -2664,7 +2724,9 @@ try {
   metadata.ttsTransport = config.ttsTransport;
   metadata.transcriptionTransport = config.transcriptionTransport;
   metadata.fallbackEvents = config.fallbackEvents;
-  if (config.transcriptionTransport === "openrouter" && config.apiProvider === "gemini-direct")
+  if (config.transcriptionTransport === "whisper")
+    metadata.wordAlignment = "Local free Whisper (whisper-cli large-v3-turbo Metal GPU) + Mandarin clip verification + exact token alignment";
+  else if (config.transcriptionTransport === "openrouter" && config.apiProvider === "gemini-direct")
     metadata.wordAlignment = "OpenRouter backup word timestamps (one ISO-639-1 hint per request) + exact token alignment";
   metadata.captionWordCount = alignment.captions.length;
   await persistMetadata();

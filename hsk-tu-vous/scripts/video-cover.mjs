@@ -3,6 +3,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { liveEventActive, liveEventPolicy } from "./live-event-plan.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const hanzi = /^\p{Script=Han}{1,8}$/u;
@@ -57,9 +58,26 @@ export async function verifyVideoCover(filename, expectedHash) {
   return actual;
 }
 
+/** Resolve cover background/assets, using a rendered video frame for live-event episodes without static art. */
+export async function prepareCoverPlan(episode, publicDir = path.join(root, "public")) {
+  const plan = planVideoCover(episode);
+  if (plan.background) {
+    try {
+      await fs.access(path.join(publicDir, plan.background));
+    } catch (error) {
+      const visualSystem = JSON.parse(await fs.readFile(path.join(root, "content", "visual-system.json"), "utf8"));
+      if (error.code === "ENOENT" && liveEventActive(episode, liveEventPolicy(visualSystem))) plan.background = null;
+      else throw error;
+    }
+  }
+  for (const asset of new Set([plan.background, ...plan.images].filter(Boolean)))
+    await fs.access(path.join(publicDir, asset));
+  return plan;
+}
+
 /** Render a still through the same bundled browser used for production video. */
 export async function renderVideoCover({ episode, video, output }) {
-  const plan = planVideoCover(episode);
+  const plan = await prepareCoverPlan(episode);
   const work = await fs.mkdtemp(path.join(path.dirname(output), ".cover-"));
   const run = (executable, args) => {
     const proc = spawnSync(executable, args, { cwd: root, encoding: "utf8" });
@@ -67,8 +85,6 @@ export async function renderVideoCover({ episode, video, output }) {
     if (proc.status !== 0) throw new Error("Cover render failed: " + (proc.stderr || proc.stdout || executable).slice(-2500));
   };
   try {
-    for (const asset of new Set([plan.background, ...plan.images].filter(Boolean)))
-      await fs.access(path.join(root, "public", asset));
     if (!plan.background) {
       // Use an actual teaching frame for legacy drawings or promos without
       // separate illustration files. Skip openings and stay before the CTA.

@@ -38,7 +38,8 @@ export async function verifyExpertAudition({projectRoot,profile,episode,language
     try{
       const metadata=JSON.parse(await fs.readFile(metadataPath,"utf8"));
       assertReusableVoiceMetadata(metadata,profile);
-      if(metadata.production!==true||metadata.episodeId!==id||metadata.platform||metadata.episodeNarrationHash!==narrationHash||metadata.apiTransport!==profile.transport||metadata.ttsTransport!==profile.transport||metadata.transcriptionTransport!==profile.transport||!["ready-for-owner-audition","imported","ready-for-import"].includes(metadata.status)||metadata.transcriptMismatchCount||metadata.transcriptionUploadDeleted===false||metadata.captionWordCount!==episode.captions.length)continue;
+      const allowedSttTransport=(metadata,profile,language)=>metadata.transcriptionTransport===profile.transport||(language==="ru"&&metadata.transcriptionTransport==="whisper");
+if(metadata.production!==true||metadata.episodeId!==id||metadata.platform||metadata.episodeNarrationHash!==narrationHash||metadata.apiTransport!==profile.transport||metadata.ttsTransport!==profile.transport||!allowedSttTransport(metadata,profile,language)||!["ready-for-owner-audition","imported","ready-for-import"].includes(metadata.status)||metadata.transcriptMismatchCount||metadata.transcriptionUploadDeleted===false||metadata.captionWordCount!==episode.captions.length)continue;
       const [bytes,vtt,importedVtt]=await Promise.all([fs.readFile(audio),fs.readFile(captions),fs.readFile(path.join(review,"gemini-word-timestamps.vtt"))]);
       const audioSha256=hash(bytes),captionsSha256=hash(vtt);
       if(!bytes.length||!vtt.length||metadata.mp3Sha256!==audioSha256||episode.audioSha256!==audioSha256||hash(importedVtt)!==captionsSha256||(metadata.captionsSha256&&metadata.captionsSha256!==captionsSha256))continue;

@@ -1,25 +1,33 @@
 import {createHash} from "node:crypto";
-import {openRouterModel} from "./openrouter-voice.mjs";
+import {EXPERT_FREE_TTS_MODELS, openRouterModel} from "./openrouter-voice.mjs";
 const nonempty=x=>typeof x==="string"&&x.trim().length>0;
 const SHA=/^[a-f0-9]{64}$/;
+export const EXPERT_FISH_AUDIO_PROVIDER="openrouter-fish-audio";
 export const expertVoiceProfilePath=settings=>settings.voiceProfilePath.replace(/voice-profile\.json$/,"expert-voice-profile.json");
 export function expertVoiceConfigHash(profile) {
   const {locale,provider,ttsModel,transcriptionModel,voiceName,spokenStyle,outputFormat,mp3BitrateKbps,sampleRateHz,channels,transport}=profile;
   return createHash("sha256").update(JSON.stringify({locale,provider,ttsModel,transcriptionModel,voiceName,spokenStyle,outputFormat,mp3BitrateKbps,sampleRateHz,channels,transport})).digest("hex");
 }
-/** Use the existing locale's proven audio/STT contract, not another TTS implementation.
- * Unknown providers or models remain explicitly blocked until an adapter is reviewed. */
+/** Use the existing locale's proven audio/STT contract, or the verified
+ * OpenRouter Free Fish Audio adapter for Russian Expert. */
 export function resolveExpertCandidate(choice, primary, language) {
   const locale={ru:"ru-RU",tg:"tg-TJ"}[language];
   if(!locale||choice?.scope!=="expert"||choice.locale!==locale||primary?.locale!==locale||!["selected-unverified","pending-owner-approval","approved"].includes(choice.status)||![choice.voiceName,choice.ownerDecision].every(nonempty)) throw Error("Expert voice choice is missing or belongs to another locale");
-  if(choice.provider!==primary.provider||choice.ttsModel!==primary.ttsModel) throw Error("Expert provider/model not supported by existing locale transport; verify and extend the adapter before any request");
-  if(!/^[A-Za-z][A-Za-z0-9_-]{0,79}$/.test(choice.voiceName)||choice.voiceName.toLowerCase()===primary.voiceName.toLowerCase()) throw Error("Expert requires a distinct, explicitly selected AI voice");
+  const isFish=choice.provider===EXPERT_FISH_AUDIO_PROVIDER;
+  if(isFish){
+    if(language!=="ru"||!EXPERT_FREE_TTS_MODELS.has(choice.ttsModel))throw Error("OpenRouter Free Fish Audio TTS is verified only for Russian Expert");
+  } else if(choice.provider!==primary.provider||choice.ttsModel!==primary.ttsModel) {
+    throw Error("Expert provider/model not supported by existing locale transport; verify and extend the adapter before any request");
+  }
+  const voicePattern=isFish?/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/:/^[A-Za-z][A-Za-z0-9_-]{0,79}$/;
+  if(!voicePattern.test(choice.voiceName)||choice.voiceName.toLowerCase()===primary.voiceName.toLowerCase()) throw Error("Expert requires a distinct, explicitly selected AI voice");
   const transport=choice.transport??"openrouter";
+  if(isFish&&transport!=="openrouter")throw Error("Fish Audio Expert requires openrouter transport");
   if(!["openrouter","gemini-direct"].includes(transport))throw Error("Unsupported Expert transport");
   const spokenStyle=choice.spokenStyle??"";
   if(typeof spokenStyle!=="string"||spokenStyle.trim())throw Error("Expert spoken style is not verified for this adapter; choose the voice without unsupported instructions");
   if(transport==="openrouter"){openRouterModel(choice.ttsModel);openRouterModel(primary.transcriptionModel);}
-  const runtime={schemaVersion:1,scope:"expert",locale,status:choice.status,provider:primary.provider,serviceName:primary.serviceName,ttsModel:choice.ttsModel,transcriptionModel:primary.transcriptionModel,voiceName:choice.voiceName,spokenStyle,outputFormat:primary.outputFormat,mp3BitrateKbps:primary.mp3BitrateKbps,sampleRateHz:primary.sampleRateHz,channels:primary.channels,transport,ownerDecision:choice.ownerDecision};
+  const runtime={schemaVersion:1,scope:"expert",locale,status:choice.status,provider:isFish?EXPERT_FISH_AUDIO_PROVIDER:primary.provider,serviceName:isFish?"OpenRouter Free (Fish Audio)":primary.serviceName,ttsModel:choice.ttsModel,transcriptionModel:primary.transcriptionModel,voiceName:choice.voiceName,spokenStyle,outputFormat:primary.outputFormat,mp3BitrateKbps:primary.mp3BitrateKbps,sampleRateHz:primary.sampleRateHz,channels:primary.channels,transport,ownerDecision:choice.ownerDecision};
   const configHash=expertVoiceConfigHash(runtime);
   return {...runtime,configHash,profileId:language+"-expert-"+configHash.slice(0,24)};
 }

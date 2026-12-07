@@ -131,6 +131,7 @@ test("owner switch 2026-12-07: every episode from the effective date is live-eve
   assert.equal(liveEventActive({date: "2026-12-06"}, policy), false);
   assert.equal(liveEventActive({date: "2026-12-07"}, policy), true);
   assert.equal(liveEventActive({date: "2026-12-07", kind: "expert"}, policy), true, "all formats, expert included");
+  assert.equal(liveEventActive({date: null, kind: "expert"}, policy), true, "unscheduled canonical expert episodes use live-event motion");
   assert.equal(liveEventActive({date: "2026-12-10"}, {...policy, enabled: false}), false);
   assert.equal(liveEventActive({date: "2026-12-10"}, {...policy, enabled: true, effectiveFromDate: "2026-12-11"}), false);
   assert.equal(liveEventActive({date: "2026-12-11"}, {...policy, enabled: true, effectiveFromDate: "2026-12-11"}), true);
@@ -206,4 +207,5 @@ test("owner rule 2026-12-07: the CTA is part of the video and is compiled from i
   const other = validateLiveEventSource(episode, plan, policy, {ctaCopies: ["Подпишитесь.", "Спроси у ИИ."]});
   assert.ok(other.some((e) => e.includes("Спроси у ИИ")), "every platform ending needs its own events");
   assert.equal(ctaEntryFor(plan, "подпишитесь").copy, "Подпишитесь.", "copy match ignores case and punctuation");
+  assert.equal(normToken("Учи́шь"), "учишь", "combining acute stress marks are ignored when matching cues");
 });

@@ -1,0 +1,15 @@
+{
+  "key": "3ba2416c6462ef72ae26846f77b2b412ef3d7e840752ff12203ba0f43ab087ca",
+  "audioSha256": "ecf7298d938916dd511a20d5769b6c8e10422f077e43285784034c416a3142bc",
+  "wordsSha256": "1d1795c9a4f13597d1f2773a967a1da3511ce4d12cf14dd45902d8995372df9a",
+  "captionsSha256": "2841e3aa6f690cee13da29c6efcaa3aea5e2a5d8eabbb1444435f5dca2514432",
+  "text": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+  "locale": "ru-RU",
+  "profileId": "ru-gemini-kore-v1",
+  "transport": "gemini-direct",
+  "source": {
+    "episodeId": "duibuqi-meiguanxi-cafe-20261207",
+    "startMs": 30000,
+    "wavSha256": "1284b8a1b51dc4a2a03b70f34cc9d12ea14a15e20851b820b5681fd2b23047e4"
+  }
+}

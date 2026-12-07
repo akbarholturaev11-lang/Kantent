@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
-import { planVideoCover } from "./video-cover.mjs";
+import { planVideoCover, prepareCoverPlan } from "./video-cover.mjs";
 
 const id = "haishi-vs-huozhe-tea-20261113";
 const lesson = async prefix => JSON.parse(await fs.readFile(
@@ -28,4 +28,14 @@ test("a promo uses its own art and copy, with no inferred panda or teaching labe
       { kind: "cta", cards: [{ hanzi: "中文" }] },
     ],
   }), { title: "Репетиция перед разговором", terms: [], images: [], background: "promo-art/sample-promo/cafe.jpg", pandaMood: null });
+});
+
+test("live-event expert episode falls back to rendered video frame when static lesson-art is absent, while legacy expert requires the file", async () => {
+  const expert = {
+    id: "expert-missing-art", kind: "expert", date: null, title: "Тест",
+    scenes: [{ id: "hook", kind: "hook", headline: "Тест", expertShots: [{ assetPath: "lesson-art/expert-missing-art/shot-1.jpg" }] }],
+  };
+  const livePlan = await prepareCoverPlan(expert);
+  assert.equal(livePlan.background, null);
+  await assert.rejects(() => prepareCoverPlan({ ...expert, date: "2026-12-06" }), { code: "ENOENT" });
 });

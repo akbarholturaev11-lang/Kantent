@@ -40,3 +40,13 @@ test("saved Expert audition cannot be purchased again; approved profile works wh
  assert.throws(()=>assertNoExpertSampleRepurchase(profile,id));
  assert.doesNotThrow(()=>assertNoExpertSampleRepurchase(p,id));
 });
+
+test("Russian Expert accepts OpenRouter Free Fish Audio adapter and Tajik rejects it",()=>{
+ const fish={scope:"expert",locale:"ru-RU",status:"selected-unverified",voiceName:"48ec28a45588422b977a86460c11977f",provider:"openrouter-fish-audio",ttsModel:"fish-audio/s3-pro:free",transport:"openrouter",ownerDecision:"3 ni tanladim"};
+ const resolved=resolveExpertCandidate(fish,primary,"ru");
+ assert.equal(resolved.provider,"openrouter-fish-audio");
+ assert.equal(resolved.ttsModel,"fish-audio/s3-pro:free");
+ assert.equal(resolved.transport,"openrouter");
+ assert.throws(()=>resolveExpertCandidate({...fish,locale:"tg-TJ"},tj,"tg"));
+ assert.throws(()=>resolveExpertCandidate({...fish,ttsModel:"fish-audio/unknown:free"},primary,"ru"));
+});

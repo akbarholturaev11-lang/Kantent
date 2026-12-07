@@ -52,7 +52,7 @@ const CJK = /[㐀-鿿]/u;
 /** Comparable form of a spoken or written token (case, ё, punctuation). */
 export function normToken(text) {
   return String(text ?? "").normalize("NFKC").toLowerCase().replace(/ё/gu, "е")
-    .replace(PUNCT, "").replace(/\s+/gu, "");
+    .replace(/[\u0300\u0301]/gu, "").replace(PUNCT, "").replace(/\s+/gu, "");
 }
 
 export const hasCjk = (text) => CJK.test(String(text ?? ""));
@@ -141,6 +141,7 @@ export function ctaEntryFor(plan, copy) {
 /** Production switch: only after the owner's recorded approval and from its date. */
 export function liveEventActive(episode, policy) {
   if (!policy?.enabled || !policy.effectiveFromDate) return false;
+  if (episode?.kind === "expert" && episode.date === null && !episode?.publishDate) return true;
   const date = String(episode?.date ?? episode?.publishDate ?? "").slice(0, 10);
   return Boolean(date) && date >= policy.effectiveFromDate;
 }

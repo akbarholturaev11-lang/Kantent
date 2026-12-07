@@ -241,6 +241,26 @@ export function selectTimedSubstitution(tokens, blocks, { match = (a, b) => a ==
   const inside = [...blocks].filter((b) => !gap || (b.startMs >= gap.startMs - 120 && b.endMs <= gap.endMs + 120))
     .sort((a, b) => a.startMs - b.startMs);
   const heard = inside.flatMap((b) => (b.tokens ?? [b.text]).length === 1 ? [b] : []);
+  const audible = inside.filter((b) => b.endMs - b.startMs >= 60);
+  if (audible.length === 1 && (audible[0].tokens ?? [audible[0].text]).length === 1 &&
+      tokens.length >= 2 && tokens.length <= 4 &&
+      tokens.every((t) => /\p{Script=Han}/u.test(t))) {
+    const block = audible[0];
+    const said = (block.tokens ?? [block.text])[0];
+    if (block.endMs - block.startMs >= 150 && scriptOf(said) !== "han") {
+      return {
+        blocks: [{
+          ...block,
+          text: tokens.join(""),
+          tokens: [...tokens],
+          covers: tokens.length,
+          heardText: said,
+          ownerTimedSubstitution: "translation",
+        }],
+        pairs: [{ expected: tokens.join(""), heard: said, kind: "translation", startMs: block.startMs, endMs: block.endMs }],
+      };
+    }
+  }
   if (heard.length !== inside.length || heard.length !== tokens.length || !tokens.length) return null;
   const pairs = [];
   let lastEnd = -Infinity;

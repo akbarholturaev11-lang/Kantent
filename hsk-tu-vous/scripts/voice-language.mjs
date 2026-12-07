@@ -1,7 +1,9 @@
 /** Keep the exact-word gate language aware without transliterating Tajik letters. */
 export function normalizeVoiceToken(value, locale) {
   const normalized = String(value).toLocaleLowerCase("und");
-  return locale === "ru-RU" ? normalized.replaceAll("ё", "е") : normalized;
+  return locale === "ru-RU"
+    ? normalized.replace(/[\u0300\u0301]/gu, "").replaceAll("ё", "е")
+    : normalized;
 }
 
 export function voiceTranscriptionLanguages(profile) {

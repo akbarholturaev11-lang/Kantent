@@ -66,3 +66,9 @@ test("rejects reversed events and unverified/CTA plans",()=>{
   assert.throws(()=>compileMotionDesignTimeline({...episode,motionDesignStyle:"unimplemented"}),/Unsupported/);
   assert.throws(()=>compileMotionDesignTimeline({...episode,scenes:[{...scene,kind:"cta"}]}),/CTA/);
 });
+test("keeps an opening word when ceil-snapped scene boundary is less than one frame later",()=>{
+  const snapped={id:"solution",startMs:(52/30)*1000,endMs:5000,narration:"Выучи сегодня одно.",motionBeats:[{id:"shot-2",kind:"example",cueText:"выучи сегодня одно"}]};
+  const cues=[{text:"говорить?",startMs:1020,endMs:1710},{text:"Выучи",startMs:1710,endMs:1870},{text:"сегодня",startMs:1870,endMs:2260},{text:"одно",startMs:2260,endMs:2480}];
+  const [beat]=resolveMotionBeats(snapped,cues,30,"ru-RU");
+  assert.equal(beat.startFrame,52);assert.equal(beat.localFrame,0);
+});

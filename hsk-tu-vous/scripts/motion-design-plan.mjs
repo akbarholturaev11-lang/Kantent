@@ -8,7 +8,7 @@ export const MOTION_KINDS = [
 ];
 const normalize = (text, locale) => {
   let value = String(text ?? "").normalize("NFKC").toLowerCase();
-  if (locale !== "tg-TJ") value = value.replace(/ё/g, "е");
+  if (locale !== "tg-TJ") value = value.replace(/ё/g, "е").replace(/[\u0300\u0301]/gu, "");
   return value.match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
 };
 const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
@@ -59,7 +59,17 @@ export function resolveMotionBeats(scene, captions, fps = 30, locale = "ru-RU") 
   // A spoken word belongs to the scene where it STARTS. The importer can
   // cap the hook at six seconds while its last word finishes in the outgoing
   // crossfade. Do not lose that real cue or borrow a word starting next scene.
-  const words = captions.filter(word => word.startMs >= scene.startMs && word.startMs < scene.endMs);
+  const firstToken = normalize(scene.narration, locale)[0];
+  const sceneFrame = Math.round((scene.startMs * fps) / 1000);
+  const words = captions.filter((word) => {
+    if (word.startMs >= scene.startMs && word.startMs < scene.endMs) return true;
+    // Scene boundaries snap up with Math.ceil(boundaryMs * fps / 1000), which can leave a
+    // zero-gap opening word less than one frame before scene.startMs on the exact start frame.
+    return word.startMs < scene.startMs &&
+      word.endMs > scene.startMs &&
+      Math.ceil((word.startMs * fps) / 1000) >= sceneFrame &&
+      (!firstToken || normalize(word.text, locale)[0] === firstToken);
+  });
   let previous = -1;
   const ids = new Set();
   return scene.motionBeats.map(beat => {

@@ -2,5 +2,44 @@
   "schemaVersion": 1,
   "scope": "expert",
   "locale": "ru-RU",
-  "status": "unselected"
+  "ownerDecision": "3 ni tanladim (Энергичный Рассказчик, OpenRouter Free fish-audio/s3-pro:free)",
+  "status": "approved",
+  "voiceName": "48ec28a45588422b977a86460c11977f",
+  "provider": "openrouter-fish-audio",
+  "ttsModel": "fish-audio/s3-pro:free",
+  "transport": "openrouter",
+  "reference": "fish-audio/s3-pro:free#48ec28a45588422b977a86460c11977f (03-energetic-narrator)",
+  "serviceName": "OpenRouter Free (Fish Audio)",
+  "transcriptionModel": "gemini-3.5-transcribe",
+  "spokenStyle": "",
+  "outputFormat": "MP3",
+  "mp3BitrateKbps": 128,
+  "sampleRateHz": 24000,
+  "channels": 1,
+  "configHash": "2b1f7dfb872c5a412a34449e079d937c7790cc9e7aeaa92afa5e65034ec49504",
+  "profileId": "ru-expert-2b1f7dfb872c5a412a34449e",
+  "sampleEpisodeId": "expert-real-conversation",
+  "capabilityEvidence": {
+    "configHash": "2b1f7dfb872c5a412a34449e079d937c7790cc9e7aeaa92afa5e65034ec49504",
+    "source": "https://openrouter.ai/api/v1/audio/speech + https://api.fish.audio/model/48ec28a45588422b977a86460c11977f",
+    "finding": "OpenRouter Free fish-audio/s3-pro:free returns 44100Hz mono PCM for Russian male voice 48ec28a45588422b977a86460c11977f (Энергичный Рассказчик); aligned 25/25 by local Whisper STT.",
+    "checkedAt": "2026-12-07T08:17:28.848Z"
+  },
+  "sampleAuthorization": {
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-07T08:17:28.848Z",
+    "ownerWording": "3 ni tanladim",
+    "configHash": "2b1f7dfb872c5a412a34449e079d937c7790cc9e7aeaa92afa5e65034ec49504",
+    "episodeId": "expert-real-conversation"
+  },
+  "sampleAudio": "review/expert-real-conversation/gemini-production/2026-12-07T08-18-55-651Z/voice.mp3",
+  "sampleCaptions": "review/expert-real-conversation/gemini-production/2026-12-07T08-18-55-651Z/captions.vtt",
+  "approval": {
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-07T08:19:23.301Z",
+    "ownerWording": "3 ni tanladim",
+    "configHash": "2b1f7dfb872c5a412a34449e079d937c7790cc9e7aeaa92afa5e65034ec49504",
+    "audioSha256": "a28b648df2be4704229ace6070a416219999841ec984dc139d6db527964894a9",
+    "captionsSha256": "a6a5bc309f443261588b8c2e43eb8fb0ebde2cd2ab56d12569afda71b5d6a7f7"
+  }
 }
