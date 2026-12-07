@@ -172,7 +172,6 @@ export async function inspectExpertEditorialEligibility(projectRoot,selector){
      assertExpertEditorialReady(episode);
      if(episode.publishingStatus!=="draft"||episode.audioSrc||episode.audioSha256||episode.voiceTextHash||episode.captions?.length)
        reasons.push(language+": protected source media/status");
-     if(episode.scenes.some(s=>s.kind==="expert-addition"))reasons.push(language+": expansion already present; do not duplicate");
      if(profiles[language].sampleEpisodeId===id)reasons.push(language+": designated Expert voice sample");
      const reviewRoot=path.join(projectRoot,"review",id,...(language==="tg"?["tg"]:[]));
      try{assertUnpostedComparison({root:projectRoot,reviewRoot,id,language});}

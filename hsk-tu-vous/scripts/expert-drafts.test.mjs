@@ -20,13 +20,15 @@ test("editorial review is bound to exact source, never inferred from draft",()=>
 
 test("original owner-delivered Markdown file is preserved byte-for-byte",()=>{const bytes=readFileSync(new URL("../content/HSK_AI_10_rolik.md",import.meta.url));assert.equal(createHash("sha256").update(bytes).digest("hex"),"5054aa3a347c111c3ca2be8b340f9af9bad199f5759fa24df7c9ec34678b9269");});
 
-test("original wording is locked but a small useful addition is permitted",()=>{
+test("current brief stays exact, while useful Expert additions have no word or scene-count cap",()=>{
  const e=read("episodes/expert-real-conversation.json"),b=read("expert-videos-20261202.json").items[0].ru;
  const added={id:"example",kind:"expert-addition",additionReason:"practical-example",narration:"Например, используй новое слово в простом вопросе."};
  const copy=structuredClone(e);copy.scenes.splice(2,0,added);
  assert.equal(assertExpertBriefNarration(copy,b),true);
  const changed=structuredClone(copy);changed.scenes[1].narration+=" Лишний текст.";assert.throws(()=>assertExpertBriefNarration(changed,b));
- const long=structuredClone(copy);long.scenes[2].narration="слово ".repeat(31);assert.throws(()=>assertExpertBriefNarration(long,b));
+ const long=structuredClone(copy);long.scenes[2].narration="Попробуй составить вопрос, ответь самостоятельно и проверь значение в словаре. Потом представь другой разговор, в котором это слово подходит, и составь новый пример без подсказки. На следующий день повтори оба предложения и сравни ответы.";assert.equal(assertExpertBriefNarration(long,b),true);
+ const multiple=structuredClone(copy);multiple.scenes.splice(2,0,{...added,id:"example-2"},{...added,id:"example-3"});assert.equal(assertExpertBriefNarration(multiple,b),true);
+ const revised=structuredClone(e);revised.scenes[1].narration+=" Например, попробуй сказать 我要水.";const revisedBrief={...b,body:revised.scenes.slice(1).map(s=>s.narration).join(" ")};assert.equal(assertExpertBriefNarration(revised,revisedBrief),true);assert.throws(()=>assertExpertBriefNarration(revised,b));
  const cta=structuredClone(copy);cta.scenes[2].narration="Подпишись и скачай.";assert.throws(()=>assertExpertBriefNarration(cta,b));
  const bad=structuredClone(copy);bad.scenes[2].additionReason="filler";assert.throws(()=>assertExpertBriefNarration(bad,b));
  const brand=read("episodes/expert-error-notebook.json"),bb=read("expert-videos-20261202.json").items[7].ru;brand.scenes.push(added);assert.throws(()=>assertExpertBriefNarration(brand,bb));

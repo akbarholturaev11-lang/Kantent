@@ -6,6 +6,12 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP — Expert editorial length caps removed (owner 2026-12-08)
+- Cause: `assertExpertBriefNarration` hard-coded 30 added words and two added scenes; local eligibility also rejected an existing expansion. These were editorial constraints, not actual duration measurement.
+- Remedy in PR #95: remove these caps and repeat-expansion refusal, retain exact current canonical brief matching, useful addition categories, no CTA, protected local-media/sample/receipt checks and exact review/localization hashes. See the Expert section of WORKFLOW.md. Ten longer RU/TG candidates remain in the calendar-linked source pending actual media-owning checkout eligibility and application. Original approved sample and all active episode sources unchanged.
+- Evidence: targeted regression coverage for 30+ words, three additions, revised current brief and stale brief rejection added; full CI and actual local eligibility not yet verified. No media generation or publication.
+
+
 Updated 2026-12-06: compact entry point; earlier evidence below is historical, not proof of today's runtime. Verify applicable fixes against current main before reuse. Do not copy all historic notes into chat. Search the relevant stable ID or symptom, then read only the referenced evidence. Keep one current entry per failure class; supersede a stale entry rather than adding a duplicate. Pending engineering work remains in [CURRENT_TASKS.md](CURRENT_TASKS.md); do not duplicate the task list here.
 
 ### EXP-001 — saved audio provenance
