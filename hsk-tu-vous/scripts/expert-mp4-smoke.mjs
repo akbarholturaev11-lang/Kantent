@@ -6,6 +6,8 @@ import {spawnSync} from "node:child_process";
 import {createHash} from "node:crypto";
 import {PROJECT_ROOT,narrationHash} from "./lib.mjs";
 import {compileCueTimeline} from "./compile-cue-timeline.mjs";
+import {lessonTextHash,liveEventTrackPath,assertLiveEventTrackReady} from "./live-event-render.mjs";
+import {detailAuditTemplate} from "./live-event-details.mjs";
 import {prepareExportEpisodes} from "./platform-exports.mjs";
 import {enabledVideoPlatforms} from "./video-credentials.mjs";
 import {renderSharedPlatformVideos,verifyPlatformVideo} from "./render-platform-videos.mjs";
@@ -15,6 +17,7 @@ const id="expert-ci-smoke-"+process.pid,publicRoot=path.join(PROJECT_ROOT,"publi
 const art=path.join(publicRoot,"lesson-art",id),toneRel="generated/"+id+".wav",tone=path.join(publicRoot,toneRel);
 const hash=bytes=>createHash("sha256").update(bytes).digest("hex");
 function ff(args){const p=spawnSync("ffmpeg",["-nostdin","-hide_banner","-loglevel","error","-y",...args],{encoding:"utf8"});if(p.error||p.status!==0)throw Error(p.stderr||String(p.error));}
+const tracks=[];
 await fs.mkdir(art,{recursive:true});await fs.mkdir(path.dirname(tone),{recursive:true});
 try{
  for(const [n,color] of ["0x214B59","0xA36B42","0x314C38","0x674D71"].entries())ff(["-f","lavfi","-i","color=c="+color+":s=360x640","-frames:v","1","-threads","1",path.join(art,"shot-"+(n+1)+".jpg")]);
@@ -33,6 +36,21 @@ try{
   }
   const episode={id,kind:"expert",date:null,title:"Expert CI only",languageCode:locale,motionDesignStyle:"expert-editorial-v1",captionSource:"gemini-word-timestamps",audioSrc:toneRel,audioDurationMs:4000,audioSha256,captions,scenes};
   episode.voiceTextHash=narrationHash(episode);
+  // Undated Expert episodes now use live-event motion. Exercise its actual
+  // required source track, not a backdated legacy render or a bypass.
+  const trackPath=liveEventTrackPath(episode);
+  // Drawable kinds only: the video's object stage cannot draw the cover-only `open-book`.
+  const stageKinds=["cup","book","bag"];
+  const plan={schemaVersion:1,episodeId:id,language:locale,lessonTextHash:lessonTextHash(episode),
+   cover:{title:phrases[0],mood:"dark",cast:{id:"panda",mood:"talk"},stage:{type:"object",kind:"open-book"}},cta:[],
+   scenes:Object.fromEntries(scenes.map((scene,i)=>[scene.id,[{cue:scene.narration.split(" ")[0],mood:"dark",headline:scene.narration,stage:{type:"object",kind:stageKinds[i]},caption:false}]]))};
+  // The detail gate (owner rule 2026-12-07) needs the producing agent's audit; this
+  // synthetic fixture declares itself as the auditor of its own colour-frame shots.
+  plan.detailAudit=detailAuditTemplate(episode,plan,"expert-mp4-smoke (CI fixture)");
+  plan.detailAudit.events=plan.detailAudit.events.map((entry,i)=>({...entry,shows:"CI fixture object "+stageKinds[i]+" for its synthetic phrase",fit:"exact"}));
+  await fs.mkdir(path.dirname(trackPath),{recursive:true});
+  await fs.writeFile(trackPath,JSON.stringify(plan),{flag:"wx"});tracks.push(trackPath);
+  await assertLiveEventTrackReady(episode);
   const cueTimeline=compileCueTimeline(episode);
   if(cueTimeline.scenes[1].expertShots.length!==2||cueTimeline.scenes[1].expertShots[1].startFrame<=0)throw Error("Missing speech-bound shot change");
   const {episodes,registrations}=prepareExportEpisodes(episode,null);
@@ -45,4 +63,4 @@ try{
   if(new Set(hashes).size!==1)throw Error("Expert platform video bytes differ");
   console.log(locale+": real synthetic Expert MP4, 120 frames, "+Object.keys(episodes).length+" byte-identical platform exports; no API or publication.");
  }
-}finally{await fs.rm(art,{recursive:true,force:true});await fs.rm(tone,{force:true});}
+}finally{for(const track of tracks)await fs.rm(track,{force:true});await fs.rm(art,{recursive:true,force:true});await fs.rm(tone,{force:true});}

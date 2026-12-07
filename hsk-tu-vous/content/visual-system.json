@@ -513,6 +513,18 @@
     "minEventFrames": 9,
     "maxEventHoldMs": 3600,
     "exitFrames": 7,
+    "detailGate": {
+      "status": "owner-rule-2026-12-07",
+      "ownerWording": "boshqa senariylarda kerakliy/tugri detalrni ekranda kursatish etishmasa yoki qanday dir kamchilik bulsa shuni qayday yasash keraklig yuriqnomasini qoshib videolarni Tayorlayotkan AI zimasida yuklasnsin ... har bir video chiqarilishda shu bulsin tuxtasin AI dan talab qilsin mos detalrdan foydalaniliyaptimi? agar yoq yuriqnoma berilip uni yasam kein yana davom etsin. MAQSAD KEINCHALIKXAM VIDEOLAR SENARIGA MOS UNIKAL BULSHI KERAK.",
+      "rule": "Every live-event video stops before paid voice (and render refuses it) until the AI agent preparing it (Codex, Claude Code, Antigravity or any other) has audited each event in the track's detailAudit: the narration words, what the frame concretely shows and whether it shows that scenario's own detail. A missing detail stops preparation with a build brief; the agent builds the component into the shared library, uses it and continues. Generic frames and frames repeated from recent videos are capped so every video stays unique.",
+      "genericStages": [
+        "logo",
+        "question"
+      ],
+      "maxGenericShare": 0.25,
+      "recentVideos": 6,
+      "maxSharedShare": 0.4
+    },
     "entry": {
       "naturalHz": 2.3,
       "dampingRatio": 0.74,

@@ -3,21 +3,26 @@
  * Check one episode's live event track (content/EDITING_SPEC.md#live-event-motion).
  *
  *   node scripts/live-event-check.mjs <episode-id> [--lang ru|tg] [--stills]
+ *   node scripts/live-event-check.mjs <episode-id> [--lang ru|tg] --audit-template [--auditor <agent>]
  *
  * Without voice it checks the track against the current narration (the same
  * check as the pre-voice preflight). With --stills, after render-episode has
  * written the imported cue timeline, it compiles the track on the real cues
  * and renders one frame per event into review/<id>/live-event-stills/ to LOOK at.
+ * It also runs the detail gate (owner rule 2026-12-07, scripts/live-event-details.mjs);
+ * --audit-template prints the `detailAudit` skeleton with the current trackHash,
+ * keeping what the agent already wrote for unchanged events.
  */
 import fs from "node:fs/promises";
 import path from "node:path";
 import {withLanguage, requireLanguage} from "./language-context.mjs";
 import {getEpisode, getCalendarItem, getPlannedEpisode, reviewDir, readJson, FPS, PROJECT_ROOT} from "./lib.mjs";
 import {buildCaptionSections} from "./caption-utils.mjs";
-import {liveEventRenderProps, liveEventTrackErrors, readLiveEventTrack, liveEventTrackPath} from "./live-event-render.mjs";
+import {liveEventDetails, liveEventRenderProps, liveEventTrackErrors, readLiveEventTrack, liveEventTrackPath} from "./live-event-render.mjs";
+import {detailAuditTemplate} from "./live-event-details.mjs";
 
 const args = process.argv.slice(2);
-const id = args.find((arg, i) => !arg.startsWith("--") && args[i - 1] !== "--lang");
+const id = args.find((arg, i) => !arg.startsWith("--") && args[i - 1] !== "--lang" && args[i - 1] !== "--auditor");
 const langIndex = args.indexOf("--lang");
 const language = requireLanguage(langIndex >= 0 ? args[langIndex + 1] : process.env.HSK_CONTENT_LANGUAGE ?? "ru");
 if (!id) { console.error("Usage: node scripts/live-event-check.mjs <episode-id> [--lang ru|tg] [--stills]"); process.exit(2); }
@@ -44,6 +49,22 @@ async function check() {
     console.error(`${path.relative(PROJECT_ROOT, liveEventTrackPath(episode))}:\n- ${errors.join("\n- ")}`);
     process.exit(1);
   }
+  if (args.includes("--audit-template")) {
+    const auditorIndex = args.indexOf("--auditor");
+    const template = detailAuditTemplate(episode, plan, auditorIndex >= 0 ? args[auditorIndex + 1] : plan.detailAudit?.auditedBy ?? "<agent>");
+    const previous = new Map((plan.detailAudit?.events ?? []).map((entry) => [entry.ref, entry]));
+    template.events = template.events.map((entry) => {
+      const old = previous.get(entry.ref);
+      return old && old.says === entry.says ? {...entry, shows: old.shows ?? "", fit: old.fit ?? "", ...(old.need ? {need: old.need} : {})} : entry;
+    });
+    console.log(JSON.stringify(template, null, 2));
+    return;
+  }
+  const details = await liveEventDetails(episode, plan);
+  if (details.errors.length) {
+    console.error(`${path.relative(PROJECT_ROOT, liveEventTrackPath(episode))} — live-event-details-required:\n- ${details.errors.join("\n- ")}`);
+    if (!args.includes("--stills")) process.exit(1);
+  } else console.log(`${id} (${episode.languageCode}): every frame is audited as showing its own scenario's detail.`);
   console.log(`${id} (${episode.languageCode}): event track + cover match the current narration.`);
   if (plan?.cover) console.log(`Cover: "${plan.cover.title}" (${plan.cover.kicker ?? "no kicker"}; cast=${plan.cover.cast?.mood ?? "none"}; stage=${plan.cover.stage?.kind ?? plan.cover.stage?.type})`);
   if (!args.includes("--stills")) return;
