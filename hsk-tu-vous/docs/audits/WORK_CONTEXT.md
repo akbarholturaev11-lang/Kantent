@@ -4,7 +4,11 @@
 
 This is the **one persistent task/handoff context file**. Update this file as part of each meaningful agent work session. It records progress and evidence, *not* a second source of production policy. Canonical sources: [root AGENTS](../../../AGENTS.md), [project AGENTS](../../AGENTS.md), [AI_RULES](../../AI_RULES.md), [WORKFLOW](../../content/WORKFLOW.md), [CURRENT_TASKS](CURRENT_TASKS.md), [full V1–V7 audit](KANTENT_FULL_TECHNICAL_AUDIT_V5_2026-11-05.md).
 
-## Active experience — read first
+## Active experience
+
+### Website-first static-news handoff (2026-12-08; DRAFT)
+- Canonical policy migration prepared in `content/telegram-agent.json#source.websiteFirst`; matching dependent rules and existing routing tests updated. Existing source/72h schedule, exact four accounts, media validation and video gates retained. HSK-AI-Bot draft PR #403 must finish and deploy first; verify exact live localized article URLs before enabling this migration. No production config/automation change and no publish in this task. Existing external automation readback returned unavailable; verify the task follows the current main canonical policy before cutover. Tests pending CI, not verified publication. No new agent/schedule or service.
+ — read first
 
 Updated 2026-12-06: compact entry point; earlier evidence below is historical, not proof of today's runtime. Verify applicable fixes against current main before reuse. Do not copy all historic notes into chat. Search the relevant stable ID or symptom, then read only the referenced evidence. Keep one current entry per failure class; supersede a stale entry rather than adding a duplicate. Pending engineering work remains in [CURRENT_TASKS.md](CURRENT_TASKS.md); do not duplicate the task list here.
 

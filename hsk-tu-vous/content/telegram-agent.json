@@ -6,7 +6,31 @@
     "repository": "akbarholturaev11-lang/HSK-AI-Bot",
     "branch": "main",
     "lookbackDays": 3,
-    "reviewRequirement": "Inspect actual commits and diff files. Include only real user-facing changes shown by code and release/deploy evidence. Internal refactors are not user-facing releases."
+    "reviewRequirement": "Inspect actual commits and diff files. Include only real user-facing changes shown by code and release/deploy evidence. Internal refactors are not user-facing releases.",
+    "websiteFirst": {
+      "mode": "website-first",
+      "activationGate": "Keep this migration on its draft branch until the complete website initiative is approved, HSK-AI-Bot/main contains the deployed public release catalog and the official production pages pass GET/canonical/locale/content readback. Do not merge this config or alter the existing task before that gate. Existing main policy remains active until cutover.",
+      "origin": "https://hskai.app",
+      "newsIndexes": {
+        "ru": "/ru/news/",
+        "uz": "/uz/news/",
+        "tg": "/tj/news/"
+      },
+      "minorReleaseNotes": "/release-notes/",
+      "catalogPath": "localization/public_site/content.py",
+      "catalogName": "PUBLIC_RELEASES",
+      "eligibility": "Only reviewed major user-facing releases within the existing 72h release window, with actual platform deployment evidence. Read the current HSK-AI-Bot/main catalog, match the stable id, date, version, platform and public source URL; verify current actual availability. Never treat a merge, draft branch, planned feature, empty index, English minor note or correction alone as a new launch. Minor notes remain website-only.",
+      "articlePathTemplate": "/{locale}/news/{date}-{id}/",
+      "localePathCodes": {
+        "ru": "ru",
+        "uz": "uz",
+        "tg": "tj"
+      },
+      "readback": "For each relevant locale fetch the exact production article before image generation or posting. Require HTTP 200 on the exact HTTPS official URL (no off-origin/other-page redirect), matching self canonical, HTML language, visible title, release date/version/platform/source evidence and reciprocal RU/UZ/TJ article alternates. Reject noindex, empty content, generic index/404, missing or mismatched release. If shared release evidence is invalid, skip all; if only a destination language article is unavailable, skip that destination. No raw GitHub link or homepage substitute after cutover.",
+      "caption": "Use one brief factual caption in the target language and append that language's canonical article URL. No link to English notes, no automatic Uzbek social destination. Use existing original 4:3 image/media/account gates unchanged.",
+      "dedupe": "Use stable release id plus existing source commit/release fingerprints, per exact account, pending/published history and prior receipts. Compare old pre-cutover posts for the same underlying release; correction or translation update never resets identity. Missing or ambiguous readback means no blind retry. Keep each destination independent.",
+      "failure": "After cutover, fail closed for unavailable site/article/catalog or unverifiable facts, never revert to commit-only publication automatically. Report blocker. No extra agent, schedule, CMS, paid service, new target or actual publish during integration QA."
+    }
   },
   "channel": {
     "platform": "telegram",
@@ -201,7 +225,7 @@
     },
     "videoPolicy": "This static photo-news task has no effect on separate RU/TJ video/CTA accounts, workflows, or owner-approval gates. It cannot publish Instagram Reels, Facebook Reels, TikTok, YouTube, Stories, auto-DM, or Russian Facebook posts. Separate RU Facebook VIDEO routes are governed only by publication-destinations.json and existing exact-preview/weekly video authorization.",
     "copyPolicy": {
-      "evidence": "Read actual HSK-AI-Bot/main HEAD, last 72h commits/diffs and release/deploy evidence; mention only genuinely user-facing launched changes. If no verified news, skip all destinations.",
+      "evidence": "Read actual HSK-AI-Bot/main HEAD, last 72h commits/diffs and release/deploy evidence; mention only genuinely user-facing launched changes. If no verified news, skip all destinations. After verified website-first cutover, also enforce source.websiteFirst; only major releases with valid localized official article links qualify.",
       "languages": "Write independent Russian text for @hskai.app; independent Tajik Cyrillic text for @hskai.tj, Facebook Akbarholturaev and Telegram @hskaiapp; never translate hashtags or make up features.",
       "formatting": "Brief human copy, one main news point or short fact-backed summary; no hype, no fake version claims. If platform requires caption, provide the caption separately from image."
     },
@@ -214,7 +238,7 @@
     "deliveryPolicy": {
       "preflight": "For each of four channels independently verify exact Zernio connection, account ID, username and active status; match canonical account map and correct language. Never use the RU API key for TJ and never route Facebook as RU.",
       "validate": "Use each connection's Zernio media validation and content validation, and separately verify post type is Feed photo (not story/reel). Validate format before auto-post.",
-      "dedupe": "Inspect published and pending posts PER ACCOUNT for the same source product-news fingerprints/commit SHAs. A prior Telegram post must not block a yet-unpublished Instagram photo, and vice versa. NEVER blindly retry ambiguous results.",
+      "dedupe": "Inspect published and pending posts PER ACCOUNT for the same source product-news fingerprints/commit SHAs. A prior Telegram post must not block a yet-unpublished Instagram photo, and vice versa. NEVER blindly retry ambiguous results. Enforce source.websiteFirst.dedupe across the pre-cutover history and stable release IDs.",
       "partialFailure": "Process target independently: one failure must not cause reposting to successful targets. Preserve receipts and report which channel succeeded, failed or skipped; retries only for unposted targets after fresh readback.",
       "readback": "For every destination verify Zernio returned published status, exact platform and account ID, media image and post URL if available. Do not report success for scheduled/draft/publishing as though posted.",
       "ownerApproval": "Owner explicitly authorized these factual static photo-news posts to the specified accounts without per-post approval. Video publishing remains manual and outside this task."

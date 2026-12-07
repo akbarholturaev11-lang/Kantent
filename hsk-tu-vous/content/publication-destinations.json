@@ -156,7 +156,7 @@
       "Threads automatic news publication"
     ],
     "media": "One minimal original 4:3 photo/PNG/JPEG verified on immutable public GitHub RAW link; use language-neutral image for all or localized variants if image contains language-specific writing. No Adobe temporary URLs.",
-    "delivery": "Read current main and actual 72h changes; match exact Zernio account and language; verify image/media+caption and de-dupe per account; publish only supported Feed/photo posts; verify remote post ID/status; skip failures without crossposting."
+    "delivery": "Read current main and actual 72h changes; match exact Zernio account and language; verify image/media+caption and de-dupe per account; publish only supported Feed/photo posts; verify remote post ID/status; skip failures without crossposting. After verified website-first cutover apply content/telegram-agent.json#source.websiteFirst before generating or publishing; append the exact localized article URL and dedupe against pre-cutover receipts. No new accounts or schedule."
   },
   "expertDuplicateDestinations": {
     "language": "ru",

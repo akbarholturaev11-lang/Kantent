@@ -74,3 +74,26 @@ test("new Threads route does not extend static news permission",()=>{
  assert.equal(routes.videoDestinations.tg.platforms.threads,undefined);
  assert.ok(!routes.newsPhotoDestinations.targets.some(x=>x.platform==="threads"));
 });
+
+
+test("website-first handoff preserves exact public release identity and locale",()=>{
+  const policy=news.source.websiteFirst;
+  assert.equal(policy.mode,"website-first");
+  assert.equal(policy.origin,"https://hskai.app");
+  assert.deepEqual(policy.newsIndexes,{ru:"/ru/news/",uz:"/uz/news/",tg:"/tj/news/"});
+  assert.deepEqual(policy.localePathCodes,{ru:"ru",uz:"uz",tg:"tj"});
+  assert.equal(policy.catalogPath,"localization/public_site/content.py");
+  assert.equal(policy.catalogName,"PUBLIC_RELEASES");
+  assert.equal(policy.articlePathTemplate,"/{locale}/news/{date}-{id}/");
+  assert.equal(policy.minorReleaseNotes,"/release-notes/");
+  assert.match(policy.activationGate,/Do not merge/);
+  assert.match(policy.eligibility,/major/);
+  assert.match(policy.readback,/HTTP 200/);
+  assert.match(policy.readback,/self canonical/);
+  assert.match(policy.readback,/noindex/);
+  assert.match(policy.dedupe,/pre-cutover|old pre-cutover/);
+  assert.match(policy.failure,/fail closed/);
+  assert.match(policy.caption,/No link to English notes/);
+  assert.match(routes.newsPhotoDestinations.delivery,/source.websiteFirst/);
+  assert.ok(!routes.newsPhotoDestinations.targets.some(t=>t.language==="uz"));
+});
