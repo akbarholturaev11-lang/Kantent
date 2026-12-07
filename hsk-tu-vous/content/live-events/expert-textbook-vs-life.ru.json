@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-textbook-vs-life",
+  "language": "ru",
+  "contentType": "expert",
+  "title": "Учебник vs живая речь",
+  "hook": "Китайцы не всегда говорят как в учебнике!",
+  "layout": {
+    "canvas": "portrait-1080x1920",
+    "stageZone": "bottom-safe",
+    "captionZone": "center",
+    "maxSimultaneousOverlays": 2
+  },
+  "cover": {
+    "hookLine": "Почему на улице говорят иначе?",
+    "focusText": "你好 vs 吃了吗？",
+    "focusSub": "nǐ hǎo · chī le ma",
+    "layout": "split-mascot-stage",
+    "stage": {
+      "kind": "compare-card",
+      "left": "你好",
+      "right": "吃了吗？",
+      "badge": "Учебник vs жизнь"
+    },
+    "cast": [
+      {
+        "asset": "panda-confused",
+        "pose": "thinking"
+      }
+    ],
+    "safeArea": "top-bottom-feed-safe"
+  },
+  "events": [
+    {
+      "id": "evt-hook",
+      "kind": "hook-title",
+      "cueText": "китайцы не всегда",
+      "durationMs": 3200,
+      "headline": "Китайцы не всегда говорят как в учебнике!",
+      "detailAudit": {
+        "ownDetail": "textbook-vs-street-hook",
+        "whyRelevant": "Opens with the gap between textbook Chinese and everyday spoken phrases"
+      }
+    },
+    {
+      "id": "evt-nihao-vs-chilema",
+      "kind": "compare-card",
+      "cueText": "в учебнике ты",
+      "durationMs": 6000,
+      "leftTitle": "В учебнике",
+      "leftBody": "你好 (nǐ hǎo — привет)",
+      "rightTitle": "На улице",
+      "rightBody": "吃了吗？ (ты уже поел?)",
+      "detailAudit": {
+        "ownDetail": "nihao-vs-chilema-contrast",
+        "whyRelevant": "Contrasts textbook 你好 with real-life greeting 吃了吗？"
+      }
+    },
+    {
+      "id": "evt-warm-greeting",
+      "kind": "callout",
+      "cueText": "если переводить это",
+      "durationMs": 6000,
+      "title": "Не буквальный вопрос",
+      "subtitle": "Это тёплое приветствие и внимание",
+      "detailAudit": {
+        "ownDetail": "chilema-cultural-meaning",
+        "whyRelevant": "Explains that 吃了吗？ is a warm greeting rather than a literal lunch invitation"
+      }
+    },
+    {
+      "id": "evt-bye-and-meishi",
+      "kind": "vocab-pill",
+      "cueText": "вместо сухого учебникового",
+      "durationMs": 6500,
+      "hanzi": "拜拜 · 慢走 · 没事",
+      "pinyin": "bàibài · mànzǒu · méishì",
+      "meaning": "пока · счастливого пути · пустяки",
+      "detailAudit": {
+        "ownDetail": "real-life-farewell-and-reply",
+        "whyRelevant": "Displays the exact everyday farewells and short reply spoken in the script"
+      }
+    },
+    {
+      "id": "evt-book-trap",
+      "kind": "callout",
+      "cueText": "если держаться только",
+      "durationMs": 5500,
+      "title": "Только книжные фразы",
+      "subtitle": "Живая речь кажется чужой и быстрой",
+      "detailAudit": {
+        "ownDetail": "textbook-only-limitation",
+        "whyRelevant": "Shows why relying strictly on textbook phrasing makes real speech feel unfamiliar"
+      }
+    },
+    {
+      "id": "evt-listen-around",
+      "kind": "takeaway-card",
+      "cueText": "поэтому прислушивайся к",
+      "durationMs": 6500,
+      "headline": "Записывай живые фразы",
+      "footer": "В кафе · В видео · В переписке",
+      "detailAudit": {
+        "ownDetail": "observe-real-conversations-takeaway",
+        "whyRelevant": "Gives the practical habit of noting real phrases from cafes, videos, and chats"
+      }
+    }
+  ]
+}
