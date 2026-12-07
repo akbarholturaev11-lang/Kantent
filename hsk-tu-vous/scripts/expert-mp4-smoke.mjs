@@ -7,6 +7,7 @@ import {createHash} from "node:crypto";
 import {PROJECT_ROOT,narrationHash} from "./lib.mjs";
 import {compileCueTimeline} from "./compile-cue-timeline.mjs";
 import {lessonTextHash,liveEventTrackPath,assertLiveEventTrackReady} from "./live-event-render.mjs";
+import {detailAuditTemplate} from "./live-event-details.mjs";
 import {prepareExportEpisodes} from "./platform-exports.mjs";
 import {enabledVideoPlatforms} from "./video-credentials.mjs";
 import {renderSharedPlatformVideos,verifyPlatformVideo} from "./render-platform-videos.mjs";
@@ -38,10 +39,15 @@ try{
   // Undated Expert episodes now use live-event motion. Exercise its actual
   // required source track, not a backdated legacy render or a bypass.
   const trackPath=liveEventTrackPath(episode);
-  const stageKinds=["cup","open-book","bag"];
+  // Drawable kinds only: the video's object stage cannot draw the cover-only `open-book`.
+  const stageKinds=["cup","book","bag"];
   const plan={schemaVersion:1,episodeId:id,language:locale,lessonTextHash:lessonTextHash(episode),
    cover:{title:phrases[0],mood:"dark",cast:{id:"panda",mood:"talk"},stage:{type:"object",kind:"open-book"}},cta:[],
    scenes:Object.fromEntries(scenes.map((scene,i)=>[scene.id,[{cue:scene.narration.split(" ")[0],mood:"dark",headline:scene.narration,stage:{type:"object",kind:stageKinds[i]},caption:false}]]))};
+  // The detail gate (owner rule 2026-12-07) needs the producing agent's audit; this
+  // synthetic fixture declares itself as the auditor of its own colour-frame shots.
+  plan.detailAudit=detailAuditTemplate(episode,plan,"expert-mp4-smoke (CI fixture)");
+  plan.detailAudit.events=plan.detailAudit.events.map((entry,i)=>({...entry,shows:"CI fixture object "+stageKinds[i]+" for its synthetic phrase",fit:"exact"}));
   await fs.mkdir(path.dirname(trackPath),{recursive:true});
   await fs.writeFile(trackPath,JSON.stringify(plan),{flag:"wx"});tracks.push(trackPath);
   await assertLiveEventTrackReady(episode);
