@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "description": "2026-12-07 verified lifetime publication readback; not exact 24h/7d",
+  "collection": {
+    "collectedAt": "2026-12-07T02:07:31.513Z"
+  },
+  "observations": [
+    {
+      "platform": "instagram",
+      "platformPostId": "18172624225516239",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "locale": "ru",
+      "publishedAt": "2026-12-06T13:03:22.831Z",
+      "observedAt": "2026-12-07T01:43:29Z",
+      "collectedAt": "2026-12-07T02:07:31.513Z",
+      "window": "lifetime",
+      "postUrl": "https://www.instagram.com/reel/Dgm6fkyBnoH/",
+      "episodeId": "zai-ni-nar-bag-return-20261206",
+      "contentType": "series-part",
+      "content": {
+        "id": "zai-ni-nar-bag-return-20261206",
+        "type": "series-part",
+        "language": "ru",
+        "sourceHash": "8207498078f2b926efa9b459871afaf8305f4bf542a5cc05eb661e3457c80fea",
+        "series": {
+          "id": "metro-bag-mystery-20261205",
+          "part": 2,
+          "totalParts": 2
+        }
+      },
+      "videoSha256": "4b7a6fb22eb1eab46095ce1067f9404c0058a9599f094d31d105122465e0f139",
+      "series": {
+        "id": "metro-bag-mystery-20261205",
+        "part": 2,
+        "totalParts": 2
+      },
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b0c5dc3a87894e57b644412",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 194,
+        "reach": 111,
+        "likes": 1,
+        "comments": 0,
+        "saves": 1,
+        "shares": 0,
+        "follows": null,
+        "avgWatchMs": 5776,
+        "skipRatePercent": 72.3,
+        "durationSeconds": 39
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio_RU",
+        "endpoint": "analytics_get_analytics",
+        "accountId": "6a411e989d9472faae10a430",
+        "syncedAt": "2026-12-07T01:43:29Z",
+        "providerMetricUpdatedAt": "2026-12-07T01:43:29Z",
+        "syncStatus": "synced",
+        "sourceUrl": "https://www.instagram.com/reel/Dgm6fkyBnoH/",
+        "windowEvidence": null,
+        "query": {
+          "post_id": "6b0c5dc3a87894e57b644412"
+        },
+        "attribution": "exact approved publication ledger Zernio/account/native ID + video/source hashes"
+      }
+    }
+  ]
+}
