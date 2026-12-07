@@ -3,6 +3,25 @@
   "episodeId": "duibuqi-meiguanxi-cafe-20261207",
   "language": "ru-RU",
   "lessonTextHash": "e0406c24dfdfd168e893afa885b22ee7a0b1340be1cd999f33503f7605b46bdf",
+  "cover": {
+    "kicker": "Сказали 对不起 — 不客气",
+    "title": "НЕ ПОДОЙДЁТ!",
+    "hanzi": [
+      "对不起",
+      "✕ 不客气"
+    ],
+    "badIndex": 1,
+    "mood": "red",
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "cup",
+      "state": "spilled"
+    }
+  },
   "scenes": {
     "hook": [
       {"cue": "Тебе", "mood": "light", "headline": "Тебе говорят 谢谢 — ты отвечаешь 不客气", "highlight": "不客气", "highlightTone": "good", "caption": false,

@@ -20,6 +20,21 @@ const STAGE_SPOTLIGHT = {
   light: "#60A5FA", brand: "#E9A916",
 };
 
+function splitHookTension(headline, languageCode) {
+  const full = displayTitle(headline, languageCode);
+  if ([...full].length <= 18) return { kicker: undefined, title: full };
+  for (const sep of [", но ", ", а ", " — ", " - ", ": "]) {
+    const idx = full.lastIndexOf(sep);
+    if (idx >= 6 && idx + sep.length < full.length - 3) {
+      return {
+        kicker: full.slice(0, idx).trim(),
+        title: full.slice(idx + sep.length).trim(),
+      };
+    }
+  }
+  return { kicker: undefined, title: full };
+}
+
 /** Pick one real scene and one compact teaching contrast, never a CTA. */
 export function planVideoCover(episode) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(episode.id ?? ""))
@@ -35,12 +50,16 @@ export function planVideoCover(episode) {
     .find(src => /^public\/promo-art\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:jpg|png)$/u.test(src ?? ""));
   if(episode.kind==="expert"){
     const shot=scenes[0]?.expertShots?.[0];
-    const hookHeadline = displayTitle(scenes[0]?.headline, episode.languageCode);
+    const hookSplit = splitHookTension(scenes[0]?.headline, episode.languageCode);
     const mainTitle = displayTitle(episode.coverTitle || episode.title, episode.languageCode);
     const title = episode.coverTitle ? mainTitle
-      : (mainTitle && [...mainTitle].length <= 28 && [...hookHeadline].length > 28 ? mainTitle : hookHeadline || mainTitle);
+      : (mainTitle && [...mainTitle].length <= 28 && [...clean(scenes[0]?.headline)].length > 28 ? mainTitle : hookSplit.title || mainTitle);
     if(!title||!shot||!/^lesson-art\/[a-z0-9-]+\/[a-z0-9-]+\.jpg$/.test(shot.assetPath)||!shot.assetPath.startsWith("lesson-art/"+episode.id+"/"))throw Error("Expert cover requires a registered opening frame");
-    return {title,terms:[],images:[],background:shot.assetPath,pandaMood:null};
+    return {
+      title,
+      ...(episode.coverKicker ? { kicker: displayTitle(episode.coverKicker, episode.languageCode) } : {}),
+      terms:[],images:[],background:shot.assetPath,pandaMood:null,
+    };
   }
   const isPromo = episode.kind === "advertisement";
   const headline = displayTitle(episode.coverTitle || (isPromo ? episode.title : scenes[0]?.headline), episode.languageCode);
@@ -55,10 +74,26 @@ export function planVideoCover(episode) {
   const terms = isPromo ? [] : comparison ?? (primary ? [primary] : []);
   const images = pair ? imagesOf(pair) : sceneArt ? imagesOf(sceneArt) : [];
   const background = imagesOf(sceneArt)[0] ?? (promoArt ? promoArt.slice(7) : images[0]) ?? null;
-  return { title, terms, images: pair ? images : [], background,
+  return {
+    ...(episode.coverKicker ? { kicker: displayTitle(episode.coverKicker, episode.languageCode) } : {}),
+    title, terms, images: pair ? images : [], background,
     pandaMood: !isPromo && (images.length > 0 || terms.length > 0)
       ? (pair ? "dismissive" : title.endsWith("?") ? "talk" : "proud")
       : null };
+}
+
+function eventReactionMood(event) {
+  const states = (event.steps ?? []).map((s) => s.set?.state).filter(Boolean);
+  if (states.some((st) => ["spilled", "wrong", "missing", "missing-x", "crossed", "confused"].includes(st))) return "wrong";
+  if (event.cast?.id === "panda" && event.cast?.mood) return event.cast.mood;
+  const moodChange = event.cast?.moods?.find((m) => ["wrong", "dismissive", "one-heart", "talk"].includes(m.mood));
+  if (moodChange) return moodChange.mood;
+  if (event.mood === "red") return "wrong";
+  return null;
+}
+
+function eventStageState(event) {
+  return (event.steps ?? []).map((s) => s.set?.state).filter(Boolean).at(-1) ?? event.stage?.state;
 }
 
 async function resolveLiveEventCoverVisual(episode, plan, publicDir) {
@@ -70,10 +105,36 @@ async function resolveLiveEventCoverVisual(episode, plan, publicDir) {
     if (error.code === "ENOENT") return;
     throw error;
   }
-  const nonHookIds = episode.scenes.filter((s) => s.kind !== "hook" && s.kind !== "cta").map((s) => s.id);
-  const orderedIds = [...nonHookIds, ...Object.keys(track.scenes ?? {}).filter((id) => !nonHookIds.includes(id))];
-  const events = orderedIds.flatMap((id) => track.scenes?.[id] ?? []);
+  if (track.cover && typeof track.cover === "object") {
+    const { kicker, title, hanzi: coverHanzi, badIndex, mood, cast, stage } = track.cover;
+    if (title) plan.title = displayTitle(title, episode.languageCode);
+    if (kicker) plan.kicker = displayTitle(kicker, episode.languageCode);
+    if (Array.isArray(coverHanzi) && coverHanzi.length) plan.terms = coverHanzi.map(clean).filter(Boolean);
+    if (Number.isInteger(badIndex)) plan.badTermIndex = badIndex;
+    if (cast?.mood) plan.pandaMood = cast.mood;
+    if (stage?.type === "object" && stage.kind) {
+      plan.coverVisual = {
+        objectKind: stage.kind,
+        ...(stage.state ? { stageState: stage.state } : {}),
+        ...(Array.isArray(stage.chars) ? { chars: stage.chars } : {}),
+        spotlight: STAGE_SPOTLIGHT[mood ?? "dark"] ?? STAGE_SPOTLIGHT.dark,
+      };
+    } else if (stage?.type === "screen" && stage.image) {
+      await fs.access(path.join(publicDir, stage.image));
+      plan.screenCard = { image: stage.image, crop: stage.crop ?? null };
+      plan.spotlight = STAGE_SPOTLIGHT[mood ?? "dark"] ?? STAGE_SPOTLIGHT.dark;
+    }
+    if (!plan.pandaMood && episode.kind !== "advertisement") plan.pandaMood = "wrong";
+    return;
+  }
+  const hookEvents = track.scenes?.[episode.scenes[0]?.id] ?? [];
+  const otherEvents = episode.scenes.filter((s) => s.kind !== "hook" && s.kind !== "cta").flatMap((s) => track.scenes?.[s.id] ?? []);
+  const events = [...hookEvents, ...otherEvents];
   if (!events.length) return;
+  if (!plan.kicker && [...plan.title].length > 20 && hookEvents[0]?.headline) {
+    const split = splitHookTension(hookEvents[0].headline, episode.languageCode);
+    if (split.kicker) { plan.kicker = split.kicker; plan.title = split.title; }
+  }
   if (episode.kind === "advertisement") {
     const screenEvent = events.find((e) => e.stage?.type === "screen" && typeof e.stage?.image === "string");
     if (screenEvent) {
@@ -82,7 +143,8 @@ async function resolveLiveEventCoverVisual(episode, plan, publicDir) {
       plan.spotlight = STAGE_SPOTLIGHT[screenEvent.mood] ?? STAGE_SPOTLIGHT.dark;
     }
   }
-  const objectEvent = events.find((e) => e.stage?.type === "object" && typeof e.stage?.kind === "string");
+  const dramaticObject = events.find((e) => e.stage?.type === "object" && typeof e.stage?.kind === "string" && eventReactionMood(e));
+  const objectEvent = dramaticObject ?? events.find((e) => e.stage?.type === "object" && typeof e.stage?.kind === "string");
   const chatEvent = !plan.terms.length
     ? events.find((e) => e.stage?.type === "chat" && Array.isArray(e.stage?.messages) &&
       e.stage.messages.some((m) => /[\p{Script=Han}]/u.test(m?.text ?? "") && [...clean(m.text)].length <= 8))
@@ -91,21 +153,21 @@ async function resolveLiveEventCoverVisual(episode, plan, publicDir) {
   const hanziEvent = !plan.terms.length ? events.find((e) => e.stage?.type === "hanzi" && e.stage?.text) : null;
   const linkEvent = !plan.terms.length ? events.find((e) => e.stage?.type === "link" && e.stage?.left?.hanzi && e.stage?.right?.hanzi) : null;
   if (linkEvent && !plan.terms.length) plan.terms = [linkEvent.stage.left.hanzi, linkEvent.stage.right.hanzi];
-  if (!plan.screenCard && (chatLine || objectEvent || hanziEvent)) {
-    const focalEvent = (!plan.terms.length && chatLine ? chatEvent : objectEvent) ?? chatEvent ?? hanziEvent;
+  if (!plan.screenCard && (objectEvent || chatLine || hanziEvent)) {
+    const focalEvent = objectEvent ?? chatEvent ?? hanziEvent;
+    const state = objectEvent ? eventStageState(objectEvent) : undefined;
     plan.coverVisual = {
-      ...(chatLine && !plan.terms.length ? { hanziBubble: clean(chatLine) }
-        : objectEvent ? { objectKind: objectEvent.stage.kind }
+      ...(objectEvent ? { objectKind: objectEvent.stage.kind, ...(state ? { stageState: state } : {}) }
+        : chatLine && !plan.terms.length ? { hanziBubble: clean(chatLine) }
         : hanziEvent ? { hanziBubble: clean(hanziEvent.stage.text) } : {}),
       spotlight: STAGE_SPOTLIGHT[focalEvent?.mood] ?? STAGE_SPOTLIGHT.dark,
     };
   }
-  if (!plan.pandaMood) {
-    if (episode.kind !== "advertisement") {
-      plan.pandaMood = plan.terms.length === 2 ? "dismissive" : plan.title.endsWith("?") ? "talk" : "proud";
-    } else if (events.some((e) => e.cast?.id === "panda")) {
-      plan.pandaMood = events.find((e) => e.cast?.id === "panda")?.cast?.mood ?? "proud";
-    }
+  const inferredMood = events.map(eventReactionMood).find(Boolean);
+  if (episode.kind !== "advertisement") {
+    plan.pandaMood = inferredMood ?? plan.pandaMood ?? (plan.terms.length === 2 ? "dismissive" : plan.title.endsWith("?") ? "talk" : "proud");
+  } else if (!plan.pandaMood && events.some((e) => e.cast?.id === "panda")) {
+    plan.pandaMood = inferredMood ?? events.find((e) => e.cast?.id === "panda")?.cast?.mood ?? "proud";
   }
 }
 

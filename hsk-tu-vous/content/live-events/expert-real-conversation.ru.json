@@ -3,6 +3,29 @@
   "episodeId": "expert-real-conversation",
   "language": "ru-RU",
   "lessonTextHash": "cf927aad98c1da73afcab4971b8bed659d630ce67c5b27e3d66db8fadd3a34d0",
+  "cover": {
+    "kicker": "Учишь слова, а завтра",
+    "title": "НЕ ВСПОМНИШЬ?",
+    "hanzi": [
+      "你好?"
+    ],
+    "mood": "red",
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "open-book",
+      "chars": [
+        "词",
+        "说",
+        "记",
+        "好"
+      ],
+      "state": "confused"
+    }
+  },
   "scenes": {
     "hook": [
       {

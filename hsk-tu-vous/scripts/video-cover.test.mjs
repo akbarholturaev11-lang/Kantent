@@ -30,26 +30,32 @@ test("a promo uses its own art and copy, with no inferred panda or teaching labe
   }), { title: "Репетиция перед разговором", terms: [], images: [], background: "promo-art/sample-promo/cafe.jpg", pandaMood: null });
 });
 
-test("live-event expert episode prefers short cover title without stress marks and resolves clean vector stage", async () => {
+test("live-event expert episode uses single-line intriguing hook, open-book stage and matching wrong reaction", async () => {
   const expert = {
     id: "expert-real-conversation", kind: "expert", date: null, languageCode: "ru-RU",
     title: "Слово в разговоре",
     scenes: [{ id: "hook", kind: "hook", headline: "Учи́шь слова, но не можешь говорить?", expertShots: [{ assetPath: "lesson-art/expert-real-conversation/shot-1.jpg" }] }],
   };
   const livePlan = await prepareCoverPlan(expert);
-  assert.equal(livePlan.title, "Слово в разговоре");
+  assert.equal(livePlan.kicker, "Учишь слова, а завтра");
+  assert.equal(livePlan.title, "НЕ ВСПОМНИШЬ?");
+  assert.deepEqual(livePlan.terms, ["你好?"]);
   assert.equal(livePlan.background, null);
-  assert.equal(livePlan.coverVisual?.hanziBubble, "你好！");
-  assert.equal(livePlan.pandaMood, "proud");
+  assert.equal(livePlan.coverVisual?.objectKind, "open-book");
+  assert.equal(livePlan.coverVisual?.stageState, "confused");
+  assert.equal(livePlan.pandaMood, "wrong");
   await assert.rejects(() => prepareCoverPlan({ ...expert, id: "expert-missing-art", date: "2026-12-06", scenes: [{ id: "hook", kind: "hook", headline: "Тест", expertShots: [{ assetPath: "lesson-art/expert-missing-art/shot-1.jpg" }] }] }), { code: "ENOENT" });
 });
 
-test("live-event lesson cover keeps comparison Hanzi terms and pulls stage object cleanly", async () => {
+test("live-event lesson cover keeps single-line trap hook, Chinese pills, spilled cup and matching reaction", async () => {
   const cafe = JSON.parse(await fs.readFile(new URL("../content/episodes/duibuqi-meiguanxi-cafe-20261207.json", import.meta.url)));
   const plan = await prepareCoverPlan(cafe);
-  assert.equal(plan.title, "Два разных ответа");
-  assert.deepEqual(plan.terms, ["不客气", "对不起"]);
+  assert.equal(plan.kicker, "Сказали 对不起 — 不客气");
+  assert.equal(plan.title, "НЕ ПОДОЙДЁТ!");
+  assert.deepEqual(plan.terms, ["对不起", "✕ 不客气"]);
+  assert.equal(plan.badTermIndex, 1);
   assert.equal(plan.background, null);
   assert.equal(plan.coverVisual?.objectKind, "cup");
-  assert.equal(plan.pandaMood, "proud");
+  assert.equal(plan.coverVisual?.stageState, "spilled");
+  assert.equal(plan.pandaMood, "wrong");
 });
