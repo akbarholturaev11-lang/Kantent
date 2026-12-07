@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "description": "Changed verified lifetime metrics compared with Dec 6 daily report; not exact-age windows",
+  "collection": {
+    "collectedAt": "2026-12-07T02:11:13.658Z"
+  },
+  "observations": [
+    {
+      "platform": "instagram",
+      "platformPostId": "18110132381645928",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "locale": "ru",
+      "publishedAt": "2026-11-30T13:01:51.063Z",
+      "observedAt": "2026-12-07T01:43:29Z",
+      "collectedAt": "2026-12-07T02:11:13.658Z",
+      "window": "lifetime",
+      "postUrl": "https://www.instagram.com/reel/DgXdrEWTMyX/",
+      "episodeId": "buyao-chili-kitchen-20261130",
+      "contentType": "lesson",
+      "content": {
+        "id": "buyao-chili-kitchen-20261130",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "9f90fe0c18dcdaa5873b2c751ba16eb85bbb9b4e1d0fce8f97f987d11292b60c"
+      },
+      "videoSha256": "6b98626890923448712aa1abe7fd0d77e5b665595940882d030b883a19607325",
+      "series": null,
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b0c0b48943ac5910faaa485",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 443,
+        "reach": 315,
+        "likes": 7,
+        "comments": 3,
+        "saves": 8,
+        "shares": 3,
+        "follows": null,
+        "avgWatchMs": 5661,
+        "skipRatePercent": 65.6,
+        "durationSeconds": 34
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio_RU",
+        "endpoint": "analytics_get_analytics",
+        "accountId": "6a411e989d9472faae10a430",
+        "syncedAt": "2026-12-07T01:43:29Z",
+        "providerMetricUpdatedAt": "2026-12-07T01:43:29Z",
+        "syncStatus": "synced",
+        "sourceUrl": "https://www.instagram.com/reel/DgXdrEWTMyX/",
+        "windowEvidence": null,
+        "query": {
+          "post_id": "6b0c0b48943ac5910faaa485"
+        },
+        "attribution": "exact approved ledger + authenticated per-post analytics"
+      }
+    },
+    {
+      "platform": "instagram",
+      "platformPostId": "17867645889693939",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "locale": "ru",
+      "publishedAt": "2026-12-01T13:02:33.834Z",
+      "observedAt": "2026-12-07T01:43:29Z",
+      "collectedAt": "2026-12-07T02:11:13.658Z",
+      "window": "lifetime",
+      "postUrl": "https://www.instagram.com/reel/DgaCkclBBHr/",
+      "episodeId": "train-voice-practice-20261201",
+      "contentType": "advertisement",
+      "content": {
+        "id": "train-voice-practice-20261201",
+        "type": "advertisement",
+        "language": "ru",
+        "sourceHash": "dffe4f9a0625350006e0f934e75cde8269cdd4b691a3d69e607a51b252c0b0df"
+      },
+      "videoSha256": "12d7ab55cf02814db4fd474ac7ea40c694d864ad20004b47d86beda29bc5e21a",
+      "series": null,
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b0c4fc12451a55799c7010c",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 413,
+        "reach": 291,
+        "likes": 7,
+        "comments": 4,
+        "saves": 8,
+        "shares": 0,
+        "follows": null,
+        "avgWatchMs": 5380,
+        "skipRatePercent": 68.6,
+        "durationSeconds": 31
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio_RU",
+        "endpoint": "analytics_get_analytics",
+        "accountId": "6a411e989d9472faae10a430",
+        "syncedAt": "2026-12-07T01:43:29Z",
+        "providerMetricUpdatedAt": "2026-12-07T01:43:29Z",
+        "syncStatus": "synced",
+        "sourceUrl": "https://www.instagram.com/reel/DgaCkclBBHr/",
+        "windowEvidence": null,
+        "query": {
+          "post_id": "6b0c4fc12451a55799c7010c"
+        },
+        "attribution": "exact approved ledger + authenticated per-post analytics"
+      }
+    }
+  ]
+}
