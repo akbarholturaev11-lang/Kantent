@@ -1,0 +1,15 @@
+{
+  "key": "e2302f9b652f543d827be873bde55471c9e0a812c2f71f098d252ddd1d4f6e39",
+  "audioSha256": "271bab422c878542ae27ba64ad90887732d09d04e28499d8860eba21c686e4d0",
+  "wordsSha256": "a066f7e048a4e84b762b9a99348959cfb00a08a1f15ca45b5e4a0b0b7c96e783",
+  "captionsSha256": "39d4ff7fbadf12a9ed70e30288a4d6547eb96ea7e09e8fdeeb014343c623e3be",
+  "text": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+  "locale": "tg-TJ",
+  "profileId": "tg-gemini-kore-v1",
+  "transport": "gemini-direct",
+  "source": {
+    "episodeId": "duibuqi-meiguanxi-cafe-20261207",
+    "startMs": 30166.666666666668,
+    "wavSha256": "12a2056d32ef826b7e461a98284280fbec9d0b25e2c85e7e6440d0ccedb68f5b"
+  }
+}

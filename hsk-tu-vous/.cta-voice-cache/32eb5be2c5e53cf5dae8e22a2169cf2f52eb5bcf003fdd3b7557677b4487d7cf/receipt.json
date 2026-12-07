@@ -1,0 +1,15 @@
+{
+  "key": "32eb5be2c5e53cf5dae8e22a2169cf2f52eb5bcf003fdd3b7557677b4487d7cf",
+  "audioSha256": "adbd3c929952b030fb272444fc0d3d04fecb45e460a721ccd580f067344f4fd5",
+  "wordsSha256": "045133d4fe37e73cd7b49bbc7faf888e126e97defe4a33d191b121ecd59914f2",
+  "captionsSha256": "d169064d8e7d39ba1e3b85a5da604731aa571f905a803276ea0ccf739b90fef8",
+  "text": "Обуна шавед — ҳар охири ҳафта қиссаи нав бо забони чинӣ.",
+  "locale": "tg-TJ",
+  "profileId": "tg-gemini-kore-v1",
+  "transport": "gemini-direct",
+  "source": {
+    "episodeId": "zai-ni-nar-bag-return-20261206",
+    "startMs": 37900,
+    "wavSha256": "1879533ddb69af5176c781e213dbf6bc34c5e4d5f23593aba05395b5a160f54a"
+  }
+}

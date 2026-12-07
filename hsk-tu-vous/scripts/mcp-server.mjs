@@ -32,6 +32,7 @@ import {
   validatePublicationTarget,
 } from "./publication-policy.mjs";
 import { resolveTodayVideo } from "./resolve-production-date.mjs";
+import { resolveTodayAllFormats, splitExpertLanguages } from "./today-formats.mjs";
 import { readExpertPreflight } from "./expert-format.mjs";
 import {prepareExpertReview} from "./expert-prepare.mjs";
 import {expertVoiceProfilePath,resolveExpertCandidate,requireExpertVoiceReview} from "./expert-voice.mjs";
@@ -95,7 +96,7 @@ export const createServer = () => {
       "При написании новых учебных сценариев выбирайте структуру по content/creative-formats.json#storytellingPolicy и задаче ученика, а не по длине: никаких обязательных восьми блоков. Серии планируйте по content/calendar.json#seriesPolicy и content/WORKFLOW.md. Для новой двухчастной серии следуйте content/creative-formats.json#storytellingPolicy.seriesPartPolicy: обе части пишутся как одна связанная история, тизер части 1 подтверждён полной зарегистрированной частью 2, а каждая часть всё равно полностью решает свою учебную задачу; центральный CTA остаётся отдельным. " +
       "Для новых рисунков и действий читайте content/GRAPHIC_SCENES.md. Сценарий и рисунки пишет агент по content/WORKFLOW.md: Calendar Reserve для резерва, вызывающий AI-агент для ручного запроса; не используйте отдельную Gemini-модель сценариста. Используйте kind:graphic и декларативные nodes/tracks, когда готовых объектов недостаточно; автор обязан нарисовать смысловой кадр и привязать его к словам выбранного языка до озвучки. Смена метаданных не считается сменой видимого кадра. " +
       "Перед подготовкой нового HSK-урока читайте content/EDITING_SPEC.md и content/EPISODE_SCHEMA.md. Утверждённый формат выбирается из content/visual-system.json#lessonPresentation. Автор должен заполнить смысловые motionBeats каждой сцены (с visual.illustration и HSK AI cast для уроков с illustratedFormatFromDate; content/EDITING_SPEC.md#illustrated-glass-lesson-format) через update_production_plan до voice/render и зарегистрировать изменившийся CTA-контекст. Пошаговый порядок — runbook в начале content/WORKFLOW.md. Если prepare_today_video вернул action-plan-required, продолжайте планирование самостоятельно по указанным правилам и повторите подготовку после заполнения плана. " +
-      "На команду «Бугунги видеони тайёрла» вызывайте prepare_today_video: по умолчанию он подготавливает выбранный календарный материал (урок, рекламу или часть серии) на всех языках из content/languages.json и для каждого языка создаёт пакеты всех owner-authorized видео-площадок из content/publication-destinations.json: Instagram, YouTube, TikTok и Facebook, а для RU также Threads. Новые уроки Instagram/Facebook используют один общий проверенный private-message MP4 с отдельными metadata и approvals; TikTok и RU Threads lesson имеют свои voice/cue packages. Не считайте язык готовым до проверки всех активных экспортов из canonical account map. Если на сегодня нет слота, берите ближайший следующий planned по timezone календаря и сообщайте дату; если его тоже нет, prepare_today_video вернёт authoring-required: напишите урок/рекламу на сегодняшний слот weeklySchedule по content/WORKFLOW.md §1.3, зарегистрируйте его в календаре и повторите. Если вернулся lesson-art-required, Codex сам генерирует кадры по брифу, регистрирует их и проходит review-lesson-art, затем повторите. Если вернулся live-events-required, Codex сам пишет трек живых событий content/live-events/<id>.<ru|tg>.json по review/<id>/live-events-codex-brief.md (одно крупное живое событие на каждую сказанную мысль, привязанное к своему слову), проходит node scripts/live-event-check.mjs <id> --lang <ru|tg>, затем повторите. Если вернулся meaning-visuals-required, Codex сам создаёт недостающий компонент смысла (запись лексикона, новую анимированную иконку или новую сцену паттерна) по review/<id>/meaning-visuals-codex-brief.md, добавляет его в библиотеку, проходит meaning-visual-check --strict и тесты, смотрит HSKAI-MeaningGallery, затем повторите. Явно названную дату обрабатывайте строго. Для чтения, редактирования, регистрации и approval версии указывайте language ru или tg; не подменяйте перевод, аудио или approval другим языком. До voice/render продолжайте авторство, если вернулся action-plan-required или незавершённый TikTok; partial/blocker сообщайте точно. После полного QA покажите один сгруппированный preview всех готовых RU/TJ × платформенных вариантов: точное видео, аккаунт, caption/hashtags, настройки/disclosure и собственное предложение времени для каждого аккаунта/площадки. Возьмите свежую статистику и активность из Zernio по процедуре content/WORKFLOW.md; если её не хватает, спросите конкретное решение о времени, не подставляйте общий слот. Один недвусмысленный ответ владельца может подтвердить весь показанный набор; пропущенные или заблокированные варианты не считать одобренными. После этого отдельно планируйте каждый одобренный пост, проверяйте Zernio GET/readback и сохраняйте ID. До такого подтверждения ничего не загружайте и не планируйте; команда не означает публикацию. Для точных CTA и аккаунтов читайте отдельные language CTA Lab и content/publication-destinations.json; Telegram остаётся текстом с изображением и никогда не получает видео. Перед видео вызывайте recommend_skills и читайте выбранный SKILL.md с content/SKILLS.md; обычный урок остаётся Remotion. Ovoz faqat tanlangan tilning voice-profile.json profilidan tayyorlanadi. modelDecisionRequired bo‘lsa egasining aniq model qarorisiz API chaqirmang; pending-owner-approval faqat designated sample uchun. Exact-token tekshiruvi va haqiqiy word timestamp saqlansin. Boshqa TTS/transkripsiya provayderiga o‘tmang. Har bir tilning to‘liq review paketini tekshiring; qisman natijani to‘liq deb aytmang. Use connected Zernio MCP only when exact account and accessible media URL are available; for Codex-local MP4 use the owner-only GitHub Actions handoff in AI_RULES.md, never the GitHub-render artifact route.",
+      "На команду «Бугунги видеони тайёрла» вызывайте prepare_today_video: по умолчанию (slot='all') он последовательно подготавливает по 1 неопубликованному материалу текущей недели каждого из 4 форматов (`lesson` -> `advertisement` -> парный `series-part` с `endingPolicy:'no-cta'` -> `expert`: RU активен на OpenRouter Fish Audio, TJ на паузе пока unselected) на всех языках из content/languages.json независимо друг от друга (RU приоритетно использует локальный whisper-cli STT, TJ — Gemini STT) и для каждого активного языка создаёт пакеты всех owner-authorized видео-площадок из content/publication-destinations.json (для уроков Instagram/Facebook используют один общий проверенный private-message MP4 с отдельными metadata и approvals; TikTok и RU Threads уроки имеют свои voice/cue packages; серийные части с 2026-12-07 и Expert без CTA). Если на текущую неделю отсутствует какой-то слот (`lesson`, `advertisement`, или пара `series-part`), prepare_today_video вернёт `authoring-required` для этого слота: допишите недостающий слот по content/WORKFLOW.md §1.3 / PROMO_WORKFLOW.md и повторите (для одного ближайшего слота можно передать `slot='primary'`, только для Expert — `slot='expert'`). Если вернулся lesson-art-required (исторические даты до 2026-12-07), Codex сам генерирует кадры по брифу, регистрирует их и проходит review-lesson-art. Если вернулся live-events-required (все 4 формата с 2026-12-07), Codex сам пишет трек живых событий content/live-events/<id>.<ru|tg>.json (включая минималистичную обложку в 1 строку заголовка по EDITING_SPEC.md#video-cover и одно крупное живое событие на каждую сказанную мысль), проходит node scripts/live-event-check.mjs <id> --lang <ru|tg>, затем повторите. Если вернулся meaning-visuals-required (исторические даты), Codex сам создаёт недостающий компонент смысла по брифу и проходит meaning-visual-check --strict. Явно названную дату обрабатывайте строго. Для чтения, редактирования, регистрации и approval версии указывайте language ru или tg; не подменяйте перевод, аудио или approval другим языком; сбой STT одного языка не останавливает другой. После полного QA покажите один сгруппированный preview всех готовых RU/TJ × платформенных вариантов (включая обложку `cover.jpg`): точное видео, аккаунт, caption/hashtags, настройки/disclosure и собственное предложение времени для каждого аккаунта/площадки. Возьмите свежую статистику и активность из Zernio по процедуре content/WORKFLOW.md; если её не хватает, спросите конкретное решение о времени, не подставляйте общий слот. Один недвусмысленный ответ владельца может подтвердить весь показанный набор; пропущенные или заблокированные варианты не считать одобренными. После этого отдельно планируйте каждый одобренный пост, проверяйте Zernio GET/readback и сохраняйте ID. До такого подтверждения ничего не загружайте и не планируйте; команда не означает публикацию. Для точных CTA и аккаунтов читайте отдельные language CTA Lab и content/publication-destinations.json; Telegram остаётся текстом с изображением и никогда не получает видео. Перед видео вызывайте recommend_skills и читайте выбранный SKILL.md с content/SKILLS.md; обычный урок остаётся Remotion. Ovoz faqat tanlangan tilning voice-profile.json (yoki Expert uchun expert-voice-profile.json) profilidan tayyorlanadi. modelDecisionRequired bo‘lsa egasining aniq model qarorisiz API chaqirmang; pending-owner-approval faqat designated sample uchun. Exact-token tekshiruvi va haqiqiy word timestamp saqlansin. Boshqa TTS provayderiga o‘tmang. Har bir tilning to‘liq review paketini tekshiring; qisman natijani to‘liq deb aytmang. Use connected Zernio MCP only when exact account and accessible media URL are available; for Codex-local MP4 use the owner-only GitHub Actions handoff in AI_RULES.md, never the GitHub-render artifact route.",
     },
   );
 
@@ -1171,40 +1172,113 @@ export const createServer = () => {
   server.registerTool(
     "prepare_today_video",
     {
-      title: "Prepare today's HSK video or the next planned episode",
+      title: "Prepare today's HSK videos (sequential 4 formats) or single slot",
       description:
-        "For «Бугунги видеони тайёрла» / bugungi videoni tayyorla: prepare BOTH Russian and Tajik versions by default for the selected calendar item (lesson, advertisement or series part). Finish the four core exports for TJ and five for RU including Threads; TikTok and RU Threads lessons use their separately voiced ending. Optional instagramKeywordReview=true creates a single non-publishable Instagram/Facebook HSK-to-private-message lesson preview. Skip an episode only when all requested languages have verified publication evidence. If no eligible today slot exists, use the nearest future planned slot and disclose its date; if none exists it returns stage authoring-required: author today's weeklySchedule slot (content/WORKFLOW.md §1.3), register it, and call again. An illustrated lesson returns stage lesson-art-required until Codex has generated and the review service has passed its frames. From visual-system.json#liveEventMotion.effectiveFromDate every format returns stage live-events-required (brief review/<id>/live-events-codex-brief.md) until Codex has authored the episode's live event track and node scripts/live-event-check.mjs passes; that gate replaces lesson-art and meaning-visual gates for those episodes. A professional-motion lesson returns stage meaning-visuals-required (brief review/<id>/meaning-visuals-codex-brief.md) until Codex has built and added every missing meaning visual to the library. Return ready only when every required language/platform package validates; otherwise return partial/blocked with exact missing outputs. Nothing is uploaded, scheduled or published. After QA, workflow requires one grouped exact-preview bundle, fresh account/platform timing evidence, owner confirmation, then a separate verified schedule per approved target.",
-      inputSchema: z.object({ language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional(), instagramKeywordReview:z.boolean().optional() }),
+        "For «Бугунги видеони тайёрла» / bugungi videoni tayyorla: by default (slot='all') sequentially prepares 1 unpublished current-week item from EACH of all 4 creative formats (`lesson` -> `advertisement` -> `series-part` pair -> `expert`), preparing RU and TJ independently. Missing current-week slots report stage `authoring-required` so Codex authors them (never skipped silently); TJ Expert stays paused without blocking RU Expert when unselected. Pass `slot='primary'` for a single next calendar slot or `slot='expert'` for Expert-only. Live-event motion (`effectiveFromDate: 2026-12-07`) requires `content/live-events/<id>.<lang>.json` + minimalist 1-line hook cover (`live-events-required`) before voice/render. Nothing is uploaded, scheduled or published.",
+      inputSchema: z.object({ language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["all", "primary", "expert"]).optional(), instagramKeywordReview: z.boolean().optional() }),
     },
-    async ({ language = "all", slot = "primary",instagramKeywordReview=false }) =>
+    async ({ language = "all", slot = "all", instagramKeywordReview = false }) =>
       withToolErrors(async () => {
-        if(slot==="expert"&&instagramKeywordReview)throw Error("Instagram keyword review applies only to lessons, never Expert");
+        if (slot === "expert" && instagramKeywordReview) throw Error("Instagram keyword review applies only to lessons, never Expert");
         const languages = requestedLanguages(language);
-        if (slot === "expert") return prepareExpertReview("today",languages,(script,id)=>runScript(script,id));
-        let resolved;
-        try {
-          resolved = resolveTodayVideo(await readJson(CALENDAR_PATH), new Date(), { confirmedPublishedEpisodeIds: confirmedPublishedInAllLanguages(languages) });
-        } catch (error) {
-          if (error?.code !== "AUTHORING_REQUIRED") throw error;
-          // Owner rule 2026-11-09: the today command authorizes authoring
-          // exactly today's weeklySchedule slot when the calendar has none.
-          return { stage: "authoring-required", ...error.authoring, nextAgentAction: error.message,
-            procedure: "content/WORKFLOW.md §1.3", publishing: "nothing was published" };
+        const runTodayExpert = async (selector = "today", order = null) => {
+          const { active: activeExpertLanguages, paused } = splitExpertLanguages(PROJECT_ROOT, languages);
+          const pausedLanguages = Object.fromEntries(paused.map((p) => [p.language, { stage: "paused", status: p.status, reason: p.reason }]));
+          const activeResult = activeExpertLanguages.length
+            ? await prepareExpertReview(selector, activeExpertLanguages, (script, id) => runScript(script, id))
+            : { stage: "paused", languages: {} };
+          return {
+            format: "expert",
+            ...(selector !== "today" ? { contentId: selector } : {}),
+            ...(order != null ? { order } : {}),
+            ...activeResult,
+            ...(Object.keys(pausedLanguages).length ? { pausedLanguages } : {}),
+          };
+        };
+        if (slot === "expert") return runTodayExpert("today");
+        const calendar = await readJson(CALENDAR_PATH);
+        if (slot === "primary") {
+          let resolved;
+          try {
+            resolved = resolveTodayVideo(calendar, new Date(), { confirmedPublishedEpisodeIds: confirmedPublishedInAllLanguages(languages) });
+          } catch (error) {
+            if (error?.code !== "AUTHORING_REQUIRED") throw error;
+            return { stage: "authoring-required", ...error.authoring, nextAgentAction: error.message,
+              procedure: "content/WORKFLOW.md §1.3", publishing: "nothing was published" };
+          }
+          const prepared = await prepareLanguagePackages(languages, () => prepareReviewForDate(resolved.selectedDate, { instagramKeywordReview }));
+          return {
+            ...prepared,
+            requestedDate: resolved.requestedDate,
+            selectedDate: resolved.selectedDate,
+            selection: resolved.selection,
+            selectedTopic: resolved.topic,
+            timezone: resolved.timezone,
+            dateNotice:
+              resolved.selection === "today"
+                ? "Today's calendar episode was selected."
+                : `No eligible unpublished video for ${resolved.requestedDate}. Automatically selected ${resolved.selectedDate}. Previously published calendar episodes skipped: ${JSON.stringify(resolved.skippedPublished ?? [])}.`,
+            publishedEpisodesSkipped: resolved.skippedPublished ?? [],
+            publishing: prepared.publishing,
+          };
         }
-        const prepared = await prepareLanguagePackages(languages, () => prepareReviewForDate(resolved.selectedDate,{instagramKeywordReview}));
+
+        const plan = resolveTodayAllFormats(calendar, new Date(), {
+          confirmedPublishedEpisodeIds: confirmedPublishedInAllLanguages(languages),
+        });
+        const formats = {};
+        for (const item of plan.slots) {
+          if (item.format === "expert") {
+            formats.expert = await runTodayExpert(item.contentId ?? "today", item.order ?? null);
+            continue;
+          }
+          if (item.status !== "ready-to-prepare") {
+            formats[item.format] = {
+              ...item,
+              stage: "authoring-required",
+              procedure: item.format === "advertisement" ? "content/PROMO_WORKFLOW.md" : "content/WORKFLOW.md §1.3",
+              publishing: "nothing was published",
+            };
+            continue;
+          }
+          if (item.format === "series-part") {
+            const parts = [];
+            for (const partDate of item.dates) {
+              parts.push({
+                date: partDate,
+                ...(await prepareLanguagePackages(languages, () => prepareReviewForDate(partDate, { instagramKeywordReview: false }))),
+              });
+            }
+            formats["series-part"] = {
+              format: "series-part",
+              dates: item.dates,
+              episodeIds: item.episodeIds,
+              parts,
+              stage: parts.every((p) => p.stage === "ready-for-review") ? "ready-for-review" : "partial",
+            };
+          } else {
+            const prepared = await prepareLanguagePackages(languages, () =>
+              prepareReviewForDate(item.date, {
+                instagramKeywordReview: item.format === "lesson" ? instagramKeywordReview : false,
+              }),
+            );
+            formats[item.format] = {
+              format: item.format,
+              date: item.date,
+              episodeId: item.episodeId,
+              selection: item.selection,
+              ...prepared,
+            };
+          }
+        }
         return {
-          ...prepared,
-          requestedDate: resolved.requestedDate,
-          selectedDate: resolved.selectedDate,
-          selection: resolved.selection,
-          selectedTopic: resolved.topic,
-          timezone: resolved.timezone,
-          dateNotice:
-            resolved.selection === "today"
-              ? "Today's calendar episode was selected."
-              : `No eligible unpublished video for ${resolved.requestedDate}. Automatically selected ${resolved.selectedDate}. Previously published calendar episodes skipped: ${JSON.stringify(resolved.skippedPublished ?? [])}.`,
-          publishedEpisodesSkipped: resolved.skippedPublished ?? [],
-          publishing: prepared.publishing,
+          mode: plan.mode,
+          requestedDate: plan.requestedDate,
+          weekStart: plan.weekStart,
+          weekEnd: plan.weekEnd,
+          timezone: plan.timezone,
+          formats,
+          publishing: "manual-review-required; nothing was uploaded, scheduled or published",
         };
       }),
   );

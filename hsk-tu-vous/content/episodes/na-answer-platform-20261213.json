@@ -1,0 +1,299 @@
+{
+  "id": "na-answer-platform-20261213",
+  "date": "2026-12-13",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Какой путь: 哪 или 那, часть 2",
+  "level": "HSK 1",
+  "topic": "Разгадка на платформе: 哪个 (nǎge) vs 那个 (nàge)",
+  "durationTargetSec": 34,
+  "caption": "哪 nǎ — «который?», а 那 nà без ротика 口 — «вон тот!».",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "ru-gemini-kore-v1",
+  "learningFacts": [
+    "那 nà (4-й тон, без ключа 口) указывает на конкретный предмет («тот»); пара 哪个 nǎge («какой?») и 那个 nàge («вон тот») различается тоном и знаком."
+  ],
+  "examples": [
+    "那个 nàge — тот, вон тот",
+    "哪个？ Nǎge? — Который?",
+    "那个！ Nàge! — Вон тот!"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MDBG / CC-CEDICT — 那",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E9%82%A3&wdrst=0",
+      "checkedAt": "2026-12-07",
+      "supports": "那 nà: that / those (HSK 1); 4th falling tone without the left mouth radical."
+    },
+    {
+      "title": "University of Oxford — Chinese grammar list (哪 / 那)",
+      "url": "https://www.ctcfl.ox.ac.uk/materials_chinese_grammarlist/",
+      "checkedAt": "2026-11-29",
+      "supports": "Demonstrative 那 (nà) contrasts with question word 哪 (nǎ)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Это не вопрос!",
+      "narration": "Кролик перезванивает: 那个！ Четвёртый тон и без ротика — это не вопрос «какой?», а «вон тот!»",
+      "screenCaption": "那个 — не вопрос, а «вон тот!»",
+      "cards": [
+        {
+          "hanzi": "那个！",
+          "pinyin": "nàge",
+          "meaning": "вон тот!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-callback-ring",
+          "kind": "choice",
+          "cueText": "Кролик перезванивает",
+          "explains": "Кролик перезванивает с чётким словом 那个.",
+          "visual": {
+            "title": "Повторный звонок",
+            "hanzi": "那个！",
+            "pinyin": "nàge",
+            "meaning": "вон тот!",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "那个"
+          }
+        },
+        {
+          "id": "hook-callback",
+          "kind": "choice",
+          "cueText": "это не вопрос",
+          "explains": "那 nà означает указание, а не вопрос.",
+          "visual": {
+            "title": "Указание, не вопрос",
+            "hanzi": "那个！",
+            "pinyin": "nàge",
+            "meaning": "вон тот!",
+            "choices": [
+              "哪?",
+              "那!"
+            ],
+            "selected": "那!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 9,
+      "headline": "哪 nǎ vs 那 nà",
+      "narration": "Запомни пару: 哪 nǎ с ротиком 口 спрашивает «который?». А 那 nà резким четвёртым тоном уверенно показывает: «тот самый!»",
+      "screenCaption": "哪 nǎ (какой?) vs 那 nà (тот!)",
+      "cards": [
+        {
+          "hanzi": "哪 / 那",
+          "pinyin": "nǎ / nà",
+          "meaning": "какой? / тот!"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-question-side",
+          "kind": "choice",
+          "cueText": "с ротиком 口 спрашивает",
+          "explains": "哪 с ключом 口 выражает вопрос.",
+          "visual": {
+            "title": "Ключ 口 — вопрос",
+            "hanzi": "哪",
+            "pinyin": "nǎ",
+            "meaning": "который?",
+            "choices": [
+              "哪 nǎ",
+              "那 nà"
+            ],
+            "selected": "哪 nǎ"
+          }
+        },
+        {
+          "id": "answer-pair",
+          "kind": "choice",
+          "cueText": "показывает тот самый",
+          "explains": "Контраст 哪 (вопрос) и 那 (указание).",
+          "visual": {
+            "title": "Два тона — два смысла",
+            "hanzi": "那",
+            "pinyin": "nà",
+            "meaning": "тот самый!",
+            "choices": [
+              "哪 nǎ",
+              "那 nà"
+            ],
+            "selected": "那 nà"
+          }
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "kind": "example",
+      "durationSec": 8,
+      "headline": "哪个？ — 那个！",
+      "narration": "В разговоре это спасает сразу: 哪个? nǎge — какой? — 那个！ nàge — вот тот!",
+      "screenCaption": "哪个？ (какой?) → 那个！ (вот тот!)",
+      "cards": [
+        {
+          "hanzi": "那个！",
+          "pinyin": "nàge",
+          "meaning": "вот тот!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "example-question-part",
+          "kind": "choice",
+          "cueText": "спасает сразу 哪个",
+          "explains": "Первый шаг диалога — вопрос 哪个?.",
+          "visual": {
+            "title": "Вопрос: 哪个？",
+            "hanzi": "哪个？",
+            "pinyin": "nǎge",
+            "meaning": "какой?",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "哪个"
+          }
+        },
+        {
+          "id": "example-reply",
+          "kind": "choice",
+          "cueText": "вот тот",
+          "explains": "Связка вопроса и уверенного ответа.",
+          "visual": {
+            "title": "Вопрос и ответ",
+            "hanzi": "哪个？ → 那个！",
+            "pinyin": "nǎge → nàge",
+            "meaning": "какой? → вот тот!",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "那个"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Кого они встречают?",
+      "narration": "Панда успел в нужный вагон в последнюю секунду! Но кого они вдвоём спешат встретить на конечной?",
+      "screenCaption": "Кого встречают на конечной?",
+      "cards": [
+        {
+          "hanzi": "那个车！",
+          "pinyin": "nàge chē",
+          "meaning": "тот самый поезд!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-ending-question",
+          "kind": "choice",
+          "cueText": "успел в нужный вагон",
+          "explains": "Панда в нужном вагоне, история заканчивается вопросом зрителям.",
+          "visual": {
+            "title": "Успели вовремя!",
+            "hanzi": "那个！",
+            "pinyin": "nàge",
+            "meaning": "нужный вагон",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "那个"
+          }
+        },
+        {
+          "id": "practice-next-mystery",
+          "kind": "choice",
+          "cueText": "спешат встретить на конечной",
+          "explains": "Открытый вопрос в конце 2-й части без CTA.",
+          "visual": {
+            "title": "Кто на конечной?",
+            "hanzi": "？",
+            "pinyin": "nàge chē",
+            "meaning": "кого они встречают?",
+            "choices": [
+              "哪个！",
+              "那个！"
+            ],
+            "selected": "那个！"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "na-answer-platform-20261213-ru-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Открыть прямым звонком Кролика 那个! и показать разницу 哪 / 那 в движении, завершив вопросом истории без CTA.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-07"
+  },
+  "audienceProblem": "Не различает на слух 哪个 (nǎge) и 那个 (nàge) без подсказки.",
+  "learningOutcome": "Различать 哪 nǎ («который?») и 那 nà («вон тот!») по ротику 口 и 4-му тону.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Железнодорожная платформа",
+      "learnerGoal": "Отличить 那个 от 哪个 и сесть в правильный поезд",
+      "obstacle": "Похожее звучание с разными тонами"
+    },
+    "selectionReason": "Разрешение истории платформы с контрастом 哪 и 那 и живым открытым финалом.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "это не вопрос"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mystery-clue",
+      "premise": "Панда спешит на платформу к Кролику и пытается понять по звонку, какой поезд им нужен.",
+      "stakes": "До отправления остались секунды, перед Пандой два поезда.",
+      "unresolvedQuestion": "На какой поезд бежать Панде — первый или второй — и что именно сказал Кролик: 哪 или 那?",
+      "payoffPlan": "Во 2-й части Кролик перезванивает с отчётливым 4-м тоном 那个 (nàge — «вон тот!»), и Панда успевает на нужный поезд.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Кролик перезванивает"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "резким четвёртым тоном уверенно показывает"
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "успел в нужный вагон"
+      }
+    }
+  }
+}

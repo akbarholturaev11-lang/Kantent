@@ -1,0 +1,15 @@
+{
+  "key": "91eaef7bc9949e73df34342dbee4fe541316860105e800daee22bc7470db16f7",
+  "audioSha256": "0d292d709dd0d7b0b100b1b38b53a71fe11a549501ac0e8a2effd794bc6d94ab",
+  "wordsSha256": "c02ba9cd0fc47810d5bd9bb7f4be39e41252832f7d4ffcd6922b0555d9cc187b",
+  "captionsSha256": "3d64384151eae984ab8ed03a1b6251e7eadf3641f4a8d7bd4351a2b7654f192d",
+  "text": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
+  "locale": "tg-TJ",
+  "profileId": "tg-gemini-kore-v1",
+  "transport": "gemini-direct",
+  "source": {
+    "episodeId": "duibuqi-meiguanxi-cafe-20261207",
+    "startMs": 0,
+    "wavSha256": "e85b786524beecd9c2dbf8dcf646249bb59d54992407d969a737aedbe0de397d"
+  }
+}

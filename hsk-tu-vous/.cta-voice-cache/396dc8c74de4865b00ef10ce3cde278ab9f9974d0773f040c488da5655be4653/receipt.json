@@ -1,0 +1,15 @@
+{
+  "key": "396dc8c74de4865b00ef10ce3cde278ab9f9974d0773f040c488da5655be4653",
+  "audioSha256": "b798a6eed94fdc8af624c29300869dd3cdc559d80c11ba89e7e459f7b51ce48b",
+  "wordsSha256": "45e9ada16412ed79dbd67994228915043fdefdac336336812160f37a0cd6c371",
+  "captionsSha256": "d599a8f3a529bdf10de0099cfa46756bffdabc15f05c49293ba6a30da08c46df",
+  "text": "Обуна шавед, то қисми дуюмро аз даст надиҳед.",
+  "locale": "tg-TJ",
+  "profileId": "tg-gemini-kore-v1",
+  "transport": "openrouter",
+  "source": {
+    "episodeId": "ticket-counter-zhang-20261128",
+    "startMs": 38400,
+    "wavSha256": "b6dadeca2002c3b0ce5c34a4b0b4cc4c70776032b7087adaad93d6d64040b163"
+  }
+}

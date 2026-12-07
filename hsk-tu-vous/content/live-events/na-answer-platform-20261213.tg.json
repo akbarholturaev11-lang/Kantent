@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "na-answer-platform-20261213",
+  "language": "tg-TJ",
+  "lessonTextHash": "a8bd146cb2f18d7eded28d56c83a2d05659231f3e24d7bc99d6f605d35e38a72",
+  "cover": {
+    "kicker": "Бе даҳончаи 口 маъно дигар аст",
+    "title": "АНА ҲАМОН!",
+    "hanzi": [
+      "那",
+      "✕ 哪"
+    ],
+    "badIndex": 1,
+    "mood": "green",
+    "cast": {
+      "id": "panda",
+      "mood": "celebrate"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "train",
+      "badge": "қисми 2"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Харгӯш",
+        "mood": "green",
+        "headline": "那个！ Ин савол не, ин «ана ҳамон!»",
+        "highlight": "ҳамон",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "call": true,
+          "ring": true,
+          "caller": "Харгӯш: 那个！"
+        },
+        "steps": [
+          {
+            "cue": "даҳонча",
+            "set": {
+              "state": "correct",
+              "badge": "那 nà — бе 口"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "correct"
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Ҷуфтро",
+        "mood": "blue",
+        "headline": "哪 мепурсад — 那 нишон медиҳад",
+        "highlight": "нишон",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "哪",
+            "label": "nǎ · кадом?"
+          },
+          "right": {
+            "hanzi": "那",
+            "label": "nà · ана он!"
+          }
+        },
+        "steps": [
+          {
+            "cue": "нишон",
+            "set": {
+              "glow": "right"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "example": [
+      {
+        "cue": "Дар",
+        "mood": "dark",
+        "headline": "哪个？ → 那个！",
+        "highlight": "那个",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "count": 1,
+          "typing": true,
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "哪个？",
+              "pinyin": "nǎge? (кадом?)"
+            },
+            {
+              "side": "right",
+              "cast": "rabbit",
+              "mood": "celebrate",
+              "text": "那个！",
+              "pinyin": "nàge! (ана ҳамон!)"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "ҳамон",
+            "set": {
+              "count": 2,
+              "typing": false
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Панда",
+        "mood": "brand",
+        "headline": "Дар истгоҳи охир киро интизоранд?",
+        "highlight": "киро",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "train",
+          "state": "fixed",
+          "badge": "那个车 ✓"
+        },
+        "steps": [
+          {
+            "cue": "интизор",
+            "set": {
+              "badge": "Дар истгоҳи охир…"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        }
+      }
+    ]
+  },
+  "cta": []
+}

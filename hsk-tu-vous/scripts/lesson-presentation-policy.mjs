@@ -29,7 +29,7 @@ export function applyLessonPresentationDefault(episode, policy) {
   draft.motionDesign ??= true;
   draft.motionDesignStyle ??= policy.styleId;
   for (const scene of draft.scenes ?? []) {
-    if (scene.kind !== "cta") scene.captionStyleId = "highlight";
+    if (scene.kind !== "cta") scene.captionStyleId ??= "highlight";
   }
   return draft;
 }

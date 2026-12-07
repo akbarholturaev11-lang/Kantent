@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {createHash} from "node:crypto";
-import { scheduledFor, nextWeekStart, packageDir, postJson, voiceFallbackReady, sharedWeeklyApprovalIntent, validateRepairDiff } from "./weekly-autopilot.mjs";
+import { scheduledFor, nextWeekStart, packageDir, postJson, voiceFallbackReady, sharedWeeklyApprovalIntent, validateRepairDiff, weekPlan } from "./weekly-autopilot.mjs";
 
 test("scheduledFor converts audience local time into the +08:00 calendar zone", () => {
   assert.equal(scheduledFor("2026-11-23", { localTime: "16:00", timezone: "Europe/Moscow" }), "2026-11-23T21:00:00+08:00");
@@ -161,4 +161,33 @@ test("active shared weekly lesson uses one MP4 and two exact approval targets; n
   assert.throws(()=>postJson({...args,platform:"facebook"}),/Current common/);
   assert.throws(()=>postJson({...args,platform:"instagram"}),/Current common/);
  }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+
+test("weekPlan surfaces independent RU/TG readiness, STT routing, live-event cover and 4th-format preview-required policy",()=>{
+ const plan=weekPlan({weekStart:"2026-12-07"});
+ assert.equal(plan.independentLanguages,true);
+ assert.equal(plan.stt.tg,"gemini");
+ assert.ok(["whisper","gemini"].includes(plan.stt.ru));
+ const mon=plan.days[0].items[0];
+ assert.equal(mon.id,"duibuqi-meiguanxi-cafe-20261207");
+ assert.equal(mon.liveEventActive,true);
+ assert.equal(mon.languages.ru.liveEvents.trackAuthored,true);
+ assert.equal(mon.languages.ru.liveEvents.coverAuthored,true);
+ assert.equal(mon.languages.tg.liveEvents.trackAuthored,true);
+ assert.equal(mon.languages.tg.liveEvents.coverAuthored,true);
+ assert.equal(plan.fourthFormat.contentType,"expert");
+ assert.equal(plan.fourthFormat.approvalMode,"preview-required");
+ assert.equal(plan.fourthFormat.ru.active,true);
+ assert.equal(plan.fourthFormat.ru.liveEventAuthored,true);
+ assert.equal(plan.fourthFormat.ru.coverAuthored,true);
+ assert.equal(plan.fourthFormat.tg.paused,true);
+ const sat=plan.days.find(d=>d.date==="2026-12-12").items[0];
+ const sun=plan.days.find(d=>d.date==="2026-12-13").items[0];
+ assert.equal(sat.sourceReady,true,sat.sourceReason??"");
+ assert.equal(sun.sourceReady,true,sun.sourceReason??"");
+ assert.equal(sat.noCta,true);
+ assert.equal(sun.noCta,true);
+ const proposalTargets=(plan.expert?.proposals??[]).flatMap(p=>p.targets??[]);
+ assert.ok(proposalTargets.length>0);
+ assert.ok(proposalTargets.every(t=>t.language==="ru"));
 });

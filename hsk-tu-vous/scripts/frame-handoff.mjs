@@ -7,6 +7,7 @@ import {execFileSync} from "node:child_process";
 import {framePrompt,validateArtManifest} from "./generate-lesson-art.mjs";
 import {reviewLessonArt} from "./review-lesson-art.mjs";
 import {addCalendarDays,calendarWeekday} from "./content-schedule.mjs";
+import {liveEventActive,liveEventPolicy} from "./live-event-plan.mjs";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
 const read=async file=>JSON.parse(await fs.readFile(file,"utf8"));
@@ -52,11 +53,21 @@ async function protectedContent(root,id){
 
 /** Build one file from the canonical manifests. This does not authorize spending. */
 export async function buildHandoff({ids,out,rejections=[],root=ROOT}){
+ const visualSystem=await maybe(path.join(root,"content","visual-system.json"));
+ const calendar=await maybe(path.join(root,"content","calendar.json"));
+ const livePolicy=visualSystem?.liveEventMotion?liveEventPolicy(visualSystem):null;
  const lines=["# HSK AI frame handoff","","Owner choice: supply the listed images, or explicitly approve paid OpenRouter for this batch. Silence is not approval.","Only text-free backgrounds. No invented product screenshots or characters. Existing references must be supplied for continuity.",""];
  let requested=0,inspection=0,blockers=0;
  for(const id of [...new Set(ids)]){
   idCheck(id);lines.push("## "+id,"");
   if(await protectedContent(root,id)){lines.push("Protected approval/publication history — do not regenerate or replace shared frames.","");continue;}
+  const item=calendar?.items?.find(x=>x.id===id);
+  const tailDate=id.match(/(\d{4})(\d{2})(\d{2})$/)?.slice(1).join("-")??null;
+  const date=item?.date??tailDate;
+  if(livePolicy&&date&&liveEventActive({date},livePolicy)){
+   lines.push("Live-event motion active from "+livePolicy.effectiveFromDate+" — author content/live-events/"+id+".<lang>.json (with cover); no generated lesson-art frames required.","");
+   continue;
+  }
   let manifest;
   try{manifest=await readManifest(root,id)}catch(error){if(error.code!=="ENOENT")throw error;lines.push("No art manifest yet: continue the existing production sequence for this item; do not request or invent a frame before its plan is ready.","");blockers++;continue;}
   if(manifest.episodeId!==id)throw Error("Manifest identity mismatch.");

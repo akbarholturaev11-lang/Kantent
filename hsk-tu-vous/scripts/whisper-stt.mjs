@@ -81,7 +81,17 @@ export function parseWhisperTimestampMs(value) {
 
 const HAS_WORD_CHARS = /[\p{L}\p{N}]/u;
 
-export function extractWhisperWordAnnotations(payload) {
+export function needsTrailingSilencePad(durationSec, chunkSec = 30, minTailSec = 1) {
+  if (!Number.isFinite(durationSec) || durationSec <= 0) return false;
+  if (durationSec < minTailSec) return true;
+  const tailSec = durationSec % chunkSec;
+  return tailSec > 0 && tailSec < minTailSec;
+}
+
+export function extractWhisperWordAnnotations(
+  payload,
+  { maxStartMs = Number.POSITIVE_INFINITY } = {},
+) {
   const items = Array.isArray(payload?.transcription) ? payload.transcription : [];
   const annotations = [];
   for (const item of items) {
@@ -90,10 +100,12 @@ export function extractWhisperWordAnnotations(payload) {
     const startMs = parseWhisperTimestampMs(item?.timestamps?.from);
     const endMs = parseWhisperTimestampMs(item?.timestamps?.to);
     if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || startMs < 0 || endMs < 0) continue;
+    if (Number.isFinite(maxStartMs) && startMs >= maxStartMs) continue;
+    const boundedEndMs = Number.isFinite(maxStartMs) ? Math.min(endMs, maxStartMs) : endMs;
     annotations.push({
       text: rawText,
       startOffset: (startMs / 1000).toFixed(3) + "s",
-      endOffset: (Math.max(endMs, startMs + 1) / 1000).toFixed(3) + "s",
+      endOffset: (Math.max(boundedEndMs, startMs + 1) / 1000).toFixed(3) + "s",
     });
   }
   return annotations;
@@ -117,10 +129,27 @@ function runWhisperCli(bin, args, { env } = {}) {
   return result;
 }
 
+function buildWhisperArgs({ model, wavPath, lang, prompt, outPrefix, dtw, noGpu }) {
+  return [
+    ...(noGpu ? ["-ng"] : []),
+    ...(dtw ? ["-nfa", "-dtw", "large.v3.turbo"] : []),
+    "-m", model,
+    "-f", wavPath,
+    "-l", lang,
+    "-ml", "1",
+    "-sow",
+    "-ojf",
+    "-of", outPrefix,
+    ...(prompt ? ["--prompt", prompt] : []),
+  ];
+}
+
 /**
  * Transcribe a saved audio file locally using `whisper-cli` (no network, zero
- * cost). Automatically falls back to `-ng` (CPU) if Metal GPU buffer init fails
- * inside restricted sandboxes.
+ * cost). Pads short sub-1s trailing chunks at the end (without shifting word
+ * timings) so whisper.cpp DTW never trips `filter_width < a->ne[2]`, falls
+ * back to `-ng` (CPU) when Metal GPU allocation fails, and retries without DTW
+ * if a DTW pass still fails.
  */
 export async function transcribeWithWhisper({
   audioPath,
@@ -145,31 +174,43 @@ export async function transcribeWithWhisper({
       ["-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", audioPath, "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", wav16k],
       { env: ffmpegEnv, stdio: ["ignore", "pipe", "pipe"] },
     );
-    const outPrefix = path.join(tmpDir, "out");
-    const baseArgs = [
-      "-nfa",
-      "-dtw", "large.v3.turbo",
-      "-m", model,
-      "-f", wav16k,
-      "-l", lang,
-      "-ml", "1",
-      "-sow",
-      "-ojf",
-      "-of", outPrefix,
-      ...(prompt ? ["--prompt", prompt] : []),
-    ];
-    let run = runWhisperCli(bin, baseArgs, { env });
-    const outJsonPath = outPrefix + ".json";
-    if (run.status !== 0 || !existsSync(outJsonPath)) {
-      // Retry once with -ng (CPU) in case Metal GPU allocation is blocked (e.g. sandbox).
-      run = runWhisperCli(bin, ["-ng", ...baseArgs], { env });
+    const wavStat = await fs.stat(wav16k);
+    const rawDurationSec = Math.max(0, (wavStat.size - 44) / 32000);
+    const rawDurationMs = rawDurationSec > 0 ? Math.round(rawDurationSec * 1000) : Number.POSITIVE_INFINITY;
+    let transcribePath = wav16k;
+    if (needsTrailingSilencePad(rawDurationSec)) {
+      // End-only silence pad leaves 0..rawDurationMs timestamps untouched while keeping chunk tails >= filter_width.
+      const paddedWav = path.join(tmpDir, "input-16k-padded.wav");
+      execFileSync(
+        ffmpeg,
+        ["-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", wav16k, "-af", "apad=pad_dur=1", "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", paddedWav],
+        { env: ffmpegEnv, stdio: ["ignore", "pipe", "pipe"] },
+      );
+      transcribePath = paddedWav;
     }
-    if (run.status !== 0 || !existsSync(outJsonPath)) {
-      const stderr = String(run.stderr ?? "").slice(-600);
-      throw new Error(`Local whisper-cli failed (status ${run.status}): ${stderr}`);
+    const outPrefix = path.join(tmpDir, "out");
+    const outJsonPath = outPrefix + ".json";
+    const attempts = [
+      { dtw, noGpu: false },
+      { dtw, noGpu: true },
+      ...(dtw ? [{ dtw: false, noGpu: false }, { dtw: false, noGpu: true }] : []),
+    ];
+    let lastRun = null;
+    let metalBlocked = false;
+    for (const mode of attempts) {
+      if (!mode.noGpu && metalBlocked) continue;
+      await fs.rm(outJsonPath, { force: true });
+      const args = buildWhisperArgs({ model, wavPath: transcribePath, lang, prompt, outPrefix, ...mode });
+      lastRun = runWhisperCli(bin, args, { env });
+      if (lastRun.status === 0 && existsSync(outJsonPath)) break;
+      if (String(lastRun.stderr ?? "").includes("ggml_metal")) metalBlocked = true;
+    }
+    if (!lastRun || lastRun.status !== 0 || !existsSync(outJsonPath)) {
+      const stderr = String(lastRun?.stderr ?? "").slice(-600);
+      throw new Error(`Local whisper-cli failed (status ${lastRun?.status ?? "unknown"}): ${stderr}`);
     }
     const payload = JSON.parse(await fs.readFile(outJsonPath, "utf8"));
-    const wordAnnotations = extractWhisperWordAnnotations(payload);
+    const wordAnnotations = extractWhisperWordAnnotations(payload, { maxStartMs: rawDurationMs });
     if (!wordAnnotations.length) {
       return { transcript: "", wordAnnotations: [] };
     }

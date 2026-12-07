@@ -1,0 +1,299 @@
+{
+  "id": "na-choice-platform-20261212",
+  "date": "2026-12-12",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Какой путь: 哪 или 那, часть 1",
+  "level": "HSK 1",
+  "topic": "Вопросительное слово 哪 (nǎ) и выбор 哪个",
+  "durationTargetSec": 34,
+  "caption": "На вокзале один знак решает всё: 哪 (nǎ) — «который?».",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "ru-gemini-kore-v1",
+  "learningFacts": [
+    "哪 nǎ (3-й тон, слева ключ «рот» 口) задаёт вопрос «который?»; перед существительным или самостоятельно часто употребляется 哪个 nǎge."
+  ],
+  "examples": [
+    "哪 nǎ — который?, какой?",
+    "哪个 nǎge — какой именно?",
+    "哪个？ Nǎge? — Который?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MDBG / CC-CEDICT — 哪",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E5%93%AA&wdrst=0",
+      "checkedAt": "2026-12-07",
+      "supports": "哪 nǎ: which? (HSK 1); written with the mouth radical 口 on the left."
+    },
+    {
+      "title": "University of Oxford — Chinese grammar list (哪 / 那)",
+      "url": "https://www.ctcfl.ox.ac.uk/materials_chinese_grammarlist/",
+      "checkedAt": "2026-11-29",
+      "supports": "Interrogative 哪 (nǎ) contrasts with demonstrative 那 (nà) and takes a measure word such as 个."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Который поезд?",
+      "narration": "На вокзале два поезда. Кролик крикнул: 那个 — или 哪个? Панда перепутал тон.",
+      "screenCaption": "Который поезд?",
+      "cards": [
+        {
+          "hanzi": "哪个？",
+          "pinyin": "nǎge",
+          "meaning": "который?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-trains",
+          "kind": "choice",
+          "cueText": "На вокзале два поезда",
+          "explains": "Панда видит два поезда на платформе.",
+          "visual": {
+            "title": "Два поезда",
+            "hanzi": "哪 / 那",
+            "pinyin": "nǎ / nà",
+            "meaning": "какой / тот",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "哪个"
+          }
+        },
+        {
+          "id": "hook-tone-mixup",
+          "kind": "choice",
+          "cueText": "Панда перепутал тон",
+          "explains": "Звуки 哪 и 那 почти похожи, решает тон.",
+          "visual": {
+            "title": "Ошибка в тоне",
+            "hanzi": "哪?",
+            "pinyin": "nǎ",
+            "meaning": "который?",
+            "choices": [
+              "哪",
+              "那"
+            ],
+            "selected": "哪"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 9,
+      "headline": "Смотри на ротик 口",
+      "narration": "Смотри на левый край иероглифа: в 哪 есть ротик 口. Ротик открывается — значит вопрос «который?», третий тон nǎ.",
+      "screenCaption": "哪 nǎ — с ротиком 口: «который?»",
+      "cards": [
+        {
+          "hanzi": "哪",
+          "pinyin": "nǎ",
+          "meaning": "который? (3-й тон)"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-radical",
+          "kind": "choice",
+          "cueText": "есть ротик 口",
+          "explains": "Ключ 口 слева указывает на вопрос.",
+          "visual": {
+            "title": "Ключ «рот» 口",
+            "hanzi": "哪",
+            "pinyin": "nǎ",
+            "meaning": "вопрос «который?»",
+            "choices": [
+              "哪",
+              "那"
+            ],
+            "selected": "哪"
+          }
+        },
+        {
+          "id": "answer-tone-question",
+          "kind": "choice",
+          "cueText": "Ротик открывается",
+          "explains": "3-й тон nǎ звучит с открытым вопросом.",
+          "visual": {
+            "title": "Третий тон nǎ",
+            "hanzi": "哪 nǎ",
+            "pinyin": "nǎ",
+            "meaning": "«который?»",
+            "choices": [
+              "nǎ",
+              "nà"
+            ],
+            "selected": "nǎ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "kind": "example",
+      "durationSec": 9,
+      "headline": "Спросить: 哪个？",
+      "narration": "Спросить «какой поезд?» очень просто: 哪个？ nǎge — какой, который? Здесь третьего тона голос идёт вниз и вверх.",
+      "screenCaption": "哪个？ nǎge — какой именно?",
+      "cards": [
+        {
+          "hanzi": "哪个",
+          "pinyin": "nǎge",
+          "meaning": "какой?, который?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "example-nage",
+          "kind": "choice",
+          "cueText": "очень просто 哪个",
+          "explains": "Вопрос о выборе из двух поездов.",
+          "visual": {
+            "title": "Вопрос о выборе",
+            "hanzi": "哪个",
+            "pinyin": "nǎge",
+            "meaning": "какой?, который?",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "哪个"
+          }
+        },
+        {
+          "id": "example-tone-curve",
+          "kind": "choice",
+          "cueText": "голос идёт вниз и вверх",
+          "explains": "Движение 3-го тона в 哪个 вниз и вверх.",
+          "visual": {
+            "title": "Контур 3-го тона",
+            "hanzi": "哪个？",
+            "pinyin": "nǎge",
+            "meaning": "вниз и вверх",
+            "choices": [
+              "nǎ",
+              "nà"
+            ],
+            "selected": "nǎ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Куда бежать?",
+      "narration": "Связь в телефоне оборвалась на слове 那… На какой же поезд бежать Панде — на первый или на второй?",
+      "screenCaption": "Первый или второй поезд?",
+      "cards": [
+        {
+          "hanzi": "哪 / 那?",
+          "pinyin": "nǎ / nà",
+          "meaning": "какой поезд?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-cliffhanger",
+          "kind": "choice",
+          "cueText": "Связь в телефоне оборвалась",
+          "explains": "Открытый вопрос перед второй частью истории.",
+          "visual": {
+            "title": "Связь оборвалась",
+            "hanzi": "哪 / 那?",
+            "pinyin": "nǎ / nà",
+            "meaning": "какой поезд?",
+            "choices": [
+              "Поезд 1",
+              "Поезд 2"
+            ],
+            "selected": "Поезд 1"
+          }
+        },
+        {
+          "id": "practice-two-tracks",
+          "kind": "choice",
+          "cueText": "на первый или на второй",
+          "explains": "Панда выбирает между двумя поездами без ответа.",
+          "visual": {
+            "title": "Два пути",
+            "hanzi": "哪？",
+            "pinyin": "nǎ",
+            "meaning": "первый или второй?",
+            "choices": [
+              "Поезд 1",
+              "Поезд 2"
+            ],
+            "selected": "Поезд 2"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "na-choice-platform-20261212-ru-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Начать на платформе перед двумя поездами с обрывом фразы 哪 / 那 и завершить открытым вопросом без CTA.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-07"
+  },
+  "audienceProblem": "Путает вопросительное 哪 nǎ («который?») и указательное 那 nà («тот»).",
+  "learningOutcome": "Узнавать 哪 nǎ по ключу «рот» 口 и 3-му тону в вопросе 哪个？.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Железнодорожная платформа",
+      "learnerGoal": "Понять, спрашивает собеседник «какой?» или указывает на нужный поезд",
+      "obstacle": "Связь прервалась, слышен только слог без чёткого окончания"
+    },
+    "selectionReason": "История на платформе с двумя поездами визуально разделяет вопрос 哪 и указание 那 за две части.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Панда перепутал тон"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mystery-clue",
+      "premise": "Панда спешит на платформу к Кролику и пытается понять по звонку, какой поезд им нужен.",
+      "stakes": "До отправления остались секунды, перед Пандой два поезда.",
+      "unresolvedQuestion": "На какой поезд бежать Панде — первый или второй — и что именно сказал Кролик: 哪 или 那?",
+      "payoffPlan": "Во 2-й части Кролик перезванивает с отчётливым 4-м тоном 那个 (nàge — «вон тот!»), и Панда успевает на нужный поезд.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "На вокзале два поезда"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "есть ротик 口"
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "На какой же поезд бежать Панде — на первый или на второй?"
+      }
+    }
+  }
+}

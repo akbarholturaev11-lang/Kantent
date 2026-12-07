@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "lookalike-hanzi-sign-20261208",
+  "language": "ru-RU",
+  "lessonTextHash": "65123d7b6e3e7e1ede907026a15855e1307151257d542ad4a606d27059c84680",
+  "cover": {
+    "kicker": "Слова знаешь, а в тексте",
+    "title": "ПУТАЕШЬ ЗНАКИ?",
+    "hanzi": [
+      "鸟 / 哭 / 亮"
+    ],
+    "mood": "dark",
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    },
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/hanzi-recognition-20261124-ru.png",
+      "crop": {
+        "x": 40,
+        "y": 1125,
+        "width": 1090,
+        "height": 730,
+        "sourceWidth": 1179,
+        "sourceHeight": 2556
+      }
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Представь",
+        "mood": "dark",
+        "headline": "Четыре похожих знака на вывеске",
+        "highlight": "похожими",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "鸟",
+          "pinyin": "niǎo · вывеска",
+          "size": 190
+        },
+        "steps": [
+          {
+            "cue": "вывеску",
+            "set": {
+              "pinyin": "вывеска · меню"
+            }
+          },
+          {
+            "cue": "знаками",
+            "set": {
+              "meaning": "в одной строке"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "哭",
+            "set": {
+              "text": "鸟 哭",
+              "pinyin": "niǎo · kū"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "过",
+            "set": {
+              "text": "鸟 哭 亮 过",
+              "meaning": "4 знака подряд"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Открываешь",
+        "mood": "brand",
+        "headline": "Открываешь HSK AI",
+        "highlight": "HSK",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "鸟",
+            "哭",
+            "亮",
+            "过"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      }
+    ],
+    "confusion": [
+      {
+        "cue": "На",
+        "mood": "red",
+        "headline": "На слух помнишь, а черты путаются",
+        "highlight": "путаются",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "鸟",
+            "亮"
+          ],
+          "answer": "亮"
+        },
+        "steps": [
+          {
+            "cue": "черты",
+            "set": {
+              "pick": 0
+            },
+            "sfx": "click"
+          },
+          {
+            "cue": "путаются",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "idle",
+          "moods": [
+            {
+              "cue": "путаются",
+              "mood": "wrong"
+            }
+          ]
+        }
+      }
+    ],
+    "recognition-grid": [
+      {
+        "cue": "В",
+        "mood": "light",
+        "headline": "Выбери нужный среди похожих",
+        "highlight": "четырёх",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hanzi-recognition-20261124-ru.png",
+          "crop": {
+            "x": 40,
+            "y": 1125,
+            "width": 1090,
+            "height": 730,
+            "sourceWidth": 1179,
+            "sourceHeight": 2556
+          }
+        },
+        "steps": [
+          {
+            "cue": "нужный",
+            "set": {
+              "caption": "Выбери нужный иероглиф"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "похожих",
+            "set": {
+              "caption": "4 похожих варианта"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "answer-reveal": [
+      {
+        "cue": "Правильный",
+        "mood": "green",
+        "headline": "哭 — сразу зелёным с пиньинем",
+        "highlight": "зелёным",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+          "crop": {
+            "x": 40,
+            "y": 1125,
+            "width": 1090,
+            "height": 730,
+            "sourceWidth": 1179,
+            "sourceHeight": 2556
+          }
+        },
+        "steps": [
+          {
+            "cue": "подсвечен",
+            "set": {
+              "caption": "Правильный вариант — 哭"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "пиньинем",
+            "set": {
+              "caption": "哭 · kū — ответ виден сразу"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI — китайский, когда он нужен.",
+      "events": [
+        {
+          "cue": "HSK",
+          "mood": "brand",
+          "headline": "HSK AI — китайский, когда нужен",
+          "highlight": "HSK",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": []
+          },
+          "steps": [
+            {
+              "cue": "нужен",
+              "set": {
+                "tiles": [
+                  "鸟",
+                  "哭",
+                  "亮",
+                  "过"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+      "events": [
+        {
+          "cue": "Просто",
+          "mood": "night",
+          "headline": "Просто спросите у ИИ",
+          "highlight": "ИИ",
+          "highlightTone": "info",
+          "caption": false,
+          "stage": {
+            "type": "icons",
+            "count": 1,
+            "items": [
+              {
+                "icon": "phone",
+                "label": "Ваш ИИ"
+              },
+              {
+                "icon": "speech",
+                "label": "вопрос"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "пользуетесь",
+              "set": {
+                "count": 2
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "idle"
+          }
+        },
+        {
+          "cue": "Как",
+          "mood": "dark",
+          "headline": "Как установить HSK AI с hskai.app?",
+          "highlight": "hskai.app",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "right",
+                "text": "hskai.app",
+                "sub": "Как установить HSK AI?"
+              },
+              {
+                "side": "left",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "hskai.app",
+                "sub": "Официальный сайт"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "приложение",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "HSK",
+              "set": {
+                "typing": true
+              }
+            },
+            {
+              "cue": "сайта",
+              "set": {
+                "count": 2,
+                "typing": false
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

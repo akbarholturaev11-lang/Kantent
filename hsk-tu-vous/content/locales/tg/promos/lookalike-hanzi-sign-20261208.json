@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "id": "lookalike-hanzi-sign-20261208",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Иероглифҳои монанд: дурусташро ёб",
+  "language": "tg",
+  "languageCode": "tg-TJ",
+  "styleId": "minimal-story-v1",
+  "formatId": "unfinished-task",
+  "benefit": "Дар HSK AI метавонӣ шинохтани иероглифро аз байни вариантҳои монанд машқ кунӣ ва фавран ҷавоби дурустро бинӣ.",
+  "situation": {
+    "setting": "Лавҳа ва меню ба забони чинӣ",
+    "learnerGoal": "Фарқ кардани иероглифҳои монанд ҳангоми хондан",
+    "friction": "Калимаро аз садо мешиносад, вале шаклҳои монандро дар матн омехта мекунад"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Тасаввур кун",
+  "evidence": [
+    {
+      "id": "recognition-question-capture-20261124",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/hanzi-recognition-20261124-ru.png",
+      "checkedAt": "2026-12-07",
+      "supports": "Genuine HSK AI iPhone recognition screen capture (blob 531d3cab5bdfb98196ccbc1045756a019310a6be, 1179x2556) displaying prompt and four Hanzi option tiles 鸟, 哭, 亮, 过. Verified against app/static/course_v3_recognition.html (blob e901a3c3e25427f908fbda3ae52cdc393d015c5c)."
+    },
+    {
+      "id": "recognition-answer-capture-20261124",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+      "checkedAt": "2026-12-07",
+      "supports": "Genuine HSK AI iPhone recognition answer capture (blob a6843f97c5a79d46e305a15e340820d33a1a9492, 1179x2556) highlighting selected correct tile 哭 (kū) in green among 刚, 了, 哭, 日. No guaranteed test score or outcome claimed."
+    }
+  ],
+  "claims": [
+    {
+      "id": "hanzi-recognition-grid",
+      "text": "Дар HSK AI метавонӣ иероглифи дурустро аз байни чор варианти монанд интихоб кунӣ.",
+      "evidenceIds": [
+        "recognition-question-capture-20261124"
+      ]
+    },
+    {
+      "id": "hanzi-answer-highlight",
+      "text": "Шакли дуруст — 哭 — фавран бо ранги сабз ва пинйин намоён мешавад, то шаклро устувор кунӣ.",
+      "evidenceIds": [
+        "recognition-answer-capture-20261124"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Тасаввур кун: дар лавҳа чор иероглифи монанд аст — 鸟, 哭, 亮, 过. HSK AI-ро мекушоӣ.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Иероглифҳои монанди 鸟 ва 哭",
+        "action": "Саҳнаи зинда бо шаклҳо дар live-event motion; нишони аслии HSK AI ҳангоми зикри барнома.",
+        "continuityKey": "lookalike-hanzi-sign",
+        "cueText": "HSK AI",
+        "drawingBrief": "Live-event stage contrasting lookalike characters 鸟, 哭, 亮, 过 beside HSK AI mark.",
+        "backgroundToken": "foreground",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.74,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "confusion",
+      "role": "complication",
+      "narration": "Аз садо калимаро дар хотир дорӣ, аммо дар сатр хатҳо бо ҳам омехта мешаванд.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Омехта шудани шаклҳои монанд",
+        "action": "Панда иероглифҳои монандро муқоиса мекунад ва хато интихоб мекунад.",
+        "continuityKey": "lookalike-hanzi-sign",
+        "cueText": "омехта мешаванд",
+        "drawingBrief": "Live-event panda comparing confused Hanzi strokes on stage.",
+        "backgroundToken": "foreground",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.74,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "recognition-grid",
+      "role": "product-demo",
+      "narration": "Дар HSK AI метавонӣ иероглифи дурустро аз байни чор варианти монанд интихоб кунӣ.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Кортҳои аслии 鸟, 哭, 亮, 过",
+        "action": "Нишон додани порчаи аслии экрани HSK AI бо чор вариант.",
+        "continuityKey": "lookalike-hanzi-sign",
+        "cueText": "чор варианти монанд",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/hanzi-recognition-20261124-ru.png",
+        "screenImage": "promo-captures/hanzi-recognition-20261124-ru.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 1125,
+          "width": 1090,
+          "height": 730,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      },
+      "claimIds": [
+        "hanzi-recognition-grid"
+      ]
+    },
+    {
+      "id": "answer-reveal",
+      "role": "resolution",
+      "narration": "Шакли дуруст — 哭 — фавран бо ранги сабз ва пинйин намоён мешавад, то шаклро устувор кунӣ.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Равшаншавии сабзи 哭",
+        "action": "Нишон додани порчаи аслии ҷавоби HSK AI бо корти сабзи 哭.",
+        "continuityKey": "lookalike-hanzi-sign",
+        "cueText": "бо ранги сабз",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+        "screenImage": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 1125,
+          "width": 1090,
+          "height": 730,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      },
+      "claimIds": [
+        "hanzi-answer-highlight"
+      ]
+    }
+  ],
+  "caption": "Иероглифҳои монандро омехта мекунӣ? Шинохтро дар HSK AI машқ кун.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#иероглифҳо"
+  ],
+  "durationTargetSec": 30,
+  "localization": {
+    "language": "tg",
+    "sourcePromoId": "lookalike-hanzi-sign-20261208",
+    "sourceHash": "97359dfc118190548898812b2a08816bbfcdfeefa4f99fd39ef10bbb445ae1c5",
+    "authoredOn": "2026-12-07",
+    "status": "draft"
+  }
+}

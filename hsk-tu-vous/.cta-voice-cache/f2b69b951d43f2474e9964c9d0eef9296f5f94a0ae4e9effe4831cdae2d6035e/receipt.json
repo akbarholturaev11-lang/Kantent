@@ -1,0 +1,15 @@
+{
+  "key": "f2b69b951d43f2474e9964c9d0eef9296f5f94a0ae4e9effe4831cdae2d6035e",
+  "audioSha256": "c663a41c075fdf731a3b8f2267f692f810c29b24ddf09d266d1afb20522ff476",
+  "wordsSha256": "1818b0421b7a301d836eafff1e5096f779b5d9adfee447ebbf1821002b8951f7",
+  "captionsSha256": "8956637ea31e7b155f724e5f4386d065b9e99904bb9789226ad10b367ebb858f",
+  "text": "Подпишитесь — каждые выходные новая история на китайском.",
+  "locale": "ru-RU",
+  "profileId": "ru-gemini-kore-v1",
+  "transport": "gemini-direct",
+  "source": {
+    "episodeId": "zai-ni-nar-bag-return-20261206",
+    "startMs": 35333.333333333336,
+    "wavSha256": "0df49d93fcf5ca7c5a52d1e902588a3b22926a37986c273f20a84396a81ee6d7"
+  }
+}

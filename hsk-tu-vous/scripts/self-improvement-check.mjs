@@ -176,7 +176,7 @@ export function inspectDraftReadiness(rootDirectory, item) {
   try {
     if (contentTypeOf(item) === 'advertisement') {
       if(item.promoFile !== `promos/${item.id}.json`) throw Error('invalid promo path');
-      const report=reviewPromoVariants(item.id,{root:rootDirectory});
+      const report=reviewPromoVariants(item.id,{root:rootDirectory,date:item.date});
       const promo=JSON.parse(fs.readFileSync(path.join(rootDirectory,'content',item.promoFile),'utf8'));
       const experimentErrors=draftExperimentErrors(readExperimentsIfPresent(rootDirectory),item,promo);
       const ready=report.plansComplete&&!experimentErrors.length;

@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import {
   extractWhisperWordAnnotations,
+  needsTrailingSilencePad,
   parseWhisperTimestampMs,
   resolveWhisperConfig,
   shouldUseWhisperStt,
@@ -60,4 +61,25 @@ test("whisperLanguageCode maps Mandarin, Russian and Tajik locales", () => {
   assert.equal(whisperLanguageCode("ru-RU"), "ru");
   assert.equal(whisperLanguageCode("tg-TJ"), "tg");
   assert.equal(normalizeVoiceToken("Учи́шь", "ru-RU"), "учишь");
+});
+
+test("needsTrailingSilencePad catches short clips and <1s chunk tails crossing 30s boundaries", () => {
+  assert.equal(needsTrailingSilencePad(0.45), true);
+  assert.equal(needsTrailingSilencePad(30.16), true);
+  assert.equal(needsTrailingSilencePad(60.25), true);
+  assert.equal(needsTrailingSilencePad(30.0), false);
+  assert.equal(needsTrailingSilencePad(31.5), false);
+  assert.equal(needsTrailingSilencePad(12.4), false);
+});
+
+test("extractWhisperWordAnnotations drops padded/hallucinated tokens starting at or past maxStartMs", () => {
+  const annotations = extractWhisperWordAnnotations({
+    transcription: [
+      { text: " нужен.", timestamps: { from: "00:00:28,890", to: "00:00:29,780" } },
+      { text: " Редактор", timestamps: { from: "00:00:30,160", to: "00:00:38,860" } },
+    ],
+  }, { maxStartMs: 30160 });
+  assert.deepEqual(annotations, [
+    { text: "нужен.", startOffset: "28.890s", endOffset: "29.780s" },
+  ]);
 });

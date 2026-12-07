@@ -1,0 +1,306 @@
+{
+  "id": "na-answer-platform-20261213",
+  "date": "2026-12-13",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Кадом роҳ: 哪 ё 那, қисми 2",
+  "level": "HSK 1",
+  "topic": "Кушодани муаммо дар платформа: 哪个 (nǎge) vs 那个 (nàge)",
+  "durationTargetSec": 34,
+  "caption": "哪 nǎ — «кадом?», аммо 那 nà бе даҳончаи 口 — «ана ҳамон!».",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "那 nà (оҳанги 4, бе калиди 口) ба предмети мушаххас ишора мекунад («он»); ҷуфти 哪个 nǎge («кадом?») ва 那个 nàge («ана ҳамон») бо оҳанг ва шакл фарқ мекунанд."
+  ],
+  "examples": [
+    "那个 nàge — он, ана ҳамон",
+    "哪个？ Nǎge? — Кадом?",
+    "那个！ Nàge! — Ана ҳамон!"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MDBG / CC-CEDICT — 那",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E9%82%A3&wdrst=0",
+      "checkedAt": "2026-12-07",
+      "supports": "那 nà: that / those (HSK 1); 4th falling tone without the left mouth radical."
+    },
+    {
+      "title": "University of Oxford — Chinese grammar list (哪 / 那)",
+      "url": "https://www.ctcfl.ox.ac.uk/materials_chinese_grammarlist/",
+      "checkedAt": "2026-11-29",
+      "supports": "Demonstrative 那 (nà) contrasts with question word 哪 (nǎ)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Ин савол нест!",
+      "narration": "Харгӯш боз занг мезанад: 那个！ Оҳанги чорум ва бе даҳонча — ин саволи «кадом?» не, ин «ана ҳамон!»",
+      "screenCaption": "那个 — савол нест, ин «ана ҳамон!»",
+      "cards": [
+        {
+          "hanzi": "那个！",
+          "pinyin": "nàge",
+          "meaning": "ана ҳамон!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-callback-ring",
+          "kind": "choice",
+          "cueText": "Харгӯш боз занг мезанад",
+          "explains": "Харгӯш бо калимаи равшани 那个 занг мезанад.",
+          "visual": {
+            "title": "Занги дубора",
+            "hanzi": "那个！",
+            "pinyin": "nàge",
+            "meaning": "ана ҳамон!",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "那个"
+          }
+        },
+        {
+          "id": "hook-callback",
+          "kind": "choice",
+          "cueText": "ин саволи",
+          "explains": "那 nà ишора аст, на савол.",
+          "visual": {
+            "title": "Ишора, на савол",
+            "hanzi": "那个！",
+            "pinyin": "nàge",
+            "meaning": "ана ҳамон!",
+            "choices": [
+              "哪?",
+              "那!"
+            ],
+            "selected": "那!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 9,
+      "headline": "哪 nǎ vs 那 nà",
+      "narration": "Ҷуфтро дар хотир дор: 哪 nǎ бо даҳончаи 口 «кадом?» мепурсад. Аммо 那 nà бо оҳанги чоруми тез нишон медиҳад: «ана он!»",
+      "screenCaption": "哪 nǎ (кадом?) vs 那 nà (он!)",
+      "cards": [
+        {
+          "hanzi": "哪 / 那",
+          "pinyin": "nǎ / nà",
+          "meaning": "кадом? / он!"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-question-side",
+          "kind": "choice",
+          "cueText": "бо даҳончаи 口",
+          "explains": "哪 бо калиди 口 савол мегузорад.",
+          "visual": {
+            "title": "Калиди 口 — савол",
+            "hanzi": "哪",
+            "pinyin": "nǎ",
+            "meaning": "кадом?",
+            "choices": [
+              "哪 nǎ",
+              "那 nà"
+            ],
+            "selected": "哪 nǎ"
+          }
+        },
+        {
+          "id": "answer-pair",
+          "kind": "choice",
+          "cueText": "нишон медиҳад ана он",
+          "explains": "Тафовути 哪 (савол) ва 那 (ишора).",
+          "visual": {
+            "title": "Ду оҳанг — ду маъно",
+            "hanzi": "那",
+            "pinyin": "nà",
+            "meaning": "ана он!",
+            "choices": [
+              "哪 nǎ",
+              "那 nà"
+            ],
+            "selected": "那 nà"
+          }
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "kind": "example",
+      "durationSec": 8,
+      "headline": "哪个？ — 那个！",
+      "narration": "Дар суҳбат ин фавран наҷот медиҳад: 哪个? nǎge — кадом? — 那个！ nàge — ана ҳамон!",
+      "screenCaption": "哪个？ (кадом?) → 那个！ (ана ҳамон!)",
+      "cards": [
+        {
+          "hanzi": "那个！",
+          "pinyin": "nàge",
+          "meaning": "ана ҳамон!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "example-question-part",
+          "kind": "choice",
+          "cueText": "наҷот медиҳад 哪个",
+          "explains": "Қадами аввали суҳбат — саволи 哪个?.",
+          "visual": {
+            "title": "Савол: 哪个？",
+            "hanzi": "哪个？",
+            "pinyin": "nǎge",
+            "meaning": "кадом?",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "哪个"
+          }
+        },
+        {
+          "id": "example-reply",
+          "kind": "choice",
+          "cueText": "ана ҳамон",
+          "explains": "Пайванди савол ва ҷавоби боварибахш.",
+          "visual": {
+            "title": "Савол ва ҷавоб",
+            "hanzi": "哪个？ → 那个！",
+            "pinyin": "nǎge → nàge",
+            "meaning": "кадом? → ана ҳамон!",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "那个"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Кӣ дар интизор аст?",
+      "narration": "Панда дар сонияи охир ба вагони дуруст савор шуд! Аммо онҳо дар истгоҳи охир кӣ ё чиро интизор доранд?",
+      "screenCaption": "Дар истгоҳи охир киро мебинанд?",
+      "cards": [
+        {
+          "hanzi": "那个车！",
+          "pinyin": "nàge chē",
+          "meaning": "ҳамон қатор!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-ending-question",
+          "kind": "choice",
+          "cueText": "ба вагони дуруст савор шуд",
+          "explains": "Панда дар вагони дуруст аст, қисса бо саволи кушод анҷом меёбад.",
+          "visual": {
+            "title": "Сари вақт расиданд!",
+            "hanzi": "那个！",
+            "pinyin": "nàge",
+            "meaning": "вагони дуруст",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "那个"
+          }
+        },
+        {
+          "id": "practice-next-mystery",
+          "kind": "choice",
+          "cueText": "дар истгоҳи охир",
+          "explains": "Саволи боз дар охири қисми 2 бе CTA.",
+          "visual": {
+            "title": "Дар истгоҳи охир кӣ?",
+            "hanzi": "？",
+            "pinyin": "nàge chē",
+            "meaning": "киро интизоранд?",
+            "choices": [
+              "哪个！",
+              "那个！"
+            ],
+            "selected": "那个！"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "na-answer-platform-20261213-tg-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Бо занги дубораи Харгӯш 那个! оғоз карда, фарқи 哪 / 那-ро дар ҳаракат нишон додан ва бо савол бе CTA анҷом додан.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-07"
+  },
+  "audienceProblem": "Байни 哪个 (nǎge) ва 那个 (nàge)-ро аз шунидан бе ишора фарқ карда наметавонад.",
+  "learningOutcome": "Фарқ кардани 哪 nǎ («кадом?») ва 那 nà («ана ҳамон!») аз рӯи даҳончаи 口 ва оҳанги 4.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Платформаи роҳи оҳан",
+      "learnerGoal": "Фарқ кардани 那个 аз 哪个 ва савор шудан ба қатори дуруст",
+      "obstacle": "Садои монанд бо оҳангҳои гуногун"
+    },
+    "selectionReason": "Анҷоми қиссаи платформа бо муқоисаи 哪 ва 那 ва саволи кушоди охирин.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "ин саволи"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mystery-clue",
+      "premise": "Панда ба платформа назди Харгӯш шитоб мекунад ва мекӯшад фаҳмад кадом қатор лозим аст.",
+      "stakes": "То ҳаракати қатор сонияҳо мондааст, пеши Панда ду қатор истодааст.",
+      "unresolvedQuestion": "Панда ба кадом қатор давад — якум ё дуюм — ва Харгӯш аниқ чӣ гуфт: 哪 ё 那?",
+      "payoffPlan": "Дар қисми 2 Харгӯш бо оҳанги чоруми равшан 那个 (nàge — «ана ҳамон!») мегӯяд ва Панда ба қатори дуруст мерасад.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Харгӯш боз занг мезанад"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "бо оҳанги чоруми тез нишон медиҳад"
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "ба вагони дуруст савор шуд"
+      }
+    }
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "na-answer-platform-20261213",
+    "sourceHash": "824fd96cd6e315d0ce6b5b9da4b11373612567bf981d66150177bd97dfa604bf",
+    "authoredOn": "2026-12-07",
+    "status": "draft"
+  }
+}

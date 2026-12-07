@@ -3,6 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {validateGraphicScene} from './graphic-scene.mjs';
 import {promoArtFrame,promoNeedsRealisticArt} from './promo-production.mjs';
+import {liveEventActive,liveEventPolicy} from './live-event-plan.mjs';
 import {readLanguages,lessonSourceHash} from './language-context.mjs';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -140,7 +141,7 @@ function containedFile(root,relative) {
   return file;
 }
 
-export function reviewPromoPlan(id,{root=ROOT,language}={}) {
+export function reviewPromoPlan(id,{root=ROOT,language,date}={}) {
   if(!idPattern.test(id??''))throw Error('Use a lowercase hyphenated promo ID');
   const rules=readPromoRules(root);
   const selected=language??rules.sourceLanguage;
@@ -172,17 +173,29 @@ export function reviewPromoPlan(id,{root=ROOT,language}={}) {
     if(beat.visual.screenMotion?.leadInPath)containedFile(root,beat.visual.screenMotion.leadInPath);
     if(beat.visual.screenMotion?.previous?.screenImage)containedFile(root,'public/'+beat.visual.screenMotion.previous.screenImage);
   }
+  let calendarDate = null;
+  if (!date && !plan.date && !/(\d{4})(\d{2})(\d{2})$/.test(id)) {
+    try {
+      const cal = load(path.join(root, 'content/calendar.json'));
+      calendarDate = cal?.items?.find((item) => item?.id === id)?.date ?? null;
+    } catch { calendarDate = null; }
+  }
+  const effectiveDate = date ?? plan.date ?? calendarDate ?? (id.match(/(\d{4})(\d{2})(\d{2})$/)?.slice(1).join('-') ?? '');
+  const datedEpisode = { ...plan, kind: 'advertisement', date: effectiveDate };
+  const livePolicy = liveEventPolicy(load(path.join(root, 'content/visual-system.json')));
+  const usesLiveEvents = liveEventActive(datedEpisode, livePolicy);
   return {mode:'read-only-promo-planning',plan,structurallyValid:true,
     sourcePlan:path.posix.join(rules.languages[selected].contentRoot,'promos',id+'.json'),
     ctaSource:path.posix.join(rules.languages[plan.language].contentRoot,'cta-lab.json'),
     voiceSource:path.posix.join(rules.languages[plan.language].contentRoot,'voice-profile.json'),
     outputPaths:{review:`review/promos/${id}/${selected}`,media:`public/generated/promos/${id}/${selected}`},
     requiredBeforeMedia:[
-      ...plan.beats.filter(beat=>beat.visual.type==='illustration' && !beat.visual.assetPath && !beat.visual.graphic)
-        .map(beat=>`${beat.id}: build and inspect the original drawing; a prose brief is not a rendered frame`),
-      ...(promoNeedsRealisticArt(plan.date?plan:{date:id.match(/(\d{4})(\d{2})(\d{2})$/)?.slice(1).join('-')??''})?plan.beats.filter(beat=>
+      ...(!usesLiveEvents ? plan.beats.filter(beat=>beat.visual.type==='illustration' && !beat.visual.assetPath && !beat.visual.graphic)
+        .map(beat=>`${beat.id}: build and inspect the original drawing; a prose brief is not a rendered frame`) : []),
+      ...(promoNeedsRealisticArt(datedEpisode, rules.presentation, livePolicy)?plan.beats.filter(beat=>
         !promoArtFrame(id,beat.visual.type==='illustration'?beat.visual.assetPath:beat.visual.backdropPath??(beat.visual.screenMotion?.kind==='entry'?beat.visual.screenMotion.leadInPath:undefined)))
         .map(beat=>`${beat.id}: realistic ad frame required — generate it from content/lesson-art/${id}.json into public/lesson-art/${id}/ (owner 2026-11-23)`):[]),
+      ...(usesLiveEvents ? [`Author content/live-events/${id}.${selected}.json (with minimalist cover) and pass live-event-check before voice.`] : []),
       ...plan.beats.filter(beat=>beat.visual.limitations).map(beat=>`${beat.id}: ${beat.visual.limitations}`),
       'Independently verify claim accuracy, current capture language/privacy and the truth of the story; file existence is not semantic verification.',
       'Append the current central CTA, generate approved matching voice and exact word cues, then render and inspect the complete MP4.',
@@ -190,13 +203,13 @@ export function reviewPromoPlan(id,{root=ROOT,language}={}) {
     ],voiceGenerated:false,renderReady:false,publicationAuthorized:false};
 }
 
-export function reviewPromoVariants(id,{root=ROOT,language='all'}={}) {
+export function reviewPromoVariants(id,{root=ROOT,language='all',date}={}) {
   const rules=readPromoRules(root);
   const requested=language==='all'?rules.defaultProductionLanguages:[language];
   if(requested.some(item=>!rules.languages[item]))throw Error('Language must be all or a configured production language');
   const variants={};
   for(const selected of requested) {
-    try {variants[selected]={stage:'plan-validated',...reviewPromoPlan(id,{root,language:selected})};}
+    try {variants[selected]={stage:'plan-validated',...reviewPromoPlan(id,{root,language:selected,date})};}
     catch(error){variants[selected]={stage:'blocked',language:selected,error:error.message};}
   }
   const ready=Object.values(variants).filter(variant=>variant.structurallyValid).length;

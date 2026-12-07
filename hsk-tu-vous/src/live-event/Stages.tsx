@@ -447,11 +447,13 @@ const ScreenStage: React.FC<{s: StageInput}> = ({s}) => {
 
 const LinkNode: React.FC<{node: Record<string, any>; s: StageInput; age: number; glow: boolean}> = ({node, s, age, glow}) => {
   const m = moodOf(s.mood);
-  const box: CSSProperties = {width: 330, height: 330, borderRadius: 72, display: "grid", placeItems: "center", background: node.hanzi ? "#FFFFFF" : m.surface,
+  const hanziText = String(node.hanzi ?? "");
+  const hanziPx = Math.min(200, Math.floor(288 / Math.max(1, Array.from(hanziText).length)));
+  const box: CSSProperties = {width: 330, height: 330, borderRadius: 72, display: "grid", placeItems: "center", padding: "0 16px", boxSizing: "border-box", background: node.hanzi ? "#FFFFFF" : m.surface,
     border: `4px solid ${glow ? ACCENT.gold : m.line}`, boxShadow: glow ? `0 0 50px ${ACCENT.gold}88` : "0 24px 50px rgba(0,0,0,.3)", ...pop(age)};
   return <div style={{display: "flex", flexDirection: "column", alignItems: "center"}}>
     <div style={box}>
-      {node.hanzi && <div style={hanziStyle(200, "#14161C")}>{node.hanzi}</div>}
+      {node.hanzi && <div style={{...hanziStyle(hanziPx, "#14161C"), textAlign: "center", whiteSpace: "nowrap"}}>{node.hanzi}</div>}
       {node.kind === "wave" && <div style={{display: "flex", alignItems: "center", gap: 9, height: 200}}>
         {Array.from({length: 11}, (_, i) => <div key={i} style={{width: 14, borderRadius: 9, background: m.ink,
           height: 20 + Math.min(1, env(s, s.f - i * 2) * 1.3) * 170}}/>)}</div>}

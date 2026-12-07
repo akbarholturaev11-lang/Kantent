@@ -1,0 +1,15 @@
+{
+  "key": "e36f807e7328fd476e27628c0248eb2aa796cb9f398b99fabef64c81db1331f5",
+  "audioSha256": "47d8c3332058803a8c80e664034b6a2f0368878d1cced47d539f4a9dea0ab055",
+  "wordsSha256": "e035d727e8152a544f52afbb104608de8c0db10ce17c0ed9bddcab673111f2f4",
+  "captionsSha256": "f5c712fc38ec992706957cc1fa8636b9a39463ad905b9c2ee7739f037bbfb99f",
+  "text": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
+  "locale": "ru-RU",
+  "profileId": "ru-gemini-kore-v1",
+  "transport": "gemini-direct",
+  "source": {
+    "episodeId": "duibuqi-meiguanxi-cafe-20261207",
+    "startMs": 0,
+    "wavSha256": "f35be0bc14e3b1633ee92c2d5783f432cb4c7495391d050010f9c32770a18818"
+  }
+}

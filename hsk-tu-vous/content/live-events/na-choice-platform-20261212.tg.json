@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "na-choice-platform-20261212",
+  "language": "tg-TJ",
+  "lessonTextHash": "f267bd1ea26ff321e74fe8f57a57a229676880b1544d4143e4c6eb46530b2e24",
+  "cover": {
+    "kicker": "Дар истгоҳ як аломат ҳал мекунад",
+    "title": "КАДОМ ҚАТОР?",
+    "hanzi": [
+      "哪",
+      "哪个?"
+    ],
+    "mood": "dark",
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "train",
+      "badge": "қисми 1"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Дар",
+        "mood": "dark",
+        "headline": "Дар истгоҳ ду қатор аст",
+        "highlight": "ду",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "train",
+          "badge": "Қатор 1 / 2"
+        },
+        "steps": [
+          {
+            "cue": "Харгӯш",
+            "set": {
+              "state": "wrong",
+              "badge": "那个 / 哪个?"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "idle",
+          "moods": [
+            {
+              "cue": "омехта",
+              "mood": "wrong"
+            }
+          ]
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Ба",
+        "mood": "blue",
+        "headline": "Аз чап даҳончаи 口 дорад",
+        "highlight": "даҳончаи",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "哪",
+          "pinyin": "nǎ",
+          "size": 290
+        },
+        "steps": [
+          {
+            "cue": "даҳончаи",
+            "set": {
+              "state": "correct",
+              "meaning": "даҳон 口 = савол",
+              "meaningTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "сеюми",
+            "set": {
+              "tone": 3,
+              "badge": "оҳанги 3 nǎ"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "example": [
+      {
+        "cue": "Пурсидани",
+        "mood": "brand",
+        "headline": "哪个？ — кадом, кадомаш?",
+        "highlight": "哪个",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "哪个？",
+          "pinyin": "nǎge",
+          "size": 240,
+          "tone": 3
+        },
+        "steps": [
+          {
+            "cue": "кадомаш",
+            "set": {
+              "meaning": "кадом қатор?",
+              "state": "correct"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "мебарояд",
+            "set": {
+              "badge": "оҳанг 3 ↓↑"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Алоқа",
+        "mood": "red",
+        "headline": "Ба кадом қатор давад?",
+        "highlight": "кадом",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "call": true,
+          "caller": "Харгӯш"
+        },
+        "steps": [
+          {
+            "cue": "канда",
+            "set": {
+              "ring": false,
+              "state": "wrong",
+              "badge": "那…"
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "давад",
+        "mood": "dark",
+        "headline": "Қатори якум ё дуюм?",
+        "highlight": "дуюм",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "1 / 2 ?",
+          "pinyin": "кадом қатор?",
+          "size": 190
+        },
+        "steps": [
+          {
+            "cue": "дуюм",
+            "set": {
+              "meaning": "?",
+              "badge": "那…"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ]
+  },
+  "cta": []
+}

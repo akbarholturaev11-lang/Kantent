@@ -794,6 +794,41 @@
       "episodeFile": "episodes/duibuqi-meiguanxi-cafe-20261207.json",
       "discoveryFormatId": "visual-contrast",
       "planningNote": "Owner today-command 2026-12-07: CTA-free RU/TG source, frozen Discovery visual-contrast, live-event motion (content/live-events). No media or approval."
+    },
+    {
+      "date": "2026-12-08",
+      "id": "lookalike-hanzi-sign-20261208",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/lookalike-hanzi-sign-20261208.json",
+      "topic": "Похожие иероглифы на вывеске: узнавание среди 4 вариантов",
+      "planningNote": "Live-event advertisement 2026-12-08 with minimalist single-line cover and language-neutral crops of genuine Nov 24 HSK AI recognition screenshots."
+    },
+    {
+      "date": "2026-12-12",
+      "id": "na-choice-platform-20261212",
+      "status": "planned",
+      "contentType": "series-part",
+      "episodeFile": "episodes/na-choice-platform-20261212.json",
+      "series": {
+        "id": "platform-na-mixup-20261212",
+        "part": 1,
+        "totalParts": 2
+      },
+      "planningNote": "Live-event serial part 1 (2026-12-12): CTA-free (no-cta), ends on open story question, minimalist single-line cover."
+    },
+    {
+      "date": "2026-12-13",
+      "id": "na-answer-platform-20261213",
+      "status": "planned",
+      "contentType": "series-part",
+      "episodeFile": "episodes/na-answer-platform-20261213.json",
+      "series": {
+        "id": "platform-na-mixup-20261212",
+        "part": 2,
+        "totalParts": 2
+      },
+      "planningNote": "Live-event serial part 2 (2026-12-13): CTA-free (no-cta), ends on open story question, minimalist single-line cover."
     }
   ],
   "planningBuffer": {

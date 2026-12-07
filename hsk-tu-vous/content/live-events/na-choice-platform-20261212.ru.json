@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "na-choice-platform-20261212",
+  "language": "ru-RU",
+  "lessonTextHash": "6e74ddeec4ad5763b5488e90e5210b33a1d7c0e775154938e355f684e4ada144",
+  "cover": {
+    "kicker": "На вокзале один знак решает",
+    "title": "КАКОЙ ПОЕЗД?",
+    "hanzi": [
+      "哪",
+      "哪个?"
+    ],
+    "mood": "dark",
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "train",
+      "badge": "часть 1"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "На",
+        "mood": "dark",
+        "headline": "На вокзале два поезда",
+        "highlight": "два",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "train",
+          "badge": "Поезд 1 / 2"
+        },
+        "steps": [
+          {
+            "cue": "Кролик",
+            "set": {
+              "state": "wrong",
+              "badge": "那个 / 哪个?"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "idle",
+          "moods": [
+            {
+              "cue": "перепутал",
+              "mood": "wrong"
+            }
+          ]
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Смотри",
+        "mood": "blue",
+        "headline": "Слева в 哪 есть ротик 口",
+        "highlight": "ротик",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "哪",
+          "pinyin": "nǎ",
+          "size": 290
+        },
+        "steps": [
+          {
+            "cue": "ротик",
+            "set": {
+              "state": "correct",
+              "meaning": "рот 口 = вопрос",
+              "meaningTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "третий",
+            "set": {
+              "tone": 3,
+              "badge": "3-й тон nǎ"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "example": [
+      {
+        "cue": "Спросить",
+        "mood": "brand",
+        "headline": "哪个？ — какой, который?",
+        "highlight": "哪个",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "哪个？",
+          "pinyin": "nǎge",
+          "size": 240,
+          "tone": 3
+        },
+        "steps": [
+          {
+            "cue": "который",
+            "set": {
+              "meaning": "какой именно?",
+              "state": "correct"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "вверх",
+            "set": {
+              "badge": "тон 3 ↓↑"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Связь",
+        "mood": "red",
+        "headline": "На какой же поезд бежать?",
+        "highlight": "какой",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "call": true,
+          "caller": "Кролик"
+        },
+        "steps": [
+          {
+            "cue": "оборвалась",
+            "set": {
+              "ring": false,
+              "state": "wrong",
+              "badge": "那…"
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "бежать",
+        "mood": "dark",
+        "headline": "Первый или второй поезд?",
+        "highlight": "второй",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "1 / 2 ?",
+          "pinyin": "какой поезд?",
+          "size": 190
+        },
+        "steps": [
+          {
+            "cue": "второй",
+            "set": {
+              "meaning": "?",
+              "badge": "那…"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ]
+  },
+  "cta": []
+}

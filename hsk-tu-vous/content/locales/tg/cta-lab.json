@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 153,
+  "revision": 159,
   "languageCode": "tg-TJ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -16496,6 +16496,539 @@
         "nonCtaContentHash": "273dec071f93f643e3838314c8d6e5eac8e566e729019f74288426ccacdccea6",
         "motionDesign": true,
         "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "duibuqi-meiguanxi-cafe-20261207-youtube-cta-v1",
+      "episodeId": "duibuqi-meiguanxi-cafe-20261207",
+      "date": "2026-12-07",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved platform CTA visuals to the reviewed shared lesson and existing speech. This baseline registration makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-here-pointer-v1-youtube",
+      "registeredAt": "2026-12-07T09:58:06.013Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "72cd76c3b7b4b81cbb247c7e9e7affd6422637c079837906862e930abcdf7a34",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ИН ҶО ПАХШ КУН",
+            "screenCaption": "Канал → пайванд → браузер → HSK AI",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ИН ҶО",
+                "motion": "slide",
+                "syncCueText": "ҷо",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ИН ҶО",
+                "screenImage": "cta/youtube-telegram-profile.jpg",
+                "screenImageWidthPx": 1178,
+                "screenImageHeightPx": 1035,
+                "screenHighlight": {
+                  "leftPercent": 3,
+                  "topPercent": 76,
+                  "widthPercent": 94,
+                  "heightPercent": 10
+                },
+                "motion": "slide",
+                "syncCueText": "ҷо",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ИН ҶО",
+                "screenImage": "cta/youtube-open-link-browser.jpg",
+                "screenImageWidthPx": 1178,
+                "screenImageHeightPx": 2261,
+                "screenHighlight": {
+                  "leftPercent": 2,
+                  "topPercent": 55.5,
+                  "widthPercent": 96,
+                  "heightPercent": 11.5
+                },
+                "motion": "reveal",
+                "syncCueText": "ҷо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Owner rule 2026-12-07: this CTA is part of the video and is told with the video's own live events (content/live-events/<id>.<lang>.json#cta, EDITING_SPEC.md#live-event-motion); these beats are registration metadata only. The three spoken «ин ҷо» are made clear by the frames: on «санҷ» HSK AI enters the video's own situation; on the first «ин ҷо» a large arrow points down-left at the channel name in the Shorts interface; on the second the owner-supplied channel page screenshot with its link ringed and pointed at; on the third the owner-supplied «Открыть с помощью» screenshot with the browser ringed and pointed at; on «омӯз» the video's character with HSK AI. Arrows and rings only point at real elements; no simulated tap, completed download or website screenshot; everything stays in the safe band."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 27
+          }
+        ]
+      },
+      "placementHash": "c04f53b74b498db8c673c98d31f68b9388affa59b1be0e0183ff7d7d2c718236",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Ҷавоб ба ташаккур ва ба узрхоҳӣ",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "273dec071f93f643e3838314c8d6e5eac8e566e729019f74288426ccacdccea6",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "duibuqi-meiguanxi-cafe-20261207-tiktok-cta-v1",
+      "episodeId": "duibuqi-meiguanxi-cafe-20261207",
+      "date": "2026-12-07",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved tiktok CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-12-07T10:04:27.351Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0002",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "b1ad6e990a7600df72d4d80bea0f5793ea4342172d0ed806406fcbab6bfd3105",
+      "copySnapshot": {
+        "cta": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+            "headline": "НАСБИ HSK AI",
+            "screenCaption": "hskai.app",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "AI",
+                "meaning": "ЗЕҲНИ СУНЪӢ",
+                "motion": "slide",
+                "syncCueText": "зеҳни",
+                "transitionStyle": "slide-match",
+                "aiAssistantLogos": true
+              },
+              {
+                "hero": "САВОЛ ДИҲЕД",
+                "motion": "reveal",
+                "syncCueText": "пурсед",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "СУРОҒАИ САЙТ",
+                "motion": "slide",
+                "syncCueText": "сайти",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "НАСБИ БАРНОМА",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "насб",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Як саҳнаи марказӣ, як субтитри синхронӣ. Дар «пурсед» — савол, дар «зеҳни» — нишонаҳои ChatGPT, Claude ва DeepSeek (соҳиб 2026-11-29; танҳо логотип, бе интерфейси сохта), дар «насб» — HSK AI ва нишонаи насб, дар «сайти» — hskai.app-и равшан. На DM, на калимаи HSK, на ҷавоби сохтаи AI ё насби анҷомёфта."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 27
+          }
+        ]
+      },
+      "placementHash": "c04f53b74b498db8c673c98d31f68b9388affa59b1be0e0183ff7d7d2c718236",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Ҷавоб ба ташаккур ва ба узрхоҳӣ",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "273dec071f93f643e3838314c8d6e5eac8e566e729019f74288426ccacdccea6",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "duibuqi-meiguanxi-cafe-20261207-tiktok-cta-v2",
+      "episodeId": "duibuqi-meiguanxi-cafe-20261207",
+      "date": "2026-12-07",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved tiktok CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-12-07T10:15:40.813Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0002",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "b1ad6e990a7600df72d4d80bea0f5793ea4342172d0ed806406fcbab6bfd3105",
+      "copySnapshot": {
+        "cta": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+            "headline": "НАСБИ HSK AI",
+            "screenCaption": "hskai.app",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "AI",
+                "meaning": "ЗЕҲНИ СУНЪӢ",
+                "motion": "slide",
+                "syncCueText": "зеҳни",
+                "transitionStyle": "slide-match",
+                "aiAssistantLogos": true
+              },
+              {
+                "hero": "САВОЛ ДИҲЕД",
+                "motion": "reveal",
+                "syncCueText": "пурсед",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "СУРОҒАИ САЙТ",
+                "motion": "slide",
+                "syncCueText": "сайти",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "НАСБИ БАРНОМА",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "насб",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Як саҳнаи марказӣ, як субтитри синхронӣ. Дар «пурсед» — савол, дар «зеҳни» — нишонаҳои ChatGPT, Claude ва DeepSeek (соҳиб 2026-11-29; танҳо логотип, бе интерфейси сохта), дар «насб» — HSK AI ва нишонаи насб, дар «сайти» — hskai.app-и равшан. На DM, на калимаи HSK, на ҷавоби сохтаи AI ё насби анҷомёфта."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 27
+          }
+        ]
+      },
+      "placementHash": "c04f53b74b498db8c673c98d31f68b9388affa59b1be0e0183ff7d7d2c718236",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Ҷавоб ба ташаккур ва ба узрхоҳӣ",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "273dec071f93f643e3838314c8d6e5eac8e566e729019f74288426ccacdccea6",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "duibuqi-meiguanxi-cafe-20261207-instagram-cta-v1",
+      "episodeId": "duibuqi-meiguanxi-cafe-20261207",
+      "date": "2026-12-07",
+      "formatId": "instagram-hsk-keyword-dm",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-shared-private-message-v1",
+      "keyword": "HSK",
+      "hypothesis": "Bind the owner-approved instagram CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "instagram-hsk-keyword-dm-v1",
+      "registeredAt": "2026-12-07T10:31:59.760Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "ea2deacfb40e51ed67c97381f913270190d7c7d685db0ed8b67a2ec0349f3e0f",
+      "copySnapshot": {
+        "cta": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
+            "headline": "HSK → ЛИЧКА",
+            "screenCaption": "HSK → личка",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментария",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "direct-message",
+                "syncCueText": "личка",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One shared Instagram/Facebook lesson ending. Show only the neutral HSK comment and private-message instruction at the exact spoken cues. No platform logo, named messaging service, fake UI, delivery or install demonstration. Review the real frames before approving publication."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 27
+          }
+        ]
+      },
+      "placementHash": "c04f53b74b498db8c673c98d31f68b9388affa59b1be0e0183ff7d7d2c718236",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Ҷавоб ба ташаккур ва ба узрхоҳӣ",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "273dec071f93f643e3838314c8d6e5eac8e566e729019f74288426ccacdccea6",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "duibuqi-meiguanxi-cafe-20261207-facebook-shared-cta-v1",
+      "episodeId": "duibuqi-meiguanxi-cafe-20261207",
+      "date": "2026-12-07",
+      "formatId": "instagram-hsk-keyword-dm",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-shared-private-message-v1",
+      "keyword": "HSK",
+      "hypothesis": "Same verified shared creative, separate Facebook publication and native observations; no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "instagram-hsk-keyword-dm-v1-facebook",
+      "registeredAt": "2026-12-07T10:34:16.795Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "ea2deacfb40e51ed67c97381f913270190d7c7d685db0ed8b67a2ec0349f3e0f",
+      "copySnapshot": {
+        "cta": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
+            "headline": "HSK → ЛИЧКА",
+            "screenCaption": "HSK → личка",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментария",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "direct-message",
+                "syncCueText": "личка",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One shared Instagram/Facebook lesson ending. Show only the neutral HSK comment and private-message instruction at the exact spoken cues. No platform logo, named messaging service, fake UI, delivery or install demonstration. Review the real frames before approving publication."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 27
+          }
+        ]
+      },
+      "placementHash": "c04f53b74b498db8c673c98d31f68b9388affa59b1be0e0183ff7d7d2c718236",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Ҷавоб ба ташаккур ва ба узрхоҳӣ",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "273dec071f93f643e3838314c8d6e5eac8e566e729019f74288426ccacdccea6",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "lookalike-hanzi-sign-20261208-ad-v6-20261207",
+      "episodeId": "lookalike-hanzi-sign-20261208",
+      "date": "2026-12-08",
+      "formatId": "brand-recall-ending",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Use the approved advertisement brand-recall ending for the 2026-12-08 lookalike Hanzi promo with live-event stages and genuine captures.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-12-07T10:39:52.895Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "2e11522071d1ca1782c289a7fe9074f7a98ee09694e89acf95cc704ed1c719b4",
+      "copySnapshot": {
+        "cta": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+            "headline": "HSK AI",
+            "screenCaption": "HSK AI — забони чинӣ, вақте ки лозим аст",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "HSK",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "ЗАБОНИ ЧИНӢ, ВАҚТЕ КИ ЛОЗИМ АСТ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "чинӣ",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Brand ending for brand recall: one central stage, one HSK AI wordmark at a time. On «HSK» reveal the HSK AI logo; on «чинӣ» keep the logo and add the single line «забони чинӣ, вақте ки лозим аст». No download card, profile, link, follow request, screenshot or claim; the spoken line stays in one synced subtitle."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "confusion",
+              "recognition-grid",
+              "answer-reveal"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "64567a4541475dfcc8bca3848b0085dde8602837202ab7ecd4a1bce366360830",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "Дар HSK AI метавонӣ шинохтани иероглифро аз байни вариантҳои монанд машқ кунӣ ва фавран ҷавоби дурустро бинӣ.",
+        "hookFormatId": null,
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "01e398f0bbb86147585f46ae8a2df973843b3d0f4f6d51e96f6e9eb0aa416cfa"
       },
       "primaryMetric": "profile-link-clickers-per-1000-views",
       "evidenceStatus": "unmeasured"

@@ -15,16 +15,16 @@
   },
   "approval": {
     "standingOwnerApproval": true,
-    "scope": "Only videos produced by this weekly run that pass every automated gate below. The run records the owner's standing approval with the exact video, cover and post hashes it published; it never covers a manual or other route.",
+    "independentLanguages": true,
+    "scope": "Only videos produced by this weekly run that pass every automated gate below. Each configured language (RU, TG) completes and is scheduled independently on its own date so one language's STT/quota block never stops the other. The run records the owner's standing approval with the exact video, cover and post hashes it published; it never covers a manual or Expert route.",
     "requiredGates": [
-      "complete source draft in every language (content:buffer), with frozen Discovery family for new lessons or stored arm of an applicable non-Discovery experiment (content:experiments -- --check)",
-      "lesson-art frames generated, automatically reviewed AND looked at and confirmed (content:art:review)",
-      "meaning visuals covered (meaning-visual-check --strict)",
-      "registered CTA and verified kept CTA voice",
-      "Gemini voice with STT-verified word timestamps (never guessed)",
-      "cue timeline, render gates and node scripts/mix-check.mjs pass",
-      "the agent looked at cue frames of every final MP4 (EDITING_SPEC.md#review-before-delivery)",
-      "exact localized cover.jpg reviewed at phone and profile-grid crops (EDITING_SPEC.md#video-cover), SHA-256 included in approved post JSON; report cover delivery separately from platform-visible verification"
+      "complete source draft in each target language (content:buffer), with frozen Discovery family for new lessons, CTA-free open-question ending on series-part from 2026-12-07, or stored arm of an applicable non-Discovery experiment (content:experiments -- --check)",
+      "active live-event motion (from visual-system.json#liveEventMotion.effectiveFromDate across all formats): content/live-events/<id>.<ru|tg>.json authored (per-word live events, cta events for lessons/ads, minimalist 1-line hook cover with Chinese focus, story stage and cast), live-event-check --lang <ru|tg> --stills passed and visually verified inside safe band (historical pre-live-event items only: lesson-art frames + content:art:review + meaning-visual-check --strict)",
+      "CTA rule applied: series-part from 2026-12-07 keeps endingPolicy no-cta with postDescriptionFirstLine on all platforms; lessons/ads keep registered CTA, live-event CTA frames (incl. YouTube «сюда ×3»), shared IG/FB lesson private-message approval intent (shared-approval-intent) and verified kept .cta-voice-cache audio where matching",
+      "verified voice & exact-token word timestamps (never guessed; never regenerate saved audio): primary RU prioritizes free local whisper-cli STT (Gemini STT fallback), TG uses Gemini Transcribe; Expert RU uses approved free OpenRouter Fish Audio outside standing approval while TJ Expert stays paused",
+      "cue timeline, render gates and (for pro-motion) node scripts/mix-check.mjs pass",
+      "the agent looked at cue/event stills and decoded cue frames of every final MP4 (EDITING_SPEC.md#review-before-delivery)",
+      "exact localized cover.jpg follows minimalist 1-line hook + Chinese pills + stage + reaction cast (EDITING_SPEC.md#video-cover), reviewed at phone and profile-grid crops, SHA-256 included in approved post JSON; report cover delivery separately from platform-visible verification"
     ]
   },
   "publishTimes": {
@@ -42,8 +42,12 @@
     "manualPlatforms": "Platforms disabled for Zernio or with weeklyStandingApproval false in publication-destinations.json are left for exact owner preview. Owner enabled RU Facebook and Threads in the existing primary-video weekly schedule on 2026-12-06. All Expert accounts retain exact scheduled preview approval; no automatic news expansion."
   },
   "retry": {
-    "rule": "When a gate fails, diagnose the root cause, fix it and retry until it passes (owner 2026-11-17). Free steps (STT resume, re-render, source fixes, meaning visuals) retry without limit inside the run.",
-    "rateLimits": "Owner 2026-11-17: when the Gemini (free-tier) quota is exhausted (HTTP 429), switch TTS/STT to the approved OpenRouter transport (HSK_AI_OPENROUTER_FALLBACK_ENABLED=true + OPENROUTER_API_KEY; the voice script does this itself) on the SAME saved speech. Only if OpenRouter also cannot verify the words, wait for the Gemini quota reset and --resume the kept take. Never rotate Google keys, never mix TTS providers inside a saved take, never accept unverified words.",
+    "rule": "When a gate fails, diagnose the root cause, fix it and retry until it passes (owner 2026-11-17). Free steps (Whisper STT, STT resume, re-render, source/live-event fixes, meaning visuals) retry without limit inside the run. A blocker in one language never stops the other language.",
+    "sttByLocale": {
+      "ru-RU": "whisper-cli local STT prioritized (zero API cost/quota); Gemini Transcribe fallback only if local Whisper is unavailable",
+      "tg-TJ": "Gemini Transcribe (gemini-3.5-transcribe); OpenRouter backup on 429/5xx, then wait for Gemini reset on the same saved audio"
+    },
+    "rateLimits": "Owner 2026-11-17 / 2026-12-07: primary RU STT runs free locally on whisper-cli; for Gemini TTS or Tajik STT when Gemini free-tier quota is exhausted (HTTP 429), switch to the approved OpenRouter transport (HSK_AI_OPENROUTER_FALLBACK_ENABLED=true + OPENROUTER_API_KEY; the voice script does this itself) on the SAME saved speech. Only if OpenRouter also cannot verify the words, wait for the Gemini quota reset and --resume the kept take. Never rotate Google keys, never mix TTS providers inside a saved take, never accept unverified words.",
     "paidCaps": {
       "newVoiceTakesPerVideoLanguage": 3,
       "paidFrameRegenerationsPerFrame": 2
@@ -64,7 +68,7 @@
   },
   "imageHandoff": {
     "decidedOn": "2026-11-30",
-    "scope": "All required generated background frames for the next complete week's RU/TJ lessons, advertisements and series parts; share text-free frames where the canonical manifests share assets. Actual product screenshots are captures, never generated.",
+    "scope": "Applies only to historical items dated before visual-system.json#liveEventMotion.effectiveFromDate (2026-12-07) that still require generated background frames (active live-event episodes skip generated frames cleanly in frame-handoff.mjs). Actual product screenshots are captures, never generated.",
     "beforePaidImage": "At the existing frame-generation step of video production, without moving or adding earlier production stages, create one prompt file for the week's frames whose manifests are ready with exact content ID, asset ID, prompt, ratio, reference filenames, target path, and missing or rejected status. Send the file to the owner and ask: owner supplies images, or explicitly authorizes paid OpenRouter for this batch?",
     "choices": [
       "owner-supplied",
@@ -82,5 +86,31 @@
     "merge": "Run targeted regression, full applicable checks, check:consistency, and repair-check on clean candidate HEAD against freshly fetched origin/main. Inspect the complete diff; require the exact PR head's mandatory CI checks to succeed, no skipped mandatory checks, no bypass, no direct main code push. Recheck scope and current main/head before merging. If any protection, check, scope or evidence is uncertain, do not merge; report blocker.",
     "protected": "Architecture, voice and AI model/provider choices, CTA, costs/paid caps, publishing/account/schedule/approval policy, credentials, CI/guard changes and any ambiguous change require explicit owner approval. Path validation alone is not semantic authorization. Never weaken or remove existing tests, guards, or approved media.",
     "handoff": "Use AI_RULES.md shared verified experience, docs/audits/WORK_CONTEXT.md and CURRENT_TASKS.md. Continue independent safe production only after the repaired revision is actually merged and fetched; otherwise preserve artifacts and report the blocker."
+  },
+  "fourthFormat": {
+    "contentType": "expert",
+    "queue": "calendar.json#expertQueue",
+    "approvalMode": "preview-required",
+    "standingOwnerApproval": false,
+    "prepareDuringWeeklyRun": true,
+    "prepareLanguages": {
+      "ru": {
+        "active": true,
+        "provider": "openrouter-fish-audio",
+        "ttsModel": "fish-audio/s3-pro:free",
+        "stt": "whisper-local"
+      },
+      "tg": {
+        "active": false,
+        "status": "paused",
+        "reason": "Paused pending owner-selected Tajik Expert voice in content/locales/tg/expert-voice-profile.json"
+      }
+    },
+    "creativeRules": [
+      "Author or verify content/live-events/<id>.ru.json and minimalist 1-line hook cover matching EDITING_SPEC.md#video-cover before paid voice/render",
+      "Keep CTA-free (endingPolicy: no-cta)",
+      "Prepare RU preview only via prepare_expert_video / content:make -- expert --language ru; never auto-approve or auto-schedule under standingOwnerApproval"
+    ],
+    "secondaryDuplicates": "Run node scripts/weekly-autopilot.mjs expert-duplicates only after verified actual primary publication readback"
   }
 }

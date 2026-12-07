@@ -1,0 +1,15 @@
+{
+  "key": "51723167d33a95f700b0d423f45678b6fa935b78331838d90cd0182216afd578",
+  "audioSha256": "b5521ac034d95f4c898b744fa9705816b5844f08313c272a2ea2d304932c705f",
+  "wordsSha256": "94d1e54fd83f22a1cd22a6dfa7ada19b236779dce2c4fb9817ac3ed2d03eba9d",
+  "captionsSha256": "631e79eba14f8cc147a711447716c3a291723865a9fbb05d4e8e8ca3f27d41a7",
+  "text": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+  "locale": "ru-RU",
+  "profileId": "ru-gemini-kore-v1",
+  "transport": "gemini-direct",
+  "source": {
+    "episodeId": "duibuqi-meiguanxi-cafe-20261207",
+    "startMs": 0,
+    "wavSha256": "f8df5d22e185f597c075dd5af1cadeadc48d230bb39fc765b48f18856266c5a7"
+  }
+}

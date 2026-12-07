@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "lookalike-hanzi-sign-20261208",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Похожие иероглифы: найди нужный",
+  "language": "ru",
+  "languageCode": "ru-RU",
+  "styleId": "minimal-story-v1",
+  "formatId": "unfinished-task",
+  "benefit": "В HSK AI можно тренировать узнавание иероглифа среди похожих вариантов и сразу видеть правильный ответ.",
+  "situation": {
+    "setting": "Вывеска и меню на китайском",
+    "learnerGoal": "Отличить похожие иероглифы при чтении",
+    "friction": "Слышит слово уверенно, но путает похожие знаки глазами"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Представь",
+  "evidence": [
+    {
+      "id": "recognition-question-capture-20261124",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/hanzi-recognition-20261124-ru.png",
+      "checkedAt": "2026-12-07",
+      "supports": "Genuine HSK AI iPhone recognition screen capture (blob 531d3cab5bdfb98196ccbc1045756a019310a6be, 1179x2556) displaying prompt and four Hanzi option tiles 鸟, 哭, 亮, 过. Verified against app/static/course_v3_recognition.html (blob e901a3c3e25427f908fbda3ae52cdc393d015c5c)."
+    },
+    {
+      "id": "recognition-answer-capture-20261124",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+      "checkedAt": "2026-12-07",
+      "supports": "Genuine HSK AI iPhone recognition answer capture (blob a6843f97c5a79d46e305a15e340820d33a1a9492, 1179x2556) highlighting selected correct tile 哭 (kū) in green among 刚, 了, 哭, 日. No guaranteed test score or outcome claimed."
+    }
+  ],
+  "claims": [
+    {
+      "id": "hanzi-recognition-grid",
+      "text": "В HSK AI можно выбрать нужный иероглиф среди четырёх похожих вариантов.",
+      "evidenceIds": [
+        "recognition-question-capture-20261124"
+      ]
+    },
+    {
+      "id": "hanzi-answer-highlight",
+      "text": "Правильный знак — 哭 — сразу подсвечен зелёным рядом с пиньинем, чтобы закрепить форму.",
+      "evidenceIds": [
+        "recognition-answer-capture-20261124"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Представь: видишь вывеску с похожими знаками — 鸟, 哭, 亮, 过. Открываешь HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Похожие знаки 鸟 и 哭",
+        "action": "Живая сцена со знаками в live-event motion; брендовый знак HSK AI при упоминании приложения.",
+        "continuityKey": "lookalike-hanzi-sign",
+        "cueText": "HSK AI",
+        "drawingBrief": "Live-event stage contrasting lookalike characters 鸟, 哭, 亮, 过 beside HSK AI mark.",
+        "backgroundToken": "foreground",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.74,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "confusion",
+      "role": "complication",
+      "narration": "На слух слово помнишь, а в строке черты сливаются и глаза путаются.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Путаница похожих иероглифов",
+        "action": "Панда сравнивает похожие знаки и ошибается на выборе.",
+        "continuityKey": "lookalike-hanzi-sign",
+        "cueText": "путаются",
+        "drawingBrief": "Live-event panda comparing confused Hanzi strokes on stage.",
+        "backgroundToken": "foreground",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.74,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "recognition-grid",
+      "role": "product-demo",
+      "narration": "В HSK AI можно выбрать нужный иероглиф среди четырёх похожих вариантов.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Подлинные карточки вариантов 鸟, 哭, 亮, 过",
+        "action": "Показать реальный фрагмент экрана HSK AI с четырьмя вариантами.",
+        "continuityKey": "lookalike-hanzi-sign",
+        "cueText": "четырёх похожих вариантов",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/hanzi-recognition-20261124-ru.png",
+        "screenImage": "promo-captures/hanzi-recognition-20261124-ru.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 1125,
+          "width": 1090,
+          "height": 730,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      },
+      "claimIds": [
+        "hanzi-recognition-grid"
+      ]
+    },
+    {
+      "id": "answer-reveal",
+      "role": "resolution",
+      "narration": "Правильный знак — 哭 — сразу подсвечен зелёным рядом с пиньинем, чтобы закрепить форму.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Подлинная подсветка правильного ответа 哭",
+        "action": "Показать реальный фрагмент ответа HSK AI с зелёной карточкой 哭.",
+        "continuityKey": "lookalike-hanzi-sign",
+        "cueText": "подсвечен зелёным",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+        "screenImage": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 1125,
+          "width": 1090,
+          "height": 730,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      },
+      "claimIds": [
+        "hanzi-answer-highlight"
+      ]
+    }
+  ],
+  "caption": "Путаешь похожие иероглифы? Потренируй узнавание в HSK AI.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#иероглифы"
+  ],
+  "durationTargetSec": 30
+}

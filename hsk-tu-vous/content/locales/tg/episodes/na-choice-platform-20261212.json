@@ -1,0 +1,306 @@
+{
+  "id": "na-choice-platform-20261212",
+  "date": "2026-12-12",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Кадом роҳ: 哪 ё 那, қисми 1",
+  "level": "HSK 1",
+  "topic": "Калимаи саволии 哪 (nǎ) ва интихоби 哪个",
+  "durationTargetSec": 34,
+  "caption": "Дар истгоҳ як аломат ҳама чизро ҳал мекунад: 哪 (nǎ) — «кадом?».",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "哪 nǎ (оҳанги 3, аз чап калиди «даҳон» 口) саволи «кадом?» мегузорад; пеш аз исм ё танҳо бештар 哪个 nǎge истифода мешавад."
+  ],
+  "examples": [
+    "哪 nǎ — кадом?, кадоме?",
+    "哪个 nǎge — кадомаш?",
+    "哪个？ Nǎge? — Кадомаш?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MDBG / CC-CEDICT — 哪",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E5%93%AA&wdrst=0",
+      "checkedAt": "2026-12-07",
+      "supports": "哪 nǎ: which? (HSK 1); written with the mouth radical 口 on the left."
+    },
+    {
+      "title": "University of Oxford — Chinese grammar list (哪 / 那)",
+      "url": "https://www.ctcfl.ox.ac.uk/materials_chinese_grammarlist/",
+      "checkedAt": "2026-11-29",
+      "supports": "Interrogative 哪 (nǎ) contrasts with demonstrative 那 (nà) and takes a measure word such as 个."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Кадом қатор?",
+      "narration": "Дар истгоҳ ду қатор аст. Харгӯш 那个 гуфт ё 哪个? Панда оҳангро омехта кард.",
+      "screenCaption": "Кадом қатор?",
+      "cards": [
+        {
+          "hanzi": "哪个？",
+          "pinyin": "nǎge",
+          "meaning": "кадомаш?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-trains",
+          "kind": "choice",
+          "cueText": "Дар истгоҳ ду қатор аст",
+          "explains": "Панда дар платформа ду қаторро мебинад.",
+          "visual": {
+            "title": "Ду қатор",
+            "hanzi": "哪 / 那",
+            "pinyin": "nǎ / nà",
+            "meaning": "кадом / он",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "哪个"
+          }
+        },
+        {
+          "id": "hook-tone-mixup",
+          "kind": "choice",
+          "cueText": "Панда оҳангро омехта кард",
+          "explains": "Садои 哪 ва 那 монанданд, оҳанг фарқ меорад.",
+          "visual": {
+            "title": "Хатои оҳанг",
+            "hanzi": "哪?",
+            "pinyin": "nǎ",
+            "meaning": "кадом?",
+            "choices": [
+              "哪",
+              "那"
+            ],
+            "selected": "哪"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 9,
+      "headline": "Ба даҳончаи 口 нигар",
+      "narration": "Ба тарафи чапи иероглиф нигар: дар 哪 даҳончаи 口 ҳаст. Даҳон савол медиҳад — яъне «кадом?», оҳанги сеюми nǎ.",
+      "screenCaption": "哪 nǎ — бо даҳончаи 口: «кадом?»",
+      "cards": [
+        {
+          "hanzi": "哪",
+          "pinyin": "nǎ",
+          "meaning": "кадом? (оҳанги 3)"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-radical",
+          "kind": "choice",
+          "cueText": "даҳончаи 口 ҳаст",
+          "explains": "Қисми 口 дар тарафи чап саволро нишон медиҳад.",
+          "visual": {
+            "title": "Аломати «даҳон» 口",
+            "hanzi": "哪",
+            "pinyin": "nǎ",
+            "meaning": "саволи «кадом?»",
+            "choices": [
+              "哪",
+              "那"
+            ],
+            "selected": "哪"
+          }
+        },
+        {
+          "id": "answer-tone-question",
+          "kind": "choice",
+          "cueText": "Даҳон савол медиҳад",
+          "explains": "Оҳанги сеюми nǎ бо саволи кушод садо медиҳад.",
+          "visual": {
+            "title": "Оҳанги сеюм nǎ",
+            "hanzi": "哪 nǎ",
+            "pinyin": "nǎ",
+            "meaning": "«кадом?»",
+            "choices": [
+              "nǎ",
+              "nà"
+            ],
+            "selected": "nǎ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "kind": "example",
+      "durationSec": 9,
+      "headline": "Пурсидан: 哪个？",
+      "narration": "Пурсидани «кадом қатор?» хеле осон аст: 哪个？ nǎge — кадом, кадомаш? Дар ин ҷо овоз поён рафта боло мебарояд.",
+      "screenCaption": "哪个？ nǎge — кадомаш?",
+      "cards": [
+        {
+          "hanzi": "哪个",
+          "pinyin": "nǎge",
+          "meaning": "кадом?, кадомаш?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "example-nage",
+          "kind": "choice",
+          "cueText": "хеле осон аст 哪个",
+          "explains": "Саволи интихоб аз байни ду қатор.",
+          "visual": {
+            "title": "Саволи интихоб",
+            "hanzi": "哪个",
+            "pinyin": "nǎge",
+            "meaning": "кадом?, кадомаш?",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "哪个"
+          }
+        },
+        {
+          "id": "example-tone-curve",
+          "kind": "choice",
+          "cueText": "овоз поён рафта боло мебарояд",
+          "explains": "Ҳаракати оҳанги сеюм дар 哪个 аввал поён ва баъд боло меравад.",
+          "visual": {
+            "title": "Шакли оҳанги 3",
+            "hanzi": "哪个？",
+            "pinyin": "nǎge",
+            "meaning": "поён ва боло",
+            "choices": [
+              "nǎ",
+              "nà"
+            ],
+            "selected": "nǎ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Ба куҷо давад?",
+      "narration": "Алоқа дар телефон бо калимаи 那… канда шуд. Панда ба кадом қатор давад — ба якум ё ба дуюм?",
+      "screenCaption": "Қатори якум ё дуюм?",
+      "cards": [
+        {
+          "hanzi": "哪 / 那?",
+          "pinyin": "nǎ / nà",
+          "meaning": "кадом қатор?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-cliffhanger",
+          "kind": "choice",
+          "cueText": "Алоқа дар телефон бо",
+          "explains": "Саволи боз пеш аз қисми дуюми қисса.",
+          "visual": {
+            "title": "Алоқа канда шуд",
+            "hanzi": "哪 / 那?",
+            "pinyin": "nǎ / nà",
+            "meaning": "кадом қатор?",
+            "choices": [
+              "Қатори 1",
+              "Қатори 2"
+            ],
+            "selected": "Қатори 1"
+          }
+        },
+        {
+          "id": "practice-two-tracks",
+          "kind": "choice",
+          "cueText": "ба якум ё ба дуюм",
+          "explains": "Панда байни ду қатор бе ҷавоб интихоб мекунад.",
+          "visual": {
+            "title": "Ду роҳ",
+            "hanzi": "哪？",
+            "pinyin": "nǎ",
+            "meaning": "якум ё дуюм?",
+            "choices": [
+              "Қатори 1",
+              "Қатори 2"
+            ],
+            "selected": "Қатори 2"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "na-choice-platform-20261212-tg-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Дар платформа назди ду қатор бо қатъи сухани 哪 / 那 оғоз карда, бо саволи кушод бе CTA анҷом додан.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-07"
+  },
+  "audienceProblem": "Калимаи саволии 哪 nǎ («кадом?») ва ишоратии 那 nà («он»)-ро омехта мекунад.",
+  "learningOutcome": "Шинохтани 哪 nǎ аз рӯи даҳончаи 口 ва оҳанги сеюм дар саволи 哪个？.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Платформаи роҳи оҳан",
+      "learnerGoal": "Фаҳмидани он ки ҳамсуҳбат «кадом?» мепурсад ё ба қатори лозим ишора мекунад",
+      "obstacle": "Алоқа канда шуд ва танҳо ҳиҷои бе анҷом шунида шуд"
+    },
+    "selectionReason": "Қиссаи платформа бо ду қатор фарқи саволи 哪 ва ишораи 那-ро дар ду қисм равшан нишон медиҳад.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Панда оҳангро омехта кард"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mystery-clue",
+      "premise": "Панда ба платформа назди Харгӯш шитоб мекунад ва мекӯшад фаҳмад кадом қатор лозим аст.",
+      "stakes": "То ҳаракати қатор сонияҳо мондааст, пеши Панда ду қатор истодааст.",
+      "unresolvedQuestion": "Панда ба кадом қатор давад — якум ё дуюм — ва Харгӯш аниқ чӣ гуфт: 哪 ё 那?",
+      "payoffPlan": "Дар қисми 2 Харгӯш бо оҳанги чоруми равшан 那个 (nàge — «ана ҳамон!») мегӯяд ва Панда ба қатори дуруст мерасад.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Дар истгоҳ ду қатор аст"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "даҳончаи 口 ҳаст"
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "Панда ба кадом қатор давад — ба якум ё ба дуюм?"
+      }
+    }
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "na-choice-platform-20261212",
+    "sourceHash": "eeac36ce5b2247409f2e624d1488e21f36ff065beaf2b9a4e999dad75073409a",
+    "authoredOn": "2026-12-07",
+    "status": "draft"
+  }
+}

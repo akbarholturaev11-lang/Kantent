@@ -1,0 +1,15 @@
+{
+  "key": "535ccd75522e83a0d7092ed4e8c6a5f6ae4e1c44ef55c5226702bed04c98c474",
+  "audioSha256": "1bd713a29300fc13d3b969009f7d76b7eb1d61bb9c742ae26b2dc2479e47c7ec",
+  "wordsSha256": "4cbdad04b3beaa70ca3bd60f2fae60f926c3a5c82f1980795c27a6dede2e7bdf",
+  "captionsSha256": "f19aef70208cb0bbbc0c7977a2b298a1625b61b600bbe7a8eac03cb2e137836e",
+  "text": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+  "locale": "ru-RU",
+  "profileId": "ru-gemini-kore-v1",
+  "transport": "gemini-direct",
+  "source": {
+    "episodeId": "duibuqi-meiguanxi-cafe-20261207",
+    "startMs": 0,
+    "wavSha256": "b524f4e3cd9821935dec6d32def4a888c3d9cc2d5cc01a0dfd91a1fbe744972a"
+  }
+}

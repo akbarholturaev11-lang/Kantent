@@ -2,12 +2,13 @@ import {validateGraphicScene} from './graphic-scene.mjs';
 import {resolvePromoCue} from './promo-visual.mjs';
 import {contentIdentity} from './content-attribution.mjs';
 import {promoCaptureLanguageMatches} from './promo-plan.mjs';
+import {liveEventActive,liveEventPolicy} from './live-event-plan.mjs';
 import fs from 'node:fs';
 const visualSystem=JSON.parse(fs.readFileSync(new URL('../content/visual-system.json',import.meta.url),'utf8'));
 /** A reviewed realistic frame of this ad (same generator/review gate as lesson art). */
 export const promoArtFrame=(id,value)=>{const m=new RegExp('^public/lesson-art/'+id+'/([a-z][a-z0-9-]{1,40})\\.jpg$','u').exec(value??'');return m?m[1]:null;};
-/** Owner 2026-11-23: new ads use realistic generated frames, as lessons do (visual-system.json#promoPresentation.realisticArtFromDate). */
-export const promoNeedsRealisticArt=(episode,policy=visualSystem.promoPresentation)=>Boolean(policy?.realisticArtFromDate&&episode.date>=policy.realisticArtFromDate);
+/** Historical 2026-11-23 realistic ad frames apply only before liveEventMotion replaces static frames (owner 2026-12-07). */
+export const promoNeedsRealisticArt=(episode,policy=visualSystem.promoPresentation,livePolicy=liveEventPolicy(visualSystem))=>Boolean(policy?.realisticArtFromDate&&episode?.date>=policy.realisticArtFromDate&&!liveEventActive(episode,livePolicy));
 const validCrop = (crop) => Boolean(crop && ['x','y','width','height','sourceWidth','sourceHeight'].every(key=>Number.isFinite(crop[key])) &&
  crop.width>0 && crop.height>0 && crop.x>=0 && crop.y>=0 && crop.x+crop.width<=crop.sourceWidth && crop.y+crop.height<=crop.sourceHeight);
 /** Convert an authored ad to the existing approved voice/caption/CTA renderer contract. */
@@ -41,7 +42,7 @@ export function validatePromoMedia(episode,policy=visualSystem.promoPresentation
    if(visual.assetPath) {
     if(!/^public\/promo-art\/[a-z0-9/-]+\.(?:jpg|png)$/u.test(visual.assetPath)&&!promoArtFrame(episode.id,visual.assetPath))
      throw Error(scene.id+': expected original artwork under public/promo-art or public/lesson-art/'+episode.id);
-   } else {
+   } else if(!liveEventActive(episode,liveEventPolicy(visualSystem))) {
     validateGraphicScene(visual.graphic);
     if(!visual.graphic.tracks.length)throw Error(scene.id+': author the meaningful drawing movement');
    }

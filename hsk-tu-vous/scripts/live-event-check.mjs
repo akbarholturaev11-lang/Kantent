@@ -12,7 +12,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import {withLanguage, requireLanguage} from "./language-context.mjs";
-import {getEpisode, reviewDir, readJson, FPS, PROJECT_ROOT} from "./lib.mjs";
+import {getEpisode, getCalendarItem, getPlannedEpisode, reviewDir, readJson, FPS, PROJECT_ROOT} from "./lib.mjs";
 import {buildCaptionSections} from "./caption-utils.mjs";
 import {liveEventRenderProps, liveEventTrackErrors, readLiveEventTrack, liveEventTrackPath} from "./live-event-render.mjs";
 
@@ -26,8 +26,18 @@ await withLanguage(language, async () => {
   await check();
 }).catch((error) => { console.error(error.message); process.exit(1); });
 
+async function loadCheckEpisode() {
+  try {
+    return (await getEpisode(id, {seed: false})).episode;
+  } catch (error) {
+    if (args.includes("--stills") || /^expert-[a-z0-9-]+$/.test(id) || !/draft topilmadi|Avval draft yarating/i.test(String(error?.message ?? ""))) throw error;
+    const item = await getCalendarItem(id);
+    return (await getPlannedEpisode(item.date)).episode;
+  }
+}
+
 async function check() {
-  const {episode} = await getEpisode(id, {seed: false});
+  const episode = await loadCheckEpisode();
   const plan = await readLiveEventTrack(episode);
   const errors = liveEventTrackErrors(episode, plan);
   if (errors.length) {

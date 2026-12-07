@@ -92,8 +92,11 @@
        "cast": {"id": "monkey", "mood": "idle"}},
       {"cue": "Чӣ", "mood": "dark", "headline": "«Чӣ тавр HSK AI-ро аз hskai.app насб кунам?»", "highlight": "hskai.app", "highlightTone": "gold", "caption": false,
        "stage": {"type": "chat", "count": 0, "typing": true,
-                 "messages": [{"side": "right", "text": "hskai.app", "sub": "HSK AI-ро чӣ тавр насб кунам?"}]},
-       "steps": [{"cue": "сайти", "set": {"count": 1, "typing": false}, "sfx": "pop"}]}
+                 "messages": [{"side": "right", "text": "hskai.app", "sub": "HSK AI-ро чӣ тавр насб кунам?"},
+                              {"side": "left", "cast": "monkey", "mood": "talk", "text": "hskai.app", "sub": "Сайти расмии HSK AI"}]},
+       "steps": [{"cue": "HSK", "set": {"count": 1, "typing": false}, "sfx": "pop"},
+                 {"cue": "сайти", "set": {"typing": true}},
+                 {"cue": "насб", "set": {"count": 2, "typing": false}, "sfx": "chime"}]}
      ]},
     {"copy": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
      "events": [

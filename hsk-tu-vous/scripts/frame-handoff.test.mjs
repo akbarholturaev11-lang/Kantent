@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import {execFileSync} from "node:child_process";
-import {handoffRows,importOwnerFrame} from "./frame-handoff.mjs";
+import {buildHandoff,handoffRows,importOwnerFrame} from "./frame-handoff.mjs";
 const assets=["accepted","missing","rejected","inspect"].map(name=>({name,prompt:"Realistic text-free background for this scene.",aspectRatio:"9:16"}));
 const manifest={episodeId:"lesson-a",model:"test/model",style:"Realistic background for a professional educational lesson.",assets};
 const hash="a".repeat(64);
@@ -35,5 +35,20 @@ test("owner import preserves accepted art and approved history",async()=>{
   await fs.mkdir(path.join(root,"content","feedback"),{recursive:true});
   await fs.writeFile(path.join(root,"content","feedback","publications.json"),JSON.stringify({records:[{content:{id:"lesson-a"}}]}));
   await assert.rejects(importOwnerFrame({root,id:"lesson-a",name:"missing",source}),/Protected approved/);
+ }finally{await fs.rm(root,{recursive:true,force:true});}
+});
+
+test("buildHandoff skips generated lesson-art blockers for active live-event episodes",async()=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),"live-handoff-"));
+ try{
+  await fs.mkdir(path.join(root,"content"),{recursive:true});
+  await fs.writeFile(path.join(root,"content","visual-system.json"),JSON.stringify({liveEventMotion:{styleId:"live-event-v1",enabled:true,effectiveFromDate:"2026-12-07"}}));
+  await fs.writeFile(path.join(root,"content","calendar.json"),JSON.stringify({items:[{id:"live-lesson-20261208",date:"2026-12-08"}]}));
+  const out=path.join(root,"frame-prompts.md");
+  const summary=await buildHandoff({ids:["live-lesson-20261208"],out,root});
+  assert.equal(summary.requested,0);
+  assert.equal(summary.blockers,0);
+  const text=await fs.readFile(out,"utf8");
+  assert.match(text,/Live-event motion active from 2026-12-07/);
  }finally{await fs.rm(root,{recursive:true,force:true});}
 });

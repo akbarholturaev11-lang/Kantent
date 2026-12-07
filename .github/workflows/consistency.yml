@@ -49,13 +49,13 @@ jobs:
           node --check scripts/meaning-visual-plan.mjs
           node --check scripts/meaning-visual-preflight.mjs
           node --test scripts/pro-motion-plan.test.mjs scripts/meaning-visual-plan.test.mjs scripts/meaning-visual-preflight.test.mjs scripts/mix-check.test.mjs
-      - name: Test live-event motion planner, safe band, production gates and authored event tracks (no render)
+      - name: Test live-event motion planner, safe band, covers, production gates and authored event tracks (no render)
         run: |
           node --check scripts/live-event-plan.mjs
           node --check scripts/render-live-event-comparison.mjs
           node --check scripts/live-event-render.mjs
           node --check scripts/live-event-check.mjs
-          node --test scripts/live-event-plan.test.mjs scripts/live-event-render.test.mjs
+          node --test scripts/live-event-plan.test.mjs scripts/live-event-render.test.mjs scripts/video-cover.test.mjs scripts/series-no-cta.test.mjs scripts/frame-handoff.test.mjs
       - name: Ensure SFX subprocess failures persist a non-stuck render status
         run: |
           node --check scripts/render-episode.mjs
@@ -77,7 +77,7 @@ jobs:
       - name: Validate standalone ad stories and minimalist frame planning
         run: |
           node --check scripts/promo-plan.mjs
-          node --test scripts/promo-plan.test.mjs scripts/promo-localization.test.mjs
+          node --test scripts/promo-plan.test.mjs scripts/promo-production.test.mjs scripts/promo-localization.test.mjs
           npm run content:promo-plan -- speaking-cafe-example > /tmp/promo-story-plan.json
       - name: Typecheck existing renderer and semantic opt-in preview
         run: npm run lint
@@ -136,7 +136,7 @@ jobs:
       - name: Test CTA variants and immutable CTA ledger
         run: node --test scripts/platform-cta.test.mjs scripts/cta-lab.test.mjs scripts/cta-endings.test.mjs scripts/cta-current-registration.test.mjs
       - name: Test timezone-aware today-video selection and verified published deduplication
-        run: node --test scripts/resolve-production-date.test.mjs scripts/published-evidence.test.mjs
+        run: node --test scripts/resolve-production-date.test.mjs scripts/today-formats.test.mjs scripts/published-evidence.test.mjs
       - name: Test future episode buffer audit
         run: node --test scripts/self-improvement-check.test.mjs
       - name: Report real bilingual future content gaps (non-gating historical backlog)
@@ -168,7 +168,7 @@ jobs:
           node --check scripts/generate-voice-gemini.mjs
           node --check scripts/voice-transport-backup.mjs
           node --check scripts/voice-fallback-wiring.test.mjs
-          node --test scripts/voice-transport-backup.test.mjs scripts/voice-fallback-wiring.test.mjs scripts/voice-take-guard.test.mjs scripts/openrouter-voice.test.mjs scripts/video-credentials.test.mjs scripts/spoken-token-match.test.mjs scripts/stt-windows.test.mjs scripts/gemini-word-recovery.test.mjs scripts/import-hook-cap.test.mjs scripts/illustrated-layout.test.mjs scripts/illustration-validation.test.mjs scripts/review-lesson-art.test.mjs scripts/paid-image-route.test.mjs scripts/visual-variety-plan.test.mjs scripts/lesson-presentation-policy.test.mjs
+          node --test scripts/voice-transport-backup.test.mjs scripts/voice-fallback-wiring.test.mjs scripts/voice-take-guard.test.mjs scripts/openrouter-voice.test.mjs scripts/whisper-stt.test.mjs scripts/video-credentials.test.mjs scripts/spoken-token-match.test.mjs scripts/stt-windows.test.mjs scripts/gemini-word-recovery.test.mjs scripts/import-hook-cap.test.mjs scripts/illustrated-layout.test.mjs scripts/illustration-validation.test.mjs scripts/review-lesson-art.test.mjs scripts/paid-image-route.test.mjs scripts/visual-variety-plan.test.mjs scripts/lesson-presentation-policy.test.mjs
       - name: Every production script only uses defined identifiers (catches missing imports before a paid run)
         run: node --test scripts/no-undefined-identifiers.test.mjs
       - name: Test independent language production, exact Tajik cues and scoped MCP tools

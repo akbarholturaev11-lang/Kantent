@@ -38,4 +38,8 @@ test('owner 2026-11-23: new ads need realistic reviewed frames, earlier ads keep
  assert.equal(validatePromoMedia(real,policy),true);
  real.scenes[0].promoVisual.assetPath='public/lesson-art/other-ad-20261124/x.jpg';
  assert.throws(()=>validatePromoMedia(real,policy),/realistic ad frames are required/);
+ const live=draft();live.date='2026-12-08';
+ assert.equal(validatePromoMedia(live,policy),true);
+ delete live.scenes[0].promoVisual.graphic;
+ assert.equal(validatePromoMedia(live,policy),true);
 });

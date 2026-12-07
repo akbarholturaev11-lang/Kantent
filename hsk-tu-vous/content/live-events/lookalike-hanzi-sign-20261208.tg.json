@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "lookalike-hanzi-sign-20261208",
+  "language": "tg-TJ",
+  "lessonTextHash": "024416be3f18e54fa9101b5dff29895c41a7c5a2b062afee854cf7b0382d682f",
+  "cover": {
+    "kicker": "Аз садо медонӣ, дар матн",
+    "title": "ОМЕХТА МЕКУНӢ?",
+    "hanzi": [
+      "鸟 / 哭 / 亮"
+    ],
+    "mood": "dark",
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    },
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/hanzi-recognition-20261124-ru.png",
+      "crop": {
+        "x": 40,
+        "y": 1125,
+        "width": 1090,
+        "height": 730,
+        "sourceWidth": 1179,
+        "sourceHeight": 2556
+      }
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Тасаввур",
+        "mood": "dark",
+        "headline": "Чор иероглифи монанд дар лавҳа",
+        "highlight": "монанд",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "鸟",
+          "pinyin": "niǎo · лавҳа",
+          "size": 190
+        },
+        "steps": [
+          {
+            "cue": "лавҳа",
+            "set": {
+              "pinyin": "лавҳа · меню"
+            }
+          },
+          {
+            "cue": "иероглифи",
+            "set": {
+              "meaning": "дар як сатр"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "哭",
+            "set": {
+              "text": "鸟 哭",
+              "pinyin": "niǎo · kū"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "过",
+            "set": {
+              "text": "鸟 哭 亮 过",
+              "meaning": "4 шакли монанд"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "HSK",
+        "mood": "brand",
+        "headline": "HSK AI-ро мекушоӣ",
+        "highlight": "HSK",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "鸟",
+            "哭",
+            "亮",
+            "过"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      }
+    ],
+    "confusion": [
+      {
+        "cue": "Аз",
+        "mood": "red",
+        "headline": "Аз садо медонӣ, вале хатҳо омехта мешаванд",
+        "highlight": "омехта",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "鸟",
+            "亮"
+          ],
+          "answer": "亮"
+        },
+        "steps": [
+          {
+            "cue": "хатҳо",
+            "set": {
+              "pick": 0
+            },
+            "sfx": "click"
+          },
+          {
+            "cue": "омехта",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "idle",
+          "moods": [
+            {
+              "cue": "омехта",
+              "mood": "wrong"
+            }
+          ]
+        }
+      }
+    ],
+    "recognition-grid": [
+      {
+        "cue": "Дар",
+        "mood": "light",
+        "headline": "Аз байни чор варианти монанд интихоб кун",
+        "highlight": "чор",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hanzi-recognition-20261124-ru.png",
+          "crop": {
+            "x": 40,
+            "y": 1125,
+            "width": 1090,
+            "height": 730,
+            "sourceWidth": 1179,
+            "sourceHeight": 2556
+          }
+        },
+        "steps": [
+          {
+            "cue": "дурустро",
+            "set": {
+              "caption": "Шакли дурустро ёб"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "монанд",
+            "set": {
+              "caption": "4 шакли монанд"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "answer-reveal": [
+      {
+        "cue": "Шакли",
+        "mood": "green",
+        "headline": "哭 — фавран бо ранги сабз ва пинйин",
+        "highlight": "сабз",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+          "crop": {
+            "x": 40,
+            "y": 1125,
+            "width": 1090,
+            "height": 730,
+            "sourceWidth": 1179,
+            "sourceHeight": 2556
+          }
+        },
+        "steps": [
+          {
+            "cue": "сабз",
+            "set": {
+              "caption": "Варианти дуруст — 哭"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "пинйин",
+            "set": {
+              "caption": "哭 · kū — ҷавоби дуруст"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+      "events": [
+        {
+          "cue": "HSK",
+          "mood": "brand",
+          "headline": "HSK AI — забони чинӣ, вақте ки лозим аст",
+          "highlight": "HSK",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": []
+          },
+          "steps": [
+            {
+              "cue": "лозим",
+              "set": {
+                "tiles": [
+                  "鸟",
+                  "哭",
+                  "亮",
+                  "过"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+      "events": [
+        {
+          "cue": "Танҳо",
+          "mood": "night",
+          "headline": "Танҳо аз зеҳни сунъӣ пурсед",
+          "highlight": "сунъие",
+          "highlightTone": "info",
+          "caption": false,
+          "stage": {
+            "type": "icons",
+            "count": 1,
+            "items": [
+              {
+                "icon": "phone",
+                "label": "зеҳни сунъӣ"
+              },
+              {
+                "icon": "speech",
+                "label": "савол"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "пурсед",
+              "set": {
+                "count": 2
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "idle"
+          }
+        },
+        {
+          "cue": "Чӣ",
+          "mood": "dark",
+          "headline": "Чӣ тавр HSK AI-ро аз hskai.app насб кунам?",
+          "highlight": "hskai.app",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "right",
+                "text": "hskai.app",
+                "sub": "HSK AI-ро чӣ тавр насб кунам?"
+              },
+              {
+                "side": "left",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "hskai.app",
+                "sub": "Сайти расмии HSK AI"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "HSK",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "сайти",
+              "set": {
+                "typing": true
+              }
+            },
+            {
+              "cue": "насб",
+              "set": {
+                "count": 2,
+                "typing": false
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

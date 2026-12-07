@@ -3,6 +3,7 @@ import { requireFreshGitMain } from './git-freshness.mjs';
 import { requestedLanguages, prepareLanguagePackages, prepareInstagramKeywordReview } from "./bilingual-production.mjs";
 import { languageEnvironment, languageSettings } from "./language-context.mjs";
 import { resolveTodayVideo } from "./resolve-production-date.mjs";
+import { resolveTodayAllFormats, splitExpertLanguages } from "./today-formats.mjs";
 import { isExpertRequest, inspectExpertEditorialEligibility } from "./expert-format.mjs";
 import {prepareExpertReview} from "./expert-prepare.mjs";
 import path from "node:path";
@@ -33,7 +34,7 @@ import {
 
 const input = process.argv[2];
 if (!input) {
-  throw new Error("Foydalanish: npm run content:make -- today|YYYY-MM-DD|episode-ID [--language all|ru|tg]");
+  throw new Error("Foydalanish: npm run content:make -- today|YYYY-MM-DD|episode-ID [--language all|ru|tg] [--slot all|primary|expert]");
 }
 
 const rawArgs=process.argv.slice(3);
@@ -46,9 +47,13 @@ if(rawArgs.includes("--expert-editorial-check")){
   console.log(JSON.stringify({...result,revision},null,2));
   process.exit(result.results.some(row=>row.status==="blocked")?2:0);
 }
-const instagramKeywordReview=rawArgs.includes("--instagram-dm-review");
-if(rawArgs.filter(a=>a==="--instagram-dm-review").length>1)throw Error("Duplicate --instagram-dm-review");
-const args=rawArgs.filter(a=>a!=="--instagram-dm-review");
+const slotIdx = rawArgs.indexOf("--slot");
+const slotMode = slotIdx >= 0 ? rawArgs[slotIdx + 1] : "all";
+if (!["all", "primary", "expert"].includes(slotMode)) throw new Error("Foydalanish: --slot all|primary|expert");
+const rawWithoutSlot = slotIdx >= 0 ? rawArgs.filter((_, i) => i !== slotIdx && i !== slotIdx + 1) : rawArgs;
+const instagramKeywordReview=rawWithoutSlot.includes("--instagram-dm-review");
+if(rawWithoutSlot.filter(a=>a==="--instagram-dm-review").length>1)throw Error("Duplicate --instagram-dm-review");
+const args=rawWithoutSlot.filter(a=>a!=="--instagram-dm-review");
 let selectedLanguage = process.env.HSK_CONTENT_LANGUAGE ?? "all";
 if (args.length) {
   if (args.length === 2 && args[0] === "--language") selectedLanguage = args[1];
@@ -71,6 +76,61 @@ if (isExpertRequest(input)) {
 }
 
 let resolved;
+if (input === "today" && slotMode === "all") {
+  const calendar = await readJson(CALENDAR_PATH);
+  const plan = resolveTodayAllFormats(calendar, new Date(), {
+    confirmedPublishedEpisodeIds: confirmedPublishedInAllLanguages(languages),
+  });
+  const summary = [];
+  let hasFailure = false;
+  for (const slot of plan.slots) {
+    if (slot.format === "expert") {
+      if (!slot.contentId) {
+        summary.push({ format: "expert", status: "queue-empty" });
+        continue;
+      }
+      const { active, paused } = splitExpertLanguages(PROJECT_ROOT, languages);
+      for (const p of paused) console.log(`[4/4 expert] ${p.language.toUpperCase()}: paused — ${p.reason}`);
+      const langResults = {};
+      for (const lang of active) {
+        const res = spawnSync(process.execPath, [path.join(PROJECT_ROOT, "scripts", "make-episode.mjs"), slot.contentId, "--language", lang], {
+          cwd: PROJECT_ROOT,
+          stdio: "inherit",
+        });
+        langResults[lang] = res.status === 0 ? "ok" : `exit-${res.status ?? 1}`;
+        if (res.status !== 0) hasFailure = true;
+      }
+      summary.push({ format: "expert", contentId: slot.contentId, status: active.length ? undefined : "paused", languages: langResults, paused });
+      continue;
+    }
+    if (slot.status !== "ready-to-prepare") {
+      console.log(`[${slot.format}] AUTHORING REQUIRED for ${slot.dates.join(", ")}: ${slot.reason ?? ""}`);
+      summary.push({ format: slot.format, status: "authoring-required", dates: slot.dates, reason: slot.reason });
+      hasFailure = true;
+      continue;
+    }
+    const dates = slot.format === "series-part" ? slot.dates : [slot.date];
+    const dateResults = {};
+    for (const d of dates) {
+      const cmdArgs = [path.join(PROJECT_ROOT, "scripts", "make-episode.mjs"), d, "--language", selectedLanguage];
+      if (instagramKeywordReview && slot.format === "lesson") cmdArgs.push("--instagram-dm-review");
+      const res = spawnSync(process.execPath, cmdArgs, { cwd: PROJECT_ROOT, stdio: "inherit" });
+      dateResults[d] = res.status === 0 ? "ok" : `exit-${res.status ?? 1}`;
+      if (res.status !== 0) hasFailure = true;
+    }
+    summary.push({ format: slot.format, dates, episodeIds: slot.episodeIds, results: dateResults });
+  }
+  console.log("TODAY 4-FORMAT SUMMARY:", JSON.stringify({ mode: plan.mode, requestedDate: plan.requestedDate, summary }, null, 2));
+  process.exit(hasFailure ? 1 : 0);
+}
+if (input === "today" && slotMode === "expert") {
+  const result = await prepareExpertReview("today", languages, (script, id, language) => {
+    const run = spawnSync(process.execPath, [path.join(PROJECT_ROOT, "scripts", script), id], { cwd: PROJECT_ROOT, stdio: "inherit", env: languageEnvironment(language) });
+    if (run.status !== 0) throw Error(`${script} (${language}) exited ${run.status}`);
+  });
+  console.log(JSON.stringify(result, null, 2));
+  process.exit(result.stage === "ready-for-review" ? 0 : 1);
+}
 if (input === "today") {
   try {
     resolved = resolveTodayVideo(await readJson(CALENDAR_PATH), new Date(), { confirmedPublishedEpisodeIds: confirmedPublishedInAllLanguages(languages) });

@@ -63,3 +63,11 @@ test("from its date the illustrated-glass format is required for every lesson be
   assert.equal(validateLessonPresentation(before, rule).actionCount, 23, "earlier lessons are unchanged");
   assert.throws(() => validateLessonPresentation(draft, {...rule, illustratedFormat: "other"}), /illustrated format/);
 });
+
+test("preserves explicitly varied non-CTA captionStyleId values for CTA-free serial parts", () => {
+  const noCta = applyLessonPresentationDefault({
+    id: "serial-part-1", date: "2026-12-12",
+    scenes: [{id: "hook", kind: "hook", captionStyleId: "highlight"}, {id: "answer", kind: "answer", captionStyleId: "pill"}],
+  }, policy);
+  assert.deepEqual(noCta.scenes.map(s => s.captionStyleId), ["highlight", "pill"]);
+});

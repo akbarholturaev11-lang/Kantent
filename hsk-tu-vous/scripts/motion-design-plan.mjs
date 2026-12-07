@@ -84,7 +84,10 @@ export function resolveMotionBeats(scene, captions, fps = 30, locale = "ru-RU") 
       for(let j=i;j<words.length && combined.length<cue.length;j++) {
         if(j>i && words[j].startMs-words[j-1].endMs>400) break;
         combined=combined.concat(normalize(words[j].text, locale));
-        if(same(combined,cue)) matches.push({first:words[i],last:words[j],captionIndex:captions.indexOf(words[i])});
+        if(combined.length>=cue.length && same(combined.slice(0, cue.length),cue)) {
+          matches.push({first:words[i],last:words[j],captionIndex:captions.indexOf(words[i])});
+          break;
+        }
       }
     }
     const occurrence = beat.cueOccurrence;

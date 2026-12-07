@@ -15,8 +15,9 @@ function timedCue(episode, sceneId, cueText) {
       !Number.isFinite(w.endMs) || w.endMs<=w.startMs))
     throw Error(sceneId+": exact single-word timed captions required for storytelling");
   const matches=[];
+  const tokenMatches=(actual,expected,isLast)=>actual===expected||(isLast&&/^[\p{L}\p{M}\p{N}]+[-‐‑]/u.test(actual)&&actual.split(/[-‐‑]/u)[0]===expected);
   for(let i=0;i<=words.length-cue.length;i++){
-    if(cue.every((word,j)=>words[i+j].parts[0]===word))
+    if(cue.every((word,j)=>tokenMatches(words[i+j].parts[0],word,j===cue.length-1)))
       matches.push({startMs:words[i].startMs,endMs:words[i+cue.length-1].endMs});
   }
   if(matches.length!==1) throw Error(sceneId+": narrative cue timing missing or ambiguous ("+matches.length+")");

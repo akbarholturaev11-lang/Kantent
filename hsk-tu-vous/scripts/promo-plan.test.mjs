@@ -138,3 +138,10 @@ test('the CLI validates read-only and never produces voice, a render or publicat
   assert.equal(r.publicationAuthorized,false);
   assert.equal(fs.readFileSync(source,'utf8'),before);
 });
+
+test('live-event-active ads (with explicit date) require live-events + minimalist cover instead of legacy lesson-art',()=>{
+  const plan=reviewPromoPlan('speaking-cafe-example',{language:'ru',date:'2026-12-15'});
+  assert.equal(plan.structurallyValid,true);
+  assert.ok(plan.requiredBeforeMedia.some(item=>item.includes('content/live-events/speaking-cafe-example.ru.json')));
+  assert.ok(!plan.requiredBeforeMedia.some(item=>item.includes('realistic ad frame required')));
+});

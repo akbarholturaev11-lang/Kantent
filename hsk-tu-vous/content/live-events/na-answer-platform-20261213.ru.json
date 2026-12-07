@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "na-answer-platform-20261213",
+  "language": "ru-RU",
+  "lessonTextHash": "944403017e4f101b9579ffe1bbb6e3f65f8a0bcf50ca02faa5018942505963bd",
+  "cover": {
+    "kicker": "Без ротика 口 смысл уже другой",
+    "title": "ВОТ ТОТ САМЫЙ!",
+    "hanzi": [
+      "那",
+      "✕ 哪"
+    ],
+    "badIndex": 1,
+    "mood": "green",
+    "cast": {
+      "id": "panda",
+      "mood": "celebrate"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "train",
+      "badge": "часть 2"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Кролик",
+        "mood": "green",
+        "headline": "那个！ Это не вопрос, а «вон тот!»",
+        "highlight": "вон",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "call": true,
+          "ring": true,
+          "caller": "Кролик: 那个！"
+        },
+        "steps": [
+          {
+            "cue": "без",
+            "set": {
+              "state": "correct",
+              "badge": "那 nà — без 口"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "correct"
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Запомни",
+        "mood": "blue",
+        "headline": "哪 спрашивает — 那 показывает",
+        "highlight": "показывает",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "哪",
+            "label": "nǎ · который?"
+          },
+          "right": {
+            "hanzi": "那",
+            "label": "nà · вон тот!"
+          }
+        },
+        "steps": [
+          {
+            "cue": "показывает",
+            "set": {
+              "glow": "right"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "example": [
+      {
+        "cue": "В",
+        "mood": "dark",
+        "headline": "哪个？ → 那个！",
+        "highlight": "那个",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "count": 1,
+          "typing": true,
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "哪个？",
+              "pinyin": "nǎge? (какой?)"
+            },
+            {
+              "side": "right",
+              "cast": "rabbit",
+              "mood": "celebrate",
+              "text": "那个！",
+              "pinyin": "nàge! (вот тот!)"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "вот",
+            "set": {
+              "count": 2,
+              "typing": false
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Панда",
+        "mood": "brand",
+        "headline": "Кого они встречают на конечной?",
+        "highlight": "Кого",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "train",
+          "state": "fixed",
+          "badge": "那个车 ✓"
+        },
+        "steps": [
+          {
+            "cue": "кого",
+            "set": {
+              "badge": "На конечной…"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        }
+      }
+    ]
+  },
+  "cta": []
+}

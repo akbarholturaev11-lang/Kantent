@@ -52,3 +52,8 @@ test("fail if answer appears before later learner question",()=>{
   e.storytelling.reHooks[0].payoffCueText="Можно сказать";
   assert.throws(()=>validateStorytellingWordTiming(e,policy),/overlap|before/);
 });
+test("matches a cue whose final word carries a Tajik hyphenated particle",()=>{
+  const e=sample();
+  e.captions[1].text="сказать-то";
+  assert.equal(validateStorytellingWordTiming(e,policy).firstPayoff.endMs,1000);
+});

@@ -22,7 +22,11 @@ import { assignmentFor, readExperimentsIfPresent } from "./experiments.mjs";
 import { readDiscoveryWeek } from "./viral-plan.mjs";
 import {planExpertSlots,reserveExpertSlot} from "./expert-schedule.mjs";
 import {assertExpertDuplicateSchedule} from "./expert-publication.mjs";
+import {inspectExpertWeeklyReadiness,splitExpertLanguages} from "./today-formats.mjs";
+import {seriesPartWithoutCta} from "./cta-endings.mjs";
 import {sharedPrivateMessageProductionEnabled} from "./platform-cta.mjs";
+import {liveEventActive} from "./live-event-plan.mjs";
+import {isWhisperSttAvailable} from "./whisper-stt.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
@@ -156,6 +160,10 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
   if(registry.schemaVersion!==1||!Array.isArray(registry.records))throw Error("Invalid weekly publication ledger; reconcile before planning");
   const ledger=registry.records;
   const experiments = readExperimentsIfPresent(root);
+  const visualSystem = tryJson(path.join(root, "content", "visual-system.json"));
+  const livePolicy = visualSystem?.liveEventMotion?.enabled ? visualSystem.liveEventMotion : null;
+  const ruCtaLab = tryJson(path.join(root, "content", "cta-lab.json"));
+  const whisperAvailable = isWhisperSttAvailable();
   const dates = Array.from({ length: 7 }, (_, i) => addCalendarDays(weekStart, i));
   const days = dates.map((date) => {
     const items = calendar.items.filter((item) => item.date === date);
@@ -164,9 +172,13 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
     return { date, weekday: calendarWeekday(date), items: items.map((item) => {
       const readiness = inspectDraftReadiness(root, item);
       const arm = experiments ? assignmentFor(experiments, item) : null;
+      const liveActive = Boolean(livePolicy && liveEventActive({ ...item, kind: contentTypeOf(item) }, livePolicy));
+      const noCta = Boolean(ruCtaLab && seriesPartWithoutCta(ruCtaLab, { contentType: contentTypeOf(item), date }));
       return { id: item.id, type: contentTypeOf(item), series: item.series ?? null, experiment: arm,
+        liveEventActive: liveActive, ...(noCta ? { noCta: true } : {}),
         sourceReady: readiness.ready, sourceReason: readiness.reason ?? null,
         languages: Object.fromEntries(languages.map((language) => {
+          const liveTrack = liveActive ? tryJson(path.join(root, "content", "live-events", `${item.id}.${language}.json`)) : null;
           const targets = Object.entries(destinations[language]?.platforms ?? {}).map(([platform, spec]) => {
             const dir = packageDir(root, item.id, language, platform);
             const scheduled = ledger.find((r) => r.content?.id === item.id && r.content?.language === language && r.platform === platform && r.accountId===spec.verifiedAccountId);
@@ -183,13 +195,20 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
               coverReady, coverBlocker, coverSha256:scheduled?.coverSha256??null, coverDelivery:scheduled?.coverDelivery??null,
               zernioPostId: scheduled?.zernioPostId ?? null };
           });
-          return [language, { stage: tryJson(path.join(root, "review", item.id, "languages-status.json"))?.variants?.[language]?.stage ?? null, targets }];
+          return [language, {
+            stage: tryJson(path.join(root, "review", item.id, "languages-status.json"))?.variants?.[language]?.stage ?? null,
+            stt: language === "ru" && whisperAvailable ? "whisper" : "gemini",
+            ...(liveActive ? { liveEvents: { active: true, trackAuthored: Boolean(liveTrack), coverAuthored: Boolean(liveTrack?.cover?.title) } } : {}),
+            targets,
+          }];
         })) };
     }) };
   });
   const discoveryWeek=readDiscoveryWeek({projectRoot:root,calendar,today:addCalendarDays(weekStart,-1),now});
-  const expert=calendar.expertQueue?planExpertSlots({calendar,policy:readJson(path.join(root,"content","creative-formats.json")).expertPolicy,autopilot,destinations,languages,dates,ledger,schedule:scheduledFor,now:now.valueOf()}):null;
-  return { weekStart, weekEnd: dates[6], days, ...(discoveryWeek?{discoveryWeek}:{}), ...(expert?{expert}:{} ),
+  const activeExpertLanguages=splitExpertLanguages(root,languages).active;
+  const expert=calendar.expertQueue&&activeExpertLanguages.length?planExpertSlots({calendar,policy:readJson(path.join(root,"content","creative-formats.json")).expertPolicy,autopilot,destinations,languages:activeExpertLanguages,dates,ledger,schedule:scheduledFor,now:now.valueOf()}):null;
+  const fourthFormat=calendar.expertQueue?inspectExpertWeeklyReadiness({root,calendar,autopilot}):null;
+  return { weekStart, weekEnd: dates[6], independentLanguages: true, stt: { ru: whisperAvailable ? "whisper" : "gemini", tg: "gemini" }, days, ...(discoveryWeek?{discoveryWeek}:{}), ...(expert?{expert}:{} ), ...(fourthFormat?{fourthFormat}:{} ),
     expertDuplicates:expertDuplicateProposals({records:ledger,config:routeConfig.expertDuplicateDestinations,now:now.valueOf()}) };
 }
 
@@ -303,20 +322,24 @@ export function checkRepairBranch(root = ROOT) {
 }
 
 function printPlan(plan) {
-  console.log(`Week ${plan.weekStart} … ${plan.weekEnd}`);
+  console.log(`Week ${plan.weekStart} … ${plan.weekEnd} (RU/TG independent)`);
+  console.log(`STT: RU=${plan.stt?.ru ?? "gemini"}, TG=${plan.stt?.tg ?? "gemini"}`);
   const fallback = voiceFallbackReady();
   console.log(fallback.fallbackEnabled && fallback.openRouterKey
-    ? "Voice: Gemini first, OpenRouter fallback on quota (429) is configured."
+    ? "Voice: Gemini first (TG / uncached CTA), OpenRouter fallback on quota (429) is configured."
     : "WARNING: OpenRouter voice fallback is NOT configured (HSK_AI_OPENROUTER_FALLBACK_ENABLED=true + OPENROUTER_API_KEY) — a Gemini quota stop will wait for the reset.");
   for(const row of plan.expertDuplicates??[])console.log("Expert secondary "+row.platform+" "+row.contentId+" "+row.scheduledFor+" ("+row.delayHours+"h; "+row.stage+")");
   for(const row of plan.expert?.proposals??[])console.log("Expert proposal only (not authorized): "+row.date+" "+(row.contentId??row.stage));
+  if(plan.fourthFormat){const f=plan.fourthFormat;console.log(`Fourth format (expert, ${f.approvalMode}): ${f.nextItemId??"none"} | RU ${f.ru.voiceStatus}/${f.ru.reviewStage??"unprepared"} live=${f.ru.liveEventAuthored?"✓":"missing"} cover=${f.ru.coverAuthored?"✓":"missing"} | TJ ${f.tg.paused?"paused":f.tg.voiceStatus}`);}
   for(const slot of plan.discoveryWeek?.slots??[])if(slot.contentType==='lesson')console.log('Discovery ('+plan.discoveryWeek.mode+') '+slot.date+': '+slot.action+' '+(slot.discoveryFormatId??''));
   for (const day of plan.days) {
     if (day.missing) { console.log(`${day.date} ${day.weekday}: NO calendar item (expected ${day.expected?.contentType ?? "?"}) — author it first`); continue; }
     for (const item of day.items) {
-      console.log(`${day.date} ${day.weekday}: ${item.id} [${item.type}${item.experiment ? ` ${item.experiment.experimentId}/${item.experiment.arm}` : ""}] source ${item.sourceReady ? "ready" : `NOT ready (${item.sourceReason})`}`);
-      for (const [language, info] of Object.entries(item.languages))
-        console.log(`   ${language} stage=${info.stage ?? "—"}: ` + info.targets.map((t) => `${t.platform}${t.auto ? "" : "(manual)"}${t.zernioPostId ? "✓" : t.video ? (t.coverReady ? "▶" : "[cover-blocked]") : ""}@${t.scheduledFor.slice(11, 16)}`).join(" "));
+      console.log(`${day.date} ${day.weekday}: ${item.id} [${item.type}${item.liveEventActive ? " live-event" : ""}${item.noCta ? " no-cta" : ""}${item.experiment ? ` ${item.experiment.experimentId}/${item.experiment.arm}` : ""}] source ${item.sourceReady ? "ready" : `NOT ready (${item.sourceReason})`}`);
+      for (const [language, info] of Object.entries(item.languages)) {
+        const liveLabel = info.liveEvents?.active ? (info.liveEvents.trackAuthored && info.liveEvents.coverAuthored ? " live+cover✓" : " live/cover-MISSING") : "";
+        console.log(`   ${language} stage=${info.stage ?? "—"}${liveLabel}: ` + info.targets.map((t) => `${t.platform}${t.auto ? "" : "(manual)"}${t.zernioPostId ? "✓" : t.video ? (t.coverReady ? "▶" : "[cover-blocked]") : ""}@${t.scheduledFor.slice(11, 16)}`).join(" "));
+      }
     }
   }
 }
@@ -355,6 +378,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       const body = postJson({ date, language, platform });
       fs.writeFileSync(out, JSON.stringify(body, null, 1));
       console.log(`${out}: ${language}/${platform} ${body.scheduledFor}`);
-    } else throw Error("usage: plan [--week-start YYYY-MM-DD] [--json] | repair-check | expert-duplicates | shared-approval-intent <date> <language> | post-json <date> <language> <platform> <out.json>");
+    } else throw Error("usage: plan [--week-start YYYY-MM-DD] [--json] | repair-check | expert-duplicates | expert-reservation <id> <date> <verified-evidence.json> | shared-approval-intent <date> <language> | post-json <date> <language> <platform> <out.json>");
   } catch (error) { console.error(`AUTOPILOT: ${error.message}`); process.exitCode = 1; }
 }

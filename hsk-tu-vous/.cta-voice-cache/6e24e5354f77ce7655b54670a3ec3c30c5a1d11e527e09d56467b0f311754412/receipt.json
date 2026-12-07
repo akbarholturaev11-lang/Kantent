@@ -1,0 +1,15 @@
+{
+  "key": "6e24e5354f77ce7655b54670a3ec3c30c5a1d11e527e09d56467b0f311754412",
+  "audioSha256": "10f9301815badf78e9bda8e268cfffd8c81cdf1ce01175a2fa60295431f5ca4e",
+  "wordsSha256": "edfe8022b35808ebaa0f22ca7c03f0b35911135bb6e433558d9e75babc275c1a",
+  "captionsSha256": "863a157315f40f0510d37e7215533ceb1b48a650bcd1a293e6393e5b1f30ff26",
+  "text": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+  "locale": "tg-TJ",
+  "profileId": "tg-gemini-kore-v1",
+  "transport": "gemini-direct",
+  "source": {
+    "episodeId": "zhengzai-reading-20261127",
+    "startMs": 0,
+    "wavSha256": "8dd3d615cc1e8d64f126644b0a7787c81b0c15da16edcd18f236efee673ebe68"
+  }
+}
