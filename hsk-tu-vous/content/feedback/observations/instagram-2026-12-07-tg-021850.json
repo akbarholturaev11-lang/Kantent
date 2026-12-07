@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "description": "Changed verified lifetime metrics; not fixed-window observations",
+  "collection": {
+    "collectedAt": "2026-12-07T02:18:50.134Z"
+  },
+  "observations": [
+    {
+      "platform": "instagram",
+      "platformPostId": "17981293500140759",
+      "accountId": "6ae0f16205fd6f5357f8503d",
+      "accountUsername": "hskai.apptj",
+      "locale": "tg",
+      "publishedAt": "2026-11-28T11:02:22.423Z",
+      "observedAt": "2026-12-07T02:18:50.134Z",
+      "collectedAt": "2026-12-07T02:18:50.134Z",
+      "window": "lifetime",
+      "postUrl": "https://www.instagram.com/reel/DgSGV_1xO88/",
+      "episodeId": "ticket-counter-zhang-20261128",
+      "contentType": "series-part",
+      "content": {
+        "id": "ticket-counter-zhang-20261128",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "47f756babb43fa65f5a9d462a4d19e905abc0c2b0e361a3a3dec3a04752b6198",
+        "series": {
+          "id": "class-tickets-night-show-20261128",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "videoSha256": "79c40a52957668284875e34b24a97d0a8366d1233253cc4a4fd6f8a9c1f6a9d0",
+      "series": {
+        "id": "class-tickets-night-show-20261128",
+        "part": 1,
+        "totalParts": 2
+      },
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b04639b2322b2998be7a2c0",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 283,
+        "reach": 164,
+        "likes": 6,
+        "comments": 1,
+        "saves": 4,
+        "shares": 0,
+        "follows": null,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": null
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio",
+        "endpoint": "get_post_analytics",
+        "accountId": "6ae0f16205fd6f5357f8503d",
+        "syncedAt": "2026-12-06T23:39:56.734Z",
+        "syncedAtScope": "platform-dashboard-watermark-not-per-post",
+        "dashboardDataAsOf": "2026-12-06T23:39:56.734Z",
+        "providerMetricUpdatedAt": null,
+        "syncStatus": "synced",
+        "sourceUrl": "https://www.instagram.com/reel/DgSGV_1xO88/",
+        "windowEvidence": null,
+        "query": {
+          "post_id": "6b04639b2322b2998be7a2c0"
+        },
+        "attribution": "exact approved ledger + authenticated per-post analytics"
+      }
+    }
+  ]
+}
