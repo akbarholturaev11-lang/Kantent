@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "description": "Changed verified lifetime metrics; not fixed-window observations",
+  "collection": {
+    "collectedAt": "2026-12-07T02:18:50.134Z"
+  },
+  "observations": [
+    {
+      "platform": "tiktok",
+      "platformPostId": "7712835519259921684",
+      "accountId": "6ae16327a2845fbdb07e5ccb",
+      "accountUsername": "hskai.app",
+      "locale": "ru",
+      "publishedAt": "2026-11-27T13:01:04.038Z",
+      "observedAt": "2026-12-07T02:18:50.134Z",
+      "collectedAt": "2026-12-07T02:18:50.134Z",
+      "window": "lifetime",
+      "postUrl": "https://www.tiktok.com/@hskai.app/video/7712835519259921684",
+      "episodeId": "zhengzai-reading-20261127",
+      "contentType": "lesson",
+      "content": {
+        "id": "zhengzai-reading-20261127",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "fadda22339886fa6674e78ca91b4c4aa55e7de95cc9f7ff741ea6a9ae1bf5f21"
+      },
+      "videoSha256": "656912f1040ab2221f4e56e9438fa14caf0b03f1d348e8b4d76e6ee982917830",
+      "series": null,
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b04127bdaa125a24873e239",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 551,
+        "reach": 550,
+        "likes": 37,
+        "comments": 2,
+        "saves": 8,
+        "shares": 3,
+        "follows": null,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": null
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio",
+        "endpoint": "get_post_analytics",
+        "accountId": "6ae16327a2845fbdb07e5ccb",
+        "syncedAt": "2026-12-06T23:51:41.912Z",
+        "syncedAtScope": "platform-dashboard-watermark-not-per-post",
+        "dashboardDataAsOf": "2026-12-06T23:51:41.912Z",
+        "providerMetricUpdatedAt": null,
+        "syncStatus": "synced",
+        "sourceUrl": "https://www.tiktok.com/@hskai.app/video/7712835519259921684",
+        "windowEvidence": null,
+        "query": {
+          "post_id": "6b04127bdaa125a24873e239"
+        },
+        "attribution": "exact approved ledger + authenticated per-post analytics"
+      }
+    },
+    {
+      "platform": "tiktok",
+      "platformPostId": "7712093384931904820",
+      "accountId": "6ae16327a2845fbdb07e5ccb",
+      "accountUsername": "hskai.app",
+      "locale": "ru",
+      "publishedAt": "2026-11-25T13:01:27.291Z",
+      "observedAt": "2026-12-07T02:18:50.134Z",
+      "collectedAt": "2026-12-07T02:18:50.134Z",
+      "window": "lifetime",
+      "postUrl": "https://www.tiktok.com/@hskai.app/video/7712093384931904820",
+      "episodeId": "le-buy-books-20261125",
+      "contentType": "lesson",
+      "content": {
+        "id": "le-buy-books-20261125",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "dc7538620963b34ba1cb2e4498515e4cff9214d3a22f0d71d5a221e33ffab36f"
+      },
+      "videoSha256": "1ece3abf62aa423937910acf6d6d6be566edbc70007121e5f80a7b95a97591fd",
+      "series": null,
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b0401387ac821a16ac57a90",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 373,
+        "reach": 373,
+        "likes": 31,
+        "comments": 11,
+        "saves": 10,
+        "shares": 1,
+        "follows": null,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": null
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio",
+        "endpoint": "get_post_analytics",
+        "accountId": "6ae16327a2845fbdb07e5ccb",
+        "syncedAt": "2026-12-06T23:51:41.912Z",
+        "syncedAtScope": "platform-dashboard-watermark-not-per-post",
+        "dashboardDataAsOf": "2026-12-06T23:51:41.912Z",
+        "providerMetricUpdatedAt": null,
+        "syncStatus": "synced",
+        "sourceUrl": "https://www.tiktok.com/@hskai.app/video/7712093384931904820",
+        "windowEvidence": null,
+        "query": {
+          "post_id": "6b0401387ac821a16ac57a90"
+        },
+        "attribution": "exact approved ledger + authenticated per-post analytics"
+      }
+    }
+  ]
+}
