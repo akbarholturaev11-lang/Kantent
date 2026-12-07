@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "description": "2026-12-07 verified lifetime publication readback; dashboard watermark not post sync or exact 24h/7d",
+  "collection": {
+    "collectedAt": "2026-12-07T02:07:58.478Z"
+  },
+  "observations": [
+    {
+      "platform": "youtube",
+      "platformPostId": "W6A3Vm-m_z0",
+      "accountId": "6ae160123787e4c71b522d64",
+      "accountUsername": "hskai.app-tj",
+      "locale": "tg",
+      "publishedAt": "2026-12-06T11:00:00.000Z",
+      "observedAt": "2026-12-07T02:07:58.478Z",
+      "collectedAt": "2026-12-07T02:07:58.478Z",
+      "window": "lifetime",
+      "postUrl": "https://www.youtube.com/watch?v=W6A3Vm-m_z0",
+      "episodeId": "zai-ni-nar-bag-return-20261206",
+      "contentType": "series-part",
+      "content": {
+        "id": "zai-ni-nar-bag-return-20261206",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "d6260bc475f1dccad6673d5ce7b52975f5b877eb3ebf69bf3f646a934104ef84",
+        "series": {
+          "id": "metro-bag-mystery-20261205",
+          "part": 2,
+          "totalParts": 2
+        }
+      },
+      "videoSha256": "8d686c6996f7e5d1301bc3e88f25fba0230018632318af7d0284be436c69910e",
+      "series": {
+        "id": "metro-bag-mystery-20261205",
+        "part": 2,
+        "totalParts": 2
+      },
+      "hookFormat": null,
+      "hskLevel": null,
+      "effectStyle": null,
+      "creativeFormatId": null,
+      "storytellingPattern": null,
+      "zernioPostId": "6b0c5c503e6debf5efdf4f1e",
+      "mediaType": "video",
+      "metricUnits": {
+        "views": "count",
+        "reach": "accounts",
+        "likes": "count",
+        "comments": "count",
+        "saves": "count",
+        "shares": "count",
+        "follows": "count",
+        "avgWatchMs": "milliseconds",
+        "skipRatePercent": "percent",
+        "durationSeconds": "seconds"
+      },
+      "metrics": {
+        "views": 0,
+        "reach": null,
+        "likes": 0,
+        "comments": 0,
+        "saves": null,
+        "shares": null,
+        "follows": null,
+        "avgWatchMs": null,
+        "skipRatePercent": null,
+        "durationSeconds": null
+      },
+      "source": {
+        "provider": "Zernio",
+        "connector": "Zernio",
+        "endpoint": "get_post_analytics",
+        "accountId": "6ae160123787e4c71b522d64",
+        "syncedAt": "2026-12-06T22:27:44.583Z",
+        "syncedAtScope": "platform-dashboard-watermark-not-per-post",
+        "dashboardDataAsOf": "2026-12-06T22:27:44.583Z",
+        "providerMetricUpdatedAt": null,
+        "syncStatus": "synced",
+        "sourceUrl": "https://www.youtube.com/watch?v=W6A3Vm-m_z0",
+        "windowEvidence": null,
+        "query": {
+          "post_id": "6b0c5c503e6debf5efdf4f1e"
+        },
+        "attribution": "exact approved ledger + authenticated get_post and native account-post permalink; video/source hashes"
+      }
+    }
+  ]
+}
