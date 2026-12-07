@@ -3640,6 +3640,255 @@
         }
       },
       "platformPostUrl": "https://www.instagram.com/reel/DgmsrTDggmb/"
+    },
+    {
+      "content": {
+        "id": "duibuqi-meiguanxi-cafe-20261207",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "4fd9b3f4d48dee3b9307ee485e993876bb241c0f8cb91aaecca8aadbffa7e8e7"
+      },
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai_app",
+      "zernioPostId": "6b16f1934a19d0f039a8f19d",
+      "platformPostId": "TM7xBkwtA4I",
+      "status": "published",
+      "videoSha256": "639bc41d4298f0f201a017adff37979ea045cd193c54d9bed470b3e4518f9f85",
+      "approvedVideoSha256": "639bc41d4298f0f201a017adff37979ea045cd193c54d9bed470b3e4518f9f85",
+      "approvedAt": "2026-12-07T17:47:48.266Z",
+      "verifiedAt": "2026-12-07T17:49:18.403Z",
+      "scheduledFor": null,
+      "publishedAt": "2026-12-07T17:49:17.940Z",
+      "ctaExperimentId": "duibuqi-meiguanxi-cafe-20261207-youtube-cta-v1",
+      "postPreviewSha256": "738a0cc8daa2203d7561679dad8bcb31ff9640e97a2fc13bcad2a81101239ccd",
+      "coverSha256": "256d6248d62929d301ef8dc871defe3558edf4e0b4699503983ece07bda9c9ce",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "duibuqi-meiguanxi-cafe-20261207-ru-hook-v1",
+        "hookFormat": "contrast",
+        "hookText": "Тебе говорят 谢谢 — ты отвечаешь 不客气. А если говорят 对不起? Здесь 不客气 не подойдёт.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "fd43f0766c8777888a40cec0d72642f4de5b840302115429bcb5bdeebbb4f242",
+        "discoveryFormatId": "visual-contrast",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "problem-fix"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "11310c37044e268e29d39902",
+        "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0"
+      }
+    },
+    {
+      "content": {
+        "id": "lookalike-hanzi-sign-20261208",
+        "type": "advertisement",
+        "language": "ru",
+        "sourceHash": "97359dfc118190548898812b2a08816bbfcdfeefa4f99fd39ef10bbb445ae1c5"
+      },
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b16f40ef65091ec8c8faff8",
+      "platformPostId": "18182636950446140",
+      "status": "published",
+      "videoSha256": "bfcae58c9d215fd1adf2b1a152e1d1cc88ba10454802bc9d3c82dfcbaf804d98",
+      "approvedVideoSha256": "bfcae58c9d215fd1adf2b1a152e1d1cc88ba10454802bc9d3c82dfcbaf804d98",
+      "approvedAt": "2026-12-07T17:58:24.477Z",
+      "verifiedAt": "2026-12-07T18:00:35.834Z",
+      "scheduledFor": null,
+      "publishedAt": "2026-12-07T18:00:33.221Z",
+      "ctaExperimentId": "lookalike-hanzi-sign-20261208-ad-v25-20261207",
+      "postPreviewSha256": "1e1eb3df0eea3ed4abc7adf46af2c1c42fcc22bb6ac7990c0e1275a937a0295d",
+      "coverSha256": "5f4ae4b43cd1f888e2f824123836931a9e0e9260d8ee89e1164f6f8934a750b3",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Представь: видишь вывеску с похожими знаками — 鸟, 哭, 亮, 过. Открываешь HSK AI.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "eb31cf2f47e9fae27af82df6a1be6e97bf2f0c417b50b048b2a971162ea58517"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "eeb191c0ba3b9efc54130462",
+        "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0"
+      }
+    },
+    {
+      "content": {
+        "id": "lookalike-hanzi-sign-20261208",
+        "type": "advertisement",
+        "language": "ru",
+        "sourceHash": "97359dfc118190548898812b2a08816bbfcdfeefa4f99fd39ef10bbb445ae1c5"
+      },
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai_app",
+      "zernioPostId": "6b16f4ba721ea25d62916678",
+      "platformPostId": "ZxQtX4EFhVU",
+      "status": "published",
+      "videoSha256": "bfcae58c9d215fd1adf2b1a152e1d1cc88ba10454802bc9d3c82dfcbaf804d98",
+      "approvedVideoSha256": "bfcae58c9d215fd1adf2b1a152e1d1cc88ba10454802bc9d3c82dfcbaf804d98",
+      "approvedAt": "2026-12-07T18:00:54.776Z",
+      "verifiedAt": "2026-12-07T18:02:44.836Z",
+      "scheduledFor": null,
+      "publishedAt": "2026-12-07T18:02:43.367Z",
+      "ctaExperimentId": "lookalike-hanzi-sign-20261208-ad-v25-20261207",
+      "postPreviewSha256": "5f3fe8ddda34c489ae421e4bfd2c7bd12944e6b0b9281bbad2b063c4b4fdd89e",
+      "coverSha256": "5f4ae4b43cd1f888e2f824123836931a9e0e9260d8ee89e1164f6f8934a750b3",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Представь: видишь вывеску с похожими знаками — 鸟, 哭, 亮, 过. Открываешь HSK AI.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "eb31cf2f47e9fae27af82df6a1be6e97bf2f0c417b50b048b2a971162ea58517"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "6c2439be53d9de1cdfa9d70a",
+        "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0"
+      }
+    },
+    {
+      "content": {
+        "id": "lookalike-hanzi-sign-20261208",
+        "type": "advertisement",
+        "language": "ru",
+        "sourceHash": "97359dfc118190548898812b2a08816bbfcdfeefa4f99fd39ef10bbb445ae1c5"
+      },
+      "platform": "facebook",
+      "accountId": "6b145428ebb2edc0b5789da6",
+      "accountUsername": "HSK AI",
+      "zernioPostId": "6b16f528c8c5976daeda0641",
+      "platformPostId": "1862643614992074",
+      "status": "published",
+      "videoSha256": "bfcae58c9d215fd1adf2b1a152e1d1cc88ba10454802bc9d3c82dfcbaf804d98",
+      "approvedVideoSha256": "bfcae58c9d215fd1adf2b1a152e1d1cc88ba10454802bc9d3c82dfcbaf804d98",
+      "approvedAt": "2026-12-07T18:03:04.786Z",
+      "verifiedAt": "2026-12-07T18:04:33.567Z",
+      "scheduledFor": null,
+      "publishedAt": "2026-12-07T18:04:33.097Z",
+      "ctaExperimentId": "lookalike-hanzi-sign-20261208-ad-v25-20261207",
+      "postPreviewSha256": "75f7069ede6cb342b43cdeec9188c099667e932130a23ee56b4c0ec4264633ac",
+      "coverSha256": "5f4ae4b43cd1f888e2f824123836931a9e0e9260d8ee89e1164f6f8934a750b3",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Представь: видишь вывеску с похожими знаками — 鸟, 哭, 亮, 过. Открываешь HSK AI.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "eb31cf2f47e9fae27af82df6a1be6e97bf2f0c417b50b048b2a971162ea58517"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "8642fea20b1f1917466f2aa5",
+        "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0"
+      }
+    },
+    {
+      "content": {
+        "id": "lookalike-hanzi-sign-20261208",
+        "type": "advertisement",
+        "language": "tg",
+        "sourceHash": "f2642301673c66b203c4eb34694eadaaa96ae4f540c5ac521bc76084b9315f7d"
+      },
+      "platform": "instagram",
+      "accountId": "6ae0f16205fd6f5357f8503d",
+      "accountUsername": "hskai.tj",
+      "zernioPostId": "6b16f6e0b53e4b2f16cddb45",
+      "platformPostId": "17999809851061137",
+      "status": "published",
+      "videoSha256": "6c1074a51be4b5f2f7d7f8856b06d1dcea48c76b7081c6666818a1c6a77cd05c",
+      "approvedVideoSha256": "6c1074a51be4b5f2f7d7f8856b06d1dcea48c76b7081c6666818a1c6a77cd05c",
+      "approvedAt": "2026-12-07T18:09:51.363Z",
+      "verifiedAt": "2026-12-07T18:12:26.927Z",
+      "scheduledFor": null,
+      "publishedAt": "2026-12-07T18:12:25.776Z",
+      "ctaExperimentId": "lookalike-hanzi-sign-20261208-ad-v6-20261207",
+      "postPreviewSha256": "96a9a86eab4df4093a41d35bb46e2dab4686b1292278bdee2305acd51ff927fe",
+      "coverSha256": "e42085130e6dd422f29c4884fbc5ce6e04fdc08780ed36cc36975f6bda297cc2",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Тасаввур кун: дар лавҳа чор иероглифи монанд аст — 鸟, 哭, 亮, 过. HSK AI-ро мекушоӣ.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "3fb0a4259c6907ff9efd5e7f21e2b1e55573984b08743d9c296a6d7de951371c"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "48f4b33d30bf8caaa1e10ddb",
+        "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0"
+      }
+    },
+    {
+      "content": {
+        "id": "lookalike-hanzi-sign-20261208",
+        "type": "advertisement",
+        "language": "tg",
+        "sourceHash": "f2642301673c66b203c4eb34694eadaaa96ae4f540c5ac521bc76084b9315f7d"
+      },
+      "platform": "facebook",
+      "accountId": "6ae161de384955d3b3ff194b",
+      "accountUsername": "Akbarholturaev",
+      "zernioPostId": "6b16f7a84c4f4fa47da1bab2",
+      "platformPostId": "1521473109837918",
+      "status": "published",
+      "videoSha256": "6c1074a51be4b5f2f7d7f8856b06d1dcea48c76b7081c6666818a1c6a77cd05c",
+      "approvedVideoSha256": "6c1074a51be4b5f2f7d7f8856b06d1dcea48c76b7081c6666818a1c6a77cd05c",
+      "approvedAt": "2026-12-07T18:13:36.108Z",
+      "verifiedAt": "2026-12-07T18:15:15.118Z",
+      "scheduledFor": null,
+      "publishedAt": "2026-12-07T18:15:14.675Z",
+      "ctaExperimentId": "lookalike-hanzi-sign-20261208-ad-v6-20261207",
+      "postPreviewSha256": "5a104c253e0a851252fefb63a725d08845f9c21cfc5189bd6fa1193926f68916",
+      "coverSha256": "e42085130e6dd422f29c4884fbc5ce6e04fdc08780ed36cc36975f6bda297cc2",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Тасаввур кун: дар лавҳа чор иероглифи монанд аст — 鸟, 哭, 亮, 过. HSK AI-ро мекушоӣ.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "3fb0a4259c6907ff9efd5e7f21e2b1e55573984b08743d9c296a6d7de951371c"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "046cea58654edf83a0f952fb",
+        "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0"
+      }
     }
   ]
 }
