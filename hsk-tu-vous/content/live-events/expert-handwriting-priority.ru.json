@@ -1,112 +1,258 @@
 {
   "schemaVersion": 1,
   "episodeId": "expert-handwriting-priority",
-  "language": "ru",
-  "contentType": "expert",
-  "title": "Приоритет письма иероглифов",
-  "hook": "Не обязательно часами выписывать иероглифы!",
-  "layout": {
-    "canvas": "portrait-1080x1920",
-    "stageZone": "bottom-safe",
-    "captionZone": "center",
-    "maxSimultaneousOverlays": 2
-  },
+  "language": "ru-RU",
+  "lessonTextHash": "0b5fa02b647664d1f9d30f6e6b1a38c0f54d5c3d17eaac1aac1439a66403fe5e",
   "cover": {
-    "hookLine": "Хватит писать по 30 раз!",
-    "focusText": "Читать > Писать",
-    "focusSub": "узнавание и речь",
-    "layout": "split-mascot-stage",
-    "stage": {
-      "kind": "compare-card",
-      "left": "20× в тетради",
-      "right": "4× в фразах",
-      "badge": "Быстрее результат"
+    "kicker": "Хватит писать по 30 раз",
+    "title": "ЧИТАЙ, НЕ ЗУБРИ!",
+    "hanzi": [
+      "汉字"
+    ],
+    "mood": "blue",
+    "cast": {
+      "id": "panda",
+      "mood": "idle"
     },
-    "cast": [
+    "stage": {
+      "type": "object",
+      "kind": "book"
+    }
+  },
+  "scenes": {
+    "hook": [
       {
-        "asset": "panda-confused",
-        "pose": "thinking"
+        "cue": "Не",
+        "mood": "dark",
+        "headline": "Не обязательно часами выписывать иероглифы!",
+        "highlight": "часами",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book"
+        },
+        "steps": [
+          {
+            "cue": "выписывать",
+            "set": {
+              "state": "missing-x"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "idle",
+          "moods": [
+            {
+              "cue": "иероглифы",
+              "mood": "wrong"
+            }
+          ]
+        },
+        "detailAudit": {
+          "ownDetail": "handwriting-overload-hook",
+          "whyRelevant": "Opens with the exact hook challenging hours of rote character copying"
+        }
       }
     ],
-    "safeArea": "top-bottom-feed-safe"
+    "solution": [
+      {
+        "cue": "Многие",
+        "mood": "red",
+        "headline": "20–30 повторов в тетради",
+        "highlight": "двадцать-тридцать",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "汉字",
+          "pinyin": "hànzì",
+          "size": 260
+        },
+        "steps": [
+          {
+            "cue": "тетрадь",
+            "set": {
+              "state": "wrong",
+              "meaning": "рука устаёт",
+              "meaningTone": "bad"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "detailAudit": {
+          "ownDetail": "notebook-repetition-fatigue",
+          "whyRelevant": "Shows the fatigue of writing one character 20-30 times in a thick notebook"
+        }
+      },
+      {
+        "cue": "через",
+        "mood": "dark",
+        "headline": "Через неделю знак не узнаётся",
+        "highlight": "не",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "词 ?",
+          "pinyin": "не узнаётся",
+          "size": 250
+        },
+        "steps": [
+          {
+            "cue": "узнаётся",
+            "set": {
+              "state": "missing-x"
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Если",
+        "mood": "green",
+        "headline": "Тренируй узнавание и чтение",
+        "highlight": "узнавание",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "读·认",
+          "pinyin": "dú · rèn",
+          "size": 240
+        },
+        "steps": [
+          {
+            "cue": "предложении",
+            "set": {
+              "state": "correct",
+              "meaning": "слово в фразе",
+              "meaningTone": "good"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "detailAudit": {
+          "ownDetail": "recognition-and-sentence-use",
+          "whyRelevant": "Shifts focus to recognizing, reading, and using the word in a sentence"
+        }
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Сегодня",
+        "mood": "blue",
+        "headline": "Печатаем через пиньинь",
+        "highlight": "пиньинь",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "pīnyīn",
+          "pinyin": "телефон и ПК",
+          "size": 220
+        },
+        "steps": [
+          {
+            "cue": "глазами",
+            "set": {
+              "state": "correct",
+              "meaning": "узнавать глазами",
+              "meaningTone": "info"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "detailAudit": {
+          "ownDetail": "pinyin-typing-reality",
+          "whyRelevant": "Explains that phones and computers use pinyin input, so visual recognition matters most"
+        }
+      },
+      {
+        "cue": "Вместо",
+        "mood": "green",
+        "headline": "Прочитай в 3–4 предложениях",
+        "highlight": "трёх-четырёх",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我看书",
+          "pinyin": "wǒ kàn shū",
+          "size": 240
+        },
+        "steps": [
+          {
+            "cue": "вслух",
+            "set": {
+              "state": "correct",
+              "meaning": "проговори вслух",
+              "meaningTone": "good"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "detailAudit": {
+          "ownDetail": "three-four-sentences-aloud",
+          "whyRelevant": "Illustrates reading the character in 3-4 short sentences and saying it aloud"
+        }
+      },
+      {
+        "cue": "Письмо",
+        "mood": "dark",
+        "headline": "Письмо от руки — по своей цели",
+        "highlight": "экзамена",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "写字",
+          "pinyin": "xiězì · по задаче",
+          "size": 240
+        },
+        "steps": [
+          {
+            "cue": "работы",
+            "set": {
+              "state": "correct",
+              "meaning": "для экзамена или работы",
+              "meaningTone": "info"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "detailAudit": {
+          "ownDetail": "goal-driven-handwriting-close",
+          "whyRelevant": "Practical conclusion to learn handwriting only if needed for an exam or job"
+        }
+      }
+    ]
   },
-  "events": [
-    {
-      "id": "evt-hook",
-      "kind": "hook-title",
-      "cueText": "не обязательно часами",
-      "durationMs": 3200,
-      "headline": "Не обязательно часами выписывать иероглифы!",
-      "detailAudit": {
-        "ownDetail": "handwriting-overload-hook",
-        "whyRelevant": "Challenges the habit of spending hours copying single characters"
-      }
-    },
-    {
-      "id": "evt-notebook-trap",
-      "kind": "compare-card",
-      "cueText": "многие новички сразу",
-      "durationMs": 6000,
-      "leftTitle": "20–30 повторов",
-      "leftBody": "Рука устаёт, время уходит",
-      "rightTitle": "Через неделю",
-      "rightBody": "Знак в тексте не узнаётся",
-      "detailAudit": {
-        "ownDetail": "copying-vs-recognition-gap",
-        "whyRelevant": "Shows why rote copying doesn't build real reading recognition"
-      }
-    },
-    {
-      "id": "evt-goal-reading",
-      "kind": "callout",
-      "cueText": "если твоя цель",
-      "durationMs": 6000,
-      "title": "Цель — говорить и читать",
-      "subtitle": "Тренируй узнавание и слово в фразе",
-      "detailAudit": {
-        "ownDetail": "speaking-reading-priority",
-        "whyRelevant": "Redirects effort toward recognition, reading, and sentence usage"
-      }
-    },
-    {
-      "id": "evt-pinyin-typing",
-      "kind": "step-badge",
-      "cueText": "сегодня на телефоне",
-      "durationMs": 5500,
-      "badge": "Реальность",
-      "headline": "Печатаем через пиньинь",
-      "detailAudit": {
-        "ownDetail": "modern-pinyin-input",
-        "whyRelevant": "Points out that phones and computers use pinyin input, so visual recognition comes first"
-      }
-    },
-    {
-      "id": "evt-3-4-sentences",
-      "kind": "scene-card",
-      "cueText": "вместо того чтобы",
-      "durationMs": 6000,
-      "title": "Вместо строчек в тетради",
-      "bullets": [
-        "Прочитай в 3–4 фразах",
-        "Проговори вслух",
-        "Запомни звучание"
-      ],
-      "detailAudit": {
-        "ownDetail": "contextual-reading-routine",
-        "whyRelevant": "Gives the concrete 3-4 short sentences + aloud practice replacement"
-      }
-    },
-    {
-      "id": "evt-takeaway",
-      "kind": "takeaway-card",
-      "cueText": "письмо от руки",
-      "durationMs": 6000,
-      "headline": "Письмо от руки — по задаче",
-      "footer": "Если нужно для экзамена или работы",
-      "detailAudit": {
-        "ownDetail": "goal-based-handwriting-conclusion",
-        "whyRelevant": "Closes with practical advice to learn handwriting only when the goal requires it"
-      }
-    }
-  ]
+  "detailAudit": {
+    "auditedBy": "antigravity",
+    "trackHash": "ba07a8437fa1fba967c7b82192b6b8f37629f1a5bdac116af183c7e0ed36ce6c",
+    "events": [
+      {"ref": "hook#1", "says": "Не обязательно часами выписывать иероглифы!", "shows": "Книга и панда с отметкой ошибки на долгом переписывании", "fit": "exact"},
+      {"ref": "solution#1", "says": "Многие новички сразу заводят толстую тетрадь и по полчаса выводят один иероглиф по двадцать-тридцать раз подряд. Рука устаёт, время уходит, а", "shows": "Иероглиф 汉字 с ошибкой и уставшей пандой", "fit": "exact"},
+      {"ref": "solution#2", "says": "через неделю в реальном тексте этот же знак всё равно не узнаётся.", "shows": "Иероглиф 词? («не узнаётся»)", "fit": "exact"},
+      {"ref": "solution#3", "says": "Если твоя цель — говорить и читать, вместо двадцати повторов каждого иероглифа тренируй узнавание, чтение и употребление слова в предложении.", "shows": "Иероглифы 读·认 с зелёным подтверждением «слово в фразе»", "fit": "exact"},
+      {"ref": "takeaway#1", "says": "Сегодня на телефоне и компьютере мы всё равно печатаем через пиньинь, поэтому главное — мгновенно узнавать знак глазами и знать, как он звучит в фразе.", "shows": "Пиньинь pīnyīn для телефона и ПК — узнавать глазами", "fit": "exact"},
+      {"ref": "takeaway#2", "says": "Вместо того чтобы исписывать строчки одним символом, прочитай его в трёх-четырёх коротких предложениях и проговори вслух.", "shows": "Короткая фраза 我看书 (wǒ kàn shū) для чтения вслух", "fit": "exact"},
+      {"ref": "takeaway#3", "says": "Письмо от руки изучай в соответствии со своей целью, если оно нужно именно для экзамена или работы.", "shows": "Иероглиф 写字 (xiězì) — по задаче для экзамена или работы", "fit": "exact"}
+    ]
+  }
 }
