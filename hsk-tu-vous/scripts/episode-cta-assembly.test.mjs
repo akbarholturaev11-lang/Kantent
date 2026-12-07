@@ -96,8 +96,8 @@ test("approved TikTok local draft stays separate with owner-authorized destinati
   assert.equal(assembled.ctaPlatform, "youtube");
   const scene = assembled.scenes.find((item) => item.kind === "cta");
   assert.equal(scene.narration, lab.offer.canonicalRussian);
-  assert.equal(scene.visualBeats[1].screenImage, "cta/youtube-telegram-profile.jpg");
-  assert.equal(scene.visualBeats[2].screenImage, "cta/youtube-open-link-browser.jpg");
+  assert.equal(scene.visualBeats[2].screenImage, "cta/youtube-telegram-profile.jpg");
+  assert.equal(scene.visualBeats[3].screenImage, "cta/youtube-open-link-browser.jpg");
   assert.equal(validateCtaEpisode(assembled, lab, { requireRegistration: false }).errors
     .some((error) => error.includes("CTA visuals")), false);
 });

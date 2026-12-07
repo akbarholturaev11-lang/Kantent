@@ -197,10 +197,13 @@ await writeJson(filePath,episode); await writeStatus(id,{stage:'voice-script-rea
             sceneId: cta.id,
             narration: lab.offer.canonicalRussian,
             visualBeats: [
+              // Owner 2026-12-07: the canonical offer says «сюда» three times;
+              // the second and third point at the owner-supplied screenshots.
               { hero: "HSK AI", syncCueText: "Попробуй" },
-              { hero: "ПРОФИЛЬ", screenImage: "cta/instagram-profile.png", syncCueText: "Зайди" },
-              { hero: "ССЫЛКА", screenImage: "cta/instagram-links.png", syncCueText: "Открой" },
-              { hero: "СКАЧАТЬ", screenImage: "cta/website-download.png", syncCueText: "скачай" },
+              { hero: "СЮДА", syncCueText: "сюда" },
+              { hero: "СЮДА", screenImage: "cta/instagram-profile.png", syncCueText: "сюда" },
+              { hero: "СЮДА", screenImage: "cta/instagram-links.png", syncCueText: "сюда" },
+              { hero: "HSK AI", syncCueText: "учи" },
             ],
           },
         ],
@@ -291,7 +294,7 @@ await writeJson(filePath,episode); await writeStatus(id,{stage:'voice-script-rea
           acknowledgedCorrectionIds: active,
           supersedes: "smoke-cta-v1",
         }, true),
-        /profile, profile links/,
+        /second and third spoken «here»/,
       );
       const repaired = await call("update_production_plan", {
         date: item.date,
@@ -299,10 +302,13 @@ await writeJson(filePath,episode); await writeStatus(id,{stage:'voice-script-rea
           {
             sceneId: cta.id,
             visualBeats: [
+              // Owner 2026-12-07: the canonical offer says «сюда» three times;
+              // the second and third point at the owner-supplied screenshots.
               { hero: "HSK AI", syncCueText: "Попробуй" },
-              { hero: "ПРОФИЛЬ", screenImage: "cta/instagram-profile.png", syncCueText: "Зайди" },
-              { hero: "ССЫЛКА", screenImage: "cta/instagram-links.png", syncCueText: "Открой" },
-              { hero: "СКАЧАТЬ", screenImage: "cta/website-download.png", syncCueText: "скачай" },
+              { hero: "СЮДА", syncCueText: "сюда" },
+              { hero: "СЮДА", screenImage: "cta/instagram-profile.png", syncCueText: "сюда" },
+              { hero: "СЮДА", screenImage: "cta/instagram-links.png", syncCueText: "сюда" },
+              { hero: "HSK AI", syncCueText: "учи" },
             ],
           },
         ],
@@ -329,7 +335,7 @@ await writeJson(filePath,episode); await writeStatus(id,{stage:'voice-script-rea
       assert.equal(measured.readback.downloads, null);
       assert.equal(
         measured.readback.experimentSnapshot.copySnapshot.scenes[0]
-          .visualBeats[1].screenImage,
+          .visualBeats[2].screenImage,
         "cta/instagram-profile.png",
       );
       assert.match(
@@ -445,12 +451,12 @@ await writeJson(filePath,episode); await writeStatus(id,{stage:'voice-script-rea
       assert.equal(snapshot.experiments.length, 2);
       assert.equal(snapshot.corrections.at(-1).ownerWording, exact);
       assert.equal(
-        snapshot.experiments[0].copySnapshot.scenes[0].visualBeats[1]
+        snapshot.experiments[0].copySnapshot.scenes[0].visualBeats[2]
           .screenImage,
         "cta/instagram-profile.png",
       );
       assert.equal(
-        snapshot.experiments[1].copySnapshot.scenes[0].visualBeats[1]
+        snapshot.experiments[1].copySnapshot.scenes[0].visualBeats[2]
           .screenImage,
         "cta/instagram-profile.png",
       );

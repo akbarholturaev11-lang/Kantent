@@ -37,6 +37,9 @@ import type { CueTimeline } from "../scripts/cue-timeline.mjs";
 import { CinematicStoryScene, type Storyboard } from "./CinematicStoryScene";
 import { SemanticStoryScene, type SemanticShot, type SemanticTimeline, type SemanticTimelineScene } from "./SemanticStoryScene";
 import { NarrativeVisual, type VisualFocus } from "./NarrativeVisual";
+import { LiveEventTrack } from "./live-event/LiveEventTrack";
+import type { CompiledLiveEvents } from "../scripts/live-event-plan.mjs";
+import { liveEventActive } from "../scripts/live-event-plan.mjs";
 
 type LessonCard = {
   hanzi: string;
@@ -89,8 +92,13 @@ type LessonEpisode = {
 
 type EpisodeProps = {
   episode: LessonEpisode;
-  /** Explicit review composition input only; normal production never supplies V2. */
-  motionVersion?: 1 | 2;
+  /** Explicit review composition input only; normal production never supplies V2.
+   * 3 = live-event motion (visual-system.json#liveEventMotion): needs `liveEvents`. */
+  motionVersion?: 1 | 2 | 3;
+  /** Compiled, cue-bound live event track (scripts/live-event-plan.mjs#compileLiveEvents). */
+  liveEvents?: CompiledLiveEvents;
+  /** Per-frame narration loudness 0..1 measured from the imported voice (waveform events). */
+  voiceEnvelope?: number[];
   cueTimeline?: CueTimeline;
   motionKitPlan?: BoundMotionKitPlan;
   soundKitRenderPlan?: BoundSoundKitRenderPlan;
@@ -1410,9 +1418,20 @@ const LessonSlide: React.FC<{
 
 const ProFinish: React.FC = () => <FilmFinish frame={useCurrentFrame()}/>;
 
-const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPlan, soundKitRenderPlan, motionVersion = 1, captionSections: variantCaptionSections, semanticTimeline: legacySemanticTimeline }) => {
+const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPlan, soundKitRenderPlan, motionVersion = 1, liveEvents, voiceEnvelope, captionSections: variantCaptionSections, semanticTimeline: legacySemanticTimeline }) => {
   const { durationInFrames } = useVideoConfig();
-  if (motionVersion !== 1 && motionVersion !== 2) throw Error("Unsupported professional motion version");
+  if (motionVersion !== 1 && motionVersion !== 2 && motionVersion !== 3) throw Error("Unsupported professional motion version");
+  const live = motionVersion === 3;
+  // Owner 2026-12-07: from its approved date every episode is produced in live-event motion.
+  // An active episode rendered without its compiled track is refused, never shown in the old look.
+  if (!live && liveEventActive(episode, visualSystem.liveEventMotion))
+    throw Error("This episode is produced in live-event motion (visual-system.json#liveEventMotion): render it through render-episode / render-tiktok-review so its event track is compiled");
+  if (live && (!liveEvents || !cueTimeline || liveEvents.episodeId !== episode.id ||
+      liveEvents.voiceTextHash !== (episode as {voiceTextHash?: string}).voiceTextHash ||
+      liveEvents.voiceTextHash !== cueTimeline.voiceTextHash ||
+      (liveEvents.audioSha256 && liveEvents.audioSha256 !== (cueTimeline as {audioSha256?: string}).audioSha256)))
+    throw Error("Live-event motion needs its compiled track bound to this episode's exact voice and cue timeline");
+  const proVersion: 1 | 2 = motionVersion === 2 ? 2 : 1;
   if (motionVersion === 2) assertProMotionV2Review(episode, cueTimeline, PRO, visualSystem.expertPresentation);
   else if (cueTimeline) assertCueTimelineMatches(episode, cueTimeline, FPS);
   if (soundKitRenderPlan) {
@@ -1463,17 +1482,34 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
       beats: cueTimeline.scenes.find((item) => item.sceneId === scene.id)?.motionBeats ?? [] }));
     const illustration = (beat?: { visual?: unknown }) => (beat?.visual as { illustration?: unknown } | undefined)?.illustration;
     const transitions = planSceneTransitions(scenes.map((scene) => ({ kind: scene.kind,
-      firstIll: illustration(scene.beats[0]), lastIll: illustration(scene.beats[scene.beats.length - 1]) })), PRO, motionVersion);
+      firstIll: illustration(scene.beats[0]), lastIll: illustration(scene.beats[scene.beats.length - 1]) })), PRO, proVersion);
     const focus = lessonFocus(scenes.flatMap((scene) => scene.beats));
     return { transitions, focus, themes: planSlideThemes(scenes, PRO), slides: slideFrameRanges(scenes, focus),
-      sfx: soundKitRenderPlan ? [] : planProSfx({ scenes, config: PRO, motionVersion }),
+      sfx: soundKitRenderPlan ? [] : planProSfx({ scenes, config: PRO, motionVersion: proVersion }),
       finishFrames: timeline.find(({ scene }) => scene.kind === "cta")?.from ?? durationInFrames };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cueTimeline, episode, soundKitRenderPlan, durationInFrames, motionVersion]);
+  }, [cueTimeline, episode, soundKitRenderPlan, durationInFrames, proVersion]);
+  // Live-event motion replaces every non-CTA scene; the approved CTA keeps its own look.
+  const ctaFrom = timeline.find(({ scene }) => scene.kind === "cta")?.from ?? durationInFrames;
+  const ctaStartMs = (ctaFrom / FPS) * 1000;
+  // Owner rule 2026-12-07: the CTA is told with the video's own live events; the
+  // track then runs to the end and the CTA slide, its SFX and subtitle overlay are not drawn.
+  const liveCta = live && Boolean(liveEvents?.scenes.some((scene) => scene.cta));
+  const liveTrackFrames = liveCta ? durationInFrames : Math.min(durationInFrames, ctaFrom + MOTION.sceneCrossfadeFrames + 2);
 
   return (
     <AbsoluteFill>
-      {timeline.map(({ scene, index, from, durationFrames }) => (
+      {live && liveEvents && (
+        <Sequence durationInFrames={liveTrackFrames}>
+          <LiveEventTrack plan={liveEvents} envelope={voiceEnvelope ?? []} />
+        </Sequence>
+      )}
+      {live && liveEvents?.sfx.map((effect) => (
+        <Sequence key={"live-sfx-" + effect.frame + "-" + effect.id} from={effect.frame} durationInFrames={effect.durationFrames}>
+          <Audio src={staticFile(effect.file)} volume={() => effect.volume}/>
+        </Sequence>
+      ))}
+      {timeline.filter(({ scene }) => !live || (scene.kind === "cta" && !liveCta)).map(({ scene, index, from, durationFrames }) => (
         <Sequence
           key={scene.id}
           from={from}
@@ -1486,7 +1522,7 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
         >
           <LessonSlide
             episodeId={episode.id}
-            motionVersion={motionVersion}
+            motionVersion={proVersion}
             scene={scene}
             index={index}
             sceneCount={episode.scenes.length}
@@ -1502,12 +1538,12 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
             motionDesignEnabled={episode.motionDesign === true}
             motionDesignStyle={episode.motionDesignStyle}
             illustratedLesson={illustratedLesson}
-            proMotion={pro ? { transitionIn: pro.transitions[index] ?? null, transitionOut: pro.transitions[index + 1] ?? null, focus: pro.focus, theme: pro.themes[index], motionVersion } : undefined}
+            proMotion={pro ? { transitionIn: pro.transitions[index] ?? null, transitionOut: pro.transitions[index + 1] ?? null, focus: pro.focus, theme: pro.themes[index], motionVersion: proVersion } : undefined}
           />
         </Sequence>
       ))}
-      {pro && <Sequence durationInFrames={pro.finishFrames}><ProFinish/></Sequence>}
-      {pro?.sfx.map((effect) => (
+      {pro && !live && <Sequence durationInFrames={pro.finishFrames}><ProFinish/></Sequence>}
+      {pro?.sfx.filter((effect) => !live || (!liveCta && effect.frame >= ctaFrom - PRO.sceneTransition.frames)).map((effect) => (
         <Sequence key={"pro-sfx-" + effect.frame + "-" + effect.id} from={effect.frame} durationInFrames={effect.durationFrames}>
           <Audio src={staticFile(effect.file)} volume={() => effect.volume}/>
         </Sequence>
@@ -1573,15 +1609,15 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
           }
         />
       )}
-      <CaptionOverlay
-        captions={cueTimeline?.wordCues ?? episode.captions ?? []}
-        sceneSections={captionSections}
+      {!liveCta && <CaptionOverlay
+        captions={(cueTimeline?.wordCues ?? episode.captions ?? []).filter((caption) => !live || caption.startMs >= ctaStartMs)}
+        sceneSections={live ? captionSections.filter((section) => section.endMs > ctaStartMs) : captionSections}
         motionDesign={episode.motionDesign === true || episode.id === "zhe-na-ge" || episode.motionDesignStyle===visualSystem.expertPresentation.styleId}
         plainMotionDesign={episode.scenes.some(scene => Boolean(scene.motionBeats?.length || scene.promoVisual))}
         alwaysShowActionSubtitle={illustratedLesson}
         actionCaptionScenes={actionCaptionScenes}
         proSubtitles={pro ? { slides: pro.slides } : undefined}
-      />
+      />}
     </AbsoluteFill>
   );
 };

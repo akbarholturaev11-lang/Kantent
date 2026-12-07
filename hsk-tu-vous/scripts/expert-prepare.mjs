@@ -4,6 +4,7 @@ import {readExpertPreflight} from "./expert-format.mjs";
 import {requireFreshGitMain} from "./git-freshness.mjs";
 import {prepareLanguagePackages} from "./bilingual-production.mjs";
 import {lessonArtPreflight} from "./review-lesson-art.mjs";
+import {liveEventPreflight} from "./live-event-render.mjs";
 import {hasCurrentImportedVoice} from "./voice-import-state.mjs";
 import {verifyExpertAudition} from "./expert-audition.mjs";
 import {requirePlatformPackage} from "./platform-exports.mjs";
@@ -23,7 +24,7 @@ export async function prepareExpertLanguage({id,language,policy,loadEpisode,load
  if(episode.kind!=="expert"||episode.id!==id||profile.scope!=="expert"||episode.languageCode!==profile.locale)throw Error("Expert preparation identity mismatch");
  const soundKitTest=prepareSoundKit?await prepareSoundKit(id,{language}).catch(error=>({mode:"TEST_ONLY",status:"blocked",reason:error.message,productionEffectsEnabled:false})):null;
  const art=await checkArt(episode);
- if(!art.ready)return {stage:"lesson-art-required",art,soundKitTest,nextAgentAction:art.nextAgentAction};
+ if(!art.ready)return {stage:art.stage??"lesson-art-required",art,soundKitTest,nextAgentAction:art.nextAgentAction};
  let imported=await hasVoice(episode,profile);
  if(!imported){
   if(episode.audioSrc||episode.audioSha256||(profile.sampleEpisodeId===id&&(profile.sampleAudio||profile.sampleCaptions||profile.approval)))return {stage:"expert-recovery-required",nextAgentAction:"Restore exact saved audio and word timestamps; do not purchase another take."};
@@ -57,7 +58,7 @@ export async function prepareExpertReview(selector,languages,runStage){
  return {contentId:preflight.contentId,date:preflight.date,...await prepareLanguagePackages(languages,language=>prepareExpertLanguage({
   id:preflight.contentId,language,policy,
   loadEpisode:id=>getEpisode(id,{requireEditorialReview:true}),
-  loadProfile:requireApprovedVoiceProfile,loadStatus:readStatus,checkArt:lessonArtPreflight,
+  loadProfile:requireApprovedVoiceProfile,loadStatus:readStatus,checkArt:async episode=>{const art=await lessonArtPreflight(episode);return art.ready?liveEventPreflight(episode):art;},
   hasVoice:(e,p)=>hasCurrentImportedVoice(e,p,{projectRoot:PROJECT_ROOT}),
   inspectAudition:(profile,episode,language)=>verifyExpertAudition({projectRoot:PROJECT_ROOT,profile,episode,language}),
   checkPackage:requirePlatformPackage,runStage,prepareSoundKit:prepareCodexSoundKitTestBrief

@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "shenme-ma-bookshop-20261202",
+  "language": "ru-RU",
+  "lessonTextHash": "be58c6325f2b974958439be0cd409254f44e6861f4b6ca81f1e46224a8cec8ed",
+  "scenes": {
+    "hook": [
+      {
+        "cue": "你买什么吗",
+        "mood": "dark",
+        "headline": "Так говорить не нужно",
+        "highlight": "не нужно",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "你买什么吗？",
+          "pinyin": "Nǐ mǎi shénme ma?"
+        },
+        "steps": [
+          {
+            "cue": "не",
+            "set": {
+              "state": "wrong",
+              "strike": "吗"
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Спроси",
+        "mood": "green",
+        "headline": "{speech} Спроси",
+        "highlight": "Спроси",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "你买什么吗？",
+          "pinyin": "Nǐ mǎi shénme?"
+        },
+        "steps": [
+          {
+            "cue": "你买什么",
+            "set": {
+              "state": "fixed",
+              "drop": "吗"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "уже",
+        "mood": "blue",
+        "headline": "什么 уже спрашивает о предмете",
+        "highlight": "предмете",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "什么",
+          "pinyin": "shénme",
+          "size": 280
+        },
+        "steps": [
+          {
+            "cue": "предмете",
+            "set": {
+              "objects": [
+                "book",
+                "cup",
+                "apple",
+                "shirt"
+              ]
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Частица",
+        "mood": "red",
+        "headline": "Частица 吗 здесь не нужна",
+        "highlight": "не нужна",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "吗",
+          "pinyin": "ma",
+          "size": 300
+        },
+        "steps": [
+          {
+            "cue": "не",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Если",
+        "mood": "night",
+        "headline": "Если нужен ответ да или нет",
+        "highlight": "да или нет",
+        "highlightTone": "info",
+        "highlightStyle": "select",
+        "caption": false,
+        "stage": {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "Да",
+              "tone": "good"
+            },
+            {
+              "label": "Нет",
+              "tone": "bad"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "да",
+            "set": {
+              "active": 0
+            },
+            "sfx": "click"
+          },
+          {
+            "cue": "нет",
+            "set": {
+              "active": 1
+            },
+            "sfx": "click"
+          }
+        ]
+      },
+      {
+        "cue": "спроси",
+        "mood": "light",
+        "headline": "{speech} спроси:",
+        "highlight": "спроси",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "count": 0,
+          "typing": true,
+          "messages": [
+            {
+              "side": "right",
+              "text": "你买书吗？",
+              "pinyin": "Nǐ mǎi shū ma?",
+              "sub": "Ты покупаешь книгу?"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "你买书吗",
+            "set": {
+              "count": 1,
+              "typing": false
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "В",
+        "mood": "warm",
+        "headline": "В книжном магазине",
+        "highlight": "книжном",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "shop"
+        }
+      },
+      {
+        "cue": "хочешь",
+        "mood": "purple",
+        "headline": "хочешь узнать, что друг выбрал",
+        "highlight": "что",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "question",
+          "glyph": "?",
+          "tone": "gold"
+        },
+        "cast": {
+          "id": "monkey",
+          "mood": "idle",
+          "cue": "друг",
+          "side": "center"
+        }
+      },
+      {
+        "cue": "Скажи",
+        "mood": "dark",
+        "headline": "Скажи… Он отвечает:",
+        "highlight": "Скажи",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "count": 0,
+          "messages": [
+            {
+              "side": "right",
+              "text": "你买什么？",
+              "pinyin": "Nǐ mǎi shénme?"
+            },
+            {
+              "side": "left",
+              "cast": "monkey",
+              "mood": "talk",
+              "text": "我买书。",
+              "pinyin": "Wǒ mǎi shū.",
+              "sub": "Я покупаю книгу."
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "你买什么",
+            "set": {
+              "count": 1
+            }
+          },
+          {
+            "cue": "Он",
+            "set": {
+              "typing": true
+            }
+          },
+          {
+            "cue": "我买书",
+            "set": {
+              "count": 2,
+              "typing": false
+            }
+          }
+        ]
+      },
+      {
+        "cue": "Теперь",
+        "mood": "green",
+        "headline": "Теперь ты знаешь, что он покупает",
+        "highlight": "знаешь",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "书",
+          "pinyin": "shū",
+          "meaning": "книга",
+          "meaningTone": "good",
+          "state": "correct",
+          "size": 300
+        },
+        "cast": {
+          "id": "monkey",
+          "mood": "celebrate"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Попробуй HSK AI. Зайди в профиль, открой ссылку, скачай HSK AI и учи китайский каждый день.",
+      "events": [
+        {
+          "cue": "Попробуй",
+          "mood": "brand",
+          "headline": "Попробуй HSK AI",
+          "highlight": "HSK AI",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "什",
+              "么",
+              "书",
+              "买"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        },
+        {
+          "cue": "Зайди",
+          "mood": "dark",
+          "headline": "Зайди в профиль",
+          "highlight": "профиль",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-left",
+            "label": "@hskai.app"
+          }
+        },
+        {
+          "cue": "открой",
+          "mood": "light",
+          "headline": "открой ссылку",
+          "highlight": "ссылку",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/instagram-profile.png",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 430,
+              "width": 1179,
+              "height": 437,
+              "sourceWidth": 1179
+            },
+            "ring": {
+              "x": 40,
+              "y": 752,
+              "width": 1000,
+              "height": 70
+            }
+          }
+        },
+        {
+          "cue": "скачай",
+          "mood": "light",
+          "headline": "скачай HSK AI",
+          "highlight": "HSK AI",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/instagram-links.png",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 600,
+              "width": 1179,
+              "height": 780,
+              "sourceWidth": 1179
+            },
+            "ring": {
+              "x": 48,
+              "y": 855,
+              "width": 1083,
+              "height": 240
+            }
+          }
+        },
+        {
+          "cue": "учи",
+          "mood": "green",
+          "headline": "и учи китайский каждый день",
+          "highlight": "каждый день",
+          "highlightTone": "good",
+          "caption": false,
+          "stage": {
+            "type": "progress",
+            "label": "Каждый день",
+            "items": [
+              "什",
+              "么",
+              "买",
+              "书"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

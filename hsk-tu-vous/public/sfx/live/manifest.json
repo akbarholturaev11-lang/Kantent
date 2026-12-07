@@ -1,0 +1,7 @@
+{
+  "$comment": "Original effects from scripts/build-live-sfx.mjs (no third-party audio). Rebuild: node scripts/build-live-sfx.mjs",
+  "files": {
+    "click.wav": "469a26af07c69c7fa19070865fc4fd10a1aa87439a547f8eba21877b9b42256f",
+    "ring.wav": "74b7073ec851245a28aff700a0b4ec45ca124466b363b0188959b55ae4b473cc"
+  }
+}

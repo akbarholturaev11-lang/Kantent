@@ -10,6 +10,7 @@ import { spawnSync } from "node:child_process";
 import { hasCurrentImportedVoice } from "./voice-import-state.mjs";
 import { lessonArtPreflight } from "./review-lesson-art.mjs";
 import { meaningVisualPreflight } from "./meaning-visual-preflight.mjs";
+import { liveEventPreflight } from "./live-event-render.mjs";
 import { keepVerifiedCtas } from "./cta-voice-library.mjs";
 import {prepareCodexMotionKitTestBrief} from "./codex-motionkit-test.mjs";
 import {prepareCodexSoundKitTestBrief} from "./codex-soundkit-test.mjs";
@@ -135,27 +136,40 @@ const result = await prepareLanguagePackages(languages, async (language) => {
     error.stage = meaning.stage;
     throw error;
   }
+  // Live-event motion (owner 2026-12-07): from its approved date the event
+  // track is authored before paid voice; it replaces the two gates above.
+  const live = await liveEventPreflight(episode);
+  if (!live.ready) {
+    const error = new Error(`${live.stage}: ${live.missing.join("; ")}. ${live.nextAgentAction}`);
+    error.stage = live.stage;
+    throw error;
+  }
   if (!hasImportedVoice) runStage("generate-voice-gemini.mjs");
   runStage("render-episode.mjs");
-  runStage("prepare-tiktok-review.mjs");
-  const tiktokEpisode = await readJson(path.join(folder, "tiktok", "episode.json"));
-  const hasTikTokVoice=await hasCurrentImportedVoice(tiktokEpisode,voiceProfile,{projectRoot:PROJECT_ROOT});
-  if (!hasTikTokVoice)
-    runStage("generate-voice-gemini.mjs", "--platform", "tiktok");
-  const threadsSeparate=usesSeparateCtaVoice(episode,"threads")&&enabledVideoPlatforms(language).includes("threads");
-  if(threadsSeparate){
-    runStage("prepare-tiktok-review.mjs","--platform","threads");
-    const threadsEpisode=await readJson(path.join(folder,"threads","episode.json"));
-    if(!await hasCurrentImportedVoice(threadsEpisode,voiceProfile,{projectRoot:PROJECT_ROOT}))
-      runStage("generate-voice-gemini.mjs","--platform","threads");
+  // Owner rule 2026-12-07: a CTA-free serial part is one video for every
+  // platform (render-episode already wrote the TikTok and Threads packages);
+  // there is no separate CTA voice to prepare, keep or render.
+  if (episode.endingPolicy !== "no-cta") {
+    runStage("prepare-tiktok-review.mjs");
+    const tiktokEpisode = await readJson(path.join(folder, "tiktok", "episode.json"));
+    const hasTikTokVoice=await hasCurrentImportedVoice(tiktokEpisode,voiceProfile,{projectRoot:PROJECT_ROOT});
+    if (!hasTikTokVoice)
+      runStage("generate-voice-gemini.mjs", "--platform", "tiktok");
+    const threadsSeparate=usesSeparateCtaVoice(episode,"threads")&&enabledVideoPlatforms(language).includes("threads");
+    if(threadsSeparate){
+      runStage("prepare-tiktok-review.mjs","--platform","threads");
+      const threadsEpisode=await readJson(path.join(folder,"threads","episode.json"));
+      if(!await hasCurrentImportedVoice(threadsEpisode,voiceProfile,{projectRoot:PROJECT_ROOT}))
+        runStage("generate-voice-gemini.mjs","--platform","threads");
+    }
+    // Owner 2026-11-17: every verified CTA voice and its subtitles are kept, so the
+    // next episode reuses them instead of voicing (and re-checking) them again.
+    const ctas = await keepVerifiedCtas({ language, episodeId: item.id });
+    if (ctas.failed.length) console.warn(`CTA voice could not be kept for ${ctas.failed.map((c) => c.platform ?? "main").join(", ")}; ` +
+      "run node scripts/cta-voice-library.mjs --seed (content/WORKFLOW.md#reusable-cta-voice).");
+    runStage("render-tiktok-review.mjs");
+    if(threadsSeparate)runStage("render-tiktok-review.mjs","--platform","threads");
   }
-  // Owner 2026-11-17: every verified CTA voice and its subtitles are kept, so the
-  // next episode reuses them instead of voicing (and re-checking) them again.
-  const ctas = await keepVerifiedCtas({ language, episodeId: item.id });
-  if (ctas.failed.length) console.warn(`CTA voice could not be kept for ${ctas.failed.map((c) => c.platform ?? "main").join(", ")}; ` +
-    "run node scripts/cta-voice-library.mjs --seed (content/WORKFLOW.md#reusable-cta-voice).");
-  runStage("render-tiktok-review.mjs");
-  if(threadsSeparate)runStage("render-tiktok-review.mjs","--platform","threads");
   console.log("Пакет готов для ручной проверки: " + folder);
   let status = await readStatus(item.id);
   const renderedEpisode = await readJson(path.join(folder, "episode.json"));

@@ -1,0 +1,209 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import crypto from "node:crypto";
+import {
+  LIVE_CANVAS_W, LIVE_STAGE_TYPES, compileLiveEvents, ctaEntryFor, findCue, headlineFit, liveEventActive, liveEventPolicy, normToken, planLiveSfx,
+  stageStateAt, validateLiveEventSource,
+} from "./live-event-plan.mjs";
+import {lessonTextHash} from "./live-event-render.mjs";
+import {ILLUSTRATED_LAYOUT} from "./illustrated-layout.mjs";
+
+const visual = JSON.parse(fs.readFileSync(new URL("../content/visual-system.json", import.meta.url)));
+const policy = liveEventPolicy(visual);
+const FPS = 30;
+
+/** Small synthetic episode with imported-style word cues (no real voice needed). */
+function fixture() {
+  const episode = {
+    id: "demo-episode", date: "2026-12-10", languageCode: "ru-RU", voiceTextHash: "hash-1",
+    scenes: [
+      {id: "hook", kind: "hook", narration: "На сумке нет красной ленты. 这是谁的包？"},
+      {id: "next", kind: "example", narration: "И тут телефон начинает звонить."},
+      {id: "cta", kind: "cta", narration: "Подпишитесь."},
+    ],
+  };
+  const words = [["На", 0], ["сумке", 300], ["нет", 700], ["красной", 1000], ["ленты.", 1400], ["这是谁的包", 2200],
+    ["И", 4000], ["тут", 4200], ["телефон", 4500], ["начинает", 5200], ["звонить.", 5800], ["Подпишитесь.", 7200]];
+  const cueTimeline = {
+    episodeId: episode.id, fps: FPS, voiceTextHash: "hash-1", audioSha256: "a".repeat(64),
+    scenes: [{sceneId: "hook", startMs: 0, endMs: 3900}, {sceneId: "next", startMs: 3900, endMs: 7000}, {sceneId: "cta", startMs: 7000, endMs: 8000}],
+    wordCues: words.map(([text, startMs]) => ({text, startMs, endMs: startMs + 250})),
+  };
+  const plan = {
+    schemaVersion: 1, episodeId: episode.id, language: "ru-RU", lessonTextHash: lessonTextHash(episode),
+    scenes: {
+      hook: [
+        {cue: "На", mood: "red", headline: "на сумке нет красной ленты", highlight: "нет", caption: false,
+          stage: {type: "object", kind: "bag"}, steps: [{cue: "нет", set: {ribbon: "missing", state: "missing-x"}}]},
+        {cue: "这是谁的包", mood: "dark", headline: "Чья это сумка?", stage: {type: "hanzi", text: "这是谁的包？"}},
+      ],
+      next: [
+        {cue: "телефон", mood: "dark", headline: "И тут телефон начинает звонить", highlight: "звонить",
+          stage: {type: "phone", call: true}, steps: [{cue: "звонить", set: {ring: true}, sfx: "ring"}]},
+      ],
+    },
+    cta: [{copy: "Подпишитесь.", events: [{cue: "Подпишитесь", mood: "dark", headline: "Подпишитесь", stage: {type: "logo"}}]}],
+  };
+  return {episode, cueTimeline, plan};
+}
+
+/** Compile the way production does: bound to the current lesson narration hash. */
+const compile = ({episode, cueTimeline, plan}) =>
+  compileLiveEvents({episode, cueTimeline, plan, fps: FPS, policy, lessonTextHash: lessonTextHash(episode)});
+
+test("cue search normalises case, ё and punctuation and respects occurrence", () => {
+  const words = ["Дар", "китоб", "дар", "телефонат", "Ёлка!"].map((text) => ({text}));
+  assert.equal(normToken("«Ёлка!»"), "елка");
+  assert.deepEqual(findCue(words, "дар", 0, 2), {start: 2, end: 2});
+  assert.deepEqual(findCue(words, "елка"), {start: 4, end: 4});
+  assert.equal(findCue(words, "сумка"), null);
+});
+
+test("every event appears on its own word cue and headline words appear when spoken", () => {
+  const {episode, cueTimeline, plan} = fixture();
+  const compiled = compile({episode, cueTimeline, plan});
+  const [hook, next] = compiled.scenes;
+  assert.equal(hook.events[0].from, 0, "first event of a scene fills the scene from its start");
+  assert.equal(hook.events[1].cueFrame, 66, "Hanzi event binds to its imported cue (2200 ms)");
+  assert.equal(hook.events[1].from, 66 - policy.leadFrames);
+  assert.equal(hook.events[0].steps[0].frame, 21 - policy.leadFrames, "the ribbon disappears on «нет»");
+  const net = hook.events[0].headline.find((t) => t.text === "нет");
+  assert.equal(net.highlight, true);
+  assert.equal(net.frame, 21 - policy.leadFrames);
+  assert.equal(next.events[0].steps[0].frame, 174 - policy.leadFrames, "the phone rings on «звонить»");
+  assert.ok(compiled.sfx.some((s) => s.id === "ring"), "ringing step has its ring sound");
+  assert.ok(compiled.coverage.maxHoldMs <= policy.maxEventHoldMs);
+});
+
+test("a frozen picture longer than the policy maximum is refused", () => {
+  const {episode, cueTimeline, plan} = fixture();
+  plan.scenes.hook = [plan.scenes.hook[0]];
+  delete plan.scenes.hook[0].steps;
+  assert.throws(() => compile({episode, cueTimeline, plan}), /unchanged for \d+ ms/);
+});
+
+test("track bound to another narration or missing a scene is refused before render", () => {
+  const {episode, cueTimeline, plan} = fixture();
+  assert.throws(() => compile({episode, cueTimeline, plan: {...plan, lessonTextHash: "other"}}), /different narration/);
+  assert.throws(() => compile({episode, cueTimeline: {...cueTimeline, voiceTextHash: "other"}, plan}), /exact imported cue timeline/);
+  const errors = validateLiveEventSource(episode, {...plan, scenes: {hook: plan.scenes.hook}}, policy);
+  assert.ok(errors.some((e) => e.includes("scene next: no live events")));
+  const badCue = structuredClone(plan);
+  badCue.scenes.next[0].cue = "самолёт";
+  assert.ok(validateLiveEventSource(episode, badCue, policy).some((e) => e.includes("is not in the narration order")));
+});
+
+test("product screens must be genuine captures and the cast is the HSK AI cast only", () => {
+  const {episode, plan} = fixture();
+  const fake = structuredClone(plan);
+  fake.scenes.next[0].stage = {type: "screen", image: "lesson-art/fake.png", crop: {x: 0, y: 0, width: 10, height: 10, sourceWidth: 10}};
+  assert.ok(validateLiveEventSource(episode, fake, policy).some((e) => e.includes("genuine capture")));
+  const human = structuredClone(plan);
+  human.scenes.next[0].cast = {id: "teacher"};
+  assert.ok(validateLiveEventSource(episode, human, policy).some((e) => e.includes("HSK AI character")));
+});
+
+test("a word spoken just before a boundary belongs to the scene whose narration it opens", () => {
+  const {episode, cueTimeline, plan} = fixture();
+  cueTimeline.wordCues.find((w) => w.text === "И").startMs = 3700; // 200 ms before the boundary
+  const compiled = compile({episode, cueTimeline, plan});
+  const tokens = compiled.scenes[1].events[0].headline;
+  assert.equal(tokens[0].text, "И");
+  assert.ok(!compiled.scenes[0].events.flatMap((e) => e.caption).some((w) => w.text === "И"), "not duplicated in the previous scene");
+});
+
+test("stage state merges steps in time order", () => {
+  const event = {from: 10, stage: {type: "object", kind: "bag"}, steps: [{frame: 20, set: {ribbon: "missing"}}, {frame: 30, set: {state: "missing-x"}}]};
+  assert.deepEqual(stageStateAt(event, 25).props, {type: "object", kind: "bag", ribbon: "missing"});
+  assert.equal(stageStateAt(event, 31).changed.state, 30);
+});
+
+test("sound effects keep their minimum spacing", () => {
+  const scenes = [{events: [{from: 0, transition: "first", stage: {type: "object"}, steps: [{frame: 10, set: {state: "wrong"}, sfx: null}, {frame: 12, set: {state: "fixed"}, sfx: null}]}]}];
+  assert.equal(planLiveSfx(scenes, policy).length, 1);
+});
+
+test("owner switch 2026-12-07: every episode from the effective date is live-event motion, earlier ones keep their look", () => {
+  assert.equal(policy.enabled, true);
+  assert.equal(policy.effectiveFromDate, "2026-12-07");
+  assert.equal(policy.status, "owner-approved");
+  assert.equal(liveEventActive({date: "2026-12-06"}, policy), false);
+  assert.equal(liveEventActive({date: "2026-12-07"}, policy), true);
+  assert.equal(liveEventActive({date: "2026-12-07", kind: "expert"}, policy), true, "all formats, expert included");
+  assert.equal(liveEventActive({date: "2026-12-10"}, {...policy, enabled: false}), false);
+  assert.equal(liveEventActive({date: "2026-12-10"}, {...policy, enabled: true, effectiveFromDate: "2026-12-11"}), false);
+  assert.equal(liveEventActive({date: "2026-12-11"}, {...policy, enabled: true, effectiveFromDate: "2026-12-11"}), true);
+});
+
+test("authored tracks use known stage types and are bound to their episode", () => {
+  const dir = new URL("../content/live-events/", import.meta.url);
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
+  assert.ok(files.length >= 3);
+  for (const file of files) {
+    const plan = JSON.parse(fs.readFileSync(new URL(file, dir)));
+    assert.equal(plan.schemaVersion, 1);
+    assert.ok(file.startsWith(plan.episodeId + "."), file);
+    assert.match(plan.lessonTextHash, /^[0-9a-f]{64}$/);
+    assert.equal(plan.voiceTextHash, undefined, `${file}: tracks bind to the lesson narration, not one voice take`);
+    for (const events of Object.values(plan.scenes)) for (const event of events) {
+      assert.ok(LIVE_STAGE_TYPES[event.stage.type], `${file}: ${event.stage.type}`);
+      for (const key of LIVE_STAGE_TYPES[event.stage.type]) assert.ok(event.stage[key] !== undefined, `${file}: ${event.cue} needs ${key}`);
+      assert.ok(headlineFit(event.headline.split(/\s+/u).filter(Boolean), policy.layout), `${file}: headline "${event.headline}" fits the safe band`);
+    }
+  }
+});
+
+test("original live sound effects match their manifest", () => {
+  const manifest = JSON.parse(fs.readFileSync(new URL("../public/sfx/live/manifest.json", import.meta.url)));
+  for (const [file, hash] of Object.entries(manifest.files)) {
+    const bytes = fs.readFileSync(new URL("../public/sfx/live/" + file, import.meta.url));
+    assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), hash, file);
+  }
+  for (const effect of Object.values(policy.sound.effects))
+    assert.ok(fs.existsSync(new URL("../public/" + effect.file, import.meta.url)), effect.file);
+});
+
+test("owner condition 2026-12-07: every live-event box stays inside the platform safe band", () => {
+  const L = policy.layout;
+  const {safeTopPx, safeBottomPx} = ILLUSTRATED_LAYOUT;
+  const {safeLeftPx, safeRightPx} = visual.expertPresentation;
+  const captionBlock = L.captionLinesMax * L.captionFontPx * 1.2;
+  assert.ok(L.logoTopPx >= safeTopPx, "logo below the top platform bar");
+  assert.ok(L.headlineTopPx >= L.logoTopPx + L.logoSizePx, "headline below the logo");
+  assert.ok(L.headlineTopPx + L.headlineMaxLines * L.headlineFontPx * L.headlineLineHeight <= L.stageTopPx, "full-size headline ends above the stage");
+  assert.ok(L.stageBottomPx <= safeBottomPx && L.stageWithCastBottomPx <= L.castBottomPx - L.castHeightPx, "stage above the cast and the bottom bar");
+  assert.ok(L.captionTopPx + captionBlock <= safeBottomPx, "caption above the bottom bar");
+  assert.ok(L.captionWithCastTopPx + captionBlock <= L.castBottomPx - L.castWithCaptionHeightPx, "caption above the cast");
+  assert.ok(L.castBottomPx <= safeBottomPx, "cast feet above the bottom bar");
+  assert.ok(L.stageLeftPx >= safeLeftPx && L.stageRightPx >= safeRightPx, "stage, headline and cast clear of the side buttons");
+  assert.ok(Math.min(L.headlineMaxWidthPx, LIVE_CANVAS_W - L.stageLeftPx - L.stageRightPx) <= LIVE_CANVAS_W - safeLeftPx - safeRightPx);
+});
+
+test("a headline shrinks to fit its lines above the stage and a headline that cannot fit is refused", () => {
+  const L = policy.layout;
+  assert.equal(headlineFit(["Чья", "это", "сумка?"], L).size, L.headlineFontPx);
+  const long = "И тут телефон внутри чужой сумки начинает звонить".split(" ");
+  const fit = headlineFit(long, L);
+  assert.ok(fit.size < L.headlineFontPx && fit.lines <= L.headlineMaxLines);
+  assert.equal(headlineFit(Array(40).fill("Длинноесловосообщение"), L), null);
+  const {episode, plan} = fixture();
+  const bad = structuredClone(plan);
+  bad.scenes.hook[1].headline = Array(30).fill("сумка").join(" ");
+  assert.ok(validateLiveEventSource(episode, bad, policy).some((e) => e.includes("too long to fit")));
+});
+
+test("owner rule 2026-12-07: the CTA is part of the video and is compiled from its own live events", () => {
+  const {episode, cueTimeline, plan} = fixture();
+  const compiled = compile({episode, cueTimeline, plan});
+  const cta = compiled.scenes.at(-1);
+  assert.equal(cta.cta, true);
+  assert.equal(cta.events[0].cueFrame, 216, "the CTA event starts on its spoken word (7200 ms)");
+  const missing = structuredClone(plan);
+  delete missing.cta;
+  assert.ok(validateLiveEventSource(episode, missing, policy).some((e) => e.includes("CTA «Подпишитесь.»: no live events")));
+  assert.throws(() => compile({episode, cueTimeline, plan: missing}), /no live events/);
+  const other = validateLiveEventSource(episode, plan, policy, {ctaCopies: ["Подпишитесь.", "Спроси у ИИ."]});
+  assert.ok(other.some((e) => e.includes("Спроси у ИИ")), "every platform ending needs its own events");
+  assert.equal(ctaEntryFor(plan, "подпишитесь").copy, "Подпишитесь.", "copy match ignores case and punctuation");
+});

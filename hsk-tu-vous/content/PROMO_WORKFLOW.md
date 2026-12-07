@@ -1,5 +1,7 @@
 # Standalone HSK AI advertisements
 
+> **Live-event motion (owner 2026-12-07):** advertisements dated from `visual-system.json#liveEventMotion.effectiveFromDate` are rendered in [live-event motion](EDITING_SPEC.md#live-event-motion): each spoken idea is one large live event bound to its word, authored in `content/live-events/<id>.<ru|tg>.json` before voice. The story, genuine product captures and CTA rules below still apply; their frame looks apply only to earlier advertisements.
+
 The owner selected situation-led advertising and a minimalist visual treatment from an uploaded reference. The canonical story policy and reference audit live in `creative-formats.json#promoPolicy`; visual limits, backgrounds and direction live in `visual-system.json#promoPresentation`. An advertisement's goal is brand recall, not a direct download push: the goal, brand cues and closing live in `creative-formats.json#contentGoals.advertisement`. This procedure applies to newly authored, unapproved commercials. Preserve existing approved promo briefs, media and publication history.
 
 ## Author the story and frame plan

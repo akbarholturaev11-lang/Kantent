@@ -5,11 +5,36 @@
  *   lesson         -> the platform CTA (offer / platformVariants), unchanged;
  *   advertisement  -> brand ending (brand recall);
  *   series-part    -> follow invitation: "next part" before the last part,
- *                     the weekend copy on the last part (audience growth).
+ *                     the weekend copy on the last part (audience growth);
+ *                     from contentTypeEndings.seriesPart.effectiveFromDate
+ *                     (owner 2026-12-07) NO CTA: the part ends on its story's
+ *                     question and the post description names the part's end.
  * The approved copy and cue-linked visuals live in each language's
  * cta-lab.json#contentTypeEndings; nothing here invents wording.
  */
 export const CTA_ENDING_KINDS = Object.freeze(["advertisement", "series-next-part", "series-final-part"]);
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Owner rule 2026-12-07: a serial part dated from the rule's date ends without any CTA. */
+export function seriesPartWithoutCta(lab, {contentType, date} = {}) {
+  const rule = lab?.contentTypeEndings?.seriesPart;
+  return contentType === "series-part" && rule?.cta === "none" && ISO_DATE.test(rule.effectiveFromDate ?? "") &&
+    ISO_DATE.test(date ?? "") && date >= rule.effectiveFromDate;
+}
+
+/** First line of a CTA-free serial part's post description: «Конец 1-й части» / «Охири қисми 1». */
+export function seriesPartEndLine(lab, part) {
+  const line = lab?.contentTypeEndings?.seriesPart?.postDescriptionFirstLine;
+  if (typeof line !== "string" || !line.includes("{part}") || !Number.isSafeInteger(part) || part < 1)
+    throw new Error("cta-lab.json#contentTypeEndings.seriesPart.postDescriptionFirstLine and the part number are required.");
+  return line.replace("{part}", String(part));
+}
+
+/** Episodes that end without any CTA: Expert, and serial parts under the owner's no-CTA rule. */
+export function ctaFreeEpisode(episode) {
+  return episode?.kind === "expert" || episode?.endingPolicy === "no-cta";
+}
 
 const isText = (value) => typeof value === "string" && value.trim().length > 0;
 const FOLLOW = /подпиш|обуна\s+шав/iu;

@@ -103,11 +103,11 @@ test("shared-voice platform exports preserve one lesson and add distinct registe
   assert.deepEqual(episodes.facebook.captions, base.captions);
   assert.ok(episodes.facebook.scenes.at(-1).visualBeats.every((beat) => !beat.screenImage));
   assert.equal(
-    episodes.youtube.scenes.at(-1).visualBeats[1].screenImage,
+    episodes.youtube.scenes.at(-1).visualBeats[2].screenImage,
     "cta/youtube-telegram-profile.jpg",
   );
   assert.equal(
-    episodes.youtube.scenes.at(-1).visualBeats[2].screenImage,
+    episodes.youtube.scenes.at(-1).visualBeats[3].screenImage,
     "cta/youtube-open-link-browser.jpg",
   );
   assert.notEqual(episodes.youtube.ctaExperiment.id, base.ctaExperiment.id);
@@ -328,7 +328,7 @@ test("preview and publishing bind YouTube to its exact export, registration and 
       /exact owner-approved/,
     );
     const changed = structuredClone(lab);
-    changed.platformVariants.youtube.sceneTemplate.visualBeats[1]
+    changed.platformVariants.youtube.sceneTemplate.visualBeats[2]
       .screenHighlight.topPercent++;
     await assert.rejects(
       requirePlatformPackage(base, status, "youtube", { lab: changed }),

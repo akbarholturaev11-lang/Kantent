@@ -17,7 +17,8 @@ import { APPROVED_PUBLICATION_PLATFORMS } from "./publication-policy.mjs";
 import {usesSeparateCtaVoice} from "./platform-cta.mjs";
 import visualSystem from "../content/visual-system.json" with {type:"json"};
 import { PROJECT_ROOT, FPS, writeJson, readJson, reviewDir, requireApprovedVoiceProfile, narrationHash, safeId } from "./lib.mjs";
-import { assertSharedLesson, sharedRenderRanges, expertExportIdentity, requirePlatformPackage, videoHash } from "./platform-exports.mjs";
+import { assertSharedLesson, sharedRenderRanges, noCtaExportIdentity, requirePlatformPackage, videoHash } from "./platform-exports.mjs";
+import { ctaFreeEpisode } from "./cta-endings.mjs";
 import { assertNotPreviouslyPublished } from "./published-evidence.mjs";
 import { assertImportedAudioHash } from "./voice-import-state.mjs";
 import { assertEpisodeLanguage } from "./language-context.mjs";
@@ -129,19 +130,26 @@ export async function renderSharedPlatformVideos({
   if (motionKitPlan && !cueTimeline)
     throw Error("MotionKit review must use the exact imported cue timeline");
   const base = episodes.instagram;
-  const expert=base.kind==="expert";
+  // Expert and CTA-free serial parts (owner 2026-12-07) render one master for every platform.
+  const expert=ctaFreeEpisode(base);
   const ranges=expert?{totalFrames:base.scenes.reduce((n,s)=>n+s.durationFrames,0)}:sharedRenderRanges(base);
-  if(expert&&(!cueTimeline||!Number.isSafeInteger(ranges.totalFrames)||ranges.totalFrames<1||motionKitPlan))throw Error("Expert export requires exact cue timeline and aligned frames");
+  if(expert&&(!cueTimeline||!Number.isSafeInteger(ranges.totalFrames)||ranges.totalFrames<1||motionKitPlan))throw Error("CTA-free export requires exact cue timeline and aligned frames");
   for (const episode of Object.values(episodes)) {
-    if(expert){expertExportIdentity(episode);if(episodeContentHash(episode)!==episodeContentHash(base))throw Error("Expert platform variants must be identical");}
+    if(expert){noCtaExportIdentity(episode);if(episodeContentHash(episode)!==episodeContentHash(base))throw Error("CTA-free platform variants must be identical");}
     else assertSharedLesson(base, episode);
     if (cueTimeline) assertCueTimelineMatches(episode, cueTimeline, FPS);
     if (motionKitPlan) assertMotionKitCuePlanMatches(episode, cueTimeline, motionKitPlan);
   }
   await fs.mkdir(workDir, { recursive: true });
   const props = {};
+  // Live-event motion (content/EDITING_SPEC.md#live-event-motion): an active
+  // episode renders its compiled event track or the render fails; never the old look.
+  const {liveEventRenderProps} = await import("./live-event-render.mjs");
+  const envelopes = new Map(); // one loudness envelope per distinct voice file
   for (const [platform, episode] of Object.entries(episodes)) {
     props[platform] = path.join(workDir, `${platform}-props.json`);
+    const live = await liveEventRenderProps({episode, cueTimeline, frames: ranges.totalFrames, motionKitPlan, envelope: envelopes.get(episode.audioSrc) ?? null});
+    if (live.voiceEnvelope) envelopes.set(episode.audioSrc, live.voiceEnvelope);
     // Platform-specific CTA differs, but assertSharedLesson already proves
     // narration/timing/lesson body matches the single exact-cue timeline.
     await writeJson(props[platform], {
@@ -149,6 +157,7 @@ export async function renderSharedPlatformVideos({
       ...(cueTimeline ? { cueTimeline } : semanticTimeline ? { semanticTimeline } : {}),
       ...(motionKitPlan ? {motionKitPlan} : {}),
       ...(cueTimeline ? { captionSections: buildCaptionSections(episode.scenes, FPS) } : {}),
+      ...live,
     });
   }
   const browser = process.env.HSK_REMOTION_BROWSER_EXECUTABLE
@@ -178,8 +187,8 @@ export async function renderSharedPlatformVideos({
     "--muted",
   ];
   if(expert){
-    const master=path.join(workDir,"expert-master.mp4");
-    log("Rendering single CTA-free Expert master...");
+    const master=path.join(workDir,"no-cta-master.mp4");
+    log("Rendering single CTA-free master...");
     await render("instagram",master,["--codec","h264","--image-format","png","--pixel-format","yuv420p","--color-space","bt709","--audio-codec","aac"]);
     await verifyPlatformVideo(master,ranges.totalFrames,execute);
     for(const platform of Object.keys(episodes)){

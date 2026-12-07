@@ -1,6 +1,6 @@
 import { ctaExperimentMetadata, validateCtaEpisode } from "./cta-lab.mjs";
 import { getPlatformCtaStatus } from "./platform-cta.mjs";
-import { ctaEndingFor } from "./cta-endings.mjs";
+import { ctaEndingFor, seriesPartWithoutCta } from "./cta-endings.mjs";
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
@@ -41,13 +41,20 @@ export function composeLessonCta(baseEpisode, lab, { platform = "instagram", con
       Object.prototype.hasOwnProperty.call(baseEpisode, "ctaExperiment")) {
     throw new Error("CTA-free lesson contains stale CTA metadata. Remove it from the unapproved plan before assembling.");
   }
+  const type = contentType ?? baseEpisode.contentIdentity?.type ??
+    (baseEpisode.kind === "advertisement" ? "advertisement" : "lesson");
+  // Owner rule 2026-12-07: a serial part ends on its story's question with no
+  // CTA on any platform (cta-lab.json#contentTypeEndings.seriesPart).
+  if (seriesPartWithoutCta(lab, { contentType: type, date: baseEpisode.date })) {
+    const episode = clone(baseEpisode);
+    episode.endingPolicy = "no-cta";
+    return episode;
+  }
   const status = getPlatformCtaStatus(lab, platform);
   if (!status.readyForDraft)
     throw new Error(platform + " CTA is not approved: " + status.missing.join(", "));
   // Other platforms retain type-specific endings; TikTok has one owner-approved
   // AI-install-help CTA across all new video types.
-  const type = contentType ?? baseEpisode.contentIdentity?.type ??
-    (baseEpisode.kind === "advertisement" ? "advertisement" : "lesson");
   const ending = platform === "tiktok" ? null : ctaEndingFor(lab, { contentType: type, series: series ?? baseEpisode.contentIdentity?.series, date: baseEpisode.date });
   const template = ending ? ending.sceneTemplate : lab.platformVariants[platform].sceneTemplate;
   const copy = ending ? ending.copy : status.copy;

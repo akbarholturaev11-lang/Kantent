@@ -1,5 +1,7 @@
 import {validatePromoMedia} from './promo-production.mjs';
 import {validateActionLesson} from "./action-design-plan.mjs";
+import {liveEventActive} from "./live-event-plan.mjs";
+import visualSystem from "../content/visual-system.json" with {type: "json"};
 
 function applies(episode, policy) {
   if (policy?.styleId !== "explain-actions-v1" ||
@@ -43,7 +45,11 @@ export function validateLessonPresentation(episode, policy) {
     episode.date >= policy.visibleStateValidationFromDate});
   // Owner-approved illustrated-glass format (2026-11-09): from its date every
   // lesson beat is a generated-art scene with validated text roles.
-  if (policy.illustratedFormatFromDate && episode.date >= policy.illustratedFormatFromDate) {
+  // A live-event episode (visual-system.json#liveEventMotion) shows its event
+  // track instead of the lesson art, so its beats need no visual.illustration;
+  // the live-events-required gate checks what is actually shown.
+  if (policy.illustratedFormatFromDate && episode.date >= policy.illustratedFormatFromDate &&
+      !liveEventActive(episode, visualSystem.liveEventMotion)) {
     for (const scene of episode.scenes.filter((item) => item.kind !== "cta"))
       for (const beat of scene.motionBeats ?? [])
         if (!beat.visual?.illustration)

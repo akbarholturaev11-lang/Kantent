@@ -1,19 +1,26 @@
 {
   "version": 1,
-  "revision": 150,
+  "revision": 153,
   "languageCode": "tg-TJ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
     "id": "hsk-ai-tg-profile-link-download-v1",
     "keyword": null,
     "languageCode": "tg-TJ",
-    "canonicalRussian": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
-    "immediateAction": "Open the profile link, download HSK AI, and learn Chinese every day.",
+    "canonicalRussian": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+    "immediateAction": "Follow the three places the frames point to (channel name, profile link, browser), download HSK AI and learn Chinese every day.",
     "fulfillment": "The viewer follows the profile link to download HSK AI and can use it as part of a daily Chinese-learning routine.",
     "appAvailabilityVerified": false,
     "automaticDmsConfigured": false,
-    "ownerApprovedWording": false,
-    "localizationStatus": "draft-translation-of-authorized-direction"
+    "ownerApprovedWording": true,
+    "localizationStatus": "owner-approved-2026-12-07",
+    "previousCanonicalCopies": [
+      {
+        "copy": "HSK AI-ро санҷ. Ба профил даро, пайвандро кушо, HSK AI-ро боргирӣ кун ва ҳар рӯз забони чиниро омӯз.",
+        "until": "2026-12-07"
+      }
+    ],
+    "ownerWordingDecision": "Owner chose 2026-12-07: «HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.»"
   },
   "policy": {
     "readbackWindows": [
@@ -68,6 +75,62 @@
       "scope": {
         "type": "format",
         "formatId": "tiktok-ai-install"
+      },
+      "supersedes": [],
+      "effect": "mandatory-owner-policy",
+      "performanceEvidence": "not-a-performance-result"
+    },
+    {
+      "id": "cta-correction-0003",
+      "ruleVersion": "cta-policy-v3",
+      "createdAt": "2026-12-07T06:30:00.000Z",
+      "source": "owner-correction",
+      "ownerWording": "serial videolarada video oxiri savol blan tugashi kerak va CTA olip tashlanadi apisaniyasiga 1 chi qism tugadi degan matn 2 chisga tugadi matni.",
+      "rule": "Serial parts dated from 2026-12-07 have no CTA on any platform (Instagram, YouTube, Facebook, TikTok, Threads): the video ends with the story's open question, and the post description starts with «Охири қисми {part}» for that part. Earlier parts keep their registered ending.",
+      "scope": {
+        "type": "series"
+      },
+      "supersedes": [],
+      "effect": "mandatory-owner-policy",
+      "performanceEvidence": "not-a-performance-result"
+    },
+    {
+      "id": "cta-correction-0004",
+      "ruleVersion": "cta-policy-v4",
+      "createdAt": "2026-12-07T06:30:00.000Z",
+      "source": "owner-correction",
+      "ownerWording": "qolgan 2formatda CTA videodan ajralip qolmaydi CTA xam usha videogagi kantekst unikal kadrlar blan yoziladi faqat ovoz kein ishlatilishga olip qoiladi.",
+      "rule": "Lessons and advertisements: the CTA is not a separate template ending. It is part of the same video and is told with this video's own context in unique live-event frames (characters, objects and situation of this episode), authored in content/live-events/<id>.<lang>.json#cta for every spoken CTA text the episode is rendered with. Only the verified CTA voice is kept in the CTA voice cache and reused later.",
+      "scope": {
+        "type": "series"
+      },
+      "supersedes": [],
+      "effect": "mandatory-owner-policy",
+      "performanceEvidence": "not-a-performance-result"
+    },
+    {
+      "id": "cta-correction-0005",
+      "ruleVersion": "cta-policy-v5",
+      "createdAt": "2026-12-07T06:30:00.000Z",
+      "source": "owner-correction",
+      "ownerWording": "yutub CTA sida profil mrofil urniga suda suda suda degan bulsin gadrlardan malum bulsi tipa.",
+      "rule": "YouTube (canonical offer route): replace the spoken profile/link directions with three «ин ҷо» and let the frames show where: the channel name in the Shorts interface, the link on the channel page, the browser in «Открыть с помощью». Owner chose 2026-12-07: «HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.»",
+      "scope": {
+        "type": "series"
+      },
+      "supersedes": [],
+      "effect": "mandatory-owner-policy",
+      "performanceEvidence": "not-a-performance-result"
+    },
+    {
+      "id": "cta-correction-0006",
+      "ruleVersion": "cta-policy-v6",
+      "createdAt": "2026-12-07T06:30:00.000Z",
+      "source": "owner-correction",
+      "ownerWording": "CTA yam video kabi qoidalarga buysinsin kadrlar buicha",
+      "rule": "CTA frames follow the same live-event rules as the video: one large live event per spoken idea at its word, no frozen picture longer than liveEventMotion.maxEventHoldMs, safe band, HSK AI cast and genuine captures only.",
+      "scope": {
+        "type": "series"
       },
       "supersedes": [],
       "effect": "mandatory-owner-policy",
@@ -16322,6 +16385,120 @@
       },
       "primaryMetric": "profile-link-clickers-per-1000-views",
       "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "duibuqi-meiguanxi-cafe-20261207-baseline-20261207",
+      "episodeId": "duibuqi-meiguanxi-cafe-20261207",
+      "date": "2026-12-07",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Owner rules 2026-12-07: the new «here, here and here» offer told with this video's own live events (café, cup, monkey friend, 谢谢/不客气/对不起/没关系); establish its baseline.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-here-pointer-v1",
+      "registeredAt": "2026-12-06T22:38:10.941Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "f5873a50a55c38f44c93728e6b087be702ff7d8c5413cb208d477474079327ab",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ИН ҶО ПАХШ КУН",
+            "screenCaption": "Канал → пайванд → браузер → HSK AI",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ИН ҶО",
+                "motion": "slide",
+                "syncCueText": "ҷо",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ИН ҶО",
+                "screenImage": "cta/instagram-profile.png",
+                "screenImageWidthPx": 860,
+                "screenImageHeightPx": 633,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 86,
+                  "widthPercent": 92,
+                  "heightPercent": 7
+                },
+                "motion": "slide",
+                "syncCueText": "ҷо",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ИН ҶО",
+                "screenImage": "cta/instagram-links.png",
+                "screenImageWidthPx": 842,
+                "screenImageHeightPx": 1164,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 52,
+                  "widthPercent": 92,
+                  "heightPercent": 15
+                },
+                "motion": "reveal",
+                "syncCueText": "ҷо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Owner rule 2026-12-07: this CTA is part of the video and is told with the video's own live events (content/live-events/<id>.<lang>.json#cta, EDITING_SPEC.md#live-event-motion); these beats are registration metadata only. The three spoken «ин ҷо» are made clear by the frames: on «санҷ» HSK AI enters the video's own situation; on the first «ин ҷо» a large arrow points down-left at the channel name in the platform interface; on the second the owner-supplied Instagram profile screenshot with its link ringed and pointed at; on the third the owner-supplied profile-links screenshot with the HSK AI card ringed and pointed at; on «омӯз» the video's character with HSK AI. Arrows and rings only point at real elements; no simulated tap, completed download or website screenshot; everything stays in the safe band."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 27
+          }
+        ]
+      },
+      "placementHash": "c04f53b74b498db8c673c98d31f68b9388affa59b1be0e0183ff7d7d2c718236",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Ҷавоб ба ташаккур ва ба узрхоҳӣ",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "273dec071f93f643e3838314c8d6e5eac8e566e729019f74288426ccacdccea6",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
     }
   ],
   "readbacks": [],
@@ -16332,8 +16509,9 @@
   },
   "localization": {
     "source": "content/cta-lab.json",
-    "sourceHash": "3a93eee07e76bade6605b8d48db4841e492b22eea4d380e5bf50986ec296fdda",
-    "authoredOn": "2026-11-19"
+    "sourceHash": "c0042517dbbc4eb1c19403e3d69bd5c6f28a3b43d04efd9c04e223a0c3b72b5b",
+    "authoredOn": "2026-12-07",
+    "review": "Owner approved the Tajik «ин ҷо» offer and the 2026-12-07 series/CTA rules in chat; cue words reviewed (санҷ, ҷо, омӯз)."
   },
   "platformVariants": {
     "instagram": {
@@ -16350,9 +16528,9 @@
         "kind": "cta",
         "captionStyleId": "pill",
         "durationSec": 11,
-        "headline": "HSK AI • ПАЙВАНД ДАР ПРОФИЛ",
-        "screenCaption": "Профил → пайванд → HSK AI → ҳар рӯз",
-        "editPlan": "One central stage. On санҷ show HSK AI; on даро show the existing owner-supplied platform profile screenshot; on кушо show the complete existing profile-links screenshot. On боргирӣ show only a branded download card, with no website screenshot or completed-download claim. On омӯз close with the single HSK AI logo; keep the complete spoken Tajik phrase only in its timed subtitle, with no repeated tagline. Keep screenshot contents intact; existing product UI may retain its source language. All authored text and word cues use Tajik. No DM simulation, duplicate branding, moving focus marker or competing panel.",
+        "headline": "HSK AI • ИН ҶО ПАХШ КУН",
+        "screenCaption": "Канал → пайванд → браузер → HSK AI",
+        "editPlan": "Owner rule 2026-12-07: this CTA is part of the video and is told with the video's own live events (content/live-events/<id>.<lang>.json#cta, EDITING_SPEC.md#live-event-motion); these beats are registration metadata only. The three spoken «ин ҷо» are made clear by the frames: on «санҷ» HSK AI enters the video's own situation; on the first «ин ҷо» a large arrow points down-left at the channel name in the platform interface; on the second the owner-supplied Instagram profile screenshot with its link ringed and pointed at; on the third the owner-supplied profile-links screenshot with the HSK AI card ringed and pointed at; on «омӯз» the video's character with HSK AI. Arrows and rings only point at real elements; no simulated tap, completed download or website screenshot; everything stays in the safe band.",
         "visualBeats": [
           {
             "hero": "HSK AI",
@@ -16363,7 +16541,13 @@
             "transitionStyle": "type-reveal"
           },
           {
-            "hero": "ПРОФИЛ",
+            "hero": "ИН ҶО",
+            "motion": "slide",
+            "syncCueText": "ҷо",
+            "transitionStyle": "slide-match"
+          },
+          {
+            "hero": "ИН ҶО",
             "screenImage": "cta/instagram-profile.png",
             "screenImageWidthPx": 860,
             "screenImageHeightPx": 633,
@@ -16374,11 +16558,11 @@
               "heightPercent": 7
             },
             "motion": "slide",
-            "syncCueText": "даро",
+            "syncCueText": "ҷо",
             "transitionStyle": "slide-match"
           },
           {
-            "hero": "ПАЙВАНД",
+            "hero": "ИН ҶО",
             "screenImage": "cta/instagram-links.png",
             "screenImageWidthPx": 842,
             "screenImageHeightPx": 1164,
@@ -16389,17 +16573,8 @@
               "heightPercent": 15
             },
             "motion": "reveal",
-            "syncCueText": "кушо",
+            "syncCueText": "ҷо",
             "transitionStyle": "mask-reveal"
-          },
-          {
-            "hero": "HSK AI",
-            "meaning": "БОРГИРИИ БАРНОМА",
-            "brandLogo": true,
-            "motion": "slide",
-            "syncCueText": "боргирӣ",
-            "actionIcon": "app-download",
-            "transitionStyle": "slide-match"
           },
           {
             "hero": "HSK AI",
@@ -16514,9 +16689,9 @@
         "kind": "cta",
         "captionStyleId": "pill",
         "durationSec": 11,
-        "headline": "HSK AI • ПАЙВАНД ДАР ПРОФИЛ",
-        "screenCaption": "Профил → пайванд → HSK AI → ҳар рӯз",
-        "editPlan": "One central stage. On санҷ show HSK AI; on даро show the existing owner-supplied platform profile screenshot; on кушо show the complete existing profile-links screenshot. On боргирӣ show only a branded download card, with no website screenshot or completed-download claim. On омӯз close with the single HSK AI logo; keep the complete spoken Tajik phrase only in its timed subtitle, with no repeated tagline. Keep screenshot contents intact; existing product UI may retain its source language. All authored text and word cues use Tajik. No DM simulation, duplicate branding, moving focus marker or competing panel.",
+        "headline": "HSK AI • ИН ҶО ПАХШ КУН",
+        "screenCaption": "Канал → пайванд → браузер → HSK AI",
+        "editPlan": "Owner rule 2026-12-07: this CTA is part of the video and is told with the video's own live events (content/live-events/<id>.<lang>.json#cta, EDITING_SPEC.md#live-event-motion); these beats are registration metadata only. The three spoken «ин ҷо» are made clear by the frames: on «санҷ» HSK AI enters the video's own situation; on the first «ин ҷо» a large arrow points down-left at the channel name in the Shorts interface; on the second the owner-supplied channel page screenshot with its link ringed and pointed at; on the third the owner-supplied «Открыть с помощью» screenshot with the browser ringed and pointed at; on «омӯз» the video's character with HSK AI. Arrows and rings only point at real elements; no simulated tap, completed download or website screenshot; everything stays in the safe band.",
         "visualBeats": [
           {
             "hero": "HSK AI",
@@ -16527,7 +16702,13 @@
             "transitionStyle": "type-reveal"
           },
           {
-            "hero": "ПРОФИЛ",
+            "hero": "ИН ҶО",
+            "motion": "slide",
+            "syncCueText": "ҷо",
+            "transitionStyle": "slide-match"
+          },
+          {
+            "hero": "ИН ҶО",
             "screenImage": "cta/youtube-telegram-profile.jpg",
             "screenImageWidthPx": 1178,
             "screenImageHeightPx": 1035,
@@ -16538,11 +16719,11 @@
               "heightPercent": 10
             },
             "motion": "slide",
-            "syncCueText": "даро",
+            "syncCueText": "ҷо",
             "transitionStyle": "slide-match"
           },
           {
-            "hero": "ПАЙВАНД",
+            "hero": "ИН ҶО",
             "screenImage": "cta/youtube-open-link-browser.jpg",
             "screenImageWidthPx": 1178,
             "screenImageHeightPx": 2261,
@@ -16553,17 +16734,8 @@
               "heightPercent": 11.5
             },
             "motion": "reveal",
-            "syncCueText": "кушо",
+            "syncCueText": "ҷо",
             "transitionStyle": "mask-reveal"
-          },
-          {
-            "hero": "HSK AI",
-            "meaning": "БОРГИРИИ БАРНОМА",
-            "brandLogo": true,
-            "motion": "slide",
-            "syncCueText": "боргирӣ",
-            "actionIcon": "app-download",
-            "transitionStyle": "slide-match"
           },
           {
             "hero": "HSK AI",
@@ -16650,39 +16822,40 @@
         "durationSec": 11,
         "headline": "HSK AI",
         "screenCaption": "",
-        "editPlan": "Use one central stage. Keep only one cue-linked visual detail on screen at a time, plus the single timed subtitle. Do not add a persistent headline or second CTA strip, duplicate the HSK AI wordmark, or use a moving focus marker. Use restrained brand-color transitions. Do not show platform UI screenshots, simulated taps, sent messages, or a completed download. Keep the app/profile link destination unverified unless separately checked. Close on the HSK AI mark only; keep the full spoken benefit in its timed subtitle, with no repeated tagline.",
+        "editPlan": "Owner rule 2026-12-07: this CTA is part of the video and is told with the video's own live events (content/live-events/<id>.<lang>.json#cta, EDITING_SPEC.md#live-event-motion); these beats are registration metadata only. The three spoken «ин ҷо» are made clear by the frames: on «санҷ» HSK AI enters the video's own situation; on the first «ин ҷо» a large arrow points down-left at the channel name in the platform interface; on the second the owner-supplied channel page screenshot with its link ringed and pointed at; on the third the owner-supplied «Открыть с помощью» screenshot with the browser ringed and pointed at; on «омӯз» the video's character with HSK AI. Arrows and rings only point at real elements; no simulated tap, completed download or website screenshot; everything stays in the safe band.",
         "visualBeats": [
           {
             "hero": "HSK AI",
+            "meaning": "САНҶ",
+            "brandLogo": true,
             "motion": "reveal",
             "syncCueText": "санҷ",
             "transitionStyle": "type-reveal"
           },
           {
-            "hero": "ПРОФИЛ",
+            "hero": "ИН ҶО",
             "motion": "slide",
-            "syncCueText": "даро",
+            "syncCueText": "ҷо",
             "transitionStyle": "slide-match"
           },
           {
-            "hero": "ПАЙВАНД",
+            "hero": "ИН ҶО",
+            "motion": "slide",
+            "syncCueText": "ҷо",
+            "transitionStyle": "slide-match"
+          },
+          {
+            "hero": "ИН ҶО",
             "motion": "reveal",
-            "syncCueText": "кушо",
+            "syncCueText": "ҷо",
             "transitionStyle": "mask-reveal"
           },
           {
-            "hero": "БОРГИРӢ",
-            "motion": "slide",
-            "syncCueText": "боргирӣ",
-            "actionIcon": "app-download",
-            "transitionStyle": "slide-match"
-          },
-          {
             "hero": "HSK AI",
+            "brandLogo": true,
             "motion": "reveal",
             "syncCueText": "омӯз",
-            "transitionStyle": "type-reveal",
-            "brandLogo": true
+            "transitionStyle": "type-reveal"
           }
         ]
       },
@@ -16810,6 +16983,15 @@
           "cards": []
         }
       }
+    },
+    "seriesPart": {
+      "decidedOn": "2026-12-07",
+      "effectiveFromDate": "2026-12-07",
+      "cta": "none",
+      "endsOn": "question",
+      "ownerWording": "serial videolarada video oxiri savol blan tugashi kerak va CTA olip tashlanadi apisaniyasiga 1 chi qism tugadi degan matn 2 chisga tugadi matni.",
+      "rule": "From effectiveFromDate a serial part has no CTA on any platform: the video ends on the story's open question, and the post description starts with the part's end line. The series-next-part and series-final-part endings stay only for earlier parts.",
+      "postDescriptionFirstLine": "Охири қисми {part}"
     }
   }
 }

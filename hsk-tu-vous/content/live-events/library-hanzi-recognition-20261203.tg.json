@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "library-hanzi-recognition-20261203",
+  "language": "tg-TJ",
+  "lessonTextHash": "c5da462d6f9ec9cd40fe79bd3806b23b416324ffd044c6f4841bcdb3873641e1",
+  "scenes": {
+    "arrival": [
+      {
+        "cue": "Тасаввур",
+        "mood": "blue",
+        "headline": "Тасаввур кун: калимаҳои чиниро аз рӯи садо меомӯзӣ",
+        "highlight": "садо",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "你好",
+          "labelHanzi": true,
+          "icon": "ear",
+          "cursor": true
+        },
+        "steps": [
+          {
+            "cue": "садо",
+            "set": {
+              "playing": true
+            },
+            "sfx": "click"
+          }
+        ]
+      },
+      {
+        "cue": "аммо",
+        "mood": "red",
+        "headline": "аммо дар китоб онҳоро намешиносӣ",
+        "highlight": "намешиносӣ",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "你",
+            "好",
+            "谢",
+            "谢"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "намешиносӣ",
+            "set": {
+              "state": "confused"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "idle",
+          "cue": "китоб",
+          "moods": [
+            {
+              "cue": "намешиносӣ",
+              "mood": "wrong"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "телефонат",
+        "mood": "light",
+        "headline": "Дар телефонат HSK AI ҳаст",
+        "highlight": [
+          "HSK",
+          "AI"
+        ],
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "screen": "promo-captures/ai-voice-original.png"
+        },
+        "steps": [
+          {
+            "cue": "HSK",
+            "set": {
+              "logo": true
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "friction": [
+      {
+        "cue": "Як",
+        "mood": "dark",
+        "headline": "Як мушкили шинос:",
+        "highlight": "мушкили",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "question",
+          "glyph": "!",
+          "tone": "bad"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      },
+      {
+        "cue": "калимаро",
+        "mood": "blue",
+        "headline": "калимаро дар дарс шунидӣ",
+        "highlight": "шунидӣ",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "哭 kū",
+          "labelHanzi": true,
+          "icon": "school"
+        },
+        "steps": [
+          {
+            "cue": "шунидӣ",
+            "set": {
+              "playing": true
+            },
+            "sfx": "click"
+          }
+        ]
+      },
+      {
+        "cue": "вале",
+        "mood": "red",
+        "headline": "вале дар навишта фарқ намекунӣ",
+        "highlight": "фарқ намекунӣ",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "人入八",
+          "pinyin": "rén · rù · bā",
+          "size": 260
+        },
+        "steps": [
+          {
+            "cue": "иероглифҳо",
+            "set": {
+              "accent": "人入八"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "намекунӣ",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "recognition": [
+      {
+        "cue": "Дар",
+        "mood": "brand",
+        "headline": "Дар HSK AI метавонӣ",
+        "highlight": [
+          "HSK",
+          "AI"
+        ],
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo"
+        },
+        "steps": [
+          {
+            "cue": "метавонӣ",
+            "set": {
+              "tiles": [
+                "刚",
+                "了",
+                "哭",
+                "日"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "cue": "аз",
+        "mood": "light",
+        "headline": "аз байни чанд шакл интихоб кунӣ",
+        "highlight": "интихоб",
+        "highlightTone": "info",
+        "highlightStyle": "select",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "刚",
+            "了",
+            "哭",
+            "日"
+          ],
+          "answer": "哭",
+          "pinyin": "kū"
+        },
+        "steps": [
+          {
+            "cue": "шакл",
+            "set": {
+              "focus": 0
+            }
+          },
+          {
+            "cue": "лозимро",
+            "set": {
+              "focus": 3
+            }
+          },
+          {
+            "cue": "интихоб",
+            "set": {
+              "pick": "哭"
+            },
+            "sfx": "click"
+          }
+        ]
+      },
+      {
+        "cue": "ва",
+        "mood": "light",
+        "headline": "ҷавоби дурустро бинӣ",
+        "highlight": "дурустро",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+          "crop": {
+            "x": 30,
+            "y": 1110,
+            "width": 1120,
+            "height": 760,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 54,
+            "y": 1507,
+            "width": 516,
+            "height": 318
+          }
+        },
+        "steps": [
+          {
+            "cue": "дурустро",
+            "set": {
+              "marked": true
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "resolution": [
+      {
+        "cue": "Робитаи",
+        "mood": "night",
+        "headline": "Робитаи садо ва навиштро",
+        "highlight": "Робитаи",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "kind": "wave",
+            "label": "садо"
+          },
+          "right": {
+            "hanzi": "哭",
+            "label": "навишт"
+          }
+        },
+        "steps": [
+          {
+            "cue": "навиштро",
+            "set": {
+              "linked": true
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "алоҳида",
+        "mood": "green",
+        "headline": "алоҳида машқ карда",
+        "highlight": "машқ",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Машқ",
+          "items": [
+            "刚",
+            "了",
+            "哭",
+            "日"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        }
+      },
+      {
+        "cue": "HSK",
+        "mood": "brand",
+        "headline": "ҷой барои машқи иероглифҳо",
+        "highlight": "иероглифҳо",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo"
+        },
+        "steps": [
+          {
+            "cue": "ҷой",
+            "set": {
+              "tiles": [
+                "汉",
+                "字"
+              ]
+            }
+          },
+          {
+            "cue": "иероглифҳо",
+            "set": {
+              "tiles": [
+                "汉",
+                "字",
+                "练",
+                "习"
+              ]
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+      "events": [
+        {
+          "cue": "HSK",
+          "mood": "brand",
+          "headline": "HSK AI",
+          "highlight": "HSK AI",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "哭",
+              "人",
+              "入",
+              "八"
+            ]
+          }
+        },
+        {
+          "cue": "забони",
+          "mood": "blue",
+          "headline": "забони чинӣ",
+          "highlight": "чинӣ",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "book",
+            "chars": [
+              "你",
+              "好",
+              "哭",
+              "日"
+            ]
+          }
+        },
+        {
+          "cue": "вақте",
+          "mood": "light",
+          "headline": "вақте ки лозим аст",
+          "highlight": "лозим",
+          "highlightTone": "good",
+          "caption": false,
+          "stage": {
+            "type": "phone",
+            "screen": "promo-captures/ai-voice-original.png"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -308,9 +308,9 @@
       "series-part": {
         "goal": "audience-growth",
         "summary": "Grow followers/subscribers on each social account.",
-        "viewerAction": "Follow/subscribe so the next part is not missed.",
-        "authoring": "Follow storytellingPolicy.seriesPartPolicy and narrativeDiscovery: begin with a concrete event, character goal and consequence; show progress, a truthful next-part question and earned resolution in the registered pair. Deliver the promised Chinese answer early and completely and a practical example in each part. Keep the existing separate follow CTA and current TikTok override; never manufacture intrigue by withholding the answer.",
-        "closing": "Follow invitation from the selected language's contentTypeEndings on Instagram/YouTube/Facebook and RU Threads. Every NEW TikTok serial video retains the universal AI-install-help CTA; keep the next-part teaser in the CTA-free story body. Do not insert the Threads lesson download CTA into serials.",
+        "viewerAction": "Watch to the open question and come back for the next part; the post description names the part that ended. No spoken or shown CTA (owner 2026-12-07).",
+        "authoring": "Follow storytellingPolicy.seriesPartPolicy and narrativeDiscovery: begin with a concrete event, character goal and consequence; show progress, a truthful next-part question and earned resolution in the registered pair. Deliver the promised Chinese answer early and completely and a practical example in each part. From 2026-12-07 a part ends on the story's open question with no CTA on any platform (cta-lab.json contentTypeEndings.seriesPart); never manufacture intrigue by withholding the answer.",
+        "closing": "Owner rule 2026-12-07: a serial part dated from 2026-12-07 ends on the story's open question and has no CTA on any platform (Instagram, YouTube, Facebook, TikTok, Threads); the post description starts with the selected language's contentTypeEndings.seriesPart.postDescriptionFirstLine for that part (RU «Конец N-й части», TG «Охири қисми N»). Earlier parts keep their registered follow/TikTok endings.",
         "primaryMetric": "followsPer1000Views",
         "primaryMetricNote": "Uses the provider-reported follows from the post (observation metrics.follows) when available; otherwise partContinuationRatio = next-part views / previous-part views on the same account, language and fixed window, reported as descriptive only.",
         "supportingMetrics": [

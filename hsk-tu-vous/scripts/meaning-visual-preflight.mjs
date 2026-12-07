@@ -13,6 +13,7 @@ import path from "node:path";
 import { PROJECT_ROOT } from "./lib.mjs";
 import { meaningCoverage } from "./meaning-visual-plan.mjs";
 import { proMotionActive } from "./pro-motion-plan.mjs";
+import { liveEventActive } from "./live-event-plan.mjs";
 
 export const MEANING_VISUALS_STAGE = "meaning-visuals-required";
 export const MEANING_VISUALS_BRIEF = "meaning-visuals-codex-brief.md";
@@ -21,8 +22,10 @@ const readJson = async (file) => JSON.parse(await fs.readFile(file, "utf8"));
 
 /** Coverage of the lesson's motion slides, or null when the lesson is not professional-motion. */
 export async function lessonMeaningCoverage(episode, root = PROJECT_ROOT) {
-  const proMotion = (await readJson(path.join(root, "content", "visual-system.json"))).proMotion;
-  if (!proMotionActive(episode, proMotion)) return null;
+  const visualSystem = await readJson(path.join(root, "content", "visual-system.json"));
+  // Live-event motion (owner 2026-12-07) renders no motion slides: its event-track gate replaces this one.
+  if (liveEventActive(episode, visualSystem.liveEventMotion)) return null;
+  if (!proMotionActive(episode, visualSystem.proMotion)) return null;
   const lexicon = await readJson(path.join(root, "content", "meaning-visuals.json"));
   return meaningCoverage((episode.scenes ?? []).map((scene) => ({ id: scene.id, kind: scene.kind, beats: scene.motionBeats ?? [] })), lexicon);
 }

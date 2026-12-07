@@ -8,13 +8,16 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { readCtaLab, writeCtaLab } from "./cta-lab.mjs";
+import { seriesPartEndLine } from "./cta-endings.mjs";
 import {
   prepareExportEpisodes,
   expertExportIdentity,
+  noCtaExportIdentity,
   platformPackagePaths,
   videoHash,
 } from "./platform-exports.mjs";
 import { renderSharedPlatformVideos } from "./render-platform-videos.mjs";
+import { assertLiveEventTrackReady } from "./live-event-render.mjs";
 import {threadsSharedPostText,sharedPrivateMessageProductionEnabled} from "./platform-cta.mjs";
 import { prepareSemanticRender } from "./semantic-review-integration.mjs";
 import { validateProductionDuration } from "./duration-policy.mjs";
@@ -59,6 +62,8 @@ const visualSystem = await readJson(
 );
 validateEpisode(episode);
 const expert=episode.kind==="expert";
+// Owner rule 2026-12-07: a serial part ends on its story's question, no CTA on any platform.
+const ctaFreeSeries=episode.endingPolicy==="no-cta";
 if(expert)await assertExpertMediaUnposted(PROJECT_ROOT,id,episode.languageCode==="tg-TJ"?"tg":"ru");
 const expertPolicy=expert?(await readJson(path.join(PROJECT_ROOT,"content/creative-formats.json"))).expertPolicy:null;
 if(expert){
@@ -70,6 +75,8 @@ if(expert){
 // Lesson-art review service: current frames must pass before any render.
 await assertLessonArtReviewed(episode);
 if(!expert)await assertMeaningVisualsCovered(episode);
+// Live-event motion: from its approved date the event track replaces both gates above.
+await assertLiveEventTrackReady(episode);
 const ctaValidation = expert?null:await requireCurrentCta(episode);
 const voiceProfile = await requireApprovedVoiceProfile(id,{allowPendingSample:!expert});
 if (episode.voiceProvider !== voiceProfile.provider)
@@ -141,6 +148,7 @@ mediaGuard();
 await fs.mkdir(folder, { recursive: true });
 episode.publishingStatus = "pending-owner-review";
 const lab = expert?null:await readCtaLab();
+const seriesEndLine = ctaFreeSeries ? seriesPartEndLine(lab, episode.contentIdentity?.series?.part) : null;
 const { episodes, registrations } = prepareExportEpisodes(episode, lab);
 if (registrations.length) {
   lab.experiments.push(...registrations);
@@ -211,14 +219,14 @@ try {
       : { topic: "Тема", platform: "Платформа", status: "Статус", ready: "пакет готов к ручной проверке" };
     if(platform==="threads" && (Math.max(variant.scenes.reduce((n,s)=>n+s.durationFrames,0),Math.ceil((variant.audioDurationMs??0)*30/1000))>300*30 || (await fs.stat(files.video)).size>1_000_000_000))
       throw Error("Threads shared review exceeds video limits");
-    const postText = platform==="threads"?`${threadsSharedPostText(variant)}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:expert?`${variant.caption || variant.title}\n\n${hashtags}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:`${variant.caption || variant.title}\n\n${hashtags}\n\n${variant.cta}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`;
+    const postText = ctaFreeSeries?`${seriesEndLine}\n\n${variant.caption || variant.title}\n\n${hashtags}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:platform==="threads"?`${threadsSharedPostText(variant)}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:expert?`${variant.caption || variant.title}\n\n${hashtags}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:`${variant.caption || variant.title}\n\n${hashtags}\n\n${variant.cta}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`;
     await fs.writeFile(files.post, `${postText}\n`, "utf8");
     platformPackages[platform] = {
       ...files,
       contentIdentity:episode.contentIdentity,
       contentHash: episodeContentHash(variant),
       baseContentHash: episodeContentHash(episode),
-      ...(expert?{...expertExportIdentity(variant),postSha256:await videoHash(files.post),captionsSha256:await videoHash(files.captions)}:{ctaExperimentId:variant.ctaExperiment.id,ctaCopyHash:variant.ctaExperiment.copyHash,ctaRuleVersion:variant.ctaExperiment.ruleVersion}),
+      ...(expert||ctaFreeSeries?{...noCtaExportIdentity(variant),postSha256:await videoHash(files.post),captionsSha256:await videoHash(files.captions)}:{ctaExperimentId:variant.ctaExperiment.id,ctaCopyHash:variant.ctaExperiment.copyHash,ctaRuleVersion:variant.ctaExperiment.ruleVersion}),
       ...(platform==="threads"?{postSha256:await videoHash(files.post)}:{}),
       videoSha256: await videoHash(files.video),
       coverSha256: cover.coverSha256,
@@ -257,7 +265,8 @@ await writeStatus(id, {
   hookFormatId: episode.hookExperiment?.formatId ?? null,
   creativeFormatId: episode.creativeFormatId ?? null,
   hookPerformanceStatus: "unmeasured",
-  ...(expert?expertExportIdentity(episode):{ctaExperimentId:episode.ctaExperiment.id,ctaRuleVersion:ctaValidation.ruleVersion,ctaPerformanceStatus:"unmeasured"}),
+  ...(expert||ctaFreeSeries?noCtaExportIdentity(episode):{ctaExperimentId:episode.ctaExperiment.id,ctaRuleVersion:ctaValidation.ruleVersion,ctaPerformanceStatus:"unmeasured"}),
+  ...(ctaFreeSeries?{postDescriptionFirstLine:seriesEndLine}:{}),
   contentHash: episodeContentHash(episode),
   learningFactSourceCount: episode.learningFactSources?.length ?? 0,
   languageReviewStatus: episode.learningFactSources?.length

@@ -785,6 +785,15 @@
         "totalParts": 2
       },
       "planningNote": "New mystery-clue serial family; complete paired RU/TG CTA-free scripts and art manifests; shared premise, stakes, unresolved question and earned resolution. No media or approval."
+    },
+    {
+      "date": "2026-12-07",
+      "id": "duibuqi-meiguanxi-cafe-20261207",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/duibuqi-meiguanxi-cafe-20261207.json",
+      "discoveryFormatId": "visual-contrast",
+      "planningNote": "Owner today-command 2026-12-07: CTA-free RU/TG source, frozen Discovery visual-contrast, live-event motion (content/live-events). No media or approval."
     }
   ],
   "planningBuffer": {
@@ -887,6 +896,54 @@
         },
         {
           "date": "2026-12-06",
+          "contentType": "series-part",
+          "action": "unchanged"
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-12-07",
+      "weekEnd": "2026-12-13",
+      "cutoff": "2026-12-06T00:00:00.000Z",
+      "slots": [
+        {
+          "date": "2026-12-07",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "visual-contrast",
+          "hookFormat": "contrast"
+        },
+        {
+          "date": "2026-12-08",
+          "contentType": "advertisement",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-09",
+          "contentType": "lesson",
+          "action": "retry",
+          "discoveryFormatId": "real-life-conflict",
+          "hookFormat": "scenario"
+        },
+        {
+          "date": "2026-12-10",
+          "contentType": "advertisement",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-11",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "quick-challenge",
+          "hookFormat": "question"
+        },
+        {
+          "date": "2026-12-12",
+          "contentType": "series-part",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-13",
           "contentType": "series-part",
           "action": "unchanged"
         }

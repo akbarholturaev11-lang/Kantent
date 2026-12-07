@@ -26,6 +26,8 @@ import { framePrompt, validateArtManifest, writeCodexBrief } from "./generate-le
 import { validateIllustration } from "./action-design-plan.mjs";
 import { blockedBoxes, subtitleSlotFor } from "./illustrated-layout.mjs";
 import { promoArtFrame } from "./promo-production.mjs";
+import { liveEventActive } from "./live-event-plan.mjs";
+import visualSystem from "../content/visual-system.json" with { type: "json" };
 
 export const VISUAL_CHECKS = [
   "text-free: no letters, numbers, signs with writing, logos or watermarks",
@@ -145,7 +147,8 @@ export async function reviewLessonArt(episodeId, { episode = null, confirmVisual
 
 const PROMO_CAPTION_BAND = [0.74, 0.8];
 const promoFramePaths = (visual) => [visual.type === "illustration" ? visual.assetPath : undefined, visual.backdropPath, visual.screenMotion?.leadInPath].filter(Boolean);
-const usesIllustration = (episode) => (episode?.scenes ?? []).some((s) => (episode.kind==="expert" && s.expertShots?.length) || (s.motionBeats ?? []).some((b) => b.visual?.illustration) ||
+// Live-event motion (owner 2026-12-07) renders no lesson/promo/expert frames: its event-track gate replaces this one.
+const usesIllustration = (episode) => !liveEventActive(episode, visualSystem.liveEventMotion) && (episode?.scenes ?? []).some((s) => (episode.kind==="expert" && s.expertShots?.length) || (s.motionBeats ?? []).some((b) => b.visual?.illustration) ||
   (episode.kind === "advertisement" && s.promoVisual && promoFramePaths(s.promoVisual).some((value) => promoArtFrame(episode.id, value))));
 
 /**

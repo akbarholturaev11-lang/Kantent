@@ -107,7 +107,7 @@ test("approved TikTok preview uses its own spoken CTA and remains behind the exa
   assert.equal(baseEpisode.cta, lab.offer.canonicalRussian, "Source remains unchanged");
 });
 
-test("YouTube reuses Instagram copy and changes only the two supplied screenshot frames", () => {
+test("YouTube reuses Instagram copy and changes only the two supplied «сюда» screenshot frames", () => {
   const state = getPlatformCtaStatus(lab, "youtube");
   const instagram = lab.platformVariants.instagram.sceneTemplate;
   const youtube = lab.platformVariants.youtube.sceneTemplate;
@@ -116,14 +116,16 @@ test("YouTube reuses Instagram copy and changes only the two supplied screenshot
   assert.equal(youtube.headline, instagram.headline);
   assert.equal(youtube.screenCaption, instagram.screenCaption);
   assert.equal(youtube.durationSec, instagram.durationSec);
-  assert.deepEqual(youtube.visualBeats[0], instagram.visualBeats[0]);
-  assert.deepEqual(youtube.visualBeats[3], instagram.visualBeats[3]);
-  for (const index of [1, 2]) {
+  // Owner 2026-12-07: «Жми сюда, сюда и сюда» — beat 1 points at the channel
+  // name, beats 2-3 show the supplied screenshots, beat 4 closes on HSK AI.
+  for (const index of [0, 1, 4]) assert.deepEqual(youtube.visualBeats[index], instagram.visualBeats[index]);
+  for (const index of [2, 3]) {
     const omitFrame = ({ screenImage, screenImageWidthPx, screenImageHeightPx, screenHighlight, ...rest }) => rest;
     assert.deepEqual(omitFrame(youtube.visualBeats[index]), omitFrame(instagram.visualBeats[index]));
   }
-  assert.equal(youtube.visualBeats[1].screenImage, "cta/youtube-telegram-profile.jpg");
-  assert.equal(youtube.visualBeats[2].screenImage, "cta/youtube-open-link-browser.jpg");
+  assert.equal(youtube.visualBeats[2].screenImage, "cta/youtube-telegram-profile.jpg");
+  assert.equal(youtube.visualBeats[3].screenImage, "cta/youtube-open-link-browser.jpg");
+  assert.equal(youtube.visualBeats.filter((beat) => beat.syncCueText === "сюда").length, 3);
   const draft = preparePlatformCtaDraft(baseEpisode, lab, "youtube");
   assert.equal(draft.cta, lab.offer.canonicalRussian);
   assert.equal(draft.ctaPlatform, "youtube");

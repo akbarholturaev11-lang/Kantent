@@ -22,6 +22,7 @@ import { APPROVED_PUBLICATION_PLATFORMS, publicationScheduledFor } from "./publi
 import { verifyVideoCover } from "./video-cover.mjs";
 import { assertExpertNarration } from "./expert-source.mjs";
 import {requireExpertPublicationGate,assertExpertApprovedPackage} from "./expert-publication.mjs";
+import {ctaFreeEpisode} from "./cta-endings.mjs";
 
 // These destinations reuse the lesson's spoken CTA. TikTok has a separate
 // spoken AI-install-help CTA for all new video types, rendered by its own voice workflow.
@@ -97,11 +98,29 @@ export function expertExportIdentity(episode) {
   return {contentVersionId:episode.id+"-"+episodeContentHash(episode).slice(0,24),endingPolicy:"no-cta"};
 }
 
+/** Exact content version of a CTA-free serial part (owner 2026-12-07): every platform shows the same video. */
+export function ctaFreeExportIdentity(episode) {
+  if (episode?.endingPolicy !== "no-cta" || episode.kind === "expert") throw Error("Only a CTA-free serial part has a no-CTA export identity");
+  return {contentVersionId:episode.id+"-"+episodeContentHash(episode).slice(0,24),endingPolicy:"no-cta"};
+}
+/** Expert or CTA-free serial part: the identity every package and approval is bound to. */
+export function noCtaExportIdentity(episode) {
+  return episode?.kind==="expert"?expertExportIdentity(episode):ctaFreeExportIdentity(episode);
+}
+
 export function prepareExportEpisodes(base, lab) {
   const language=base.languageCode==="tg-TJ"?"tg":base.languageCode==="ru-RU"?"ru":activeLanguage();
   const reviewPlatforms=enabledVideoPlatforms(language);
   if(base.kind==="expert"){
     expertExportIdentity(base);
+    return {episodes:Object.fromEntries(reviewPlatforms.map(platform=>[platform,structuredClone(base)])),registrations:[]};
+  }
+  if(base.endingPolicy==="no-cta"){
+    // Owner rule 2026-12-07: a serial part ends on its question with no CTA, so
+    // every authorized platform (TikTok and Threads included) gets this video.
+    const validation=validateCtaEpisode(base,lab);
+    if(!validation.valid)throw new Error("CTA rejasi yangilanishi kerak:\n"+validation.errors.join("\n"));
+    ctaFreeExportIdentity(base);
     return {episodes:Object.fromEntries(reviewPlatforms.map(platform=>[platform,structuredClone(base)])),registrations:[]};
   }
   if (base.ctaPlatform && base.ctaPlatform !== "instagram")
@@ -352,15 +371,20 @@ export async function requirePlatformPackage(
   platform,
   { lab, requireCover = false } = {},
 ) {
-  if(base.kind==="expert"){
+  if(ctaFreeEpisode(base)){
+    const label=base.kind==="expert"?"Expert":"CTA-free serial part";
+    if(base.kind!=="expert"){
+      const validation=validateCtaEpisode(base,lab??await readCtaLab());
+      if(!validation.valid)throw new Error("CTA rejasi yangilanishi kerak:\n"+validation.errors.join("\n"));
+    }
     const stored=status.platformPackages?.[platform],paths=platformPackagePaths(base.id,platform);
     const variant=platform==="instagram"?base:await readJson(paths.episode);
-    const identity=expertExportIdentity(base),hash=episodeContentHash(base);
-    expertExportIdentity(variant);
-    if(!stored||stored.contentHash!==hash||stored.baseContentHash!==hash||episodeContentHash(variant)!==hash||stored.contentVersionId!==identity.contentVersionId||stored.endingPolicy!=="no-cta"||stored.ctaExperimentId!==undefined)throw Error("Expert export does not match exact CTA-free content version");
+    const identity=noCtaExportIdentity(base),hash=episodeContentHash(base);
+    noCtaExportIdentity(variant);
+    if(!stored||stored.contentHash!==hash||stored.baseContentHash!==hash||episodeContentHash(variant)!==hash||stored.contentVersionId!==identity.contentVersionId||stored.endingPolicy!=="no-cta"||stored.ctaExperimentId!==undefined)throw Error(label+" export does not match exact CTA-free content version");
     const videoSha256=await videoHash(paths.video),postSha256=await videoHash(paths.post),captionsSha256=await videoHash(paths.captions);
     const coverSha256=await verifyVideoCover(paths.cover,stored.coverSha256);
-    if(videoSha256!==stored.videoSha256||postSha256!==stored.postSha256||captionsSha256!==stored.captionsSha256||videoSha256!==status.platformPackages?.instagram?.videoSha256)throw Error("Expert media or text changed; exact review required");
+    if(videoSha256!==stored.videoSha256||postSha256!==stored.postSha256||captionsSha256!==stored.captionsSha256||videoSha256!==status.platformPackages?.instagram?.videoSha256)throw Error(label+" media or text changed; exact review required");
     return {...paths,...identity,contentHash:hash,baseContentHash:hash,videoSha256,postSha256,captionsSha256,coverSha256};
   }
   lab ??= await readCtaLab();
@@ -477,6 +501,20 @@ export async function requireApprovedPlatformPackages(
     for(const target of approval.publicationIntent.platforms){
       const current=await requirePlatformPackage(base,status,target.platform);
       assertExpertApprovedPackage(approval.platformPackages?.[target.platform],current);
+    }
+    return;
+  }
+  if(base.endingPolicy==="no-cta"){
+    const identity=ctaFreeExportIdentity(base);
+    if(approval.state!=="approved-for-zernio-publishing"||approval.episodeId!==base.id||approval.contentHash!==episodeContentHash(base)||
+       approval.contentVersionId!==identity.contentVersionId||approval.endingPolicy!=="no-cta"||approval.ctaExperimentId!==undefined)
+      throw Error("CTA-free serial approval identity is stale");
+    const keys=["contentVersionId","endingPolicy","contentHash","videoSha256","coverSha256","postSha256","captionsSha256"];
+    for(const target of approval.publicationIntent.platforms){
+      const current=await requirePlatformPackage(base,status,target.platform,{lab});
+      const approved=approval.platformPackages?.[target.platform];
+      if(!approved||keys.some(key=>!current[key]||approved[key]!==current[key]))
+        throw Error(`${target.platform} CTA-free serial package is not the exact owner-approved export`);
     }
     return;
   }

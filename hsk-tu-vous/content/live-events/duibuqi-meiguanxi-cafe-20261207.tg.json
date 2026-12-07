@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "duibuqi-meiguanxi-cafe-20261207",
+  "language": "tg-TJ",
+  "lessonTextHash": "c56434e7a18cac09cf3b8ef2a585ff20f1fcf6b1aefeefc7a76365130f049461",
+  "scenes": {
+    "hook": [
+      {"cue": "Ба", "mood": "light", "headline": "Ба ту 谢谢 мегӯянд — ту 不客气 ҷавоб медиҳӣ", "highlight": "不客气", "highlightTone": "good", "caption": false,
+       "stage": {"type": "chat", "count": 0,
+                 "messages": [{"side": "left", "cast": "monkey", "mood": "talk", "text": "谢谢！", "pinyin": "Xièxie!", "sub": "Ташаккур!"},
+                              {"side": "right", "text": "不客气！", "pinyin": "Bú kèqi!", "sub": "Намеарзад!"}]},
+       "steps": [{"cue": "谢谢", "set": {"count": 1}, "sfx": "pop"},
+                 {"cue": "ту", "occurrence": 2, "set": {"typing": true}},
+                 {"cue": "不客气", "set": {"count": 2, "typing": false}, "sfx": "pop"}]},
+      {"cue": "Агар", "mood": "red", "headline": "Агар 对不起 гӯянд-чӣ?", "highlight": "对不起", "highlightTone": "bad", "caption": false,
+       "stage": {"type": "chat", "count": 0,
+                 "messages": [{"side": "left", "cast": "monkey", "mood": "wrong", "text": "对不起！", "pinyin": "Duìbuqǐ!", "sub": "Бубахш!"}]},
+       "steps": [{"cue": "对不起", "set": {"count": 1}, "sfx": "impact"}]},
+      {"cue": "Дар", "mood": "dark", "headline": "Дар ин ҳолат 不客气 мувофиқ нест", "highlight": "мувофиқ нест", "highlightTone": "bad", "caption": false,
+       "stage": {"type": "hanzi", "text": "不客气", "pinyin": "bú kèqi", "size": 260},
+       "steps": [{"cue": "мувофиқ", "set": {"state": "wrong"}, "sfx": "impact"}]}
+    ],
+    "answer": [
+      {"cue": "不客气", "mood": "green", "headline": "不客气 — «намеарзад», ҷавоб ба ташаккур", "highlight": "ташаккур", "highlightTone": "good", "caption": false,
+       "stage": {"type": "link", "left": {"hanzi": "谢谢", "label": "ташаккур"}, "right": {"hanzi": "不客气", "label": "намеарзад"}},
+       "steps": [{"cue": "ҷавоб", "set": {"linked": true}, "sfx": "chime"}]},
+      {"cue": "对不起", "mood": "red", "headline": "对不起 — «бубахш»", "highlight": "бубахш", "highlightTone": "bad", "caption": false,
+       "stage": {"type": "hanzi", "text": "对不起", "pinyin": "duìbuqǐ", "meaning": "бубахш", "size": 260},
+       "cast": {"id": "monkey", "mood": "wrong", "side": "center"}},
+      {"cue": "Ба", "mood": "blue", "headline": "Ба узрхоҳӣ 没关系 мегӯянд — «ҳеҷ гап нест»", "highlight": "没关系", "highlightTone": "good", "caption": false,
+       "stage": {"type": "link", "left": {"hanzi": "对不起", "label": "бубахш"}, "right": {"hanzi": "没关系", "label": "ҳеҷ гап"}},
+       "steps": [{"cue": "没关系", "set": {"linked": true}, "sfx": "chime"}]}
+    ],
+    "practice": [
+      {"cue": "Дар", "mood": "warm", "headline": "Дар қаҳвахона дӯстат пиёлаатро афтонд", "highlight": "афтонд", "highlightTone": "bad", "caption": false,
+       "stage": {"type": "object", "kind": "cup"},
+       "steps": [{"cue": "афтонд", "set": {"state": "spilled"}, "sfx": "impact"}],
+       "cast": {"id": "monkey", "mood": "idle", "cue": "дӯстат", "moods": [{"cue": "афтонд", "mood": "wrong"}]}},
+      {"cue": "мегӯяд", "mood": "dark", "headline": "ва мегӯяд: 对不起", "highlight": "对不起", "highlightTone": "bad", "caption": false,
+       "stage": {"type": "chat", "count": 0, "typing": true,
+                 "messages": [{"side": "left", "cast": "monkey", "mood": "wrong", "text": "对不起！", "pinyin": "Duìbuqǐ!", "sub": "Бубахш!"}]},
+       "steps": [{"cue": "对不起", "set": {"count": 1, "typing": false}, "sfx": "pop"}]},
+      {"cue": "Чӣ", "mood": "purple", "headline": "Чӣ ҷавоб медиҳӣ? 没关系", "highlight": "没关系", "highlightTone": "good", "caption": false,
+       "stage": {"type": "buttons", "items": [{"label": "不客气", "tone": "bad"}, {"label": "没关系", "tone": "good"}]},
+       "steps": [{"cue": "没关系", "set": {"active": 1}, "sfx": "click"}]},
+      {"cue": "Вақте", "mood": "warm", "headline": "Вақте ки ӯ ба ту чойи нав харид", "highlight": "чойи нав", "highlightTone": "gold", "caption": false,
+       "stage": {"type": "object", "kind": "cup", "emerge": true},
+       "cast": {"id": "monkey", "mood": "celebrate"}},
+      {"cue": "ту", "occurrence": 2, "mood": "light", "headline": "ту 谢谢 гуфтӣ — ӯ 不客气 мегӯяд", "highlight": "不客气", "highlightTone": "good", "caption": false,
+       "stage": {"type": "chat", "count": 0,
+                 "messages": [{"side": "right", "text": "谢谢！", "pinyin": "Xièxie!", "sub": "Ташаккур!"},
+                              {"side": "left", "cast": "monkey", "mood": "talk", "text": "不客气！", "pinyin": "Bú kèqi!", "sub": "Намеарзад!"}]},
+       "steps": [{"cue": "谢谢", "set": {"count": 1}, "sfx": "pop"},
+                 {"cue": "ӯ", "set": {"typing": true}},
+                 {"cue": "不客气", "set": {"count": 2, "typing": false}, "sfx": "chime"}]}
+    ]
+  },
+  "cta": [
+    {"copy": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+     "events": [
+      {"cue": "HSK", "mood": "brand", "headline": "HSK AI-ро санҷ", "highlight": "HSK AI-ро", "highlightTone": "gold", "caption": false,
+       "stage": {"type": "logo", "tiles": ["谢谢", "不客气", "对不起", "没关系"]},
+       "cast": {"id": "monkey", "mood": "celebrate"}},
+      {"cue": "Ин ҷо", "mood": "dark", "headline": "Ин ҷо пахш кун", "highlight": "Ин ҷо", "highlightTone": "gold", "caption": false,
+       "stage": {"type": "point", "toward": "bottom-left", "label": "@hskai.app-tj"}},
+      {"cue": "ин ҷо", "mood": "light", "headline": "ин ҷо", "highlight": "ин ҷо", "highlightTone": "gold", "caption": false,
+       "stage": {"type": "screen", "image": "cta/youtube-telegram-profile.jpg", "pointer": true, "marked": true,
+                 "crop": {"x": 0, "y": 770, "width": 760, "height": 300, "sourceWidth": 1178},
+                 "ring": {"x": 40, "y": 790, "width": 700, "height": 85}}},
+      {"cue": "ин ҷо", "mood": "light", "headline": "ва ин ҷо", "highlight": "ин ҷо", "highlightTone": "gold", "caption": false,
+       "stage": {"type": "screen", "image": "cta/youtube-open-link-browser.jpg", "pointer": true, "marked": true,
+                 "crop": {"x": 0, "y": 1240, "width": 1178, "height": 560, "sourceWidth": 1178},
+                 "ring": {"x": 22, "y": 1258, "width": 1134, "height": 248}}},
+      {"cue": "ҳар", "mood": "green", "headline": "ва ҳар рӯз забони чиниро омӯз", "highlight": "ҳар рӯз", "highlightTone": "good", "caption": false,
+       "stage": {"type": "progress", "label": "Ҳар рӯз", "items": ["谢", "客", "对", "关"]},
+       "cast": {"id": "monkey", "mood": "proud"}}
+     ]},
+    {"copy": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+     "events": [
+      {"cue": "Танҳо", "mood": "night", "headline": "Танҳо аз зеҳни сунъӣ пурсед", "highlight": "зеҳни сунъӣ", "highlightTone": "info", "caption": false,
+       "stage": {"type": "icons", "count": 1, "items": [{"icon": "phone", "label": "зеҳни сунъӣ"}, {"icon": "speech", "label": "савол"}]},
+       "steps": [{"cue": "пурсед", "set": {"count": 2}, "sfx": "pop"}],
+       "cast": {"id": "monkey", "mood": "idle"}},
+      {"cue": "Чӣ", "mood": "dark", "headline": "«Чӣ тавр HSK AI-ро аз hskai.app насб кунам?»", "highlight": "hskai.app", "highlightTone": "gold", "caption": false,
+       "stage": {"type": "chat", "count": 0, "typing": true,
+                 "messages": [{"side": "right", "text": "hskai.app", "sub": "HSK AI-ро чӣ тавр насб кунам?"}]},
+       "steps": [{"cue": "сайти", "set": {"count": 1, "typing": false}, "sfx": "pop"}]}
+     ]},
+    {"copy": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
+     "events": [
+      {"cue": "Дар", "mood": "light", "headline": "Дар комментария «HSK» навис", "highlight": "HSK", "highlightTone": "gold", "caption": false,
+       "stage": {"type": "chat", "count": 0, "typing": true, "messages": [{"side": "right", "text": "HSK", "sub": "комментария"}]},
+       "steps": [{"cue": "HSK", "set": {"count": 1, "typing": false}, "sfx": "pop"}],
+       "cast": {"id": "monkey", "mood": "talk"}},
+      {"cue": "ссылкаи", "mood": "brand", "headline": "ссылкаи барномаро ба личка мефиристем", "highlight": "личка", "highlightTone": "gold", "caption": false,
+       "stage": {"type": "chat", "count": 0, "typing": true, "messages": [{"side": "left", "text": "HSK AI", "sub": "ссылкаи барнома"}]},
+       "steps": [{"cue": "личка", "set": {"count": 1, "typing": false}, "sfx": "chime"}]}
+     ]}
+  ]
+}

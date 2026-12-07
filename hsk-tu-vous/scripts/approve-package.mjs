@@ -13,7 +13,8 @@ import {
   PROJECT_ROOT,
 } from "./lib.mjs";
 import { validatePublicationSchedule, validatePublicationTarget } from "./publication-policy.mjs";
-import { requirePlatformPackage,expertExportIdentity } from "./platform-exports.mjs";
+import { requirePlatformPackage,noCtaExportIdentity } from "./platform-exports.mjs";
+import { ctaFreeEpisode } from "./cta-endings.mjs";
 import {requireExpertPublicationGate,assertExpertPublicationIntent,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {expertDuplicateDestination,zernioTargetAccount,assertZernioPublishingAuthorized} from "./video-credentials.mjs";
 
@@ -58,6 +59,9 @@ if (scheduleErrors.length) throw new Error(scheduleErrors.join("; "));
 const { episode } = await getEpisode(id, { seed: false, requireEditorialReview:expertId });
 if(episode.ctaReviewOnly===true)throw Error("Isolated Instagram CTA candidate cannot be approved for publication.");
 const expert=episode.kind==="expert";
+// Expert and (owner 2026-12-07) dated serial parts have one CTA-free video for
+// every platform; they are approved by content version, not a CTA registration.
+const ctaFree=ctaFreeEpisode(episode);
 const language=episode.languageCode==="tg-TJ"?"tg":"ru";
 const duplicateTargets=publicationIntent.platforms.filter(target=>expertDuplicateDestination(language,target.platform,target.accountId));
 const duplicateOnly=duplicateTargets.length>0;
@@ -72,6 +76,7 @@ for(const target of publicationIntent.platforms){
 }
 if(expert)requireExpertPublicationGate((await readJson(path.join(PROJECT_ROOT,"content/creative-formats.json"))).expertPolicy);
 const ctaValidation = expert?null:await requireCurrentCta(episode);
+const noCtaIdentity = ctaFree?noCtaExportIdentity(episode):null;
 if (!episode.learningFactSources?.length) {
   throw new Error(
     "Перед одобрением добавьте learningFactSources с URL и датой проверки для китайских учебных фактов. Плановые referenceFacts сами по себе не являются проверкой.",
@@ -87,7 +92,7 @@ if (status.stage !== "rendered-pending-owner-approval" &&
 }
 if (
   status.contentHash !== episodeContentHash(episode) ||
-  (expert?status.contentVersionId!==expertExportIdentity(episode).contentVersionId:status.ctaExperimentId !== episode.ctaExperiment.id)
+  (ctaFree?status.contentVersionId!==noCtaIdentity.contentVersionId:status.ctaExperimentId !== episode.ctaExperiment.id)
 )
   throw new Error(
     "Rendered package no longer matches this episode/CTA version. Render the current plan before approval.",
@@ -155,7 +160,7 @@ const approval = {
   renderSourceRevision,
   state: "approved-for-zernio-publishing",
   approvedAt: new Date().toISOString(),
-  ...(expert?expertExportIdentity(episode):{ctaExperimentId: episode.ctaExperiment.id,ctaCopyHash: episode.ctaExperiment.copyHash,ctaRuleVersion: ctaValidation.ruleVersion}),
+  ...(ctaFree?noCtaIdentity:{ctaExperimentId: episode.ctaExperiment.id,ctaCopyHash: episode.ctaExperiment.copyHash,ctaRuleVersion: ctaValidation.ruleVersion}),
   contentHash: status.contentHash,
   publicationIntent,
   platformPackages,
@@ -180,11 +185,11 @@ await writeJson(path.join(folder, "approval.json"), approval);
 for (const target of publicationIntent.platforms) {
   const exported = platformPackages[target.platform];
   await writeJson(
-    path.join(folder, "approvals", `${safeId(expert?exported.contentVersionId+"-"+target.platform:exported.ctaExperimentId)}.json`),
+    path.join(folder, "approvals", `${safeId(ctaFree?exported.contentVersionId+"-"+target.platform:exported.ctaExperimentId)}.json`),
     {
       ...approval,
       contentHash: exported.contentHash,
-      ...(expert?{contentVersionId:exported.contentVersionId,endingPolicy:exported.endingPolicy}:{ctaExperimentId:exported.ctaExperimentId,ctaCopyHash:exported.ctaCopyHash,ctaRuleVersion:exported.ctaRuleVersion}),
+      ...(ctaFree?{contentVersionId:exported.contentVersionId,endingPolicy:exported.endingPolicy}:{ctaExperimentId:exported.ctaExperimentId,ctaCopyHash:exported.ctaCopyHash,ctaRuleVersion:exported.ctaRuleVersion}),
       publicationIntent: { ...publicationIntent, platforms: [target] },
     },
   );

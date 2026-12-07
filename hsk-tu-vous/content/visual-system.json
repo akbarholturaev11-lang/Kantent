@@ -480,8 +480,7 @@
     "wordStaggerFrames": 2,
     "wordEntryFrames": 6,
     "beatEntryFrames": 9
-  }
-,
+  },
   "expertPresentation": {
     "styleId": "expert-editorial-v1",
     "reviewOnly": true,
@@ -502,5 +501,206 @@
     "zoomEnd": 1.06,
     "entryFrames": 8,
     "brandAsset": "branding/hsk-ai-logo-1024.png"
+  },
+  "liveEventMotion": {
+    "styleId": "live-event-v1",
+    "enabled": true,
+    "effectiveFromDate": "2026-12-07",
+    "status": "owner-approved",
+    "ownerApproval": "Owner 2026-12-07 approved the old-vs-new comparisons (lesson, series part, advertisement) and made the style permanent for every format, on condition that nothing sits under the platform interface (safe band below).",
+    "description": "Owner rule 2026-12-07 (reference shorts in 'Namuna videolar'): voice = live event on screen. Each spoken idea is proven at its own word cue by one large, understandable live visual event (UI change, growing chart, line drawn, cursor press, object appearing, phone ringing, waveform playing) with a word-by-word kinetic headline. No frozen background, no slow zoom on one picture, no small corner badge as the only change. Applies to every format (lesson, series part, advertisement, expert) dated on or after effectiveFromDate; the old looks stay only for earlier episodes.",
+    "leadFrames": 2,
+    "minEventFrames": 9,
+    "maxEventHoldMs": 3600,
+    "exitFrames": 7,
+    "entry": {
+      "naturalHz": 2.3,
+      "dampingRatio": 0.74,
+      "blurPx": 18,
+      "risePx": 54,
+      "scaleFrom": 0.9
+    },
+    "whip": {
+      "frames": 9,
+      "distancePx": 420,
+      "blurPx": 28
+    },
+    "word": {
+      "frames": 9,
+      "blurPx": 14,
+      "risePx": 26
+    },
+    "layout": {
+      "$comment": "Every text, stage and cast box stays inside the Reels/Shorts safe band owned by scripts/illustrated-layout.mjs#ILLUSTRATED_LAYOUT (safeTopPx/safeBottomPx) and clear of the right-hand action buttons (expertPresentation.safeLeftPx/safeRightPx); scripts/live-event-plan.test.mjs enforces it (owner 2026-12-07).",
+      "logoTopPx": 262,
+      "logoSizePx": 46,
+      "headlineTopPx": 330,
+      "headlineFontPx": 78,
+      "headlineMaxWidthPx": 816,
+      "headlineMaxLines": 3,
+      "headlineLineHeight": 1.08,
+      "stageTopPx": 600,
+      "stageBottomPx": 1500,
+      "stageWithCastBottomPx": 1110,
+      "stageLeftPx": 84,
+      "stageRightPx": 180,
+      "captionTopPx": 1410,
+      "captionWithCastTopPx": 1050,
+      "captionLinesMax": 2,
+      "captionFontPx": 44,
+      "castBottomPx": 1520,
+      "castHeightPx": 400,
+      "castWithCaptionHeightPx": 320
+    },
+    "moods": {
+      "dark": {
+        "from": "#07090D",
+        "to": "#161B26",
+        "glow": "#2B3550",
+        "ink": "#FFFFFF",
+        "muted": "rgba(255,255,255,.58)",
+        "surface": "rgba(255,255,255,.07)",
+        "line": "rgba(255,255,255,.16)"
+      },
+      "night": {
+        "from": "#060B1E",
+        "to": "#13235A",
+        "glow": "#2F5BD8",
+        "ink": "#FFFFFF",
+        "muted": "rgba(255,255,255,.6)",
+        "surface": "rgba(255,255,255,.08)",
+        "line": "rgba(255,255,255,.18)"
+      },
+      "blue": {
+        "from": "#0B2A78",
+        "to": "#2E6CF0",
+        "glow": "#7FB0FF",
+        "ink": "#FFFFFF",
+        "muted": "rgba(255,255,255,.7)",
+        "surface": "rgba(255,255,255,.12)",
+        "line": "rgba(255,255,255,.26)"
+      },
+      "sky": {
+        "from": "#3E9CEB",
+        "to": "#CFE9FF",
+        "glow": "#FFFFFF",
+        "ink": "#FFFFFF",
+        "muted": "rgba(255,255,255,.82)",
+        "surface": "rgba(255,255,255,.22)",
+        "line": "rgba(255,255,255,.4)"
+      },
+      "red": {
+        "from": "#3A030A",
+        "to": "#C3122B",
+        "glow": "#FF5A5A",
+        "ink": "#FFFFFF",
+        "muted": "rgba(255,255,255,.72)",
+        "surface": "rgba(255,255,255,.1)",
+        "line": "rgba(255,255,255,.24)"
+      },
+      "green": {
+        "from": "#03261B",
+        "to": "#12855A",
+        "glow": "#4BE3A0",
+        "ink": "#FFFFFF",
+        "muted": "rgba(255,255,255,.72)",
+        "surface": "rgba(255,255,255,.1)",
+        "line": "rgba(255,255,255,.24)"
+      },
+      "warm": {
+        "from": "#1E0C03",
+        "to": "#B4521C",
+        "glow": "#FFB070",
+        "ink": "#FFFFFF",
+        "muted": "rgba(255,255,255,.72)",
+        "surface": "rgba(255,255,255,.1)",
+        "line": "rgba(255,255,255,.24)"
+      },
+      "purple": {
+        "from": "#12061F",
+        "to": "#5A2BA0",
+        "glow": "#B28CFF",
+        "ink": "#FFFFFF",
+        "muted": "rgba(255,255,255,.7)",
+        "surface": "rgba(255,255,255,.1)",
+        "line": "rgba(255,255,255,.24)"
+      },
+      "light": {
+        "from": "#F4F5F7",
+        "to": "#FFFFFF",
+        "glow": "#DDE6F5",
+        "ink": "#111318",
+        "muted": "rgba(17,19,24,.5)",
+        "surface": "#FFFFFF",
+        "line": "rgba(17,19,24,.12)"
+      },
+      "brand": {
+        "from": "#FFF8EE",
+        "to": "#F6E4C8",
+        "glow": "#FFD8A0",
+        "ink": "#211D17",
+        "muted": "rgba(33,29,23,.55)",
+        "surface": "#FFFFFF",
+        "line": "rgba(33,29,23,.12)"
+      }
+    },
+    "accents": {
+      "brand": "#E04A40",
+      "good": "#22C55E",
+      "bad": "#FF3B3B",
+      "info": "#2F6BFF",
+      "gold": "#E9A916"
+    },
+    "fontFamily": "\"SF Pro Display\", system-ui, -apple-system, \"Segoe UI\", Inter, \"Noto Sans\", Arial, sans-serif",
+    "hanziFontFamily": "\"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans CJK SC\", \"Noto Sans SC\", sans-serif",
+    "sound": {
+      "enabled": true,
+      "minGapFrames": 6,
+      "maxTruePeakDbtp": -1,
+      "effects": {
+        "swish": {
+          "file": "sfx/pro/whoosh-soft.wav",
+          "volume": 0.16,
+          "durationFrames": 17,
+          "leadFrames": 3
+        },
+        "whoosh": {
+          "file": "sfx/pro/whoosh-fast.wav",
+          "volume": 0.2,
+          "durationFrames": 10,
+          "leadFrames": 3
+        },
+        "pop": {
+          "file": "sfx/pro/pop-b.wav",
+          "volume": 0.22,
+          "durationFrames": 8,
+          "leadFrames": 0
+        },
+        "click": {
+          "file": "sfx/live/click.wav",
+          "volume": 0.3,
+          "durationFrames": 5,
+          "leadFrames": 0
+        },
+        "impact": {
+          "file": "sfx/pro/impact.wav",
+          "volume": 0.2,
+          "durationFrames": 16,
+          "leadFrames": 0
+        },
+        "chime": {
+          "file": "sfx/pro/chime.wav",
+          "volume": 0.18,
+          "durationFrames": 30,
+          "leadFrames": 0
+        },
+        "ring": {
+          "file": "sfx/live/ring.wav",
+          "volume": 0.2,
+          "durationFrames": 54,
+          "leadFrames": 0
+        }
+      }
+    }
   }
 }

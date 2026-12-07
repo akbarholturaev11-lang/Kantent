@@ -13,6 +13,7 @@ import { validateProductionDuration } from "./duration-policy.mjs";
 import { validateLessonPresentation } from "./lesson-presentation-policy.mjs";
 import { assertLessonArtReviewed } from "./review-lesson-art.mjs";
 import { assertMeaningVisualsCovered } from "./meaning-visual-preflight.mjs";
+import { liveEventRenderProps } from "./live-event-render.mjs";
 import { compileMotionDesignTimeline } from "./motion-design-plan.mjs";
 import { compileCueTimeline } from "./compile-cue-timeline.mjs";
 import { groupTimedCaptions } from "./caption-utils.mjs";
@@ -120,7 +121,13 @@ if (semanticTimeline) {
 }
 if (motionTimeline) await writeJson(path.join(folder, "motion-timeline.json"), motionTimeline);
 await writeJson(path.join(folder, "cue-timeline.json"), cueTimeline);
-await writeJson(propsPath, { episode, cueTimeline });
+const liveFrames = Math.max(
+  episode.scenes.reduce((sum, scene) => sum + scene.durationFrames, 0),
+  Math.ceil(((episode.audioDurationMs ?? 0) * 30) / 1000),
+);
+// Live-event motion: an active episode renders its compiled event track or fails.
+const live = await liveEventRenderProps({ episode, cueTimeline, frames: liveFrames });
+await writeJson(propsPath, { episode, cueTimeline, ...live });
 const remotion = path.join(PROJECT_ROOT, "node_modules", ".bin", "remotion");
 const render = spawnSync(
   remotion,

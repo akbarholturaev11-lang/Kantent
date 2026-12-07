@@ -1,0 +1,299 @@
+{
+  "id": "duibuqi-meiguanxi-cafe-20261207",
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "对不起 или 谢谢: что ответить",
+  "level": "HSK 1",
+  "topic": "Ответ на благодарность и на извинение",
+  "durationTargetSec": 50,
+  "caption": "谢谢 → 不客气. 对不起 → 没关系.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "ru-gemini-kore-v1",
+  "learningFacts": [
+    "不客气 — ответ на благодарность 谢谢; на извинение 对不起 отвечают 没关系 («ничего страшного»)."
+  ],
+  "examples": [
+    "谢谢 xièxie — спасибо",
+    "不客气 bú kèqi — не за что",
+    "对不起 duìbuqǐ — извини",
+    "没关系 méi guānxi — ничего страшного"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MDBG / CC-CEDICT — 对不起",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E5%AF%B9%E4%B8%8D%E8%B5%B7&wdrst=0",
+      "checkedAt": "2026-12-07",
+      "supports": "对不起 duìbuqǐ: I'm sorry; excuse me (HSK 1)."
+    },
+    {
+      "title": "MDBG / CC-CEDICT — 没关系",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E6%B2%A1%E5%85%B3%E7%B3%BB&wdrst=0",
+      "checkedAt": "2026-12-07",
+      "supports": "没关系 méiguānxi: it doesn't matter (HSK 1); the usual reply to an apology."
+    },
+    {
+      "title": "MDBG / CC-CEDICT — 不客气",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E4%B8%8D%E5%AE%A2%E6%B0%94&wdrst=0",
+      "checkedAt": "2026-12-07",
+      "supports": "不客气 bùkèqi (spoken bú kèqi): you're welcome / don't mention it (HSK 1)."
+    },
+    {
+      "title": "MDBG / CC-CEDICT — 谢谢",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E8%B0%A2%E8%B0%A2&wdrst=0",
+      "checkedAt": "2026-12-07",
+      "supports": "谢谢 xièxie: to thank / thank you (HSK 1)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Два разных ответа",
+      "narration": "Тебе говорят 谢谢 — ты отвечаешь 不客气. А если говорят 对不起? Здесь 不客气 не подойдёт.",
+      "screenCaption": "Два разных ответа",
+      "cards": [
+        {
+          "hanzi": "不客气",
+          "pinyin": "bú kèqi",
+          "meaning": "не за что"
+        },
+        {
+          "hanzi": "对不起",
+          "pinyin": "duìbuqǐ",
+          "meaning": "извини"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-thanks",
+          "kind": "choice",
+          "cueText": "Тебе говорят 谢谢",
+          "explains": "Благодарность: ответ 不客气 выбран.",
+          "visual": {
+            "title": "Ответ на благодарность",
+            "hanzi": "不客气",
+            "pinyin": "bú kèqi",
+            "meaning": "не за что",
+            "choices": [
+              "不客气",
+              "没关系"
+            ],
+            "selected": "不客气"
+          }
+        },
+        {
+          "id": "hook-sorry",
+          "kind": "choice",
+          "cueText": "если говорят 对不起",
+          "explains": "Извинение: прежний ответ больше не выбран.",
+          "visual": {
+            "title": "Другая ситуация",
+            "hanzi": "对不起",
+            "pinyin": "duìbuqǐ",
+            "meaning": "извини",
+            "choices": [
+              "不客气",
+              "没关系"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "example",
+      "durationSec": 10,
+      "headline": "Кому что отвечают",
+      "narration": "不客气 — «не за что», ответ на благодарность. 对不起 — «извини». А на извинение отвечают 没关系 — «ничего страшного».",
+      "screenCaption": "Кому что отвечают",
+      "cards": [
+        {
+          "hanzi": "不客气",
+          "pinyin": "bú kèqi",
+          "meaning": "не за что"
+        },
+        {
+          "hanzi": "对不起",
+          "pinyin": "duìbuqǐ",
+          "meaning": "извини"
+        },
+        {
+          "hanzi": "没关系",
+          "pinyin": "méi guānxi",
+          "meaning": "ничего страшного"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-welcome",
+          "kind": "choice",
+          "cueText": "不客气 — «не за что»",
+          "explains": "Ответ на благодарность выбран.",
+          "visual": {
+            "title": "Когда благодарят",
+            "hanzi": "不客气",
+            "pinyin": "bú kèqi",
+            "meaning": "не за что",
+            "choices": [
+              "不客气",
+              "没关系"
+            ],
+            "selected": "不客气"
+          }
+        },
+        {
+          "id": "answer-sorry",
+          "kind": "choice",
+          "cueText": "对不起 — «извини»",
+          "explains": "Извинение без выбранного ответа.",
+          "visual": {
+            "title": "Когда извиняются",
+            "hanzi": "对不起",
+            "pinyin": "duìbuqǐ",
+            "meaning": "извини",
+            "choices": [
+              "不客气",
+              "没关系"
+            ]
+          }
+        },
+        {
+          "id": "answer-nevermind",
+          "kind": "choice",
+          "cueText": "отвечают 没关系",
+          "explains": "Ответ на извинение выбран.",
+          "visual": {
+            "title": "Ответ на извинение",
+            "hanzi": "没关系",
+            "pinyin": "méi guānxi",
+            "meaning": "ничего страшного",
+            "choices": [
+              "不客气",
+              "没关系"
+            ],
+            "selected": "没关系"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "example",
+      "durationSec": 11,
+      "headline": "Проверь в кафе",
+      "narration": "В кафе друг уронил твою чашку и говорит: 对不起. Что ответишь? 没关系. А когда он купил тебе новый чай и ты сказал 谢谢, он ответит 不客气.",
+      "screenCaption": "Проверь в кафе",
+      "cards": [
+        {
+          "hanzi": "对不起",
+          "pinyin": "duìbuqǐ",
+          "meaning": "извини"
+        },
+        {
+          "hanzi": "没关系",
+          "pinyin": "méi guānxi",
+          "meaning": "ничего страшного"
+        },
+        {
+          "hanzi": "不客气",
+          "pinyin": "bú kèqi",
+          "meaning": "не за что"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-sorry",
+          "kind": "choice",
+          "cueText": "В кафе",
+          "explains": "Друг извиняется за упавшую чашку.",
+          "visual": {
+            "title": "Чашка упала",
+            "hanzi": "对不起",
+            "pinyin": "duìbuqǐ",
+            "meaning": "извини",
+            "choices": [
+              "不客气",
+              "没关系"
+            ]
+          }
+        },
+        {
+          "id": "practice-nevermind",
+          "kind": "choice",
+          "cueText": "Что ответишь",
+          "explains": "Выбран ответ на извинение.",
+          "visual": {
+            "title": "Твой ответ",
+            "hanzi": "没关系",
+            "pinyin": "méi guānxi",
+            "meaning": "ничего страшного",
+            "choices": [
+              "不客气",
+              "没关系"
+            ],
+            "selected": "没关系"
+          }
+        },
+        {
+          "id": "practice-welcome",
+          "kind": "choice",
+          "cueText": "ты сказал 谢谢",
+          "explains": "Благодарность и ответ друга.",
+          "visual": {
+            "title": "Новый чай",
+            "hanzi": "不客气",
+            "pinyin": "bú kèqi",
+            "meaning": "не за что",
+            "choices": [
+              "不客气",
+              "没关系"
+            ],
+            "selected": "不客气"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "duibuqi-meiguanxi-cafe-20261207-ru-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "visual-contrast",
+    "hypothesis": "Визуальный контраст двух вежливых ответов: 不客气 после 谢谢 и 没关系 после 对不起; ошибка видна сразу.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-07"
+  },
+  "audienceProblem": "Отвечает 不客气 и на 谢谢, и на 对不起.",
+  "learningOutcome": "Отвечать 没关系 на извинение и 不客气 на благодарность.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Кафе",
+      "learnerGoal": "Ответить другу на благодарность и на извинение",
+      "obstacle": "Отвечает 不客气 на любое вежливое слово"
+    },
+    "selectionReason": "Обе реплики правильные, но каждая отвечает на свою ситуацию; кафе показывает обе сразу.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "если говорят 对不起"
+    },
+    "reHooks": []
+  }
+}

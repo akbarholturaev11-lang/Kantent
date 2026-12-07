@@ -1,17 +1,24 @@
 {
   "version": 1,
-  "revision": 255,
+  "revision": 257,
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
     "id": "hsk-ai-profile-link-download-v1",
     "keyword": null,
     "languageCode": "ru-RU",
-    "canonicalRussian": "Попробуй HSK AI. Зайди в профиль, открой ссылку, скачай HSK AI и учи китайский каждый день.",
-    "immediateAction": "Open the profile link, download HSK AI, and learn Chinese every day.",
+    "canonicalRussian": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+    "immediateAction": "Follow the three places the frames point to (channel name, profile link, browser), download HSK AI and learn Chinese every day.",
     "fulfillment": "The viewer follows the profile link to download HSK AI and can use it as part of a daily Chinese-learning routine.",
     "appAvailabilityVerified": false,
     "automaticDmsConfigured": false,
-    "ownerApprovedWording": true
+    "ownerApprovedWording": true,
+    "previousCanonicalCopies": [
+      {
+        "copy": "Попробуй HSK AI. Зайди в профиль, открой ссылку, скачай HSK AI и учи китайский каждый день.",
+        "until": "2026-12-07"
+      }
+    ],
+    "ownerWordingDecision": "Owner chose 2026-12-07: «Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.»"
   },
   "policy": {
     "readbackWindows": [
@@ -354,6 +361,62 @@
       "scope": {
         "type": "format",
         "formatId": "tiktok-ai-install"
+      },
+      "supersedes": [],
+      "effect": "mandatory-owner-policy",
+      "performanceEvidence": "not-a-performance-result"
+    },
+    {
+      "id": "cta-correction-0022",
+      "ruleVersion": "cta-policy-v22",
+      "createdAt": "2026-12-07T06:30:00.000Z",
+      "source": "owner-correction",
+      "ownerWording": "serial videolarada video oxiri savol blan tugashi kerak va CTA olip tashlanadi apisaniyasiga 1 chi qism tugadi degan matn 2 chisga tugadi matni.",
+      "rule": "Serial parts dated from 2026-12-07 have no CTA on any platform (Instagram, YouTube, Facebook, TikTok, Threads): the video ends with the story's open question, and the post description starts with «Конец {part}-й части» for that part. Earlier parts keep their registered ending.",
+      "scope": {
+        "type": "series"
+      },
+      "supersedes": [],
+      "effect": "mandatory-owner-policy",
+      "performanceEvidence": "not-a-performance-result"
+    },
+    {
+      "id": "cta-correction-0023",
+      "ruleVersion": "cta-policy-v23",
+      "createdAt": "2026-12-07T06:30:00.000Z",
+      "source": "owner-correction",
+      "ownerWording": "qolgan 2formatda CTA videodan ajralip qolmaydi CTA xam usha videogagi kantekst unikal kadrlar blan yoziladi faqat ovoz kein ishlatilishga olip qoiladi.",
+      "rule": "Lessons and advertisements: the CTA is not a separate template ending. It is part of the same video and is told with this video's own context in unique live-event frames (characters, objects and situation of this episode), authored in content/live-events/<id>.<lang>.json#cta for every spoken CTA text the episode is rendered with. Only the verified CTA voice is kept in the CTA voice cache and reused later.",
+      "scope": {
+        "type": "series"
+      },
+      "supersedes": [],
+      "effect": "mandatory-owner-policy",
+      "performanceEvidence": "not-a-performance-result"
+    },
+    {
+      "id": "cta-correction-0024",
+      "ruleVersion": "cta-policy-v24",
+      "createdAt": "2026-12-07T06:30:00.000Z",
+      "source": "owner-correction",
+      "ownerWording": "yutub CTA sida profil mrofil urniga suda suda suda degan bulsin gadrlardan malum bulsi tipa.",
+      "rule": "YouTube (canonical offer route): replace the spoken profile/link directions with three «сюда» and let the frames show where: the channel name in the Shorts interface, the link on the channel page, the browser in «Открыть с помощью». Owner chose 2026-12-07: «Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.»",
+      "scope": {
+        "type": "series"
+      },
+      "supersedes": [],
+      "effect": "mandatory-owner-policy",
+      "performanceEvidence": "not-a-performance-result"
+    },
+    {
+      "id": "cta-correction-0025",
+      "ruleVersion": "cta-policy-v25",
+      "createdAt": "2026-12-07T06:30:00.000Z",
+      "source": "owner-correction",
+      "ownerWording": "CTA yam video kabi qoidalarga buysinsin kadrlar buicha",
+      "rule": "CTA frames follow the same live-event rules as the video: one large live event per spoken idea at its word, no frozen picture longer than liveEventMotion.maxEventHoldMs, safe band, HSK AI cast and genuine captures only.",
+      "scope": {
+        "type": "series"
       },
       "supersedes": [],
       "effect": "mandatory-owner-policy",
@@ -30352,6 +30415,124 @@
       },
       "primaryMetric": "profile-link-clickers-per-1000-views",
       "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "duibuqi-meiguanxi-cafe-20261207-baseline-20261207",
+      "episodeId": "duibuqi-meiguanxi-cafe-20261207",
+      "date": "2026-12-07",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Owner rules 2026-12-07: the new «here, here and here» offer told with this video's own live events (café, cup, monkey friend, 谢谢/不客气/对不起/没关系); establish its baseline.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-here-pointer-v1",
+      "registeredAt": "2026-12-06T22:38:10.894Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "33b4e2af5ddb3835e3c54d6ed21671288f18ac371b9fc2f01d56b8f3f978639b",
+      "copySnapshot": {
+        "cta": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+            "headline": "HSK AI • ЖМИ СЮДА",
+            "screenCaption": "Канал → ссылка → браузер → HSK AI",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "ПОПРОБУЙ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "Попробуй",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "СЮДА",
+                "motion": "slide",
+                "syncCueText": "сюда",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "СЮДА",
+                "screenImage": "cta/instagram-profile.png",
+                "screenImageWidthPx": 860,
+                "screenImageHeightPx": 633,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 86,
+                  "widthPercent": 92,
+                  "heightPercent": 7
+                },
+                "motion": "slide",
+                "syncCueText": "сюда",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "СЮДА",
+                "screenImage": "cta/instagram-links.png",
+                "screenImageWidthPx": 842,
+                "screenImageHeightPx": 1164,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 52,
+                  "widthPercent": 92,
+                  "heightPercent": 15
+                },
+                "motion": "reveal",
+                "syncCueText": "сюда",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "учи",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Owner rule 2026-12-07: this CTA is part of the video and is told with the video's own live events (content/live-events/<id>.<lang>.json#cta, EDITING_SPEC.md#live-event-motion); these beats are registration metadata only. The three spoken «сюда» are made clear by the frames: on «Попробуй» HSK AI enters the video's own situation; on the first «сюда» a large arrow points down-left at the channel name in the platform interface; on the second the owner-supplied Instagram profile screenshot with its link ringed and pointed at; on the third the owner-supplied profile-links screenshot with the HSK AI card ringed and pointed at; on «учи» the video's character with HSK AI. Arrows and rings only point at real elements; no simulated tap, completed download or website screenshot; everything stays in the safe band."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 27
+          }
+        ]
+      },
+      "placementHash": "c04f53b74b498db8c673c98d31f68b9388affa59b1be0e0183ff7d7d2c718236",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Ответ на благодарность и на извинение",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "19a2897184596135a285d0e45ca1543e68183ad1b658686379ca5fbb2c451958",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
     }
   ],
   "readbacks": [],
@@ -30371,9 +30552,9 @@
         "kind": "cta",
         "captionStyleId": "pill",
         "durationSec": 11,
-        "headline": "HSK AI • ССЫЛКА В ПРОФИЛЕ",
-        "screenCaption": "Профиль → ссылка → HSK AI → каждый день",
-        "editPlan": "CTA в одной центральной композиции. На «Попробуй» покажите HSK AI; на «Зайди» — присланный скриншот профиля Instagram и выделите ссылку; на «Открой» — полный скриншот окна ссылок и подсветите карточку HSK AI; на «скачай» — брендированную карточку HSK AI с иконкой загрузки, без сайта и его скриншота; на «учи китайский каждый день» — финальный кадр только со знаком HSK AI; полная произнесённая фраза остаётся в одном синхронном субтитре без отдельного титра. Сохраняйте скриншоты целиком, держите текст в безопасных полях и синхронизируйте переходы с cue. Не показывайте реальные нажатия, завершённую загрузку или неподтверждённые функции приложения.",
+        "headline": "HSK AI • ЖМИ СЮДА",
+        "screenCaption": "Канал → ссылка → браузер → HSK AI",
+        "editPlan": "Owner rule 2026-12-07: this CTA is part of the video and is told with the video's own live events (content/live-events/<id>.<lang>.json#cta, EDITING_SPEC.md#live-event-motion); these beats are registration metadata only. The three spoken «сюда» are made clear by the frames: on «Попробуй» HSK AI enters the video's own situation; on the first «сюда» a large arrow points down-left at the channel name in the platform interface; on the second the owner-supplied Instagram profile screenshot with its link ringed and pointed at; on the third the owner-supplied profile-links screenshot with the HSK AI card ringed and pointed at; on «учи» the video's character with HSK AI. Arrows and rings only point at real elements; no simulated tap, completed download or website screenshot; everything stays in the safe band.",
         "visualBeats": [
           {
             "hero": "HSK AI",
@@ -30384,7 +30565,13 @@
             "transitionStyle": "type-reveal"
           },
           {
-            "hero": "ПРОФИЛЬ",
+            "hero": "СЮДА",
+            "motion": "slide",
+            "syncCueText": "сюда",
+            "transitionStyle": "slide-match"
+          },
+          {
+            "hero": "СЮДА",
             "screenImage": "cta/instagram-profile.png",
             "screenImageWidthPx": 860,
             "screenImageHeightPx": 633,
@@ -30395,11 +30582,11 @@
               "heightPercent": 7
             },
             "motion": "slide",
-            "syncCueText": "Зайди",
+            "syncCueText": "сюда",
             "transitionStyle": "slide-match"
           },
           {
-            "hero": "ССЫЛКА",
+            "hero": "СЮДА",
             "screenImage": "cta/instagram-links.png",
             "screenImageWidthPx": 842,
             "screenImageHeightPx": 1164,
@@ -30410,17 +30597,8 @@
               "heightPercent": 15
             },
             "motion": "reveal",
-            "syncCueText": "Открой",
+            "syncCueText": "сюда",
             "transitionStyle": "mask-reveal"
-          },
-          {
-            "hero": "HSK AI",
-            "meaning": "СКАЧАТЬ ПРИЛОЖЕНИЕ",
-            "brandLogo": true,
-            "motion": "slide",
-            "syncCueText": "скачай",
-            "actionIcon": "app-download",
-            "transitionStyle": "slide-match"
           },
           {
             "hero": "HSK AI",
@@ -30587,9 +30765,9 @@
         "kind": "cta",
         "captionStyleId": "pill",
         "durationSec": 11,
-        "headline": "HSK AI • ССЫЛКА В ПРОФИЛЕ",
-        "screenCaption": "Профиль → ссылка → HSK AI → каждый день",
-        "editPlan": "CTA в одной центральной композиции. На «Попробуй» покажите HSK AI; на «Зайди» — присланный скриншот профиля канала и выделите ссылку; на «Открой» — полный скриншот выбора приложения для открытия ссылки и подсветите карточку HSK AI; на «скачай» — брендированную карточку HSK AI с иконкой загрузки, без сайта и его скриншота; на «учи китайский каждый день» — финальный кадр только со знаком HSK AI; полная произнесённая фраза остаётся в одном синхронном субтитре без отдельного титра. Сохраняйте скриншоты целиком, держите текст в безопасных полях и синхронизируйте переходы с cue. Не показывайте реальные нажатия, завершённую загрузку или неподтверждённые функции приложения.",
+        "headline": "HSK AI • ЖМИ СЮДА",
+        "screenCaption": "Канал → ссылка → браузер → HSK AI",
+        "editPlan": "Owner rule 2026-12-07: this CTA is part of the video and is told with the video's own live events (content/live-events/<id>.<lang>.json#cta, EDITING_SPEC.md#live-event-motion); these beats are registration metadata only. The three spoken «сюда» are made clear by the frames: on «Попробуй» HSK AI enters the video's own situation; on the first «сюда» a large arrow points down-left at the channel name in the Shorts interface; on the second the owner-supplied channel page screenshot with its link ringed and pointed at; on the third the owner-supplied «Открыть с помощью» screenshot with the browser ringed and pointed at; on «учи» the video's character with HSK AI. Arrows and rings only point at real elements; no simulated tap, completed download or website screenshot; everything stays in the safe band.",
         "visualBeats": [
           {
             "hero": "HSK AI",
@@ -30600,7 +30778,13 @@
             "transitionStyle": "type-reveal"
           },
           {
-            "hero": "ПРОФИЛЬ",
+            "hero": "СЮДА",
+            "motion": "slide",
+            "syncCueText": "сюда",
+            "transitionStyle": "slide-match"
+          },
+          {
+            "hero": "СЮДА",
             "screenImage": "cta/youtube-telegram-profile.jpg",
             "screenImageWidthPx": 1178,
             "screenImageHeightPx": 1035,
@@ -30611,11 +30795,11 @@
               "heightPercent": 10
             },
             "motion": "slide",
-            "syncCueText": "Зайди",
+            "syncCueText": "сюда",
             "transitionStyle": "slide-match"
           },
           {
-            "hero": "ССЫЛКА",
+            "hero": "СЮДА",
             "screenImage": "cta/youtube-open-link-browser.jpg",
             "screenImageWidthPx": 1178,
             "screenImageHeightPx": 2261,
@@ -30626,17 +30810,8 @@
               "heightPercent": 11.5
             },
             "motion": "reveal",
-            "syncCueText": "Открой",
+            "syncCueText": "сюда",
             "transitionStyle": "mask-reveal"
-          },
-          {
-            "hero": "HSK AI",
-            "meaning": "СКАЧАТЬ ПРИЛОЖЕНИЕ",
-            "brandLogo": true,
-            "motion": "slide",
-            "syncCueText": "скачай",
-            "actionIcon": "app-download",
-            "transitionStyle": "slide-match"
           },
           {
             "hero": "HSK AI",
@@ -30671,39 +30846,40 @@
         "durationSec": 11,
         "headline": "HSK AI",
         "screenCaption": "",
-        "editPlan": "Use one central stage. Keep only one cue-linked visual detail on screen at a time, plus the single timed subtitle. Do not add a persistent headline or second CTA strip, duplicate the HSK AI wordmark, or use a moving focus marker. Use restrained brand-color transitions. Do not show platform UI screenshots, simulated taps, sent messages, or a completed download. Keep the app/profile link destination unverified unless separately checked. на «учи китайский каждый день» — финальный кадр только со знаком HSK AI; полная произнесённая фраза остаётся в одном синхронном субтитре без отдельного титра.",
+        "editPlan": "Owner rule 2026-12-07: this CTA is part of the video and is told with the video's own live events (content/live-events/<id>.<lang>.json#cta, EDITING_SPEC.md#live-event-motion); these beats are registration metadata only. The three spoken «сюда» are made clear by the frames: on «Попробуй» HSK AI enters the video's own situation; on the first «сюда» a large arrow points down-left at the channel name in the platform interface; on the second the owner-supplied channel page screenshot with its link ringed and pointed at; on the third the owner-supplied «Открыть с помощью» screenshot with the browser ringed and pointed at; on «учи» the video's character with HSK AI. Arrows and rings only point at real elements; no simulated tap, completed download or website screenshot; everything stays in the safe band.",
         "visualBeats": [
           {
             "hero": "HSK AI",
+            "meaning": "ПОПРОБУЙ",
+            "brandLogo": true,
             "motion": "reveal",
             "syncCueText": "Попробуй",
             "transitionStyle": "type-reveal"
           },
           {
-            "hero": "ПРОФИЛЬ",
+            "hero": "СЮДА",
             "motion": "slide",
-            "syncCueText": "Зайди",
+            "syncCueText": "сюда",
             "transitionStyle": "slide-match"
           },
           {
-            "hero": "ССЫЛКА",
+            "hero": "СЮДА",
+            "motion": "slide",
+            "syncCueText": "сюда",
+            "transitionStyle": "slide-match"
+          },
+          {
+            "hero": "СЮДА",
             "motion": "reveal",
-            "syncCueText": "Открой",
+            "syncCueText": "сюда",
             "transitionStyle": "mask-reveal"
           },
           {
-            "hero": "СКАЧАТЬ HSK AI",
-            "motion": "slide",
-            "syncCueText": "скачай",
-            "actionIcon": "app-download",
-            "transitionStyle": "slide-match"
-          },
-          {
             "hero": "HSK AI",
+            "brandLogo": true,
             "motion": "reveal",
             "syncCueText": "учи",
-            "transitionStyle": "type-reveal",
-            "brandLogo": true
+            "transitionStyle": "type-reveal"
           }
         ]
       },
@@ -30871,6 +31047,15 @@
           "cards": []
         }
       }
+    },
+    "seriesPart": {
+      "decidedOn": "2026-12-07",
+      "effectiveFromDate": "2026-12-07",
+      "cta": "none",
+      "endsOn": "question",
+      "ownerWording": "serial videolarada video oxiri savol blan tugashi kerak va CTA olip tashlanadi apisaniyasiga 1 chi qism tugadi degan matn 2 chisga tugadi matni.",
+      "rule": "From effectiveFromDate a serial part has no CTA on any platform: the video ends on the story's open question, and the post description starts with the part's end line. The series-next-part and series-final-part endings stay only for earlier parts.",
+      "postDescriptionFirstLine": "Конец {part}-й части"
     }
   }
 }

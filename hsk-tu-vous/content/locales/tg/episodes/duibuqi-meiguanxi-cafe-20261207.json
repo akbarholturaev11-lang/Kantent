@@ -1,0 +1,306 @@
+{
+  "id": "duibuqi-meiguanxi-cafe-20261207",
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "对不起 ё 谢谢: чӣ ҷавоб диҳем",
+  "level": "HSK 1",
+  "topic": "Ҷавоб ба ташаккур ва ба узрхоҳӣ",
+  "durationTargetSec": 50,
+  "caption": "谢谢 → 不客气. 对不起 → 没关系.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "不客气 — ҷавоб ба ташаккури 谢谢; ба узрхоҳии 对不起 бо 没关系 («ҳеҷ гап нест») ҷавоб медиҳанд."
+  ],
+  "examples": [
+    "谢谢 xièxie — ташаккур",
+    "不客气 bú kèqi — намеарзад",
+    "对不起 duìbuqǐ — бубахш",
+    "没关系 méi guānxi — ҳеҷ гап нест"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MDBG / CC-CEDICT — 对不起",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E5%AF%B9%E4%B8%8D%E8%B5%B7&wdrst=0",
+      "checkedAt": "2026-12-07",
+      "supports": "对不起 duìbuqǐ: I'm sorry; excuse me (HSK 1)."
+    },
+    {
+      "title": "MDBG / CC-CEDICT — 没关系",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E6%B2%A1%E5%85%B3%E7%B3%BB&wdrst=0",
+      "checkedAt": "2026-12-07",
+      "supports": "没关系 méiguānxi: it doesn't matter (HSK 1); the usual reply to an apology."
+    },
+    {
+      "title": "MDBG / CC-CEDICT — 不客气",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E4%B8%8D%E5%AE%A2%E6%B0%94&wdrst=0",
+      "checkedAt": "2026-12-07",
+      "supports": "不客气 bùkèqi (spoken bú kèqi): you're welcome / don't mention it (HSK 1)."
+    },
+    {
+      "title": "MDBG / CC-CEDICT — 谢谢",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E8%B0%A2%E8%B0%A2&wdrst=0",
+      "checkedAt": "2026-12-07",
+      "supports": "谢谢 xièxie: to thank / thank you (HSK 1)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Ду ҷавоби гуногун",
+      "narration": "Ба ту 谢谢 мегӯянд — ту 不客气 ҷавоб медиҳӣ. Агар 对不起 гӯянд-чӣ? Дар ин ҳолат 不客气 мувофиқ нест.",
+      "screenCaption": "Ду ҷавоби гуногун",
+      "cards": [
+        {
+          "hanzi": "不客气",
+          "pinyin": "bú kèqi",
+          "meaning": "намеарзад"
+        },
+        {
+          "hanzi": "对不起",
+          "pinyin": "duìbuqǐ",
+          "meaning": "бубахш"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-thanks",
+          "kind": "choice",
+          "cueText": "Ба ту 谢谢 мегӯянд",
+          "explains": "Ташаккур: ҷавоби 不客气 интихоб шуд.",
+          "visual": {
+            "title": "Ҷавоб ба ташаккур",
+            "hanzi": "不客气",
+            "pinyin": "bú kèqi",
+            "meaning": "намеарзад",
+            "choices": [
+              "不客气",
+              "没关系"
+            ],
+            "selected": "不客气"
+          }
+        },
+        {
+          "id": "hook-sorry",
+          "kind": "choice",
+          "cueText": "Агар 对不起 гӯянд",
+          "explains": "Узрхоҳӣ: ҷавоби пешина дигар интихоб нест.",
+          "visual": {
+            "title": "Ҳолати дигар",
+            "hanzi": "对不起",
+            "pinyin": "duìbuqǐ",
+            "meaning": "бубахш",
+            "choices": [
+              "不客气",
+              "没关系"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "example",
+      "durationSec": 10,
+      "headline": "Ба кӣ чӣ мегӯянд",
+      "narration": "不客气 — «намеарзад», ҷавоб ба ташаккур. 对不起 — «бубахш». Ба узрхоҳӣ бошад, 没关系 мегӯянд — «ҳеҷ гап нест».",
+      "screenCaption": "Ба кӣ чӣ мегӯянд",
+      "cards": [
+        {
+          "hanzi": "不客气",
+          "pinyin": "bú kèqi",
+          "meaning": "намеарзад"
+        },
+        {
+          "hanzi": "对不起",
+          "pinyin": "duìbuqǐ",
+          "meaning": "бубахш"
+        },
+        {
+          "hanzi": "没关系",
+          "pinyin": "méi guānxi",
+          "meaning": "ҳеҷ гап нест"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-welcome",
+          "kind": "choice",
+          "cueText": "不客气 — «намеарзад»",
+          "explains": "Ҷавоб ба ташаккур интихоб шуд.",
+          "visual": {
+            "title": "Вақте ташаккур мегӯянд",
+            "hanzi": "不客气",
+            "pinyin": "bú kèqi",
+            "meaning": "намеарзад",
+            "choices": [
+              "不客气",
+              "没关系"
+            ],
+            "selected": "不客气"
+          }
+        },
+        {
+          "id": "answer-sorry",
+          "kind": "choice",
+          "cueText": "对不起 — «бубахш»",
+          "explains": "Узрхоҳӣ бе ҷавоби интихобшуда.",
+          "visual": {
+            "title": "Вақте узр мепурсанд",
+            "hanzi": "对不起",
+            "pinyin": "duìbuqǐ",
+            "meaning": "бубахш",
+            "choices": [
+              "不客气",
+              "没关系"
+            ]
+          }
+        },
+        {
+          "id": "answer-nevermind",
+          "kind": "choice",
+          "cueText": "没关系 мегӯянд",
+          "explains": "Ҷавоб ба узрхоҳӣ интихоб шуд.",
+          "visual": {
+            "title": "Ҷавоб ба узрхоҳӣ",
+            "hanzi": "没关系",
+            "pinyin": "méi guānxi",
+            "meaning": "ҳеҷ гап нест",
+            "choices": [
+              "不客气",
+              "没关系"
+            ],
+            "selected": "没关系"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "example",
+      "durationSec": 11,
+      "headline": "Дар қаҳвахона санҷ",
+      "narration": "Дар қаҳвахона дӯстат пиёлаатро афтонд ва мегӯяд: 对不起. Чӣ ҷавоб медиҳӣ? 没关系. Вақте ки ӯ ба ту чойи нав харид ва ту 谢谢 гуфтӣ, ӯ 不客气 мегӯяд.",
+      "screenCaption": "Дар қаҳвахона санҷ",
+      "cards": [
+        {
+          "hanzi": "对不起",
+          "pinyin": "duìbuqǐ",
+          "meaning": "бубахш"
+        },
+        {
+          "hanzi": "没关系",
+          "pinyin": "méi guānxi",
+          "meaning": "ҳеҷ гап нест"
+        },
+        {
+          "hanzi": "不客气",
+          "pinyin": "bú kèqi",
+          "meaning": "намеарзад"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-sorry",
+          "kind": "choice",
+          "cueText": "Дар қаҳвахона",
+          "explains": "Дӯст барои пиёлаи афтода узр мепурсад.",
+          "visual": {
+            "title": "Пиёла афтод",
+            "hanzi": "对不起",
+            "pinyin": "duìbuqǐ",
+            "meaning": "бубахш",
+            "choices": [
+              "不客气",
+              "没关系"
+            ]
+          }
+        },
+        {
+          "id": "practice-nevermind",
+          "kind": "choice",
+          "cueText": "Чӣ ҷавоб медиҳӣ",
+          "explains": "Ҷавоб ба узрхоҳӣ интихоб шуд.",
+          "visual": {
+            "title": "Ҷавоби ту",
+            "hanzi": "没关系",
+            "pinyin": "méi guānxi",
+            "meaning": "ҳеҷ гап нест",
+            "choices": [
+              "不客气",
+              "没关系"
+            ],
+            "selected": "没关系"
+          }
+        },
+        {
+          "id": "practice-welcome",
+          "kind": "choice",
+          "cueText": "ту 谢谢 гуфтӣ",
+          "explains": "Ташаккур ва ҷавоби дӯст.",
+          "visual": {
+            "title": "Чойи нав",
+            "hanzi": "不客气",
+            "pinyin": "bú kèqi",
+            "meaning": "намеарзад",
+            "choices": [
+              "不客气",
+              "没关系"
+            ],
+            "selected": "不客气"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "duibuqi-meiguanxi-cafe-20261207-tg-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "visual-contrast",
+    "hypothesis": "Муқоисаи визуалии ду ҷавоби хушмуомила: 不客气 пас аз 谢谢 ва 没关系 пас аз 对不起; хато фавран намоён аст.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-07"
+  },
+  "audienceProblem": "Ба 谢谢 ва 对不起 ҳарду 不客气 мегӯяд.",
+  "learningOutcome": "Ба узрхоҳӣ 没关系 ва ба ташаккур 不客气 гуфтан.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Қаҳвахона",
+      "learnerGoal": "Ба ташаккур ва узрхоҳии дӯст ҷавоб додан",
+      "obstacle": "Ба ҳар калимаи хушмуомила 不客气 мегӯяд"
+    },
+    "selectionReason": "Ҳарду ибора дурустанд, аммо ҳар кадом ба ҳолати худ ҷавоб медиҳад; қаҳвахона ҳардуро якбора нишон медиҳад.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Агар 对不起 гӯянд"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "duibuqi-meiguanxi-cafe-20261207",
+    "sourceHash": "4fd9b3f4d48dee3b9307ee485e993876bb241c0f8cb91aaecca8aadbffa7e8e7",
+    "authoredOn": "2026-12-07",
+    "status": "draft"
+  }
+}

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { validateStorytellingEpisode } from './storytelling-plan.mjs';
 import { validateLessonPresentation } from './lesson-presentation-policy.mjs';
 import { validateArtManifest } from './generate-lesson-art.mjs';
+import { liveEventActive } from './live-event-plan.mjs';
 import { activeExperiment, armFor } from './visual-variety-plan.mjs';
 import { validateSeriesCalendar, readSerialArcErrors } from './series-plan.mjs';
 import {contentTypeOf,weeklyCoverage,nextFullCalendarWeek} from './content-schedule.mjs';
@@ -147,6 +148,9 @@ function checkLessonSource(episode, item, languageCode, visualSystem, { localize
 function checkLessonArtSource(rootDirectory, episode, visualSystem) {
   const from = visualSystem.lessonPresentation.illustratedFormatFromDate;
   if (!from || episode.date < from) return;
+  // Live-event episodes show their event track instead of lesson art; Codex
+  // authors that track from the live-events-required brief at production.
+  if (liveEventActive(episode, visualSystem.liveEventMotion)) return;
   const file = path.join(rootDirectory, 'content', 'lesson-art', episode.id + '.json');
   if (!fs.existsSync(file)) throw Error('illustrated lesson missing content/lesson-art/' + episode.id + '.json');
   const manifest = validateArtManifest(JSON.parse(fs.readFileSync(file, 'utf8')));

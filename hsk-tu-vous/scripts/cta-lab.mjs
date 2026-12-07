@@ -1,4 +1,4 @@
-import { ctaEndingByKind } from "./cta-endings.mjs";
+import { ctaEndingByKind, seriesPartWithoutCta } from "./cta-endings.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
@@ -314,11 +314,29 @@ export function ctaContextSnapshot(episode) {
 const normalizeVoiceProvider = (provider) =>
   provider === "text-to-speech.online" ? "text-to-speech-online" : provider;
 
+/** Owner rule 2026-12-07: «сюда, сюда и сюда» / «ин ҷо, ин ҷо ва ин ҷо» — three spoken pointers. */
+export function pointerRoute(text, tajik) {
+  const hits = String(text ?? "").match(tajik ? /(?:^|[^\p{L}])ин\s+ҷо(?=$|[^\p{L}])/giu : /(?:^|[^\p{L}])сюда(?=$|[^\p{L}])/giu) ?? [];
+  return hits.length >= 3;
+}
+
 export function validateCtaEpisode(
   episode,
   lab,
   { requireRegistration = true } = {},
 ) {
+  if (episode.endingPolicy === "no-cta") {
+    // Owner rule 2026-12-07: only a dated serial part may end without a CTA.
+    const errors = [];
+    if (!seriesPartWithoutCta(lab, { contentType: episode.contentIdentity?.type, date: episode.date }))
+      errors.push("Only a serial part dated from contentTypeEndings.seriesPart.effectiveFromDate may end without a CTA.");
+    if (episode.scenes?.some((scene) => scene.kind === "cta") || episode.cta !== undefined ||
+        episode.ctaExperiment !== undefined || episode.ctaEnding !== undefined || episode.ctaPlatform !== undefined)
+      errors.push("A CTA-free serial part must not carry a CTA scene, text, ending, platform or registration.");
+    if (lab.languageCode && episode.languageCode !== lab.languageCode)
+      errors.push("CTA lab language must match the episode language.");
+    return { valid: errors.length === 0, errors, warnings: [], ruleVersion: currentCtaRuleVersion(lab), activeCorrectionIds: [], endingPolicy: "no-cta" };
+  }
   const errors = [];
   const warnings = [];
   const experiment = episode.ctaExperiment;
@@ -395,10 +413,14 @@ export function validateCtaEpisode(
   ]) {
     if (!(tajik ? /санҷ|озмо/iu : /попроб/iu).test(text)) errors.push(`${field}: invite viewers to try HSK AI.`);
     if (!/HSK\s+AI/u.test(text)) errors.push(`${field}: name HSK AI exactly.`);
-    if (!(tajik ? /профил|саҳифа/iu : /профил/iu).test(text)) errors.push(`${field}: direct viewers to the profile.`);
-    if (!(tajik ? /пайванд/iu : /ссылк/iu).test(text)) errors.push(`${field}: ask viewers to open the profile link.`);
-    if (!(tajik ? /боргир|зеркаш/iu : /скача/iu).test(text))
-      errors.push(`${field}: direct viewers to download HSK AI.`);
+    // Owner rule 2026-12-07 (YouTube): three spoken "here" words replace the
+    // profile/link/download directions; the frames show each place.
+    if (!pointerRoute(text, tajik)) {
+      if (!(tajik ? /профил|саҳифа/iu : /профил/iu).test(text)) errors.push(`${field}: direct viewers to the profile.`);
+      if (!(tajik ? /пайванд/iu : /ссылк/iu).test(text)) errors.push(`${field}: ask viewers to open the profile link.`);
+      if (!(tajik ? /боргир|зеркаш/iu : /скача/iu).test(text))
+        errors.push(`${field}: direct viewers to download HSK AI.`);
+    }
     if (
       (tajik ? /захира\s+кун|обуна\s+шав|лайк\s+мон|ҷавоб\s+навис/iu : /(сохран[иите]|подпиш|постав[ььте].*лайк|напиши(?:те)?\s+ответ|ответь)/iu).test(
         text,
@@ -422,7 +444,13 @@ export function validateCtaEpisode(
     const screenshots = snapshot.scenes[0]?.visualBeats
       .filter((beat) => beat.screenImage)
       .map((beat) => ({ image: beat.screenImage, cue: beat.syncCueText }));
-    const expected = episode.ctaPlatform === "youtube"
+    const pointer = pointerRoute(spoken, tajik), here = tajik ? "ҷо" : "сюда";
+    const expected = pointer
+      ? (episode.ctaPlatform === "youtube"
+        ? [{ image: "cta/youtube-telegram-profile.jpg", cue: here }, { image: "cta/youtube-open-link-browser.jpg", cue: here }]
+        : episode.ctaPlatform === "facebook" ? []
+          : [{ image: "cta/instagram-profile.png", cue: here }, { image: "cta/instagram-links.png", cue: here }])
+      : episode.ctaPlatform === "youtube"
       ? [
           { image: "cta/youtube-telegram-profile.jpg", cue: "Зайди" },
           { image: "cta/youtube-open-link-browser.jpg", cue: "Открой" },
@@ -434,7 +462,9 @@ export function validateCtaEpisode(
           { image: "cta/website-download.png", cue: "скачай" },
         ];
     if (JSON.stringify(screenshots) !== JSON.stringify(expected))
-      errors.push("CTA visuals must show profile, profile links, then website download on their matching word cues.");
+      errors.push(pointer
+        ? "CTA visuals must point, on the second and third spoken «here», at the owner-supplied profile and link screenshots."
+        : "CTA visuals must show profile, profile links, then website download on their matching word cues.");
     if (snapshot.scenes[0]?.visualBeats.some((beat) => beat.actionIcon === "comment" || beat.actionIcon === "direct-message"))
       errors.push("CTA visuals: remove the superseded comment/DM actions.");
   }

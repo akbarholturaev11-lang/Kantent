@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "sheide-bag-metro-20261205",
+  "language": "ru-RU",
+  "lessonTextHash": "c5433ce307050db0951b830dd9760345e8c114aad76bc4dc6d06cb88948fff70",
+  "scenes": {
+    "hook": [
+      {"cue": "Праздник", "mood": "purple", "headline": "Праздник Кролика скоро", "highlight": "Кролика", "caption": false,
+       "stage": {"type": "object", "kind": "gift"},
+       "cast": {"id": "rabbit", "mood": "celebrate", "cue": "Кролика"}},
+      {"cue": "В", "mood": "night", "headline": "В метро Панда замечает:", "highlight": "метро", "highlightTone": "info", "caption": false,
+       "stage": {"type": "object", "kind": "train"},
+       "cast": {"id": "panda", "mood": "idle", "cue": "Панда"}},
+      {"cue": "на", "mood": "red", "headline": "на сумке нет красной ленты", "highlight": "нет", "highlightTone": "bad", "caption": false,
+       "stage": {"type": "object", "kind": "bag", "ribbon": "none"},
+       "steps": [{"cue": "нет", "set": {"ribbon": "missing", "state": "missing-x"}, "sfx": "impact"}],
+       "cast": {"id": "panda", "mood": "idle", "moods": [{"cue": "нет", "mood": "wrong"}]}},
+      {"cue": "这是谁的包", "mood": "dark", "headline": "Чья это сумка?", "highlight": "Чья", "caption": false,
+       "stage": {"type": "hanzi", "text": "这是谁的包？", "pinyin": "Zhè shì shéi de bāo?"},
+       "steps": [{"cue": "Чья", "set": {"accent": "谁的"}, "sfx": "pop"}]}
+    ],
+    "answer": [
+      {"cue": "Вопрос", "mood": "blue", "headline": "Вопрос означает «чей»", "highlight": "чей", "caption": false,
+       "stage": {"type": "hanzi", "text": "谁的", "pinyin": "shéi de", "size": 300},
+       "steps": [{"cue": "чей", "set": {"state": "correct", "meaning": "чей?", "meaningTone": "info"}}]},
+      {"cue": "Моя", "mood": "green", "headline": "Моя сумка", "highlight": "Моя", "highlightTone": "good", "caption": false,
+       "stage": {"type": "object", "kind": "bag"},
+       "steps": [{"cue": "我的包", "set": {"tag": "我的包", "state": "ok"}, "sfx": "chime"}]},
+      {"cue": "Вместо", "mood": "purple", "headline": "Вместо подарка Панда находит", "highlight": "подарка", "highlightTone": "bad", "caption": false,
+       "stage": {"type": "object", "kind": "gift", "state": "missing"},
+       "cast": {"id": "panda", "mood": "wrong", "cue": "Панда"}},
+      {"cue": "стаканчик", "mood": "warm", "headline": "стаканчик из кафе, где только что был", "highlight": "стаканчик", "highlightTone": "gold", "caption": false,
+       "stage": {"type": "object", "kind": "cup", "emerge": true},
+       "steps": [{"cue": "кафе", "set": {"label": "кафе"}}]},
+      {"cue": "Значит", "mood": "red", "headline": "Значит, сумки могли перепутать там", "highlight": "перепутать", "highlightTone": "bad", "caption": false,
+       "stage": {"type": "swap", "kind": "bag"},
+       "steps": [{"cue": "перепутать", "set": {"state": "swap"}, "sfx": "whoosh"}]}
+    ],
+    "practice": [
+      {"cue": "Подарок", "mood": "purple", "headline": "Подарок для Кролика всё ещё пропал", "highlight": "пропал", "highlightTone": "bad", "caption": false,
+       "stage": {"type": "object", "kind": "gift"},
+       "steps": [{"cue": "пропал", "set": {"state": "missing"}, "sfx": "impact"}],
+       "cast": {"id": "rabbit", "mood": "wrong", "cue": "Кролика"}},
+      {"cue": "Спроси", "mood": "dark", "headline": "Спроси ещё раз", "highlight": "Спроси", "highlightTone": "info", "caption": false,
+       "stage": {"type": "chat", "count": 0, "typing": true,
+                 "messages": [{"side": "left", "cast": "panda", "mood": "talk", "text": "这是谁的包？", "pinyin": "Zhè shì shéi de bāo?"}]},
+       "steps": [{"cue": "这是谁的包", "set": {"count": 1, "typing": false}}]},
+      {"cue": "Панда", "mood": "night", "headline": "Панда хочет вернуться в кафе", "highlight": "вернуться", "highlightTone": "gold", "caption": false,
+       "stage": {"type": "route", "from": {"icon": "train", "label": "метро"}, "to": {"icon": "coffee", "label": "кафе"}, "traveller": "panda"}},
+      {"cue": "телефон", "mood": "dark", "headline": "И тут телефон внутри чужой сумки начинает звонить", "highlight": "звонить", "highlightTone": "good", "caption": false,
+       "stage": {"type": "phone", "inside": "bag", "call": true, "subtitle": "входящий вызов", "title": "Неизвестный номер"},
+       "steps": [{"cue": "звонить", "set": {"ring": true}, "sfx": "ring"}]}
+    ]
+  }
+}
