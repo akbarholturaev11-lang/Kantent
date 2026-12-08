@@ -401,21 +401,22 @@ test("approval CLI rejects a missing YouTube export and archives each selected p
         videoSha256: await videoHash(path.join(dest, "video.mp4")),
       };
     }
+    const routes=JSON.parse(await fs.readFile(path.join(folder,"content/publication-destinations.json"),"utf8")).videoDestinations.ru.platforms;
     const intent = {
       mode: "now",
       timezone: "Asia/Shanghai",
       platforms: [
         {
           platform: "instagram",
-          accountId: "test-ig",
-          accountName: "Test IG",
+          accountId: routes.instagram.verifiedAccountId,
+          accountName: routes.instagram.account,
           caption: "Test Instagram caption",
           instagramSettings: { shareToFeed: false, isAiGenerated: false },
         },
         {
           platform: "youtube",
-          accountId: "test-yt",
-          accountName: "Test YT",
+          accountId: routes.youtube.verifiedAccountId,
+          accountName: routes.youtube.account,
           caption: "Test YouTube description",
           youtubeSettings: {
             title: "Test title",
@@ -436,6 +437,12 @@ test("approval CLI rejects a missing YouTube export and archives each selected p
         ],
         { encoding: "utf8" },
       );
+    const rightAccount=intent.platforms[0].accountId;
+    intent.platforms[0].accountId="0".repeat(24);
+    const invalidAccount=approve();
+    assert.notEqual(invalidAccount.status,0);
+    assert.match(invalidAccount.stderr,/Requested account differs/);
+    intent.platforms[0].accountId=rightAccount;
     const youtube = status.platformPackages.youtube;
     delete status.platformPackages.youtube;
     await writeJson(path.join(review, "status.json"), status);

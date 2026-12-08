@@ -20,6 +20,7 @@ import {reviewDir as canonicalReviewDir} from "./lib.mjs";
 import { LEDGER_PATH, syncPublicationLedger,summarizeLocalPublications } from "./publication-ledger.mjs";
 import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval,expertIntentHash,assertExpertDuplicateSchedule,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
+import {assertPublicationRunning,withPublicationLock,PublicationPaused} from "./publication-control.mjs";
 import {
   MAX_LOCAL_VIDEO_BYTES, decryptTicket, isSha256, localMediaSecretName,
   safeRequestId, safeZernioPublicUrl, sha256, verifyPostPreview,
@@ -293,6 +294,13 @@ async function assertCurrentMainCode() {
   const changed = execFileSync("git", ["status", "--porcelain", "--",
     ".github/workflows/zernio-codex-local-publish.yml",
     "hsk-tu-vous/scripts/codex-local-video-publish.mjs",
+    "hsk-tu-vous/scripts/publication-control.mjs",
+    "hsk-tu-vous/scripts/publication-batch.mjs",
+    "hsk-tu-vous/scripts/weekly-autopilot.mjs",
+    "hsk-tu-vous/scripts/approve-package.mjs",
+    "hsk-tu-vous/content/publication-destinations.json",
+    "hsk-tu-vous/content/weekly-autopilot.json",
+    "hsk-tu-vous/content/languages.json",
     "hsk-tu-vous/scripts/zernio-codex-local-publish.mjs",
     "hsk-tu-vous/scripts/zernio-local-transfer.mjs",
     "hsk-tu-vous/scripts/zernio-approved-publish.mjs",
@@ -353,7 +361,7 @@ async function writeLocalState(file, value) {
   await fs.rename(temp, file);
 }
 
-async function savePublicationRecord(data, receipt) {
+async function savePublicationRecord(data, receipt, log=console.log) {
   const now = new Date().toISOString();
   const publicationsPath = path.join(data.reviewDir, "publications.json");
   let publications;
@@ -436,7 +444,7 @@ async function savePublicationRecord(data, receipt) {
   // Durable video ↔ script ↔ publication link for results and experiments (content/EXPERIMENTS.md).
   try {
     const ledger = syncPublicationLedger({ dirs: [data.reviewDir], write: true });
-    if (ledger.written) console.log("Publication ledger updated: " + LEDGER_PATH + " (commit it with the next push).");
+    if (ledger.written) log("Publication ledger updated: " + LEDGER_PATH + " (commit it with the next push).");
   } catch (error) {
     console.error("Publication ledger needs attention (node scripts/publication-ledger.mjs): " + String(error.message).slice(0, 300));
   }
@@ -444,7 +452,7 @@ async function savePublicationRecord(data, receipt) {
 }
 
 /** Download the publish run's Zernio receipt and save the verified record (normal flow and --reconcile). */
-async function finishFromPublishRun({ data, state, localStatePath, requestId, tempRoot }) {
+async function finishFromPublishRun({ data, state, localStatePath, requestId, tempRoot, log=console.log }) {
   const publishRun = await waitForRun(requestId, "publish");
   const receiptDir = path.join(tempRoot, "receipt");
   await waitAndDownloadArtifact(publishRun.runId,
@@ -471,7 +479,7 @@ async function finishFromPublishRun({ data, state, localStatePath, requestId, te
     ...receipt,
     publishRunId: publishRun.runId,
     approvalRecordedAt: state.approvalRecordedAt,
-  });
+  }, log);
   Object.assign(state, {
     status: receipt.state,
     publishRunId: publishRun.runId,
@@ -487,10 +495,10 @@ async function finishFromPublishRun({ data, state, localStatePath, requestId, te
     finishedAt: new Date().toISOString(),
   });
   await writeLocalState(localStatePath, state);
-  console.log("Codex-local Zernio readback verified: " + data.language + "/" + data.platform +
+  log("Codex-local Zernio readback verified: " + data.language + "/" + data.platform +
     " status=" + receipt.state + " postId=" + receipt.postId);
-  if (receipt.platformPostUrl) console.log(receipt.platformPostUrl);
-  console.log("Local publication status saved: " + saved.status.stage);
+  if (receipt.platformPostUrl) log(receipt.platformPostUrl);
+  log("Local publication status saved: " + saved.status.stage);
   return receipt;
 }
 
@@ -499,7 +507,7 @@ async function finishFromPublishRun({ data, state, localStatePath, requestId, te
  * failed (network). Never uploads or dispatches again: it only reads the
  * existing run's audited receipt and records it.
  */
-async function reconcileLocalPublication(opts) {
+export async function reconcileLocalPublication(opts,{log=console.log}={}) {
   const requestId = safeRequestId(opts.reconcile);
   const data = await verifyLocalPackage(opts, { reconcileRequestId: requestId });
   const localStatePath = path.join(data.reviewDir, "codex-local-publication-" + requestId + ".json");
@@ -515,7 +523,7 @@ async function reconcileLocalPublication(opts) {
   if(data.contentVersionId){assertSamePublicationVersion(state,data);if(data.approvedIntentSha256&&state.approvedIntentSha256!==data.approvedIntentSha256)throw Error("Expert reconciliation intent changed");}
   const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "hsk-codex-zernio-"));
   try {
-    const receipt = await finishFromPublishRun({ data, state, localStatePath, requestId, tempRoot });
+    const receipt = await finishFromPublishRun({ data, state, localStatePath, requestId, tempRoot, log });
     try { gh(["secret", "delete", localMediaSecretName(requestId), "--repo", REPOSITORY], { timeout: 30_000 }); }
     catch { /* already removed */ }
     return receipt;
@@ -524,7 +532,8 @@ async function reconcileLocalPublication(opts) {
   }
 }
 
-async function runLocalPublication(opts) {
+export async function runLocalPublication(opts,{log=console.log}={}) {
+  assertPublicationRunning(PROJECT_ROOT);
   await assertCurrentMainCode();
   const data = await verifyLocalPackage(opts);
   const requestId = safeRequestId(randomBytes(12).toString("hex"));
@@ -608,6 +617,7 @@ async function runLocalPublication(opts) {
     if (sha256(data.videoBytes) !== data.videoSha256)
       throw Error("Local MP4 changed after review; stop before upload.");
 
+    assertPublicationRunning(PROJECT_ROOT);
     const uploaded = await fetch(ticket.uploadUrl, {
       method: "PUT", headers: { "Content-Type": "video/mp4" },
       body: data.videoBytes, signal: AbortSignal.timeout(10 * 60 * 1000),
@@ -633,20 +643,22 @@ async function runLocalPublication(opts) {
     const publishInputs = {
       ...inputs, phase: "publish", ticket_run_id: preparedRun.runId,
     };
-    if(data.contentVersionId){
-      // A lost dispatch response is ambiguous. Persist before sending; never auto-repost.
-      postDispatched=true;state.status="post-dispatched-needs-reconciliation";state.publishDispatchedAt=new Date().toISOString();
-      await writeLocalState(localStatePath,state);
-    }
+    assertPublicationRunning(PROJECT_ROOT);
+    // All formats: persist uncertainty BEFORE sending a non-idempotent dispatch.
+    postDispatched=true;state.status="post-dispatched-needs-reconciliation";state.publishDispatchedAt=new Date().toISOString();
+    await writeLocalState(localStatePath,state);
+    try { assertPublicationRunning(PROJECT_ROOT); }
+    catch (error) { if(error instanceof PublicationPaused)postDispatched=false;throw error; }
     gh(["workflow", "run", WORKFLOW, "--repo", REPOSITORY, "--ref", "main", ...dispatchFields(publishInputs)]);
     postDispatched = true;
     state.status = "post-dispatched-needs-reconciliation";
     state.publishDispatchedAt = new Date().toISOString();
     await writeLocalState(localStatePath, state);
 
-    return await finishFromPublishRun({ data, state, localStatePath, requestId, tempRoot });
+    return await finishFromPublishRun({ data, state, localStatePath, requestId, tempRoot, log });
   } catch (error) {
     state.status = postDispatched ? "post-dispatched-needs-reconciliation"
+      : error instanceof PublicationPaused ? "paused-before-post"
       : mediaUploaded ? "media-uploaded-post-not-yet-created" : "pre-transfer-failed-no-post";
     state.updatedAt = new Date().toISOString();
     state.error = String(error.message || "error").slice(0, 500);
@@ -665,8 +677,10 @@ async function main() {
   const opts = parseFlags(process.argv.slice(2));
   for (const required of ["review-dir", "language", "platform", "approved-post-json", "mode", "confirmation"])
     if (!opts[required]) throw Error("Missing required option --" + required + ".");
-  if (opts.reconcile) await reconcileLocalPublication(opts);
-  else await runLocalPublication(opts);
+  await withPublicationLock(PROJECT_ROOT,async()=>{
+    if (opts.reconcile) await reconcileLocalPublication(opts);
+    else await runLocalPublication(opts);
+  });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
