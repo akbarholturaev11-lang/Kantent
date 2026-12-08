@@ -12,7 +12,7 @@
           "credentialGroup": "ru-primary"
         },
         "youtube": {
-          "account": "@hskai_app",
+          "account": "@hskai-app",
           "ownerAuthorized": true,
           "zernioPublishingAuthorized": true,
           "verifiedAccountId": "6ac96e053f8f4ffc10b0655f",
@@ -59,7 +59,7 @@
           "notes": "Same verified Instagram account ID, connection and permissions; username reverified 2026-12-06 as hskai.tj (formerly hskai.apptj). Preserve historical receipts under their original names."
         },
         "youtube": {
-          "account": "@hskai.app-tj",
+          "account": "@hskai-tj",
           "ownerAuthorized": true,
           "zernioPublishingAuthorized": true,
           "verifiedAccountId": "6ae160123787e4c71b522d64",
@@ -100,7 +100,7 @@
     }
   },
   "routingGuard": "RU is Russian video, TJ is Tajik video: TikTok @hskai.tj is TJ; the same verified account ID previously used @hskai.ru. Prepare nine language/platform video review packages (five RU, four TJ). Threads RU has an exact-preview route and joins the existing owner-authorized weekly primary-video schedule; no TJ Threads route or static news approval. Future RU Facebook uses the separate verified HSK AI page; TJ stays on Akbarholturaev. Preserve historical bilingual-page receipts. RU Facebook joins the existing owner-authorized weekly primary-video schedule and exact-preview Zernio route; no automatic static news authorization. Verify exact account ID, username and credential group for each permitted upload. Every video publication requires exact-preview owner approval, or the existing weekly primary-video standing approval with all QA gates. Telegram @hskaiapp is TJ news text with 4:3 image via a separate scheduled agent, never video. The independently owner-authorized 3-day factual NEWS PHOTO task may auto-publish static caption+photo to exactly Telegram TJ, Instagram RU, Instagram TJ and Facebook TJ as listed in newsPhotoDestinations; this does NOT authorize RU Facebook news, any video, Reels, Stories, or change the separate manual video-preview publication rules.",
-  "verifiedBy": "Live connected Zernio accounts across four distinct Zernio connections on 2026-10-28; TJ TikTok same ID and credential group reverified with username @hskai.tj on 2026-11-30; readback before every external action. RU Facebook HSK AI and RU Threads hskai.app were connected and account-level health confirmed on 2026-12-06; Actions credential readiness is not established. GitHub Actions read-only run 47557820046 confirmed both exact RU Facebook/Threads accounts using ZERNIO_RU_FACEBOOK_THREADS_API_KEY; Expert key missing/unavailable under expected name. Corrected Expert key probe 47561114654 confirmed both Expert accounts. TJ Instagram read-only account list, exact-ID health and active HSK automation reverified 2026-12-06: same existing account ID, username @hskai.tj; not a different destination.",
+  "verifiedBy": "Live connected Zernio accounts across four distinct Zernio connections on 2026-10-28; TJ TikTok same ID and credential group reverified with username @hskai.tj on 2026-11-30; readback before every external action. RU Facebook HSK AI and RU Threads hskai.app were connected and account-level health confirmed on 2026-12-06; Actions credential readiness is not established. GitHub Actions read-only run 47557820046 confirmed both exact RU Facebook/Threads accounts using ZERNIO_RU_FACEBOOK_THREADS_API_KEY; Expert key missing/unavailable under expected name. Corrected Expert key probe 47561114654 confirmed both Expert accounts. TJ Instagram read-only account list, exact-ID health and active HSK automation reverified 2026-12-06: same existing account ID, username @hskai.tj; not a different destination. On 2026-12-08 live Zernio exact-ID health readback confirmed renamed RU YouTube @hskai-app, TJ YouTube @hskai-tj and RU Expert Instagram/TikTok @kh.akbarjonn; all four retained their existing IDs and granted posting permissions. RU Threads requires platform login/check and reconnection; do not bypass live verification. Historical receipts remain unchanged.",
   "newsPhotoDestinations": {
     "scope": "3-day source-verified HSK AI product news only; photo/feed posts, NOT VIDEO nor Stories",
     "authorizedDate": "2026-10-28",
@@ -169,14 +169,14 @@
     "source": "Same-platform verified actual published primary RU Expert receipt with exact video hash; no paid generation or second render",
     "platforms": {
       "instagram": {
-        "account": "@hskai_app",
+        "account": "@kh.akbarjonn",
         "verifiedAccountId": "6b145c28edc5856a8dab2afe",
         "credentialGroup": "ru-expert",
         "ownerAuthorized": true,
         "zernioPublishingAuthorized": true
       },
       "tiktok": {
-        "account": "@akbarshoh244",
+        "account": "@kh.akbarjonn",
         "verifiedAccountId": "6b145e03f40382cce6b48cc2",
         "credentialGroup": "ru-expert",
         "ownerAuthorized": true,
