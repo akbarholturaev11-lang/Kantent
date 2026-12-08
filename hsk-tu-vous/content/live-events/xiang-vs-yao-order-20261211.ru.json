@@ -16,12 +16,8 @@
       "mood": "idle"
     },
     "stage": {
-      "type": "choice",
-      "options": [
-        "想",
-        "要"
-      ],
-      "answer": "要"
+      "type": "object",
+      "kind": "tea-cup"
     }
   },
   "scenes": {
@@ -36,10 +32,10 @@
         "stage": {
           "type": "choice",
           "options": [
-            "想 (хочется)",
-            "要 (беру)"
+            "想",
+            "要"
           ],
-          "answer": "要 (беру)"
+          "answer": "要"
         },
         "steps": [
           {
@@ -496,7 +492,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "9003b6a3babc72d6d93db6ab66cee2f39e97101e788073c8ce0bc23769eae1e7",
+    "trackHash": "435b9c125847057da635813f170cfb3e77f16fd53b820a38c04e37e0e188a57d",
     "events": [
       {
         "ref": "hook#1",

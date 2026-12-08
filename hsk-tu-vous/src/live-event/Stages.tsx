@@ -344,12 +344,14 @@ const ChoiceStage: React.FC<{s: StageInput}> = ({s}) => {
       {options.map((ch, i) => {
         const p = posOf(i), age = f - from - i * 3;
         const isAnswer = i === answerIndex && picked && pickAge >= 0;
+        const charCount = Math.max(1, [...ch].length);
+        const choiceFontPx = Math.min(tile * .56, (tile * .82) / charCount);
         return <div key={i} style={{position: "absolute", left: p.x, top: p.y, width: tile, height: tile, borderRadius: tile * .16,
           background: isAnswer ? "#E9FCEF" : "#FFFFFF", border: `5px solid ${isAnswer ? ACCENT.good : "rgba(0,0,0,.06)"}`,
           boxShadow: isAnswer ? `0 0 50px ${ACCENT.good}88` : "0 24px 50px rgba(0,0,0,.25)", display: "flex", flexDirection: "column",
-          alignItems: "center", justifyContent: "center", ...pop(age, .5, 2.8, .62),
+          alignItems: "center", justifyContent: "center", padding: "0 12px", boxSizing: "border-box", ...pop(age, .5, 2.8, .62),
           scale: String((age < 0 ? 0 : 1) * (isAnswer && pickAge < 10 ? 1 - Math.sin(Math.PI * pickAge / 10) * .06 : 1))}}>
-          <div style={hanziStyle(tile * .56, isAnswer ? "#0E7A3B" : "#14161C")}>{ch}</div>
+          <div style={{...hanziStyle(choiceFontPx, isAnswer ? "#0E7A3B" : "#14161C"), whiteSpace: "nowrap", textAlign: "center"}}>{ch}</div>
           {isAnswer && props.pinyin && <div style={{fontFamily: FONT, fontSize: tile * .13, fontWeight: 700, color: "#0E7A3B", marginTop: 8, ...reveal(pickAge - 3)}}>{props.pinyin}</div>}
         </div>;
       })}

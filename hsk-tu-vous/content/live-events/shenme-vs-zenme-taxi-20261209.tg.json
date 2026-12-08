@@ -17,12 +17,8 @@
       "mood": "wrong"
     },
     "stage": {
-      "type": "choice",
-      "options": [
-        "什么",
-        "怎么"
-      ],
-      "answer": "怎么"
+      "type": "object",
+      "kind": "book"
     }
   },
   "scenes": {

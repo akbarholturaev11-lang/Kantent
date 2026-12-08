@@ -16,12 +16,8 @@
       "mood": "idle"
     },
     "stage": {
-      "type": "choice",
-      "options": [
-        "想",
-        "要"
-      ],
-      "answer": "要"
+      "type": "object",
+      "kind": "tea-cup"
     }
   },
   "scenes": {
@@ -36,10 +32,10 @@
         "stage": {
           "type": "choice",
           "options": [
-            "想 (мехостам)",
-            "要 (мегирам)"
+            "想",
+            "要"
           ],
-          "answer": "要 (мегирам)"
+          "answer": "要"
         },
         "steps": [
           {
@@ -516,7 +512,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "0dfc1f80cfdfe90c3723c13afd9986bf86fc66361ea596a65337d159722454c4",
+    "trackHash": "1c8df53d4aafb0ae86229a4f671004b960b73c10fb193e4685f7d9ca854a06a1",
     "events": [
       {
         "ref": "hook#1",
