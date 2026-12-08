@@ -127,6 +127,13 @@
         },
         "steps": [
           {
+            "cue": "знакомые",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "игнорирует",
             "set": {
               "state": "wrong"
