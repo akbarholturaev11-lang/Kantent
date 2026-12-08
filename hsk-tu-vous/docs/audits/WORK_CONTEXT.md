@@ -6,6 +6,11 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP — unified local publication control (2026-12-08)
+- Cause: agents previously repeated per-platform post JSON, handoff and receipt commands after QA/approval; the local single-target handoff already implements secure upload and verified readback.
+- Remedy: branch `feat/unified-video-publication` adds `content:publish` publish/pause/resume using existing approval, schedule, routing and ledger sources; exact batch and pause are local, and uncertain dispatch is recorded before sending for every format. No new service or publishing authority. Remote posts already scheduled are not canceled by pause.
+- Verification: offline regression cases cover exact selection, next-week authority, stale approval, duplicate receipt, read-only reconciliation, independent failure and pause/lock. CI and a media-owning Mac checkout dry validation remain required; no actual publication or measured token savings claimed.
+
 ### EXP — Expert live-event schema regression (2026-12-08)
 - Cause: expanded Expert narration was paired with incompatible flat `events`/`hookLine` draft files instead of the existing scene/cue-bound renderer format. Two CI tests failed on missing narration hash and cover kicker.
 - Remedy: restore canonical scene/cue tracks for `expert-real-conversation` and `expert-textbook-vs-life`, bind exact current narration hashes, and add a regression checking actual Expert source hashes, ordered cues, stage types and cover semantics. Do not change the narration, calendar, published media, or weaken the detail gate.
