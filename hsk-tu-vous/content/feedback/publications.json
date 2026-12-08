@@ -5068,6 +5068,178 @@
         "localRequestId": "1fa3e83d51f9b80d212e14f1",
         "sourceCommit": "bc4f0a536c6960428e8456685d32dec4d30fb178"
       }
+    },
+    {
+      "content": {
+        "id": "expert-handwriting-priority",
+        "type": "expert",
+        "language": "ru",
+        "sourceHash": "4653ac676dd203a615b33db2450fec8cd26956608d86d909502944858996a376"
+      },
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b184817c5b88a7378ae694d",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
+      "approvedVideoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
+      "approvedAt": "2026-12-08T18:09:06.680Z",
+      "verifiedAt": "2026-12-08T18:10:33.773Z",
+      "scheduledFor": "2026-12-11T16:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "expert-handwriting-priority-f79a81831c37b9eb5002543b",
+      "endingPolicy": "no-cta",
+      "contentHash": "f79a81831c37b9eb5002543b947785ce0ec8f4d40f066410ab682b8e390c125e",
+      "postPreviewSha256": "c9832e80d34a6492b2f6136560bd88d71d31c8c01fbba4ee2199b2b20cfb61ce",
+      "coverSha256": "26a3d1d1b2e5da286804cdbbc28a60a4dbe0a8b904e336a57f05545bf67ab04d",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Не обязательно часами выписывать иероглифы!",
+        "storytellingPattern": null,
+        "visualStyle": "expert-editorial-v1",
+        "scriptSha256": "0fa0703f7ea6906002d7d5f2691ada179847536933c9d39116f43d850417b2c0"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "97df5084868ac4810b51a98d",
+        "sourceCommit": "4ee11d97e1721fc028239cf776baaf4ebcfcc671"
+      }
+    },
+    {
+      "content": {
+        "id": "expert-handwriting-priority",
+        "type": "expert",
+        "language": "ru",
+        "sourceHash": "4653ac676dd203a615b33db2450fec8cd26956608d86d909502944858996a376"
+      },
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai-app",
+      "zernioPostId": "6b184877d7323a35d7303f72",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
+      "approvedVideoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
+      "approvedAt": "2026-12-08T18:10:49.063Z",
+      "verifiedAt": "2026-12-08T18:12:09.397Z",
+      "scheduledFor": "2026-12-11T16:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "expert-handwriting-priority-f79a81831c37b9eb5002543b",
+      "endingPolicy": "no-cta",
+      "contentHash": "f79a81831c37b9eb5002543b947785ce0ec8f4d40f066410ab682b8e390c125e",
+      "postPreviewSha256": "969d242d3056dbfdeac5af8dbdb9dab80b4648517389d1c7481f9dfe9ae69dbc",
+      "coverSha256": "26a3d1d1b2e5da286804cdbbc28a60a4dbe0a8b904e336a57f05545bf67ab04d",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Не обязательно часами выписывать иероглифы!",
+        "storytellingPattern": null,
+        "visualStyle": "expert-editorial-v1",
+        "scriptSha256": "0fa0703f7ea6906002d7d5f2691ada179847536933c9d39116f43d850417b2c0"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "5540de8b3c99f2db62e7f112",
+        "sourceCommit": "4ee11d97e1721fc028239cf776baaf4ebcfcc671"
+      }
+    },
+    {
+      "content": {
+        "id": "expert-handwriting-priority",
+        "type": "expert",
+        "language": "ru",
+        "sourceHash": "4653ac676dd203a615b33db2450fec8cd26956608d86d909502944858996a376"
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16327a2845fbdb07e5ccb",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b1848e9722082a5f5e41a11",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
+      "approvedVideoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
+      "approvedAt": "2026-12-08T18:12:27.040Z",
+      "verifiedAt": "2026-12-08T18:14:03.260Z",
+      "scheduledFor": "2026-12-11T16:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "expert-handwriting-priority-f79a81831c37b9eb5002543b",
+      "endingPolicy": "no-cta",
+      "contentHash": "f79a81831c37b9eb5002543b947785ce0ec8f4d40f066410ab682b8e390c125e",
+      "postPreviewSha256": "ca7952f467c359a115deab75e459356f2442a54b26c14fc381c790b619b4eb50",
+      "coverSha256": "26a3d1d1b2e5da286804cdbbc28a60a4dbe0a8b904e336a57f05545bf67ab04d",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Не обязательно часами выписывать иероглифы!",
+        "storytellingPattern": null,
+        "visualStyle": "expert-editorial-v1",
+        "scriptSha256": "0fa0703f7ea6906002d7d5f2691ada179847536933c9d39116f43d850417b2c0"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "865e47dfe1ca585681b6b954",
+        "sourceCommit": "4ee11d97e1721fc028239cf776baaf4ebcfcc671"
+      }
+    },
+    {
+      "content": {
+        "id": "expert-handwriting-priority",
+        "type": "expert",
+        "language": "ru",
+        "sourceHash": "4653ac676dd203a615b33db2450fec8cd26956608d86d909502944858996a376"
+      },
+      "platform": "facebook",
+      "accountId": "6b145428ebb2edc0b5789da6",
+      "accountUsername": "HSK AI",
+      "zernioPostId": "6b18494c22794cf39eb4b389",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
+      "approvedVideoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
+      "approvedAt": "2026-12-08T18:14:21.819Z",
+      "verifiedAt": "2026-12-08T18:15:41.513Z",
+      "scheduledFor": "2026-12-11T16:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "expert-handwriting-priority-f79a81831c37b9eb5002543b",
+      "endingPolicy": "no-cta",
+      "contentHash": "f79a81831c37b9eb5002543b947785ce0ec8f4d40f066410ab682b8e390c125e",
+      "postPreviewSha256": "8a7977265e85759ae64b2c682f74b0e87af87411daf8f1c8ce6c1eb83b5c4e37",
+      "coverSha256": "26a3d1d1b2e5da286804cdbbc28a60a4dbe0a8b904e336a57f05545bf67ab04d",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Не обязательно часами выписывать иероглифы!",
+        "storytellingPattern": null,
+        "visualStyle": "expert-editorial-v1",
+        "scriptSha256": "0fa0703f7ea6906002d7d5f2691ada179847536933c9d39116f43d850417b2c0"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "8bc52af99ac49baf68a82a57",
+        "sourceCommit": "4ee11d97e1721fc028239cf776baaf4ebcfcc671"
+      }
     }
   ]
 }
