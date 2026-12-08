@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "episodeId": "expert-tone-confidence",
   "language": "ru-RU",
-  "lessonTextHash": "fb0f18f60848c0cf98c8dbc2d6d2d01d4f0d84f11c16f516897e449a732283ba",
+  "lessonTextHash": "a44dd94b782128405a534cc7c2808cdb12ebec5f6bd99d4fdf5822637c73fe8b",
   "cover": {
     "kicker": "Не молчи из-за тонов",
     "title": "ГОВОРИ С ОШИБКАМИ!",
@@ -75,7 +75,7 @@
           "count": 1,
           "items": [
             {
-              "icon": "tone",
+              "icon": "book",
               "label": "тоны"
             },
             {

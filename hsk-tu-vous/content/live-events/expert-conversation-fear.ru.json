@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "episodeId": "expert-conversation-fear",
   "language": "ru-RU",
-  "lessonTextHash": "e780ba07cfeb8ff784d5ee2f919b9e56d96f3db6053942323ee9124ab5cc81c8",
+  "lessonTextHash": "b64aa5dd12698d1d5a75318bde7ec4ded47df951db1e3142384517eea46a08c5",
   "cover": {
     "kicker": "Убираем языковой барьер",
     "title": "ОДИН ВОПРОС В ДЕНЬ",
@@ -35,11 +35,11 @@
           "actors": [
             {
               "id": "dragon",
-              "slot": "local"
+              "slot": "left"
             },
             {
               "id": "panda",
-              "slot": "visitor"
+              "slot": "right"
             }
           ]
         },
@@ -48,10 +48,10 @@
             "cue": "молчишь",
             "set": {
               "marks": {
-                "visitor": "?"
+                "right": "?"
               },
               "moods": {
-                "visitor": "wrong"
+                "right": "wrong"
               }
             },
             "sfx": "impact"
@@ -76,7 +76,7 @@
               "label": "дома легко"
             },
             {
-              "icon": "cross",
+              "icon": "question",
               "label": "ступор"
             },
             {
