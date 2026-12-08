@@ -1,0 +1,192 @@
+{
+  "id": "xiang-vs-yao-order-20261211",
+  "date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "想 или 要: как заказать в кафе",
+  "level": "HSK 1",
+  "topic": "Разница между 想 (хотелось бы) и 要 (заказываю / нужно)",
+  "durationTargetSec": 45,
+  "caption": "想 = хочется мягко. 要 = конкретный заказ.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "ru-gemini-kore-v1",
+  "learningFacts": [
+    "想 (xiǎng) выражает желание или намерение («мне бы хотелось»), а 要 (yào) — чёткий выбор при заказе («мне нужно / беру»)."
+  ],
+  "examples": [
+    "想 xiǎng — хочется / думаю",
+    "要 yào — хочу (заказать) / нужно",
+    "我想喝茶 wǒ xiǎng hē chá — мне бы выпить чаю",
+    "我要一杯水 wǒ yào yì bēi shuǐ — мне стакан воды"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MDBG / CC-CEDICT — 想",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E6%83%B3&wdrst=0",
+      "checkedAt": "2026-12-08",
+      "supports": "想 xiǎng: to think / would like to / want (HSK 1)."
+    },
+    {
+      "title": "MDBG / CC-CEDICT — 要",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E8%A6%81&wdrst=0",
+      "checkedAt": "2026-12-08",
+      "supports": "要 yào: to want / to need / going to (HSK 1)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Какой «хочу» выбрать?",
+      "narration": "Оба слова значат «хочу» — 想 и 要. Но на кассе в кафе между ними огромная разница.",
+      "screenCaption": "想 vs 要",
+      "cards": [
+        {
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "meaning": "хотелось бы"
+        },
+        {
+          "hanzi": "要",
+          "pinyin": "yào",
+          "meaning": "заказываю"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-choice",
+          "kind": "choice",
+          "cueText": "想 и 要",
+          "explains": "Сравнение мягкого 想 и конкретного заказа 要.",
+          "visual": {
+            "title": "Два слова «хочу»",
+            "hanzi": "想",
+            "pinyin": "xiǎng",
+            "meaning": "хотелось бы",
+            "choices": [
+              "想",
+              "要"
+            ],
+            "selected": "想"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 12,
+      "headline": "Мысль против заказа",
+      "narration": "想 — это мягкое желание: «мне бы хотелось». Например, 我想喝茶 — «я бы выпил чаю». А 要 — твёрдый заказ на кассе.",
+      "screenCaption": "想 = желание · 要 = заказ",
+      "cards": [
+        {
+          "hanzi": "我想喝茶",
+          "pinyin": "wǒ xiǎng hē chá",
+          "meaning": "мне бы чаю"
+        },
+        {
+          "hanzi": "要",
+          "pinyin": "yào",
+          "meaning": "беру / нужно"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "ans-1",
+          "kind": "compare",
+          "cueText": "想 — это",
+          "explains": "想 — мягкое желание",
+          "visual": {
+            "title": "Мягкое желание",
+            "hanzi": "想",
+            "pinyin": "xiǎng",
+            "meaning": "хотелось бы"
+          }
+        },
+        {
+          "id": "ans-2",
+          "kind": "compare",
+          "cueText": "А 要 —",
+          "explains": "要 — чёткий заказ",
+          "visual": {
+            "title": "Конкретный заказ",
+            "hanzi": "要",
+            "pinyin": "yào",
+            "meaning": "заказываю"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 14,
+      "headline": "На кассе в кафе",
+      "narration": "Уже решил, что берёшь? Скажи бариста: 我要一杯水 — «мне стакан воды». Быстро, чётко и без лишних пауз.",
+      "screenCaption": "我要一杯水",
+      "cards": [
+        {
+          "hanzi": "我要一杯水",
+          "pinyin": "wǒ yào yì bēi shuǐ",
+          "meaning": "мне стакан воды"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "prac-1",
+          "kind": "choice",
+          "cueText": "我要一杯水",
+          "explains": "Точный заказ на кассе: 我要一杯水.",
+          "visual": {
+            "title": "Заказ на кассе",
+            "hanzi": "我要一杯水",
+            "pinyin": "wǒ yào yì bēi shuǐ",
+            "meaning": "мне стакан воды"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "xiang-vs-yao-order-20261211-ru-hook-v1",
+    "formatId": "question",
+    "discoveryFormatId": "quick-challenge",
+    "hypothesis": "Короткий вызов «какой хочу выбрать?» удерживает внимание и сразу даёт правило заказа.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-08"
+  },
+  "audienceProblem": "Не понимает, когда говорить 想, а когда 要 при заказе.",
+  "learningOutcome": "Использовать 想 для желания и 要 для конкретного заказа.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Касса кафе",
+      "learnerGoal": "Уверенно сделать заказ",
+      "obstacle": "Путает мягкое 想 и прямой заказ 要"
+    },
+    "selectionReason": "Оба глагола переводятся как «хочу», поэтому новичку нужен чёткий ориентир на кассе.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "огромная разница"
+    },
+    "reHooks": []
+  }
+}

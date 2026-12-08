@@ -805,6 +805,33 @@
       "planningNote": "Live-event advertisement 2026-12-08 with minimalist single-line cover and language-neutral crops of genuine Nov 24 HSK AI recognition screenshots."
     },
     {
+      "date": "2026-12-09",
+      "id": "shenme-vs-zenme-taxi-20261209",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/shenme-vs-zenme-taxi-20261209.json",
+      "discoveryFormatId": "real-life-conflict",
+      "planningNote": "Weekly gap fill 2026-12-09: Discovery real-life-conflict, live-event motion."
+    },
+    {
+      "date": "2026-12-10",
+      "id": "dictionary-search-menu-20261210",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/dictionary-search-menu-20261210.json",
+      "topic": "Словарь HSK AI: поиск по иероглифам, пиньиню и переводу",
+      "planningNote": "Weekly gap fill 2026-12-10: live-event advertisement using genuine hsk-dictionary-20261126 capture."
+    },
+    {
+      "date": "2026-12-11",
+      "id": "xiang-vs-yao-order-20261211",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/xiang-vs-yao-order-20261211.json",
+      "discoveryFormatId": "quick-challenge",
+      "planningNote": "Weekly gap fill 2026-12-11: Discovery quick-challenge, live-event motion."
+    },
+    {
       "date": "2026-12-12",
       "id": "na-choice-platform-20261212",
       "status": "planned",

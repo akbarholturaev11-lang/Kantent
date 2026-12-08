@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "xiang-vs-yao-order-20261211",
+  "language": "ru-RU",
+  "lessonTextHash": "6dea966ce4eda57e6828898be3a777787cc4a86f3a8650adf287101ce2ced246",
+  "cover": {
+    "kicker": "В кафе на кассе",
+    "title": "ХОЧУ ИЛИ БЕРУ?",
+    "hanzi": [
+      "想",
+      "要"
+    ],
+    "mood": "blue",
+    "cast": {
+      "id": "panda",
+      "mood": "idle"
+    },
+    "stage": {
+      "type": "choice",
+      "options": [
+        "想",
+        "要"
+      ],
+      "answer": "要"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Оба",
+        "mood": "dark",
+        "headline": "想 и 要: в чём разница на кассе?",
+        "highlight": "огромная",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "想 (хочется)",
+            "要 (беру)"
+          ],
+          "answer": "要 (беру)"
+        },
+        "steps": [
+          {
+            "cue": "кассе",
+            "set": {
+              "state": "info",
+              "meaning": "разница при заказе"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "idle"
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "想",
+        "mood": "blue",
+        "headline": "想 — мягкое «хотелось бы»",
+        "highlight": "хотелось",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我想喝茶",
+          "pinyin": "wǒ xiǎng hē chá",
+          "size": 220
+        },
+        "steps": [
+          {
+            "cue": "чаю",
+            "set": {
+              "state": "correct",
+              "meaning": "я бы выпил чаю",
+              "meaningTone": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "твёрдый",
+        "mood": "green",
+        "headline": "要 — твёрдый заказ на кассе",
+        "highlight": "заказ",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "要",
+          "pinyin": "yào",
+          "size": 260
+        },
+        "steps": [
+          {
+            "cue": "кассе",
+            "set": {
+              "state": "correct",
+              "meaning": "беру / мне нужно",
+              "meaningTone": "good"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Уже",
+        "mood": "green",
+        "headline": "Заказ: 我要一杯水",
+        "highlight": "我要一杯水",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我要一杯水",
+          "pinyin": "wǒ yào yì bēi shuǐ",
+          "size": 210
+        },
+        "steps": [
+          {
+            "cue": "воды",
+            "set": {
+              "state": "correct",
+              "meaning": "мне стакан воды",
+              "meaningTone": "good"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+      "events": [
+        {
+          "cue": "Попробуй",
+          "mood": "brand",
+          "headline": "Попробуй HSK AI",
+          "highlight": "HSK AI",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "谢谢",
+              "不客气",
+              "对不起",
+              "没关系"
+            ]
+          },
+          "cast": {
+            "id": "monkey",
+            "mood": "celebrate"
+          }
+        },
+        {
+          "cue": "Жми",
+          "mood": "dark",
+          "headline": "Жми сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-left",
+            "label": "@hskai_app"
+          }
+        },
+        {
+          "cue": "сюда",
+          "occurrence": 2,
+          "mood": "light",
+          "headline": "сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-telegram-profile.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 440,
+              "width": 1178,
+              "height": 595,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 40,
+              "y": 790,
+              "width": 1090,
+              "height": 85
+            }
+          }
+        },
+        {
+          "cue": "сюда",
+          "mood": "light",
+          "headline": "и сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-open-link-browser.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 1100,
+              "width": 1178,
+              "height": 960,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 22,
+              "y": 1258,
+              "width": 1134,
+              "height": 248
+            }
+          }
+        },
+        {
+          "cue": "учи",
+          "mood": "green",
+          "headline": "и учи китайский каждый день",
+          "highlight": "каждый день",
+          "highlightTone": "good",
+          "caption": false,
+          "stage": {
+            "type": "progress",
+            "label": "Каждый день",
+            "items": [
+              "谢",
+              "客",
+              "对",
+              "关"
+            ]
+          },
+          "cast": {
+            "id": "monkey",
+            "mood": "proud"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+      "events": [
+        {
+          "cue": "Просто",
+          "mood": "night",
+          "headline": "Просто спросите у ИИ, которым пользуетесь",
+          "highlight": "ИИ",
+          "highlightTone": "info",
+          "caption": false,
+          "stage": {
+            "type": "icons",
+            "count": 1,
+            "items": [
+              {
+                "icon": "phone",
+                "label": "твой ИИ"
+              },
+              {
+                "icon": "speech",
+                "label": "вопрос"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "спросите",
+              "set": {
+                "count": 2
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "monkey",
+            "mood": "idle"
+          }
+        },
+        {
+          "cue": "Как",
+          "mood": "dark",
+          "headline": "«Как установить HSK AI с сайта hskai.app?»",
+          "highlight": "hskai.app",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "right",
+                "text": "hskai.app",
+                "sub": "Как установить HSK AI?"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "сайта",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "copy": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
+      "events": [
+        {
+          "cue": "Хочешь",
+          "mood": "warm",
+          "headline": "Хочешь учить китайский на таких примерах?",
+          "highlight": "примерах",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "link",
+            "left": {
+              "hanzi": "对不起",
+              "label": "извини"
+            },
+            "right": {
+              "hanzi": "没关系",
+              "label": "ничего"
+            }
+          },
+          "steps": [
+            {
+              "cue": "примерах",
+              "set": {
+                "linked": true
+              },
+              "sfx": "chime"
+            }
+          ]
+        },
+        {
+          "cue": "Ссылка",
+          "mood": "brand",
+          "headline": "Ссылка на HSK AI — в описании к видео",
+          "highlight": "в описании",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "谢谢",
+              "没关系"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "light",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "right",
+                "text": "HSK",
+                "sub": "комментарий"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "monkey",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "мы",
+          "mood": "brand",
+          "headline": "и мы отправим ссылку в личные сообщения",
+          "highlight": "ссылку",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "left",
+                "text": "HSK AI",
+                "sub": "ссылка на приложение"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "ссылку",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "detailAudit": {
+    "auditedBy": "antigravity",
+    "trackHash": "74d50629cbe6685e7193f18c8e4135be0d3d59baf438128fae23a6b4615a4149",
+    "events": [
+      {
+        "ref": "hook#1",
+        "says": "Оба слова значат «хочу» — 想 и 要. Но на кассе в кафе между ними огромная разница.",
+        "shows": "Сравнение вариантов 想 (хочется) и 要 (беру)",
+        "fit": "exact"
+      },
+      {
+        "ref": "answer#1",
+        "says": "想 — это мягкое желание: «мне бы хотелось». Например, 我想喝茶 — «я бы выпил чаю». А 要",
+        "shows": "Фраза 我想喝茶 (wǒ xiǎng hē chá — я бы выпил чаю)",
+        "fit": "exact"
+      },
+      {
+        "ref": "answer#2",
+        "says": "— твёрдый заказ на кассе.",
+        "shows": "Иероглиф 要 (yào — беру / нужно) с пандой",
+        "fit": "exact"
+      },
+      {
+        "ref": "practice#1",
+        "says": "Уже решил, что берёшь? Скажи бариста: 我要一杯水 — «мне стакан воды». Быстро, чётко и без лишних пауз.",
+        "shows": "Фраза заказа 我要一杯水 (wǒ yào yì bēi shuǐ)",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta1#1",
+        "says": "Попробуй HSK AI.",
+        "shows": "Логотип HSK AI с плитками 谢谢, 不客气, 对不起, 没关系",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta1#2",
+        "says": "Жми сюда,",
+        "shows": "Стрелка-указатель на профиль @hskai_app",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta1#3",
+        "says": "сюда и",
+        "shows": "Реальный скриншот профиля Telegram с выделенной кнопкой ссылки",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta1#4",
+        "says": "сюда — и",
+        "shows": "Реальный скриншот браузера открытия ссылки HSK AI",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta1#5",
+        "says": "учи китайский каждый день.",
+        "shows": "Трекер ежедневного прогресса с изученными знаками 谢 客 对 关",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta2#1",
+        "says": "Просто спросите у ИИ, которым пользуетесь:",
+        "shows": "Иконки телефона («твой ИИ») и диалогового облачка («вопрос»)",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta2#2",
+        "says": "«Как установить приложение HSK AI с сайта hskai.app?»",
+        "shows": "Запрос в чате: hskai.app — Как установить HSK AI?",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta3#1",
+        "says": "Хочешь учить китайский на таких примерах?",
+        "shows": "Пример пары из урока 对不起 ↔ 没关系",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta3#2",
+        "says": "Ссылка на HSK AI — в описании к видео.",
+        "shows": "Логотип HSK AI с плитками примеров 谢谢 и 没关系",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta4#1",
+        "says": "Напиши „HSK“ в комментариях, и",
+        "shows": "Сообщение «HSK» (комментарий) в окне чата",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta4#2",
+        "says": "мы отправим тебе ссылку на приложение в личные сообщения!",
+        "shows": "Входящее сообщение HSK AI — ссылка на приложение",
+        "fit": "exact"
+      }
+    ]
+  }
+}

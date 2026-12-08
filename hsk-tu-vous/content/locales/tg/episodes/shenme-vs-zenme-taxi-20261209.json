@@ -1,0 +1,202 @@
+{
+  "id": "shenme-vs-zenme-taxi-20261209",
+  "date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "什么 ё 怎么: дар таксӣ чӣ гуна пурсем",
+  "level": "HSK 1",
+  "topic": "Фарқи байни 什么 (чӣ) ва 怎么 (чӣ тавр)",
+  "durationTargetSec": 45,
+  "caption": "什么 = чӣ. 怎么 = чӣ тавр.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "什么 (shénme) «чӣ?» мепурсад, ва 怎么 (zěnme) «чӣ тавр?» мепурсад."
+  ],
+  "examples": [
+    "什么 shénme — чӣ",
+    "怎么 zěnme — чӣ тавр",
+    "怎么去？ zěnme qù? — чӣ тавр равем?",
+    "这是什么？ zhè shì shénme? — ин чист?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MDBG / CC-CEDICT — 什么",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E4%BB%80%E4%B9%88&wdrst=0",
+      "checkedAt": "2026-12-08",
+      "supports": "什么 shénme: what? (HSK 1)."
+    },
+    {
+      "title": "MDBG / CC-CEDICT — 怎么",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E6%80%8E%E4%B9%88&wdrst=0",
+      "checkedAt": "2026-12-08",
+      "supports": "怎么 zěnme: how? / why? (HSK 1)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "«Чӣ» ё «чӣ тавр»?",
+      "narration": "Мехоҳӣ пурсӣ «чӣ тавр равем», аммо 什么 мегӯӣ? Ронанда туро намефаҳмад.",
+      "screenCaption": "什么 ё 怎么?",
+      "cards": [
+        {
+          "hanzi": "什么",
+          "pinyin": "shénme",
+          "meaning": "чӣ"
+        },
+        {
+          "hanzi": "怎么",
+          "pinyin": "zěnme",
+          "meaning": "чӣ тавр"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-mix",
+          "kind": "choice",
+          "cueText": "什么 мегӯӣ",
+          "explains": "Калимаи 什么 маънои «чӣ» дорад, на «чӣ тавр».",
+          "visual": {
+            "title": "Хато дар таксӣ",
+            "hanzi": "什么",
+            "pinyin": "shénme",
+            "meaning": "чӣ",
+            "choices": [
+              "什么",
+              "怎么"
+            ],
+            "selected": "什么"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 12,
+      "headline": "Ду саволи гуногун",
+      "narration": "什么 — ин «чӣ?». Масалан, 这是什么 — «ин чист?». Аммо агар роҳ ё тарзро пурсӣ, 怎么 — «чӣ тавр?» бигӯ.",
+      "screenCaption": "什么 = чӣ · 怎么 = чӣ тавр",
+      "cards": [
+        {
+          "hanzi": "这是什么",
+          "pinyin": "zhè shì shénme",
+          "meaning": "ин чист?"
+        },
+        {
+          "hanzi": "怎么",
+          "pinyin": "zěnme",
+          "meaning": "чӣ тавр?"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "ans-1",
+          "kind": "compare",
+          "cueText": "什么 — ин",
+          "explains": "什么 — чӣ",
+          "visual": {
+            "title": "Савол дар бораи чиз",
+            "hanzi": "什么",
+            "pinyin": "shénme",
+            "meaning": "чӣ"
+          }
+        },
+        {
+          "id": "ans-2",
+          "kind": "compare",
+          "cueText": "怎么 —",
+          "explains": "怎么 — чӣ тавр",
+          "visual": {
+            "title": "Савол дар бораи роҳ",
+            "hanzi": "怎么",
+            "pinyin": "zěnme",
+            "meaning": "чӣ тавр"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 14,
+      "headline": "Санҷиш дар таксӣ",
+      "narration": "Аз ронанда мепурсӣ: «то истгоҳ чӣ тавр равем?» — 怎么去 бигӯ. Ва агар тугмаи ношинос бинӣ, 这是什么 пурс.",
+      "screenCaption": "怎么去 vs 这是什么",
+      "cards": [
+        {
+          "hanzi": "怎么去",
+          "pinyin": "zěnme qù",
+          "meaning": "чӣ тавр равем?"
+        },
+        {
+          "hanzi": "这是什么",
+          "pinyin": "zhè shì shénme",
+          "meaning": "ин чист?"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "prac-1",
+          "kind": "choice",
+          "cueText": "怎么去 бигӯ",
+          "explains": "Саволи дуруст барои роҳ — 怎么去.",
+          "visual": {
+            "title": "Чӣ тавр равем?",
+            "hanzi": "怎么去",
+            "pinyin": "zěnme qù",
+            "meaning": "чӣ тавр равем?"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "shenme-vs-zenme-taxi-20261209-ru-hook-v1",
+    "formatId": "scenario",
+    "discoveryFormatId": "real-life-conflict",
+    "hypothesis": "Реальный конфликт в такси сразу показывает цену путаницы между 什么 и 怎么.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-08"
+  },
+  "audienceProblem": "Дар саволҳо 什么 («чӣ») ва 怎么 («чӣ тавр»)-ро омехта мекунад.",
+  "learningOutcome": "Барои чиз 什么 ва барои роҳ ё тарз 怎么 истифода бурдан.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Таксӣ дар Чин",
+      "learnerGoal": "Пурсидани роҳ ба самти лозима",
+      "obstacle": "Ба ҷои 怎么 калимаи 什么-ро мегӯяд"
+    },
+    "selectionReason": "Ҳар ду калима кӯтоҳанд, вале дар таксӣ фарқашон фавран маълум мешавад.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "什么 мегӯӣ"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "sourceEpisodeId": "shenme-vs-zenme-taxi-20261209",
+    "sourceHash": "4d9cd8a896d634edde37276a1f9082afea0ba78f73b249245286281695c2c78b",
+    "language": "tg"
+  }
+}
