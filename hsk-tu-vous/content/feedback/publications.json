@@ -4552,6 +4552,94 @@
         "localRequestId": "4861b3a52221614eca103fbb",
         "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23"
       }
+    },
+    {
+      "content": {
+        "id": "shenme-vs-zenme-taxi-20261209",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "b8b8a1a1b57e358c48ab5724834a5f3af724090d4c53c6a28efa6e24aef37040"
+      },
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b17e99eba6804bac5191683",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "3719eb84f1fe76621a749a1361a75581221efb7f2b1982e2c8956c2b0a3512be",
+      "approvedVideoSha256": "3719eb84f1fe76621a749a1361a75581221efb7f2b1982e2c8956c2b0a3512be",
+      "approvedAt": "2026-12-08T11:24:05.410Z",
+      "verifiedAt": "2026-12-08T11:27:28.327Z",
+      "scheduledFor": "2026-12-09T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "shenme-vs-zenme-taxi-20261209-instagram-cta-v2",
+      "postPreviewSha256": "ee043ad1e88c0e7c1f56e96fd4514447b5de438a52ed51187de3522612550954",
+      "coverSha256": "0a57456a4c3921cada7957914e8db3a2bbcdeee87b3c4d45394f9cb748ed1a44",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "shenme-vs-zenme-taxi-20261209-ru-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Хочешь спросить «как доехать», а говоришь 什么? Таксист тебя не поймёт.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "eb788ce62cd08245475e0502e87459ae2fc37c1a8314c59c0c4e4ca136f7fe98",
+        "discoveryFormatId": "real-life-conflict",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "problem-fix"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "8fc660a390224bfcda11c60a",
+        "sourceCommit": "93ebd647f913776acead53888187c51811e3da1f"
+      }
+    },
+    {
+      "content": {
+        "id": "xiang-vs-yao-order-20261211",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "d7a96e5ee0bd6f6a843028fb61980de2db22296c5c44d5c8f3482d454c7b48ee"
+      },
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b17ed9a61c8d09c3f080f25",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "15d43620b21dbde7946fb0c259c25bb19b0dc818a13a32c5359b1ea7e0dc56fa",
+      "approvedVideoSha256": "15d43620b21dbde7946fb0c259c25bb19b0dc818a13a32c5359b1ea7e0dc56fa",
+      "approvedAt": "2026-12-08T11:40:34.860Z",
+      "verifiedAt": "2026-12-08T11:44:28.685Z",
+      "scheduledFor": "2026-12-11T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "xiang-vs-yao-order-20261211-instagram-cta-v2",
+      "postPreviewSha256": "2930faa276c87147094629c4dbaf072cf0ee8cd356f3d5d7efb8ea4bae323cdc",
+      "coverSha256": "f913cbebbaba81450cdc611f5b5ee8d9d6a9aec924cb48f7ac9fd43229b241e1",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "xiang-vs-yao-order-20261211-ru-hook-v1",
+        "hookFormat": "question",
+        "hookText": "Оба слова значат «хочу» — 想 и 要. Но на кассе в кафе между ними огромная разница.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "4a7006a2edc0db060d97187cfeb8a7ec987e9332e1bd7dd0dec3452e322ad229",
+        "discoveryFormatId": "quick-challenge",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "problem-fix"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "6ae38f5c35725d8848839f80",
+        "sourceCommit": "93ebd647f913776acead53888187c51811e3da1f"
+      }
     }
   ]
 }
