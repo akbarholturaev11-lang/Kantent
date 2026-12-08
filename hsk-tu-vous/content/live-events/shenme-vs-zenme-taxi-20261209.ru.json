@@ -114,6 +114,13 @@
               ]
             },
             "sfx": "pop"
+          },
+          {
+            "cue": "если",
+            "set": {
+              "meaningTone": "gold"
+            },
+            "sfx": "pop"
           }
         ]
       },
