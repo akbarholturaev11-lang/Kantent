@@ -147,24 +147,32 @@ function ensureSharedApproval(root,t,dir,p){
   execFileSync(process.execPath,[path.join(root,"scripts/approve-package.mjs"),t.id,JSON.stringify(intent)],{cwd:root,env:{...process.env,HSK_CONTENT_LANGUAGE:t.language},stdio:"pipe"});
 }
 async function dispatch(root,t){
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.id??"")||!config(root,"languages.json").defaultProductionLanguages.includes(t.language))throw Error("Invalid saved target");
   const spec=currentRoute(root,t),{dir,p,identity}=registered(root,t);
   if(!same(identity,t.identity))throw Error("Saved batch no longer matches exact reviewed media");
   if(t.weekly){
     const items=config(root,"calendar.json").items.filter(x=>x.date===t.date);
-    if(items.length!==1||items[0].id!==t.id||spec.weeklyStandingApproval===false||!same(postJson({root,date:t.date,language:t.language,platform:t.platform}),t.post))throw Error("Weekly approval/schedule changed");
+    if(t.mode!=="scheduled"||t.secondary||t.id.startsWith("expert-")||t.shared!==(p.sharedMediaOwner==="instagram")||items.length!==1||items[0].id!==t.id||spec.weeklyStandingApproval===false||!same(postJson({root,date:t.date,language:t.language,platform:t.platform}),t.post))throw Error("Weekly approval/schedule changed");
   }else{
     const approval=path.resolve(root,t.approvalFile??"");
     if(!approval.startsWith(dir+path.sep)||hashFile(approval)!==t.approvalSha256)throw Error("Saved exact approval changed; approve and publish again");
+    const a=readJson(approval),target=a.publicationIntent?.platforms?.find(x=>x.platform===t.platform&&x.accountId===t.accountId);
+    if(!target||!same(manualTask(root,t.id,t.language,approval,target,Boolean(t.secondary)),t))throw Error("Saved dispatch differs from the actual approved target");
   }
   const ledger=config(root,"feedback/publications.json");
   if(ledger.schemaVersion!==1||!Array.isArray(ledger.records))throw Error("Invalid publication ledger");
   const done=priorOutcome(ledger.records,t);
   if(done)return done;
-  const local=optionalJson(path.join(dir,"publications.json"));
-  if(local){
-    if(local.schemaVersion!==1||!Array.isArray(local.records)||local.records.some(r=>!Array.isArray(r.platforms)))throw Error("Invalid local publication ledger");
-    const prior=priorOutcome(local.records.flatMap(r=>r.platforms.map(p=>({...p,content:p.contentIdentity}))),t);
-    if(prior)return prior;
+  // Older invocations may have left a receipt or an ambiguous attempt in a separate platform folder.
+  const oldDir=packageDir(root,t.id,t.language,t.platform);
+  for(const folder of new Set([dir,oldDir])){
+    const local=optionalJson(path.join(folder,"publications.json"));
+    if(local){
+      if(local.schemaVersion!==1||!Array.isArray(local.records)||local.records.some(r=>!Array.isArray(r.platforms)))throw Error("Invalid local publication ledger");
+      const prior=priorOutcome(local.records.flatMap(r=>r.platforms.map(p=>({...p,content:p.contentIdentity}))),t);
+      if(prior)return prior;
+    }
+    if(folder!==dir&&fs.existsSync(folder)&&priorAttempt(folder,t))throw Error("Existing separate-platform dispatch needs read-only reconciliation; never repost");
   }
   const reconcile=priorAttempt(dir,t);
   if(!reconcile)ensureSharedApproval(root,t,dir,p);
@@ -172,7 +180,7 @@ async function dispatch(root,t){
   try{
     const file=path.join(tmp,"post.json");atomicJson(file,t.post);
     const opts={"review-dir":dir,language:t.language,platform:t.platform,"account-id":t.accountId,"approved-post-json":file,mode:t.mode,confirmation:t.mode==="scheduled"?"APPROVE_EXACT_VIDEO_AND_SCHEDULE":"APPROVE_EXACT_VIDEO_AND_PUBLISH_NOW",...(reconcile?{reconcile}:{})};
-    const receipt=reconcile?await reconcileLocalPublication(opts):await runLocalPublication(opts);
+    const receipt=reconcile?await reconcileLocalPublication(opts,{log:()=>{}}):await runLocalPublication(opts,{log:()=>{}});
     return {status:receipt.state,postId:receipt.zernioPostId??receipt.postId};
   }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 }
@@ -186,13 +194,21 @@ export async function runBatch(root,batch,execute=dispatch){
   }
   return results;
 }
+function report(root,results){
+  // Detailed receipt references for the existing weekly report; publication history remains the existing ledger.
+  const file=path.join(root,"review",".publication-batch-result.json");
+  atomicJson(file,{results});
+  const counts={};for(const r of results)counts[r.status]=(counts[r.status]??0)+1;
+  console.log(JSON.stringify({counts,blockers:results.filter(r=>!["published","scheduled","paused"].includes(r.status)),detailFile:path.relative(root,file)},null,2));
+  if(results.some(r=>!["published","scheduled","paused"].includes(r.status)))process.exitCode=1;
+}
 async function main(){
   const [command,mode,...selections]=process.argv.slice(2);
   if(command==="pause"&&!mode){pausePublication(ROOT);console.log("Paused: new local video dispatches stop. Already scheduled Zernio posts are unchanged.");return;}
   if(command==="resume"&&!mode){
     await withPublicationLock(ROOT,async()=>{
       const saved=optionalJson(batchFile(ROOT));resumePublication(ROOT);
-      if(saved){const results=await runBatch(ROOT,saved);console.log(JSON.stringify({results},null,2));if(results.some(r=>r.status==="blocked"))process.exitCode=1;}
+      if(saved)report(ROOT,await runBatch(ROOT,saved));
       else console.log("Resumed: no saved batch.");
     },{recover:true});return;
   }
@@ -200,8 +216,7 @@ async function main(){
   await withPublicationLock(ROOT,async()=>{
     assertPublicationRunning(ROOT);
     const batch=buildBatch(ROOT,mode,selections);atomicJson(batchFile(ROOT),batch);
-    const results=await runBatch(ROOT,batch);console.log(JSON.stringify({results},null,2));
-    if(results.some(r=>r.status==="blocked"))process.exitCode=1;
+    report(ROOT,await runBatch(ROOT,batch));
   });
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.error("PUBLICATION_BLOCKED: "+String(e.message).slice(0,500));process.exitCode=1;});
