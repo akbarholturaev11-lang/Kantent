@@ -51,6 +51,14 @@
             "sfx": "pop"
           },
           {
+            "cue": "доранд",
+            "set": {
+              "state": "info",
+              "meaning": "ҳар ду «мехоҳам»"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "назди",
             "set": {
               "state": "info",
@@ -492,7 +500,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "104644392ccc25a8ed46ade5db104becd52a938a8a1f24604b6b50bfb9d46e21",
+    "trackHash": "7bffea6ff8f0d0b3e3443949c84144b19ddcc3355a836213409e6684b2d0d64f",
     "events": [
       {
         "ref": "hook#1",
