@@ -76,6 +76,18 @@
             ],
             "selected": "想"
           }
+        },
+        {
+          "id": "hook-diff",
+          "kind": "compare",
+          "cueText": "огромная разница",
+          "explains": "На кассе важно выбрать точный глагол.",
+          "visual": {
+            "title": "На кассе в кафе",
+            "hanzi": "要",
+            "pinyin": "yào",
+            "meaning": "заказываю"
+          }
         }
       ]
     },
@@ -152,6 +164,18 @@
             "hanzi": "我要一杯水",
             "pinyin": "wǒ yào yì bēi shuǐ",
             "meaning": "мне стакан воды"
+          }
+        },
+        {
+          "id": "prac-2",
+          "kind": "compare",
+          "cueText": "без лишних пауз",
+          "explains": "Чёткая фраза для заказа.",
+          "visual": {
+            "title": "Чёткий заказ",
+            "hanzi": "要",
+            "pinyin": "yào",
+            "meaning": "беру / нужно"
           }
         }
       ]

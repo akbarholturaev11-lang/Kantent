@@ -61,6 +61,23 @@
       "captionStyleId": "highlight",
       "motionBeats": [
         {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "Мехоҳӣ пурсӣ",
+          "explains": "Муқоисаи саволҳои «чӣ» ва «чӣ тавр».",
+          "visual": {
+            "title": "Чӣ ё чӣ тавр?",
+            "hanzi": "怎么",
+            "pinyin": "zěnme",
+            "meaning": "чӣ тавр",
+            "choices": [
+              "什么",
+              "怎么"
+            ],
+            "selected": "怎么"
+          }
+        },
+        {
           "id": "hook-mix",
           "kind": "choice",
           "cueText": "什么 мегӯӣ",
@@ -158,6 +175,18 @@
             "pinyin": "zěnme qù",
             "meaning": "чӣ тавр равем?"
           }
+        },
+        {
+          "id": "prac-2",
+          "kind": "compare",
+          "cueText": "这是什么 пурс",
+          "explains": "Савол дар бораи чиз — 这是什么.",
+          "visual": {
+            "title": "Ин чист?",
+            "hanzi": "这是什么",
+            "pinyin": "zhè shì shénme",
+            "meaning": "ин чист?"
+          }
         }
       ]
     }
@@ -196,7 +225,7 @@
   },
   "localization": {
     "sourceEpisodeId": "shenme-vs-zenme-taxi-20261209",
-    "sourceHash": "4d9cd8a896d634edde37276a1f9082afea0ba78f73b249245286281695c2c78b",
+    "sourceHash": "2131a71fd309b79e973cba05d61bfa7968250251cf17bb702c50088b13bd061d",
     "language": "tg"
   }
 }

@@ -76,6 +76,18 @@
             ],
             "selected": "想"
           }
+        },
+        {
+          "id": "hook-diff",
+          "kind": "compare",
+          "cueText": "фарқашон калон",
+          "explains": "Дар назди хазина феъли дақиқ муҳим аст.",
+          "visual": {
+            "title": "Дар хазина",
+            "hanzi": "要",
+            "pinyin": "yào",
+            "meaning": "мегирам"
+          }
         }
       ]
     },
@@ -153,6 +165,18 @@
             "pinyin": "wǒ yào yì bēi shuǐ",
             "meaning": "ба ман як истакон об"
           }
+        },
+        {
+          "id": "prac-2",
+          "kind": "compare",
+          "cueText": "Тез ва равшан",
+          "explains": "Ибораи дақиқ барои фармоиш.",
+          "visual": {
+            "title": "Фармоиши равшан",
+            "hanzi": "要",
+            "pinyin": "yào",
+            "meaning": "мегирам"
+          }
         }
       ]
     }
@@ -191,7 +215,7 @@
   },
   "localization": {
     "sourceEpisodeId": "xiang-vs-yao-order-20261211",
-    "sourceHash": "deb10f55ebad770dd7fd4136784954497fb57365b4a53930da9b8fab2e474242",
+    "sourceHash": "cd7af2299a0433be348b3118c20fbfc16ecfec8a71b73b65e271f88c0743779a",
     "language": "tg"
   }
 }

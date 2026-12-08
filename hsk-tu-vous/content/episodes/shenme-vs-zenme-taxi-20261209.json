@@ -61,6 +61,23 @@
       "captionStyleId": "highlight",
       "motionBeats": [
         {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "Хочешь спросить",
+          "explains": "Сравнение вопросов «что» и «как».",
+          "visual": {
+            "title": "Что или как?",
+            "hanzi": "怎么",
+            "pinyin": "zěnme",
+            "meaning": "как",
+            "choices": [
+              "什么",
+              "怎么"
+            ],
+            "selected": "怎么"
+          }
+        },
+        {
           "id": "hook-mix",
           "kind": "choice",
           "cueText": "говоришь 什么",
@@ -157,6 +174,18 @@
             "hanzi": "怎么去",
             "pinyin": "zěnme qù",
             "meaning": "как добраться?"
+          }
+        },
+        {
+          "id": "prac-2",
+          "kind": "compare",
+          "cueText": "спроси 这是什么",
+          "explains": "Вопрос о предмете — 这是什么.",
+          "visual": {
+            "title": "Что это?",
+            "hanzi": "这是什么",
+            "pinyin": "zhè shì shénme",
+            "meaning": "что это?"
           }
         }
       ]
