@@ -3,7 +3,10 @@ import {readFileSync} from "node:fs";import {planExpertSlots,reserveExpertSlot,a
 import {validateContentIdentity} from "./content-attribution.mjs";
 import {validateObservation,analyzeObservations} from "./feedback-analyzer.mjs";
 const read=f=>JSON.parse(readFileSync(new URL("../content/"+f,import.meta.url),"utf8"));
-const calendar=read("calendar.json"),policy=read("creative-formats.json").expertPolicy,autopilot=read("weekly-autopilot.json"),destinations=read("publication-destinations.json").videoDestinations;
+const liveCalendar=read("calendar.json"),calendar=structuredClone(liveCalendar),policy=read("creative-formats.json").expertPolicy,autopilot=read("weekly-autopilot.json"),destinations=read("publication-destinations.json").videoDestinations;
+for(const row of calendar.expertQueue.items){
+ row.date=null;row.status="queued";delete row.reservation;
+}
 const dates=calendar.items.slice(-3).map(x=>x.date),args={calendar,policy,autopilot,destinations,languages:["ru","tg"],dates,now:0,schedule:scheduledFor};
 test("proposal retains main calendar, separates accounts and includes enabled RU Facebook and Threads",()=>{
  const before=JSON.stringify(calendar),result=planExpertSlots(args);assert.equal(JSON.stringify(calendar),before);

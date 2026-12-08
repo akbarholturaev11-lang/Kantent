@@ -1031,8 +1031,56 @@
       {
         "id": "expert-handwriting-priority",
         "order": 3,
-        "date": null,
-        "status": "queued"
+        "date": "2026-12-11",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 1,
+          "checkedAt": "2026-12-08T17:54:35.899Z",
+          "source": "Zernio live connected account and scheduled post readback for four approved RU routes",
+          "ownerWording": "Ҳа, 4 та тармоққа қўй",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-11T21:00:00+08:00",
+              "scheduledFor": "2026-12-11T16:00:00+08:00",
+              "gapHours": 5
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-11T21:00:00+08:00",
+              "scheduledFor": "2026-12-11T16:00:00+08:00",
+              "gapHours": 5
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-11T21:00:00+08:00",
+              "scheduledFor": "2026-12-11T16:00:00+08:00",
+              "gapHours": 5
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-11T21:00:00+08:00",
+              "scheduledFor": "2026-12-11T16:00:00+08:00",
+              "gapHours": 5
+            }
+          ]
+        }
       },
       {
         "id": "expert-tone-confidence",
