@@ -1169,13 +1169,17 @@ async function recoverActualWordClips({
     expectedTokens: expected.length, focusedTranscriptSources,
   }, null, 2) + "\n");
   for (const gap of plan.gaps) {
-    if (gap.noAudio || gap.endMs - gap.startMs < 80) {
+    const isShortClitic = gap.tokens.length === 1 && /^[вксоиау]$/iu.test(gap.tokens[0]);
+    if ((gap.noAudio || gap.endMs - gap.startMs < 80) && !isShortClitic) {
       unconfirmed.push({ startMs: gap.startMs, endMs: gap.endMs, expected: gap.tokens.join(" "), heard: "",
         reason: gap.noAudio ? "No audible clip between verified word boundaries." : "Recoverable speech clip is too short." });
       recovered.push(null);
       continue;
     }
-    const clipName = `span-${gap.startMs}-${gap.endMs}`;
+    const clipStartMs = isShortClitic && gap.endMs - gap.startMs < 80 ? Math.max(0, gap.startMs - 300) : gap.startMs;
+    const clipEndMs = isShortClitic && gap.endMs - gap.startMs < 80 ? Math.min(durationMs, gap.endMs + 300) : gap.endMs;
+    const clipGap = { ...gap, startMs: clipStartMs, endMs: clipEndMs };
+    const clipName = `span-${clipStartMs}-${clipEndMs}`;
     // A mixed RU/TG+Mandarin gap gets one single-hint pass per language
     // (a mixed hint drops one of them), on either transport.
     const hintSets = gap.language === "zh" ? [[transcriptionLanguages.at(-1)]]
@@ -1220,16 +1224,16 @@ async function recoverActualWordClips({
       for (const hints of hintSets) {
         const label = hints.length ? hints.join("+") : "nohint";
         const record = await cachedClipTranscription(path.join(directory, `${clipName}-${label}.json`),
-          `${gap.startMs}-${gap.endMs}-${label}`, async ({ allowBackup }) => {
-            const actualMs = cutWavClip(audioPath, gap.startMs, gap.endMs, clipPath, ffmpegRuntime);
+          `${clipStartMs}-${clipEndMs}-${label}`, async ({ allowBackup }) => {
+            const actualMs = cutWavClip(audioPath, clipStartMs, clipEndMs, clipPath, ffmpegRuntime);
             return { ...(await transcribeSavedAudio(clipPath, hints.length ? hints : transcriptionLanguages,
               `hsk-recovery-${EPISODE_ID}-${chunkNumber}-${clipName}-${label}`,
               { stage: "stt-recovery", chunk, allowBackup, prompt: whisperPromptFor(hints, gap.tokens), ffmpegRuntime })),
-            clipStartMs: gap.startMs, clipEndMs: gap.endMs, actualClipDurationMs: actualMs };
+            clipStartMs, clipEndMs, actualClipDurationMs: actualMs };
           });
-        const clipMs = record.actualClipDurationMs ?? (gap.endMs - gap.startMs);
+        const clipMs = record.actualClipDurationMs ?? (clipEndMs - clipStartMs);
         const passGroups = [record.annotations, ...(record.alternates ?? [])]
-          .map((annotations) => timedClipBlocks(annotations, clipMs, gap.startMs));
+          .map((annotations) => timedClipBlocks(annotations, clipMs, clipStartMs));
         const passBlocks = passGroups.flat();
         substitutionGroups.push(...passGroups);
         gapBlocks.push(...passBlocks);
@@ -1244,7 +1248,7 @@ async function recoverActualWordClips({
       // folder; only annotations fully inside the current gap may be selected.
       for (const group of await savedClipGroups()) {
         const inside = group.blocks.filter((block) =>
-          block.startMs >= gap.startMs - 120 && block.endMs <= gap.endMs + 120);
+          block.startMs >= clipStartMs - 120 && block.endMs <= clipEndMs + 120);
         if (!inside.length) continue;
         substitutionGroups.push(inside);
         gapBlocks.push(...inside);
@@ -1258,6 +1262,9 @@ async function recoverActualWordClips({
       let selected;
       try {
         selected = selectRecoveredBlocks(gap.tokens, gapBlocks, { match });
+        if (isShortClitic && selected.length === 1 && selected[0].startMs < gap.startMs) {
+          selected[0] = { ...selected[0], startMs: gap.startMs, endMs: Math.max(gap.startMs, selected[0].endMs) };
+        }
       } catch (firstError) {
         const expectedRunTokens = expected.slice(gap.from, gap.to);
         const runs = [];
