@@ -18,7 +18,7 @@
     },
     "stage": {
       "type": "object",
-      "kind": "book"
+      "kind": "car"
     }
   },
   "scenes": {
@@ -31,42 +31,59 @@
         "highlightTone": "bad",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "什么?",
-          "pinyin": "shénme?",
-          "size": 250
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "什么？",
+              "pinyin": "shénme?",
+              "sub": "«чӣ?»"
+            }
+          ],
+          "count": 0
         },
         "steps": [
           {
-            "cue": "чӣ",
+            "cue": "什么",
             "set": {
-              "state": "info",
-              "meaning": "саволи «чӣ тавр?»"
+              "count": 1
             },
             "sfx": "pop"
           },
           {
-            "cue": "мегӯӣ",
+            "cue": "Ронанда",
             "set": {
-              "state": "wrong",
-              "meaning": "хато: «чӣ» гуфтӣ"
+              "moods": {
+                "driver": "dismissive"
+              }
             },
             "sfx": "pop"
           },
           {
             "cue": "намефаҳмад",
             "set": {
-              "state": "wrong",
-              "meaning": "чӣ?! (хато дар таксӣ)",
-              "meaningTone": "bad"
+              "marks": {
+                "driver": "?"
+              },
+              "moods": {
+                "driver": "wrong",
+                "passenger": "wrong"
+              }
             },
             "sfx": "impact"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
-        }
+        ]
       }
     ],
     "answer": [
@@ -79,66 +96,55 @@
         "caption": false,
         "stage": {
           "type": "hanzi",
-          "text": "这是什么",
-          "pinyin": "zhè shì shénme",
-          "size": 220
+          "text": "什么",
+          "pinyin": "shénme",
+          "meaning": "чӣ?",
+          "meaningTone": "info",
+          "size": 250
         },
         "steps": [
           {
             "cue": "Масалан",
             "set": {
-              "state": "info",
-              "meaning": "мисол: 这是什么"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "чист",
-            "set": {
-              "state": "correct",
+              "text": "这是什么？",
+              "pinyin": "zhè shì shénme?",
               "meaning": "ин чист?",
-              "meaningTone": "info"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "агар",
-            "set": {
-              "state": "info",
-              "meaning": "барои роҳ ё тарз →"
+              "objects": [
+                "question"
+              ]
             },
             "sfx": "pop"
           }
         ]
       },
       {
-        "cue": "роҳ",
+        "cue": "тарзро",
         "mood": "green",
         "headline": "Роҳ ё тарз — 怎么",
         "highlight": "怎么",
         "highlightTone": "good",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "怎么",
-          "pinyin": "zěnme",
-          "size": 260
+          "type": "route",
+          "from": {
+            "icon": "car",
+            "label": "我"
+          },
+          "to": {
+            "icon": "train",
+            "label": "火车站"
+          },
+          "traveller": "panda"
         },
         "steps": [
           {
-            "cue": "тавр",
+            "cue": "怎么",
             "set": {
-              "state": "correct",
-              "meaning": "чӣ тавр?",
-              "meaningTone": "good"
+              "label": "怎么 — чӣ тавр?"
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "celebrate"
-        }
+        ]
       }
     ],
     "practice": [
@@ -150,30 +156,50 @@
         "highlightTone": "good",
         "caption": false,
         "stage": {
-          "type": "choice",
-          "options": [
-            "什么去",
-            "怎么去"
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
           ],
-          "answer": "怎么去"
+          "says": [
+            {
+              "by": "passenger",
+              "text": "怎么去火车站？",
+              "pinyin": "Zěnme qù huǒchēzhàn?",
+              "sub": "То истгоҳ чӣ тавр равем?"
+            }
+          ],
+          "count": 0
         },
         "steps": [
           {
             "cue": "истгоҳ",
             "set": {
-              "state": "info",
-              "meaning": "савол барои роҳ"
+              "items": [
+                "station"
+              ]
             },
             "sfx": "pop"
           },
           {
-            "cue": "бигӯ",
+            "cue": "怎么去",
             "set": {
-              "state": "correct",
-              "meaning": "чӣ тавр равем?",
-              "meaningTone": "good"
+              "count": 1,
+              "marks": {
+                "passenger": "✓"
+              },
+              "moods": {
+                "driver": "correct"
+              }
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
         ]
       },
@@ -185,18 +211,40 @@
         "highlightTone": "info",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "这是什么?",
-          "pinyin": "zhè shì shénme?",
-          "size": 220
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "这是什么？",
+              "pinyin": "Zhè shì shénme?",
+              "sub": "Ин чист?"
+            }
+          ],
+          "count": 0,
+          "drive": false,
+          "items": [
+            "button"
+          ]
         },
         "steps": [
           {
-            "cue": "пурс",
+            "cue": "这是什么",
             "set": {
-              "state": "correct",
-              "meaning": "ин чист?",
-              "meaningTone": "info"
+              "count": 1,
+              "moods": {
+                "driver": "talk"
+              }
             },
             "sfx": "pop"
           }
@@ -218,14 +266,12 @@
           "stage": {
             "type": "logo",
             "tiles": [
-              "谢谢",
-              "不客气",
-              "对不起",
-              "没关系"
+              "什么",
+              "怎么"
             ]
           },
           "cast": {
-            "id": "monkey",
+            "id": "panda",
             "mood": "celebrate"
           }
         },
@@ -307,14 +353,14 @@
             "type": "progress",
             "label": "Ҳар рӯз",
             "items": [
-              "谢",
-              "客",
-              "对",
-              "关"
+              "什么",
+              "怎么",
+              "怎么去",
+              "这是什么"
             ]
           },
           "cast": {
-            "id": "monkey",
+            "id": "panda",
             "mood": "proud"
           }
         }
@@ -354,7 +400,7 @@
             }
           ],
           "cast": {
-            "id": "monkey",
+            "id": "panda",
             "mood": "idle"
           }
         },
@@ -377,7 +423,7 @@
               },
               {
                 "side": "left",
-                "cast": "monkey",
+                "cast": "panda",
                 "mood": "talk",
                 "text": "hskai.app",
                 "sub": "Сайти расмии HSK AI"
@@ -444,8 +490,8 @@
             }
           ],
           "cast": {
-            "id": "monkey",
-            "mood": "talk"
+            "id": "panda",
+            "mood": "celebrate"
           }
         },
         {
@@ -480,95 +526,5 @@
         }
       ]
     }
-  ],
-  "detailAudit": {
-    "auditedBy": "antigravity",
-    "trackHash": "90718114e1bd07e3c0c9d1540578fd9c695cc98ffe6abbaab1f9da1f68b0e365",
-    "events": [
-      {
-        "ref": "hook#1",
-        "says": "Мехоҳӣ пурсӣ «чӣ тавр равем», аммо 什么 мегӯӣ? Ронанда туро намефаҳмад.",
-        "shows": "Корти 什么? бо аломати хато дар таксӣ",
-        "fit": "exact"
-      },
-      {
-        "ref": "answer#1",
-        "says": "什么 — ин «чӣ?». Масалан, 这是什么 — «ин чист?». Аммо агар",
-        "shows": "Ибораи 这是什么 (zhè shì shénme — ин чист?)",
-        "fit": "exact"
-      },
-      {
-        "ref": "answer#2",
-        "says": "роҳ ё тарзро пурсӣ, 怎么 — «чӣ тавр?» бигӯ.",
-        "shows": "Иероглифи 怎么 (zěnme — чӣ тавр?) бо пандаи хушҳол",
-        "fit": "exact"
-      },
-      {
-        "ref": "practice#1",
-        "says": "ронанда мепурсӣ: «то истгоҳ чӣ тавр равем?» — 怎么去 бигӯ. Ва агар",
-        "shows": "Интихоби байни 什么去 ва 怎么去-и дуруст",
-        "fit": "exact"
-      },
-      {
-        "ref": "practice#2",
-        "says": "тугмаи ношинос бинӣ, 这是什么 пурс.",
-        "shows": "Корти саволи 这是什么? (ин чист?)",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#1",
-        "says": "HSK AI-ро санҷ.",
-        "shows": "Логотипи HSK AI бо иероглифҳои дарс",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#2",
-        "says": "Ин ҷо,",
-        "shows": "Тирча ба профили @hskai_app",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#3",
-        "says": "ин ҷо ва",
-        "shows": "Скриншоти воқеии профили Telegram бо тугмаи ссылка",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#4",
-        "says": "ин ҷо пахш кун ва",
-        "shows": "Скриншоти воқеии кушодани ссылкаи HSK AI дар браузер",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#5",
-        "says": "ҳар рӯз забони чиниро омӯз.",
-        "shows": "Трекер бо иероглифҳои омӯхташуда",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta2#1",
-        "says": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед:",
-        "shows": "Иконкаи телефон ва савол ба зеҳни сунъӣ",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta2#2",
-        "says": "«Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
-        "shows": "Дархост дар чат: hskai.app — чӣ тавр насб кунам?",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta3#1",
-        "says": "Дар комментария «HSK» навис,",
-        "shows": "Паёми «HSK» дар комментария",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta3#2",
-        "says": "ссылкаи барномаро ба личка мефиристем!",
-        "shows": "Паёми воридшуда бо ссылкаи HSK AI",
-        "fit": "exact"
-      }
-    ]
-  }
+  ]
 }

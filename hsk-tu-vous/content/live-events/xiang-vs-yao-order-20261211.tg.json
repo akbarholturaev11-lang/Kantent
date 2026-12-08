@@ -4,8 +4,8 @@
   "language": "tg-TJ",
   "lessonTextHash": "680e135210c9d0f72510c00426822e1af29f645a536f2254910a320baae4fb4a",
   "cover": {
-    "kicker": "Дар хазинаи қаҳвахона",
-    "title": "ХОҲИШ Ё ФАРМОИШ?",
+    "kicker": "Дар қаҳвахона",
+    "title": "МЕХОҲАМ Ё МЕГИРАМ?",
     "hanzi": [
       "想",
       "要"
@@ -17,7 +17,7 @@
     },
     "stage": {
       "type": "object",
-      "kind": "tea-cup"
+      "kind": "cup"
     }
   },
   "scenes": {
@@ -25,8 +25,8 @@
       {
         "cue": "Ҳар",
         "mood": "dark",
-        "headline": "想 ва 要: дар хазина чӣ фарқ доранд?",
-        "highlight": "калон",
+        "headline": "想 ва 要 — ҳар ду «мехоҳам»",
+        "highlight": "мехоҳам",
         "highlightTone": "info",
         "caption": false,
         "stage": {
@@ -42,47 +42,61 @@
             "cue": "мехоҳам",
             "set": {
               "state": "info",
-              "meaning": "ду феъл: 想 ва 要"
+              "meaning": "ҳар ду = «мехоҳам»"
             },
             "sfx": "pop"
-          },
-          {
-            "cue": "доранд",
-            "set": {
-              "state": "info",
-              "meaning": "ҳар ду «мехоҳам»"
+          }
+        ]
+      },
+      {
+        "cue": "назди",
+        "mood": "warm",
+        "headline": "Дар назди хазина фарқашон калон",
+        "highlight": "хазина",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
             },
-            "sfx": "pop"
-          },
-          {
-            "cue": "назди",
-            "set": {
-              "state": "info",
-              "meaning": "дар назди хазина"
-            },
-            "sfx": "pop"
-          },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register"
+          ]
+        },
+        "steps": [
           {
             "cue": "хазина",
             "set": {
-              "state": "info",
-              "meaning": "фарқ ҳангоми фармоиш"
+              "items": [
+                "register",
+                "menu"
+              ]
             },
             "sfx": "pop"
           },
           {
             "cue": "калон",
             "set": {
-              "state": "correct",
-              "meaning": "нарм vs қатъӣ"
+              "marks": {
+                "customer": "?"
+              },
+              "moods": {
+                "staff": "talk",
+                "customer": "wrong"
+              }
             },
-            "sfx": "pop"
+            "sfx": "impact"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "idle"
-        }
+        ]
       }
     ],
     "answer": [
@@ -95,139 +109,214 @@
         "caption": false,
         "stage": {
           "type": "hanzi",
-          "text": "我想喝茶",
-          "pinyin": "wǒ xiǎng hē chá",
-          "size": 220
+          "text": "想",
+          "pinyin": "xiǎng",
+          "size": 260
         },
         "steps": [
           {
-            "cue": "хоҳиши",
-            "set": {
-              "state": "info",
-              "meaning": "хоҳиши нарм"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "Масалан",
-            "set": {
-              "state": "info",
-              "meaning": "мисол: 我想喝茶"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "нӯшидан",
-            "set": {
-              "state": "info",
-              "meaning": "чой нӯшидан"
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "мехостам",
             "set": {
-              "state": "correct",
-              "meaning": "чой нӯшидан мехостам",
+              "meaning": "мехостам…",
               "meaningTone": "info"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "Аммо",
-            "set": {
-              "state": "info",
-              "meaning": "барои фармоиш → 要"
             },
             "sfx": "pop"
           }
         ]
       },
       {
-        "cue": "қатъӣ",
-        "mood": "green",
-        "headline": "要 — фармоиши қатъӣ дар хазина",
-        "highlight": "фармоиши",
-        "highlightTone": "good",
+        "cue": "Масалан",
+        "mood": "warm",
+        "headline": "我想喝茶 — «чой нӯшидан мехостам»",
+        "highlight": "我想喝茶",
+        "highlightTone": "info",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "要",
-          "pinyin": "yào",
-          "size": 260
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我想喝茶…",
+              "pinyin": "Wǒ xiǎng hē chá…",
+              "sub": "Чой нӯшидан мехостам…"
+            }
+          ],
+          "count": 0,
+          "items": [
+            "menu"
+          ],
+          "menu": [
+            "茶",
+            "咖啡",
+            "水"
+          ]
         },
         "steps": [
           {
-            "cue": "хазина",
+            "cue": "我想喝茶",
             "set": {
-              "state": "correct",
-              "meaning": "мегирам / лозим",
-              "meaningTone": "good"
+              "count": 1,
+              "moods": {
+                "customer": "one-heart"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "мехостам",
+            "set": {
+              "items": [
+                "menu",
+                "cup"
+              ],
+              "moods": {
+                "staff": "talk",
+                "customer": "one-heart"
+              }
             },
             "sfx": "pop"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "celebrate"
-        }
+        ]
+      },
+      {
+        "cue": "Аммо",
+        "mood": "green",
+        "headline": "要 — фармоиши қатъӣ дар хазина",
+        "highlight": "要",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "要！",
+              "pinyin": "Yào!",
+              "sub": "Мегирам!"
+            }
+          ],
+          "count": 0,
+          "items": [
+            "register"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "要",
+            "set": {
+              "count": 1,
+              "moods": {
+                "customer": "proud"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "хазина",
+            "set": {
+              "marks": {
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "correct",
+                "customer": "proud"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
       }
     ],
     "practice": [
       {
         "cue": "Аллакай",
         "mood": "green",
-        "headline": "Фармоиш: 我要一杯水",
+        "headline": "Ба фурӯшанда бигӯ: 我要一杯水",
         "highlight": "我要一杯水",
         "highlightTone": "good",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "我要一杯水",
-          "pinyin": "wǒ yào yì bēi shuǐ",
-          "size": 210
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要一杯水。",
+              "pinyin": "Wǒ yào yì bēi shuǐ.",
+              "sub": "Як истакон об."
+            }
+          ],
+          "count": 0,
+          "items": [
+            "register"
+          ],
+          "price": "¥ 2"
         },
         "steps": [
           {
-            "cue": "кардӣ",
+            "cue": "我要一杯水",
             "set": {
-              "state": "info",
-              "meaning": "интихоб кардӣ?"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "фурӯшанда",
-            "set": {
-              "state": "info",
-              "meaning": "фармоиши дақиқ"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "ман",
-            "set": {
-              "state": "info",
-              "meaning": "我要一杯水"
+              "count": 1
             },
             "sfx": "pop"
           },
           {
             "cue": "об",
             "set": {
-              "state": "correct",
-              "meaning": "ба ман як истакон об",
-              "meaningTone": "good"
+              "items": [
+                "register",
+                "water"
+              ],
+              "moods": {
+                "staff": "talk"
+              }
             },
             "sfx": "pop"
           },
           {
-            "cue": "равшан",
+            "cue": "Тез",
             "set": {
-              "state": "correct",
-              "meaning": "тез ва равшан"
+              "marks": {
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "correct",
+                "customer": "celebrate"
+              }
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
         ]
       }
@@ -247,14 +336,12 @@
           "stage": {
             "type": "logo",
             "tiles": [
-              "谢谢",
-              "不客气",
-              "对不起",
-              "没关系"
+              "想",
+              "要"
             ]
           },
           "cast": {
-            "id": "monkey",
+            "id": "panda",
             "mood": "celebrate"
           }
         },
@@ -336,14 +423,14 @@
             "type": "progress",
             "label": "Ҳар рӯз",
             "items": [
-              "谢",
-              "客",
-              "对",
-              "关"
+              "想",
+              "要",
+              "我想喝茶",
+              "我要一杯水"
             ]
           },
           "cast": {
-            "id": "monkey",
+            "id": "panda",
             "mood": "proud"
           }
         }
@@ -383,7 +470,7 @@
             }
           ],
           "cast": {
-            "id": "monkey",
+            "id": "panda",
             "mood": "idle"
           }
         },
@@ -406,7 +493,7 @@
               },
               {
                 "side": "left",
-                "cast": "monkey",
+                "cast": "panda",
                 "mood": "talk",
                 "text": "hskai.app",
                 "sub": "Сайти расмии HSK AI"
@@ -473,8 +560,8 @@
             }
           ],
           "cast": {
-            "id": "monkey",
-            "mood": "talk"
+            "id": "panda",
+            "mood": "celebrate"
           }
         },
         {
@@ -509,89 +596,5 @@
         }
       ]
     }
-  ],
-  "detailAudit": {
-    "auditedBy": "antigravity",
-    "trackHash": "1c8df53d4aafb0ae86229a4f671004b960b73c10fb193e4685f7d9ca854a06a1",
-    "events": [
-      {
-        "ref": "hook#1",
-        "says": "Ҳар ду калима маънои «мехоҳам» доранд — 想 ва 要. Аммо дар назди хазина фарқашон калон аст.",
-        "shows": "Муқоисаи 想 (мехостам) ва 要 (мегирам)",
-        "fit": "exact"
-      },
-      {
-        "ref": "answer#1",
-        "says": "想 — ин хоҳиши нарм аст: «мехостам». Масалан, 我想喝茶 — «чой нӯшидан мехостам». Аммо 要 — ин фармоиши",
-        "shows": "Ибораи 我想喝茶 (wǒ xiǎng hē chá)",
-        "fit": "exact"
-      },
-      {
-        "ref": "answer#2",
-        "says": "қатъӣ дар хазина.",
-        "shows": "Иероглифи 要 (yào — мегирам) бо панда",
-        "fit": "exact"
-      },
-      {
-        "ref": "practice#1",
-        "says": "Аллакай интихоб кардӣ чӣ мегирӣ? Ба фурӯшанда бигӯ: 我要一杯水 — «ба ман як истакон об». Тез ва равшан.",
-        "shows": "Ибораи фармоиш 我要一杯水 (wǒ yào yì bēi shuǐ)",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#1",
-        "says": "HSK AI-ро санҷ.",
-        "shows": "Логотипи HSK AI бо иероглифҳои дарс",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#2",
-        "says": "Ин ҷо,",
-        "shows": "Тирча ба профили @hskai_app",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#3",
-        "says": "ин ҷо ва",
-        "shows": "Скриншоти воқеии профили Telegram бо тугмаи ссылка",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#4",
-        "says": "ин ҷо пахш кун ва",
-        "shows": "Скриншоти воқеии кушодани ссылкаи HSK AI дар браузер",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#5",
-        "says": "ҳар рӯз забони чиниро омӯз.",
-        "shows": "Трекер бо иероглифҳои омӯхташуда",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta2#1",
-        "says": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед:",
-        "shows": "Иконкаи телефон ва савол ба зеҳни сунъӣ",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta2#2",
-        "says": "«Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
-        "shows": "Дархост дар чат: hskai.app — чӣ тавр насб кунам?",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta3#1",
-        "says": "Дар комментария «HSK» навис,",
-        "shows": "Паёми «HSK» дар комментария",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta3#2",
-        "says": "ссылкаи барномаро ба личка мефиристем!",
-        "shows": "Паёми воридшуда бо ссылкаи HSK AI",
-        "fit": "exact"
-      }
-    ]
-  }
+  ]
 }

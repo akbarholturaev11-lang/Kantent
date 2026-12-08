@@ -31,38 +31,62 @@
       {
         "cue": "Тасаввур",
         "mood": "dark",
-        "headline": "Маънои калима аз ёдат рафт?",
-        "highlight": "рафтааст",
+        "headline": "Маънои калима дар меню аз ёдат рафт?",
+        "highlight": "рафт",
         "highlightTone": "bad",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "菜单?",
-          "pinyin": "càidān · меню",
-          "size": 240
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "menu"
+          ],
+          "menu": [
+            "菜单",
+            "茶",
+            "水"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "菜单…?",
+              "pinyin": "càidān…?",
+              "sub": "дар меню чӣ?"
+            }
+          ],
+          "count": 0
         },
         "steps": [
           {
             "cue": "шинос",
             "set": {
-              "state": "wrong",
-              "meaning": "маъно аз ёд рафт"
+              "count": 1,
+              "marks": {
+                "customer": "?"
+              },
+              "moods": {
+                "customer": "wrong"
+              }
             },
             "sfx": "pop"
           },
           {
             "cue": "HSK",
             "set": {
-              "state": "info",
-              "meaning": "HSK AI-ро мекушоӣ"
+              "marks": {},
+              "moods": {
+                "customer": "talk"
+              }
             },
             "sfx": "pop"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "idle"
-        }
+        ]
       }
     ],
     "confusion": [
@@ -218,10 +242,10 @@
               "cue": "лозим",
               "set": {
                 "tiles": [
-                  "鸟",
-                  "哭",
-                  "亮",
-                  "过"
+                  "菜",
+                  "单",
+                  "茶",
+                  "水"
                 ]
               },
               "sfx": "chime"
