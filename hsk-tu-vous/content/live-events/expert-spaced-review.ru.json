@@ -116,6 +116,20 @@
         },
         "steps": [
           {
+            "cue": "возвращаешься",
+            "set": {
+              "state": "confused"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "повторять",
+            "set": {
+              "label": "1 раз — мало"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "утра",
             "set": {
               "state": "wrong"
