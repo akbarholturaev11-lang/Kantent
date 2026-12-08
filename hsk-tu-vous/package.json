@@ -40,6 +40,7 @@
     "content:semantic-plan": "node scripts/preview-semantic-shots.mjs",
     "content:make": "node scripts/make-episode.mjs",
     "content:approve": "node scripts/approve-package.mjs",
+    "content:publish": "node scripts/publication-batch.mjs",
     "mcp": "node scripts/mcp-server.mjs",
     "check:consistency": "node scripts/check-consistency.mjs",
     "content:buffer": "node scripts/self-improvement-check.mjs",
