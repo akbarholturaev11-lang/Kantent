@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "episodeId": "expert-pinyin-independence",
   "language": "ru-RU",
-  "lessonTextHash": "ce8a736ba1681084e1f7c1db4319233d34d51742ca0a2eb783509a437d984ad0",
+  "lessonTextHash": "f6387018ef326c406c47ddcccd624a7250bbf523badcdb09be6fcdae77e876e3",
   "cover": {
     "kicker": "Убираем подсказку сверху",
     "title": "ЧИТАЙ БЕЗ ПИНЬИНЯ",
@@ -67,7 +67,7 @@
       {
         "cue": "Многие",
         "mood": "dark",
-        "headline": "Без подсказки меню превращается в загадку",
+        "headline": "Без подсказки меню не прочитать",
         "highlight": "подсказку",
         "highlightTone": "bad",
         "caption": false,
@@ -88,27 +88,28 @@
             "米饭",
             "茶"
           ]
-        },
-        "steps": [
-          {
-            "cue": "меню",
-            "set": {
-              "marks": {
-                "customer": "?"
-              }
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "загадку",
-            "set": {
-              "moods": {
-                "customer": "wrong"
-              }
-            },
-            "sfx": "impact"
-          }
-        ]
+        }
+      },
+      {
+        "cue": "сообщение",
+        "mood": "red",
+        "headline": "Даже короткое сообщение — загадка",
+        "highlight": "загадку",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "count": 1,
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "wrong",
+              "text": "今天晚上吃什么？",
+              "sub": "без подсказки"
+            }
+          ]
+        }
       },
       {
         "cue": "Так",
@@ -186,37 +187,25 @@
         "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "scene",
-          "place": "desk",
-          "actors": [
-            {
-              "id": "panda",
-              "slot": "writer"
-            }
-          ],
+          "type": "phone",
+          "title": "Связь: знак → звук",
           "items": [
-            "notebook"
+            {
+              "label": "汉字",
+              "sub": "hànzì"
+            }
           ]
         },
         "steps": [
           {
-            "cue": "подсмотреть",
-            "set": {
-              "marks": {
-                "writer": "?"
-              }
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "звучанием",
             "set": {
-              "marks": {
-                "writer": "✓"
-              },
-              "moods": {
-                "writer": "proud"
-              }
+              "items": [
+                {
+                  "label": "汉字 ✓",
+                  "sub": "hànzì"
+                }
+              ]
             },
             "sfx": "chime"
           }

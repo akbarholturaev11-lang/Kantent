@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "episodeId": "expert-active-vocabulary",
   "language": "ru-RU",
-  "lessonTextHash": "b36a4c8759f62588c26f9fa6df744d8cbeb0fd65004a2340862c4c838a57202c",
+  "lessonTextHash": "ea5346b612a65a222214b0af82b0939f1d6573091460cb35a66e519fe3a3d712",
   "cover": {
     "kicker": "От пассива к речи",
     "title": "РАЗБУДИ СЛОВА ЗА 5 МИН",
@@ -148,34 +148,22 @@
         "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "scene",
-          "place": "desk",
-          "actors": [
-            {
-              "id": "panda",
-              "slot": "writer"
-            }
-          ],
-          "items": [
-            "notebook"
-          ]
+          "type": "object",
+          "kind": "book",
+          "label": "без учебника"
         },
         "steps": [
           {
             "cue": "предложений",
             "set": {
-              "marks": {
-                "writer": "✓"
-              }
+              "state": "info"
             },
             "sfx": "pop"
           },
           {
             "cue": "вслух",
             "set": {
-              "moods": {
-                "writer": "talk"
-              }
+              "state": "correct"
             },
             "sfx": "chime"
           }
