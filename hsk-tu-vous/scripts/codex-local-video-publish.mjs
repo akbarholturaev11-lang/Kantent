@@ -20,6 +20,7 @@ import {reviewDir as canonicalReviewDir} from "./lib.mjs";
 import { LEDGER_PATH, syncPublicationLedger,summarizeLocalPublications } from "./publication-ledger.mjs";
 import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval,expertIntentHash,assertExpertDuplicateSchedule,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
+import {assertPublicationRunning,withPublicationLock,PublicationPaused} from "./publication-control.mjs";
 import {
   MAX_LOCAL_VIDEO_BYTES, decryptTicket, isSha256, localMediaSecretName,
   safeRequestId, safeZernioPublicUrl, sha256, verifyPostPreview,
@@ -293,6 +294,10 @@ async function assertCurrentMainCode() {
   const changed = execFileSync("git", ["status", "--porcelain", "--",
     ".github/workflows/zernio-codex-local-publish.yml",
     "hsk-tu-vous/scripts/codex-local-video-publish.mjs",
+    "hsk-tu-vous/scripts/publication-control.mjs",
+    "hsk-tu-vous/scripts/publication-batch.mjs",
+    "hsk-tu-vous/scripts/weekly-autopilot.mjs",
+    "hsk-tu-vous/scripts/approve-package.mjs",
     "hsk-tu-vous/scripts/zernio-codex-local-publish.mjs",
     "hsk-tu-vous/scripts/zernio-local-transfer.mjs",
     "hsk-tu-vous/scripts/zernio-approved-publish.mjs",
@@ -499,7 +504,7 @@ async function finishFromPublishRun({ data, state, localStatePath, requestId, te
  * failed (network). Never uploads or dispatches again: it only reads the
  * existing run's audited receipt and records it.
  */
-async function reconcileLocalPublication(opts) {
+export async function reconcileLocalPublication(opts) {
   const requestId = safeRequestId(opts.reconcile);
   const data = await verifyLocalPackage(opts, { reconcileRequestId: requestId });
   const localStatePath = path.join(data.reviewDir, "codex-local-publication-" + requestId + ".json");
@@ -524,7 +529,8 @@ async function reconcileLocalPublication(opts) {
   }
 }
 
-async function runLocalPublication(opts) {
+export async function runLocalPublication(opts) {
+  assertPublicationRunning(PROJECT_ROOT);
   await assertCurrentMainCode();
   const data = await verifyLocalPackage(opts);
   const requestId = safeRequestId(randomBytes(12).toString("hex"));
@@ -608,6 +614,7 @@ async function runLocalPublication(opts) {
     if (sha256(data.videoBytes) !== data.videoSha256)
       throw Error("Local MP4 changed after review; stop before upload.");
 
+    assertPublicationRunning(PROJECT_ROOT);
     const uploaded = await fetch(ticket.uploadUrl, {
       method: "PUT", headers: { "Content-Type": "video/mp4" },
       body: data.videoBytes, signal: AbortSignal.timeout(10 * 60 * 1000),
@@ -633,11 +640,12 @@ async function runLocalPublication(opts) {
     const publishInputs = {
       ...inputs, phase: "publish", ticket_run_id: preparedRun.runId,
     };
-    if(data.contentVersionId){
-      // A lost dispatch response is ambiguous. Persist before sending; never auto-repost.
-      postDispatched=true;state.status="post-dispatched-needs-reconciliation";state.publishDispatchedAt=new Date().toISOString();
-      await writeLocalState(localStatePath,state);
-    }
+    assertPublicationRunning(PROJECT_ROOT);
+    // All formats: persist uncertainty BEFORE sending a non-idempotent dispatch.
+    postDispatched=true;state.status="post-dispatched-needs-reconciliation";state.publishDispatchedAt=new Date().toISOString();
+    await writeLocalState(localStatePath,state);
+    try { assertPublicationRunning(PROJECT_ROOT); }
+    catch (error) { if(error instanceof PublicationPaused)postDispatched=false;throw error; }
     gh(["workflow", "run", WORKFLOW, "--repo", REPOSITORY, "--ref", "main", ...dispatchFields(publishInputs)]);
     postDispatched = true;
     state.status = "post-dispatched-needs-reconciliation";
@@ -647,6 +655,7 @@ async function runLocalPublication(opts) {
     return await finishFromPublishRun({ data, state, localStatePath, requestId, tempRoot });
   } catch (error) {
     state.status = postDispatched ? "post-dispatched-needs-reconciliation"
+      : error instanceof PublicationPaused ? "paused-before-post"
       : mediaUploaded ? "media-uploaded-post-not-yet-created" : "pre-transfer-failed-no-post";
     state.updatedAt = new Date().toISOString();
     state.error = String(error.message || "error").slice(0, 500);
@@ -665,8 +674,10 @@ async function main() {
   const opts = parseFlags(process.argv.slice(2));
   for (const required of ["review-dir", "language", "platform", "approved-post-json", "mode", "confirmation"])
     if (!opts[required]) throw Error("Missing required option --" + required + ".");
-  if (opts.reconcile) await reconcileLocalPublication(opts);
-  else await runLocalPublication(opts);
+  await withPublicationLock(PROJECT_ROOT,async()=>{
+    if (opts.reconcile) await reconcileLocalPublication(opts);
+    else await runLocalPublication(opts);
+  });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
