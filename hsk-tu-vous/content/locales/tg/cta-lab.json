@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 164,
+  "revision": 166,
   "languageCode": "tg-TJ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -17504,6 +17504,234 @@
         "voiceProfileId": "tg-gemini-kore-v1",
         "voiceProvider": "gemini-api",
         "nonCtaContentHash": "55aa20a37a5e6c2c1a242fd27c64cec8226c66f49c2690769594df08f715ae57"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "shenme-vs-zenme-taxi-20261209-tg-cta-v2",
+      "episodeId": "shenme-vs-zenme-taxi-20261209",
+      "date": "2026-12-09",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Canonical CTA registration for shenme-vs-zenme-taxi-20261209 (tg).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-12-08T03:02:11.807Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "6c8d0556cdcf64f124fb95775c3d6d69c531463ee870b9590106ab93fd470756",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ИН ҶО ПАХШ КУН",
+            "screenCaption": "Канал → пайванд → браузер → HSK AI",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ИН ҶО",
+                "motion": "slide",
+                "syncCueText": "ҷо",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ИН ҶО",
+                "screenImage": "cta/instagram-profile.png",
+                "screenImageWidthPx": 860,
+                "screenImageHeightPx": 633,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 86,
+                  "widthPercent": 92,
+                  "heightPercent": 7
+                },
+                "motion": "slide",
+                "syncCueText": "ҷо",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ИН ҶО",
+                "screenImage": "cta/instagram-links.png",
+                "screenImageWidthPx": 842,
+                "screenImageHeightPx": 1164,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 52,
+                  "widthPercent": 92,
+                  "heightPercent": 15
+                },
+                "motion": "reveal",
+                "syncCueText": "ҷо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Owner rule 2026-12-07: this CTA is part of the video and is told with the video's own live events (content/live-events/<id>.<lang>.json#cta, EDITING_SPEC.md#live-event-motion); these beats are registration metadata only. The three spoken «ин ҷо» are made clear by the frames: on «санҷ» HSK AI enters the video's own situation; on the first «ин ҷо» a large arrow points down-left at the channel name in the platform interface; on the second the owner-supplied Instagram profile screenshot with its link ringed and pointed at; on the third the owner-supplied profile-links screenshot with the HSK AI card ringed and pointed at; on «омӯз» the video's character with HSK AI. Arrows and rings only point at real elements; no simulated tap, completed download or website screenshot; everything stays in the safe band."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 32
+          }
+        ]
+      },
+      "placementHash": "f3907cabbb98ba8fe99ff2a2917147736cffc5a190632bea6225038a98a8184a",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Фарқи байни 什么 (чӣ) ва 怎么 (чӣ тавр)",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "33d71ccfe0730366ed5f9ca891ddcf50097ef14e715644c8f820eb7d32a0745b",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "xiang-vs-yao-order-20261211-tg-cta-v2",
+      "episodeId": "xiang-vs-yao-order-20261211",
+      "date": "2026-12-11",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Canonical CTA registration for xiang-vs-yao-order-20261211 (tg).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-12-08T03:02:11.951Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "6c8d0556cdcf64f124fb95775c3d6d69c531463ee870b9590106ab93fd470756",
+      "copySnapshot": {
+        "cta": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+            "headline": "HSK AI • ИН ҶО ПАХШ КУН",
+            "screenCaption": "Канал → пайванд → браузер → HSK AI",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "САНҶ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "санҷ",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ИН ҶО",
+                "motion": "slide",
+                "syncCueText": "ҷо",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ИН ҶО",
+                "screenImage": "cta/instagram-profile.png",
+                "screenImageWidthPx": 860,
+                "screenImageHeightPx": 633,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 86,
+                  "widthPercent": 92,
+                  "heightPercent": 7
+                },
+                "motion": "slide",
+                "syncCueText": "ҷо",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "ИН ҶО",
+                "screenImage": "cta/instagram-links.png",
+                "screenImageWidthPx": 842,
+                "screenImageHeightPx": 1164,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 52,
+                  "widthPercent": 92,
+                  "heightPercent": 15
+                },
+                "motion": "reveal",
+                "syncCueText": "ҷо",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "омӯз",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Owner rule 2026-12-07: this CTA is part of the video and is told with the video's own live events (content/live-events/<id>.<lang>.json#cta, EDITING_SPEC.md#live-event-motion); these beats are registration metadata only. The three spoken «ин ҷо» are made clear by the frames: on «санҷ» HSK AI enters the video's own situation; on the first «ин ҷо» a large arrow points down-left at the channel name in the platform interface; on the second the owner-supplied Instagram profile screenshot with its link ringed and pointed at; on the third the owner-supplied profile-links screenshot with the HSK AI card ringed and pointed at; on «омӯз» the video's character with HSK AI. Arrows and rings only point at real elements; no simulated tap, completed download or website screenshot; everything stays in the safe band."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 32
+          }
+        ]
+      },
+      "placementHash": "f3907cabbb98ba8fe99ff2a2917147736cffc5a190632bea6225038a98a8184a",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Фарқи байни 想 (мехостам) ва 要 (фармоиш медиҳам / лозим)",
+        "hookFormatId": "question",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "d5b9aea61eb45114420b9ef4962a06b675d646dc1f5b3518c9ae35c54c0c3c14",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
       },
       "primaryMetric": "profile-link-clickers-per-1000-views",
       "evidenceStatus": "unmeasured"
