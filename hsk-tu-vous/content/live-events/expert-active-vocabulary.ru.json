@@ -94,6 +94,14 @@
             "sfx": "pop"
           },
           {
+            "cue": "момент",
+            "set": {
+              "highlight": "разговора",
+              "highlightTone": "bad"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "двадцать",
             "set": {
               "count": 2
