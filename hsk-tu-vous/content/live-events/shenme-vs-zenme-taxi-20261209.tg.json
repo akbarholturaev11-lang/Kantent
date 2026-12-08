@@ -106,7 +106,7 @@
             "sfx": "pop"
           },
           {
-            "cue": "тарзро",
+            "cue": "агар",
             "set": {
               "state": "info",
               "meaning": "барои роҳ ё тарз →"
@@ -487,7 +487,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "6c20ca9d01f96fedd582ce296400d706bb7ef79ef2b1e88e29b26a94add1f818",
+    "trackHash": "90718114e1bd07e3c0c9d1540578fd9c695cc98ffe6abbaab1f9da1f68b0e365",
     "events": [
       {
         "ref": "hook#1",
