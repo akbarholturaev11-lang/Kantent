@@ -152,6 +152,13 @@
         },
         "steps": [
           {
+            "cue": "пиньинь",
+            "set": {
+              "pointer": true
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "по-русски",
             "set": {
               "marked": true,
