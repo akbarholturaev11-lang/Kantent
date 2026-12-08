@@ -146,7 +146,7 @@ function ensureSharedApproval(root,t,dir,p){
   assertPublicationRunning(root);
   execFileSync(process.execPath,[path.join(root,"scripts/approve-package.mjs"),t.id,JSON.stringify(intent)],{cwd:root,env:{...process.env,HSK_CONTENT_LANGUAGE:t.language},stdio:"pipe"});
 }
-async function dispatch(root,t){
+export async function dispatch(root,t,{publish=runLocalPublication,reconcilePublish=reconcileLocalPublication}={}){
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.id??"")||!config(root,"languages.json").defaultProductionLanguages.includes(t.language))throw Error("Invalid saved target");
   const spec=currentRoute(root,t),{dir,p,identity}=registered(root,t);
   if(!same(identity,t.identity))throw Error("Saved batch no longer matches exact reviewed media");
@@ -180,7 +180,7 @@ async function dispatch(root,t){
   try{
     const file=path.join(tmp,"post.json");atomicJson(file,t.post);
     const opts={"review-dir":dir,language:t.language,platform:t.platform,"account-id":t.accountId,"approved-post-json":file,mode:t.mode,confirmation:t.mode==="scheduled"?"APPROVE_EXACT_VIDEO_AND_SCHEDULE":"APPROVE_EXACT_VIDEO_AND_PUBLISH_NOW",...(reconcile?{reconcile}:{})};
-    const receipt=reconcile?await reconcileLocalPublication(opts,{log:()=>{}}):await runLocalPublication(opts,{log:()=>{}});
+    const receipt=reconcile?await reconcilePublish(opts,{log:()=>{}}):await publish(opts,{log:()=>{}});
     return {status:receipt.state,postId:receipt.zernioPostId??receipt.postId};
   }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 }
