@@ -49,14 +49,14 @@ jobs:
           node --check scripts/meaning-visual-plan.mjs
           node --check scripts/meaning-visual-preflight.mjs
           node --test scripts/pro-motion-plan.test.mjs scripts/meaning-visual-plan.test.mjs scripts/meaning-visual-preflight.test.mjs scripts/mix-check.test.mjs
-      - name: Test live-event motion planner, safe band, covers, production and detail gates and authored event tracks (no render)
+      - name: Test live-event motion planner, safe band, covers, production and scene gates and authored event tracks (no render)
         run: |
           node --check scripts/live-event-plan.mjs
           node --check scripts/render-live-event-comparison.mjs
           node --check scripts/live-event-render.mjs
           node --check scripts/live-event-check.mjs
-          node --check scripts/live-event-details.mjs
-          node --test scripts/live-event-plan.test.mjs scripts/live-event-render.test.mjs scripts/live-event-details.test.mjs scripts/video-cover.test.mjs scripts/series-no-cta.test.mjs
+          node --check scripts/live-event-scenes.mjs
+          node --test scripts/live-event-plan.test.mjs scripts/live-event-render.test.mjs scripts/live-event-scenes.test.mjs scripts/video-cover.test.mjs scripts/series-no-cta.test.mjs
       - name: Ensure SFX subprocess failures persist a non-stuck render status
         run: |
           node --check scripts/render-episode.mjs

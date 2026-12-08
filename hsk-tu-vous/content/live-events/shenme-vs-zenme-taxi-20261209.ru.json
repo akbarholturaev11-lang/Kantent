@@ -18,7 +18,7 @@
     },
     "stage": {
       "type": "object",
-      "kind": "book"
+      "kind": "car"
     }
   },
   "scenes": {
@@ -31,42 +31,59 @@
         "highlightTone": "bad",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "什么?",
-          "pinyin": "shénme?",
-          "size": 250
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "什么？",
+              "pinyin": "shénme?",
+              "sub": "«что?»"
+            }
+          ],
+          "count": 0
         },
         "steps": [
           {
-            "cue": "как",
+            "cue": "什么",
             "set": {
-              "state": "info",
-              "meaning": "вопрос «как?»"
+              "count": 1
             },
             "sfx": "pop"
           },
           {
-            "cue": "говоришь",
+            "cue": "Таксист",
             "set": {
-              "state": "wrong",
-              "meaning": "ошибка: сказал «что»"
+              "moods": {
+                "driver": "dismissive"
+              }
             },
             "sfx": "pop"
           },
           {
             "cue": "поймёт",
             "set": {
-              "state": "wrong",
-              "meaning": "что?! (ошибка в такси)",
-              "meaningTone": "bad"
+              "marks": {
+                "driver": "?"
+              },
+              "moods": {
+                "driver": "wrong",
+                "passenger": "wrong"
+              }
             },
             "sfx": "impact"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
-        }
+        ]
       }
     ],
     "answer": [
@@ -79,66 +96,55 @@
         "caption": false,
         "stage": {
           "type": "hanzi",
-          "text": "这是什么",
-          "pinyin": "zhè shì shénme",
-          "size": 220
+          "text": "什么",
+          "pinyin": "shénme",
+          "meaning": "что?",
+          "meaningTone": "info",
+          "size": 250
         },
         "steps": [
           {
             "cue": "Например",
             "set": {
-              "state": "info",
-              "meaning": "пример: 这是什么"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "это",
-            "set": {
-              "state": "correct",
+              "text": "这是什么？",
+              "pinyin": "zhè shì shénme?",
               "meaning": "что это?",
-              "meaningTone": "info"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "способ",
-            "set": {
-              "state": "info",
-              "meaning": "если нужен способ →"
+              "objects": [
+                "question"
+              ]
             },
             "sfx": "pop"
           }
         ]
       },
       {
-        "cue": "дорога",
+        "cue": "способ",
         "mood": "green",
         "headline": "Способ или дорога — 怎么",
         "highlight": "怎么",
         "highlightTone": "good",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "怎么",
-          "pinyin": "zěnme",
-          "size": 260
+          "type": "route",
+          "from": {
+            "icon": "car",
+            "label": "我"
+          },
+          "to": {
+            "icon": "train",
+            "label": "火车站"
+          },
+          "traveller": "panda"
         },
         "steps": [
           {
-            "cue": "как",
+            "cue": "怎么",
             "set": {
-              "state": "correct",
-              "meaning": "как? / каким образом?",
-              "meaningTone": "good"
+              "label": "怎么 — как?"
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "celebrate"
-        }
+        ]
       }
     ],
     "practice": [
@@ -150,30 +156,50 @@
         "highlightTone": "good",
         "caption": false,
         "stage": {
-          "type": "choice",
-          "options": [
-            "什么去",
-            "怎么去"
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
           ],
-          "answer": "怎么去"
+          "says": [
+            {
+              "by": "passenger",
+              "text": "怎么去火车站？",
+              "pinyin": "Zěnme qù huǒchēzhàn?",
+              "sub": "Как доехать до вокзала?"
+            }
+          ],
+          "count": 0
         },
         "steps": [
           {
             "cue": "вокзала",
             "set": {
-              "state": "info",
-              "meaning": "вопрос о маршруте"
+              "items": [
+                "station"
+              ]
             },
             "sfx": "pop"
           },
           {
-            "cue": "выбирай",
+            "cue": "怎么去",
             "set": {
-              "state": "correct",
-              "meaning": "как добраться?",
-              "meaningTone": "good"
+              "count": 1,
+              "marks": {
+                "passenger": "✓"
+              },
+              "moods": {
+                "driver": "correct"
+              }
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
         ]
       },
@@ -185,18 +211,46 @@
         "highlightTone": "info",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "这是什么?",
-          "pinyin": "zhè shì shénme?",
-          "size": 220
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "这是什么？",
+              "pinyin": "Zhè shì shénme?",
+              "sub": "Что это?"
+            }
+          ],
+          "count": 0,
+          "drive": false
         },
         "steps": [
           {
-            "cue": "спроси",
+            "cue": "кнопку",
             "set": {
-              "state": "correct",
-              "meaning": "что это?",
-              "meaningTone": "info"
+              "items": [
+                "button"
+              ]
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "这是什么",
+            "set": {
+              "count": 1,
+              "moods": {
+                "driver": "talk"
+              }
             },
             "sfx": "pop"
           }
@@ -218,14 +272,12 @@
           "stage": {
             "type": "logo",
             "tiles": [
-              "谢谢",
-              "不客气",
-              "对不起",
-              "没关系"
+              "什么",
+              "怎么"
             ]
           },
           "cast": {
-            "id": "monkey",
+            "id": "panda",
             "mood": "celebrate"
           }
         },
@@ -308,14 +360,14 @@
             "type": "progress",
             "label": "Каждый день",
             "items": [
-              "谢",
-              "客",
-              "对",
-              "关"
+              "什么",
+              "怎么",
+              "怎么去",
+              "这是什么"
             ]
           },
           "cast": {
-            "id": "monkey",
+            "id": "panda",
             "mood": "proud"
           }
         }
@@ -355,8 +407,8 @@
             }
           ],
           "cast": {
-            "id": "monkey",
-            "mood": "idle"
+            "id": "rabbit",
+            "mood": "talk"
           }
         },
         {
@@ -404,12 +456,12 @@
           "stage": {
             "type": "link",
             "left": {
-              "hanzi": "对不起",
-              "label": "извини"
+              "hanzi": "什么",
+              "label": "что?"
             },
             "right": {
-              "hanzi": "没关系",
-              "label": "ничего"
+              "hanzi": "怎么",
+              "label": "как?"
             }
           },
           "steps": [
@@ -432,8 +484,7 @@
           "stage": {
             "type": "logo",
             "tiles": [
-              "谢谢",
-              "没关系"
+              "怎么去"
             ]
           }
         }
@@ -472,7 +523,7 @@
             }
           ],
           "cast": {
-            "id": "monkey",
+            "id": "panda",
             "mood": "talk"
           }
         },
@@ -508,107 +559,5 @@
         }
       ]
     }
-  ],
-  "detailAudit": {
-    "auditedBy": "antigravity",
-    "trackHash": "e6c03cc9f3f4e946ae93b9cb632c38cdfb06bf6a773b7e3b4977c0d1b9635681",
-    "events": [
-      {
-        "ref": "hook#1",
-        "says": "Хочешь спросить «как доехать», а говоришь 什么? Таксист тебя не поймёт.",
-        "shows": "Карточка 什么? со статусом ошибки в такси",
-        "fit": "exact"
-      },
-      {
-        "ref": "answer#1",
-        "says": "什么 — это «что?». Например, 这是什么 — «что это?». А если нужен способ или",
-        "shows": "Фраза 这是什么 (zhè shì shénme — что это?)",
-        "fit": "exact"
-      },
-      {
-        "ref": "answer#2",
-        "says": "дорога, говори 怎么 — «как?».",
-        "shows": "Иероглиф 怎么 (zěnme — как?) с радующейся пандой",
-        "fit": "exact"
-      },
-      {
-        "ref": "practice#1",
-        "says": "Спрашиваешь у водителя: «как добраться до вокзала?» — выбирай 怎么去. А если видишь",
-        "shows": "Выбор между 什么去 и правильным 怎么去",
-        "fit": "exact"
-      },
-      {
-        "ref": "practice#2",
-        "says": "незнакомую кнопку, спроси 这是什么.",
-        "shows": "Карточка вопроса 这是什么? (что это?)",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#1",
-        "says": "Попробуй HSK AI.",
-        "shows": "Логотип HSK AI с плитками 谢谢, 不客气, 对不起, 没关系",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#2",
-        "says": "Жми сюда,",
-        "shows": "Стрелка-указатель на профиль @hskai_app",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#3",
-        "says": "сюда и",
-        "shows": "Реальный скриншот профиля Telegram с выделенной кнопкой ссылки",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#4",
-        "says": "сюда — и",
-        "shows": "Реальный скриншот браузера открытия ссылки HSK AI",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#5",
-        "says": "учи китайский каждый день.",
-        "shows": "Трекер ежедневного прогресса с изученными знаками 谢 客 对 关",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta2#1",
-        "says": "Просто спросите у ИИ, которым пользуетесь:",
-        "shows": "Иконки телефона («твой ИИ») и диалогового облачка («вопрос»)",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta2#2",
-        "says": "«Как установить приложение HSK AI с сайта hskai.app?»",
-        "shows": "Запрос в чате: hskai.app — Как установить HSK AI?",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta3#1",
-        "says": "Хочешь учить китайский на таких примерах?",
-        "shows": "Пример пары из урока 对不起 ↔ 没关系",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta3#2",
-        "says": "Ссылка на HSK AI — в описании к видео.",
-        "shows": "Логотип HSK AI с плитками примеров 谢谢 и 没关系",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta4#1",
-        "says": "Напиши „HSK“ в комментариях, и",
-        "shows": "Сообщение «HSK» (комментарий) в окне чата",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta4#2",
-        "says": "мы отправим тебе ссылку на приложение в личные сообщения!",
-        "shows": "Входящее сообщение HSK AI — ссылка на приложение",
-        "fit": "exact"
-      }
-    ]
-  }
+  ]
 }
