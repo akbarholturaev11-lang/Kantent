@@ -113,6 +113,14 @@
             "sfx": "pop"
           },
           {
+            "cue": "нӯшидан",
+            "set": {
+              "state": "info",
+              "meaning": "чой нӯшидан"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "мехостам",
             "set": {
               "state": "correct",
@@ -484,7 +492,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "2ecabc0fb18e04ae9071b9515bee9d5c991688d89ddd849d537aff7b14914b06",
+    "trackHash": "104644392ccc25a8ed46ade5db104becd52a938a8a1f24604b6b50bfb9d46e21",
     "events": [
       {
         "ref": "hook#1",
