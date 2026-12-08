@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 163,
+  "revision": 164,
   "languageCode": "tg-TJ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -17427,6 +17427,83 @@
         "nonCtaContentHash": "fa588895bb7c8f3a665a82ed35c0afd4d56d8dce796b98613f976a4291fd2328",
         "motionDesign": true,
         "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "dictionary-search-menu-20261210-tg-cta-v2",
+      "episodeId": "dictionary-search-menu-20261210",
+      "date": "2026-12-10",
+      "formatId": "brand-recall-ending",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Canonical CTA registration for dictionary-search-menu-20261210 (tg).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-12-08T02:59:31.574Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "6a39148ac15e8420be8a1ab37d4160016ad9a59bc5519b78659e2e2c4d2a13f1",
+      "copySnapshot": {
+        "cta": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+            "headline": "HSK AI",
+            "screenCaption": "HSK AI — забони чинӣ, вақте ки лозим аст",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "HSK",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "ЗАБОНИ ЧИНӢ, ВАҚТЕ КИ ЛОЗИМ АСТ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "чинӣ",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Brand ending for brand recall: one central stage, one HSK AI wordmark at a time. On «HSK» reveal the HSK AI logo; on «чинӣ» keep the logo and add the single line «забони чинӣ, вақте ки лозим аст». No download card, profile, link, follow request, screenshot or claim; the spoken line stays in one synced subtitle."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "confusion",
+              "product-search",
+              "product-rows"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "d88e90c33d8a5754b842ab5c75f6a553ca04ca6d62e8da129b09ddce3c0fd0a0",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "Дар HSK AI луғати дарунсохт бо ҷустуҷӯи зуд аз рӯи иероглиф, пинйин ва тарҷума ҳаст.",
+        "hookFormatId": null,
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "55aa20a37a5e6c2c1a242fd27c64cec8226c66f49c2690769594df08f715ae57"
       },
       "primaryMetric": "profile-link-clickers-per-1000-views",
       "evidenceStatus": "unmeasured"

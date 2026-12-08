@@ -119,26 +119,36 @@
       "motionBeats": [
         {
           "id": "ans-1",
-          "kind": "phrase",
+          "kind": "choice",
           "cueText": "什么 — это",
           "explains": "什么 — что",
           "visual": {
             "title": "Вопрос о предмете",
             "hanzi": "什么",
             "pinyin": "shénme",
-            "meaning": "что"
+            "meaning": "что",
+            "choices": [
+              "什么",
+              "怎么"
+            ],
+            "selected": "什么"
           }
         },
         {
           "id": "ans-2",
-          "kind": "phrase",
+          "kind": "choice",
           "cueText": "говори 怎么",
           "explains": "怎么 — как",
           "visual": {
             "title": "Вопрос о способе",
             "hanzi": "怎么",
             "pinyin": "zěnme",
-            "meaning": "как"
+            "meaning": "как",
+            "choices": [
+              "什么",
+              "怎么"
+            ],
+            "selected": "怎么"
           }
         }
       ]
@@ -173,19 +183,29 @@
             "title": "Как доехать?",
             "hanzi": "怎么去",
             "pinyin": "zěnme qù",
-            "meaning": "как добраться?"
+            "meaning": "как добраться?",
+            "choices": [
+              "什么去",
+              "怎么去"
+            ],
+            "selected": "怎么去"
           }
         },
         {
           "id": "prac-2",
-          "kind": "phrase",
+          "kind": "choice",
           "cueText": "спроси 这是什么",
           "explains": "Вопрос о предмете — 这是什么.",
           "visual": {
             "title": "Что это?",
             "hanzi": "这是什么",
             "pinyin": "zhè shì shénme",
-            "meaning": "что это?"
+            "meaning": "что это?",
+            "choices": [
+              "这是什么",
+              "怎么去"
+            ],
+            "selected": "这是什么"
           }
         }
       ]

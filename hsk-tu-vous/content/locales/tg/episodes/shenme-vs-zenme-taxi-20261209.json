@@ -119,26 +119,36 @@
       "motionBeats": [
         {
           "id": "ans-1",
-          "kind": "phrase",
+          "kind": "choice",
           "cueText": "什么 — ин",
           "explains": "什么 — чӣ",
           "visual": {
             "title": "Савол дар бораи чиз",
             "hanzi": "什么",
             "pinyin": "shénme",
-            "meaning": "чӣ"
+            "meaning": "чӣ",
+            "choices": [
+              "什么",
+              "怎么"
+            ],
+            "selected": "什么"
           }
         },
         {
           "id": "ans-2",
-          "kind": "phrase",
+          "kind": "choice",
           "cueText": "怎么 —",
           "explains": "怎么 — чӣ тавр",
           "visual": {
             "title": "Савол дар бораи роҳ",
             "hanzi": "怎么",
             "pinyin": "zěnme",
-            "meaning": "чӣ тавр"
+            "meaning": "чӣ тавр",
+            "choices": [
+              "什么",
+              "怎么"
+            ],
+            "selected": "怎么"
           }
         }
       ]
@@ -173,19 +183,29 @@
             "title": "Чӣ тавр равем?",
             "hanzi": "怎么去",
             "pinyin": "zěnme qù",
-            "meaning": "чӣ тавр равем?"
+            "meaning": "чӣ тавр равем?",
+            "choices": [
+              "什么去",
+              "怎么去"
+            ],
+            "selected": "怎么去"
           }
         },
         {
           "id": "prac-2",
-          "kind": "phrase",
+          "kind": "choice",
           "cueText": "这是什么 пурс",
           "explains": "Савол дар бораи чиз — 这是什么.",
           "visual": {
             "title": "Ин чист?",
             "hanzi": "这是什么",
             "pinyin": "zhè shì shénme",
-            "meaning": "ин чист?"
+            "meaning": "ин чист?",
+            "choices": [
+              "这是什么",
+              "怎么去"
+            ],
+            "selected": "这是什么"
           }
         }
       ]
@@ -225,7 +245,7 @@
   },
   "localization": {
     "sourceEpisodeId": "shenme-vs-zenme-taxi-20261209",
-    "sourceHash": "998b815bdf2ecda22cd81cbbd0c2cf240f3446a723213810c264498885c22037",
+    "sourceHash": "b8b8a1a1b57e358c48ab5724834a5f3af724090d4c53c6a28efa6e24aef37040",
     "language": "tg"
   }
 }

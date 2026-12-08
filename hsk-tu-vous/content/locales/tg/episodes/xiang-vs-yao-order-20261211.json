@@ -79,14 +79,19 @@
         },
         {
           "id": "hook-diff",
-          "kind": "phrase",
+          "kind": "choice",
           "cueText": "фарқашон калон",
           "explains": "Дар назди хазина феъли дақиқ муҳим аст.",
           "visual": {
             "title": "Дар хазина",
             "hanzi": "要",
             "pinyin": "yào",
-            "meaning": "мегирам"
+            "meaning": "мегирам",
+            "choices": [
+              "想",
+              "要"
+            ],
+            "selected": "要"
           }
         }
       ]
@@ -114,26 +119,36 @@
       "motionBeats": [
         {
           "id": "ans-1",
-          "kind": "phrase",
+          "kind": "choice",
           "cueText": "想 — ин",
           "explains": "想 — хоҳиши нарм",
           "visual": {
             "title": "Хоҳиши нарм",
             "hanzi": "想",
             "pinyin": "xiǎng",
-            "meaning": "мехостам"
+            "meaning": "мехостам",
+            "choices": [
+              "想",
+              "要"
+            ],
+            "selected": "想"
           }
         },
         {
           "id": "ans-2",
-          "kind": "phrase",
+          "kind": "choice",
           "cueText": "Аммо 要 —",
           "explains": "要 — фармоиши дақиқ",
           "visual": {
             "title": "Фармоиши дақиқ",
             "hanzi": "要",
             "pinyin": "yào",
-            "meaning": "мегирам"
+            "meaning": "мегирам",
+            "choices": [
+              "想",
+              "要"
+            ],
+            "selected": "要"
           }
         }
       ]
@@ -163,19 +178,29 @@
             "title": "Фармоиш дар хазина",
             "hanzi": "我要一杯水",
             "pinyin": "wǒ yào yì bēi shuǐ",
-            "meaning": "ба ман як истакон об"
+            "meaning": "ба ман як истакон об",
+            "choices": [
+              "我想喝茶",
+              "我要一杯水"
+            ],
+            "selected": "我要一杯水"
           }
         },
         {
           "id": "prac-2",
-          "kind": "phrase",
+          "kind": "choice",
           "cueText": "Тез ва равшан",
           "explains": "Ибораи дақиқ барои фармоиш.",
           "visual": {
             "title": "Фармоиши равшан",
             "hanzi": "要",
             "pinyin": "yào",
-            "meaning": "мегирам"
+            "meaning": "мегирам",
+            "choices": [
+              "想",
+              "要"
+            ],
+            "selected": "要"
           }
         }
       ]
@@ -215,7 +240,7 @@
   },
   "localization": {
     "sourceEpisodeId": "xiang-vs-yao-order-20261211",
-    "sourceHash": "00c6da064e83b418d77b92c48bf0b6f67515edee5acb2e56efc5eaa291bb299b",
+    "sourceHash": "d7a96e5ee0bd6f6a843028fb61980de2db22296c5c44d5c8f3482d454c7b48ee",
     "language": "tg"
   }
 }

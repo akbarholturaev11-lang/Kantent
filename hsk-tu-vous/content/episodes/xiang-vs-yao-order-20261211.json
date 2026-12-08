@@ -79,14 +79,19 @@
         },
         {
           "id": "hook-diff",
-          "kind": "phrase",
+          "kind": "choice",
           "cueText": "огромная разница",
           "explains": "На кассе важно выбрать точный глагол.",
           "visual": {
             "title": "На кассе в кафе",
             "hanzi": "要",
             "pinyin": "yào",
-            "meaning": "заказываю"
+            "meaning": "заказываю",
+            "choices": [
+              "想",
+              "要"
+            ],
+            "selected": "要"
           }
         }
       ]
@@ -114,26 +119,36 @@
       "motionBeats": [
         {
           "id": "ans-1",
-          "kind": "phrase",
+          "kind": "choice",
           "cueText": "想 — это",
           "explains": "想 — мягкое желание",
           "visual": {
             "title": "Мягкое желание",
             "hanzi": "想",
             "pinyin": "xiǎng",
-            "meaning": "хотелось бы"
+            "meaning": "хотелось бы",
+            "choices": [
+              "想",
+              "要"
+            ],
+            "selected": "想"
           }
         },
         {
           "id": "ans-2",
-          "kind": "phrase",
+          "kind": "choice",
           "cueText": "А 要 —",
           "explains": "要 — чёткий заказ",
           "visual": {
             "title": "Конкретный заказ",
             "hanzi": "要",
             "pinyin": "yào",
-            "meaning": "заказываю"
+            "meaning": "заказываю",
+            "choices": [
+              "想",
+              "要"
+            ],
+            "selected": "要"
           }
         }
       ]
@@ -163,19 +178,29 @@
             "title": "Заказ на кассе",
             "hanzi": "我要一杯水",
             "pinyin": "wǒ yào yì bēi shuǐ",
-            "meaning": "мне стакан воды"
+            "meaning": "мне стакан воды",
+            "choices": [
+              "我想喝茶",
+              "我要一杯水"
+            ],
+            "selected": "我要一杯水"
           }
         },
         {
           "id": "prac-2",
-          "kind": "phrase",
+          "kind": "choice",
           "cueText": "без лишних пауз",
           "explains": "Чёткая фраза для заказа.",
           "visual": {
             "title": "Чёткий заказ",
             "hanzi": "要",
             "pinyin": "yào",
-            "meaning": "беру / нужно"
+            "meaning": "беру / нужно",
+            "choices": [
+              "想",
+              "要"
+            ],
+            "selected": "要"
           }
         }
       ]
