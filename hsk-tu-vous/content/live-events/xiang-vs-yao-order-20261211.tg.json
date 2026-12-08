@@ -209,6 +209,14 @@
             "sfx": "pop"
           },
           {
+            "cue": "ман",
+            "set": {
+              "state": "info",
+              "meaning": "我要一杯水"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "об",
             "set": {
               "state": "correct",
@@ -508,7 +516,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "1a09d58a1c49b14e4a4c7949ac76608591261f15ba245543349f491ae6e8a20b",
+    "trackHash": "0dfc1f80cfdfe90c3723c13afd9986bf86fc66361ea596a65337d159722454c4",
     "events": [
       {
         "ref": "hook#1",
