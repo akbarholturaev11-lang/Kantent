@@ -432,6 +432,14 @@
         },
         "steps": [
           {
+            "cue": "целью",
+            "set": {
+              "highlight": "целью",
+              "highlightTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "экзамена",
             "set": {
               "count": 2
