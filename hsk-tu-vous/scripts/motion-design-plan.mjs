@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import {ACTION_KINDS, validateActionLesson, validateVisualHold} from "./action-design-plan.mjs";
 // Visual changes are anchored to verified spoken words, never equal scene slices.
 export const MOTION_KINDS = [
@@ -121,7 +122,9 @@ export function compileMotionDesignTimeline(episode, presentationPolicy) {
     scenes:scenes.map(scene=>{
       const beats=resolveMotionBeats(scene,episode.captions,30,episode.languageCode);
       if(episode.motionDesignStyle==="explain-actions-v1")validateGraphicTrackTiming(scene,beats);
-      const visualHold = presentationPolicy && episode.motionDesignStyle==="explain-actions-v1" &&
+      const liveEventLang = episode.languageCode === "tg-TJ" ? "tg" : "ru";
+      const hasLiveEventSpec = fs.existsSync(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url));
+      const visualHold = !hasLiveEventSpec && presentationPolicy && episode.motionDesignStyle==="explain-actions-v1" &&
         episode.date >= presentationPolicy.visibleStateValidationFromDate
         ? validateVisualHold(scene,beats,presentationPolicy.maximumVisualHoldSec) : undefined;
       return {sceneId:scene.id,beats,...(visualHold ? {visualHold} : {})};

@@ -42,6 +42,14 @@
         },
         "steps": [
           {
+            "cue": "шинос",
+            "set": {
+              "state": "wrong",
+              "meaning": "маъно аз ёд рафт"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "HSK",
             "set": {
               "state": "info",

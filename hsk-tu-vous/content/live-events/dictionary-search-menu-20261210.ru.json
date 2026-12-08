@@ -42,6 +42,14 @@
         },
         "steps": [
           {
+            "cue": "знакомое",
+            "set": {
+              "state": "wrong",
+              "meaning": "смысл вылетел"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "HSK",
             "set": {
               "state": "info",
@@ -277,7 +285,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "357d42390a7cf1ed9b822e733d29e2c08e8041ebd561da1e97452bef3aeac8ce",
+    "trackHash": "3b50999bbf1620021674b6299d8871dfc2fdc9eb93a16cc91393a72394f5142f",
     "events": [
       {
         "ref": "opening#1",
