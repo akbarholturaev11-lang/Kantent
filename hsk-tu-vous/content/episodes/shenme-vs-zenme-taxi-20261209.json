@@ -119,7 +119,7 @@
       "motionBeats": [
         {
           "id": "ans-1",
-          "kind": "compare",
+          "kind": "phrase",
           "cueText": "什么 — это",
           "explains": "什么 — что",
           "visual": {
@@ -131,7 +131,7 @@
         },
         {
           "id": "ans-2",
-          "kind": "compare",
+          "kind": "phrase",
           "cueText": "говори 怎么",
           "explains": "怎么 — как",
           "visual": {
@@ -178,7 +178,7 @@
         },
         {
           "id": "prac-2",
-          "kind": "compare",
+          "kind": "phrase",
           "cueText": "спроси 这是什么",
           "explains": "Вопрос о предмете — 这是什么.",
           "visual": {

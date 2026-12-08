@@ -119,7 +119,7 @@
       "motionBeats": [
         {
           "id": "ans-1",
-          "kind": "compare",
+          "kind": "phrase",
           "cueText": "什么 — ин",
           "explains": "什么 — чӣ",
           "visual": {
@@ -131,7 +131,7 @@
         },
         {
           "id": "ans-2",
-          "kind": "compare",
+          "kind": "phrase",
           "cueText": "怎么 —",
           "explains": "怎么 — чӣ тавр",
           "visual": {
@@ -178,7 +178,7 @@
         },
         {
           "id": "prac-2",
-          "kind": "compare",
+          "kind": "phrase",
           "cueText": "这是什么 пурс",
           "explains": "Савол дар бораи чиз — 这是什么.",
           "visual": {
@@ -225,7 +225,7 @@
   },
   "localization": {
     "sourceEpisodeId": "shenme-vs-zenme-taxi-20261209",
-    "sourceHash": "2131a71fd309b79e973cba05d61bfa7968250251cf17bb702c50088b13bd061d",
+    "sourceHash": "998b815bdf2ecda22cd81cbbd0c2cf240f3446a723213810c264498885c22037",
     "language": "tg"
   }
 }

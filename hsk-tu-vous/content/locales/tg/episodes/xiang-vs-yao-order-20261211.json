@@ -79,7 +79,7 @@
         },
         {
           "id": "hook-diff",
-          "kind": "compare",
+          "kind": "phrase",
           "cueText": "фарқашон калон",
           "explains": "Дар назди хазина феъли дақиқ муҳим аст.",
           "visual": {
@@ -114,7 +114,7 @@
       "motionBeats": [
         {
           "id": "ans-1",
-          "kind": "compare",
+          "kind": "phrase",
           "cueText": "想 — ин",
           "explains": "想 — хоҳиши нарм",
           "visual": {
@@ -126,7 +126,7 @@
         },
         {
           "id": "ans-2",
-          "kind": "compare",
+          "kind": "phrase",
           "cueText": "Аммо 要 —",
           "explains": "要 — фармоиши дақиқ",
           "visual": {
@@ -168,7 +168,7 @@
         },
         {
           "id": "prac-2",
-          "kind": "compare",
+          "kind": "phrase",
           "cueText": "Тез ва равшан",
           "explains": "Ибораи дақиқ барои фармоиш.",
           "visual": {
@@ -215,7 +215,7 @@
   },
   "localization": {
     "sourceEpisodeId": "xiang-vs-yao-order-20261211",
-    "sourceHash": "cd7af2299a0433be348b3118c20fbfc16ecfec8a71b73b65e271f88c0743779a",
+    "sourceHash": "00c6da064e83b418d77b92c48bf0b6f67515edee5acb2e56efc5eaa291bb299b",
     "language": "tg"
   }
 }

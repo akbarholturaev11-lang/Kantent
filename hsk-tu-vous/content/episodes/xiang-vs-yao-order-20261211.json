@@ -79,7 +79,7 @@
         },
         {
           "id": "hook-diff",
-          "kind": "compare",
+          "kind": "phrase",
           "cueText": "огромная разница",
           "explains": "На кассе важно выбрать точный глагол.",
           "visual": {
@@ -114,7 +114,7 @@
       "motionBeats": [
         {
           "id": "ans-1",
-          "kind": "compare",
+          "kind": "phrase",
           "cueText": "想 — это",
           "explains": "想 — мягкое желание",
           "visual": {
@@ -126,7 +126,7 @@
         },
         {
           "id": "ans-2",
-          "kind": "compare",
+          "kind": "phrase",
           "cueText": "А 要 —",
           "explains": "要 — чёткий заказ",
           "visual": {
@@ -168,7 +168,7 @@
         },
         {
           "id": "prac-2",
-          "kind": "compare",
+          "kind": "phrase",
           "cueText": "без лишних пауз",
           "explains": "Чёткая фраза для заказа.",
           "visual": {
