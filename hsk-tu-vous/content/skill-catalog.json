@@ -320,7 +320,7 @@
           "rules/display-captions.md",
           "rules/video-layout.md"
         ],
-        "notes": "Use approved Gemini Transcribe word-timed captions after the exact-token check and content/visual-system.json; IGNORE Whisper, default TikTok highlight colors, and new subtitle dependencies."
+        "notes": "Use the selected language/format's approved STT route in AI_RULES.md and content/SKILLS.md. Keep exact-token word cues and visual-system.json caption styles; no unapproved dependencies or generic TikTok styles."
       },
       "premium": {
         "owner": "hyperframes-studio",
@@ -334,7 +334,7 @@
     "audio": {
       "lesson": {
         "owner": null,
-        "notes": "Production uses Gemini TTS and Gemini Transcribe through the automatic importer in content/WORKFLOW.md and voice-profile.json. Require exact normalized script-token alignment; do not add another TTS/transcription provider or use Whisper."
+        "notes": "Follow the selected approved voice profile (Expert uses expert-voice-profile.json), AI_RULES.md and the existing WORKFLOW importer. Require exact normalized script-token alignment; preserve saved audio, and never add an unapproved provider."
       },
       "premium": {
         "owner": "hyperframes-audio",

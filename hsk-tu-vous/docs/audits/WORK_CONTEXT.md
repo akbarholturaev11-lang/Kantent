@@ -1,6 +1,6 @@
 # WORK_CONTEXT.md — Kantent engineering continuation
 
-**Active handoff updated:** 2026-12-06. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
+**Active handoff updated:** 2026-12-08. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
 
 This is the **one persistent task/handoff context file**. Update this file as part of each meaningful agent work session. It records progress and evidence, *not* a second source of production policy. Canonical sources: [root AGENTS](../../../AGENTS.md), [project AGENTS](../../AGENTS.md), [AI_RULES](../../AI_RULES.md), [WORKFLOW](../../content/WORKFLOW.md), [CURRENT_TASKS](CURRENT_TASKS.md), [full V1–V7 audit](KANTENT_FULL_TECHNICAL_AUDIT_V5_2026-11-05.md).
 
@@ -8,8 +8,8 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ### EXP — unified local publication control (2026-12-08)
 - Cause: agents previously repeated per-platform post JSON, handoff and receipt commands after QA/approval; the local single-target handoff already implements secure upload and verified readback.
-- Remedy: branch `feat/unified-video-publication` adds `content:publish` publish/pause/resume using existing approval, schedule, routing and ledger sources; exact batch and pause are local, and uncertain dispatch is recorded before sending for every format. No new service or publishing authority. Remote posts already scheduled are not canceled by pause.
-- Verification: offline regression cases cover exact selection, next-week authority, stale approval, duplicate receipt, read-only reconciliation, independent failure and pause/lock. CI and a media-owning Mac checkout dry validation remain required; no actual publication or measured token savings claimed.
+- Remedy: PR #97 merged into `main` (`517d6f496db4bb00e39f0edb13d50e0962c896db`); the existing controller provides `content:publish` publish/pause/resume using existing approval, schedule, routing and ledger sources; exact batch and pause are local, and uncertain dispatch is recorded before sending for every format. No new service or publishing authority. Remote posts already scheduled are not canceled by pause.
+- Verification: offline regression cases cover exact selection, next-week authority, stale approval, duplicate receipt, read-only reconciliation, independent failure and pause/lock. PR #97 is merged; media-owning Mac checkout validation and measured token savings remain open. No real publication or production acceptance is claimed.
 
 ### EXP — Expert live-event schema regression (2026-12-08)
 - Cause: expanded Expert narration was paired with incompatible flat `events`/`hookLine` draft files instead of the existing scene/cue-bound renderer format. Two CI tests failed on missing narration hash and cover kicker.

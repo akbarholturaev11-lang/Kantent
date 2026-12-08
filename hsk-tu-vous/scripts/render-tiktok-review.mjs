@@ -82,7 +82,7 @@ if (!episode.audioSrc || episode.voiceTextHash !== narrationHash(episode)) {
   throw new Error("TikTok voice and timed captions must be generated for the current narration.");
 }
 if (!episode.captions?.length || episode.captionSource !== "gemini-word-timestamps") {
-  throw new Error("Gemini word-level captions are required before rendering TikTok review.");
+  throw new Error("Verified word-level captions are required before rendering TikTok review. Recover STT on the saved audio via the approved route.");
 }
 const perWordCueCount = episode.captions.filter(
   (caption) => caption.text.trim().split(/\s+/).length <= 2,
