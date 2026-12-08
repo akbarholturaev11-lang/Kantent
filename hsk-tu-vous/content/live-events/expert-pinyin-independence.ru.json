@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-pinyin-independence",
+  "language": "ru-RU",
+  "lessonTextHash": "f6387018ef326c406c47ddcccd624a7250bbf523badcdb09be6fcdae77e876e3",
+  "cover": {
+    "kicker": "Убираем подсказку сверху",
+    "title": "ЧИТАЙ БЕЗ ПИНЬИНЯ",
+    "hanzi": [
+      "汉",
+      "字"
+    ],
+    "mood": "blue",
+    "cast": {
+      "id": "panda",
+      "mood": "idle"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "book"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "можешь",
+        "mood": "red",
+        "headline": "Не можешь читать без пиньиня?",
+        "highlight": "без пиньиня",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "menu"
+          ],
+          "menu": [
+            "菜单",
+            "茶",
+            "水"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "пиньиня",
+            "set": {
+              "marks": {
+                "customer": "?"
+              },
+              "moods": {
+                "customer": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Многие",
+        "mood": "dark",
+        "headline": "Без подсказки меню не прочитать",
+        "highlight": "подсказку",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "menu"
+          ],
+          "menu": [
+            "牛肉面",
+            "米饭",
+            "茶"
+          ]
+        }
+      },
+      {
+        "cue": "сообщение",
+        "mood": "red",
+        "headline": "Даже короткое сообщение — загадка",
+        "highlight": "загадку",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "count": 1,
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "wrong",
+              "text": "今天晚上吃什么？",
+              "sub": "без подсказки"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Так",
+        "mood": "purple",
+        "headline": "Взгляд прыгает на буквы — иероглиф забывается",
+        "highlight": "иероглиф",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "汉字",
+          "pinyin": "hànzì",
+          "meaning": "мозг игнорирует знак",
+          "meaningTone": "bad"
+        },
+        "steps": [
+          {
+            "cue": "игнорирует",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Чтобы",
+        "mood": "blue",
+        "headline": "Маленькая проверка каждый день",
+        "highlight": "ежедневная",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 1,
+          "items": [
+            {
+              "icon": "book",
+              "label": "закрыть пиньинь"
+            },
+            {
+              "icon": "check",
+              "label": "прочитать знак"
+            },
+            {
+              "icon": "clock",
+              "label": "каждый день"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "пиньинь",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "иероглифы",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Сначала",
+        "mood": "warm",
+        "headline": "Сначала медленно — но так растёт связь",
+        "highlight": "связь",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "title": "Связь: знак → звук",
+          "items": [
+            {
+              "label": "汉字",
+              "sub": "hànzì"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "звучанием",
+            "set": {
+              "items": [
+                {
+                  "label": "汉字 ✓",
+                  "sub": "hànzì"
+                }
+              ]
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Проверяй",
+        "mood": "green",
+        "headline": "5–10 слов в день — и пиньинь не нужен",
+        "highlight": "не нужен",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Чтение без подсказок",
+          "items": [
+            "День 1: 5 слов",
+            "Неделя 1",
+            "Читаешь сам ✓"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "день",
+            "set": {
+              "items": [
+                "День 1: 5 слов ✓",
+                "Неделя 1",
+                "Читаешь сам ✓"
+              ]
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "пугать",
+            "set": {
+              "items": [
+                "День 1: 5 слов ✓",
+                "Неделя 1 ✓",
+                "Читаешь сам ✓"
+              ]
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        }
+      }
+    ]
+  }
+}

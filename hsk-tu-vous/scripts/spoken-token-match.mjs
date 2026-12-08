@@ -198,6 +198,7 @@ const DIGIT_HANZI = { 0: ["零"], 1: ["一"], 2: ["二", "两"], 3: ["三"], 4: 
 const RU_DIGIT_WORDS = {
   0: ["ноль"], 1: ["один", "одна", "одно"], 2: ["два", "две"], 3: ["три"], 4: ["четыре"], 5: ["пять"],
   6: ["шесть"], 7: ["семь"], 8: ["восемь"], 9: ["девять"], 10: ["десять"], 20: ["двадцать"], 30: ["тридцать"],
+  1000: ["тысяча", "тысячу"],
 };
 
 export function createSpokenMatcher({ locale, readings = new Map() }) {
@@ -205,7 +206,7 @@ export function createSpokenMatcher({ locale, readings = new Map() }) {
     if (expected === recognized) return true;
     if (foldLocaleToken(expected, locale) === foldLocaleToken(recognized, locale)) return true;
     const heard = String(recognized);
-    if (locale === "ru-RU" && /^\d{1,3}$/u.test(heard) && RU_DIGIT_WORDS[Number(heard)]?.includes(foldLocaleToken(expected, locale))) return true;
+    if (locale === "ru-RU" && /^\d{1,4}$/u.test(heard) && RU_DIGIT_WORDS[Number(heard)]?.includes(foldLocaleToken(expected, locale))) return true;
     // Real OpenRouter TG run 2026-11-23: "баъд" written "бад", "бигӯӣ" written
     // "бигӯй" — the same spoken word (ъ is only a glottal mark, final ӣ/й is a
     // spelling variant). Tajik only, same position, whole word.

@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-active-vocabulary",
+  "language": "ru-RU",
+  "lessonTextHash": "ea5346b612a65a222214b0af82b0939f1d6573091460cb35a66e519fe3a3d712",
+  "cover": {
+    "kicker": "От пассива к речи",
+    "title": "РАЗБУДИ СЛОВА ЗА 5 МИН",
+    "hanzi": [
+      "词",
+      "句"
+    ],
+    "mood": "green",
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "speech"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Знаешь",
+        "mood": "dark",
+        "headline": "Знаешь 1000 слов, а в речи 20?",
+        "highlight": "говорить",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "cup"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "можешь",
+            "set": {
+              "marks": {
+                "customer": "?"
+              },
+              "moods": {
+                "customer": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Когда",
+        "mood": "red",
+        "headline": "В разговоре крутятся одни и те же 20 слов",
+        "highlight": "двадцать",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 1,
+          "items": [
+            {
+              "icon": "book",
+              "label": "понимаешь 1000"
+            },
+            {
+              "icon": "speech",
+              "label": "говоришь 20"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "двадцать",
+            "set": {
+              "count": 2
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Это",
+        "mood": "purple",
+        "headline": "Слова лежат на полке — не собираются в речь",
+        "highlight": "полке",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "label": "пассивный запас"
+        },
+        "steps": [
+          {
+            "cue": "речь",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Проверить",
+        "mood": "blue",
+        "headline": "Разбуди их за 5 минут в день",
+        "highlight": "пять минут",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "5 минут"
+        },
+        "steps": [
+          {
+            "cue": "знакомых",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Без",
+        "mood": "warm",
+        "headline": "Составь 5 своих фраз без учебника",
+        "highlight": "вслух",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "label": "без учебника"
+        },
+        "steps": [
+          {
+            "cue": "предложений",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "вслух",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Где",
+        "mood": "green",
+        "headline": "Где запнёшься — там точка роста",
+        "highlight": "точка роста",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Активный запас",
+          "items": [
+            "Выбери 5 слов",
+            "Составь фразы",
+            "Используешь в речи ✓"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "узнаешь",
+            "set": {
+              "items": [
+                "Выбери 5 слов ✓",
+                "Составь фразы ✓",
+                "Используешь в речи"
+              ]
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "использовать",
+            "set": {
+              "items": [
+                "Выбери 5 слов ✓",
+                "Составь фразы ✓",
+                "Используешь в речи ✓"
+              ]
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        }
+      }
+    ]
+  }
+}
