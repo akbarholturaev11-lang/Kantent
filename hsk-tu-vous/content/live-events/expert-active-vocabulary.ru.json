@@ -86,6 +86,14 @@
         },
         "steps": [
           {
+            "cue": "слушаешь",
+            "set": {
+              "highlight": "понимаешь",
+              "highlightTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "двадцать",
             "set": {
               "count": 2

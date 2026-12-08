@@ -88,7 +88,21 @@
             "米饭",
             "茶"
           ]
-        }
+        },
+        "steps": [
+          {
+            "cue": "подсказку",
+            "set": {
+              "marks": {
+                "customer": "?"
+              },
+              "moods": {
+                "customer": "wrong"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
       },
       {
         "cue": "сообщение",
