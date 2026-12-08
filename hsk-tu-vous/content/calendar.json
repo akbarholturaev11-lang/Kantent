@@ -1199,8 +1199,49 @@
       {
         "id": "expert-pinyin-independence",
         "order": 7,
-        "date": null,
-        "status": "queued"
+        "date": "2026-12-14",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 2,
+          "priority": "first-booked",
+          "checkedAt": "2026-12-08T18:38:56.736Z",
+          "source": "Zernio live connected account and scheduled post readback for four approved RU routes",
+          "ownerWording": "14–15 декабрга қўй",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "scheduledFor": "2026-12-14T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "scheduledFor": "2026-12-14T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "scheduledFor": "2026-12-14T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "scheduledFor": "2026-12-14T16:00:00+08:00"
+            }
+          ]
+        }
       },
       {
         "id": "expert-error-notebook",
@@ -1211,8 +1252,49 @@
       {
         "id": "expert-active-vocabulary",
         "order": 9,
-        "date": null,
-        "status": "queued"
+        "date": "2026-12-15",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 2,
+          "priority": "first-booked",
+          "checkedAt": "2026-12-08T18:38:56.736Z",
+          "source": "Zernio live connected account and scheduled post readback for four approved RU routes",
+          "ownerWording": "14–15 декабрга қўй",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "scheduledFor": "2026-12-15T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "scheduledFor": "2026-12-15T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "scheduledFor": "2026-12-15T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "scheduledFor": "2026-12-15T16:00:00+08:00"
+            }
+          ]
+        }
       },
       {
         "id": "expert-hsk-and-speaking",
