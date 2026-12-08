@@ -118,7 +118,7 @@ const durationValidation = expert?(()=>{const durationSec=episode.scenes.reduce(
 const semanticTimeline = prepareSemanticRender(episode);
 const promoTimeline=compilePromoTimeline(episode);
 const liveEventLang = episode.languageCode === "tg-TJ" ? "tg" : "ru";
-const hasLiveEventSpec = fs.existsSync(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url));
+const hasLiveEventSpec = await fs.access(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url)).then(() => true, () => false);
 const motionTimeline = compileMotionDesignTimeline(episode, visualSystem.lessonPresentation, { skipVisualHold: hasLiveEventSpec });
 const cueTimeline = compileCueTimeline(episode, {
   fps: 30,
