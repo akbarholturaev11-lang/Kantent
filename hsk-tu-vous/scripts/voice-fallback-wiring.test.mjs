@@ -187,3 +187,19 @@ test("owner span exceptions are read only from the take folder and only replace 
   assert.match(unconfirmedBranch, /audioSha256: chunkAudioSha256/);
   assert.match(unconfirmedBranch, /recovered\.push\(\[excepted\.block\]\)[\s\S]*metadata\.ownerSpanExceptions[\s\S]*continue;/);
 });
+
+
+test("rule cleanup: import status and recovery instructions do not invent a voice or STT provider", () => {
+  const importer = readFileSync(new URL("./import-voice.mjs", import.meta.url), "utf8");
+  const report = importer.slice(importer.indexOf("const statusRecord = {"));
+  assert.ok(report.startsWith("const statusRecord = {"));
+  assert.match(report, /voiceSelection: "Approved voice profile;/);
+  assert.match(report, /timingSource: `Imported verified word timestamps;/);
+  assert.doesNotMatch(report, /voiceSelection: "Gemini|timingSource: `Gemini Transcribe/);
+  assert.match(importer, /episode\.captionSource = "gemini-word-timestamps";/, "historical compatibility marker is unchanged");
+  const mismatch = importer.slice(importer.indexOf('normalize(captions.map'), importer.indexOf("const sceneRanges = []"));
+  assert.match(mismatch, /resume\/import/);
+  assert.match(mismatch, /yaxshi audioni qayta ovozlamang/);
+  assert.doesNotMatch(mismatch, /Gemini generatorini/);
+  assert.match(source, /metadata\.transcriptionTransport = config\.transcriptionTransport;/, "actual transport metadata still recorded by the generator");
+});

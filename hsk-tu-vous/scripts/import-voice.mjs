@@ -53,12 +53,12 @@ const captionsPath = path.resolve(captionsInput);
 const captionsExtension = path.extname(captionsPath).toLowerCase();
 if (![".mp3", ".wav"].includes(path.extname(audioPath).toLowerCase())) {
   throw new Error(
-    "Gemini tomonidan yaratilgan audio MP3 yoki WAV bo‘lishi kerak.",
+    "Tasdiqlangan profilga mos audio MP3 yoki WAV bo‘lishi kerak.",
   );
 }
 if (![".srt", ".vtt"].includes(captionsExtension)) {
   throw new Error(
-    "Gemini word-timed subtitri .srt yoki .vtt bo‘lishi kerak.",
+    "Tekshirilgan so‘zma-so‘z vaqtli subtitr .srt yoki .vtt bo‘lishi kerak.",
   );
 }
 
@@ -87,7 +87,7 @@ const voiceProfile = await requireApprovedVoiceProfile(id);
 if(voiceProfile.scope==="expert"&&platform)throw Error("Expert does not import a separate platform CTA");
 assertVoiceEpisodeLanguage(episode, voiceProfile);
 if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.scope === "expert" && voiceProfile.provider === "openrouter-fish-audio")) {
-  throw new Error("Faol ovoz profili Gemini API provayderiga mos emas.");
+  throw new Error("Faol ovoz profili ruxsat etilgan import provayderiga mos emas.");
 }
 // A separate TikTok review episode may be created after the base lesson has
 // already been scheduled on other platforms. Protect the TikTok lifecycle
@@ -127,7 +127,7 @@ const perWordCueCount = captions.filter(
 ).length;
 if (perWordCueCount / captions.length < 0.8) {
   throw new Error(
-    "Subtitrlar so‘zma-so‘z vaqtlanmagan ko‘rinadi. Gemini Transcribe word-level vaqt belgilarini yozmagan; bunday audio import qilinmaydi.",
+    "Subtitrlar so‘zma-so‘z vaqtlanmagan. Tasdiqlangan STT yo‘li bilan saqlangan audiodan aniq vaqt belgilarini tiklang; audio qayta ovozlanmasin.",
   );
 }
 
@@ -215,14 +215,14 @@ if (
   episode.voiceTextHash !== narrationHash(episode)
 ) {
   throw new Error(
-    "Ssenariy ovoz tayyorlashdan keyin o‘zgargan yoki TTS matni tayyorlanmagan. Gemini voice generatorini joriy ssenariy bilan qayta bajaring; eski ovoz/subtitr import qilinmadi.",
+    "Ssenariy ovozga mos emas yoki TTS matni tayyorlanmagan. Matn/hash farqini tekshiring; mos saqlangan audioni qayta ishlating. Yangi ovoz faqat haqiqatan zarur va ruxsat etilgan bo‘lsa yaratiladi; mos kelmagan audio/subtitr import qilinmadi.",
   );
 }
 if (
   normalize(captions.map((caption) => caption.text).join("")) !== sourceText
 ) {
   throw new Error(
-    "Subtitr matni joriy ssenariyga to‘liq mos emas. Gemini generatorini joriy ssenariy bilan qayta bajaring.",
+    "Subtitr matni joriy ssenariyga to‘liq mos emas. Saqlangan audio bilan STT/alignment muammosini aniqlang va tasdiqlangan resume/import yo‘lidan foydalaning; yaxshi audioni qayta ovozlamang.",
   );
 }
 const sceneRanges = [];
@@ -398,7 +398,7 @@ const statusRecord = {
   voiceProfileId: voiceProfile.profileId,
   languageCode: voiceProfile.locale,
   voice: voiceProfile.voiceName,
-  voiceSelection: "Gemini API profile; generated voice identity recorded from the API request",
+  voiceSelection: "Approved voice profile; actual generation provenance is in the saved take metadata when available",
   voiceTextHash: episode.voiceTextHash,
   audio: destinationAudio,
   sourceCaptions: captionsPath,
@@ -406,7 +406,7 @@ const statusRecord = {
   sourceDurationSec: Number((durationMs / 1000).toFixed(3)),
   trimmedTailMs: Math.round(durationMs - effectiveDurationMs),
   captionCount: captions.length,
-  timingSource: `Gemini Transcribe word timestamps; exact normalized token match; ${captionsExtension.slice(1).toUpperCase()}`,
+  timingSource: `Imported verified word timestamps; exact normalized token match; ${captionsExtension.slice(1).toUpperCase()}; actual STT provenance is in the saved take metadata when available`,
 };
 if (platform) await writeJson(path.join(targetReviewDir, "status.json"), statusRecord);
 else await writeStatus(id, statusRecord);

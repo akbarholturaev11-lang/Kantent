@@ -856,9 +856,9 @@ export const createServer = () => {
   server.registerTool(
     "generate_voice",
     {
-      title: "Generate Gemini voice and word-timed captions",
+      title: "Generate approved voice and word-timed captions",
       description:
-        "Generates MP3 and word-timed VTT with the approved Gemini TTS/Transcribe models in the selected language's voice-profile.json through the configured transport (OpenRouter by default; Gemini Direct with the opt-in OpenRouter backup when enabled). A normalized exact-token match is required before import. A matching imported take is reused, and a SHA-verified saved take resumes without new TTS. If an older paid take of the same narration cannot be resumed, the tool stops instead of buying another; set forceNewTake only on an explicit owner request after listening.",
+        "Generates MP3 and word-timed VTT with the selected language's approved voice profile and STT route in AI_RULES.md (RU local Whisper first when available; TG approved Gemini STT). Uses the existing configured transport and approved fallback only. A normalized exact-token match is required before import. A matching imported take is reused, and a SHA-verified saved take resumes without new TTS. If an older paid take of the same narration cannot be resumed, the tool stops instead of buying another; set forceNewTake only on an explicit owner request after listening.",
       inputSchema: z.object({ date: dateSchema, forceNewTake: z.boolean().optional() }),
     },
     async ({ date, forceNewTake = false }) =>
@@ -867,7 +867,7 @@ export const createServer = () => {
         const voiceProfile = await requireApprovedVoiceProfile(item.id);
         if (episode.voiceProvider !== voiceProfile.provider)
           throw new Error(
-            "Episode voice provider does not match the approved Gemini profile.",
+            "Episode voice provider does not match the approved voice profile.",
           );
         const reusedImportedVoice = !forceNewTake &&
           await hasCurrentImportedVoice(episode, voiceProfile, { projectRoot: PROJECT_ROOT });
@@ -884,7 +884,7 @@ export const createServer = () => {
           log: result.log,
           requiresHumanAction: false,
           nextAgentAction:
-            "Voice and Gemini word-timed VTT were generated and imported automatically. Continue by rendering the Remotion review package, then inspect the complete video and both platform exports.",
+            "Verified voice and word-timed captions are ready (reused or imported). Continue by rendering the Remotion review package, then inspect all applicable exact platform exports.",
         };
       }),
   );
@@ -892,9 +892,9 @@ export const createServer = () => {
   server.registerTool(
     "import_voice_artifacts",
     {
-      title: "Import Gemini voice and word-timed captions",
+      title: "Import approved voice and word-timed captions",
       description:
-        "Imports Gemini-generated MP3/WAV and exact-script SRT/VTT into the dated review package and maps word timings to lesson scenes. Approved or published packages are protected.",
+        "Imports approved-profile MP3/WAV and exact-script SRT/VTT into the dated review package and maps word timings to lesson scenes. Approved or published packages are protected.",
       inputSchema: z.object({
         date: dateSchema,
         audioPath: z.string().min(1),

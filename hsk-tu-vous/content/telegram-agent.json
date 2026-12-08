@@ -26,6 +26,7 @@
     "publisher": "scheduled ChatGPT agent, not GitHub Actions (avoid duplicates)",
     "automationId": "6ae1893b53a08191803177bea34d82b5",
     "startLocalTime": "09:00",
+    "clockTimeNote": "Historical intended morning time, not a live scheduler command. On 2026-12-08 the saved external task readback reported BYHOUR=18;BYMINUTE=0 in Asia/Shanghai and next run 2026-12-10T18:00:00+08:00. Actual execution follows the external task schedule; the intended morning time has not been reconfirmed. Do not reschedule or create another task without owner instruction.",
     "recurrence": "FREQ=DAILY;INTERVAL=3",
     "activation": {
       "verifiedDate": "2026-10-28",
