@@ -260,6 +260,14 @@
         },
         "steps": [
           {
+            "cue": "шаг",
+            "set": {
+              "highlight": "дальше",
+              "highlightTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "фразу",
             "set": {
               "count": 2
@@ -269,7 +277,8 @@
           {
             "cue": "память",
             "set": {
-              "count": 2
+              "highlight": "долгую память",
+              "highlightTone": "good"
             },
             "sfx": "chime"
           }
