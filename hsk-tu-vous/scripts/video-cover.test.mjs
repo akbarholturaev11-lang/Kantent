@@ -39,7 +39,7 @@ test("live-event expert episode uses single-line intriguing hook, open-book stag
   const livePlan = await prepareCoverPlan(expert);
   assert.equal(livePlan.kicker, "Учишь слова, а завтра");
   assert.equal(livePlan.title, "НЕ ВСПОМНИШЬ?");
-  assert.deepEqual(livePlan.terms, ["你好?"]);
+  assert.deepEqual(livePlan.terms, ["打包", "换一下"]);
   assert.equal(livePlan.background, null);
   assert.equal(livePlan.coverVisual?.objectKind, "open-book");
   assert.equal(livePlan.coverVisual?.stageState, "confused");
