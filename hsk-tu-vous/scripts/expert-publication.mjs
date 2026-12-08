@@ -1,7 +1,7 @@
 import {createHash} from "node:crypto";
 import {publicationScheduledFor,validatePublicationSchedule,validatePublicationTarget} from "./publication-policy.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
-import {expertDuplicateDestination,zernioTargetAccount} from "./video-credentials.mjs";
+import {expertDuplicateDestination,expertSpecialScheduleConfig,zernioTargetAccount} from "./video-credentials.mjs";
 import {validatePublicationMapping} from "./content-attribution.mjs";
 const SHA=/^[a-f0-9]{64}$/;
 const fields=["contentHash","baseContentHash","videoSha256","postSha256","captionsSha256","coverSha256"];
@@ -29,8 +29,8 @@ export function assertExpertPublicationIntent({episode,intent,packages,destinati
   const scheduled=publicationScheduledFor(intent,target.platform);
   if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/.test(scheduled??"")||Date.parse(scheduled)<=now+20*60000)errors.push("Expert requires exact future Shanghai schedule on its assigned calendar date");
   try{
-   if(duplicate)assertExpertDuplicateSchedule({episodeId:episode.id,language:episode.contentIdentity.language,platform:target.platform,accountId:target.accountId,
-     contentVersionId:p?.contentVersionId,contentHash:p?.contentHash,videoSha256:p?.videoSha256,scheduledFor:scheduled,mode:intent.mode,records,now});
+   if(duplicate)assertExpertSecondarySchedule({episodeId:episode.id,language:episode.contentIdentity.language,platform:target.platform,accountId:target.accountId,
+     contentVersionId:p?.contentVersionId,contentHash:p?.contentHash,videoSha256:p?.videoSha256,caption:target.caption,scheduledFor:scheduled,mode:intent.mode,records,now});
    else assertExpertReservedTarget(calendar,episode.id,episode.contentIdentity.language,target.platform,target.accountId,scheduled);
   }catch(error){errors.push(error.message);}
   if(!approved||approved.caption!==target.caption||approved.accountId!==target.accountId||approved.scheduledFor!==scheduled)errors.push("Expert approval must bind the exact displayed caption/account/time");
@@ -57,6 +57,32 @@ export function publicationVersionFields({episodeId,contentHash,ctaExperimentId,
 export function assertSamePublicationVersion(a,b){
  if(a.contentVersionId!==b.contentVersionId||a.ctaExperimentId!==b.ctaExperimentId||a.endingPolicy!==b.endingPolicy)throw Error("Publication transfer version differs from exact preview");
 }
+/** Standalone Expert account reservation: explicit owned route and exact reviewed
+ * media, never a dependency on another account. Read-only at every gate. */
+export function assertExpertSecondarySchedule(input){
+ const cfg=expertSpecialScheduleConfig();
+ if(cfg?.scheduleMode!=="independent")return assertExpertDuplicateSchedule(input);
+ return assertIndependentExpertSchedule(input,cfg);
+}
+
+export function assertIndependentExpertSchedule(input,cfg){
+ const {episodeId,language,platform,accountId,contentVersionId,contentHash,videoSha256,caption,scheduledFor,mode,records,now=Date.now()}=input;
+ const spec=expertDuplicateDestination(language,platform,accountId);
+ const when=Date.parse(scheduledFor);
+ if(!spec||spec.ownerAuthorized!==true||spec.zernioPublishingAuthorized!==true||language!=="ru"||!["instagram","tiktok"].includes(platform)||mode!=="scheduled"||!/^expert-[a-z0-9-]+$/.test(episodeId??"")||!SHA.test(contentHash??"")||!SHA.test(videoSha256??"")||contentVersionId!==episodeId+"-"+contentHash.slice(0,24)||typeof caption!=="string"||!caption.trim()||!Array.isArray(records)||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/.test(scheduledFor??"")||!Number.isFinite(when)||when<=now+20*60000)throw Error("Expert special account needs the exact reviewed RU format-4 package and future time");
+ if(!Array.isArray(cfg.reservations))throw Error("Invalid Expert special account reservations");
+ const matching=cfg.reservations.filter(r=>r.episodeId===episodeId&&r.platform===platform&&r.accountId===accountId);
+ const row=matching[0];
+ if(matching.length!==1||row.contentVersionId!==contentVersionId||row.contentHash!==contentHash||row.videoSha256!==videoSha256||row.captionSha256!==createHash("sha256").update(caption).digest("hex")||row.scheduledFor!==scheduledFor||!row.ownerWording?.trim()||!Number.isFinite(Date.parse(row.checkedAt))||Date.parse(row.checkedAt)>now||!row.source?.trim())throw Error("Expert special account needs a matching separately approved reservation");
+ if(cfg.reservations.some(r=>r!==row&&r.accountId===accountId&&r.platform===platform&&Math.abs(Date.parse(r.scheduledFor)-when)<30*60000))throw Error("Expert special account reservation collision");
+ for(const r of records){
+  if(r.platform!==platform||r.accountId!==accountId)continue;
+  if(r.content?.id===episodeId)throw Error("Expert special account already has receipt; reconcile, never repost");
+  if(["scheduled","processing","published"].includes(r.status)&&Math.abs(Date.parse(r.scheduledFor??r.publishedAt)-when)<30*60000)throw Error("Expert special account provider slot is occupied");
+ }
+ return {independent:true,scheduledFor};
+}
+
 /** Secondary accounts reuse identical verified primary video bytes. Actual
  * primary publication time, not planned calendar time, anchors the window. */
 export function assertExpertDuplicateSchedule({episodeId,language,platform,accountId,contentVersionId,contentHash,videoSha256,scheduledFor,mode,records,now=Date.now()}){

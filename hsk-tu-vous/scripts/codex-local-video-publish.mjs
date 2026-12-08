@@ -18,7 +18,7 @@ import {readCtaLab} from "./cta-lab.mjs";
 import {requirePlatformPackage,assertSharedPrivateMessageDispatchApproval} from "./platform-exports.mjs";
 import {reviewDir as canonicalReviewDir} from "./lib.mjs";
 import { LEDGER_PATH, syncPublicationLedger,summarizeLocalPublications } from "./publication-ledger.mjs";
-import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval,expertIntentHash,assertExpertDuplicateSchedule,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
+import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval,expertIntentHash,assertExpertSecondarySchedule,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
 import {assertPublicationRunning,withPublicationLock,PublicationPaused} from "./publication-control.mjs";
 import {
@@ -256,8 +256,8 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
     if(account.expertDuplicate){
       if(!reconcileRequestId){
         const {records}=JSON.parse(await fs.readFile(path.join(PROJECT_ROOT,"content/feedback/publications.json"),"utf8"));
-        assertExpertDuplicateSchedule({episodeId:episode.id,language,platform,accountId:account.accountId,
-          contentVersionId:version.contentVersionId,contentHash:platformStatus.contentHash,videoSha256:platformStatus.videoSha256,
+        assertExpertSecondarySchedule({episodeId:episode.id,language,platform,accountId:account.accountId,
+          contentVersionId:version.contentVersionId,contentHash:platformStatus.contentHash,videoSha256:platformStatus.videoSha256,caption:approval.content,
           scheduledFor:approval.scheduledFor,mode:approval.mode,records});
       }
     }else assertExpertReservedTarget(calendar,episode.id,language,platform,account.accountId,approval.scheduledFor);
@@ -304,6 +304,8 @@ async function assertCurrentMainCode() {
     "hsk-tu-vous/scripts/zernio-codex-local-publish.mjs",
     "hsk-tu-vous/scripts/zernio-local-transfer.mjs",
     "hsk-tu-vous/scripts/zernio-approved-publish.mjs",
+    "hsk-tu-vous/scripts/expert-publication.mjs",
+    "hsk-tu-vous/scripts/expert-schedule.mjs",
     "hsk-tu-vous/scripts/zernio-publication-core.mjs"], {
     cwd: REPOSITORY_ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"],
   }).trim();

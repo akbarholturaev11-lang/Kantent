@@ -18,7 +18,7 @@ import {
   parseZernioPostReply,finalCoverDelivery,
 } from "./zernio-publication-core.mjs";
 import { zernioRoute, zernioTargetAccount } from "./video-credentials.mjs";
-import {publicationVersionFields,requireExpertPublicationGate,expertIntentHash,assertExpertDuplicateSchedule,assertExpertPrimaryReadback,expertDuplicatePostKey} from "./expert-publication.mjs";
+import {publicationVersionFields,requireExpertPublicationGate,expertIntentHash,assertExpertSecondarySchedule,assertExpertPrimaryReadback,expertDuplicatePostKey} from "./expert-publication.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
 import {
   MAX_LOCAL_VIDEO_BYTES, buildLocalTicketMetadata, encryptTicket, isSha256,
@@ -102,12 +102,14 @@ async function assertExpertActionGate(values,approval,env){
  const calendar=JSON.parse(await fs.readFile(new URL("../content/calendar.json",import.meta.url),"utf8"));
  if(approval.target.expertDuplicate){
    const {records}=JSON.parse(await fs.readFile(new URL("../content/feedback/publications.json",import.meta.url),"utf8"));
-   const evidence=assertExpertDuplicateSchedule({episodeId:values.episodeId,language:approval.language,platform:approval.platform,
+   const evidence=assertExpertSecondarySchedule({episodeId:values.episodeId,language:approval.language,platform:approval.platform,
      accountId:approval.target.accountId,contentVersionId:values.contentVersionId,contentHash:values.contentHash,
-     videoSha256:values.videoSha256,scheduledFor:approval.scheduledFor,mode:approval.mode,records});
-   const primary=zernioRoute(approval.language,env,approval.platform,evidence.primaryAccountId);
-   const {data}=await jsonRequest(API_ROOT+"/posts/"+encodeURIComponent(evidence.primaryPostId),{token:primary.secret});
-   assertExpertPrimaryReadback(evidence,approval.platform,data);
+     videoSha256:values.videoSha256,caption:approval.content,scheduledFor:approval.scheduledFor,mode:approval.mode,records});
+   if(!evidence.independent){
+    const primary=zernioRoute(approval.language,env,approval.platform,evidence.primaryAccountId);
+    const {data}=await jsonRequest(API_ROOT+"/posts/"+encodeURIComponent(evidence.primaryPostId),{token:primary.secret});
+    assertExpertPrimaryReadback(evidence,approval.platform,data);
+   }
  }else assertExpertReservedTarget(calendar,values.episodeId,approval.language,approval.platform,approval.target.accountId,approval.scheduledFor);
 }
 
