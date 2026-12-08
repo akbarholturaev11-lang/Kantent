@@ -248,7 +248,7 @@ ${coverCastRule}
   scenario (its own objects, places, actions, HSK AI cast, real screens), not a generic logo, «?» or a frame
   repeated from a recent video. Add \`detailAudit\` (\`node scripts/live-event-check.mjs ${episode.id} --lang ${lang} --audit-template\`):
   per event \`says\`, \`shows\`, \`fit: exact|missing\` (+ \`need\`). A missing detail is built into the shared library
-  first (the next brief, live-event-details-brief.md, says how); preparation stops until every event is \`exact\`.
+  first (the live-event-scenes-brief.md describes missing visuals); preparation stops until the computed scene checks pass.
 - App screens only from public/promo-captures and platform-route screens only from the owner's public/cta captures
   (genuine, in the video's UI language or a language-neutral crop); never a fictional click on a screenshot. A spoken
   «сюда» / «ин ҷо» is shown with \`point\` (arrow at the platform's channel name) or a \`screen\` with \`pointer: true\`

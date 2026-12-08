@@ -51,7 +51,7 @@ npm run content:make -- YYYY-MM-DD --language ru
 npm run content:make -- YYYY-MM-DD --language tg
 ```
 
-See the stages and gates in [`content/WORKFLOW.md`](content/WORKFLOW.md), including `live-events-required` and `live-event-details-required` for active live-event motion. The following frame tools are for applicable historical illustrated-glass items only:
+See the stages and gates in [`content/WORKFLOW.md`](content/WORKFLOW.md), including `live-events-required` and `live-event-scenes-required` for active live-event motion. The following frame tools are for applicable historical illustrated-glass items only:
 
 ```bash
 npm run content:variety -- <episode-id>          # setting, supporting HSK AI character, layout, A/B arm
