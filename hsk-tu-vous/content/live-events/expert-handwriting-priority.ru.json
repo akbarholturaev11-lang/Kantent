@@ -73,13 +73,28 @@
         },
         "steps": [
           {
-            "cue": "тетрадь",
+            "cue": "полчаса",
             "set": {
               "state": "wrong",
-              "meaning": "рука устаёт",
+              "meaning": "30 раз подряд",
               "meaningTone": "bad"
             },
             "sfx": "pop"
+          },
+          {
+            "cue": "двадцать-тридцать",
+            "set": {
+              "meaning": "20–30 повторов"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "устаёт",
+            "set": {
+              "meaning": "рука устаёт",
+              "meaningTone": "bad"
+            },
+            "sfx": "impact"
           }
         ],
         "cast": {
@@ -129,9 +144,25 @@
         },
         "steps": [
           {
-            "cue": "предложении",
+            "cue": "двадцати",
+            "set": {
+              "meaning": "вместо 20 повторов",
+              "meaningTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "узнавание",
             "set": {
               "state": "correct",
+              "meaning": "узнавание и чтение",
+              "meaningTone": "good"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "предложении",
+            "set": {
               "meaning": "слово в фразе",
               "meaningTone": "good"
             },
@@ -164,11 +195,27 @@
         },
         "steps": [
           {
+            "cue": "пиньинь",
+            "set": {
+              "meaning": "набор через пиньинь",
+              "meaningTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "глазами",
             "set": {
               "state": "correct",
               "meaning": "узнавать глазами",
               "meaningTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "звучит",
+            "set": {
+              "meaning": "как звучит в фразе",
+              "meaningTone": "good"
             },
             "sfx": "pop"
           }
@@ -193,9 +240,25 @@
         },
         "steps": [
           {
-            "cue": "вслух",
+            "cue": "символом",
+            "set": {
+              "meaning": "не строчками в тетради",
+              "meaningTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "предложениях",
             "set": {
               "state": "correct",
+              "meaning": "в 3–4 фразах",
+              "meaningTone": "good"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "вслух",
+            "set": {
               "meaning": "проговори вслух",
               "meaningTone": "good"
             },
@@ -226,6 +289,14 @@
         },
         "steps": [
           {
+            "cue": "целью",
+            "set": {
+              "meaning": "по своей цели",
+              "meaningTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "работы",
             "set": {
               "state": "correct",
@@ -244,7 +315,7 @@
   },
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "ba07a8437fa1fba967c7b82192b6b8f37629f1a5bdac116af183c7e0ed36ce6c",
+    "trackHash": "d30ae8ec5a64e61ee1c4423941bf66a2dea54b9727d8f85697c6e3b5e319a82c",
     "events": [
       {"ref": "hook#1", "says": "Не обязательно часами выписывать иероглифы!", "shows": "Книга и панда с отметкой ошибки на долгом переписывании", "fit": "exact"},
       {"ref": "solution#1", "says": "Многие новички сразу заводят толстую тетрадь и по полчаса выводят один иероглиф по двадцать-тридцать раз подряд. Рука устаёт, время уходит, а", "shows": "Иероглиф 汉字 с ошибкой и уставшей пандой", "fit": "exact"},
