@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 279,
+  "revision": 284,
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
     "id": "hsk-ai-profile-link-download-v1",
@@ -32658,6 +32658,445 @@
         "nonCtaContentHash": "06a86c6d74e1d2534c706553e66434de48a202a89ecd0a04e7aaeae5d50515b6"
       },
       "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "dictionary-search-menu-20261210-tiktok-cta-v2",
+      "episodeId": "dictionary-search-menu-20261210",
+      "date": "2026-12-10",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved tiktok CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-12-08T07:41:29.256Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0020",
+        "cta-correction-0021",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "b93ba459aa19072c3e2241c7d7e04ac35e5031328b5e7e8dfc0f4b25a68218bb",
+      "copySnapshot": {
+        "cta": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+            "headline": "УСТАНОВКА HSK AI",
+            "screenCaption": "hskai.app",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "СПРОСИТЕ У ИИ",
+                "motion": "reveal",
+                "syncCueText": "спросите",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "AI",
+                "meaning": "ВАШ ИИ",
+                "motion": "slide",
+                "syncCueText": "ИИ",
+                "transitionStyle": "slide-match",
+                "aiAssistantLogos": true
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "УСТАНОВИТЬ ПРИЛОЖЕНИЕ",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "установить",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "АДРЕС САЙТА",
+                "motion": "slide",
+                "syncCueText": "сайта",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One central brand stage, one word-timed subtitle. On \"спросите\" show the question action, on \"ИИ\" the ChatGPT, Claude and DeepSeek app icons (owner 2026-11-29; logo files only, no copied UI or fake answer), on \"установить\" the HSK AI mark and install cue, and on \"сайта\" show readable hskai.app. No competing overlays, fake AI answer, fake DM, installation guarantee or completed-install animation."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "confusion",
+              "product-search",
+              "product-rows"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "d88e90c33d8a5754b842ab5c75f6a553ca04ca6d62e8da129b09ddce3c0fd0a0",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "В HSK AI есть встроенный словарь с быстрым поиском по иероглифам, пиньиню и переводу.",
+        "hookFormatId": null,
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "06a86c6d74e1d2534c706553e66434de48a202a89ecd0a04e7aaeae5d50515b6"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "xiang-vs-yao-order-20261211-tiktok-cta-v1",
+      "episodeId": "xiang-vs-yao-order-20261211",
+      "date": "2026-12-11",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved tiktok CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-12-08T07:59:10.653Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0020",
+        "cta-correction-0021",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "1e959b7b14adcee684701885ea4a7c3d57c59072d5567ec46ae60a94413bbf2b",
+      "copySnapshot": {
+        "cta": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+            "headline": "УСТАНОВКА HSK AI",
+            "screenCaption": "hskai.app",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "СПРОСИТЕ У ИИ",
+                "motion": "reveal",
+                "syncCueText": "спросите",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "AI",
+                "meaning": "ВАШ ИИ",
+                "motion": "slide",
+                "syncCueText": "ИИ",
+                "transitionStyle": "slide-match",
+                "aiAssistantLogos": true
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "УСТАНОВИТЬ ПРИЛОЖЕНИЕ",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "установить",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "АДРЕС САЙТА",
+                "motion": "slide",
+                "syncCueText": "сайта",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One central brand stage, one word-timed subtitle. On \"спросите\" show the question action, on \"ИИ\" the ChatGPT, Claude and DeepSeek app icons (owner 2026-11-29; logo files only, no copied UI or fake answer), on \"установить\" the HSK AI mark and install cue, and on \"сайта\" show readable hskai.app. No competing overlays, fake AI answer, fake DM, installation guarantee or completed-install animation."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 32
+          }
+        ]
+      },
+      "placementHash": "f3907cabbb98ba8fe99ff2a2917147736cffc5a190632bea6225038a98a8184a",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Разница между 想 (хотелось бы) и 要 (заказываю / нужно)",
+        "hookFormatId": "question",
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "9bcff2ac1ed97410452ee483c69081fd9b7d5d4d3caf1d78876b0e783087612b",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "xiang-vs-yao-order-20261211-threads-cta-v1",
+      "episodeId": "xiang-vs-yao-order-20261211",
+      "date": "2026-12-11",
+      "formatId": "threads-post-text-link",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved threads CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "threads-post-text-link-v1",
+      "registeredAt": "2026-12-08T07:59:36.704Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "5090a6d81e2f7349e13c9a46f59f3527af6a69b1685543943a5ef211d5a8da47",
+      "copySnapshot": {
+        "cta": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
+            "headline": "HSK AI",
+            "screenCaption": "Ссылка в описании к видео",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "HSK",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "ССЫЛКА В ОПИСАНИИ",
+                "motion": "slide",
+                "syncCueText": "описании",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One central stage with HSK AI logo on the spoken HSK cue; on описании show the single label ССЫЛКА В ОПИСАНИИ. Actual clickable URL belongs in post text. No simulated Threads UI, taps, DM, profile or installation claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 32
+          }
+        ]
+      },
+      "placementHash": "f3907cabbb98ba8fe99ff2a2917147736cffc5a190632bea6225038a98a8184a",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Разница между 想 (хотелось бы) и 要 (заказываю / нужно)",
+        "hookFormatId": "question",
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "9bcff2ac1ed97410452ee483c69081fd9b7d5d4d3caf1d78876b0e783087612b",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "xiang-vs-yao-order-20261211-instagram-cta-v1",
+      "episodeId": "xiang-vs-yao-order-20261211",
+      "date": "2026-12-11",
+      "formatId": "instagram-hsk-keyword-dm",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-shared-private-message-v1",
+      "keyword": "HSK",
+      "hypothesis": "Bind the owner-approved instagram CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "instagram-hsk-keyword-dm-v1",
+      "registeredAt": "2026-12-08T08:09:13.754Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "43e3d0f84729dc98d1afbcc99731324510ec2f3838ff9a872f0e25662263a9ac",
+      "copySnapshot": {
+        "cta": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+            "headline": "HSK → ЛИЧНЫЕ СООБЩЕНИЯ",
+            "screenCaption": "HSK → личные сообщения",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "direct-message",
+                "syncCueText": "личные сообщения",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One shared Instagram/Facebook lesson ending. Show only the neutral HSK comment and private-message instruction at the exact spoken cues. No platform logo, named messaging service, fake UI, delivery or install demonstration. Review the real frames before approving publication."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 32
+          }
+        ]
+      },
+      "placementHash": "f3907cabbb98ba8fe99ff2a2917147736cffc5a190632bea6225038a98a8184a",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Разница между 想 (хотелось бы) и 要 (заказываю / нужно)",
+        "hookFormatId": "question",
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "9bcff2ac1ed97410452ee483c69081fd9b7d5d4d3caf1d78876b0e783087612b",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "xiang-vs-yao-order-20261211-facebook-shared-cta-v1",
+      "episodeId": "xiang-vs-yao-order-20261211",
+      "date": "2026-12-11",
+      "formatId": "instagram-hsk-keyword-dm",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-shared-private-message-v1",
+      "keyword": "HSK",
+      "hypothesis": "Same verified shared creative, separate Facebook publication and native observations; no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "instagram-hsk-keyword-dm-v1-facebook",
+      "registeredAt": "2026-12-08T08:13:36.069Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "43e3d0f84729dc98d1afbcc99731324510ec2f3838ff9a872f0e25662263a9ac",
+      "copySnapshot": {
+        "cta": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+            "headline": "HSK → ЛИЧНЫЕ СООБЩЕНИЯ",
+            "screenCaption": "HSK → личные сообщения",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "direct-message",
+                "syncCueText": "личные сообщения",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One shared Instagram/Facebook lesson ending. Show only the neutral HSK comment and private-message instruction at the exact spoken cues. No platform logo, named messaging service, fake UI, delivery or install demonstration. Review the real frames before approving publication."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 32
+          }
+        ]
+      },
+      "placementHash": "f3907cabbb98ba8fe99ff2a2917147736cffc5a190632bea6225038a98a8184a",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Разница между 想 (хотелось бы) и 要 (заказываю / нужно)",
+        "hookFormatId": "question",
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "9bcff2ac1ed97410452ee483c69081fd9b7d5d4d3caf1d78876b0e783087612b",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
       "evidenceStatus": "unmeasured"
     }
   ],
