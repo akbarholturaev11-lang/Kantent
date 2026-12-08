@@ -55,6 +55,7 @@ await writeJson(filePath,episode); await writeStatus(id,{stage:'voice-script-rea
         path.join(fixture, "node_modules"),
       );
       const calendar = await read(path.join(project, "content/calendar.json"));
+      const igRoute=(await read(path.join(fixture,"content/publication-destinations.json"))).videoDestinations.ru.platforms.instagram;
       const item = calendar.items[0];
       calendar.items = [item];
       const episode = await read(
@@ -398,8 +399,8 @@ await writeJson(filePath,episode); await writeStatus(id,{stage:'voice-script-rea
                   platforms: [
                     {
                       platform: "instagram",
-                      accountId: "ig-test",
-                      accountName: "Test",
+                      accountId: igRoute.verifiedAccountId,
+                      accountName: igRoute.account,
                       caption: "Test caption",
                       instagramSettings: {
                         shareToFeed: false,
