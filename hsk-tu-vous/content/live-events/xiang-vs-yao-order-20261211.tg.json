@@ -51,6 +51,14 @@
             "sfx": "pop"
           },
           {
+            "cue": "назди",
+            "set": {
+              "state": "info",
+              "meaning": "дар назди хазина"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "хазина",
             "set": {
               "state": "info",
@@ -476,7 +484,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "8eb29502c0748dfb1654bd97ed8b7fea3140d1adb0ae567b9462776e7a0f0e3a",
+    "trackHash": "2ecabc0fb18e04ae9071b9515bee9d5c991688d89ddd849d537aff7b14914b06",
     "events": [
       {
         "ref": "hook#1",
