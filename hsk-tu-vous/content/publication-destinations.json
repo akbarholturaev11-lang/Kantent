@@ -166,7 +166,10 @@
       "preferred": 30,
       "max": 36
     },
-    "source": "Same-platform verified actual published primary RU Expert receipt with exact video hash; no paid generation or second render",
+    "scheduleMode": "independent",
+    "preferredShanghaiTime": "16:00",
+    "reservations": [],
+    "source": "Exact approved and rendered RU Expert video with a separate account reservation and fresh Zernio calendar readback; reuse the video without requiring a primary post",
     "platforms": {
       "instagram": {
         "account": "@kh.akbarjonn",
@@ -183,6 +186,6 @@
         "zernioPublishingAuthorized": true
       }
     },
-    "notes": "Separate account-only destinations, not additional render variants or normal video/news targets. GitHub Actions run 47561114654 verified both exact active accounts with ZERNIO_EXPERT_API_KEY. Exact owner preview, actual primary publication, 24–36 hour delay, existing Expert global gates and trusted-main dispatch remain mandatory. No actual scheduling while PR is draft."
+    "notes": "Separate account-only destinations, not additional render variants or normal video/news targets. GitHub Actions run 47561114654 verified both exact active accounts with ZERNIO_EXPERT_API_KEY. Expert-only independent calendar. Exact owner preview, fresh account readback, duplicate prevention, existing Expert gates and trusted-main dispatch remain mandatory. Historical delay settings are legacy only."
   }
 }

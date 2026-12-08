@@ -133,7 +133,7 @@ export function reviewedCoverIdentity(root,id,language,platform) {
  * Existing owner approval/dispatch gates still apply; no new scheduler. */
 export function expertDuplicateProposals({records,config,now=Date.now()}){
  const out=[];
- if(!Array.isArray(records)||config?.language!=="ru"||config.contentType!=="expert")return out;
+ if(!Array.isArray(records)||config?.language!=="ru"||config.contentType!=="expert"||config.scheduleMode==="independent")return out;
  for(const primary of records){
    const spec=config.platforms?.[primary.platform];
    if(!spec||primary.content?.type!=="expert"||primary.content.language!=="ru"||primary.status!=="published"||
