@@ -4898,6 +4898,176 @@
         "localRequestId": "d64d9fc07b23b0f68a958fcc",
         "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46"
       }
+    },
+    {
+      "content": {
+        "id": "shenme-vs-zenme-taxi-20261209",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "b8b8a1a1b57e358c48ab5724834a5f3af724090d4c53c6a28efa6e24aef37040"
+      },
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai-app",
+      "zernioPostId": "6b183374ca78ae6c871cdfae",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "c6857a64c5e4213736da94c9ce49b694b13258341d9436119bf6a36077f993e8",
+      "approvedVideoSha256": "c6857a64c5e4213736da94c9ce49b694b13258341d9436119bf6a36077f993e8",
+      "approvedAt": "2026-12-08T16:40:51.409Z",
+      "verifiedAt": "2026-12-08T16:42:30.129Z",
+      "scheduledFor": "2026-12-09T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "shenme-vs-zenme-taxi-20261209-youtube-cta-v1",
+      "postPreviewSha256": "467e7121797a053b3d5b336c0a5918d70484018c4c006da50c3f582d8c764a49",
+      "coverSha256": "0a57456a4c3921cada7957914e8db3a2bbcdeee87b3c4d45394f9cb748ed1a44",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "shenme-vs-zenme-taxi-20261209-ru-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Хочешь спросить «как доехать», а говоришь 什么? Таксист тебя не поймёт.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "c86cc10b34b81d95eee866f91039824b65c563dc45bf9d30fd522681c62a89e4",
+        "discoveryFormatId": "real-life-conflict",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "problem-fix"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "381898fe0f289642ac193072",
+        "sourceCommit": "bc4f0a536c6960428e8456685d32dec4d30fb178"
+      }
+    },
+    {
+      "content": {
+        "id": "shenme-vs-zenme-taxi-20261209",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "b8b8a1a1b57e358c48ab5724834a5f3af724090d4c53c6a28efa6e24aef37040"
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16327a2845fbdb07e5ccb",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b1833e3eb57a976f2ad0cbe",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "8e093be78fe3a7f5094acb8b82e1a5ccac84eb0d7ac7a736e53a0ad1a2f0fca1",
+      "approvedVideoSha256": "8e093be78fe3a7f5094acb8b82e1a5ccac84eb0d7ac7a736e53a0ad1a2f0fca1",
+      "approvedAt": "2026-12-08T16:42:57.992Z",
+      "verifiedAt": "2026-12-08T16:44:21.755Z",
+      "scheduledFor": "2026-12-09T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "shenme-vs-zenme-taxi-20261209-tiktok-cta-v4",
+      "postPreviewSha256": "b238da674c9eec516094db2e3d87d47fe41864b673a6974af9be7dd97ac1bf9c",
+      "coverSha256": "0a57456a4c3921cada7957914e8db3a2bbcdeee87b3c4d45394f9cb748ed1a44",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "shenme-vs-zenme-taxi-20261209-ru-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Хочешь спросить «как доехать», а говоришь 什么? Таксист тебя не поймёт.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "976c2cd3fccc07fa63053cab7210f4a4774c4a9e5de2e8f750341b2f8880e44e",
+        "discoveryFormatId": "real-life-conflict",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "problem-fix"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "4805e9134c40aaba7e25078a",
+        "sourceCommit": "bc4f0a536c6960428e8456685d32dec4d30fb178"
+      }
+    },
+    {
+      "content": {
+        "id": "dictionary-search-menu-20261210",
+        "type": "advertisement",
+        "language": "ru",
+        "sourceHash": "1aaa0dba62636f6f739c0c8e00baad888076667d62cfb56af98606de840a9119"
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16327a2845fbdb07e5ccb",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b1834b16ca5fffeb073ea39",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "851fba2624327bbd27e0320d65f82314160a5a89d4e1c865d9026499bdb77d7f",
+      "approvedVideoSha256": "851fba2624327bbd27e0320d65f82314160a5a89d4e1c865d9026499bdb77d7f",
+      "approvedAt": "2026-12-08T16:46:19.515Z",
+      "verifiedAt": "2026-12-08T16:47:46.308Z",
+      "scheduledFor": "2026-12-10T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "dictionary-search-menu-20261210-tiktok-cta-v3",
+      "postPreviewSha256": "303d74c31cbe8704022af8b55c3063fba760a6880b59d9abef1c662cbe6bbfb4",
+      "coverSha256": "4f70820f04f002b9be0eff2dc3daee58412f9b856f6c0bcfb79fcf24141eeb64",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Представь: смотришь на китайское меню — слово знакомое, а смысл вылетел. Открываешь HSK AI.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "7524314498374cb7247dddc1d67709e6c954b4b71da04d650433c622ba1eb4ae"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "7a1ec508a384fdbd9805b392",
+        "sourceCommit": "bc4f0a536c6960428e8456685d32dec4d30fb178"
+      }
+    },
+    {
+      "content": {
+        "id": "dictionary-search-menu-20261210",
+        "type": "advertisement",
+        "language": "ru",
+        "sourceHash": "1aaa0dba62636f6f739c0c8e00baad888076667d62cfb56af98606de840a9119"
+      },
+      "platform": "facebook",
+      "accountId": "6b145428ebb2edc0b5789da6",
+      "accountUsername": "HSK AI",
+      "zernioPostId": "6b183539d4659b6ed534affc",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "41066335205a9bc7c8d8575a3d0305fa52da0eeaf598e5aabe9018c5289123a6",
+      "approvedVideoSha256": "41066335205a9bc7c8d8575a3d0305fa52da0eeaf598e5aabe9018c5289123a6",
+      "approvedAt": "2026-12-08T16:48:37.922Z",
+      "verifiedAt": "2026-12-08T16:50:02.811Z",
+      "scheduledFor": "2026-12-10T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "dictionary-search-menu-20261210-ru-cta-v3",
+      "postPreviewSha256": "6122f9b5ec37e5088cf69ce64a3891ef03c3d53545fc699e018d3a5f993a459c",
+      "coverSha256": "4f70820f04f002b9be0eff2dc3daee58412f9b856f6c0bcfb79fcf24141eeb64",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Представь: смотришь на китайское меню — слово знакомое, а смысл вылетел. Открываешь HSK AI.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "698a208ac9a667cc72156690e11c49e80eeba0ee8403fe1355b884279b946f24"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "1fa3e83d51f9b80d212e14f1",
+        "sourceCommit": "bc4f0a536c6960428e8456685d32dec4d30fb178"
+      }
     }
   ]
 }
