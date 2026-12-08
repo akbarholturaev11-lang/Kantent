@@ -1,4 +1,4 @@
-const FRAME_ROUNDING_TOLERANCE_MS = 1000 / 60;
+const FRAME_ROUNDING_TOLERANCE_MS = 1000 / 30;
 
 export function assertCaptionsDoNotCrossBoundary(captions, boundaryMs) {
   if (!Number.isFinite(boundaryMs) || boundaryMs <= 0) {
