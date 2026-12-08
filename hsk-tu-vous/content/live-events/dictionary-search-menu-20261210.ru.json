@@ -86,6 +86,14 @@
         },
         "steps": [
           {
+            "cue": "оттенок",
+            "set": {
+              "state": "wrong",
+              "meaning": "оттенок не находится"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "находится",
             "set": {
               "state": "missing-x"
@@ -309,7 +317,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "591ed339e6733cd80c243b0c6a84ad84cf40f29405b23221825ca2ed789765f7",
+    "trackHash": "c6f6c7ec583d99d7b0e487fa20b4e0ed83ad7c6fa7f48941bad2f49d6e7f21a7",
     "events": [
       {
         "ref": "opening#1",
