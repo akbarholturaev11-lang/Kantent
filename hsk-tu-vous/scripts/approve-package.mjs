@@ -12,7 +12,7 @@ import {
   readJson,
   PROJECT_ROOT,
 } from "./lib.mjs";
-import { validatePublicationSchedule, validatePublicationTarget } from "./publication-policy.mjs";
+import { APPROVED_PUBLICATION_PLATFORMS, validatePublicationSchedule, validatePublicationTarget } from "./publication-policy.mjs";
 import { requirePlatformPackage,noCtaExportIdentity } from "./platform-exports.mjs";
 import { ctaFreeEpisode } from "./cta-endings.mjs";
 import {requireExpertPublicationGate,assertExpertPublicationIntent,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
@@ -37,7 +37,7 @@ if (
   publicationIntent.timezone !== "Asia/Shanghai" ||
   !Array.isArray(publicationIntent.platforms) ||
   publicationIntent.platforms.length < 1 ||
-  publicationIntent.platforms.length > (expertId?5:2)
+  publicationIntent.platforms.length > APPROVED_PUBLICATION_PLATFORMS.length
 )
   throw new Error("Zernio publication intent maydoni noto‘g‘ri.");
 const selectedPlatforms = new Set();
@@ -68,7 +68,6 @@ const duplicateOnly=duplicateTargets.length>0;
 if(duplicateOnly&&(!expert||duplicateTargets.length!==publicationIntent.platforms.length))
   throw Error("Expert secondary accounts require a separate exact format-4 preview; do not mix with primary approval");
 for(const target of publicationIntent.platforms){
-  if(!duplicateOnly && target.platform!=="threads" && !(language==="ru"&&target.platform==="facebook"))continue;
   const route=zernioTargetAccount(language,target.platform,{},target.accountId);
   assertZernioPublishingAuthorized(language,target.platform,route.accountId);
   if(route.expectedUsername.replace(/^@/,"").toLowerCase()!==target.accountName.replace(/^@/,"").toLowerCase())
