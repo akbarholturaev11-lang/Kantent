@@ -76,7 +76,7 @@ for(const target of publicationIntent.platforms){
 if(expert)requireExpertPublicationGate((await readJson(path.join(PROJECT_ROOT,"content/creative-formats.json"))).expertPolicy);
 const ctaValidation = expert?null:await requireCurrentCta(episode);
 const noCtaIdentity = ctaFree?noCtaExportIdentity(episode):null;
-if (!episode.learningFactSources?.length) {
+if (episode.kind !== "advertisement" && !episode.learningFactSources?.length) {
   throw new Error(
     "Перед одобрением добавьте learningFactSources с URL и датой проверки для китайских учебных фактов. Плановые referenceFacts сами по себе не являются проверкой.",
   );
