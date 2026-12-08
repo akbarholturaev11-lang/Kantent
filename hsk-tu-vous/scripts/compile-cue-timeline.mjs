@@ -28,7 +28,7 @@ export function compileCueTimeline(episode, {
   const liveEventLang = episode.languageCode === "tg-TJ" ? "tg" : "ru";
   const hasLiveEventSpec = fs.existsSync(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url));
   const expertPolicy=episode.motionDesignStyle==="expert-editorial-v1" && !hasLiveEventSpec ? JSON.parse(fs.readFileSync(new URL("../content/visual-system.json",import.meta.url),"utf8")).expertPresentation : undefined;
-  const expert = compileExpertShots(episode,expertPolicy,fps);
+  const expert = hasLiveEventSpec ? null : compileExpertShots(episode,expertPolicy,fps);
   const motion = compileMotionDesignTimeline(episode, presentationPolicy);
   const promo = compilePromoTimeline(episode, fps);
   const wordCues = structuredClone(episode.captions ?? []);
