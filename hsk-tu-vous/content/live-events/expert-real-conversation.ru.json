@@ -116,8 +116,19 @@
         "headline": "Десятки слов в тетради",
         "caption": false,
         "stage": {
-          "type": "book",
-          "chars": [
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ],
+          "notes": [
             "词",
             "卡",
             "学",
@@ -128,7 +139,12 @@
           {
             "cue": "карточки",
             "set": {
-              "state": "wrong"
+              "marks": {
+                "writer": "?"
+              },
+              "moods": {
+                "writer": "wrong"
+              }
             },
             "sfx": "impact"
           }
@@ -140,15 +156,34 @@
         "headline": "В кафе — ни одной фразы",
         "caption": false,
         "stage": {
-          "type": "object",
-          "kind": "cup",
-          "state": "confused"
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register",
+            "cup"
+          ]
         },
         "steps": [
           {
             "cue": "фразы",
             "set": {
-              "state": "wrong"
+              "marks": {
+                "customer": "?"
+              },
+              "moods": {
+                "customer": "wrong",
+                "staff": "talk"
+              }
             },
             "sfx": "impact"
           }
@@ -160,10 +195,10 @@
         "headline": "Узнать ≠ произнести",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "认 · 说",
-          "pinyin": "rèn · shuō",
-          "meaning": "узнать · сказать"
+          "type": "object",
+          "kind": "book",
+          "label": "учебник",
+          "state": "confused"
         },
         "steps": [
           {
@@ -231,14 +266,43 @@
         "headline": "Скажи его хотя бы раз",
         "caption": false,
         "stage": {
-          "type": "object",
-          "kind": "shop"
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "打包！",
+              "pinyin": "dǎbāo!",
+              "sub": "с собой!"
+            }
+          ],
+          "count": 0
         },
         "steps": [
           {
             "cue": "кассе",
             "set": {
-              "state": "correct"
+              "count": 1,
+              "marks": {
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "correct",
+                "customer": "proud"
+              }
             },
             "sfx": "chime"
           }
@@ -287,22 +351,16 @@
         "headline": "Завтра без учебника",
         "caption": false,
         "stage": {
-          "type": "progress",
-          "label": "Вспомни слово",
-          "items": [
-            "打包",
-            "换一下"
-          ]
+          "type": "object",
+          "kind": "book",
+          "label": "без учебника",
+          "state": "correct"
         },
         "steps": [
           {
             "cue": "учебника",
             "set": {
-              "items": [
-                "打包",
-                "换一下",
-                "✓"
-              ]
+              "state": "correct"
             },
             "sfx": "chime"
           }

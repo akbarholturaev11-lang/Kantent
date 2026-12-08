@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-conversation-fear",
+  "language": "ru-RU",
+  "lessonTextHash": "e780ba07cfeb8ff784d5ee2f919b9e56d96f3db6053942323ee9124ab5cc81c8",
+  "cover": {
+    "kicker": "Убираем языковой барьер",
+    "title": "ОДИН ВОПРОС В ДЕНЬ",
+    "hanzi": [
+      "开",
+      "口"
+    ],
+    "mood": "green",
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "speech"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Дома",
+        "mood": "red",
+        "headline": "Дома говоришь — перед китайцем ступор?",
+        "highlight": "молчишь",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "local"
+            },
+            {
+              "id": "panda",
+              "slot": "visitor"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "молчишь",
+            "set": {
+              "marks": {
+                "visitor": "?"
+              },
+              "moods": {
+                "visitor": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Когда",
+        "mood": "dark",
+        "headline": "Дома легко — вживую всё забывается",
+        "highlight": "ступор",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 1,
+          "items": [
+            {
+              "icon": "book",
+              "label": "дома легко"
+            },
+            {
+              "icon": "cross",
+              "label": "ступор"
+            },
+            {
+              "icon": "speech",
+              "label": "живой опыт"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "ступор",
+            "set": {
+              "count": 2
+            },
+            "sfx": "impact"
+          },
+          {
+            "cue": "безопасно",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Не",
+        "mood": "blue",
+        "headline": "Задавай 1 простой вопрос каждый день",
+        "highlight": "один",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "这个多少钱？",
+              "pinyin": "zhège duōshao qián?",
+              "sub": "сколько это стоит?"
+            }
+          ],
+          "count": 0,
+          "items": [
+            "register"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "вопрос",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "выходу",
+            "set": {
+              "moods": {
+                "staff": "talk",
+                "customer": "talk"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "требуй",
+        "mood": "warm",
+        "headline": "Пойми общий смысл — не каждое слово",
+        "highlight": "по смыслу",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "count": 1,
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "这个多少钱？",
+              "pinyin": "zhège duōshao qián?",
+              "sub": "сколько стоит?"
+            },
+            {
+              "side": "right",
+              "cast": "crane",
+              "mood": "correct",
+              "text": "十块。",
+              "pinyin": "Shí kuài.",
+              "sub": "10 юаней"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "смыслу",
+            "set": {
+              "count": 2,
+              "marks": {
+                "customer": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Через",
+        "mood": "green",
+        "headline": "Через неделю страх станет привычкой",
+        "highlight": "привычке",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "7 дней без страха",
+          "items": [
+            "День 1",
+            "День 3",
+            "День 7 ✓"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "привычке",
+            "set": {
+              "items": [
+                "День 1 ✓",
+                "День 3 ✓",
+                "День 7 ✓"
+              ]
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        }
+      }
+    ]
+  }
+}
