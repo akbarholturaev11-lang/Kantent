@@ -112,14 +112,6 @@
               "meaningTone": "info"
             },
             "sfx": "pop"
-          },
-          {
-            "cue": "твёрдый",
-            "set": {
-              "state": "info",
-              "meaning": "а на кассе → 要"
-            },
-            "sfx": "pop"
           }
         ]
       },
@@ -504,7 +496,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "1ee75b4bbd339705ed93c9acdc963941865dbf0936d0df84b1457232a40993e3",
+    "trackHash": "9003b6a3babc72d6d93db6ab66cee2f39e97101e788073c8ce0bc23769eae1e7",
     "events": [
       {
         "ref": "hook#1",

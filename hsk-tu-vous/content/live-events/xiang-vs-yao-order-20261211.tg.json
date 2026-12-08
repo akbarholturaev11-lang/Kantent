@@ -112,14 +112,6 @@
               "meaningTone": "info"
             },
             "sfx": "pop"
-          },
-          {
-            "cue": "қатъӣ",
-            "set": {
-              "state": "info",
-              "meaning": "аммо дар хазина → 要"
-            },
-            "sfx": "pop"
           }
         ]
       },
@@ -476,7 +468,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "53e870ef82567946334b89f642ab42dc9d3e600c528af5cf501c18ad1293148c",
+    "trackHash": "c4930188f56f060237ef3e348349ded33838557b939a55e89cc685a9fa1d0fd9",
     "events": [
       {
         "ref": "hook#1",

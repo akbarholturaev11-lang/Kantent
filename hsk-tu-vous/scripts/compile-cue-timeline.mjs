@@ -29,7 +29,7 @@ export function compileCueTimeline(episode, {
   const hasLiveEventSpec = fs.existsSync(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url));
   const expertPolicy=episode.motionDesignStyle==="expert-editorial-v1" && !hasLiveEventSpec ? JSON.parse(fs.readFileSync(new URL("../content/visual-system.json",import.meta.url),"utf8")).expertPresentation : undefined;
   const expert = hasLiveEventSpec ? null : compileExpertShots(episode,expertPolicy,fps);
-  const motion = compileMotionDesignTimeline(episode, presentationPolicy);
+  const motion = compileMotionDesignTimeline(episode, presentationPolicy, { skipVisualHold: hasLiveEventSpec });
   const promo = compilePromoTimeline(episode, fps);
   const wordCues = structuredClone(episode.captions ?? []);
   const motionByScene = new Map((motion?.scenes ?? []).map((scene) => [scene.sceneId, scene]));

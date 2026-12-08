@@ -42,6 +42,14 @@
         },
         "steps": [
           {
+            "cue": "слово",
+            "set": {
+              "state": "info",
+              "meaning": "слово знакомое..."
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "знакомое",
             "set": {
               "state": "wrong",
@@ -301,7 +309,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "c505062c2b3e44726a8dfc867a518215d343b3bbbb4926cce8dcb47df48302a8",
+    "trackHash": "591ed339e6733cd80c243b0c6a84ad84cf40f29405b23221825ca2ed789765f7",
     "events": [
       {
         "ref": "opening#1",

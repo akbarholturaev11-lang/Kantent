@@ -206,6 +206,13 @@
                 ]
               },
               "sfx": "chime"
+            },
+            {
+              "cue": "вақте",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "pop"
             }
           ],
           "cast": {
@@ -309,7 +316,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "755e9418c877b83b2b2d1c7db9c0c7b8b0e063a0139b8484480fea5ffc017d6b",
+    "trackHash": "7fef10b8d63182b014657d5e203530883091510e945abd7b8d060214c87fe742",
     "events": [
       {
         "ref": "opening#1",
