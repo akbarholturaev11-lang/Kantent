@@ -108,6 +108,13 @@
         },
         "steps": [
           {
+            "cue": "памяти",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "речь",
             "set": {
               "state": "wrong"
