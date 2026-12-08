@@ -4596,6 +4596,308 @@
         "localRequestId": "6ae38f5c35725d8848839f80",
         "sourceCommit": "93ebd647f913776acead53888187c51811e3da1f"
       }
+    },
+    {
+      "content": {
+        "id": "shenme-vs-zenme-taxi-20261209",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "b8b8a1a1b57e358c48ab5724834a5f3af724090d4c53c6a28efa6e24aef37040"
+      },
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b18250427b57f3c7cb88c1d",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "3a55955b9840c0ad64cf300a93ab37e96a20c7d188ad0ec8acbeb6428eb636a4",
+      "approvedVideoSha256": "3a55955b9840c0ad64cf300a93ab37e96a20c7d188ad0ec8acbeb6428eb636a4",
+      "approvedAt": "2026-12-08T15:38:53.015Z",
+      "verifiedAt": "2026-12-08T15:40:53.506Z",
+      "scheduledFor": "2026-12-09T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "shenme-vs-zenme-taxi-20261209-instagram-cta-v3",
+      "postPreviewSha256": "ee043ad1e88c0e7c1f56e96fd4514447b5de438a52ed51187de3522612550954",
+      "coverSha256": "0a57456a4c3921cada7957914e8db3a2bbcdeee87b3c4d45394f9cb748ed1a44",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "shenme-vs-zenme-taxi-20261209-ru-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Хочешь спросить «как доехать», а говоришь 什么? Таксист тебя не поймёт.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "eb788ce62cd08245475e0502e87459ae2fc37c1a8314c59c0c4e4ca136f7fe98",
+        "discoveryFormatId": "real-life-conflict",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "problem-fix"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "4d83b0a4d08ac93d6654984e",
+        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46"
+      }
+    },
+    {
+      "content": {
+        "id": "shenme-vs-zenme-taxi-20261209",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "b8b8a1a1b57e358c48ab5724834a5f3af724090d4c53c6a28efa6e24aef37040"
+      },
+      "platform": "facebook",
+      "accountId": "6b145428ebb2edc0b5789da6",
+      "accountUsername": "HSK AI",
+      "zernioPostId": "6b18260c52c3835c2a638d4d",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "3a55955b9840c0ad64cf300a93ab37e96a20c7d188ad0ec8acbeb6428eb636a4",
+      "approvedVideoSha256": "3a55955b9840c0ad64cf300a93ab37e96a20c7d188ad0ec8acbeb6428eb636a4",
+      "approvedAt": "2026-12-08T15:43:30.496Z",
+      "verifiedAt": "2026-12-08T15:45:18.810Z",
+      "scheduledFor": "2026-12-09T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "shenme-vs-zenme-taxi-20261209-facebook-shared-cta-v1",
+      "postPreviewSha256": "db4a889765626d6b47df47d621e178ca57279ba97f8e485262d6e6fb4adee9f1",
+      "coverSha256": "0a57456a4c3921cada7957914e8db3a2bbcdeee87b3c4d45394f9cb748ed1a44",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "shenme-vs-zenme-taxi-20261209-ru-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Хочешь спросить «как доехать», а говоришь 什么? Таксист тебя не поймёт.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "eb788ce62cd08245475e0502e87459ae2fc37c1a8314c59c0c4e4ca136f7fe98",
+        "discoveryFormatId": "real-life-conflict",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "problem-fix"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "50d25a3173e809981e3323ab",
+        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46"
+      }
+    },
+    {
+      "content": {
+        "id": "dictionary-search-menu-20261210",
+        "type": "advertisement",
+        "language": "ru",
+        "sourceHash": "1aaa0dba62636f6f739c0c8e00baad888076667d62cfb56af98606de840a9119"
+      },
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b1826c09fc89882e9db8cec",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "41066335205a9bc7c8d8575a3d0305fa52da0eeaf598e5aabe9018c5289123a6",
+      "approvedVideoSha256": "41066335205a9bc7c8d8575a3d0305fa52da0eeaf598e5aabe9018c5289123a6",
+      "approvedAt": "2026-12-08T15:46:57.334Z",
+      "verifiedAt": "2026-12-08T15:48:17.596Z",
+      "scheduledFor": "2026-12-10T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "dictionary-search-menu-20261210-ru-cta-v3",
+      "postPreviewSha256": "72e2e60aeb92ac7ef5dc27ac09e5dadaa4f2d05b2238ed347a62ac6ab7fef8d0",
+      "coverSha256": "4f70820f04f002b9be0eff2dc3daee58412f9b856f6c0bcfb79fcf24141eeb64",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Представь: смотришь на китайское меню — слово знакомое, а смысл вылетел. Открываешь HSK AI.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "698a208ac9a667cc72156690e11c49e80eeba0ee8403fe1355b884279b946f24"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "cc9c0cf00a8451bc8afc91ef",
+        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46"
+      }
+    },
+    {
+      "content": {
+        "id": "dictionary-search-menu-20261210",
+        "type": "advertisement",
+        "language": "ru",
+        "sourceHash": "1aaa0dba62636f6f739c0c8e00baad888076667d62cfb56af98606de840a9119"
+      },
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai-app",
+      "zernioPostId": "6b1827459941bdf0f2e3fc6d",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "41066335205a9bc7c8d8575a3d0305fa52da0eeaf598e5aabe9018c5289123a6",
+      "approvedVideoSha256": "41066335205a9bc7c8d8575a3d0305fa52da0eeaf598e5aabe9018c5289123a6",
+      "approvedAt": "2026-12-08T15:48:41.198Z",
+      "verifiedAt": "2026-12-08T15:50:31.500Z",
+      "scheduledFor": "2026-12-10T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "dictionary-search-menu-20261210-ru-cta-v3",
+      "postPreviewSha256": "6c3084733fc75aee92941ba71065e8d52e2708d518f67614b882ce9ae56b265f",
+      "coverSha256": "4f70820f04f002b9be0eff2dc3daee58412f9b856f6c0bcfb79fcf24141eeb64",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Представь: смотришь на китайское меню — слово знакомое, а смысл вылетел. Открываешь HSK AI.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "698a208ac9a667cc72156690e11c49e80eeba0ee8403fe1355b884279b946f24"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "8b362778b768169c661b2966",
+        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46"
+      }
+    },
+    {
+      "content": {
+        "id": "xiang-vs-yao-order-20261211",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "d7a96e5ee0bd6f6a843028fb61980de2db22296c5c44d5c8f3482d454c7b48ee"
+      },
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "accountUsername": "hskai-app",
+      "zernioPostId": "6b18316e6000656df328c4d1",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "8446f633246269a3359a78f2464472f9da87b1287b67b97f391d35a0108f3f43",
+      "approvedVideoSha256": "8446f633246269a3359a78f2464472f9da87b1287b67b97f391d35a0108f3f43",
+      "approvedAt": "2026-12-08T16:32:04.981Z",
+      "verifiedAt": "2026-12-08T16:33:52.190Z",
+      "scheduledFor": "2026-12-11T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "xiang-vs-yao-order-20261211-youtube-cta-v1",
+      "postPreviewSha256": "4742591ad5d02d018f6c9042e063690e0e774cafa324b6f9295180f778584021",
+      "coverSha256": "f913cbebbaba81450cdc611f5b5ee8d9d6a9aec924cb48f7ac9fd43229b241e1",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "xiang-vs-yao-order-20261211-ru-hook-v1",
+        "hookFormat": "question",
+        "hookText": "Оба слова значат «хочу» — 想 и 要. Но на кассе в кафе между ними огромная разница.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "078439dc44ac26b10ba8649a70a203f18e1557a46957bdbde5e793723d97e1a3",
+        "discoveryFormatId": "quick-challenge",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "problem-fix"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "5b6bb520842a5e37d1740bfc",
+        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46"
+      }
+    },
+    {
+      "content": {
+        "id": "xiang-vs-yao-order-20261211",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "d7a96e5ee0bd6f6a843028fb61980de2db22296c5c44d5c8f3482d454c7b48ee"
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16327a2845fbdb07e5ccb",
+      "accountUsername": "hskai.app",
+      "zernioPostId": "6b1831ee2b2f70ef39298875",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "342566aa565ff21158a6341f2629a73ca1af22c8d22dc3d0df7fce65c32746f3",
+      "approvedVideoSha256": "342566aa565ff21158a6341f2629a73ca1af22c8d22dc3d0df7fce65c32746f3",
+      "approvedAt": "2026-12-08T16:34:19.237Z",
+      "verifiedAt": "2026-12-08T16:36:00.797Z",
+      "scheduledFor": "2026-12-11T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "xiang-vs-yao-order-20261211-tiktok-cta-v2",
+      "postPreviewSha256": "3abdb4bf280034e543cef615c9290a9b413f6668c2b426a109f7397747b5e9dc",
+      "coverSha256": "f913cbebbaba81450cdc611f5b5ee8d9d6a9aec924cb48f7ac9fd43229b241e1",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "xiang-vs-yao-order-20261211-ru-hook-v1",
+        "hookFormat": "question",
+        "hookText": "Оба слова значат «хочу» — 想 и 要. Но на кассе в кафе между ними огромная разница.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "17cf493a59b090dc8badd20ca174f678b7eddd10b5e3832ed5c0b29b3417078f",
+        "discoveryFormatId": "quick-challenge",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "problem-fix"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "bbc4cc35231e4dd4b47aeda4",
+        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46"
+      }
+    },
+    {
+      "content": {
+        "id": "xiang-vs-yao-order-20261211",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "d7a96e5ee0bd6f6a843028fb61980de2db22296c5c44d5c8f3482d454c7b48ee"
+      },
+      "platform": "facebook",
+      "accountId": "6b145428ebb2edc0b5789da6",
+      "accountUsername": "HSK AI",
+      "zernioPostId": "6b1832610a94411e7edebcb2",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "15d43620b21dbde7946fb0c259c25bb19b0dc818a13a32c5359b1ea7e0dc56fa",
+      "approvedVideoSha256": "15d43620b21dbde7946fb0c259c25bb19b0dc818a13a32c5359b1ea7e0dc56fa",
+      "approvedAt": "2026-12-08T16:36:26.132Z",
+      "verifiedAt": "2026-12-08T16:37:55.554Z",
+      "scheduledFor": "2026-12-11T21:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "xiang-vs-yao-order-20261211-facebook-shared-cta-v1",
+      "postPreviewSha256": "2c0c27e386c3fb1907baeab7e14e6db280b8349f5cc5281efc3983d10f7fe4b4",
+      "coverSha256": "f913cbebbaba81450cdc611f5b5ee8d9d6a9aec924cb48f7ac9fd43229b241e1",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "xiang-vs-yao-order-20261211-ru-hook-v1",
+        "hookFormat": "question",
+        "hookText": "Оба слова значат «хочу» — 想 и 要. Но на кассе в кафе между ними огромная разница.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "4a7006a2edc0db060d97187cfeb8a7ec987e9332e1bd7dd0dec3452e322ad229",
+        "discoveryFormatId": "quick-challenge",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "problem-fix"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "d64d9fc07b23b0f68a958fcc",
+        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46"
+      }
     }
   ]
 }
