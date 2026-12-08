@@ -51,21 +51,23 @@ function manualTask(root,id,language,file,target,secondary=false){
   const t={id,language,platform:target.platform,accountId:target.accountId,secondary,mode:intent.mode,approvalFile:path.relative(root,file),approvalSha256:hashFile(file)};
   const spec=currentRoute(root,t);
   if(String(target.accountName).replace(/^@/,"").toLowerCase()!==String(spec.account).replace(/^@/,"").toLowerCase())throw Error("Approved account name changed");
-  const {p,identity}=registered(root,t),approved=a.platformPackages?.[t.platform];
+  const {p,identity,status}=registered(root,t),approved=a.platformPackages?.[t.platform];
+  if(a.contentHash!==status.contentHash)throw Error("Saved approval is for a different base review");
   if(!approved||["videoSha256","coverSha256","contentHash"].some(k=>approved[k]!==p[k])||(approved.postSha256&&approved.postSha256!==identity.postSha256))throw Error("Approved media no longer matches review");
   return {...t,identity,post:approvedDetails(intent,target,reviewedCoverIdentity(root,id,language,t.platform))};
 }
 function selectManual(root,id,language,secondary){
-  const dir=packageDir(root,id,language,"instagram");
+  const dir=packageDir(root,id,language,"instagram"),tasks=[],errors=[];
+  const add=(file,target)=>{try{tasks.push(manualTask(root,id,language,file,target,secondary));}catch(e){errors.push({target:id+"/"+language+"/"+target.platform,status:"blocked",error:String(e.message).slice(0,300)});}};
   if(!secondary){
     const file=path.join(dir,"approval.json"),a=readJson(file);
     if(!Array.isArray(a.publicationIntent?.platforms)||!a.publicationIntent.platforms.length)throw Error("No approved targets");
-    return a.publicationIntent.platforms.map(t=>manualTask(root,id,language,file,t));
+    for(const t of a.publicationIntent.platforms)add(file,t);
+    return {tasks,errors};
   }
   const c=config(root,"publication-destinations.json").expertDuplicateDestinations;
   if(c?.language!==language||!id.startsWith("expert-"))throw Error("Not an Expert secondary selection");
   const status=readJson(path.join(dir,"status.json"));
-  const tasks=[];
   for(const [platform,spec] of Object.entries(c.platforms??{})){
     const version=status.platformPackages?.[platform]?.contentVersionId;
     if(!version)continue;
@@ -74,10 +76,10 @@ function selectManual(root,id,language,secondary){
     if(!a)continue;
     const target=a.publicationIntent?.platforms?.find(t=>t.platform===platform&&t.accountId===spec.verifiedAccountId);
     if(!target)throw Error("Invalid saved Expert secondary approval");
-    tasks.push(manualTask(root,id,language,file,target,true));
+    add(file,target);
   }
-  if(!tasks.length)throw Error("No exact Expert secondary approval");
-  return tasks;
+  if(!tasks.length&&!errors.length)throw Error("No exact Expert secondary approval");
+  return {tasks,errors};
 }
 function weeklyTasks(root,date,language,now){
   const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
@@ -107,7 +109,7 @@ export function buildBatch(root,mode,selections,now=new Date()){
     const [id,language,...extra]=input.split(":");
     if(extra.length||!languages.includes(language)||!(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id??"")))throw Error("Invalid selection: "+input);
     try{
-      const part=mode==="weekly-qa-passed"?weeklyTasks(root,id,language,now):{tasks:selectManual(root,id,language,mode==="secondary"),errors:[]};
+      const part=mode==="weekly-qa-passed"?weeklyTasks(root,id,language,now):selectManual(root,id,language,mode==="secondary");
       errors.push(...part.errors);
       for(const t of part.tasks)if(!keys.has(key(t))){keys.add(key(t));tasks.push(t);}
     }catch(e){errors.push({target:input,status:"blocked",error:String(e.message).slice(0,300)});}
@@ -122,7 +124,8 @@ export function priorOutcome(records,t){
   const r=matching[0];
   if(matching.length===1&&r.videoSha256===t.identity.videoSha256&&r.coverSha256===t.identity.coverSha256&&
      r.postPreviewSha256===t.identity.postSha256&&/^[a-f0-9]{24}$/.test(r.zernioPostId??"")&&
-     ["Zernio GET /v1/posts/{id}","Zernio posts_get"].includes(r.resultVerifiedBy)&&["scheduled","published"].includes(r.status))
+     ["Zernio GET /v1/posts/{id}","Zernio posts_get"].includes(r.source?.endpoint??r.resultVerifiedBy)&&Number.isFinite(Date.parse(r.verifiedAt))&&["scheduled","published"].includes(r.status)&&
+     (t.mode==="scheduled"?Date.parse(r.scheduledFor)===Date.parse(t.post.scheduledFor):!r.scheduledFor&&r.status==="published"))
     return {status:r.status,postId:r.zernioPostId,skipped:true};
   throw Error("Existing publication history requires reconciliation; never repost");
 }
@@ -157,6 +160,12 @@ async function dispatch(root,t){
   if(ledger.schemaVersion!==1||!Array.isArray(ledger.records))throw Error("Invalid publication ledger");
   const done=priorOutcome(ledger.records,t);
   if(done)return done;
+  const local=optionalJson(path.join(dir,"publications.json"));
+  if(local){
+    if(local.schemaVersion!==1||!Array.isArray(local.records)||local.records.some(r=>!Array.isArray(r.platforms)))throw Error("Invalid local publication ledger");
+    const prior=priorOutcome(local.records.flatMap(r=>r.platforms.map(p=>({...p,content:p.contentIdentity}))),t);
+    if(prior)return prior;
+  }
   const reconcile=priorAttempt(dir,t);
   if(!reconcile)ensureSharedApproval(root,t,dir,p);
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),"hsk-publication-"));
