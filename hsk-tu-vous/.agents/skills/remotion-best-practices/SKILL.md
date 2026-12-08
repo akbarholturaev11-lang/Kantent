@@ -240,7 +240,7 @@ At 30 fps, `--frame=30` is the one-second mark (`--frame` is zero-based).
 
 ## Captions
 
-For captions, read [./rules/subtitles.md](./rules/subtitles.md) for data format only. Inside HSK AI, preserve the project's existing word-level MP3/VTT/SRT importer and `content/visual-system.json` style. Do NOT follow optional Whisper transcription or default TikTok caption coloring/installation examples.
+For captions, read [./rules/subtitles.md](./rules/subtitles.md) for data format only. Inside HSK AI, preserve the project's existing word-level MP3/VTT/SRT importer and `content/visual-system.json` style. Follow the project's approved language-specific STT route in AI_RULES.md and content/SKILLS.md, not the generic transcription setup or default TikTok caption coloring/installation examples.
 
 ## Using FFmpeg
 
@@ -365,4 +365,4 @@ For complex maps with animated routes or flyovers, load the maps rule: [rules/ma
 
 ## Voiceover
 
-The generic [rules/voiceover.md](rules/voiceover.md) uses ElevenLabs as an example and is NOT the HSK AI production pipeline. Here use only the already approved provider/configuration in `content/voice-profile.json` and the importer in `content/WORKFLOW.md`. Do not use ElevenLabs, Whisper or another speech API.
+The generic [rules/voiceover.md](rules/voiceover.md) uses ElevenLabs as an example and is NOT the HSK AI production pipeline. Here use only the selected language/format's approved voice profile, STT route in `AI_RULES.md` and importer in `content/WORKFLOW.md`. Never add an unapproved speech provider or regenerate a good saved take.

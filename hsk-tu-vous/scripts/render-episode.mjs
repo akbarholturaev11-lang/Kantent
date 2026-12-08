@@ -87,7 +87,7 @@ if (episode.audioSrc && episode.voiceProfileId !== voiceProfile.profileId)
   );
 if (!episode.audioSrc)
   throw new Error(
-    "Gemini TTS voice must be generated and imported before Remotion rendering.",
+    "Approved matching voice must be imported before Remotion rendering. Check the selected profile and reuse a valid saved take.",
   );
 if (episode.voiceTextHash !== narrationHash(episode))
   throw new Error(
@@ -101,7 +101,7 @@ if (
   episode.captionSource !== "gemini-word-timestamps"
 ) {
   throw new Error(
-    "Gemini Transcribe word-level captions must be imported before rendering.",
+    "Verified word-level captions must be imported before rendering. Preserve saved audio and recover STT using the approved language/format route.",
   );
 }
 const perWordCueCount = episode.captions.filter(
@@ -109,7 +109,7 @@ const perWordCueCount = episode.captions.filter(
 ).length;
 if (perWordCueCount / episode.captions.length < 0.8) {
   throw new Error(
-    "Gemini word-level caption cues are incomplete; rerun voice generation.",
+    "Verified word-level caption cues are incomplete; diagnose STT/alignment and resume import from saved audio. Do not regenerate a good take.",
   );
 }
 // Verify every spoken action against real Gemini word captions BEFORE writing
