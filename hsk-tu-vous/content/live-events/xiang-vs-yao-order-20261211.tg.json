@@ -193,6 +193,14 @@
         },
         "steps": [
           {
+            "cue": "кардӣ",
+            "set": {
+              "state": "info",
+              "meaning": "интихоб кардӣ?"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "фурӯшанда",
             "set": {
               "state": "info",
@@ -500,7 +508,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "7bffea6ff8f0d0b3e3443949c84144b19ddcc3355a836213409e6684b2d0d64f",
+    "trackHash": "1a09d58a1c49b14e4a4c7949ac76608591261f15ba245543349f491ae6e8a20b",
     "events": [
       {
         "ref": "hook#1",
