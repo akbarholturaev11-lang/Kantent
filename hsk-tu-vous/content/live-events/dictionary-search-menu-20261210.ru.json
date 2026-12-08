@@ -111,6 +111,14 @@
         },
         "steps": [
           {
+            "cue": "пиньиню",
+            "set": {
+              "state": "info",
+              "meaning": "поиск по пиньиню"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "строку",
             "set": {
               "state": "correct",
@@ -140,6 +148,14 @@
           }
         },
         "steps": [
+          {
+            "cue": "пиньинь",
+            "set": {
+              "state": "info",
+              "meaning": "точный пиньинь"
+            },
+            "sfx": "pop"
+          },
           {
             "cue": "вкладок",
             "set": {
@@ -285,7 +301,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "3b50999bbf1620021674b6299d8871dfc2fdc9eb93a16cc91393a72394f5142f",
+    "trackHash": "6c55da15f977aecd8e30964248ec0b6d4a5fe3aeb06732bdd5d5f64210916ceb",
     "events": [
       {
         "ref": "opening#1",

@@ -111,6 +111,14 @@
         },
         "steps": [
           {
+            "cue": "пинйин",
+            "set": {
+              "state": "info",
+              "meaning": "ҷустуҷӯ бо пинйин"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "сатри",
             "set": {
               "state": "correct",
@@ -140,6 +148,14 @@
           }
         },
         "steps": [
+          {
+            "cue": "пинйини",
+            "set": {
+              "state": "info",
+              "meaning": "пинйини дақиқ"
+            },
+            "sfx": "pop"
+          },
           {
             "cue": "зиёдатӣ",
             "set": {
@@ -285,7 +301,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "b5456624fe50dd6b872b6d0f3548791074f068c5a0b2ffbf19aa9a61d4e0d577",
+    "trackHash": "c7e766cfe65d1166b9fc5290aa1f8988a21fb69cbfd5bd1c85f441230993e8d5",
     "events": [
       {
         "ref": "opening#1",

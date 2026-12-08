@@ -43,10 +43,26 @@
         },
         "steps": [
           {
+            "cue": "мехоҳам",
+            "set": {
+              "state": "info",
+              "meaning": "ду феъл: 想 ва 要"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "хазина",
             "set": {
               "state": "info",
               "meaning": "фарқ ҳангоми фармоиш"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "калон",
+            "set": {
+              "state": "correct",
+              "meaning": "нарм vs қатъӣ"
             },
             "sfx": "pop"
           }
@@ -72,6 +88,14 @@
           "size": 220
         },
         "steps": [
+          {
+            "cue": "хоҳиши",
+            "set": {
+              "state": "info",
+              "meaning": "хоҳиши нарм"
+            },
+            "sfx": "pop"
+          },
           {
             "cue": "мехостам",
             "set": {
@@ -129,11 +153,27 @@
         },
         "steps": [
           {
+            "cue": "фурӯшанда",
+            "set": {
+              "state": "info",
+              "meaning": "фармоиши дақиқ"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "об",
             "set": {
               "state": "correct",
               "meaning": "ба ман як истакон об",
               "meaningTone": "good"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "равшан",
+            "set": {
+              "state": "correct",
+              "meaning": "тез ва равшан"
             },
             "sfx": "pop"
           }
@@ -420,7 +460,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "4a06b0147a4bf52c1e543bd4244e421f47be44b792c9c70125c377a9dc190243",
+    "trackHash": "47168dabdd7f950341e469397fcd30445544acb845813c912647012871d17085",
     "events": [
       {
         "ref": "hook#1",

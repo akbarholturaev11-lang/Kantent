@@ -43,10 +43,26 @@
         },
         "steps": [
           {
+            "cue": "хочу",
+            "set": {
+              "state": "info",
+              "meaning": "два глагола: 想 и 要"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "кассе",
             "set": {
               "state": "info",
               "meaning": "разница при заказе"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "разница",
+            "set": {
+              "state": "correct",
+              "meaning": "мягко vs чётко"
             },
             "sfx": "pop"
           }
@@ -72,6 +88,14 @@
           "size": 220
         },
         "steps": [
+          {
+            "cue": "желание",
+            "set": {
+              "state": "info",
+              "meaning": "мне бы хотелось"
+            },
+            "sfx": "pop"
+          },
           {
             "cue": "чаю",
             "set": {
@@ -129,11 +153,27 @@
         },
         "steps": [
           {
+            "cue": "бариста",
+            "set": {
+              "state": "info",
+              "meaning": "чёткий заказ на кассе"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "воды",
             "set": {
               "state": "correct",
               "meaning": "мне стакан воды",
               "meaningTone": "good"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "пауз",
+            "set": {
+              "state": "correct",
+              "meaning": "быстро и чётко"
             },
             "sfx": "pop"
           }
@@ -448,7 +488,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "74d50629cbe6685e7193f18c8e4135be0d3d59baf438128fae23a6b4615a4149",
+    "trackHash": "e6ce737a29715c716af8d92a4ae7740c1d84ef7d18e2916c8c648163f5b49119",
     "events": [
       {
         "ref": "hook#1",

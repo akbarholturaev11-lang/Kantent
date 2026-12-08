@@ -42,6 +42,22 @@
         },
         "steps": [
           {
+            "cue": "как",
+            "set": {
+              "state": "info",
+              "meaning": "вопрос «как?»"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "говоришь",
+            "set": {
+              "state": "wrong",
+              "meaning": "ошибка: сказал «что»"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "поймёт",
             "set": {
               "state": "wrong",
@@ -73,11 +89,27 @@
         },
         "steps": [
           {
+            "cue": "Например",
+            "set": {
+              "state": "info",
+              "meaning": "пример: 这是什么"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "это",
             "set": {
               "state": "correct",
               "meaning": "что это?",
               "meaningTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "способ",
+            "set": {
+              "state": "info",
+              "meaning": "если нужен способ →"
             },
             "sfx": "pop"
           }
@@ -130,6 +162,14 @@
           "answer": "怎么去"
         },
         "steps": [
+          {
+            "cue": "вокзала",
+            "set": {
+              "state": "info",
+              "meaning": "вопрос о маршруте"
+            },
+            "sfx": "pop"
+          },
           {
             "cue": "выбирай",
             "set": {
@@ -475,7 +515,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "6358051129c5a6e0896be160964375cd78abc30377e27fb4b6846d663ea6c900",
+    "trackHash": "e6c03cc9f3f4e946ae93b9cb632c38cdfb06bf6a773b7e3b4977c0d1b9635681",
     "events": [
       {
         "ref": "hook#1",

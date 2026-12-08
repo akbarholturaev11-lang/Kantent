@@ -42,6 +42,22 @@
         },
         "steps": [
           {
+            "cue": "чӣ",
+            "set": {
+              "state": "info",
+              "meaning": "саволи «чӣ тавр?»"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "мегӯӣ",
+            "set": {
+              "state": "wrong",
+              "meaning": "хато: «чӣ» гуфтӣ"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "намефаҳмад",
             "set": {
               "state": "wrong",
@@ -73,11 +89,27 @@
         },
         "steps": [
           {
+            "cue": "Масалан",
+            "set": {
+              "state": "info",
+              "meaning": "мисол: 这是什么"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "чист",
             "set": {
               "state": "correct",
               "meaning": "ин чист?",
               "meaningTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "тарзро",
+            "set": {
+              "state": "info",
+              "meaning": "барои роҳ ё тарз →"
             },
             "sfx": "pop"
           }
@@ -130,6 +162,14 @@
           "answer": "怎么去"
         },
         "steps": [
+          {
+            "cue": "истгоҳ",
+            "set": {
+              "state": "info",
+              "meaning": "савол барои роҳ"
+            },
+            "sfx": "pop"
+          },
           {
             "cue": "бигӯ",
             "set": {
@@ -447,7 +487,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "a6bc786ca5eeb0810fb65c40dfbea691744f49d6a914276a3555508ddc4b9c4e",
+    "trackHash": "6c20ca9d01f96fedd582ce296400d706bb7ef79ef2b1e88e29b26a94add1f818",
     "events": [
       {
         "ref": "hook#1",
