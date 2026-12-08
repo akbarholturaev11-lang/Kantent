@@ -1,4 +1,3 @@
-import fs from "node:fs";
 import {ACTION_KINDS, validateActionLesson, validateVisualHold} from "./action-design-plan.mjs";
 // Visual changes are anchored to verified spoken words, never equal scene slices.
 export const MOTION_KINDS = [
@@ -106,7 +105,7 @@ export function resolveMotionBeats(scene, captions, fps = 30, locale = "ru-RU") 
   });
 }
 
-export function compileMotionDesignTimeline(episode, presentationPolicy) {
+export function compileMotionDesignTimeline(episode, presentationPolicy, { skipVisualHold = false } = {}) {
   const scenes = episode.scenes.filter(scene => scene.motionBeats?.length);
   if(!scenes.length && episode.motionDesignStyle!=="explain-actions-v1") return null;
   if(episode.motionDesign!==true || episode.captionSource!=="gemini-word-timestamps" || !episode.captions?.length)
@@ -122,9 +121,7 @@ export function compileMotionDesignTimeline(episode, presentationPolicy) {
     scenes:scenes.map(scene=>{
       const beats=resolveMotionBeats(scene,episode.captions,30,episode.languageCode);
       if(episode.motionDesignStyle==="explain-actions-v1")validateGraphicTrackTiming(scene,beats);
-      const liveEventLang = episode.languageCode === "tg-TJ" ? "tg" : "ru";
-      const hasLiveEventSpec = fs.existsSync(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url));
-      const visualHold = !hasLiveEventSpec && presentationPolicy && episode.motionDesignStyle==="explain-actions-v1" &&
+      const visualHold = !skipVisualHold && presentationPolicy && episode.motionDesignStyle==="explain-actions-v1" &&
         episode.date >= presentationPolicy.visibleStateValidationFromDate
         ? validateVisualHold(scene,beats,presentationPolicy.maximumVisualHoldSec) : undefined;
       return {sceneId:scene.id,beats,...(visualHold ? {visualHold} : {})};

@@ -78,6 +78,14 @@
         },
         "steps": [
           {
+            "cue": "кофтан",
+            "set": {
+              "state": "info",
+              "meaning": "ҷустуҷӯи дароз"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "намешавад",
             "set": {
               "state": "missing-x"
@@ -301,7 +309,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "c7e766cfe65d1166b9fc5290aa1f8988a21fb69cbfd5bd1c85f441230993e8d5",
+    "trackHash": "755e9418c877b83b2b2d1c7db9c0c7b8b0e063a0139b8484480fea5ffc017d6b",
     "events": [
       {
         "ref": "opening#1",

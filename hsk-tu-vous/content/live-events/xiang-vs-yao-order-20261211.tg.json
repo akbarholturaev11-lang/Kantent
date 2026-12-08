@@ -97,11 +97,27 @@
             "sfx": "pop"
           },
           {
+            "cue": "Масалан",
+            "set": {
+              "state": "info",
+              "meaning": "мисол: 我想喝茶"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "мехостам",
             "set": {
               "state": "correct",
               "meaning": "чой нӯшидан мехостам",
               "meaningTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "қатъӣ",
+            "set": {
+              "state": "info",
+              "meaning": "аммо дар хазина → 要"
             },
             "sfx": "pop"
           }
@@ -460,7 +476,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "47168dabdd7f950341e469397fcd30445544acb845813c912647012871d17085",
+    "trackHash": "53e870ef82567946334b89f642ab42dc9d3e600c528af5cf501c18ad1293148c",
     "events": [
       {
         "ref": "hook#1",

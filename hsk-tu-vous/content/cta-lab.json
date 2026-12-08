@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 272,
+  "revision": 274,
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
     "id": "hsk-ai-profile-link-download-v1",
@@ -31981,6 +31981,242 @@
         "voiceProfileId": "ru-gemini-kore-v1",
         "voiceProvider": "gemini-api",
         "nonCtaContentHash": "06a86c6d74e1d2534c706553e66434de48a202a89ecd0a04e7aaeae5d50515b6"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "shenme-vs-zenme-taxi-20261209-youtube-cta-v1",
+      "episodeId": "shenme-vs-zenme-taxi-20261209",
+      "date": "2026-12-09",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved platform CTA visuals to the reviewed shared lesson and existing speech. This baseline registration makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1-youtube",
+      "registeredAt": "2026-12-08T03:13:59.711Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "06da9d7e3eecd09ab2166817f2be1c4d96233a5446ad1a1cf83348f4d4395e74",
+      "copySnapshot": {
+        "cta": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+            "headline": "HSK AI • ЖМИ СЮДА",
+            "screenCaption": "Канал → ссылка → браузер → HSK AI",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "ПОПРОБУЙ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "Попробуй",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "СЮДА",
+                "motion": "slide",
+                "syncCueText": "сюда",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "СЮДА",
+                "screenImage": "cta/youtube-telegram-profile.jpg",
+                "screenImageWidthPx": 1178,
+                "screenImageHeightPx": 1035,
+                "screenHighlight": {
+                  "leftPercent": 3,
+                  "topPercent": 76,
+                  "widthPercent": 94,
+                  "heightPercent": 10
+                },
+                "motion": "slide",
+                "syncCueText": "сюда",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "СЮДА",
+                "screenImage": "cta/youtube-open-link-browser.jpg",
+                "screenImageWidthPx": 1178,
+                "screenImageHeightPx": 2261,
+                "screenHighlight": {
+                  "leftPercent": 2,
+                  "topPercent": 55.5,
+                  "widthPercent": 96,
+                  "heightPercent": 11.5
+                },
+                "motion": "reveal",
+                "syncCueText": "сюда",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "учи",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Owner rule 2026-12-07: this CTA is part of the video and is told with the video's own live events (content/live-events/<id>.<lang>.json#cta, EDITING_SPEC.md#live-event-motion); these beats are registration metadata only. The three spoken «сюда» are made clear by the frames: on «Попробуй» HSK AI enters the video's own situation; on the first «сюда» a large arrow points down-left at the channel name in the Shorts interface; on the second the owner-supplied channel page screenshot with its link ringed and pointed at; on the third the owner-supplied «Открыть с помощью» screenshot with the browser ringed and pointed at; on «учи» the video's character with HSK AI. Arrows and rings only point at real elements; no simulated tap, completed download or website screenshot; everything stays in the safe band."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 32
+          }
+        ]
+      },
+      "placementHash": "f3907cabbb98ba8fe99ff2a2917147736cffc5a190632bea6225038a98a8184a",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Разница между 什么 (что) и 怎么 (как)",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "3230a2f4ed8f98c77299352a30a02595d2d183a93996a20de32fd61e9eb45489",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "xiang-vs-yao-order-20261211-youtube-cta-v1",
+      "episodeId": "xiang-vs-yao-order-20261211",
+      "date": "2026-12-11",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved platform CTA visuals to the reviewed shared lesson and existing speech. This baseline registration makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1-youtube",
+      "registeredAt": "2026-12-08T03:14:17.776Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "06da9d7e3eecd09ab2166817f2be1c4d96233a5446ad1a1cf83348f4d4395e74",
+      "copySnapshot": {
+        "cta": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+            "headline": "HSK AI • ЖМИ СЮДА",
+            "screenCaption": "Канал → ссылка → браузер → HSK AI",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "ПОПРОБУЙ",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "Попробуй",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "СЮДА",
+                "motion": "slide",
+                "syncCueText": "сюда",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "СЮДА",
+                "screenImage": "cta/youtube-telegram-profile.jpg",
+                "screenImageWidthPx": 1178,
+                "screenImageHeightPx": 1035,
+                "screenHighlight": {
+                  "leftPercent": 3,
+                  "topPercent": 76,
+                  "widthPercent": 94,
+                  "heightPercent": 10
+                },
+                "motion": "slide",
+                "syncCueText": "сюда",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "СЮДА",
+                "screenImage": "cta/youtube-open-link-browser.jpg",
+                "screenImageWidthPx": 1178,
+                "screenImageHeightPx": 2261,
+                "screenHighlight": {
+                  "leftPercent": 2,
+                  "topPercent": 55.5,
+                  "widthPercent": 96,
+                  "heightPercent": 11.5
+                },
+                "motion": "reveal",
+                "syncCueText": "сюда",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "учи",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Owner rule 2026-12-07: this CTA is part of the video and is told with the video's own live events (content/live-events/<id>.<lang>.json#cta, EDITING_SPEC.md#live-event-motion); these beats are registration metadata only. The three spoken «сюда» are made clear by the frames: on «Попробуй» HSK AI enters the video's own situation; on the first «сюда» a large arrow points down-left at the channel name in the Shorts interface; on the second the owner-supplied channel page screenshot with its link ringed and pointed at; on the third the owner-supplied «Открыть с помощью» screenshot with the browser ringed and pointed at; on «учи» the video's character with HSK AI. Arrows and rings only point at real elements; no simulated tap, completed download or website screenshot; everything stays in the safe band."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 32
+          }
+        ]
+      },
+      "placementHash": "f3907cabbb98ba8fe99ff2a2917147736cffc5a190632bea6225038a98a8184a",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Разница между 想 (хотелось бы) и 要 (заказываю / нужно)",
+        "hookFormatId": "question",
+        "voiceProfileId": "ru-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "9bcff2ac1ed97410452ee483c69081fd9b7d5d4d3caf1d78876b0e783087612b",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
       },
       "primaryMetric": "profile-link-clickers-per-1000-views",
       "evidenceStatus": "unmeasured"

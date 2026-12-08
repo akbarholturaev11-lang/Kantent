@@ -117,7 +117,9 @@ if (perWordCueCount / episode.captions.length < 0.8) {
 const durationValidation = expert?(()=>{const durationSec=episode.scenes.reduce((sum,s)=>sum+s.durationFrames,0)/30;const targetRangeSec=expertPolicy.durationTargetSec;return {durationSec,targetRangeSec,withinTargetBand:durationSec>=targetRangeSec[0]&&durationSec<=targetRangeSec[1]};})():validateProductionDuration(episode, visualSystem.duration);
 const semanticTimeline = prepareSemanticRender(episode);
 const promoTimeline=compilePromoTimeline(episode);
-const motionTimeline = compileMotionDesignTimeline(episode, visualSystem.lessonPresentation);
+const liveEventLang = episode.languageCode === "tg-TJ" ? "tg" : "ru";
+const hasLiveEventSpec = fs.existsSync(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url));
+const motionTimeline = compileMotionDesignTimeline(episode, visualSystem.lessonPresentation, { skipVisualHold: hasLiveEventSpec });
 const cueTimeline = compileCueTimeline(episode, {
   fps: 30,
   presentationPolicy: visualSystem.lessonPresentation,

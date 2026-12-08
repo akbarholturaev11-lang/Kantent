@@ -111,10 +111,10 @@
         },
         "steps": [
           {
-            "cue": "пиньиню",
+            "cue": "по-русски",
             "set": {
               "state": "info",
-              "meaning": "поиск по пиньиню"
+              "meaning": "поиск по-русски и пиньиню"
             },
             "sfx": "pop"
           },
@@ -301,7 +301,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "6c55da15f977aecd8e30964248ec0b6d4a5fe3aeb06732bdd5d5f64210916ceb",
+    "trackHash": "c505062c2b3e44726a8dfc867a518215d343b3bbbb4926cce8dcb47df48302a8",
     "events": [
       {
         "ref": "opening#1",

@@ -97,11 +97,27 @@
             "sfx": "pop"
           },
           {
+            "cue": "Например",
+            "set": {
+              "state": "info",
+              "meaning": "пример: 我想喝茶"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "чаю",
             "set": {
               "state": "correct",
               "meaning": "я бы выпил чаю",
               "meaningTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "твёрдый",
+            "set": {
+              "state": "info",
+              "meaning": "а на кассе → 要"
             },
             "sfx": "pop"
           }
@@ -488,7 +504,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "e6ce737a29715c716af8d92a4ae7740c1d84ef7d18e2916c8c648163f5b49119",
+    "trackHash": "1ee75b4bbd339705ed93c9acdc963941865dbf0936d0df84b1457232a40993e3",
     "events": [
       {
         "ref": "hook#1",
