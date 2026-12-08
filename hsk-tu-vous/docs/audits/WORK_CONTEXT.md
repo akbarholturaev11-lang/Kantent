@@ -6,6 +6,11 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP — Expert live-event schema regression (2026-12-08)
+- Cause: expanded Expert narration was paired with incompatible flat `events`/`hookLine` draft files instead of the existing scene/cue-bound renderer format. Two CI tests failed on missing narration hash and cover kicker.
+- Remedy: restore canonical scene/cue tracks for `expert-real-conversation` and `expert-textbook-vs-life`, bind exact current narration hashes, and add a regression checking actual Expert source hashes, ordered cues, stage types and cover semantics. Do not change the narration, calendar, published media, or weaken the detail gate.
+- Evidence: exact current `validateLiveEventSource` passed for the three RU Expert tracks before committing. New tracks still require real frame review and hash-bound `detailAudit` by the producing agent; no visual QA or publication claimed. CI must pass before merge.
+
 ### EXP — Expert editorial length caps removed (owner 2026-12-08)
 - Cause: `assertExpertBriefNarration` hard-coded 30 added words and two added scenes; local eligibility also rejected an existing expansion. These were editorial constraints, not actual duration measurement.
 - Remedy in PR #95: remove these caps and repeat-expansion refusal, retain exact current canonical brief matching, useful addition categories, no CTA, protected local-media/sample/receipt checks and exact review/localization hashes. See the Expert section of WORKFLOW.md. Ten longer RU/TG candidates remain in the calendar-linked source pending actual media-owning checkout eligibility and application. Original approved sample and all active episode sources unchanged.

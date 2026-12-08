@@ -1,138 +1,325 @@
 {
   "schemaVersion": 1,
   "episodeId": "expert-real-conversation",
-  "language": "ru",
-  "contentType": "expert",
-  "title": "Слово в разговоре",
-  "hook": "Учишь слова, но не можешь говорить?",
-  "layout": {
-    "canvas": "portrait-1080x1920",
-    "stageZone": "bottom-safe",
-    "captionZone": "center",
-    "maxSimultaneousOverlays": 2
-  },
+  "language": "ru-RU",
+  "lessonTextHash": "66b7a9c7a1bdd231be81554f6259f3205f4eb5a19c7c8c63c3e5edf6fe6e4775",
   "cover": {
-    "hookLine": "Учишь слова, а говорить сложно?",
-    "focusText": "打包 / 换一下",
-    "focusSub": "dǎbāo · huàn yíxià",
-    "layout": "split-mascot-stage",
-    "stage": {
-      "kind": "vocab-card",
-      "word": "打包",
-      "pinyin": "dǎbāo",
-      "translation": "забрать с собой",
-      "badge": "1 слово в деле"
+    "kicker": "Учишь слова, а завтра",
+    "title": "НЕ ВСПОМНИШЬ?",
+    "hanzi": [
+      "打包",
+      "换一下"
+    ],
+    "mood": "red",
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
     },
-    "cast": [
+    "stage": {
+      "type": "object",
+      "kind": "open-book",
+      "chars": [
+        "词",
+        "说",
+        "记",
+        "好"
+      ],
+      "state": "confused"
+    }
+  },
+  "scenes": {
+    "hook": [
       {
-        "asset": "panda-confused",
-        "pose": "thinking"
+        "cue": "Учишь",
+        "mood": "red",
+        "headline": "Знаешь слова, но молчишь?",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "词",
+            "说",
+            "记",
+            "好"
+          ],
+          "state": "confused"
+        },
+        "steps": [
+          {
+            "cue": "говорить",
+            "set": {
+              "state": "missing-x"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
       }
     ],
-    "safeArea": "top-bottom-feed-safe"
-  },
-  "events": [
-    {
-      "id": "evt-hook",
-      "kind": "hook-title",
-      "cueText": "учи́шь слова но",
-      "durationMs": 3200,
-      "headline": "Учишь слова, но не можешь говорить?",
-      "detailAudit": {
-        "ownDetail": "hook-title-card",
-        "whyRelevant": "Opens with the core learner pain point: knowing words passively without speaking"
+    "solution": [
+      {
+        "cue": "Выучи",
+        "mood": "blue",
+        "headline": "Одно новое слово",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "新词",
+          "pinyin": "xīn cí",
+          "meaning": "новое слово"
+        },
+        "steps": [
+          {
+            "cue": "слово",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "используй",
+        "mood": "green",
+        "headline": "Используй в разговоре",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "你好！",
+              "pinyin": "nǐ hǎo",
+              "sub": "начни разговор"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "китайцем",
+            "set": {
+              "count": 1
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Многие",
+        "mood": "dark",
+        "headline": "Десятки слов в тетради",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "词",
+            "卡",
+            "学",
+            "记"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "карточки",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "но в кафе",
+        "mood": "red",
+        "headline": "В кафе — ни одной фразы",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "cup",
+          "state": "confused"
+        },
+        "steps": [
+          {
+            "cue": "фразы",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Причина простая",
+        "mood": "purple",
+        "headline": "Узнать ≠ произнести",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "认 · 说",
+          "pinyin": "rèn · shuō",
+          "meaning": "узнать · сказать"
+        },
+        "steps": [
+          {
+            "cue": "давлением",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ]
       }
-    },
-    {
-      "id": "evt-notebook",
-      "kind": "compare-card",
-      "cueText": "многие записывают десятки",
-      "durationMs": 5500,
-      "leftTitle": "В тетради",
-      "leftBody": "Десятки слов и карточки",
-      "rightTitle": "В кафе",
-      "rightBody": "Пауза и молчание",
-      "detailAudit": {
-        "ownDetail": "notebook-vs-cafe-contrast",
-        "whyRelevant": "Contrasts passive notebook study with freezing in a real cafe or shop"
+    ],
+    "takeaway": [
+      {
+        "cue": "Поэтому",
+        "mood": "dark",
+        "headline": "Не учи целый список",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "一",
+            "词",
+            "用",
+            "说"
+          ]
+        }
+      },
+      {
+        "cue": "Выбери",
+        "mood": "blue",
+        "headline": "Одно слово на день",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "打包",
+          "pinyin": "dǎbāo",
+          "meaning": "забрать с собой"
+        },
+        "steps": [
+          {
+            "cue": "打包",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "или 换一下",
+        "mood": "blue",
+        "headline": "Или: поменять",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "换一下",
+          "pinyin": "huàn yíxià",
+          "meaning": "поменять"
+        }
+      },
+      {
+        "cue": "И поставь",
+        "mood": "green",
+        "headline": "Скажи его хотя бы раз",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "shop"
+        },
+        "steps": [
+          {
+            "cue": "кассе",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Когда собеседник",
+        "mood": "green",
+        "headline": "Тебя поняли",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "打包",
+              "pinyin": "dǎbāo",
+              "sub": "с собой"
+            },
+            {
+              "side": "right",
+              "cast": "dragon",
+              "mood": "talk",
+              "text": "好的",
+              "pinyin": "hǎo de",
+              "sub": "хорошо"
+            }
+          ],
+          "count": 2
+        },
+        "steps": [
+          {
+            "cue": "ответит",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Завтра",
+        "mood": "warm",
+        "headline": "Завтра без учебника",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Вспомни слово",
+          "items": [
+            "打包",
+            "换一下"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "учебника",
+            "set": {
+              "items": [
+                "打包",
+                "换一下",
+                "✓"
+              ]
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Одно слово",
+        "mood": "green",
+        "headline": "Одно слово в деле",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "用",
+          "pinyin": "yòng",
+          "meaning": "используй слово"
+        }
       }
-    },
-    {
-      "id": "evt-brain-habit",
-      "kind": "callout",
-      "cueText": "причина простая мозг",
-      "durationMs": 6000,
-      "title": "Узнаёшь глазами",
-      "subtitle": "Но не достаёшь в живой речи",
-      "detailAudit": {
-        "ownDetail": "passive-recognition-callout",
-        "whyRelevant": "Explains why eye recognition in textbooks fails under real-time speaking pressure"
-      }
-    },
-    {
-      "id": "evt-one-word",
-      "kind": "step-badge",
-      "cueText": "выбери всего одно",
-      "durationMs": 4500,
-      "badge": "Шаг 1",
-      "headline": "Одно слово на день",
-      "detailAudit": {
-        "ownDetail": "single-word-rule",
-        "whyRelevant": "Focuses the learner on choosing just one practical word instead of a long list"
-      }
-    },
-    {
-      "id": "evt-example-dabao",
-      "kind": "vocab-pill",
-      "cueText": "например 打包 dǎbāo",
-      "durationMs": 4800,
-      "hanzi": "打包 / 换一下",
-      "pinyin": "dǎbāo · huàn yíxià",
-      "meaning": "забрать с собой / поменять",
-      "detailAudit": {
-        "ownDetail": "dabao-huanyixia-examples",
-        "whyRelevant": "Shows the exact two real-life Chinese examples spoken in the script"
-      }
-    },
-    {
-      "id": "evt-use-today",
-      "kind": "scene-card",
-      "cueText": "поставь себе цель",
-      "durationMs": 6000,
-      "title": "Скажи хотя бы 1 раз",
-      "bullets": [
-        "На кассе",
-        "В доставке",
-        "В сообщении"
-      ],
-      "detailAudit": {
-        "ownDetail": "real-situation-checklist",
-        "whyRelevant": "Gives three concrete everyday places to use the chosen word immediately"
-      }
-    },
-    {
-      "id": "evt-live-memory",
-      "kind": "callout",
-      "cueText": "когда собеседник поймёт",
-      "durationMs": 5500,
-      "title": "Живой опыт",
-      "subtitle": "Слово закрепляется само",
-      "detailAudit": {
-        "ownDetail": "live-experience-lock",
-        "whyRelevant": "Highlights the moment a native speaker understands and replies"
-      }
-    },
-    {
-      "id": "evt-next-day",
-      "kind": "takeaway-card",
-      "cueText": "завтра попробуй вспомнить",
-      "durationMs": 6500,
-      "headline": "Завтра без учебника",
-      "footer": "1 слово в деле > 20 на бумаге",
-      "detailAudit": {
-        "ownDetail": "next-day-recall-conclusion",
-        "whyRelevant": "Delivers the practical next-day recall test and final takeaway without any CTA"
-      }
-    }
-  ]
+    ]
+  }
 }
