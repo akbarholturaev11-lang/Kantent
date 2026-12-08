@@ -21,7 +21,8 @@
         "x": 0,
         "y": 140,
         "width": 1179,
-        "height": 2250
+        "height": 2250,
+        "sourceWidth": 1179
       }
     }
   },
@@ -118,17 +119,26 @@
         "stage": {
           "type": "screen",
           "image": "promo-captures/hsk-dictionary-20261126.png",
+          "marked": false,
           "crop": {
+            "x": 0,
+            "y": 140,
+            "width": 1179,
+            "height": 2250,
+            "sourceWidth": 1179
+          },
+          "ring": {
             "x": 40,
-            "y": 420,
-            "width": 1090,
-            "height": 1450
+            "y": 310,
+            "width": 1099,
+            "height": 150
           }
         },
         "steps": [
           {
             "cue": "по-русски",
             "set": {
+              "marked": true,
               "state": "info",
               "meaning": "поиск по-русски и пиньиню"
             },
@@ -156,17 +166,26 @@
         "stage": {
           "type": "screen",
           "image": "promo-captures/hsk-dictionary-20261126.png",
+          "marked": false,
           "crop": {
+            "x": 0,
+            "y": 140,
+            "width": 1179,
+            "height": 2250,
+            "sourceWidth": 1179
+          },
+          "ring": {
             "x": 40,
-            "y": 780,
-            "width": 1090,
-            "height": 1450
+            "y": 690,
+            "width": 1099,
+            "height": 740
           }
         },
         "steps": [
           {
             "cue": "пиньинь",
             "set": {
+              "marked": true,
               "state": "info",
               "meaning": "точный пиньинь"
             },
@@ -317,7 +336,7 @@
   ],
   "detailAudit": {
     "auditedBy": "antigravity",
-    "trackHash": "c6f6c7ec583d99d7b0e487fa20b4e0ed83ad7c6fa7f48941bad2f49d6e7f21a7",
+    "trackHash": "75881a87703bed022ba0dfd7d392046023c2dfadfbd4bd14cddb781203f8eac2",
     "events": [
       {
         "ref": "opening#1",
