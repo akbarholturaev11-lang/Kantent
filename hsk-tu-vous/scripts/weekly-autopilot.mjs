@@ -20,7 +20,7 @@ import { addCalendarDays, calendarWeekday, contentTypeOf } from "./content-sched
 import { inspectDraftReadiness } from "./self-improvement-check.mjs";
 import { assignmentFor, readExperimentsIfPresent } from "./experiments.mjs";
 import { readDiscoveryWeek } from "./viral-plan.mjs";
-import {planExpertSlots,reserveExpertSlot} from "./expert-schedule.mjs";
+import {planExpertSlots,reserveExpertSlot,firstBookedTime} from "./expert-schedule.mjs";
 import {assertExpertDuplicateSchedule} from "./expert-publication.mjs";
 import {inspectExpertWeeklyReadiness,splitExpertLanguages} from "./today-formats.mjs";
 import {seriesPartWithoutCta} from "./cta-endings.mjs";
@@ -51,6 +51,11 @@ export function scheduledFor(date, { localTime, timezone }, calendarZone = "Asia
   const sign = off >= 0 ? "+" : "-";
   return `${local.getUTCFullYear()}-${pad(local.getUTCMonth() + 1)}-${pad(local.getUTCDate())}T${pad(local.getUTCHours())}:${pad(local.getUTCMinutes())}:00` +
     `${sign}${pad(Math.floor(Math.abs(off) / 60))}:${pad(Math.abs(off) % 60)}`;
+}
+
+function formatAgnosticTime({ calendar, ledger, item, date, autopilot, language, platform, accountId }) {
+ const preferred=scheduledFor(date,autopilot.publishTimes.default[language]);
+ return accountId?firstBookedTime({calendar,records:ledger,platform,accountId,contentId:item.id,preferred}):preferred;
 }
 
 export function nextWeekStart(today) {
@@ -191,7 +196,7 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
               ...(sharedActive?{requiresSharedExactApprovalArchive:true}:{}),
               stage: sharedActive?(sharedReady?rootStatus.stage:"shared-preview-required"):(tryJson(path.join(dir,"status.json"))?.stage??null),
               video: sharedActive?(sharedReady&&fs.existsSync(path.join(base,"instagram","video.mp4"))):fs.existsSync(path.join(dir,"video.mp4")),
-              scheduledFor: scheduledFor(date, autopilot.publishTimes.default[language]),
+              scheduledFor: formatAgnosticTime({calendar,ledger,item,date,autopilot,language,platform,accountId:spec.verifiedAccountId}),
               coverReady, coverBlocker, coverSha256:scheduled?.coverSha256??null, coverDelivery:scheduled?.coverDelivery??null,
               zernioPostId: scheduled?.zernioPostId ?? null };
           });
@@ -237,7 +242,8 @@ export function postJson({ root = ROOT, date, language, platform }) {
           content_preview_confirmed: true, express_consent_given: true, video_made_with_ai: true, commercialContentType: "none" } }
         : {};
   const coverIdentity = reviewedCoverIdentity(root,item.id,language,platform);
-  return { content, ...settings, ...coverIdentity, scheduledFor: scheduledFor(date, autopilot.publishTimes.default[language]) };
+  const ledger=tryJson(path.join(root,"content","feedback","publications.json"))?.records??[];
+  return { content, ...settings, ...coverIdentity, scheduledFor: formatAgnosticTime({calendar,ledger,item,date,autopilot,language,platform,accountId:spec.verifiedAccountId}) };
 }
 
 /** Build the exact two-target intent for the EXISTING content:approve
@@ -368,7 +374,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       const read=file=>readJson(path.join(ROOT,"content",file));
       const evidence=readJson(path.resolve(evidenceFile));
       const calendar=read("calendar.json");
-      const proposed=reserveExpertSlot({calendar,policy:read("creative-formats.json").expertPolicy,autopilot:read("weekly-autopilot.json"),destinations:read("publication-destinations.json").videoDestinations,languages:read("languages.json").defaultProductionLanguages,dates:[date],ledger:tryJson(path.join(ROOT,"content/feedback/publications.json"))?.records??[],schedule:scheduledFor},{id,date,evidence,ownerWording:evidence.ownerWording});
+      const policy=read("creative-formats.json").expertPolicy;
+      const supported=read("languages.json").defaultProductionLanguages;
+      const languages=policy.calendarPriority==="first-booked"?splitExpertLanguages(ROOT,supported).active:supported;
+      const proposed=reserveExpertSlot({calendar,policy,autopilot:read("weekly-autopilot.json"),destinations:read("publication-destinations.json").videoDestinations,languages,dates:[date],ledger:tryJson(path.join(ROOT,"content/feedback/publications.json"))?.records??[],schedule:scheduledFor},{id,date,evidence,ownerWording:evidence.ownerWording});
       console.log(JSON.stringify(proposed,null,2)); // proposed canonical update only; no writes or provider calls
     } else if(command==="shared-approval-intent"){
       const [date,language]=args;

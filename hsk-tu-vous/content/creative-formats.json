@@ -388,8 +388,8 @@
     ],
     "hookTargetSec": 3,
     "additionalVideosPerDay": 1,
-    "minimumGapHours": 4,
-    "maximumGapHours": 6,
+    "calendarPriority": "first-booked",
+    "preferredShanghaiTime": "16:00",
     "closing": "no-cta",
     "brandMentionOrders": [
       8,
@@ -409,6 +409,6 @@
     },
     "newExperiment": false,
     "autoReplenish": false,
-    "primaryQueuePriority": true
+    "primaryQueuePriority": false
   }
 }
