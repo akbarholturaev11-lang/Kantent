@@ -1,0 +1,2892 @@
+{
+ "$comment": "Frozen real tracks + narration (2026-12-08) for scripts/live-event-scenes.test.mjs. The Antigravity videos are the defects the scene gate must keep stopping; the Dec 7 cafe video is the owner-liked reference. Do not update these to match re-authored tracks: they are evidence.",
+ "cases": [
+  {
+   "id": "shenme-vs-zenme-taxi-20261209",
+   "lang": "ru",
+   "note": "Antigravity 2026-12-08: 5/5 Hanzi/choice cards, no taxi, driver or button drawn; CTA copied from the Dec 7 cafe video (谢/客 tiles, monkey)",
+   "episode": {
+    "id": "shenme-vs-zenme-taxi-20261209",
+    "date": "2026-12-09",
+    "languageCode": "ru-RU",
+    "kind": "lesson",
+    "scenes": [
+     {
+      "id": "hook",
+      "kind": "hook",
+      "narration": "Хочешь спросить «как доехать», а говоришь 什么? Таксист тебя не поймёт."
+     },
+     {
+      "id": "answer",
+      "kind": "answer",
+      "narration": "什么 — это «что?». Например, 这是什么 — «что это?». А если нужен способ или дорога, говори 怎么 — «как?»."
+     },
+     {
+      "id": "practice",
+      "kind": "practice",
+      "narration": "Спрашиваешь у водителя: «как добраться до вокзала?» — выбирай 怎么去. А если видишь незнакомую кнопку, спроси 这是什么."
+     },
+     {
+      "id": "cta",
+      "kind": "cta",
+      "narration": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день."
+     }
+    ]
+   },
+   "plan": {
+    "scenes": {
+     "hook": [
+      {
+       "cue": "Хочешь",
+       "mood": "dark",
+       "headline": "«Как доехать», а говоришь 什么?",
+       "highlight": "什么",
+       "highlightTone": "bad",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "什么?",
+        "pinyin": "shénme?",
+        "size": 250
+       },
+       "steps": [
+        {
+         "cue": "как",
+         "set": {
+          "state": "info",
+          "meaning": "вопрос «как?»"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "говоришь",
+         "set": {
+          "state": "wrong",
+          "meaning": "ошибка: сказал «что»"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "поймёт",
+         "set": {
+          "state": "wrong",
+          "meaning": "что?! (ошибка в такси)",
+          "meaningTone": "bad"
+         },
+         "sfx": "impact"
+        }
+       ],
+       "cast": {
+        "id": "panda",
+        "mood": "wrong"
+       }
+      }
+     ],
+     "answer": [
+      {
+       "cue": "什么",
+       "mood": "blue",
+       "headline": "什么 — это «что?»",
+       "highlight": "что",
+       "highlightTone": "info",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "这是什么",
+        "pinyin": "zhè shì shénme",
+        "size": 220
+       },
+       "steps": [
+        {
+         "cue": "Например",
+         "set": {
+          "state": "info",
+          "meaning": "пример: 这是什么"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "это",
+         "set": {
+          "state": "correct",
+          "meaning": "что это?",
+          "meaningTone": "info"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "способ",
+         "set": {
+          "state": "info",
+          "meaning": "если нужен способ →"
+         },
+         "sfx": "pop"
+        }
+       ]
+      },
+      {
+       "cue": "дорога",
+       "mood": "green",
+       "headline": "Способ или дорога — 怎么",
+       "highlight": "怎么",
+       "highlightTone": "good",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "怎么",
+        "pinyin": "zěnme",
+        "size": 260
+       },
+       "steps": [
+        {
+         "cue": "как",
+         "set": {
+          "state": "correct",
+          "meaning": "как? / каким образом?",
+          "meaningTone": "good"
+         },
+         "sfx": "pop"
+        }
+       ],
+       "cast": {
+        "id": "panda",
+        "mood": "celebrate"
+       }
+      }
+     ],
+     "practice": [
+      {
+       "cue": "Спрашиваешь",
+       "mood": "green",
+       "headline": "Как добраться? — 怎么去",
+       "highlight": "怎么去",
+       "highlightTone": "good",
+       "caption": false,
+       "stage": {
+        "type": "choice",
+        "options": [
+         "什么去",
+         "怎么去"
+        ],
+        "answer": "怎么去"
+       },
+       "steps": [
+        {
+         "cue": "вокзала",
+         "set": {
+          "state": "info",
+          "meaning": "вопрос о маршруте"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "выбирай",
+         "set": {
+          "state": "correct",
+          "meaning": "как добраться?",
+          "meaningTone": "good"
+         },
+         "sfx": "pop"
+        }
+       ]
+      },
+      {
+       "cue": "незнакомую",
+       "mood": "blue",
+       "headline": "Что это? — 这是什么",
+       "highlight": "这是什么",
+       "highlightTone": "info",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "这是什么?",
+        "pinyin": "zhè shì shénme?",
+        "size": 220
+       },
+       "steps": [
+        {
+         "cue": "спроси",
+         "set": {
+          "state": "correct",
+          "meaning": "что это?",
+          "meaningTone": "info"
+         },
+         "sfx": "pop"
+        }
+       ]
+      }
+     ]
+    },
+    "cta": [
+     {
+      "copy": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+      "events": [
+       {
+        "cue": "Попробуй",
+        "mood": "brand",
+        "headline": "Попробуй HSK AI",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "logo",
+         "tiles": [
+          "谢谢",
+          "不客气",
+          "对不起",
+          "没关系"
+         ]
+        },
+        "cast": {
+         "id": "monkey",
+         "mood": "celebrate"
+        }
+       },
+       {
+        "cue": "Жми",
+        "mood": "dark",
+        "headline": "Жми сюда",
+        "highlight": "сюда",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "point",
+         "toward": "bottom-left",
+         "label": "@hskai_app"
+        }
+       },
+       {
+        "cue": "сюда",
+        "occurrence": 2,
+        "mood": "light",
+        "headline": "сюда",
+        "highlight": "сюда",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "screen",
+         "image": "cta/youtube-telegram-profile.jpg",
+         "pointer": true,
+         "marked": true,
+         "crop": {
+          "x": 0,
+          "y": 440,
+          "width": 1178,
+          "height": 595,
+          "sourceWidth": 1178
+         },
+         "ring": {
+          "x": 40,
+          "y": 790,
+          "width": 1090,
+          "height": 85
+         }
+        }
+       },
+       {
+        "cue": "сюда",
+        "mood": "light",
+        "headline": "и сюда",
+        "highlight": "сюда",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "screen",
+         "image": "cta/youtube-open-link-browser.jpg",
+         "pointer": true,
+         "marked": true,
+         "crop": {
+          "x": 0,
+          "y": 1100,
+          "width": 1178,
+          "height": 960,
+          "sourceWidth": 1178
+         },
+         "ring": {
+          "x": 22,
+          "y": 1258,
+          "width": 1134,
+          "height": 248
+         }
+        }
+       },
+       {
+        "cue": "учи",
+        "mood": "green",
+        "headline": "и учи китайский каждый день",
+        "highlight": "каждый день",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+         "type": "progress",
+         "label": "Каждый день",
+         "items": [
+          "谢",
+          "客",
+          "对",
+          "关"
+         ]
+        },
+        "cast": {
+         "id": "monkey",
+         "mood": "proud"
+        }
+       }
+      ]
+     },
+     {
+      "copy": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+      "events": [
+       {
+        "cue": "Просто",
+        "mood": "night",
+        "headline": "Просто спросите у ИИ, которым пользуетесь",
+        "highlight": "ИИ",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+         "type": "icons",
+         "count": 1,
+         "items": [
+          {
+           "icon": "phone",
+           "label": "твой ИИ"
+          },
+          {
+           "icon": "speech",
+           "label": "вопрос"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "спросите",
+          "set": {
+           "count": 2
+          },
+          "sfx": "pop"
+         }
+        ],
+        "cast": {
+         "id": "monkey",
+         "mood": "idle"
+        }
+       },
+       {
+        "cue": "Как",
+        "mood": "dark",
+        "headline": "«Как установить HSK AI с сайта hskai.app?»",
+        "highlight": "hskai.app",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "chat",
+         "count": 0,
+         "typing": true,
+         "messages": [
+          {
+           "side": "right",
+           "text": "hskai.app",
+           "sub": "Как установить HSK AI?"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "сайта",
+          "set": {
+           "count": 1,
+           "typing": false
+          },
+          "sfx": "pop"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "copy": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
+      "events": [
+       {
+        "cue": "Хочешь",
+        "mood": "warm",
+        "headline": "Хочешь учить китайский на таких примерах?",
+        "highlight": "примерах",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "link",
+         "left": {
+          "hanzi": "对不起",
+          "label": "извини"
+         },
+         "right": {
+          "hanzi": "没关系",
+          "label": "ничего"
+         }
+        },
+        "steps": [
+         {
+          "cue": "примерах",
+          "set": {
+           "linked": true
+          },
+          "sfx": "chime"
+         }
+        ]
+       },
+       {
+        "cue": "Ссылка",
+        "mood": "brand",
+        "headline": "Ссылка на HSK AI — в описании к видео",
+        "highlight": "в описании",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "logo",
+         "tiles": [
+          "谢谢",
+          "没关系"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "copy": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+      "events": [
+       {
+        "cue": "Напиши",
+        "mood": "light",
+        "headline": "Напиши «HSK» в комментариях",
+        "highlight": "HSK",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "chat",
+         "count": 0,
+         "typing": true,
+         "messages": [
+          {
+           "side": "right",
+           "text": "HSK",
+           "sub": "комментарий"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "комментариях",
+          "set": {
+           "count": 1,
+           "typing": false
+          },
+          "sfx": "pop"
+         }
+        ],
+        "cast": {
+         "id": "monkey",
+         "mood": "talk"
+        }
+       },
+       {
+        "cue": "мы",
+        "mood": "brand",
+        "headline": "и мы отправим ссылку в личные сообщения",
+        "highlight": "ссылку",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "chat",
+         "count": 0,
+         "typing": true,
+         "messages": [
+          {
+           "side": "left",
+           "text": "HSK AI",
+           "sub": "ссылка на приложение"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "ссылку",
+          "set": {
+           "count": 1,
+           "typing": false
+          },
+          "sfx": "chime"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "shenme-vs-zenme-taxi-20261209",
+   "lang": "tg",
+   "note": "same video, Tajik",
+   "episode": {
+    "id": "shenme-vs-zenme-taxi-20261209",
+    "date": "2026-12-09",
+    "languageCode": "tg-TJ",
+    "kind": "lesson",
+    "scenes": [
+     {
+      "id": "hook",
+      "kind": "hook",
+      "narration": "Мехоҳӣ пурсӣ «чӣ тавр равем», аммо 什么 мегӯӣ? Ронанда туро намефаҳмад."
+     },
+     {
+      "id": "answer",
+      "kind": "answer",
+      "narration": "什么 — ин «чӣ?». Масалан, 这是什么 — «ин чист?». Аммо агар роҳ ё тарзро пурсӣ, 怎么 — «чӣ тавр?» бигӯ."
+     },
+     {
+      "id": "practice",
+      "kind": "practice",
+      "narration": "Аз ронанда мепурсӣ: «то истгоҳ чӣ тавр равем?» — 怎么去 бигӯ. Ва агар тугмаи ношинос бинӣ, 这是什么 пурс."
+     },
+     {
+      "id": "cta",
+      "kind": "cta",
+      "narration": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз."
+     }
+    ]
+   },
+   "plan": {
+    "scenes": {
+     "hook": [
+      {
+       "cue": "Мехоҳӣ",
+       "mood": "dark",
+       "headline": "«Чӣ тавр равем», аммо 什么 мегӯӣ?",
+       "highlight": "什么",
+       "highlightTone": "bad",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "什么?",
+        "pinyin": "shénme?",
+        "size": 250
+       },
+       "steps": [
+        {
+         "cue": "чӣ",
+         "set": {
+          "state": "info",
+          "meaning": "саволи «чӣ тавр?»"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "мегӯӣ",
+         "set": {
+          "state": "wrong",
+          "meaning": "хато: «чӣ» гуфтӣ"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "намефаҳмад",
+         "set": {
+          "state": "wrong",
+          "meaning": "чӣ?! (хато дар таксӣ)",
+          "meaningTone": "bad"
+         },
+         "sfx": "impact"
+        }
+       ],
+       "cast": {
+        "id": "panda",
+        "mood": "wrong"
+       }
+      }
+     ],
+     "answer": [
+      {
+       "cue": "什么",
+       "mood": "blue",
+       "headline": "什么 — ин «чӣ?»",
+       "highlight": "чӣ",
+       "highlightTone": "info",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "这是什么",
+        "pinyin": "zhè shì shénme",
+        "size": 220
+       },
+       "steps": [
+        {
+         "cue": "Масалан",
+         "set": {
+          "state": "info",
+          "meaning": "мисол: 这是什么"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "чист",
+         "set": {
+          "state": "correct",
+          "meaning": "ин чист?",
+          "meaningTone": "info"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "агар",
+         "set": {
+          "state": "info",
+          "meaning": "барои роҳ ё тарз →"
+         },
+         "sfx": "pop"
+        }
+       ]
+      },
+      {
+       "cue": "роҳ",
+       "mood": "green",
+       "headline": "Роҳ ё тарз — 怎么",
+       "highlight": "怎么",
+       "highlightTone": "good",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "怎么",
+        "pinyin": "zěnme",
+        "size": 260
+       },
+       "steps": [
+        {
+         "cue": "тавр",
+         "set": {
+          "state": "correct",
+          "meaning": "чӣ тавр?",
+          "meaningTone": "good"
+         },
+         "sfx": "pop"
+        }
+       ],
+       "cast": {
+        "id": "panda",
+        "mood": "celebrate"
+       }
+      }
+     ],
+     "practice": [
+      {
+       "cue": "ронанда",
+       "mood": "green",
+       "headline": "Чӣ тавр равем? — 怎么去",
+       "highlight": "怎么去",
+       "highlightTone": "good",
+       "caption": false,
+       "stage": {
+        "type": "choice",
+        "options": [
+         "什么去",
+         "怎么去"
+        ],
+        "answer": "怎么去"
+       },
+       "steps": [
+        {
+         "cue": "истгоҳ",
+         "set": {
+          "state": "info",
+          "meaning": "савол барои роҳ"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "бигӯ",
+         "set": {
+          "state": "correct",
+          "meaning": "чӣ тавр равем?",
+          "meaningTone": "good"
+         },
+         "sfx": "pop"
+        }
+       ]
+      },
+      {
+       "cue": "тугмаи",
+       "mood": "blue",
+       "headline": "Ин чист? — 这是什么",
+       "highlight": "这是什么",
+       "highlightTone": "info",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "这是什么?",
+        "pinyin": "zhè shì shénme?",
+        "size": 220
+       },
+       "steps": [
+        {
+         "cue": "пурс",
+         "set": {
+          "state": "correct",
+          "meaning": "ин чист?",
+          "meaningTone": "info"
+         },
+         "sfx": "pop"
+        }
+       ]
+      }
+     ]
+    },
+    "cta": [
+     {
+      "copy": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+      "events": [
+       {
+        "cue": "HSK",
+        "mood": "brand",
+        "headline": "HSK AI-ро санҷ",
+        "highlight": "HSK AI-ро",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "logo",
+         "tiles": [
+          "谢谢",
+          "不客气",
+          "对不起",
+          "没关系"
+         ]
+        },
+        "cast": {
+         "id": "monkey",
+         "mood": "celebrate"
+        }
+       },
+       {
+        "cue": "Ин ҷо",
+        "mood": "dark",
+        "headline": "Ин ҷо пахш кун",
+        "highlight": "Ин ҷо",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "point",
+         "toward": "bottom-left",
+         "label": "@hskai.app-tj"
+        }
+       },
+       {
+        "cue": "ин ҷо",
+        "mood": "light",
+        "headline": "ин ҷо",
+        "highlight": "ин ҷо",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "screen",
+         "image": "cta/youtube-telegram-profile.jpg",
+         "pointer": true,
+         "marked": true,
+         "crop": {
+          "x": 0,
+          "y": 770,
+          "width": 760,
+          "height": 300,
+          "sourceWidth": 1178
+         },
+         "ring": {
+          "x": 40,
+          "y": 790,
+          "width": 700,
+          "height": 85
+         }
+        }
+       },
+       {
+        "cue": "ин ҷо",
+        "mood": "light",
+        "headline": "ва ин ҷо",
+        "highlight": "ин ҷо",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "screen",
+         "image": "cta/youtube-open-link-browser.jpg",
+         "pointer": true,
+         "marked": true,
+         "crop": {
+          "x": 0,
+          "y": 1240,
+          "width": 1178,
+          "height": 560,
+          "sourceWidth": 1178
+         },
+         "ring": {
+          "x": 22,
+          "y": 1258,
+          "width": 1134,
+          "height": 248
+         }
+        }
+       },
+       {
+        "cue": "ҳар",
+        "mood": "green",
+        "headline": "ва ҳар рӯз забони чиниро омӯз",
+        "highlight": "ҳар рӯз",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+         "type": "progress",
+         "label": "Ҳар рӯз",
+         "items": [
+          "谢",
+          "客",
+          "对",
+          "关"
+         ]
+        },
+        "cast": {
+         "id": "monkey",
+         "mood": "proud"
+        }
+       }
+      ]
+     },
+     {
+      "copy": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+      "events": [
+       {
+        "cue": "Танҳо",
+        "mood": "night",
+        "headline": "Танҳо аз зеҳни сунъӣ пурсед",
+        "highlight": "зеҳни сунъӣ",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+         "type": "icons",
+         "count": 1,
+         "items": [
+          {
+           "icon": "phone",
+           "label": "зеҳни сунъӣ"
+          },
+          {
+           "icon": "speech",
+           "label": "савол"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "пурсед",
+          "set": {
+           "count": 2
+          },
+          "sfx": "pop"
+         }
+        ],
+        "cast": {
+         "id": "monkey",
+         "mood": "idle"
+        }
+       },
+       {
+        "cue": "Чӣ",
+        "mood": "dark",
+        "headline": "«Чӣ тавр HSK AI-ро аз hskai.app насб кунам?»",
+        "highlight": "hskai.app",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "chat",
+         "count": 0,
+         "typing": true,
+         "messages": [
+          {
+           "side": "right",
+           "text": "hskai.app",
+           "sub": "HSK AI-ро чӣ тавр насб кунам?"
+          },
+          {
+           "side": "left",
+           "cast": "monkey",
+           "mood": "talk",
+           "text": "hskai.app",
+           "sub": "Сайти расмии HSK AI"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "HSK",
+          "set": {
+           "count": 1,
+           "typing": false
+          },
+          "sfx": "pop"
+         },
+         {
+          "cue": "сайти",
+          "set": {
+           "typing": true
+          }
+         },
+         {
+          "cue": "насб",
+          "set": {
+           "count": 2,
+           "typing": false
+          },
+          "sfx": "chime"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "copy": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
+      "events": [
+       {
+        "cue": "Дар",
+        "mood": "light",
+        "headline": "Дар комментария «HSK» навис",
+        "highlight": "HSK",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "chat",
+         "count": 0,
+         "typing": true,
+         "messages": [
+          {
+           "side": "right",
+           "text": "HSK",
+           "sub": "комментария"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "HSK",
+          "set": {
+           "count": 1,
+           "typing": false
+          },
+          "sfx": "pop"
+         }
+        ],
+        "cast": {
+         "id": "monkey",
+         "mood": "talk"
+        }
+       },
+       {
+        "cue": "ссылкаи",
+        "mood": "brand",
+        "headline": "ссылкаи барномаро ба личка мефиристем",
+        "highlight": "личка",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "chat",
+         "count": 0,
+         "typing": true,
+         "messages": [
+          {
+           "side": "left",
+           "text": "HSK AI",
+           "sub": "ссылкаи барнома"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "личка",
+          "set": {
+           "count": 1,
+           "typing": false
+          },
+          "sfx": "chime"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "xiang-vs-yao-order-20261211",
+   "lang": "ru",
+   "note": "Antigravity 2026-12-08: 4/4 text cards, no cash desk, tea or cup drawn; CTA copied from the Dec 7 cafe video",
+   "episode": {
+    "id": "xiang-vs-yao-order-20261211",
+    "date": "2026-12-11",
+    "languageCode": "ru-RU",
+    "kind": "lesson",
+    "scenes": [
+     {
+      "id": "hook",
+      "kind": "hook",
+      "narration": "Оба слова значат «хочу» — 想 и 要. Но на кассе в кафе между ними огромная разница."
+     },
+     {
+      "id": "answer",
+      "kind": "answer",
+      "narration": "想 — это мягкое желание: «мне бы хотелось». Например, 我想喝茶 — «я бы выпил чаю». А 要 — твёрдый заказ на кассе."
+     },
+     {
+      "id": "practice",
+      "kind": "practice",
+      "narration": "Уже решил, что берёшь? Скажи бариста: 我要一杯水 — «мне стакан воды». Быстро, чётко и без лишних пауз."
+     },
+     {
+      "id": "cta",
+      "kind": "cta",
+      "narration": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день."
+     }
+    ]
+   },
+   "plan": {
+    "scenes": {
+     "hook": [
+      {
+       "cue": "Оба",
+       "mood": "dark",
+       "headline": "想 и 要: в чём разница на кассе?",
+       "highlight": "огромная",
+       "highlightTone": "info",
+       "caption": false,
+       "stage": {
+        "type": "choice",
+        "options": [
+         "想",
+         "要"
+        ],
+        "answer": "要"
+       },
+       "steps": [
+        {
+         "cue": "хочу",
+         "set": {
+          "state": "info",
+          "meaning": "два глагола: 想 и 要"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "кассе",
+         "set": {
+          "state": "info",
+          "meaning": "разница при заказе"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "разница",
+         "set": {
+          "state": "correct",
+          "meaning": "мягко vs чётко"
+         },
+         "sfx": "pop"
+        }
+       ],
+       "cast": {
+        "id": "panda",
+        "mood": "idle"
+       }
+      }
+     ],
+     "answer": [
+      {
+       "cue": "想",
+       "mood": "blue",
+       "headline": "想 — мягкое «хотелось бы»",
+       "highlight": "хотелось",
+       "highlightTone": "info",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "我想喝茶",
+        "pinyin": "wǒ xiǎng hē chá",
+        "size": 220
+       },
+       "steps": [
+        {
+         "cue": "желание",
+         "set": {
+          "state": "info",
+          "meaning": "мне бы хотелось"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "Например",
+         "set": {
+          "state": "info",
+          "meaning": "пример: 我想喝茶"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "чаю",
+         "set": {
+          "state": "correct",
+          "meaning": "я бы выпил чаю",
+          "meaningTone": "info"
+         },
+         "sfx": "pop"
+        }
+       ]
+      },
+      {
+       "cue": "твёрдый",
+       "mood": "green",
+       "headline": "要 — твёрдый заказ на кассе",
+       "highlight": "заказ",
+       "highlightTone": "good",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "要",
+        "pinyin": "yào",
+        "size": 260
+       },
+       "steps": [
+        {
+         "cue": "кассе",
+         "set": {
+          "state": "correct",
+          "meaning": "беру / мне нужно",
+          "meaningTone": "good"
+         },
+         "sfx": "pop"
+        }
+       ],
+       "cast": {
+        "id": "panda",
+        "mood": "celebrate"
+       }
+      }
+     ],
+     "practice": [
+      {
+       "cue": "Уже",
+       "mood": "green",
+       "headline": "Заказ: 我要一杯水",
+       "highlight": "我要一杯水",
+       "highlightTone": "good",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "我要一杯水",
+        "pinyin": "wǒ yào yì bēi shuǐ",
+        "size": 210
+       },
+       "steps": [
+        {
+         "cue": "бариста",
+         "set": {
+          "state": "info",
+          "meaning": "чёткий заказ на кассе"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "воды",
+         "set": {
+          "state": "correct",
+          "meaning": "мне стакан воды",
+          "meaningTone": "good"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "пауз",
+         "set": {
+          "state": "correct",
+          "meaning": "быстро и чётко"
+         },
+         "sfx": "pop"
+        }
+       ]
+      }
+     ]
+    },
+    "cta": [
+     {
+      "copy": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+      "events": [
+       {
+        "cue": "Попробуй",
+        "mood": "brand",
+        "headline": "Попробуй HSK AI",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "logo",
+         "tiles": [
+          "谢谢",
+          "不客气",
+          "对不起",
+          "没关系"
+         ]
+        },
+        "cast": {
+         "id": "monkey",
+         "mood": "celebrate"
+        }
+       },
+       {
+        "cue": "Жми",
+        "mood": "dark",
+        "headline": "Жми сюда",
+        "highlight": "сюда",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "point",
+         "toward": "bottom-left",
+         "label": "@hskai_app"
+        }
+       },
+       {
+        "cue": "сюда",
+        "occurrence": 2,
+        "mood": "light",
+        "headline": "сюда",
+        "highlight": "сюда",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "screen",
+         "image": "cta/youtube-telegram-profile.jpg",
+         "pointer": true,
+         "marked": true,
+         "crop": {
+          "x": 0,
+          "y": 440,
+          "width": 1178,
+          "height": 595,
+          "sourceWidth": 1178
+         },
+         "ring": {
+          "x": 40,
+          "y": 790,
+          "width": 1090,
+          "height": 85
+         }
+        }
+       },
+       {
+        "cue": "сюда",
+        "mood": "light",
+        "headline": "и сюда",
+        "highlight": "сюда",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "screen",
+         "image": "cta/youtube-open-link-browser.jpg",
+         "pointer": true,
+         "marked": true,
+         "crop": {
+          "x": 0,
+          "y": 1100,
+          "width": 1178,
+          "height": 960,
+          "sourceWidth": 1178
+         },
+         "ring": {
+          "x": 22,
+          "y": 1258,
+          "width": 1134,
+          "height": 248
+         }
+        }
+       },
+       {
+        "cue": "учи",
+        "mood": "green",
+        "headline": "и учи китайский каждый день",
+        "highlight": "каждый день",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+         "type": "progress",
+         "label": "Каждый день",
+         "items": [
+          "谢",
+          "客",
+          "对",
+          "关"
+         ]
+        },
+        "cast": {
+         "id": "monkey",
+         "mood": "proud"
+        }
+       }
+      ]
+     },
+     {
+      "copy": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+      "events": [
+       {
+        "cue": "Просто",
+        "mood": "night",
+        "headline": "Просто спросите у ИИ, которым пользуетесь",
+        "highlight": "ИИ",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+         "type": "icons",
+         "count": 1,
+         "items": [
+          {
+           "icon": "phone",
+           "label": "твой ИИ"
+          },
+          {
+           "icon": "speech",
+           "label": "вопрос"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "спросите",
+          "set": {
+           "count": 2
+          },
+          "sfx": "pop"
+         }
+        ],
+        "cast": {
+         "id": "monkey",
+         "mood": "idle"
+        }
+       },
+       {
+        "cue": "Как",
+        "mood": "dark",
+        "headline": "«Как установить HSK AI с сайта hskai.app?»",
+        "highlight": "hskai.app",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "chat",
+         "count": 0,
+         "typing": true,
+         "messages": [
+          {
+           "side": "right",
+           "text": "hskai.app",
+           "sub": "Как установить HSK AI?"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "сайта",
+          "set": {
+           "count": 1,
+           "typing": false
+          },
+          "sfx": "pop"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "copy": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
+      "events": [
+       {
+        "cue": "Хочешь",
+        "mood": "warm",
+        "headline": "Хочешь учить китайский на таких примерах?",
+        "highlight": "примерах",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "link",
+         "left": {
+          "hanzi": "对不起",
+          "label": "извини"
+         },
+         "right": {
+          "hanzi": "没关系",
+          "label": "ничего"
+         }
+        },
+        "steps": [
+         {
+          "cue": "примерах",
+          "set": {
+           "linked": true
+          },
+          "sfx": "chime"
+         }
+        ]
+       },
+       {
+        "cue": "Ссылка",
+        "mood": "brand",
+        "headline": "Ссылка на HSK AI — в описании к видео",
+        "highlight": "в описании",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "logo",
+         "tiles": [
+          "谢谢",
+          "没关系"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "copy": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+      "events": [
+       {
+        "cue": "Напиши",
+        "mood": "light",
+        "headline": "Напиши «HSK» в комментариях",
+        "highlight": "HSK",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "chat",
+         "count": 0,
+         "typing": true,
+         "messages": [
+          {
+           "side": "right",
+           "text": "HSK",
+           "sub": "комментарий"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "комментариях",
+          "set": {
+           "count": 1,
+           "typing": false
+          },
+          "sfx": "pop"
+         }
+        ],
+        "cast": {
+         "id": "monkey",
+         "mood": "talk"
+        }
+       },
+       {
+        "cue": "мы",
+        "mood": "brand",
+        "headline": "и мы отправим ссылку в личные сообщения",
+        "highlight": "ссылку",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "chat",
+         "count": 0,
+         "typing": true,
+         "messages": [
+          {
+           "side": "left",
+           "text": "HSK AI",
+           "sub": "ссылка на приложение"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "ссылку",
+          "set": {
+           "count": 1,
+           "typing": false
+          },
+          "sfx": "chime"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "dictionary-search-menu-20261210",
+   "lang": "ru",
+   "note": "Antigravity 2026-12-08: a Chinese menu shown as a 菜单? card; CTA tiles 鸟哭亮过 copied from the Dec 8 video; same screen twice",
+   "episode": {
+    "id": "dictionary-search-menu-20261210",
+    "date": "2026-12-10",
+    "languageCode": "ru-RU",
+    "kind": "advertisement",
+    "scenes": [
+     {
+      "id": "opening",
+      "kind": "hook",
+      "narration": "Представь: смотришь на китайское меню — слово знакомое, а смысл вылетел. Открываешь HSK AI."
+     },
+     {
+      "id": "confusion",
+      "kind": "context",
+      "narration": "Листать общий переводчик долго, а нужный оттенок слова так и не находится."
+     },
+     {
+      "id": "product-search",
+      "kind": "context",
+      "narration": "В HSK AI вводишь иероглиф, пиньинь или слово по-русски — и сразу видишь нужную строку."
+     },
+     {
+      "id": "product-rows",
+      "kind": "context",
+      "narration": "Рядом сразу иероглифы, точный пиньинь и перевод — без лишних вкладок."
+     },
+     {
+      "id": "cta",
+      "kind": "cta",
+      "narration": "HSK AI — китайский, когда он нужен."
+     }
+    ]
+   },
+   "plan": {
+    "scenes": {
+     "opening": [
+      {
+       "cue": "Представь",
+       "mood": "dark",
+       "headline": "Слово в меню вылетело из головы?",
+       "highlight": "вылетело",
+       "highlightTone": "bad",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "菜单?",
+        "pinyin": "càidān · меню",
+        "size": 240
+       },
+       "steps": [
+        {
+         "cue": "слово",
+         "set": {
+          "state": "info",
+          "meaning": "слово знакомое..."
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "знакомое",
+         "set": {
+          "state": "wrong",
+          "meaning": "смысл вылетел"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "HSK",
+         "set": {
+          "state": "info",
+          "meaning": "открываешь HSK AI"
+         },
+         "sfx": "pop"
+        }
+       ],
+       "cast": {
+        "id": "panda",
+        "mood": "idle"
+       }
+      }
+     ],
+     "confusion": [
+      {
+       "cue": "Листать",
+       "mood": "red",
+       "headline": "Общий переводчик не помогает",
+       "highlight": "долго",
+       "highlightTone": "bad",
+       "caption": false,
+       "stage": {
+        "type": "object",
+        "kind": "book"
+       },
+       "steps": [
+        {
+         "cue": "оттенок",
+         "set": {
+          "state": "wrong",
+          "meaning": "оттенок не находится"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "находится",
+         "set": {
+          "state": "missing-x"
+         },
+         "sfx": "impact"
+        }
+       ],
+       "cast": {
+        "id": "panda",
+        "mood": "wrong"
+       }
+      }
+     ],
+     "product-search": [
+      {
+       "cue": "иероглиф",
+       "mood": "blue",
+       "headline": "Поиск по иероглифу и пиньиню",
+       "highlight": "строку",
+       "highlightTone": "info",
+       "caption": false,
+       "stage": {
+        "type": "screen",
+        "image": "promo-captures/hsk-dictionary-20261126.png",
+        "marked": false,
+        "crop": {
+         "x": 0,
+         "y": 140,
+         "width": 1179,
+         "height": 2250,
+         "sourceWidth": 1179
+        },
+        "ring": {
+         "x": 40,
+         "y": 310,
+         "width": 1099,
+         "height": 150
+        }
+       },
+       "steps": [
+        {
+         "cue": "по-русски",
+         "set": {
+          "marked": true,
+          "state": "info",
+          "meaning": "поиск по-русски и пиньиню"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "строку",
+         "set": {
+          "state": "correct",
+          "meaning": "мгновенный фильтр"
+         },
+         "sfx": "pop"
+        }
+       ]
+      }
+     ],
+     "product-rows": [
+      {
+       "cue": "Рядом",
+       "mood": "green",
+       "headline": "Ханьцзы, пиньинь и перевод",
+       "highlight": "перевод",
+       "highlightTone": "good",
+       "caption": false,
+       "stage": {
+        "type": "screen",
+        "image": "promo-captures/hsk-dictionary-20261126.png",
+        "marked": false,
+        "crop": {
+         "x": 0,
+         "y": 140,
+         "width": 1179,
+         "height": 2250,
+         "sourceWidth": 1179
+        },
+        "ring": {
+         "x": 40,
+         "y": 690,
+         "width": 1099,
+         "height": 740
+        }
+       },
+       "steps": [
+        {
+         "cue": "пиньинь",
+         "set": {
+          "marked": true,
+          "state": "info",
+          "meaning": "точный пиньинь"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "вкладок",
+         "set": {
+          "state": "correct",
+          "meaning": "всё на одном экране"
+         },
+         "sfx": "pop"
+        }
+       ],
+       "cast": {
+        "id": "panda",
+        "mood": "celebrate"
+       }
+      }
+     ]
+    },
+    "cta": [
+     {
+      "copy": "HSK AI — китайский, когда он нужен.",
+      "events": [
+       {
+        "cue": "HSK",
+        "mood": "brand",
+        "headline": "HSK AI — китайский, когда нужен",
+        "highlight": "HSK",
+        "caption": false,
+        "stage": {
+         "type": "logo",
+         "tiles": []
+        },
+        "steps": [
+         {
+          "cue": "нужен",
+          "set": {
+           "tiles": [
+            "鸟",
+            "哭",
+            "亮",
+            "过"
+           ]
+          },
+          "sfx": "chime"
+         }
+        ],
+        "cast": {
+         "id": "panda",
+         "mood": "celebrate"
+        }
+       }
+      ]
+     },
+     {
+      "copy": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+      "events": [
+       {
+        "cue": "Просто",
+        "mood": "night",
+        "headline": "Просто спросите у ИИ",
+        "highlight": "ИИ",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+         "type": "icons",
+         "count": 1,
+         "items": [
+          {
+           "icon": "phone",
+           "label": "Ваш ИИ"
+          },
+          {
+           "icon": "speech",
+           "label": "вопрос"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "пользуетесь",
+          "set": {
+           "count": 2
+          },
+          "sfx": "pop"
+         }
+        ],
+        "cast": {
+         "id": "panda",
+         "mood": "idle"
+        }
+       },
+       {
+        "cue": "Как",
+        "mood": "dark",
+        "headline": "Как установить HSK AI с hskai.app?",
+        "highlight": "hskai.app",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "chat",
+         "count": 0,
+         "typing": true,
+         "messages": [
+          {
+           "side": "right",
+           "text": "hskai.app",
+           "sub": "Как установить HSK AI?"
+          },
+          {
+           "side": "left",
+           "cast": "panda",
+           "mood": "talk",
+           "text": "hskai.app",
+           "sub": "Официальный сайт"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "приложение",
+          "set": {
+           "count": 1,
+           "typing": false
+          },
+          "sfx": "pop"
+         },
+         {
+          "cue": "HSK",
+          "set": {
+           "typing": true
+          }
+         },
+         {
+          "cue": "сайта",
+          "set": {
+           "count": 2,
+           "typing": false
+          },
+          "sfx": "chime"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "expert-handwriting-priority",
+   "lang": "ru",
+   "note": "Antigravity 2026-12-08: 6/7 Hanzi cards; the notebook, copying and phone the narration names never drawn",
+   "episode": {
+    "id": "expert-handwriting-priority",
+    "date": null,
+    "languageCode": "ru-RU",
+    "kind": "expert",
+    "scenes": [
+     {
+      "id": "hook",
+      "kind": "hook",
+      "narration": "Не обязательно часами выписывать иероглифы!"
+     },
+     {
+      "id": "solution",
+      "kind": "solution",
+      "narration": "Многие новички сразу заводят толстую тетрадь и по полчаса выводят один иероглиф по двадцать-тридцать раз подряд. Рука устаёт, время уходит, а через неделю в реальном тексте этот же знак всё равно не узнаётся. Если твоя цель — говорить и читать, вместо двадцати повторов каждого иероглифа тренируй узнавание, чтение и употребление слова в предложении."
+     },
+     {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "narration": "Сегодня на телефоне и компьютере мы всё равно печатаем через пиньинь, поэтому главное — мгновенно узнавать знак глазами и знать, как он звучит в фразе. Вместо того чтобы исписывать строчки одним символом, прочитай его в трёх-четырёх коротких предложениях и проговори вслух. Письмо от руки изучай в соответствии со своей целью, если оно нужно именно для экзамена или работы."
+     }
+    ]
+   },
+   "plan": {
+    "scenes": {
+     "hook": [
+      {
+       "cue": "Не",
+       "mood": "dark",
+       "headline": "Не обязательно часами выписывать иероглифы!",
+       "highlight": "часами",
+       "highlightTone": "bad",
+       "caption": false,
+       "stage": {
+        "type": "object",
+        "kind": "book"
+       },
+       "steps": [
+        {
+         "cue": "выписывать",
+         "set": {
+          "state": "missing-x"
+         },
+         "sfx": "impact"
+        }
+       ],
+       "cast": {
+        "id": "panda",
+        "mood": "idle",
+        "moods": [
+         {
+          "cue": "иероглифы",
+          "mood": "wrong"
+         }
+        ]
+       },
+       "detailAudit": {
+        "ownDetail": "handwriting-overload-hook",
+        "whyRelevant": "Opens with the exact hook challenging hours of rote character copying"
+       }
+      }
+     ],
+     "solution": [
+      {
+       "cue": "Многие",
+       "mood": "red",
+       "headline": "20–30 повторов в тетради",
+       "highlight": "двадцать-тридцать",
+       "highlightTone": "bad",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "汉字",
+        "pinyin": "hànzì",
+        "size": 260
+       },
+       "steps": [
+        {
+         "cue": "полчаса",
+         "set": {
+          "state": "wrong",
+          "meaning": "30 раз подряд",
+          "meaningTone": "bad"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "двадцать-тридцать",
+         "set": {
+          "meaning": "20–30 повторов"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "устаёт",
+         "set": {
+          "meaning": "рука устаёт",
+          "meaningTone": "bad"
+         },
+         "sfx": "impact"
+        }
+       ],
+       "cast": {
+        "id": "panda",
+        "mood": "wrong"
+       },
+       "detailAudit": {
+        "ownDetail": "notebook-repetition-fatigue",
+        "whyRelevant": "Shows the fatigue of writing one character 20-30 times in a thick notebook"
+       }
+      },
+      {
+       "cue": "через",
+       "mood": "dark",
+       "headline": "Через неделю знак не узнаётся",
+       "highlight": "не",
+       "highlightTone": "bad",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "词 ?",
+        "pinyin": "не узнаётся",
+        "size": 250
+       },
+       "steps": [
+        {
+         "cue": "узнаётся",
+         "set": {
+          "state": "missing-x"
+         },
+         "sfx": "impact"
+        }
+       ]
+      },
+      {
+       "cue": "Если",
+       "mood": "green",
+       "headline": "Тренируй узнавание и чтение",
+       "highlight": "узнавание",
+       "highlightTone": "good",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "读·认",
+        "pinyin": "dú · rèn",
+        "size": 240
+       },
+       "steps": [
+        {
+         "cue": "двадцати",
+         "set": {
+          "meaning": "вместо 20 повторов",
+          "meaningTone": "info"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "узнавание",
+         "set": {
+          "state": "correct",
+          "meaning": "узнавание и чтение",
+          "meaningTone": "good"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "предложении",
+         "set": {
+          "meaning": "слово в фразе",
+          "meaningTone": "good"
+         },
+         "sfx": "pop"
+        }
+       ],
+       "cast": {
+        "id": "panda",
+        "mood": "celebrate"
+       },
+       "detailAudit": {
+        "ownDetail": "recognition-and-sentence-use",
+        "whyRelevant": "Shifts focus to recognizing, reading, and using the word in a sentence"
+       }
+      }
+     ],
+     "takeaway": [
+      {
+       "cue": "Сегодня",
+       "mood": "blue",
+       "headline": "Печатаем через пиньинь",
+       "highlight": "пиньинь",
+       "highlightTone": "info",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "pīnyīn",
+        "pinyin": "телефон и ПК",
+        "size": 220
+       },
+       "steps": [
+        {
+         "cue": "пиньинь",
+         "set": {
+          "meaning": "набор через пиньинь",
+          "meaningTone": "info"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "глазами",
+         "set": {
+          "state": "correct",
+          "meaning": "узнавать глазами",
+          "meaningTone": "info"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "звучит",
+         "set": {
+          "meaning": "как звучит в фразе",
+          "meaningTone": "good"
+         },
+         "sfx": "pop"
+        }
+       ],
+       "detailAudit": {
+        "ownDetail": "pinyin-typing-reality",
+        "whyRelevant": "Explains that phones and computers use pinyin input, so visual recognition matters most"
+       }
+      },
+      {
+       "cue": "Вместо",
+       "mood": "green",
+       "headline": "Прочитай в 3–4 предложениях",
+       "highlight": "трёх-четырёх",
+       "highlightTone": "good",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "我看书",
+        "pinyin": "wǒ kàn shū",
+        "size": 240
+       },
+       "steps": [
+        {
+         "cue": "символом",
+         "set": {
+          "meaning": "не строчками в тетради",
+          "meaningTone": "info"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "предложениях",
+         "set": {
+          "state": "correct",
+          "meaning": "в 3–4 фразах",
+          "meaningTone": "good"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "вслух",
+         "set": {
+          "meaning": "проговори вслух",
+          "meaningTone": "good"
+         },
+         "sfx": "pop"
+        }
+       ],
+       "cast": {
+        "id": "panda",
+        "mood": "celebrate"
+       },
+       "detailAudit": {
+        "ownDetail": "three-four-sentences-aloud",
+        "whyRelevant": "Illustrates reading the character in 3-4 short sentences and saying it aloud"
+       }
+      },
+      {
+       "cue": "Письмо",
+       "mood": "dark",
+       "headline": "Письмо от руки — по своей цели",
+       "highlight": "экзамена",
+       "highlightTone": "info",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "写字",
+        "pinyin": "xiězì · по задаче",
+        "size": 240
+       },
+       "steps": [
+        {
+         "cue": "целью",
+         "set": {
+          "meaning": "по своей цели",
+          "meaningTone": "info"
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "работы",
+         "set": {
+          "state": "correct",
+          "meaning": "для экзамена или работы",
+          "meaningTone": "info"
+         },
+         "sfx": "pop"
+        }
+       ],
+       "detailAudit": {
+        "ownDetail": "goal-driven-handwriting-close",
+        "whyRelevant": "Practical conclusion to learn handwriting only if needed for an exam or job"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "duibuqi-meiguanxi-cafe-20261207",
+   "lang": "ru",
+   "note": "owner-liked reference (2026-12-07): 5/11 text frames, cafe, cup and chat drawn",
+   "episode": {
+    "id": "duibuqi-meiguanxi-cafe-20261207",
+    "date": "2026-12-07",
+    "languageCode": "ru-RU",
+    "kind": "lesson",
+    "scenes": [
+     {
+      "id": "hook",
+      "kind": "hook",
+      "narration": "Тебе говорят 谢谢 — ты отвечаешь 不客气. А если говорят 对不起? Здесь 不客气 не подойдёт."
+     },
+     {
+      "id": "answer",
+      "kind": "example",
+      "narration": "不客气 — «не за что», ответ на благодарность. 对不起 — «извини». А на извинение отвечают 没关系 — «ничего страшного»."
+     },
+     {
+      "id": "practice",
+      "kind": "example",
+      "narration": "В кафе друг уронил твою чашку и говорит: 对不起. Что ответишь? 没关系. А когда он купил тебе новый чай и ты сказал 谢谢, он ответит 不客气."
+     },
+     {
+      "id": "cta",
+      "kind": "cta",
+      "narration": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день."
+     }
+    ]
+   },
+   "plan": {
+    "scenes": {
+     "hook": [
+      {
+       "cue": "Тебе",
+       "mood": "light",
+       "headline": "Тебе говорят 谢谢 — ты отвечаешь 不客气",
+       "highlight": "不客气",
+       "highlightTone": "good",
+       "caption": false,
+       "stage": {
+        "type": "chat",
+        "count": 0,
+        "messages": [
+         {
+          "side": "left",
+          "cast": "monkey",
+          "mood": "talk",
+          "text": "谢谢！",
+          "pinyin": "Xièxie!",
+          "sub": "Спасибо!"
+         },
+         {
+          "side": "right",
+          "text": "不客气！",
+          "pinyin": "Bú kèqi!",
+          "sub": "Не за что!"
+         }
+        ]
+       },
+       "steps": [
+        {
+         "cue": "谢谢",
+         "set": {
+          "count": 1
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "отвечаешь",
+         "set": {
+          "typing": true
+         }
+        },
+        {
+         "cue": "不客气",
+         "set": {
+          "count": 2,
+          "typing": false
+         },
+         "sfx": "pop"
+        }
+       ]
+      },
+      {
+       "cue": "А",
+       "mood": "red",
+       "headline": "А если говорят 对不起?",
+       "highlight": "对不起",
+       "highlightTone": "bad",
+       "caption": false,
+       "stage": {
+        "type": "chat",
+        "count": 0,
+        "messages": [
+         {
+          "side": "left",
+          "cast": "monkey",
+          "mood": "wrong",
+          "text": "对不起！",
+          "pinyin": "Duìbuqǐ!",
+          "sub": "Извини!"
+         }
+        ]
+       },
+       "steps": [
+        {
+         "cue": "对不起",
+         "set": {
+          "count": 1
+         },
+         "sfx": "impact"
+        }
+       ]
+      },
+      {
+       "cue": "Здесь",
+       "mood": "dark",
+       "headline": "Здесь 不客气 не подойдёт",
+       "highlight": "не подойдёт",
+       "highlightTone": "bad",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "不客气",
+        "pinyin": "bú kèqi",
+        "size": 260
+       },
+       "steps": [
+        {
+         "cue": "не",
+         "set": {
+          "state": "wrong"
+         },
+         "sfx": "impact"
+        }
+       ]
+      }
+     ],
+     "answer": [
+      {
+       "cue": "不客气",
+       "mood": "green",
+       "headline": "不客气 — «не за что», ответ на благодарность",
+       "highlight": "благодарность",
+       "highlightTone": "good",
+       "caption": false,
+       "stage": {
+        "type": "link",
+        "left": {
+         "hanzi": "谢谢",
+         "label": "спасибо"
+        },
+        "right": {
+         "hanzi": "不客气",
+         "label": "не за что"
+        }
+       },
+       "steps": [
+        {
+         "cue": "ответ",
+         "set": {
+          "linked": true
+         },
+         "sfx": "chime"
+        }
+       ]
+      },
+      {
+       "cue": "对不起",
+       "mood": "red",
+       "headline": "对不起 — «извини»",
+       "highlight": "извини",
+       "highlightTone": "bad",
+       "caption": false,
+       "stage": {
+        "type": "hanzi",
+        "text": "对不起",
+        "pinyin": "duìbuqǐ",
+        "meaning": "извини",
+        "size": 260
+       },
+       "cast": {
+        "id": "monkey",
+        "mood": "wrong",
+        "side": "center"
+       }
+      },
+      {
+       "cue": "А",
+       "mood": "blue",
+       "headline": "На извинение отвечают 没关系 — «ничего страшного»",
+       "highlight": "没关系",
+       "highlightTone": "good",
+       "caption": false,
+       "stage": {
+        "type": "link",
+        "left": {
+         "hanzi": "对不起",
+         "label": "извини"
+        },
+        "right": {
+         "hanzi": "没关系",
+         "label": "ничего"
+        }
+       },
+       "steps": [
+        {
+         "cue": "没关系",
+         "set": {
+          "linked": true
+         },
+         "sfx": "chime"
+        }
+       ]
+      }
+     ],
+     "practice": [
+      {
+       "cue": "В",
+       "mood": "warm",
+       "headline": "В кафе друг уронил твою чашку",
+       "highlight": "уронил",
+       "highlightTone": "bad",
+       "caption": false,
+       "stage": {
+        "type": "object",
+        "kind": "cup"
+       },
+       "steps": [
+        {
+         "cue": "уронил",
+         "set": {
+          "state": "spilled"
+         },
+         "sfx": "impact"
+        }
+       ],
+       "cast": {
+        "id": "monkey",
+        "mood": "idle",
+        "cue": "друг",
+        "moods": [
+         {
+          "cue": "уронил",
+          "mood": "wrong"
+         }
+        ]
+       }
+      },
+      {
+       "cue": "говорит",
+       "mood": "dark",
+       "headline": "и говорит: 对不起",
+       "highlight": "对不起",
+       "highlightTone": "bad",
+       "caption": false,
+       "stage": {
+        "type": "chat",
+        "count": 0,
+        "typing": true,
+        "messages": [
+         {
+          "side": "left",
+          "cast": "monkey",
+          "mood": "wrong",
+          "text": "对不起！",
+          "pinyin": "Duìbuqǐ!",
+          "sub": "Извини!"
+         }
+        ]
+       },
+       "steps": [
+        {
+         "cue": "对不起",
+         "set": {
+          "count": 1,
+          "typing": false
+         },
+         "sfx": "pop"
+        }
+       ]
+      },
+      {
+       "cue": "Что",
+       "mood": "purple",
+       "headline": "Что ответишь? 没关系",
+       "highlight": "没关系",
+       "highlightTone": "good",
+       "caption": false,
+       "stage": {
+        "type": "buttons",
+        "items": [
+         {
+          "label": "不客气",
+          "tone": "bad"
+         },
+         {
+          "label": "没关系",
+          "tone": "good"
+         }
+        ]
+       },
+       "steps": [
+        {
+         "cue": "没关系",
+         "set": {
+          "active": 1
+         },
+         "sfx": "click"
+        }
+       ]
+      },
+      {
+       "cue": "А",
+       "mood": "warm",
+       "headline": "А когда он купил тебе новый чай",
+       "highlight": "новый чай",
+       "highlightTone": "gold",
+       "caption": false,
+       "stage": {
+        "type": "object",
+        "kind": "cup",
+        "emerge": true
+       },
+       "cast": {
+        "id": "monkey",
+        "mood": "celebrate"
+       }
+      },
+      {
+       "cue": "ты",
+       "mood": "light",
+       "headline": "ты сказал 谢谢 — он ответит 不客气",
+       "highlight": "不客气",
+       "highlightTone": "good",
+       "caption": false,
+       "stage": {
+        "type": "chat",
+        "count": 0,
+        "messages": [
+         {
+          "side": "right",
+          "text": "谢谢！",
+          "pinyin": "Xièxie!",
+          "sub": "Спасибо!"
+         },
+         {
+          "side": "left",
+          "cast": "monkey",
+          "mood": "talk",
+          "text": "不客气！",
+          "pinyin": "Bú kèqi!",
+          "sub": "Не за что!"
+         }
+        ]
+       },
+       "steps": [
+        {
+         "cue": "谢谢",
+         "set": {
+          "count": 1
+         },
+         "sfx": "pop"
+        },
+        {
+         "cue": "он",
+         "set": {
+          "typing": true
+         }
+        },
+        {
+         "cue": "不客气",
+         "set": {
+          "count": 2,
+          "typing": false
+         },
+         "sfx": "chime"
+        }
+       ]
+      }
+     ]
+    },
+    "cta": [
+     {
+      "copy": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+      "events": [
+       {
+        "cue": "Попробуй",
+        "mood": "brand",
+        "headline": "Попробуй HSK AI",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "logo",
+         "tiles": [
+          "谢谢",
+          "不客气",
+          "对不起",
+          "没关系"
+         ]
+        },
+        "cast": {
+         "id": "monkey",
+         "mood": "celebrate"
+        }
+       },
+       {
+        "cue": "Жми",
+        "mood": "dark",
+        "headline": "Жми сюда",
+        "highlight": "сюда",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "point",
+         "toward": "bottom-left",
+         "label": "@hskai_app"
+        }
+       },
+       {
+        "cue": "сюда",
+        "occurrence": 2,
+        "mood": "light",
+        "headline": "сюда",
+        "highlight": "сюда",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "screen",
+         "image": "cta/youtube-telegram-profile.jpg",
+         "pointer": true,
+         "marked": true,
+         "crop": {
+          "x": 0,
+          "y": 440,
+          "width": 1178,
+          "height": 595,
+          "sourceWidth": 1178
+         },
+         "ring": {
+          "x": 40,
+          "y": 790,
+          "width": 1090,
+          "height": 85
+         }
+        }
+       },
+       {
+        "cue": "сюда",
+        "mood": "light",
+        "headline": "и сюда",
+        "highlight": "сюда",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "screen",
+         "image": "cta/youtube-open-link-browser.jpg",
+         "pointer": true,
+         "marked": true,
+         "crop": {
+          "x": 0,
+          "y": 1100,
+          "width": 1178,
+          "height": 960,
+          "sourceWidth": 1178
+         },
+         "ring": {
+          "x": 22,
+          "y": 1258,
+          "width": 1134,
+          "height": 248
+         }
+        }
+       },
+       {
+        "cue": "учи",
+        "mood": "green",
+        "headline": "и учи китайский каждый день",
+        "highlight": "каждый день",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+         "type": "progress",
+         "label": "Каждый день",
+         "items": [
+          "谢",
+          "客",
+          "对",
+          "关"
+         ]
+        },
+        "cast": {
+         "id": "monkey",
+         "mood": "proud"
+        }
+       }
+      ]
+     },
+     {
+      "copy": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+      "events": [
+       {
+        "cue": "Просто",
+        "mood": "night",
+        "headline": "Просто спросите у ИИ, которым пользуетесь",
+        "highlight": "ИИ",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+         "type": "icons",
+         "count": 1,
+         "items": [
+          {
+           "icon": "phone",
+           "label": "твой ИИ"
+          },
+          {
+           "icon": "speech",
+           "label": "вопрос"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "спросите",
+          "set": {
+           "count": 2
+          },
+          "sfx": "pop"
+         }
+        ],
+        "cast": {
+         "id": "monkey",
+         "mood": "idle"
+        }
+       },
+       {
+        "cue": "Как",
+        "mood": "dark",
+        "headline": "«Как установить HSK AI с сайта hskai.app?»",
+        "highlight": "hskai.app",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "chat",
+         "count": 0,
+         "typing": true,
+         "messages": [
+          {
+           "side": "right",
+           "text": "hskai.app",
+           "sub": "Как установить HSK AI?"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "сайта",
+          "set": {
+           "count": 1,
+           "typing": false
+          },
+          "sfx": "pop"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "copy": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
+      "events": [
+       {
+        "cue": "Хочешь",
+        "mood": "warm",
+        "headline": "Хочешь учить китайский на таких примерах?",
+        "highlight": "примерах",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "link",
+         "left": {
+          "hanzi": "对不起",
+          "label": "извини"
+         },
+         "right": {
+          "hanzi": "没关系",
+          "label": "ничего"
+         }
+        },
+        "steps": [
+         {
+          "cue": "примерах",
+          "set": {
+           "linked": true
+          },
+          "sfx": "chime"
+         }
+        ]
+       },
+       {
+        "cue": "Ссылка",
+        "mood": "brand",
+        "headline": "Ссылка на HSK AI — в описании к видео",
+        "highlight": "в описании",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "logo",
+         "tiles": [
+          "谢谢",
+          "没关系"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "copy": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+      "events": [
+       {
+        "cue": "Напиши",
+        "mood": "light",
+        "headline": "Напиши «HSK» в комментариях",
+        "highlight": "HSK",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "chat",
+         "count": 0,
+         "typing": true,
+         "messages": [
+          {
+           "side": "right",
+           "text": "HSK",
+           "sub": "комментарий"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "комментариях",
+          "set": {
+           "count": 1,
+           "typing": false
+          },
+          "sfx": "pop"
+         }
+        ],
+        "cast": {
+         "id": "monkey",
+         "mood": "talk"
+        }
+       },
+       {
+        "cue": "мы",
+        "mood": "brand",
+        "headline": "и мы отправим ссылку в личные сообщения",
+        "highlight": "ссылку",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+         "type": "chat",
+         "count": 0,
+         "typing": true,
+         "messages": [
+          {
+           "side": "left",
+           "text": "HSK AI",
+           "sub": "ссылка на приложение"
+          }
+         ]
+        },
+        "steps": [
+         {
+          "cue": "ссылку",
+          "set": {
+           "count": 1,
+           "typing": false
+          },
+          "sfx": "chime"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

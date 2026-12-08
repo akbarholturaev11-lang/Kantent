@@ -7,7 +7,6 @@ import {createHash} from "node:crypto";
 import {PROJECT_ROOT,narrationHash} from "./lib.mjs";
 import {compileCueTimeline} from "./compile-cue-timeline.mjs";
 import {lessonTextHash,liveEventTrackPath,assertLiveEventTrackReady,liveEventRenderProps} from "./live-event-render.mjs";
-import {detailAuditTemplate} from "./live-event-details.mjs";
 import {prepareExportEpisodes} from "./platform-exports.mjs";
 import {enabledVideoPlatforms} from "./video-credentials.mjs";
 import {renderSharedPlatformVideos,verifyPlatformVideo} from "./render-platform-videos.mjs";
@@ -44,10 +43,8 @@ try{
   const plan={schemaVersion:1,episodeId:id,language:locale,lessonTextHash:lessonTextHash(episode),
    cover:{title:phrases[0],mood:"dark",cast:{id:"panda",mood:"talk"},stage:{type:"object",kind:"open-book"}},cta:[],
    scenes:Object.fromEntries(scenes.map((scene,i)=>{const words=scene.narration.split(" ");const cues=i===1?[words[0],words.at(-1)]:[words[0]];return [scene.id,cues.map((cue,k)=>({cue,mood:"dark",headline:cue,stage:{type:"object",kind:stageKinds[i===2?3:i+k]},caption:false}))];}))};
-  // The detail gate (owner rule 2026-12-07) needs the producing agent's audit; this
-  // synthetic fixture declares itself as the auditor of its own colour-frame shots.
-  plan.detailAudit=detailAuditTemplate(episode,plan,"expert-mp4-smoke (CI fixture)");
-  plan.detailAudit.events=plan.detailAudit.events.map((entry,i)=>({...entry,shows:"CI fixture object "+stageKinds[i]+" for its synthetic phrase",fit:"exact"}));
+  // Four different drawn objects and no text cards, so the computed scene gate
+  // (owner rule 2026-12-08, scripts/live-event-scenes.mjs) passes on its merits.
   await fs.mkdir(path.dirname(trackPath),{recursive:true});
   await fs.writeFile(trackPath,JSON.stringify(plan),{flag:"wx"});tracks.push(trackPath);
   await assertLiveEventTrackReady(episode);

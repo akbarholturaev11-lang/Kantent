@@ -17,7 +17,7 @@
     },
     "stage": {
       "type": "object",
-      "kind": "tea-cup"
+      "kind": "cup"
     }
   },
   "scenes": {
@@ -25,8 +25,8 @@
       {
         "cue": "Оба",
         "mood": "dark",
-        "headline": "想 и 要: в чём разница на кассе?",
-        "highlight": "огромная",
+        "headline": "想 и 要 — оба «хочу»",
+        "highlight": "хочу",
         "highlightTone": "info",
         "caption": false,
         "stage": {
@@ -42,69 +42,78 @@
             "cue": "хочу",
             "set": {
               "state": "info",
-              "meaning": "два глагола: 想 и 要"
+              "meaning": "оба = «хочу»"
             },
             "sfx": "pop"
-          },
+          }
+        ]
+      },
+      {
+        "cue": "Но",
+        "mood": "warm",
+        "headline": "На кассе в кафе — огромная разница",
+        "highlight": "кассе",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register"
+          ]
+        },
+        "steps": [
           {
-            "cue": "кассе",
+            "cue": "кафе",
             "set": {
-              "state": "info",
-              "meaning": "разница при заказе"
+              "items": [
+                "register",
+                "menu"
+              ]
             },
             "sfx": "pop"
           },
           {
             "cue": "разница",
             "set": {
-              "state": "correct",
-              "meaning": "мягко vs чётко"
+              "marks": {
+                "customer": "?"
+              }
             },
-            "sfx": "pop"
+            "sfx": "impact"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "idle"
-        }
+        ]
       }
     ],
     "answer": [
       {
         "cue": "想",
         "mood": "blue",
-        "headline": "想 — мягкое «хотелось бы»",
-        "highlight": "хотелось",
+        "headline": "想 — мягкое «мне бы хотелось»",
+        "highlight": "мягкое",
         "highlightTone": "info",
         "caption": false,
         "stage": {
           "type": "hanzi",
-          "text": "我想喝茶",
-          "pinyin": "wǒ xiǎng hē chá",
-          "size": 220
+          "text": "想",
+          "pinyin": "xiǎng",
+          "size": 260
         },
         "steps": [
           {
-            "cue": "желание",
+            "cue": "хотелось",
             "set": {
-              "state": "info",
-              "meaning": "мне бы хотелось"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "Например",
-            "set": {
-              "state": "info",
-              "meaning": "пример: 我想喝茶"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "чаю",
-            "set": {
-              "state": "correct",
-              "meaning": "я бы выпил чаю",
+              "meaning": "мне бы хотелось…",
               "meaningTone": "info"
             },
             "sfx": "pop"
@@ -112,74 +121,198 @@
         ]
       },
       {
-        "cue": "твёрдый",
-        "mood": "green",
-        "headline": "要 — твёрдый заказ на кассе",
-        "highlight": "заказ",
-        "highlightTone": "good",
+        "cue": "Например",
+        "mood": "warm",
+        "headline": "我想喝茶 — «я бы выпил чаю»",
+        "highlight": "我想喝茶",
+        "highlightTone": "info",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "要",
-          "pinyin": "yào",
-          "size": 260
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我想喝茶…",
+              "pinyin": "Wǒ xiǎng hē chá…",
+              "sub": "Я бы выпил чаю…"
+            }
+          ],
+          "count": 0,
+          "items": [
+            "menu"
+          ],
+          "menu": [
+            "茶",
+            "咖啡",
+            "水"
+          ]
         },
         "steps": [
           {
-            "cue": "кассе",
+            "cue": "我想喝茶",
             "set": {
-              "state": "correct",
-              "meaning": "беру / мне нужно",
-              "meaningTone": "good"
+              "count": 1,
+              "moods": {
+                "customer": "one-heart"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "чаю",
+            "set": {
+              "items": [
+                "menu",
+                "cup"
+              ],
+              "moods": {
+                "staff": "talk",
+                "customer": "one-heart"
+              }
             },
             "sfx": "pop"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "celebrate"
-        }
+        ]
+      },
+      {
+        "cue": "А",
+        "mood": "green",
+        "headline": "要 — твёрдый заказ на кассе",
+        "highlight": "要",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "要！",
+              "pinyin": "Yào!",
+              "sub": "Беру!"
+            }
+          ],
+          "count": 0,
+          "items": [
+            "register"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "要",
+            "set": {
+              "count": 1,
+              "moods": {
+                "customer": "proud"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "кассе",
+            "set": {
+              "marks": {
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "correct",
+                "customer": "proud"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
       }
     ],
     "practice": [
       {
         "cue": "Уже",
         "mood": "green",
-        "headline": "Заказ: 我要一杯水",
+        "headline": "Скажи бариста: 我要一杯水",
         "highlight": "我要一杯水",
         "highlightTone": "good",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "我要一杯水",
-          "pinyin": "wǒ yào yì bēi shuǐ",
-          "size": 210
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要一杯水。",
+              "pinyin": "Wǒ yào yì bēi shuǐ.",
+              "sub": "Мне стакан воды."
+            }
+          ],
+          "count": 0,
+          "items": [
+            "register"
+          ],
+          "price": "¥ 2"
         },
         "steps": [
           {
-            "cue": "бариста",
+            "cue": "我要一杯水",
             "set": {
-              "state": "info",
-              "meaning": "чёткий заказ на кассе"
+              "count": 1
             },
             "sfx": "pop"
           },
           {
             "cue": "воды",
             "set": {
-              "state": "correct",
-              "meaning": "мне стакан воды",
-              "meaningTone": "good"
+              "items": [
+                "register",
+                "water"
+              ],
+              "moods": {
+                "staff": "talk"
+              }
             },
             "sfx": "pop"
           },
           {
-            "cue": "пауз",
+            "cue": "Быстро",
             "set": {
-              "state": "correct",
-              "meaning": "быстро и чётко"
+              "marks": {
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "correct",
+                "customer": "celebrate"
+              }
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
         ]
       }
@@ -199,14 +332,12 @@
           "stage": {
             "type": "logo",
             "tiles": [
-              "谢谢",
-              "不客气",
-              "对不起",
-              "没关系"
+              "想",
+              "要"
             ]
           },
           "cast": {
-            "id": "monkey",
+            "id": "panda",
             "mood": "celebrate"
           }
         },
@@ -289,14 +420,14 @@
             "type": "progress",
             "label": "Каждый день",
             "items": [
-              "谢",
-              "客",
-              "对",
-              "关"
+              "想",
+              "要",
+              "我想喝茶",
+              "我要一杯水"
             ]
           },
           "cast": {
-            "id": "monkey",
+            "id": "crane",
             "mood": "proud"
           }
         }
@@ -336,8 +467,8 @@
             }
           ],
           "cast": {
-            "id": "monkey",
-            "mood": "idle"
+            "id": "crane",
+            "mood": "talk"
           }
         },
         {
@@ -385,12 +516,12 @@
           "stage": {
             "type": "link",
             "left": {
-              "hanzi": "对不起",
-              "label": "извини"
+              "hanzi": "想",
+              "label": "хотелось бы"
             },
             "right": {
-              "hanzi": "没关系",
-              "label": "ничего"
+              "hanzi": "要",
+              "label": "беру"
             }
           },
           "steps": [
@@ -413,8 +544,7 @@
           "stage": {
             "type": "logo",
             "tiles": [
-              "谢谢",
-              "没关系"
+              "我要"
             ]
           }
         }
@@ -453,7 +583,7 @@
             }
           ],
           "cast": {
-            "id": "monkey",
+            "id": "panda",
             "mood": "talk"
           }
         },
@@ -489,101 +619,5 @@
         }
       ]
     }
-  ],
-  "detailAudit": {
-    "auditedBy": "antigravity",
-    "trackHash": "435b9c125847057da635813f170cfb3e77f16fd53b820a38c04e37e0e188a57d",
-    "events": [
-      {
-        "ref": "hook#1",
-        "says": "Оба слова значат «хочу» — 想 и 要. Но на кассе в кафе между ними огромная разница.",
-        "shows": "Сравнение вариантов 想 (хочется) и 要 (беру)",
-        "fit": "exact"
-      },
-      {
-        "ref": "answer#1",
-        "says": "想 — это мягкое желание: «мне бы хотелось». Например, 我想喝茶 — «я бы выпил чаю». А 要",
-        "shows": "Фраза 我想喝茶 (wǒ xiǎng hē chá — я бы выпил чаю)",
-        "fit": "exact"
-      },
-      {
-        "ref": "answer#2",
-        "says": "— твёрдый заказ на кассе.",
-        "shows": "Иероглиф 要 (yào — беру / нужно) с пандой",
-        "fit": "exact"
-      },
-      {
-        "ref": "practice#1",
-        "says": "Уже решил, что берёшь? Скажи бариста: 我要一杯水 — «мне стакан воды». Быстро, чётко и без лишних пауз.",
-        "shows": "Фраза заказа 我要一杯水 (wǒ yào yì bēi shuǐ)",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#1",
-        "says": "Попробуй HSK AI.",
-        "shows": "Логотип HSK AI с плитками 谢谢, 不客气, 对不起, 没关系",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#2",
-        "says": "Жми сюда,",
-        "shows": "Стрелка-указатель на профиль @hskai_app",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#3",
-        "says": "сюда и",
-        "shows": "Реальный скриншот профиля Telegram с выделенной кнопкой ссылки",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#4",
-        "says": "сюда — и",
-        "shows": "Реальный скриншот браузера открытия ссылки HSK AI",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta1#5",
-        "says": "учи китайский каждый день.",
-        "shows": "Трекер ежедневного прогресса с изученными знаками 谢 客 对 关",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta2#1",
-        "says": "Просто спросите у ИИ, которым пользуетесь:",
-        "shows": "Иконки телефона («твой ИИ») и диалогового облачка («вопрос»)",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta2#2",
-        "says": "«Как установить приложение HSK AI с сайта hskai.app?»",
-        "shows": "Запрос в чате: hskai.app — Как установить HSK AI?",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta3#1",
-        "says": "Хочешь учить китайский на таких примерах?",
-        "shows": "Пример пары из урока 对不起 ↔ 没关系",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta3#2",
-        "says": "Ссылка на HSK AI — в описании к видео.",
-        "shows": "Логотип HSK AI с плитками примеров 谢谢 и 没关系",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta4#1",
-        "says": "Напиши „HSK“ в комментариях, и",
-        "shows": "Сообщение «HSK» (комментарий) в окне чата",
-        "fit": "exact"
-      },
-      {
-        "ref": "cta4#2",
-        "says": "мы отправим тебе ссылку на приложение в личные сообщения!",
-        "shows": "Входящее сообщение HSK AI — ссылка на приложение",
-        "fit": "exact"
-      }
-    ]
-  }
+  ]
 }

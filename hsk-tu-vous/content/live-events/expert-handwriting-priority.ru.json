@@ -16,7 +16,7 @@
     },
     "stage": {
       "type": "object",
-      "kind": "book"
+      "kind": "pencil"
     }
   },
   "scenes": {
@@ -29,101 +29,118 @@
         "highlightTone": "bad",
         "caption": false,
         "stage": {
-          "type": "object",
-          "kind": "book"
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil",
+            "clock"
+          ],
+          "char": "汉",
+          "written": 24,
+          "counter": true
         },
         "steps": [
           {
-            "cue": "выписывать",
+            "cue": "иероглифы",
             "set": {
-              "state": "missing-x"
+              "marks": {
+                "writer": "✕"
+              },
+              "moods": {
+                "writer": "wrong"
+              }
             },
             "sfx": "impact"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "idle",
-          "moods": [
-            {
-              "cue": "иероглифы",
-              "mood": "wrong"
-            }
-          ]
-        },
-        "detailAudit": {
-          "ownDetail": "handwriting-overload-hook",
-          "whyRelevant": "Opens with the exact hook challenging hours of rote character copying"
-        }
+        ]
       }
     ],
     "solution": [
       {
         "cue": "Многие",
         "mood": "red",
-        "headline": "20–30 повторов в тетради",
-        "highlight": "двадцать-тридцать",
+        "headline": "Толстая тетрадь: 20–30 раз подряд",
+        "highlight": "20–30",
         "highlightTone": "bad",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "汉字",
-          "pinyin": "hànzì",
-          "size": 260
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook"
+          ],
+          "char": "字",
+          "written": 0,
+          "counter": true
         },
         "steps": [
           {
-            "cue": "полчаса",
+            "cue": "выводят",
             "set": {
-              "state": "wrong",
-              "meaning": "30 раз подряд",
-              "meaningTone": "bad"
+              "items": [
+                "notebook",
+                "pencil"
+              ],
+              "written": 24
             },
             "sfx": "pop"
           },
           {
-            "cue": "двадцать-тридцать",
+            "cue": "полчаса",
             "set": {
-              "meaning": "20–30 повторов"
+              "items": [
+                "notebook",
+                "pencil",
+                "clock"
+              ]
             },
             "sfx": "pop"
           },
           {
             "cue": "устаёт",
             "set": {
-              "meaning": "рука устаёт",
-              "meaningTone": "bad"
+              "moods": {
+                "writer": "loading"
+              }
             },
-            "sfx": "impact"
+            "sfx": "pop"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
-        },
-        "detailAudit": {
-          "ownDetail": "notebook-repetition-fatigue",
-          "whyRelevant": "Shows the fatigue of writing one character 20-30 times in a thick notebook"
-        }
+        ]
       },
       {
         "cue": "через",
         "mood": "dark",
-        "headline": "Через неделю знак не узнаётся",
+        "headline": "Через неделю в тексте — не узнаётся",
         "highlight": "не",
         "highlightTone": "bad",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "词 ?",
-          "pinyin": "не узнаётся",
-          "size": 250
+          "type": "book",
+          "chars": [
+            "他",
+            "写",
+            "汉",
+            "字"
+          ]
         },
         "steps": [
           {
             "cue": "узнаётся",
             "set": {
-              "state": "missing-x"
+              "state": "confused"
             },
             "sfx": "impact"
           }
@@ -131,52 +148,101 @@
       },
       {
         "cue": "Если",
+        "mood": "blue",
+        "headline": "Цель — говорить и читать",
+        "highlight": "говорить",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 0,
+          "items": [
+            {
+              "icon": "speech",
+              "label": "говорить"
+            },
+            {
+              "icon": "book",
+              "label": "читать"
+            },
+            {
+              "icon": "pencil",
+              "label": "не × 20"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "говорить",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "читать",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "двадцати",
+            "set": {
+              "count": 3
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "тренируй",
         "mood": "green",
-        "headline": "Тренируй узнавание и чтение",
+        "headline": "Тренируй узнавание, чтение, употребление",
         "highlight": "узнавание",
         "highlightTone": "good",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "读·认",
-          "pinyin": "dú · rèn",
-          "size": 240
+          "type": "icons",
+          "count": 0,
+          "items": [
+            {
+              "icon": "eye",
+              "label": "узнать"
+            },
+            {
+              "icon": "book",
+              "label": "прочитать"
+            },
+            {
+              "icon": "speech",
+              "label": "в предложении"
+            }
+          ]
         },
         "steps": [
           {
-            "cue": "двадцати",
-            "set": {
-              "meaning": "вместо 20 повторов",
-              "meaningTone": "info"
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "узнавание",
             "set": {
-              "state": "correct",
-              "meaning": "узнавание и чтение",
-              "meaningTone": "good"
+              "count": 1
             },
             "sfx": "pop"
           },
           {
-            "cue": "предложении",
+            "cue": "чтение",
             "set": {
-              "meaning": "слово в фразе",
-              "meaningTone": "good"
+              "count": 2
             },
             "sfx": "pop"
+          },
+          {
+            "cue": "употребление",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "celebrate"
-        },
-        "detailAudit": {
-          "ownDetail": "recognition-and-sentence-use",
-          "whyRelevant": "Shifts focus to recognizing, reading, and using the word in a sentence"
-        }
+        ]
       }
     ],
     "takeaway": [
@@ -188,142 +254,199 @@
         "highlightTone": "info",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "pīnyīn",
-          "pinyin": "телефон и ПК",
-          "size": 220
+          "type": "phone",
+          "typing": {
+            "pinyin": "",
+            "candidates": []
+          }
         },
         "steps": [
           {
-            "cue": "пиньинь",
+            "cue": "печатаем",
             "set": {
-              "meaning": "набор через пиньинь",
-              "meaningTone": "info"
+              "typing": {
+                "pinyin": "hanzi",
+                "candidates": [
+                  "汉字",
+                  "汗",
+                  "含",
+                  "寒"
+                ]
+              }
             },
             "sfx": "pop"
           },
           {
             "cue": "глазами",
             "set": {
-              "state": "correct",
-              "meaning": "узнавать глазами",
-              "meaningTone": "info"
+              "typing": {
+                "pinyin": "hanzi",
+                "candidates": [
+                  "汉字",
+                  "汗",
+                  "含",
+                  "寒"
+                ],
+                "pick": 0
+              }
             },
             "sfx": "pop"
           },
           {
-            "cue": "звучит",
+            "cue": "фразе",
             "set": {
-              "meaning": "как звучит в фразе",
-              "meaningTone": "good"
+              "typing": {
+                "pinyin": "hanzi",
+                "candidates": [
+                  "汉字",
+                  "汗",
+                  "含",
+                  "寒"
+                ],
+                "pick": 0,
+                "text": "我学"
+              }
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
-        ],
-        "detailAudit": {
-          "ownDetail": "pinyin-typing-reality",
-          "whyRelevant": "Explains that phones and computers use pinyin input, so visual recognition matters most"
-        }
+        ]
       },
       {
         "cue": "Вместо",
-        "mood": "green",
-        "headline": "Прочитай в 3–4 предложениях",
-        "highlight": "трёх-четырёх",
-        "highlightTone": "good",
+        "mood": "red",
+        "headline": "Не исписывай строчки одним знаком",
+        "highlight": "строчки",
+        "highlightTone": "bad",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "我看书",
-          "pinyin": "wǒ kàn shū",
-          "size": 240
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ],
+          "char": "学",
+          "written": 18
         },
         "steps": [
           {
             "cue": "символом",
             "set": {
-              "meaning": "не строчками в тетради",
-              "meaningTone": "info"
+              "marks": {
+                "writer": "✕"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "прочитай",
+        "mood": "green",
+        "headline": "Прочитай в 3–4 коротких фразах",
+        "highlight": "3–4",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "count": 0,
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我学汉字。",
+              "pinyin": "Wǒ xué Hànzì.",
+              "sub": "Я учу иероглифы."
+            },
+            {
+              "side": "right",
+              "text": "汉字不难。",
+              "pinyin": "Hànzì bù nán.",
+              "sub": "Иероглифы не трудные."
+            },
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "celebrate",
+              "text": "这是汉字。",
+              "pinyin": "Zhè shì Hànzì.",
+              "sub": "Это иероглиф."
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "трёх-четырёх",
+            "set": {
+              "count": 1
             },
             "sfx": "pop"
           },
           {
             "cue": "предложениях",
             "set": {
-              "state": "correct",
-              "meaning": "в 3–4 фразах",
-              "meaningTone": "good"
+              "count": 2
             },
             "sfx": "pop"
           },
           {
             "cue": "вслух",
             "set": {
-              "meaning": "проговори вслух",
-              "meaningTone": "good"
+              "count": 3
             },
             "sfx": "pop"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "celebrate"
-        },
-        "detailAudit": {
-          "ownDetail": "three-four-sentences-aloud",
-          "whyRelevant": "Illustrates reading the character in 3-4 short sentences and saying it aloud"
-        }
+        ]
       },
       {
         "cue": "Письмо",
         "mood": "dark",
-        "headline": "Письмо от руки — по своей цели",
+        "headline": "Письмо от руки — для экзамена или работы",
         "highlight": "экзамена",
-        "highlightTone": "info",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "写字",
-          "pinyin": "xiězì · по задаче",
-          "size": 240
+          "type": "icons",
+          "count": 1,
+          "items": [
+            {
+              "icon": "pencil",
+              "label": "от руки"
+            },
+            {
+              "icon": "check",
+              "label": "экзамен"
+            },
+            {
+              "icon": "work",
+              "label": "работа"
+            }
+          ]
         },
         "steps": [
           {
-            "cue": "целью",
+            "cue": "экзамена",
             "set": {
-              "meaning": "по своей цели",
-              "meaningTone": "info"
+              "count": 2
             },
             "sfx": "pop"
           },
           {
             "cue": "работы",
             "set": {
-              "state": "correct",
-              "meaning": "для экзамена или работы",
-              "meaningTone": "info"
+              "count": 3
             },
             "sfx": "pop"
           }
-        ],
-        "detailAudit": {
-          "ownDetail": "goal-driven-handwriting-close",
-          "whyRelevant": "Practical conclusion to learn handwriting only if needed for an exam or job"
-        }
+        ]
       }
-    ]
-  },
-  "detailAudit": {
-    "auditedBy": "antigravity",
-    "trackHash": "d30ae8ec5a64e61ee1c4423941bf66a2dea54b9727d8f85697c6e3b5e319a82c",
-    "events": [
-      {"ref": "hook#1", "says": "Не обязательно часами выписывать иероглифы!", "shows": "Книга и панда с отметкой ошибки на долгом переписывании", "fit": "exact"},
-      {"ref": "solution#1", "says": "Многие новички сразу заводят толстую тетрадь и по полчаса выводят один иероглиф по двадцать-тридцать раз подряд. Рука устаёт, время уходит, а", "shows": "Иероглиф 汉字 с ошибкой и уставшей пандой", "fit": "exact"},
-      {"ref": "solution#2", "says": "через неделю в реальном тексте этот же знак всё равно не узнаётся.", "shows": "Иероглиф 词? («не узнаётся»)", "fit": "exact"},
-      {"ref": "solution#3", "says": "Если твоя цель — говорить и читать, вместо двадцати повторов каждого иероглифа тренируй узнавание, чтение и употребление слова в предложении.", "shows": "Иероглифы 读·认 с зелёным подтверждением «слово в фразе»", "fit": "exact"},
-      {"ref": "takeaway#1", "says": "Сегодня на телефоне и компьютере мы всё равно печатаем через пиньинь, поэтому главное — мгновенно узнавать знак глазами и знать, как он звучит в фразе.", "shows": "Пиньинь pīnyīn для телефона и ПК — узнавать глазами", "fit": "exact"},
-      {"ref": "takeaway#2", "says": "Вместо того чтобы исписывать строчки одним символом, прочитай его в трёх-четырёх коротких предложениях и проговори вслух.", "shows": "Короткая фраза 我看书 (wǒ kàn shū) для чтения вслух", "fit": "exact"},
-      {"ref": "takeaway#3", "says": "Письмо от руки изучай в соответствии со своей целью, если оно нужно именно для экзамена или работы.", "shows": "Иероглиф 写字 (xiězì) — по задаче для экзамена или работы", "fit": "exact"}
     ]
   }
 }
