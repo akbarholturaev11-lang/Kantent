@@ -4,7 +4,7 @@ import {expertSpecialScheduleConfig} from "./video-credentials.mjs";
 import {assertIndependentExpertSchedule} from "./expert-publication.mjs";
 import {specialExpertCalendar} from "./expert-special-calendar.mjs";
 
-const cfg=expertSpecialScheduleConfig(),episodeId="expert-special-fixture",date="2099-12-10",now=Date.parse("2099-12-09T14:00:00+08:00");
+const cfg={...expertSpecialScheduleConfig(),preferredShanghaiTime:"16:00",reservations:[]},episodeId="expert-special-fixture",date="2099-12-10",now=Date.parse("2099-12-09T14:00:00+08:00");
 const platform="instagram",accountId=cfg.platforms[platform].verifiedAccountId;
 const contentHash="a".repeat(64),videoSha256="b".repeat(64),contentVersionId=episodeId+"-"+contentHash.slice(0,24),caption="Пример";
 const input={cfg,episodeId,date,now,platforms:[platform],packages:{[platform]:{contentVersionId,contentHash,videoSha256,caption,endingPolicy:"no-cta"}},evidence:{complete:true,checkedAt:new Date(now).toISOString(),source:"synthetic",accountKeys:[platform+"/"+accountId],records:[]}};
