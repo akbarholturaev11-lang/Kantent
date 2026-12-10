@@ -99,12 +99,14 @@ jobs:
               if http!=200: return prefix+f" LIST_HTTP={http} CODE={code(data)}"
               meta=data.get("meta") or {}
               if not isinstance(meta,dict): return prefix+" LIST_SCHEMA_UNKNOWN"
-              for field in ("accountsSkipped","accountsFailed","failedAccounts","skippedAccounts"):
+              for field in ("accountsSkipped","failedAccounts","skippedAccounts","accountsFailed"):
                   items=meta.get(field) or []
                   if isinstance(items,list) and items:
                       for item in items:
                           if isinstance(item,dict) and item.get("accountId")==aid:
-                              return prefix+f" LIST_SKIPPED {field} CODE={code(item)}"
+                              reason=str(item.get("error") or item.get("reason") or "").lower()
+                              category=("TOKEN_INVALID" if any(x in reason for x in ("token","session","oauth","190")) else "PERMISSION" if any(x in reason for x in ("permission","scope","403")) else "RECONNECT" if "reconnect" in reason else "RATE_LIMIT" if "rate limit" in reason else "PLATFORM_LIMITATION" if any(x in reason for x in ("business app","developer app","not supported")) else "UNCLASSIFIED")
+                              return prefix+f" LIST_SKIPPED {field} CODE={code(item)} CATEGORY={category}"
                           if item==aid: return prefix+f" LIST_SKIPPED {field}"
                   elif isinstance(items,int) and items>0:
                       return prefix+f" LIST_PARTIAL {field}={items}"
