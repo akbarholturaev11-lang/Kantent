@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social operator notification — native profile button (2026-12-10)
+- Latest owner clarification: Telegram only alerts, no social reply bridge. Support #34 `a4704e9e` includes explanation, channel and exact verified native profile URL button, operator replies in platform. No raw private text. TJ FB connected in listing, RU FB needs reconnection; reverify permissions before route changes. Production unchanged.
+
+
 ### Social Inbox — staged Worker dispatch and operator delivery (2026-12-10)
 - Support #34 `d67b384f` + `6195a733` integrates internal execution hook with event/group lease checks; production has no trusted policy reader. Existing Telegram adapter for three selected categories, private group verification, HMAC dedupe and proposed 20/day cap. Alerts independent from reply. Six synthetic tests; latest CI verify separately. No live deployment or sends. Next: verified policy/usage/recipient resolver and controlled acceptance. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
 
