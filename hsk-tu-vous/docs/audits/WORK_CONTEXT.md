@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox S2a — signed ingress (2026-12-10)
+- Support #34 `8c020c0b` adds default-off webhook ingress, pinned route allowlist and D1 pending event lease candidate; nine tests added. S2 partial: no runner/cron wiring, actual signed samples or live D1 verification; no production deployment. Next S2b scoped current candidate reader and bounded checkpoint recovery. S1 V2/current quota evidence still incomplete. See [canonical plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
+
+
 ### Social Inbox S1 capability audit (2026-12-10)
 - All seven Zernio connection lists and health readbacks checked: 13 exact social routes, 12 healthy, TJ Facebook needs reconnect (Meta 190/inactive). RU-primary Inbox included but no global monthly message meter; its webhook list empty. Official V2 available Dec 7, V1 sunset Mar 7 2027; Cloudflare free 10k Neurons/day, no unlimited use. [Evidence](../../content/feedback/SOCIAL_INBOX_S1_EVIDENCE.md). S1 partial, no production mutation. Continue exact V2 contracts, live permissions, Worker free-quota headroom; safe S2 receiver tests may be developed without activation.
 
