@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox S2b — V2 diagnostic runtime (2026-12-10)
+- Support #34 `9c2d7885` wires disabled V2 scoped GET diagnostics to webhook wake and existing 5-min cron, private D1 group guard/aggregate health. Eight tests added, CI verify separately. Nominal rotating 15-min account sample (Meta channels alternate); NOT full recovery or live sender. Exact candidate and durable cursor still open. V2 SDK schemas now pinned; next S3 migrate write adapter and close event correlation/receipt recovery. No production changes. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
+
+
 ### Social Inbox S2a — signed ingress (2026-12-10)
 - Support #34 `8c020c0b` adds default-off webhook ingress, pinned route allowlist and D1 pending event lease candidate; nine tests added. S2 partial: no runner/cron wiring, actual signed samples or live D1 verification; no production deployment. Next S2b scoped current candidate reader and bounded checkpoint recovery. S1 V2/current quota evidence still incomplete. See [canonical plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
 
