@@ -519,8 +519,8 @@
       "rule": "Replaces the 2026-12-07 self-audit (`detailAudit`), which producing agents passed by marking text-card videos `exact`. Every check is computed from the narration and the track (scripts/live-event-scenes.mjs): drawable frames; text frames at most maxTextShare of the story events; every scenario thing the narration names (content/live-event-scenes.json) drawn at its word; no repeated picture in a video; CTA Hanzi and characters from this video only; at most maxSharedShare of the frames repeated from any of the recentVideos newest same-language videos. Preparation stops before paid voice and render refuses the track until all pass.",
       "effectiveFromDate": "2026-12-09",
       "exempt": [
-        {"episodeId": "na-choice-platform-20261212", "reason": "scheduled on Zernio before the rule (2026-12-08); approved history is not re-rendered"},
-        {"episodeId": "na-answer-platform-20261213", "reason": "scheduled on Zernio before the rule (2026-12-08); approved history is not re-rendered"}
+        {"episodeId": "na-choice-platform-20261212", "reason": "scheduled on Zernio before the rule (2026-12-08); approved history is not re-rendered", "languages": ["ru-RU", "tg-TJ"]},
+        {"episodeId": "na-answer-platform-20261213", "reason": "scheduled on Zernio before the rule (2026-12-08); approved history is not re-rendered", "languages": ["ru-RU", "tg-TJ"]}
       ],
       "textStages": ["hanzi", "question", "logo", "progress", "choice", "buttons", "link"],
       "maxTextShare": 0.5,

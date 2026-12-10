@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "xiang-vs-yao-order-20261211",
+  "language": "uz-UZ",
+  "lessonTextHash": "9fe6e6e37567f87904f45fe56a1470df152871319182ec632a7fbafd4d768d50",
+  "cover": {
+    "title": "QAYSI BIRINI AYTAMIZ?",
+    "kicker": "Kafeda buyurtma",
+    "hanzi": [
+      "想",
+      "要"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "object",
+      "kind": "cup"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "idle"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Kafeda",
+        "mood": "warm",
+        "headline": "Choy ichgingiz keldi",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "cup",
+            "menu"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "choy",
+            "set": {
+              "moods": {
+                "customer": "one-heart"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "想 deysizmi",
+        "mood": "blue",
+        "headline": "想 yoki 要?",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "想",
+            "label": "xiǎng"
+          },
+          "right": {
+            "hanzi": "要",
+            "label": "yào"
+          }
+        },
+        "steps": [
+          {
+            "cue": "Birinchisi",
+            "set": {
+              "glow": "left",
+              "linked": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "aniq tanlov",
+            "set": {
+              "glow": "right"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Masalan",
+        "mood": "warm",
+        "headline": "我想喝茶",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "menu",
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我想喝茶",
+              "pinyin": "wǒ xiǎng hē chá",
+              "sub": "Choy ichgim kelyapti"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "我想喝茶",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "kelyapti",
+            "set": {
+              "moods": {
+                "customer": "one-heart"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Bu hali",
+        "mood": "blue",
+        "headline": "Istak",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "想",
+          "pinyin": "xiǎng",
+          "meaning": "xohlamoq"
+        },
+        "steps": [
+          {
+            "cue": "istagingizni",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Nima olishingizni",
+        "mood": "green",
+        "headline": "Tanlovni aniq ayting",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register",
+            "menu"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "要",
+              "pinyin": "yào",
+              "sub": "Olaman"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "tanlab",
+            "set": {
+              "moods": {
+                "customer": "talk"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "要 bilan ham buyurtma",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Sotuvchi",
+        "mood": "warm",
+        "headline": "Sotuvchi kutyapti",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register"
+          ],
+          "marks": {
+            "customer": "?"
+          }
+        },
+        "steps": [
+          {
+            "cue": "buyurtmangizni",
+            "set": {
+              "moods": {
+                "staff": "talk"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "我要一杯水",
+        "mood": "green",
+        "headline": "Bir stakan suv",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register",
+            "water"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要一杯水",
+              "pinyin": "wǒ yào yì bēi shuǐ",
+              "sub": "Menga bir stakan suv"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "suv",
+            "set": {
+              "marks": {
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "correct"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "想 bilan ham",
+        "mood": "blue",
+        "headline": "Muloyim istak",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我想喝茶",
+          "pinyin": "wǒ xiǎng hē chá",
+          "meaning": "Choy ichgim kelyapti"
+        },
+        "steps": [
+          {
+            "cue": "mumkin",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Muhimi",
+        "mood": "green",
+        "headline": "Nimani xohlayotganingizni ayting",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我要一杯水",
+              "pinyin": "wǒ yào yì bēi shuǐ",
+              "sub": "Bir stakan suv"
+            },
+            {
+              "side": "right",
+              "cast": "crane",
+              "mood": "talk",
+              "text": "好的",
+              "pinyin": "hǎo de",
+              "sub": "Xo‘p"
+            }
+          ],
+          "count": 1,
+          "typing": true
+        },
+        "steps": [
+          {
+            "cue": "aniq",
+            "set": {
+              "count": 2,
+              "typing": false
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI'ni sinab ko‘r. Bu yerga, bu yerga va bu yerga bos — va har kuni xitoy tilini o‘rgan.",
+      "events": [
+        {
+          "cue": "HSK AI'ni",
+          "mood": "brand",
+          "headline": "HSK AI’ni sinab ko‘ring",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "想",
+              "要"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "sinab",
+              "set": {
+                "tiles": [
+                  "想",
+                  "要",
+                  "我想喝茶"
+                ]
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "Bu yerga",
+          "mood": "dark",
+          "headline": "Profilga o‘ting",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-left",
+            "label": "@hskai.uz"
+          }
+        },
+        {
+          "cue": "bu yerga",
+          "mood": "blue",
+          "headline": "Profil havolasi",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom",
+            "label": "Havola"
+          }
+        },
+        {
+          "cue": "va bu yerga",
+          "mood": "light",
+          "headline": "Yuklab olish sahifasi",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-right",
+            "label": "Brauzer"
+          },
+          "steps": [
+            {
+              "cue": "bos",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "click"
+            }
+          ]
+        },
+        {
+          "cue": "va har kuni",
+          "mood": "green",
+          "headline": "Har kuni xitoycha",
+          "caption": false,
+          "stage": {
+            "type": "progress",
+            "label": "Har kuni",
+            "items": [
+              "想",
+              "要",
+              "我想喝茶",
+              "我要一杯水"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "o‘rgan",
+              "set": {
+                "count": 4
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+      "events": [
+        {
+          "cue": "Foydalanayotgan",
+          "mood": "night",
+          "headline": "AI yordamchingizdan so‘rang",
+          "caption": false,
+          "stage": {
+            "type": "phone"
+          },
+          "steps": [
+            {
+              "cue": "so‘rang",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "hskai.app",
+          "mood": "dark",
+          "headline": "hskai.app → HSK AI",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "text": "hskai.app",
+                "sub": "HSK AI’ni qanday o‘rnataman?"
+              }
+            ],
+            "count": 0,
+            "typing": true
+          },
+          "steps": [
+            {
+              "cue": "ilovasini",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "o‘rnatish",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

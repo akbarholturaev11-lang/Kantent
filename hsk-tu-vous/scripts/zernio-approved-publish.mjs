@@ -79,7 +79,7 @@ export function normalizeUsername(value) {
 
 export function exactCaptionFromPostPreview(postBytes) {
   const preview=postBytes.toString("utf8");
-  const metadataStart=/\n\n(?:Тема|Мавзӯъ):/u.exec(preview);
+  const metadataStart=/\n\n(?:Тема|Мавзӯъ|Mavzu):/u.exec(preview);
   if(!metadataStart)throw Error("Post preview is missing its internal topic marker; refuse to guess the public caption.");
   const caption=preview.slice(0,metadataStart.index);
   if(!caption || caption!==caption.trim())throw Error("Post preview has an empty or malformed public caption.");

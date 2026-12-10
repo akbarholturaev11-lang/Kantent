@@ -114,11 +114,14 @@ export function evaluateAdaptiveCandidate(source, proposal, policy = readStoryte
       errors.push(edit.sceneId + ": missing, short, or overlong narration");
       continue;
     }
-    if (!/[А-Яа-яЁёӢӣӮӯҚқҒғҲҳҶҷ]{3,}/u.test(next))
-      errors.push(edit.sceneId + `: lesson narration must remain ${selected.name} Cyrillic`);
+    const hasLocaleScript = selected.languageCode === "uz-UZ"
+      ? /[A-Za-z]{3,}/u.test(next)
+      : /[А-Яа-яЁёӢӣӮӯҚқҒғҲҳҶҷ]{3,}/u.test(next);
+    if (!hasLocaleScript)
+      errors.push(edit.sceneId + `: lesson narration must remain ${selected.name}`);
     if (JSON.stringify(hanzi(old)) !== JSON.stringify(hanzi(next)))
       errors.push(edit.sceneId + ": Chinese content/order changed without independent teaching verification");
-    if (/скачайте|подписывайтесь|переходите по ссылке|напишите в комментариях|боргирӣ\s+кун|обуна\s+шав|ба\s+профил\s+даро|дар\s+шарҳ(?:ҳо)?\s+навис/iu.test(next))
+    if (/скачайте|подписывайтесь|переходите по ссылке|напишите в комментариях|боргирӣ\s+кун|обуна\s+шав|ба\s+профил\s+даро|дар\s+шарҳ(?:ҳо)?\s+навис|yuklab\s+ol|obuna\s+bo['‘’ʻʼ]?l|profilga\s+o['‘’ʻʼ]?t|izoh(?:lar)?da\s+yoz/iu.test(next))
       errors.push(edit.sceneId + ": in-lesson CTA is forbidden");
     draft.scenes[i].narration = next;
   }

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Read-only, scene-level HSK AI review MP4 from an existing Gemini WAV.
+An explicit synthetic-test mode accepts only marked deterministic CI fixtures.
 
 Not for publication: scenes use real audio + estimated scene boundaries;
 word-level subtitles, CTA-sync claims and production approval are NOT generated.
@@ -45,7 +46,7 @@ def centered(draw,text,size,y,color,bold=False,maxwidth=880,space=14):
         draw.text(((W-width)/2,y),line,font=font,fill=color)
         y+=size+space
 
-def slide(scene,index,n,lang,colors,path):
+def slide(scene,index,n,lang,colors,path,synthetic=False):
     bg=colors["background"];fg=colors["foreground"];teal=colors["brandTeal"]
     muted=colors["muted"];border=colors["border"]
     red=colors["brandRed"];gold=colors["brandGold"]
@@ -64,21 +65,22 @@ def slide(scene,index,n,lang,colors,path):
     centered(d,hanzi,97 if len(hanzi)<8 else 76,662,fg)
     centered(d,card.get("pinyin",""),45,850,red)
     centered(d,card.get("meaning",""),40,986,muted)
-    d.text((86,1225),"САҲНА" if lang=="tg" else "СЦЕНА",font=ft(29,True),fill=teal)
+    d.text((86,1225),"САҲНА" if lang=="tg" else "SAHNA" if lang=="uz" else "СЦЕНА",font=ft(29,True),fill=teal)
     narration=scene["narration"]
     for j,line in enumerate(wrap(d,narration,ft(39,cjk=True),880)[:7]):
         d.text((91,1305+j*70),line,font=txtfont(line,39),fill=fg)
     d.rounded_rectangle((65,1770,1015,1870),radius=24,fill="#F6E8D6",outline=border,width=2)
-    label="REVIEW ONLY • ESTIMATED SCENE TIMING"
+    label="SYNTHETIC TEST ONLY • NOT SPEECH" if synthetic else "REVIEW ONLY • ESTIMATED SCENE TIMING"
     font=ft(28,True);width=d.textbbox((0,0),label,font=font)[2]
     d.text(((W-width)/2,1804),label,font=font,fill=fg)
     canvas.save(path)
 
-def source(wav,episode,sha_audio,sha_text,lang):
+def source(wav,episode,sha_audio,sha_text,lang,synthetic=False):
     raw=wav.read_bytes()
     if digest(raw)!=sha_audio:raise ValueError("WAV SHA-256 mismatch")
     ep=json.loads(episode.read_text(encoding="utf8"))
-    if ep.get("languageCode")!=("ru-RU" if lang=="ru" else "tg-TJ"):
+    expected_locale={"ru":"ru-RU","tg":"tg-TJ","uz":"uz-UZ"}[lang]
+    if ep.get("languageCode")!=expected_locale:
         raise ValueError("Episode locale doesn't match original audio")
     if not ep.get("scenes") or any(not s.get("narration") for s in ep["scenes"]):
         raise ValueError("Missing authored scene narration")
@@ -86,7 +88,10 @@ def source(wav,episode,sha_audio,sha_text,lang):
     if digest(narration.encode())!=sha_text:
         raise ValueError("Approved source narration SHA-256 mismatch")
     metadata=json.loads((wav.parent/"metadata.json").read_text(encoding="utf8"))
-    if metadata.get("ttsGenerationMode")!="continuous-pilot" or metadata.get("ttsRequestCount") not in (1,2):
+    if synthetic:
+        if metadata != {"fixtureType":"synthetic-scene-review-v1","audioRegenerationCalls":0} or ep.get("fixtureType")!="synthetic-scene-review-v1":
+            raise ValueError("Explicit synthetic test requires marked test-only inputs")
+    elif metadata.get("fixtureType") or ep.get("fixtureType") or metadata.get("ttsGenerationMode")!="continuous-pilot" or metadata.get("ttsRequestCount") not in (1,2):
         raise ValueError("Only archived owner-auditioned single-take voice accepted")
     with wave.open(str(wav),"rb") as stream:
         if(stream.getframerate(),stream.getnchannels(),stream.getsampwidth())!=(24000,1,2):
@@ -123,11 +128,12 @@ def main():
         p.add_argument("--"+key,required=True,type=Path)
     for key in ("audio-sha256","narration-sha256"):
         p.add_argument("--"+key,required=True)
-    p.add_argument("--language",required=True,choices=["ru","tg"])
+    p.add_argument("--language",required=True,choices=["ru","tg","uz"])
+    p.add_argument("--synthetic-test-fixture",action="store_true",help="CI only: marked synthetic inputs, never real voice evidence")
     args=p.parse_args()
     if not re.fullmatch("[0-9a-f]{64}",args.audio_sha256) or not re.fullmatch("[0-9a-f]{64}",args.narration_sha256):
         raise ValueError("Explicit source SHA-256 required")
-    episode,pcm,length=source(args.wav,args.episode,args.audio_sha256,args.narration_sha256,args.language)
+    episode,pcm,length=source(args.wav,args.episode,args.audio_sha256,args.narration_sha256,args.language,args.synthetic_test_fixture)
     frames,cutEvidence=scene_cuts(episode,pcm,length)
     colors=json.loads(args.visual_system.read_text(encoding="utf8"))["colors"]
     args.out.parent.mkdir(parents=True,exist_ok=True)
@@ -135,7 +141,7 @@ def main():
         root=Path(folder);entries=[]
         for i,(scene,start,end) in enumerate(zip(episode["scenes"],frames,frames[1:])):
             png=root/f"scene-{i:02d}.png";segment=root/f"scene-{i:02d}.mp4"
-            slide(scene,i,len(episode["scenes"]),args.language,colors,png)
+            slide(scene,i,len(episode["scenes"]),args.language,colors,png,args.synthetic_test_fixture)
             ff(["ffmpeg","-hide_banner","-loglevel","error","-y","-loop","1","-framerate","30","-i",str(png),
                 "-frames:v",str(end-start),"-vf","format=yuv420p","-c:v","libx264",
                 "-preset","ultrafast","-crf","22","-r","30","-an",str(segment)])
@@ -148,18 +154,19 @@ def main():
         "stream=codec_type,codec_name,duration,width,height:format=duration","-of","json",str(args.out)]))
     video=next(x for x in meta["streams"] if x.get("codec_type")=="video")
     audio=next(x for x in meta["streams"] if x.get("codec_type")=="audio")
-    if(video.get("width")!=W or video.get("height")!=H or
+    if(video.get("codec_name")!="h264" or audio.get("codec_name")!="aac" or video.get("width")!=W or video.get("height")!=H or
        abs(float(video["duration"])-length)>0.07 or
        abs(float(audio["duration"])-length)>0.11):
         raise ValueError("Rendered MP4 A/V duration or frame-size mismatch")
     args.evidence.parent.mkdir(parents=True,exist_ok=True)
-    report={"status":"REVIEW_ONLY_NEVER_FOR_PUBLICATION","language":args.language,
+    report={"status":"SYNTHETIC_TEST_ONLY_NEVER_FOR_PUBLICATION" if args.synthetic_test_fixture else "REVIEW_ONLY_NEVER_FOR_PUBLICATION","language":args.language,
+        "syntheticTestFixture":args.synthetic_test_fixture,
         "sourceAudioSha256":args.audio_sha256,"sourceNarrationSha256":args.narration_sha256,
         "sourceDurationSec":round(length,3),"outputMp4Sha256":digest(args.out.read_bytes()),
         "audioRegenerationCalls":0,"verifiedWordTimestamps":False,
         "sceneFrameCounts":[b-a for a,b in zip(frames,frames[1:])],
         "timingEvidence":cutEvidence,
-        "warning":"Scene transitions are low-RMS estimates; not verified word timestamps. Production rendering, CTA timing and approval are unchanged."}
+        "warning":("Synthetic tone, not speech or actual voice QA. " if args.synthetic_test_fixture else "")+"Scene transitions are low-RMS estimates; not verified word timestamps. Production rendering, CTA timing and approval are unchanged."}
     args.evidence.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
     print(json.dumps(report,ensure_ascii=False))
 

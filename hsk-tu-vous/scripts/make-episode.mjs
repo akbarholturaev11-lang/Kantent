@@ -17,7 +17,7 @@ import {prepareCodexMotionKitTestBrief} from "./codex-motionkit-test.mjs";
 import {prepareCodexSoundKitTestBrief} from "./codex-soundkit-test.mjs";
 import { requirePlatformPackage,materializeSharedPrivateMessagePackages } from "./platform-exports.mjs";
 import {readCtaLab} from "./cta-lab.mjs";
-import {enabledVideoPlatforms} from "./video-credentials.mjs";
+import {enabledVideoPlatforms, reviewVideoPlatforms} from "./video-credentials.mjs";
 import {usesSeparateCtaVoice,sharedPrivateMessageProductionEnabled} from "./platform-cta.mjs";
 import {
   PROJECT_ROOT,
@@ -34,7 +34,7 @@ import {
 
 const input = process.argv[2];
 if (!input) {
-  throw new Error("Foydalanish: npm run content:make -- today|YYYY-MM-DD|episode-ID [--language all|ru|tg] [--slot all|primary|expert]");
+  throw new Error("Foydalanish: npm run content:make -- today|YYYY-MM-DD|episode-ID [--language all|ru|tg|uz] [--slot all|primary|expert]");
 }
 
 const rawArgs=process.argv.slice(3);
@@ -58,7 +58,7 @@ let selectedLanguage = process.env.HSK_CONTENT_LANGUAGE ?? "all";
 if (args.length) {
   if (args.length === 2 && args[0] === "--language") selectedLanguage = args[1];
   else if (args.length === 1 && args[0].startsWith("--language=")) selectedLanguage = args[0].slice(11);
-  else throw new Error("Only --language all|ru|tg and optional --instagram-dm-review are supported after the date/ID.");
+  else throw new Error("Only --language all|ru|tg|uz and optional --instagram-dm-review are supported after the date/ID.");
 }
 const languages = requestedLanguages(selectedLanguage);
 
@@ -215,7 +215,7 @@ const result = await prepareLanguagePackages(languages, async (language) => {
     const hasTikTokVoice=await hasCurrentImportedVoice(tiktokEpisode,voiceProfile,{projectRoot:PROJECT_ROOT});
     if (!hasTikTokVoice)
       runStage("generate-voice-gemini.mjs", "--platform", "tiktok");
-    const threadsSeparate=usesSeparateCtaVoice(episode,"threads")&&enabledVideoPlatforms(language).includes("threads");
+    const threadsSeparate=usesSeparateCtaVoice(episode,"threads")&&reviewVideoPlatforms(language).includes("threads");
     if(threadsSeparate){
       runStage("prepare-tiktok-review.mjs","--platform","threads");
       const threadsEpisode=await readJson(path.join(folder,"threads","episode.json"));
@@ -241,7 +241,7 @@ const result = await prepareLanguagePackages(languages, async (language) => {
     try{status=await materializeSharedPrivateMessagePackages(renderedEpisode);}
     catch(error){return {stage:"partial",reviewFolder:folder,status,instagramKeywordReview:instagramReview,sharedPrivateMessageError:error.message};}
   }
-  for (const platform of enabledVideoPlatforms(language))
+  for (const platform of reviewVideoPlatforms(language))
     await requirePlatformPackage(renderedEpisode, status, platform, { requireCover: true });
   for (const [platform, exported] of Object.entries(status.platformPackages ?? {})) {
     console.log(`${platform}: ${exported.video}`);

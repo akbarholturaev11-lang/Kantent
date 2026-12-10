@@ -5,7 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {readPromoRules,validatePromoPlan,reviewPromoPlan} from './promo-plan.mjs';
+import {readPromoRules,validatePromoPlan,reviewPromoPlan,promoCaptureLanguageMatches} from './promo-plan.mjs';
 import {recommendSkills} from './skill-router.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -144,4 +144,12 @@ test('live-event-active ads (with explicit date) require live-events + minimalis
   assert.equal(plan.structurallyValid,true);
   assert.ok(plan.requiredBeforeMedia.some(item=>item.includes('content/live-events/speaking-cafe-example.ru.json')));
   assert.ok(!plan.requiredBeforeMedia.some(item=>item.includes('realistic ad frame required')));
+});
+
+test("new language folders are guarded independently of claimed metadata", () => {
+  const v = {uiLanguage: "uz-UZ", assetPath: "public/promo-captures/uz/dict.png", screenImage: "promo-captures/uz/dict.png"};
+  assert.equal(promoCaptureLanguageMatches(v,"uz-UZ","demo"),true);
+  assert.equal(promoCaptureLanguageMatches({...v,screenImage:"promo-captures/ru/dict.png"},"uz-UZ","demo"),false);
+  assert.equal(promoCaptureLanguageMatches({...v,assetPath:"public/promo-captures/shared/hsk-ai-logo-1024.png"},"uz-UZ","demo"),false);
+  assert.equal(promoCaptureLanguageMatches({...v,screenMotion:{previous:{screenImage:"promo-captures/tg/dict.png"}}},"uz-UZ","demo"),false);
 });

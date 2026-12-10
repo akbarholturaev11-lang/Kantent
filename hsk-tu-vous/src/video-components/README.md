@@ -23,7 +23,7 @@ Beautiful UI, Bencho or Transitions.dev browser/Next.js modules.
 or recurring inference charge has been added to MotionKit.
 
 For each registered video, the experimental `content:make` and MCP
-preparation workflows automatically create `review/motion-kit-tests/<id>/<ru|tg>/<ru|tg>/brief.json`.
+preparation workflows automatically create `review/motion-kit-tests/<id>/<lang>/brief.json`.
 This is a **TEST ONLY** advisory with the full per-scene candidate list and
 actual narration, plus an algorithmic suggestion **explicitly marked non-AI**.
 
@@ -31,7 +31,7 @@ Codex—not the hash selector—uses its existing reasoning to pick the visual
 treatment, writes `codex-decision.json` in that same test directory with
 `mode:"TEST_ONLY"`, `chosenBy:"Codex"`, matching `languageCode`, `sourceSha256`, scene
 IDs, `componentId`, meaningful `reason` and exact `narrationEvidence`.
-Run `node scripts/codex-motionkit-test.mjs <id> --language=ru|tg --validate` with the chosen language before using
+Run `node scripts/codex-motionkit-test.mjs <id> --language=ru|tg|uz --validate` with the chosen language before using
 any opted-in effect. If absent, invalid or stale, test rendering refuses to
 fall back silently to the algorithm's suggestion. The normal renderer
 remains unchanged.

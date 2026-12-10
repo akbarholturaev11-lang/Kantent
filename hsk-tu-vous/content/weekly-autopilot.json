@@ -37,6 +37,10 @@
       "tg": {
         "localTime": "16:00",
         "timezone": "Asia/Dushanbe"
+      },
+      "uz": {
+        "localTime": "16:00",
+        "timezone": "Asia/Tashkent"
       }
     },
     "manualPlatforms": "Platforms disabled for Zernio or with weeklyStandingApproval false in publication-destinations.json are left for exact owner preview. Owner enabled RU Facebook and Threads in the existing primary-video weekly schedule on 2026-12-06. All Expert accounts retain exact scheduled preview approval; no automatic news expansion."
@@ -45,7 +49,8 @@
     "rule": "When a gate fails, diagnose the root cause, fix it and retry until it passes (owner 2026-11-17). Free steps (Whisper STT, STT resume, re-render, source/live-event fixes, meaning visuals) retry without limit inside the run. A blocker in one language never stops the other language.",
     "sttByLocale": {
       "ru-RU": "whisper-cli local STT prioritized (zero API cost/quota); Gemini Transcribe fallback only if local Whisper is unavailable",
-      "tg-TJ": "Gemini Transcribe (gemini-3.5-transcribe); OpenRouter backup on 429/5xx, then wait for Gemini reset on the same saved audio"
+      "tg-TJ": "Gemini Transcribe (gemini-3.5-transcribe); OpenRouter backup on 429/5xx, then wait for Gemini reset on the same saved audio",
+      "uz-UZ": "Local Whisper STT only; stop before free TTS if Whisper is unavailable, preserve the saved take, no implicit paid fallback. UZ stays outside default production until actual sample and publication acceptance."
     },
     "rateLimits": "Owner 2026-11-17 / 2026-12-07: primary RU STT runs free locally on whisper-cli; for Gemini TTS or Tajik STT when Gemini free-tier quota is exhausted (HTTP 429), switch to the approved OpenRouter transport (HSK_AI_OPENROUTER_FALLBACK_ENABLED=true + OPENROUTER_API_KEY; the voice script does this itself) on the SAME saved speech. Only if OpenRouter also cannot verify the words, wait for the Gemini quota reset and --resume the kept take. Never rotate Google keys, never mix TTS providers inside a saved take, never accept unverified words.",
     "paidCaps": {

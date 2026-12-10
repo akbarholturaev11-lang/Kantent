@@ -3,10 +3,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PUNCTUATION = /[\s.,!?;:«»"'“”‘’—–-]+/gu;
+const PUNCTUATION = /[\s.,!?;:«»"'“”‘’ʻʼ—–-]+/gu;
 
 function word(value) {
-  return typeof value === "string" ? value.toLocaleLowerCase("ru").replace(PUNCTUATION, "") : "";
+  return typeof value === "string" ? value.toLocaleLowerCase("und").replace(PUNCTUATION, "") : "";
 }
 
 function hasExactCue(scene, cue) {

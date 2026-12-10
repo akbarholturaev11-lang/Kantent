@@ -1,5 +1,7 @@
 # RU Facebook and Threads integration — owner request, 2026-12-06
 
+> Historical integration record (2026-12-06). The initial credential names, account usernames, disabled-route status and delayed Expert proposal below describe that implementation stage, not current instructions. For current account identity, connection-scoped key names, independent Expert reservations and first-booked calendar policy use `content/publication-destinations.json`, `scripts/video-credentials.mjs`, `content/creative-formats.json` and `content/WORKFLOW.md`. Existing historical evidence is retained unchanged.
+
 Status: wiring merged in PR #87 (`2abe9fed26f7405a6839a027046a6e5d7528ac3f`); PR #88 was superseded. Remaining live account/media/readback QA must be verified separately. This is a historical handoff, not canonical routing or publication approval. Refresh main and read AGENTS.md, AI_RULES.md and current canonical sources before coding. Keep Professional Motion V2 and M4 deferral independent.
 
 ## Verified live account discovery

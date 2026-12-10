@@ -140,12 +140,12 @@ test("narration words are matched by stem or whole word, in Russian and Tajik", 
   assert.deepEqual(ids("Ёлка в магазине", "ru"), ["shop"]);
 });
 
-test("every lexicon concept has RU and TG words and only drawable visuals", () => {
+test("every shared lexicon concept has RU/TG/UZ words; UZ-only dictionary has UZ words and all visuals are drawable", () => {
   const ids = new Set();
   for (const concept of lexicon.concepts) {
     assert.ok(!ids.has(concept.id), `duplicate concept ${concept.id}`);
     ids.add(concept.id);
-    for (const lang of ["ru", "tg"]) assert.ok((concept.stems?.[lang]?.length ?? 0) + (concept.words?.[lang]?.length ?? 0) > 0, `${concept.id} has no ${lang} words`);
+    for (const lang of concept.id === "uz-dictionary" ? ["uz"] : ["ru", "tg", "uz"]) assert.ok((concept.stems?.[lang]?.length ?? 0) + (concept.words?.[lang]?.length ?? 0) > 0, `${concept.id} has no ${lang} words`);
     for (const pattern of concept.show) {
       assert.ok(Object.hasOwn(LIVE_STAGE_TYPES, pattern.type), `${concept.id}: stage type ${pattern.type}`);
       if (pattern.type !== "scene") { assert.deepEqual(undrawableDetails(pattern), [], `${concept.id}: ${JSON.stringify(pattern)}`); continue; }
@@ -164,6 +164,8 @@ test("the gate applies from its date, to undated Expert videos, and not to exemp
   assert.equal(sceneGateApplies({id: "a-20261209", date: GATE.effectiveFromDate}, LIVE_POLICY), true);
   assert.equal(sceneGateApplies({id: "expert-x", date: null}, LIVE_POLICY), true);
   for (const {episodeId} of GATE.exempt) assert.equal(sceneGateApplies({id: episodeId, date: "2026-12-12"}, LIVE_POLICY), false);
+  for (const {episodeId} of GATE.exempt) assert.equal(sceneGateApplies({id: episodeId, date: "2026-12-12", languageCode: "uz-UZ"}, LIVE_POLICY), true);
+  assert.deepEqual(conceptsIn("Vokzalda telefon aloqasi uzildi, poyezd ketdi", lexicon, "uz").map(x => x.concept.id), ["station", "train", "device", "call"]);
   const {sceneGate, ...withoutGate} = LIVE_POLICY;
   assert.ok(sceneGate);
   assert.deepEqual(liveEventSceneErrors(taxiEpisode(), {}, withoutGate, {lexicon, lang: "ru"}).errors, [], "no canonical policy → no guessed limits");

@@ -21,9 +21,17 @@
  */
 
 const TAJIK_FOLD = [["ӣ", "и"], ["ӯ", "у"]];
+const UZBEK_APOSTROPHE = /['‘’ʻʼʹ`]/gu;
+const UZBEK_CYR_TO_LAT = [
+  ["ў", "o"], ["ғ", "g"], ["ш", "sh"], ["ч", "ch"], ["ё", "yo"], ["ю", "yu"], ["я", "ya"], ["ц", "s"], ["ң", "ng"],
+  ["а", "a"], ["б", "b"], ["в", "v"], ["г", "g"], ["д", "d"], ["е", "e"], ["ж", "j"], ["з", "z"],
+  ["и", "i"], ["і", "i"], ["ы", "i"], ["й", "y"], ["к", "k"], ["қ", "q"], ["л", "l"], ["м", "m"], ["н", "n"], ["о", "o"],
+  ["ө", "o"], ["п", "p"], ["р", "r"], ["с", "s"], ["т", "t"], ["у", "u"], ["ұ", "u"], ["ү", "u"],
+  ["ф", "f"], ["х", "x"], ["ҳ", "h"], ["ә", "a"], ["э", "e"], ["ъ", ""], ["ь", ""],
+];
 // Chinese names of Latin letters that equal a Mandarin syllable.
 const LETTER_AS_SYLLABLE = { b: "bi", d: "di", p: "pi", t: "ti" };
-// A one-letter Latin variable read aloud: homoglyph or Russian/Tajik letter name.
+// A one-letter Latin variable read aloud: homoglyph or locale letter name.
 const LETTER_NAMES = {
   a: ["а", "эй"], b: ["би", "бэ"], c: ["си", "цэ"], d: ["ди", "дэ"], x: ["икс"],
 };
@@ -32,7 +40,21 @@ export function foldLocaleToken(text, locale) {
   let value = String(text).toLocaleLowerCase("und");
   if (locale === "ru-RU") value = value.replaceAll("ё", "е");
   if (locale === "tg-TJ") for (const [from, to] of TAJIK_FOLD) value = value.replaceAll(from, to);
+  if (locale === "uz-UZ") value = value.replace(/[\u0300\u0301]/gu, "").replace(UZBEK_APOSTROPHE, "'");
   return value;
+}
+
+export function uzbekSpellingFold(text) {
+  let value = foldLocaleToken(text, "uz-UZ").replace(UZBEK_APOSTROPHE, "");
+  if (/[\p{Script=Cyrillic}]/u.test(value)) {
+    for (const [from, to] of UZBEK_CYR_TO_LAT) value = value.replaceAll(from, to);
+  }
+  return value
+    .replaceAll("ş", "sh")
+    .replaceAll("ç", "ch")
+    .replaceAll("ğ", "g")
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "");
 }
 
 // Cyrillic renderings of one syllable differ in soft signs, э/е and the
@@ -212,6 +234,9 @@ export function createSpokenMatcher({ locale, readings = new Map() }) {
     // spelling variant). Tajik only, same position, whole word.
     if (locale === "tg-TJ" && /^[\p{Script=Cyrillic}]+$/u.test(expected) && /^[\p{Script=Cyrillic}]+$/u.test(heard) &&
         tajikSpellingFold(expected) === tajikSpellingFold(heard)) return true;
+    // Uzbek Latin apostrophes (o‘zbek / o'zbek / ozbek) and position-aligned
+    // Whisper Cyrillic variants of the exact spoken word (ўзбек -> o'zbek).
+    if (locale === "uz-UZ" && uzbekSpellingFold(expected) === uzbekSpellingFold(heard)) return true;
     // A locale transcription alias of a Hanzi (我 → "во") heard as the Hanzi
     // itself: accept when that character's verified reading spells the alias.
     if (/^\p{Script=Han}$/u.test(heard) && readings.has(heard) &&

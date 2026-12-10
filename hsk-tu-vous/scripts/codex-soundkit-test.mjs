@@ -52,9 +52,9 @@ export async function buildCodexSoundKitTestBrief(key,{language=activeLanguage()
     assertExpertSource(source.data,expert,original,selected.language,canonical.data);
     assertExpertEditorialReady(source.data);
     if(source.data.publishingStatus!=="draft")throw Error("SoundKit Expert source must be an unapproved draft");
-  }else if(selected.language==="tg"){
+  }else if(selected.language!=="ru"){
     const binding=source.data.localization;
-    if(binding?.language!=="tg" ||binding.sourceHash!==lessonSourceHash(canonical.data)||
+    if(binding?.language!==selected.language ||binding.sourceHash!==lessonSourceHash(canonical.data)||
       (preview.plan.contentType==="advertisement"?
         binding.sourcePromoId!==item.id:binding.sourceEpisodeId!==item.id))
       throw Error("SoundKit stale/missing localized source binding; never substitute Russian material");

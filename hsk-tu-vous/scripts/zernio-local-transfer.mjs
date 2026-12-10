@@ -1,3 +1,4 @@
+import {configuredLanguages} from "./language-context.mjs";
 import {publicationVersionFields} from "./expert-publication.mjs";
 import {
   constants, createCipheriv, createDecipheriv, createHash, createHmac,
@@ -193,7 +194,7 @@ export function buildLocalTicketMetadata(fields) {
   };
   if (!/^[1-9]\d{6,15}$/.test(meta.ticketRunId) || !/^[0-9a-f]{40}$/.test(meta.sourceCommit) ||
       !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(meta.episodeId) ||
-      !["ru", "tg"].includes(meta.language) ||
+      !configuredLanguages().includes(meta.language) ||
       !["instagram", "youtube", "tiktok", "facebook", "threads"].includes(meta.platform) ||
       (meta.platform==="threads"&&meta.language!=="ru") ||
       !/^[a-f0-9]{24}$/.test(meta.accountId) || !isSha256(meta.videoSha256) ||

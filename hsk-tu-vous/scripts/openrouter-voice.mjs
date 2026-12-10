@@ -13,6 +13,7 @@ export const EXPERT_FREE_TTS_MODELS = new Set([
   "fish-audio/s3-pro:free",
   "fish-audio/s2.1-pro-free:free",
 ]);
+export const FISH_AUDIO_FREE_TTS_MODELS = EXPERT_FREE_TTS_MODELS;
 const MODELS = new Set([
   "gemini-3.8-flash-lite-tts",
   "gemini-3.8-flash-tts",

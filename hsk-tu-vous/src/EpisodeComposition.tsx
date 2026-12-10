@@ -258,8 +258,9 @@ const motionAccentForBeat = (beat: VisualBeat, fallback: string) => {
 
 const normalizeCueText = (text: string) =>
   text
-    .toLocaleLowerCase("ru-RU")
-    .normalize("NFC")
+    .toLocaleLowerCase("und")
+    .normalize("NFKC")
+    .replace(/['‘’ʻʼʹ`]/gu, "")
     .replace(/[^\p{L}\p{N}]/gu, "");
 
 const ActionVisual: React.FC<{

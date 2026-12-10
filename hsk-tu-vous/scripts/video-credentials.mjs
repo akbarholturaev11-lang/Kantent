@@ -27,6 +27,7 @@ export const ZERNIO_SECRET_NAMES = Object.freeze({
   "tiktok-facebook": ["ZERNIO_TIKTOK_FACEBOOK_API_KEY"],
   "ru-facebook-threads": ["ZERNIO_RU_FACEBOOK_THREADS_API_KEY"],
   "ru-expert": ["ZERNIO_EXPERT_API_KEY"],
+  "uz-instagram-tiktok": ["ZERNIO_UZ_INSTAGRAM_TIKTOK_API_KEY"],
 });
 export const SOCIAL_CONNECTION_GROUPS = Object.freeze(Object.keys(ZERNIO_SECRET_NAMES));
 
@@ -126,6 +127,17 @@ export function enabledVideoPlatforms(language) {
 
 export function expertSpecialScheduleConfig() {
   return PUBLICATION_DESTINATIONS.expertDuplicateDestinations;
+}
+
+/** Review platforms cover authorized targets when present, or explicitly enabled staging review platforms before accounts are linked. */
+export function reviewVideoPlatforms(language) {
+  const enabled = enabledVideoPlatforms(language);
+  if (enabled.length) return enabled;
+  const route = PUBLICATION_DESTINATIONS.videoDestinations?.[language];
+  if (!route) throw Error("Unsupported video language " + language);
+  return Object.entries(route.platforms ?? {})
+    .filter(([, destination]) => destination?.reviewEnabled === true)
+    .map(([platform]) => platform);
 }
 
 export function expertDuplicateDestination(language,platform,accountId) {

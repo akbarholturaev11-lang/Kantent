@@ -30,7 +30,7 @@ import {
   LIVE_SCENES_BRIEF, LIVE_SCENES_STAGE, liveEventSceneErrors, liveEventScenesBrief, loadSceneLexicon, recentLiveEventTracks, sceneGateApplies,
 } from "./live-event-scenes.mjs";
 import {getPlatformCtaStatus, sharedPrivateMessageProductionEnabled, usesSeparateCtaVoice} from "./platform-cta.mjs";
-import {enabledVideoPlatforms} from "./video-credentials.mjs";
+import {enabledVideoPlatforms, reviewVideoPlatforms} from "./video-credentials.mjs";
 import {PROJECT_ROOT, FPS, reviewDir} from "./lib.mjs";
 import visualSystem from "../content/visual-system.json" with {type: "json"};
 import languages from "../content/languages.json" with {type: "json"};
@@ -71,7 +71,7 @@ export async function liveCtaCopies(episode, {root = PROJECT_ROOT, lab = null} =
   if (episode.kind === "expert" || !own.length) return [];
   const language = languageKey(episode);
   const cta = lab ?? JSON.parse(await fs.readFile(path.join(root, "content", ...(language === "ru" ? ["cta-lab.json"] : ["locales", language, "cta-lab.json"])), "utf8"));
-  const platforms = enabledVideoPlatforms(language);
+  const platforms = reviewVideoPlatforms(language);
   const copies = [...own];
   if (platforms.includes("tiktok")) copies.push(getPlatformCtaStatus(cta, "tiktok").copy);
   if (platforms.includes("threads") && usesSeparateCtaVoice(episode, "threads")) copies.push(getPlatformCtaStatus(cta, "threads").copy);

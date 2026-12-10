@@ -314,9 +314,56 @@ export function ctaContextSnapshot(episode) {
 const normalizeVoiceProvider = (provider) =>
   provider === "text-to-speech.online" ? "text-to-speech-online" : provider;
 
-/** Owner rule 2026-12-07: «сюда, сюда и сюда» / «ин ҷо, ин ҷо ва ин ҷо» — three spoken pointers. */
-export function pointerRoute(text, tajik) {
-  const hits = String(text ?? "").match(tajik ? /(?:^|[^\p{L}])ин\s+ҷо(?=$|[^\p{L}])/giu : /(?:^|[^\p{L}])сюда(?=$|[^\p{L}])/giu) ?? [];
+const CTA_LOCALE_RULES = {
+  "ru-RU": {
+    tiktokAi: /(?:^|[^\p{L}])ИИ(?:$|[^\p{L}])/u,
+    invite: /попроб/iu,
+    pointerPhrase: /(?:^|[^\p{L}])сюда(?=$|[^\p{L}])/giu,
+    pointerCue: "сюда",
+    profile: /профил/iu,
+    link: /ссылк/iu,
+    download: /скача/iu,
+    competing: /(сохран[иите]|подпиш|постав[ььте].*лайк|напиши(?:те)?\s+ответ|ответь)/iu,
+    unverifiedClaims: /(автоматич|мгновенн|гарантир|за\s+\d+\s+(?:дн|недел|час)|бесплатн)/iu,
+    commentDm: /(коммент|директ|личн.*сообщ|пришл.*ссылк|отправл.*ссылк)/iu,
+    threadsAllowed: true,
+  },
+  "tg-TJ": {
+    tiktokAi: /зеҳни сунъ/iu,
+    invite: /санҷ|озмо/iu,
+    pointerPhrase: /(?:^|[^\p{L}])ин\s+ҷо(?=$|[^\p{L}])/giu,
+    pointerCue: "ҷо",
+    profile: /профил|саҳифа/iu,
+    link: /пайванд/iu,
+    download: /боргир|зеркаш/iu,
+    competing: /захира\s+кун|обуна\s+шав|лайк\s+мон|ҷавоб\s+навис/iu,
+    unverifiedClaims: /худкор|фавр[иӣ]|кафолат|ройгон|дар\s+\d+\s+(?:рӯз|ҳафта|соат)/iu,
+    commentDm: /шарҳ\s+навис|директ|паём[иӣ]?\s+шахс|пайванд.*мефирист/iu,
+    threadsAllowed: false,
+  },
+  "uz-UZ": {
+    tiktokAi: /(?:(?:^|[^\p{L}])AI(?:$|[^\p{L}])|sun['‘’ʻʼ]?iy\s+intellekt)/iu,
+    invite: /sina|sinab/iu,
+    pointerPhrase: /(?:^|[^\p{L}])bu\s+yerga(?=$|[^\p{L}])/giu,
+    pointerCue: "yerga",
+    profile: /profil|sahifa/iu,
+    link: /havola|ss[iy]lka/iu,
+    download: /yuklab\s+ol/iu,
+    competing: /saqla(?:b\s+qol|ng)?|obuna\s+bo['‘’ʻʼ]?l|layk\s+bos|javob\s+yoz/iu,
+    unverifiedClaims: /avtomatik|darhol|zudlik|kafolat|bepul|\d+\s+(?:kun|hafta|soat)\s+ichida/iu,
+    commentDm: /izoh\s+yoz|kament|direkt|shaxsiy\s+xabar|havola.*yubor/iu,
+    threadsAllowed: false,
+  },
+};
+
+function ctaRuleForLocale(localeOrTajik) {
+  if (typeof localeOrTajik === "boolean") return CTA_LOCALE_RULES[localeOrTajik ? "tg-TJ" : "ru-RU"];
+  return CTA_LOCALE_RULES[localeOrTajik ?? "ru-RU"] ?? CTA_LOCALE_RULES["ru-RU"];
+}
+
+/** Owner rule 2026-12-07: «сюда, сюда и сюда» / «ин ҷо, ин ҷо ва ин ҷо» / «bu yerga, bu yerga va bu yerga» — three spoken pointers. */
+export function pointerRoute(text, localeOrTajik) {
+  const hits = String(text ?? "").match(ctaRuleForLocale(localeOrTajik).pointerPhrase) ?? [];
   return hits.length >= 3;
 }
 
@@ -349,7 +396,7 @@ export function validateCtaEpisode(
   if (snapshot.scenes.length !== 1)
     errors.push("Exactly one CTA scene is required.");
   const spoken = snapshot.scenes.map((scene) => scene.narration).join(" ");
-  const tajik = episode.languageCode === "tg-TJ";
+  const rule = ctaRuleForLocale(episode.languageCode);
   if (lab.languageCode && episode.languageCode !== lab.languageCode)
     errors.push("CTA lab language must match the episode language.");
   const ending = episode.ctaEnding === undefined ? null : ctaEndingByKind(lab, episode.ctaEnding);
@@ -380,11 +427,11 @@ export function validateCtaEpisode(
     if (experiment && experiment.formatId !== "tiktok-ai-install")
       errors.push("New TikTok CTA must register as tiktok-ai-install.");
     if (!/hskai\.app/iu.test(spoken) || !/HSK\s+AI/u.test(spoken) ||
-        !(tajik ? /зеҳни сунъ/iu : /(?:^|[^\p{L}])ИИ(?:$|[^\p{L}])/u).test(spoken))
+        !rule.tiktokAi.test(spoken))
       errors.push("TikTok CTA must name the site, app and viewer's AI assistant.");
   } else if (!ending && episode.ctaPlatform === "threads") {
     const variant=lab.platformVariants?.threads;
-    if (tajik || variant?.status!=="approved" || variant.deliveryMode!=="post-text-link" ||
+    if (!rule.threadsAllowed || variant?.status!=="approved" || variant.deliveryMode!=="post-text-link" ||
         snapshot.cta!==clean(variant.canonicalRussian) || clean(spoken)!==clean(variant.canonicalRussian))
       errors.push("Threads lesson CTA must use the exact owner-approved RU post-text-link wording.");
     if (stable(snapshot.scenes[0]?.visualBeats ?? [])!==stable(variant?.sceneTemplate?.visualBeats ?? []))
@@ -411,40 +458,32 @@ export function validateCtaEpisode(
     ["cta", snapshot.cta],
     ["CTA narration", spoken],
   ]) {
-    if (!(tajik ? /санҷ|озмо/iu : /попроб/iu).test(text)) errors.push(`${field}: invite viewers to try HSK AI.`);
+    if (!rule.invite.test(text)) errors.push(`${field}: invite viewers to try HSK AI.`);
     if (!/HSK\s+AI/u.test(text)) errors.push(`${field}: name HSK AI exactly.`);
     // Owner rule 2026-12-07 (YouTube): three spoken "here" words replace the
     // profile/link/download directions; the frames show each place.
-    if (!pointerRoute(text, tajik)) {
-      if (!(tajik ? /профил|саҳифа/iu : /профил/iu).test(text)) errors.push(`${field}: direct viewers to the profile.`);
-      if (!(tajik ? /пайванд/iu : /ссылк/iu).test(text)) errors.push(`${field}: ask viewers to open the profile link.`);
-      if (!(tajik ? /боргир|зеркаш/iu : /скача/iu).test(text))
+    if (!pointerRoute(text, episode.languageCode)) {
+      if (!rule.profile.test(text)) errors.push(`${field}: direct viewers to the profile.`);
+      if (!rule.link.test(text)) errors.push(`${field}: ask viewers to open the profile link.`);
+      if (!rule.download.test(text))
         errors.push(`${field}: direct viewers to download HSK AI.`);
     }
-    if (
-      (tajik ? /захира\s+кун|обуна\s+шав|лайк\s+мон|ҷавоб\s+навис/iu : /(сохран[иите]|подпиш|постав[ььте].*лайк|напиши(?:те)?\s+ответ|ответь)/iu).test(
-        text,
-      )
-    )
+    if (rule.competing.test(text))
       errors.push(
         `${field}: remove competing save/follow/quiz actions from the main CTA.`,
       );
-    if (
-      (tajik ? /худкор|фавр[иӣ]|кафолат|ройгон|дар\s+\d+\s+(?:рӯз|ҳафта|соат)/iu : /(автоматич|мгновенн|гарантир|за\s+\d+\s+(?:дн|недел|час)|бесплатн)/iu).test(
-        text,
-      )
-    )
+    if (rule.unverifiedClaims.test(text))
       errors.push(
         `${field}: remove unverified automation, speed, guarantee, or free-offer claims.`,
       );
   }
-  if (!dm && (tajik ? /шарҳ\s+навис|директ|паём[иӣ]?\s+шахс|пайванд.*мефирист/iu : /(коммент|директ|личн.*сообщ|пришл.*ссылк|отправл.*ссылк)/iu).test(spoken))
+  if (!dm && rule.commentDm.test(spoken))
     errors.push("CTA narration: remove the superseded comment/DM route.");
   if (!ending && !dm && active.some((item) => item.id === "cta-correction-0008")) {
     const screenshots = snapshot.scenes[0]?.visualBeats
       .filter((beat) => beat.screenImage)
       .map((beat) => ({ image: beat.screenImage, cue: beat.syncCueText }));
-    const pointer = pointerRoute(spoken, tajik), here = tajik ? "ҷо" : "сюда";
+    const pointer = pointerRoute(spoken, episode.languageCode), here = rule.pointerCue;
     const expected = pointer
       ? (episode.ctaPlatform === "youtube"
         ? [{ image: "cta/youtube-telegram-profile.jpg", cue: here }, { image: "cta/youtube-open-link-browser.jpg", cue: here }]

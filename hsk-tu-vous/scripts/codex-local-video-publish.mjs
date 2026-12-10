@@ -13,7 +13,7 @@ import { generateKeyPairSync, randomBytes } from "node:crypto";
 import { validateApprovedIntent, validateHistoricalApprovalForReadback, assertCoverBytes, validateCoverIdentity, safeSignedUploadUrl, validateThreadsVideoProbe } from "./zernio-publication-core.mjs";
 import { exactCaptionFromPostPreview, requestEnv } from "./zernio-approved-publish.mjs";
 import { zernioTargetAccount } from "./video-credentials.mjs";
-import {withLanguage} from "./language-context.mjs";
+import {withLanguage, configuredLanguages, languageFromCode} from "./language-context.mjs";
 import {readCtaLab} from "./cta-lab.mjs";
 import {requirePlatformPackage,assertSharedPrivateMessageDispatchApproval} from "./platform-exports.mjs";
 import {reviewDir as canonicalReviewDir} from "./lib.mjs";
@@ -88,9 +88,11 @@ function pathInsideReview(rawPath, reviewDir, label) {
 }
 
 function localPackageLanguage(episode) {
-  if (episode.languageCode === "ru-RU") return "ru";
-  if (episode.languageCode === "tg-TJ") return "tg";
-  throw Error("The local review episode has an unsupported or missing language locale.");
+  try {
+    return languageFromCode(episode.languageCode);
+  } catch {
+    throw Error("The local review episode has an unsupported or missing language locale.");
+  }
 }
 
 function localEpisodeHash(episode) {
@@ -133,7 +135,7 @@ async function assertNoDuplicatePublication(reviewDir, status, episodeId, platfo
 async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   const language = opts.language;
   const platform = opts.platform;
-  if (!["ru", "tg"].includes(language) || !PLATFORMS.has(platform))
+  if (!configuredLanguages().includes(language) || !PLATFORMS.has(platform))
     throw Error("Choose a configured language and owner-authorized video platform.");
   const reviewDir = path.resolve(opts["review-dir"] ?? "");
   if (!reviewDir.startsWith(REVIEW_ROOT + path.sep) || reviewDir.split(path.sep).includes("archive"))

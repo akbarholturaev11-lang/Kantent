@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { activeLanguage, requireLanguage } from "./language-context.mjs";
+import { activeLanguage, configuredLanguages, requireLanguage } from "./language-context.mjs";
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const file=path.join(root,"content","published-posts.json");
@@ -25,7 +25,7 @@ export function verifiedPublishedRecords(snapshot = JSON.parse(fs.readFileSync(f
        !DATE.test(r.verifiedOn||"") ||
        typeof r.creativeFormatVerified!=="boolean" ||
        !Number.isFinite(Date.parse(r.scheduledFor||"")) ||
-       (r.language !== undefined && !["ru", "tg"].includes(r.language))) throw Error("Unverified/invalid Zernio publication record");
+       (r.language !== undefined && !configuredLanguages().includes(r.language))) throw Error("Unverified/invalid Zernio publication record");
     const key=r.platform+":"+r.zernioPostId;
     if(seen.has(key))throw Error("Duplicate published post ID");
     seen.add(key);

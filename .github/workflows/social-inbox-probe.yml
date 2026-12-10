@@ -1,0 +1,21 @@
+name: Social inbox read-only probe
+on:
+  pull_request:
+    paths:
+      - 'hsk-tu-vous/scripts/social-inbox-*'
+      - 'hsk-tu-vous/content/feedback/SOCIAL_INBOX_PLAN.md'
+      - '.github/workflows/social-inbox-probe.yml'
+permissions:
+  contents: read
+concurrency:
+  group: social-inbox-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test hsk-tu-vous/scripts/social-inbox-probe.test.mjs hsk-tu-vous/scripts/social-inbox-reader.test.mjs hsk-tu-vous/scripts/social-inbox-intent.test.mjs hsk-tu-vous/scripts/social-inbox-state.test.mjs hsk-tu-vous/scripts/social-inbox-reminder.test.mjs hsk-tu-vous/scripts/social-inbox-dry-run.test.mjs hsk-tu-vous/scripts/social-inbox-feedback.test.mjs

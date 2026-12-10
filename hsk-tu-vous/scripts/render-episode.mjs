@@ -1,6 +1,6 @@
 import {assertExpertMediaUnposted} from "./expert-format.mjs";
 import {assertReviewMediaMutable} from "./publication-ledger.mjs";
-import {activeLanguage} from "./language-context.mjs";
+import {activeLanguage, languageFromCode} from "./language-context.mjs";
 import {compilePromoTimeline} from './promo-production.mjs';
 import { assertNotPreviouslyPublished } from "./published-evidence.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
@@ -64,7 +64,7 @@ validateEpisode(episode);
 const expert=episode.kind==="expert";
 // Owner rule 2026-12-07: a serial part ends on its story's question, no CTA on any platform.
 const ctaFreeSeries=episode.endingPolicy==="no-cta";
-if(expert)await assertExpertMediaUnposted(PROJECT_ROOT,id,episode.languageCode==="tg-TJ"?"tg":"ru");
+if(expert)await assertExpertMediaUnposted(PROJECT_ROOT,id,languageFromCode(episode.languageCode));
 const expertPolicy=expert?(await readJson(path.join(PROJECT_ROOT,"content/creative-formats.json"))).expertPolicy:null;
 if(expert){
   if(expertPolicy.renderReviewEnabled!==true)throw Error("Expert render review is disabled");
@@ -117,7 +117,7 @@ if (perWordCueCount / episode.captions.length < 0.8) {
 const durationValidation = expert?(()=>{const durationSec=episode.scenes.reduce((sum,s)=>sum+s.durationFrames,0)/30;const targetRangeSec=expertPolicy.durationTargetSec;return {durationSec,targetRangeSec,withinTargetBand:durationSec>=targetRangeSec[0]&&durationSec<=targetRangeSec[1]};})():validateProductionDuration(episode, visualSystem.duration);
 const semanticTimeline = prepareSemanticRender(episode);
 const promoTimeline=compilePromoTimeline(episode);
-const liveEventLang = episode.languageCode === "tg-TJ" ? "tg" : "ru";
+const liveEventLang = languageFromCode(episode.languageCode);
 const hasLiveEventSpec = await fs.access(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url)).then(() => true, () => false);
 const motionTimeline = compileMotionDesignTimeline(episode, visualSystem.lessonPresentation, { skipVisualHold: hasLiveEventSpec });
 const cueTimeline = compileCueTimeline(episode, {
@@ -216,9 +216,12 @@ try {
     );
     await writeJson(path.join(path.dirname(files.video),"content-identity.json"),{...variant.contentIdentity,platform,videoSha256:await videoHash(files.video),publicationAuthorized:false});
     const hashtags = (variant.hashtags || []).join(" ");
-    const labels = variant.languageCode === "tg-TJ"
-      ? { topic: "Мавзӯъ", platform: "Платформа", status: "Ҳолат", ready: "баста барои баррасии дастӣ омода аст" }
-      : { topic: "Тема", platform: "Платформа", status: "Статус", ready: "пакет готов к ручной проверке" };
+    const LABELS_BY_LOCALE = {
+      "tg-TJ": { topic: "Мавзӯъ", platform: "Платформа", status: "Ҳолат", ready: "баста барои баррасии дастӣ омода аст" },
+      "uz-UZ": { topic: "Mavzu", platform: "Platforma", status: "Holat", ready: "paket qo‘lda tekshirishga tayyor" },
+      "ru-RU": { topic: "Тема", platform: "Платформа", status: "Статус", ready: "пакет готов к ручной проверке" },
+    };
+    const labels = LABELS_BY_LOCALE[variant.languageCode] ?? LABELS_BY_LOCALE["ru-RU"];
     if(platform==="threads" && (Math.max(variant.scenes.reduce((n,s)=>n+s.durationFrames,0),Math.ceil((variant.audioDurationMs??0)*30/1000))>300*30 || (await fs.stat(files.video)).size>1_000_000_000))
       throw Error("Threads shared review exceeds video limits");
     const postText = ctaFreeSeries?`${seriesEndLine}\n\n${variant.caption || variant.title}\n\n${hashtags}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:platform==="threads"?`${threadsSharedPostText(variant)}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:expert?`${variant.caption || variant.title}\n\n${hashtags}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`:`${variant.caption || variant.title}\n\n${hashtags}\n\n${variant.cta}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`;

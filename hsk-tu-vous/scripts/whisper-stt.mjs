@@ -66,10 +66,20 @@ export function shouldUseWhisperStt({ locale, env = process.env } = {}) {
   if (locale === "ru-RU") {
     return (env.HSK_AI_RU_STT_PROVIDER ?? "whisper").trim().toLowerCase() !== "gemini";
   }
+  if (locale === "uz-UZ") {
+    return (env.HSK_AI_UZ_STT_PROVIDER ?? "whisper").trim().toLowerCase() !== "gemini";
+  }
   if (locale === "tg-TJ") {
     return (env.HSK_AI_TG_STT_PROVIDER ?? "gemini").trim().toLowerCase() === "whisper";
   }
   return false;
+}
+
+/** Uzbek Free Fish Audio has only a verified local STT path. Fail before any TTS if unavailable. */
+export function resolveVoiceTranscriptionTransport({locale,apiProvider,env=process.env}) {
+  if(shouldUseWhisperStt({locale,env}))return "whisper";
+  if(locale==="uz-UZ")throw Error("Uzbek voice requires local Whisper STT; install whisper-cli and its model before TTS. No paid fallback.");
+  return apiProvider;
 }
 
 export function parseWhisperTimestampMs(value) {
@@ -116,6 +126,7 @@ export function whisperLanguageCode(code) {
   if (value.startsWith("cmn") || value.startsWith("zh")) return "zh";
   if (value.startsWith("ru")) return "ru";
   if (value.startsWith("tg")) return "tg";
+  if (value.startsWith("uz")) return "uz";
   return "auto";
 }
 
