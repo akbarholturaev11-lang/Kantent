@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox — bounded missed-event recovery
+- Support #34 `f060db42`: shared exact-resource HMAC pending key, signed webhook/recovery dedupe, cutover and pause gates, encrypted candidate queue; three tests. Only bounded recent samples, durable cursor/full coverage open. CI verify separately. No production changes.
+
+
 ### Social Inbox — ACK recovery and DM debounce
 - Support #34 `fa9db2bd` (CI green) recovers missing public ACK only from verified private receipt, without DM resend or AI regeneration. `dc5d688b` adds default-off 15s durable delay and bounded newest DM burst; latest CI verify separately. Six synthetic tests total. Unknown writes and missed-event recovery remain open. No live changes. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
 
