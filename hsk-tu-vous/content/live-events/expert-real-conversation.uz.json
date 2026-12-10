@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-real-conversation",
+  "language": "uz-UZ",
+  "lessonTextHash": "c3ce5d989dc3a43a22689da3fe7821cd8314fbb1caf42bfb8ca937faf4bc127f",
+  "cover": {
+    "title": "TILINGIZGA KELMAYDIMI?",
+    "kicker": "So‘zni bilish yetmaydi",
+    "hanzi": [
+      "打包",
+      "换一下"
+    ],
+    "mood": "red",
+    "stage": {
+      "type": "object",
+      "kind": "book",
+      "state": "confused"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "So‘zni bilasiz-u",
+        "mood": "red",
+        "headline": "Kerak paytda so‘z topolmaysizmi?",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "词",
+            "说",
+            "记",
+            "好"
+          ],
+          "state": "confused"
+        },
+        "steps": [
+          {
+            "cue": "tilingizga",
+            "set": {
+              "state": "missing-x"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Bugun",
+        "mood": "blue",
+        "headline": "Bitta yangi so‘z",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "新词",
+          "pinyin": "xīn cí",
+          "meaning": "yangi so‘z"
+        },
+        "steps": [
+          {
+            "cue": "o‘rganib",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "suhbatda",
+        "mood": "green",
+        "headline": "Suhbatda ishlating",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "你好！",
+              "pinyin": "nǐ hǎo",
+              "sub": "Salom!"
+            }
+          ],
+          "count": 0,
+          "typing": true
+        },
+        "steps": [
+          {
+            "cue": "ishlatib",
+            "set": {
+              "count": 1,
+              "typing": false
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Daftaringizda",
+        "mood": "dark",
+        "headline": "Daftarda yuzlab so‘z",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ],
+          "notes": [
+            "词",
+            "学",
+            "说",
+            "记"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "yuzlab",
+            "set": {
+              "marks": {
+                "writer": "✓"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Kartochkaga",
+            "set": {
+              "moods": {
+                "writer": "talk"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "tarjimasini",
+            "set": {
+              "marks": {
+                "writer": "✓"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Lekin kafe",
+        "mood": "red",
+        "headline": "Lekin suhbatda-chi?",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register",
+            "cup"
+          ],
+          "marks": {
+            "customer": "?"
+          }
+        },
+        "steps": [
+          {
+            "cue": "do‘konda",
+            "set": {
+              "moods": {
+                "customer": "wrong",
+                "staff": "talk"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "oddiy jumla",
+            "set": {
+              "marks": {
+                "customer": "?"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Chunki",
+        "mood": "purple",
+        "headline": "Tanish ≠ ishlatish",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "confused",
+          "label": "Yodlash"
+        },
+        "steps": [
+          {
+            "cue": "ko‘rib tanish",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "esga tushirib",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "aytish boshqa",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Bugun butun",
+        "mood": "dark",
+        "headline": "Butun ro‘yxat shart emas",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "一",
+            "用",
+            "词"
+          ],
+          "state": "info"
+        },
+        "steps": [
+          {
+            "cue": "yodlash shart emas",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Bitta foydali",
+        "mood": "blue",
+        "headline": "Bitta foydali ibora",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "打包",
+          "pinyin": "dǎbāo",
+          "meaning": "Olib ketish uchun qadoqlash"
+        },
+        "steps": [
+          {
+            "cue": "打包",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "qadoqlab",
+            "set": {
+              "objects": [
+                "bag"
+              ]
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "yoki 换一下",
+        "mood": "blue",
+        "headline": "换一下",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "换一下",
+          "pinyin": "huàn yíxià",
+          "meaning": "Almashtirib berish"
+        },
+        "steps": [
+          {
+            "cue": "almashtirib",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Buyurtma berayotganda",
+        "mood": "warm",
+        "headline": "Buyurtmada ishlating",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "打包！",
+              "pinyin": "dǎbāo",
+              "sub": "Olib ketaman"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "berayotganda",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "tanishingizga xabar",
+        "mood": "green",
+        "headline": "Xabarda ishlating",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "换一下",
+              "pinyin": "huàn yíxià",
+              "sub": "Almashtirib bering"
+            }
+          ],
+          "count": 0,
+          "typing": true
+        },
+        "steps": [
+          {
+            "cue": "shu iborani",
+            "set": {
+              "count": 1,
+              "typing": false
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Sizni tushunib",
+        "mood": "green",
+        "headline": "Sizni tushunishdi",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "打包",
+              "pinyin": "dǎbāo",
+              "sub": "Olib ketaman"
+            },
+            {
+              "side": "right",
+              "cast": "crane",
+              "mood": "talk",
+              "text": "好的",
+              "pinyin": "hǎo de",
+              "sub": "Xo‘p"
+            }
+          ],
+          "count": 1,
+          "typing": true
+        },
+        "steps": [
+          {
+            "cue": "javob berishsa",
+            "set": {
+              "count": 2,
+              "typing": false
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "aniq bir vaziyat",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Ertaga kitobga",
+        "mood": "warm",
+        "headline": "Ertaga kitobsiz eslang",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "correct",
+          "label": "Kitobsiz"
+        },
+        "steps": [
+          {
+            "cue": "yana eslab",
+            "set": {
+              "badge": "Eslang"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "boshqa gapda",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Yigirmata so‘zni",
+        "mood": "dark",
+        "headline": "Daftarga yozishning o‘zi yetmaydi",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil",
+            "clock"
+          ],
+          "notes": [
+            "词",
+            "记",
+            "学"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "o‘zi yetmaydi",
+            "set": {
+              "marks": {
+                "writer": "?"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Muhimi",
+        "mood": "green",
+        "headline": "Kerak paytda ayta olish",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "打包！",
+              "pinyin": "dǎbāo",
+              "sub": "Olib ketaman"
+            },
+            {
+              "side": "right",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "好的！",
+              "pinyin": "hǎo de",
+              "sub": "Xo‘p!"
+            }
+          ],
+          "count": 1,
+          "typing": true
+        },
+        "steps": [
+          {
+            "cue": "ayta olish",
+            "set": {
+              "count": 2,
+              "typing": false
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": []
+}

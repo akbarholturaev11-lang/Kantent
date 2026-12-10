@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "dictionary-search-menu-20261210",
+  "language": "uz-UZ",
+  "lessonTextHash": "189a0f4f95870d9fdabadd10ea028597837b8584c21a9f0fa7ae3b9752371d79",
+  "cover": {
+    "title": "SO‘Z ESDAN CHIQDIMI?",
+    "kicker": "Xitoycha menyuda",
+    "hanzi": [
+      "词典"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "scene",
+      "place": "cafe",
+      "actors": [
+        {
+          "id": "crane",
+          "slot": "staff"
+        },
+        {
+          "id": "panda",
+          "slot": "customer"
+        }
+      ],
+      "items": [
+        "menu"
+      ]
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Tasavvur qiling",
+        "mood": "warm",
+        "headline": "Xitoyda buyurtma",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "menu"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "ovqat",
+            "set": {
+              "moods": {
+                "customer": "talk"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Menyudagi",
+        "mood": "red",
+        "headline": "Ma’nosi esdan chiqdi",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "menu",
+            "register"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "菜单",
+              "pinyin": "càidān",
+              "sub": "Menyu"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "eslolmayapsiz",
+            "set": {
+              "marks": {
+                "customer": "?"
+              },
+              "moods": {
+                "customer": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "HSK AI’ni oching",
+        "caption": false,
+        "stage": {
+          "type": "phone"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      }
+    ],
+    "confusion": [
+      {
+        "cue": "Tarjimonni",
+        "mood": "dark",
+        "headline": "Kerakli so‘zni izlash",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "confused"
+        },
+        "steps": [
+          {
+            "cue": "aynan o‘sha so‘zni",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ],
+    "product-search": [
+      {
+        "cue": "HSK AI",
+        "mood": "blue",
+        "headline": "Iyeroglif yoki pinyin",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hsk-dictionary-20261126.png",
+          "crop": {
+            "x": 0,
+            "y": 140,
+            "width": 1179,
+            "height": 2250,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 40,
+            "y": 310,
+            "width": 1099,
+            "height": 150
+          }
+        },
+        "steps": [
+          {
+            "cue": "iyeroglifni",
+            "set": {
+              "pointer": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "pinyin orqali qidiring",
+            "set": {
+              "marked": true
+            },
+            "sfx": "click"
+          }
+        ]
+      }
+    ],
+    "product-rows": [
+      {
+        "cue": "Bir qatorda",
+        "mood": "green",
+        "headline": "Iyeroglif, pinyin, tarjima",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hsk-dictionary-20261126.png",
+          "crop": {
+            "x": 40,
+            "y": 420,
+            "width": 1090,
+            "height": 1450,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 40,
+            "y": 690,
+            "width": 1099,
+            "height": 740
+          }
+        },
+        "steps": [
+          {
+            "cue": "tarjima",
+            "set": {
+              "marked": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "bir nechta",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI — xitoy tili kerak bo‘lganda yoningizda.",
+      "events": [
+        {
+          "cue": "HSK AI",
+          "mood": "brand",
+          "headline": "HSK AI",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "菜",
+              "单"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "yoningizda",
+              "set": {
+                "tiles": [
+                  "菜",
+                  "单"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+      "events": [
+        {
+          "cue": "Foydalanayotgan",
+          "mood": "night",
+          "headline": "AI yordamchingizdan so‘rang",
+          "caption": false,
+          "stage": {
+            "type": "phone"
+          },
+          "steps": [
+            {
+              "cue": "so‘rang",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "hskai.app",
+          "mood": "dark",
+          "headline": "hskai.app → HSK AI",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "text": "hskai.app",
+                "sub": "HSK AI’ni qanday o‘rnataman?"
+              }
+            ],
+            "count": 0,
+            "typing": true
+          },
+          "steps": [
+            {
+              "cue": "ilovasini",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "o‘rnatish",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -163,7 +163,8 @@ const castIds = (event) => [event.cast?.id, ...eventStates(event).flatMap((state
 export function sceneGateApplies(episode, policy) {
   const gate = policy?.sceneGate;
   if (!gate) return false;
-  if ((gate.exempt ?? []).some((item) => item.episodeId === episode?.id)) return false;
+  if ((gate.exempt ?? []).some((item) => item.episodeId === episode?.id &&
+      (!item.languages || !episode?.languageCode || item.languages.includes(episode.languageCode)))) return false;
   const date = String(episode?.date ?? "").slice(0, 10);
   return !date || !gate.effectiveFromDate || date >= gate.effectiveFromDate;
 }

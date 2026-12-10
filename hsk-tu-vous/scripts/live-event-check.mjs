@@ -2,7 +2,7 @@
 /**
  * Check one episode's live event track (content/EDITING_SPEC.md#live-event-motion).
  *
- *   node scripts/live-event-check.mjs <episode-id> [--lang ru|tg] [--stills]
+ *   node scripts/live-event-check.mjs <episode-id> [--lang ru|tg|uz] [--stills]
  *
  * Without voice it checks the track against the current narration (the same
  * check as the pre-voice preflight). With --stills, after render-episode has
@@ -23,7 +23,7 @@ const args = process.argv.slice(2);
 const id = args.find((arg, i) => !arg.startsWith("--") && args[i - 1] !== "--lang");
 const langIndex = args.indexOf("--lang");
 const language = requireLanguage(langIndex >= 0 ? args[langIndex + 1] : process.env.HSK_CONTENT_LANGUAGE ?? "ru");
-if (!id) { console.error("Usage: node scripts/live-event-check.mjs <episode-id> [--lang ru|tg] [--stills]"); process.exit(2); }
+if (!id) { console.error("Usage: node scripts/live-event-check.mjs <episode-id> [--lang ru|tg|uz] [--stills]"); process.exit(2); }
 
 await withLanguage(language, async () => {
   await check();

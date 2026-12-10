@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "na-answer-platform-20261213",
+  "language": "uz-UZ",
+  "lessonTextHash": "ba5732ffd594146cbdcdbbb3fae526ccf796a13a475d6c71caf4c6f564edfec2",
+  "cover": {
+    "title": "ANAVI POYEZD!",
+    "kicker": "2-qism • Javob",
+    "hanzi": [
+      "哪",
+      "那"
+    ],
+    "mood": "green",
+    "stage": {
+      "type": "object",
+      "kind": "train"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "celebrate"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Telefon yana",
+        "mood": "green",
+        "headline": "Quyon qayta qo‘ng‘iroq qildi",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "call": true,
+          "ring": true,
+          "caller": "Quyon: 那个！"
+        },
+        "steps": [
+          {
+            "cue": "那个",
+            "set": {
+              "state": "correct",
+              "ring": false
+            },
+            "sfx": "ring"
+          }
+        ]
+      },
+      {
+        "cue": "Panda bu safar",
+        "mood": "green",
+        "headline": "Anavi poyezd!",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left"
+            },
+            {
+              "id": "rabbit",
+              "slot": "right"
+            }
+          ],
+          "items": [
+            "train"
+          ],
+          "marks": {
+            "left": "✓"
+          }
+        },
+        "steps": [
+          {
+            "cue": "anavi poyezd",
+            "set": {
+              "moods": {
+                "left": "celebrate",
+                "right": "talk"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Farqini ko‘ring",
+        "mood": "blue",
+        "headline": "哪 — qaysi? · 那 — anavi",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "哪",
+            "label": "nǎ · qaysi?"
+          },
+          "right": {
+            "hanzi": "那",
+            "label": "nà · anavi"
+          }
+        },
+        "steps": [
+          {
+            "cue": "chapida 口 bor",
+            "set": {
+              "glow": "left",
+              "badge": "口"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "u qaysi",
+            "set": {
+              "linked": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "那 da",
+            "set": {
+              "glow": "right"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "pastga tushadi",
+            "set": {
+              "badge": "4-ton ↓"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "example": [
+      {
+        "cue": "Demak",
+        "mood": "blue",
+        "headline": "Savol va javob",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "哪个？",
+              "pinyin": "nǎge",
+              "sub": "Qaysi biri?"
+            },
+            {
+              "side": "right",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "那个！",
+              "pinyin": "nàge",
+              "sub": "Anavi!"
+            }
+          ],
+          "count": 0,
+          "typing": true
+        },
+        "steps": [
+          {
+            "cue": "哪个",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Quyon esa",
+            "set": {
+              "typing": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "那个",
+            "set": {
+              "count": 2,
+              "typing": false
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Panda kerakli",
+        "mood": "green",
+        "headline": "Panda ulgurdi",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "train",
+          "state": "fixed",
+          "badge": "那个"
+        },
+        "steps": [
+          {
+            "cue": "vagonga chiqib oldi",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "那个",
+            "set": {
+              "badge": "那个 ✓"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        }
+      },
+      {
+        "cue": "Endi ular",
+        "mood": "dark",
+        "headline": "Oxirgi bekatda kim?",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left"
+            },
+            {
+              "id": "rabbit",
+              "slot": "right"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "marks": {
+            "right": "?"
+          }
+        },
+        "steps": [
+          {
+            "cue": "kimni",
+            "set": {
+              "moods": {
+                "left": "talk",
+                "right": "idle"
+              }
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      }
+    ]
+  },
+  "cta": []
+}

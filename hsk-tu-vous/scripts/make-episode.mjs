@@ -34,7 +34,7 @@ import {
 
 const input = process.argv[2];
 if (!input) {
-  throw new Error("Foydalanish: npm run content:make -- today|YYYY-MM-DD|episode-ID [--language all|ru|tg] [--slot all|primary|expert]");
+  throw new Error("Foydalanish: npm run content:make -- today|YYYY-MM-DD|episode-ID [--language all|ru|tg|uz] [--slot all|primary|expert]");
 }
 
 const rawArgs=process.argv.slice(3);
@@ -58,7 +58,7 @@ let selectedLanguage = process.env.HSK_CONTENT_LANGUAGE ?? "all";
 if (args.length) {
   if (args.length === 2 && args[0] === "--language") selectedLanguage = args[1];
   else if (args.length === 1 && args[0].startsWith("--language=")) selectedLanguage = args[0].slice(11);
-  else throw new Error("Only --language all|ru|tg and optional --instagram-dm-review are supported after the date/ID.");
+  else throw new Error("Only --language all|ru|tg|uz and optional --instagram-dm-review are supported after the date/ID.");
 }
 const languages = requestedLanguages(selectedLanguage);
 
