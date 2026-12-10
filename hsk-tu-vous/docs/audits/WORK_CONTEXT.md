@@ -6,6 +6,11 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox simplified architecture — current handoff (2026-12-10)
+- Owner chose signed Zernio webhook → existing Support Worker/Gemma 4/R2/D1 → verified replies and private operator handoff, 15-minute fallback within Support only; no main HSK AI Railway calls. Canonical [SOCIAL_INBOX_PLAN](../../content/feedback/SOCIAL_INBOX_PLAN.md) replaces poll-first plan. Historical plan preserved explicitly as non-active. GitHub workflow now CI-only; all old safe offline test modules preserved. Support PR #34 owns runtime, Kantent PR #115 owns registry/Feedback. No new server or paid fallback.
+- Next S1: verify exact per-account provider events/API v2/permissions/limits and free resource headroom. Then durable signed webhook S2, receipt/recovery S3, Support AI S4, optional reminder S5 and reporting S6, controlled cutover S7. Both branches staged; no production changes. Older Social Inbox handoff entries below are historical and superseded by this plan.
+
+
 ### Social Inbox sender continuation (2026-12-10)
 - Support PR #34 at `248fa3ed` adds guarded transport/executor; D1 initial CI run 48540903297 green. Pinned Kantent intent planner. No live sends or deployment. Next: independently verify exact provider readback, recovery of pending public ack, safe bounded Worker runner, then controlled live tests. See [Social Inbox plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
 
