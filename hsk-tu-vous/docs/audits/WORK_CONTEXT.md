@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox — durable recovery cursor rotation
+- Support #34 `fb190325`: migration 013, encrypted per-account/channel parent/child cursors, bounded cron scan, no checkpoint advance on failed queue write or provider errors. Five tests; CI verify separately. Large history/dynamic coverage and live policy gates remain open; no production changes.
+
+
 ### Social Inbox — bounded missed-event recovery
 - Support #34 `f060db42`: shared exact-resource HMAC pending key, signed webhook/recovery dedupe, cutover and pause gates, encrypted candidate queue; three tests. Only bounded recent samples, durable cursor/full coverage open. CI verify separately. No production changes.
 
