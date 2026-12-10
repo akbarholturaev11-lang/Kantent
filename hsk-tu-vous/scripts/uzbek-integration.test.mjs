@@ -335,7 +335,8 @@ test("Only exact Uzbek Instagram/TikTok routes are authorized; other targets fai
     assert.equal(uzVoice.structuredContent.profile.status, "selected-unverified");
     const denied=await tools.get_expert_voice_sample.handler({language:"uz"});
     assert.equal(denied.isError,true);
-    assert.match(denied.content[0].text,/Expert voice is not approved/);
+    // Confident Uzbek is selected but has no verified capability receipt yet.
+    assert.match(denied.content[0].text,/Exact Expert voice capability verification is required/);
     assert.equal(tools.get_expert_voice_sample.inputSchema.safeParse({}).success,false);
     const notAuthorized=await tools.approve_voice_model_for_sample.handler({language:"uz",confirmation:"Tasdiqlayman",ttsModel:uzVoice.structuredContent.profile.ttsModel});
     assert.equal(notAuthorized.isError,true);
