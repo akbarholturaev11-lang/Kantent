@@ -8,7 +8,7 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ### Social Inbox V2 — PR #115 (2026-12-10)
 - Owner designated `integrate_uzbek_language`, not a separate PR. #117 closed after transfer; see [SOCIAL_INBOX_PLAN](../../content/feedback/SOCIAL_INBOX_PLAN.md) for evidence and next gates.
-- Last verified Social Inbox CI on `208ad9d0` passed 62 synthetic tests; no live sends or native automation cutover. This change adds PostgreSQL CAS adapter candidate and seven tests. Existing Railway HSK AI Postgres service verified read-only, no new service or DB mutation. Private role/connectivity, real DB test, provider write adapter, usage and click evidence and actual controlled live acceptance remain open. Keep default paused. No main merge until all CI passes.
+- Last verified Social Inbox CI on `18d2002d` passed with PostgreSQL candidate (now retired). Owner chose Support Cloudflare Worker/D1; [Support PR #34](https://github.com/akbarholturaev11-lang/HSK-AI-Support/pull/34) stages isolated D1 state. Main HSK AI Railway is explicitly excluded. No database migration, Worker deployment, live send or native automation cutover. Verify Support CI/D1 and wire sender, usage, click evidence and actual controlled live acceptance. Keep default paused. No main merge until CI passes.
 
 
 ### EXP-012 — staged Uzbek (`uz-UZ`) 3rd-language integration (2026-12-08)
