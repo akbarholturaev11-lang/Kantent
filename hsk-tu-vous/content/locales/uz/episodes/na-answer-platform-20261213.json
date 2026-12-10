@@ -42,9 +42,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 5,
-      "headline": "Bu savol emas!",
-      "narration": "Quyon qayta qo‘ng‘iroq qildi: 那个！ To‘rtinchi ton, chapida og‘iz belgisi yo‘q. Bu savol emas, anavi degani!",
-      "screenCaption": "那个 — anavi!",
+      "headline": "Quyon yana qo‘ng‘iroq qildi",
+      "narration": "Telefon yana jiringladi. Quyon: 那个！ Panda bu safar tushundi: qaysi biri emas, anavi poyezd!",
+      "screenCaption": "那个！ — anavi!",
       "cards": [
         {
           "hanzi": "那个！",
@@ -57,7 +57,7 @@
         {
           "id": "hook-callback-ring",
           "kind": "choice",
-          "cueText": "Quyon qayta qo‘ng‘iroq qildi",
+          "cueText": "Telefon yana jiringladi",
           "explains": "Quyon aniq ko‘rsatadi.",
           "visual": {
             "title": "Qayta qo‘ng‘iroq",
@@ -74,7 +74,7 @@
         {
           "id": "hook-callback",
           "kind": "choice",
-          "cueText": "Bu savol emas",
+          "cueText": "qaysi biri emas",
           "explains": "那 ko‘rsatish uchun ishlatiladi.",
           "visual": {
             "title": "Savol emas",
@@ -94,9 +94,9 @@
       "id": "answer",
       "kind": "answer",
       "durationSec": 9,
-      "headline": "哪 nǎ yoki 那 nà",
-      "narration": "Eslab qoling: 哪 nǎ og‘iz belgisi 口 bilan qaysi deb so‘raydi. 那 nà to‘rtinchi ton bilan aniq narsani ko‘rsatadi: anavi!",
-      "screenCaption": "哪 nǎ (qaysi?) vs 那 nà (anavi!)",
+      "headline": "哪 yoki 那?",
+      "narration": "Farqini ko‘ring. 哪 ning chapida 口 bor, u qaysi deb so‘raydi. 那 da bu belgi yo‘q, ovoz to‘rtinchi tonda pastga tushadi: anavi degani.",
+      "screenCaption": "哪 nǎ — qaysi? · 那 nà — anavi",
       "cards": [
         {
           "hanzi": "哪 / 那",
@@ -114,10 +114,10 @@
         {
           "id": "answer-question-side",
           "kind": "choice",
-          "cueText": "og‘iz belgisi 口",
-          "explains": "哪 bilan savol beriladi.",
+          "cueText": "chapida 口 bor",
+          "explains": "口 ni shu ikkita iyeroglif orasidagi farq sifatida ko‘rsatish.",
           "visual": {
-            "title": "口 — savol",
+            "title": "Savol: 哪",
             "hanzi": "哪",
             "pinyin": "nǎ",
             "meaning": "qaysi?",
@@ -131,10 +131,10 @@
         {
           "id": "answer-pair",
           "kind": "choice",
-          "cueText": "to‘rtinchi ton",
+          "cueText": "to‘rtinchi tonda",
           "explains": "那 bilan aniq narsa ko‘rsatiladi.",
           "visual": {
-            "title": "Ikki ton",
+            "title": "Ko‘rsatish: 那",
             "hanzi": "那",
             "pinyin": "nà",
             "meaning": "anavi!",
@@ -151,8 +151,8 @@
       "id": "example",
       "kind": "example",
       "durationSec": 8,
-      "headline": "哪个？ — 那个！",
-      "narration": "Suhbatda shunday ishlatasiz: 哪个？ Qaysi biri? 那个！ Anavi!",
+      "headline": "Savol va javob",
+      "narration": "Demak, Panda 哪个？ deb so‘radi — qaysi biri? Quyon esa 那个！ deb keraklisini ko‘rsatdi. Anavi!",
       "screenCaption": "哪个？ → 那个！",
       "cards": [
         {
@@ -166,7 +166,7 @@
         {
           "id": "example-question-part",
           "kind": "choice",
-          "cueText": "哪个？",
+          "cueText": "哪个？ deb so‘radi",
           "explains": "Avval savol.",
           "visual": {
             "title": "Savol: 哪个？",
@@ -183,7 +183,7 @@
         {
           "id": "example-reply",
           "kind": "choice",
-          "cueText": "那个！",
+          "cueText": "那个！ deb keraklisini",
           "explains": "Keyin aniq javob.",
           "visual": {
             "title": "Savol va javob",
@@ -203,14 +203,14 @@
       "id": "practice",
       "kind": "practice",
       "durationSec": 7,
-      "headline": "Ular kimni kutib oladi?",
-      "narration": "Panda oxirgi soniyada kerakli vagonga ulgurdi! Lekin ular oxirgi bekatda kimni kutib olishmoqchi?",
-      "screenCaption": "Oxirgi bekatda kimni kutishadi?",
+      "headline": "Panda ulgurdi!",
+      "narration": "Panda kerakli vagonga chiqib oldi. Demak, 那个 — anavi poyezd ekan! Endi ular oxirgi bekatda kimni kutib olisharkan?",
+      "screenCaption": "Ular kimni kutib olishadi?",
       "cards": [
         {
-          "hanzi": "那个车！",
-          "pinyin": "nàge chē",
-          "meaning": "anavi poyezd!"
+          "hanzi": "那个",
+          "pinyin": "nàge",
+          "meaning": "anavi"
         }
       ],
       "captionStyleId": "highlight",
@@ -218,13 +218,13 @@
         {
           "id": "practice-ending-question",
           "kind": "choice",
-          "cueText": "kerakli vagonga ulgurdi",
-          "explains": "Panda kerakli vagonga chiqadi.",
+          "cueText": "kerakli vagonga chiqib oldi",
+          "explains": "Panda Quyon ko‘rsatgan poyezdga chiqdi.",
           "visual": {
-            "title": "Ulgurishdi!",
-            "hanzi": "那个！",
+            "title": "Panda ulgurdi",
+            "hanzi": "那个",
             "pinyin": "nàge",
-            "meaning": "kerakli vagon",
+            "meaning": "anavi",
             "choices": [
               "哪个",
               "那个"
@@ -235,18 +235,18 @@
         {
           "id": "practice-next-mystery",
           "kind": "choice",
-          "cueText": "kimni kutib olishmoqchi",
-          "explains": "Hikoya yangi savol bilan tugaydi.",
+          "cueText": "那个 — anavi poyezd",
+          "explains": "Ma’lum bo‘lgan tanlovni tasdiqlash; yakuniy savol boshqa hikoya detali, yangi xitoycha ma’no emas.",
           "visual": {
-            "title": "Yangi savol",
-            "hanzi": "？",
-            "pinyin": "nàge chē",
-            "meaning": "kimni kutib olishadi?",
+            "title": "Anavi poyezd",
+            "hanzi": "那个",
+            "pinyin": "nàge",
+            "meaning": "anavi",
             "choices": [
-              "哪个！",
-              "那个！"
+              "哪个",
+              "那个"
             ],
-            "selected": "那个！"
+            "selected": "那个"
           }
         }
       ]
@@ -258,7 +258,7 @@
   "hookExperiment": {
     "id": "na-answer-platform-20261213-uz-hook-v1",
     "formatId": "scenario",
-    "hypothesis": "Quyonning qayta qo‘ng‘irog‘i bilan avvalgi savolga javob berish.",
+    "hypothesis": "Qayta qo‘ng‘iroq birinchi qismdagi voqeani davom ettiradi va javobni boshida beradi.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-10"
@@ -275,29 +275,29 @@
       "learnerGoal": "那个 va 哪个 ni farqlash",
       "obstacle": "O‘xshash tovush, turli ton"
     },
-    "selectionReason": "Birinchi qismdagi savolga javob va yangi tabiiy ochiq yakun.",
+    "selectionReason": "Uzilgan qo‘ng‘iroqdan keyin Panda aniq javobni oladi, vaziyat yechiladi va yangi qisqa savol bilan tugaydi.",
     "firstPayoff": {
       "sceneId": "hook",
-      "cueText": "Bu savol emas"
+      "cueText": "qaysi biri emas, anavi poyezd"
     },
     "reHooks": [],
     "serialArc": {
       "familyId": "mystery-clue",
-      "premise": "Panda vokzalga Quyonning oldiga shoshiladi va telefon orqali qaysi poyezd kerakligini aniqlamoqchi.",
-      "stakes": "Jo‘nashga oz vaqt qoldi, oldinda ikkita poyezd bor.",
-      "unresolvedQuestion": "Panda birinchi yoki ikkinchi poyezdga yugurishi kerakmi? Quyon 哪 dedimi yoki 那?",
-      "payoffPlan": "Ikkinchi qismda Quyon qayta qo‘ng‘iroq qilib, 那个 deb aniq aytadi va Panda kerakli poyezdga ulguradi.",
+      "premise": "Panda vokzalda Quyon bilan uchrashmoqchi. Telefon orqali qaysi poyezdga chiqishni bilib olishi kerak.",
+      "stakes": "Ikkita poyezd turibdi, jo‘nashga oz vaqt qolgan.",
+      "unresolvedQuestion": "Aloqa uzilgach Panda qaysi poyezdga chiqadi? Quyon 哪 yoki 那 deganmi?",
+      "payoffPlan": "Quyon qayta qo‘ng‘iroq qilib 那个 deydi va kerakli poyezdni ko‘rsatadi; Panda vagonga ulguradi.",
       "opening": {
         "sceneId": "hook",
-        "cueText": "Quyon qayta qo‘ng‘iroq qildi"
+        "cueText": "Telefon yana jiringladi"
       },
       "progress": {
         "sceneId": "answer",
-        "cueText": "to‘rtinchi ton bilan aniq narsani ko‘rsatadi"
+        "cueText": "to‘rtinchi tonda pastga tushadi"
       },
       "resolution": {
         "sceneId": "practice",
-        "cueText": "kerakli vagonga ulgurdi"
+        "cueText": "kerakli vagonga chiqib oldi"
       }
     }
   },

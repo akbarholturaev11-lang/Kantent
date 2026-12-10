@@ -7,7 +7,7 @@
   "level": "HSK 1",
   "topic": "哪 (nǎ) so‘roq so‘zi va 哪个",
   "durationTargetSec": 34,
-  "caption": "哪 (nǎ) — qaysi? Vokzalda bitta iyeroglif tanlovni o‘zgartiradi.",
+  "caption": "Telefon aloqasi uzildi. Panda qaysi poyezdga chiqadi? 哪 (nǎ) — qaysi?",
   "hashtags": [
     "#HSKAI",
     "#xitoytili",
@@ -42,9 +42,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 5,
-      "headline": "Qaysi poyezd?",
-      "narration": "Vokzalda ikkita poyezd turibdi. Quyon 那个 dedimi yoki 哪个? Panda tonni chalkashtirdi.",
-      "screenCaption": "Qaysi poyezd?",
+      "headline": "Panda qaysi poyezdga chiqadi?",
+      "narration": "Panda vokzalga yetib keldi. Oldida ikkita poyezd. Quyon telefonda 那个 dedimi, 哪个 dedimi? Panda eshitganini chalkashtirib yubordi.",
+      "screenCaption": "那个 yoki 哪个?",
       "cards": [
         {
           "hanzi": "哪个？",
@@ -57,8 +57,8 @@
         {
           "id": "hook-trains",
           "kind": "choice",
-          "cueText": "Vokzalda ikkita poyezd",
-          "explains": "Panda ikki poyezdni ko‘radi.",
+          "cueText": "Oldida ikkita poyezd",
+          "explains": "Qaysi poyezd ekanini hali bilmaydi; belgilar nutqdagi ikki ehtimolni anglatadi.",
           "visual": {
             "title": "Ikki poyezd",
             "hanzi": "哪 / 那",
@@ -74,10 +74,10 @@
         {
           "id": "hook-tone-mixup",
           "kind": "choice",
-          "cueText": "Panda tonni chalkashtirdi",
-          "explains": "哪 va 那 ton bilan farqlanadi.",
+          "cueText": "Panda eshitganini",
+          "explains": "Qaysi so‘z eshitilgani noma’lum; ikki belgi orasidagi farqni ko‘rsatish.",
           "visual": {
-            "title": "Tonni chalkashtirish",
+            "title": "Ikki xil ma’no",
             "hanzi": "哪?",
             "pinyin": "nǎ",
             "meaning": "qaysi?",
@@ -94,8 +94,8 @@
       "id": "answer",
       "kind": "answer",
       "durationSec": 9,
-      "headline": "Chapdagi 口 belgisiga qarang",
-      "narration": "哪 ning chapida og‘iz belgisi 口 bor. Eslab qoling: bu savol — qaysi? nǎ uchinchi ton.",
+      "headline": "Bitta belgi, boshqa ma’no",
+      "narration": "Panda telefonda eshitgan so‘zini eslashga urindi. 哪 iyeroglifining chapida 口 bor. Shu belgini eslab qoling: 哪 — qaysi degani, uchinchi ton bilan aytiladi.",
       "screenCaption": "哪 nǎ — qaysi?",
       "cards": [
         {
@@ -109,10 +109,10 @@
         {
           "id": "answer-radical",
           "kind": "choice",
-          "cueText": "og‘iz belgisi 口",
-          "explains": "哪 chapidagi 口 ni ko‘rsatish.",
+          "cueText": "chapida 口 bor",
+          "explains": "Bu belgini aynan 哪 va 那 ni ajratish uchun eslab qolish.",
           "visual": {
-            "title": "Og‘iz belgisi 口",
+            "title": "Chapdagi 口",
             "hanzi": "哪",
             "pinyin": "nǎ",
             "meaning": "savol: qaysi?",
@@ -126,7 +126,7 @@
         {
           "id": "answer-tone-question",
           "kind": "choice",
-          "cueText": "nǎ uchinchi ton",
+          "cueText": "uchinchi ton bilan",
           "explains": "Uchinchi tonni ko‘rsatish.",
           "visual": {
             "title": "Uchinchi ton",
@@ -146,8 +146,8 @@
       "id": "example",
       "kind": "example",
       "durationSec": 9,
-      "headline": "哪个？ — qaysi biri?",
-      "narration": "Ikki poyezddan qaysi birini so‘ramoqchisiz? 哪个？ Qaysi biri? nǎ ning uchinchi toni pastga tushadi, alohida aytilganda yana ko‘tariladi.",
+      "headline": "Qaysi biri? — 哪个？",
+      "narration": "Panda yana so‘radi: 哪个？ Qaysi biri? nǎ ni alohida aytsangiz, ovoz pastga tushib, yana ko‘tariladi. Endi u savol berishni biladi.",
       "screenCaption": "哪个？ nǎge — qaysi biri?",
       "cards": [
         {
@@ -161,7 +161,7 @@
         {
           "id": "example-nage",
           "kind": "choice",
-          "cueText": "哪个？",
+          "cueText": "Panda yana so‘radi",
           "explains": "Tanlov haqidagi savol.",
           "visual": {
             "title": "Qaysi biri?",
@@ -178,7 +178,7 @@
         {
           "id": "example-tone-curve",
           "kind": "choice",
-          "cueText": "pastga tushadi",
+          "cueText": "ovoz pastga tushib",
           "explains": "Ton konturini farqlash.",
           "visual": {
             "title": "Uchinchi ton",
@@ -198,9 +198,9 @@
       "id": "practice",
       "kind": "practice",
       "durationSec": 7,
-      "headline": "Qayerga yuguradi?",
-      "narration": "Telefon aloqasi 那 so‘zida uzilib qoldi. Panda qaysi poyezdga yuguradi — birinchisigami yoki ikkinchisigami?",
-      "screenCaption": "Birinchi yoki ikkinchi poyezd?",
+      "headline": "Aloqa uzildi",
+      "narration": "Quyon 那 deya boshladi, shu payt aloqa uzildi. Poyezdlar ketay deb turibdi. Panda endi qaysi biriga yuguradi — birinchisigami yoki ikkinchisigami?",
+      "screenCaption": "Birinchi yoki ikkinchi?",
       "cards": [
         {
           "hanzi": "哪 / 那?",
@@ -213,35 +213,35 @@
         {
           "id": "practice-cliffhanger",
           "kind": "choice",
-          "cueText": "Telefon aloqasi",
-          "explains": "Javob ochiq qoladi.",
+          "cueText": "aloqa uzildi",
+          "explains": "Faqat 那 eshitildi; poyezdning raqami yoki yo‘nalishi ma’lum emas.",
           "visual": {
-            "title": "Aloqa uzildi",
-            "hanzi": "哪 / 那?",
-            "pinyin": "nǎ / nà",
-            "meaning": "qaysi poyezd?",
+            "title": "Javob eshitilmadi",
+            "hanzi": "那",
+            "pinyin": "nà",
+            "meaning": "o‘sha",
             "choices": [
-              "1-poyezd",
-              "2-poyezd"
+              "哪",
+              "那"
             ],
-            "selected": "1-poyezd"
+            "selected": "那"
           }
         },
         {
           "id": "practice-two-tracks",
           "kind": "choice",
           "cueText": "birinchisigami yoki ikkinchisigami",
-          "explains": "Ikki tanlov orasidagi savol.",
+          "explains": "Grammatik savolni ko‘rsatish; poyezdlardan birini to‘g‘ri deb belgilamaslik.",
           "visual": {
-            "title": "Ikki yo‘l",
-            "hanzi": "哪？",
-            "pinyin": "nǎ",
-            "meaning": "birinchi yoki ikkinchi?",
+            "title": "Qaysi biri?",
+            "hanzi": "哪个？",
+            "pinyin": "nǎge",
+            "meaning": "qaysi biri?",
             "choices": [
-              "1-poyezd",
-              "2-poyezd"
+              "哪个？",
+              "那个！"
             ],
-            "selected": "2-poyezd"
+            "selected": "哪个？"
           }
         }
       ]
@@ -253,7 +253,7 @@
   "hookExperiment": {
     "id": "na-choice-platform-20261212-uz-hook-v1",
     "formatId": "scenario",
-    "hypothesis": "Ikki poyezd va uzilgan qo‘ng‘iroq orqali savolni jonli hikoyaga aylantirish.",
+    "hypothesis": "Vokzaldagi aniq tanlov va uzilgan qo‘ng‘iroq tomoshabinni hikoyaga olib kiradi.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-10"
@@ -272,27 +272,27 @@
     },
     "selectionReason": "Ikki poyezd hikoyasi 哪 va 那 ni ikki qismda farqlashga yordam beradi.",
     "firstPayoff": {
-      "sceneId": "hook",
-      "cueText": "Panda tonni chalkashtirdi"
+      "sceneId": "answer",
+      "cueText": "哪 — qaysi degani"
     },
     "reHooks": [],
     "serialArc": {
       "familyId": "mystery-clue",
-      "premise": "Panda vokzalga Quyonning oldiga shoshiladi va telefon orqali qaysi poyezd kerakligini aniqlamoqchi.",
-      "stakes": "Jo‘nashga oz vaqt qoldi, oldinda ikkita poyezd bor.",
-      "unresolvedQuestion": "Panda birinchi yoki ikkinchi poyezdga yugurishi kerakmi? Quyon 哪 dedimi yoki 那?",
-      "payoffPlan": "Ikkinchi qismda Quyon qayta qo‘ng‘iroq qilib, 那个 deb aniq aytadi va Panda kerakli poyezdga ulguradi.",
+      "premise": "Panda vokzalda Quyon bilan uchrashmoqchi. Telefon orqali qaysi poyezdga chiqishni bilib olishi kerak.",
+      "stakes": "Ikkita poyezd turibdi, jo‘nashga oz vaqt qolgan.",
+      "unresolvedQuestion": "Aloqa uzilgach Panda qaysi poyezdga chiqadi? Quyon 哪 yoki 那 deganmi?",
+      "payoffPlan": "Quyon qayta qo‘ng‘iroq qilib 那个 deydi va kerakli poyezdni ko‘rsatadi; Panda vagonga ulguradi.",
       "opening": {
         "sceneId": "hook",
-        "cueText": "Vokzalda ikkita poyezd"
+        "cueText": "Oldida ikkita poyezd"
       },
       "progress": {
         "sceneId": "answer",
-        "cueText": "og‘iz belgisi 口"
+        "cueText": "chapida 口 bor"
       },
       "cliffhanger": {
         "sceneId": "practice",
-        "cueText": "Panda qaysi poyezdga yuguradi — birinchisigami yoki ikkinchisigami?"
+        "cueText": "Panda endi qaysi biriga yuguradi — birinchisigami yoki ikkinchisigami?"
       }
     }
   },

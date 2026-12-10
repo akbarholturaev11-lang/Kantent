@@ -7,7 +7,7 @@
   "level": "HSK 1",
   "topic": "想 (xiǎng) istak, 要 (yào) aniq tanlov",
   "durationTargetSec": 45,
-  "caption": "想 — istak. 要 — aniq buyurtma. Kafeda ikkalasini qanday ishlatamiz?",
+  "caption": "Kafeda 想 deysizmi yoki 要? Ikki jumla orqali farqini bilib oling.",
   "hashtags": [
     "#HSKAI",
     "#xitoytili",
@@ -43,9 +43,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Qaysi birini aytasiz?",
-      "narration": "Kafeda 想 va 要 — ikkalasi ham xohlamoq degani. Lekin aniq buyurtma berishda farqi bor.",
-      "screenCaption": "想 vs 要",
+      "headline": "Kafeda qaysi biri?",
+      "narration": "Kafeda choy ichgingiz keldi. 想 deysizmi yoki 要? Birinchisi istak, ikkinchisi aniq tanlov.",
+      "screenCaption": "想 yoki 要?",
       "cards": [
         {
           "hanzi": "想",
@@ -63,7 +63,7 @@
         {
           "id": "hook-choice",
           "kind": "choice",
-          "cueText": "想 va 要",
+          "cueText": "想 deysizmi",
           "explains": "Ikki fe’lning ma’nosini taqqoslash.",
           "visual": {
             "title": "Ikki xil istak",
@@ -80,7 +80,7 @@
         {
           "id": "hook-diff",
           "kind": "choice",
-          "cueText": "aniq buyurtma",
+          "cueText": "aniq tanlov",
           "explains": "Buyurtma vaziyatini ko‘rsatish.",
           "visual": {
             "title": "Kafedagi tanlov",
@@ -100,9 +100,9 @@
       "id": "answer",
       "kind": "answer",
       "durationSec": 12,
-      "headline": "Istak yoki buyurtma?",
-      "narration": "想 — istakni bildiradi. Masalan, 我想喝茶 — choy ichgim kelyapti. 要 esa tanlovingizni aniq aytish uchun qulay.",
-      "screenCaption": "想 = istak · 要 = buyurtma",
+      "headline": "Choy ichgingiz keldimi?",
+      "narration": "Masalan, 我想喝茶 — choy ichgim kelyapti. Bu hali istagingizni aytish. Nima olishingizni tanlab bo‘lgan bo‘lsangiz, 要 bilan ham buyurtma bera olasiz.",
+      "screenCaption": "想 — istak · 要 — tanlov",
       "cards": [
         {
           "hanzi": "我想喝茶",
@@ -120,27 +120,27 @@
         {
           "id": "ans-1",
           "kind": "choice",
-          "cueText": "istakni bildiradi",
-          "explains": "想 istakni ifodalaydi.",
+          "cueText": "我想喝茶",
+          "explains": "Istak bildiruvchi jumlani ko‘rsatish.",
           "visual": {
-            "title": "Istak",
-            "hanzi": "想",
-            "pinyin": "xiǎng",
-            "meaning": "xohlamoq",
+            "title": "Choy ichgim kelyapti",
+            "hanzi": "我想喝茶",
+            "pinyin": "wǒ xiǎng hē chá",
+            "meaning": "choy ichgim kelyapti",
             "choices": [
-              "想",
-              "要"
+              "我想喝茶",
+              "我要一杯水"
             ],
-            "selected": "想"
+            "selected": "我想喝茶"
           }
         },
         {
           "id": "ans-2",
           "kind": "choice",
-          "cueText": "要 esa",
-          "explains": "要 buyurtmadagi aniq tanlovni bildiradi.",
+          "cueText": "要 bilan ham buyurtma",
+          "explains": "要 yordamida aniq buyurtma berish.",
           "visual": {
-            "title": "Aniq tanlov",
+            "title": "Tanlovni aytish",
             "hanzi": "要",
             "pinyin": "yào",
             "meaning": "buyurtma",
@@ -157,8 +157,8 @@
       "id": "practice",
       "kind": "practice",
       "durationSec": 14,
-      "headline": "Kafeda aytib ko‘ring",
-      "narration": "Nima ichishni tanladingizmi? Sotuvchiga ayting: 我要一杯水 — menga bir stakan suv. 想 bilan ham muloyim so‘rashingiz mumkin, 要 bilan esa aniq tanlovni bildirasiz.",
+      "headline": "Bir stakan suv, iltimos",
+      "narration": "Sotuvchi buyurtmangizni kutyapti. 我要一杯水 — menga bir stakan suv. 想 bilan ham muloyim buyurtma berish mumkin. Muhimi, nimani xohlayotganingizni aniq ayta olish.",
       "screenCaption": "我要一杯水",
       "cards": [
         {
@@ -189,18 +189,18 @@
         {
           "id": "prac-2",
           "kind": "choice",
-          "cueText": "aniq tanlovni",
-          "explains": "要 bilan tanlovni bildiradi.",
+          "cueText": "想 bilan ham muloyim",
+          "explains": "想 ham buyurtmada muloyim istakni bildira oladi.",
           "visual": {
-            "title": "Aniq buyurtma",
-            "hanzi": "要",
-            "pinyin": "yào",
-            "meaning": "olaman / kerak",
+            "title": "Muloyim istak",
+            "hanzi": "想",
+            "pinyin": "xiǎng",
+            "meaning": "xohlamoq",
             "choices": [
               "想",
               "要"
             ],
-            "selected": "要"
+            "selected": "想"
           }
         }
       ]
@@ -213,7 +213,7 @@
     "id": "xiang-vs-yao-order-20261211-uz-hook-v1",
     "formatId": "question",
     "discoveryFormatId": "quick-challenge",
-    "hypothesis": "Kafedagi ikki tanlovni solishtirish savoliga darhol amaliy javob berish.",
+    "hypothesis": "Kafedagi tanish vaziyat va darhol berilgan javob 想 hamda 要 farqini tushunarli qiladi.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-10"
@@ -234,7 +234,7 @@
     "selectionReason": "Kundalik kafe vaziyati orqali istak bilan aniq tanlov farqini tushuntirish.",
     "firstPayoff": {
       "sceneId": "hook",
-      "cueText": "aniq buyurtma berishda farqi bor"
+      "cueText": "Birinchisi istak, ikkinchisi aniq tanlov"
     },
     "reHooks": []
   },

@@ -8,7 +8,7 @@
   "languageCode": "uz-UZ",
   "styleId": "minimal-story-v1",
   "formatId": "unfinished-task",
-  "benefit": "HSK AI lug‘atida iyeroglif yoki pinyin orqali so‘z izlash mumkin.",
+  "benefit": "Iyeroglif yoki pinyin orqali kerakli so‘zni izlash va lug‘atdagi ma’lumotlarni bir joyda ko‘rish.",
   "situation": {
     "setting": "Xitoycha menyu yoki peshlavha",
     "learnerGoal": "Tanish so‘zning ma’nosini topish",
@@ -28,14 +28,14 @@
   "claims": [
     {
       "id": "dictionary-search",
-      "text": "HSK AI lug‘atiga iyeroglif yoki pinyin yozib, mos so‘zni izlaysiz.",
+      "text": "HSK AI lug‘atida iyeroglifni yozing yoki pinyin orqali qidiring.",
       "evidenceIds": [
         "verified-dictionary-search-code-20261122"
       ]
     },
     {
       "id": "dictionary-result-rows",
-      "text": "Natijada iyeroglif, pinyin va tarjima bir qatorda ko‘rinadi.",
+      "text": "Bir qatorda iyeroglif, pinyin va tarjima ko‘rinadi.",
       "evidenceIds": [
         "verified-dictionary-search-code-20261122"
       ]
@@ -45,7 +45,7 @@
     {
       "id": "opening",
       "role": "situation",
-      "narration": "Tasavvur qiling: xitoycha menyuga qarayapsiz. So‘z tanish, lekin ma’nosi yodingizdan chiqib ketgan. HSK AI ni ochasiz.",
+      "narration": "Tasavvur qiling: Xitoyda ovqat buyurtma qilmoqchisiz. Menyudagi iyeroglif tanish, lekin ma’nosini eslolmayapsiz. HSK AI ni ochasiz.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Xitoycha menyu va HSK AI",
@@ -68,13 +68,13 @@
     {
       "id": "confusion",
       "role": "complication",
-      "narration": "Turli variantlar orasidan kerakli so‘zni izlashga vaqt ketadi.",
+      "narration": "Tarjimonni varaqlab o‘tirmay, aynan o‘sha so‘zni topmoqchisiz.",
       "visual": {
         "type": "illustration",
         "focalSubject": "So‘z ma’nosini izlash",
         "action": "Panda kerakli so‘zni izlaydi.",
         "continuityKey": "dictionary-search-menu",
-        "cueText": "vaqt ketadi",
+        "cueText": "aynan o‘sha so‘zni",
         "drawingBrief": "Live-event panda searching for the right Chinese word meaning.",
         "backgroundToken": "foreground",
         "cast": [
@@ -91,13 +91,13 @@
     {
       "id": "product-search",
       "role": "product-demo",
-      "narration": "HSK AI lug‘atiga iyeroglif yoki pinyin yozib, mos so‘zni izlaysiz.",
+      "narration": "HSK AI lug‘atida iyeroglifni yozing yoki pinyin orqali qidiring.",
       "visual": {
         "type": "product-capture",
         "focalSubject": "HSK AI lug‘ati",
         "action": "Haqiqiy lug‘at qidiruv ekranini ko‘rsatish.",
         "continuityKey": "dictionary-search-menu",
-        "cueText": "mos so‘zni izlaysiz",
+        "cueText": "pinyin orqali qidiring",
         "backgroundToken": "foreground",
         "assetPath": "public/promo-captures/hsk-dictionary-20261126.png",
         "screenImage": "promo-captures/hsk-dictionary-20261126.png",
@@ -122,13 +122,13 @@
     {
       "id": "product-rows",
       "role": "resolution",
-      "narration": "Natijada iyeroglif, pinyin va tarjima bir qatorda ko‘rinadi.",
+      "narration": "Bir qatorda iyeroglif, pinyin va tarjima ko‘rinadi. Kerakli so‘zni topish uchun bir nechta oynani ochib yurish shart emas.",
       "visual": {
         "type": "product-capture",
         "focalSubject": "Iyeroglif, pinyin va tarjima",
         "action": "Haqiqiy lug‘at natijalarini ko‘rsatish.",
         "continuityKey": "dictionary-search-menu",
-        "cueText": "bir qatorda",
+        "cueText": "Bir qatorda",
         "backgroundToken": "foreground",
         "assetPath": "public/promo-captures/hsk-dictionary-20261126.png",
         "screenImage": "promo-captures/hsk-dictionary-20261126.png",
@@ -151,7 +151,7 @@
       ]
     }
   ],
-  "caption": "Menyudagi so‘zni unutdingizmi? HSK AI lug‘atidan iyeroglif yoki pinyin orqali izlang.",
+  "caption": "Menyudagi so‘z tanish, ma’nosi esdan chiqdimi? HSK AI lug‘atidan iyeroglif yoki pinyin orqali qidiring.",
   "hashtags": [
     "#HSKAI",
     "#xitoytili",
