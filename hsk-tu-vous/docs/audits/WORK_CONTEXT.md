@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox S3c — exact webhook correlation (2026-12-10)
+- Support #34 `7d68564e` adds encrypted minimal locator and exact scoped V2 read in existing pending diagnostic runner, six tests, default-off. No raw customer content persisted, no AI or sender invocation. Next: integrate exact candidate with trusted fresh gates, durable human pause, receipt reconciliation, and safe Support AI path. Full missed-event recovery, live quota and signed samples still open. No production changes. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
+
+
 ### Social Inbox S3a–b — V2 transport and receipt verification (2026-12-10)
 - Preserved concurrent Support #34 `1e03c04c` V2 idempotent sender. `de461e2f` adds scoped independent receipt verifier, six synthetic tests; verify CI separately. Public exact parent/owner/text/time, Meta DM exact participant and outgoing delivery proof. No public ack on uncertainty. Still unwired, exact event association/participant resolution, recovery and quota gates open. No live changes. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
 
