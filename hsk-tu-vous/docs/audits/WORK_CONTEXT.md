@@ -720,3 +720,6 @@ Owner requested keeping the existing location if already suitable. `public/brand
 ### 2026-12-10 — source-only UZ static acceptance and CI repair
 
 Branding rollback succeeded on 8/9 checks. The remaining previous semantic-foundation test used a hardcoded `.tg.json` selector, reading RU Expert narration for `.uz.json`. Replaced lookup with canonical languages config, asserted source/track language and exact hash, extended source/CTA/static scene-gate checks to all five UZ tracks. Ran actual pure stage and scene-gate functions over five tracks in the tool runtime including cross-track comparisons. Corrected two repeated frames: serial disconnected call and Expert final chat. Five passed pure checks. Not real media/Whisper/owner acceptance. Genuine UZ promo/CTA captures remain local. No TTS/STT/render/publication. New CI mandatory. Preserved concurrent inbox commits.
+
+### Large inbox CI correction
+CI 48562406011 failed the out-of-order partial DM regression: in-place Array.sort mutated the provider page before order validation. Support #34 `81e6dfc92d29cdc2590c76464545ca2624d4af1f` preserves the original API order by sorting a copy. Existing failing regression retained unchanged. Verify final head CI before merging. No production changes.
