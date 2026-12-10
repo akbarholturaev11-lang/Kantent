@@ -727,3 +727,6 @@ Branding rollback succeeded on 8/9 checks. The remaining previous semantic-found
 
 ### Large inbox CI correction
 CI 48562406011 failed the out-of-order partial DM regression: in-place Array.sort mutated the provider page before order validation. Support #34 `81e6dfc92d29cdc2590c76464545ca2624d4af1f` preserves the original API order by sorting a copy. Existing failing regression retained unchanged. Verify final head CI before merging. No production changes.
+
+## S3/S4 — final pause guards and owner control (2026-12-10)
+Support #34 `b0f8662b7da468ad78b2efaf3e2fb685deaa3a88` adds final post-reservation global/account/thread pause check before customer transport and operator Telegram alert. A known no-POST customer reservation is definitively-not-sent and remains consumed; uncertain outcomes still never blindly retry. Two regression tests, verify CI separately. Owner D1 procedure documents exact account/global pause and evidence-gated resume; no new Telegram command/reply path or public endpoint. A remote request already in flight cannot be recalled; drain before cutover. Unknown lost receipt IDs remain manual review; no automatic recovery claim. No production changes. Next independent S6 Feedback work and remaining S5 supported evidence; owner handles Facebook/V2 setup.
