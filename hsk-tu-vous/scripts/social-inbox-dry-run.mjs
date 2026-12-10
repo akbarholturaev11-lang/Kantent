@@ -54,12 +54,12 @@ export async function scanRoute(route,{env=process.env,fetcher=fetch,now=Date.no
           for(const c of thread.items.slice(0,limits.items)){
             if(b.limited()||b.exhausted())break;
             result.comments.scanned++;
-            const t=timestamp(c.createdAt);
+            const t=timestamp(c.createdTime);
             if(!Number.isFinite(t)||t>now||t<now-7*86400000){result.comments.skipped++;continue;}
             const s=await publicReplyStatus(route,post.id,c,auth.key,opts);
             if(s==="answered")result.comments.answered++;
             else if(s==="skip")result.comments.skipped++;
-            else if(s==="candidate"&&typeof c.text==="string")addIntent(result.comments,c.text,route.language);
+            else if(s==="candidate"&&typeof c.message==="string")addIntent(result.comments,c.message,route.language);
             else result.comments.unknown++;
           }
         }
@@ -68,7 +68,7 @@ export async function scanRoute(route,{env=process.env,fetcher=fetch,now=Date.no
     // Meta only: TikTok GET messages can change unread state. Do not read TikTok history.
     if(!meta.has(route.platform))result.dm.coverage="not-supported-or-unverified";
     else if(health.dm?.status==="sample-ok"&&!b.limited()&&!b.exhausted()){
-      const list=await readConversations(route,auth.key,{...opts,updatedSince:since});
+      const list=await readConversations(route,auth.key,opts);
       result.dm.coverage=list.status==="complete"?"bounded-sample":"incomplete";
       if(list.status==="complete")for(const conversation of list.items.slice(0,limits.conversations)){
         if(b.limited()||b.exhausted())break;

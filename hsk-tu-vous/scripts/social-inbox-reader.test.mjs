@@ -4,7 +4,7 @@ import {collectPages,readCommentedPosts,readPostComments,publicReplyStatus,readC
 const route={platform:"instagram",verifiedAccountId:"account"};
 const ok=data=>({status:"ok",data});
 const response=data=>({ok:true,json:async()=>data});
-const meta={accountsQueried:1,accountsFailed:0,accountsSkipped:[]};
+const meta={accountsQueried:1,accountsFailed:0,failedAccounts:[],accountsSkipped:[]};
 test("empty intermediate page follows exact opaque cursor and dedupes",async()=>{
   const seen=[];
   const r=await collectPages(async c=>{seen.push(c);return c?ok({data:[{id:"a"},{id:"a"}],pagination:{hasMore:false}}):ok({data:[],pagination:{hasMore:true,nextCursor:"a/+?"}})});
@@ -27,38 +27,35 @@ test("comment list rejects cross-account records and incomplete account coverage
     const r=await readCommentedPosts(route,"secret",{fetcher:async()=>response({...data,pagination:{hasMore:false}})});assert.equal(r.status,"unverified-page");
   }
 });
-test("comment thread uses pagination.cursor not nextCursor",async()=>{
+test("comment thread uses V2 nextCursor",async()=>{
   const seen=[];
-  const r=await readPostComments(route,"post","key",{fetcher:async url=>{seen.push(url.searchParams.get("cursor"));return response({status:"success",comments:[],meta:{accountId:"account",platform:"instagram",postId:"post"},pagination:seen.length===1?{hasMore:true,cursor:"opaque /"}:{hasMore:false}})}});
+  const r=await readPostComments(route,"post","key",{fetcher:async url=>{seen.push(url.searchParams.get("cursor"));return response({data:[],meta:{platform:"instagram",postId:"post"},pagination:seen.length===1?{hasMore:true,nextCursor:"opaque /"}:{hasMore:false}})}});
   assert.equal(r.status,"complete");assert.deepEqual(seen,[null,"opaque /"]);
 });
 test("owner reply even on additional page suppresses candidate",async()=>{
-  const c={id:"comment",from:{id:"user"},canReply:true,replyCount:1,replies:[],repliesHasMore:true};
+  const c={id:"comment",from:{id:"user",isOwner:false},isHidden:false,canReply:true,replyCount:1,replies:[],repliesHasMore:true};
   let n=0;
-  const status=await publicReplyStatus(route,"post",c,"key",{fetcher:async url=>{assert.equal(url.searchParams.get("commentId"),"comment");n++;return response({status:"success",comments:n===1?[]:[{id:"reply",from:{id:"owner",isOwner:true}}],meta:{accountId:"account",platform:"instagram",postId:"post"},pagination:n===1?{hasMore:true,cursor:"next"}:{hasMore:false}})}});
+  const status=await publicReplyStatus(route,"post",c,"key",{fetcher:async url=>{assert.equal(url.searchParams.get("parentCommentId"),"comment");n++;return response({data:n===1?[]:[{id:"account:post:reply",platformCommentId:"reply",platform:"instagram",parentId:"comment",from:{id:"owner",isOwner:true}}],parentComment:{id:"account:post:comment",platformCommentId:"comment",platform:"instagram"},meta:{platform:"instagram",postId:"post"},pagination:n===1?{hasMore:true,nextCursor:"next"}:{hasMore:false}})}});
   assert.equal(status,"answered");
 });
 test("unknown reply coverage never becomes a candidate",async()=>{
-  const c={id:"c",from:{id:"u"},canReply:true,replyCount:4,replies:[]};
+  const c={id:"c",from:{id:"u",isOwner:false},isHidden:false,canReply:true,replyCount:4,replies:[]};
   assert.equal(await publicReplyStatus({...route,platform:"youtube"},"p",c,"k"),"unknown");
   assert.equal(await publicReplyStatus(route,"p",c,"k",{fetcher:async()=>({ok:false,status:403})}),"unknown");
 });
 test("only a complete known empty reply set qualifies",async()=>{
-  const c={id:"c",from:{id:"u"},canReply:true,replyCount:0};
+  const c={id:"c",from:{id:"u",isOwner:false},isHidden:false,canReply:true,replyCount:0};
   assert.equal(await publicReplyStatus(route,"p",c,"k"),"candidate");
   assert.equal(await publicReplyStatus(route,"p",{...c,isHidden:true},"k"),"skip");
 });
-test("incremental sync cursor only on complete conversation list",async()=>{
-  const r=await readConversations(route,"k",{updatedSince:"2026-12-10T00:00:00Z",fetcher:async url=>{assert.equal(url.searchParams.get("updatedSince"),"2026-12-10T00:00:00Z");return response({data:[],meta,pagination:{hasMore:false},sync:{nextUpdatedSince:"next"}})}});
-  assert.equal(r.nextUpdatedSince,"next");
-});
+test("V2 rejects unsupported incremental sync without a network call",async()=>{assert.equal((await readConversations(route,"k",{updatedSince:"2026-12-10T00:00:00Z",fetcher:async()=>{throw Error("unexpected")}})).status,"incremental-sync-not-supported-v2");});
 test("TikTok history not read until support and read-state side effect verified",async()=>{
   const f=async()=>{throw Error("unexpected call")};
   assert.equal((await readConversations({...route,platform:"tiktok"},"k",{fetcher:f})).status,"dm-not-verified");
   assert.equal((await readMessages({...route,platform:"tiktok"},"c","k",{fetcher:f})).status,"dm-not-verified");
 });
 test("message history scoped and opaque conversation encoded",async()=>{
-  const r=await readMessages(route,"c/a","k",{fetcher:async url=>{assert.ok(url.pathname.includes("c%2Fa"));return response({status:"success",messages:[{id:"m",accountId:"wrong",platform:"instagram",conversationId:"c/a",direction:"incoming",createdAt:"2026-12-10"}],pagination:{hasMore:false}})}});
+  const r=await readMessages(route,"c/a","k",{fetcher:async url=>{assert.ok(url.pathname.includes("c%2Fa"));return response({sortApplied:"sent-desc",data:[{id:"m",accountId:"wrong",platform:"instagram",conversationId:"c/a",direction:"incoming",createdAt:"2026-12-10"}],pagination:{hasMore:false}})}});
   assert.equal(r.status,"unverified-page");
 });
 test("latest inbound selection ignores page order and blocks uncertain or answered history",()=>{

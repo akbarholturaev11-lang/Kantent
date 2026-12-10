@@ -4,7 +4,7 @@ import {ZERNIO_SECRET_NAMES} from "./video-credentials.mjs";
 
 const destinations = JSON.parse(fs.readFileSync(new URL("../content/publication-destinations.json", import.meta.url), "utf8"));
 const supported = new Set(["instagram","facebook","tiktok","youtube","threads"]);
-const dmPlatforms = new Set(["instagram","facebook","tiktok"]);
+const dmPlatforms = new Set(["instagram","facebook"]);
 
 // All routes and credentials, including UZ, come from the canonical PR #115 registry.
 const secretNames = ZERNIO_SECRET_NAMES;
@@ -38,7 +38,7 @@ export function resolveKey(group, env) {
 }
 
 export async function getJson(path, query, key, fetcher = fetch) {
-  const url = new URL("https://zernio.com/api/v1/" + path);
+  const url = new URL("https://api.zernio.com/v2/" + path);
   for (const [name,value] of Object.entries(query)) url.searchParams.set(name,String(value));
   try {
     const response = await fetcher(url,{method:"GET",headers:{Authorization:"Bearer "+key,Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(15000)});
@@ -48,14 +48,14 @@ export async function getJson(path, query, key, fetcher = fetch) {
   } catch { return {status:"transport-or-json-error"}; }
 }
 
-export function summarizePage(response,accountId) {
+export function summarizePage(response,accountId,platform) {
   if (response.status !== "ok") return {status:response.status};
   const d = response.data;
-  if (!d || !Array.isArray(d.data) || !d.meta || !Number.isInteger(d.meta.accountsQueried) || !Number.isInteger(d.meta.accountsFailed))
+  if (!d || !Array.isArray(d.data) || !d.meta || !Number.isInteger(d.meta.accountsQueried) || !Number.isInteger(d.meta.accountsFailed)||!Array.isArray(d.meta.failedAccounts)||typeof d.pagination?.hasMore!=="boolean")
     return {status:"unverified-schema"};
-  if (d.meta.accountsSkipped?.length || d.meta.accountsFailed > 0 || d.meta.accountsQueried !== 1)
+  if (d.meta.accountsSkipped?.length || d.meta.failedAccounts.length || d.meta.accountsFailed > 0 || d.meta.accountsQueried !== 1)
     return {status:"coverage-unverified",queried:d.meta.accountsQueried,failed:d.meta.accountsFailed,skipped:d.meta.accountsSkipped?.length ?? 0};
-  if (d.data.some(x=>x.accountId !== accountId)) return {status:"account-mismatch"};
+  if (d.data.some(x=>x.accountId !== accountId || (platform!==undefined&&x.platform!==platform))) return {status:"account-mismatch"};
   return {status:"sample-ok",sampleCount:d.data.length,hasMore:d.pagination?.hasMore === true};
 }
 const normalize = x=>String(x??"").trim().replace(/^@/,"").toLowerCase();
@@ -65,19 +65,18 @@ export async function probe(route, env = process.env, fetcher = fetch) {
   const auth=resolveKey(route.credentialGroup,env);
   if (auth.status !== "ready") return {...out,status:auth.status};
   const accountId=route.verifiedAccountId;
-  const accounts=await getJson("accounts",{platform:route.platform},auth.key,fetcher);
+  const accounts=await getJson("accounts/"+encodeURIComponent(accountId),{},auth.key,fetcher);
   if (accounts.status!=="ok") return {...out,status:accounts.status};
-  const entry=accounts.data?.accounts?.find(x=>(x._id??x.id)===accountId && x.platform===route.platform);
-  const status=entry?.status??entry?.platformStatus;
+  const entry=accounts.data?.id===accountId&&accounts.data?.platform===route.platform?accounts.data:null;
+  const status=entry?.status;
   if (!entry || normalize(entry.username)!==normalize(route.account) ||
-      ["disconnected","needs_reconnection","error"].includes(status) ||
-      !(entry.isActive===true || ["connected","active","healthy"].includes(status)))
+      status!=="connected" || entry.platformStatus!=="active")
     return {...out,status:"account-unverified"};
   const query={accountId,platform:route.platform,limit:1};
-  const comments=summarizePage(await getJson("inbox/comments",query,auth.key,fetcher),accountId);
+  const comments=summarizePage(await getJson("comments/posts",{...query,minComments:1,sort:"created-desc"},auth.key,fetcher),accountId,route.platform);
   // Skip further calls for this connection on rate limit.
   const dm=dmPlatforms.has(route.platform)
-    ? (comments.status==="http-429"?{status:"rate-limited"}:summarizePage(await getJson("inbox/conversations",query,auth.key,fetcher),accountId))
+    ? (comments.status==="http-429"?{status:"rate-limited"}:summarizePage(await getJson("conversations",{...query,status:"active",folder:"inbox",sort:"last-message-desc"},auth.key,fetcher),accountId,route.platform))
     : {status:"not-supported"};
   return {...out,status:comments.status==="sample-ok"&&["sample-ok","not-supported"].includes(dm.status)?"sample-ok":"partial",comments,dm};
 }
