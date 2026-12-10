@@ -6406,6 +6406,499 @@
         "localRequestId": "de88a218f4cf9c15e73c89e2",
         "sourceCommit": "19da1d78ba783e78542fbe82a8bcf93f208dc582"
       }
+    },
+    {
+      "content": {
+        "id": "dictionary-search-menu-20261210",
+        "type": "advertisement",
+        "language": "tg",
+        "sourceHash": "dc07a0ad20a5aa104ea81a8e73b96d32ae935aec5791a27320e625b9a92801f3"
+      },
+      "platform": "instagram",
+      "accountId": "6ae0f16205fd6f5357f8503d",
+      "accountUsername": "hskai.tj",
+      "zernioPostId": "6b1a1c3b2415757beca852ab",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "64f5b5df811988518820b9462893d1e65ce2170ceea9bceaf75ca8872891c29e",
+      "approvedVideoSha256": "64f5b5df811988518820b9462893d1e65ce2170ceea9bceaf75ca8872891c29e",
+      "approvedAt": "2026-12-10T03:26:42.004Z",
+      "verifiedAt": "2026-12-10T03:27:57.144Z",
+      "scheduledFor": "2026-12-10T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "dictionary-search-menu-20261210-tg-cta-v2",
+      "postPreviewSha256": "ad7f75016cf3e8f94dd4abfe80bea389394e3a6ffc087738d2fdff711c89c843",
+      "coverSha256": "69896214c077d44d87db7e342e43b98b0defc0339675ef7ace6834b37033615c",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Тасаввур кун: ба менюи чинӣ нигоҳ мекунӣ — калима шинос, аммо маънояш аз ёдат рафтааст. HSK AI-ро мекушоӣ.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "2cc9e6ca8c3daced4160cea72836d9e4e117e029efd184fb1e7ff767c4dd38d8"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "459bac4f30d4da80e82ff1a6",
+        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc"
+      }
+    },
+    {
+      "content": {
+        "id": "dictionary-search-menu-20261210",
+        "type": "advertisement",
+        "language": "tg",
+        "sourceHash": "dc07a0ad20a5aa104ea81a8e73b96d32ae935aec5791a27320e625b9a92801f3"
+      },
+      "platform": "youtube",
+      "accountId": "6ae160123787e4c71b522d64",
+      "accountUsername": "hskai-tj",
+      "zernioPostId": "6b1a1c9a05a90c24238668e4",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "64f5b5df811988518820b9462893d1e65ce2170ceea9bceaf75ca8872891c29e",
+      "approvedVideoSha256": "64f5b5df811988518820b9462893d1e65ce2170ceea9bceaf75ca8872891c29e",
+      "approvedAt": "2026-12-10T03:28:13.007Z",
+      "verifiedAt": "2026-12-10T03:29:31.452Z",
+      "scheduledFor": "2026-12-10T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "dictionary-search-menu-20261210-tg-cta-v2",
+      "postPreviewSha256": "f8bda99527512f4208ff71940d7fee4d6abaae9ee44ea35b61ae19f8e8bef218",
+      "coverSha256": "69896214c077d44d87db7e342e43b98b0defc0339675ef7ace6834b37033615c",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Тасаввур кун: ба менюи чинӣ нигоҳ мекунӣ — калима шинос, аммо маънояш аз ёдат рафтааст. HSK AI-ро мекушоӣ.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "2cc9e6ca8c3daced4160cea72836d9e4e117e029efd184fb1e7ff767c4dd38d8"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "150561d54e504560a47a0d15",
+        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc"
+      }
+    },
+    {
+      "content": {
+        "id": "dictionary-search-menu-20261210",
+        "type": "advertisement",
+        "language": "tg",
+        "sourceHash": "dc07a0ad20a5aa104ea81a8e73b96d32ae935aec5791a27320e625b9a92801f3"
+      },
+      "platform": "facebook",
+      "accountId": "6ae161de384955d3b3ff194b",
+      "accountUsername": "Akbarholturaev",
+      "zernioPostId": "6b1a1d0ab5548ad09eea25cf",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "64f5b5df811988518820b9462893d1e65ce2170ceea9bceaf75ca8872891c29e",
+      "approvedVideoSha256": "64f5b5df811988518820b9462893d1e65ce2170ceea9bceaf75ca8872891c29e",
+      "approvedAt": "2026-12-10T03:29:46.674Z",
+      "verifiedAt": "2026-12-10T03:31:24.079Z",
+      "scheduledFor": "2026-12-10T18:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "dictionary-search-menu-20261210-tg-cta-v2",
+      "postPreviewSha256": "f382393ac1ac695a902c316132380fa36a2f011fb6092f9cb77a994b2cc252af",
+      "coverSha256": "69896214c077d44d87db7e342e43b98b0defc0339675ef7ace6834b37033615c",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Тасаввур кун: ба менюи чинӣ нигоҳ мекунӣ — калима шинос, аммо маънояш аз ёдат рафтааст. HSK AI-ро мекушоӣ.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "2cc9e6ca8c3daced4160cea72836d9e4e117e029efd184fb1e7ff767c4dd38d8"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "88a99234718aafbbd38b6181",
+        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc"
+      }
+    },
+    {
+      "content": {
+        "id": "dictionary-search-menu-20261210",
+        "type": "advertisement",
+        "language": "tg",
+        "sourceHash": "dc07a0ad20a5aa104ea81a8e73b96d32ae935aec5791a27320e625b9a92801f3"
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16064ecf91092adba7d68",
+      "accountUsername": "hskai.tj",
+      "zernioPostId": "6b1a1d74592ac67114462366",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "17e22b53b9c04f8823655b46fda0301542f469359ced623408de1a0928de3e70",
+      "approvedVideoSha256": "17e22b53b9c04f8823655b46fda0301542f469359ced623408de1a0928de3e70",
+      "approvedAt": "2026-12-10T03:31:39.535Z",
+      "verifiedAt": "2026-12-10T03:33:09.726Z",
+      "scheduledFor": "2026-12-10T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "dictionary-search-menu-20261210-tiktok-cta-v2",
+      "postPreviewSha256": "bcf384c4473569fcd45360d3134eaf479a891ad52928d3ecaed318d6c54e8939",
+      "coverSha256": "69896214c077d44d87db7e342e43b98b0defc0339675ef7ace6834b37033615c",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": null,
+        "hookFormat": null,
+        "hookText": "Тасаввур кун: ба менюи чинӣ нигоҳ мекунӣ — калима шинос, аммо маънояш аз ёдат рафтааст. HSK AI-ро мекушоӣ.",
+        "storytellingPattern": null,
+        "visualStyle": "minimalist-promo-v1",
+        "scriptSha256": "2c17bc017cb1b57a9c5114d8c4eb3b6dc5275d4e2fb63614df5649d5261c036b"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "498fae59bf42d4b338578a46",
+        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc"
+      }
+    },
+    {
+      "content": {
+        "id": "xiang-vs-yao-order-20261211",
+        "type": "lesson",
+        "language": "tg",
+        "sourceHash": "dc417072d43b60b774ddf5c803a75035052e44c9e6b2e3162478b48e3b87c72b"
+      },
+      "platform": "youtube",
+      "accountId": "6ae160123787e4c71b522d64",
+      "accountUsername": "hskai-tj",
+      "zernioPostId": "6b1a1dd0a9cccdb4dd598fd3",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "5e1d518db6374c5d51096005a338212d3367f6c0690c6c9adabb1e684b766f7c",
+      "approvedVideoSha256": "5e1d518db6374c5d51096005a338212d3367f6c0690c6c9adabb1e684b766f7c",
+      "approvedAt": "2026-12-10T03:33:26.751Z",
+      "verifiedAt": "2026-12-10T03:34:42.186Z",
+      "scheduledFor": "2026-12-11T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "xiang-vs-yao-order-20261211-youtube-cta-v1",
+      "postPreviewSha256": "1633673ed1623cba73766faa4d7cf469cfef24254243dc8accbec20980485e01",
+      "coverSha256": "7748190ad4e1745f22004bf128632dff98639dea1cb74d9bb7b20485ff885629",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "xiang-vs-yao-order-20261211-ru-hook-v1",
+        "hookFormat": "question",
+        "hookText": "Ҳар ду калима маънои «мехоҳам» доранд — 想 ва 要. Аммо дар назди хазина фарқашон калон аст.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "f36e6d0f11276fdf1e991efe0edeae683b940a57d3857040decb537f4fe13de4",
+        "discoveryFormatId": "quick-challenge",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "problem-fix"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "a8ef781297b6f0b49b0582b8",
+        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc"
+      }
+    },
+    {
+      "content": {
+        "id": "xiang-vs-yao-order-20261211",
+        "type": "lesson",
+        "language": "tg",
+        "sourceHash": "dc417072d43b60b774ddf5c803a75035052e44c9e6b2e3162478b48e3b87c72b"
+      },
+      "platform": "tiktok",
+      "accountId": "6ae16064ecf91092adba7d68",
+      "accountUsername": "hskai.tj",
+      "zernioPostId": "6b1a1e301e21ad2d519e77ed",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "ddf8cda489462e75aeeea85e1ebaaa578f246bd97d033603a844b7be7955ab58",
+      "approvedVideoSha256": "ddf8cda489462e75aeeea85e1ebaaa578f246bd97d033603a844b7be7955ab58",
+      "approvedAt": "2026-12-10T03:35:02.735Z",
+      "verifiedAt": "2026-12-10T03:36:17.716Z",
+      "scheduledFor": "2026-12-11T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "xiang-vs-yao-order-20261211-tiktok-cta-v2",
+      "postPreviewSha256": "7632b96c994ecb80fb7713d1bf0e039b7853eaaf76b5713ee8e6d657cec8819b",
+      "coverSha256": "7748190ad4e1745f22004bf128632dff98639dea1cb74d9bb7b20485ff885629",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "xiang-vs-yao-order-20261211-ru-hook-v1",
+        "hookFormat": "question",
+        "hookText": "Ҳар ду калима маънои «мехоҳам» доранд — 想 ва 要. Аммо дар назди хазина фарқашон калон аст.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "6f32629408c933c567a252ca5abf844d3078b06d85dcc574731148dfd2f44aa2",
+        "discoveryFormatId": "quick-challenge",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "problem-fix"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "c8570de02982f2139fb20238",
+        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc"
+      }
+    },
+    {
+      "content": {
+        "id": "xiang-vs-yao-order-20261211",
+        "type": "lesson",
+        "language": "tg",
+        "sourceHash": "dc417072d43b60b774ddf5c803a75035052e44c9e6b2e3162478b48e3b87c72b"
+      },
+      "platform": "instagram",
+      "accountId": "6ae0f16205fd6f5357f8503d",
+      "accountUsername": "hskai.tj",
+      "zernioPostId": "6b1a21146fad82048b42fdd8",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "b3d3b3cbb87a7f3053bff00b1cf2e9600436a4b7f9bc8c6ed803c6e6d6f25af0",
+      "approvedVideoSha256": "b3d3b3cbb87a7f3053bff00b1cf2e9600436a4b7f9bc8c6ed803c6e6d6f25af0",
+      "approvedAt": "2026-12-10T03:47:21.284Z",
+      "verifiedAt": "2026-12-10T03:48:37.532Z",
+      "scheduledFor": "2026-12-11T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "xiang-vs-yao-order-20261211-instagram-cta-v2",
+      "postPreviewSha256": "314585dfc48967b148fa2dd7624594a7ebbd8d2f826694aba985514117c916ee",
+      "coverSha256": "7748190ad4e1745f22004bf128632dff98639dea1cb74d9bb7b20485ff885629",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "xiang-vs-yao-order-20261211-ru-hook-v1",
+        "hookFormat": "question",
+        "hookText": "Ҳар ду калима маънои «мехоҳам» доранд — 想 ва 要. Аммо дар назди хазина фарқашон калон аст.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "1001f66c2af2e2dd7a6e30d4980815170153748b07d661be22a29369905f84ec",
+        "discoveryFormatId": "quick-challenge",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "problem-fix"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "f1889f648246f2be8feeef81",
+        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc"
+      }
+    },
+    {
+      "content": {
+        "id": "xiang-vs-yao-order-20261211",
+        "type": "lesson",
+        "language": "tg",
+        "sourceHash": "dc417072d43b60b774ddf5c803a75035052e44c9e6b2e3162478b48e3b87c72b"
+      },
+      "platform": "facebook",
+      "accountId": "6ae161de384955d3b3ff194b",
+      "accountUsername": "Akbarholturaev",
+      "zernioPostId": "6b1a21682226ca7b68fae8b1",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "b3d3b3cbb87a7f3053bff00b1cf2e9600436a4b7f9bc8c6ed803c6e6d6f25af0",
+      "approvedVideoSha256": "b3d3b3cbb87a7f3053bff00b1cf2e9600436a4b7f9bc8c6ed803c6e6d6f25af0",
+      "approvedAt": "2026-12-10T03:48:54.160Z",
+      "verifiedAt": "2026-12-10T03:50:01.803Z",
+      "scheduledFor": "2026-12-11T19:00:00+08:00",
+      "publishedAt": null,
+      "ctaExperimentId": "xiang-vs-yao-order-20261211-facebook-shared-cta-v1",
+      "postPreviewSha256": "7cc3f61ae7506a46030f5e2001faff328482115119893dae229624632356b889",
+      "coverSha256": "7748190ad4e1745f22004bf128632dff98639dea1cb74d9bb7b20485ff885629",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "xiang-vs-yao-order-20261211-ru-hook-v1",
+        "hookFormat": "question",
+        "hookText": "Ҳар ду калима маънои «мехоҳам» доранд — 想 ва 要. Аммо дар назди хазина фарқашон калон аст.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "1001f66c2af2e2dd7a6e30d4980815170153748b07d661be22a29369905f84ec",
+        "discoveryFormatId": "quick-challenge",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "problem-fix"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "5b9c9cf77b607b73ed582c0f",
+        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc"
+      }
+    },
+    {
+      "content": {
+        "id": "na-choice-platform-20261212",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "32408fef5f6a4e248a7abd907b2b465ee33ebff8a82c73ee98cbaf4662b71aa8",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 1,
+          "totalParts": 2
+        }
+      },
+      "platform": "youtube",
+      "accountId": "6ae160123787e4c71b522d64",
+      "accountUsername": "hskai-tj",
+      "zernioPostId": "6b1a332e04d5f9f324436dfb",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "68b129b88b4af04bbff98b076354aa5c99db6df395745d225bf36b5f0ad3f822",
+      "approvedVideoSha256": "68b129b88b4af04bbff98b076354aa5c99db6df395745d225bf36b5f0ad3f822",
+      "approvedAt": "2026-12-10T05:04:35.879Z",
+      "verifiedAt": "2026-12-10T05:05:51.910Z",
+      "scheduledFor": "2026-12-12T19:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-choice-platform-20261212-a463826bb5cbf1e446c7c245",
+      "endingPolicy": "no-cta",
+      "contentHash": "a463826bb5cbf1e446c7c245193b7cbbfdce88a381b7e6b73374131b1d8c5c0c",
+      "postPreviewSha256": "c7e655f586865e92a91b8bdf60ee63a6fcd7ba5f7570054777706fed4453e693",
+      "coverSha256": "1fccf27db5a837616497636074c5bee93dd5cc051a578b297f8615bfbfdb30ba",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-choice-platform-20261212-tg-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Дар истгоҳ ду қатор аст. Харгӯш 那个 гуфт ё 哪个? Панда оҳангро омехта кард.",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "421c520fc795a3483572937b6d594e6313c4576c70684318824152df5523486a",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "street-situation"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "f8fa971b2feb3fa5402a3791",
+        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc"
+      }
+    },
+    {
+      "content": {
+        "id": "na-answer-platform-20261213",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "da5cd31fbd530a46284bd9ab2a9956ef56dedbc04cb26c4822898f515dd1e4ae",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 2,
+          "totalParts": 2
+        }
+      },
+      "platform": "youtube",
+      "accountId": "6ae160123787e4c71b522d64",
+      "accountUsername": "hskai-tj",
+      "zernioPostId": "6b1a33896485c9ca242478e8",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "88a9ff02d396187887b22f161f82e3715020bdf15afd61e709462fa9bd595b96",
+      "approvedVideoSha256": "88a9ff02d396187887b22f161f82e3715020bdf15afd61e709462fa9bd595b96",
+      "approvedAt": "2026-12-10T05:06:10.249Z",
+      "verifiedAt": "2026-12-10T05:07:22.736Z",
+      "scheduledFor": "2026-12-13T19:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-answer-platform-20261213-9de995251ce3c42f1ca1dd3a",
+      "endingPolicy": "no-cta",
+      "contentHash": "9de995251ce3c42f1ca1dd3a850ef7fe8f48b9e835f944b9d3baed2433a3d7e5",
+      "postPreviewSha256": "cd84f6063c53f4f593a1403091043dcc0d3465411fa7367c9467843daebc479a",
+      "coverSha256": "4ad49a395947cae71d85ca21fe4fa11582796d137184fa944f279f7dc65d9da0",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-answer-platform-20261213-tg-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Харгӯш боз занг мезанад: 那个！ Оҳанги чорум ва бе даҳонча — ин саволи «кадом?» не, ин «ана ҳамон!»",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "1462f5e0582c7fc724e6334f8c940fed2d5247e1bee71cee76d3cc57e0f6d9ff",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "micro-series"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "c7457730e5b9e657e9dad89a",
+        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc"
+      }
+    },
+    {
+      "content": {
+        "id": "na-answer-platform-20261213",
+        "type": "series-part",
+        "language": "tg",
+        "sourceHash": "da5cd31fbd530a46284bd9ab2a9956ef56dedbc04cb26c4822898f515dd1e4ae",
+        "series": {
+          "id": "platform-na-mixup-20261212",
+          "part": 2,
+          "totalParts": 2
+        }
+      },
+      "platform": "facebook",
+      "accountId": "6ae161de384955d3b3ff194b",
+      "accountUsername": "Akbarholturaev",
+      "zernioPostId": "6b1a33e9d2689e8aa2b8281c",
+      "platformPostId": null,
+      "status": "scheduled",
+      "videoSha256": "88a9ff02d396187887b22f161f82e3715020bdf15afd61e709462fa9bd595b96",
+      "approvedVideoSha256": "88a9ff02d396187887b22f161f82e3715020bdf15afd61e709462fa9bd595b96",
+      "approvedAt": "2026-12-10T05:07:42.533Z",
+      "verifiedAt": "2026-12-10T05:08:58.641Z",
+      "scheduledFor": "2026-12-13T19:00:00+08:00",
+      "publishedAt": null,
+      "contentVersionId": "na-answer-platform-20261213-9de995251ce3c42f1ca1dd3a",
+      "endingPolicy": "no-cta",
+      "contentHash": "9de995251ce3c42f1ca1dd3a850ef7fe8f48b9e835f944b9d3baed2433a3d7e5",
+      "postPreviewSha256": "e3c73ef74eeb76d8470d998ce178db52b643f7d5b57ae0ee8e9b8a0617da7a87",
+      "coverSha256": "4ad49a395947cae71d85ca21fe4fa11582796d137184fa944f279f7dc65d9da0",
+      "coverDelivery": "submitted-not-platform-verified",
+      "creative": {
+        "experimentId": null,
+        "arm": null,
+        "promptSha256": null,
+        "hookId": "na-answer-platform-20261213-tg-hook-v1",
+        "hookFormat": "scenario",
+        "hookText": "Харгӯш боз занг мезанад: 那个！ Оҳанги чорум ва бе даҳонча — ин саволи «кадом?» не, ин «ана ҳамон!»",
+        "storytellingPattern": "direct",
+        "visualStyle": "explain-actions-v1",
+        "scriptSha256": "1462f5e0582c7fc724e6334f8c940fed2d5247e1bee71cee76d3cc57e0f6d9ff",
+        "serialFamilyId": "mystery-clue",
+        "hskLevel": "HSK 1",
+        "creativeFormatId": "micro-series"
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "Zernio GET /v1/posts/{id}",
+        "localRequestId": "2ee70a867427f0e38129de88",
+        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc"
+      }
     }
   ]
 }

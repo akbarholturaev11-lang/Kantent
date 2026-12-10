@@ -1,10 +1,18 @@
 # WORK_CONTEXT.md — Kantent engineering continuation
 
-**Active handoff updated:** 2026-12-08. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
+**Active handoff updated:** 2026-12-10. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
 
 This is the **one persistent task/handoff context file**. Update this file as part of each meaningful agent work session. It records progress and evidence, *not* a second source of production policy. Canonical sources: [root AGENTS](../../../AGENTS.md), [project AGENTS](../../AGENTS.md), [AI_RULES](../../AI_RULES.md), [WORKFLOW](../../content/WORKFLOW.md), [CURRENT_TASKS](CURRENT_TASKS.md), [full V1–V7 audit](KANTENT_FULL_TECHNICAL_AUDIT_V5_2026-11-05.md).
 
 ## Active experience — read first
+
+### EXP — Tajik four-platform scheduling and partial-publication handoff (2026-12-10)
+- Symptom: Tajik packages for Dec 10–13 were partly scheduled. Dec 11 Instagram/Facebook initially failed the shared CTA preview check; Dec 12 YouTube and Dec 13 YouTube/Facebook had rendered packages but no root approval file.
+- Cause: the isolated worktree's Tajik CTA Lab lacked the exact Instagram experiment registration present in the owner's checkout, and its copy of the imported Instagram voice MP3 was missing. Separately, `content:approve`/`approve-package.mjs` only accepts `rendered-pending-owner-approval`; an episode at `zernio-publication-partial` has no supported append-only route for approving a missing destination.
+- Remedy: restored the exact localized CTA Lab and imported voice file in the isolated worktree; the CTA registration passed and the MP3 SHA matched the recorded source. At the owner's explicit request, recorded a one-time destination-scoped exception for the three remaining targets, retaining their exact existing media/post hashes, account IDs, captions/settings and schedule. Used `content:publish`; prior scheduled destinations were skipped, and each new Zernio post was GET-verified.
+- Evidence: all 16 Tajik targets for Dec 10–13 are `scheduled` in `content/feedback/publications.json`; the 12th/13th review statuses are `zernio-scheduled`. Schedule: Dec 10 Facebook 18:00; every other target 19:00 Asia/Shanghai. Source code was `7d13b5610787b452fc38d69c31a6627b581ea7dc`. No tests were run; this was a publication/receipt and documentation update, not a code change.
+- Prevention: implement a supported append-only approval action for missing destinations after partial publication. It must preserve existing approvals/receipts, validate each new destination's exact current hashes/account/caption/settings/time, and skip already scheduled targets. Until then, do not reset a protected partial status or treat this one-time owner exception as normal procedure.
+- Status: publication complete; additive-approval engineering handoff remains open in `CURRENT_TASKS.md`.
 
 ### EXP — unified local publication control (2026-12-08)
 - Cause: agents previously repeated per-platform post JSON, handoff and receipt commands after QA/approval; the local single-target handoff already implements secure upload and verified readback.
