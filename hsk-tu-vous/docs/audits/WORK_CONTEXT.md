@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox S3a–b — V2 transport and receipt verification (2026-12-10)
+- Preserved concurrent Support #34 `1e03c04c` V2 idempotent sender. `de461e2f` adds scoped independent receipt verifier, six synthetic tests; verify CI separately. Public exact parent/owner/text/time, Meta DM exact participant and outgoing delivery proof. No public ack on uncertainty. Still unwired, exact event association/participant resolution, recovery and quota gates open. No live changes. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
+
+
 ### Social Inbox S3a — V2 send transport (2026-12-10)
 - Support #34 `1e03c04c` replaces V1 sender with V2 comment private/public replies and existing-conversation DM; mandatory durable Idempotency-Key and exact composite comment binding. Eight tests updated, three added; CI check separately. Next actual provider receipt adapter, exact inbound event correlation, pending public ack reconciliation and account pause. S1/S2/S3 partial, no production changes. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
 
