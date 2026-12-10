@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox sender continuation (2026-12-10)
+- Support PR #34 at `248fa3ed` adds guarded transport/executor; D1 initial CI run 48540903297 green. Pinned Kantent intent planner. No live sends or deployment. Next: independently verify exact provider readback, recovery of pending public ack, safe bounded Worker runner, then controlled live tests. See [Social Inbox plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
+
+
 ### Social Inbox V2 — PR #115 (2026-12-10)
 - Owner designated `integrate_uzbek_language`, not a separate PR. #117 closed after transfer; see [SOCIAL_INBOX_PLAN](../../content/feedback/SOCIAL_INBOX_PLAN.md) for evidence and next gates.
 - Last verified Social Inbox CI on `18d2002d` passed with PostgreSQL candidate (now retired). Owner chose Support Cloudflare Worker/D1; [Support PR #34](https://github.com/akbarholturaev11-lang/HSK-AI-Support/pull/34) stages isolated D1 state. Main HSK AI Railway is explicitly excluded. No database migration, Worker deployment, live send or native automation cutover. Verify Support CI/D1 and wire sender, usage, click evidence and actual controlled live acceptance. Keep default paused. No main merge until CI passes.
