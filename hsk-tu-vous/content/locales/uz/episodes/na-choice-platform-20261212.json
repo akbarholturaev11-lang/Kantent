@@ -1,0 +1,306 @@
+{
+  "id": "na-choice-platform-20261212",
+  "date": "2026-12-12",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "哪 yoki 那: qaysi poyezd? — 1-qism",
+  "level": "HSK 1",
+  "topic": "哪 (nǎ) so‘roq so‘zi va 哪个",
+  "durationTargetSec": 34,
+  "caption": "哪 (nǎ) — qaysi? Vokzalda bitta iyeroglif tanlovni o‘zgartiradi.",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "哪 nǎ uchinchi ton bilan aytiladi, chapida 口 bor va «qaysi?» degan savolni bildiradi. 哪个 nǎge — qaysi biri?"
+  ],
+  "examples": [
+    "哪 nǎ — qaysi?",
+    "哪个 nǎge — qaysi biri?",
+    "哪个？ nǎge? — Qaysi biri?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MDBG / CC-CEDICT — 哪",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E5%93%AA&wdrst=0",
+      "checkedAt": "2026-12-07",
+      "supports": "哪 nǎ: which? (HSK 1); written with the mouth radical 口 on the left."
+    },
+    {
+      "title": "University of Oxford — Chinese grammar list (哪 / 那)",
+      "url": "https://www.ctcfl.ox.ac.uk/materials_chinese_grammarlist/",
+      "checkedAt": "2026-11-29",
+      "supports": "Interrogative 哪 (nǎ) contrasts with demonstrative 那 (nà) and takes a measure word such as 个."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Qaysi poyezd?",
+      "narration": "Vokzalda ikkita poyezd turibdi. Quyon 那个 dedimi yoki 哪个? Panda tonni chalkashtirdi.",
+      "screenCaption": "Qaysi poyezd?",
+      "cards": [
+        {
+          "hanzi": "哪个？",
+          "pinyin": "nǎge",
+          "meaning": "qaysi biri?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-trains",
+          "kind": "choice",
+          "cueText": "Vokzalda ikkita poyezd",
+          "explains": "Panda ikki poyezdni ko‘radi.",
+          "visual": {
+            "title": "Ikki poyezd",
+            "hanzi": "哪 / 那",
+            "pinyin": "nǎ / nà",
+            "meaning": "qaysi / o‘sha",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "哪个"
+          }
+        },
+        {
+          "id": "hook-tone-mixup",
+          "kind": "choice",
+          "cueText": "Panda tonni chalkashtirdi",
+          "explains": "哪 va 那 ton bilan farqlanadi.",
+          "visual": {
+            "title": "Tonni chalkashtirish",
+            "hanzi": "哪?",
+            "pinyin": "nǎ",
+            "meaning": "qaysi?",
+            "choices": [
+              "哪",
+              "那"
+            ],
+            "selected": "哪"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 9,
+      "headline": "Chapdagi 口 belgisiga qarang",
+      "narration": "哪 ning chapida og‘iz belgisi 口 bor. Eslab qoling: bu savol — qaysi? nǎ uchinchi ton.",
+      "screenCaption": "哪 nǎ — qaysi?",
+      "cards": [
+        {
+          "hanzi": "哪",
+          "pinyin": "nǎ",
+          "meaning": "qaysi? (3-ton)"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-radical",
+          "kind": "choice",
+          "cueText": "og‘iz belgisi 口",
+          "explains": "哪 chapidagi 口 ni ko‘rsatish.",
+          "visual": {
+            "title": "Og‘iz belgisi 口",
+            "hanzi": "哪",
+            "pinyin": "nǎ",
+            "meaning": "savol: qaysi?",
+            "choices": [
+              "哪",
+              "那"
+            ],
+            "selected": "哪"
+          }
+        },
+        {
+          "id": "answer-tone-question",
+          "kind": "choice",
+          "cueText": "nǎ uchinchi ton",
+          "explains": "Uchinchi tonni ko‘rsatish.",
+          "visual": {
+            "title": "Uchinchi ton",
+            "hanzi": "哪 nǎ",
+            "pinyin": "nǎ",
+            "meaning": "qaysi?",
+            "choices": [
+              "nǎ",
+              "nà"
+            ],
+            "selected": "nǎ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "kind": "example",
+      "durationSec": 9,
+      "headline": "哪个？ — qaysi biri?",
+      "narration": "Ikki poyezddan qaysi birini so‘ramoqchisiz? 哪个？ Qaysi biri? nǎ ning uchinchi toni pastga tushadi, alohida aytilganda yana ko‘tariladi.",
+      "screenCaption": "哪个？ nǎge — qaysi biri?",
+      "cards": [
+        {
+          "hanzi": "哪个",
+          "pinyin": "nǎge",
+          "meaning": "qaysi biri?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "example-nage",
+          "kind": "choice",
+          "cueText": "哪个？",
+          "explains": "Tanlov haqidagi savol.",
+          "visual": {
+            "title": "Qaysi biri?",
+            "hanzi": "哪个",
+            "pinyin": "nǎge",
+            "meaning": "qaysi biri?",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "哪个"
+          }
+        },
+        {
+          "id": "example-tone-curve",
+          "kind": "choice",
+          "cueText": "pastga tushadi",
+          "explains": "Ton konturini farqlash.",
+          "visual": {
+            "title": "Uchinchi ton",
+            "hanzi": "哪个？",
+            "pinyin": "nǎge",
+            "meaning": "pastga tushish va ko‘tarilish",
+            "choices": [
+              "nǎ",
+              "nà"
+            ],
+            "selected": "nǎ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Qayerga yuguradi?",
+      "narration": "Telefon aloqasi 那 so‘zida uzilib qoldi. Panda qaysi poyezdga yuguradi — birinchisigami yoki ikkinchisigami?",
+      "screenCaption": "Birinchi yoki ikkinchi poyezd?",
+      "cards": [
+        {
+          "hanzi": "哪 / 那?",
+          "pinyin": "nǎ / nà",
+          "meaning": "qaysi poyezd?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-cliffhanger",
+          "kind": "choice",
+          "cueText": "Telefon aloqasi",
+          "explains": "Javob ochiq qoladi.",
+          "visual": {
+            "title": "Aloqa uzildi",
+            "hanzi": "哪 / 那?",
+            "pinyin": "nǎ / nà",
+            "meaning": "qaysi poyezd?",
+            "choices": [
+              "1-poyezd",
+              "2-poyezd"
+            ],
+            "selected": "1-poyezd"
+          }
+        },
+        {
+          "id": "practice-two-tracks",
+          "kind": "choice",
+          "cueText": "birinchisigami yoki ikkinchisigami",
+          "explains": "Ikki tanlov orasidagi savol.",
+          "visual": {
+            "title": "Ikki yo‘l",
+            "hanzi": "哪？",
+            "pinyin": "nǎ",
+            "meaning": "birinchi yoki ikkinchi?",
+            "choices": [
+              "1-poyezd",
+              "2-poyezd"
+            ],
+            "selected": "2-poyezd"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "na-choice-platform-20261212-uz-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Ikki poyezd va uzilgan qo‘ng‘iroq orqali savolni jonli hikoyaga aylantirish.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-10"
+  },
+  "audienceProblem": "哪 nǎ va 那 nà so‘zlarini chalkashtiradi.",
+  "learningOutcome": "哪 ni 口 belgisi va uchinchi ton orqali tanib olish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Vokzal platformasi",
+      "learnerGoal": "Savol bilan ko‘rsatishni farqlash",
+      "obstacle": "Telefon aloqasi uzilgan"
+    },
+    "selectionReason": "Ikki poyezd hikoyasi 哪 va 那 ni ikki qismda farqlashga yordam beradi.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Panda tonni chalkashtirdi"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mystery-clue",
+      "premise": "Panda vokzalga Quyonning oldiga shoshiladi va telefon orqali qaysi poyezd kerakligini aniqlamoqchi.",
+      "stakes": "Jo‘nashga oz vaqt qoldi, oldinda ikkita poyezd bor.",
+      "unresolvedQuestion": "Panda birinchi yoki ikkinchi poyezdga yugurishi kerakmi? Quyon 哪 dedimi yoki 那?",
+      "payoffPlan": "Ikkinchi qismda Quyon qayta qo‘ng‘iroq qilib, 那个 deb aniq aytadi va Panda kerakli poyezdga ulguradi.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Vokzalda ikkita poyezd"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "og‘iz belgisi 口"
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "Panda qaysi poyezdga yuguradi — birinchisigami yoki ikkinchisigami?"
+      }
+    }
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "na-choice-platform-20261212",
+    "sourceHash": "eeac36ce5b2247409f2e624d1488e21f36ff065beaf2b9a4e999dad75073409a",
+    "authoredOn": "2026-12-10",
+    "status": "draft"
+  }
+}

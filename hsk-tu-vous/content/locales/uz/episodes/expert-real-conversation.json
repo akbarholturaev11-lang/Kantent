@@ -1,0 +1,116 @@
+{
+  "id": "expert-real-conversation",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "So‘zni jonli suhbatda ishlatish",
+  "topic": "So‘zni jonli suhbatda ishlatish",
+  "durationTargetSec": 48,
+  "caption": "So‘z yodlaysiz, lekin gapira olmaysizmi?",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "1910a36933fd285f55d1a247f044f8bc3c671375fb2e81210d91698118cfae96",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "So‘z yodlaysiz, lekin gapira olmaysizmi?",
+      "narration": "So‘z yodlaysiz, lekin gapira olmaysizmi?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "So‘z yodlaysiz",
+          "assetPath": "lesson-art/expert-real-conversation/shot-1.jpg",
+          "focalSubject": "phone beside vocabulary notebook",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "So‘zni suhbatda ishlatish"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "So‘zni ishlatib ko‘ring",
+      "narration": "Bugun bitta yangi so‘z o‘rganing va uni xitoy tilidagi suhbatda ishlating. Ko‘pchilik daftariga o‘nlab so‘z yozadi, kartochkalarni takrorlaydi. Lekin kafe yoki do‘konda gapirishga kelganda so‘z topolmay qoladi. Chunki so‘zni ko‘rib tanish bilan uni suhbatda esga tushirish bir xil mashq emas.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Bugun bitta yangi so‘z",
+          "assetPath": "lesson-art/expert-real-conversation/shot-2.jpg",
+          "focalSubject": "single card separated from stack",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "kafe yoki do‘konda",
+          "assetPath": "lesson-art/expert-real-conversation/shot-3.jpg",
+          "focalSubject": "two cups facing each other at cafe table",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Bitta so‘z, bitta vaziyat",
+      "narration": "Bugun uzun ro‘yxatni yodlash o‘rniga bitta foydali ibora tanlang. Masalan, 打包 — olib ketish uchun qadoqlash yoki 换一下 — almashtirib berish. Uni buyurtma berayotganda yoki tanishingizga xabar yozayotganda kamida bir marta ishlating. Ertaga kitobga qaramay yana eslab ko‘ring. So‘zni amalda qo‘llash uni yodda saqlashga yordam berishi mumkin.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Bugun uzun ro‘yxatni",
+          "assetPath": "lesson-art/expert-real-conversation/shot-4.jpg",
+          "focalSubject": "closed book and single card",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/receptive-and-productive-vocabulary-learning-the-effects-of-reading-and-writing-on-word-knowledge/DDF362AE7B13D1949B1CD591DA2F3414",
+      "title": "Webb (2005), Receptive and Productive Vocabulary Learning",
+      "supports": "Receptive and productive tasks differ; sentence production is useful practice, not guaranteed speaking improvement.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and retrieval are supported, not a fixed universal interval.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.system.2025.103868",
+      "title": "Task repetition and L2 oral performance",
+      "supports": "Supports repeated oral tasks.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-real-conversation",
+    "sourceHash": "4bd68671f1923a74e5e5a58577dbe1d1821c04e8d484645ec3fd8f382ee542dd",
+    "authoredOn": "2026-12-10",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "7ef8af2e5e0f951565effef410f0c850b8aa03df836631730e026f9226d46f28",
+    "reviewer": "ChatGPT — Uzbek localization text review",
+    "checkedAt": "2026-12-10",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "Latin Uzbek AI editorial review against canonical RU and original Uzbek brief; no native-human listening or pronunciation QA.",
+    "claimScope": "Practical suggestion, not guaranteed improvement; aligns with existing source receipts on receptive/productive tasks, retrieval and repetition. No new empirical claim or new external source verification."
+  }
+}

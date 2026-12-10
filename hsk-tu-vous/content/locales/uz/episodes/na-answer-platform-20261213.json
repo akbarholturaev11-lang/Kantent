@@ -1,0 +1,311 @@
+{
+  "id": "na-answer-platform-20261213",
+  "date": "2026-12-13",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "哪 yoki 那: qaysi poyezd? — 2-qism",
+  "level": "HSK 1",
+  "topic": "哪个 (nǎge) va 那个 (nàge) farqi",
+  "durationTargetSec": 34,
+  "caption": "哪 nǎ — qaysi? 那 nà — anavi!",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "那 nà to‘rtinchi ton bilan aytiladi, chapida 口 yo‘q va aniq narsani ko‘rsatadi. 哪个 nǎge — qaysi biri?, 那个 nàge — anavi."
+  ],
+  "examples": [
+    "那个 nàge — anavi",
+    "哪个？ nǎge? — Qaysi biri?",
+    "那个！ nàge! — Anavi!"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MDBG / CC-CEDICT — 那",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E9%82%A3&wdrst=0",
+      "checkedAt": "2026-12-07",
+      "supports": "那 nà: that / those (HSK 1); 4th falling tone without the left mouth radical."
+    },
+    {
+      "title": "University of Oxford — Chinese grammar list (哪 / 那)",
+      "url": "https://www.ctcfl.ox.ac.uk/materials_chinese_grammarlist/",
+      "checkedAt": "2026-11-29",
+      "supports": "Demonstrative 那 (nà) contrasts with question word 哪 (nǎ)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Bu savol emas!",
+      "narration": "Quyon qayta qo‘ng‘iroq qildi: 那个！ To‘rtinchi ton, chapida og‘iz belgisi yo‘q. Bu savol emas, anavi degani!",
+      "screenCaption": "那个 — anavi!",
+      "cards": [
+        {
+          "hanzi": "那个！",
+          "pinyin": "nàge",
+          "meaning": "anavi!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-callback-ring",
+          "kind": "choice",
+          "cueText": "Quyon qayta qo‘ng‘iroq qildi",
+          "explains": "Quyon aniq ko‘rsatadi.",
+          "visual": {
+            "title": "Qayta qo‘ng‘iroq",
+            "hanzi": "那个！",
+            "pinyin": "nàge",
+            "meaning": "anavi!",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "那个"
+          }
+        },
+        {
+          "id": "hook-callback",
+          "kind": "choice",
+          "cueText": "Bu savol emas",
+          "explains": "那 ko‘rsatish uchun ishlatiladi.",
+          "visual": {
+            "title": "Savol emas",
+            "hanzi": "那个！",
+            "pinyin": "nàge",
+            "meaning": "anavi!",
+            "choices": [
+              "哪?",
+              "那!"
+            ],
+            "selected": "那!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 9,
+      "headline": "哪 nǎ yoki 那 nà",
+      "narration": "Eslab qoling: 哪 nǎ og‘iz belgisi 口 bilan qaysi deb so‘raydi. 那 nà to‘rtinchi ton bilan aniq narsani ko‘rsatadi: anavi!",
+      "screenCaption": "哪 nǎ (qaysi?) vs 那 nà (anavi!)",
+      "cards": [
+        {
+          "hanzi": "哪 / 那",
+          "pinyin": "nǎ / nà",
+          "meaning": "qaysi? / anavi!"
+        },
+        {
+          "hanzi": "口",
+          "pinyin": "kǒu",
+          "meaning": "og‘iz belgisi"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-question-side",
+          "kind": "choice",
+          "cueText": "og‘iz belgisi 口",
+          "explains": "哪 bilan savol beriladi.",
+          "visual": {
+            "title": "口 — savol",
+            "hanzi": "哪",
+            "pinyin": "nǎ",
+            "meaning": "qaysi?",
+            "choices": [
+              "哪 nǎ",
+              "那 nà"
+            ],
+            "selected": "哪 nǎ"
+          }
+        },
+        {
+          "id": "answer-pair",
+          "kind": "choice",
+          "cueText": "to‘rtinchi ton",
+          "explains": "那 bilan aniq narsa ko‘rsatiladi.",
+          "visual": {
+            "title": "Ikki ton",
+            "hanzi": "那",
+            "pinyin": "nà",
+            "meaning": "anavi!",
+            "choices": [
+              "哪 nǎ",
+              "那 nà"
+            ],
+            "selected": "那 nà"
+          }
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "kind": "example",
+      "durationSec": 8,
+      "headline": "哪个？ — 那个！",
+      "narration": "Suhbatda shunday ishlatasiz: 哪个？ Qaysi biri? 那个！ Anavi!",
+      "screenCaption": "哪个？ → 那个！",
+      "cards": [
+        {
+          "hanzi": "那个！",
+          "pinyin": "nàge",
+          "meaning": "anavi!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "example-question-part",
+          "kind": "choice",
+          "cueText": "哪个？",
+          "explains": "Avval savol.",
+          "visual": {
+            "title": "Savol: 哪个？",
+            "hanzi": "哪个？",
+            "pinyin": "nǎge",
+            "meaning": "qaysi biri?",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "哪个"
+          }
+        },
+        {
+          "id": "example-reply",
+          "kind": "choice",
+          "cueText": "那个！",
+          "explains": "Keyin aniq javob.",
+          "visual": {
+            "title": "Savol va javob",
+            "hanzi": "哪个？ → 那个！",
+            "pinyin": "nǎge → nàge",
+            "meaning": "qaysi? → anavi!",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "那个"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Ular kimni kutib oladi?",
+      "narration": "Panda oxirgi soniyada kerakli vagonga ulgurdi! Lekin ular oxirgi bekatda kimni kutib olishmoqchi?",
+      "screenCaption": "Oxirgi bekatda kimni kutishadi?",
+      "cards": [
+        {
+          "hanzi": "那个车！",
+          "pinyin": "nàge chē",
+          "meaning": "anavi poyezd!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-ending-question",
+          "kind": "choice",
+          "cueText": "kerakli vagonga ulgurdi",
+          "explains": "Panda kerakli vagonga chiqadi.",
+          "visual": {
+            "title": "Ulgurishdi!",
+            "hanzi": "那个！",
+            "pinyin": "nàge",
+            "meaning": "kerakli vagon",
+            "choices": [
+              "哪个",
+              "那个"
+            ],
+            "selected": "那个"
+          }
+        },
+        {
+          "id": "practice-next-mystery",
+          "kind": "choice",
+          "cueText": "kimni kutib olishmoqchi",
+          "explains": "Hikoya yangi savol bilan tugaydi.",
+          "visual": {
+            "title": "Yangi savol",
+            "hanzi": "？",
+            "pinyin": "nàge chē",
+            "meaning": "kimni kutib olishadi?",
+            "choices": [
+              "哪个！",
+              "那个！"
+            ],
+            "selected": "那个！"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "na-answer-platform-20261213-uz-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Quyonning qayta qo‘ng‘irog‘i bilan avvalgi savolga javob berish.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-10"
+  },
+  "audienceProblem": "哪个 va 那个 ni eshitganda farqlay olmaydi.",
+  "learningOutcome": "哪 va 那 ni yozilishi va tonidan farqlash.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Vokzal platformasi",
+      "learnerGoal": "那个 va 哪个 ni farqlash",
+      "obstacle": "O‘xshash tovush, turli ton"
+    },
+    "selectionReason": "Birinchi qismdagi savolga javob va yangi tabiiy ochiq yakun.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Bu savol emas"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mystery-clue",
+      "premise": "Panda vokzalga Quyonning oldiga shoshiladi va telefon orqali qaysi poyezd kerakligini aniqlamoqchi.",
+      "stakes": "Jo‘nashga oz vaqt qoldi, oldinda ikkita poyezd bor.",
+      "unresolvedQuestion": "Panda birinchi yoki ikkinchi poyezdga yugurishi kerakmi? Quyon 哪 dedimi yoki 那?",
+      "payoffPlan": "Ikkinchi qismda Quyon qayta qo‘ng‘iroq qilib, 那个 deb aniq aytadi va Panda kerakli poyezdga ulguradi.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Quyon qayta qo‘ng‘iroq qildi"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "to‘rtinchi ton bilan aniq narsani ko‘rsatadi"
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "kerakli vagonga ulgurdi"
+      }
+    }
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "na-answer-platform-20261213",
+    "sourceHash": "0c5c2cb751a2eb20cf8369ddbc62aefe1cc5ffb0181e23705b1b56a4b8707105",
+    "authoredOn": "2026-12-10",
+    "status": "draft"
+  }
+}

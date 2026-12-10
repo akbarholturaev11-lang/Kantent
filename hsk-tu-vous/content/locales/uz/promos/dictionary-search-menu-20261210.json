@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "id": "dictionary-search-menu-20261210",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "HSK AI lug‘ati: so‘zni iyeroglif yoki pinyin bilan toping",
+  "language": "uz",
+  "languageCode": "uz-UZ",
+  "styleId": "minimal-story-v1",
+  "formatId": "unfinished-task",
+  "benefit": "HSK AI lug‘atida iyeroglif yoki pinyin orqali so‘z izlash mumkin.",
+  "situation": {
+    "setting": "Xitoycha menyu yoki peshlavha",
+    "learnerGoal": "Tanish so‘zning ma’nosini topish",
+    "friction": "So‘zni taniysiz, lekin ma’nosini unutgansiz"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Tasavvur qiling",
+  "evidence": [
+    {
+      "id": "verified-dictionary-search-code-20261122",
+      "kind": "product-source",
+      "sourcePath": "content/promos/evidence/dictionary-search-20261122.md",
+      "checkedAt": "2026-12-08",
+      "supports": "Genuine HSK AI dictionary screen capture public/promo-captures/hsk-dictionary-20261126.png and verified search implementation (Hanzi, pinyin, localized meaning)."
+    }
+  ],
+  "claims": [
+    {
+      "id": "dictionary-search",
+      "text": "HSK AI lug‘atiga iyeroglif yoki pinyin yozib, mos so‘zni izlaysiz.",
+      "evidenceIds": [
+        "verified-dictionary-search-code-20261122"
+      ]
+    },
+    {
+      "id": "dictionary-result-rows",
+      "text": "Natijada iyeroglif, pinyin va tarjima bir qatorda ko‘rinadi.",
+      "evidenceIds": [
+        "verified-dictionary-search-code-20261122"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Tasavvur qiling: xitoycha menyuga qarayapsiz. So‘z tanish, lekin ma’nosi yodingizdan chiqib ketgan. HSK AI ni ochasiz.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Xitoycha menyu va HSK AI",
+        "action": "Menyudagi tanish so‘zni ko‘rsatish.",
+        "continuityKey": "dictionary-search-menu",
+        "cueText": "HSK AI",
+        "drawingBrief": "Live-event stage showing unfamiliar Chinese menu word and HSK AI brand.",
+        "backgroundToken": "foreground",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.74,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "confusion",
+      "role": "complication",
+      "narration": "Turli variantlar orasidan kerakli so‘zni izlashga vaqt ketadi.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "So‘z ma’nosini izlash",
+        "action": "Panda kerakli so‘zni izlaydi.",
+        "continuityKey": "dictionary-search-menu",
+        "cueText": "vaqt ketadi",
+        "drawingBrief": "Live-event panda searching for the right Chinese word meaning.",
+        "backgroundToken": "foreground",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.74,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-search",
+      "role": "product-demo",
+      "narration": "HSK AI lug‘atiga iyeroglif yoki pinyin yozib, mos so‘zni izlaysiz.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "HSK AI lug‘ati",
+        "action": "Haqiqiy lug‘at qidiruv ekranini ko‘rsatish.",
+        "continuityKey": "dictionary-search-menu",
+        "cueText": "mos so‘zni izlaysiz",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/hsk-dictionary-20261126.png",
+        "screenImage": "promo-captures/hsk-dictionary-20261126.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 420,
+          "width": 1090,
+          "height": 1450,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        },
+        "limitations": "Existing genuine capture is from RU source; inspect the crop and verify actual UI language/privacy and feature availability for Uzbek audience before media. Do not invent Uzbek translation search or Uzbek UI."
+      },
+      "claimIds": [
+        "dictionary-search"
+      ]
+    },
+    {
+      "id": "product-rows",
+      "role": "resolution",
+      "narration": "Natijada iyeroglif, pinyin va tarjima bir qatorda ko‘rinadi.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Iyeroglif, pinyin va tarjima",
+        "action": "Haqiqiy lug‘at natijalarini ko‘rsatish.",
+        "continuityKey": "dictionary-search-menu",
+        "cueText": "bir qatorda",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/hsk-dictionary-20261126.png",
+        "screenImage": "promo-captures/hsk-dictionary-20261126.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 420,
+          "width": 1090,
+          "height": 1450,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        },
+        "limitations": "Existing genuine capture is from RU source; inspect the crop and verify actual UI language/privacy and feature availability for Uzbek audience before media. Do not invent Uzbek translation search or Uzbek UI."
+      },
+      "claimIds": [
+        "dictionary-result-rows"
+      ]
+    }
+  ],
+  "caption": "Menyudagi so‘zni unutdingizmi? HSK AI lug‘atidan iyeroglif yoki pinyin orqali izlang.",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#lugat"
+  ],
+  "durationTargetSec": 30,
+  "localization": {
+    "language": "uz",
+    "sourcePromoId": "dictionary-search-menu-20261210",
+    "sourceHash": "1aaa0dba62636f6f739c0c8e00baad888076667d62cfb56af98606de840a9119",
+    "authoredOn": "2026-12-10",
+    "status": "draft"
+  }
+}
