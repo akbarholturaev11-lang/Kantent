@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox — large inbox bounded reads
+- Support #34 `7a26af54` increases page size to 100, max four GETs, scoped exact parent fallback, verified recent DM window and positive receipt readback. Six tests; CI verify separately. Very busy histories and live schema/permissions still open. No production changes.
+
+
 ### Social Inbox — durable recovery cursor rotation
 - Support #34 `fb190325`: migration 013, encrypted per-account/channel parent/child cursors, bounded cron scan, no checkpoint advance on failed queue write or provider errors. Five tests; CI verify separately. Large history/dynamic coverage and live policy gates remain open; no production changes.
 
