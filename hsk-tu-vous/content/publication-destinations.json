@@ -83,6 +83,34 @@
       }
     }
   },
+  "pendingVideoConnections": {
+    "uz": {
+      "language": "Uzbek",
+      "credentialGroup": "uz-primary",
+      "secretName": "ZERNIO_UZ_API_KEY",
+      "linkId": "link_6b1a51d035dc819180daf82e86f379b8",
+      "platforms": {
+        "instagram": {
+          "account": "@hskai.uz",
+          "verifiedAccountId": "6b1a511951d03445f9fe0cc4"
+        },
+        "tiktok": {
+          "account": "@hskai.uz",
+          "verifiedAccountId": "6b1a4b7460ecbd4e0e077dff"
+        }
+      },
+      "providerHealth": {
+        "verifiedDate": "2026-12-10",
+        "connected": true,
+        "canPost": true,
+        "canFetchAnalytics": true,
+        "source": "Zernio connected account list and exact account health readback"
+      },
+      "githubCredentialVerified": false,
+      "productionEnabled": false,
+      "notes": "Staged connection only. Before enabling videoDestinations, verify the connection-scoped GitHub Actions secret by read-only account GET; implement Uzbek locale, owner-approved voice and CTA, locale-specific packages and tests. No Uzbek weekly, Expert, news or automatic publication approval inferred. Do not send RU/TJ media to these accounts."
+    }
+  },
   "otherDestinations": {
     "telegram": {
       "account": "@hskaiapp",
