@@ -1,0 +1,85 @@
+name: Zernio V2 exact live read-only verification
+on:
+  pull_request:
+    paths: ['.github/workflows/zernio-v2-live-check.yml']
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == 'akbarholturaev11-lang/Kantent' && github.actor == 'akbarholturaev11-lang' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/zernio-v2-inbox-20261210' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fixed V2 GETs only (no checkout, writes, customer payloads, or secret output)
+        env:
+          RU: ${{ secrets.ZERNIO_API_KEY }}
+          RU_ALIAS: ${{ secrets.ZERNIO_RU_API_KEY }}
+          TJ: ${{ secrets.ZERNIO_TG_API_KEY }}
+          TT_RU: ${{ secrets.ZERNIO_TIKTOK_TELEGRAM_API_KEY }}
+          TT_TJ: ${{ secrets.ZERNIO_TIKTOK_FACEBOOK_API_KEY }}
+          FB_RU: ${{ secrets.ZERNIO_RU_FACEBOOK_THREADS_API_KEY }}
+          EXPERT: ${{ secrets.ZERNIO_EXPERT_API_KEY }}
+          UZ: ${{ secrets.ZERNIO_UZ_INSTAGRAM_TIKTOK_API_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request, urllib.error, urllib.parse
+          groups={"ru-primary":["RU","RU_ALIAS"],"tg-primary":["TJ"],"tiktok-telegram":["TT_RU"],"tiktok-facebook":["TT_TJ"],"ru-facebook-threads":["FB_RU"],"ru-expert":["EXPERT"],"uz-instagram-tiktok":["UZ"]}
+          routes=[["ru-primary","instagram","6a411e989d9472faae10a430","@hskai.app"],["ru-primary","youtube","6ac96e053f8f4ffc10b0655f","@hskai-app"],["tiktok-telegram","tiktok","6ae16327a2845fbdb07e5ccb","@hskai.app"],["ru-facebook-threads","facebook","6b145428ebb2edc0b5789da6","HSK AI"],["ru-facebook-threads","threads","6b0e4c4607c1f06a91c319ed","@hskai.app"],["tg-primary","instagram","6ae0f16205fd6f5357f8503d","@hskai.tj"],["tg-primary","youtube","6ae160123787e4c71b522d64","@hskai-tj"],["tiktok-facebook","tiktok","6ae16064ecf91092adba7d68","@hskai.tj"],["tiktok-facebook","facebook","6ae161de384955d3b3ff194b","Akbarholturaev"],["uz-instagram-tiktok","instagram","6b1a511951d03445f9fe0cc4","@hskai.uz"],["uz-instagram-tiktok","tiktok","6b1a4b7460ecbd4e0e077dff","@hskai.uz"],["ru-expert","instagram","6b145c28edc5856a8dab2afe","@kh.akbarjonn"],["ru-expert","tiktok","6b145e03f40382cce6b48cc2","@kh.akbarjonn"]]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path,query,key):
+              url="https://api.zernio.com/v2/"+path
+              if query: url+="?"+urllib.parse.urlencode(query)
+              try:
+                  req=urllib.request.Request(url,headers={"Authorization":"Bearer "+key,"Accept":"application/json"},method="GET")
+                  with opener.open(req,timeout=12) as res:
+                      return json.load(res),"ok"
+              except urllib.error.HTTPError as e:
+                  return None,"http-"+str(e.code)
+              except Exception:
+                  return None,"transport-or-schema"
+          def page(data,aid,platform):
+              if not isinstance(data,dict) or not isinstance(data.get("data"),list):return "schema"
+              m=data.get("meta") or {}
+              p=data.get("pagination") or {}
+              if m.get("accountsQueried")!=1 or m.get("accountsFailed")!=0 or not isinstance(m.get("failedAccounts"),list) or m.get("failedAccounts") or m.get("accountsSkipped") or not isinstance(p.get("hasMore"),bool):return "coverage-unverified"
+              if any(not isinstance(x,dict) or x.get("accountId")!=aid or x.get("platform")!=platform for x in data["data"]):return "scope-mismatch"
+              return "sample-ok"
+          blocked=set()
+          auth_ok=read_ok=0
+          for group,platform,aid,username in routes:
+              label=group+"/"+platform
+              keys={os.environ.get(n,"").strip() for n in groups[group]}-{""}
+              if len(keys)!=1:
+                  print(label+": "+"missing-key" if not keys else label+": conflicting-keys")
+                  continue
+              if group in blocked:
+                  print(label+": rate-limited")
+                  continue
+              key=next(iter(keys))
+              a,status=get("accounts/"+aid,{},key)
+              if status!="ok":
+                  print(label+": account="+status)
+                  if status=="http-429":blocked.add(group)
+                  continue
+              if not isinstance(a,dict) or a.get("id")!=aid or a.get("platform")!=platform or str(a.get("username","")).strip().lstrip("@").lower()!=username.strip().lstrip("@").lower() or a.get("status")!="connected" or a.get("platformStatus")!="active":
+                  print(label+": account-unverified")
+                  continue
+              auth_ok+=1
+              q={"accountId":aid,"platform":platform,"limit":1}
+              c,cs=get("comments/posts",{**q,"minComments":1,"sort":"created-desc"},key)
+              cs=page(c,aid,platform) if cs=="ok" else cs
+              ds="not-enabled"
+              if cs=="http-429":blocked.add(group)
+              elif platform in ("instagram","facebook"):
+                  d,ds=get("conversations",{**q,"status":"active","folder":"inbox","sort":"last-message-desc"},key)
+                  ds=page(d,aid,platform) if ds=="ok" else ds
+                  if ds=="http-429":blocked.add(group)
+              if cs=="sample-ok" and ds in ("sample-ok","not-enabled"):read_ok+=1
+              print(label+": account=verified comments="+cs+" dm="+ds)
+          print("V2 exact accounts verified: "+str(auth_ok)+"/"+str(len(routes)))
+          print("V2 read samples verified: "+str(read_ok)+"/"+str(len(routes)))
+          sys.exit(0 if read_ok==len(routes) else 1)
+          PY
