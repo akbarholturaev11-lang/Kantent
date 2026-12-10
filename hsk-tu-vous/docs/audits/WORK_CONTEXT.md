@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox — latest owner correction: selective operator notification (2026-12-10)
+- Operator notification restored only for price/objections, technical issues and private payment/account checks; AI answers independently. No routine approval queue, no sensitive-data forwarding. Support #34 `55eb5151` category intent only; private Telegram delivery, dedupe and runtime wiring remain pending. This supersedes autonomous-only rule below. No production change. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
+
+
 ### Social Inbox — owner correction: autonomous only (2026-12-10)
 - No operator connection, alerts, forwarding or manual approval queue for social. Existing Telegram Support unchanged. Support #34 `4f1b3593` memory/owner guard CI green; `80efc0b7` autonomous self-service drafts for private/unverifiable cases and ordinary AI technical complaints. No operator code committed. Keep anti-duplicate/owner collision protection; no forced sends on unsupported/unsafe or opted-out cases. No production deploy. [Canonical plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
 
