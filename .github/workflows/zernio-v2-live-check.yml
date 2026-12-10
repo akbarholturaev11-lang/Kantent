@@ -105,5 +105,36 @@ jobs:
               print(label+": account=verified comments="+cs+" dm="+ds)
           print("V2 exact accounts verified: "+str(auth_ok)+"/"+str(len(routes)))
           print("V2 read samples verified: "+str(read_ok)+"/"+str(len(routes)))
+          # Read actual provider counters and webhook metadata; no endpoint URL, secret or ID in logs.
+          for group,names in groups.items():
+              keys={os.environ.get(n,"").strip() for n in names}-{""}
+              if len(keys)!=1 or group in blocked:
+                  print(group+": usage/webhooks not checked")
+                  continue
+              key=next(iter(keys))
+              u,us=get("usage",{},key)
+              if us=="ok":
+                  period=u.get("currentPeriod") if isinstance(u,dict) else None
+                  messages=period.get("messages") if isinstance(period,dict) else None
+                  count=messages if type(messages) is int and messages>=0 else None
+                  print(group+": usage "+json.dumps({"currentPeriodMessages":count,"usageBased":u.get("usageBased") if isinstance(u,dict) and isinstance(u.get("usageBased"),bool) else None}))
+              else:
+                  print(group+": usage="+us)
+              if us=="http-429":continue
+              w,ws=get("webhooks",{"limit":100},key)
+              if ws!="ok":
+                  print(group+": webhooks="+ws)
+                  continue
+              if not isinstance(w,dict) or not isinstance(w.get("data"),list) or not isinstance((w.get("pagination") or {}).get("hasMore"),bool):
+                  print(group+": webhooks=schema-unverified")
+                  continue
+              entries=w["data"]
+              matching=[]
+              for item in entries:
+                  if not isinstance(item,dict):continue
+                  url=urllib.parse.urlsplit(str(item.get("url","")))
+                  if url.scheme=="https" and url.path=="/social/webhook/"+group:
+                      matching.append(item)
+              print(group+": webhooks "+json.dumps({"listed":len(entries),"completeFirstPage":not w["pagination"]["hasMore"],"matchingSupportPath":len(matching),"activeSignedV2":sum(1 for a in matching if a.get("isActive") is True and a.get("hasSecret") is True and a.get("payloadVersion")==2),"commentSubscribed":sum(1 for a in matching if "comment.received" in (a.get("events") or [])),"dmSubscribed":sum(1 for a in matching if "message.received" in (a.get("events") or []))}))
           sys.exit(0 if read_ok==len(routes) else 1)
           PY
