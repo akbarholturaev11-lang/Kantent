@@ -22,7 +22,8 @@ const metadata = (profile) => ({
 test("transcription uses each explanation language together with Mandarin", () => {
   assert.deepEqual(voiceTranscriptionLanguages(ru), ["ru-RU", "zh-CN"]);
   assert.deepEqual(voiceTranscriptionLanguages(tg), ["tg-TJ", "cmn-Hans-CN"]);
-  assert.throws(() => voiceTranscriptionLanguages({ locale: "uz-UZ" }), /Russian or Tajik/);
+  assert.deepEqual(voiceTranscriptionLanguages({ locale: "uz-UZ" }), ["uz-UZ", "zh-CN"]);
+  assert.throws(() => voiceTranscriptionLanguages({ locale: "xx-XX" }), /Russian, Tajik, or Uzbek/);
 });
 
 test("Russian normalization stays compatible and Tajik letters remain distinct", () => {

@@ -1,18 +1,18 @@
+const UZBEK_APOSTROPHE = /['‘’ʻʼʹ`]/gu;
+
 /** Keep the exact-word gate language aware without transliterating Tajik letters. */
 export function normalizeVoiceToken(value, locale) {
   const normalized = String(value).toLocaleLowerCase("und");
-  return locale === "ru-RU"
-    ? normalized.replace(/[\u0300\u0301]/gu, "").replaceAll("ё", "е")
-    : normalized;
+  if (locale === "ru-RU") return normalized.replace(/[\u0300\u0301]/gu, "").replaceAll("ё", "е");
+  if (locale === "uz-UZ") return normalized.replace(/[\u0300\u0301]/gu, "").replace(UZBEK_APOSTROPHE, "'");
+  return normalized;
 }
 
 export function voiceTranscriptionLanguages(profile) {
-  if (!["ru-RU", "tg-TJ"].includes(profile?.locale)) {
-    throw new Error("Voice transcription requires a Russian or Tajik profile.");
-  }
-  // The new Tajik path uses the Transcribe API's documented Mandarin code.
-  // Keep the historical Russian request unchanged.
-  return [profile.locale, profile.locale === "tg-TJ" ? "cmn-Hans-CN" : "zh-CN"];
+  if (profile?.locale === "ru-RU") return ["ru-RU", "zh-CN"];
+  if (profile?.locale === "tg-TJ") return ["tg-TJ", "cmn-Hans-CN"];
+  if (profile?.locale === "uz-UZ") return ["uz-UZ", "zh-CN"];
+  throw new Error("Voice transcription requires a configured Russian, Tajik, or Uzbek profile.");
 }
 
 export function assertVoiceEpisodeLanguage(episode, profile) {

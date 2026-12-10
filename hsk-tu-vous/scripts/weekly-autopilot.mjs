@@ -26,7 +26,7 @@ import {inspectExpertWeeklyReadiness,splitExpertLanguages} from "./today-formats
 import {seriesPartWithoutCta} from "./cta-endings.mjs";
 import {sharedPrivateMessageProductionEnabled} from "./platform-cta.mjs";
 import {liveEventActive} from "./live-event-plan.mjs";
-import {isWhisperSttAvailable} from "./whisper-stt.mjs";
+import {isWhisperSttAvailable, shouldUseWhisperStt} from "./whisper-stt.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
@@ -66,13 +66,15 @@ export function nextWeekStart(today) {
 
 function usesSharedPrivateMessage(root,item,language,platform){
   if(!["instagram","facebook"].includes(platform)||contentTypeOf(item)!=="lesson")return false;
-  if(!["ru","tg"].includes(language))throw Error("Invalid weekly lesson locale");
+  const languagesConfig=tryJson(path.join(root,"content","languages.json"))??readJson(path.join(ROOT,"content","languages.json"));
+  const spec=languagesConfig.languages?.[language];
+  if(!spec)throw Error("Invalid weekly lesson locale");
   // A missing or unreadable canonical CTA lab is a blocker, never permission
   // to fall back to the historical profile-link package.
-  const lab=readJson(path.join(root,"content",...(language==="tg"?["locales","tg"]:[]),"cta-lab.json"));
+  const lab=readJson(path.join(root,spec.contentRoot,"cta-lab.json"));
   if(!lab?.platformVariants?.instagram||!lab?.platformVariants?.facebook)
     throw Error("Missing canonical weekly CTA variants");
-  return sharedPrivateMessageProductionEnabled(lab,{languageCode:language==="tg"?"tg-TJ":"ru-RU",contentIdentity:{type:"lesson"}});
+  return sharedPrivateMessageProductionEnabled(lab,{languageCode:spec.languageCode,contentIdentity:{type:"lesson"}});
 }
 function standingApprovalEnabled(policy){
   return policy?.enabled===true&&policy.approval?.standingOwnerApproval===true;
@@ -160,7 +162,8 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
   const autopilot = readJson(path.join(root, "content", "weekly-autopilot.json"));
   const routeConfig = readJson(path.join(root, "content", "publication-destinations.json"));
   const destinations = routeConfig.videoDestinations;
-  const languages = readJson(path.join(root, "content", "languages.json")).defaultProductionLanguages ?? ["ru"];
+  const languagesConfig = readJson(path.join(root, "content", "languages.json"));
+  const languages = languagesConfig.defaultProductionLanguages ?? ["ru"];
   const registry=readJson(path.join(root,"content","feedback","publications.json"));
   if(registry.schemaVersion!==1||!Array.isArray(registry.records))throw Error("Invalid weekly publication ledger; reconcile before planning");
   const ledger=registry.records;
@@ -200,9 +203,10 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
               coverReady, coverBlocker, coverSha256:scheduled?.coverSha256??null, coverDelivery:scheduled?.coverDelivery??null,
               zernioPostId: scheduled?.zernioPostId ?? null };
           });
+          const langCode = languagesConfig.languages?.[language]?.languageCode;
           return [language, {
             stage: tryJson(path.join(root, "review", item.id, "languages-status.json"))?.variants?.[language]?.stage ?? null,
-            stt: language === "ru" && whisperAvailable ? "whisper" : "gemini",
+            stt: shouldUseWhisperStt({ locale: langCode }) ? "whisper" : "gemini",
             ...(liveActive ? { liveEvents: { active: true, trackAuthored: Boolean(liveTrack), coverAuthored: Boolean(liveTrack?.cover?.title) } } : {}),
             targets,
           }];
@@ -213,7 +217,11 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
   const activeExpertLanguages=splitExpertLanguages(root,languages).active;
   const expert=calendar.expertQueue&&activeExpertLanguages.length?planExpertSlots({calendar,policy:readJson(path.join(root,"content","creative-formats.json")).expertPolicy,autopilot,destinations,languages:activeExpertLanguages,dates,ledger,schedule:scheduledFor,now:now.valueOf()}):null;
   const fourthFormat=calendar.expertQueue?inspectExpertWeeklyReadiness({root,calendar,autopilot}):null;
-  return { weekStart, weekEnd: dates[6], independentLanguages: true, stt: { ru: whisperAvailable ? "whisper" : "gemini", tg: "gemini" }, days, ...(discoveryWeek?{discoveryWeek}:{}), ...(expert?{expert}:{} ), ...(fourthFormat?{fourthFormat}:{} ),
+  const sttSummary = Object.fromEntries(languages.map((language) => [
+    language,
+    shouldUseWhisperStt({ locale: languagesConfig.languages?.[language]?.languageCode }) ? "whisper" : "gemini",
+  ]));
+  return { weekStart, weekEnd: dates[6], independentLanguages: true, stt: { ru: whisperAvailable ? "whisper" : "gemini", tg: "gemini", ...sttSummary }, days, ...(discoveryWeek?{discoveryWeek}:{}), ...(expert?{expert}:{} ), ...(fourthFormat?{fourthFormat}:{} ),
     expertDuplicates:expertDuplicateProposals({records:ledger,config:routeConfig.expertDuplicateDestinations,now:now.valueOf()}) };
 }
 
@@ -233,7 +241,7 @@ export function postJson({ root = ROOT, date, language, platform }) {
   const dir = packageDir(root, item.id, language, platform);
   const files=shared?sharedWeeklyPackage(root,item.id,language,platform):{post:path.join(dir,"post.md"),episode:path.join(dir,"episode.json")};
   const text = fs.readFileSync(files.post, "utf8");
-  const footer = /\n\n(?:Тема|Мавзӯъ):/u.exec(text);
+  const footer = /\n\n(?:Тема|Мавзӯъ|Mavzu):/u.exec(text);
   const content = (footer ? text.slice(0, footer.index) : text).trim();
   const episode = readJson(files.episode);
   const settings = platform === "instagram" ? { shareToFeed: true, isAiGenerated: true }

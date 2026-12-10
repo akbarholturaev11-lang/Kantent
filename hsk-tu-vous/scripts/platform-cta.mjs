@@ -1,4 +1,5 @@
 import { ctaEndingByKind, validateCtaEndings } from "./cta-endings.mjs";
+import { configuredLanguageCodes, languageFromCode } from "./language-context.mjs";
 import { zernioTargetAccount } from "./video-credentials.mjs";
 
 export const CTA_PLATFORMS = Object.freeze([
@@ -7,13 +8,17 @@ export const CTA_PLATFORMS = Object.freeze([
 
 const isText = (value) => typeof value === "string" && value.trim().length > 0;
 
+function labLanguage(lab) {
+  return languageFromCode(lab?.languageCode ?? "ru-RU");
+}
+
 // Only the independently verified Instagram lesson route can use a separate
 // HSK-comment offer. The shared profile offer and every other platform stay intact.
 // Retain the existing format ID for compatibility with the registration machinery.
 export const INSTAGRAM_DM_FORMAT="instagram-hsk-keyword-dm";
 export const SHARED_PRIVATE_MESSAGE_PLATFORMS=Object.freeze(["instagram","facebook"]);
 export function sharedPrivateMessageOfferId(lab){
- return "hsk-ai-"+(lab.languageCode==="tg-TJ"?"tg":"ru")+"-shared-private-message-v1";
+ return "hsk-ai-"+labLanguage(lab)+"-shared-private-message-v1";
 }
 export function sharedPrivateMessageEvidence(lab,platform){
  const shared=lab?.platformVariants?.instagram?.reviewVariant;
@@ -24,7 +29,7 @@ export function sharedPrivateMessageEvidence(lab,platform){
     !(/^[a-f0-9]{24}$/).test(e.automationId??"")||
     e.downloadUrl!=="https://hskai.app/download?utm_source="+platform+"&utm_medium=social&utm_campaign=bio")return null;
  try{
-   const target=zernioTargetAccount(lab.languageCode==="tg-TJ"?"tg":"ru",platform,{});
+   const target=zernioTargetAccount(labLanguage(lab),platform,{});
    if(e.accountId!==target.accountId||String(e.username).replace(/^@/,"").toLowerCase()!==target.expectedUsername.replace(/^@/,"").toLowerCase())return null;
  }catch{return null;}
  return e;
@@ -64,7 +69,7 @@ export function instagramDmOffer(lab,episode){
      variant?.deliveryMode!=="keyword-dm"||variant.copySource!=="platform"||
      variant.status!=="approved"||variant.automationVerified!==true||
      (shared&&(variant.destinationVerified!==true||variant.publishingAuthorized!==false))||
-     variant.keyword!=="HSK"||variant.offerId!==(shared?sharedPrivateMessageOfferId(lab):(lab.languageCode==="tg-TJ"?"hsk-ai-tg-instagram-hsk-dm-v1":"hsk-ai-ru-instagram-hsk-dm-v1"))||
+     variant.keyword!=="HSK"||variant.offerId!==(shared?sharedPrivateMessageOfferId(lab):`hsk-ai-${labLanguage(lab)}-instagram-hsk-dm-v1`)||
      (shared&&(!sharedPrivateMessageEvidence(lab,"instagram")||!sharedPrivateMessageEvidence(lab,"facebook"))))
     return null;
   return variant;
@@ -76,9 +81,8 @@ export function validatePlatformCtaConfig(lab) {
   if (!variants || typeof variants !== "object" || Array.isArray(variants)) {
     return ["platformVariants is required in content/cta-lab.json"];
   }
-  // Threads is RU-only and is staged independently of the active four-platform
-  // production matrix. Do not require a fictitious TJ variant.
-  if (lab.languageCode === "tg-TJ" && Object.hasOwn(variants,"threads"))
+  // Threads is currently authorized for RU only.
+  if (labLanguage(lab) !== "ru" && Object.hasOwn(variants,"threads"))
     errors.push("Threads CTA is authorized for RU only");
   for (const platform of [...CTA_PLATFORMS,...(Object.hasOwn(variants,"threads")?["threads"]:[])]) {
     const item = variants[platform];
@@ -100,7 +104,7 @@ export function validatePlatformCtaConfig(lab) {
     if (platform==="facebook" && item.copySource !== "offer")
       errors.push("facebook must reference the language's canonical offer; do not duplicate its wording");
     if(platform==="instagram" && item.copySource!=="offer"){
-      const expected=lab.languageCode==="tg-TJ"?"hsk-ai-tg-instagram-hsk-dm-v1":"hsk-ai-ru-instagram-hsk-dm-v1";
+      const expected=`hsk-ai-${labLanguage(lab)}-instagram-hsk-dm-v1`;
       if(item.copySource!=="platform"||item.deliveryMode!=="keyword-dm"||item.keyword!=="HSK"||![expected,sharedPrivateMessageOfferId(lab)].includes(item.offerId))
         errors.push("Instagram separate CTA requires an exact locale-specific HSK keyword offer");
     }
@@ -163,7 +167,7 @@ export function validatePlatformCtaConfig(lab) {
 
 export function getPlatformCtaStatus(lab, platform,{reviewOnly=false}={}) {
   if (!CTA_PLATFORMS.includes(platform) &&
-      !(platform==="threads" && lab.languageCode!=="tg-TJ" && lab.platformVariants?.threads)) {
+      !(platform==="threads" && labLanguage(lab)==="ru" && lab.platformVariants?.threads)) {
     throw new Error(`Unsupported video platform "${platform}"`);
   }
   const errors = validatePlatformCtaConfig(lab);
@@ -180,9 +184,10 @@ export function getPlatformCtaStatus(lab, platform,{reviewOnly=false}={}) {
   }
   const text = variant.copySource === "offer"
     ? lab.offer.canonicalRussian : variant.canonicalRussian;
-  const ctaLabPath = lab.languageCode === "tg-TJ"
-    ? "content/locales/tg/cta-lab.json"
-    : "content/cta-lab.json";
+  const lang = labLanguage(lab);
+  const ctaLabPath = lang === "ru"
+    ? "content/cta-lab.json"
+    : `content/locales/${lang}/cta-lab.json`;
   const copySourcePath = variant.copySource === "offer"
     ? "offer.canonicalRussian"
     : reviewOnly?"platformVariants.instagram.reviewVariant.canonicalRussian":`platformVariants.${platform}.canonicalRussian`;
@@ -244,7 +249,7 @@ export function usesSeparateCtaVoice(episode,platform) {
 
 export function assertSeparateCtaReview(episode,platform,{variant=false}={}) {
   if(!["tiktok","threads","instagram"].includes(platform))throw Error("Unsupported separate CTA review platform");
-  if(platform==="instagram"&&(!["ru-RU","tg-TJ"].includes(episode?.languageCode)||episode?.contentIdentity?.type!=="lesson"||episode.kind==="expert"||episode.ctaEnding!==undefined||(variant&&(episode.ctaPlatform!=="instagram"||episode.ctaReviewOnly!==true))))
+  if(platform==="instagram"&&(!configuredLanguageCodes().includes(episode?.languageCode)||episode?.contentIdentity?.type!=="lesson"||episode.kind==="expert"||episode.ctaEnding!==undefined||(variant&&(episode.ctaPlatform!=="instagram"||episode.ctaReviewOnly!==true))))
     throw Error("Instagram separate CTA is an explicit review-only lesson");
   if(platform==="threads" && (episode?.languageCode!=="ru-RU" ||
       episode?.contentIdentity?.type!=="lesson" || episode.ctaEnding!==undefined ||

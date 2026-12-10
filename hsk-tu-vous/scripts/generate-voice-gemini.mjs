@@ -32,7 +32,7 @@ import { validateLessonPresentation } from "./lesson-presentation-policy.mjs";
 import {assertLessonArtReviewed} from "./review-lesson-art.mjs";
 import {expertVoiceProfilePath,assertExpertTransport,assertNoExpertSampleRepurchase} from "./expert-voice.mjs";
 import {assertExpertMediaUnposted} from "./expert-format.mjs";
-import { languageEnvironment, languageSettings } from "./language-context.mjs";
+import { languageEnvironment, languageFromCode, languageSettings } from "./language-context.mjs";
 import {assertSeparateCtaReview} from "./platform-cta.mjs";
 import {assertReviewMediaMutable} from "./publication-ledger.mjs";
 import {activeLanguage} from "./language-context.mjs";
@@ -118,7 +118,7 @@ async function loadVoiceEnvironment(profile) {
       if (error?.code !== "ENOENT") throw error;
     }
   }
-  const apiProvider = profile?.scope === "expert" && profile.transport ? profile.transport : resolveVoiceApi(process.env);
+  const apiProvider = profile?.transport ? profile.transport : resolveVoiceApi(process.env);
   assertExpertTransport(profile, apiProvider);
   let apiKey;
   let credentialState = null;
@@ -134,7 +134,7 @@ async function loadVoiceEnvironment(profile) {
   }
   // Owner-enabled Gemini Direct -> OpenRouter backup (PR #56). Never a
   // Google key rotation on quota; only a separate, explicitly enabled transport.
-  const backupKey = profile.scope==="expert" ? null : openRouterBackupKey(process.env, apiProvider);
+  const backupKey = (profile.scope === "expert" || profile.provider === "openrouter-fish-audio") ? null : openRouterBackupKey(process.env, apiProvider);
   return {
     provider: profile.provider,
     apiProvider, apiKey, credentialState,
@@ -247,6 +247,11 @@ function parseOffsetMs(offset) {
 }
 
 const wordTokenPattern = /[\p{L}\p{M}\p{N}]+(?:[-‐‑‒–—][\p{L}\p{M}\p{N}]+)*/gu;
+function tokenRegexForLocale(locale) {
+  return locale === "uz-UZ"
+    ? /[\p{L}\p{M}\p{N}]+(?:[-‐‑‒–—'‘’ʻʼ][\p{L}\p{M}\p{N}]+)*/gu
+    : wordTokenPattern;
+}
 
 function tokenParts(value) {
   return tokenPartsDetailed(value).map((part) => part.text);
@@ -259,7 +264,8 @@ function tokenParts(value) {
  * take) is split at the script boundary instead of being one opaque token.
  */
 function tokenPartsDetailed(value) {
-  return (value.match(wordTokenPattern) ?? []).flatMap((token) => {
+  const pattern = tokenRegexForLocale(typeof voiceProfile !== "undefined" ? voiceProfile?.locale : undefined);
+  return (value.match(pattern) ?? []).flatMap((token) => {
     const runs = token.match(/\p{Script=Han}+|[^\p{Script=Han}]+/gu) ?? [];
     if (runs.length < 2) return singleScriptParts(token);
     return runs.flatMap((run) => singleScriptParts(run.replace(/^[-‐‑‒–—]+|[-‐‑‒–—]+$/gu, "")));
@@ -267,6 +273,7 @@ function tokenPartsDetailed(value) {
 }
 
 function singleScriptParts(value) {
+  const pattern = tokenRegexForLocale(voiceProfile.locale);
   const transcriptionAliases = {
     цай: "цзай",
     тя: "цзя",
@@ -307,7 +314,7 @@ function singleScriptParts(value) {
         }
       : {}),
   };
-  return (value.match(wordTokenPattern) ?? []).flatMap((token) => {
+  return (value.match(pattern) ?? []).flatMap((token) => {
     const normalized = normalizeVoiceToken(token, voiceProfile.locale);
     const locale = (text) => ({ text, han: false });
     // OpenRouter may spell the owner-confirmed Tajik brand phrase “AI-ро” as
@@ -355,7 +362,7 @@ function spokenParts(token) {
 }
 
 function sourceWords(text) {
-  const matches = [...text.matchAll(wordTokenPattern)];
+  const matches = [...text.matchAll(tokenRegexForLocale(voiceProfile.locale))];
   return matches.map((match, index) => {
     const end =
       index + 1 < matches.length ? matches[index + 1].index : text.length;
@@ -1210,7 +1217,8 @@ async function recoverActualWordClips({
             record.clipStartMs < 0 || record.clipEndMs <= record.clipStartMs || record.clipEndMs > durationMs + 100)
           continue;
         const rawHint = record.languageCodes?.[0];
-        const code = ["tg", "tg-TJ", "ru", "ru-RU"].includes(rawHint) ? transcriptionLanguages[0]
+        const primaryPrefix = transcriptionLanguages[0].split("-")[0];
+        const code = (rawHint === primaryPrefix || rawHint === transcriptionLanguages[0]) ? transcriptionLanguages[0]
           : ["zh", "zh-CN", "cmn-Hans-CN"].includes(rawHint) ? transcriptionLanguages.at(-1) : null;
         if (!code) continue;
         const blocks = timedClipBlocks(record.annotations,
@@ -1641,10 +1649,10 @@ const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(EPISODE_ID);
 assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(EPISODE_ID),id:EPISODE_ID,language:activeLanguage(),platform:PLATFORM??null});
 const voiceProfile = await requireApprovedVoiceProfile(EPISODE_ID);
-if(voiceProfile.scope==="expert")await assertExpertMediaUnposted(PROJECT_ROOT,EPISODE_ID,voiceProfile.locale==="tg-TJ"?"tg":"ru");
+if(voiceProfile.scope==="expert")await assertExpertMediaUnposted(PROJECT_ROOT,EPISODE_ID,languageFromCode(voiceProfile.locale));
 if (voiceProfile.scope==="expert" && PLATFORM) throw Error("Expert uses a single CTA-free take; no platform-specific voice");
-if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.scope === "expert" && voiceProfile.provider === "openrouter-fish-audio")) {
-  throw new Error("Faol ovoz profili Gemini API provayderiga mos emas.");
+if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.provider === "openrouter-fish-audio" && (voiceProfile.scope === "expert" || voiceProfile.locale === "uz-UZ"))) {
+  throw new Error("Faol ovoz profili Gemini API yoki ruxsat etilgan OpenRouter Fish Audio provayderiga mos emas.");
 }
 const targetReviewDir = PLATFORM
   ? path.join(reviewDir(EPISODE_ID), PLATFORM)

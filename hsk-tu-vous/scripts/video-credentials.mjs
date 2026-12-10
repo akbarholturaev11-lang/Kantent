@@ -128,6 +128,17 @@ export function expertSpecialScheduleConfig() {
   return PUBLICATION_DESTINATIONS.expertDuplicateDestinations;
 }
 
+/** Review platforms cover authorized targets when present, or explicitly enabled staging review platforms before accounts are linked. */
+export function reviewVideoPlatforms(language) {
+  const enabled = enabledVideoPlatforms(language);
+  if (enabled.length) return enabled;
+  const route = PUBLICATION_DESTINATIONS.videoDestinations?.[language];
+  if (!route) throw Error("Unsupported video language " + language);
+  return Object.entries(route.platforms ?? {})
+    .filter(([, destination]) => destination?.reviewEnabled === true)
+    .map(([platform]) => platform);
+}
+
 export function expertDuplicateDestination(language,platform,accountId) {
   const config=PUBLICATION_DESTINATIONS.expertDuplicateDestinations;
   const destination=config?.language===language?config.platforms?.[platform]:null;

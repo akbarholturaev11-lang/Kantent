@@ -1,4 +1,6 @@
 import {resolveMotionBeats,validateMotionBeatNarration} from "./motion-design-plan.mjs";
+import languagesConfig from "../content/languages.json" with {type:"json"};
+const CONFIGURED_LANGUAGE_CODES=Object.values(languagesConfig.languages??{}).map(entry=>entry.languageCode).filter(Boolean);
 export const EXPERT_STYLE="expert-editorial-v1";
 const validImage=/^lesson-art\/[a-z0-9-]+\/[a-z0-9-]+\.jpg$/;
 export function validateExpertPresentation(p) {
@@ -24,7 +26,7 @@ export function compileExpertShots(episode, policy, fps=30) {
     return null;
   }
   validateExpertPresentation(policy);
-  if(episode.kind!=="expert" || !/^expert-[a-z0-9-]+$/.test(episode.id) || !["ru-RU","tg-TJ"].includes(episode.languageCode) || episode.motionDesign || episode.semanticVisual || episode.cta || episode.ctaExperiment || episode.captionSource!=="gemini-word-timestamps" || !episode.captions?.length) throw Error("Expert montage requires an isolated CTA-free voice-aligned review");
+  if(episode.kind!=="expert" || !/^expert-[a-z0-9-]+$/.test(episode.id) || !CONFIGURED_LANGUAGE_CODES.includes(episode.languageCode) || episode.motionDesign || episode.semanticVisual || episode.cta || episode.ctaExperiment || episode.captionSource!=="gemini-word-timestamps" || !episode.captions?.length) throw Error("Expert montage requires an isolated CTA-free voice-aligned review");
   return new Map(episode.scenes.map(scene=>{
     if(scene.kind==="cta" || scene.promoVisual || scene.motionBeats?.length || scene.semanticShot || !scene.expertShots?.length) throw Error("Expert scene requires its own shots, never lesson/promo/CTA scenes");
     const beats=scene.expertShots.map(shot=>{

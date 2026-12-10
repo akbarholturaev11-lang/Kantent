@@ -181,12 +181,14 @@ export function validateConsistency(root = projectRoot) {
     const source = readJson(root, "content/expert-videos-20261202.json", errors);
     errors.push(...validateExpertFoundation(calendar, formats?.expertPolicy, source));
     try { validateExpertPresentation(readJson(root,"content/visual-system.json",errors)?.expertPresentation); } catch(error) { errors.push(error.message); }
-    for (const [language, file] of [["ru","content/expert-voice-profile.json"],["tg","content/locales/tg/expert-voice-profile.json"]])
+    const expertLanguages = readLanguages(root);
+    for (const [language, spec] of Object.entries(expertLanguages.languages))
       {
+        const file = path.posix.join(spec.contentRoot, "expert-voice-profile.json");
         const choice=readJson(root,file,errors);
         errors.push(...validateExpertVoiceChoice(choice,language));
         if(["pending-owner-approval","approved"].includes(choice?.status)){
-          const primary=readJson(root,file.replace("expert-voice-profile.json","voice-profile.json"),errors);
+          const primary=readJson(root,path.posix.join(spec.contentRoot, "voice-profile.json"),errors);
           try {requireExpertVoiceReview(choice,primary,language,choice.sampleEpisodeId,{...formats.expertPolicy,voiceReviewEnabled:true});} catch(error){errors.push(error.message);}
         }
       }
@@ -223,7 +225,7 @@ export function validateConsistency(root = projectRoot) {
     const languages = readLanguages(root);
     const roots = new Set();
     for (const [language, entry] of Object.entries(languages.languages)) {
-      if (!["ru", "tg"].includes(language) || !entry.languageCode ||
+      if (!/^[a-z]{2}$/.test(language) || !entry.languageCode ||
           typeof entry.contentRoot !== "string" || !/^content(?:\/locales\/[a-z]{2})?$/.test(entry.contentRoot) || roots.has(entry.contentRoot)) {
         errors.push(`content/languages.json: invalid/duplicate content root or locale for ${language}`);
         continue;

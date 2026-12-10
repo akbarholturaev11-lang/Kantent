@@ -20,7 +20,8 @@ import { validateSemanticVisualEpisode } from "./semantic-visual-plan.mjs";
 import { validateStorytellingEpisode } from "./storytelling-plan.mjs";
 import { validateSeriesCalendar } from "./series-plan.mjs";
 import {contentTypeOf,validateScheduledContent} from "./content-schedule.mjs";
-import { isPromoId, activeLanguage, languageSettings, generatedVoicePath, assertLocalizedLessonSource, assertEpisodeLanguage } from "./language-context.mjs";
+import { isPromoId, activeLanguage, configuredLanguageCodes, languageFromCode, languageSettings, generatedVoicePath, assertLocalizedLessonSource, assertEpisodeLanguage } from "./language-context.mjs";
+import { FISH_AUDIO_FREE_TTS_MODELS } from "./openrouter-voice.mjs";
 
 export const PROJECT_ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -42,26 +43,55 @@ export const FPS = 30;
 export async function readVoiceProfile() {
   const settings = languageSettings();
   const profile = await readJson(settings.voiceProfilePath);
-  const isRussian = activeLanguage() === "ru";
-  if (
-    profile?.profileId !== (isRussian ? "ru-gemini-kore-v1" : "tg-gemini-kore-v1") ||
-    profile.provider !== "gemini-api" ||
-    profile.serviceName !== "Google Gemini API" ||
-    profile.locale !== settings.languageCode ||
-    profile.voiceName !== "Kore" ||
-    profile.ttsModel !== (isRussian ? "gemini-3.8-flash-lite-tts" : "gemini-3.8-flash-tts") ||
-    profile.transcriptionModel !== "gemini-3.5-transcribe" ||
-    profile.outputFormat !== "MP3" ||
-    profile.mp3BitrateKbps !== 128 ||
-    profile.sampleRateHz !== 24000 ||
-    profile.channels !== 1
-  ) {
-    throw new Error(
-      settings.voiceProfilePath + " Gemini production sozlamalariga mos kelmaydi.",
-    );
-  }
-  if (!["pending-owner-approval", "approved"].includes(profile.status)) {
-    throw new Error("Ovoz profilining tasdiq holati noto‘g‘ri.");
+  const lang = activeLanguage();
+  if (lang === "ru" || lang === "tg") {
+    const isRussian = lang === "ru";
+    if (
+      profile?.profileId !== (isRussian ? "ru-gemini-kore-v1" : "tg-gemini-kore-v1") ||
+      profile.provider !== "gemini-api" ||
+      profile.serviceName !== "Google Gemini API" ||
+      profile.locale !== settings.languageCode ||
+      profile.voiceName !== "Kore" ||
+      profile.ttsModel !== (isRussian ? "gemini-3.8-flash-lite-tts" : "gemini-3.8-flash-tts") ||
+      profile.transcriptionModel !== "gemini-3.5-transcribe" ||
+      profile.outputFormat !== "MP3" ||
+      profile.mp3BitrateKbps !== 128 ||
+      profile.sampleRateHz !== 24000 ||
+      profile.channels !== 1
+    ) {
+      throw new Error(
+        settings.voiceProfilePath + " Gemini production sozlamalariga mos kelmaydi.",
+      );
+    }
+    if (!["pending-owner-approval", "approved"].includes(profile.status)) {
+      throw new Error("Ovoz profilining tasdiq holati noto‘g‘ri.");
+    }
+  } else {
+    const isFish = profile?.provider === "openrouter-fish-audio";
+    const isGemini = profile?.provider === "gemini-api";
+    if (
+      !profile ||
+      typeof profile.profileId !== "string" ||
+      !profile.profileId.trim() ||
+      (!isFish && !isGemini) ||
+      profile.locale !== settings.languageCode ||
+      (isFish && (!FISH_AUDIO_FREE_TTS_MODELS.has(profile.ttsModel) || profile.transport !== "openrouter")) ||
+      (isGemini && (!profile.ttsModel || !profile.transcriptionModel)) ||
+      profile.outputFormat !== "MP3" ||
+      profile.mp3BitrateKbps !== 128 ||
+      profile.sampleRateHz !== 24000 ||
+      profile.channels !== 1
+    ) {
+      throw new Error(
+        settings.voiceProfilePath + " faol til ovoz profili sozlamalariga mos kelmaydi.",
+      );
+    }
+    if (!["unselected", "reference-received", "selected-unverified", "pending-owner-approval", "approved"].includes(profile.status)) {
+      throw new Error("Ovoz profilining tasdiq holati noto‘g‘ri.");
+    }
+    if (["pending-owner-approval", "approved"].includes(profile.status) && !String(profile.voiceName ?? "").trim()) {
+      throw new Error("Tasdiqlanayotgan ovoz profilida aniq voiceName ko‘rsatilishi shart.");
+    }
   }
   if (
     profile.status === "approved" &&
@@ -83,6 +113,9 @@ export async function requireApprovedVoiceProfile(
     const calendar=await readJson(CALENDAR_PATH);
     if(!calendar.expertQueue?.items.some(row=>row.id===episodeId))throw Error("Unknown Expert content identity");
     return requireExpertVoiceReview(choice,profile,activeLanguage(),episodeId,policy,{allowPendingSample});
+  }
+  if (["unselected", "reference-received", "selected-unverified"].includes(profile.status)) {
+    throw new Error(`Ovoz profili (${profile.locale}) hali tanlanmagan yoki tasdiqlanmagan (status: ${profile.status}). Avval egasi tomonidan ovoz ID, bepul/tijoriy litsenziya dalili va namuna tasdig‘ini oling.`);
   }
   if (profile.modelDecisionRequired === true)
     throw new Error("Tojikcha ovoz uchun Gemini 3.8 Flash TTS modeli bo‘yicha egasining bir martalik qarori kerak. Ruscha Flash-Lite modeli tojik tilini qo‘llamaydi; profil hali tasdiqlanmagan.");
@@ -360,7 +393,13 @@ export function normalizeEpisode(episode) {
   if (!episode || typeof episode !== "object") return episode;
   // Untagged historical records belong to the original Russian series.
   episode.languageCode ||= episode.voiceLocale || "ru-RU";
-  const suffix = episode.languageCode === "tg-TJ" ? "Tg" : "Ru";
+  let langTag = "ru";
+  try {
+    langTag = languageFromCode(episode.languageCode);
+  } catch {
+    langTag = episode.languageCode.split("-")[0]?.toLowerCase() || "ru";
+  }
+  const suffix = langTag.charAt(0).toUpperCase() + langTag.slice(1);
   episode.title ||= episode[`title${suffix}`];
   episode.caption ||= episode[`caption${suffix}`];
   for (const scene of episode.scenes ?? []) {
@@ -494,9 +533,9 @@ export function validateEpisode(episode) {
   if(episode.kind==="advertisement")validatePromoMedia(episode);
   const storytellingErrors = validateStorytellingEpisode(episode);
   if (storytellingErrors.length) throw new Error(storytellingErrors.join("\n"));
-  if (!["ru-RU", "tg-TJ"].includes(episode.languageCode)) throw new Error("Unsupported episode language.");
-  if (episode.languageCode === "tg-TJ" && episode.motionDesignStyle === "le-context-v1")
-    throw new Error("The legacy le-context renderer contains Russian teaching text. Author a localized explain-actions-v1 plan for Tajik.");
+  if (!configuredLanguageCodes().includes(episode.languageCode)) throw new Error("Unsupported episode language.");
+  if (episode.languageCode !== "ru-RU" && episode.motionDesignStyle === "le-context-v1")
+    throw new Error("The legacy le-context renderer contains Russian teaching text. Author a localized explain-actions-v1 plan for non-Russian locales.");
   const semanticErrors = validateSemanticVisualEpisode(episode);
   if (semanticErrors.length) throw new Error(semanticErrors.join("\n"));
   if (
@@ -519,7 +558,7 @@ export function validateEpisode(episode) {
     episode.audioSrc && episode.captions?.length && Number.isFinite(hook.durationSec)
     ? hook.durationSec * FPS
     : hook.durationFrames ?? (hook.durationSec ?? 4) * FPS;
-  const maxHookFrames = episode.languageCode === "tg-TJ" ? 240 : 180;
+  const maxHookFrames = episode.languageCode === "ru-RU" ? 180 : 240;
   if (episode.kind!=="advertisement" && hookFrames > maxHookFrames) {
     throw new Error(
       `Hook ${(maxHookFrames / FPS).toFixed(0)} soniyadan oshmasligi kerak; asosiy va’dani tez ko‘rsating.`,

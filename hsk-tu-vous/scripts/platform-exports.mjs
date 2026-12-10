@@ -15,8 +15,8 @@ import {
   preparePlatformCtaDraft, usesSeparateCtaVoice, threadsLessonPostText, threadsSharedPostText,
   sharedPrivateMessageProductionEnabled, SHARED_PRIVATE_MESSAGE_PLATFORMS, INSTAGRAM_DM_FORMAT,
 } from "./platform-cta.mjs";
-import {enabledVideoPlatforms} from "./video-credentials.mjs";
-import {activeLanguage} from "./language-context.mjs";
+import {reviewVideoPlatforms} from "./video-credentials.mjs";
+import {activeLanguage, languageFromCode} from "./language-context.mjs";
 import {assertUnpostedComparison} from "./publication-ledger.mjs";
 import { APPROVED_PUBLICATION_PLATFORMS, publicationScheduledFor } from "./publication-policy.mjs";
 import { verifyVideoCover } from "./video-cover.mjs";
@@ -109,8 +109,8 @@ export function noCtaExportIdentity(episode) {
 }
 
 export function prepareExportEpisodes(base, lab) {
-  const language=base.languageCode==="tg-TJ"?"tg":base.languageCode==="ru-RU"?"ru":activeLanguage();
-  const reviewPlatforms=enabledVideoPlatforms(language);
+  const language=base.languageCode?languageFromCode(base.languageCode):activeLanguage();
+  const reviewPlatforms=reviewVideoPlatforms(language);
   if(base.kind==="expert"){
     expertExportIdentity(base);
     return {episodes:Object.fromEntries(reviewPlatforms.map(platform=>[platform,structuredClone(base)])),registrations:[]};
@@ -192,7 +192,7 @@ export function prepareExportEpisodes(base, lab) {
 
 export function platformPackagePaths(id, platform,{sharedMediaOwner=null}={}) {
   if (!APPROVED_PUBLICATION_PLATFORMS.includes(platform) ||
-      (platform==="threads"&&activeLanguage()!=="ru"))
+      (platform==="threads"&&!reviewVideoPlatforms(activeLanguage()).includes("threads")))
     throw new Error("Unsupported export platform for the selected language.");
   if(sharedMediaOwner!==null){
     if(sharedMediaOwner!=="instagram"||!SHARED_PRIVATE_MESSAGE_PLATFORMS.includes(platform))
@@ -445,7 +445,7 @@ export async function requirePlatformPackage(
   if(platform==="threads"){
     postSha256=await videoHash(paths.post);
     if(stored?.postSha256!==postSha256)throw Error("Threads exact post text changed; review again");
-    const text=(await fs.readFile(paths.post,"utf8")).split(/\n\nТема:/u)[0].trim();
+    const text=(await fs.readFile(paths.post,"utf8")).split(/\n\n(?:Тема|Мавзӯъ|Mavzu):/u)[0].trim();
     const expected=usesSeparateCtaVoice(base,platform)?threadsLessonPostText(episode,lab):threadsSharedPostText(episode);
     if(text!==expected)throw Error("Threads post text does not match the approved CTA/format");
   }

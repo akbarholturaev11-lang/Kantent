@@ -4,6 +4,7 @@ import { compileMotionDesignTimeline } from "./motion-design-plan.mjs";
 import { compilePromoTimeline } from "./promo-production.mjs";
 import { cueTimelineSource } from "./cue-timeline.mjs";
 import { compileExpertShots } from "./expert-presentation.mjs";
+import { languageFromCode } from "./language-context.mjs";
 import fs from "node:fs";
 
 function currentNarrationHash(episode) {
@@ -25,7 +26,7 @@ export function compileCueTimeline(episode, {
   if (!episode.voiceTextHash || episode.voiceTextHash !== voiceTextHash) {
     throw new Error("Cue timeline narration hash does not match the imported voice text.");
   }
-  const liveEventLang = episode.languageCode === "tg-TJ" ? "tg" : "ru";
+  const liveEventLang = languageFromCode(episode.languageCode);
   const hasLiveEventSpec = fs.existsSync(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url));
   const expertPolicy=episode.motionDesignStyle==="expert-editorial-v1" && !hasLiveEventSpec ? JSON.parse(fs.readFileSync(new URL("../content/visual-system.json",import.meta.url),"utf8")).expertPresentation : undefined;
   const expert = hasLiveEventSpec ? null : compileExpertShots(episode,expertPolicy,fps);

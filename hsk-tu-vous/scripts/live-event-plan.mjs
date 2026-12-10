@@ -67,7 +67,7 @@ export const LIVE_POINT_TARGETS = ["bottom-left", "bottom-right", "bottom"];
 /** Genuine captures: product screens (promo-captures) and the owner-supplied platform-route screenshots (cta). */
 const GENUINE_CAPTURE = /^(promo-captures|cta)\//u;
 
-const PUNCT = /[«»"“”„'‘’.,!?;:…—–\-()[\]{}？！，。：；、·]/gu;
+const PUNCT = /[«»"“”„'‘’ʻʼ.,!?;:…—–\-()[\]{}？！，。：；、·]/gu;
 const CJK = /[㐀-鿿]/u;
 
 /** Comparable form of a spoken or written token (case, ё, punctuation). */

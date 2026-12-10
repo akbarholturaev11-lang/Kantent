@@ -17,7 +17,7 @@ import {prepareCodexMotionKitTestBrief} from "./codex-motionkit-test.mjs";
 import {prepareCodexSoundKitTestBrief} from "./codex-soundkit-test.mjs";
 import { requirePlatformPackage,materializeSharedPrivateMessagePackages } from "./platform-exports.mjs";
 import {readCtaLab} from "./cta-lab.mjs";
-import {enabledVideoPlatforms} from "./video-credentials.mjs";
+import {enabledVideoPlatforms, reviewVideoPlatforms} from "./video-credentials.mjs";
 import {usesSeparateCtaVoice,sharedPrivateMessageProductionEnabled} from "./platform-cta.mjs";
 import {
   PROJECT_ROOT,
@@ -215,7 +215,7 @@ const result = await prepareLanguagePackages(languages, async (language) => {
     const hasTikTokVoice=await hasCurrentImportedVoice(tiktokEpisode,voiceProfile,{projectRoot:PROJECT_ROOT});
     if (!hasTikTokVoice)
       runStage("generate-voice-gemini.mjs", "--platform", "tiktok");
-    const threadsSeparate=usesSeparateCtaVoice(episode,"threads")&&enabledVideoPlatforms(language).includes("threads");
+    const threadsSeparate=usesSeparateCtaVoice(episode,"threads")&&reviewVideoPlatforms(language).includes("threads");
     if(threadsSeparate){
       runStage("prepare-tiktok-review.mjs","--platform","threads");
       const threadsEpisode=await readJson(path.join(folder,"threads","episode.json"));
@@ -241,7 +241,7 @@ const result = await prepareLanguagePackages(languages, async (language) => {
     try{status=await materializeSharedPrivateMessagePackages(renderedEpisode);}
     catch(error){return {stage:"partial",reviewFolder:folder,status,instagramKeywordReview:instagramReview,sharedPrivateMessageError:error.message};}
   }
-  for (const platform of enabledVideoPlatforms(language))
+  for (const platform of reviewVideoPlatforms(language))
     await requirePlatformPackage(renderedEpisode, status, platform, { requireCover: true });
   for (const [platform, exported] of Object.entries(status.platformPackages ?? {})) {
     console.log(`${platform}: ${exported.video}`);

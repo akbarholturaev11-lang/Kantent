@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "profileId": "uz-openrouter-fish-anvarjon-v1",
+  "revision": 2,
+  "status": "selected-unverified",
+  "modelDecisionRequired": false,
+  "provider": "openrouter-fish-audio",
+  "serviceName": "OpenRouter Free (Fish Audio)",
+  "locale": "uz-UZ",
+  "voiceName": "0725e335143c43bd8650b7d858c3badb",
+  "reference": "fish-audio/s3-pro:free#0725e335143c43bd8650b7d858c3badb (Anvarjon)",
+  "ttsModel": "fish-audio/s3-pro:free",
+  "transport": "openrouter",
+  "transcriptionModel": "whisper-large-v3-turbo",
+  "spokenStyle": "",
+  "outputFormat": "MP3",
+  "mp3BitrateKbps": 128,
+  "sampleRateHz": 24000,
+  "channels": 1,
+  "scope": "Uzbek HSK AI videos (lesson, advertisement, series-part); Fish Audio via OpenRouter Free + local Whisper STT ($0 API target)",
+  "ownerDecision": "Оддий форматларга #2 (Anvarjon), Expert учун #3 (Uz 2) алоҳида овоз",
+  "auditionSelection": {
+    "selectedBy": "owner",
+    "selectedAt": "2026-12-08T05:38:30Z",
+    "ownerWording": "Оддий форматларга #2 (Anvarjon), Expert учун #3 (Uz 2) алоҳида овоз",
+    "auditionAudio": "review/uz-voice-audition/02-anvarjon-male.mp3",
+    "auditionAudioSha256": "ad20be4963f54c6df1c33eccabb0ffec188976ff928a873a5132b9572a191179"
+  },
+  "capabilityEvidence": {
+    "checkedOn": "2026-12-08",
+    "source": "https://openrouter.ai/api/v1/audio/speech + https://api.fish.audio/model/0725e335143c43bd8650b7d858c3badb",
+    "finding": "OpenRouter Free fish-audio/s3-pro:free generated 44100Hz mono PCM (16.81s MP3) for native Uzbek male voice 0725e335143c43bd8650b7d858c3badb (Anvarjon, languages: [uz]). Whisper -l uz --prompt aligned Uzbek tokens and exact -l zh boundary clips verified 不客气, 对不起, 没关系, 一杯咖啡."
+  },
+  "licenseEvidence": {
+    "status": "owner-confirmed-public-openrouter-free",
+    "note": "Owner confirmed commercial license status in UZBEK_TILI_INTEGRATSIYA_PLANI.md. Runs on OpenRouter Free tier (fish-audio/s3-pro:free) with public Fish Audio model 0725e335143c43bd8650b7d858c3badb (same public tier/licensed:false flag as approved RU Expert 48ec28a45588422b977a86460c11977f)."
+  },
+  "changeRule": "Keep status selected-unverified (fail-closed) until a designated sample episode is generated, aligned 100% with exact captions.vtt timestamps, and owner-approved into approved. Never switch silently to a paid provider or mutate RU/TG voice profiles."
+}

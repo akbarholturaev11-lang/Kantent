@@ -16,6 +16,7 @@ import {assertSharedLesson, sharedRenderRanges, platformPackagePaths} from "./pl
 import {verifyPlatformVideo} from "./render-platform-videos.mjs";
 import {compileSemanticVisualTimeline} from "./semantic-visual-plan.mjs";
 import {extractCueFrameBatch} from "./cue-frame-batch.mjs";
+import {configuredLanguages} from "./language-context.mjs";
 import {episodeContentHash, reviewDir, safeId} from "./lib.mjs";
 
 const scriptPath=fileURLToPath(import.meta.url);
@@ -236,12 +237,13 @@ export async function reviewExistingVideo({
 }
 
 if(process.argv[1] && path.resolve(process.argv[1])===scriptPath){
+  const allowed=configuredLanguages();
   const id=safeId(process.argv[2]);
   const lang=process.argv[3]??"ru";
   const platform=process.argv[4]??"instagram";
-  if(!["ru","tg"].includes(lang)||
+  if(!allowed.includes(lang)||
       !["instagram","youtube","facebook"].includes(platform))
-    throw Error("Usage: node scripts/cue-frame-review.mjs <episode-id> [ru|tg] [instagram|youtube|facebook]");
+    throw Error(`Usage: node scripts/cue-frame-review.mjs <episode-id> [${allowed.join("|")}] [instagram|youtube|facebook]`);
   process.env.HSK_CONTENT_LANGUAGE=lang;
   const folder=reviewDir(id);
   const videoPackage=platformPackagePaths(id,platform);

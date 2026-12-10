@@ -17,6 +17,7 @@ import { requirePlatformPackage,noCtaExportIdentity } from "./platform-exports.m
 import { ctaFreeEpisode } from "./cta-endings.mjs";
 import {requireExpertPublicationGate,assertExpertPublicationIntent,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {expertDuplicateDestination,zernioTargetAccount,assertZernioPublishingAuthorized} from "./video-credentials.mjs";
+import {languageFromCode} from "./language-context.mjs";
 
 const id = process.argv[2];
 const publicationIntentJson = process.argv[3];
@@ -62,7 +63,7 @@ const expert=episode.kind==="expert";
 // Expert and (owner 2026-12-07) dated serial parts have one CTA-free video for
 // every platform; they are approved by content version, not a CTA registration.
 const ctaFree=ctaFreeEpisode(episode);
-const language=episode.languageCode==="tg-TJ"?"tg":"ru";
+const language=languageFromCode(episode.languageCode);
 const duplicateTargets=publicationIntent.platforms.filter(target=>expertDuplicateDestination(language,target.platform,target.accountId));
 const duplicateOnly=duplicateTargets.length>0;
 if(duplicateOnly&&(!expert||duplicateTargets.length!==publicationIntent.platforms.length))
@@ -116,7 +117,7 @@ for (const target of publicationIntent.platforms) {
 for(const target of publicationIntent.platforms.filter(t=>t.platform==="threads"||platformPackages[t.platform]?.sharedMediaOwner)){
   const exported=platformPackages[target.platform];
   const post=await fs.readFile(exported.post,"utf8");
-  const footer=/\n\n(?:Тема|Мавзӯъ):/u.exec(post);
+  const footer=/\n\n(?:Тема|Мавзӯъ|Mavzu):/u.exec(post);
   if(!footer||post.slice(0,footer.index)!==target.caption)
     throw Error("Caption must match the exact rendered destination post preview");
   if(exported.sharedMediaOwner){
@@ -133,7 +134,7 @@ if(expert){
   assertExpertPublicationIntent({episode,intent:publicationIntent,packages:platformPackages,destinations,preview:publicationIntent.exactExpertPreview,calendar,records});
   for(const target of publicationIntent.platforms){
     const post=await fs.readFile(platformPackages[target.platform].post,"utf8");
-    const footer=/\n\n(?:Тема|Мавзӯъ):/u.exec(post);
+    const footer=/\n\n(?:Тема|Мавзӯъ|Mavzu):/u.exec(post);
     if((footer?post.slice(0,footer.index):post).trim()!==target.caption)throw Error("Expert caption does not match the exact rendered post preview");
   }
 }

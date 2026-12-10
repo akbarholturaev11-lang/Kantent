@@ -64,7 +64,7 @@ def slide(scene,index,n,lang,colors,path):
     centered(d,hanzi,97 if len(hanzi)<8 else 76,662,fg)
     centered(d,card.get("pinyin",""),45,850,red)
     centered(d,card.get("meaning",""),40,986,muted)
-    d.text((86,1225),"САҲНА" if lang=="tg" else "СЦЕНА",font=ft(29,True),fill=teal)
+    d.text((86,1225),"САҲНА" if lang=="tg" else "SAHNA" if lang=="uz" else "СЦЕНА",font=ft(29,True),fill=teal)
     narration=scene["narration"]
     for j,line in enumerate(wrap(d,narration,ft(39,cjk=True),880)[:7]):
         d.text((91,1305+j*70),line,font=txtfont(line,39),fill=fg)
@@ -78,7 +78,8 @@ def source(wav,episode,sha_audio,sha_text,lang):
     raw=wav.read_bytes()
     if digest(raw)!=sha_audio:raise ValueError("WAV SHA-256 mismatch")
     ep=json.loads(episode.read_text(encoding="utf8"))
-    if ep.get("languageCode")!=("ru-RU" if lang=="ru" else "tg-TJ"):
+    expected_locale={"ru":"ru-RU","tg":"tg-TJ","uz":"uz-UZ"}[lang]
+    if ep.get("languageCode")!=expected_locale:
         raise ValueError("Episode locale doesn't match original audio")
     if not ep.get("scenes") or any(not s.get("narration") for s in ep["scenes"]):
         raise ValueError("Missing authored scene narration")
@@ -123,7 +124,7 @@ def main():
         p.add_argument("--"+key,required=True,type=Path)
     for key in ("audio-sha256","narration-sha256"):
         p.add_argument("--"+key,required=True)
-    p.add_argument("--language",required=True,choices=["ru","tg"])
+    p.add_argument("--language",required=True,choices=["ru","tg","uz"])
     args=p.parse_args()
     if not re.fullmatch("[0-9a-f]{64}",args.audio_sha256) or not re.fullmatch("[0-9a-f]{64}",args.narration_sha256):
         raise ValueError("Explicit source SHA-256 required")

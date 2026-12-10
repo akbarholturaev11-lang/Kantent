@@ -66,6 +66,9 @@ export function shouldUseWhisperStt({ locale, env = process.env } = {}) {
   if (locale === "ru-RU") {
     return (env.HSK_AI_RU_STT_PROVIDER ?? "whisper").trim().toLowerCase() !== "gemini";
   }
+  if (locale === "uz-UZ") {
+    return (env.HSK_AI_UZ_STT_PROVIDER ?? "whisper").trim().toLowerCase() !== "gemini";
+  }
   if (locale === "tg-TJ") {
     return (env.HSK_AI_TG_STT_PROVIDER ?? "gemini").trim().toLowerCase() === "whisper";
   }
@@ -116,6 +119,7 @@ export function whisperLanguageCode(code) {
   if (value.startsWith("cmn") || value.startsWith("zh")) return "zh";
   if (value.startsWith("ru")) return "ru";
   if (value.startsWith("tg")) return "tg";
+  if (value.startsWith("uz")) return "uz";
   return "auto";
 }
 

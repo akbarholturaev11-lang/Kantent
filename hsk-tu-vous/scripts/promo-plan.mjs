@@ -221,7 +221,7 @@ export function reviewPromoVariants(id,{root=ROOT,language='all',date}={}) {
 export function runPromoCli(args=process.argv.slice(2),{root=ROOT,write=console.log}={}) {
   const [id,...options]=args;
   if(!idPattern.test(id??'') || (options.length && (options.length!==2 || options[0]!=='--language')))
-    throw Error('Usage: npm run content:promo-plan -- <promo-id> [--language all|ru|tg]');
+    throw Error('Usage: npm run content:promo-plan -- <promo-id> [--language all|ru|tg|uz]');
   const report=reviewPromoVariants(id,{root,language:options.length?options[1]:'all'});
   write(JSON.stringify(report,null,2));
   return report.plansComplete?0:1;

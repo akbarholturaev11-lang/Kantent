@@ -20,7 +20,7 @@ import {prepareCodexSoundKitTestBrief} from "./codex-soundkit-test.mjs";
 import { suggestSemanticShots } from "./semantic-shot-adviser.mjs";
 import { CTA_PLATFORMS, getPlatformCtaStatus, usesSeparateCtaVoice, sharedPrivateMessageProductionEnabled } from "./platform-cta.mjs";
 import { ctaFreeEpisode } from "./cta-endings.mjs";
-import {enabledVideoPlatforms,expertDuplicateDestination} from "./video-credentials.mjs";
+import {enabledVideoPlatforms, reviewVideoPlatforms, expertDuplicateDestination} from "./video-credentials.mjs";
 import {expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {keepVerifiedCtas} from "./cta-voice-library.mjs";
 import { requirePlatformPackage, requireApprovedPlatformPackages,materializeSharedPrivateMessagePackages } from "./platform-exports.mjs";
@@ -40,7 +40,7 @@ import {recordExpertVoiceChoice,authorizeExpertAudition,verifyExpertAudition,app
 import { verifiedPublishedRecords, confirmedPublishedIds, confirmedPublishedFor } from "./published-evidence.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
 import { hasCurrentImportedVoice } from "./voice-import-state.mjs";
-import { activeLanguage, languageSettings, languageEnvironment, withLanguage, assertEpisodeLanguage } from "./language-context.mjs";
+import { activeLanguage, configuredLanguages, languageSettings, languageEnvironment, withLanguage, assertEpisodeLanguage } from "./language-context.mjs";
 import { requestedLanguages, prepareLanguagePackages, prepareInstagramKeywordReview } from "./bilingual-production.mjs";
 import { confirmedPublishedInAllLanguages } from "./published-evidence.mjs";
 import * as z from "zod/v4";
@@ -107,6 +107,10 @@ export const createServer = () => {
       "Используйте дату YYYY-MM-DD, часовой пояс календаря — Asia/Shanghai.",
     );
 
+  const languageCodes = configuredLanguages();
+  const languageSchema = z.enum(languageCodes);
+  const allLanguageSchema = z.enum(["all", ...languageCodes]);
+
   // Lesson reads/edits/approvals are scoped independently. Batch production
   // and promo planning own their full configured language set below.
   const registerTool = server.registerTool.bind(server);
@@ -115,8 +119,8 @@ export const createServer = () => {
       return registerTool(name, config, handler);
     return registerTool(name, {
       ...config,
-      description: `${config.description ?? ""} Language is ru or tg (default ru); edits and approvals apply only to that language.`,
-      inputSchema: config.inputSchema.safeExtend({ language: z.enum(["ru", "tg"]).optional() }),
+      description: `${config.description ?? ""} Language is one of ${languageCodes.join(", ")} (default ru); edits and approvals apply only to that language.`,
+      inputSchema: config.inputSchema.safeExtend({ language: languageSchema.optional() }),
     }, (args, ...rest) => {
       const { language = "ru", ...data } = args;
       return withLanguage(language, () => handler(data, ...rest));
@@ -468,7 +472,7 @@ export const createServer = () => {
     {
       title: "Read an original promo story and its minimal frame plan",
       description: "Read-only validation of a shared promo and its source-bound translations. Defaults to every production language in content/languages.json; reports each missing/stale version separately, without language fallback. Never generates voice, renders, schedules or publishes.",
-      inputSchema: z.object({id:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),language:z.enum(["all","ru","tg"]).optional()}),
+      inputSchema: z.object({id:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),language:allLanguageSchema.optional()}),
     },
     async ({id,language="all"})=>withToolErrors(async()=>reviewPromoVariants(id,{language})),
   );
@@ -632,7 +636,7 @@ export const createServer = () => {
   }
   server.registerTool("record_expert_voice_choice",{
     description:"Only record the owner's actual AI voice name or reference, never clone or synthesize. Call during Expert preparation, not beforehand.",
-    inputSchema:z.object({language:z.enum(["ru","tg"]),ownerWording:z.string().min(1),reference:z.string().min(1).optional(),voiceName:z.string().min(1).optional(),provider:z.string().min(1).optional(),ttsModel:z.string().min(1).optional(),transport:z.enum(["openrouter","gemini-direct"]).optional()}),
+    inputSchema:z.object({language:languageSchema,ownerWording:z.string().min(1),reference:z.string().min(1).optional(),voiceName:z.string().min(1).optional(),provider:z.string().min(1).optional(),ttsModel:z.string().min(1).optional(),transport:z.enum(["openrouter","gemini-direct"]).optional()}),
   },async ({language,...input})=>withToolErrors(()=>withLanguage(language,async()=>{
     const {file,profile,primary}=await expertVoiceContext(language);
     const next=recordExpertVoiceChoice(profile,language,input);
@@ -643,7 +647,7 @@ export const createServer = () => {
   })));
   server.registerTool("authorize_expert_voice_sample",{
     description:"After verifying provider capability for the exact configuration and actual owner consent, authorize only the designated Expert sample. No API call or publication.",
-    inputSchema:z.object({language:z.enum(["ru","tg"]),episodeId:z.string().regex(/^expert-[a-z0-9-]+$/),ownerWording:z.string().min(1),evidence:z.object({source:z.string().min(1),finding:z.string().min(1),checkedAt:z.string(),configHash:z.string().regex(/^[a-f0-9]{64}$/)})}),
+    inputSchema:z.object({language:languageSchema,episodeId:z.string().regex(/^expert-[a-z0-9-]+$/),ownerWording:z.string().min(1),evidence:z.object({source:z.string().min(1),finding:z.string().min(1),checkedAt:z.string(),configHash:z.string().regex(/^[a-f0-9]{64}$/)})}),
   },async ({language,episodeId,ownerWording,evidence})=>withToolErrors(()=>withLanguage(language,async()=>{
     const {file,profile,primary,policy}=await expertVoiceContext(language);
     const next=authorizeExpertAudition(profile,primary,language,episodeId,policy,evidence,ownerWording);
@@ -653,7 +657,7 @@ export const createServer = () => {
   })));
   server.registerTool("get_expert_voice_sample",{
     description:"Read the exact preserved Expert MP3/VTT and their SHA-256 hashes for listening approval. Never regenerate missing audio.",
-    inputSchema:z.object({language:z.enum(["ru","tg"])}),
+    inputSchema:z.object({language:languageSchema}),
   },async ({language})=>withToolErrors(()=>withLanguage(language,async()=>{
     const {profile,primary,policy}=await expertVoiceContext(language);
     requireExpertVoiceReview(profile,primary,language,profile.sampleEpisodeId,policy);
@@ -662,7 +666,7 @@ export const createServer = () => {
   })));
   server.registerTool("approve_expert_voice_sample",{
     description:"Only after the owner listens to and explicitly approves this exact Expert sample. Approval is locale-specific and does not authorize publication.",
-    inputSchema:z.object({language:z.enum(["ru","tg"]),confirmation:z.literal("Tasdiqlayman"),ownerWording:z.string().min(1),audioSha256:z.string().regex(/^[a-f0-9]{64}$/),captionsSha256:z.string().regex(/^[a-f0-9]{64}$/)}),
+    inputSchema:z.object({language:languageSchema,confirmation:z.literal("Tasdiqlayman"),ownerWording:z.string().min(1),audioSha256:z.string().regex(/^[a-f0-9]{64}$/),captionsSha256:z.string().regex(/^[a-f0-9]{64}$/)}),
   },async ({language,ownerWording,audioSha256,captionsSha256})=>withToolErrors(()=>withLanguage(language,async()=>{
     const {file,profile,primary,policy}=await expertVoiceContext(language);
     const {episode}=await getEpisode(profile.sampleEpisodeId,{seed:false});
@@ -1148,7 +1152,7 @@ export const createServer = () => {
 
   server.registerTool("prepare_expert_video",{
     description:"Prepare only an explicitly selected Expert ID. Ask for the AI voice during the first preparation, use existing reviewed artwork, exact TTS/STT and shared CTA-free render after independent gates. Never publish. Primary date routing remains unchanged.",
-    inputSchema:z.object({contentId:z.string().regex(/^expert-[a-z0-9-]+$/),language:z.enum(["all","ru","tg"]).optional()}),
+    inputSchema:z.object({contentId:z.string().regex(/^expert-[a-z0-9-]+$/),language:allLanguageSchema.optional()}),
   },async({contentId,language="all"})=>withToolErrors(async()=>{
     requireFreshGitMain();
     return prepareExpertReview(contentId,requestedLanguages(language),(script,id)=>runScript(script,id));
@@ -1160,7 +1164,7 @@ export const createServer = () => {
       title: "Prepare complete video package for a date",
       description:
         "Defaults to Russian AND Tajik versions of the same dated calendar item (lesson, advertisement or series part). Each language gets its own source, voice profile, exact word cues and CTA; four TJ exports and five RU exports including Threads. TikTok and RU Threads lessons have separate voice/cues. Optional instagramKeywordReview=true creates the isolated shared Instagram/Facebook HSK-to-private-message lesson preview via the same existing CTA stages, never a publishable package. Reports missing translation, voice, action plans or requested exports. language ru/tg selects one version. Nothing is uploaded, scheduled or published.",
-      inputSchema: z.object({ date: dateSchema, language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional(), instagramKeywordReview:z.boolean().optional() }),
+      inputSchema: z.object({ date: dateSchema, language: allLanguageSchema.optional(), slot: z.enum(["primary","expert"]).optional(), instagramKeywordReview:z.boolean().optional() }),
     },
     async ({ date, language = "all", slot = "primary",instagramKeywordReview=false }) => withToolErrors(async () => {
       if(slot==="expert"&&instagramKeywordReview)throw Error("Instagram keyword review applies only to lessons, never Expert");
@@ -1175,7 +1179,7 @@ export const createServer = () => {
       title: "Prepare today's HSK videos (sequential 4 formats) or single slot",
       description:
         "For «Бугунги видеони тайёрла» / bugungi videoni tayyorla: by default (slot='all') sequentially prepares 1 unpublished current-week item from EACH of all 4 creative formats (`lesson` -> `advertisement` -> `series-part` pair -> `expert`), preparing RU and TJ independently. Missing current-week slots report stage `authoring-required` so Codex authors them (never skipped silently); TJ Expert stays paused without blocking RU Expert when unselected. Pass `slot='primary'` for a single next calendar slot or `slot='expert'` for Expert-only. Live-event motion (`effectiveFromDate: 2026-12-07`) requires `content/live-events/<id>.<lang>.json` + minimalist 1-line hook cover (`live-events-required`) and the computed scene gate (`live-event-scenes-required`: fix narration-to-visual gaps listed in `review/<id>/live-event-scenes-brief.md`) before voice/render. Nothing is uploaded, scheduled or published.",
-      inputSchema: z.object({ language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["all", "primary", "expert"]).optional(), instagramKeywordReview: z.boolean().optional() }),
+      inputSchema: z.object({ language: allLanguageSchema.optional(), slot: z.enum(["all", "primary", "expert"]).optional(), instagramKeywordReview: z.boolean().optional() }),
     },
     async ({ language = "all", slot = "all", instagramKeywordReview = false }) =>
       withToolErrors(async () => {
@@ -1308,7 +1312,7 @@ export const createServer = () => {
         const ctaValidation = validateCtaEpisode(episode, await readCtaLab());
         const platformPackageErrors = {};
         // A missing registration cannot be a complete current package.
-        for (const platform of enabledVideoPlatforms(activeLanguage())) {
+        for (const platform of reviewVideoPlatforms(activeLanguage())) {
           try {
             if(!status.platformPackages?.[platform])throw Error(platform+" export registration is missing");
             await requirePlatformPackage(episode, status, platform,{requireCover:true});
@@ -1923,7 +1927,7 @@ export const createServer = () => {
   server.registerTool("approve_expert_video_package",{
     title:"Approve exact Expert preview (no upload)",
     description:"Only after explicit owner approval of every displayed Expert video/cover/caption/account/time hash. Expert route is enabled; actual voice, reservation and exact preview must pass QA before publishing. No standing weekly approval, no API upload.",
-    inputSchema:z.object({contentId:z.string().regex(/^expert-[a-z0-9-]+$/),language:z.enum(["ru","tg"]),publicationIntent:publicationIntentSchema,exactExpertPreview:z.record(z.string(),z.object({contentVersionId:z.string(),endingPolicy:z.literal("no-cta"),contentHash:z.string(),baseContentHash:z.string(),videoSha256:z.string(),postSha256:z.string(),captionsSha256:z.string(),coverSha256:z.string(),caption:z.string(),accountId:z.string(),scheduledFor:z.string()}))}),
+    inputSchema:z.object({contentId:z.string().regex(/^expert-[a-z0-9-]+$/),language:languageSchema,publicationIntent:publicationIntentSchema,exactExpertPreview:z.record(z.string(),z.object({contentVersionId:z.string(),endingPolicy:z.literal("no-cta"),contentHash:z.string(),baseContentHash:z.string(),videoSha256:z.string(),postSha256:z.string(),captionsSha256:z.string(),coverSha256:z.string(),caption:z.string(),accountId:z.string(),scheduledFor:z.string()}))}),
   },async({contentId,language,publicationIntent,exactExpertPreview})=>withToolErrors(()=>withLanguage(language,async()=>{
     const {episode}=await getEpisode(contentId,{seed:false,requireEditorialReview:true});
     if(episode.kind!=="expert")throw Error("Expected exact Expert identity");

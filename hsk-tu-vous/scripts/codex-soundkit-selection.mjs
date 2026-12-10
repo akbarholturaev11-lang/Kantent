@@ -1,3 +1,4 @@
+import { configuredLanguages } from "./language-context.mjs";
 /**
  * SOUNDKIT P2 — pure, non-generative, TEST ONLY suggestion and validation.
  * No audio renderer consumes these decisions. No AI API: Codex is the author.
@@ -140,7 +141,7 @@ export function validateCodexSoundKitDecision(decision,brief) {
      brief.externalSelectionApi!==null ||
      !SHA.test(brief.sourceSha256??"")||!SHA.test(brief.librarySha256??"")||
      !SHA.test(brief.policySha256??"") ||
-     !Array.isArray(brief.scenes)||!["ru","tg"].includes(brief.language))
+     !Array.isArray(brief.scenes)||!configuredLanguages().includes(brief.language))
     throw Error("SoundKit requires a valid TEST-only brief");
   if(!decision||decision.schemaVersion!==1||decision.mode!==SOUNDKIT_TEST_MODE||
      decision.chosenBy!=="Codex"||

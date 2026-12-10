@@ -42,7 +42,7 @@ function validateIntent(raw,env,now,readbackOnly){
     throw Error("Owner must supply exact 64-character video and post preview SHA-256 hashes.");
   const content = String(raw.content ?? "");
   if (content !== content.trim() || !content || [...content].length > (platform === "youtube" ? 5000 : platform==="threads"?500:2200) ||
-      /пакет готов к ручной проверке|баста барои баррасии дастӣ|package ready for manual review/iu.test(content)) {
+      /пакет готов к ручной проверке|баста барои баррасии дастӣ|paket qo[‘'']?lda tekshirishga tayyor|package ready for manual review/iu.test(content)) {
     throw Error("Approved post caption is empty, contains internal review labels or exceeds target length.");
   }
   const scheduledFor = String(raw.scheduledFor ?? "");

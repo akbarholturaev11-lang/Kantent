@@ -8,17 +8,42 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const scope = new AsyncLocalStorage();
 export function readLanguages(rootDir = root) {
   const config = JSON.parse(fs.readFileSync(path.join(rootDir, "content/languages.json"), "utf8"));
-  if (config.schemaVersion !== 1 || !Array.isArray(config.defaultProductionLanguages) ||
+  if (config.schemaVersion !== 1 || !config.languages || typeof config.languages !== "object" || Array.isArray(config.languages))
+    throw new Error("Invalid content/languages.json languages map.");
+  const seenCodes = new Set();
+  for (const [language, entry] of Object.entries(config.languages)) {
+    if (!/^[a-z]{2}$/.test(language) || typeof entry?.languageCode !== "string" ||
+        !/^[a-z]{2}-[A-Z]{2}$/.test(entry.languageCode) || seenCodes.has(entry.languageCode) ||
+        typeof entry.contentRoot !== "string" || !/^content(?:\/locales\/[a-z]{2})?$/.test(entry.contentRoot))
+      throw new Error("Invalid content/languages.json entry for " + language);
+    seenCodes.add(entry.languageCode);
+  }
+  if (!Array.isArray(config.defaultProductionLanguages) ||
       !config.defaultProductionLanguages.length || new Set(config.defaultProductionLanguages).size !== config.defaultProductionLanguages.length)
     throw new Error("Invalid content/languages.json production languages.");
   for (const language of config.defaultProductionLanguages) {
-    if (!["ru", "tg"].includes(language) || !config.languages[language]) throw new Error("Unsupported production language: " + language);
+    if (!config.languages[language]) throw new Error("Unsupported production language: " + language);
   }
   return config;
 }
 
+export function configuredLanguages(rootDir = root) {
+  return Object.keys(readLanguages(rootDir).languages);
+}
+
+export function configuredLanguageCodes(rootDir = root) {
+  return Object.values(readLanguages(rootDir).languages).map((entry) => entry.languageCode);
+}
+
+export function languageFromCode(languageCode, rootDir = root) {
+  const entry = Object.entries(readLanguages(rootDir).languages).find(([, spec]) => spec.languageCode === languageCode);
+  if (!entry) throw new Error(`Unsupported episode/locale languageCode: ${languageCode ?? "missing"}.`);
+  return entry[0];
+}
+
 export function requireLanguage(language) {
-  if (!["ru", "tg"].includes(language)) throw new Error("Language must be ru or tg; no language fallback is allowed.");
+  const allowed = configuredLanguages(root);
+  if (!allowed.includes(language)) throw new Error(`Language must be ${allowed.join(", ")}; no language fallback is allowed.`);
   return language;
 }
 export function activeLanguage() {

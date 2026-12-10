@@ -81,6 +81,56 @@
           "credentialGroup": "tiktok-facebook"
         }
       }
+    },
+    "uz": {
+      "language": "Uzbek",
+      "platforms": {
+        "instagram": {
+          "account": null,
+          "ownerAuthorized": false,
+          "zernioPublishingAuthorized": false,
+          "reviewEnabled": true,
+          "verifiedAccountId": null,
+          "credentialGroup": null,
+          "notes": "Pending owner-supplied verified Uzbek Instagram account and Zernio connection; local review packaging enabled, publishing fail-closed."
+        },
+        "youtube": {
+          "account": null,
+          "ownerAuthorized": false,
+          "zernioPublishingAuthorized": false,
+          "reviewEnabled": true,
+          "verifiedAccountId": null,
+          "credentialGroup": null,
+          "notes": "Pending owner-supplied verified Uzbek YouTube account and Zernio connection; local review packaging enabled, publishing fail-closed."
+        },
+        "tiktok": {
+          "account": null,
+          "ownerAuthorized": false,
+          "zernioPublishingAuthorized": false,
+          "reviewEnabled": true,
+          "verifiedAccountId": null,
+          "credentialGroup": null,
+          "notes": "Pending owner-supplied verified Uzbek TikTok account and Zernio connection; local review packaging enabled, publishing fail-closed."
+        },
+        "facebook": {
+          "account": null,
+          "ownerAuthorized": false,
+          "zernioPublishingAuthorized": false,
+          "reviewEnabled": true,
+          "verifiedAccountId": null,
+          "credentialGroup": null,
+          "notes": "Pending owner decision on dedicated Uzbek Facebook account/page (never auto-route to RU/TJ accounts); local review packaging enabled, publishing fail-closed."
+        },
+        "threads": {
+          "account": null,
+          "ownerAuthorized": false,
+          "zernioPublishingAuthorized": false,
+          "reviewEnabled": false,
+          "verifiedAccountId": null,
+          "credentialGroup": null,
+          "notes": "Pending owner decision and verified Uzbek Threads connection; RU Threads rule remains isolated."
+        }
+      }
     }
   },
   "otherDestinations": {

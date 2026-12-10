@@ -1,12 +1,13 @@
 import {sourceHash} from "./content-attribution.mjs";
 import {validateMotionBeatNarration} from "./motion-design-plan.mjs";
 import {EXPERT_STYLE} from "./expert-presentation.mjs";
+import {readLanguages} from "./language-context.mjs";
 const text=x=>typeof x==="string"&&x.trim().length>0;
 export function assertExpertSource(source, row, brief, language, canonical=source) {
  if(brief?.editorialStatus==="topic-plan")throw Error("Expert topic plan requires localized editorial authoring before media work");
- const locale={ru:"ru-RU",tg:"tg-TJ"}[language];
+ const locale=readLanguages().languages[language]?.languageCode;
  if(!locale||!row||!brief||source?.id!==row.id||source.id!==brief.id||source.kind!=="expert"||source.languageCode!==locale||source.date!==null||source.motionDesignStyle!==EXPERT_STYLE||source.motionDesign===true||source.briefHash!==sourceHash(brief)||!text(source.title)||!Array.isArray(source.scenes)||source.scenes.length<3||source.scenes[0].kind!=="hook")throw Error("Expert source is missing, stale or mismatched to its exact queue identity");
- if(language==="tg"&&(canonical.languageCode!=="ru-RU"||canonical.id!==source.id||canonical.briefHash!==source.briefHash||source.localization?.sourceHash!==sourceHash(canonical)||source.localization?.sourceEpisodeId!==source.id||source.localization?.language!=="tg"))throw Error("Expert Tajik source is stale or not localized from the canonical source");
+ if(language!=="ru"&&(canonical.languageCode!=="ru-RU"||canonical.id!==source.id||canonical.briefHash!==source.briefHash||source.localization?.sourceHash!==sourceHash(canonical)||source.localization?.sourceEpisodeId!==source.id||source.localization?.language!==language))throw Error(`Expert ${language} source is stale or not localized from the canonical source`);
  assertExpertNarration(source);
  const approved=brief[language];
  if(approved){
@@ -50,7 +51,7 @@ export function assertExpertBriefNarration(source,approved) {
     (approved.brandClosing&&source.scenes.at(-1).narration!==approved.brandClosing))
    throw Error("Expert narration must match the current canonical hook, body and agreed ending");
  if(additions.some(s=>!["practical-example","clarification"].includes(s.additionReason)||!s.narration.trim()||
-    /(?:подпишись|подписывайся|скачай|напиши мне|купить|переходи по ссылке|обуна шав|боргирӣ кун|ба ман навис|харид кун)/iu.test(s.narration)))
+    /(?:подпишись|подписывайся|скачай|напиши мне|купить|переходи по ссылке|обуна шав|боргирӣ кун|ба ман навис|харид кун|obuna\s+bo['‘’ʻʼ]?l|yuklab\s+ol|menga\s+yoz|sotib\s+ol)/iu.test(s.narration)))
    throw Error("Expert additions must be useful examples or clarifications, not filler or CTA");
  return true;
 }

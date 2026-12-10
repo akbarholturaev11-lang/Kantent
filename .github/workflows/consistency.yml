@@ -175,7 +175,7 @@ jobs:
       - name: Every production script only uses defined identifiers (catches missing imports before a paid run)
         run: node --test scripts/no-undefined-identifiers.test.mjs
       - name: Test independent language production, exact Tajik cues and scoped MCP tools
-        run: node --test scripts/language-production.test.mjs scripts/voice-language.test.mjs scripts/cta-mcp.test.mjs
+        run: node --test scripts/language-production.test.mjs scripts/voice-language.test.mjs scripts/cta-mcp.test.mjs scripts/uzbek-integration.test.mjs
       - name: Generate multi-format visual stills without publishing
         run: |
           node --input-type=module -e "import fs from 'node:fs'; import {getPlannedEpisode} from './scripts/lib.mjs'; for (const date of ['2026-10-14','2026-10-16','2026-10-19']) {const {episode}=await getPlannedEpisode(date);fs.writeFileSync('/tmp/story-'+date+'.json',JSON.stringify({episode}));}"

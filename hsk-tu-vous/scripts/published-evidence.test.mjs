@@ -84,11 +84,12 @@ test("bilingual calendar skips only episodes published in all requested language
     assert.deepEqual([...confirmedPublishedInAllLanguages(["ru"],records)],["ru-only","both"]);
   });
   assert.throws(()=>confirmedPublishedInAllLanguages([],records),/At least one/);
-  assert.throws(()=>confirmedPublishedInAllLanguages(["uz"],records),/Language must be/);
+  assert.throws(()=>confirmedPublishedInAllLanguages(["xx"],records),/Language must be/);
 });
 
-test("publication evidence rejects unknown languages and duplicate provider IDs across languages",()=>{
-  const record={...verified[0],language:"uz"};
+test("publication evidence supports configured languages (ru, tg, uz), rejects unknown languages and duplicate provider IDs",()=>{
+  assert.doesNotThrow(()=>verifiedPublishedRecords({schemaVersion:1,records:[{...verified[0],language:"uz"}]}));
+  const record={...verified[0],language:"xx"};
   assert.throws(()=>verifiedPublishedRecords({schemaVersion:1,records:[record]}),/Unverified/);
   assert.throws(()=>verifiedPublishedRecords({schemaVersion:1,records:[
     {...verified[0],language:"ru"},

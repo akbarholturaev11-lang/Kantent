@@ -8,8 +8,8 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
-import { readLanguages, withLanguage } from "./language-context.mjs";
-import { enabledVideoPlatforms } from "./video-credentials.mjs";
+import { configuredLanguages, readLanguages, withLanguage } from "./language-context.mjs";
+import { reviewVideoPlatforms } from "./video-credentials.mjs";
 import { requestedLanguages } from "./bilingual-production.mjs";
 import { confirmedPublishedFor, confirmedPublishedInAllLanguages } from "./published-evidence.mjs";
 import { resolveTodayVideo } from "./resolve-production-date.mjs";
@@ -30,7 +30,7 @@ export function validateInput(value, language = "all") {
       !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value ?? "")) {
     throw new Error("Use 'today', an exact YYYY-MM-DD or an existing episode ID.");
   }
-  if (!["all", ...readLanguages().defaultProductionLanguages].includes(language)) {
+  if (!["all", ...configuredLanguages()].includes(language)) {
     throw new Error("Use language all or one configured language (no fallback).");
   }
   return { input: value, language, languages: requestedLanguages(language) };
@@ -167,16 +167,15 @@ async function verifyReviewPackage(episodeId, language, platform) {
 
 export async function packageReview(episodeId, languages, outputDir = DEFAULT_OUT) {
   safeId(episodeId);
-  if (!Array.isArray(languages) || !languages.length || languages.some(x=>!["ru","tg"].includes(x))) {
+  if (!Array.isArray(languages) || !languages.length || languages.some(x=>!configuredLanguages().includes(x))) {
     throw new Error("Invalid requested language set.");
   }
-  // Validate every ENABLED destination before staging any artifact. A not-yet-
-  // connected Tajik YouTube channel is never a required package or target.
+  // Validate every reviewable/enabled destination before staging any artifact.
   const checked = {};
   for (const language of languages) {
     checked[language] = await withLanguage(language, async () => {
       const result = {};
-      for (const platform of enabledVideoPlatforms(language)) {
+      for (const platform of reviewVideoPlatforms(language)) {
         result[platform] = await verifyReviewPackage(episodeId, language, platform);
       }
       return result;

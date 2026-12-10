@@ -1,0 +1,579 @@
+{
+  "version": 1,
+  "revision": 1,
+  "languageCode": "uz-UZ",
+  "baselineFormatId": "benefit-profile-link-download",
+  "offer": {
+    "id": "hsk-ai-uz-profile-link-download-v1",
+    "keyword": null,
+    "languageCode": "uz-UZ",
+    "canonicalRussian": "HSK AI'ni sinab ko‘r. Bu yerga, bu yerga va bu yerga bos — va har kuni xitoy tilini o‘rgan.",
+    "immediateAction": "Follow the three places the frames point to (channel name, profile link, browser), download HSK AI and learn Chinese every day.",
+    "fulfillment": "The viewer follows the profile link to download HSK AI and can use it as part of a daily Chinese-learning routine.",
+    "appAvailabilityVerified": false,
+    "automaticDmsConfigured": false,
+    "ownerApprovedWording": false,
+    "localizationStatus": "uz-latin-pending-owner-review",
+    "ownerWordingDecision": "Localized Uzbek Latin wording derived from owner's 2026-12-07 pointer CTA rule; exact wording and audio preview await owner sign-off."
+  },
+  "policy": {
+    "readbackWindows": [
+      "24h",
+      "7d"
+    ],
+    "primaryMetric": "profile-link-clickers-per-1000-views",
+    "primaryCountDefinition": "Unique viewers who open the HSK AI profile link divided by platform views × 1000; preserve the platform metric definition and observation window. Record website downloads separately when provided.",
+    "optionalDownstreamCounts": [
+      "downloads"
+    ],
+    "minimumPostsPerVariant": 3,
+    "minimumViewsPerPost": 500,
+    "minimumRelativeLiftPercent": 10,
+    "maximumSuppliedDownstreamDropPercent": 10,
+    "promotionRequiresOwnerDecision": true,
+    "thresholdNote": "Initial operating defaults, not statistical significance. Compare the same platform, time window, metric definition, offer, HSK level, duration band, hook format, voice profile, and registered comparison group. Vary one CTA element. Topic/audience differences remain possible confounders. Missing counts are unknown, never zero.",
+    "fixedSeriesCopy": true,
+    "fixedSeriesVisualSequence": true,
+    "ownerRequestedChangesOnly": true,
+    "performanceAutoPromotion": false,
+    "primaryAction": "Visit the profile, open its link, download HSK AI, and learn Chinese every day.",
+    "localizedGuardrails": [
+      "One central stage and one visible HSK AI wordmark at a time. No duplicate logo or moving focus marker.",
+      "Keep the full spoken Uzbek benefit in the single timed subtitle and do not repeat it as a tagline. No website screenshot or simulated download completion.",
+      "Instagram, YouTube and Facebook follow their own configured platformVariants. TikTok uses its localized Uzbek AI-install-help CTA from platformVariants.tiktok: ask the AI assistant how to install HSK AI from hskai.app.",
+      "Russian or Tajik performance is not Uzbek evidence. Keep measurements language-scoped and do not auto-promote."
+    ]
+  },
+  "corrections": [
+    {
+      "id": "cta-correction-0001",
+      "ruleVersion": "cta-policy-v1",
+      "createdAt": "2026-12-08T00:00:00.000Z",
+      "source": "owner-correction",
+      "ownerWording": "bita kadr bita suptitr va kadrga tegishliy detallar; dublikat matn chiqmasin",
+      "rule": "Yakuniy CTA kadrida HSK AI belgisi va yagona sinxronlashtirilgan subtitr ko‘rsatiladi; subtitr matni ikkinchi statik yozuv sifatida takrorlanmaydi.",
+      "scope": {
+        "type": "series"
+      },
+      "supersedes": [],
+      "effect": "mandatory-owner-policy",
+      "performanceEvidence": "not-a-performance-result"
+    },
+    {
+      "id": "cta-correction-0002",
+      "ruleVersion": "cta-policy-v2",
+      "createdAt": "2026-12-08T00:00:00.000Z",
+      "source": "owner-correction",
+      "ownerWording": "TikTok uchun CTA — foydalanayotgan AI yordamchisidan hskai.app ilovasini qanday o‘rnatishni so‘rash",
+      "rule": "Barcha yangi TikTok videolarida platformVariants.tiktok dagi o‘zbekcha AI yordamchisi orqali o‘rnatish bo‘yicha ko‘rsatma ishlatilsin.",
+      "scope": {
+        "type": "format",
+        "formatId": "tiktok-ai-install"
+      },
+      "supersedes": [],
+      "effect": "mandatory-owner-policy",
+      "performanceEvidence": "not-a-performance-result"
+    },
+    {
+      "id": "cta-correction-0003",
+      "ruleVersion": "cta-policy-v3",
+      "createdAt": "2026-12-08T00:00:00.000Z",
+      "source": "owner-correction",
+      "ownerWording": "serial videolarada video oxiri savol blan tugashi kerak va CTA olip tashlanadi apisaniyasiga 1 chi qism tugadi degan matn 2 chisga tugadi matni.",
+      "rule": "2026-12-07 dan keyingi barcha seriallar qismlarida video ochiq savol bilan tugaydi, CTA qo‘yilmaydi; post matni «{part}-qism tugadi» bilan boshlanadi.",
+      "scope": {
+        "type": "series"
+      },
+      "supersedes": [],
+      "effect": "mandatory-owner-policy",
+      "performanceEvidence": "not-a-performance-result"
+    },
+    {
+      "id": "cta-correction-0004",
+      "ruleVersion": "cta-policy-v4",
+      "createdAt": "2026-12-08T00:00:00.000Z",
+      "source": "owner-correction",
+      "ownerWording": "CTA yam otdelniymass videoni davomiydagi voqia bulip ketishin videodan tashqari emas",
+      "rule": "Dars va reklama CTA’si videoning ajralmas davomi sifatida o‘z live-eventlarida aytiladi.",
+      "scope": {
+        "type": "series"
+      },
+      "supersedes": [],
+      "effect": "mandatory-owner-policy",
+      "performanceEvidence": "not-a-performance-result"
+    },
+    {
+      "id": "cta-correction-0005",
+      "ruleVersion": "cta-policy-v5",
+      "createdAt": "2026-12-08T00:00:00.000Z",
+      "source": "owner-correction",
+      "ownerWording": "yutubdagini bunday kilib utirsh shart emas kanl ismi profil ssilkasi shu yerga bosib brazerda degan suzlar urniga bu yerga bu yerga bu yerga dep xitoy tlin organ dep quyamiz kadirlar bilan qayerdaligini tushuntiramiz",
+      "rule": "Asosiy CTA «bu yerga» ko‘rsatkich so‘zlari va haqiqiy kadrdagi ko‘rsatishlar orqali beriladi.",
+      "scope": {
+        "type": "series"
+      },
+      "supersedes": [],
+      "effect": "mandatory-owner-policy",
+      "performanceEvidence": "not-a-performance-result"
+    },
+    {
+      "id": "cta-correction-0006",
+      "ruleVersion": "cta-policy-v6",
+      "createdAt": "2026-12-08T00:00:00.000Z",
+      "source": "owner-correction",
+      "ownerWording": "CTA yam video kabi qoidalarga buysinsin kadrlar buicha",
+      "rule": "CTA kadrlari ham videoning umumiy live-event va xavfsiz zona qoidalariga bo‘ysunadi.",
+      "scope": {
+        "type": "series"
+      },
+      "supersedes": [],
+      "effect": "mandatory-owner-policy",
+      "performanceEvidence": "not-a-performance-result"
+    }
+  ],
+  "experiments": [],
+  "readbacks": [],
+  "promotions": [],
+  "contentTypeEndings": {
+    "decidedOn": "2026-11-09",
+    "effectiveFromDate": "2026-11-09",
+    "goalSource": "content/creative-formats.json#contentGoals",
+    "rule": "Instagram/YouTube/Facebook retain their type-specific endings; TikTok uses platformVariants.tiktok AI-install-help copy in Uzbek. Series parts from 2026-12-07 carry no CTA.",
+    "endings": {
+      "advertisement": {
+        "contentType": "advertisement",
+        "formatId": "brand-recall-ending",
+        "status": "approved",
+        "ownerApprovedWording": true,
+        "ownerWording": "HSK AI — xitoy tili kerak bo‘lganda yoningizda.",
+        "copy": "HSK AI — xitoy tili kerak bo‘lganda yoningizda.",
+        "sceneTemplate": {
+          "id": "cta",
+          "kind": "cta",
+          "captionStyleId": "pill",
+          "durationSec": 4,
+          "headline": "HSK AI",
+          "screenCaption": "HSK AI — xitoy tili kerak bo‘lganda yoningizda",
+          "editPlan": "Brand ending for brand recall: one central stage, one HSK AI wordmark at a time. On «HSK» reveal HSK AI logo; on «xitoy» add the single line «xitoy tili kerak bo‘lganda yoningizda».",
+          "visualBeats": [
+            {
+              "hero": "HSK AI",
+              "brandLogo": true,
+              "motion": "reveal",
+              "syncCueText": "HSK",
+              "transitionStyle": "type-reveal"
+            },
+            {
+              "hero": "HSK AI",
+              "meaning": "XITOY TILI KERAK BO‘LGANDA YONINGIZDA",
+              "brandLogo": true,
+              "motion": "reveal",
+              "syncCueText": "xitoy",
+              "transitionStyle": "slide-match"
+            }
+          ],
+          "cards": []
+        }
+      },
+      "series-next-part": {
+        "contentType": "series-part",
+        "forNextPart": 2,
+        "formatId": "series-follow-next-part",
+        "status": "approved",
+        "ownerApprovedWording": true,
+        "ownerWording": "Obuna bo‘ling, ikkinchi qismni o‘tkazib yubormang.",
+        "copy": "Obuna bo‘ling, ikkinchi qismni o‘tkazib yubormang.",
+        "sceneTemplate": {
+          "id": "cta",
+          "kind": "cta",
+          "captionStyleId": "pill",
+          "durationSec": 4,
+          "headline": "OBUNA BO‘LING",
+          "screenCaption": "Obuna bo‘ling — ikkinchi qism oldinda",
+          "editPlan": "Follow ending for historical serial part before last: on «Obuna» show HSK AI with OBUNA BO‘LING; on «ikkinchi» show IKKINCHI QISM.",
+          "visualBeats": [
+            {
+              "hero": "HSK AI",
+              "meaning": "OBUNA BO‘LING",
+              "brandLogo": true,
+              "motion": "pop",
+              "syncCueText": "Obuna",
+              "transitionStyle": "type-reveal"
+            },
+            {
+              "hero": "IKKINCHI QISM",
+              "motion": "slide",
+              "syncCueText": "ikkinchi",
+              "transitionStyle": "slide-match"
+            }
+          ],
+          "cards": []
+        }
+      },
+      "series-final-part": {
+        "contentType": "series-part",
+        "formatId": "series-follow-weekend",
+        "status": "approved",
+        "ownerApprovedWording": true,
+        "ownerWording": "Obuna bo‘ling — har dam olish kuni xitoy tilida yangi hikoya.",
+        "copy": "Obuna bo‘ling — har dam olish kuni xitoy tilida yangi hikoya.",
+        "sceneTemplate": {
+          "id": "cta",
+          "kind": "cta",
+          "captionStyleId": "pill",
+          "durationSec": 5,
+          "headline": "OBUNA BO‘LING",
+          "screenCaption": "Har dam olish kuni — yangi hikoya",
+          "editPlan": "Follow ending for final historical serial part: on «Obuna» show HSK AI; on «dam» show HAR DAM OLISH KUNI; on «hikoya» show YANGI HIKOYA.",
+          "visualBeats": [
+            {
+              "hero": "HSK AI",
+              "meaning": "OBUNA BO‘LING",
+              "brandLogo": true,
+              "motion": "pop",
+              "syncCueText": "Obuna",
+              "transitionStyle": "type-reveal"
+            },
+            {
+              "hero": "HAR DAM OLISH KUNI",
+              "motion": "slide",
+              "syncCueText": "dam",
+              "transitionStyle": "slide-match"
+            },
+            {
+              "hero": "YANGI HIKOYA",
+              "meaning": "XITOY TILIDA",
+              "motion": "reveal",
+              "syncCueText": "hikoya",
+              "transitionStyle": "type-reveal"
+            }
+          ],
+          "cards": []
+        }
+      }
+    },
+    "seriesPart": {
+      "decidedOn": "2026-12-07",
+      "effectiveFromDate": "2026-12-07",
+      "cta": "none",
+      "endsOn": "question",
+      "ownerWording": "serial videolarada video oxiri savol blan tugashi kerak va CTA olip tashlanadi apisaniyasiga 1 chi qism tugadi degan matn 2 chisga tugadi matni.",
+      "rule": "2026-12-07 dan boshlab serial qismlari hech bir platformada CTA olmaydi: video ochiq savol bilan tugaydi, post tavsifi qism tugaganini bildiruvchi qator bilan boshlanadi.",
+      "postDescriptionFirstLine": "{part}-qism tugadi"
+    }
+  },
+  "platformVariants": {
+    "instagram": {
+      "status": "approved",
+      "copySource": "offer",
+      "visualSource": "sceneTemplate",
+      "deliveryMode": "profile-link-download",
+      "destinationVerified": false,
+      "automationVerified": null,
+      "publishingAuthorized": true,
+      "notes": "Localized Uzbek template matching owner's 2026-12-07 pointer CTA format. Publication remains blocked until verified Uzbek account is linked in publication-destinations.json.",
+      "sceneTemplate": {
+        "id": "cta",
+        "kind": "cta",
+        "captionStyleId": "pill",
+        "durationSec": 11,
+        "headline": "HSK AI • BU YERGA BOS",
+        "screenCaption": "Kanal → havola → brauzer → HSK AI",
+        "editPlan": "Told inside content/live-events/<id>.uz.json#cta per EDITING_SPEC.md#live-event-motion; pointer beats align on «sinab», three «yerga», and «o‘rgan».",
+        "visualBeats": [
+          {
+            "hero": "HSK AI",
+            "meaning": "SINAB KO‘R",
+            "brandLogo": true,
+            "motion": "reveal",
+            "syncCueText": "sinab",
+            "transitionStyle": "type-reveal"
+          },
+          {
+            "hero": "BU YERGA",
+            "motion": "slide",
+            "syncCueText": "yerga",
+            "transitionStyle": "slide-match"
+          },
+          {
+            "hero": "BU YERGA",
+            "screenImage": "cta/instagram-profile.png",
+            "screenImageWidthPx": 860,
+            "screenImageHeightPx": 633,
+            "screenHighlight": {
+              "leftPercent": 4,
+              "topPercent": 86,
+              "widthPercent": 92,
+              "heightPercent": 7
+            },
+            "motion": "slide",
+            "syncCueText": "yerga",
+            "transitionStyle": "slide-match"
+          },
+          {
+            "hero": "BU YERGA",
+            "screenImage": "cta/instagram-links.png",
+            "screenImageWidthPx": 842,
+            "screenImageHeightPx": 1164,
+            "screenHighlight": {
+              "leftPercent": 4,
+              "topPercent": 52,
+              "widthPercent": 92,
+              "heightPercent": 15
+            },
+            "motion": "reveal",
+            "syncCueText": "yerga",
+            "transitionStyle": "mask-reveal"
+          },
+          {
+            "hero": "HSK AI",
+            "brandLogo": true,
+            "motion": "reveal",
+            "syncCueText": "o‘rgan",
+            "transitionStyle": "type-reveal"
+          }
+        ],
+        "cards": [
+          {
+            "hanzi": "中文",
+            "pinyin": "zhōngwén",
+            "meaning": "SODDA • OSON"
+          }
+        ]
+      },
+      "reviewVariant": {
+        "status": "approved",
+        "copySource": "platform",
+        "deliveryMode": "keyword-dm",
+        "keyword": "HSK",
+        "offerId": "hsk-ai-uz-shared-private-message-v1",
+        "productionEnabled": false,
+        "canonicalRussian": "Izohga «HSK» deb yozing, ilova havolasini shaxsiy xabarga yuboramiz!",
+        "automationVerified": true,
+        "destinationVerified": false,
+        "publishingAuthorized": false,
+        "notes": "Shared Uzbek HSK keyword private-message CTA template. Stays disabled (productionEnabled: false) until verified Uzbek IG/FB accounts and Zernio automations are connected.",
+        "sceneTemplate": {
+          "id": "cta",
+          "kind": "cta",
+          "captionStyleId": "pill",
+          "durationSec": 9,
+          "headline": "HSK → SHAXSIY XABAR",
+          "screenCaption": "HSK → shaxsiy xabar",
+          "editPlan": "Neutral HSK keyword comment and private-message cues only; no platform branding or simulated UI.",
+          "visualBeats": [
+            {
+              "hero": "HSK",
+              "actionIcon": "comment",
+              "syncCueText": "Izohga",
+              "motion": "reveal",
+              "transitionStyle": "type-reveal"
+            },
+            {
+              "hero": "HSK AI",
+              "actionIcon": "direct-message",
+              "syncCueText": "shaxsiy",
+              "motion": "slide",
+              "transitionStyle": "slide-match"
+            }
+          ]
+        },
+        "destinations": {}
+      }
+    },
+    "youtube": {
+      "status": "approved",
+      "copySource": "offer",
+      "deliveryMode": "profile-link-download",
+      "destinationVerified": false,
+      "automationVerified": null,
+      "publishingAuthorized": true,
+      "notes": "Localized YouTube Shorts pointer CTA; blocked from upload until Uzbek YouTube channel is linked in publication-destinations.json.",
+      "sceneTemplate": {
+        "id": "cta",
+        "kind": "cta",
+        "captionStyleId": "pill",
+        "durationSec": 11,
+        "headline": "HSK AI • BU YERGA BOS",
+        "screenCaption": "Kanal → havola → brauzer → HSK AI",
+        "editPlan": "Told inside content/live-events/<id>.uz.json#cta per EDITING_SPEC.md#live-event-motion; pointer beats align on «sinab», three «yerga», and «o‘rgan».",
+        "visualBeats": [
+          {
+            "hero": "HSK AI",
+            "meaning": "SINAB KO‘R",
+            "brandLogo": true,
+            "motion": "reveal",
+            "syncCueText": "sinab",
+            "transitionStyle": "type-reveal"
+          },
+          {
+            "hero": "BU YERGA",
+            "motion": "slide",
+            "syncCueText": "yerga",
+            "transitionStyle": "slide-match"
+          },
+          {
+            "hero": "BU YERGA",
+            "screenImage": "cta/youtube-telegram-profile.jpg",
+            "screenImageWidthPx": 1178,
+            "screenImageHeightPx": 1035,
+            "screenHighlight": {
+              "leftPercent": 3,
+              "topPercent": 76,
+              "widthPercent": 94,
+              "heightPercent": 10
+            },
+            "motion": "slide",
+            "syncCueText": "yerga",
+            "transitionStyle": "slide-match"
+          },
+          {
+            "hero": "BU YERGA",
+            "screenImage": "cta/youtube-open-link-browser.jpg",
+            "screenImageWidthPx": 771,
+            "screenImageHeightPx": 1072,
+            "screenHighlight": {
+              "leftPercent": 4,
+              "topPercent": 58,
+              "widthPercent": 92,
+              "heightPercent": 22
+            },
+            "motion": "reveal",
+            "syncCueText": "yerga",
+            "transitionStyle": "mask-reveal"
+          },
+          {
+            "hero": "HSK AI",
+            "brandLogo": true,
+            "motion": "reveal",
+            "syncCueText": "o‘rgan",
+            "transitionStyle": "type-reveal"
+          }
+        ],
+        "cards": [
+          {
+            "hanzi": "中文",
+            "pinyin": "zhōngwén",
+            "meaning": "SODDA • OSON"
+          }
+        ]
+      }
+    },
+    "tiktok": {
+      "status": "approved",
+      "copySource": "platform",
+      "deliveryMode": "ai-install-guide",
+      "destinationVerified": false,
+      "automationVerified": null,
+      "publishingAuthorized": true,
+      "canonicalRussian": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+      "notes": "Uzbek TikTok CTA per owner 2026-11-19 rule; publication blocked until Uzbek TikTok account is linked in publication-destinations.json.",
+      "sceneTemplate": {
+        "id": "cta",
+        "kind": "cta",
+        "captionStyleId": "pill",
+        "durationSec": 10,
+        "headline": "AI'DAN SO‘RANG",
+        "screenCaption": "hskai.app → HSK AI",
+        "editPlan": "On «AI» show ChatGPT, Claude and DeepSeek logos; on «so‘rang» show SO‘RANG; on «saytidan» show clear hskai.app address; on «o‘rnatish» show HSK AI with app-download icon.",
+        "visualBeats": [
+          {
+            "hero": "AI",
+            "meaning": "SUN’IY INTELLEKT",
+            "motion": "slide",
+            "syncCueText": "AI",
+            "transitionStyle": "slide-match",
+            "aiAssistantLogos": true
+          },
+          {
+            "hero": "SO‘RANG",
+            "motion": "reveal",
+            "syncCueText": "so‘rang",
+            "transitionStyle": "type-reveal"
+          },
+          {
+            "hero": "hskai.app",
+            "meaning": "SAYT MANZILI",
+            "motion": "slide",
+            "syncCueText": "saytidan",
+            "transitionStyle": "slide-match"
+          },
+          {
+            "hero": "HSK AI",
+            "meaning": "ILOVANI O‘RNATISH",
+            "brandLogo": true,
+            "actionIcon": "app-download",
+            "motion": "reveal",
+            "syncCueText": "o‘rnatish",
+            "transitionStyle": "type-reveal"
+          }
+        ]
+      }
+    },
+    "facebook": {
+      "status": "approved",
+      "copySource": "offer",
+      "visualSource": "cueSequence",
+      "deliveryMode": "profile-link-download",
+      "destinationVerified": false,
+      "automationVerified": null,
+      "publishingAuthorized": true,
+      "notes": "Uzbek Facebook video destination template; upload blocked until Uzbek Facebook account/page decision is finalized in publication-destinations.json.",
+      "sceneTemplate": {
+        "id": "cta",
+        "kind": "cta",
+        "captionStyleId": "pill",
+        "durationSec": 11,
+        "headline": "HSK AI",
+        "screenCaption": "",
+        "editPlan": "Told inside content/live-events/<id>.uz.json#cta per EDITING_SPEC.md#live-event-motion; pointer beats align on «sinab», three «yerga», and «o‘rgan».",
+        "visualBeats": [
+          {
+            "hero": "HSK AI",
+            "meaning": "SINAB KO‘R",
+            "brandLogo": true,
+            "motion": "reveal",
+            "syncCueText": "sinab",
+            "transitionStyle": "type-reveal"
+          },
+          {
+            "hero": "BU YERGA",
+            "motion": "slide",
+            "syncCueText": "yerga",
+            "transitionStyle": "slide-match"
+          },
+          {
+            "hero": "BU YERGA",
+            "motion": "slide",
+            "syncCueText": "yerga",
+            "transitionStyle": "slide-match"
+          },
+          {
+            "hero": "BU YERGA",
+            "motion": "reveal",
+            "syncCueText": "yerga",
+            "transitionStyle": "mask-reveal"
+          },
+          {
+            "hero": "HSK AI",
+            "brandLogo": true,
+            "motion": "reveal",
+            "syncCueText": "o‘rgan",
+            "transitionStyle": "type-reveal"
+          }
+        ]
+      },
+      "reviewVariant": {
+        "source": "platformVariants.instagram.reviewVariant",
+        "mediaOwner": "instagram",
+        "publishingAuthorized": false
+      }
+    }
+  },
+  "localization": {
+    "source": "content/cta-lab.json",
+    "sourceHash": "c0042517dbbc4eb1c19403e3d69bd5c6f28a3b43d04efd9c04e223a0c3b72b5b",
+    "authoredOn": "2026-12-08",
+    "review": "Localized Uzbek Latin CTA lab aligned with 2026-12-07 owner rules; exact wording and audio preview await owner sign-off."
+  }
+}

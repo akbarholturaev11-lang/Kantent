@@ -21,8 +21,10 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { TRACKED_PLATFORMS, normalizeUsername, validatePublicationMapping } from "./content-attribution.mjs";
+import { configuredLanguages } from "./language-context.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ledgerLanguages = (root) => (fs.existsSync(path.join(root, "content", "languages.json")) ? configuredLanguages(root) : configuredLanguages());
 export const LEDGER_PATH = "content/feedback/publications.json";
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8"));
@@ -33,7 +35,7 @@ const tryJson = (file) => { try { return readJson(file); } catch { return null; 
  * Do not interpret absence in the ledger as a fresh provider readback. */
 const protectedReviewStage=stage=>/approved|published|scheduled|publishing|publication-(?:processing|partial|failed)/i.test(stage??"")&&stage!=="rendered-pending-owner-approval";
 export function assertUnpostedComparison({root=ROOT,reviewRoot,id,language}) {
-  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id??"")||!["ru","tg"].includes(language)||!reviewRoot)
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id??"")||!ledgerLanguages(root).includes(language)||!reviewRoot)
     throw Error("Invalid motion comparison publication identity");
   const registry=readJson(path.join(root,LEDGER_PATH));
   if(registry.schemaVersion!==1||!Array.isArray(registry.records))
@@ -72,7 +74,7 @@ export function assertUnpostedComparison({root=ROOT,reviewRoot,id,language}) {
  * Explicit manual source edits remain a separate workflow. */
 export function assertReviewMediaMutable({root=ROOT,reviewRoot,id,language,platform=null}){
   if(platform!=="tiktok")return assertUnpostedComparison({root,reviewRoot,id,language});
-  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id??"")||!["ru","tg"].includes(language)||!reviewRoot)
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id??"")||!ledgerLanguages(root).includes(language)||!reviewRoot)
     throw Error("Invalid separate review media identity");
   const registry=readJson(path.join(root,LEDGER_PATH));
   if(registry.schemaVersion!==1||!Array.isArray(registry.records))throw Error("Invalid publication ledger");
@@ -151,13 +153,13 @@ export function publicationPackages(root = ROOT) {
     if(id==="promos"){
       const promos=path.join(review,id);
       for(const promo of fs.readdirSync(promos,{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name).sort())
-        for(const language of ["ru","tg"]){
+        for(const language of ledgerLanguages(root)){
           const dir=path.join(promos,promo,language);
           if(fs.existsSync(path.join(dir,"publications.json")))out.push(dir);
         }
       continue;
     }
-    for (const sub of ["", "tg"]) {
+    for (const sub of ledgerLanguages(root).map(l => (l === "ru" ? "" : l))) {
       const dir = path.join(review, id, sub);
       if (fs.existsSync(path.join(dir, "publications.json"))) out.push(dir);
     }

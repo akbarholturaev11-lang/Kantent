@@ -5,7 +5,7 @@ import {validateExpertReservation} from "./expert-schedule.mjs";
 import {assertExpertSource,assertExpertEditorialReady} from "./expert-source.mjs";
 import {sourceHash} from "./content-attribution.mjs";
 import {assertUnpostedComparison} from "./publication-ledger.mjs";
-import {readLanguages} from "./language-context.mjs";
+import {configuredLanguages, readLanguages} from "./language-context.mjs";
 
 const ID = /^expert-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -27,7 +27,7 @@ export function validateExpertFoundation(calendar, policy, source) {
       // preview approval mandatory at the existing runtime gates. Do not
       // invent blanket first-preview hashes to make the configuration valid.
       const perPublication=proof?.firstPreviewPolicy==="exact-per-publication"&&typeof proof?.firstPreviewQaPending==="boolean";
-      if(policy.productionEnabled&&!perPublication&&(!["ru","tg"].every(l=>/^[a-f0-9]{64}$/.test(proof?.firstPreviewHashes?.[l]??""))||!proof?.firstPreviewOwnerWording?.trim()))errors.push("Expert production requires both first preview hashes and owner approval, or an explicit owner-approved exact-per-publication rollout");
+      if(policy.productionEnabled&&!perPublication&&(!readLanguages().defaultProductionLanguages.every(l=>/^[a-f0-9]{64}$/.test(proof?.firstPreviewHashes?.[l]??""))||!proof?.firstPreviewOwnerWording?.trim()))errors.push("Expert production requires both first preview hashes and owner approval, or an explicit owner-approved exact-per-publication rollout");
     }
   }
   if (source?.schemaVersion !== 1 || !Array.isArray(source.items) || source.items.length < 10 || queue.items.length !== source.items.length) return [...errors, "Expert queue must include the ten original briefs and match every source item; no maximum size"];
@@ -45,7 +45,7 @@ export function validateExpertFoundation(calendar, policy, source) {
       planDays.add(plan.day);
     }
     if (brief?.editorialStatus === "topic-plan") {
-      if(i<10 || brief.ru || brief.tg) errors.push("Unexpanded Expert plan must not masquerade as localized source "+(i+1));
+      if(i<10 || brief.ru || brief.tg || brief.uz) errors.push("Unexpanded Expert plan must not masquerade as localized source "+(i+1));
       continue;
     }
     for (const locale of ["ru","tg"]) {
@@ -58,7 +58,7 @@ export function validateExpertFoundation(calendar, policy, source) {
 
 
 export function validateExpertVoiceChoice(profile, language) {
-  const locale = {ru:"ru-RU",tg:"tg-TJ"}[language];
+  const locale = readLanguages().languages[language]?.languageCode;
   if (!locale || profile?.schemaVersion !== 1 || profile.scope !== "expert" || profile.locale !== locale)
     return ["Invalid expert voice locale/scope: "+language];
   if (!["unselected","reference-received","selected-unverified","pending-owner-approval","approved"].includes(profile.status))
@@ -91,7 +91,7 @@ export function expertPreflight(calendar, policy, source, selector, languages, p
   const errors = validateExpertFoundation(calendar, policy, source);
   if (errors.length) throw Error(errors.join("; "));
   if (!calendar.expertQueue) throw Error("Expert queue is not configured");
-  if (!Array.isArray(languages) || !languages.length || languages.some(l => !["ru","tg"].includes(l))) throw Error("Invalid expert languages");
+  if (!Array.isArray(languages) || !languages.length || languages.some(l => !configuredLanguages().includes(l))) throw Error("Invalid expert languages");
   const rows = calendar.expertQueue.items;
   const automatic=selector==="today"||selector==="expert";
   const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai"}).format(now);
@@ -147,7 +147,9 @@ export async function inspectExpertEditorialEligibility(projectRoot,selector){
  const rows=selector==="expert"?originals:originals.filter(row=>row.id===selector);
  if(!rows.length)throw Error("Editorial expansion check requires expert or exact original-ten Expert ID");
  const languages=readLanguages(projectRoot);
- const localeRoots=Object.fromEntries(["ru","tg"].map(language=>{
+ const expertLocales=Object.keys(languages.languages);
+ const defaultLocales=new Set(languages.defaultProductionLanguages);
+ const localeRoots=Object.fromEntries(expertLocales.map(language=>{
    const relative=languages.languages[language]?.contentRoot;
    const content=path.resolve(projectRoot,"content"),target=path.resolve(projectRoot,relative??"");
    if(language==="ru"?target!==content:!target.startsWith(path.join(content,"locales")+path.sep))
@@ -155,8 +157,13 @@ export async function inspectExpertEditorialEligibility(projectRoot,selector){
    return [language,path.relative(projectRoot,target)];
  }));
  const profiles={};
- for(const language of ["ru","tg"]){
-   profiles[language]=await read(path.join(localeRoots[language],"expert-voice-profile.json"));
+ for(const language of expertLocales){
+   try{
+     profiles[language]=await read(path.join(localeRoots[language],"expert-voice-profile.json"));
+   }catch(error){
+     if(error.code==="ENOENT"&&!defaultLocales.has(language))continue;
+     throw error;
+   }
    const errors=validateExpertVoiceChoice(profiles[language],language);
    if(errors.length)throw Error(errors.join("; "));
  }
@@ -166,35 +173,41 @@ export async function inspectExpertEditorialEligibility(projectRoot,selector){
    const brief=source.items.find(b=>b.id===id);
    if(row.status!=="queued"||row.date!==null||row.reservation)reasons.push("Existing Expert reservation");
    const ru=await read(path.join(localeRoots.ru,"episodes",id+".json"));
-   const tg=await read(path.join(localeRoots.tg,"episodes",id+".json"));
-   for(const [language,episode] of [["ru",ru],["tg",tg]]){
+   const localizedSources=[["ru",ru]];
+   for(const language of expertLocales){
+     if(language==="ru")continue;
+     try{localizedSources.push([language,await read(path.join(localeRoots[language],"episodes",id+".json"))]);}
+     catch(error){if(error.code!=="ENOENT"||defaultLocales.has(language))throw error;}
+   }
+   for(const [language,episode] of localizedSources){
      assertExpertSource(episode,row,brief,language,ru);
      assertExpertEditorialReady(episode);
      if(episode.publishingStatus!=="draft"||episode.audioSrc||episode.audioSha256||episode.voiceTextHash||episode.captions?.length)
        reasons.push(language+": protected source media/status");
-     if(profiles[language].sampleEpisodeId===id)reasons.push(language+": designated Expert voice sample");
-     const reviewRoot=path.join(projectRoot,"review",id,...(language==="tg"?["tg"]:[]));
+     if(profiles[language]?.sampleEpisodeId===id)reasons.push(language+": designated Expert voice sample");
+     const reviewRoot=path.join(projectRoot,"review",id,...(language==="ru"?[]:[language]));
      try{assertUnpostedComparison({root:projectRoot,reviewRoot,id,language});}
      catch(error){reasons.push(language+": "+error.message);}
    }
-   const protectedPaths=["review/"+id,"public/generated/"+id,"public/generated/tg/"+id,"public/lesson-art/"+id,
-     "review/sound-design-tests/"+id,"review/motion-kit-tests/"+id];
+   const protectedPaths=["review/"+id,"public/generated/"+id,"public/lesson-art/"+id,
+     "review/sound-design-tests/"+id,"review/motion-kit-tests/"+id,
+     ...expertLocales.filter(l=>l!=="ru").map(l=>"public/generated/"+l+"/"+id)];
    for(const relative of protectedPaths){
      try{await fs.lstat(path.join(projectRoot,relative));reasons.push("Existing local artifact path: "+relative);}
      catch(error){if(error.code!=="ENOENT")throw error;}
    }
    const comparisonDir=path.join(projectRoot,"review",".professional-motion-v2");
-   try{if((await fs.readdir(comparisonDir)).some(name=>name.startsWith(id+"-ru-")||name.startsWith(id+"-tg-")))
+   try{if((await fs.readdir(comparisonDir)).some(name=>expertLocales.some(l=>name.startsWith(id+"-"+l+"-"))))
      reasons.push("Existing isolated motion comparison");}
    catch(error){if(error.code!=="ENOENT")throw error;}
    const manifest=await read("content/lesson-art/"+id+".json");
    const paths=episode=>episode.scenes.flatMap(scene=>scene.expertShots.map(shot=>shot.assetPath));
    const authored=paths(ru),expected=manifest.assets?.map(asset=>"lesson-art/"+id+"/"+asset.name+".jpg")??[];
-   if(manifest.episodeId!==id||JSON.stringify(authored)!==JSON.stringify(paths(tg))||
+   if(manifest.episodeId!==id||localizedSources.some(([,ep])=>JSON.stringify(authored)!==JSON.stringify(paths(ep)))||
       new Set(authored).size!==authored.length||expected.length!==authored.length||
-      authored.some(asset=>!expected.includes(asset)))throw Error("Expert RU/TJ shared art manifest mismatch: "+id);
+      authored.some(asset=>!expected.includes(asset)))throw Error("Expert shared art manifest mismatch: "+id);
    results.push({id,status:reasons.length?"blocked":"no-local-protection-found",reasons,
-     sourceHashes:{ru:sourceHash(ru),tg:sourceHash(tg),manifest:sourceHash(manifest),brief:sourceHash(brief)}});
+     sourceHashes:{...Object.fromEntries(localizedSources.map(([language,ep])=>[language,sourceHash(ep)])),manifest:sourceHash(manifest),brief:sourceHash(brief)}});
  }
  return {mode:"READ_ONLY_EDITORIAL_PREFLIGHT",scope:"Only the actual checked-out filesystem; an empty CI/cloud checkout is NOT the owner's media state",
    requiresMediaOwningCheckout:true,requiresFreshCheckImmediatelyBeforeEditing:true,
