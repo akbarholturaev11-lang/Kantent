@@ -18,4 +18,4 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: node --test hsk-tu-vous/scripts/social-inbox-probe.test.mjs hsk-tu-vous/scripts/social-inbox-reader.test.mjs hsk-tu-vous/scripts/social-inbox-intent.test.mjs hsk-tu-vous/scripts/social-inbox-state.test.mjs hsk-tu-vous/scripts/social-inbox-reminder.test.mjs hsk-tu-vous/scripts/social-inbox-dry-run.test.mjs
+      - run: node --test hsk-tu-vous/scripts/social-inbox-probe.test.mjs hsk-tu-vous/scripts/social-inbox-reader.test.mjs hsk-tu-vous/scripts/social-inbox-intent.test.mjs hsk-tu-vous/scripts/social-inbox-state.test.mjs hsk-tu-vous/scripts/social-inbox-reminder.test.mjs hsk-tu-vous/scripts/social-inbox-dry-run.test.mjs hsk-tu-vous/scripts/social-inbox-feedback.test.mjs
