@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox — owner correction: autonomous only (2026-12-10)
+- No operator connection, alerts, forwarding or manual approval queue for social. Existing Telegram Support unchanged. Support #34 `4f1b3593` memory/owner guard CI green; `80efc0b7` autonomous self-service drafts for private/unverifiable cases and ordinary AI technical complaints. No operator code committed. Keep anti-duplicate/owner collision protection; no forced sends on unsupported/unsafe or opted-out cases. No production deploy. [Canonical plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
+
+
 ### Social Inbox S4a — shared Support AI draft adapter (2026-12-10)
 - Support #34 `a83d157d` adds shared Support Gemma/R2 prompt and decision adapter, language detection, template fast path, sensitive-input review and isolated daily free-only reservation candidate. Eight tests added; CI verify separately. Actual account-wide free allowance proof missing, runtime not wired, no paid fallback. Next: human pause/context/alerts, trusted usage, exact event execution and recovery, live controlled proof. No production changes. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
 
