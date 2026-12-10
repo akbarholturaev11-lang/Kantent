@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox — composed execution candidate (2026-12-10)
+- Support #34 `b56e4d6b` composes exact GET → Support draft → D1 → V2 POST → independent receipt, six synthetic integration tests. Draft reused and fresh source/lease/policy required. Default off, no actual Worker invocation/policy proof/recipient resolver, operator delivery or live writes. CI run 48555391747 verify separately. Next trusted policy/lease integration and selective operator delivery. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
+
+
 ### Social Inbox — latest owner correction: selective operator notification (2026-12-10)
 - Operator notification restored only for price/objections, technical issues and private payment/account checks; AI answers independently. No routine approval queue, no sensitive-data forwarding. Support #34 `55eb5151` category intent only; private Telegram delivery, dedupe and runtime wiring remain pending. This supersedes autonomous-only rule below. No production change. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
 
