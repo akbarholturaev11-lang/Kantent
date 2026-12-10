@@ -271,7 +271,7 @@
       "destinationVerified": false,
       "automationVerified": null,
       "publishingAuthorized": true,
-      "notes": "Localized Uzbek template matching owner's 2026-12-07 pointer CTA format. Publication remains blocked until verified Uzbek account is linked in publication-destinations.json.",
+      "notes": "Localized Uzbek template matching owner's 2026-12-07 pointer CTA format. Account linked in publication-destinations.json (read-only verification 2026-12-10); profile link destination and real approved publication still require verification.",
       "sceneTemplate": {
         "id": "cta",
         "kind": "cta",
@@ -467,7 +467,7 @@
       "automationVerified": null,
       "publishingAuthorized": true,
       "canonicalRussian": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
-      "notes": "Uzbek TikTok CTA per owner 2026-11-19 rule; publication blocked until Uzbek TikTok account is linked in publication-destinations.json.",
+      "notes": "Uzbek TikTok CTA per owner 2026-11-19 rule; account linked in publication-destinations.json (read-only verification 2026-12-10); exact preview, real account readback and publication receipt still required.",
       "sceneTemplate": {
         "id": "cta",
         "kind": "cta",

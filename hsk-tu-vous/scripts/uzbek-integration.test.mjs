@@ -38,7 +38,7 @@ import { resolveExpertCandidate } from "./expert-voice.mjs";
 import { assertExpertSource, expertSourceIdentity } from "./expert-source.mjs";
 import { compileExpertShots, EXPERT_STYLE } from "./expert-presentation.mjs";
 import { splitExpertLanguages, inspectExpertWeeklyReadiness } from "./today-formats.mjs";
-import { enabledVideoPlatforms, reviewVideoPlatforms, zernioTargetAccount, assertZernioPublishingAuthorized } from "./video-credentials.mjs";
+import { enabledVideoPlatforms, reviewVideoPlatforms, zernioTargetAccount, assertZernioPublishingAuthorized, zernioRoute, credentialReadiness } from "./video-credentials.mjs";
 import { validateApprovedIntent } from "./zernio-publication-core.mjs";
 import { sourceHash } from "./content-attribution.mjs";
 import { createServer } from "./mcp-server.mjs";
@@ -217,7 +217,7 @@ test("All 4 Uzbek content formats (lesson, ad, series-part, expert) plan and exp
     };
     const { episodes: seriesExports, registrations } = prepareExportEpisodes(seriesEpisode, uzLab);
     assert.equal(registrations.length, 0);
-    assert.deepEqual(Object.keys(seriesExports), ["instagram", "youtube", "tiktok", "facebook"]);
+    assert.deepEqual(Object.keys(seriesExports), ["instagram", "tiktok"]);
 
     // Format 4: Expert (Fish Audio Uz 2 selected-unverified on UZ, TJ paused while unselected)
     const split = splitExpertLanguages(PROJECT_ROOT, ["ru", "uz", "tg"]);
@@ -268,10 +268,32 @@ test("All 4 Uzbek content formats (lesson, ad, series-part, expert) plan and exp
   });
 });
 
-test("Uzbek publication routes stay fail-closed until accounts are authorized, and MCP exposes uz", async () => {
-  assert.deepEqual(enabledVideoPlatforms("uz"), []);
-  assert.deepEqual(reviewVideoPlatforms("uz"), ["instagram", "youtube", "tiktok", "facebook"]);
-  for (const platform of ["instagram", "youtube", "tiktok", "facebook", "threads"]) {
+test("Only exact Uzbek Instagram/TikTok routes are authorized; other targets fail closed, and MCP exposes uz", async () => {
+  assert.deepEqual(enabledVideoPlatforms("uz"), ["instagram", "tiktok"]);
+  assert.deepEqual(reviewVideoPlatforms("uz"), ["instagram", "tiktok"]);
+  const map=JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT,"content/publication-destinations.json"),"utf8"));
+  const env={ZERNIO_UZ_INSTAGRAM_TIKTOK_API_KEY:"fixture-uz-secret"};
+  const ids={"instagram":"6b1a511951d03445f9fe0cc4","tiktok":"6b1a4b7460ecbd4e0e077dff"};
+  for (const [platform,id] of Object.entries(ids)) {
+    const target=zernioTargetAccount("uz",platform,{},id);
+    assert.equal(target.accountId,id);
+    assert.equal(target.expectedUsername,"@hskai.uz");
+    assert.equal(target.credentialGroup,"uz-instagram-tiktok");
+    assert.equal(zernioRoute("uz",env,platform).secretName,"ZERNIO_UZ_INSTAGRAM_TIKTOK_API_KEY");
+    assert.doesNotThrow(()=>assertZernioPublishingAuthorized("uz",platform,id));
+    assert.equal(map.videoDestinations.uz.platforms[platform].weeklyStandingApproval,false);
+    assert.throws(()=>zernioRoute("uz",{ZERNIO_RU_API_KEY:"ru",ZERNIO_TG_API_KEY:"tg"},platform),/No Zernio API key/);
+    assert.throws(()=>zernioRoute("ru",env,platform),/No Zernio API key/);
+    assert.throws(()=>zernioRoute("tg",env,platform),/No Zernio API key/);
+    assert.throws(()=>zernioTargetAccount("uz",platform,{},map.videoDestinations.ru.platforms[platform].verifiedAccountId),/exactly match/);
+    assert.throws(()=>zernioTargetAccount("uz",platform,{[target.variable]:map.videoDestinations.tg.platforms[platform].verifiedAccountId}),/conflicts/);
+    const raw={runId:1234567,language:"uz",platform,mode:"now",accountId:id,videoSha256:"a".repeat(64),postSha256:"b".repeat(64),content:"Xitoy tilini o‘rganing",confirmation:"APPROVE_EXACT_VIDEO_AND_PUBLISH_NOW",shareToFeed:true,isAiGenerated:true,tiktokSettings:{privacy_level:"PUBLIC_TO_EVERYONE",allow_comment:true,allow_duet:false,allow_stitch:false,content_preview_confirmed:true,express_consent_given:true,video_made_with_ai:true,commercialContentType:"none"}};
+    assert.equal(validateApprovedIntent(raw,env).target.accountId,id);
+    assert.throws(()=>validateApprovedIntent({...raw,confirmation:""},env),/consent/);
+  }
+  assert.deepEqual(credentialReadiness(env).zernio.groups["uz-instagram-tiktok"],["ZERNIO_UZ_INSTAGRAM_TIKTOK_API_KEY"]);
+  assert.doesNotMatch(JSON.stringify(credentialReadiness(env)),/fixture-uz-secret/);
+  for (const platform of ["youtube", "facebook", "threads"]) {
     assert.throws(() => zernioTargetAccount("uz", platform), /not an owner-authorized/);
     assert.throws(() => assertZernioPublishingAuthorized("uz", platform), /publishing is disabled/);
   }

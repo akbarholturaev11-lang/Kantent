@@ -86,13 +86,14 @@
       "language": "Uzbek",
       "platforms": {
         "instagram": {
-          "account": null,
-          "ownerAuthorized": false,
-          "zernioPublishingAuthorized": false,
+          "account": "@hskai.uz",
+          "ownerAuthorized": true,
+          "zernioPublishingAuthorized": true,
           "reviewEnabled": true,
-          "verifiedAccountId": null,
-          "credentialGroup": null,
-          "notes": "Pending owner-supplied verified Uzbek Instagram account and Zernio connection; local review packaging enabled, publishing fail-closed."
+          "verifiedAccountId": "6b1a511951d03445f9fe0cc4",
+          "credentialGroup": "uz-instagram-tiktok",
+          "notes": "Exact connected Uzbek account and GitHub Actions credential verified by read-only run 48495210606 (2026-12-10). Exact owner-approved preview and fresh live readback are mandatory; no weekly standing approval, automatic news, or inherited RU/TJ/Expert secondary permission. Real publication receipt and full voice acceptance remain pending.",
+          "weeklyStandingApproval": false
         },
         "youtube": {
           "account": null,
@@ -104,13 +105,14 @@
           "notes": "Pending owner-supplied verified Uzbek YouTube account and Zernio connection; local review packaging enabled, publishing fail-closed."
         },
         "tiktok": {
-          "account": null,
-          "ownerAuthorized": false,
-          "zernioPublishingAuthorized": false,
+          "account": "@hskai.uz",
+          "ownerAuthorized": true,
+          "zernioPublishingAuthorized": true,
           "reviewEnabled": true,
-          "verifiedAccountId": null,
-          "credentialGroup": null,
-          "notes": "Pending owner-supplied verified Uzbek TikTok account and Zernio connection; local review packaging enabled, publishing fail-closed."
+          "verifiedAccountId": "6b1a4b7460ecbd4e0e077dff",
+          "credentialGroup": "uz-instagram-tiktok",
+          "notes": "Exact connected Uzbek account and GitHub Actions credential verified by read-only run 48495210606 (2026-12-10). Exact owner-approved preview and fresh live readback are mandatory; no weekly standing approval, automatic news, or inherited RU/TJ/Expert secondary permission. Real publication receipt and full voice acceptance remain pending.",
+          "weeklyStandingApproval": false
         },
         "facebook": {
           "account": null,
