@@ -1,4 +1,5 @@
 import test from "node:test";
+import fs from "node:fs";
 import assert from "node:assert/strict";
 import {
   GEMINI_SECRET_NAMES, geminiKeySlots, requireGeminiKeySlots,
@@ -204,4 +205,27 @@ test("verified secondary account routes are enabled independently of normal dest
   assert.notEqual(zernioTargetAccount("ru",platform,{}).accountId,id);
  }
  assert.throws(()=>zernioTargetAccount("tg","instagram",{},"6b145c28edc5856a8dab2afe"));
+});
+
+
+test("Uzbek connection is isolated and staged; it cannot publish or reuse RU/TJ credentials",()=>{
+ const destinations=JSON.parse(fs.readFileSync(new URL("../content/publication-destinations.json",import.meta.url),"utf8"));
+ const staged=destinations.pendingVideoConnections.uz;
+ assert.equal(staged.credentialGroup,"uz-primary");
+ assert.equal(staged.secretName,"ZERNIO_UZ_API_KEY");
+ assert.equal(staged.platforms.instagram.verifiedAccountId,"6b1a511951d03445f9fe0cc4");
+ assert.equal(staged.platforms.tiktok.verifiedAccountId,"6b1a4b7460ecbd4e0e077dff");
+ assert.equal(staged.productionEnabled,false);
+ assert.equal(staged.githubCredentialVerified,false);
+ assert.equal(destinations.videoDestinations.uz,undefined);
+ const env={ZERNIO_UZ_API_KEY:"fixture-uz-secret"};
+ assert.deepEqual(credentialReadiness(env).zernio.groups["uz-primary"],["ZERNIO_UZ_API_KEY"]);
+ assert.doesNotMatch(JSON.stringify(credentialReadiness(env)),/fixture-uz-secret/);
+ for(const platform of ["instagram","tiktok"]){
+  assert.throws(()=>assertZernioPublishingAuthorized("uz",platform));
+  assert.throws(()=>zernioRoute("uz",env,platform));
+  assert.throws(()=>zernioRoute("ru",env,platform),/No Zernio API key/);
+  assert.throws(()=>zernioRoute("tg",env,platform),/No Zernio API key/);
+ }
+ assert.throws(()=>enabledVideoPlatforms("uz"));
 });
