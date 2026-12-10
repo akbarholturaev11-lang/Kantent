@@ -39,3 +39,12 @@ export function assertReusableVoiceMetadata(metadata, profile) {
     throw new Error("Saved audio language, model or voice profile does not match the active approved profile.");
   }
 }
+
+/** Authorize one existing Uzbek lesson audition; never approve a voice or publish. */
+export function authorizeUzbekPrimarySample(profile, episode, {ttsModel,ownerWording,now=new Date().toISOString()}={}) {
+  const evidence=profile?.capabilityEvidence, choice=profile?.auditionSelection;
+  if(profile?.locale!=="uz-UZ"||profile.status!=="selected-unverified"||profile.provider!=="openrouter-fish-audio"||profile.transport!=="openrouter"||profile.transcriptionModel!=="whisper-large-v3-turbo"||profile.ttsModel!==ttsModel||!ttsModel?.endsWith(":free")||profile.modelDecisionRequired||choice?.selectedBy!=="owner"||!choice.ownerWording?.trim()||!evidence?.source?.trim()||!evidence.finding?.trim()||!Number.isFinite(Date.parse(evidence.checkedOn))||profile.licenseEvidence?.status!=="owner-confirmed-public-openrouter-free"||!ownerWording?.trim()||!Number.isFinite(Date.parse(now)))throw Error("Exact verified Uzbek voice choice, free model and actual owner sample authorization are required");
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(episode?.id??"")||episode.languageCode!==profile.locale||episode.contentIdentity?.type!=="lesson"||episode.contentIdentity?.id!==episode.id||episode.contentIdentity?.language!=="uz")throw Error("The designated sample must be an existing localized Uzbek lesson");
+  if(profile.sampleEpisodeId||profile.sampleAudio||profile.sampleCaptions||profile.approval)throw Error("A previous sample or approval exists; do not overwrite it");
+  return {...profile,status:"pending-owner-approval",sampleEpisodeId:episode.id,sampleAuthorization:{approvedBy:"owner",approvedAt:now,ownerWording,episodeId:episode.id,voiceName:profile.voiceName,ttsModel:profile.ttsModel}};
+}

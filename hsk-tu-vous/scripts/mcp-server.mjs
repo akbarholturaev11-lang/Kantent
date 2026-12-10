@@ -40,6 +40,8 @@ import {recordExpertVoiceChoice,authorizeExpertAudition,verifyExpertAudition,app
 import { verifiedPublishedRecords, confirmedPublishedIds, confirmedPublishedFor } from "./published-evidence.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
 import { hasCurrentImportedVoice } from "./voice-import-state.mjs";
+import { authorizeUzbekPrimarySample } from "./voice-language.mjs";
+import { sha256 } from "./voice-checkpoint.mjs";
 import { activeLanguage, configuredLanguages, languageSettings, languageEnvironment, withLanguage, assertEpisodeLanguage } from "./language-context.mjs";
 import { requestedLanguages, prepareLanguagePackages, prepareInstagramKeywordReview } from "./bilingual-production.mjs";
 import { confirmedPublishedInAllLanguages } from "./published-evidence.mjs";
@@ -115,7 +117,8 @@ export const createServer = () => {
   // and promo planning own their full configured language set below.
   const registerTool = server.registerTool.bind(server);
   server.registerTool = (name, config, handler) => {
-    if (["prepare_video_for_date", "prepare_today_video", "get_promo_plan", "get_weekly_content_plan"].includes(name))
+    // Explicit language handlers already own their scope; do not strip their required language.
+    if (["prepare_video_for_date", "prepare_today_video", "get_promo_plan", "get_weekly_content_plan"].includes(name) || Object.hasOwn(config.inputSchema.shape ?? {}, "language"))
       return registerTool(name, config, handler);
     return registerTool(name, {
       ...config,
@@ -599,8 +602,13 @@ export const createServer = () => {
           throw new Error("Путь к пробным субтитрам выходит за пределы проекта.");
         await fs.access(sampleCaptionsPath);
         const approvedAt = new Date().toISOString();
+        const sampleHashes=profile.locale==="uz-UZ"?{
+          audioSha256:sha256(await fs.readFile(samplePath)),
+          captionsSha256:sha256(await fs.readFile(sampleCaptionsPath)),
+        }:null;
+        if(sampleHashes&&(sampleMetadata.transcriptionTransport!=="whisper"||sampleMetadata.transcriptMismatchCount||!(sampleMetadata.captionWordCount>0)||sampleMetadata.mp3Sha256!==sampleHashes.audioSha256||sampleMetadata.captionsSha256!==sampleHashes.captionsSha256||profile.sampleAudioSha256!==sampleHashes.audioSha256||profile.sampleCaptionsSha256!==sampleHashes.captionsSha256))throw Error("Uzbek approval requires the exact preserved Whisper-aligned MP3/VTT hashes.");
         profile.status = "approved";
-        profile.approval = { approvedAt, approvedBy: "owner" };
+        profile.approval = { approvedAt, approvedBy: "owner", ...(sampleHashes??{}) };
         await writeJson(languageSettings().voiceProfilePath, profile);
         return {
           profile,
@@ -614,11 +622,18 @@ export const createServer = () => {
     "approve_voice_model_for_sample",
     {
       title: "Approve the configured voice model for one sample",
-      description: "Only after the owner's explicit model decision, authorize the configured pending locale model for its designated sample. This does not approve the series voice or publication.",
-      inputSchema: z.object({ confirmation: z.literal("Tasdiqlayman"), ttsModel: z.string().min(1) }),
+      description: "Only after the owner's explicit model decision, authorize the configured pending locale model for its designated sample. For a selected Uzbek primary voice, pass an existing localized lesson episodeId and actual ownerWording. This does not approve the series voice or publication.",
+      inputSchema: z.object({ confirmation: z.literal("Tasdiqlayman"), ttsModel: z.string().min(1), episodeId: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(), ownerWording: z.string().min(1).optional() }),
     },
-    async ({ ttsModel }) => withToolErrors(async () => {
+    async ({ ttsModel, episodeId, ownerWording }) => withToolErrors(async () => {
       const profile = await readVoiceProfile();
+      if(profile.locale==="uz-UZ" && profile.status==="selected-unverified") {
+        if(!episodeId||!ownerWording?.trim())throw Error("Authorize exactly one existing Uzbek lesson sample with the owner’s actual wording.");
+        const {episode}=await getEpisode(episodeId,{seed:false});
+        const next=authorizeUzbekPrimarySample(profile,episode,{ttsModel,ownerWording});
+        await writeJson(languageSettings().voiceProfilePath,next);
+        return {profile:next,nextAction:"Generate only this localized sample on the local Whisper host; show its exact MP3 and VTT before series approval."};
+      }
       if (profile.status !== "pending-owner-approval" || !profile.modelDecisionRequired || profile.ttsModel !== ttsModel)
         throw new Error("The pending profile and exact model must match the owner's decision.");
       profile.modelDecisionRequired = false;
@@ -909,8 +924,8 @@ export const createServer = () => {
       withToolErrors(async () => {
         const { item, episode } = await currentEpisode(date);
         const voiceProfile = await requireApprovedVoiceProfile(item.id);
-        if (voiceProfile.provider !== "gemini-api")
-          throw new Error("Faol ovoz profili Gemini API emas.");
+        if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.locale==="uz-UZ"&&voiceProfile.provider==="openrouter-fish-audio"))
+          throw new Error("Faol ovoz profili ruxsat etilgan import provayderiga mos emas.");
         const { item: runItem } = await ensureRunCopy(date);
         const result = await runScript(
           "import-voice.mjs",

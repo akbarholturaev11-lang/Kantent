@@ -14,7 +14,7 @@ import { buildRecoveryPlan, selectRecoveredBlocks, mergeRecoveredBlocks, dedupeS
 import { createContinuousTtsChunks } from "./continuous-tts-plan.mjs";
 import { saveCtaVoice, extractCtaWav, findCtaVoiceForTake } from "./cta-voice-cache.mjs";
 import { offsetAnnotations, parseSilences, planSttWindows, windowsTouching } from "./stt-windows.mjs";
-import { shouldUseWhisperStt, transcribeWithWhisper, whisperLanguageCode } from "./whisper-stt.mjs";
+import { resolveVoiceTranscriptionTransport, transcribeWithWhisper, whisperLanguageCode } from "./whisper-stt.mjs";
 import { redactCredentials, requireGeminiKeySlots, withGeminiKeyFailover } from "./video-credentials.mjs";
 import {
   resolveVoiceApi, requireOpenRouterKey, synthesizeOpenRouterWav,
@@ -120,6 +120,7 @@ async function loadVoiceEnvironment(profile) {
   }
   const apiProvider = profile?.transport ? profile.transport : resolveVoiceApi(process.env);
   assertExpertTransport(profile, apiProvider);
+  const transcriptionTransport=resolveVoiceTranscriptionTransport({locale:profile.locale,apiProvider});
   let apiKey;
   let credentialState = null;
   if (apiProvider === "openrouter") {
@@ -140,7 +141,7 @@ async function loadVoiceEnvironment(profile) {
     apiProvider, apiKey, credentialState,
     openRouterBackupKey: backupKey,
     ttsTransport: apiProvider,
-    transcriptionTransport: shouldUseWhisperStt({ locale: profile.locale }) ? "whisper" : apiProvider,
+    transcriptionTransport,
     fallbackEvents: [],
     completedTtsChunks: 0,
     ttsRequestCount: 0,
@@ -1916,8 +1917,8 @@ if (RESUME_FOLDER_NAME) {
   // transport first again (a spent Direct daily quota resets); it may fall
   // back again on its own 429/5xx. Real TG one-take 2026-11-08: Tajik STT on
   // the backup was far noisier than Direct with tg-TJ + Mandarin hints.
-  const useWhisperStt = shouldUseWhisperStt({ locale: voiceProfile.locale });
-  config.transcriptionTransport = useWhisperStt ? "whisper" : config.apiProvider;
+  config.transcriptionTransport = resolveVoiceTranscriptionTransport({locale:voiceProfile.locale,apiProvider:config.apiProvider});
+  const useWhisperStt = config.transcriptionTransport==="whisper";
   config.fallbackEvents = Array.isArray(metadata.fallbackEvents) ? metadata.fallbackEvents : [];
   if (config.apiProvider === "gemini-direct" && !config.openRouterBackupKey &&
       config.ttsTransport === "openrouter") {
@@ -2788,8 +2789,12 @@ try {
     metadata.status = "ready-for-owner-audition";
     voiceProfile.sampleAudio = path.relative(PROJECT_ROOT, mp3Path);
     voiceProfile.sampleCaptions = path.relative(PROJECT_ROOT, path.join(outputDir, "captions.vtt"));
-    if(voiceProfile.scope==="expert"){
+    if(voiceProfile.scope==="expert"||voiceProfile.locale==="uz-UZ"){
       metadata.captionsSha256=sha256(await fs.readFile(path.join(outputDir,"captions.vtt")));
+      if(voiceProfile.scope!=="expert"){
+        voiceProfile.sampleAudioSha256=metadata.mp3Sha256;
+        voiceProfile.sampleCaptionsSha256=metadata.captionsSha256;
+      }
       await persistMetadata();
       await persistCheckpoint();
     }

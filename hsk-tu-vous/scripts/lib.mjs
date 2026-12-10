@@ -125,6 +125,7 @@ export async function requireApprovedVoiceProfile(
     profile.status === "pending-owner-approval" &&
     profile.sampleEpisodeId === episodeId
   ) {
+    if(profile.locale==="uz-UZ"&&(profile.sampleAuthorization?.approvedBy!=="owner"||profile.sampleAuthorization.episodeId!==episodeId||profile.sampleAuthorization.voiceName!==profile.voiceName||profile.sampleAuthorization.ttsModel!==profile.ttsModel||!profile.sampleAuthorization.ownerWording?.trim()||!Number.isFinite(Date.parse(profile.sampleAuthorization.approvedAt))))throw Error("Uzbek designated sample needs its exact owner authorization.");
     return profile;
   }
   if (profile.auditionApproval?.approvedBy === "owner")

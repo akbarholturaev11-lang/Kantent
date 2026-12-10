@@ -28,8 +28,8 @@ import { readCtaLab, validateCtaEpisode, pointerRoute } from "./cta-lab.mjs";
 import { getPlatformCtaStatus, validatePlatformCtaConfig } from "./platform-cta.mjs";
 import { seriesPartWithoutCta, seriesPartEndLine } from "./cta-endings.mjs";
 import { prepareExportEpisodes } from "./platform-exports.mjs";
-import { normalizeVoiceToken, voiceTranscriptionLanguages } from "./voice-language.mjs";
-import { shouldUseWhisperStt, whisperLanguageCode } from "./whisper-stt.mjs";
+import { normalizeVoiceToken, voiceTranscriptionLanguages, authorizeUzbekPrimarySample } from "./voice-language.mjs";
+import { shouldUseWhisperStt, whisperLanguageCode, resolveVoiceTranscriptionTransport } from "./whisper-stt.mjs";
 import { alignSpokenTokens, buildHanziReadings, createSpokenMatcher, uzbekSpellingFold } from "./spoken-token-match.mjs";
 import { timedNearMiss } from "./gemini-word-recovery.mjs";
 import { normToken, findCue } from "./live-event-plan.mjs";
@@ -329,7 +329,36 @@ test("Only exact Uzbek Instagram/TikTok routes are authorized; other targets fai
     const uzVoice = await tools.get_voice_profile.handler({ language: "uz" });
     assert.equal(uzVoice.structuredContent.profile.locale, "uz-UZ");
     assert.equal(uzVoice.structuredContent.profile.status, "selected-unverified");
+    const denied=await tools.get_expert_voice_sample.handler({language:"uz"});
+    assert.equal(denied.isError,true);
+    assert.match(denied.content[0].text,/Expert voice is not approved/);
+    assert.equal(tools.get_expert_voice_sample.inputSchema.safeParse({}).success,false);
+    const notAuthorized=await tools.approve_voice_model_for_sample.handler({language:"uz",confirmation:"Tasdiqlayman",ttsModel:uzVoice.structuredContent.profile.ttsModel});
+    assert.equal(notAuthorized.isError,true);
+    assert.match(notAuthorized.content[0].text,/exactly one existing Uzbek lesson/);
   } finally {
     await server.close();
   }
+});
+
+
+test("Uzbek audition is one exact localized lesson, never voice approval or a paid fallback", async()=>{
+ const profile=await withLanguage("uz",()=>readVoiceProfile());
+ const episode={id:"uz-sample",languageCode:"uz-UZ",contentIdentity:{id:"uz-sample",type:"lesson",language:"uz"}};
+ const input={ttsModel:profile.ttsModel,ownerWording:"fixture explicit sample approval",now:"2026-12-10T00:00:00Z"};
+ const next=authorizeUzbekPrimarySample(profile,episode,input);
+ assert.equal(profile.status,"selected-unverified");
+ assert.equal(next.status,"pending-owner-approval");
+ assert.equal(next.sampleEpisodeId,episode.id);
+ assert.equal(next.sampleAuthorization.voiceName,profile.voiceName);
+ assert.equal(next.approval,undefined);
+ for(const bad of [{...episode,languageCode:"ru-RU"},{...episode,contentIdentity:{...episode.contentIdentity,type:"expert"}}, {...episode,contentIdentity:{...episode.contentIdentity,id:"other"}}])assert.throws(()=>authorizeUzbekPrimarySample(profile,bad,input),/localized Uzbek lesson/);
+ assert.throws(()=>authorizeUzbekPrimarySample(profile,episode,{...input,ownerWording:""}),/actual owner sample authorization/);
+ assert.throws(()=>authorizeUzbekPrimarySample(next,episode,input),/actual owner sample authorization/);
+ const present=fileURLToPath(import.meta.url), env={HSK_AI_WHISPER_BIN:present,HSK_AI_WHISPER_MODEL:present};
+ assert.equal(resolveVoiceTranscriptionTransport({locale:"uz-UZ",apiProvider:"openrouter",env}),"whisper");
+ assert.throws(()=>resolveVoiceTranscriptionTransport({locale:"uz-UZ",apiProvider:"openrouter",env:{...env,HSK_AI_UZ_STT_PROVIDER:"gemini"}}),/No paid fallback/);
+ assert.throws(()=>resolveVoiceTranscriptionTransport({locale:"uz-UZ",apiProvider:"openrouter",env:{HSK_AI_WHISPER_BIN:"/nonexistent-whisper",HSK_AI_WHISPER_MODEL:present}}),/before TTS/);
+ assert.equal(resolveVoiceTranscriptionTransport({locale:"tg-TJ",apiProvider:"openrouter",env}),"openrouter");
+ assert.deepEqual(autopilot.publishTimes.default.uz,{localTime:"16:00",timezone:"Asia/Tashkent"});
 });
