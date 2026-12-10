@@ -1,3 +1,4 @@
+import {BRAND_LOGO} from "./shared-video-assets";
 import {AbsoluteFill, Easing, Img, interpolate, staticFile} from "remotion";
 import visual from "../content/visual-system.json";
 import {activeNarratedBeat} from "../scripts/narrated-beat-state.mjs";
@@ -80,7 +81,7 @@ export const NarratedMotionScene:React.FC<{
     const field=sceneId==="completed"?"#651C30":sceneId==="change"?"#10493E":sceneId==="contrast"?"#1C2032":"#191321";
     return <AbsoluteFill style={{overflow:"hidden",background:field,color:cream,fontFamily:"'Arial','PingFang SC',sans-serif"}}>
       <AbsoluteFill style={{background:`linear-gradient(160deg,${field},#17131D)`}}/>
-      <div style={{position:"absolute",top:visual.motion.brandTopInsetPx,left:0,right:0,display:"flex",justifyContent:"center",alignItems:"center",gap:14,fontSize:30,fontWeight:900,letterSpacing:".04em"}}><Img src={staticFile("branding/hsk-ai-logo-1024.png")} style={{width:42,height:42,borderRadius:12}}/>HSK <span style={{color:C.brandGold,marginLeft:-7}}>AI</span></div>
+      <div style={{position:"absolute",top:visual.motion.brandTopInsetPx,left:0,right:0,display:"flex",justifyContent:"center",alignItems:"center",gap:14,fontSize:30,fontWeight:900,letterSpacing:".04em"}}><Img src={staticFile(BRAND_LOGO)} style={{width:42,height:42,borderRadius:12}}/>HSK <span style={{color:C.brandGold,marginLeft:-7}}>AI</span></div>
     </AbsoluteFill>;
   }
   const kind=active?.kind??(sceneId==="hook"?"question":sceneId==="change"?"intention":sceneId==="contrast"?"completed-reminder":"example");
@@ -115,7 +116,7 @@ export const NarratedMotionScene:React.FC<{
       scale:interpolate(frame,[0,1500],[1,1.035],ease)}}/>
     <div style={{position:"absolute",inset:0,opacity:.055,backgroundImage:"linear-gradient(90deg,rgba(255,245,223,.35) 1px,transparent 1px)",backgroundSize:"120px 100%",translate:`${Math.sin(frame/90)*3}px 0`}}/>
     <div style={{position:"absolute",top:visual.motion.brandTopInsetPx,left:0,right:0,display:"flex",justifyContent:"center",alignItems:"center",gap:14,fontSize:30,fontWeight:900,letterSpacing:".04em"}}>
-      <Img src={staticFile("branding/hsk-ai-logo-1024.png")} style={{width:42,height:42,borderRadius:12}}/>HSK <span style={{color:C.brandGold,marginLeft:-7}}>AI</span>
+      <Img src={staticFile(BRAND_LOGO)} style={{width:42,height:42,borderRadius:12}}/>HSK <span style={{color:C.brandGold,marginLeft:-7}}>AI</span>
     </div>
     <div style={{position:"absolute",top:L.titleTopPx,left:90,right:90,fontSize:L.headlineFontPx,fontWeight:900,lineHeight:1.12,textAlign:"center",textWrap:"balance"}}>{headline}</div>
     {sceneId==="hook"?<>

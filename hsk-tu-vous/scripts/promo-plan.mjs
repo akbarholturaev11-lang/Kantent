@@ -5,6 +5,7 @@ import {validateGraphicScene} from './graphic-scene.mjs';
 import {promoArtFrame,promoNeedsRealisticArt} from './promo-production.mjs';
 import {liveEventActive,liveEventPolicy} from './live-event-plan.mjs';
 import {readLanguages,lessonSourceHash} from './language-context.mjs';
+import {scopedUiCaptureError} from './ui-capture-path.mjs';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const idPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -12,6 +13,8 @@ const text=value=>typeof value==='string' && value.trim().length>=3;
 const load=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 
 export function promoCaptureLanguageMatches(visual, language, episodeId) {
+  if ([visual.assetPath, visual.screenImage, visual.screenMotion?.previous?.screenImage]
+      .some(asset => scopedUiCaptureError(asset, language))) return false;
   return visual.uiLanguage===language ||
     (visual.uiLanguage==='zxx' && visual.languageNeutralCrop===true && visual.crop && visual.sourceUiLanguage) ||
     (visual.sharedUiOwnerApproval?.episodeId===episodeId &&

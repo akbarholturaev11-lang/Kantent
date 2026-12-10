@@ -1,3 +1,4 @@
+import {BRAND_LOGO} from "./shared-video-assets";
 import {AbsoluteFill, Easing, Img, interpolate, staticFile} from 'remotion';
 import visualSystem from '../content/visual-system.json';
 import {GraphicScene} from './GraphicScene';
@@ -81,7 +82,7 @@ export const PromoScene:React.FC<{visual:PromoVisual;frame:number;cueFrame:numbe
   {motion?.kind==='entry'&&<Img src={asset(motion.leadInPath)} style={{position:'absolute',width:'100%',height:'100%',objectFit:'cover',scale:1.055,opacity:1-entryProgress}}/>}
   {illustrated&&visual.cast?.length&&<Cast cast={visual.cast} width={1080} height={1920} frame={frame} local={local}/>}
   <div style={{position:'absolute',top:visualSystem.motion.brandTopInsetPx,left:0,width:'100%',display:'flex',justifyContent:'center',alignItems:'center',gap:14,fontSize:30,fontWeight:700,color:background?'#fff3d9':undefined,textShadow:background?'0 3px 15px rgba(0,0,0,.7)':undefined}}>
-   <Img src={staticFile('branding/hsk-ai-logo-1024.png')} style={{width:44,height:44,borderRadius:10}}/> HSK <span style={{color:visualSystem.colors.brandGold}}>AI</span>
+   <Img src={staticFile(BRAND_LOGO)} style={{width:44,height:44,borderRadius:10}}/> HSK <span style={{color:visualSystem.colors.brandGold}}>AI</span>
   </div>
   {motion&&<ScreenDevice visual={visual} motion={motion} frame={frame} cueFrame={cueFrame} durationFrames={durationFrames} motionVersion={motionVersion}/>}
   {!motion&&(motionVersion===1||visual.type!=='product-capture'||frame>=cueFrame)&&<div style={{position:'absolute',left:110,right:110,top:450,height:780,display:'flex',alignItems:'center',justifyContent:'center'}}>

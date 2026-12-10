@@ -1,3 +1,4 @@
+import {BRAND_LOGO, AI_ASSISTANT_LOGO_ROOT} from "./shared-video-assets";
 import {
   AbsoluteFill,
   Easing,
@@ -289,7 +290,7 @@ export const BoldMotionScene: React.FC<{
         }}
       >
         <Img
-          src={staticFile("branding/hsk-ai-logo-1024.png")}
+          src={staticFile(BRAND_LOGO)}
           style={{
             width: 56,
             height: 56,
@@ -362,7 +363,7 @@ export const BoldMotionScene: React.FC<{
               boxShadow: "0 24px 70px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.9)",
               display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden",
               opacity: p, scale: `${0.6 + 0.4 * p}`, translate: `0 ${(1 - p) * 40}px` }}>
-              <Img src={staticFile(`branding/ai-assistants/${name}.svg`)}
+              <Img src={staticFile(`${AI_ASSISTANT_LOGO_ROOT}/${name}.svg`)}
                 style={{ width: name === "chatgpt" ? 196 : 130, height: name === "chatgpt" ? 196 : 130, objectFit: "contain" }}/>
             </div>;
           })}
@@ -371,7 +372,7 @@ export const BoldMotionScene: React.FC<{
 
       {beat.brandLogo && (
         <Img
-          src={staticFile("branding/hsk-ai-logo-1024.png")}
+          src={staticFile(BRAND_LOGO)}
           style={{
             position: "absolute",
             zIndex: 4,

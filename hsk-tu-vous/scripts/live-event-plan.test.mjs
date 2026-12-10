@@ -241,3 +241,21 @@ test("owner cover rule: every active format (lesson, series-part, advertisement,
     assert.ok(validateLiveEventSource(typed, tooLong, policy).some((e) => e.includes("<= 24 chars")), `${kind} enforces 1-line title`);
   }
 });
+
+ test("scoped UI screens cannot cross languages or treat shared logos as app captures", () => {
+  const {episode, plan} = fixture();
+  const next = plan.scenes.next[0];
+  const crop = {x: 0, y: 0, width: 10, height: 10, sourceWidth: 10};
+  next.stage = {type: "screen", image: "promo-captures/ru/dictionary.png", crop};
+  assert.deepEqual(validateLiveEventSource(episode, plan, policy), []);
+  next.stage.image = "promo-captures/uz/dictionary.png";
+  assert.ok(validateLiveEventSource(episode, plan, policy).some(e => /UI capture language mismatch/.test(e)));
+  next.stage.image = "promo-captures/shared/hsk-ai-logo-1024.png";
+  assert.ok(validateLiveEventSource(episode, plan, policy).some(e => /Shared brand artwork/.test(e)));
+  next.stage.image = "promo-captures/ru/dictionary.png";
+  next.steps[0].set.image = "promo-captures/tg/dictionary.png";
+  assert.ok(validateLiveEventSource(episode, plan, policy).some(e => /step: UI capture language mismatch/.test(e)));
+  delete next.steps[0].set.image;
+  plan.cover.stage = {type: "phone", screen: "promo-captures/uz/dictionary.png"};
+  assert.ok(validateLiveEventSource(episode, plan, policy).some(e => /cover: UI capture language mismatch/.test(e)));
+});
