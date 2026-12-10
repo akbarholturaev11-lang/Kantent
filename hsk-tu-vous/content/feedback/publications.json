@@ -4608,14 +4608,14 @@
       "accountId": "6a411e989d9472faae10a430",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b18250427b57f3c7cb88c1d",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "17926546983456289",
+      "status": "published",
       "videoSha256": "3a55955b9840c0ad64cf300a93ab37e96a20c7d188ad0ec8acbeb6428eb636a4",
       "approvedVideoSha256": "3a55955b9840c0ad64cf300a93ab37e96a20c7d188ad0ec8acbeb6428eb636a4",
       "approvedAt": "2026-12-08T15:38:53.015Z",
       "verifiedAt": "2026-12-08T15:40:53.506Z",
       "scheduledFor": "2026-12-09T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-09T13:02:43.218Z",
       "ctaExperimentId": "shenme-vs-zenme-taxi-20261209-instagram-cta-v3",
       "postPreviewSha256": "ee043ad1e88c0e7c1f56e96fd4514447b5de438a52ed51187de3522612550954",
       "coverSha256": "0a57456a4c3921cada7957914e8db3a2bbcdeee87b3c4d45394f9cb748ed1a44",
@@ -4638,8 +4638,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "4d83b0a4d08ac93d6654984e",
-        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46"
-      }
+        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts (explicit native ID, exact account/platform/permalink)",
+          "verifiedAt": "2026-12-10T02:41:34.717Z",
+          "accountId": "6a411e989d9472faae10a430",
+          "zernioPostId": "6b18250427b57f3c7cb88c1d"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/Dguo2O7iEq6/"
     },
     {
       "content": {
@@ -4653,13 +4661,13 @@
       "accountUsername": "HSK AI",
       "zernioPostId": "6b18260c52c3835c2a638d4d",
       "platformPostId": null,
-      "status": "scheduled",
+      "status": "published",
       "videoSha256": "3a55955b9840c0ad64cf300a93ab37e96a20c7d188ad0ec8acbeb6428eb636a4",
       "approvedVideoSha256": "3a55955b9840c0ad64cf300a93ab37e96a20c7d188ad0ec8acbeb6428eb636a4",
       "approvedAt": "2026-12-08T15:43:30.496Z",
       "verifiedAt": "2026-12-08T15:45:18.810Z",
       "scheduledFor": "2026-12-09T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-09T13:01:23.077Z",
       "ctaExperimentId": "shenme-vs-zenme-taxi-20261209-facebook-shared-cta-v1",
       "postPreviewSha256": "db4a889765626d6b47df47d621e178ca57279ba97f8e485262d6e6fb4adee9f1",
       "coverSha256": "0a57456a4c3921cada7957914e8db3a2bbcdeee87b3c4d45394f9cb748ed1a44",
@@ -4682,8 +4690,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "50d25a3173e809981e3323ab",
-        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46"
-      }
+        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post (native ID unverified; watch/reel URL mismatch)",
+          "verifiedAt": "2026-12-10T02:41:34.717Z",
+          "accountId": "6b145428ebb2edc0b5789da6",
+          "zernioPostId": "6b18260c52c3835c2a638d4d"
+        }
+      },
+      "platformPostUrl": "https://www.facebook.com/watch/?v=1384814120267127"
     },
     {
       "content": {
@@ -4910,14 +4926,14 @@
       "accountId": "6ac96e053f8f4ffc10b0655f",
       "accountUsername": "hskai-app",
       "zernioPostId": "6b183374ca78ae6c871cdfae",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "9PyxGNIt-gw",
+      "status": "published",
       "videoSha256": "c6857a64c5e4213736da94c9ce49b694b13258341d9436119bf6a36077f993e8",
       "approvedVideoSha256": "c6857a64c5e4213736da94c9ce49b694b13258341d9436119bf6a36077f993e8",
       "approvedAt": "2026-12-08T16:40:51.409Z",
       "verifiedAt": "2026-12-08T16:42:30.129Z",
       "scheduledFor": "2026-12-09T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-09T13:00:00.000Z",
       "ctaExperimentId": "shenme-vs-zenme-taxi-20261209-youtube-cta-v1",
       "postPreviewSha256": "467e7121797a053b3d5b336c0a5918d70484018c4c006da50c3f582d8c764a49",
       "coverSha256": "0a57456a4c3921cada7957914e8db3a2bbcdeee87b3c4d45394f9cb748ed1a44",
@@ -4940,8 +4956,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "381898fe0f289642ac193072",
-        "sourceCommit": "bc4f0a536c6960428e8456685d32dec4d30fb178"
-      }
+        "sourceCommit": "bc4f0a536c6960428e8456685d32dec4d30fb178",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts (explicit native ID, exact account/platform/permalink)",
+          "verifiedAt": "2026-12-10T02:41:34.717Z",
+          "accountId": "6ac96e053f8f4ffc10b0655f",
+          "zernioPostId": "6b183374ca78ae6c871cdfae"
+        }
+      },
+      "platformPostUrl": "https://www.youtube.com/watch?v=9PyxGNIt-gw"
     },
     {
       "content": {
@@ -4954,14 +4978,14 @@
       "accountId": "6ae16327a2845fbdb07e5ccb",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b1833e3eb57a976f2ad0cbe",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7717288925168930054",
+      "status": "published",
       "videoSha256": "8e093be78fe3a7f5094acb8b82e1a5ccac84eb0d7ac7a736e53a0ad1a2f0fca1",
       "approvedVideoSha256": "8e093be78fe3a7f5094acb8b82e1a5ccac84eb0d7ac7a736e53a0ad1a2f0fca1",
       "approvedAt": "2026-12-08T16:42:57.992Z",
       "verifiedAt": "2026-12-08T16:44:21.755Z",
       "scheduledFor": "2026-12-09T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-09T13:02:38.828Z",
       "ctaExperimentId": "shenme-vs-zenme-taxi-20261209-tiktok-cta-v4",
       "postPreviewSha256": "b238da674c9eec516094db2e3d87d47fe41864b673a6974af9be7dd97ac1bf9c",
       "coverSha256": "0a57456a4c3921cada7957914e8db3a2bbcdeee87b3c4d45394f9cb748ed1a44",
@@ -4984,8 +5008,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "4805e9134c40aaba7e25078a",
-        "sourceCommit": "bc4f0a536c6960428e8456685d32dec4d30fb178"
-      }
+        "sourceCommit": "bc4f0a536c6960428e8456685d32dec4d30fb178",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts (explicit native ID, exact account/platform/permalink)",
+          "verifiedAt": "2026-12-10T02:41:34.717Z",
+          "accountId": "6ae16327a2845fbdb07e5ccb",
+          "zernioPostId": "6b1833e3eb57a976f2ad0cbe"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@hskai.app/video/7717288925168930054"
     },
     {
       "content": {
@@ -5940,14 +5972,14 @@
       "accountId": "6b145c28edc5856a8dab2afe",
       "accountUsername": "kh.akbarjonn",
       "zernioPostId": "6b18a800183c2ab5f528f13a",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "18138876517594954",
+      "status": "published",
       "videoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
       "approvedVideoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
       "approvedAt": "2026-12-09T00:58:30.946Z",
       "verifiedAt": "2026-12-09T00:59:46.591Z",
       "scheduledFor": "2026-12-09T18:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-09T10:04:37.484Z",
       "contentVersionId": "expert-handwriting-priority-f79a81831c37b9eb5002543b",
       "endingPolicy": "no-cta",
       "contentHash": "f79a81831c37b9eb5002543b947785ce0ec8f4d40f066410ab682b8e390c125e",
@@ -5969,8 +6001,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "060a6802bd10422cdca4670e",
-        "sourceCommit": "19da1d78ba783e78542fbe82a8bcf93f208dc582"
-      }
+        "sourceCommit": "19da1d78ba783e78542fbe82a8bcf93f208dc582",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts (explicit native ID, exact account/platform/permalink)",
+          "verifiedAt": "2026-12-10T02:41:34.717Z",
+          "accountId": "6b145c28edc5856a8dab2afe",
+          "zernioPostId": "6b18a800183c2ab5f528f13a"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DguUi9NqK--/"
     },
     {
       "content": {
@@ -5983,14 +6023,14 @@
       "accountId": "6b145e03f40382cce6b48cc2",
       "accountUsername": "kh.akbarjonn",
       "zernioPostId": "6b18a861673737b7a6e26cef",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7717242911284383015",
+      "status": "published",
       "videoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
       "approvedVideoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
       "approvedAt": "2026-12-09T00:59:59.771Z",
       "verifiedAt": "2026-12-09T01:01:22.694Z",
       "scheduledFor": "2026-12-09T18:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-09T10:04:07.530Z",
       "contentVersionId": "expert-handwriting-priority-f79a81831c37b9eb5002543b",
       "endingPolicy": "no-cta",
       "contentHash": "f79a81831c37b9eb5002543b947785ce0ec8f4d40f066410ab682b8e390c125e",
@@ -6012,8 +6052,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "e535af5efb7c6aaec23278e8",
-        "sourceCommit": "19da1d78ba783e78542fbe82a8bcf93f208dc582"
-      }
+        "sourceCommit": "19da1d78ba783e78542fbe82a8bcf93f208dc582",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts (explicit native ID, exact account/platform/permalink)",
+          "verifiedAt": "2026-12-10T02:41:34.717Z",
+          "accountId": "6b145e03f40382cce6b48cc2",
+          "zernioPostId": "6b18a861673737b7a6e26cef"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@kh.akbarjonn/video/7717242911284383015"
     },
     {
       "content": {
