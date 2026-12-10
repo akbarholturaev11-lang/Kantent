@@ -47,6 +47,28 @@ jobs:
               if m.get("accountsQueried")!=1 or m.get("accountsFailed")!=0 or not isinstance(m.get("failedAccounts"),list) or m.get("failedAccounts") or m.get("accountsSkipped") or not isinstance(p.get("hasMore"),bool):return "coverage-unverified"
               if any(not isinstance(x,dict) or x.get("accountId")!=aid or x.get("platform")!=platform for x in data["data"]):return "scope-mismatch"
               return "sample-ok"
+          def safe_coverage(data):
+              if not isinstance(data,dict):return {"schema":"invalid"}
+              m=data.get("meta") or {}
+              p=data.get("pagination") or {}
+              def integer(v):return v if type(v) is int and 0<=v<=100 else None
+              def shape(v):
+                  if isinstance(v,list):return {"type":"list","count":len(v)}
+                  if isinstance(v,dict):return {"type":"object","count":len(v)}
+                  return {"type":type(v).__name__,"truthy":bool(v)}
+              codes={"insufficient_permissions","platform_api_error","reconnect_required","rate_limited","account_parked","platform_not_supported","linked_account_required","invalid_credentials","account_not_found","temporarily_unavailable","permission_denied","missing_permissions","unsupported","no_posts","no_page","token_expired"}
+              reasons=[]
+              for field in ("failedAccounts","accountsSkipped"):
+                  values=m.get(field)
+                  if isinstance(values,dict):values=list(values.values())
+                  if not isinstance(values,list):continue
+                  for item in values[:5]:
+                      if isinstance(item,dict):
+                          error=item.get("error")
+                          for code in (item.get("code"),item.get("reason"),item.get("errorCode"),error.get("code") if isinstance(error,dict) else error):
+                              if isinstance(code,str):reasons.append(code if code in codes else "unclassified")
+                      elif isinstance(item,str):reasons.append(item if item in codes else "unclassified")
+              return {"accountsQueried":integer(m.get("accountsQueried")),"accountsFailed":integer(m.get("accountsFailed")),"failed":shape(m.get("failedAccounts")),"skipped":shape(m.get("accountsSkipped")),"hasMore":p.get("hasMore") if isinstance(p.get("hasMore"),bool) else None,"rows":len(data["data"]) if isinstance(data.get("data"),list) else None,"reasonCodes":sorted(set(reasons))}
           blocked=set()
           auth_ok=read_ok=0
           for group,platform,aid,username in routes:
@@ -71,11 +93,13 @@ jobs:
               q={"accountId":aid,"platform":platform,"limit":1}
               c,cs=get("comments/posts",{**q,"minComments":1,"sort":"created-desc"},key)
               cs=page(c,aid,platform) if cs=="ok" else cs
+              if cs=="coverage-unverified":print(label+": comments coverage "+json.dumps(safe_coverage(c),sort_keys=True))
               ds="not-enabled"
               if cs=="http-429":blocked.add(group)
               elif platform in ("instagram","facebook"):
                   d,ds=get("conversations",{**q,"status":"active","folder":"inbox","sort":"last-message-desc"},key)
                   ds=page(d,aid,platform) if ds=="ok" else ds
+                  if ds=="coverage-unverified":print(label+": dm coverage "+json.dumps(safe_coverage(d),sort_keys=True))
                   if ds=="http-429":blocked.add(group)
               if cs=="sample-ok" and ds in ("sample-ok","not-enabled"):read_ok+=1
               print(label+": account=verified comments="+cs+" dm="+ds)
