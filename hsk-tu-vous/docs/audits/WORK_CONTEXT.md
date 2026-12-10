@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox — tariff and private receipt resolver
+- Support #34 `d828963d` adds bounded exact recipient resolver and write 429 cooldown; 5 tests. Pricing confirms 10k free/month, RU-primary zero billed message spend does NOT prove zero sent. Cloudflare plan/usage and real permissions remain unverified; no live changes. See S1 evidence.
+
+
 ### Social Inbox — account revalidation and pause
 - Support #34 `13a5b2ad`: per-account default-paused control, atomic send and operator gate; 3 tests. Zernio 12 healthy, RU FB reconnect, TJ FB healthy but permission unverified. Cloudflare primary GET 403, second account worker 404; quota proof missing. Canonical plan has 12 ordered remaining tasks. No production changes.
 
