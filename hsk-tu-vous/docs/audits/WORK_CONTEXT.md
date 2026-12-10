@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox — ACK recovery and DM debounce
+- Support #34 `fa9db2bd` (CI green) recovers missing public ACK only from verified private receipt, without DM resend or AI regeneration. `dc5d688b` adds default-off 15s durable delay and bounded newest DM burst; latest CI verify separately. Six synthetic tests total. Unknown writes and missed-event recovery remain open. No live changes. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
+
+
 ### Social Inbox — tariff and private receipt resolver
 - Support #34 `d828963d` adds bounded exact recipient resolver and write 429 cooldown; 5 tests. Pricing confirms 10k free/month, RU-primary zero billed message spend does NOT prove zero sent. Cloudflare plan/usage and real permissions remain unverified; no live changes. See S1 evidence.
 
