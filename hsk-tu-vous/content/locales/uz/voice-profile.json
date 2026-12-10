@@ -18,7 +18,7 @@
   "sampleRateHz": 24000,
   "channels": 1,
   "scope": "Uzbek HSK AI videos (lesson, advertisement, series-part); Fish Audio via OpenRouter Free + local Whisper STT ($0 API target)",
-  "ownerDecision": "Оддий форматларга #2 (Anvarjon), Expert учун #3 (Uz 2) алоҳида овоз",
+  "ownerDecision": "2026-12-10: Anvarjon №2 retained for formats 1–3; owner confirmed listening choice: buladi bu tastiq lekin 4 format uchun adelniy ovoz danlaymiz variantlani ber. Expert choice is recorded separately in expert-voice-profile.json.",
   "auditionSelection": {
     "selectedBy": "owner",
     "selectedAt": "2026-12-08T05:38:30Z",

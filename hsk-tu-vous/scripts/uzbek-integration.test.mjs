@@ -219,7 +219,7 @@ test("All 4 Uzbek content formats (lesson, ad, series-part, expert) plan and exp
     assert.equal(registrations.length, 0);
     assert.deepEqual(Object.keys(seriesExports), ["instagram", "tiktok"]);
 
-    // Format 4: Expert (Fish Audio Uz 2 selected-unverified on UZ, TJ paused while unselected)
+    // Format 4: Expert (Fish Audio Confident Uzbek selected-unverified on UZ, TJ paused while unselected)
     const split = splitExpertLanguages(PROJECT_ROOT, ["ru", "uz", "tg"]);
     assert.deepEqual(split.active, ["ru", "uz"]);
     assert.deepEqual(split.paused.map((x) => x.language), ["tg"]);
@@ -231,7 +231,11 @@ test("All 4 Uzbek content formats (lesson, ad, series-part, expert) plan and exp
     const expertUzProfile = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, "content/locales/uz/expert-voice-profile.json"), "utf8"));
     const resolved = resolveExpertCandidate(expertUzProfile, primaryUz, "uz");
     assert.equal(resolved.locale, "uz-UZ");
-    assert.equal(resolved.voiceName, "a334268bc0a24eb39237a2fae546f420");
+    assert.equal(resolved.voiceName, "44ad146afad04e4e99a7b98b8f97106f");
+    assert.notEqual(resolved.voiceName, primaryUz.voiceName);
+    assert.equal(expertUzProfile.status, "selected-unverified");
+    assert.equal(expertUzProfile.capabilityEvidence, undefined);
+    assert.equal(expertUzProfile.approval, undefined);
     assert.equal(resolved.configHash, expertUzProfile.configHash);
     assert.equal(resolved.profileId, expertUzProfile.profileId);
     assert.throws(() => resolveExpertCandidate({ ...expertUzProfile, locale: "tg-TJ" }, { locale: "tg-TJ", voiceName: "Kore", provider: "gemini-api", ttsModel: "gemini-3.8-flash-tts", transcriptionModel: "gemini-3.5-transcribe" }, "tg"), /only for Russian and Uzbek/);

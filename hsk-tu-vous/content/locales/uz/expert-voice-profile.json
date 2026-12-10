@@ -3,12 +3,12 @@
   "scope": "expert",
   "locale": "uz-UZ",
   "status": "selected-unverified",
-  "ownerDecision": "Оддий форматларга #2 (Anvarjon), Expert учун #3 (Uz 2) алоҳида овоз",
-  "voiceName": "a334268bc0a24eb39237a2fae546f420",
+  "ownerDecision": "1 ni tanladim — Confident Uzbek (4-format Expert), 2026-12-10",
+  "voiceName": "44ad146afad04e4e99a7b98b8f97106f",
   "provider": "openrouter-fish-audio",
   "ttsModel": "fish-audio/s3-pro:free",
   "transport": "openrouter",
-  "reference": "fish-audio/s3-pro:free#a334268bc0a24eb39237a2fae546f420 (Uz 2)",
+  "reference": "fish-audio/s3-pro:free#44ad146afad04e4e99a7b98b8f97106f (Confident Uzbek)",
   "serviceName": "OpenRouter Free (Fish Audio)",
   "transcriptionModel": "whisper-large-v3-turbo",
   "spokenStyle": "",
@@ -16,12 +16,24 @@
   "mp3BitrateKbps": 128,
   "sampleRateHz": 24000,
   "channels": 1,
-  "configHash": "09405027f5593d48c8f4e991171dcb309d5008cd2fefdd6c1334c698edb3ab92",
-  "profileId": "uz-expert-09405027f5593d48c8f4e991",
-  "capabilityEvidence": {
+  "configHash": "312dabfcf7a8e37cca2998f8e2fa6db1dfd001149b3436774304d844fcc9ca6d",
+  "profileId": "uz-expert-312dabfcf7a8e37cca2998f8",
+  "selectionEvidence": {
+    "source": "https://fish.audio/m/44ad146afad04e4e99a7b98b8f97106f/",
+    "checkedOn": "2026-12-10",
+    "ownerWording": "1 ni tanladim",
+    "finding": "Catalog name and Uzbek demo text verified; catalog language label says Zulu. OpenRouter Free generation, exact pronunciation, Whisper alignment and commercial rights for this voice not yet verified."
+  },
+  "supersededSelection": {
+    "voiceName": "a334268bc0a24eb39237a2fae546f420",
     "configHash": "09405027f5593d48c8f4e991171dcb309d5008cd2fefdd6c1334c698edb3ab92",
-    "source": "https://openrouter.ai/api/v1/audio/speech + https://api.fish.audio/model/a334268bc0a24eb39237a2fae546f420",
-    "finding": "OpenRouter Free fish-audio/s3-pro:free generated 44100Hz mono PCM (19.83s MP3, audition SHA-256 0ee9bc14e3c869d5fedb99e20262a6bd2deefbea59a66f7e2eb7ad9e94a25a67) for native Uzbek narration voice a334268bc0a24eb39237a2fae546f420 (Uz 2, languages: [uz]). Full Expert sample captions.vtt alignment still required before pending-owner-approval/approved.",
-    "checkedAt": "2026-12-08T05:38:30.000Z"
+    "profileId": "uz-expert-09405027f5593d48c8f4e991",
+    "ownerDecision": "Оддий форматларга #2 (Anvarjon), Expert учун #3 (Uz 2) алоҳида овоз",
+    "capabilityEvidence": {
+      "configHash": "09405027f5593d48c8f4e991171dcb309d5008cd2fefdd6c1334c698edb3ab92",
+      "source": "https://openrouter.ai/api/v1/audio/speech + https://api.fish.audio/model/a334268bc0a24eb39237a2fae546f420",
+      "finding": "OpenRouter Free fish-audio/s3-pro:free generated 44100Hz mono PCM (19.83s MP3, audition SHA-256 0ee9bc14e3c869d5fedb99e20262a6bd2deefbea59a66f7e2eb7ad9e94a25a67) for native Uzbek narration voice a334268bc0a24eb39237a2fae546f420 (Uz 2, languages: [uz]). Full Expert sample captions.vtt alignment still required before pending-owner-approval/approved.",
+      "checkedAt": "2026-12-08T05:38:30.000Z"
+    }
   }
 }
