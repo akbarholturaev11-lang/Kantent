@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox — staged Worker dispatch and operator delivery (2026-12-10)
+- Support #34 `d67b384f` + `6195a733` integrates internal execution hook with event/group lease checks; production has no trusted policy reader. Existing Telegram adapter for three selected categories, private group verification, HMAC dedupe and proposed 20/day cap. Alerts independent from reply. Six synthetic tests; latest CI verify separately. No live deployment or sends. Next: verified policy/usage/recipient resolver and controlled acceptance. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
+
+
 ### Social Inbox — composed execution candidate (2026-12-10)
 - Support #34 `b56e4d6b` composes exact GET → Support draft → D1 → V2 POST → independent receipt, six synthetic integration tests. Draft reused and fresh source/lease/policy required. Default off, no actual Worker invocation/policy proof/recipient resolver, operator delivery or live writes. CI run 48555391747 verify separately. Next trusted policy/lease integration and selective operator delivery. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
 
