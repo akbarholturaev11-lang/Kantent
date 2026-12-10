@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox — account revalidation and pause
+- Support #34 `13a5b2ad`: per-account default-paused control, atomic send and operator gate; 3 tests. Zernio 12 healthy, RU FB reconnect, TJ FB healthy but permission unverified. Cloudflare primary GET 403, second account worker 404; quota proof missing. Canonical plan has 12 ordered remaining tasks. No production changes.
+
+
 ### Social operator notification — native profile button (2026-12-10)
 - Latest owner clarification: Telegram only alerts, no social reply bridge. Support #34 `a4704e9e` includes explanation, channel and exact verified native profile URL button, operator replies in platform. No raw private text. TJ FB connected in listing, RU FB needs reconnection; reverify permissions before route changes. Production unchanged.
 
