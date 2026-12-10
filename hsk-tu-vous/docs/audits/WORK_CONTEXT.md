@@ -6,6 +6,11 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox V2 — PR #115 (2026-12-10)
+- Owner designated `integrate_uzbek_language`, not a separate PR. #117 closed after transfer; see [SOCIAL_INBOX_PLAN](../../content/feedback/SOCIAL_INBOX_PLAN.md) for evidence and next gates.
+- Last verified Social Inbox CI on `208ad9d0` passed 62 synthetic tests; no live sends or native automation cutover. This change adds PostgreSQL CAS adapter candidate and seven tests. Existing Railway HSK AI Postgres service verified read-only, no new service or DB mutation. Private role/connectivity, real DB test, provider write adapter, usage and click evidence and actual controlled live acceptance remain open. Keep default paused. No main merge until all CI passes.
+
+
 ### EXP-012 — staged Uzbek (`uz-UZ`) 3rd-language integration (2026-12-08)
 - Symptom: Repository hardcoded `["ru", "tg"]` and `tg-TJ ? tg : ru` across pipeline, CTA, voice/STT, Expert, MCP, and destination modules; `content/locales/uz/` did not exist while `docs/UZBEK_TILI_INTEGRATSIYA_PLANI.md` planned Uzbek integration.
 - Cause: Two-language assumptions predated adding a third content root, Fish Audio + Whisper STT support on non-RU locales, and pre-account local review packaging.

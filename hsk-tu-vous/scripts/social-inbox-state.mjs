@@ -23,12 +23,14 @@ export function identity({accountId,subjectId,eventId,action},secret){
 export function blankState(){
   return {version:1,paused:true,events:{},months:{}};
 }
-function validState(s){
-  return s?.version===1&&typeof s.paused==="boolean"&&s.events&&typeof s.events==="object"&&!Array.isArray(s.events)&&
+const onlyKeys=(obj,keys)=>obj&&Object.keys(obj).every(k=>keys.includes(k));
+export function isSafeState(s){
+  return onlyKeys(s,["version","paused","events","months"])&&s?.version===1&&typeof s.paused==="boolean"&&s.events&&typeof s.events==="object"&&!Array.isArray(s.events)&&
     s.months&&typeof s.months==="object"&&!Array.isArray(s.months)&&
-    Object.entries(s.events).every(([id,e])=>hashPattern.test(id)&&states.has(e?.status)&&actions.has(e.action)&&
-      typeof e.attempt==="string"&&validDate(e.reservedAt)&&/^\d{4}-\d{2}$/.test(e.month))&&
-    Object.entries(s.months).every(([month,v])=>/^\d{4}-\d{2}$/.test(month)&&count(v?.messageReservations));
+    Object.entries(s.events).every(([id,e])=>hashPattern.test(id)&&onlyKeys(e,["action","status","attempt","reservedAt","month","receiptDigest"])&&states.has(e?.status)&&actions.has(e.action)&&
+      (e.status==="verified-sent"?hashPattern.test(e.receiptDigest??""):!Object.hasOwn(e,"receiptDigest"))&&
+      typeof e.attempt==="string"&&/^[0-9a-f-]{36}$/.test(e.attempt)&&validDate(e.reservedAt)&&/^\d{4}-\d{2}$/.test(e.month))&&
+    Object.entries(s.months).every(([month,v])=>/^\d{4}-\d{2}$/.test(month)&&onlyKeys(v,["messageReservations"])&&count(v?.messageReservations));
 }
 function blocked(reason){return {status:"blocked",reason};}
 
@@ -51,7 +53,7 @@ function budget(s,usage,now){
 // Must run in a serializable transaction on ONE private state across every account.
 // verified gates are supplied by future trusted runtime, not by incoming content.
 export function reserve(s,{id,action,now,usage,gates,privateId,receiptType}={}){
-  if(!validState(s)||!Number.isFinite(now)||!hashPattern.test(id??"")||!actions.has(action))return blocked("invalid-state-or-request");
+  if(!isSafeState(s)||!Number.isFinite(now)||!hashPattern.test(id??"")||!actions.has(action))return blocked("invalid-state-or-request");
   if(s.paused||gates?.enabled!==true||gates?.accountVerified!==true||gates?.nativeOverlapCleared!==true||
      gates?.freshCandidate!==true||gates?.writePermissionVerified!==true||gates?.afterCutover!==true||
      gates?.otherSendersCoordinated!==true) return blocked("write-gate");
@@ -82,7 +84,7 @@ export function reserve(s,{id,action,now,usage,gates,privateId,receiptType}={}){
 // verified=true is a contract for authenticated provider evidence, including exact event binding.
 // Only a keyed digest of provider receipt is stored. Raw message/recipient IDs never persist.
 export function settle(s,{id,attempt,status,verified=false,receiptDigest}={}){
-  if(!validState(s)||!hashPattern.test(id??"")||!own(s.events,id))return blocked("unknown-reservation");
+  if(!isSafeState(s)||!hashPattern.test(id??"")||!own(s.events,id))return blocked("unknown-reservation");
   const e=s.events[id];
   if(e.attempt!==attempt||!["reserved","uncertain"].includes(e.status))return blocked("invalid-transition");
   if(status==="verified-sent"){
