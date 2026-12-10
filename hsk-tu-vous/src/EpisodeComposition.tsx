@@ -1,4 +1,3 @@
-import {BRAND_LOGO} from "./shared-video-assets";
 import {PromoScene,type PromoVisual} from './PromoScene';
 import {ExpertScene,type ExpertShot,type TimedExpertShot} from "./ExpertScene";
 import { useMemo } from "react";
@@ -720,7 +719,7 @@ const BeatText: React.FC<{
         )}
         {beat.brandLogo && (
           <Img
-            src={staticFile(BRAND_LOGO)}
+            src={staticFile("branding/hsk-ai-logo-1024.png")}
             style={{
               width: 130,
               height: 130,
@@ -1316,7 +1315,7 @@ const LessonSlide: React.FC<{
         }}
       >
         <Img
-          src={staticFile(BRAND_LOGO)}
+          src={staticFile("branding/hsk-ai-logo-1024.png")}
           style={{
             width: 48,
             height: 48,

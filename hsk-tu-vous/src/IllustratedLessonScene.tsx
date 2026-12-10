@@ -1,4 +1,3 @@
-import {BRAND_LOGO} from "./shared-video-assets";
 import {AbsoluteFill, Easing, Img, interpolate, staticFile} from "remotion";
 import {CueBoundArtLayer} from "./video-components/MotionKit";
 import type {BoundArtMotionScene} from "../scripts/motion-kit-cue-plan.mjs";
@@ -189,7 +188,7 @@ export const IllustratedLessonScene:React.FC<{episodeId:string;frame:number;beat
       color:"#FFFFFF",fontSize:30,fontWeight:900,letterSpacing:".04em",textShadow:"0 3px 12px rgba(0,0,0,.65)"}}>
       <LiquidGlass radius={32} style={{padding:"9px 17px"}}>
         <div style={{display:"flex",alignItems:"center",gap:11}}>
-          <Img src={staticFile(BRAND_LOGO)} style={{width:39,height:39,borderRadius:11}}/>
+          <Img src={staticFile("branding/hsk-ai-logo-1024.png")} style={{width:39,height:39,borderRadius:11}}/>
           <span>HSK <span style={{color:C.brandGold}}>AI</span></span>
         </div>
       </LiquidGlass>

@@ -1,4 +1,3 @@
-import {BRAND_LOGO} from "../shared-video-assets";
 import {Img, staticFile} from "remotion";
 import {ACCENT, FONT, HANZI_FONT, clamp01, easeInOut, easeOut, spring, lerp} from "./theme";
 
@@ -203,7 +202,7 @@ export const PhoneFrame: React.FC<{screen?: string; crop?: {y: number}; width?: 
 
 export const LogoTile: React.FC<{size: number; style?: React.CSSProperties}> = ({size, style}) =>
   <div style={{width: size, height: size, borderRadius: size * .26, overflow: "hidden", boxShadow: `0 ${size * .12}px ${size * .3}px rgba(224,74,64,.45)`, ...style}}>
-    <Img src={staticFile(BRAND_LOGO)} style={{width: "100%", height: "100%"}}/>
+    <Img src={staticFile("branding/hsk-ai-logo-1024.png")} style={{width: "100%", height: "100%"}}/>
   </div>;
 
 export const drawProgress = dash;

@@ -500,7 +500,7 @@
     "logoSizePx": 56,
     "zoomEnd": 1.06,
     "entryFrames": 8,
-    "brandAsset": "promo-captures/shared/hsk-ai-logo-1024.png"
+    "brandAsset": "branding/hsk-ai-logo-1024.png"
   },
   "liveEventMotion": {
     "styleId": "live-event-v1",

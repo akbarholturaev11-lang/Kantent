@@ -1,4 +1,3 @@
-import {BRAND_LOGO} from "./shared-video-assets";
 import {AbsoluteFill, Easing, Img, interpolate, staticFile} from "remotion";
 import type {ActionModel} from "../scripts/action-design-plan.mjs";
 import type {ResolvedMotionBeat} from "../scripts/motion-design-plan.mjs";
@@ -130,7 +129,7 @@ const glassChip:React.CSSProperties={background:"rgba(255,255,255,.13)",border:"
 
 const BrandChip:React.FC=()=><div style={{position:"absolute",top:visual.motion.brandTopInsetPx-40,left:0,right:0,display:"flex",justifyContent:"center"}}>
   <div style={{...glassChip,display:"flex",alignItems:"center",gap:12,padding:"10px 22px 10px 12px",fontFamily:G.fontFamily,fontSize:28,fontWeight:700,color:"#FFFFFF"}}>
-    <Img src={staticFile(BRAND_LOGO)} style={{width:40,height:40,borderRadius:12}}/>HSK <span style={{color:C.brandGold}}>AI</span>
+    <Img src={staticFile("branding/hsk-ai-logo-1024.png")} style={{width:40,height:40,borderRadius:12}}/>HSK <span style={{color:C.brandGold}}>AI</span>
   </div>
 </div>;
 
@@ -180,7 +179,7 @@ export const NarratedActionScene:React.FC<{frame:number;beats:ResolvedMotionBeat
   if(tone)return <ReferenceGlassScene frame={frame} beats={beats} tone={tone}/>;
   const active=activeNarratedBeat(beats,frame);
   if(!active)return <AbsoluteFill style={{background:`radial-gradient(ellipse at 50% 49%, ${C.brandTeal}22, transparent 65%), ${P.background}`}}>
-    <div style={{position:"absolute",top:visual.motion.brandTopInsetPx,left:0,right:0,display:"flex",alignItems:"center",justifyContent:"center",gap:14,fontSize:30,fontWeight:900}}><Img src={staticFile(BRAND_LOGO)} style={{width:42,height:42,borderRadius:12}}/>HSK <span style={{color:C.brandGold}}>AI</span></div>
+    <div style={{position:"absolute",top:visual.motion.brandTopInsetPx,left:0,right:0,display:"flex",alignItems:"center",justifyContent:"center",gap:14,fontSize:30,fontWeight:900}}><Img src={staticFile("branding/hsk-ai-logo-1024.png")} style={{width:42,height:42,borderRadius:12}}/>HSK <span style={{color:C.brandGold}}>AI</span></div>
   </AbsoluteFill>;
   const model=active.visual;
   if(!model) throw Error("Narrated action is missing its authored visual payload.");
@@ -191,7 +190,7 @@ export const NarratedActionScene:React.FC<{frame:number;beats:ResolvedMotionBeat
   const choiceModel=active.kind==="choice"&&!model.object&&context?{...context,...model,object:context.object,count:context.count}:model;
   const local=Math.max(0,frame-active.localFrame);
   return <AbsoluteFill style={{background:`radial-gradient(ellipse at 50% 49%, ${C.brandTeal}22, transparent 65%), ${P.background}`,color:P.foreground}}>
-    <div style={{position:"absolute",top:visual.motion.brandTopInsetPx,left:0,right:0,display:"flex",alignItems:"center",justifyContent:"center",gap:14,fontSize:30,fontWeight:900}}><Img src={staticFile(BRAND_LOGO)} style={{width:42,height:42,borderRadius:12}}/>HSK <span style={{color:C.brandGold}}>AI</span></div>
+    <div style={{position:"absolute",top:visual.motion.brandTopInsetPx,left:0,right:0,display:"flex",alignItems:"center",justifyContent:"center",gap:14,fontSize:30,fontWeight:900}}><Img src={staticFile("branding/hsk-ai-logo-1024.png")} style={{width:42,height:42,borderRadius:12}}/>HSK <span style={{color:C.brandGold}}>AI</span></div>
     <div data-action-id={active.id} data-action-kind={active.kind} style={{position:"absolute",top:A.stageTopPx,left:80,right:80,height:A.graphicHeightPx,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:A.gapPx}}>
       {active.kind==="comparison"?<div style={{display:"flex",alignItems:"center",width:"100%",gap:A.comparisonGapPx}}>
         {model.models?.map((m,i)=><div key={i} style={{flex:1,minWidth:0,display:"flex",flexDirection:"column",alignItems:"center",gap:A.gapPx}}><ModelStage model={m} kind={m.kind??"phrase"} frame={local} compact/></div>)}
