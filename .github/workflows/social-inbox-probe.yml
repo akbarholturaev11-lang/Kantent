@@ -6,6 +6,8 @@ on:
       - 'hsk-tu-vous/content/feedback/SOCIAL_INBOX_PLAN.md'
       - '.github/workflows/social-inbox-probe.yml'
   workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
 permissions:
   contents: read
 concurrency:
@@ -13,15 +15,16 @@ concurrency:
   cancel-in-progress: false
 jobs:
   unit:
+    if: github.event_name != 'schedule' || (github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main' && vars.HSK_SOCIAL_INBOX_READ_ONLY_ENABLED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: node --test hsk-tu-vous/scripts/social-inbox-probe.test.mjs hsk-tu-vous/scripts/social-inbox-reader.test.mjs hsk-tu-vous/scripts/social-inbox-intent.test.mjs hsk-tu-vous/scripts/social-inbox-state.test.mjs
+      - run: node --test hsk-tu-vous/scripts/social-inbox-probe.test.mjs hsk-tu-vous/scripts/social-inbox-reader.test.mjs hsk-tu-vous/scripts/social-inbox-intent.test.mjs hsk-tu-vous/scripts/social-inbox-state.test.mjs hsk-tu-vous/scripts/social-inbox-reminder.test.mjs
   probe:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'akbarholturaev11-lang/Kantent' && github.actor == 'akbarholturaev11-lang'
+    if: github.ref == 'refs/heads/main' && github.repository == 'akbarholturaev11-lang/Kantent' && ((github.event_name == 'workflow_dispatch' && github.actor == 'akbarholturaev11-lang') || (github.event_name == 'schedule' && vars.HSK_SOCIAL_INBOX_READ_ONLY_ENABLED == 'true'))
     needs: unit
     runs-on: ubuntu-latest
     timeout-minutes: 15

@@ -7,7 +7,7 @@ const hashPattern=/^[a-f0-9]{64}$/;
 const validDate=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));
 const monthOf=now=>new Date(now).toISOString().slice(0,7);
 const count=x=>Number.isSafeInteger(x)&&x>=0;
-const actions=new Set(["comment-private","comment-public","conversation-reply"]);
+const actions=new Set(["comment-private","comment-public","conversation-reply","conversation-reminder"]);
 const messageAction=x=>x!=="comment-public";
 const states=new Set(["reserved","uncertain","verified-sent","definitive-not-sent"]);
 const own=(obj,key)=>Object.hasOwn(obj,key);
@@ -56,6 +56,7 @@ export function reserve(s,{id,action,now,usage,gates,privateId,receiptType}={}){
      gates?.freshCandidate!==true||gates?.writePermissionVerified!==true||gates?.afterCutover!==true||
      gates?.otherSendersCoordinated!==true) return blocked("write-gate");
   if(own(s.events,id))return blocked("already-reserved-or-final");
+  if(action==="conversation-reminder"&&gates?.reminderEligibilityVerified!==true)return blocked("reminder-gate");
   if(action==="comment-public"){
     if(gates?.publicBudgetVerified!==true)return blocked("public-budget-unverified");
     if(receiptType==="private-ack"||receiptType==="private-fallback"){
