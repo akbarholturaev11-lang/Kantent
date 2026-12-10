@@ -7,6 +7,8 @@ import {
   stageStateAt, validateLiveEventSource,
 } from "./live-event-plan.mjs";
 import {lessonTextHash} from "./live-event-render.mjs";
+import {readLanguages} from "./language-context.mjs";
+import {liveEventSceneErrors} from "./live-event-scenes.mjs";
 import {ILLUSTRATED_LAYOUT} from "./illustrated-layout.mjs";
 
 const visual = JSON.parse(fs.readFileSync(new URL("../content/visual-system.json", import.meta.url)));
@@ -150,11 +152,23 @@ test("authored tracks use known stage types and are bound to their episode", () 
     assert.equal(plan.schemaVersion, 1);
     assert.ok(file.startsWith(plan.episodeId + "."), file);
     assert.match(plan.lessonTextHash, /^[0-9a-f]{64}$/, `${file}: narration hash required`);
-    if (plan.episodeId.startsWith("expert-")) {
-      const locale = file.endsWith(".tg.json") ? "locales/tg/" : "";
-      const episode = JSON.parse(fs.readFileSync(new URL(`../content/${locale}episodes/${plan.episodeId}.json`, import.meta.url)));
+    const lang = file.match(/\.([a-z]{2})\.json$/u)?.[1];
+    const spec = readLanguages().languages[lang];
+    assert.ok(spec, `${file}: configured language required`);
+    assert.equal(plan.language, spec.languageCode, `${file}: track language mismatch`);
+    if (plan.episodeId.startsWith("expert-") || lang === "uz") {
+      const episodeUrl = new URL(`../${spec.contentRoot}/episodes/${plan.episodeId}.json`, import.meta.url);
+      const promoUrl = new URL(`../${spec.contentRoot}/promos/${plan.episodeId}.json`, import.meta.url);
+      const source = JSON.parse(fs.readFileSync(fs.existsSync(episodeUrl) ? episodeUrl : promoUrl));
+      const episode = source.scenes ? source : {...source, kind: "advertisement", scenes: source.beats};
+      assert.equal(episode.languageCode, spec.languageCode, `${file}: source language mismatch`);
       assert.equal(plan.lessonTextHash, lessonTextHash(episode), `${file}: stale narration hash`);
-      assert.deepEqual(validateLiveEventSource(episode, plan, policy), [], `${file}: invalid authored cues/stages`);
+      assert.deepEqual(validateLiveEventSource(episode, plan, policy, {ctaCopies: plan.cta?.map(entry => entry.copy)}), [], `${file}: invalid authored cues/stages`);
+      if (lang === "uz") {
+        const lexicon = JSON.parse(fs.readFileSync(new URL("../content/live-event-scenes.json", import.meta.url)));
+        const result = liveEventSceneErrors(episode, plan, policy, {lexicon, lang});
+        assert.deepEqual(result.errors, [], `${file}: authored scene gate errors`);
+      }
     }
     assert.equal(plan.voiceTextHash, undefined, `${file}: tracks bind to the lesson narration, not one voice take`);
     if (plan.cover) assert.ok([...String(plan.cover.title ?? "")].length <= 24, `${file}: cover title fits 1 line`);

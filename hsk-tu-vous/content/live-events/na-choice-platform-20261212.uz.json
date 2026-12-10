@@ -234,16 +234,18 @@
         "caption": false,
         "stage": {
           "type": "phone",
-          "call": true,
+          "call": false,
           "caller": "Quyon",
-          "ring": false
+          "ring": false,
+          "state": "wrong"
         },
         "steps": [
           {
             "cue": "aloqa uzildi",
             "set": {
               "state": "wrong",
-              "badge": "那…"
+              "badge": "那…",
+              "call": false
             },
             "sfx": "impact"
           }
