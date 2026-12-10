@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox S3a — V2 send transport (2026-12-10)
+- Support #34 `1e03c04c` replaces V1 sender with V2 comment private/public replies and existing-conversation DM; mandatory durable Idempotency-Key and exact composite comment binding. Eight tests updated, three added; CI check separately. Next actual provider receipt adapter, exact inbound event correlation, pending public ack reconciliation and account pause. S1/S2/S3 partial, no production changes. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
+
+
 ### Social Inbox S2b — V2 diagnostic runtime (2026-12-10)
 - Support #34 `9c2d7885` wires disabled V2 scoped GET diagnostics to webhook wake and existing 5-min cron, private D1 group guard/aggregate health. Eight tests added, CI verify separately. Nominal rotating 15-min account sample (Meta channels alternate); NOT full recovery or live sender. Exact candidate and durable cursor still open. V2 SDK schemas now pinned; next S3 migrate write adapter and close event correlation/receipt recovery. No production changes. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
 
