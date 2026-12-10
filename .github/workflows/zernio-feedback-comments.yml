@@ -1,0 +1,42 @@
+name: Zernio feedback comment REST verification
+on:
+  pull_request:
+    paths:
+      - 'hsk-tu-vous/scripts/feedback-zernio-comments*'
+      - '.github/workflows/zernio-feedback-comments.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: zernio-feedback-comments
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test hsk-tu-vous/scripts/feedback-zernio-comments.test.mjs
+  readback:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'akbarholturaev11-lang' && github.repository == 'akbarholturaev11-lang/Kantent'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Aggregate-only readback; no comment text, writes or artifacts
+        env:
+          ZERNIO_RU_API_KEY: ${{ secrets.ZERNIO_RU_API_KEY }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          ZERNIO_TG_API_KEY: ${{ secrets.ZERNIO_TG_API_KEY }}
+          ZERNIO_TIKTOK_TELEGRAM_API_KEY: ${{ secrets.ZERNIO_TIKTOK_TELEGRAM_API_KEY }}
+          ZERNIO_TIKTOK_FACEBOOK_API_KEY: ${{ secrets.ZERNIO_TIKTOK_FACEBOOK_API_KEY }}
+          ZERNIO_RU_FACEBOOK_THREADS_API_KEY: ${{ secrets.ZERNIO_RU_FACEBOOK_THREADS_API_KEY }}
+          ZERNIO_EXPERT_API_KEY: ${{ secrets.ZERNIO_EXPERT_API_KEY }}
+        run: node hsk-tu-vous/scripts/feedback-zernio-comments.mjs --summary
