@@ -68,8 +68,8 @@ Collect private aggregate daily/weekly counts by platform/locale/topic: received
 
 | ID | Priority | Work and acceptance | Status |
 |---|---|---|---|
-| S0 | P0 | Retire old architecture; preserve tested modules/history, CI-only GitHub, canonical single plan and Support ownership. | done on branch; CI pending |
-| S1 | P0 | Verify provider current API (v2 migration), per-account read/write/webhook events, permissions, signed sample schema, callback and click telemetry, actual quota/billing; verify Worker free resource headroom. Matrix exact account/platform, no guesses. | open |
+| S0 | P0 | Retire old architecture; preserve tested modules/history, CI-only GitHub, canonical single plan and Support ownership. | done; CI 48543902343 + 48543921314 green |
+| S1 | P0 | Verify provider current API (v2 migration), per-account read/write/webhook events, permissions, signed sample schema, callback and click telemetry, actual quota/billing; verify Worker free resource headroom. Matrix exact account/platform, no guesses. | partial: [evidence matrix](SOCIAL_INBOX_S1_EVIDENCE.md) |
 | S2 | P0 | Support Worker authenticated webhook ingress + isolated D1 durable pending events/claims, replay/own-event exclusion, bounded fallback cursor and existing cron 15-min target. Test signed/invalid/duplicate events, failure recovery, no Telegram regressions; staging dry-run only. | open |
 | S3 | P0 | Reuse tested D1 reservation/send, complete actual readback and recovery for partial private/public sends, route/credential verification, global+account pause, manual override and usage gate. Add integration tests for crash, 429, dedupe, provider failures. No sends until verified. | partial: storage/send candidates |
 | S4 | P0 | Reuse Support AI/R2 answer engine via social adapter, safe language/short memory/debounce/spam, verified facts, free-only atomic budget and priority for Telegram; operator escalation private. Test RU/TJ/UZ, prompt injection, unknown facts, cost and human pause. | open |

@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox S1 capability audit (2026-12-10)
+- All seven Zernio connection lists and health readbacks checked: 13 exact social routes, 12 healthy, TJ Facebook needs reconnect (Meta 190/inactive). RU-primary Inbox included but no global monthly message meter; its webhook list empty. Official V2 available Dec 7, V1 sunset Mar 7 2027; Cloudflare free 10k Neurons/day, no unlimited use. [Evidence](../../content/feedback/SOCIAL_INBOX_S1_EVIDENCE.md). S1 partial, no production mutation. Continue exact V2 contracts, live permissions, Worker free-quota headroom; safe S2 receiver tests may be developed without activation.
+
+
 ### Social Inbox simplified architecture — current handoff (2026-12-10)
 - Owner chose signed Zernio webhook → existing Support Worker/Gemma 4/R2/D1 → verified replies and private operator handoff, 15-minute fallback within Support only; no main HSK AI Railway calls. Canonical [SOCIAL_INBOX_PLAN](../../content/feedback/SOCIAL_INBOX_PLAN.md) replaces poll-first plan. Historical plan preserved explicitly as non-active. GitHub workflow now CI-only; all old safe offline test modules preserved. Support PR #34 owns runtime, Kantent PR #115 owns registry/Feedback. No new server or paid fallback.
 - Next S1: verify exact per-account provider events/API v2/permissions/limits and free resource headroom. Then durable signed webhook S2, receipt/recovery S3, Support AI S4, optional reminder S5 and reporting S6, controlled cutover S7. Both branches staged; no production changes. Older Social Inbox handoff entries below are historical and superseded by this plan.
