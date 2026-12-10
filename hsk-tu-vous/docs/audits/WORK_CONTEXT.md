@@ -6,6 +6,10 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### Social Inbox — trusted policy wiring and owner-dependent setup
+- Support #34 `8868f058` (CI green) wires internal D1 evidence policy into existing Worker; `a2e9d7c7` adds pending retry and lease checks (verify latest CI). Empty evidence tables, no deployment. Owner handles Facebook RU reconnect and Zernio V2 migration. Remaining actual quota/permission proof and refresh, controlled acceptance, original S5/S6. No OpenRouter. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
+
+
 ### Social Inbox — large inbox bounded reads
 - Support #34 `7a26af54` increases page size to 100, max four GETs, scoped exact parent fallback, verified recent DM window and positive receipt readback. Six tests; CI verify separately. Very busy histories and live schema/permissions still open. No production changes.
 
