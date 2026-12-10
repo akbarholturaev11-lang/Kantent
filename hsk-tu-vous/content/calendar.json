@@ -805,6 +805,33 @@
       "planningNote": "Live-event advertisement 2026-12-08 with minimalist single-line cover and language-neutral crops of genuine Nov 24 HSK AI recognition screenshots."
     },
     {
+      "date": "2026-12-09",
+      "id": "shenme-vs-zenme-taxi-20261209",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/shenme-vs-zenme-taxi-20261209.json",
+      "discoveryFormatId": "real-life-conflict",
+      "planningNote": "Weekly gap fill 2026-12-09: Discovery real-life-conflict, live-event motion."
+    },
+    {
+      "date": "2026-12-10",
+      "id": "dictionary-search-menu-20261210",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/dictionary-search-menu-20261210.json",
+      "topic": "Словарь HSK AI: поиск по иероглифам, пиньиню и переводу",
+      "planningNote": "Weekly gap fill 2026-12-10: live-event advertisement using genuine hsk-dictionary-20261126 capture."
+    },
+    {
+      "date": "2026-12-11",
+      "id": "xiang-vs-yao-order-20261211",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/xiang-vs-yao-order-20261211.json",
+      "discoveryFormatId": "quick-challenge",
+      "planningNote": "Weekly gap fill 2026-12-11: Discovery quick-challenge, live-event motion."
+    },
+    {
       "date": "2026-12-12",
       "id": "na-choice-platform-20261212",
       "status": "planned",
@@ -1004,20 +1031,164 @@
       {
         "id": "expert-handwriting-priority",
         "order": 3,
-        "date": null,
-        "status": "queued"
+        "date": "2026-12-11",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 1,
+          "checkedAt": "2026-12-08T17:54:35.899Z",
+          "source": "Zernio live connected account and scheduled post readback for four approved RU routes",
+          "ownerWording": "Ҳа, 4 та тармоққа қўй",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-11T21:00:00+08:00",
+              "scheduledFor": "2026-12-11T16:00:00+08:00",
+              "gapHours": 5
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-11T21:00:00+08:00",
+              "scheduledFor": "2026-12-11T16:00:00+08:00",
+              "gapHours": 5
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-11T21:00:00+08:00",
+              "scheduledFor": "2026-12-11T16:00:00+08:00",
+              "gapHours": 5
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-11T21:00:00+08:00",
+              "scheduledFor": "2026-12-11T16:00:00+08:00",
+              "gapHours": 5
+            }
+          ]
+        }
       },
       {
         "id": "expert-tone-confidence",
         "order": 4,
-        "date": null,
-        "status": "queued"
+        "date": "2026-12-12",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 1,
+          "checkedAt": "2026-12-08T18:32:35.913Z",
+          "source": "Zernio live connected account and scheduled post readback for four approved RU routes",
+          "ownerWording": "xamasini rejalashtir 16:00 da",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-12T21:00:00+08:00",
+              "scheduledFor": "2026-12-12T16:00:00+08:00",
+              "gapHours": 5
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-12T21:00:00+08:00",
+              "scheduledFor": "2026-12-12T16:00:00+08:00",
+              "gapHours": 5
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-12T21:00:00+08:00",
+              "scheduledFor": "2026-12-12T16:00:00+08:00",
+              "gapHours": 5
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-12T21:00:00+08:00",
+              "scheduledFor": "2026-12-12T16:00:00+08:00",
+              "gapHours": 5
+            }
+          ]
+        }
       },
       {
         "id": "expert-spaced-review",
         "order": 5,
-        "date": null,
-        "status": "queued"
+        "date": "2026-12-13",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 1,
+          "checkedAt": "2026-12-08T18:32:35.913Z",
+          "source": "Zernio live connected account and scheduled post readback for four approved RU routes",
+          "ownerWording": "xamasini rejalashtir 16:00 da",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-13T21:00:00+08:00",
+              "scheduledFor": "2026-12-13T16:00:00+08:00",
+              "gapHours": 5
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-13T21:00:00+08:00",
+              "scheduledFor": "2026-12-13T16:00:00+08:00",
+              "gapHours": 5
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-13T21:00:00+08:00",
+              "scheduledFor": "2026-12-13T16:00:00+08:00",
+              "gapHours": 5
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "primaryScheduledFor": "2026-12-13T21:00:00+08:00",
+              "scheduledFor": "2026-12-13T16:00:00+08:00",
+              "gapHours": 5
+            }
+          ]
+        }
       },
       {
         "id": "expert-conversation-fear",
@@ -1028,8 +1199,49 @@
       {
         "id": "expert-pinyin-independence",
         "order": 7,
-        "date": null,
-        "status": "queued"
+        "date": "2026-12-14",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 2,
+          "priority": "first-booked",
+          "checkedAt": "2026-12-08T18:38:56.736Z",
+          "source": "Zernio live connected account and scheduled post readback for four approved RU routes",
+          "ownerWording": "14–15 декабрга қўй",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "scheduledFor": "2026-12-14T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "scheduledFor": "2026-12-14T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "scheduledFor": "2026-12-14T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "scheduledFor": "2026-12-14T16:00:00+08:00"
+            }
+          ]
+        }
       },
       {
         "id": "expert-error-notebook",
@@ -1040,8 +1252,49 @@
       {
         "id": "expert-active-vocabulary",
         "order": 9,
-        "date": null,
-        "status": "queued"
+        "date": "2026-12-15",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 2,
+          "priority": "first-booked",
+          "checkedAt": "2026-12-08T18:38:56.736Z",
+          "source": "Zernio live connected account and scheduled post readback for four approved RU routes",
+          "ownerWording": "14–15 декабрга қўй",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "scheduledFor": "2026-12-15T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "scheduledFor": "2026-12-15T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "scheduledFor": "2026-12-15T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "scheduledFor": "2026-12-15T16:00:00+08:00"
+            }
+          ]
+        }
       },
       {
         "id": "expert-hsk-and-speaking",

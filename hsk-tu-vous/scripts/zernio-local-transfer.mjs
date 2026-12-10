@@ -198,7 +198,7 @@ export function buildLocalTicketMetadata(fields) {
       (meta.platform==="threads"&&meta.language!=="ru") ||
       !/^[a-f0-9]{24}$/.test(meta.accountId) || !isSha256(meta.videoSha256) ||
       !isSha256(meta.postSha256) || !isSha256(meta.contentHash) ||
-      (meta.contentVersionId&&!isSha256(meta.approvedIntentSha256)) ||
+      (/^expert-[a-z0-9-]+$/.test(meta.episodeId)&&meta.contentVersionId&&!isSha256(meta.approvedIntentSha256)) ||
       !Number.isInteger(meta.videoBytes) || meta.videoBytes < 8_000 ||
       meta.videoBytes > MAX_LOCAL_VIDEO_BYTES ||
       (meta.coverSha256 && (!isSha256(meta.coverSha256) || !Number.isInteger(meta.coverBytes) || meta.coverBytes < 4 || meta.coverBytes > 5*1024*1024)) ||

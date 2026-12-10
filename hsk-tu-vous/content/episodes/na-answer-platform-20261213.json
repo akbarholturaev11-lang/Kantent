@@ -102,6 +102,11 @@
           "hanzi": "哪 / 那",
           "pinyin": "nǎ / nà",
           "meaning": "какой? / тот!"
+        },
+        {
+          "hanzi": "口",
+          "pinyin": "kǒu",
+          "meaning": "рот (ключ)"
         }
       ],
       "captionStyleId": "pill",
@@ -126,7 +131,7 @@
         {
           "id": "answer-pair",
           "kind": "choice",
-          "cueText": "показывает тот самый",
+          "cueText": "резким четвёртым тоном",
           "explains": "Контраст 哪 (вопрос) и 那 (указание).",
           "visual": {
             "title": "Два тона — два смысла",

@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Один вопрос каждый день",
   "topic": "Один вопрос каждый день",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Дома говоришь, а перед китайцем молчишь?",
   "hashtags": [
     "#китайскийязык",
     "#HSK"
   ],
-  "briefHash": "805deb0664cb12c7ca458898dec382228bf2136a3df17434c7e895c63de41670",
+  "briefHash": "229e155caf66b7ed3a2df59638bc0c105a86609fccf7626d4c7be53a75f9287f",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Дома говоришь, а перед китайцем молчишь?",
       "narration": "Дома говоришь, а перед китайцем молчишь?",
-      "durationSec": 2,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,20 +38,20 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Один вопрос каждый день",
-      "narration": "Каждый день задавай китайцу один простой вопрос. Например: 这个多少钱？ (zhège duōshao qián — сколько это стоит?).",
-      "durationSec": 6,
+      "narration": "Когда тренируешься дома в тишине, фразы идут легко, но перед живым носителем внезапно появляется ступор и всё забывается. Этот барьер нельзя убрать одними правилами — мозгу нужен спокойный опыт, что говорить с китайцем безопасно и нормально.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-2",
-          "cueText": "каждый день задавай",
+          "cueText": "когда тренируешься дома",
           "assetPath": "lesson-art/expert-conversation-fear/shot-2.jpg",
           "focalSubject": "two chairs in a cafe",
           "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
           "id": "shot-3",
-          "cueText": "например 这个多少钱 zhège",
+          "cueText": "забывается этот барьер",
           "assetPath": "lesson-art/expert-conversation-fear/shot-3.jpg",
           "focalSubject": "shop counter with item and coins",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -69,13 +69,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Один вопрос каждый день",
-      "narration": "Попробуй понять ответ и повтори упражнение на следующий день.",
-      "durationSec": 4,
+      "narration": "Не жди дня, когда сможешь вести долгую беседу. Каждый день задавай китайцу один простой вопрос. Например: 这个多少钱？ (zhège duōshao qián — сколько это стоит?) или спроси дорогу к выходу. Не требуй от себя понять каждое слово в ответ — попробуй понять ответ по смыслу и повтори упражнение на следующий день. Через неделю страх уступит место привычке.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "попробуй понять ответ",
+          "cueText": "не жди дня",
           "assetPath": "lesson-art/expert-conversation-fear/shot-4.jpg",
           "focalSubject": "empty calculator screen",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -99,9 +99,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "e4cd981bf5819a5ce5fcee9ce4c27b5a9a08512f9b54a2a1c7e8b88a07f86828",
+    "sourceHash": "32c3280dec83cdaa375cb13c225841899e531d69c4aeb9b1bbbf093b4cff3b12",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

@@ -102,6 +102,11 @@
           "hanzi": "哪 / 那",
           "pinyin": "nǎ / nà",
           "meaning": "кадом? / он!"
+        },
+        {
+          "hanzi": "口",
+          "pinyin": "kǒu",
+          "meaning": "даҳон (калид)"
         }
       ],
       "captionStyleId": "pill",
@@ -126,7 +131,7 @@
         {
           "id": "answer-pair",
           "kind": "choice",
-          "cueText": "нишон медиҳад ана он",
+          "cueText": "мепурсад Аммо 那 nà",
           "explains": "Тафовути 哪 (савол) ва 那 (ишора).",
           "visual": {
             "title": "Ду оҳанг — ду маъно",
@@ -161,7 +166,7 @@
         {
           "id": "example-question-part",
           "kind": "choice",
-          "cueText": "наҷот медиҳад 哪个",
+          "cueText": "Дар суҳбат ин фавран",
           "explains": "Қадами аввали суҳбат — саволи 哪个?.",
           "visual": {
             "title": "Савол: 哪个？",
@@ -178,7 +183,7 @@
         {
           "id": "example-reply",
           "kind": "choice",
-          "cueText": "ана ҳамон",
+          "cueText": "кадом",
           "explains": "Пайванди савол ва ҷавоби боварибахш.",
           "visual": {
             "title": "Савол ва ҷавоб",
@@ -299,7 +304,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "na-answer-platform-20261213",
-    "sourceHash": "824fd96cd6e315d0ce6b5b9da4b11373612567bf981d66150177bd97dfa604bf",
+    "sourceHash": "0c5c2cb751a2eb20cf8369ddbc62aefe1cc5ffb0181e23705b1b56a4b8707105",
     "authoredOn": "2026-12-07",
     "status": "draft"
   }

@@ -82,7 +82,7 @@ if (!episode.audioSrc || episode.voiceTextHash !== narrationHash(episode)) {
   throw new Error("TikTok voice and timed captions must be generated for the current narration.");
 }
 if (!episode.captions?.length || episode.captionSource !== "gemini-word-timestamps") {
-  throw new Error("Gemini word-level captions are required before rendering TikTok review.");
+  throw new Error("Verified word-level captions are required before rendering TikTok review. Recover STT on the saved audio via the approved route.");
 }
 const perWordCueCount = episode.captions.filter(
   (caption) => caption.text.trim().split(/\s+/).length <= 2,
@@ -91,7 +91,9 @@ if (perWordCueCount / episode.captions.length < 0.8) {
   throw new Error("TikTok review captions are not word-timed.");
 }
 const semanticTimeline = prepareSemanticRender(episode);
-const motionTimeline = compileMotionDesignTimeline(episode,visualSystem.lessonPresentation);
+const liveEventLang = episode.languageCode === "tg-TJ" ? "tg" : "ru";
+const hasLiveEventSpec = await fs.access(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url)).then(() => true, () => false);
+const motionTimeline = compileMotionDesignTimeline(episode, visualSystem.lessonPresentation, { skipVisualHold: hasLiveEventSpec });
 const cueTimeline = compileCueTimeline(episode, {
   fps: 30,
   presentationPolicy: visualSystem.lessonPresentation,

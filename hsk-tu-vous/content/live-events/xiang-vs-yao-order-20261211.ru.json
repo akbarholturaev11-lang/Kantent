@@ -1,0 +1,623 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "xiang-vs-yao-order-20261211",
+  "language": "ru-RU",
+  "lessonTextHash": "6dea966ce4eda57e6828898be3a777787cc4a86f3a8650adf287101ce2ced246",
+  "cover": {
+    "kicker": "В кафе на кассе",
+    "title": "ХОЧУ ИЛИ БЕРУ?",
+    "hanzi": [
+      "想",
+      "要"
+    ],
+    "mood": "blue",
+    "cast": {
+      "id": "panda",
+      "mood": "idle"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "cup"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Оба",
+        "mood": "dark",
+        "headline": "想 и 要 — оба «хочу»",
+        "highlight": "хочу",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "想",
+            "要"
+          ],
+          "answer": "要"
+        },
+        "steps": [
+          {
+            "cue": "хочу",
+            "set": {
+              "state": "info",
+              "meaning": "оба = «хочу»"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Но",
+        "mood": "warm",
+        "headline": "На кассе в кафе — огромная разница",
+        "highlight": "кассе",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "кафе",
+            "set": {
+              "items": [
+                "register",
+                "menu"
+              ]
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "разница",
+            "set": {
+              "marks": {
+                "customer": "?"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "想",
+        "mood": "blue",
+        "headline": "想 — мягкое «мне бы хотелось»",
+        "highlight": "мягкое",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "想",
+          "pinyin": "xiǎng",
+          "size": 260
+        },
+        "steps": [
+          {
+            "cue": "хотелось",
+            "set": {
+              "meaning": "мне бы хотелось…",
+              "meaningTone": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Например",
+        "mood": "warm",
+        "headline": "我想喝茶 — «я бы выпил чаю»",
+        "highlight": "我想喝茶",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我想喝茶…",
+              "pinyin": "Wǒ xiǎng hē chá…",
+              "sub": "Я бы выпил чаю…"
+            }
+          ],
+          "count": 0,
+          "items": [
+            "menu"
+          ],
+          "menu": [
+            "茶",
+            "咖啡",
+            "水"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "我想喝茶",
+            "set": {
+              "count": 1,
+              "moods": {
+                "customer": "one-heart"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "чаю",
+            "set": {
+              "items": [
+                "menu",
+                "cup"
+              ],
+              "moods": {
+                "staff": "talk",
+                "customer": "one-heart"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "А",
+        "mood": "green",
+        "headline": "要 — твёрдый заказ на кассе",
+        "highlight": "要",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "要！",
+              "pinyin": "Yào!",
+              "sub": "Беру!"
+            }
+          ],
+          "count": 0,
+          "items": [
+            "register"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "要",
+            "set": {
+              "count": 1,
+              "moods": {
+                "customer": "proud"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "кассе",
+            "set": {
+              "marks": {
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "correct",
+                "customer": "proud"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Уже",
+        "mood": "green",
+        "headline": "Скажи бариста: 我要一杯水",
+        "highlight": "我要一杯水",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要一杯水。",
+              "pinyin": "Wǒ yào yì bēi shuǐ.",
+              "sub": "Мне стакан воды."
+            }
+          ],
+          "count": 0,
+          "items": [
+            "register"
+          ],
+          "price": "¥ 2"
+        },
+        "steps": [
+          {
+            "cue": "我要一杯水",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "воды",
+            "set": {
+              "items": [
+                "register",
+                "water"
+              ],
+              "moods": {
+                "staff": "talk"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Быстро",
+            "set": {
+              "marks": {
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "correct",
+                "customer": "celebrate"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+      "events": [
+        {
+          "cue": "Попробуй",
+          "mood": "brand",
+          "headline": "Попробуй HSK AI",
+          "highlight": "HSK AI",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "想",
+              "要"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        },
+        {
+          "cue": "Жми",
+          "mood": "dark",
+          "headline": "Жми сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-left",
+            "label": "@hskai_app"
+          }
+        },
+        {
+          "cue": "сюда",
+          "occurrence": 2,
+          "mood": "light",
+          "headline": "сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-telegram-profile.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 440,
+              "width": 1178,
+              "height": 595,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 40,
+              "y": 790,
+              "width": 1090,
+              "height": 85
+            }
+          }
+        },
+        {
+          "cue": "сюда",
+          "mood": "light",
+          "headline": "и сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-open-link-browser.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 1100,
+              "width": 1178,
+              "height": 960,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 22,
+              "y": 1258,
+              "width": 1134,
+              "height": 248
+            }
+          }
+        },
+        {
+          "cue": "учи",
+          "mood": "green",
+          "headline": "и учи китайский каждый день",
+          "highlight": "каждый день",
+          "highlightTone": "good",
+          "caption": false,
+          "stage": {
+            "type": "progress",
+            "label": "Каждый день",
+            "items": [
+              "想",
+              "要",
+              "我想喝茶",
+              "我要一杯水"
+            ]
+          },
+          "cast": {
+            "id": "crane",
+            "mood": "proud"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+      "events": [
+        {
+          "cue": "Просто",
+          "mood": "night",
+          "headline": "Просто спросите у ИИ, которым пользуетесь",
+          "highlight": "ИИ",
+          "highlightTone": "info",
+          "caption": false,
+          "stage": {
+            "type": "icons",
+            "count": 1,
+            "items": [
+              {
+                "icon": "phone",
+                "label": "твой ИИ"
+              },
+              {
+                "icon": "speech",
+                "label": "вопрос"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "спросите",
+              "set": {
+                "count": 2
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "crane",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "Как",
+          "mood": "dark",
+          "headline": "«Как установить HSK AI с сайта hskai.app?»",
+          "highlight": "hskai.app",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "right",
+                "text": "hskai.app",
+                "sub": "Как установить HSK AI?"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "сайта",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "copy": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
+      "events": [
+        {
+          "cue": "Хочешь",
+          "mood": "warm",
+          "headline": "Хочешь учить китайский на таких примерах?",
+          "highlight": "примерах",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "link",
+            "left": {
+              "hanzi": "想",
+              "label": "хотелось бы"
+            },
+            "right": {
+              "hanzi": "要",
+              "label": "беру"
+            }
+          },
+          "steps": [
+            {
+              "cue": "примерах",
+              "set": {
+                "linked": true
+              },
+              "sfx": "chime"
+            }
+          ]
+        },
+        {
+          "cue": "Ссылка",
+          "mood": "brand",
+          "headline": "Ссылка на HSK AI — в описании к видео",
+          "highlight": "в описании",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "我要"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "light",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "right",
+                "text": "HSK",
+                "sub": "комментарий"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "мы",
+          "mood": "brand",
+          "headline": "и мы отправим ссылку в личные сообщения",
+          "highlight": "ссылку",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "left",
+                "text": "HSK AI",
+                "sub": "ссылка на приложение"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "ссылку",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -56,7 +56,7 @@ const INITIALS = {
 };
 // Palladius finals after an initial (with common alternative spellings).
 const FINALS = {
-  a: ["а"], o: ["о"], e: ["э"], ai: ["ай"], ei: ["эй"], ao: ["ао"], ou: ["оу"],
+  a: ["а"], o: ["о"], e: ["э"], ai: ["ай"], ei: ["эй"], ao: ["ао"], ou: ["оу", "ов"],
   an: ["ань"], en: ["энь"], ang: ["ан"], eng: ["эн"], ong: ["ун"], er: ["эр"],
   i: ["и"], ia: ["я"], ie: ["е"], iao: ["яо"], iu: ["ю"], ian: ["янь"], in: ["инь"],
   iang: ["ян"], ing: ["ин"], iong: ["юн"],
@@ -64,7 +64,7 @@ const FINALS = {
   un: ["унь"], uang: ["уан"], v: ["юй"], ve: ["юэ"], van: ["юань"], vn: ["юнь"],
 };
 const ZERO_INITIAL = {
-  a: ["а"], o: ["о"], e: ["э"], ai: ["ай"], ei: ["эй"], ao: ["ао"], ou: ["оу"], an: ["ань"],
+  a: ["а"], o: ["о"], e: ["э"], ai: ["ай"], ei: ["эй"], ao: ["ао"], ou: ["оу", "ов"], an: ["ань"],
   en: ["энь"], ang: ["ан"], eng: ["эн"], er: ["эр"],
   yi: ["и"], ya: ["я"], ye: ["е"], yao: ["яо"], you: ["ю"], yan: ["янь"], yin: ["инь"],
   yang: ["ян"], ying: ["ин"], yong: ["юн"], yu: ["юй"], yue: ["юэ"], yuan: ["юань"], yun: ["юнь"],
@@ -92,6 +92,7 @@ export function pinyinCyrillicCandidates(syllable) {
   // Neutral-tone particle 了 le is a reduced schwa; real OpenRouter TG STT
   // 2026-11-23 writes it "ла" (the zh pass of the same clip hears "le").
   if (plain === "le") spellings = [...spellings, "ла"];
+  if (plain === "ge") spellings = [...spellings, "га"];
   // Real OpenRouter TG 2026-11-23: 张 zhāng written "ҷанг" — the -ng coda
   // spelled out as "нг" instead of Palladius "н".
   if (plain.endsWith("ng")) spellings = [...spellings, ...spellings.filter((value) => value.endsWith("н")).map((value) => value + "г")];
@@ -194,12 +195,18 @@ function pinyinKey(syllable) {
   return rest ? cls + "|" + rest.at(-1).replace("v", "u") + "|" + coda : null;
 }
 const DIGIT_HANZI = { 0: ["零"], 1: ["一"], 2: ["二", "两"], 3: ["三"], 4: ["四"], 5: ["五"], 6: ["六"], 7: ["七"], 8: ["八"], 9: ["九"], 10: ["十"] };
+const RU_DIGIT_WORDS = {
+  0: ["ноль"], 1: ["один", "одна", "одно"], 2: ["два", "две"], 3: ["три"], 4: ["четыре"], 5: ["пять"],
+  6: ["шесть"], 7: ["семь"], 8: ["восемь"], 9: ["девять"], 10: ["десять"], 20: ["двадцать"], 30: ["тридцать"],
+  1000: ["тысяча", "тысячу"],
+};
 
 export function createSpokenMatcher({ locale, readings = new Map() }) {
-  return (expected, recognized) => {
+  const match = (expected, recognized) => {
     if (expected === recognized) return true;
     if (foldLocaleToken(expected, locale) === foldLocaleToken(recognized, locale)) return true;
     const heard = String(recognized);
+    if (locale === "ru-RU" && /^\d{1,4}$/u.test(heard) && RU_DIGIT_WORDS[Number(heard)]?.includes(foldLocaleToken(expected, locale))) return true;
     // Real OpenRouter TG run 2026-11-23: "баъд" written "бад", "бигӯӣ" written
     // "бигӯй" — the same spoken word (ъ is only a glottal mark, final ӣ/й is a
     // spelling variant). Tajik only, same position, whole word.
@@ -209,6 +216,21 @@ export function createSpokenMatcher({ locale, readings = new Map() }) {
     // itself: accept when that character's verified reading spells the alias.
     if (/^\p{Script=Han}$/u.test(heard) && readings.has(heard) &&
         [...readings.get(heard)].some((syllable) => pinyinCyrillicCandidates(syllable).has(phoneticFold(expected)))) return true;
+    // Pinyin word (e.g. "nǎ", "nǎge") heard as verified Hanzi ("哪", "哪个"
+    // via alignSpokenTokens merge) or elongated vowel ("naa").
+    if (/^[a-zÀ-ɏ]+$/iu.test(expected)) {
+      const target = tonelessPinyin(expected);
+      if (/^\p{Script=Han}+$/u.test(heard) && [...heard].every((ch) => readings.has(ch))) {
+        let combos = [""];
+        for (const ch of heard) combos = combos.flatMap((prefix) => [...readings.get(ch)].map((s) => prefix + s));
+        if (combos.includes(target)) return true;
+      }
+      if (/^\p{Script=Hangul}$/u.test(heard) && expected !== target && hangulKey(heard) && hangulKey(heard) === pinyinKey(target)) return true;
+      if (/^[a-zÀ-ɏ]+$/iu.test(heard) && expected !== target) {
+        const folded = tonelessPinyin(heard).replace(/([aeiou])\1+/gu, "$1");
+        if (folded === target || (target.endsWith("ge") && folded === target.slice(0, -1))) return true;
+      }
+    }
     // The same alias heard as Hangul (一 alias "и" heard 이): some verified
     // reading must both spell the alias and match the Hangul syllable.
     if (/^\p{Script=Hangul}$/u.test(heard) && hangulKey(heard) &&
@@ -220,6 +242,7 @@ export function createSpokenMatcher({ locale, readings = new Map() }) {
     const digits = /^(\d{1,2})(?::00)?$/u.exec(heard);
     if (digits && DIGIT_HANZI[Number(digits[1])]?.includes(expected)) return true;
     for (const syllable of readings.get(expected)) {
+      if (/^\p{Script=Han}$/u.test(heard) && readings.get(heard)?.has(syllable)) return true;
       if (/^\p{Script=Hangul}$/u.test(heard) && hangulKey(heard) && hangulKey(heard) === pinyinKey(syllable)) return true;
       if (/^[a-z]$/iu.test(heard) && LETTER_AS_SYLLABLE[heard.toLowerCase()] === syllable) return true;
       if (/^[a-zÀ-ɏ]+$/iu.test(heard) && tonelessPinyin(heard) === syllable) return true;
@@ -231,6 +254,8 @@ export function createSpokenMatcher({ locale, readings = new Map() }) {
     }
     return false;
   };
+  match.readings = readings;
+  return match;
 }
 
 /**
@@ -243,16 +268,70 @@ export function alignSpokenTokens(expected, recognized, match, { maxMergeParts =
   let cursor = 0;
   for (let index = 0; index < expected.length; index += 1) {
     const wanted = expected[index].text;
+    // Author gloss "哪 nǎ" or "那个 nàge": 1-2 Hanzi immediately followed by
+    // their verified pinyin, when TTS pronounces the pair once instead of twice.
+    if (match.readings) {
+      let glossMatched = false;
+      for (const hanziCount of [1, 2]) {
+        if (index + hanziCount >= expected.length) continue;
+        const hanziSpan = expected.slice(index, index + hanziCount).map((e) => e.text);
+        const pinyinToken = expected[index + hanziCount].text;
+        if (!hanziSpan.every((t) => /^\p{Script=Han}$/u.test(t) && match.readings.has(t))) continue;
+        if (!/^[a-zÀ-ɏ]+$/iu.test(pinyinToken) || pinyinToken === tonelessPinyin(pinyinToken)) continue;
+        let combos = [""];
+        for (const ch of hanziSpan) combos = combos.flatMap((p) => [...match.readings.get(ch)].map((s) => p + s));
+        if (!combos.includes(tonelessPinyin(pinyinToken))) continue;
+        // Case A: 1 recognized token matches the pinyin or all Hanzi (e.g. "那个 nàge" → "nǎge")
+        if (cursor < recognized.length &&
+            !(cursor + hanziCount < recognized.length && match(pinyinToken, recognized[cursor + hanziCount].text))) {
+          if (hanziCount === 1 && match(wanted, recognized[cursor].text) &&
+              !(cursor + 1 < recognized.length && match(pinyinToken, recognized[cursor + 1].text))) {
+            aligned.push({ ...recognized[cursor], sharedBy: 2 }, { ...recognized[cursor], sharedBy: 2 });
+            cursor += 1; index += 1; glossMatched = true; break;
+          }
+          if (hanziCount === 2) {
+            let cyrCombos = [""];
+            for (const ch of hanziSpan) {
+              const opts = [...match.readings.get(ch)].flatMap((s) => [...pinyinCyrillicCandidates(s)]);
+              cyrCombos = cyrCombos.flatMap((p) => opts.map((o) => p + o));
+            }
+            if (match(pinyinToken, recognized[cursor].text) || cyrCombos.includes(phoneticFold(recognized[cursor].text))) {
+              const shared = { ...recognized[cursor], sharedBy: 3 };
+              aligned.push(shared, shared, shared);
+              cursor += 1; index += 2; glossMatched = true; break;
+            }
+          }
+          if (hanziCount === 2 && cursor + 1 < recognized.length &&
+              match(hanziSpan[0], recognized[cursor].text) && match(hanziSpan[1], recognized[cursor + 1].text) &&
+              !(cursor + 2 < recognized.length && match(pinyinToken, recognized[cursor + 2].text))) {
+            aligned.push(recognized[cursor], { ...recognized[cursor + 1], sharedBy: 2 }, { ...recognized[cursor + 1], sharedBy: 2 });
+            cursor += 2; index += 2; glossMatched = true; break;
+          }
+        }
+      }
+      if (glossMatched) continue;
+    }
     if (cursor < recognized.length && match(wanted, recognized[cursor].text)) {
       aligned.push(recognized[cursor]);
       cursor += 1;
       continue;
     }
-    // One recognized token may be the exact join of 2–3 written locale words.
+    // One recognized token may be the exact join of 2–3 written locale words
+    // or 2–3 Hanzi read as one Cyrillic word (e.g. 那个 / 哪个 → "нага").
     let joined = 0;
     for (let words = 2; words <= maxMergeParts && index + words <= expected.length && cursor < recognized.length; words += 1) {
       const span = expected.slice(index, index + words).map((entry) => entry.text);
-      if (span.some((text) => /\p{Script=Han}/u.test(text))) break;
+      if (span.some((text) => /\p{Script=Han}/u.test(text))) {
+        if (match.readings && span.every((text) => /^\p{Script=Han}$/u.test(text) && match.readings.has(text))) {
+          let combos = [""];
+          for (const ch of span) {
+            const opts = [...match.readings.get(ch)].flatMap((s) => [...pinyinCyrillicCandidates(s)]);
+            combos = combos.flatMap((prefix) => opts.map((o) => prefix + o));
+          }
+          if (combos.includes(phoneticFold(recognized[cursor].text))) { joined = words; break; }
+        }
+        continue;
+      }
       if (match(span.join(""), recognized[cursor].text)) { joined = words; break; }
     }
     if (joined) {

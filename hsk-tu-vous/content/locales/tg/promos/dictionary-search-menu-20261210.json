@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "dictionary-search-menu-20261210",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Луғати HSK AI: калимаро аз рӯи иероглиф ё пинйин ёб",
+  "language": "tg",
+  "languageCode": "tg-TJ",
+  "styleId": "minimal-story-v1",
+  "formatId": "unfinished-task",
+  "benefit": "Дар HSK AI луғати дарунсохт бо ҷустуҷӯи зуд аз рӯи иероглиф, пинйин ва тарҷума ҳаст.",
+  "situation": {
+    "setting": "Меню ё лавҳаи чинӣ",
+    "learnerGoal": "Зуд ёфтани маънои калимаи ношинос",
+    "friction": "Калима шинос аст, аммо тарҷумааш аз ёд рафтааст"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Тасаввур кун",
+  "evidence": [
+    {
+      "id": "verified-dictionary-search-code-20261122",
+      "kind": "product-source",
+      "sourcePath": "content/promos/evidence/dictionary-search-20261122.md",
+      "checkedAt": "2026-12-08",
+      "supports": "Genuine HSK AI dictionary screen capture public/promo-captures/hsk-dictionary-20261126.png and verified search implementation (Hanzi, pinyin, localized meaning)."
+    }
+  ],
+  "claims": [
+    {
+      "id": "dictionary-search",
+      "text": "Дар HSK AI иероглиф, пинйин ё калимаро менависӣ — ва фавран сатри лозимаро мебинӣ.",
+      "evidenceIds": [
+        "verified-dictionary-search-code-20261122"
+      ]
+    },
+    {
+      "id": "dictionary-result-rows",
+      "text": "Дар паҳлӯяш фавран иероглифҳо, пинйини дақиқ ва тарҷума — бе варақзании зиёдатӣ.",
+      "evidenceIds": [
+        "verified-dictionary-search-code-20261122"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Тасаввур кун: ба менюи чинӣ нигоҳ мекунӣ — калима шинос, аммо маънояш аз ёдат рафтааст. HSK AI-ро мекушоӣ.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Меню на китайском и HSK AI",
+        "action": "Живая сцена со списком слов и логотипом HSK AI.",
+        "continuityKey": "dictionary-search-menu",
+        "cueText": "HSK AI",
+        "drawingBrief": "Live-event stage showing unfamiliar Chinese menu word and HSK AI brand.",
+        "backgroundToken": "foreground",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.74,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "confusion",
+      "role": "complication",
+      "narration": "Дар тарҷумони умумӣ кофтан дароз мекашад ва маънои лозима пайдо намешавад.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Поиск смысла",
+        "action": "Панда ищет нужное слово и путается в вариантах.",
+        "continuityKey": "dictionary-search-menu",
+        "cueText": "дароз",
+        "drawingBrief": "Live-event panda searching for the right Chinese word meaning.",
+        "backgroundToken": "foreground",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.74,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-search",
+      "role": "product-demo",
+      "narration": "Дар HSK AI иероглиф, пинйин ё калимаро менависӣ — ва фавран сатри лозимаро мебинӣ.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Словарь HSK AI",
+        "action": "Показать реальный экран словаря HSK AI с поиском и строками слов.",
+        "continuityKey": "dictionary-search-menu",
+        "cueText": "сатри",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/hsk-dictionary-20261126.png",
+        "screenImage": "promo-captures/hsk-dictionary-20261126.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 420,
+          "width": 1090,
+          "height": 1450,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      },
+      "claimIds": [
+        "dictionary-search"
+      ]
+    },
+    {
+      "id": "product-rows",
+      "role": "resolution",
+      "narration": "Дар паҳлӯяш фавран иероглифҳо, пинйини дақиқ ва тарҷума — бе варақзании зиёдатӣ.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Иероглифы, пиньинь и перевод",
+        "action": "Показать реальные строки словаря HSK AI.",
+        "continuityKey": "dictionary-search-menu",
+        "cueText": "тарҷума",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/hsk-dictionary-20261126.png",
+        "screenImage": "promo-captures/hsk-dictionary-20261126.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 420,
+          "width": 1090,
+          "height": 1450,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      },
+      "claimIds": [
+        "dictionary-result-rows"
+      ]
+    }
+  ],
+  "caption": "Калимаро дар меню фаромӯш кардӣ? Бо иероглиф ё пинйин дар HSK AI ёб.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#словарь"
+  ],
+  "durationTargetSec": 30,
+  "localization": {
+    "language": "tg",
+    "sourcePromoId": "dictionary-search-menu-20261210",
+    "sourceHash": "1aaa0dba62636f6f739c0c8e00baad888076667d62cfb56af98606de840a9119",
+    "authoredOn": "2026-12-08",
+    "status": "draft"
+  }
+}

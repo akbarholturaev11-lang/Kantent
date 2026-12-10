@@ -6,10 +6,14 @@ import os from "node:os";
 import path from "node:path";
 import { expertPreflight, validateExpertFoundation, isExpertRequest, expertVoicePreflight, validateExpertVoiceChoice, inspectExpertEditorialEligibility } from "./expert-format.mjs";
 const read = f => JSON.parse(readFileSync(new URL("../content/"+f,import.meta.url),"utf8"));
-const calendar=read("calendar.json"), policy=read("creative-formats.json").expertPolicy, source=read("expert-videos-20261202.json");
+const liveCalendar=read("calendar.json"), calendar=structuredClone(liveCalendar), policy=read("creative-formats.json").expertPolicy, source=read("expert-videos-20261202.json");
+// Read and validate actual reservations, but isolate synthetic queue tests from them.
+for(const row of calendar.expertQueue.items){
+ row.date=null;row.status="queued";delete row.reservation;
+}
 const profiles={ru:read("expert-voice-profile.json"),tg:read("locales/tg/expert-voice-profile.json")};
-test("expandable Expert briefs, primary schedule untouched and no date reservation",()=>{
- assert.deepEqual(validateExpertFoundation(calendar,policy,source),[]);
+test("expandable Expert briefs, primary schedule untouched and live reservations valid",()=>{
+ assert.deepEqual(validateExpertFoundation(liveCalendar,policy,source),[]);
  assert.ok(calendar.expertQueue.items.length>=110);
  assert.equal(calendar.expertQueue.items.length,source.items.length);
  assert.equal(calendar.weeklySchedule.days.length,7);

@@ -1,12 +1,12 @@
 {
   "brand": "HSK AI",
-  "audience": "Русскоязычные начинающие изучать китайский на уровнях HSK 1–2",
-  "spokenLanguage": "русский",
-  "script": "русская кириллица; ханцзы и пиньин с обозначением тонов для китайских примеров",
-  "voice": "Единый голос задается в content/voice-profile.json; использовать только после однократного одобрения владельцем и не менять",
+  "audience": "Начинающие изучать китайский на уровнях HSK 1–2; аудитории по настроенным языкам определяются content/languages.json",
+  "spokenLanguage": "See content/languages.json and the selected locale",
+  "script": "письменность выбранного языка; упрощённые ханцзы и пиньин с обозначением тонов для китайских примеров",
+  "voice": "Использовать утверждённый профиль выбранного языка и формата (voice-profile.json или expert-voice-profile.json); см. AI_RULES.md",
   "format": "Вертикальное видео 9:16, 1080×1920, без лица; предпочтительная длительность полного видео с CTA задаётся в content/visual-system.json#duration и не является жёстким ограничением",
   "schedule": "See content/calendar.json#weeklySchedule and #timezone",
-  "approval": "Пакет проверяется владельцем. Публикация в Instagram Reels/YouTube Shorts через Zernio выполняется только после явного подтверждения точного preview владельцем HSK AI.",
+  "approval": "See AI_RULES.md, content/publication-destinations.json and content/weekly-autopilot.json for exact target authorization and the applicable owner approval (manual/Expert exact preview; narrow QA-passed weekly primary standing approval only).",
   "visual": {
     "background": "#FDF9F0",
     "surface": "#FFFFFF",

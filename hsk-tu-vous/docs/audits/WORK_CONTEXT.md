@@ -1,21 +1,45 @@
 # WORK_CONTEXT.md — Kantent engineering continuation
 
-**Active handoff updated:** 2026-12-06. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
+**Active handoff updated:** 2026-12-10. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
 
 This is the **one persistent task/handoff context file**. Update this file as part of each meaningful agent work session. It records progress and evidence, *not* a second source of production policy. Canonical sources: [root AGENTS](../../../AGENTS.md), [project AGENTS](../../AGENTS.md), [AI_RULES](../../AI_RULES.md), [WORKFLOW](../../content/WORKFLOW.md), [CURRENT_TASKS](CURRENT_TASKS.md), [full V1–V7 audit](KANTENT_FULL_TECHNICAL_AUDIT_V5_2026-11-05.md).
 
 ## Active experience — read first
 
+### EXP-012 — website-first static-news handoff (2026-12-10)
+
+- Symptom: existing 72h news agent lacks localized website verification; PR #93 diverged from current main (108 main commits, 2 draft commits).
+- Cause: website release catalog/short-link endpoints are not deployed; older draft was based on pre-Dec 10 content policies.
+- Remedy: integrate latest main without replacing its CTA, Expert reservations or authorized routing; carry forward only website-first news rules and focused tests, stage approved short-link transport contract in the existing destination registry. Do not activate until HSK-AI-Bot #403 deploy and exact live readbacks.
+- Evidence: main bdfd0fc9, former draft 9eb80660 (two workflows green on old revision only). Existing exact URL validations bind old DM evidence and Threads plain download; retain those until new link/delivery verification. No actual publication, automation edit, or new public URL.
+- Prevention: existing news-routing tests assert current four destinations, locale/article contract and staged short-link mapping. Keep canonical consistency and existing publication gates intact.
+- Status: DRAFT; new CI and website readiness pending.
+
+### EXP — Tajik four-platform scheduling and partial-publication handoff (2026-12-10)
+- Symptom: Tajik packages for Dec 10–13 were partly scheduled. Dec 11 Instagram/Facebook initially failed the shared CTA preview check; Dec 12 YouTube and Dec 13 YouTube/Facebook had rendered packages but no root approval file.
+- Cause: the isolated worktree's Tajik CTA Lab lacked the exact Instagram experiment registration present in the owner's checkout, and its copy of the imported Instagram voice MP3 was missing. Separately, `content:approve`/`approve-package.mjs` only accepts `rendered-pending-owner-approval`; an episode at `zernio-publication-partial` has no supported append-only route for approving a missing destination.
+- Remedy: restored the exact localized CTA Lab and imported voice file in the isolated worktree; the CTA registration passed and the MP3 SHA matched the recorded source. At the owner's explicit request, recorded a one-time destination-scoped exception for the three remaining targets, retaining their exact existing media/post hashes, account IDs, captions/settings and schedule. Used `content:publish`; prior scheduled destinations were skipped, and each new Zernio post was GET-verified.
+- Evidence: all 16 Tajik targets for Dec 10–13 are `scheduled` in `content/feedback/publications.json`; the 12th/13th review statuses are `zernio-scheduled`. Schedule: Dec 10 Facebook 18:00; every other target 19:00 Asia/Shanghai. Source code was `7d13b5610787b452fc38d69c31a6627b581ea7dc`. No tests were run; this was a publication/receipt and documentation update, not a code change.
+- Prevention: implement a supported append-only approval action for missing destinations after partial publication. It must preserve existing approvals/receipts, validate each new destination's exact current hashes/account/caption/settings/time, and skip already scheduled targets. Until then, do not reset a protected partial status or treat this one-time owner exception as normal procedure.
+- Status: publication complete; additive-approval engineering handoff remains open in `CURRENT_TASKS.md`.
+
+### EXP — unified local publication control (2026-12-08)
+- Cause: agents previously repeated per-platform post JSON, handoff and receipt commands after QA/approval; the local single-target handoff already implements secure upload and verified readback.
+- Remedy: PR #97 merged into `main` (`517d6f496db4bb00e39f0edb13d50e0962c896db`); the existing controller provides `content:publish` publish/pause/resume using existing approval, schedule, routing and ledger sources; exact batch and pause are local, and uncertain dispatch is recorded before sending for every format. No new service or publishing authority. Remote posts already scheduled are not canceled by pause.
+- Verification: offline regression cases cover exact selection, next-week authority, stale approval, duplicate receipt, read-only reconciliation, independent failure and pause/lock. PR #97 is merged; media-owning Mac checkout validation and measured token savings remain open. No real publication or production acceptance is claimed.
+
+### EXP — Expert live-event schema regression (2026-12-08)
+- Cause: expanded Expert narration was paired with incompatible flat `events`/`hookLine` draft files instead of the existing scene/cue-bound renderer format. Two CI tests failed on missing narration hash and cover kicker.
+- Remedy: restore canonical scene/cue tracks for `expert-real-conversation` and `expert-textbook-vs-life`, bind exact current narration hashes, and add a regression checking actual Expert source hashes, ordered cues, stage types and cover semantics. Do not change the narration, calendar, published media, or weaken the detail gate.
+- Evidence: exact current `validateLiveEventSource` passed for the three RU Expert tracks before committing. New tracks still require real frame review and hash-bound `detailAudit` by the producing agent; no visual QA or publication claimed. CI must pass before merge.
+
+### EXP — Expert editorial length caps removed (owner 2026-12-08)
+- Cause: `assertExpertBriefNarration` hard-coded 30 added words and two added scenes; local eligibility also rejected an existing expansion. These were editorial constraints, not actual duration measurement.
+- Remedy in PR #95: remove these caps and repeat-expansion refusal, retain exact current canonical brief matching, useful addition categories, no CTA, protected local-media/sample/receipt checks and exact review/localization hashes. See the Expert section of WORKFLOW.md. Ten longer RU/TG candidates remain in the calendar-linked source pending actual media-owning checkout eligibility and application. Original approved sample and all active episode sources unchanged.
+- Evidence: targeted regression coverage for 30+ words, three additions, revised current brief and stale brief rejection added; full CI and actual local eligibility not yet verified. No media generation or publication.
+
+
 Updated 2026-12-06: compact entry point; earlier evidence below is historical, not proof of today's runtime. Verify applicable fixes against current main before reuse. Do not copy all historic notes into chat. Search the relevant stable ID or symptom, then read only the referenced evidence. Keep one current entry per failure class; supersede a stale entry rather than adding a duplicate. Pending engineering work remains in [CURRENT_TASKS.md](CURRENT_TASKS.md); do not duplicate the task list here.
-
-### EXP-012 — website-first static-news handoff
-
-- Symptom: the existing 72h news agent has no official localized article verification step; draft handoff initially broke the exact active experience heading.
-- Cause: website news catalog is not deployed yet; the draft work-context edit split the required heading.
-- Remedy: restore the exact heading and entry schema, retain the draft website-first policy in the existing canonical news config; activate only after HSK-AI-Bot #403 complete deployment and live article readback.
-- Evidence: draft `904e2972` routing tests passed; consistency jobs 146837722961 and 146837724765 reported the exact heading failure. No production publication or automation change. External automation readback unavailable (404).
-- Prevention: existing active-experience consistency guard remains unchanged; existing telegram-news-routing.test.mjs tests the migration without extending accounts or cadence.
-- Status: DRAFT; fresh CI required; website deploy and external task activation pending.
 
 ### EXP-001 — saved audio provenance
 
@@ -115,7 +139,7 @@ Updated 2026-12-06: compact entry point; earlier evidence below is historical, n
 - Remedy: `scripts/live-event-details.mjs` (track `detailAudit` bound to `trackHash` of the events, per-event `says`/`shows`/`fit: exact|missing` + `need`, refusal of kinds/icons the renderer cannot draw (an `object` kind `open-book` renders an empty tile in the video; only the cover draws it), generic-share cap, no identical stage twice in one video, cap on frames shared with recent same-language tracks; build brief `review/<id>/live-event-details-brief.md`), wired into `liveEventPreflight` (stage `live-event-details-required` before paid voice), `assertLiveEventTrackReady` and `liveEventRenderProps` (private comparisons/stills use `force`), `live-event-check.mjs --audit-template`; limits in `visual-system.json#liveEventMotion.detailGate`; rule in `EDITING_SPEC.md#live-event-motion` item 12, WORKFLOW runbook, AGENTS roles, MCP instructions and `weekly-autopilot.json#approval.requiredGates`.
 - Evidence: worktree branch `feat/live-event-detail-gate` from `main` 17169b0d: `node --test scripts/live-event-details.test.mjs scripts/live-event-render.test.mjs scripts/live-event-plan.test.mjs` 34/34; full `node --test --test-concurrency=4 scripts/*.test.mjs` passes except `content-schedule.test.mjs` «Nov 21–22 transition serial» (also fails on clean 17169b0d) and a 30 s timeout of `cta-mcp.test.mjs` under load (passes alone); `npm run check:consistency`, `npm run lint`, `npx tsc --noEmit` pass. The tracks on `main` carry no `detailAudit` yet, so their preparation now stops at the gate by design. CI `semantic-foundation` also failed on `main` 17169b0d (`frame-handoff.test.mjs` «owner import preserves accepted art»: `spawnSync ffmpeg ENOENT`, the test ran before the job installs FFmpeg); it now runs right after that install. The next step, `expert-mp4-smoke.mjs`, then failed with `live-events-required` (no track for the undated Expert fixture); PR #91's fixture track (commit 598ee57a) is included here with a CI-labelled `detailAudit` and drawable kinds (`book`, not the cover-only `open-book`); the Expert smoke, the semantic MP4 smoke and the come/go stills pass locally.
 - Prevention: `scripts/live-event-details.test.mjs` (template refs/says, stale hash, careless audits, missing detail → brief, undrawable kinds/icons, generic cap, duplicate stage, cross-video share, recent-track selection, preflight stop and render refusal) runs in `.github/workflows/consistency.yml`; `scripts/live-event-render.test.mjs` fixtures carry an audit.
-- Status: GATE VERIFIED; per-track audits OPEN — each producing agent writes them honestly at `live-event-details-required` (CURRENT_TASKS row).
+- Status: Original gate verified (historical). Superseded 2026-12-08 by the computed `live-event-scenes-required` gate (CURRENT_TASKS); the old self-audit is not a current instruction.
 
 ### Entry and handoff contract
 

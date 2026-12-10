@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Разбирай свои ошибки",
   "topic": "Разбирай свои ошибки",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Постоянно повторяешь одну и ту же ошибку?",
   "hashtags": [
     "#китайскийязык",
     "#HSK"
   ],
-  "briefHash": "c2ee307b2cb59298a77ae2dfa1d9d5f716d14971f1bcfc3b1ff2d1bbc2b36861",
+  "briefHash": "0875179f221f81609f8acead1927e16d3af2782a11495f5191cf8417e5889ef0",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Постоянно повторяешь одну и ту же ошибку?",
       "narration": "Постоянно повторяешь одну и ту же ошибку?",
-      "durationSec": 3,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,20 +38,20 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Разбирай свои ошибки",
-      "narration": "Запиши слова, в которых ошибся, отдельным списком.",
-      "durationSec": 3,
+      "narration": "Ты идёшь всё дальше по урокам, а старые ошибки тянутся следом: снова путаешь один и тот же тон или порядок слов в привычной фразе. В общем конспекте эти промахи теряются среди сотен других записей, и мозг повторяет их на автомате.",
+      "durationSec": 19,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-2",
-          "cueText": "запиши слова в",
+          "cueText": "ты идёшь всё",
           "assetPath": "lesson-art/expert-error-notebook/shot-2.jpg",
           "focalSubject": "one marked card separate from stack",
           "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
           "id": "shot-3",
-          "cueText": "которых ошибся отдельным",
+          "cueText": "слов в привычной",
           "assetPath": "lesson-art/expert-error-notebook/shot-3.jpg",
           "focalSubject": "two blank cards side by side",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -62,13 +62,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Разбирай свои ошибки",
-      "narration": "Для каждой ошибки составь одно правильное предложение и проверь себя на следующий день.",
-      "durationSec": 5,
+      "narration": "Исправить это проще точечно: запиши слова, в которых ошибся, отдельным списком — в отдельной заметке или маленьком блокноте. Для каждой ошибки составь одно правильное предложение, чтобы запомнить слово в реальной связке, и проверь себя на следующий день до начала новой темы.",
+      "durationSec": 19,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "для каждой ошибки",
+          "cueText": "исправить это проще",
           "assetPath": "lesson-art/expert-error-notebook/shot-4.jpg",
           "focalSubject": "notebook under morning light",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -80,7 +80,7 @@
       "kind": "brand-ending",
       "headline": "Разбирай свои ошибки",
       "narration": "Именно поэтому я добавил в HSK AI работу над своими ошибками.",
-      "durationSec": 4,
+      "durationSec": 6,
       "captionStyleId": "pill",
       "expertShots": [
         {
@@ -121,9 +121,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "fafeaacd6022d3631218a94dc47adf83750c12ba9d3d15f16323197b3533acdd",
+    "sourceHash": "5cbc79a3dbe1ffdf8e0e15563fbfb18ada5cc147f99c0d92835f62f20314f684",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

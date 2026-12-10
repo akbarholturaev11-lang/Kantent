@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "shenme-vs-zenme-taxi-20261209",
+  "language": "ru-RU",
+  "lessonTextHash": "2efb2214bc43ec49ab1df6cd36cd0b31de6084af92835b93f2060a620cbd90c4",
+  "cover": {
+    "kicker": "В такси не путай",
+    "title": "ЧТО ИЛИ КАК?",
+    "hanzi": [
+      "什么",
+      "怎么"
+    ],
+    "badIndex": 0,
+    "mood": "red",
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "car"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Хочешь",
+        "mood": "dark",
+        "headline": "«Как доехать», а говоришь 什么?",
+        "highlight": "什么",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "什么？",
+              "pinyin": "shénme?",
+              "sub": "«что?»"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "什么",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Таксист",
+            "set": {
+              "moods": {
+                "driver": "dismissive"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "поймёт",
+            "set": {
+              "marks": {
+                "driver": "?"
+              },
+              "moods": {
+                "driver": "wrong",
+                "passenger": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "什么",
+        "mood": "blue",
+        "headline": "什么 — это «что?»",
+        "highlight": "что",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "什么",
+          "pinyin": "shénme",
+          "meaning": "что?",
+          "meaningTone": "info",
+          "size": 250
+        },
+        "steps": [
+          {
+            "cue": "Например",
+            "set": {
+              "text": "这是什么？",
+              "pinyin": "zhè shì shénme?",
+              "meaning": "что это?",
+              "objects": [
+                "question"
+              ]
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "если",
+            "set": {
+              "meaningTone": "gold"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "способ",
+        "mood": "green",
+        "headline": "Способ или дорога — 怎么",
+        "highlight": "怎么",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "car",
+            "label": "我"
+          },
+          "to": {
+            "icon": "train",
+            "label": "火车站"
+          },
+          "traveller": "panda"
+        },
+        "steps": [
+          {
+            "cue": "怎么",
+            "set": {
+              "label": "怎么 — как?"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Спрашиваешь",
+        "mood": "green",
+        "headline": "Как добраться? — 怎么去",
+        "highlight": "怎么去",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "怎么去火车站？",
+              "pinyin": "Zěnme qù huǒchēzhàn?",
+              "sub": "Как доехать до вокзала?"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "вокзала",
+            "set": {
+              "items": [
+                "station"
+              ]
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "怎么去",
+            "set": {
+              "count": 1,
+              "marks": {
+                "passenger": "✓"
+              },
+              "moods": {
+                "driver": "correct"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "незнакомую",
+        "mood": "blue",
+        "headline": "Что это? — 这是什么",
+        "highlight": "这是什么",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "这是什么？",
+              "pinyin": "Zhè shì shénme?",
+              "sub": "Что это?"
+            }
+          ],
+          "count": 0,
+          "drive": false
+        },
+        "steps": [
+          {
+            "cue": "кнопку",
+            "set": {
+              "items": [
+                "button"
+              ]
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "这是什么",
+            "set": {
+              "count": 1,
+              "moods": {
+                "driver": "talk"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+      "events": [
+        {
+          "cue": "Попробуй",
+          "mood": "brand",
+          "headline": "Попробуй HSK AI",
+          "highlight": "HSK AI",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "什么",
+              "怎么"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        },
+        {
+          "cue": "Жми",
+          "mood": "dark",
+          "headline": "Жми сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-left",
+            "label": "@hskai_app"
+          }
+        },
+        {
+          "cue": "сюда",
+          "occurrence": 2,
+          "mood": "light",
+          "headline": "сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-telegram-profile.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 440,
+              "width": 1178,
+              "height": 595,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 40,
+              "y": 790,
+              "width": 1090,
+              "height": 85
+            }
+          }
+        },
+        {
+          "cue": "сюда",
+          "mood": "light",
+          "headline": "и сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-open-link-browser.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 1100,
+              "width": 1178,
+              "height": 960,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 22,
+              "y": 1258,
+              "width": 1134,
+              "height": 248
+            }
+          }
+        },
+        {
+          "cue": "учи",
+          "mood": "green",
+          "headline": "и учи китайский каждый день",
+          "highlight": "каждый день",
+          "highlightTone": "good",
+          "caption": false,
+          "stage": {
+            "type": "progress",
+            "label": "Каждый день",
+            "items": [
+              "什么",
+              "怎么",
+              "怎么去",
+              "这是什么"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+      "events": [
+        {
+          "cue": "Просто",
+          "mood": "night",
+          "headline": "Просто спросите у ИИ, которым пользуетесь",
+          "highlight": "ИИ",
+          "highlightTone": "info",
+          "caption": false,
+          "stage": {
+            "type": "icons",
+            "count": 1,
+            "items": [
+              {
+                "icon": "phone",
+                "label": "твой ИИ"
+              },
+              {
+                "icon": "speech",
+                "label": "вопрос"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "спросите",
+              "set": {
+                "count": 2
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "rabbit",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "Как",
+          "mood": "dark",
+          "headline": "«Как установить HSK AI с сайта hskai.app?»",
+          "highlight": "hskai.app",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "right",
+                "text": "hskai.app",
+                "sub": "Как установить HSK AI?"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "сайта",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "copy": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
+      "events": [
+        {
+          "cue": "Хочешь",
+          "mood": "warm",
+          "headline": "Хочешь учить китайский на таких примерах?",
+          "highlight": "примерах",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "link",
+            "left": {
+              "hanzi": "什么",
+              "label": "что?"
+            },
+            "right": {
+              "hanzi": "怎么",
+              "label": "как?"
+            }
+          },
+          "steps": [
+            {
+              "cue": "примерах",
+              "set": {
+                "linked": true
+              },
+              "sfx": "chime"
+            }
+          ]
+        },
+        {
+          "cue": "Ссылка",
+          "mood": "brand",
+          "headline": "Ссылка на HSK AI — в описании к видео",
+          "highlight": "в описании",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "怎么去"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "light",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "right",
+                "text": "HSK",
+                "sub": "комментарий"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "мы",
+          "mood": "brand",
+          "headline": "и мы отправим ссылку в личные сообщения",
+          "highlight": "ссылку",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "left",
+                "text": "HSK AI",
+                "sub": "ссылка на приложение"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "ссылку",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

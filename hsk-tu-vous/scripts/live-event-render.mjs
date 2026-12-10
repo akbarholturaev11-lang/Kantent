@@ -10,11 +10,13 @@
  * - `liveEventRenderProps` loads, checks and compiles the track on the exact
  *   imported cues and measures the narration loudness for waveform events;
  *   the renderer refuses an active episode without these props.
- * - The detail gate (scripts/live-event-details.mjs, owner rule 2026-12-07)
- *   runs right after the track check in both places: the producing agent's
- *   `detailAudit` must confirm every frame shows its scenario's own detail,
- *   otherwise review/<id>/live-event-details-brief.md says what to build and
- *   the stage is `live-event-details-required`.
+ * - The scene gate (scripts/live-event-scenes.mjs, owner rule 2026-12-08)
+ *   runs right after the track check in both places. Its checks are computed
+ *   from the narration and the track (text-frame share, the scenario things
+ *   the narration names drawn at their word, no repeated picture, the CTA's
+ *   own Hanzi and cast, repetition of recent videos); when one fails,
+ *   review/<id>/live-event-scenes-brief.md says what to change or build and
+ *   the stage is `live-event-scenes-required`.
  */
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -24,7 +26,9 @@ import {
   LIVE_CAST_IDS, LIVE_HERO_OBJECTS, LIVE_STAGE_TYPES, compileLiveEvents, liveEventActive, liveEventPolicy, validateLiveEventSource,
 } from "./live-event-plan.mjs";
 import {MEANING_ICON_KINDS} from "./meaning-visual-plan.mjs";
-import {LIVE_DETAILS_BRIEF, LIVE_DETAILS_STAGE, liveEventDetailErrors, liveEventDetailsBrief, recentLiveEventTracks} from "./live-event-details.mjs";
+import {
+  LIVE_SCENES_BRIEF, LIVE_SCENES_STAGE, liveEventSceneErrors, liveEventScenesBrief, loadSceneLexicon, recentLiveEventTracks, sceneGateApplies,
+} from "./live-event-scenes.mjs";
 import {getPlatformCtaStatus, sharedPrivateMessageProductionEnabled, usesSeparateCtaVoice} from "./platform-cta.mjs";
 import {enabledVideoPlatforms} from "./video-credentials.mjs";
 import {PROJECT_ROOT, FPS, reviewDir} from "./lib.mjs";
@@ -124,26 +128,32 @@ export async function requireLiveEventTrack(episode, {root = PROJECT_ROOT, polic
   return plan;
 }
 
-/** The detail gate's findings for a checked track (owner rule 2026-12-07; scripts/live-event-details.mjs). */
-export async function liveEventDetails(episode, plan, {root = PROJECT_ROOT, policy = LIVE_POLICY} = {}) {
-  const recentTracks = await recentLiveEventTracks(episode, {root, language: languageKey(episode), limit: policy.detailGate?.recentVideos ?? 0});
-  return liveEventDetailErrors(episode, plan, policy, {recentTracks});
+/**
+ * The scene gate's computed findings for a checked track (owner rule 2026-12-08;
+ * scripts/live-event-scenes.mjs). Empty for episodes the gate does not apply to.
+ */
+export async function liveEventScenes(episode, plan, {root = PROJECT_ROOT, policy = LIVE_POLICY} = {}) {
+  if (!sceneGateApplies(episode, policy)) return {errors: [], needs: [], metrics: null};
+  const lang = languageKey(episode);
+  const lexicon = await loadSceneLexicon(root);
+  const recentTracks = await recentLiveEventTracks(episode, {root, language: lang, limit: policy.sceneGate.recentVideos ?? 0});
+  return liveEventSceneErrors(episode, plan, policy, {lexicon, lang, recentTracks});
 }
 
-/** Throws (stage live-event-details-required) when the frames are not confirmed to show the scenario's own details. */
-export async function assertLiveEventDetails(episode, plan, options = {}) {
-  const {errors} = await liveEventDetails(episode, plan, options);
+/** Throws (stage live-event-scenes-required) when the frames do not yet show this video's own scenario. */
+export async function assertLiveEventScenes(episode, plan, options = {}) {
+  const {errors} = await liveEventScenes(episode, plan, options);
   if (!errors.length) return;
-  const error = Error(`${LIVE_DETAILS_STAGE}: ${errors.join("; ")}. The producing agent audits and builds them (content/EDITING_SPEC.md#live-event-motion item 12; brief from content:make).`);
-  error.stage = LIVE_DETAILS_STAGE;
+  const error = Error(`${LIVE_SCENES_STAGE}: ${errors.join("; ")}. Fix the track (content/EDITING_SPEC.md#live-event-motion item 12; brief from content:make).`);
+  error.stage = LIVE_SCENES_STAGE;
   throw error;
 }
 
-/** Early render gate: an active episode cannot start rendering without a current, detail-audited event track. */
+/** Early render gate: an active episode cannot start rendering without a current track that passes the scene gate. */
 export async function assertLiveEventTrackReady(episode, options = {}) {
   if (!liveEventActive(episode, options.policy ?? LIVE_POLICY)) return null;
   const plan = await requireLiveEventTrack(episode, {...options, ctaCopies: options.ctaCopies ?? await liveCtaCopies(episode, options)});
-  await assertLiveEventDetails(episode, plan, options);
+  await assertLiveEventScenes(episode, plan, options);
   return plan;
 }
 
@@ -157,8 +167,8 @@ export async function liveEventRenderProps({episode, cueTimeline, frames, motion
   if (!cueTimeline) throw Error("Live-event motion needs the exact imported cue timeline");
   if (motionKitPlan) throw Error("A MotionKit TEST plan cannot be combined with live-event motion");
   const plan = await requireLiveEventTrack(episode, {root, policy});
-  // `force` is for private comparisons and stills of saved props; every production render passes the detail gate.
-  if (!force) await assertLiveEventDetails(episode, plan, {root, policy});
+  // `force` is for private comparisons and stills of saved props; every production render passes the scene gate.
+  if (!force) await assertLiveEventScenes(episode, plan, {root, policy});
   const liveEvents = compileLiveEvents({episode, cueTimeline, plan, fps: FPS, policy, lessonTextHash: lessonTextHash(episode)});
   return {motionVersion: 3, liveEvents, voiceEnvelope: envelope ?? voiceEnvelope(path.join(root, "public", episode.audioSrc), frames)};
 }
@@ -238,7 +248,7 @@ ${coverCastRule}
   scenario (its own objects, places, actions, HSK AI cast, real screens), not a generic logo, «?» or a frame
   repeated from a recent video. Add \`detailAudit\` (\`node scripts/live-event-check.mjs ${episode.id} --lang ${lang} --audit-template\`):
   per event \`says\`, \`shows\`, \`fit: exact|missing\` (+ \`need\`). A missing detail is built into the shared library
-  first (the next brief, live-event-details-brief.md, says how); preparation stops until every event is \`exact\`.
+  first (the live-event-scenes-brief.md describes missing visuals); preparation stops until the computed scene checks pass.
 - App screens only from public/promo-captures and platform-route screens only from the owner's public/cta captures
   (genuine, in the video's UI language or a language-neutral crop); never a fictional click on a screenshot. A spoken
   «сюда» / «ин ҷо» is shown with \`point\` (arrow at the platform's channel name) or a \`screen\` with \`pointer: true\`
@@ -261,16 +271,16 @@ export async function liveEventPreflight(episode, {root = PROJECT_ROOT, policy =
   const errors = liveEventTrackErrors(episode, plan, policy, {ctaCopies});
   const folder = root === PROJECT_ROOT ? reviewDir(episode.id) : path.join(root, "review", episode.id);
   if (!errors.length) {
-    // Owner rule 2026-12-07: stop until the producing agent confirms (or builds) each frame's own detail.
-    const details = await liveEventDetails(episode, plan, {root, policy});
-    if (!details.errors.length) return {required: true, ready: true};
+    // Owner rule 2026-12-08: computed scene checks; stop until the frames show this video's own scenario.
+    const scenes = await liveEventScenes(episode, plan, {root, policy});
+    if (!scenes.errors.length) return {required: true, ready: true};
     const lang = languageKey(episode);
-    const brief = path.join(folder, LIVE_DETAILS_BRIEF);
+    const brief = path.join(folder, LIVE_SCENES_BRIEF);
     await fs.mkdir(folder, {recursive: true});
-    await fs.writeFile(brief, liveEventDetailsBrief(episode, plan, details, {lang, trackFile: path.relative(root, liveEventTrackPath(episode, root))}));
+    await fs.writeFile(brief, liveEventScenesBrief(episode, plan, scenes, {lang, trackFile: path.relative(root, liveEventTrackPath(episode, root)), policy}));
     const briefPath = path.relative(root, brief);
-    return {required: true, ready: false, stage: LIVE_DETAILS_STAGE, briefPath, missing: details.errors, missingDetails: details.missing,
-      nextAgentAction: `Producing agent task (Codex, Claude Code, Antigravity or any other): follow ${briefPath} — audit every event's detail in detailAudit, build each missing component into the shared library, pass node scripts/live-event-check.mjs ${episode.id} --lang ${lang}, then rerun preparation.`};
+    return {required: true, ready: false, stage: LIVE_SCENES_STAGE, briefPath, missing: scenes.errors, missingScenes: scenes.needs,
+      nextAgentAction: `Producing agent task (any agent): follow ${briefPath} — change the frames (or build the missing visual) until node scripts/live-event-check.mjs ${episode.id} --lang ${lang} exits 0, then rerun preparation.`};
   }
   const file = path.join(folder, LIVE_EVENTS_BRIEF);
   await fs.mkdir(path.dirname(file), {recursive: true});

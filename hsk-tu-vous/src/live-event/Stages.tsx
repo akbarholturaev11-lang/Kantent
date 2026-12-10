@@ -5,6 +5,7 @@ import {svgUri} from "../IllustratedLessonScene";
 import {ACCENT, Badge, Cursor, FONT, Glass, HANZI_FONT, cursorAt, easeIn, easeInOut, easeOut, clamp01, hanziStyle,
   isLight, lerp, moodOf, pop, reveal, spring} from "./theme";
 import {Bag, Cup, Gift, LogoTile, OpenBook, PhoneFrame, Shop, Train} from "./Objects";
+import {PhoneTyping, SceneStage, sceneNaturalHeight} from "./Scenes";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type StageInput = {
@@ -193,6 +194,7 @@ const PhoneStage: React.FC<{s: StageInput}> = ({s}) => {
   const rise = spring(age, 1.9, .72);
   const ringing = Boolean(props.ring);
   const callScreen = ringing || Boolean(props.call);
+  const typing = !callScreen && props.typing ? props.typing as {pinyin: string; candidates?: string[]; pick?: number; text?: string} : null;
   const burst = ringing ? (Math.floor(age / 16) % 2 === 0 ? 1 : .25) : 0;
   const jitter = ringing && age > 6 ? Math.sin(age * 2.6) * 9 * burst : 0;
   const insideBag = props.inside === "bag";
@@ -200,6 +202,9 @@ const PhoneStage: React.FC<{s: StageInput}> = ({s}) => {
   const width = insideBag ? Math.min(props.width ?? 420, s.h * .45) : Math.min(props.width ?? 540, s.w * .6, (s.h - 24) / 2.08);
   const logoAge = props.logo ? ageOf(s, "logo") : -99;
   const ringAge = ringing ? ageOf(s, "ring") : -1;
+  if (typing) return <Center><div style={{translate: `0 ${(1 - rise) * 700}px`, filter: age < 6 ? `blur(${(1 - age / 6) * 10}px)` : undefined}}>
+    <PhoneTyping typing={typing} age={s.f - s.when((q) => Boolean(q.typing?.pinyin))} w={s.w} h={s.h}
+      pickAge={typing.pick === undefined ? -1 : s.f - s.when((q) => q.typing?.pick !== undefined)}/></div></Center>;
   const phone = <div style={{position: "relative", translate: `${jitter}px ${(1 - rise) * (insideBag ? 340 : 900)}px`,
     rotate: `${(1 - rise) * 9 + jitter * .25}deg`, filter: age < 6 ? `blur(${(1 - age / 6) * 10}px)` : undefined}}>
     <PhoneFrame screen={callScreen ? undefined : props.screen} crop={props.cropY ? {y: props.cropY} : undefined} width={width}>
@@ -344,12 +349,14 @@ const ChoiceStage: React.FC<{s: StageInput}> = ({s}) => {
       {options.map((ch, i) => {
         const p = posOf(i), age = f - from - i * 3;
         const isAnswer = i === answerIndex && picked && pickAge >= 0;
+        const charCount = Math.max(1, [...ch].length);
+        const choiceFontPx = Math.min(tile * .56, (tile * .82) / charCount);
         return <div key={i} style={{position: "absolute", left: p.x, top: p.y, width: tile, height: tile, borderRadius: tile * .16,
           background: isAnswer ? "#E9FCEF" : "#FFFFFF", border: `5px solid ${isAnswer ? ACCENT.good : "rgba(0,0,0,.06)"}`,
           boxShadow: isAnswer ? `0 0 50px ${ACCENT.good}88` : "0 24px 50px rgba(0,0,0,.25)", display: "flex", flexDirection: "column",
-          alignItems: "center", justifyContent: "center", ...pop(age, .5, 2.8, .62),
+          alignItems: "center", justifyContent: "center", padding: "0 12px", boxSizing: "border-box", ...pop(age, .5, 2.8, .62),
           scale: String((age < 0 ? 0 : 1) * (isAnswer && pickAge < 10 ? 1 - Math.sin(Math.PI * pickAge / 10) * .06 : 1))}}>
-          <div style={hanziStyle(tile * .56, isAnswer ? "#0E7A3B" : "#14161C")}>{ch}</div>
+          <div style={{...hanziStyle(choiceFontPx, isAnswer ? "#0E7A3B" : "#14161C"), whiteSpace: "nowrap", textAlign: "center"}}>{ch}</div>
           {isAnswer && props.pinyin && <div style={{fontFamily: FONT, fontSize: tile * .13, fontWeight: 700, color: "#0E7A3B", marginTop: 8, ...reveal(pickAge - 3)}}>{props.pinyin}</div>}
         </div>;
       })}
@@ -505,8 +512,8 @@ const ProgressStage: React.FC<{s: StageInput}> = ({s}) => {
           const done = p >= (i + 1) / items.length - .001;
           const doneAt = runAge - ((i + 1) / items.length) * 30;
           return <div key={i} style={{position: "relative", width: 170, height: 170, borderRadius: 40, background: "#FFF", display: "grid", placeItems: "center",
-            border: `5px solid ${done ? ACCENT.good : "transparent"}`, ...pop(f - from - 6 - i * 3)}}>
-            <div style={hanziStyle(110, "#14161C")}>{ch}</div>
+            border: `5px solid ${done ? ACCENT.good : "transparent"}`, minWidth: 0, containerType: "inline-size", ...pop(f - from - 6 - i * 3)}}>
+            <div style={{...hanziStyle(110, "#14161C"), fontSize: `min(110px, ${88 / Math.max(1, Array.from(ch).length)}cqw)`}}>{ch}</div>
             {done && <Badge glyph="✓" age={doneAt} size={70} style={{right: -18, top: -18}}/>}
           </div>;
         })}
@@ -617,7 +624,7 @@ const IconsStage: React.FC<{s: StageInput}> = ({s}) => {
 const STAGES: Record<string, React.FC<{s: StageInput}>> = {
   hanzi: HanziStage, chat: ChatStage, audio: AudioStage, book: BookStage, phone: PhoneStage, object: ObjectStage, swap: SwapStage,
   route: RouteStage, choice: ChoiceStage, screen: ScreenStage, link: LinkStage, progress: ProgressStage, logo: LogoStage, point: PointStage,
-  question: QuestionStage, buttons: ButtonsStage, icons: IconsStage,
+  question: QuestionStage, buttons: ButtonsStage, icons: IconsStage, scene: SceneStage,
 };
 
 const hanziUnits = (text: unknown) => Array.from(String(text ?? "")).reduce((n, ch) => n + (PUNCT.test(ch) ? .5 : 1), 0);
@@ -644,6 +651,7 @@ export function stageNaturalHeight(p: Record<string, any>, w: number): number {
     if (p.kind === "cup" || p.kind === "shop") return 0;
     return 400 + label;
   case "swap": return 560;
+  case "scene": return sceneNaturalHeight(w);
   case "link": return 440;
   case "progress": return (p.items?.length ? 560 : 330);
   case "logo": return 300 + 46 + 140 + (p.tiles?.length ? 190 : 0) + 40;

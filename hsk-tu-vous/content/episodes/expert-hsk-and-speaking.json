@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "HSK и живой разговор",
   "topic": "HSK и живой разговор",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Есть сертификат HSK, а говорить можешь?",
   "hashtags": [
     "#китайскийязык",
     "#HSK"
   ],
-  "briefHash": "1f4869c016567e88addbf8d481822f2ad93dc15951e8630950777dcb45c817e1",
+  "briefHash": "e5f9abfc12893417a6a596d52a030684dfea12b1faeded61725b17aa7e6e16bb",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Есть сертификат HSK, а говорить можешь?",
       "narration": "Есть сертификат HSK, а говорить можешь?",
-      "durationSec": 2,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,20 +38,20 @@
       "id": "solution",
       "kind": "solution",
       "headline": "HSK и живой разговор",
-      "narration": "После тридцати минут занятий по учебнику HSK удели ещё десять минут разговору вслух с использованием изученного.",
-      "durationSec": 6,
+      "narration": "Многие готовятся только к тестам: решают задания, заучивают грамматику, даже получают высокий балл, но в живом разговоре теряются через две минуты. Потому что экзамен проверяет узнавание материала, а разговор требует быстро собирать мысли вслух без вариантов ответа.",
+      "durationSec": 19,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-2",
-          "cueText": "после тридцати минут",
+          "cueText": "многие готовятся только",
           "assetPath": "lesson-art/expert-hsk-and-speaking/shot-2.jpg",
           "focalSubject": "open textbook and pencil",
           "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
           "id": "shot-3",
-          "cueText": "еще десять минут",
+          "cueText": "через две минуты",
           "assetPath": "lesson-art/expert-hsk-and-speaking/shot-3.jpg",
           "focalSubject": "closed textbook beside microphone",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -62,13 +62,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "HSK и живой разговор",
-      "narration": "Проверяй не только результат теста, но и способность говорить самостоятельно.",
-      "durationSec": 4,
+      "narration": "Чтобы не застрять в теории, соединяй оба навыка в одном занятии. После тридцати минут занятий по учебнику HSK удели ещё десять минут разговору вслух с использованием изученного: ответь на пару вопросов или перескажи короткую ситуацию своими словами. Проверяй не только результат теста, но и способность говорить самостоятельно.",
+      "durationSec": 19,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "проверяй не только",
+          "cueText": "чтобы не застрять",
           "assetPath": "lesson-art/expert-hsk-and-speaking/shot-4.jpg",
           "focalSubject": "two empty chairs and cups",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -80,7 +80,7 @@
       "kind": "brand-ending",
       "headline": "HSK и живой разговор",
       "narration": "Поэтому я создал HSK AI, чтобы соединить учебный материал и практику.",
-      "durationSec": 4,
+      "durationSec": 6,
       "captionStyleId": "pill",
       "expertShots": [
         {
@@ -121,9 +121,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "01cbdf87a39fcc3634de24a9cf7a232ccf9dc0e0d6bb00c1129c766e352e8ce2",
+    "sourceHash": "79e633a5b42e9f23091841524e28b33eb4a6c974aa9fb01e8ecd2d7c7a5fa1b5",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

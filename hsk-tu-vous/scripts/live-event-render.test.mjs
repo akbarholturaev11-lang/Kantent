@@ -10,7 +10,6 @@ import {
 import {meaningVisualPreflight, assertMeaningVisualsCovered} from "./meaning-visual-preflight.mjs";
 import {assertLessonArtReviewed, lessonArtPreflight} from "./review-lesson-art.mjs";
 import {PROJECT_ROOT} from "./lib.mjs";
-import {detailAuditTemplate} from "./live-event-details.mjs";
 import {getPlatformCtaStatus} from "./platform-cta.mjs";
 
 const lab = JSON.parse(await fs.readFile(path.join(PROJECT_ROOT, "content", "cta-lab.json"), "utf8"));
@@ -26,13 +25,7 @@ const episode = (date, ctaText = "Подпишитесь.") => ({
     {id: "cta", kind: "cta", narration: ctaText},
   ],
 });
-/** The producing agent's audit (owner rule 2026-12-07): every frame confirmed against its words. */
-const audited = (ep, plan) => {
-  const detailAudit = detailAuditTemplate(ep, plan, "test-agent");
-  detailAudit.events = detailAudit.events.map((entry) => ({...entry, shows: "the bag whose red ribbon is missing", fit: "exact"}));
-  return {...plan, detailAudit};
-};
-const track = (ep) => audited(ep, {schemaVersion: 1, episodeId: ep.id, language: ep.languageCode, lessonTextHash: lessonTextHash(ep),
+const track = (ep) => ({schemaVersion: 1, episodeId: ep.id, language: ep.languageCode, lessonTextHash: lessonTextHash(ep),
   cover: {kicker: "На сумке нет ленты", title: "ЧЬЯ СУМКА?", mood: "red",
     cast: {id: "panda", mood: "wrong"}, stage: {type: "object", kind: "bag", state: "missing-x"}},
   scenes: {hook: [{cue: "На", mood: "red", headline: "на сумке нет красной ленты", stage: {type: "object", kind: "bag"},
@@ -42,7 +35,7 @@ const track = (ep) => audited(ep, {schemaVersion: 1, episodeId: ep.id, language:
 async function sandbox(withTrack) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "live-gate-"));
   await fs.mkdir(path.join(root, "content", "live-events"), {recursive: true});
-  for (const file of ["visual-system.json", "meaning-visuals.json", "cta-lab.json"])
+  for (const file of ["visual-system.json", "meaning-visuals.json", "cta-lab.json", "live-event-scenes.json"])
     await fs.copyFile(path.join(PROJECT_ROOT, "content", file), path.join(root, "content", file));
   if (withTrack) await fs.writeFile(path.join(root, "content", "live-events", `${withTrack.id}.ru.json`), JSON.stringify(track(withTrack)));
   return root;

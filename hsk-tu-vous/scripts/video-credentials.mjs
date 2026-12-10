@@ -124,6 +124,10 @@ export function enabledVideoPlatforms(language) {
   return [...platforms];
 }
 
+export function expertSpecialScheduleConfig() {
+  return PUBLICATION_DESTINATIONS.expertDuplicateDestinations;
+}
+
 export function expertDuplicateDestination(language,platform,accountId) {
   const config=PUBLICATION_DESTINATIONS.expertDuplicateDestinations;
   const destination=config?.language===language?config.platforms?.[platform]:null;

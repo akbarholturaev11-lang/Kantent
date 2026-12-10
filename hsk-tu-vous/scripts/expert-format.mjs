@@ -15,7 +15,7 @@ export function validateExpertFoundation(calendar, policy, source) {
   if (!calendar?.expertQueue && !policy) return errors; // legacy fixtures
   const queue = calendar?.expertQueue;
   if (!queue || queue.schemaVersion !== 1 || queue.sourceFile !== "expert-videos-20261202.json" || !Array.isArray(queue.items)) return ["Invalid expertQueue"];
-  if (!policy || policy.schemaVersion !== 1 || policy.contentType !== "expert" || typeof policy.productionEnabled !== "boolean" || typeof policy.voiceReviewEnabled !== "boolean" || typeof policy.renderReviewEnabled !== "boolean" || typeof policy.publicationEnabled !== "boolean" || policy.closing !== "no-cta" || policy.voiceSelection !== "ask-owner-at-first-production" || policy.voiceCloning !== false || policy.newExperiment !== false || policy.autoReplenish !== false || policy.primaryQueuePriority !== true || policy.additionalVideosPerDay !== 1 || policy.minimumGapHours !== 4 || policy.maximumGapHours !== 6 || policy.hookTargetSec !== 3 || JSON.stringify(policy.durationTargetSec) !== "[45,55]" || JSON.stringify(policy.brandMentionOrders) !== "[8,10]") errors.push("Expert configuration must preserve the approved editorial policy and staged activation gates");
+  if (!policy || policy.schemaVersion !== 1 || policy.contentType !== "expert" || typeof policy.productionEnabled !== "boolean" || typeof policy.voiceReviewEnabled !== "boolean" || typeof policy.renderReviewEnabled !== "boolean" || typeof policy.publicationEnabled !== "boolean" || policy.closing !== "no-cta" || policy.voiceSelection !== "ask-owner-at-first-production" || policy.voiceCloning !== false || policy.newExperiment !== false || policy.autoReplenish !== false || policy.additionalVideosPerDay !== 1 || (policy.calendarPriority === "first-booked" ? !/^([01]\d|2[0-3]):[0-5]\d$/.test(policy.preferredShanghaiTime ?? "") : (policy.primaryQueuePriority !== true || policy.minimumGapHours !== 4 || policy.maximumGapHours !== 6)) || policy.hookTargetSec !== 3 || JSON.stringify(policy.durationTargetSec) !== "[45,55]" || JSON.stringify(policy.brandMentionOrders) !== "[8,10]") errors.push("Expert configuration must preserve the approved editorial policy and staged activation gates");
   if(policy){
     const enabled=["voiceReviewEnabled","renderReviewEnabled","productionEnabled","publicationEnabled"].filter(k=>policy[k]===true);
     if(enabled.length){
@@ -172,7 +172,6 @@ export async function inspectExpertEditorialEligibility(projectRoot,selector){
      assertExpertEditorialReady(episode);
      if(episode.publishingStatus!=="draft"||episode.audioSrc||episode.audioSha256||episode.voiceTextHash||episode.captions?.length)
        reasons.push(language+": protected source media/status");
-     if(episode.scenes.some(s=>s.kind==="expert-addition"))reasons.push(language+": expansion already present; do not duplicate");
      if(profiles[language].sampleEpisodeId===id)reasons.push(language+": designated Expert voice sample");
      const reviewRoot=path.join(projectRoot,"review",id,...(language==="tg"?["tg"]:[]));
      try{assertUnpostedComparison({root:projectRoot,reviewRoot,id,language});}

@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Аз хотира такрор кун",
   "topic": "Аз хотира такрор кун",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Дирӯз омӯхтӣ, имрӯз фаромӯш кардӣ?",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
   ],
-  "briefHash": "db730fa66dbfb4b623971c74bdbe9fd138aaab34566d4d0be8efc0902bee7d99",
+  "briefHash": "1733ac8ec2f7c4ea0df31e7939df9a7f4cca213c7b55d380f58de2c2d7bc05d3",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Дирӯз омӯхтӣ, имрӯз фаромӯш кардӣ?",
       "narration": "Дирӯз омӯхтӣ, имрӯз фаромӯш кардӣ?",
-      "durationSec": 2,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,20 +38,20 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Аз хотира такрор кун",
-      "narration": "Кӯшиш кун калимаи навро имрӯз, пагоҳ, баъди се ва ҳафт рӯз бе китоб ба ёд биёрӣ.",
-      "durationSec": 6,
+      "narration": "Ин ҳолат ба бисёриҳо шинос аст: бегоҳ бист калимаи нав меомӯзӣ, аммо пагоҳ нисфаш аз ёдат меравад. Сабабаш хотираи суст не, балки он аст, ки мағз маълумоти такрорнашударо зуд пок мекунад. Як бор хондан танҳо то субҳ кифоя аст.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-2",
-          "cueText": "кӯшиш кун калимаи",
+          "cueText": "ин ҳолат ба",
           "assetPath": "lesson-art/expert-spaced-review/shot-2.jpg",
           "focalSubject": "closed book and cards",
           "action": "Show the relevant editorial visual at this spoken cue"
         },
         {
           "id": "shot-3",
-          "cueText": "ва ҳафт рӯз",
+          "cueText": "суст не балки",
           "assetPath": "lesson-art/expert-spaced-review/shot-3.jpg",
           "focalSubject": "blank weekly planner",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -62,13 +62,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Аз хотира такрор кун",
-      "narration": "Калимаеро, ки ба ёд оварда натавонистӣ, зудтар такрор кун.",
-      "durationSec": 4,
+      "narration": "Ба ҷои ин, кӯшиш кун калимаи навро имрӯз, пагоҳ, баъди се ва ҳафт рӯз бе китоб ба ёд биёрӣ. Муҳим он аст, ки аввал худат ба ёд оварданро санҷӣ, ба китоб нигоҳ накунӣ. Калимаеро, ки ба ёд оварда натавонистӣ, зудтар такрор кун ва бо он як ҷумла соз. Бо ҳамин усул калимаҳо дар хотираи дарозмуддат мемонанд.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "калимаеро ки ба",
+          "cueText": "ба ҷои ин",
           "assetPath": "lesson-art/expert-spaced-review/shot-4.jpg",
           "focalSubject": "single difficult card separated",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -78,7 +78,7 @@
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "d13ef19a550d3c4fc7e06403cd5c6766a5570eb90d5658a45fb94ea871b2c289",
+    "sourceHash": "8c7df6a208aa83f962f0b8d3c57bbdc023f10d350abcf93b858291f6f5d4927b",
     "sourceEpisodeId": "expert-spaced-review",
     "language": "tg"
   },
@@ -91,9 +91,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "1fc17dbff0b5478aa2da18858983fe83be03d76f8a6232fccdfee8313cabfe6e",
+    "sourceHash": "3d2955ae0642d0656c18ce6a6b4a4762b00b691b4fed058031eb0ecf6f6fc6c2",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

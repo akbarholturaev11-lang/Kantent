@@ -1,0 +1,33 @@
+# Daily content feedback — 2026-12-10 (Asia/Shanghai)
+
+## Verified collection and ledger
+Initial main 1ff5a2e185e7b6f531d36b96e95d54c8cab6d806. Seven credential lists (six Zernio groups and RU duplicate connection): 10 connected authorized video accounts, one Threads RU needs reconnection, Telegram excluded. All 54 previously scheduled approved records checked by exact Zernio post ID and scoped credentials: 48 remain scheduled with matching account/platform/time; six published on Dec 9. Exact current-main reconcileProviderReadbacks, validatePublicationMapping on all 134 rows, and applyPublicationMappings executed. Commit cb38c95449206131ea72dc4434013928223d5a2b; verified 86 published/48 scheduled. Explicit account-post native IDs cross-checked for five changed receipts, preserving exact approved hashes and source identity. Facebook RU native ID remains null because watch versus reel URL forms are not strictly equal; no derived ID. No calendar or schedule changes.
+
+## Observations and lifetime metrics
+Two RU analytics lists (22 IG records, 18 YT; 2 IG non-video exclusions), all pages exhausted. 38 new video observations passed exact validateDataset, saved in [ru-video-2026-12-10.json](../observations/ru-video-2026-12-10.json) at cb77e37688535898d1605c23fbf1b17497a1f0f3 and read back (32 attributed, 6 unattributed). Recent archive duplicate check; no raw historical file overwritten. Native timestamps and per-post lastUpdated retained; unknown post follows null. All 54 other approved published receipts in the queried Nov 11–Dec 10 date interval read individually: synced status returned, all 54 matched Zernio ID/platform and publication time within 60 seconds. Also five non-RU dashboard credential groups read, and one exact unmapped TikTok post. Dashboard dataAsOf is not post sync; new connector per-post wrapper does not expose post update timestamp/provider raw analytics record ID. Thus 54 other readings and unmapped TikTok are live-only, not persisted as raw validated observations. Native external video inventory is not exhaustively reconciled; dashboard may include non-video rows. No exact 24h/7d metrics certified.
+
+Lifetime views of checked video receipts/rows in Nov 11–Dec 10 date query (different ages; not a cohort winner comparison). Dashes mean no verified result for the category; zeros returned by the new wrapper are not independently verified platform zeros.
+
+| Account | Lesson | Advertisement | Series | Expert |
+|---|---:|---:|---:|---:|
+| IG RU | 6372 | 2443 | 954 | — |
+| YT RU | 3914 | 625 | 18 | — |
+| TikTok RU | 4214 | 1038 | 448 | — |
+| IG TJ | 2272 | 530 | 660 | — |
+| YT TJ | 115 | 0 reported | 3 | — |
+| TikTok TJ | 233 | 70 | 391 | — |
+| FB TJ | 576 | 47 | 328 | — |
+| FB RU | 18 | 220 | — | — |
+| Expert IG | — | — | — | 8885 |
+| Expert TikTok | — | — | — | 3157 |
+
+Additional RU raw unattributed: IG 4256, YT 705 views. Expert handwriting-priority matched exact approved post IDs: IG 8885 views, reach 6972, 468 likes, 355 saves, 182 shares; TikTok 3157 views, 193 likes. Both less than 72h old, not standalone lesson Discovery. Unmapped TikTok RU [post](https://www.tiktok.com/@hskai.app/video/7716621466917178644) exact Zernio ID 6b16f2551d1e616f1e1df353: 7577 views, 1149 likes, 15 comments, 80 shares, 474 saves; under 72h since Dec 7 17:52 UTC; suspicious reported reach 122, do not use as comparable reach. No verified assigned lesson identity or retrospective family assignment. Unmapped IG RU native 18130113115886931: 3454 views, no exact approved receipt. No 10k/50k/100k hits in checked subset. Lesson Dec 9 IG RU: 9 comments/1340 views = 6.72 per 1000 (engagement proxy; includes replies), avg watch 9.44s/29s = 32.55%. TJ IG Nov 30: 6/568 = 10.56 per 1000. FB RU Dec 8 ad reach 208 and 220 views; measured recall/acquisition unavailable.
+
+## Discovery and serial review
+Exact current-main evaluateDiscovery, serialReadbacks and analyzeObservations pure declarations executed. First discovery/serial run on 68 validated fresh/recent RU observations; second on 54 validated fresh RU plus selected TJ/other archives (overlap, not additive). Full 102-file pre-run observation archive not loaded; conclusions limited to checked subset. RU real-life-conflict: await-existing-attempt (Nov 30 IG/YT below 3000, Dec 9 second attempt pending); RU visual-contrast: await-data; TJ real-life-conflict: retry-new-topic on selected IG readings (557 at 156.61h, peak 566; historical dashboard-proxy timestamp; not an exact post-age reading). No confirmed prospectively assigned lesson hit or retirement; no forced legacy winner. All 14 serial groups inspected; no matched exact 7d or 72–96h lifetime pair and no verified first-part post follows/1000. TJ Dec 5/6 live pairs IG 205/167, YT 2/1, TikTok 98/293, FB 141/134; different ages, descriptive only. No verified post-attributed profile visits or ending/opening retention. Thursday: no historical/other A/B review. Local CLI content:feedback/content:viral-plan/content:buffer/content:variety not run because local repo/CLI unavailable in connector-only workflow; first two pure engines and serial executed as above, buffer/variety not executed.
+
+## Comments
+RU connector inbox listing succeeded and paginated. 35 IG RU commented posts attempted (34 readable, one historical post 17903634240348269 returned 400 unsupported get request / missing permission or deleted object); 5 YT RU posts readable. 157 distinct top-level IG comments and 6 YT comments inspected across runs, including one paginated IG post; owner/other project accounts skipped. Three confirmed IG replies to unanswered HSK download requests (one initial, two backlog); no duplicate auto-replies, no claim of DM. Six emoji-only unanswered IG comments left as non-actionable; one YT promotional comment skipped. All other readable comments already answered/owned/skipped; no further actionable requests identified in readable scope. New Zernio connector lacks inbox comment read/reply actions for the remaining credential groups: IG/YT/TikTok/FB TJ, TikTok/FB RU, Expert IG/TikTok. Backlog unknown there, not zero; do not route these through RU credentials. Threads RU exact account 6b0e4c4607c1f06a91c319ed requires login at threads.com, platform check and reconnect in Zernio. No commenter personal data saved, no unauthorized external action.
+
+## CI
+Initial canonical source consistency run 48209538061 success. Ledger commit run 48458569225 success, observation commit run 48458717490 success (actual branch=main Actions response matched head_sha). Final report commit CI must be read separately. No policy, calendar, experiment registry, production, publishing or scheduling changes.

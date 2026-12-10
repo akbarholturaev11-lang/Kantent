@@ -149,7 +149,13 @@ test("authored tracks use known stage types and are bound to their episode", () 
     const plan = JSON.parse(fs.readFileSync(new URL(file, dir)));
     assert.equal(plan.schemaVersion, 1);
     assert.ok(file.startsWith(plan.episodeId + "."), file);
-    assert.match(plan.lessonTextHash, /^[0-9a-f]{64}$/);
+    assert.match(plan.lessonTextHash, /^[0-9a-f]{64}$/, `${file}: narration hash required`);
+    if (plan.episodeId.startsWith("expert-")) {
+      const locale = file.endsWith(".tg.json") ? "locales/tg/" : "";
+      const episode = JSON.parse(fs.readFileSync(new URL(`../content/${locale}episodes/${plan.episodeId}.json`, import.meta.url)));
+      assert.equal(plan.lessonTextHash, lessonTextHash(episode), `${file}: stale narration hash`);
+      assert.deepEqual(validateLiveEventSource(episode, plan, policy), [], `${file}: invalid authored cues/stages`);
+    }
     assert.equal(plan.voiceTextHash, undefined, `${file}: tracks bind to the lesson narration, not one voice take`);
     if (plan.cover) assert.ok([...String(plan.cover.title ?? "")].length <= 24, `${file}: cover title fits 1 line`);
     for (const events of Object.values(plan.scenes)) for (const event of events) {

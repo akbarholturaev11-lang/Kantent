@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-handwriting-priority",
+  "language": "ru-RU",
+  "lessonTextHash": "0b5fa02b647664d1f9d30f6e6b1a38c0f54d5c3d17eaac1aac1439a66403fe5e",
+  "cover": {
+    "kicker": "Хватит писать по 30 раз",
+    "title": "ЧИТАЙ, НЕ ЗУБРИ!",
+    "hanzi": [
+      "汉字"
+    ],
+    "mood": "blue",
+    "cast": {
+      "id": "panda",
+      "mood": "idle"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "pencil"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Не",
+        "mood": "dark",
+        "headline": "Не обязательно часами выписывать иероглифы!",
+        "highlight": "часами",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil",
+            "clock"
+          ],
+          "char": "汉",
+          "written": 24,
+          "counter": true
+        },
+        "steps": [
+          {
+            "cue": "иероглифы",
+            "set": {
+              "marks": {
+                "writer": "✕"
+              },
+              "moods": {
+                "writer": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Многие",
+        "mood": "red",
+        "headline": "Толстая тетрадь: 20–30 раз подряд",
+        "highlight": "20–30",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook"
+          ],
+          "char": "字",
+          "written": 0,
+          "counter": true
+        },
+        "steps": [
+          {
+            "cue": "выводят",
+            "set": {
+              "items": [
+                "notebook",
+                "pencil"
+              ],
+              "written": 24
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "полчаса",
+            "set": {
+              "items": [
+                "notebook",
+                "pencil",
+                "clock"
+              ]
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "устаёт",
+            "set": {
+              "moods": {
+                "writer": "loading"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "через",
+        "mood": "dark",
+        "headline": "Через неделю в тексте — не узнаётся",
+        "highlight": "не",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "他",
+            "写",
+            "汉",
+            "字"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "узнаётся",
+            "set": {
+              "state": "confused"
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Если",
+        "mood": "blue",
+        "headline": "Цель — говорить и читать",
+        "highlight": "говорить",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 0,
+          "items": [
+            {
+              "icon": "speech",
+              "label": "говорить"
+            },
+            {
+              "icon": "book",
+              "label": "читать"
+            },
+            {
+              "icon": "pencil",
+              "label": "не × 20"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "говорить",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "читать",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "двадцати",
+            "set": {
+              "count": 3
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "тренируй",
+        "mood": "green",
+        "headline": "Тренируй узнавание, чтение, употребление",
+        "highlight": "узнавание",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 0,
+          "items": [
+            {
+              "icon": "eye",
+              "label": "узнать"
+            },
+            {
+              "icon": "book",
+              "label": "прочитать"
+            },
+            {
+              "icon": "speech",
+              "label": "в предложении"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "узнавание",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "чтение",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "употребление",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Сегодня",
+        "mood": "blue",
+        "headline": "Печатаем через пиньинь",
+        "highlight": "пиньинь",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "typing": {
+            "pinyin": "",
+            "candidates": []
+          }
+        },
+        "steps": [
+          {
+            "cue": "печатаем",
+            "set": {
+              "typing": {
+                "pinyin": "hanzi",
+                "candidates": [
+                  "汉字",
+                  "汗",
+                  "含",
+                  "寒"
+                ]
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "глазами",
+            "set": {
+              "typing": {
+                "pinyin": "hanzi",
+                "candidates": [
+                  "汉字",
+                  "汗",
+                  "含",
+                  "寒"
+                ],
+                "pick": 0
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "фразе",
+            "set": {
+              "typing": {
+                "pinyin": "hanzi",
+                "candidates": [
+                  "汉字",
+                  "汗",
+                  "含",
+                  "寒"
+                ],
+                "pick": 0,
+                "text": "我学"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Вместо",
+        "mood": "red",
+        "headline": "Не исписывай строчки одним знаком",
+        "highlight": "строчки",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ],
+          "char": "学",
+          "written": 18
+        },
+        "steps": [
+          {
+            "cue": "символом",
+            "set": {
+              "marks": {
+                "writer": "✕"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "прочитай",
+        "mood": "green",
+        "headline": "Прочитай в 3–4 коротких фразах",
+        "highlight": "3–4",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "count": 0,
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我学汉字。",
+              "pinyin": "Wǒ xué Hànzì.",
+              "sub": "Я учу иероглифы."
+            },
+            {
+              "side": "right",
+              "text": "汉字不难。",
+              "pinyin": "Hànzì bù nán.",
+              "sub": "Иероглифы не трудные."
+            },
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "celebrate",
+              "text": "这是汉字。",
+              "pinyin": "Zhè shì Hànzì.",
+              "sub": "Это иероглиф."
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "трёх-четырёх",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "предложениях",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "вслух",
+            "set": {
+              "count": 3
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Письмо",
+        "mood": "dark",
+        "headline": "Письмо от руки — для экзамена или работы",
+        "highlight": "экзамена",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 1,
+          "items": [
+            {
+              "icon": "pencil",
+              "label": "от руки"
+            },
+            {
+              "icon": "check",
+              "label": "экзамен"
+            },
+            {
+              "icon": "work",
+              "label": "работа"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "целью",
+            "set": {
+              "highlight": "целью",
+              "highlightTone": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "экзамена",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "работы",
+            "set": {
+              "count": 3
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ]
+  }
+}

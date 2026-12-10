@@ -36,6 +36,6 @@ export function assertReusableVoiceMetadata(metadata, profile) {
     (!legacyRussian &&
       (metadata.voiceProfileId !== profile.profileId || metadata.languageCode !== profile.locale))
   ) {
-    throw new Error("Saved Gemini audio language, model or voice profile does not match the active profile.");
+    throw new Error("Saved audio language, model or voice profile does not match the active approved profile.");
   }
 }

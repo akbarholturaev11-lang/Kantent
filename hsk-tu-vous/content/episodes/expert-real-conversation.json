@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Слово в разговоре",
   "topic": "Слово в разговоре",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Учи́шь слова, но не можешь говорить?",
   "hashtags": [
     "#китайскийязык",
     "#HSK"
   ],
-  "briefHash": "f26e99164d299689a04d54780cf613f5ccfb8a9a1b47123f2d9b1b783f57dc08",
+  "briefHash": "1910a36933fd285f55d1a247f044f8bc3c671375fb2e81210d91698118cfae96",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Учи́шь слова, но не можешь говорить?",
       "narration": "Учи́шь слова, но не можешь говорить?",
-      "durationSec": 2,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,8 +38,8 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Слово в разговоре",
-      "narration": "Выучи сегодня одно новое слово и используй его в разговоре с китайцем.",
-      "durationSec": 5,
+      "narration": "Выучи сегодня одно новое слово и используй его в разговоре с китайцем. Многие записывают десятки слов в тетрадь, часами повторяют карточки, но в кафе или магазине в нужный момент не могут сказать ни фразы. Причина простая: мозг привык узнавать слово глазами в учебнике, а не доставать его в живой речи под давлением реальной ситуации.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
@@ -51,7 +51,7 @@
         },
         {
           "id": "shot-3",
-          "cueText": "используй его в",
+          "cueText": "нужный момент не",
           "assetPath": "lesson-art/expert-real-conversation/shot-3.jpg",
           "focalSubject": "two cups facing each other at cafe table",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -62,13 +62,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Слово в разговоре",
-      "narration": "Завтра попробуй вспомнить это слово без учебника.",
-      "durationSec": 3,
+      "narration": "Поэтому не пытайся заучить целый список. Выбери всего одно полезное слово на день — например, 打包 (dǎbāo — забрать с собой) или 换一下 (huàn yíxià — поменять). И поставь себе цель сказать его хотя бы один раз: на кассе, в доставке или в коротком сообщении знакомому. Когда собеседник поймёт тебя и ответит, слово закрепится не как скучное правило, а как живой опыт. Завтра попробуй вспомнить это слово без учебника. Одно слово в деле сильнее двадцати слов на бумаге.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "завтра попробуй вспомнить",
+          "cueText": "поэтому не пытайся",
           "assetPath": "lesson-art/expert-real-conversation/shot-4.jpg",
           "focalSubject": "closed book and single card",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -98,9 +98,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "7091d298717c1cbafd3a421c7a172a54ed535cc01f687a639e0b09e3a2b88c33",
+    "sourceHash": "7bbea3be9c059275cbbef5463931215775454a3b2029115fceabca9a70b8ac8e",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

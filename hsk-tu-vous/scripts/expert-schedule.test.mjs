@@ -1,20 +1,23 @@
 import test from "node:test";import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";import {planExpertSlots,reserveExpertSlot,assertExpertReservedTarget} from "./expert-schedule.mjs";import {scheduledFor} from "./weekly-autopilot.mjs";
+import {readFileSync} from "node:fs";import {planExpertSlots,reserveExpertSlot,assertExpertReservedTarget,firstBookedTime} from "./expert-schedule.mjs";import {scheduledFor} from "./weekly-autopilot.mjs";
 import {validateContentIdentity} from "./content-attribution.mjs";
 import {validateObservation,analyzeObservations} from "./feedback-analyzer.mjs";
 const read=f=>JSON.parse(readFileSync(new URL("../content/"+f,import.meta.url),"utf8"));
-const calendar=read("calendar.json"),policy=read("creative-formats.json").expertPolicy,autopilot=read("weekly-autopilot.json"),destinations=read("publication-destinations.json").videoDestinations;
+const liveCalendar=read("calendar.json"),calendar=structuredClone(liveCalendar),policy=read("creative-formats.json").expertPolicy,autopilot=read("weekly-autopilot.json"),destinations=read("publication-destinations.json").videoDestinations;
+for(const row of calendar.expertQueue.items){
+ row.date=null;row.status="queued";delete row.reservation;
+}
 const dates=calendar.items.slice(-3).map(x=>x.date),args={calendar,policy,autopilot,destinations,languages:["ru","tg"],dates,now:0,schedule:scheduledFor};
 test("proposal retains main calendar, separates accounts and includes enabled RU Facebook and Threads",()=>{
  const before=JSON.stringify(calendar),result=planExpertSlots(args);assert.equal(JSON.stringify(calendar),before);
  assert.equal(result.stage,"enabled-proposal-only");assert.equal(result.publicationAuthorized,false);assert.equal(result.proposals.length,3);
  for(const p of result.proposals){assert.equal(p.stage,"proposal-only");assert.equal(p.targets.length,9);assert.equal(p.targets.find(t=>t.platform==="threads").auto,true);
-  for(const t of p.targets){assert.ok(t.gapHours>=4&&t.gapHours<=6);assert.equal(t.scheduledFor.slice(0,10),p.date);}
+  for(const t of p.targets){assert.equal(t.gapHours,undefined);assert.equal(t.scheduledFor.slice(0,10),p.date);assert.equal(t.scheduledFor.slice(11,16),"16:00");}
   const shared=p.targets.filter(t=>t.platform==="facebook");assert.equal(shared.length,2);assert.notEqual(shared[0].accountKey,shared[1].accountKey);assert.equal(shared.find(t=>t.language==="ru").auto,true);
  }
 });
-test("missing primary slot, past day and an already attributed Expert do not silently reserve",()=>{
- assert.equal(planExpertSlots({...args,dates:["2099-01-01"]}).proposals[0].stage,"primary-slot-missing");
+test("standalone future slot, past day, and already attributed Expert are handled without mutation",()=>{
+ assert.equal(planExpertSlots({...args,dates:["2099-01-01"]}).proposals[0].stage,"proposal-only");
  assert.equal(planExpertSlots({...args,now:Date.parse("2099-01-01")}).proposals[0].stage,"schedule-conflict");
  const first=calendar.expertQueue.items[0].id;
  assert.notEqual(planExpertSlots({...args,ledger:[{status:"scheduled",content:{type:"expert",id:first}}]}).proposals[0].contentId,first);
@@ -38,4 +41,27 @@ test("explicit reservation is separate from immutable source and rejects stale/m
  assert.throws(()=>reserveExpertSlot({...args,now},{...request,evidence:{...evidence,accountKeys:[]}}));
  assert.throws(()=>reserveExpertSlot({...args,now},{...request,evidence:{...evidence,checkedAt:"2019-01-01T00:00:00Z"}}));
  assert.throws(()=>reserveExpertSlot({...args,calendar:next,now},request));
+});
+
+test("the first confirmed slot wins on the same account regardless of format",()=>{
+ const date="2099-01-01",platform="instagram",preferred=date+"T16:00:00+08:00";
+ const spec=destinations.ru.platforms[platform],accountId=spec.verifiedAccountId;
+ const id=calendar.expertQueue.items[6].id;
+ const now=Date.parse("2098-12-31T12:00:00+08:00");
+ const accountKeys=[platform+"/"+accountId],evidence={checkedAt:new Date(now).toISOString(),source:"synthetic live calendar",complete:true,records:[],accountKeys};
+ const request={id,date,evidence,ownerWording:"fixture"};
+ const single={...args,languages:["ru"],dates:[date],destinations:{ru:{platforms:{[platform]:spec}}},now};
+ const standalone=reserveExpertSlot(single,request),r=standalone.expertQueue.items.find(x=>x.id===id);
+ assert.equal(standalone.items.some(x=>x.date===date),false);
+ assert.equal(r.reservation.schemaVersion,2);
+ assert.equal(assertExpertReservedTarget(standalone,id,"ru",platform,accountId,preferred).scheduledFor,preferred);
+ const primary={status:"scheduled",content:{id:"regular-video"},platform,accountId,scheduledFor:preferred};
+ assert.equal(firstBookedTime({calendar:standalone,records:[],platform,accountId,contentId:"regular-video",preferred,now}),date+"T16:30:00+08:00");
+ const expertSecond=reserveExpertSlot(single,{...request,evidence:{...evidence,records:[primary]}});
+ assert.equal(expertSecond.expertQueue.items.find(x=>x.id===id).reservation.targets[0].scheduledFor,date+"T16:30:00+08:00");
+ assert.equal(firstBookedTime({calendar:standalone,records:[primary],platform,accountId,contentId:"regular-video",preferred,now}),preferred);
+ assert.equal(firstBookedTime({calendar:standalone,records:[],platform,accountId:"another-verified-account",contentId:"another",preferred,now}),preferred);
+ assert.throws(()=>reserveExpertSlot(single,{...request,evidence:{...evidence,accountKeys:[]}}));
+ assert.throws(()=>assertExpertReservedTarget(standalone,id,"ru",platform,accountId,date+"T16:30:00+08:00"));
+ assert.equal(calendar.expertQueue.items.find(x=>x.id===id).status,"queued");
 });

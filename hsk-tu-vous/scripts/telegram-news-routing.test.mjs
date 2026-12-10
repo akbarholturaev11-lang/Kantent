@@ -75,7 +75,6 @@ test("new Threads route does not extend static news permission",()=>{
  assert.ok(!routes.newsPhotoDestinations.targets.some(x=>x.platform==="threads"));
 });
 
-
 test("website-first handoff preserves exact public release identity and locale",()=>{
   const policy=news.source.websiteFirst;
   assert.equal(policy.mode,"website-first");
@@ -96,4 +95,28 @@ test("website-first handoff preserves exact public release identity and locale",
   assert.match(policy.caption,/No link to English notes/);
   assert.match(routes.newsPhotoDestinations.delivery,/source.websiteFirst/);
   assert.ok(!routes.newsPhotoDestinations.targets.some(t=>t.language==="uz"));
+});
+
+test("approved short acquisition mapping is staged without changing live CTA or news routes",()=>{
+  const policy=routes.shortSocialAcquisition;
+  assert.equal(policy.status,"staged-not-live");
+  assert.equal(policy.origin,"https://hskai.app");
+  assert.deepEqual(policy.platformPaths,{instagram:"insta",tiktok:"tiktok",youtube:"yt",facebook:"fb",threads:"threads",telegram:"tg"});
+  assert.deepEqual(policy.languageSuffixes,{ru:"",tg:"/tj",uz:"/uz"});
+  assert.equal(policy.professionalSuffix,"/pro");
+  assert.deepEqual(policy.professionalPlatforms,["instagram","tiktok"]);
+  const aliases=[];
+  for(const [platform,path] of Object.entries(policy.platformPaths)){
+    for(const suffix of Object.values(policy.languageSuffixes)){
+      aliases.push("/"+path+suffix);
+      if(policy.professionalPlatforms.includes(platform))aliases.push("/"+path+suffix+policy.professionalSuffix);
+    }
+  }
+  assert.equal(new Set(aliases).size,24);
+  for(const path of ["/insta","/insta/tj","/insta/uz","/insta/pro","/tiktok/tj/pro","/threads","/tg/tj"])assert.ok(aliases.includes(path));
+  assert.ok(aliases.every(path=>!path.includes("/ru")));
+  assert.match(policy.activationGate,/existing URLs/);
+  assert.match(policy.activationGate,/actual delivery again/);
+  assert.match(policy.newsLinks,/localized article URL/);
+  assert.equal(routes.newsPhotoDestinations.targets.length,4);
 });

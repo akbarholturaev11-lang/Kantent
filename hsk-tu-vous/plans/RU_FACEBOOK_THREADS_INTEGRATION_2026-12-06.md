@@ -1,6 +1,6 @@
 # RU Facebook and Threads integration — owner request, 2026-12-06
 
-Status: implementation pending in PR #87 (transferred from PR #88 by owner request); this is a scoped handoff, not canonical routing, publication approval, or a claim that integration works. Refresh main and read AGENTS.md, AI_RULES.md and current canonical sources before coding. Keep Professional Motion V2 and M4 deferral independent.
+Status: wiring merged in PR #87 (`2abe9fed26f7405a6839a027046a6e5d7528ac3f`); PR #88 was superseded. Remaining live account/media/readback QA must be verified separately. This is a historical handoff, not canonical routing or publication approval. Refresh main and read AGENTS.md, AI_RULES.md and current canonical sources before coding. Keep Professional Motion V2 and M4 deferral independent.
 
 ## Verified live account discovery
 Zernio list_social_accounts for existing connection link_6b0e8ad441b481918398ccbfe5a82618 returned exactly two connected accounts on 2026-12-06:

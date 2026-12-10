@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "shenme-vs-zenme-taxi-20261209",
+  "language": "tg-TJ",
+  "lessonTextHash": "93bce92ba211cb6c8893c9612c0b056099b47b4d5c9997c71a15b17164688fe1",
+  "cover": {
+    "kicker": "Дар таксӣ омехта накун",
+    "title": "ЧӢ Ё ЧӢ ТАВР?",
+    "hanzi": [
+      "什么",
+      "怎么"
+    ],
+    "badIndex": 0,
+    "mood": "red",
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "car"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Мехоҳӣ",
+        "mood": "dark",
+        "headline": "«Чӣ тавр равем», аммо 什么 мегӯӣ?",
+        "highlight": "什么",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "什么？",
+              "pinyin": "shénme?",
+              "sub": "«чӣ?»"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "什么",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Ронанда",
+            "set": {
+              "moods": {
+                "driver": "dismissive"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "намефаҳмад",
+            "set": {
+              "marks": {
+                "driver": "?"
+              },
+              "moods": {
+                "driver": "wrong",
+                "passenger": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "什么",
+        "mood": "blue",
+        "headline": "什么 — ин «чӣ?»",
+        "highlight": "чӣ",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "什么",
+          "pinyin": "shénme",
+          "meaning": "чӣ?",
+          "meaningTone": "info",
+          "size": 250
+        },
+        "steps": [
+          {
+            "cue": "Масалан",
+            "set": {
+              "text": "这是什么？",
+              "pinyin": "zhè shì shénme?",
+              "meaning": "ин чист?",
+              "objects": [
+                "question"
+              ]
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "тарзро",
+        "mood": "green",
+        "headline": "Роҳ ё тарз — 怎么",
+        "highlight": "怎么",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "car",
+            "label": "我"
+          },
+          "to": {
+            "icon": "train",
+            "label": "火车站"
+          },
+          "traveller": "panda"
+        },
+        "steps": [
+          {
+            "cue": "怎么",
+            "set": {
+              "label": "怎么 — чӣ тавр?"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "ронанда",
+        "mood": "green",
+        "headline": "Чӣ тавр равем? — 怎么去",
+        "highlight": "怎么去",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "怎么去火车站？",
+              "pinyin": "Zěnme qù huǒchēzhàn?",
+              "sub": "То истгоҳ чӣ тавр равем?"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "истгоҳ",
+            "set": {
+              "items": [
+                "station"
+              ]
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "怎么去",
+            "set": {
+              "count": 1,
+              "marks": {
+                "passenger": "✓"
+              },
+              "moods": {
+                "driver": "correct"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "тугмаи",
+        "mood": "blue",
+        "headline": "Ин чист? — 这是什么",
+        "highlight": "这是什么",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "这是什么？",
+              "pinyin": "Zhè shì shénme?",
+              "sub": "Ин чист?"
+            }
+          ],
+          "count": 0,
+          "drive": false,
+          "items": [
+            "button"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "这是什么",
+            "set": {
+              "count": 1,
+              "moods": {
+                "driver": "talk"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+      "events": [
+        {
+          "cue": "HSK",
+          "mood": "brand",
+          "headline": "HSK AI-ро санҷ",
+          "highlight": "HSK AI-ро",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "什么",
+              "怎么"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        },
+        {
+          "cue": "Ин ҷо",
+          "mood": "dark",
+          "headline": "Ин ҷо пахш кун",
+          "highlight": "Ин ҷо",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-left",
+            "label": "@hskai.app-tj"
+          }
+        },
+        {
+          "cue": "ин ҷо",
+          "mood": "light",
+          "headline": "ин ҷо",
+          "highlight": "ин ҷо",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-telegram-profile.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 770,
+              "width": 760,
+              "height": 300,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 40,
+              "y": 790,
+              "width": 700,
+              "height": 85
+            }
+          }
+        },
+        {
+          "cue": "ин ҷо",
+          "mood": "light",
+          "headline": "ва ин ҷо",
+          "highlight": "ин ҷо",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-open-link-browser.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 1240,
+              "width": 1178,
+              "height": 560,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 22,
+              "y": 1258,
+              "width": 1134,
+              "height": 248
+            }
+          }
+        },
+        {
+          "cue": "ҳар",
+          "mood": "green",
+          "headline": "ва ҳар рӯз забони чиниро омӯз",
+          "highlight": "ҳар рӯз",
+          "highlightTone": "good",
+          "caption": false,
+          "stage": {
+            "type": "progress",
+            "label": "Ҳар рӯз",
+            "items": [
+              "什么",
+              "怎么",
+              "怎么去",
+              "这是什么"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+      "events": [
+        {
+          "cue": "Танҳо",
+          "mood": "night",
+          "headline": "Танҳо аз зеҳни сунъӣ пурсед",
+          "highlight": "зеҳни сунъӣ",
+          "highlightTone": "info",
+          "caption": false,
+          "stage": {
+            "type": "icons",
+            "count": 1,
+            "items": [
+              {
+                "icon": "phone",
+                "label": "зеҳни сунъӣ"
+              },
+              {
+                "icon": "speech",
+                "label": "савол"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "пурсед",
+              "set": {
+                "count": 2
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "idle"
+          }
+        },
+        {
+          "cue": "Чӣ",
+          "mood": "dark",
+          "headline": "«Чӣ тавр HSK AI-ро аз hskai.app насб кунам?»",
+          "highlight": "hskai.app",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "right",
+                "text": "hskai.app",
+                "sub": "HSK AI-ро чӣ тавр насб кунам?"
+              },
+              {
+                "side": "left",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "hskai.app",
+                "sub": "Сайти расмии HSK AI"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "HSK",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "сайти",
+              "set": {
+                "typing": true
+              }
+            },
+            {
+              "cue": "насб",
+              "set": {
+                "count": 2,
+                "typing": false
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "copy": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
+      "events": [
+        {
+          "cue": "Дар",
+          "mood": "light",
+          "headline": "Дар комментария «HSK» навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "right",
+                "text": "HSK",
+                "sub": "комментария"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "HSK",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        },
+        {
+          "cue": "ссылкаи",
+          "mood": "brand",
+          "headline": "ссылкаи барномаро ба личка мефиристем",
+          "highlight": "личка",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "left",
+                "text": "HSK AI",
+                "sub": "ссылкаи барнома"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "личка",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -104,11 +104,11 @@ test("owner-authorized social destinations stay mapped to the correct language a
     ZERNIO_TG_FACEBOOK_ACCOUNT_ID: "6ae161de384955d3b3ff194b",
   };
   assert.equal(zernioTargetAccount("ru", "youtube", env).accountId, env.ZERNIO_RU_YOUTUBE_ACCOUNT_ID);
-  assert.equal(zernioTargetAccount("ru", "youtube", env).expectedUsername, "@hskai_app");
+  assert.equal(zernioTargetAccount("ru", "youtube", env).expectedUsername, "@hskai-app");
   assert.equal(zernioTargetAccount("tg", "instagram", env).accountId, env.ZERNIO_TG_INSTAGRAM_ACCOUNT_ID);
   assert.equal(zernioTargetAccount("tg", "instagram", env).expectedUsername, "@hskai.tj");
   const mapped = zernioTargetAccount("tg", "youtube", env);
-  assert.equal(mapped.expectedUsername, "@hskai.app-tj");
+  assert.equal(mapped.expectedUsername, "@hskai-tj");
   assert.equal(zernioTargetAccount("ru", "facebook", env).expectedUsername, "HSK AI");
   assert.doesNotThrow(() => assertZernioPublishingAuthorized("ru", "facebook"));
   assert.doesNotThrow(() => assertZernioPublishingAuthorized("tg", "facebook"));

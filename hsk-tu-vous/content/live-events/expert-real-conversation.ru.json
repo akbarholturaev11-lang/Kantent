@@ -2,12 +2,13 @@
   "schemaVersion": 1,
   "episodeId": "expert-real-conversation",
   "language": "ru-RU",
-  "lessonTextHash": "cf927aad98c1da73afcab4971b8bed659d630ce67c5b27e3d66db8fadd3a34d0",
+  "lessonTextHash": "66b7a9c7a1bdd231be81554f6259f3205f4eb5a19c7c8c63c3e5edf6fe6e4775",
   "cover": {
     "kicker": "Учишь слова, а завтра",
     "title": "НЕ ВСПОМНИШЬ?",
     "hanzi": [
-      "你好?"
+      "打包",
+      "换一下"
     ],
     "mood": "red",
     "cast": {
@@ -30,14 +31,18 @@
     "hook": [
       {
         "cue": "Учишь",
-        "mood": "dark",
-        "headline": "Учишь слова, но не можешь говорить?",
-        "highlight": "говорить",
-        "highlightTone": "bad",
+        "mood": "red",
+        "headline": "Знаешь слова, но молчишь?",
         "caption": false,
         "stage": {
-          "type": "object",
-          "kind": "book"
+          "type": "book",
+          "chars": [
+            "词",
+            "说",
+            "记",
+            "好"
+          ],
+          "state": "confused"
         },
         "steps": [
           {
@@ -50,13 +55,7 @@
         ],
         "cast": {
           "id": "panda",
-          "mood": "idle",
-          "moods": [
-            {
-              "cue": "говорить",
-              "mood": "wrong"
-            }
-          ]
+          "mood": "wrong"
         }
       }
     ],
@@ -64,23 +63,19 @@
       {
         "cue": "Выучи",
         "mood": "blue",
-        "headline": "Выучи сегодня одно новое слово",
-        "highlight": "новое",
-        "highlightTone": "info",
+        "headline": "Одно новое слово",
         "caption": false,
         "stage": {
           "type": "hanzi",
           "text": "新词",
           "pinyin": "xīn cí",
-          "size": 280
+          "meaning": "новое слово"
         },
         "steps": [
           {
             "cue": "слово",
             "set": {
-              "state": "correct",
-              "meaning": "новое слово",
-              "meaningTone": "info"
+              "state": "correct"
             },
             "sfx": "pop"
           }
@@ -89,61 +84,298 @@
       {
         "cue": "используй",
         "mood": "green",
-        "headline": "используй его в разговоре с китайцем",
-        "highlight": "разговоре",
-        "highlightTone": "good",
+        "headline": "Используй в разговоре",
         "caption": false,
         "stage": {
           "type": "chat",
-          "count": 0,
-          "typing": true,
           "messages": [
             {
               "side": "left",
               "cast": "panda",
               "mood": "talk",
               "text": "你好！",
-              "pinyin": "Nǐ hǎo!"
+              "pinyin": "nǐ hǎo",
+              "sub": "начни разговор"
             }
-          ]
+          ],
+          "count": 1
         },
         "steps": [
           {
             "cue": "китайцем",
             "set": {
-              "count": 1,
-              "typing": false
+              "count": 1
             },
             "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Многие",
+        "mood": "dark",
+        "headline": "Десятки слов в тетради",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ],
+          "notes": [
+            "词",
+            "卡",
+            "学",
+            "记"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "карточки",
+            "set": {
+              "marks": {
+                "writer": "?"
+              },
+              "moods": {
+                "writer": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "но в кафе",
+        "mood": "red",
+        "headline": "В кафе — ни одной фразы",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register",
+            "cup"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "фразы",
+            "set": {
+              "marks": {
+                "customer": "?"
+              },
+              "moods": {
+                "customer": "wrong",
+                "staff": "talk"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Причина простая",
+        "mood": "purple",
+        "headline": "Узнать ≠ произнести",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "label": "учебник",
+          "state": "confused"
+        },
+        "steps": [
+          {
+            "cue": "давлением",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "impact"
           }
         ]
       }
     ],
     "takeaway": [
       {
+        "cue": "Поэтому",
+        "mood": "dark",
+        "headline": "Не учи целый список",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "一",
+            "词",
+            "用",
+            "说"
+          ]
+        }
+      },
+      {
+        "cue": "Выбери",
+        "mood": "blue",
+        "headline": "Одно слово на день",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "打包",
+          "pinyin": "dǎbāo",
+          "meaning": "забрать с собой"
+        },
+        "steps": [
+          {
+            "cue": "打包",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "или 换一下",
+        "mood": "blue",
+        "headline": "Или: поменять",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "换一下",
+          "pinyin": "huàn yíxià",
+          "meaning": "поменять"
+        }
+      },
+      {
+        "cue": "И поставь",
+        "mood": "green",
+        "headline": "Скажи его хотя бы раз",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "打包！",
+              "pinyin": "dǎbāo!",
+              "sub": "с собой!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "кассе",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "correct",
+                "customer": "proud"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Когда собеседник",
+        "mood": "green",
+        "headline": "Тебя поняли",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "打包",
+              "pinyin": "dǎbāo",
+              "sub": "с собой"
+            },
+            {
+              "side": "right",
+              "cast": "dragon",
+              "mood": "talk",
+              "text": "好的",
+              "pinyin": "hǎo de",
+              "sub": "хорошо"
+            }
+          ],
+          "count": 2
+        },
+        "steps": [
+          {
+            "cue": "ответит",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
         "cue": "Завтра",
         "mood": "warm",
-        "headline": "Завтра попробуй вспомнить это слово без учебника",
-        "highlight": "без",
-        "highlightTone": "gold",
+        "headline": "Завтра без учебника",
         "caption": false,
         "stage": {
           "type": "object",
-          "kind": "book"
+          "kind": "book",
+          "label": "без учебника",
+          "state": "correct"
         },
         "steps": [
           {
             "cue": "учебника",
             "set": {
-              "state": "ok"
+              "state": "correct"
             },
             "sfx": "chime"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "proud",
-          "cue": "учебника"
+        ]
+      },
+      {
+        "cue": "Одно слово",
+        "mood": "green",
+        "headline": "Одно слово в деле",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "用",
+          "pinyin": "yòng",
+          "meaning": "используй слово"
         }
       }
     ]

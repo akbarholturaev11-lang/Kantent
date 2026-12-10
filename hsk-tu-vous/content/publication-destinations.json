@@ -12,7 +12,7 @@
           "credentialGroup": "ru-primary"
         },
         "youtube": {
-          "account": "@hskai_app",
+          "account": "@hskai-app",
           "ownerAuthorized": true,
           "zernioPublishingAuthorized": true,
           "verifiedAccountId": "6ac96e053f8f4ffc10b0655f",
@@ -59,7 +59,7 @@
           "notes": "Same verified Instagram account ID, connection and permissions; username reverified 2026-12-06 as hskai.tj (formerly hskai.apptj). Preserve historical receipts under their original names."
         },
         "youtube": {
-          "account": "@hskai.app-tj",
+          "account": "@hskai-tj",
           "ownerAuthorized": true,
           "zernioPublishingAuthorized": true,
           "verifiedAccountId": "6ae160123787e4c71b522d64",
@@ -100,7 +100,7 @@
     }
   },
   "routingGuard": "RU is Russian video, TJ is Tajik video: TikTok @hskai.tj is TJ; the same verified account ID previously used @hskai.ru. Prepare nine language/platform video review packages (five RU, four TJ). Threads RU has an exact-preview route and joins the existing owner-authorized weekly primary-video schedule; no TJ Threads route or static news approval. Future RU Facebook uses the separate verified HSK AI page; TJ stays on Akbarholturaev. Preserve historical bilingual-page receipts. RU Facebook joins the existing owner-authorized weekly primary-video schedule and exact-preview Zernio route; no automatic static news authorization. Verify exact account ID, username and credential group for each permitted upload. Every video publication requires exact-preview owner approval, or the existing weekly primary-video standing approval with all QA gates. Telegram @hskaiapp is TJ news text with 4:3 image via a separate scheduled agent, never video. The independently owner-authorized 3-day factual NEWS PHOTO task may auto-publish static caption+photo to exactly Telegram TJ, Instagram RU, Instagram TJ and Facebook TJ as listed in newsPhotoDestinations; this does NOT authorize RU Facebook news, any video, Reels, Stories, or change the separate manual video-preview publication rules.",
-  "verifiedBy": "Live connected Zernio accounts across four distinct Zernio connections on 2026-10-28; TJ TikTok same ID and credential group reverified with username @hskai.tj on 2026-11-30; readback before every external action. RU Facebook HSK AI and RU Threads hskai.app were connected and account-level health confirmed on 2026-12-06; Actions credential readiness is not established. GitHub Actions read-only run 47557820046 confirmed both exact RU Facebook/Threads accounts using ZERNIO_RU_FACEBOOK_THREADS_API_KEY; Expert key missing/unavailable under expected name. Corrected Expert key probe 47561114654 confirmed both Expert accounts. TJ Instagram read-only account list, exact-ID health and active HSK automation reverified 2026-12-06: same existing account ID, username @hskai.tj; not a different destination.",
+  "verifiedBy": "Live connected Zernio accounts across four distinct Zernio connections on 2026-10-28; TJ TikTok same ID and credential group reverified with username @hskai.tj on 2026-11-30; readback before every external action. RU Facebook HSK AI and RU Threads hskai.app were connected and account-level health confirmed on 2026-12-06; Actions credential readiness is not established. GitHub Actions read-only run 47557820046 confirmed both exact RU Facebook/Threads accounts using ZERNIO_RU_FACEBOOK_THREADS_API_KEY; Expert key missing/unavailable under expected name. Corrected Expert key probe 47561114654 confirmed both Expert accounts. TJ Instagram read-only account list, exact-ID health and active HSK automation reverified 2026-12-06: same existing account ID, username @hskai.tj; not a different destination. On 2026-12-08 live Zernio exact-ID health readback confirmed renamed RU YouTube @hskai-app, TJ YouTube @hskai-tj and RU Expert Instagram/TikTok @kh.akbarjonn; all four retained their existing IDs and granted posting permissions. RU Threads requires platform login/check and reconnection; do not bypass live verification. Historical receipts remain unchanged.",
   "newsPhotoDestinations": {
     "scope": "3-day source-verified HSK AI product news only; photo/feed posts, NOT VIDEO nor Stories",
     "authorizedDate": "2026-10-28",
@@ -158,6 +158,33 @@
     "media": "One minimal original 4:3 photo/PNG/JPEG verified on immutable public GitHub RAW link; use language-neutral image for all or localized variants if image contains language-specific writing. No Adobe temporary URLs.",
     "delivery": "Read current main and actual 72h changes; match exact Zernio account and language; verify image/media+caption and de-dupe per account; publish only supported Feed/photo posts; verify remote post ID/status; skip failures without crossposting. After verified website-first cutover apply content/telegram-agent.json#source.websiteFirst before generating or publishing; append the exact localized article URL and dedupe against pre-cutover receipts. No new accounts or schedule."
   },
+  "shortSocialAcquisition": {
+    "status": "staged-not-live",
+    "websitePr": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/pull/403",
+    "origin": "https://hskai.app",
+    "platformPaths": {
+      "instagram": "insta",
+      "tiktok": "tiktok",
+      "youtube": "yt",
+      "facebook": "fb",
+      "threads": "threads",
+      "telegram": "tg"
+    },
+    "languageSuffixes": {
+      "ru": "",
+      "tg": "/tj",
+      "uz": "/uz"
+    },
+    "professionalSuffix": "/pro",
+    "professionalPlatforms": [
+      "instagram",
+      "tiktok"
+    ],
+    "activationGate": "Keep existing URLs and CTA validation active. After complete website deployment and exact 24 alias GET/HEAD and attribution readback, separately approve rollout to actual authorized account destinations. Verify external auto-DM configuration and actual delivery again after any URL change. Do not copy old delivery evidence to new URLs.",
+    "existingLinks": "Preserve old UTM links, immutable approved/scheduled/published captions, content IDs, provider receipts and CTA-free/AI-install-help rules. Threads currently uses the plain /download link; Instagram/Facebook private-message evidence currently binds exact old UTM URL. Do not change those or account bios before verified website readiness. Use existing canonical CTA and account routing only; no new scheduler, tracker or publish authority.",
+    "newsLinks": "Website-first news uses exact verified localized article URL, not a generic acquisition alias. Retain the distinct per-account dedupe and media/approval gates.",
+    "analytics": "The short URL identifies declared platform/locale/Professional group, not a verified click, video, unique user or conversion. Retain existing safe per-content metadata where supported; no invented source splits."
+  },
   "expertDuplicateDestinations": {
     "language": "ru",
     "contentType": "expert",
@@ -166,23 +193,157 @@
       "preferred": 30,
       "max": 36
     },
-    "source": "Same-platform verified actual published primary RU Expert receipt with exact video hash; no paid generation or second render",
+    "scheduleMode": "independent",
+    "preferredShanghaiTime": "16:00",
+    "reservations": [
+      {
+        "episodeId": "expert-handwriting-priority",
+        "platform": "instagram",
+        "accountId": "6b145c28edc5856a8dab2afe",
+        "contentVersionId": "expert-handwriting-priority-f79a81831c37b9eb5002543b",
+        "contentHash": "f79a81831c37b9eb5002543b947785ce0ec8f4d40f066410ab682b8e390c125e",
+        "videoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
+        "scheduledFor": "2026-12-09T18:00:00+08:00",
+        "captionSha256": "6ff678a3efbdd0c98f47329730b526e55a88d6dbf17ec30b2bf4875e8d119036",
+        "checkedAt": "2026-12-09T00:36:41.122Z",
+        "source": "Verified complete Zernio calendar, exact Instagram and TikTok special account readbacks",
+        "ownerWording": "Owner: all five together, consecutive Dec 9–13, at 18:00 China time."
+      },
+      {
+        "episodeId": "expert-handwriting-priority",
+        "platform": "tiktok",
+        "accountId": "6b145e03f40382cce6b48cc2",
+        "contentVersionId": "expert-handwriting-priority-f79a81831c37b9eb5002543b",
+        "contentHash": "f79a81831c37b9eb5002543b947785ce0ec8f4d40f066410ab682b8e390c125e",
+        "videoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
+        "scheduledFor": "2026-12-09T18:00:00+08:00",
+        "captionSha256": "6ff678a3efbdd0c98f47329730b526e55a88d6dbf17ec30b2bf4875e8d119036",
+        "checkedAt": "2026-12-09T00:36:41.122Z",
+        "source": "Verified complete Zernio calendar, exact Instagram and TikTok special account readbacks",
+        "ownerWording": "Owner: all five together, consecutive Dec 9–13, at 18:00 China time."
+      },
+      {
+        "episodeId": "expert-tone-confidence",
+        "platform": "instagram",
+        "accountId": "6b145c28edc5856a8dab2afe",
+        "contentVersionId": "expert-tone-confidence-c482ca02129c52905088b7c5",
+        "contentHash": "c482ca02129c52905088b7c5f36cbf781fa1584e8cc8679711c4dfe96be2395f",
+        "videoSha256": "9a89dc0d2e7153795156f4d5a8a9cb725064cf802cd16e4cd034779c7face369",
+        "scheduledFor": "2026-12-10T18:00:00+08:00",
+        "captionSha256": "7c5313875dfe0e3470362c57d4bb6230f7addb26148c74d5cfae909c8994cb03",
+        "checkedAt": "2026-12-09T00:36:41.122Z",
+        "source": "Verified complete Zernio calendar, exact Instagram and TikTok special account readbacks",
+        "ownerWording": "Owner: all five together, consecutive Dec 9–13, at 18:00 China time."
+      },
+      {
+        "episodeId": "expert-tone-confidence",
+        "platform": "tiktok",
+        "accountId": "6b145e03f40382cce6b48cc2",
+        "contentVersionId": "expert-tone-confidence-c482ca02129c52905088b7c5",
+        "contentHash": "c482ca02129c52905088b7c5f36cbf781fa1584e8cc8679711c4dfe96be2395f",
+        "videoSha256": "9a89dc0d2e7153795156f4d5a8a9cb725064cf802cd16e4cd034779c7face369",
+        "scheduledFor": "2026-12-10T18:00:00+08:00",
+        "captionSha256": "7c5313875dfe0e3470362c57d4bb6230f7addb26148c74d5cfae909c8994cb03",
+        "checkedAt": "2026-12-09T00:36:41.122Z",
+        "source": "Verified complete Zernio calendar, exact Instagram and TikTok special account readbacks",
+        "ownerWording": "Owner: all five together, consecutive Dec 9–13, at 18:00 China time."
+      },
+      {
+        "episodeId": "expert-spaced-review",
+        "platform": "instagram",
+        "accountId": "6b145c28edc5856a8dab2afe",
+        "contentVersionId": "expert-spaced-review-13127f2e4495cdf0435d7a2b",
+        "contentHash": "13127f2e4495cdf0435d7a2ba2817b324221be708e0d370a9069a050da6530c8",
+        "videoSha256": "83a02e099645c8fed766b76e54aed06e4c33b57c3ae032d240a45494c1c03b92",
+        "scheduledFor": "2026-12-11T18:00:00+08:00",
+        "captionSha256": "3df18c0051a9f864f6a52c4ee8fc550b523fd11abf362b97d714a22aa86e58cd",
+        "checkedAt": "2026-12-09T00:36:41.122Z",
+        "source": "Verified complete Zernio calendar, exact Instagram and TikTok special account readbacks",
+        "ownerWording": "Owner: all five together, consecutive Dec 9–13, at 18:00 China time."
+      },
+      {
+        "episodeId": "expert-spaced-review",
+        "platform": "tiktok",
+        "accountId": "6b145e03f40382cce6b48cc2",
+        "contentVersionId": "expert-spaced-review-13127f2e4495cdf0435d7a2b",
+        "contentHash": "13127f2e4495cdf0435d7a2ba2817b324221be708e0d370a9069a050da6530c8",
+        "videoSha256": "83a02e099645c8fed766b76e54aed06e4c33b57c3ae032d240a45494c1c03b92",
+        "scheduledFor": "2026-12-11T18:00:00+08:00",
+        "captionSha256": "3df18c0051a9f864f6a52c4ee8fc550b523fd11abf362b97d714a22aa86e58cd",
+        "checkedAt": "2026-12-09T00:36:41.122Z",
+        "source": "Verified complete Zernio calendar, exact Instagram and TikTok special account readbacks",
+        "ownerWording": "Owner: all five together, consecutive Dec 9–13, at 18:00 China time."
+      },
+      {
+        "episodeId": "expert-pinyin-independence",
+        "platform": "instagram",
+        "accountId": "6b145c28edc5856a8dab2afe",
+        "contentVersionId": "expert-pinyin-independence-87910dc5e2a737aa8450df9a",
+        "contentHash": "87910dc5e2a737aa8450df9a3bb9361dfce776b541ba0b6b59d46978de54dca0",
+        "videoSha256": "d01ac0e5d0d140a11c1f2b11e12ccbc14ecd5a60d0a688d7c971ddc741e82f2c",
+        "scheduledFor": "2026-12-12T18:00:00+08:00",
+        "captionSha256": "f7f6872a99b7c447b942e0dab0b65dbb253aa1c8809c058fd025e939582d3f2e",
+        "checkedAt": "2026-12-09T00:36:41.122Z",
+        "source": "Verified complete Zernio calendar, exact Instagram and TikTok special account readbacks",
+        "ownerWording": "Owner: all five together, consecutive Dec 9–13, at 18:00 China time."
+      },
+      {
+        "episodeId": "expert-pinyin-independence",
+        "platform": "tiktok",
+        "accountId": "6b145e03f40382cce6b48cc2",
+        "contentVersionId": "expert-pinyin-independence-87910dc5e2a737aa8450df9a",
+        "contentHash": "87910dc5e2a737aa8450df9a3bb9361dfce776b541ba0b6b59d46978de54dca0",
+        "videoSha256": "d01ac0e5d0d140a11c1f2b11e12ccbc14ecd5a60d0a688d7c971ddc741e82f2c",
+        "scheduledFor": "2026-12-12T18:00:00+08:00",
+        "captionSha256": "f7f6872a99b7c447b942e0dab0b65dbb253aa1c8809c058fd025e939582d3f2e",
+        "checkedAt": "2026-12-09T00:36:41.122Z",
+        "source": "Verified complete Zernio calendar, exact Instagram and TikTok special account readbacks",
+        "ownerWording": "Owner: all five together, consecutive Dec 9–13, at 18:00 China time."
+      },
+      {
+        "episodeId": "expert-active-vocabulary",
+        "platform": "instagram",
+        "accountId": "6b145c28edc5856a8dab2afe",
+        "contentVersionId": "expert-active-vocabulary-ecabe280584f9b9f401759a7",
+        "contentHash": "ecabe280584f9b9f401759a779a7b850d840b1781ea089fe220000fc9d4493fd",
+        "videoSha256": "0478f38e8e3ad19cbb57c94986c1a9156f0d2e41ad567f13b0b1e78bc825d147",
+        "scheduledFor": "2026-12-13T18:00:00+08:00",
+        "captionSha256": "2dc6800317009f17c173e842df6524d11bcda1ca95aa9c939aea87354913d821",
+        "checkedAt": "2026-12-09T00:36:41.122Z",
+        "source": "Verified complete Zernio calendar, exact Instagram and TikTok special account readbacks",
+        "ownerWording": "Owner: all five together, consecutive Dec 9–13, at 18:00 China time."
+      },
+      {
+        "episodeId": "expert-active-vocabulary",
+        "platform": "tiktok",
+        "accountId": "6b145e03f40382cce6b48cc2",
+        "contentVersionId": "expert-active-vocabulary-ecabe280584f9b9f401759a7",
+        "contentHash": "ecabe280584f9b9f401759a779a7b850d840b1781ea089fe220000fc9d4493fd",
+        "videoSha256": "0478f38e8e3ad19cbb57c94986c1a9156f0d2e41ad567f13b0b1e78bc825d147",
+        "scheduledFor": "2026-12-13T18:00:00+08:00",
+        "captionSha256": "2dc6800317009f17c173e842df6524d11bcda1ca95aa9c939aea87354913d821",
+        "checkedAt": "2026-12-09T00:36:41.122Z",
+        "source": "Verified complete Zernio calendar, exact Instagram and TikTok special account readbacks",
+        "ownerWording": "Owner: all five together, consecutive Dec 9–13, at 18:00 China time."
+      }
+    ],
+    "source": "Exact approved and rendered RU Expert video with a separate account reservation and fresh Zernio calendar readback; reuse the video without requiring a primary post",
     "platforms": {
       "instagram": {
-        "account": "@hskai_app",
+        "account": "@kh.akbarjonn",
         "verifiedAccountId": "6b145c28edc5856a8dab2afe",
         "credentialGroup": "ru-expert",
         "ownerAuthorized": true,
         "zernioPublishingAuthorized": true
       },
       "tiktok": {
-        "account": "@akbarshoh244",
+        "account": "@kh.akbarjonn",
         "verifiedAccountId": "6b145e03f40382cce6b48cc2",
         "credentialGroup": "ru-expert",
         "ownerAuthorized": true,
         "zernioPublishingAuthorized": true
       }
     },
-    "notes": "Separate account-only destinations, not additional render variants or normal video/news targets. GitHub Actions run 47561114654 verified both exact active accounts with ZERNIO_EXPERT_API_KEY. Exact owner preview, actual primary publication, 24–36 hour delay, existing Expert global gates and trusted-main dispatch remain mandatory. No actual scheduling while PR is draft."
+    "notes": "Separate account-only destinations, not additional render variants or normal video/news targets. GitHub Actions run 47561114654 verified both exact active accounts with ZERNIO_EXPERT_API_KEY. Expert-only independent calendar. Exact owner preview, fresh account readback, duplicate prevention, existing Expert gates and trusted-main dispatch remain mandatory. Historical delay settings are legacy only."
   }
 }

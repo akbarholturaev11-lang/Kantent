@@ -9,7 +9,7 @@ This directory is reserved for **raw, sourced** Zernio observations and agent de
 3. For each measurement keep: `platform`, `platformPostId`, `episodeId` if verifiably matched, `publishedAt`, `observedAt`, `collectedAt`, `window` (`lifetime`, `24h`, `72h` or `7d`), metric names, units, numeric values or `null`, and the Zernio source. Do not substitute zero for unavailable metrics. Do not claim a view caused an app install.
 4. Record observed measurements separately from **hypotheses** and from **decisions**. Follow `content/hook-lab.json#policy` to analyze posts **published in the last 30 days**; keep old observations immutable but out of current comparable cohorts. Compare real `24h` windows for early-only signals and actual `7d` windows for primary review, with verified episode mapping, minimum sample and matched platform/level/duration. A Zernio `lifetime` snapshot is never a fixed-day snapshot. Prefer testing one major variable per comparison.
 5. Record testable improvement **hypotheses** using the existing `content/HOOK_LAB.md` process, not automatic winners or production changes. Only Calendar Reserve or a separately owner-invoked author may change unapproved future lessons. Never rewrite published/approved snapshots.
-6. Never silently change a registered CTA, voice provider, published media, or production code. Final posting requires the owner's explicit approval of the exact preview.
+6. Never silently change a registered CTA, voice provider, published media, or production code. Feedback has no posting authority. Video publication follows the applicable owner approval in AI_RULES.md and weekly-autopilot.json (manual/Expert exact preview; narrow QA-passed weekly primary standing scope).
 
 ## First-phase scope
 

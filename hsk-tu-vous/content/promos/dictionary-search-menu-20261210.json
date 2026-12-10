@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "dictionary-search-menu-20261210",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Словарь HSK AI: найди слово по иероглифу или пиньиню",
+  "language": "ru",
+  "languageCode": "ru-RU",
+  "styleId": "minimal-story-v1",
+  "formatId": "unfinished-task",
+  "benefit": "В HSK AI есть встроенный словарь с быстрым поиском по иероглифам, пиньиню и переводу.",
+  "situation": {
+    "setting": "Китайское меню или вывеска",
+    "learnerGoal": "Быстро найти смысл незнакомого слова",
+    "friction": "Слово знакомо, но перевод вылетел из головы"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Представь",
+  "evidence": [
+    {
+      "id": "verified-dictionary-search-code-20261122",
+      "kind": "product-source",
+      "sourcePath": "content/promos/evidence/dictionary-search-20261122.md",
+      "checkedAt": "2026-12-08",
+      "supports": "Genuine HSK AI dictionary screen capture public/promo-captures/hsk-dictionary-20261126.png and verified search implementation (Hanzi, pinyin, localized meaning)."
+    }
+  ],
+  "claims": [
+    {
+      "id": "dictionary-search",
+      "text": "В HSK AI вводишь иероглиф, пиньинь или слово по-русски — и сразу видишь нужную строку.",
+      "evidenceIds": [
+        "verified-dictionary-search-code-20261122"
+      ]
+    },
+    {
+      "id": "dictionary-result-rows",
+      "text": "Рядом сразу иероглифы, точный пиньинь и перевод — без лишних вкладок.",
+      "evidenceIds": [
+        "verified-dictionary-search-code-20261122"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Представь: смотришь на китайское меню — слово знакомое, а смысл вылетел. Открываешь HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Меню на китайском и HSK AI",
+        "action": "Живая сцена со списком слов и логотипом HSK AI.",
+        "continuityKey": "dictionary-search-menu",
+        "cueText": "HSK AI",
+        "drawingBrief": "Live-event stage showing unfamiliar Chinese menu word and HSK AI brand.",
+        "backgroundToken": "foreground",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.74,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "confusion",
+      "role": "complication",
+      "narration": "Листать общий переводчик долго, а нужный оттенок слова так и не находится.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Поиск смысла",
+        "action": "Панда ищет нужное слово и путается в вариантах.",
+        "continuityKey": "dictionary-search-menu",
+        "cueText": "долго",
+        "drawingBrief": "Live-event panda searching for the right Chinese word meaning.",
+        "backgroundToken": "foreground",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.74,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-search",
+      "role": "product-demo",
+      "narration": "В HSK AI вводишь иероглиф, пиньинь или слово по-русски — и сразу видишь нужную строку.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Словарь HSK AI",
+        "action": "Показать реальный экран словаря HSK AI с поиском и строками слов.",
+        "continuityKey": "dictionary-search-menu",
+        "cueText": "строку",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/hsk-dictionary-20261126.png",
+        "screenImage": "promo-captures/hsk-dictionary-20261126.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 420,
+          "width": 1090,
+          "height": 1450,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      },
+      "claimIds": [
+        "dictionary-search"
+      ]
+    },
+    {
+      "id": "product-rows",
+      "role": "resolution",
+      "narration": "Рядом сразу иероглифы, точный пиньинь и перевод — без лишних вкладок.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Иероглифы, пиньинь и перевод",
+        "action": "Показать реальные строки словаря HSK AI.",
+        "continuityKey": "dictionary-search-menu",
+        "cueText": "перевод",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/hsk-dictionary-20261126.png",
+        "screenImage": "promo-captures/hsk-dictionary-20261126.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 420,
+          "width": 1090,
+          "height": 1450,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      },
+      "claimIds": [
+        "dictionary-result-rows"
+      ]
+    }
+  ],
+  "caption": "Забыл слово в меню? Найди его по иероглифу или пиньиню в HSK AI.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#словарь"
+  ],
+  "durationTargetSec": 30
+}

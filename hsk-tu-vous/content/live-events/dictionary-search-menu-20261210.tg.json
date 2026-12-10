@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "dictionary-search-menu-20261210",
+  "language": "tg-TJ",
+  "lessonTextHash": "f83321e203c483cdb6e1a85766219b8e9dead7081caa09750e3f25299e7056a4",
+  "cover": {
+    "kicker": "Калимаро фаромӯш кардӣ?",
+    "title": "ДАР ЯК СОНИЯ ЁБ!",
+    "hanzi": [
+      "词典"
+    ],
+    "mood": "blue",
+    "cast": {
+      "id": "panda",
+      "mood": "idle"
+    },
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/hsk-dictionary-20261126.png",
+      "crop": {
+        "x": 0,
+        "y": 140,
+        "width": 1179,
+        "height": 2250,
+        "sourceWidth": 1179
+      }
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Тасаввур",
+        "mood": "dark",
+        "headline": "Маънои калима дар меню аз ёдат рафт?",
+        "highlight": "рафт",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "menu"
+          ],
+          "menu": [
+            "菜单",
+            "茶",
+            "水"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "菜单…?",
+              "pinyin": "càidān…?",
+              "sub": "дар меню чӣ?"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "шинос",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "?"
+              },
+              "moods": {
+                "customer": "wrong"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "HSK",
+            "set": {
+              "marks": {},
+              "moods": {
+                "customer": "talk"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "confusion": [
+      {
+        "cue": "тарҷумони",
+        "mood": "red",
+        "headline": "Дар тарҷумони умумӣ кофтан дароз",
+        "highlight": "дароз",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book"
+        },
+        "steps": [
+          {
+            "cue": "кофтан",
+            "set": {
+              "state": "info",
+              "meaning": "ҷустуҷӯи дароз"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "намешавад",
+            "set": {
+              "state": "missing-x"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ],
+    "product-search": [
+      {
+        "cue": "иероглиф",
+        "mood": "blue",
+        "headline": "Ҷустуҷӯ бо иероглиф ва пинйин",
+        "highlight": "сатри",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hsk-dictionary-20261126.png",
+          "marked": false,
+          "crop": {
+            "x": 0,
+            "y": 140,
+            "width": 1179,
+            "height": 2250,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 40,
+            "y": 310,
+            "width": 1099,
+            "height": 150
+          }
+        },
+        "steps": [
+          {
+            "cue": "пинйин",
+            "set": {
+              "marked": true,
+              "state": "info",
+              "meaning": "ҷустуҷӯ бо пинйин"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "сатри",
+            "set": {
+              "state": "correct",
+              "meaning": "натиҷаи фаврӣ"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "product-rows": [
+      {
+        "cue": "паҳлӯяш",
+        "mood": "green",
+        "headline": "Иероглиф, пинйин ва тарҷума",
+        "highlight": "тарҷума",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hsk-dictionary-20261126.png",
+          "marked": false,
+          "crop": {
+            "x": 0,
+            "y": 140,
+            "width": 1179,
+            "height": 2250,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 40,
+            "y": 690,
+            "width": 1099,
+            "height": 740
+          }
+        },
+        "steps": [
+          {
+            "cue": "пинйини",
+            "set": {
+              "marked": true,
+              "state": "info",
+              "meaning": "пинйини дақиқ"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "зиёдатӣ",
+            "set": {
+              "state": "correct",
+              "meaning": "ҳама дар як экран"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+      "events": [
+        {
+          "cue": "HSK",
+          "mood": "brand",
+          "headline": "HSK AI — забони чинӣ, вақте ки лозим аст",
+          "highlight": "HSK",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": []
+          },
+          "steps": [
+            {
+              "cue": "лозим",
+              "set": {
+                "tiles": [
+                  "菜",
+                  "单",
+                  "茶",
+                  "水"
+                ]
+              },
+              "sfx": "chime"
+            },
+            {
+              "cue": "вақте",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+      "events": [
+        {
+          "cue": "Танҳо",
+          "mood": "night",
+          "headline": "Танҳо аз зеҳни сунъӣ пурсед",
+          "highlight": "сунъие",
+          "highlightTone": "info",
+          "caption": false,
+          "stage": {
+            "type": "icons",
+            "count": 1,
+            "items": [
+              {
+                "icon": "phone",
+                "label": "зеҳни сунъӣ"
+              },
+              {
+                "icon": "speech",
+                "label": "савол"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "пурсед",
+              "set": {
+                "count": 2
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "idle"
+          }
+        },
+        {
+          "cue": "Чӣ",
+          "mood": "dark",
+          "headline": "Чӣ тавр HSK AI-ро аз hskai.app насб кунам?",
+          "highlight": "hskai.app",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "right",
+                "text": "hskai.app",
+                "sub": "HSK AI-ро чӣ тавр насб кунам?"
+              },
+              {
+                "side": "left",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "hskai.app",
+                "sub": "Сайти расмии HSK AI"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "HSK",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "сайти",
+              "set": {
+                "typing": true
+              }
+            },
+            {
+              "cue": "насб",
+              "set": {
+                "count": 2,
+                "typing": false
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "detailAudit": {
+    "auditedBy": "antigravity",
+    "trackHash": "93bbd7c42c5b2ea9bee5813055a881c04ce09c5ecf69b396a60bbf99cb2c2655",
+    "events": [
+      {
+        "ref": "opening#1",
+        "says": "Тасаввур кун: ба менюи чинӣ нигоҳ мекунӣ — калима шинос, аммо маънояш аз ёдат рафтааст. HSK AI-ро мекушоӣ.",
+        "shows": "Меню 菜单? ва кушодани HSK AI",
+        "fit": "exact"
+      },
+      {
+        "ref": "confusion#1",
+        "says": "тарҷумони умумӣ кофтан дароз мекашад ва маънои лозима пайдо намешавад.",
+        "shows": "Китоб бо аломати хато ва пандаи ҳайрон",
+        "fit": "exact"
+      },
+      {
+        "ref": "product-search#1",
+        "says": "иероглиф, пинйин ё калимаро менависӣ — ва фавран сатри лозимаро мебинӣ.",
+        "shows": "Экрани воқеии ҷустуҷӯи луғати HSK AI",
+        "fit": "exact"
+      },
+      {
+        "ref": "product-rows#1",
+        "says": "паҳлӯяш фавран иероглифҳо, пинйини дақиқ ва тарҷума — бе варақзании зиёдатӣ.",
+        "shows": "Сатрҳои луғати HSK AI бо иероглиф, пинйин ва тарҷума",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta1#1",
+        "says": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+        "shows": "Логотипи HSK AI бо аломатҳои 鸟, 哭, 亮, 过",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta2#1",
+        "says": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед:",
+        "shows": "Нишонаҳои телефон ва савол барои пурсидан аз зеҳни сунъӣ",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta2#2",
+        "says": "«Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+        "shows": "Савол дар чат: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+        "fit": "exact"
+      }
+    ]
+  }
+}

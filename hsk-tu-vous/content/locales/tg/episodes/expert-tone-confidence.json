@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Тонҳо ва ҷуръат",
   "topic": "Тонҳо ва ҷуръат",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Аз хато дар тонҳо тарсида, хомӯш мемонӣ?",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
   ],
-  "briefHash": "0313ae49eeb63c2baf747f4225195d10cb05229398107b28712a65421f34933a",
+  "briefHash": "0e81943240d580dbf3971bb87637005bd3a36ea1912d3463bd5f23aa007ca3bf",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Аз хато дар тонҳо тарсида, хомӯш мемонӣ?",
       "narration": "Аз хато дар тонҳо тарсида, хомӯш мемонӣ?",
-      "durationSec": 3,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,8 +38,8 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Тонҳо ва ҷуръат",
-      "narration": "Тонҳоро омӯз, аммо барои гап задан талаффузи комилро мунтазир нашав. Агар туро нафаҳманд, талаффузатро ислоҳ карда, такрор кун.",
-      "durationSec": 7,
+      "narration": "Тонҳоро омӯз, аммо барои гап задан талаффузи комилро мунтазир нашав. Бисёриҳо моҳҳо хомӯш мешинанд, чун метарсанд, ки тонро нодуруст мегӯянд ва хандаовар менамоянд. Дар асл бошад, хомӯшӣ забонро аз ҳама бештар бозмедорад. Дар забони чинӣ тонҳо албатта муҳиманд, зеро маънои калимаҳоро дигар мекунанд.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
@@ -51,7 +51,7 @@
         },
         {
           "id": "shot-3",
-          "cueText": "нашав агар туро",
+          "cueText": "хандаовар менамоянд дар",
           "assetPath": "lesson-art/expert-tone-confidence/shot-3.jpg",
           "focalSubject": "two empty chairs facing each other",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -62,13 +62,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Тонҳо ва ҷуръат",
-      "narration": "Маънои суҳбат ёрӣ медиҳад, аммо тонҳо ҳам муҳиманд.",
-      "durationSec": 3,
+      "narration": "Аммо дар суҳбати воқеӣ ту як ҳиҷои танҳо намегӯӣ — туро дар даруни ҷумла ва вазъияти воқеӣ мешунаванд. Агар туро нафаҳманд, шарм надор: талаффузатро ислоҳ карда, ибораро боз як бор равшантар такрор кун. Маънои суҳбат ёрӣ медиҳад, аммо тонҳо ҳам муҳиманд — ва онҳо маҳз ҳангоми гап задан сайқал меёбанд.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "маънои суҳбат ёрӣ",
+          "cueText": "аммо дар суҳбати",
           "assetPath": "lesson-art/expert-tone-confidence/shot-4.jpg",
           "focalSubject": "microphone beside earphones",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -78,7 +78,7 @@
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "89367df43054917fecda4843f41e326cd277e3cd27b7d55cd5d4ca545bc56f6d",
+    "sourceHash": "81d08e88082db83b94b01e7abb9b9568b99cf1b7c54cae933bdf892bffd3194e",
     "sourceEpisodeId": "expert-tone-confidence",
     "language": "tg"
   },
@@ -97,9 +97,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "998a746bb779e24be1aebf587d76a141cfb96d83d5beb2278472298226710e77",
+    "sourceHash": "a6de20c9f6564eb16cd19b8f91c60665e21014c623930cbfabfdff2e75ba3f35",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",

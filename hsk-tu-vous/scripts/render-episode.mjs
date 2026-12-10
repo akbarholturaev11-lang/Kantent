@@ -87,7 +87,7 @@ if (episode.audioSrc && episode.voiceProfileId !== voiceProfile.profileId)
   );
 if (!episode.audioSrc)
   throw new Error(
-    "Gemini TTS voice must be generated and imported before Remotion rendering.",
+    "Approved matching voice must be imported before Remotion rendering. Check the selected profile and reuse a valid saved take.",
   );
 if (episode.voiceTextHash !== narrationHash(episode))
   throw new Error(
@@ -101,7 +101,7 @@ if (
   episode.captionSource !== "gemini-word-timestamps"
 ) {
   throw new Error(
-    "Gemini Transcribe word-level captions must be imported before rendering.",
+    "Verified word-level captions must be imported before rendering. Preserve saved audio and recover STT using the approved language/format route.",
   );
 }
 const perWordCueCount = episode.captions.filter(
@@ -109,7 +109,7 @@ const perWordCueCount = episode.captions.filter(
 ).length;
 if (perWordCueCount / episode.captions.length < 0.8) {
   throw new Error(
-    "Gemini word-level caption cues are incomplete; rerun voice generation.",
+    "Verified word-level caption cues are incomplete; diagnose STT/alignment and resume import from saved audio. Do not regenerate a good take.",
   );
 }
 // Verify every spoken action against real Gemini word captions BEFORE writing
@@ -117,7 +117,9 @@ if (perWordCueCount / episode.captions.length < 0.8) {
 const durationValidation = expert?(()=>{const durationSec=episode.scenes.reduce((sum,s)=>sum+s.durationFrames,0)/30;const targetRangeSec=expertPolicy.durationTargetSec;return {durationSec,targetRangeSec,withinTargetBand:durationSec>=targetRangeSec[0]&&durationSec<=targetRangeSec[1]};})():validateProductionDuration(episode, visualSystem.duration);
 const semanticTimeline = prepareSemanticRender(episode);
 const promoTimeline=compilePromoTimeline(episode);
-const motionTimeline = compileMotionDesignTimeline(episode, visualSystem.lessonPresentation);
+const liveEventLang = episode.languageCode === "tg-TJ" ? "tg" : "ru";
+const hasLiveEventSpec = await fs.access(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url)).then(() => true, () => false);
+const motionTimeline = compileMotionDesignTimeline(episode, visualSystem.lessonPresentation, { skipVisualHold: hasLiveEventSpec });
 const cueTimeline = compileCueTimeline(episode, {
   fps: 30,
   presentationPolicy: visualSystem.lessonPresentation,

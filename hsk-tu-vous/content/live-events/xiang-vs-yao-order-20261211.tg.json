@@ -1,0 +1,600 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "xiang-vs-yao-order-20261211",
+  "language": "tg-TJ",
+  "lessonTextHash": "680e135210c9d0f72510c00426822e1af29f645a536f2254910a320baae4fb4a",
+  "cover": {
+    "kicker": "Дар қаҳвахона",
+    "title": "МЕХОҲАМ Ё МЕГИРАМ?",
+    "hanzi": [
+      "想",
+      "要"
+    ],
+    "mood": "blue",
+    "cast": {
+      "id": "panda",
+      "mood": "idle"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "cup"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Ҳар",
+        "mood": "dark",
+        "headline": "想 ва 要 — ҳар ду «мехоҳам»",
+        "highlight": "мехоҳам",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "想",
+            "要"
+          ],
+          "answer": "要"
+        },
+        "steps": [
+          {
+            "cue": "мехоҳам",
+            "set": {
+              "state": "info",
+              "meaning": "ҳар ду = «мехоҳам»"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "назди",
+        "mood": "warm",
+        "headline": "Дар назди хазина фарқашон калон",
+        "highlight": "хазина",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "хазина",
+            "set": {
+              "items": [
+                "register",
+                "menu"
+              ]
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "калон",
+            "set": {
+              "marks": {
+                "customer": "?"
+              },
+              "moods": {
+                "staff": "talk",
+                "customer": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "想",
+        "mood": "blue",
+        "headline": "想 — хоҳиши нарм «мехостам»",
+        "highlight": "нарм",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "想",
+          "pinyin": "xiǎng",
+          "size": 260
+        },
+        "steps": [
+          {
+            "cue": "мехостам",
+            "set": {
+              "meaning": "мехостам…",
+              "meaningTone": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Масалан",
+        "mood": "warm",
+        "headline": "我想喝茶 — «чой нӯшидан мехостам»",
+        "highlight": "我想喝茶",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我想喝茶…",
+              "pinyin": "Wǒ xiǎng hē chá…",
+              "sub": "Чой нӯшидан мехостам…"
+            }
+          ],
+          "count": 0,
+          "items": [
+            "menu"
+          ],
+          "menu": [
+            "茶",
+            "咖啡",
+            "水"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "我想喝茶",
+            "set": {
+              "count": 1,
+              "moods": {
+                "customer": "one-heart"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "мехостам",
+            "set": {
+              "items": [
+                "menu",
+                "cup"
+              ],
+              "moods": {
+                "staff": "talk",
+                "customer": "one-heart"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Аммо",
+        "mood": "green",
+        "headline": "要 — фармоиши қатъӣ дар хазина",
+        "highlight": "要",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "要！",
+              "pinyin": "Yào!",
+              "sub": "Мегирам!"
+            }
+          ],
+          "count": 0,
+          "items": [
+            "register"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "要",
+            "set": {
+              "count": 1,
+              "moods": {
+                "customer": "proud"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "хазина",
+            "set": {
+              "marks": {
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "correct",
+                "customer": "proud"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Аллакай",
+        "mood": "green",
+        "headline": "Ба фурӯшанда бигӯ: 我要一杯水",
+        "highlight": "我要一杯水",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要一杯水。",
+              "pinyin": "Wǒ yào yì bēi shuǐ.",
+              "sub": "Як истакон об."
+            }
+          ],
+          "count": 0,
+          "items": [
+            "register"
+          ],
+          "price": "¥ 2"
+        },
+        "steps": [
+          {
+            "cue": "我要一杯水",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "об",
+            "set": {
+              "items": [
+                "register",
+                "water"
+              ],
+              "moods": {
+                "staff": "talk"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Тез",
+            "set": {
+              "marks": {
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "correct",
+                "customer": "celebrate"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+      "events": [
+        {
+          "cue": "HSK",
+          "mood": "brand",
+          "headline": "HSK AI-ро санҷ",
+          "highlight": "HSK AI-ро",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "想",
+              "要"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        },
+        {
+          "cue": "Ин ҷо",
+          "mood": "dark",
+          "headline": "Ин ҷо пахш кун",
+          "highlight": "Ин ҷо",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-left",
+            "label": "@hskai.app-tj"
+          }
+        },
+        {
+          "cue": "ин ҷо",
+          "mood": "light",
+          "headline": "ин ҷо",
+          "highlight": "ин ҷо",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-telegram-profile.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 770,
+              "width": 760,
+              "height": 300,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 40,
+              "y": 790,
+              "width": 700,
+              "height": 85
+            }
+          }
+        },
+        {
+          "cue": "ин ҷо",
+          "mood": "light",
+          "headline": "ва ин ҷо",
+          "highlight": "ин ҷо",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-open-link-browser.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 1240,
+              "width": 1178,
+              "height": 560,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 22,
+              "y": 1258,
+              "width": 1134,
+              "height": 248
+            }
+          }
+        },
+        {
+          "cue": "ҳар",
+          "mood": "green",
+          "headline": "ва ҳар рӯз забони чиниро омӯз",
+          "highlight": "ҳар рӯз",
+          "highlightTone": "good",
+          "caption": false,
+          "stage": {
+            "type": "progress",
+            "label": "Ҳар рӯз",
+            "items": [
+              "想",
+              "要",
+              "我想喝茶",
+              "我要一杯水"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+      "events": [
+        {
+          "cue": "Танҳо",
+          "mood": "night",
+          "headline": "Танҳо аз зеҳни сунъӣ пурсед",
+          "highlight": "зеҳни сунъӣ",
+          "highlightTone": "info",
+          "caption": false,
+          "stage": {
+            "type": "icons",
+            "count": 1,
+            "items": [
+              {
+                "icon": "phone",
+                "label": "зеҳни сунъӣ"
+              },
+              {
+                "icon": "speech",
+                "label": "савол"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "пурсед",
+              "set": {
+                "count": 2
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "idle"
+          }
+        },
+        {
+          "cue": "Чӣ",
+          "mood": "dark",
+          "headline": "«Чӣ тавр HSK AI-ро аз hskai.app насб кунам?»",
+          "highlight": "hskai.app",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "right",
+                "text": "hskai.app",
+                "sub": "HSK AI-ро чӣ тавр насб кунам?"
+              },
+              {
+                "side": "left",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "hskai.app",
+                "sub": "Сайти расмии HSK AI"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "HSK",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "сайти",
+              "set": {
+                "typing": true
+              }
+            },
+            {
+              "cue": "насб",
+              "set": {
+                "count": 2,
+                "typing": false
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "copy": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
+      "events": [
+        {
+          "cue": "Дар",
+          "mood": "light",
+          "headline": "Дар комментария «HSK» навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "right",
+                "text": "HSK",
+                "sub": "комментария"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "HSK",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        },
+        {
+          "cue": "ссылкаи",
+          "mood": "brand",
+          "headline": "ссылкаи барномаро ба личка мефиристем",
+          "highlight": "личка",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "left",
+                "text": "HSK AI",
+                "sub": "ссылкаи барнома"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "личка",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -35,10 +35,31 @@ export const LIVE_STAGE_TYPES = {
   question: [],
   buttons: ["items"],
   icons: ["items"],
+  scene: ["place"],
 };
 
 export const LIVE_CAST_IDS = ["panda", "dragon", "crane", "monkey", "rabbit"];
 export const LIVE_CAST_MOODS = ["idle", "talk", "correct", "wrong", "celebrate", "proud", "dismissive", "one-heart", "loading"];
+/**
+ * Places the `scene` stage draws (src/live-event/Scenes.tsx) with the props
+ * each can show: a scenario's setting with HSK AI actors and speech bubbles.
+ */
+export const LIVE_SCENE_PLACES = ["taxi", "cafe", "desk", "street", "station"];
+export const LIVE_SCENE_ITEMS = {
+  taxi: ["button", "sign", "station"],
+  cafe: ["menu", "cup", "water", "register"],
+  desk: ["notebook", "pencil", "clock"],
+  street: ["sign"],
+  station: ["sign", "train"],
+};
+/** Actor positions inside each place. */
+export const LIVE_SCENE_SLOTS = {
+  taxi: ["driver", "passenger"],
+  cafe: ["staff", "customer"],
+  desk: ["writer"],
+  street: ["left", "right"],
+  station: ["left", "right"],
+};
 /** Objects drawn as full live illustrations; other kinds use the meaning-icon lexicon. */
 export const LIVE_HERO_OBJECTS = ["bag", "cup", "gift", "train", "shop", "book", "phone"];
 /** Where the `point` stage's arrow aims: the platform's own UI (channel name, username) sits outside the safe band. */
@@ -156,6 +177,26 @@ function validateStage(stage, where) {
   if (stage.type === "screen" && !GENUINE_CAPTURE.test(stage.image)) throw Error(`${where}: a screen must be a genuine capture under public/promo-captures or public/cta`);
   if (stage.type === "phone" && stage.screen && !GENUINE_CAPTURE.test(stage.screen)) throw Error(`${where}: a phone screen must be a genuine capture under public/promo-captures or public/cta`);
   if (stage.type === "point" && stage.toward && !LIVE_POINT_TARGETS.includes(stage.toward)) throw Error(`${where}: point toward must be one of ${LIVE_POINT_TARGETS.join(", ")}`);
+  if (stage.type === "scene") validateScene(stage, where);
+}
+
+/** A scene: a drawn place, HSK AI cast as its actors, speech bubbles from an actor's slot. */
+function validateScene(stage, where) {
+  const slots = LIVE_SCENE_SLOTS[stage.place];
+  if (!slots) throw Error(`${where}: scene place must be one of ${LIVE_SCENE_PLACES.join(", ")}`);
+  for (const actor of stage.actors ?? []) {
+    if (!LIVE_CAST_IDS.includes(actor?.id)) throw Error(`${where}: scene actors are HSK AI characters (${LIVE_CAST_IDS.join(", ")})`);
+    if (!slots.includes(actor.slot)) throw Error(`${where}: actor slot "${actor.slot}" is not a slot of ${stage.place} (${slots.join(", ")})`);
+    if (actor.mood && !LIVE_CAST_MOODS.includes(actor.mood)) throw Error(`${where}: unknown actor mood "${actor.mood}"`);
+  }
+  for (const line of stage.says ?? [])
+    if (!slots.includes(line?.by) || !String(line?.text ?? "").trim()) throw Error(`${where}: each scene bubble needs text and "by" = one of ${slots.join(", ")}`);
+  for (const item of [stage.items ?? []].flat())
+    if (!LIVE_SCENE_ITEMS[stage.place].includes(item)) throw Error(`${where}: ${stage.place} cannot show "${item}" (${LIVE_SCENE_ITEMS[stage.place].join(", ")})`);
+  for (const [slot, glyph] of Object.entries(stage.marks ?? {}))
+    if (!slots.includes(slot) || !["✓", "✕", "?", "!"].includes(glyph)) throw Error(`${where}: scene marks are {<slot>: "✓"|"✕"|"?"|"!"} with slots ${slots.join(", ")}`);
+  for (const [slot, mood] of Object.entries(stage.moods ?? {}))
+    if (!slots.includes(slot) || !LIVE_CAST_MOODS.includes(mood)) throw Error(`${where}: scene moods are {<slot>: <cast mood>} with slots ${slots.join(", ")}`);
 }
 
 function validateCast(cast, where) {

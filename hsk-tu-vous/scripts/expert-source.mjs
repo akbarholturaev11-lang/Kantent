@@ -38,20 +38,19 @@ export function assertExpertEditorialReady(source) {
  return true;
 }
 
-/** Original hook/body/brand ending remain intact. Only a small, explicitly
- * identified useful example or clarification may be added, before the ending.
- * This is a ceiling, not a target; short videos are valid. Editorial QA must
- * verify the addition just like the original claims. */
+/** Match the current canonical localized brief, not a historical wording lock.
+ * Eligible unvoiced drafts may revise the brief and rebind exact source/review
+ * hashes. Useful example/clarification scenes have no word or scene-count cap.
+ * Preserve protected media and agreed brand endings; editorial QA remains required. */
 export function assertExpertBriefNarration(source,approved) {
  const additions=source.scenes.filter(s=>s.kind==="expert-addition");
  const core=source.scenes.filter(s=>s.kind!=="expert-addition");
  const expected=[approved.hook,approved.body,...(approved.brandClosing?[approved.brandClosing]:[])].join(" ");
  if(source.scenes[0].narration!==approved.hook||core.map(s=>s.narration).join(" ")!==expected||
     (approved.brandClosing&&source.scenes.at(-1).narration!==approved.brandClosing))
-   throw Error("Expert original hook, body and agreed ending must remain unchanged");
- const words=additions.flatMap(s=>s.narration.match(/[\p{L}\p{M}\p{N}]+/gu)??[]);
- if(additions.length>2||words.length>30||additions.some(s=>!["practical-example","clarification"].includes(s.additionReason)||!s.narration.trim()||
+   throw Error("Expert narration must match the current canonical hook, body and agreed ending");
+ if(additions.some(s=>!["practical-example","clarification"].includes(s.additionReason)||!s.narration.trim()||
     /(?:подпишись|подписывайся|скачай|напиши мне|купить|переходи по ссылке|обуна шав|боргирӣ кун|ба ман навис|харид кун)/iu.test(s.narration)))
-   throw Error("Expert additions must be limited useful examples or clarifications, not filler or CTA");
+   throw Error("Expert additions must be useful examples or clarifications, not filler or CTA");
  return true;
 }

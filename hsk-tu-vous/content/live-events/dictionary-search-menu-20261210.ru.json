@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "dictionary-search-menu-20261210",
+  "language": "ru-RU",
+  "lessonTextHash": "eec35666bf90ac27838810cbf10b741034e3c632555f3b5c43ba87d2b99d4151",
+  "cover": {
+    "kicker": "Забыл слово в меню?",
+    "title": "НАЙДИ ЗА СЕКУНДУ!",
+    "hanzi": [
+      "词典"
+    ],
+    "mood": "blue",
+    "cast": {
+      "id": "panda",
+      "mood": "idle"
+    },
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/hsk-dictionary-20261126.png",
+      "crop": {
+        "x": 0,
+        "y": 140,
+        "width": 1179,
+        "height": 2250,
+        "sourceWidth": 1179
+      }
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Представь",
+        "mood": "dark",
+        "headline": "Слово в меню вылетело из головы?",
+        "highlight": "вылетело",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "menu"
+          ],
+          "menu": [
+            "菜单",
+            "茶",
+            "水"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "菜单…?",
+              "pinyin": "càidān…?",
+              "sub": "что в меню?"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "знакомое",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "?"
+              },
+              "moods": {
+                "customer": "wrong"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "HSK",
+            "set": {
+              "marks": {},
+              "moods": {
+                "customer": "talk"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "confusion": [
+      {
+        "cue": "Листать",
+        "mood": "red",
+        "headline": "Общий переводчик не помогает",
+        "highlight": "долго",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book"
+        },
+        "steps": [
+          {
+            "cue": "оттенок",
+            "set": {
+              "state": "wrong",
+              "meaning": "оттенок не находится"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "находится",
+            "set": {
+              "state": "missing-x"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ],
+    "product-search": [
+      {
+        "cue": "иероглиф",
+        "mood": "blue",
+        "headline": "Поиск по иероглифу и пиньиню",
+        "highlight": "строку",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hsk-dictionary-20261126.png",
+          "marked": false,
+          "crop": {
+            "x": 0,
+            "y": 140,
+            "width": 1179,
+            "height": 2250,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 40,
+            "y": 310,
+            "width": 1099,
+            "height": 150
+          }
+        },
+        "steps": [
+          {
+            "cue": "пиньинь",
+            "set": {
+              "pointer": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "по-русски",
+            "set": {
+              "marked": true,
+              "state": "info",
+              "meaning": "поиск по-русски и пиньиню"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "строку",
+            "set": {
+              "state": "correct",
+              "meaning": "мгновенный фильтр"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "product-rows": [
+      {
+        "cue": "Рядом",
+        "mood": "green",
+        "headline": "Ханьцзы, пиньинь и перевод",
+        "highlight": "перевод",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hsk-dictionary-20261126.png",
+          "marked": false,
+          "crop": {
+            "x": 0,
+            "y": 140,
+            "width": 1179,
+            "height": 2250,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 40,
+            "y": 690,
+            "width": 1099,
+            "height": 740
+          }
+        },
+        "steps": [
+          {
+            "cue": "пиньинь",
+            "set": {
+              "marked": true,
+              "state": "info",
+              "meaning": "точный пиньинь"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "вкладок",
+            "set": {
+              "state": "correct",
+              "meaning": "всё на одном экране"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI — китайский, когда он нужен.",
+      "events": [
+        {
+          "cue": "HSK",
+          "mood": "brand",
+          "headline": "HSK AI — китайский, когда нужен",
+          "highlight": "HSK",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": []
+          },
+          "steps": [
+            {
+              "cue": "нужен",
+              "set": {
+                "tiles": [
+                  "菜",
+                  "单",
+                  "茶",
+                  "水"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+      "events": [
+        {
+          "cue": "Просто",
+          "mood": "night",
+          "headline": "Просто спросите у ИИ",
+          "highlight": "ИИ",
+          "highlightTone": "info",
+          "caption": false,
+          "stage": {
+            "type": "icons",
+            "count": 1,
+            "items": [
+              {
+                "icon": "phone",
+                "label": "Ваш ИИ"
+              },
+              {
+                "icon": "speech",
+                "label": "вопрос"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "пользуетесь",
+              "set": {
+                "count": 2
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "idle"
+          }
+        },
+        {
+          "cue": "Как",
+          "mood": "dark",
+          "headline": "Как установить HSK AI с hskai.app?",
+          "highlight": "hskai.app",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "count": 0,
+            "typing": true,
+            "messages": [
+              {
+                "side": "right",
+                "text": "hskai.app",
+                "sub": "Как установить HSK AI?"
+              },
+              {
+                "side": "left",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "hskai.app",
+                "sub": "Официальный сайт"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "приложение",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "HSK",
+              "set": {
+                "typing": true
+              }
+            },
+            {
+              "cue": "сайта",
+              "set": {
+                "count": 2,
+                "typing": false
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "detailAudit": {
+    "auditedBy": "antigravity",
+    "trackHash": "75881a87703bed022ba0dfd7d392046023c2dfadfbd4bd14cddb781203f8eac2",
+    "events": [
+      {
+        "ref": "opening#1",
+        "says": "Представь: смотришь на китайское меню — слово знакомое, а смысл вылетел. Открываешь HSK AI.",
+        "shows": "Сцена меню 菜单? и переход к HSK AI",
+        "fit": "exact"
+      },
+      {
+        "ref": "confusion#1",
+        "says": "Листать общий переводчик долго, а нужный оттенок слова так и не находится.",
+        "shows": "Книга с отметкой пропуска и растерянная панда",
+        "fit": "exact"
+      },
+      {
+        "ref": "product-search#1",
+        "says": "иероглиф, пиньинь или слово по-русски — и сразу видишь нужную строку.",
+        "shows": "Реальный скриншот поиска в словаре HSK AI",
+        "fit": "exact"
+      },
+      {
+        "ref": "product-rows#1",
+        "says": "Рядом сразу иероглифы, точный пиньинь и перевод — без лишних вкладок.",
+        "shows": "Строки словаря HSK AI с ханьцзы, пиньинем и переводом",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta1#1",
+        "says": "HSK AI — китайский, когда он нужен.",
+        "shows": "Логотип HSK AI с плитками 鸟, 哭, 亮, 过",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta2#1",
+        "says": "Просто спросите у ИИ, которым пользуетесь:",
+        "shows": "Иконки телефона и диалогового облачка для вопроса ИИ",
+        "fit": "exact"
+      },
+      {
+        "ref": "cta2#2",
+        "says": "«Как установить приложение HSK AI с сайта hskai.app?»",
+        "shows": "Чат-окно с вопросом: «Как установить приложение HSK AI с сайта hskai.app?»",
+        "fit": "exact"
+      }
+    ]
+  }
+}

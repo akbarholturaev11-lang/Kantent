@@ -1,0 +1,246 @@
+{
+  "id": "xiang-vs-yao-order-20261211",
+  "date": "2026-12-11",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "想 ё 要: дар қаҳвахона чӣ гуна фармоиш диҳем",
+  "level": "HSK 1",
+  "topic": "Фарқи байни 想 (мехостам) ва 要 (фармоиш медиҳам / лозим)",
+  "durationTargetSec": 45,
+  "caption": "想 = хоҳиши нарм. 要 = фармоиши дақиқ.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "想 (xiǎng) хоҳиши нарм («мехостам»)-ро мефаҳмонад, ва 要 (yào) фармоиши дақиқро дар хазина («мегирам / лозим»)."
+  ],
+  "examples": [
+    "想 xiǎng — мехостам / фикр мекунам",
+    "要 yào — мегирам / лозим аст",
+    "我想喝茶 wǒ xiǎng hē chá — ман чой нӯшидан мехостам",
+    "我要一杯水 wǒ yào yì bēi shuǐ — ба ман як истакон об"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MDBG / CC-CEDICT — 想",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E6%83%B3&wdrst=0",
+      "checkedAt": "2026-12-08",
+      "supports": "想 xiǎng: to think / would like to / want (HSK 1)."
+    },
+    {
+      "title": "MDBG / CC-CEDICT — 要",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E8%A6%81&wdrst=0",
+      "checkedAt": "2026-12-08",
+      "supports": "要 yào: to want / to need / going to (HSK 1)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Кадом «мехоҳам»-ро интихоб кунем?",
+      "narration": "Ҳар ду калима маънои «мехоҳам» доранд — 想 ва 要. Аммо дар назди хазина фарқашон калон аст.",
+      "screenCaption": "想 vs 要",
+      "cards": [
+        {
+          "hanzi": "想",
+          "pinyin": "xiǎng",
+          "meaning": "мехостам"
+        },
+        {
+          "hanzi": "要",
+          "pinyin": "yào",
+          "meaning": "фармоиш медиҳам"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-choice",
+          "kind": "choice",
+          "cueText": "想 ва 要",
+          "explains": "Муқоисаи хоҳиши нарм 想 ва фармоиши дақиқ 要.",
+          "visual": {
+            "title": "Ду калимаи «мехоҳам»",
+            "hanzi": "想",
+            "pinyin": "xiǎng",
+            "meaning": "мехостам",
+            "choices": [
+              "想",
+              "要"
+            ],
+            "selected": "想"
+          }
+        },
+        {
+          "id": "hook-diff",
+          "kind": "choice",
+          "cueText": "фарқашон калон",
+          "explains": "Дар назди хазина феъли дақиқ муҳим аст.",
+          "visual": {
+            "title": "Дар хазина",
+            "hanzi": "要",
+            "pinyin": "yào",
+            "meaning": "мегирам",
+            "choices": [
+              "想",
+              "要"
+            ],
+            "selected": "要"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 12,
+      "headline": "Хоҳиш ё фармоиш",
+      "narration": "想 — ин хоҳиши нарм аст: «мехостам». Масалан, 我想喝茶 — «чой нӯшидан мехостам». Аммо 要 — ин фармоиши қатъӣ дар хазина.",
+      "screenCaption": "想 = хоҳиш · 要 = фармоиш",
+      "cards": [
+        {
+          "hanzi": "我想喝茶",
+          "pinyin": "wǒ xiǎng hē chá",
+          "meaning": "чой мехостам"
+        },
+        {
+          "hanzi": "要",
+          "pinyin": "yào",
+          "meaning": "мегирам / лозим"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "ans-1",
+          "kind": "choice",
+          "cueText": "想 — ин",
+          "explains": "想 — хоҳиши нарм",
+          "visual": {
+            "title": "Хоҳиши нарм",
+            "hanzi": "想",
+            "pinyin": "xiǎng",
+            "meaning": "мехостам",
+            "choices": [
+              "想",
+              "要"
+            ],
+            "selected": "想"
+          }
+        },
+        {
+          "id": "ans-2",
+          "kind": "choice",
+          "cueText": "Аммо 要 —",
+          "explains": "要 — фармоиши дақиқ",
+          "visual": {
+            "title": "Фармоиши дақиқ",
+            "hanzi": "要",
+            "pinyin": "yào",
+            "meaning": "мегирам",
+            "choices": [
+              "想",
+              "要"
+            ],
+            "selected": "要"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 14,
+      "headline": "Дар назди хазина",
+      "narration": "Аллакай интихоб кардӣ чӣ мегирӣ? Ба фурӯшанда бигӯ: 我要一杯水 — «ба ман як истакон об». Тез ва равшан.",
+      "screenCaption": "我要一杯水",
+      "cards": [
+        {
+          "hanzi": "我要一杯水",
+          "pinyin": "wǒ yào yì bēi shuǐ",
+          "meaning": "ба ман як истакон об"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "prac-1",
+          "kind": "choice",
+          "cueText": "我要一杯水",
+          "explains": "Фармоиши дақиқ дар хазина: 我要一杯水.",
+          "visual": {
+            "title": "Фармоиш дар хазина",
+            "hanzi": "我要一杯水",
+            "pinyin": "wǒ yào yì bēi shuǐ",
+            "meaning": "ба ман як истакон об",
+            "choices": [
+              "我想喝茶",
+              "我要一杯水"
+            ],
+            "selected": "我要一杯水"
+          }
+        },
+        {
+          "id": "prac-2",
+          "kind": "choice",
+          "cueText": "Тез ва равшан",
+          "explains": "Ибораи дақиқ барои фармоиш.",
+          "visual": {
+            "title": "Фармоиши равшан",
+            "hanzi": "要",
+            "pinyin": "yào",
+            "meaning": "мегирам",
+            "choices": [
+              "想",
+              "要"
+            ],
+            "selected": "要"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "xiang-vs-yao-order-20261211-ru-hook-v1",
+    "formatId": "question",
+    "discoveryFormatId": "quick-challenge",
+    "hypothesis": "Короткий вызов «какой хочу выбрать?» удерживает внимание и сразу даёт правило заказа.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-08"
+  },
+  "audienceProblem": "Намедонад кай 想 ва кай 要 гӯяд ҳангоми фармоиш.",
+  "learningOutcome": "Барои хоҳиш 想 ва барои фармоиши дақиқ 要 истифода бурдан.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Хазинаи қаҳвахона",
+      "learnerGoal": "Бо боварӣ фармоиш додан",
+      "obstacle": "Хоҳиши нарм 想-ро бо фармоиши мустақим 要 омехта мекунад"
+    },
+    "selectionReason": "Ҳар ду феъл ба маънои «мехоҳам» меоянд, барои ҳамин дар хазина фарқашон муҳим аст.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "фарқашон калон"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "sourceEpisodeId": "xiang-vs-yao-order-20261211",
+    "sourceHash": "d7a96e5ee0bd6f6a843028fb61980de2db22296c5c44d5c8f3482d454c7b48ee",
+    "language": "tg"
+  }
+}

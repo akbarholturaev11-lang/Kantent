@@ -1,0 +1,246 @@
+{
+  "id": "shenme-vs-zenme-taxi-20261209",
+  "date": "2026-12-09",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "什么 или 怎么: как спросить в такси",
+  "level": "HSK 1",
+  "topic": "Разница между 什么 (что) и 怎么 (как)",
+  "durationTargetSec": 45,
+  "caption": "什么 = что. 怎么 = как.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "ru-gemini-kore-v1",
+  "learningFacts": [
+    "什么 (shénme) спрашивает «что?», а 怎么 (zěnme) спрашивает «как / каким образом?»."
+  ],
+  "examples": [
+    "什么 shénme — что",
+    "怎么 zěnme — как",
+    "怎么去？ zěnme qù? — как добраться?",
+    "这是什么？ zhè shì shénme? — что это?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MDBG / CC-CEDICT — 什么",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E4%BB%80%E4%B9%88&wdrst=0",
+      "checkedAt": "2026-12-08",
+      "supports": "什么 shénme: what? (HSK 1)."
+    },
+    {
+      "title": "MDBG / CC-CEDICT — 怎么",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdqb=%E6%80%8E%E4%B9%88&wdrst=0",
+      "checkedAt": "2026-12-08",
+      "supports": "怎么 zěnme: how? / why? (HSK 1)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "«Что» или «как»?",
+      "narration": "Хочешь спросить «как доехать», а говоришь 什么? Таксист тебя не поймёт.",
+      "screenCaption": "什么 или 怎么?",
+      "cards": [
+        {
+          "hanzi": "什么",
+          "pinyin": "shénme",
+          "meaning": "что"
+        },
+        {
+          "hanzi": "怎么",
+          "pinyin": "zěnme",
+          "meaning": "как"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "Хочешь спросить",
+          "explains": "Сравнение вопросов «что» и «как».",
+          "visual": {
+            "title": "Что или как?",
+            "hanzi": "怎么",
+            "pinyin": "zěnme",
+            "meaning": "как",
+            "choices": [
+              "什么",
+              "怎么"
+            ],
+            "selected": "怎么"
+          }
+        },
+        {
+          "id": "hook-mix",
+          "kind": "choice",
+          "cueText": "говоришь 什么",
+          "explains": "Слово 什么 означает «что», а не «как».",
+          "visual": {
+            "title": "Ошибка в такси",
+            "hanzi": "什么",
+            "pinyin": "shénme",
+            "meaning": "что",
+            "choices": [
+              "什么",
+              "怎么"
+            ],
+            "selected": "什么"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 12,
+      "headline": "Два разных вопроса",
+      "narration": "什么 — это «что?». Например, 这是什么 — «что это?». А если нужен способ или дорога, говори 怎么 — «как?».",
+      "screenCaption": "什么 = что · 怎么 = как",
+      "cards": [
+        {
+          "hanzi": "这是什么",
+          "pinyin": "zhè shì shénme",
+          "meaning": "что это?"
+        },
+        {
+          "hanzi": "怎么",
+          "pinyin": "zěnme",
+          "meaning": "как?"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "ans-1",
+          "kind": "choice",
+          "cueText": "什么 — это",
+          "explains": "什么 — что",
+          "visual": {
+            "title": "Вопрос о предмете",
+            "hanzi": "什么",
+            "pinyin": "shénme",
+            "meaning": "что",
+            "choices": [
+              "什么",
+              "怎么"
+            ],
+            "selected": "什么"
+          }
+        },
+        {
+          "id": "ans-2",
+          "kind": "choice",
+          "cueText": "говори 怎么",
+          "explains": "怎么 — как",
+          "visual": {
+            "title": "Вопрос о способе",
+            "hanzi": "怎么",
+            "pinyin": "zěnme",
+            "meaning": "как",
+            "choices": [
+              "什么",
+              "怎么"
+            ],
+            "selected": "怎么"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 14,
+      "headline": "Проверка в такси",
+      "narration": "Спрашиваешь у водителя: «как добраться до вокзала?» — выбирай 怎么去. А если видишь незнакомую кнопку, спроси 这是什么.",
+      "screenCaption": "怎么去 vs 这是什么",
+      "cards": [
+        {
+          "hanzi": "怎么去",
+          "pinyin": "zěnme qù",
+          "meaning": "как добраться?"
+        },
+        {
+          "hanzi": "这是什么",
+          "pinyin": "zhè shì shénme",
+          "meaning": "что это?"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "prac-1",
+          "kind": "choice",
+          "cueText": "выбирай 怎么去",
+          "explains": "Правильный вопрос о маршруте — 怎么去.",
+          "visual": {
+            "title": "Как доехать?",
+            "hanzi": "怎么去",
+            "pinyin": "zěnme qù",
+            "meaning": "как добраться?",
+            "choices": [
+              "什么去",
+              "怎么去"
+            ],
+            "selected": "怎么去"
+          }
+        },
+        {
+          "id": "prac-2",
+          "kind": "choice",
+          "cueText": "спроси 这是什么",
+          "explains": "Вопрос о предмете — 这是什么.",
+          "visual": {
+            "title": "Что это?",
+            "hanzi": "这是什么",
+            "pinyin": "zhè shì shénme",
+            "meaning": "что это?",
+            "choices": [
+              "这是什么",
+              "怎么去"
+            ],
+            "selected": "这是什么"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "shenme-vs-zenme-taxi-20261209-ru-hook-v1",
+    "formatId": "scenario",
+    "discoveryFormatId": "real-life-conflict",
+    "hypothesis": "Реальный конфликт в такси сразу показывает цену путаницы между 什么 и 怎么.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-08"
+  },
+  "audienceProblem": "Путает 什么 («что») и 怎么 («как») в вопросах.",
+  "learningOutcome": "Использовать 什么 для предмета и 怎么 для способа или маршрута.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Такси в Китае",
+      "learnerGoal": "Спросить, как добраться до места",
+      "obstacle": "Использует 什么 вместо 怎么"
+    },
+    "selectionReason": "Оба слова короткие и начинаются похоже для новичка, но в такси разница очевидна.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "говоришь 什么"
+    },
+    "reHooks": []
+  }
+}

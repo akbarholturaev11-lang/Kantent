@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-textbook-vs-life",
+  "language": "ru-RU",
+  "lessonTextHash": "faf7a2c9903727bf75de69575757bff1cd566a2e14a98218d35839050a3d6ae8",
+  "cover": {
+    "kicker": "В учебнике — 你好",
+    "title": "А НА УЛИЦЕ?",
+    "hanzi": [
+      "你好",
+      "吃了吗？"
+    ],
+    "mood": "blue",
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "book"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Китайцы",
+        "mood": "blue",
+        "headline": "Не всё как в учебнике",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "你",
+            "好",
+            "吃",
+            "吗"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "учебнике",
+            "set": {
+              "state": "confused"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      }
+    ],
+    "solution": [
+      {
+        "cue": "В учебнике",
+        "mood": "blue",
+        "headline": "Учебник: 你好",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "你好",
+          "pinyin": "nǐ hǎo",
+          "meaning": "привет"
+        }
+      },
+      {
+        "cue": "но когда",
+        "mood": "dark",
+        "headline": "На улице речь другая",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "shop"
+        }
+      },
+      {
+        "cue": "Между знакомыми",
+        "mood": "green",
+        "headline": "Знакомые: 吃了吗？",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "吃了吗？",
+              "pinyin": "chī le ma",
+              "sub": "ты уже поел?"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "приветствие",
+            "set": {
+              "count": 1
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Если переводить",
+        "mood": "warm",
+        "headline": "Не приглашение на обед",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "吃了吗？",
+          "pinyin": "chī le ma",
+          "meaning": "может быть приветствием"
+        },
+        "steps": [
+          {
+            "cue": "здоровается",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "То же самое",
+        "mood": "blue",
+        "headline": "Живые фразы на прощание",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "拜拜",
+              "pinyin": "bàibài",
+              "sub": "пока"
+            },
+            {
+              "side": "right",
+              "cast": "dragon",
+              "mood": "talk",
+              "text": "慢走",
+              "pinyin": "mànzǒu",
+              "sub": "счастливого пути"
+            }
+          ],
+          "count": 2
+        },
+        "steps": [
+          {
+            "cue": "慢走",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "а вместо",
+        "mood": "green",
+        "headline": "Короткий ответ: 没事",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "没事",
+          "pinyin": "méishì",
+          "meaning": "ничего страшного"
+        }
+      },
+      {
+        "cue": "Если держаться",
+        "mood": "red",
+        "headline": "Только книжных фраз мало",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "书",
+            "话",
+            "听",
+            "说"
+          ],
+          "state": "confused"
+        }
+      },
+      {
+        "cue": "Поэтому",
+        "mood": "blue",
+        "headline": "Слушай живые разговоры",
+        "caption": false,
+        "stage": {
+          "type": "phone"
+        },
+        "steps": [
+          {
+            "cue": "переписке",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "и отмечай",
+        "mood": "green",
+        "headline": "Отмечай реальные фразы",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Фразы на каждый день",
+          "items": [
+            "吃了吗？",
+            "拜拜",
+            "没事"
+          ]
+        }
+      }
+    ]
+  }
+}

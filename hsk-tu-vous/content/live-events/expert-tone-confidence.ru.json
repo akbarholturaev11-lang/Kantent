@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-tone-confidence",
+  "language": "ru-RU",
+  "lessonTextHash": "a44dd94b782128405a534cc7c2808cdb12ebec5f6bd99d4fdf5822637c73fe8b",
+  "cover": {
+    "kicker": "Не молчи из-за тонов",
+    "title": "ГОВОРИ С ОШИБКАМИ!",
+    "hanzi": [
+      "声",
+      "调"
+    ],
+    "mood": "blue",
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    },
+    "stage": {
+      "type": "object",
+      "kind": "speech"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Боишься",
+        "mood": "red",
+        "headline": "Боишься ошибиться в тонах?",
+        "highlight": "ошибиться",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "cup"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "молчишь",
+            "set": {
+              "marks": {
+                "customer": "…"
+              },
+              "moods": {
+                "customer": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Учи",
+        "mood": "green",
+        "headline": "Не жди идеальных тонов — говори",
+        "highlight": "говорить",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 1,
+          "items": [
+            {
+              "icon": "book",
+              "label": "тоны"
+            },
+            {
+              "icon": "speech",
+              "label": "речь"
+            },
+            {
+              "icon": "check",
+              "label": "практика"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "идеального",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "говорить",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Многие",
+        "mood": "dark",
+        "headline": "Страх перепутать 2-й и 3-й тон",
+        "highlight": "молчат",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "2-й тон ↗",
+            "3-й тон ↘↗"
+          ],
+          "answer": "2-й тон ↗"
+        },
+        "steps": [
+          {
+            "cue": "перепутать",
+            "set": {
+              "state": "wrong",
+              "meaning": "страх ошибки"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "тормозит",
+            "set": {
+              "state": "wrong",
+              "meaning": "молчание тормозит"
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "китайском",
+        "mood": "blue",
+        "headline": "Тоны действительно меняют смысл",
+        "highlight": "смысл",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "mā · mǎ",
+          "pinyin": "1-й · 3-й тон",
+          "meaning": "мама · лошадь",
+          "meaningTone": "info"
+        },
+        "steps": [
+          {
+            "cue": "слогов",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Однако",
+        "mood": "warm",
+        "headline": "Тебя слышат в целом предложении",
+        "highlight": "предложении",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "count": 1,
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我要一杯茶",
+              "pinyin": "Wǒ yào yì bēi chá",
+              "sub": "чашку чая"
+            },
+            {
+              "side": "right",
+              "cast": "crane",
+              "mood": "correct",
+              "text": "好的！",
+              "pinyin": "Hǎo de!",
+              "sub": "понял по контексту"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "ситуации",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Если",
+        "mood": "blue",
+        "headline": "Не поняли — просто повтори чётче",
+        "highlight": "повтори",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "chá ↗",
+              "pinyin": "2-й тон",
+              "sub": "чуть чётче"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "повтори",
+            "set": {
+              "count": 1,
+              "moods": {
+                "customer": "talk"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "мелодию",
+            "set": {
+              "marks": {
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "correct",
+                "customer": "proud"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Контекст",
+        "mood": "green",
+        "headline": "Тоны оттачиваются в живой речи",
+        "highlight": "вслух",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Рост в речи",
+          "items": [
+            "Говори",
+            "Поправляй",
+            "Звучишь точно"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "оттачиваются",
+            "set": {
+              "items": [
+                "Говори ✓",
+                "Поправляй ✓",
+                "Звучишь точно"
+              ]
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "вслух",
+            "set": {
+              "items": [
+                "Говори",
+                "Поправляй",
+                "Звучишь точно ✓"
+              ]
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        }
+      }
+    ]
+  }
+}

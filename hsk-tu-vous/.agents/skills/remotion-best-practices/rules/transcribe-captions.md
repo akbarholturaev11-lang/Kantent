@@ -7,7 +7,7 @@ metadata:
 
 # Transcribing audio
 
-> **HSK AI override:** Do **not** install Whisper, download transcription models or regenerate cue timestamps for dated HSK lessons. Only approved provider-exported word-level VTT/SRT is allowed; see `content/voice-profile.json` and `content/WORKFLOW.md`. The example below applies to unrelated Remotion projects.
+> **HSK AI override:** Use the existing approved language/format STT route in `AI_RULES.md`, `content/SKILLS.md` and `content/WORKFLOW.md` (including the configured local Whisper route). Preserve verified audio and cues; recover STT on the same saved audio when necessary. Do not install dependencies or download models from this generic example without authorization. Import only exact-script verified word-level VTT/SRT. The example below applies to unrelated Remotion projects.
 
 To transcribe audio to generate captions in Remotion, you can use the [`transcribe()`](https://www.remotion.dev/docs/install-whisper-cpp/transcribe) function from the [`@remotion/install-whisper-cpp`](https://www.remotion.dev/docs/install-whisper-cpp) package.
 

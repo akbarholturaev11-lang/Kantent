@@ -6,13 +6,13 @@
   "kind": "expert",
   "title": "Калима дар суҳбат",
   "topic": "Калима дар суҳбат",
-  "durationTargetSec": 50,
+  "durationTargetSec": 48,
   "caption": "Калима меомӯзӣ, аммо гап зада наметавонӣ?",
   "hashtags": [
     "#забоничинӣ",
     "#HSK"
   ],
-  "briefHash": "f26e99164d299689a04d54780cf613f5ccfb8a9a1b47123f2d9b1b783f57dc08",
+  "briefHash": "1910a36933fd285f55d1a247f044f8bc3c671375fb2e81210d91698118cfae96",
   "editorialStatus": "reviewed",
   "motionDesignStyle": "expert-editorial-v1",
   "scenes": [
@@ -21,7 +21,7 @@
       "kind": "hook",
       "headline": "Калима меомӯзӣ, аммо гап зада наметавонӣ?",
       "narration": "Калима меомӯзӣ, аммо гап зада наметавонӣ?",
-      "durationSec": 2,
+      "durationSec": 4,
       "captionStyleId": "headline",
       "expertShots": [
         {
@@ -38,8 +38,8 @@
       "id": "solution",
       "kind": "solution",
       "headline": "Калима дар суҳбат",
-      "narration": "Имрӯз як калимаи нав омӯз ва онро дар суҳбат бо шахси чинӣ истифода бар.",
-      "durationSec": 6,
+      "narration": "Имрӯз як калимаи нав омӯз ва онро дар суҳбат бо шахси чинӣ истифода бар. Бисёриҳо даҳҳо калимаро дар дафтар менависанд, аммо вақти фармоиш додан дар қаҳвахона ё мағоза як ҷумла ҳам гуфта наметавонанд. Сабабаш одӣ аст: мағз калимаро танҳо бо чашм дар китоб шинохтанро омӯхтааст, на дар суҳбати воқеӣ зуд ба забон оварданро.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
@@ -51,7 +51,7 @@
         },
         {
           "id": "shot-3",
-          "cueText": "дар суҳбат бо",
+          "cueText": "ё мағоза як",
           "assetPath": "lesson-art/expert-real-conversation/shot-3.jpg",
           "focalSubject": "two cups facing each other at cafe table",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -62,13 +62,13 @@
       "id": "takeaway",
       "kind": "takeaway",
       "headline": "Калима дар суҳбат",
-      "narration": "Пагоҳ кӯшиш кун онро бе китоб ба ёд биёрӣ.",
-      "durationSec": 4,
+      "narration": "Барои ҳамин имрӯз рӯйхати дароз насоз — танҳо як калимаи коршоямро интихоб кун, масалан 打包 (dǎbāo — бо худ бурдан) ё 换一下 (huàn yíxià — иваз кардан). Кӯшиш кун онро дар давоми рӯз ақаллан як бор дар гуфтугӯи воқеӣ ё паём истифода барӣ. Вақте ҳамсуҳбат туро мефаҳмад, ин калима ҳамчун таҷрибаи зинда дар хотир мемонад. Пагоҳ кӯшиш кун онро бе китоб ба ёд биёрӣ. Як калимаи дар амал гуфташуда аз бист калимаи хушк ёдгирифта пурқувваттар аст.",
+      "durationSec": 22,
       "captionStyleId": "pill",
       "expertShots": [
         {
           "id": "shot-4",
-          "cueText": "пагоҳ кӯшиш кун",
+          "cueText": "барои ҳамин имрӯз",
           "assetPath": "lesson-art/expert-real-conversation/shot-4.jpg",
           "focalSubject": "closed book and single card",
           "action": "Show the relevant editorial visual at this spoken cue"
@@ -78,7 +78,7 @@
   ],
   "publishingStatus": "draft",
   "localization": {
-    "sourceHash": "a2e89ca83f14fc1bdc7490c9bdd178a45805893c5cda3d44c7db157821215e9f",
+    "sourceHash": "4bd68671f1923a74e5e5a58577dbe1d1821c04e8d484645ec3fd8f382ee542dd",
     "sourceEpisodeId": "expert-real-conversation",
     "language": "tg"
   },
@@ -103,9 +103,9 @@
     }
   ],
   "editorialReview": {
-    "sourceHash": "a9cc8032cd2fe8764b0cc5ca6358c9d044dc7f2b11dc91e73a7b29a3500e1a66",
+    "sourceHash": "61754fc1b771c8a8d1bcc3bc63f5807796da5a4705278e93bbad7ffc13b27e88",
     "reviewer": "ChatGPT editorial and source audit",
-    "checkedAt": "2026-12-02T12:00:00Z",
+    "checkedAt": "2026-12-08",
     "languageChecked": true,
     "claimsChecked": true,
     "languageReviewMethod": "AI RU/TJ text review; no native human review or spoken pronunciation QA",
