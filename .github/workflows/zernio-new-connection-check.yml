@@ -1,7 +1,7 @@
 name: Zernio new connection read-only verification
 on:
   push:
-    branches: [feat/professional-motion-v2]
+    branches: [feat/professional-motion-v2, chore/verify-uz-instagram-tiktok-secret]
     paths: [.github/workflows/zernio-new-connection-check.yml]
   pull_request:
     paths: [.github/workflows/zernio-new-connection-check.yml]
@@ -24,6 +24,48 @@ jobs:
           checks = [
               ("ZERNIO_RU_FACEBOOK_THREADS_API_KEY", "FB_THREADS_KEY", [("facebook","6b145428ebb2edc0b5789da6","HSK AI"),("threads","6b0e4c4607c1f06a91c319ed","hskai.app")]),
               ("ZERNIO_EXPERT_API_KEY", "EXPERT_KEY", [("instagram","6b145c28edc5856a8dab2afe","hskai_app"),("tiktok","6b145e03f40382cce6b48cc2","akbarshoh244")])
+          ]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          failed=False
+          for label, variable, expected in checks:
+              secret=os.environ.get(variable,"").strip()
+              if not secret:
+                  print(label + ": missing or unavailable")
+                  failed=True
+                  continue
+              for platform, account_id, username in expected:
+                  try:
+                      req=urllib.request.Request("https://zernio.com/api/v1/accounts?platform="+platform, headers={"Authorization":"Bearer "+secret,"Accept":"application/json"})
+                      with opener.open(req, timeout=20) as response:
+                          accounts=json.load(response).get("accounts",[])
+                      entry=next((x for x in accounts if (x.get("_id") or x.get("id"))==account_id and x.get("platform")==platform),None)
+                      status=(entry or {}).get("status") or (entry or {}).get("platformStatus")
+                      if not entry or str(entry.get("username","")).strip().lstrip("@").lower()!=username.lower() or status in ["disconnected","needs_reconnection","error"] or not (entry.get("isActive") is True or status in ["connected","active"]):
+                          raise ValueError("account mismatch")
+                      print(label+" / "+platform+": exact active account verified")
+                  except Exception:
+                      print(label+" / "+platform+": verification failed")
+                      failed=True
+          sys.exit(1 if failed else 0)
+          PY
+
+  verify-uz:
+    if: github.repository == 'akbarholturaev11-lang/Kantent' && github.actor == 'akbarholturaev11-lang' && (github.ref == 'refs/heads/chore/verify-uz-instagram-tiktok-secret' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'chore/verify-uz-instagram-tiktok-secret'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read-only fixed account verification (no checkout, no uploads, no posts)
+        env:
+          UZ_KEY: ${{ secrets.ZERNIO_UZ_INSTAGRAM_TIKTOK_API_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request, urllib.error
+          checks = [
+              ("ZERNIO_UZ_INSTAGRAM_TIKTOK_API_KEY", "UZ_KEY", [("instagram","6b1a511951d03445f9fe0cc4","hskai.uz"),("tiktok","6b1a4b7460ecbd4e0e077dff","hskai.uz")])
           ]
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self, *args, **kwargs):
