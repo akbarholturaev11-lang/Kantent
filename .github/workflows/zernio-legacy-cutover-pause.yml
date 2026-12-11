@@ -1,0 +1,64 @@
+name: Owner-approved pause of three legacy comment automations
+on:
+  pull_request:
+    paths: ['.github/workflows/zernio-legacy-cutover-pause.yml']
+permissions: {}
+jobs:
+  pause:
+    if: github.repository == 'akbarholturaev11-lang/Kantent' && github.actor == 'akbarholturaev11-lang' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/zernio-v2-inbox-20261210' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Pause exactly three owner-approved legacy automations and verify readback
+        env:
+          TJ: ${{ secrets.ZERNIO_TG_API_KEY }}
+          TT_TJ: ${{ secrets.ZERNIO_TIKTOK_FACEBOOK_API_KEY }}
+          FB_RU: ${{ secrets.ZERNIO_RU_FACEBOOK_THREADS_API_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.request, urllib.error
+          from concurrent.futures import ThreadPoolExecutor
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          targets=[
+              ("Instagram TJ","TJ","6ae0f16205fd6f5357f8503d","instagram"),
+              ("Facebook TJ","TT_TJ","6ae161de384955d3b3ff194b","facebook"),
+              ("Facebook RU","FB_RU","6b145428ebb2edc0b5789da6","facebook"),
+          ]
+          def request(key,path,method="GET",body=None):
+              try:
+                  req=urllib.request.Request("https://api.zernio.com/v1/comment-automations"+path,headers={"Authorization":"Bearer "+key,"Accept":"application/json","Content-Type":"application/json"},method=method,data=json.dumps(body).encode() if body is not None else None)
+                  with opener.open(req,timeout=10) as res: return json.load(res),"ok"
+              except urllib.error.HTTPError as e: return None,"http-"+str(e.code)
+              except Exception: return None,"transport-or-schema"
+          def rows(data):
+              a=data.get("automations") if isinstance(data,dict) and data.get("success") is True else None
+              return a if isinstance(a,list) and all(isinstance(x,dict) and isinstance(x.get("isActive"),bool) for x in a) else None
+          def pause(target):
+              label,env,aid,platform=target
+              key=os.environ.get(env,"").strip()
+              if not key:return label,"missing-key"
+              d,s=request(key,"")
+              entries=rows(d)
+              if s!="ok" or entries is None:return label,"list-"+s
+              matching=[x for x in entries if x.get("accountId")==aid and x.get("platform")==platform]
+              # Previous exact read-only audit found one automation for each account.
+              if len(matching)!=1:return label,"unexpected-scope-count"
+              x=matching[0]; ident=x.get("id")
+              if not isinstance(ident,str) or not re.fullmatch(r"[a-f0-9]{24}",ident) or x.get("trigger")!="comment":return label,"scope-unverified"
+              if x["isActive"]:
+                  d,s=request(key,"/"+ident,"PATCH",{"isActive":False})
+                  if s!="ok":return label,"pause-"+s
+              d,s=request(key,"")
+              after=rows(d)
+              if s!="ok" or after is None:return label,"readback-"+s
+              scoped=[a for a in after if a.get("accountId")==aid]
+              if len(scoped)!=1 or scoped[0].get("id")!=ident or scoped[0].get("isActive") is not False:return label,"pause-unverified"
+              return label,"paused-verified"
+          with ThreadPoolExecutor(max_workers=3) as pool:
+              result=list(pool.map(pause,targets))
+          for label,status in result: print(label+": "+status)
+          sys.exit(0 if all(s=="paused-verified" for _,s in result) else 1)
+          PY
