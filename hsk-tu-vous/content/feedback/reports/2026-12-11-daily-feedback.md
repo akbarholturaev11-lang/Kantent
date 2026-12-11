@@ -1,0 +1,33 @@
+# Daily content feedback — 2026-12-11 (Asia/Shanghai)
+
+Initial main ca763a6d6ef48b6f7ecbc544dddd6b666a4e63e7. Default production RU/TG unchanged; staged Uzbek IG/TikTok manual routes connected, zero dashboard rows in query (not a measured video zero). Shop and Telegram excluded. Nine credential lists (eight Zernio groups and RU duplicate connector). Threads RU now connected; Facebook TJ needs reconnection, Facebook RU lists connected but actual Dec 10 publication failed due to page access.
+
+## Ledger
+All 60 pending/missing-native approved receipts checked by exact post GET: 49 future scheduled with exact account/platform/time; eight Dec 10 published; two failed; one previously published FB RU still missing native ID (watch/reel URL mismatch). FB RU failed 6b183539d4659b6ed534affc: page no longer accessible, reconnect and select all pages. FB TJ failed 6b1a1d0ab5548ad09eea25cf: password changed, reconnect. No retry or reschedule. Canonical reconcileProviderReadbacks updated only eight existing approved receipts, explicit native IDs confirmed by authenticated account-post reads and exact URLs (TikTok tracking query ignored). Full 145-row validatePublicationMapping/applyPublicationMappings executed using exact current language-context readLanguages/configuredLanguages declarations with fetched languages JSON in memory. Commit 52f90e8bda7408ba3c41692d66ecac60e99c3fb5. Readback 94 published / 51 ledger scheduled (includes two provider-failed receipts retained because failed status is outside permitted reconciler). No changes to approved hashes or assignment.
+
+## Analytics
+RU IG/YT analytics lists 25/19 records, one page each; 20/19 videos; five non-video IG excluded, four repeated provider snapshots skipped. 35 immutable new observations (18 IG, 17 YT; 30 attributed, five unknown) passed exact current validateDataset and saved in [ru-video-2026-12-11.json](../observations/ru-video-2026-12-11.json), commit 1593e708adcc7df05c42bd300315f530c6a4f4f2; readback validated. Compared last three dated archives for duplicate update timestamps. Other 60 approved published receipt reads all synced, exact post ID/platform and publication time matched, including four Expert receipts. Six scoped dashboard reads and one unmapped TikTok exact analytics read. Other 61 rows live-only: wrapper does not expose per-post update timestamp/analytics record ID, do not replace with platform dashboard dataAsOf. No raw writes for these rows. Full external inventory not exhaustive. No provider-certified exact 24h/7d. All metrics below are lifetime for posts published Nov 12–Dec 11 date query, not matched age comparisons.
+
+| Account | Lesson views | Ad views | Series views | Expert views |
+|---|---:|---:|---:|---:|
+| IG RU | 6563 | 2714 | 998 | — |
+| YT RU | 4379 | 996 | 18 | — |
+| TikTok RU | 4528 | 1126 | 452 | — |
+| IG TJ | 2282 | 763 | 671 | — |
+| YT TJ | 115 | 0 reported | 3 | — |
+| TikTok TJ | 233 | 489 | 411 | — |
+| FB TJ | 576 | 47 | 329 | — |
+| FB RU | 18 | 220 | — | — |
+| Expert IG | — | — | — | 24260 |
+| Expert TikTok | — | — | — | 3871 |
+
+RU unattributed lifetime IG 808, YT 705 in this query. Expert handwriting-priority Dec 9: IG 22960 views, reach 17676, likes 1090, saves 767, shares 454; TikTok 3725 views, likes 249. Expert tone-confidence Dec 10: IG 1300 views, TikTok 146. Expert IG passed 10k, no 50k/100k in checked scope. Expert is not lesson discovery. Unmapped TikTok RU Dec 7, Zernio 6b16f2551d1e616f1e1df353, native 7716621466917178644: 8766 views, reach 6009, 1381 likes, 16 comments, 579 saves, 99 shares, >72h chronological age but post metric update timestamp unknown; no approved mapping or certified qualifying snapshot. Prior IG unmapped 3454 views from archive, not fresh. Lesson IG TJ Nov 30: 6 comments/578 views = 10.38 per 1000, proxy only. Dec 10 IG RU ad reach 172, average watch 5.026s/29s = 17.33%, no measured brand recall. No verified acquisition.
+
+## Discovery and serials
+Exact current-main evaluateDiscovery, serialReadbacks and analyzeObservations executed on 89 validated selected observations (today/yesterday RU plus five recent TJ/other files, not entire archive). RU real-life-conflict await-existing-attempt; RU visual-contrast retry-new-topic; TJ real-life-conflict retry-new-topic. Missing platform evidence remains pending, no assigned verified hit or two complete misses. No automatic winner or promotion. Serial groups 14, no comparable exact 7d or 72–96h pair or verified first-part follows/1000; TJ Dec 5/6 live lifetime pairs IG 206/175, YT 2/1, TikTok 99/312, FB 141/135, different ages, not returning viewers. No post-attributed profile visits or retention evidence. Friday: no historical/other A/B review. Local CLI unavailable; buffer/variety not executed, no full archive coverage.
+
+## Comments
+RU connector listing exhausted: 36 IG commented posts, five YT. Checked 11 selected IG posts (10 readable, one old 400 unsupported object/missing permission, 17903634240348269), including a second page; 70 top-level comments, 52 confirmed answered, 15 owned/skipped, three second-page already answered/owned combined. Two YT posts read, three top-level comments (two owned, one promotional spam). No actionable unanswered in reviewed scope, no public replies sent. Remaining 25 IG and three YT posts not re-read today; backlog unknown there. Other scoped connector has no comment list/reply action. Native account-post reads do confirm comments on TikTok RU, Expert IG/TikTok, IG/YT TJ; not evidence of unanswered status. Facebook TJ reconnect needed; Facebook RU page access error; Threads now connected but comment API not exposed. Open PRs #114, #116, #119 concern inbox audit/fallback/V2 migration; not merged or run by this agent. No permission workaround, personal data or DM.
+
+## CI — RED
+Both writes failed canonical source consistency semantic-foundation job: ledger run 48691955035, observations run 48692194709. Consistency job green, semantic-foundation red. Logs confirm weekly-autopilot.test.mjs:191 assert.ok(proposalTargets.length>0), test 45 (44 pass, 1 fail), not a validator rejection of the recorded observations. Baseline initial main canonical run 48571909744 was green; do not label this a proven pre-existing failure. The test asserts nonempty Expert proposals for fixed Dec 7 week; changing truthful ledger state can affect proposals. Root cause not fully isolated. No script/test changes authorized by Feedback. Keep factual ledger updates; route test repair to coding owner. Final report commit CI must be separately checked. No policy, calendar, registry, schedule, production or publishing changes.
