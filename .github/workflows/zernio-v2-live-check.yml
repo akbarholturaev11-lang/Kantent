@@ -143,7 +143,11 @@ jobs:
               metered=isinstance(plan,dict) and plan.get("usageBased") is True
               valid=us=="ok" and bs=="ok" and group in auth_groups and isinstance(u,dict) and u.get("usageBased") is True and type(count) is int and aligned and access and metered
               if valid:counts[group]=count
-              print(group+": billing "+json.dumps({"status":bs,"calendarMonthAligned":aligned,"access":access,"usageBased":metered,"complete":valid}))
+              print(group+": billing "+json.dumps({"status":bs,"calendarMonthAligned":aligned,"access":access,"usageBased":metered,"complete":valid,"periodStart":stamp(bp.get("start")).isoformat() if isinstance(bp,dict) and stamp(bp.get("start")) else None,"periodEnd":stamp(bp.get("end")).isoformat() if isinstance(bp,dict) and stamp(bp.get("end")) else None,"billingSystem":b.get("billingSystem") if isinstance(b,dict) and b.get("billingSystem") in ("metronome","stripe","shopify") else None}))
+              if not aligned and bs=="ok" and us=="ok":
+                  m,ms=get("usage/messages",{"fromDate":month_start.date().isoformat(),"toDate":min(month_end.date(),started.date().fromordinal(started.date().toordinal()+1)).isoformat()},key)
+                  totals=m.get("totals",{}) if isinstance(m,dict) else {}
+                  print(group+": calendar-message-diagnostic "+json.dumps({"status":ms,"fromDate":m.get("fromDate") if isinstance(m,dict) else None,"toDate":m.get("toDate") if isinstance(m,dict) else None,"sent":totals.get("sent") if isinstance(totals,dict) and type(totals.get("sent")) is int and totals["sent"]>=0 else None,"received":totals.get("received") if isinstance(totals,dict) and type(totals.get("received")) is int and totals["received"]>=0 else None,"unfiltered":isinstance(m,dict) and m.get("profileId") is None and m.get("groupBy") is None}))
               w,ws=get("webhooks",{"limit":100},key)
               if ws!="ok":
                   print(group+": webhooks="+ws)
