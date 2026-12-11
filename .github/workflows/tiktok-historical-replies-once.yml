@@ -1,4 +1,4 @@
-name: One-time TikTok and YouTube reply diagnosis
+name: One-time TikTok and YouTube independent readback
 on:
   push:
     branches: ['ops/tiktok-old-comments-once-20261211']
@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - name: Read both API versions and send verified historical replies only
+      - name: Read both API versions only; confirm owner replies
         shell: bash
         env:
           TT_RU: ${{ secrets.ZERNIO_TIKTOK_TELEGRAM_API_KEY }}
@@ -154,42 +154,17 @@ jobs:
             for pid,x in allrows:
              if x.get("parentId") or owner(x,native) is True:continue
              c["top_level"]+=1
-             if any(owner(y,native) is True for y in x.get("replies") or []):c["answered"]+=1;continue
-             t=x.get("message");at=ts(x.get("createdTime"))
-             if owner(x,native) is not False or x.get("canReply") is not True or x.get("isHidden") is True or not isinstance(t,str) or not at or at>=cutoff or not (x.get("from") or {}).get("id"):c["unverified_or_fresh"]+=1;continue
-             if (x.get("from") or {}).get("id") in optout:c["optout"]+=1;continue
-             if label=="RU TikTok" and old_ru_attempt(t):c["previous_uncertain_excluded"]+=1;continue
-             message=reply_draft(t,label)
-             if not message:c["no_safe_draft"]+=1;continue
-             # Re-fetch post before each write. For TikTok, read full replies if inline incomplete.
-             rows,why=read(key,aid,platform,pid)
-             if rows is None:c["fresh_error_"+why]+=1;continue
-             h=[z for z in rows if z["id"]==x["id"]]
-             if len(h)!=1 or h[0].get("message")!=t or owner(h[0],native) is not False or h[0].get("canReply") is not True or h[0].get("isHidden") is True:c["changed"]+=1;continue
-             p=h[0];replies=p.get("replies") or []
-             if any(owner(y,native) is True for y in replies):c["answered"]+=1;continue
-             if p.get("replyCount")!=len(replies):
-              if platform!="tiktok":c["partial"]+=1;continue
-              replies,why=read(key,aid,platform,pid,p["id"])
-              if replies is None or p.get("replyCount")!=len(replies):c["partial"]+=1;continue
-             if any(owner(y,native) is not False for y in replies):c["answered_or_unknown"]+=1;continue
-             if c["attempts"]>=10:break
-             idem=hashlib.sha256(("owner-20261211-v1:"+aid+":"+pid+":"+x["id"]).encode()).hexdigest()
-             c["attempts"]+=1
-             code,d=req(key,"v1","/inbox/comments/"+urllib.parse.quote(pid,safe=""),body={"accountId":aid,"commentId":x["id"],"message":message},idem=idem)
-             c["post_"+err(code,d)]+=1
-             if code==429:break
-             if code!=200 or d.get("success") is not True:c["uncertain"]+=1;continue
-             rid=(d.get("data") or {}).get("commentId")
-             # Direct full fresh post read; check exact reply ID nested in same parent.
-             rows,why=read(key,aid,platform,pid)
-             p=next((z for z in rows or [] if z["id"]==x["id"]),None)
-             if not p:c["uncertain"]+=1;continue
-             rr=p.get("replies") or []
-             if platform=="tiktok" and not any(y.get("id")==rid for y in rr):
-              rr,why=read(key,aid,platform,pid,p["id"])
-             if isinstance(rid,str) and any(y.get("id")==rid and owner(y,native) is True and y.get("message")==message for y in rr or []):c["verified_sent"]+=1
-             else:c["uncertain"]+=1
+             replies=x.get("replies") or []
+             if platform=="tiktok" and x.get("replyCount")!=len(replies):
+              more,why=read(key,aid,platform,pid,x["id"])
+              if more is not None:replies=more
+              else:c["partial"]+=1
+             owned=[y for y in replies if owner(y,native) is True]
+             if owned:c["answered"]+=1
+             else:c["unanswered"]+=1
+             for y in owned:
+              when=ts(y.get("createdTime"))
+              if when and when>=datetime.fromisoformat("2026-12-11T15:19:00+00:00").timestamp():c["new_owner_replies"]+=1
            print(label+": "+json.dumps(dict(c),sort_keys=True));total.update(c)
           print("TOTAL "+json.dumps(dict(total),sort_keys=True))
           PY
