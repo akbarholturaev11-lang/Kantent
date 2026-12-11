@@ -4712,14 +4712,14 @@
       "accountId": "6a411e989d9472faae10a430",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b1826c09fc89882e9db8cec",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "18113018144212915",
+      "status": "published",
       "videoSha256": "41066335205a9bc7c8d8575a3d0305fa52da0eeaf598e5aabe9018c5289123a6",
       "approvedVideoSha256": "41066335205a9bc7c8d8575a3d0305fa52da0eeaf598e5aabe9018c5289123a6",
       "approvedAt": "2026-12-08T15:46:57.334Z",
       "verifiedAt": "2026-12-08T15:48:17.596Z",
       "scheduledFor": "2026-12-10T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-10T13:03:39.313Z",
       "ctaExperimentId": "dictionary-search-menu-20261210-ru-cta-v3",
       "postPreviewSha256": "72e2e60aeb92ac7ef5dc27ac09e5dadaa4f2d05b2238ed347a62ac6ab7fef8d0",
       "coverSha256": "4f70820f04f002b9be0eff2dc3daee58412f9b856f6c0bcfb79fcf24141eeb64",
@@ -4739,8 +4739,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "cc9c0cf00a8451bc8afc91ef",
-        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46"
-      }
+        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts (explicit native ID, exact account/platform/permalink; TikTok tracking query ignored)",
+          "verifiedAt": "2026-12-11T01:39:38.573Z",
+          "accountId": "6a411e989d9472faae10a430",
+          "zernioPostId": "6b1826c09fc89882e9db8cec"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DgxN1aCBmYK/"
     },
     {
       "content": {
@@ -4753,14 +4761,14 @@
       "accountId": "6ac96e053f8f4ffc10b0655f",
       "accountUsername": "hskai-app",
       "zernioPostId": "6b1827459941bdf0f2e3fc6d",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "JPZXyRu1fgw",
+      "status": "published",
       "videoSha256": "41066335205a9bc7c8d8575a3d0305fa52da0eeaf598e5aabe9018c5289123a6",
       "approvedVideoSha256": "41066335205a9bc7c8d8575a3d0305fa52da0eeaf598e5aabe9018c5289123a6",
       "approvedAt": "2026-12-08T15:48:41.198Z",
       "verifiedAt": "2026-12-08T15:50:31.500Z",
       "scheduledFor": "2026-12-10T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-10T13:00:00.000Z",
       "ctaExperimentId": "dictionary-search-menu-20261210-ru-cta-v3",
       "postPreviewSha256": "6c3084733fc75aee92941ba71065e8d52e2708d518f67614b882ce9ae56b265f",
       "coverSha256": "4f70820f04f002b9be0eff2dc3daee58412f9b856f6c0bcfb79fcf24141eeb64",
@@ -4780,8 +4788,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "8b362778b768169c661b2966",
-        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46"
-      }
+        "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts (explicit native ID, exact account/platform/permalink; TikTok tracking query ignored)",
+          "verifiedAt": "2026-12-11T01:39:38.576Z",
+          "accountId": "6ac96e053f8f4ffc10b0655f",
+          "zernioPostId": "6b1827459941bdf0f2e3fc6d"
+        }
+      },
+      "platformPostUrl": "https://www.youtube.com/watch?v=JPZXyRu1fgw"
     },
     {
       "content": {
@@ -5030,14 +5046,14 @@
       "accountId": "6ae16327a2845fbdb07e5ccb",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b1834b16ca5fffeb073ea39",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7717660013749194005",
+      "status": "published",
       "videoSha256": "851fba2624327bbd27e0320d65f82314160a5a89d4e1c865d9026499bdb77d7f",
       "approvedVideoSha256": "851fba2624327bbd27e0320d65f82314160a5a89d4e1c865d9026499bdb77d7f",
       "approvedAt": "2026-12-08T16:46:19.515Z",
       "verifiedAt": "2026-12-08T16:47:46.308Z",
       "scheduledFor": "2026-12-10T21:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-10T13:02:37.876Z",
       "ctaExperimentId": "dictionary-search-menu-20261210-tiktok-cta-v3",
       "postPreviewSha256": "303d74c31cbe8704022af8b55c3063fba760a6880b59d9abef1c662cbe6bbfb4",
       "coverSha256": "4f70820f04f002b9be0eff2dc3daee58412f9b856f6c0bcfb79fcf24141eeb64",
@@ -5057,8 +5073,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "7a1ec508a384fdbd9805b392",
-        "sourceCommit": "bc4f0a536c6960428e8456685d32dec4d30fb178"
-      }
+        "sourceCommit": "bc4f0a536c6960428e8456685d32dec4d30fb178",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts (explicit native ID, exact account/platform/permalink; TikTok tracking query ignored)",
+          "verifiedAt": "2026-12-11T01:39:38.576Z",
+          "accountId": "6ae16327a2845fbdb07e5ccb",
+          "zernioPostId": "6b1834b16ca5fffeb073ea39"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@hskai.app/video/7717660013749194005"
     },
     {
       "content": {
@@ -6074,14 +6098,14 @@
       "accountId": "6b145c28edc5856a8dab2afe",
       "accountUsername": "kh.akbarjonn",
       "zernioPostId": "6b18a8ca844384ef85aade5d",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "17916932541561633",
+      "status": "published",
       "videoSha256": "9a89dc0d2e7153795156f4d5a8a9cb725064cf802cd16e4cd034779c7face369",
       "approvedVideoSha256": "9a89dc0d2e7153795156f4d5a8a9cb725064cf802cd16e4cd034779c7face369",
       "approvedAt": "2026-12-09T01:01:41.663Z",
       "verifiedAt": "2026-12-09T01:03:07.361Z",
       "scheduledFor": "2026-12-10T18:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-10T10:03:17.512Z",
       "contentVersionId": "expert-tone-confidence-c482ca02129c52905088b7c5",
       "endingPolicy": "no-cta",
       "contentHash": "c482ca02129c52905088b7c5f36cbf781fa1584e8cc8679711c4dfe96be2395f",
@@ -6103,8 +6127,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "7cc6854e238744b7824f1d00",
-        "sourceCommit": "19da1d78ba783e78542fbe82a8bcf93f208dc582"
-      }
+        "sourceCommit": "19da1d78ba783e78542fbe82a8bcf93f208dc582",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts (explicit native ID, exact account/platform/permalink; TikTok tracking query ignored)",
+          "verifiedAt": "2026-12-11T01:39:38.576Z",
+          "accountId": "6b145c28edc5856a8dab2afe",
+          "zernioPostId": "6b18a8ca844384ef85aade5d"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/Dgw5L_ZThtD/"
     },
     {
       "content": {
@@ -6117,14 +6149,14 @@
       "accountId": "6b145e03f40382cce6b48cc2",
       "accountUsername": "kh.akbarjonn",
       "zernioPostId": "6b18a9255c699cc40a0e4dfb",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7717613590999616807",
+      "status": "published",
       "videoSha256": "9a89dc0d2e7153795156f4d5a8a9cb725064cf802cd16e4cd034779c7face369",
       "approvedVideoSha256": "9a89dc0d2e7153795156f4d5a8a9cb725064cf802cd16e4cd034779c7face369",
       "approvedAt": "2026-12-09T01:03:22.019Z",
       "verifiedAt": "2026-12-09T01:04:39.226Z",
       "scheduledFor": "2026-12-10T18:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-10T10:02:50.931Z",
       "contentVersionId": "expert-tone-confidence-c482ca02129c52905088b7c5",
       "endingPolicy": "no-cta",
       "contentHash": "c482ca02129c52905088b7c5f36cbf781fa1584e8cc8679711c4dfe96be2395f",
@@ -6146,8 +6178,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "5ef22875a5d22e68b3c47e9f",
-        "sourceCommit": "19da1d78ba783e78542fbe82a8bcf93f208dc582"
-      }
+        "sourceCommit": "19da1d78ba783e78542fbe82a8bcf93f208dc582",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts (explicit native ID, exact account/platform/permalink; TikTok tracking query ignored)",
+          "verifiedAt": "2026-12-11T01:39:38.576Z",
+          "accountId": "6b145e03f40382cce6b48cc2",
+          "zernioPostId": "6b18a9255c699cc40a0e4dfb"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@kh.akbarjonn/video/7717613590999616807"
     },
     {
       "content": {
@@ -6418,14 +6458,14 @@
       "accountId": "6ae0f16205fd6f5357f8503d",
       "accountUsername": "hskai.tj",
       "zernioPostId": "6b1a1c3b2415757beca852ab",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "18651435025016462",
+      "status": "published",
       "videoSha256": "64f5b5df811988518820b9462893d1e65ce2170ceea9bceaf75ca8872891c29e",
       "approvedVideoSha256": "64f5b5df811988518820b9462893d1e65ce2170ceea9bceaf75ca8872891c29e",
       "approvedAt": "2026-12-10T03:26:42.004Z",
       "verifiedAt": "2026-12-10T03:27:57.144Z",
       "scheduledFor": "2026-12-10T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-10T11:05:26.992Z",
       "ctaExperimentId": "dictionary-search-menu-20261210-tg-cta-v2",
       "postPreviewSha256": "ad7f75016cf3e8f94dd4abfe80bea389394e3a6ffc087738d2fdff711c89c843",
       "coverSha256": "69896214c077d44d87db7e342e43b98b0defc0339675ef7ace6834b37033615c",
@@ -6445,8 +6485,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "459bac4f30d4da80e82ff1a6",
-        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc"
-      }
+        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts (explicit native ID, exact account/platform/permalink; TikTok tracking query ignored)",
+          "verifiedAt": "2026-12-11T01:39:38.576Z",
+          "accountId": "6ae0f16205fd6f5357f8503d",
+          "zernioPostId": "6b1a1c3b2415757beca852ab"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DgxAO42BJK_/"
     },
     {
       "content": {
@@ -6459,14 +6507,14 @@
       "accountId": "6ae160123787e4c71b522d64",
       "accountUsername": "hskai-tj",
       "zernioPostId": "6b1a1c9a05a90c24238668e4",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "iO1b59Qnvws",
+      "status": "published",
       "videoSha256": "64f5b5df811988518820b9462893d1e65ce2170ceea9bceaf75ca8872891c29e",
       "approvedVideoSha256": "64f5b5df811988518820b9462893d1e65ce2170ceea9bceaf75ca8872891c29e",
       "approvedAt": "2026-12-10T03:28:13.007Z",
       "verifiedAt": "2026-12-10T03:29:31.452Z",
       "scheduledFor": "2026-12-10T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-10T11:00:00.000Z",
       "ctaExperimentId": "dictionary-search-menu-20261210-tg-cta-v2",
       "postPreviewSha256": "f8bda99527512f4208ff71940d7fee4d6abaae9ee44ea35b61ae19f8e8bef218",
       "coverSha256": "69896214c077d44d87db7e342e43b98b0defc0339675ef7ace6834b37033615c",
@@ -6486,8 +6534,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "150561d54e504560a47a0d15",
-        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc"
-      }
+        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts (explicit native ID, exact account/platform/permalink; TikTok tracking query ignored)",
+          "verifiedAt": "2026-12-11T01:39:38.576Z",
+          "accountId": "6ae160123787e4c71b522d64",
+          "zernioPostId": "6b1a1c9a05a90c24238668e4"
+        }
+      },
+      "platformPostUrl": "https://www.youtube.com/watch?v=iO1b59Qnvws"
     },
     {
       "content": {
@@ -6541,14 +6597,14 @@
       "accountId": "6ae16064ecf91092adba7d68",
       "accountUsername": "hskai.tj",
       "zernioPostId": "6b1a1d74592ac67114462366",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7717629449558150413",
+      "status": "published",
       "videoSha256": "17e22b53b9c04f8823655b46fda0301542f469359ced623408de1a0928de3e70",
       "approvedVideoSha256": "17e22b53b9c04f8823655b46fda0301542f469359ced623408de1a0928de3e70",
       "approvedAt": "2026-12-10T03:31:39.535Z",
       "verifiedAt": "2026-12-10T03:33:09.726Z",
       "scheduledFor": "2026-12-10T19:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-10T11:04:14.278Z",
       "ctaExperimentId": "dictionary-search-menu-20261210-tiktok-cta-v2",
       "postPreviewSha256": "bcf384c4473569fcd45360d3134eaf479a891ad52928d3ecaed318d6c54e8939",
       "coverSha256": "69896214c077d44d87db7e342e43b98b0defc0339675ef7ace6834b37033615c",
@@ -6568,8 +6624,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "498fae59bf42d4b338578a46",
-        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc"
-      }
+        "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts (explicit native ID, exact account/platform/permalink; TikTok tracking query ignored)",
+          "verifiedAt": "2026-12-11T01:39:38.576Z",
+          "accountId": "6ae16064ecf91092adba7d68",
+          "zernioPostId": "6b1a1d74592ac67114462366"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@hskai.tj/video/7717629449558150413"
     },
     {
       "content": {
