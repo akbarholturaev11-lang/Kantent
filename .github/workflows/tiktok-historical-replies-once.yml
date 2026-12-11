@@ -1,0 +1,148 @@
+name: One-time owner-authorized TikTok historical public replies
+on:
+  push:
+    branches: ['ops/tiktok-old-comments-once-20261211']
+permissions: {}
+concurrency:
+  group: tiktok-historical-once-20261211
+  cancel-in-progress: false
+jobs:
+  run-once:
+    if: github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/ops/tiktok-old-comments-once-20261211' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Exact scoped read, one public reply, independent readback
+        shell: bash
+        env:
+          TT_RU: ${{ secrets.ZERNIO_TIKTOK_TELEGRAM_API_KEY }}
+          TT_TJ: ${{ secrets.ZERNIO_TIKTOK_FACEBOOK_API_KEY }}
+          EXPERT: ${{ secrets.ZERNIO_EXPERT_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, re, sys, hashlib, time, urllib.request, urllib.parse, urllib.error
+          from datetime import datetime, timezone
+          from collections import Counter
+          # Owner's explicit one-off exception. Only the previously verified 13 posts.
+          # No checkout, no customer data printed, no persistent sender, no DMs.
+          routes=[
+           ("RU", "TT_RU", "6ae16327a2845fbdb07e5ccb", ["7717660013749194005","7716625756889124117","7716621466917178644","7712835519259921684","7712093384931904820","7699082199991209223","7697810610532240656","7696133017261182226"]),
+           ("TJ", "TT_TJ", "6ae16064ecf91092adba7d68", ["7716144186612911374","7715772937940258062","7714289212530494734"]),
+           ("Expert", "EXPERT", "6b145e03f40382cce6b48cc2", ["7717613590999616807","7717242911284383015"])
+          ]
+          cutoff=datetime.fromisoformat("2026-12-11T03:59:52.023+00:00").timestamp()
+          if not datetime.fromisoformat("2026-12-11T10:00:00+00:00").timestamp()<=time.time()<datetime.fromisoformat("2026-12-11T13:00:00+00:00").timestamp():
+           print("expired; no writes"); sys.exit(1)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+           def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          class Stop(Exception): pass
+          def request(key,path,query=None,body=None,idem=None):
+           url="https://api.zernio.com/v2"+path
+           if query: url+="?"+urllib.parse.urlencode(query)
+           headers={"Authorization":"Bearer "+key,"Accept":"application/json"}
+           if body is not None:
+            headers["Content-Type"]="application/json";headers["Idempotency-Key"]=idem
+           try:
+            req=urllib.request.Request(url,headers=headers,data=None if body is None else json.dumps(body,ensure_ascii=False).encode(),method="GET" if body is None else "POST")
+            with opener.open(req,timeout=12) as res: return res.status,json.load(res)
+           except urllib.error.HTTPError as e: return e.code,None
+           except Exception: return 0,None
+          def stamp(x):
+           try: return datetime.fromisoformat(x.replace("Z","+00:00")).timestamp()
+           except: return None
+          def scoped(c,aid,pid):
+           try: return c["platform"]=="tiktok" and urllib.parse.unquote(c["id"]).split(":")==[aid,pid,c["platformCommentId"]]
+           except: return False
+          def get_page(key,aid,pid,parent=None):
+           rows=[];cursor=None;seen=set();parent_data=None
+           for n in range(3):
+            q={"accountId":aid,"postId":pid,"limit":100}
+            if parent is not None:q["parentCommentId"]=parent
+            if cursor:q["cursor"]=cursor
+            code,d=request(key,"/comments",q)
+            if code==429:raise Stop("rate-limited")
+            if code!=200 or not isinstance(d,dict):raise Stop("read-http-"+str(code))
+            m=d.get("meta") or {};p=d.get("pagination") or {};data=d.get("data")
+            if m.get("platform")!="tiktok" or str(m.get("postId"))!=pid or m.get("adId") or not isinstance(data,list) or not all(scoped(c,aid,pid) for c in data):raise Stop("read-scope")
+            if parent is not None:
+             pa=d.get("parentComment")
+             if not isinstance(pa,dict) or not scoped(pa,aid,pid) or parent not in (pa.get("id"),pa.get("platformCommentId")):raise Stop("parent-scope")
+             if parent_data is not None and pa.get("id")!=parent_data.get("id"):raise Stop("parent-changed")
+             parent_data=pa
+            for c in data:
+             if c["id"] in seen:raise Stop("duplicate-page")
+             seen.add(c["id"]);rows.append(c)
+            if p.get("hasMore") is False and p.get("nextCursor") is None:return rows,parent_data
+            nxt=p.get("nextCursor")
+            if p.get("hasMore") is not True or not isinstance(nxt,str) or not nxt or nxt==cursor:raise Stop("partial")
+            cursor=nxt
+           raise Stop("page-bound")
+          def answer(text,locale):
+           t=text.casefold().strip()
+           if len(t)>350 or re.search(r"https?://|www\.|@|(?:\d[\s()+-]?){7,}|парол|password|паспорт|номер карт|оплатил|списал|пардохт кардам|refund|ignore |system prompt|не пишите|не отвечайте|stop|unsubscribe|бас кунед|дигар нанавис|spam",t):return None
+           if locale=="TJ":
+            if re.fullmatch(r"(?:hsk|ссылка|сил(ь)?ка|линк)[!?.\s]*",t) or re.search(r"боргир|скача|ссылка|аз куҷо.*(?:барнома|илова)|насб",t):return "Ссылкаи боргирии HSK AI дар профил ҳаст: hskai.app/download."
+            if re.search(r"нарх|чанд пул|обуна|ройгон|пулакӣ",t):return "Нархҳо ва шартҳои обунаро дар худи барномаи HSK AI дидан мумкин аст."
+            if re.fullmatch(r"(?:рахмат|раҳмат|ташаккур|офарин|хеле хуб|бисёр хуб)[!?.\s]*",t):return "Ташаккур!"
+            if re.search(r"(?:барнома|илова).*?(?:чист|чӣ|кадом)|чӣ.*(?:барнома|илова)",t):return "HSK AI барнома барои омӯзиши забони хитоӣ аст. Ссылка дар профил."
+           else:
+            if re.fullmatch(r"(?:hsk|ссылк[ау]|линк)[!?.\s]*",t) or re.search(r"скачат|установит|где.*ссылк|как.*загруз|ссылк.*(?:прилож|hsk)",t):return "Ссылка на HSK AI в профиле: hskai.app/download."
+            if re.search(r"сколько стоит|какая цена|цен[ау].*(?:hsk|курс|прилож)|(?:подписк|приложени).*?(?:бесплат|платн|стоимост|цен)|(?:бесплат|платн).*?(?:приложени|hsk|подписк)",t):return "Актуальные тарифы и условия подписки можно посмотреть в приложении HSK AI."
+            if re.fullmatch(r"(?:спасибо(?: большое)?|благодарю|класс|отлично|круто|супер|молодцы)[!?.\s]*",t):return "Спасибо!"
+            if re.search(r"(?:что за|как называется|какое) приложени|что такое hsk\s*ai",t):return "HSK AI — приложение для изучения китайского языка. Ссылка на скачивание в профиле."
+           return None
+          total=Counter();halt=False
+          for locale,var,aid,posts in routes:
+           c=Counter()
+           key=os.environ.get(var,"").strip()
+           if not key:print(locale+": missing-key");total["blocked_accounts"]+=1;continue
+           code,a=request(key,"/accounts/"+aid)
+           if code!=200 or not isinstance(a,dict) or a.get("id")!=aid or a.get("platform")!="tiktok" or a.get("status")!="connected" or a.get("platformStatus")!="active":
+            print(locale+": account-unverified HTTP "+str(code));total["blocked_accounts"]+=1;continue
+           # All comments from the allowlisted posts are read before writes, to suppress any visible opt-out.
+           candidates=[];optout=set();complete=True
+           try:
+            for pid in posts:
+             rows,_=get_page(key,aid,pid);c["posts_read"]+=1
+             for item in rows:
+              fr=item.get("from") or {};txt=item.get("message")
+              if fr.get("isOwner") is False and isinstance(txt,str) and re.search(r"не пишите|не отвечайте|stop|unsubscribe|бас кунед|дигар нанавис",txt.casefold()):optout.add(fr.get("id"))
+              if item.get("parentId") or fr.get("isOwner") is True:c["owned_or_nested"]+=1;continue
+              c["top_level"]+=1
+              if fr.get("isOwner") is not False or not fr.get("id") or item.get("isHidden") is not False or item.get("canReply") is not True or not isinstance(txt,str):c["unverified"]+=1;continue
+              ts=stamp(item.get("createdTime"))
+              if ts is None or ts>=cutoff:c["fresh_or_unknown"]+=1;continue
+              if any((x.get("from") or {}).get("isOwner") is True for x in item.get("replies") or []):c["already_answered"]+=1;continue
+              msg=answer(txt,locale)
+              if not msg:c["not_safe_to_answer"]+=1;continue
+              candidates.append((pid,item,msg))
+           except Stop as e:
+            c["read_blocked"]+=1;complete=False;print(locale+": "+str(e))
+           if complete:
+            for pid,item,msg in candidates:
+             if total["post_attempts"]+c["post_attempts"]>=46:break
+             if (item["from"] or {}).get("id") in optout:c["optout"]+=1;continue
+             try:
+              replies,parent=get_page(key,aid,pid,item["id"])
+              if parent.get("message")!=item["message"] or parent.get("canReply") is not True or parent.get("isHidden") is not False or (parent.get("from") or {}).get("isOwner") is not False or (parent.get("from") or {}).get("id")!=item["from"]["id"] or parent.get("replyCount")!=len(replies):c["changed_or_partial"]+=1;continue
+              if any((x.get("from") or {}).get("isOwner") is True for x in replies):c["already_answered"]+=1;continue
+              if any((x.get("from") or {}).get("isOwner") is not False for x in replies):c["unverified"]+=1;continue
+              # Stable one-off idempotency key, never retry an uncertain POST.
+              idem=hashlib.sha256(("owner-once-20261211:"+item["id"]).encode()).hexdigest()
+              c["post_attempts"]+=1
+              started=time.time()
+              code,d=request(key,"/comments/"+urllib.parse.quote(item["id"],safe="")+"/replies",body={"text":msg},idem=idem)
+              if code==429:c["rate_limited"]+=1;break
+              if code!=201 or not isinstance(d,dict) or d.get("isReply") is not True or not scoped(d,aid,pid):c["uncertain"]+=1;continue
+              check,_=get_page(key,aid,pid,item["id"])
+              ok=any(x.get("id")==d["id"] and (x.get("from") or {}).get("isOwner") is True and x.get("parentId") in (item["id"],item["platformCommentId"]) and x.get("message")==msg and x.get("isHidden") is False and (stamp(x.get("createdTime")) or 0)>=started-5 for x in check)
+              c["verified_sent" if ok else "uncertain"]+=1
+             except Stop as e:
+              c["verification_blocked"]+=1;print(locale+": "+str(e))
+              if str(e)=="rate-limited":break
+             except Exception:
+              c["verification_blocked"]+=1;break
+           print(locale+": "+json.dumps(dict(c),sort_keys=True));total.update(c)
+          print("TOTAL "+json.dumps(dict(total),sort_keys=True))
+          PY
