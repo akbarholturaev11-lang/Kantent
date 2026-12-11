@@ -467,7 +467,7 @@ async function finishFromPublishRun({ data, state, localStatePath, requestId, te
       receipt.accountId !== data.accountId || receipt.language !== data.language ||
       receipt.platform !== data.platform || (data.coverSha256 && receipt.coverSha256 !== data.coverSha256) ||
       !/^[a-f0-9]{24}$/.test(receipt.postId??"")||receipt.zernioPostId!==receipt.postId||
-      receipt.approvalConfirmed!==true||receipt.resultVerifiedBy!=="Zernio GET /v1/posts/{id}"||
+      receipt.approvalConfirmed!==true||!["Zernio GET /v1/posts/{id}","Zernio GET /v2/posts/{id}"].includes(receipt.resultVerifiedBy)||
       receipt.episodeId!==data.episodeId||receipt.approvedMode!==data.mode||
       (receipt.approvedSchedule??"")!==data.scheduledFor||
       receipt.approvedCaptionSha256!==data.approvedCaptionSha256||
@@ -475,7 +475,7 @@ async function finishFromPublishRun({ data, state, localStatePath, requestId, te
     throw Error("Zernio audit receipt does not match this local video request.");
   if(data.contentVersionId){
     assertSamePublicationVersion(receipt,data);
-    if(receipt.contentHash!==data.contentHash||receipt.approvalConfirmed!==true||receipt.resultVerifiedBy!=="Zernio GET /v1/posts/{id}"||
+    if(receipt.contentHash!==data.contentHash||receipt.approvalConfirmed!==true||!["Zernio GET /v1/posts/{id}","Zernio GET /v2/posts/{id}"].includes(receipt.resultVerifiedBy)||
        (data.approvedIntentSha256&&(receipt.targetVerified!==true||receipt.scheduleVerified!==true||receipt.approvedIntentSha256!==data.approvedIntentSha256)))
       throw Error("CTA-free receipt lacks exact provider readback identity");
   }

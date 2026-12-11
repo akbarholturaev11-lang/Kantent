@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import {routes,resolveKey,probe,summarizePage,getJson} from "./social-inbox-probe.mjs";
 
 const route={language:"ru",platform:"instagram",account:"@example",verifiedAccountId:"aaaaaaaaaaaaaaaaaaaaaaaa",credentialGroup:"ru-primary"};
-const account={id:route.verifiedAccountId,platform:"instagram",username:"example",status:"connected"};
+const account={id:route.verifiedAccountId,platform:"instagram",username:"example",status:"connected",platformStatus:"active"};
 const env={ZERNIO_RU_API_KEY:"test-secret"};
-const page={data:[{accountId:route.verifiedAccountId,message:"private-data"}],meta:{accountsQueried:1,accountsFailed:0},pagination:{hasMore:true}};
+const page={data:[{accountId:route.verifiedAccountId,platform:"instagram",message:"private-data"}],meta:{accountsQueried:1,accountsFailed:0,failedAccounts:[]},pagination:{hasMore:true}};
 const response=d=>({ok:true,json:async()=>d});
 
 test("canonical routes including UZ have distinct IDs",()=>{
@@ -19,32 +19,32 @@ test("no cross-group fallback or conflicting keys",()=>{
   assert.equal(resolveKey("ru-primary",{...env,ZERNIO_API_KEY:"different"}).status,"conflicting-keys");
 });
 test("zero queried or skipped is not successful",()=>{
-  for(const meta of [{accountsQueried:0,accountsFailed:0},{accountsQueried:1,accountsFailed:0,accountsSkipped:[{}]},{accountsQueried:1,accountsFailed:1}]){
+  for(const meta of [{accountsQueried:0,accountsFailed:0,failedAccounts:[]},{accountsQueried:1,accountsFailed:0,failedAccounts:[],accountsSkipped:[{}]},{accountsQueried:1,accountsFailed:1,failedAccounts:[{}]}]){
     assert.equal(summarizePage({status:"ok",data:{...page,meta}},route.verifiedAccountId).status,"coverage-unverified");
   }
 });
 test("mismatched account is blocked",async()=>{
-  let calls=0;const result=await probe(route,env,async()=>{calls++;return response({accounts:[{...account,username:"other"}]})});
+  let calls=0;const result=await probe(route,env,async()=>{calls++;return response({...account,username:"other"})});
   assert.equal(result.status,"account-unverified");assert.equal(calls,1);
 });
 test("all calls GET and output excludes message and secret",async()=>{
   const calls=[];const result=await probe(route,env,async(url,opts)=>{
-    calls.push(url.pathname);assert.equal(opts.method,"GET");assert.equal(opts.redirect,"error");
-    return response(url.pathname.endsWith("/accounts")?{accounts:[account]}:page);
+    calls.push(url.pathname);assert.equal(url.origin,"https://api.zernio.com");assert.equal(opts.method,"GET");assert.equal(opts.redirect,"error");
+    return response(url.pathname.includes("/accounts/")?account:page);
   });
-  assert.equal(calls.length,3);assert.equal(result.status,"sample-ok");
+  assert.deepEqual(calls,["/v2/accounts/"+route.verifiedAccountId,"/v2/comments/posts","/v2/conversations"]);assert.equal(result.status,"sample-ok");
   assert.equal(result.comments.sampleCount,1);assert.equal(result.comments.hasMore,true);
   assert.ok(!JSON.stringify(result).includes("private-data"));assert.ok(!JSON.stringify(result).includes("test-secret"));
 });
 test("public-only platforms never query conversations",async()=>{
   let calls=0;const result=await probe({...route,platform:"youtube"},env,async(url)=>{
-    calls++;return response(url.pathname.endsWith("/accounts")?{accounts:[{...account,platform:"youtube"}]}:page);
+    calls++;return response(url.pathname.includes("/accounts/")?{...account,platform:"youtube"}:{...page,data:[{...page.data[0],platform:"youtube"}]});
   });
   assert.equal(calls,2);assert.equal(result.dm.status,"not-supported");
 });
 test("rate limit blocks DM call",async()=>{
   let calls=0;const result=await probe(route,env,async(url)=>{
-    calls++;return url.pathname.endsWith("/accounts")?response({accounts:[account]}):{ok:false,status:429};
+    calls++;return url.pathname.includes("/accounts/")?response(account):{ok:false,status:429};
   });
   assert.equal(calls,2);assert.equal(result.dm.status,"rate-limited");
 });

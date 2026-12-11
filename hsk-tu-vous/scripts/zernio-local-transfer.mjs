@@ -130,6 +130,7 @@ export function decryptTicket(envelope, privateKeyPem) {
 function ticketMacFields(meta, mediaUrl, coverUrl) {
   return {
     schemaVersion: meta.schemaVersion,
+    ...(meta.apiVersion!==undefined?{apiVersion:meta.apiVersion,videoUploadId:meta.videoUploadId,coverUploadId:meta.coverUploadId}:{}),
     requestId: meta.requestId,
     ticketRunId: meta.ticketRunId,
     sourceCommit: meta.sourceCommit,
@@ -170,6 +171,7 @@ export function ticketMacMatches(meta, mediaUrl, connectionKey, coverUrl) {
 export function buildLocalTicketMetadata(fields) {
   const meta = {
     schemaVersion: CODEX_LOCAL_TICKET_SCHEMA,
+    ...(fields.apiVersion!==undefined?{apiVersion:fields.apiVersion,videoUploadId:fields.videoUploadId,coverUploadId:fields.coverUploadId}:{}),
     requestId: safeRequestId(fields.requestId),
     ticketRunId: String(fields.ticketRunId),
     sourceCommit: String(fields.sourceCommit),

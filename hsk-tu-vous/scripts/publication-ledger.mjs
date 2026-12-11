@@ -203,7 +203,7 @@ export function connectedPublicationReceipt({result,target,approval,exported,con
   const failedWithoutPost=result.status==="failed"&&!postId;
   const approvedAt=approval.approvedAt,verifiedAt=result.verifiedAt;
   if(!failedWithoutPost&&(!/^[a-f0-9]{24}$/.test(postId??"")||
-    !["Zernio posts_get","Zernio GET /v1/posts/{id}"].includes(result.resultVerifiedBy)||
+    !["Zernio posts_get","Zernio GET /v1/posts/{id}","Zernio GET /v2/posts/{id}"].includes(result.resultVerifiedBy)||
     !Number.isFinite(Date.parse(verifiedAt))||!Number.isFinite(Date.parse(approvedAt))||
     Date.parse(verifiedAt)<Date.parse(approvedAt)||Date.parse(verifiedAt)>now+60000))
     throw Error("Record actual Zernio GET evidence and its verification time, not an inferred create result");

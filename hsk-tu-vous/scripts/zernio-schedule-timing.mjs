@@ -3,6 +3,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { zernioRoute, zernioTargetAccount } from "./video-credentials.mjs";
 
+import {publicationVersion,publicationApiRoot} from "./zernio-v2-publication.mjs";
+import {readV2PostMetrics} from "./zernio-v2-analytics.mjs";
+
 const API_ROOT = "https://zernio.com/api/v1";
 const PROJECT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LANGUAGE = process.env.ZERNIO_TIME_LANGUAGE ?? "ru";
@@ -65,8 +68,9 @@ function extractSlots(payload) {
   return Array.isArray(body?.slots) ? body.slots : [];
 }
 
-async function getJson(route, token) {
-  const response = await fetch(API_ROOT + route, {
+async function getJson(route, token, root=API_ROOT) {
+  const response = await fetch(root + route, {
+    redirect: "error",
     headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
     signal: AbortSignal.timeout(25_000),
   });
@@ -78,7 +82,8 @@ async function getJson(route, token) {
   }
 }
 
-async function getRecentAnalytics(token, accountId, platform, fromDate, toDate) {
+async function getRecentAnalytics(token, accountId, platform, fromDate, toDate,version="v1") {
+  if(version==="v2")return readV2PostMetrics(route=>getJson(route,token,publicationApiRoot(version)),{accountId,platform,fromDate,toDate,maxPages:MAX_PAGES});
   const rows = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
     const query = new URLSearchParams({
@@ -114,7 +119,7 @@ function analyticsSummary(rows) {
   const published = rows.map(row => row.publishedAt ?? row.platformAnalytics?.[0]?.publishedAt)
     .filter(value => typeof value === "string" && Number.isFinite(Date.parse(value)))
     .sort((a, b) => Date.parse(b) - Date.parse(a));
-  const updated = rows.map(row => row.analytics?.lastUpdated ?? row.lastUpdated ??
+  const updated = rows.map(row => row.lastSyncedAt ?? row.analytics?.lastUpdated ?? row.lastUpdated ??
       row.platformAnalytics?.[0]?.analytics?.lastUpdated)
     .filter(value => typeof value === "string" && Number.isFinite(Date.parse(value)))
     .sort((a, b) => Date.parse(b) - Date.parse(a));
@@ -225,6 +230,7 @@ async function main() {
   if (!timezone) throw Error("Calendar timezone is missing.");
   const target = zernioTargetAccount(LANGUAGE, PLATFORM);
   const route = zernioRoute(LANGUAGE, process.env, PLATFORM);
+  const version=publicationVersion(process.env);
   const now = new Date();
   const toDate = formatDate(now);
   const from = new Date(now);
@@ -234,7 +240,7 @@ async function main() {
 
   const bestTimeResult = await readSafely(() => getJson(`/analytics/best-time?${query}`, route.secret));
   const analyticsResult = await readSafely(() =>
-    getRecentAnalytics(route.secret, target.accountId, PLATFORM, fromDate, toDate));
+    getRecentAnalytics(route.secret, target.accountId, PLATFORM, fromDate, toDate,version));
   const onlineResult = PLATFORM === "instagram"
     ? await readSafely(() =>
       getJson(`/analytics/instagram/online-followers?accountId=${encodeURIComponent(target.accountId)}`, route.secret))
@@ -256,7 +262,8 @@ async function main() {
     analytics: {
       status: analyticsResult.error ? "unavailable" : "ok",
       ...(analyticsResult.error ? { error: analyticsResult.error } : {}),
-      ...analyticsSummary(recentRows),
+      source: version==="v2"?"Zernio GET /v2/metrics/posts":"Zernio GET /v1/analytics",
+      ...(analyticsResult.error?{postCount:null,syncedPostCount:null,syncStatusKnownPostCount:null,syncStatusCounts:null,latestPublishedAt:null,latestMetricUpdatedAt:null}:analyticsSummary(recentRows)),
     },
     bestTime: {
       source: "Zernio GET /v1/analytics/best-time",

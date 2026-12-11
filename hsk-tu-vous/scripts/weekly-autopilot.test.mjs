@@ -164,7 +164,7 @@ test("active shared weekly lesson uses one MP4 and two exact approval targets; n
 });
 
 test("weekPlan surfaces independent RU/TG readiness, STT routing, live-event cover and 4th-format preview-required policy",()=>{
- const plan=weekPlan({weekStart:"2026-12-07"});
+ const plan=weekPlan({weekStart:"2026-12-07",now:new Date("2026-12-07T00:00:00Z")});
  assert.equal(plan.independentLanguages,true);
  assert.equal(plan.stt.tg,"gemini");
  assert.ok(["whisper","gemini"].includes(plan.stt.ru));
@@ -190,4 +190,6 @@ test("weekPlan surfaces independent RU/TG readiness, STT routing, live-event cov
  const proposalTargets=(plan.expert?.proposals??[]).flatMap(p=>p.targets??[]);
  assert.ok(proposalTargets.length>0);
  assert.ok(proposalTargets.every(t=>t.language==="ru"));
+ const elapsed=weekPlan({weekStart:"2026-12-07",now:new Date("2026-12-14T00:00:00Z")});
+ assert.equal((elapsed.expert?.proposals??[]).flatMap(p=>p.targets??[]).length,0,"elapsed dates never generate Expert proposals");
 });
