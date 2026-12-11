@@ -139,12 +139,16 @@ jobs:
               plan=b.get("plan",{}) if isinstance(b,dict) else {}
               st=b.get("status",{}) if isinstance(b,dict) else {}
               aligned=isinstance(bp,dict) and stamp(bp.get("start"))==month_start and stamp(bp.get("end"))==month_end
+              # Metronome may begin a new team\u0027s first billing period mid-month. The actual current-period meter is authoritative for that team; require the same monthly reset boundary.
+              period_start=stamp(bp.get("start")) if isinstance(bp,dict) else None
+              period_end=stamp(bp.get("end")) if isinstance(bp,dict) else None
+              current_month_cycle=isinstance(b,dict) and b.get("billingSystem")=="metronome" and period_start is not None and month_start<=period_start<=started and period_end==month_end
               access=isinstance(st,dict) and st.get("hasAccess") is True and st.get("suspended") is False
               metered=isinstance(plan,dict) and plan.get("usageBased") is True
-              valid=us=="ok" and bs=="ok" and group in auth_groups and isinstance(u,dict) and u.get("usageBased") is True and type(count) is int and aligned and access and metered
+              valid=us=="ok" and bs=="ok" and group in auth_groups and isinstance(u,dict) and u.get("usageBased") is True and type(count) is int and current_month_cycle and access and metered
               if valid:counts[group]=count
-              print(group+": billing "+json.dumps({"status":bs,"calendarMonthAligned":aligned,"access":access,"usageBased":metered,"complete":valid,"periodStart":stamp(bp.get("start")).isoformat() if isinstance(bp,dict) and stamp(bp.get("start")) else None,"periodEnd":stamp(bp.get("end")).isoformat() if isinstance(bp,dict) and stamp(bp.get("end")) else None,"billingSystem":b.get("billingSystem") if isinstance(b,dict) and b.get("billingSystem") in ("metronome","stripe","shopify") else None}))
-              if not aligned and bs=="ok" and us=="ok":
+              print(group+": billing "+json.dumps({"status":bs,"calendarMonthAligned":aligned,"currentMonthBillingCycle":current_month_cycle,"access":access,"usageBased":metered,"complete":valid,"periodStart":stamp(bp.get("start")).isoformat() if isinstance(bp,dict) and stamp(bp.get("start")) else None,"periodEnd":stamp(bp.get("end")).isoformat() if isinstance(bp,dict) and stamp(bp.get("end")) else None,"billingSystem":b.get("billingSystem") if isinstance(b,dict) and b.get("billingSystem") in ("metronome","stripe","shopify") else None}))
+              if not current_month_cycle and bs=="ok" and us=="ok":
                   m,ms=get("usage/messages",{"fromDate":month_start.date().isoformat(),"toDate":min(month_end.date(),started.date().fromordinal(started.date().toordinal()+1)).isoformat()},key)
                   totals=m.get("totals",{}) if isinstance(m,dict) else {}
                   print(group+": calendar-message-diagnostic "+json.dumps({"status":ms,"fromDate":m.get("fromDate") if isinstance(m,dict) else None,"toDate":m.get("toDate") if isinstance(m,dict) else None,"sent":totals.get("sent") if isinstance(totals,dict) and type(totals.get("sent")) is int and totals["sent"]>=0 else None,"received":totals.get("received") if isinstance(totals,dict) and type(totals.get("received")) is int and totals["received"]>=0 else None,"unfiltered":isinstance(m,dict) and m.get("profileId") is None and m.get("groupBy") is None}))
