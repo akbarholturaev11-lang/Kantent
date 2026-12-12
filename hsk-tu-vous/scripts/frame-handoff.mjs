@@ -7,6 +7,7 @@ import {execFileSync} from "node:child_process";
 import {framePrompt,validateArtManifest} from "./generate-lesson-art.mjs";
 import {reviewLessonArt} from "./review-lesson-art.mjs";
 import {addCalendarDays,calendarWeekday} from "./content-schedule.mjs";
+import {configuredLanguages} from "./language-context.mjs";
 import {liveEventActive,liveEventPolicy} from "./live-event-plan.mjs";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
@@ -42,7 +43,11 @@ async function protectedContent(root,id){
  const old=await maybe(path.join(root,"content","published-posts.json"));
  if(old&&(!Array.isArray(old.records)))throw Error("Invalid published-posts registry.");
  if(old?.records.some(r=>r.episodeId===id))return true;
- for(const base of [path.join(root,"review",id),path.join(root,"review",id,"tg"),path.join(root,"review","promos",id,"ru"),path.join(root,"review","promos",id,"tg")]){
+ const reviewPaths=configuredLanguages().flatMap(l=>[
+   path.join(root,"review",id,...(l==="ru"?[]:[l])),
+   path.join(root,"review","promos",id,l),
+ ]);
+ for(const base of reviewPaths){
   if(await maybe(path.join(base,"approval.json")))return true;
   if(await maybe(path.join(base,"publications.json")))return true;
   const status=await maybe(path.join(base,"status.json"));

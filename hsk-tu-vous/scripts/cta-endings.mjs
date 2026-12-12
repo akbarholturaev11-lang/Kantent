@@ -37,8 +37,8 @@ export function ctaFreeEpisode(episode) {
 }
 
 const isText = (value) => typeof value === "string" && value.trim().length > 0;
-const FOLLOW = /подпиш|обуна\s+шав/iu;
-const DIRECT_RESPONSE = /скача|ссылк|профил|боргир|пайванд/iu;
+const FOLLOW = /подпиш|обуна\s+шав|obuna\s+bo['‘’ʻʼ]?l/iu;
+const DIRECT_RESPONSE = /скача|ссылк|профил|боргир|пайванд|yuklab\s+ol|havola|profil|sahifa/iu;
 
 export function validateCtaEndings(lab) {
   const config = lab?.contentTypeEndings;

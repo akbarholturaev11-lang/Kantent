@@ -1,3 +1,4 @@
+import {configuredLanguages} from "./language-context.mjs";
 import {publicationVersionFields} from "./expert-publication.mjs";
 import {
   constants, createCipheriv, createDecipheriv, createHash, createHmac,
@@ -129,6 +130,7 @@ export function decryptTicket(envelope, privateKeyPem) {
 function ticketMacFields(meta, mediaUrl, coverUrl) {
   return {
     schemaVersion: meta.schemaVersion,
+    ...(meta.apiVersion!==undefined?{apiVersion:meta.apiVersion,videoUploadId:meta.videoUploadId,coverUploadId:meta.coverUploadId}:{}),
     requestId: meta.requestId,
     ticketRunId: meta.ticketRunId,
     sourceCommit: meta.sourceCommit,
@@ -169,6 +171,7 @@ export function ticketMacMatches(meta, mediaUrl, connectionKey, coverUrl) {
 export function buildLocalTicketMetadata(fields) {
   const meta = {
     schemaVersion: CODEX_LOCAL_TICKET_SCHEMA,
+    ...(fields.apiVersion!==undefined?{apiVersion:fields.apiVersion,videoUploadId:fields.videoUploadId,coverUploadId:fields.coverUploadId}:{}),
     requestId: safeRequestId(fields.requestId),
     ticketRunId: String(fields.ticketRunId),
     sourceCommit: String(fields.sourceCommit),
@@ -193,7 +196,7 @@ export function buildLocalTicketMetadata(fields) {
   };
   if (!/^[1-9]\d{6,15}$/.test(meta.ticketRunId) || !/^[0-9a-f]{40}$/.test(meta.sourceCommit) ||
       !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(meta.episodeId) ||
-      !["ru", "tg"].includes(meta.language) ||
+      !configuredLanguages().includes(meta.language) ||
       !["instagram", "youtube", "tiktok", "facebook", "threads"].includes(meta.platform) ||
       (meta.platform==="threads"&&meta.language!=="ru") ||
       !/^[a-f0-9]{24}$/.test(meta.accountId) || !isSha256(meta.videoSha256) ||

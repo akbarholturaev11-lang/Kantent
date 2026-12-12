@@ -4,12 +4,13 @@ import {createHash} from "node:crypto";
 import {resolveExpertCandidate,requireExpertVoiceReview} from "./expert-voice.mjs";
 import {assertReusableVoiceMetadata} from "./voice-language.mjs";
 import {parseWordCaptions} from "./word-caption-parser.mjs";
+import {readLanguages} from "./language-context.mjs";
 const ID=/^expert-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const TAKE=/^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z$/;
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const nonempty=x=>typeof x==="string"&&x.trim().length>0;
 export function recordExpertVoiceChoice(current,language,input) {
-  const locale={ru:"ru-RU",tg:"tg-TJ"}[language];
+  const locale=readLanguages().languages[language]?.languageCode;
   if(!locale||current?.scope!=="expert"||current.locale!==locale||!["unselected","reference-received","selected-unverified"].includes(current.status)||!nonempty(input.ownerWording))throw Error("Expert voice choice requires an explicit owner decision; an authorized or approved take cannot be replaced here");
   const next={schemaVersion:1,scope:"expert",locale,ownerDecision:input.ownerWording};
   if(input.reference&&!input.voiceName&&!input.provider&&!input.ttsModel)return {...next,status:"reference-received",reference:input.reference};
@@ -24,10 +25,10 @@ export function authorizeExpertAudition(choice,primary,language,episodeId,policy
 }
 export async function verifyExpertAudition({projectRoot,profile,episode,language}){
   const id=profile.sampleEpisodeId,root=path.resolve(projectRoot);
-  if(({ru:"ru-RU",tg:"tg-TJ"})[language]!==profile.locale||!ID.test(id)||episode?.id!==id||episode.kind!=="expert"||episode.voiceProfileId!==profile.profileId||episode.languageCode!==profile.locale||episode.voiceLocale!==profile.locale||episode.voiceProvider!==profile.provider||episode.captionSource!=="gemini-word-timestamps"||!episode.captions?.length)throw Error("Exact imported Expert audition is required");
+  if(readLanguages().languages[language]?.languageCode!==profile.locale||!ID.test(id)||episode?.id!==id||episode.kind!=="expert"||episode.voiceProfileId!==profile.profileId||episode.languageCode!==profile.locale||episode.voiceLocale!==profile.locale||episode.voiceProvider!==profile.provider||episode.captionSource!=="gemini-word-timestamps"||!episode.captions?.length)throw Error("Exact imported Expert audition is required");
   const narrationHash=hash(episode.scenes.map(s=>s.narration.trim()).join("\n\n")+"\n");
   if(episode.voiceTextHash!==narrationHash)throw Error("Expert audition source changed");
-  const review=path.join(root,"review",id,...(language==="tg"?["tg"]:[])),production=path.join(review,"gemini-production");
+  const review=path.join(root,"review",id,...(language==="ru"?[]:[language])),production=path.join(review,"gemini-production");
   const takes=(await fs.readdir(production,{withFileTypes:true})).filter(x=>x.isDirectory()&&TAKE.test(x.name)).map(x=>x.name);
   const candidates=[];
   for(const take of takes){
@@ -38,14 +39,14 @@ export async function verifyExpertAudition({projectRoot,profile,episode,language
     try{
       const metadata=JSON.parse(await fs.readFile(metadataPath,"utf8"));
       assertReusableVoiceMetadata(metadata,profile);
-      const allowedSttTransport=(metadata,profile,language)=>metadata.transcriptionTransport===profile.transport||(language==="ru"&&metadata.transcriptionTransport==="whisper");
+      const allowedSttTransport=(metadata,profile,language)=>metadata.transcriptionTransport===profile.transport||(["ru","uz"].includes(language)&&metadata.transcriptionTransport==="whisper");
 if(metadata.production!==true||metadata.episodeId!==id||metadata.platform||metadata.episodeNarrationHash!==narrationHash||metadata.apiTransport!==profile.transport||metadata.ttsTransport!==profile.transport||!allowedSttTransport(metadata,profile,language)||!["ready-for-owner-audition","imported","ready-for-import"].includes(metadata.status)||metadata.transcriptMismatchCount||metadata.transcriptionUploadDeleted===false||metadata.captionWordCount!==episode.captions.length)continue;
       const [bytes,vtt,importedVtt]=await Promise.all([fs.readFile(audio),fs.readFile(captions),fs.readFile(path.join(review,"gemini-word-timestamps.vtt"))]);
       const audioSha256=hash(bytes),captionsSha256=hash(vtt);
       if(!bytes.length||!vtt.length||metadata.mp3Sha256!==audioSha256||episode.audioSha256!==audioSha256||hash(importedVtt)!==captionsSha256||(metadata.captionsSha256&&metadata.captionsSha256!==captionsSha256))continue;
       const comparable=cues=>cues.map(({text,startMs,endMs})=>({text,startMs,endMs}));
       if(JSON.stringify(comparable(parseWordCaptions(vtt.toString("utf8"))))!==JSON.stringify(comparable(episode.captions)))continue;
-      const expectedAudio=language==="tg"?"generated/tg/"+id+"/voice.mp3":"generated/"+id+"/voice.mp3";
+      const expectedAudio=language==="ru"?"generated/"+id+"/voice.mp3":"generated/"+language+"/"+id+"/voice.mp3";
       if(episode.audioSrc!==expectedAudio||hash(await fs.readFile(path.join(root,"public",expectedAudio)))!==audioSha256)continue;
       if(profile.status==="approved"&&(profile.approval?.audioSha256!==audioSha256||profile.approval?.captionsSha256!==captionsSha256))continue;
       candidates.push({sampleAudio:relativeAudio,sampleCaptions:relativeCaptions,metadataPath:path.relative(root,metadataPath),audioSha256,captionsSha256});

@@ -1,11 +1,19 @@
-name: Isolated scene-review MP4 from archived one-take RU/TJ
+name: Isolated scene-review MP4 (synthetic CI; archived RU/TJ manual)
 
 on:
   pull_request:
     paths:
       - '.github/workflows/scene-review-one-take.yml'
       - 'hsk-tu-vous/scripts/render-one-take-scene-review.py'
+      - 'hsk-tu-vous/scripts/test-one-take-scene-review.py'
+      - 'hsk-tu-vous/content/visual-system.json'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Synthetic smoke (default) or historical archived voice (fails if unavailable)
+        type: choice
+        options: [synthetic, archived]
+        default: synthetic
 
 permissions:
   contents: read
@@ -13,6 +21,42 @@ permissions:
 
 jobs:
   scene-review:
+    if: github.event_name != 'workflow_dispatch' || inputs.mode != 'archived'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [ru, tg, uz]
+    defaults:
+      run:
+        working-directory: hsk-tu-vous
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local test-only renderer requirements
+        run: |
+          python -m pip install --quiet numpy pillow
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-dejavu-core
+          python -m py_compile scripts/render-one-take-scene-review.py scripts/test-one-take-scene-review.py
+      - name: Validate deterministic synthetic scene MP4 and input rejection (no API)
+        env:
+          LANG_ID: ${{ matrix.language }}
+        run: |
+          python scripts/test-one-take-scene-review.py --language "$LANG_ID" --out-dir /tmp/hsk-scene-review-test
+      - name: Persist synthetic evidence only (never production media)
+        uses: actions/upload-artifact@v4
+        with:
+          name: hskai-synthetic-scene-review-${{ matrix.language }}-${{ github.run_id }}
+          path: /tmp/hsk-scene-review-test
+          retention-days: 7
+          if-no-files-found: error
+
+  archived-voice-review:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'archived'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -80,4 +124,5 @@ jobs:
           retention-days: 7
           if-no-files-found: warn
 
-# Does NOT modify source, approve episode, create word captions or publish.
+# PR smoke is independent of historical artifacts. Archived mode never substitutes a tone.
+# Neither mode modifies source, approves an episode, creates word captions or publishes.

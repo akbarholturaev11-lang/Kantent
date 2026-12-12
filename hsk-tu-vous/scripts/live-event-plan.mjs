@@ -1,3 +1,5 @@
+import {scopedUiCaptureError} from "./ui-capture-path.mjs";
+
 /**
  * Live-event motion ("ovoz = ekrandagi tirik voqea"), owner request 2026-12-07.
  *
@@ -67,7 +69,7 @@ export const LIVE_POINT_TARGETS = ["bottom-left", "bottom-right", "bottom"];
 /** Genuine captures: product screens (promo-captures) and the owner-supplied platform-route screenshots (cta). */
 const GENUINE_CAPTURE = /^(promo-captures|cta)\//u;
 
-const PUNCT = /[«»"“”„'‘’.,!?;:…—–\-()[\]{}？！，。：；、·]/gu;
+const PUNCT = /[«»"“”„'‘’ʻʼ.,!?;:…—–\-()[\]{}？！，。：；、·]/gu;
 const CJK = /[㐀-鿿]/u;
 
 /** Comparable form of a spoken or written token (case, ё, punctuation). */
@@ -167,7 +169,7 @@ export function liveEventActive(episode, policy) {
   return Boolean(date) && date >= policy.effectiveFromDate;
 }
 
-function validateStage(stage, where) {
+function validateStage(stage, where, locale) {
   if (!stage || typeof stage !== "object") throw Error(`${where}: stage is required`);
   const required = LIVE_STAGE_TYPES[stage.type];
   if (!required) throw Error(`${where}: unknown stage type "${stage.type}"`);
@@ -176,6 +178,9 @@ function validateStage(stage, where) {
   if (stage.type === "choice" && !stage.options.includes(stage.answer)) throw Error(`${where}: choice answer must be one of its options`);
   if (stage.type === "screen" && !GENUINE_CAPTURE.test(stage.image)) throw Error(`${where}: a screen must be a genuine capture under public/promo-captures or public/cta`);
   if (stage.type === "phone" && stage.screen && !GENUINE_CAPTURE.test(stage.screen)) throw Error(`${where}: a phone screen must be a genuine capture under public/promo-captures or public/cta`);
+  const capture = stage.type === "screen" ? stage.image : stage.type === "phone" ? stage.screen : null;
+  const captureError = scopedUiCaptureError(capture, locale);
+  if (captureError) throw Error(`${where}: ${captureError}`);
   if (stage.type === "point" && stage.toward && !LIVE_POINT_TARGETS.includes(stage.toward)) throw Error(`${where}: point toward must be one of ${LIVE_POINT_TARGETS.join(", ")}`);
   if (stage.type === "scene") validateScene(stage, where);
 }
@@ -206,21 +211,30 @@ function validateCast(cast, where) {
 }
 
 /** Static checks of one authored event list against the words it is spoken on. */
-function validateEventList(authored, narration, where0, policy, errors) {
+function validateEventList(authored, narration, where0, policy, errors, locale) {
   const moods = Object.keys(policy.moods);
   const words = String(narration ?? "").split(/\s+/u).filter(Boolean).map((text) => ({ text }));
   let cursor = 0;
   authored.forEach((event, index) => {
     const where = `${where0} event ${index + 1}`;
-    try { validateStage(event.stage, where); validateCast(event.cast, where); } catch (error) { errors.push(error.message); }
+    try { validateStage(event.stage, where, locale); validateCast(event.cast, where); } catch (error) { errors.push(error.message); }
     if (event.mood && !moods.includes(event.mood)) errors.push(`${where}: unknown mood "${event.mood}"`);
     if (policy.layout && !headlineFit(String(event.headline ?? "").split(/\s+/u).filter(Boolean), policy.layout))
       errors.push(`${where}: headline is too long to fit ${policy.layout.headlineMaxLines} lines in the safe band; shorten it`);
     const hit = findCue(words, event.cue, cursor, event.occurrence ?? 1);
     if (!hit) { errors.push(`${where}: cue "${event.cue}" is not in the narration order`); return; }
     cursor = hit.end + 1;
-    for (const step of event.steps ?? []) if (!findCue(words, step.cue, hit.start, step.occurrence ?? 1))
-      errors.push(`${where}: step cue "${step.cue}" is not spoken after the event cue`);
+    let stage = event.stage ?? {};
+    for (const step of event.steps ?? []) {
+      if (!findCue(words, step.cue, hit.start, step.occurrence ?? 1))
+        errors.push(`${where}: step cue "${step.cue}" is not spoken after the event cue`);
+      stage = {...stage, ...step.set};
+      // A late screen swap must not bypass the same language/path guard.
+      if (stage.type === "screen" || (stage.type === "phone" && stage.screen)) {
+        try { validateStage(stage, where + " step", locale); }
+        catch (error) { errors.push(error.message); }
+      }
+    }
   });
 }
 
@@ -244,7 +258,7 @@ export function validateLiveEventCover(cover, episode, policy, errors = []) {
     errors.push("cover: badIndex must reference an existing cover.hanzi entry");
   if (cover.mood !== undefined && !Object.keys(policy.moods ?? {}).includes(cover.mood))
     errors.push(`cover: unknown mood "${cover.mood}"`);
-  try { validateStage(cover.stage, "cover"); } catch (error) { errors.push(error.message); }
+  try { validateStage(cover.stage, "cover", episode?.languageCode); } catch (error) { errors.push(error.message); }
   if (cover.cast) {
     try { validateCast(cover.cast, "cover"); } catch (error) { errors.push(error.message); }
   } else if (episode?.kind !== "advertisement") {
@@ -267,7 +281,7 @@ export function validateLiveEventSource(episode, plan, policy, { ctaCopies } = {
   for (const scene of scenes) {
     const authored = plan?.scenes?.[scene.id];
     if (!Array.isArray(authored) || !authored.length) { errors.push(`scene ${scene.id}: no live events`); continue; }
-    validateEventList(authored, scene.narration, `scene ${scene.id}`, policy, errors);
+    validateEventList(authored, scene.narration, `scene ${scene.id}`, policy, errors, episode.languageCode);
   }
   for (const id of Object.keys(plan?.scenes ?? {}))
     if (!scenes.some((scene) => scene.id === id)) errors.push(`plan scene ${id} is not a non-CTA scene of the episode`);
@@ -276,7 +290,7 @@ export function validateLiveEventSource(episode, plan, policy, { ctaCopies } = {
   for (const copy of copies) {
     const entry = ctaEntryFor(plan, copy);
     if (!entry || !Array.isArray(entry.events) || !entry.events.length) { errors.push(`CTA «${copy}»: no live events (the CTA is told in this video's context)`); continue; }
-    validateEventList(entry.events, copy, `CTA «${copy.slice(0, 40)}»`, policy, errors);
+    validateEventList(entry.events, copy, `CTA «${copy.slice(0, 40)}»`, policy, errors, episode.languageCode);
   }
   if (plan?.cta !== undefined && !Array.isArray(plan.cta)) errors.push("cta must be a list of {copy, events}");
   return errors;

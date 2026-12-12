@@ -20,7 +20,7 @@ import {prepareCodexSoundKitTestBrief} from "./codex-soundkit-test.mjs";
 import { suggestSemanticShots } from "./semantic-shot-adviser.mjs";
 import { CTA_PLATFORMS, getPlatformCtaStatus, usesSeparateCtaVoice, sharedPrivateMessageProductionEnabled } from "./platform-cta.mjs";
 import { ctaFreeEpisode } from "./cta-endings.mjs";
-import {enabledVideoPlatforms,expertDuplicateDestination} from "./video-credentials.mjs";
+import {enabledVideoPlatforms, reviewVideoPlatforms, expertDuplicateDestination} from "./video-credentials.mjs";
 import {expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {keepVerifiedCtas} from "./cta-voice-library.mjs";
 import { requirePlatformPackage, requireApprovedPlatformPackages,materializeSharedPrivateMessagePackages } from "./platform-exports.mjs";
@@ -40,7 +40,9 @@ import {recordExpertVoiceChoice,authorizeExpertAudition,verifyExpertAudition,app
 import { verifiedPublishedRecords, confirmedPublishedIds, confirmedPublishedFor } from "./published-evidence.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
 import { hasCurrentImportedVoice } from "./voice-import-state.mjs";
-import { activeLanguage, languageSettings, languageEnvironment, withLanguage, assertEpisodeLanguage } from "./language-context.mjs";
+import { authorizeUzbekPrimarySample } from "./voice-language.mjs";
+import { sha256 } from "./voice-checkpoint.mjs";
+import { activeLanguage, configuredLanguages, languageSettings, languageEnvironment, withLanguage, assertEpisodeLanguage } from "./language-context.mjs";
 import { requestedLanguages, prepareLanguagePackages, prepareInstagramKeywordReview } from "./bilingual-production.mjs";
 import { confirmedPublishedInAllLanguages } from "./published-evidence.mjs";
 import * as z from "zod/v4";
@@ -96,7 +98,7 @@ export const createServer = () => {
       "При написании новых учебных сценариев выбирайте структуру по content/creative-formats.json#storytellingPolicy и задаче ученика, а не по длине: никаких обязательных восьми блоков. Серии планируйте по content/calendar.json#seriesPolicy и content/WORKFLOW.md. Для новой двухчастной серии следуйте content/creative-formats.json#storytellingPolicy.seriesPartPolicy: обе части пишутся как одна связанная история, тизер части 1 подтверждён полной зарегистрированной частью 2, а каждая часть всё равно полностью решает свою учебную задачу; центральный CTA остаётся отдельным. " +
       "Для новых рисунков и действий читайте content/GRAPHIC_SCENES.md. Сценарий и рисунки пишет агент по content/WORKFLOW.md: Calendar Reserve для резерва, вызывающий AI-агент для ручного запроса; не используйте отдельную Gemini-модель сценариста. Используйте kind:graphic и декларативные nodes/tracks, когда готовых объектов недостаточно; автор обязан нарисовать смысловой кадр и привязать его к словам выбранного языка до озвучки. Смена метаданных не считается сменой видимого кадра. " +
       "Перед подготовкой нового HSK-урока читайте content/EDITING_SPEC.md и content/EPISODE_SCHEMA.md. Утверждённый формат выбирается из content/visual-system.json#lessonPresentation. Автор должен заполнить смысловые motionBeats каждой сцены (с visual.illustration и HSK AI cast для уроков с illustratedFormatFromDate; content/EDITING_SPEC.md#illustrated-glass-lesson-format) через update_production_plan до voice/render и зарегистрировать изменившийся CTA-контекст. Пошаговый порядок — runbook в начале content/WORKFLOW.md. Если prepare_today_video вернул action-plan-required, продолжайте планирование самостоятельно по указанным правилам и повторите подготовку после заполнения плана. " +
-      "На команду «Бугунги видеони тайёрла» вызывайте prepare_today_video: по умолчанию (slot='all') он последовательно подготавливает по 1 неопубликованному материалу текущей недели каждого из 4 форматов (`lesson` -> `advertisement` -> парный `series-part` с `endingPolicy:'no-cta'` -> `expert`: RU активен на OpenRouter Fish Audio, TJ на паузе пока unselected) на всех языках из content/languages.json независимо друг от друга (RU приоритетно использует локальный whisper-cli STT, TJ — Gemini STT) и для каждого активного языка создаёт пакеты всех owner-authorized видео-площадок из content/publication-destinations.json (для уроков Instagram/Facebook используют один общий проверенный private-message MP4 с отдельными metadata и approvals; TikTok и RU Threads уроки имеют свои voice/cue packages; серийные части с 2026-12-07 и Expert без CTA). Если на текущую неделю отсутствует какой-то слот (`lesson`, `advertisement`, или пара `series-part`), prepare_today_video вернёт `authoring-required` для этого слота: допишите недостающий слот по content/WORKFLOW.md §1.3 / PROMO_WORKFLOW.md и повторите (для одного ближайшего слота можно передать `slot='primary'`, только для Expert — `slot='expert'`). Если вернулся lesson-art-required (исторические даты до 2026-12-07), Codex сам генерирует кадры по брифу, регистрирует их и проходит review-lesson-art. Если вернулся live-events-required (все 4 формата с 2026-12-07), Codex сам пишет трек живых событий content/live-events/<id>.<ru|tg>.json (включая минималистичную обложку в 1 строку заголовка по EDITING_SPEC.md#video-cover и одно крупное живое событие на каждую сказанную мысль), проходит node scripts/live-event-check.mjs <id> --lang <ru|tg>, затем повторите. Если вернулся live-event-scenes-required, исправьте несоответствия между озвучкой и кадрами по review/<id>/live-event-scenes-brief.md, добавьте недостающие компоненты в общую библиотеку, пройдите live-event-check и повторите. Если вернулся meaning-visuals-required (исторические даты), Codex сам создаёт недостающий компонент смысла по брифу и проходит meaning-visual-check --strict. Явно названную дату обрабатывайте строго. Для чтения, редактирования, регистрации и approval версии указывайте language ru или tg; не подменяйте перевод, аудио или approval другим языком; сбой STT одного языка не останавливает другой. После полного QA покажите один сгруппированный preview всех готовых RU/TJ × платформенных вариантов (включая обложку `cover.jpg`): точное видео, аккаунт, caption/hashtags, настройки/disclosure и собственное предложение времени для каждого аккаунта/площадки. Возьмите свежую статистику и активность из Zernio по процедуре content/WORKFLOW.md; если её не хватает, спросите конкретное решение о времени, не подставляйте общий слот. Один недвусмысленный ответ владельца может подтвердить весь показанный набор; пропущенные или заблокированные варианты не считать одобренными. После этого сохраните точное групповое approval и для локальных пакетов используйте единый content:publish по WORKFLOW §5; он сохраняет раздельные посты, Zernio GET/readback и ID. Не обходите pause/resume. До такого подтверждения ничего не загружайте и не планируйте; команда не означает публикацию. Для точных CTA и аккаунтов читайте отдельные language CTA Lab и content/publication-destinations.json; Telegram остаётся текстом с изображением и никогда не получает видео. Перед видео вызывайте recommend_skills и читайте выбранный SKILL.md с content/SKILLS.md; обычный урок остаётся Remotion. Ovoz faqat tanlangan tilning voice-profile.json (yoki Expert uchun expert-voice-profile.json) profilidan tayyorlanadi. modelDecisionRequired bo‘lsa egasining aniq model qarorisiz API chaqirmang; pending-owner-approval faqat designated sample uchun. Exact-token tekshiruvi va haqiqiy word timestamp saqlansin. Boshqa TTS provayderiga o‘tmang. Har bir tilning to‘liq review paketini tekshiring; qisman natijani to‘liq deb aytmang. Use connected Zernio MCP only when exact account and accessible media URL are available; for Codex-local MP4 use the grouped local content:publish entry point in WORKFLOW §5 after exact approval; it uses the existing owner-only Actions handoff, never the GitHub-render artifact route.",
+      "На команду «Бугунги видеони тайёрла» вызывайте prepare_today_video: по умолчанию (slot='all') он последовательно подготавливает по 1 неопубликованному материалу текущей недели каждого из 4 форматов (`lesson` -> `advertisement` -> парный `series-part` с `endingPolicy:'no-cta'` -> `expert`: RU активен на OpenRouter Fish Audio, TJ на паузе пока unselected) на defaultProductionLanguages из content/languages.json (RU/TJ); explicit language=uz выбирает staged UZ отдельно (UZ требует local Whisper STT, без cloud/paid fallback) и для каждого активного языка создаёт пакеты всех owner-authorized видео-площадок из content/publication-destinations.json (для уроков Instagram/Facebook используют один общий проверенный private-message MP4 с отдельными metadata и approvals; TikTok и RU Threads уроки имеют свои voice/cue packages; серийные части с 2026-12-07 и Expert без CTA). Если на текущую неделю отсутствует какой-то слот (`lesson`, `advertisement`, или пара `series-part`), prepare_today_video вернёт `authoring-required` для этого слота: допишите недостающий слот по content/WORKFLOW.md §1.3 / PROMO_WORKFLOW.md и повторите (для одного ближайшего слота можно передать `slot='primary'`, только для Expert — `slot='expert'`). Если вернулся lesson-art-required (исторические даты до 2026-12-07), Codex сам генерирует кадры по брифу, регистрирует их и проходит review-lesson-art. Если вернулся live-events-required (все 4 формата с 2026-12-07), Codex сам пишет трек живых событий content/live-events/<id>.<ru|tg|uz>.json (включая минималистичную обложку в 1 строку заголовка по EDITING_SPEC.md#video-cover и одно крупное живое событие на каждую сказанную мысль), проходит node scripts/live-event-check.mjs <id> --lang <ru|tg|uz>, затем повторите. Если вернулся live-event-scenes-required, исправьте несоответствия между озвучкой и кадрами по review/<id>/live-event-scenes-brief.md, добавьте недостающие компоненты в общую библиотеку, пройдите live-event-check и повторите. Если вернулся meaning-visuals-required (исторические даты), Codex сам создаёт недостающий компонент смысла по брифу и проходит meaning-visual-check --strict. Явно названную дату обрабатывайте строго. Для чтения, редактирования, регистрации и approval версии указывайте language ru, tg или uz; не подменяйте перевод, аудио или approval другим языком; сбой STT одного языка не останавливает другой. После полного QA покажите один сгруппированный preview всех готовых выбранных языков × платформенных вариантов (включая обложку `cover.jpg`): точное видео, аккаунт, caption/hashtags, настройки/disclosure и собственное предложение времени для каждого аккаунта/площадки. Возьмите свежую статистику и активность из Zernio по процедуре content/WORKFLOW.md; если её не хватает, спросите конкретное решение о времени, не подставляйте общий слот. Один недвусмысленный ответ владельца может подтвердить весь показанный набор; пропущенные или заблокированные варианты не считать одобренными. После этого сохраните точное групповое approval и для локальных пакетов используйте единый content:publish по WORKFLOW §5; он сохраняет раздельные посты, Zernio GET/readback и ID. Не обходите pause/resume. До такого подтверждения ничего не загружайте и не планируйте; команда не означает публикацию. Для точных CTA и аккаунтов читайте отдельные language CTA Lab и content/publication-destinations.json; Telegram остаётся текстом с изображением и никогда не получает видео. Перед видео вызывайте recommend_skills и читайте выбранный SKILL.md с content/SKILLS.md; обычный урок остаётся Remotion. Ovoz faqat tanlangan tilning voice-profile.json (yoki Expert uchun expert-voice-profile.json) profilidan tayyorlanadi. modelDecisionRequired bo‘lsa egasining aniq model qarorisiz API chaqirmang; pending-owner-approval faqat designated sample uchun. Exact-token tekshiruvi va haqiqiy word timestamp saqlansin. Boshqa TTS provayderiga o‘tmang. Har bir tilning to‘liq review paketini tekshiring; qisman natijani to‘liq deb aytmang. Use connected Zernio MCP only when exact account and accessible media URL are available; for Codex-local MP4 use the grouped local content:publish entry point in WORKFLOW §5 after exact approval; it uses the existing owner-only Actions handoff, never the GitHub-render artifact route.",
     },
   );
 
@@ -107,16 +109,21 @@ export const createServer = () => {
       "Используйте дату YYYY-MM-DD, часовой пояс календаря — Asia/Shanghai.",
     );
 
+  const languageCodes = configuredLanguages();
+  const languageSchema = z.enum(languageCodes);
+  const allLanguageSchema = z.enum(["all", ...languageCodes]);
+
   // Lesson reads/edits/approvals are scoped independently. Batch production
   // and promo planning own their full configured language set below.
   const registerTool = server.registerTool.bind(server);
   server.registerTool = (name, config, handler) => {
-    if (["prepare_video_for_date", "prepare_today_video", "get_promo_plan", "get_weekly_content_plan"].includes(name))
+    // Explicit language handlers already own their scope; do not strip their required language.
+    if (["prepare_video_for_date", "prepare_today_video", "get_promo_plan", "get_weekly_content_plan"].includes(name) || Object.hasOwn(config.inputSchema.shape ?? {}, "language"))
       return registerTool(name, config, handler);
     return registerTool(name, {
       ...config,
-      description: `${config.description ?? ""} Language is ru or tg (default ru); edits and approvals apply only to that language.`,
-      inputSchema: config.inputSchema.safeExtend({ language: z.enum(["ru", "tg"]).optional() }),
+      description: `${config.description ?? ""} Language is one of ${languageCodes.join(", ")} (default ru); edits and approvals apply only to that language.`,
+      inputSchema: config.inputSchema.safeExtend({ language: languageSchema.optional() }),
     }, (args, ...rest) => {
       const { language = "ru", ...data } = args;
       return withLanguage(language, () => handler(data, ...rest));
@@ -468,7 +475,7 @@ export const createServer = () => {
     {
       title: "Read an original promo story and its minimal frame plan",
       description: "Read-only validation of a shared promo and its source-bound translations. Defaults to every production language in content/languages.json; reports each missing/stale version separately, without language fallback. Never generates voice, renders, schedules or publishes.",
-      inputSchema: z.object({id:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),language:z.enum(["all","ru","tg"]).optional()}),
+      inputSchema: z.object({id:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),language:allLanguageSchema.optional()}),
     },
     async ({id,language="all"})=>withToolErrors(async()=>reviewPromoVariants(id,{language})),
   );
@@ -595,8 +602,13 @@ export const createServer = () => {
           throw new Error("Путь к пробным субтитрам выходит за пределы проекта.");
         await fs.access(sampleCaptionsPath);
         const approvedAt = new Date().toISOString();
+        const sampleHashes=profile.locale==="uz-UZ"?{
+          audioSha256:sha256(await fs.readFile(samplePath)),
+          captionsSha256:sha256(await fs.readFile(sampleCaptionsPath)),
+        }:null;
+        if(sampleHashes&&(sampleMetadata.transcriptionTransport!=="whisper"||sampleMetadata.transcriptMismatchCount||!(sampleMetadata.captionWordCount>0)||sampleMetadata.mp3Sha256!==sampleHashes.audioSha256||sampleMetadata.captionsSha256!==sampleHashes.captionsSha256||profile.sampleAudioSha256!==sampleHashes.audioSha256||profile.sampleCaptionsSha256!==sampleHashes.captionsSha256))throw Error("Uzbek approval requires the exact preserved Whisper-aligned MP3/VTT hashes.");
         profile.status = "approved";
-        profile.approval = { approvedAt, approvedBy: "owner" };
+        profile.approval = { approvedAt, approvedBy: "owner", ...(sampleHashes??{}) };
         await writeJson(languageSettings().voiceProfilePath, profile);
         return {
           profile,
@@ -610,11 +622,18 @@ export const createServer = () => {
     "approve_voice_model_for_sample",
     {
       title: "Approve the configured voice model for one sample",
-      description: "Only after the owner's explicit model decision, authorize the configured pending locale model for its designated sample. This does not approve the series voice or publication.",
-      inputSchema: z.object({ confirmation: z.literal("Tasdiqlayman"), ttsModel: z.string().min(1) }),
+      description: "Only after the owner's explicit model decision, authorize the configured pending locale model for its designated sample. For a selected Uzbek primary voice, pass an existing localized lesson episodeId and actual ownerWording. This does not approve the series voice or publication.",
+      inputSchema: z.object({ confirmation: z.literal("Tasdiqlayman"), ttsModel: z.string().min(1), episodeId: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).optional(), ownerWording: z.string().min(1).optional() }),
     },
-    async ({ ttsModel }) => withToolErrors(async () => {
+    async ({ ttsModel, episodeId, ownerWording }) => withToolErrors(async () => {
       const profile = await readVoiceProfile();
+      if(profile.locale==="uz-UZ" && profile.status==="selected-unverified") {
+        if(!episodeId||!ownerWording?.trim())throw Error("Authorize exactly one existing Uzbek lesson sample with the owner’s actual wording.");
+        const {episode}=await getEpisode(episodeId,{seed:false});
+        const next=authorizeUzbekPrimarySample(profile,episode,{ttsModel,ownerWording});
+        await writeJson(languageSettings().voiceProfilePath,next);
+        return {profile:next,nextAction:"Generate only this localized sample on the local Whisper host; show its exact MP3 and VTT before series approval."};
+      }
       if (profile.status !== "pending-owner-approval" || !profile.modelDecisionRequired || profile.ttsModel !== ttsModel)
         throw new Error("The pending profile and exact model must match the owner's decision.");
       profile.modelDecisionRequired = false;
@@ -632,7 +651,7 @@ export const createServer = () => {
   }
   server.registerTool("record_expert_voice_choice",{
     description:"Only record the owner's actual AI voice name or reference, never clone or synthesize. Call during Expert preparation, not beforehand.",
-    inputSchema:z.object({language:z.enum(["ru","tg"]),ownerWording:z.string().min(1),reference:z.string().min(1).optional(),voiceName:z.string().min(1).optional(),provider:z.string().min(1).optional(),ttsModel:z.string().min(1).optional(),transport:z.enum(["openrouter","gemini-direct"]).optional()}),
+    inputSchema:z.object({language:languageSchema,ownerWording:z.string().min(1),reference:z.string().min(1).optional(),voiceName:z.string().min(1).optional(),provider:z.string().min(1).optional(),ttsModel:z.string().min(1).optional(),transport:z.enum(["openrouter","gemini-direct"]).optional()}),
   },async ({language,...input})=>withToolErrors(()=>withLanguage(language,async()=>{
     const {file,profile,primary}=await expertVoiceContext(language);
     const next=recordExpertVoiceChoice(profile,language,input);
@@ -643,7 +662,7 @@ export const createServer = () => {
   })));
   server.registerTool("authorize_expert_voice_sample",{
     description:"After verifying provider capability for the exact configuration and actual owner consent, authorize only the designated Expert sample. No API call or publication.",
-    inputSchema:z.object({language:z.enum(["ru","tg"]),episodeId:z.string().regex(/^expert-[a-z0-9-]+$/),ownerWording:z.string().min(1),evidence:z.object({source:z.string().min(1),finding:z.string().min(1),checkedAt:z.string(),configHash:z.string().regex(/^[a-f0-9]{64}$/)})}),
+    inputSchema:z.object({language:languageSchema,episodeId:z.string().regex(/^expert-[a-z0-9-]+$/),ownerWording:z.string().min(1),evidence:z.object({source:z.string().min(1),finding:z.string().min(1),checkedAt:z.string(),configHash:z.string().regex(/^[a-f0-9]{64}$/)})}),
   },async ({language,episodeId,ownerWording,evidence})=>withToolErrors(()=>withLanguage(language,async()=>{
     const {file,profile,primary,policy}=await expertVoiceContext(language);
     const next=authorizeExpertAudition(profile,primary,language,episodeId,policy,evidence,ownerWording);
@@ -653,7 +672,7 @@ export const createServer = () => {
   })));
   server.registerTool("get_expert_voice_sample",{
     description:"Read the exact preserved Expert MP3/VTT and their SHA-256 hashes for listening approval. Never regenerate missing audio.",
-    inputSchema:z.object({language:z.enum(["ru","tg"])}),
+    inputSchema:z.object({language:languageSchema}),
   },async ({language})=>withToolErrors(()=>withLanguage(language,async()=>{
     const {profile,primary,policy}=await expertVoiceContext(language);
     requireExpertVoiceReview(profile,primary,language,profile.sampleEpisodeId,policy);
@@ -662,7 +681,7 @@ export const createServer = () => {
   })));
   server.registerTool("approve_expert_voice_sample",{
     description:"Only after the owner listens to and explicitly approves this exact Expert sample. Approval is locale-specific and does not authorize publication.",
-    inputSchema:z.object({language:z.enum(["ru","tg"]),confirmation:z.literal("Tasdiqlayman"),ownerWording:z.string().min(1),audioSha256:z.string().regex(/^[a-f0-9]{64}$/),captionsSha256:z.string().regex(/^[a-f0-9]{64}$/)}),
+    inputSchema:z.object({language:languageSchema,confirmation:z.literal("Tasdiqlayman"),ownerWording:z.string().min(1),audioSha256:z.string().regex(/^[a-f0-9]{64}$/),captionsSha256:z.string().regex(/^[a-f0-9]{64}$/)}),
   },async ({language,ownerWording,audioSha256,captionsSha256})=>withToolErrors(()=>withLanguage(language,async()=>{
     const {file,profile,primary,policy}=await expertVoiceContext(language);
     const {episode}=await getEpisode(profile.sampleEpisodeId,{seed:false});
@@ -905,8 +924,8 @@ export const createServer = () => {
       withToolErrors(async () => {
         const { item, episode } = await currentEpisode(date);
         const voiceProfile = await requireApprovedVoiceProfile(item.id);
-        if (voiceProfile.provider !== "gemini-api")
-          throw new Error("Faol ovoz profili Gemini API emas.");
+        if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.locale==="uz-UZ"&&voiceProfile.provider==="openrouter-fish-audio"))
+          throw new Error("Faol ovoz profili ruxsat etilgan import provayderiga mos emas.");
         const { item: runItem } = await ensureRunCopy(date);
         const result = await runScript(
           "import-voice.mjs",
@@ -1148,7 +1167,7 @@ export const createServer = () => {
 
   server.registerTool("prepare_expert_video",{
     description:"Prepare only an explicitly selected Expert ID. Ask for the AI voice during the first preparation, use existing reviewed artwork, exact TTS/STT and shared CTA-free render after independent gates. Never publish. Primary date routing remains unchanged.",
-    inputSchema:z.object({contentId:z.string().regex(/^expert-[a-z0-9-]+$/),language:z.enum(["all","ru","tg"]).optional()}),
+    inputSchema:z.object({contentId:z.string().regex(/^expert-[a-z0-9-]+$/),language:allLanguageSchema.optional()}),
   },async({contentId,language="all"})=>withToolErrors(async()=>{
     requireFreshGitMain();
     return prepareExpertReview(contentId,requestedLanguages(language),(script,id)=>runScript(script,id));
@@ -1159,8 +1178,8 @@ export const createServer = () => {
     {
       title: "Prepare complete video package for a date",
       description:
-        "Defaults to Russian AND Tajik versions of the same dated calendar item (lesson, advertisement or series part). Each language gets its own source, voice profile, exact word cues and CTA; four TJ exports and five RU exports including Threads. TikTok and RU Threads lessons have separate voice/cues. Optional instagramKeywordReview=true creates the isolated shared Instagram/Facebook HSK-to-private-message lesson preview via the same existing CTA stages, never a publishable package. Reports missing translation, voice, action plans or requested exports. language ru/tg selects one version. Nothing is uploaded, scheduled or published.",
-      inputSchema: z.object({ date: dateSchema, language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["primary","expert"]).optional(), instagramKeywordReview:z.boolean().optional() }),
+        "Defaults to Russian AND Tajik versions of the same dated calendar item (lesson, advertisement or series part). Each language gets its own source, voice profile, exact word cues and CTA; four TJ exports and five RU exports including Threads. TikTok and RU Threads lessons have separate voice/cues. Optional instagramKeywordReview=true creates the isolated shared Instagram/Facebook HSK-to-private-message lesson preview via the same existing CTA stages, never a publishable package. Reports missing translation, voice, action plans or requested exports. language ru/tg/uz selects one version; default remains RU/TJ. Nothing is uploaded, scheduled or published.",
+      inputSchema: z.object({ date: dateSchema, language: allLanguageSchema.optional(), slot: z.enum(["primary","expert"]).optional(), instagramKeywordReview:z.boolean().optional() }),
     },
     async ({ date, language = "all", slot = "primary",instagramKeywordReview=false }) => withToolErrors(async () => {
       if(slot==="expert"&&instagramKeywordReview)throw Error("Instagram keyword review applies only to lessons, never Expert");
@@ -1175,7 +1194,7 @@ export const createServer = () => {
       title: "Prepare today's HSK videos (sequential 4 formats) or single slot",
       description:
         "For «Бугунги видеони тайёрла» / bugungi videoni tayyorla: by default (slot='all') sequentially prepares 1 unpublished current-week item from EACH of all 4 creative formats (`lesson` -> `advertisement` -> `series-part` pair -> `expert`), preparing RU and TJ independently. Missing current-week slots report stage `authoring-required` so Codex authors them (never skipped silently); TJ Expert stays paused without blocking RU Expert when unselected. Pass `slot='primary'` for a single next calendar slot or `slot='expert'` for Expert-only. Live-event motion (`effectiveFromDate: 2026-12-07`) requires `content/live-events/<id>.<lang>.json` + minimalist 1-line hook cover (`live-events-required`) and the computed scene gate (`live-event-scenes-required`: fix narration-to-visual gaps listed in `review/<id>/live-event-scenes-brief.md`) before voice/render. Nothing is uploaded, scheduled or published.",
-      inputSchema: z.object({ language: z.enum(["all", "ru", "tg"]).optional(), slot: z.enum(["all", "primary", "expert"]).optional(), instagramKeywordReview: z.boolean().optional() }),
+      inputSchema: z.object({ language: allLanguageSchema.optional(), slot: z.enum(["all", "primary", "expert"]).optional(), instagramKeywordReview: z.boolean().optional() }),
     },
     async ({ language = "all", slot = "all", instagramKeywordReview = false }) =>
       withToolErrors(async () => {
@@ -1308,7 +1327,7 @@ export const createServer = () => {
         const ctaValidation = validateCtaEpisode(episode, await readCtaLab());
         const platformPackageErrors = {};
         // A missing registration cannot be a complete current package.
-        for (const platform of enabledVideoPlatforms(activeLanguage())) {
+        for (const platform of reviewVideoPlatforms(activeLanguage())) {
           try {
             if(!status.platformPackages?.[platform])throw Error(platform+" export registration is missing");
             await requirePlatformPackage(episode, status, platform,{requireCover:true});
@@ -1923,7 +1942,7 @@ export const createServer = () => {
   server.registerTool("approve_expert_video_package",{
     title:"Approve exact Expert preview (no upload)",
     description:"Only after explicit owner approval of every displayed Expert video/cover/caption/account/time hash. Expert route is enabled; actual voice, reservation and exact preview must pass QA before publishing. No standing weekly approval, no API upload.",
-    inputSchema:z.object({contentId:z.string().regex(/^expert-[a-z0-9-]+$/),language:z.enum(["ru","tg"]),publicationIntent:publicationIntentSchema,exactExpertPreview:z.record(z.string(),z.object({contentVersionId:z.string(),endingPolicy:z.literal("no-cta"),contentHash:z.string(),baseContentHash:z.string(),videoSha256:z.string(),postSha256:z.string(),captionsSha256:z.string(),coverSha256:z.string(),caption:z.string(),accountId:z.string(),scheduledFor:z.string()}))}),
+    inputSchema:z.object({contentId:z.string().regex(/^expert-[a-z0-9-]+$/),language:languageSchema,publicationIntent:publicationIntentSchema,exactExpertPreview:z.record(z.string(),z.object({contentVersionId:z.string(),endingPolicy:z.literal("no-cta"),contentHash:z.string(),baseContentHash:z.string(),videoSha256:z.string(),postSha256:z.string(),captionsSha256:z.string(),coverSha256:z.string(),caption:z.string(),accountId:z.string(),scheduledFor:z.string()}))}),
   },async({contentId,language,publicationIntent,exactExpertPreview})=>withToolErrors(()=>withLanguage(language,async()=>{
     const {episode}=await getEpisode(contentId,{seed:false,requireEditorialReview:true});
     if(episode.kind!=="expert")throw Error("Expected exact Expert identity");

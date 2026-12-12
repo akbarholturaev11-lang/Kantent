@@ -8,6 +8,10 @@ export const MOTION_KINDS = [
 ];
 const normalize = (text, locale) => {
   let value = String(text ?? "").normalize("NFKC").toLowerCase();
+  if (locale === "uz-UZ") {
+    value = value.replace(/[\u0300\u0301]/gu, "").replace(/['‘’ʻʼʹ`]/gu, "'");
+    return (value.match(/[\p{L}\p{M}\p{N}]+(?:'[\p{L}\p{M}\p{N}]+)*/gu) ?? []).map((t) => t.replace(/'/gu, ""));
+  }
   if (locale !== "tg-TJ") value = value.replace(/ё/g, "е").replace(/[\u0300\u0301]/gu, "");
   return value.match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
 };

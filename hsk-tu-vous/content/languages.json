@@ -3,6 +3,7 @@
   "defaultProductionLanguages": ["ru", "tg"],
   "languages": {
     "ru": { "languageCode": "ru-RU", "name": "Русский", "contentRoot": "content" },
-    "tg": { "languageCode": "tg-TJ", "name": "Тоҷикӣ", "contentRoot": "content/locales/tg" }
+    "tg": { "languageCode": "tg-TJ", "name": "Тоҷикӣ", "contentRoot": "content/locales/tg" },
+    "uz": { "languageCode": "uz-UZ", "name": "O‘zbekcha", "contentRoot": "content/locales/uz" }
   }
 }

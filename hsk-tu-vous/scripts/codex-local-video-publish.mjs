@@ -13,7 +13,7 @@ import { generateKeyPairSync, randomBytes } from "node:crypto";
 import { validateApprovedIntent, validateHistoricalApprovalForReadback, assertCoverBytes, validateCoverIdentity, safeSignedUploadUrl, validateThreadsVideoProbe } from "./zernio-publication-core.mjs";
 import { exactCaptionFromPostPreview, requestEnv } from "./zernio-approved-publish.mjs";
 import { zernioTargetAccount } from "./video-credentials.mjs";
-import {withLanguage} from "./language-context.mjs";
+import {withLanguage, configuredLanguages, languageFromCode} from "./language-context.mjs";
 import {readCtaLab} from "./cta-lab.mjs";
 import {requirePlatformPackage,assertSharedPrivateMessageDispatchApproval} from "./platform-exports.mjs";
 import {reviewDir as canonicalReviewDir} from "./lib.mjs";
@@ -88,9 +88,11 @@ function pathInsideReview(rawPath, reviewDir, label) {
 }
 
 function localPackageLanguage(episode) {
-  if (episode.languageCode === "ru-RU") return "ru";
-  if (episode.languageCode === "tg-TJ") return "tg";
-  throw Error("The local review episode has an unsupported or missing language locale.");
+  try {
+    return languageFromCode(episode.languageCode);
+  } catch {
+    throw Error("The local review episode has an unsupported or missing language locale.");
+  }
 }
 
 function localEpisodeHash(episode) {
@@ -133,7 +135,7 @@ async function assertNoDuplicatePublication(reviewDir, status, episodeId, platfo
 async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   const language = opts.language;
   const platform = opts.platform;
-  if (!["ru", "tg"].includes(language) || !PLATFORMS.has(platform))
+  if (!configuredLanguages().includes(language) || !PLATFORMS.has(platform))
     throw Error("Choose a configured language and owner-authorized video platform.");
   const reviewDir = path.resolve(opts["review-dir"] ?? "");
   if (!reviewDir.startsWith(REVIEW_ROOT + path.sep) || reviewDir.split(path.sep).includes("archive"))
@@ -465,7 +467,7 @@ async function finishFromPublishRun({ data, state, localStatePath, requestId, te
       receipt.accountId !== data.accountId || receipt.language !== data.language ||
       receipt.platform !== data.platform || (data.coverSha256 && receipt.coverSha256 !== data.coverSha256) ||
       !/^[a-f0-9]{24}$/.test(receipt.postId??"")||receipt.zernioPostId!==receipt.postId||
-      receipt.approvalConfirmed!==true||receipt.resultVerifiedBy!=="Zernio GET /v1/posts/{id}"||
+      receipt.approvalConfirmed!==true||!["Zernio GET /v1/posts/{id}","Zernio GET /v2/posts/{id}"].includes(receipt.resultVerifiedBy)||
       receipt.episodeId!==data.episodeId||receipt.approvedMode!==data.mode||
       (receipt.approvedSchedule??"")!==data.scheduledFor||
       receipt.approvedCaptionSha256!==data.approvedCaptionSha256||
@@ -473,7 +475,7 @@ async function finishFromPublishRun({ data, state, localStatePath, requestId, te
     throw Error("Zernio audit receipt does not match this local video request.");
   if(data.contentVersionId){
     assertSamePublicationVersion(receipt,data);
-    if(receipt.contentHash!==data.contentHash||receipt.approvalConfirmed!==true||receipt.resultVerifiedBy!=="Zernio GET /v1/posts/{id}"||
+    if(receipt.contentHash!==data.contentHash||receipt.approvalConfirmed!==true||!["Zernio GET /v1/posts/{id}","Zernio GET /v2/posts/{id}"].includes(receipt.resultVerifiedBy)||
        (data.approvedIntentSha256&&(receipt.targetVerified!==true||receipt.scheduleVerified!==true||receipt.approvedIntentSha256!==data.approvedIntentSha256)))
       throw Error("CTA-free receipt lacks exact provider readback identity");
   }

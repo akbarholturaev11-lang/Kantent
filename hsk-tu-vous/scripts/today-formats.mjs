@@ -290,10 +290,12 @@ export function inspectExpertWeeklyReadiness({ root, calendar, autopilot, confir
   const next = resolveExpertQueueSlot({ calendar, confirmedPublishedEpisodeIds });
   const ruProfile = tryReadJsonSync(path.join(root, "content", "expert-voice-profile.json"));
   const tgProfile = tryReadJsonSync(path.join(root, "content", "locales", "tg", "expert-voice-profile.json"));
+  const uzProfile = tryReadJsonSync(path.join(root, "content", "locales", "uz", "expert-voice-profile.json"));
   const nextId = next.contentId;
   const ruPlan = nextId ? tryReadJsonSync(path.join(root, "content", "live-events", `${nextId}.ru.json`)) : null;
   const ruStatus = nextId ? tryReadJsonSync(path.join(root, "review", nextId, "status.json")) : null;
   const tgVoiceStatus = tgProfile?.status ?? "unselected";
+  const uzVoiceStatus = uzProfile?.status ?? "unselected";
 
   return {
     contentType: "expert",
@@ -313,6 +315,11 @@ export function inspectExpertWeeklyReadiness({ root, calendar, autopilot, confir
       active: tgVoiceStatus !== "unselected",
       voiceStatus: tgVoiceStatus,
       paused: tgVoiceStatus === "unselected",
+    },
+    uz: {
+      active: uzVoiceStatus !== "unselected",
+      voiceStatus: uzVoiceStatus,
+      paused: uzVoiceStatus === "unselected",
     },
   };
 }

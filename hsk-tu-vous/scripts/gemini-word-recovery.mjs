@@ -269,11 +269,18 @@ function editDistance(a, b) {
   }
   return row[b.length];
 }
+const latinConsonants = (word) => word.replace(/[aeiouy]/gu, "");
 export function timedNearMiss(wanted, heard) {
   const a = plainWord(wanted), b = plainWord(heard);
   if (!a || !b) return null;
   if (scriptOf(a) !== scriptOf(b)) return "translation";
   if (a.length >= 3 && editDistance(a, b) <= 1) return "letter";
+  // Real Whisper uz-UZ passes (2026-12-08) shift unstressed Uzbek vowels
+  // ("javobiga" → "javobege", "so‘ziga" → "sözüge") while keeping all consonants.
+  if (a.length >= 6 && b.length >= 6 && scriptOf(a) === "latn" && editDistance(a, b) <= 2) {
+    const ca = latinConsonants(a), cb = latinConsonants(b);
+    if (ca.length >= 3 && ca === cb) return "letter";
+  }
   return null;
 }
 export function selectTimedSubstitution(tokens, blocks, { match = (a, b) => a === b, gap } = {}) {

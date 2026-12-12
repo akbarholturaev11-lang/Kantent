@@ -6,8 +6,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const registry = JSON.parse(fs.readFileSync(path.join(root, "content/semantic-shot-intents.json"), "utf8"));
 const visual = JSON.parse(fs.readFileSync(path.join(root, "content/semantic-visual-system.json"), "utf8"));
 const wordPattern = /[\p{L}\p{M}\p{N}]+/gu;
-const tokenize = text => String(text ?? "").normalize("NFKC").toLocaleLowerCase("ru-RU").match(wordPattern) ?? [];
-const normalized = text => String(text ?? "").normalize("NFKC").toLocaleLowerCase("ru-RU");
+const tokenize = text => String(text ?? "").normalize("NFKC").toLocaleLowerCase("und").match(wordPattern) ?? [];
+const normalized = text => String(text ?? "").normalize("NFKC").toLocaleLowerCase("und");
 const contains = (body, term) => normalized(body).includes(normalized(term));
 const allowed = new Set(visual.previewSupportedActions);
 const negativeWords = new Set(["не","нет","ни","никогда","нельзя","невозможно","без"]);
@@ -100,7 +100,8 @@ function hasContrast(scene, includeLegacyId = false, locale="ru-RU") {
   const sources = [scene.headline, scene.screenCaption, scene.narration];
   if (includeLegacyId) sources.unshift(scene.id);
   return /contrast|сравни|разниц|≠/iu.test(sources.join(" "))||
-    (locale==="tg-TJ"&&/муқоиса|фарқ/iu.test(sources.join(" ")));
+    (locale==="tg-TJ"&&/муқоиса|фарқ/iu.test(sources.join(" ")))||
+    (locale==="uz-UZ"&&/taqqosla|farq/iu.test(sources.join(" ")));
 }
 
 function selectLegacyShot(scene, context, index, previous) {

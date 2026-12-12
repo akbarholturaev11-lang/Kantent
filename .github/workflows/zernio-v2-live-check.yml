@@ -1,0 +1,184 @@
+name: Zernio V2 exact live read-only verification
+on:
+  pull_request:
+    paths: ['.github/workflows/zernio-v2-live-check.yml']
+permissions: {}
+jobs:
+  verify:
+    if: github.repository == 'akbarholturaev11-lang/Kantent' && github.actor == 'akbarholturaev11-lang' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/zernio-v2-inbox-20261210' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fixed V2 GETs only (no checkout, writes, customer payloads, or secret output)
+        env:
+          RU: ${{ secrets.ZERNIO_API_KEY }}
+          RU_ALIAS: ${{ secrets.ZERNIO_RU_API_KEY }}
+          TJ: ${{ secrets.ZERNIO_TG_API_KEY }}
+          TT_RU: ${{ secrets.ZERNIO_TIKTOK_TELEGRAM_API_KEY }}
+          TT_TJ: ${{ secrets.ZERNIO_TIKTOK_FACEBOOK_API_KEY }}
+          FB_RU: ${{ secrets.ZERNIO_RU_FACEBOOK_THREADS_API_KEY }}
+          EXPERT: ${{ secrets.ZERNIO_EXPERT_API_KEY }}
+          UZ: ${{ secrets.ZERNIO_UZ_INSTAGRAM_TIKTOK_API_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request, urllib.error, urllib.parse
+          from datetime import datetime, timezone
+          started=datetime.now(timezone.utc)
+          month_start=started.replace(day=1,hour=0,minute=0,second=0,microsecond=0)
+          month_end=month_start.replace(year=month_start.year+(month_start.month==12),month=1 if month_start.month==12 else month_start.month+1)
+          def stamp(v):
+              try:return datetime.fromisoformat(v.replace('Z','+00:00')).astimezone(timezone.utc) if isinstance(v,str) else None
+              except (ValueError,TypeError):return None
+          groups={"ru-primary":["RU","RU_ALIAS"],"tg-primary":["TJ"],"tiktok-telegram":["TT_RU"],"tiktok-facebook":["TT_TJ"],"ru-facebook-threads":["FB_RU"],"ru-expert":["EXPERT"],"uz-instagram-tiktok":["UZ"]}
+          routes=[["ru-primary","instagram","6a411e989d9472faae10a430","@hskai.app"],["ru-primary","youtube","6ac96e053f8f4ffc10b0655f","@hskai-app"],["tiktok-telegram","tiktok","6ae16327a2845fbdb07e5ccb","@hskai.app"],["ru-facebook-threads","facebook","6b145428ebb2edc0b5789da6","HSK AI"],["ru-facebook-threads","threads","6b0e4c4607c1f06a91c319ed","@hskai.app"],["tg-primary","instagram","6ae0f16205fd6f5357f8503d","@hskai.tj"],["tg-primary","youtube","6ae160123787e4c71b522d64","@hskai-tj"],["tiktok-facebook","tiktok","6ae16064ecf91092adba7d68","@hskai.tj"],["tiktok-facebook","facebook","6ae161de384955d3b3ff194b","Akbarholturaev"],["uz-instagram-tiktok","instagram","6b1a511951d03445f9fe0cc4","@hskai.uz"],["uz-instagram-tiktok","tiktok","6b1a4b7460ecbd4e0e077dff","@hskai.uz"],["ru-expert","instagram","6b145c28edc5856a8dab2afe","@kh.akbarjonn"],["ru-expert","tiktok","6b145e03f40382cce6b48cc2","@kh.akbarjonn"]]
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path,query,key,version="v2"):
+              if version not in ("v1","v2"):return None,"version-unverified"
+              url="https://api.zernio.com/"+version+"/"+path
+              if query: url+="?"+urllib.parse.urlencode(query)
+              try:
+                  req=urllib.request.Request(url,headers={"Authorization":"Bearer "+key,"Accept":"application/json"},method="GET")
+                  with opener.open(req,timeout=12) as res:
+                      return json.load(res),"ok"
+              except urllib.error.HTTPError as e:
+                  return None,"http-"+str(e.code)
+              except Exception:
+                  return None,"transport-or-schema"
+          def page(data,aid,platform):
+              if not isinstance(data,dict) or not isinstance(data.get("data"),list):return "schema"
+              m=data.get("meta") or {}
+              p=data.get("pagination") or {}
+              if m.get("accountsQueried")!=1 or m.get("accountsFailed")!=0 or not isinstance(m.get("failedAccounts"),list) or m.get("failedAccounts") or m.get("accountsSkipped") or not isinstance(p.get("hasMore"),bool):return "coverage-unverified"
+              if any(not isinstance(x,dict) or x.get("accountId")!=aid or x.get("platform")!=platform for x in data["data"]):return "scope-mismatch"
+              return "sample-ok"
+          def safe_coverage(data):
+              if not isinstance(data,dict):return {"schema":"invalid"}
+              m=data.get("meta") or {}
+              p=data.get("pagination") or {}
+              def integer(v):return v if type(v) is int and 0<=v<=100 else None
+              def shape(v):
+                  if isinstance(v,list):return {"type":"list","count":len(v)}
+                  if isinstance(v,dict):return {"type":"object","count":len(v)}
+                  return {"type":type(v).__name__,"truthy":bool(v)}
+              codes={"insufficient_permissions","platform_api_error","reconnect_required","rate_limited","account_parked","platform_not_supported","linked_account_required","invalid_credentials","account_not_found","temporarily_unavailable","permission_denied","missing_permissions","unsupported","no_posts","no_page","token_expired"}
+              reasons=[]
+              for field in ("failedAccounts","accountsSkipped"):
+                  values=m.get(field)
+                  if isinstance(values,dict):values=list(values.values())
+                  if not isinstance(values,list):continue
+                  for item in values[:5]:
+                      if isinstance(item,dict):
+                          error=item.get("error")
+                          for code in (item.get("code"),item.get("reason"),item.get("errorCode"),error.get("code") if isinstance(error,dict) else error):
+                              if isinstance(code,str):reasons.append(code if code in codes else "unclassified")
+                      elif isinstance(item,str):reasons.append(item if item in codes else "unclassified")
+              return {"accountsQueried":integer(m.get("accountsQueried")),"accountsFailed":integer(m.get("accountsFailed")),"failed":shape(m.get("failedAccounts")),"skipped":shape(m.get("accountsSkipped")),"hasMore":p.get("hasMore") if isinstance(p.get("hasMore"),bool) else None,"rows":len(data["data"]) if isinstance(data.get("data"),list) else None,"reasonCodes":sorted(set(reasons))}
+          blocked=set()
+          auth_ok=read_ok=0
+          auth_groups=set()
+          for group,platform,aid,username in routes:
+              label=group+"/"+platform
+              keys={os.environ.get(n,"").strip() for n in groups[group]}-{""}
+              if len(keys)!=1:
+                  print(label+": "+"missing-key" if not keys else label+": conflicting-keys")
+                  continue
+              if group in blocked:
+                  print(label+": rate-limited")
+                  continue
+              key=next(iter(keys))
+              a,status=get("accounts/"+aid,{},key)
+              if status!="ok":
+                  print(label+": account="+status)
+                  if status=="http-429":blocked.add(group)
+                  continue
+              if not isinstance(a,dict) or a.get("id")!=aid or a.get("platform")!=platform or str(a.get("username","")).strip().lstrip("@").lower()!=username.strip().lstrip("@").lower() or a.get("status")!="connected" or a.get("platformStatus")!="active":
+                  print(label+": account-unverified")
+                  continue
+              auth_ok+=1
+              auth_groups.add(group)
+              q={"accountId":aid,"platform":platform,"limit":1}
+              c,cs=get("comments/posts",{**q,"minComments":1,"sort":"created-desc"},key)
+              cs=page(c,aid,platform) if cs=="ok" else cs
+              if cs=="coverage-unverified":print(label+": comments coverage "+json.dumps(safe_coverage(c),sort_keys=True))
+              ds="not-enabled"
+              if cs=="http-429":blocked.add(group)
+              elif platform in ("instagram","facebook"):
+                  d,ds=get("conversations",{**q,"status":"active","folder":"inbox","sort":"last-message-desc"},key)
+                  ds=page(d,aid,platform) if ds=="ok" else ds
+                  if ds=="coverage-unverified":print(label+": dm coverage "+json.dumps(safe_coverage(d),sort_keys=True))
+                  if ds=="http-429":blocked.add(group)
+              if cs=="sample-ok" and ds in ("sample-ok","not-enabled"):read_ok+=1
+              print(label+": account=verified comments="+cs+" dm="+ds)
+          print("V2 exact accounts verified: "+str(auth_ok)+"/"+str(len(routes)))
+          print("V2 read samples verified: "+str(read_ok)+"/"+str(len(routes)))
+          # Read actual provider counters, billing periods and webhook metadata; no raw response or secrets.
+          counts={}
+          native_clear=set()
+          for group,names in groups.items():
+              keys={os.environ.get(n,"").strip() for n in names}-{""}
+              if len(keys)!=1 or group in blocked:
+                  print(group+": usage/webhooks not checked")
+                  continue
+              key=next(iter(keys))
+              u,us=get("usage",{},key)
+              if us=="ok":
+                  period=u.get("currentPeriod") if isinstance(u,dict) else None
+                  messages=period.get("messages") if isinstance(period,dict) else None
+                  count=messages if type(messages) is int and messages>=0 else None
+                  print(group+": usage "+json.dumps({"currentPeriodMessages":count,"usageBased":u.get("usageBased") if isinstance(u,dict) and isinstance(u.get("usageBased"),bool) else None}))
+              else:
+                  print(group+": usage="+us)
+              if us=="http-429":continue
+              b,bs=get("billing",{},key)
+              if bs=="http-429":
+                  print(group+": billing=http-429")
+                  continue
+              bp=b.get("period",{}) if isinstance(b,dict) else {}
+              plan=b.get("plan",{}) if isinstance(b,dict) else {}
+              st=b.get("status",{}) if isinstance(b,dict) else {}
+              aligned=isinstance(bp,dict) and stamp(bp.get("start"))==month_start and stamp(bp.get("end"))==month_end
+              # Metronome may begin a new team\u0027s first billing period mid-month. The actual current-period meter is authoritative for that team; require the same monthly reset boundary.
+              period_start=stamp(bp.get("start")) if isinstance(bp,dict) else None
+              period_end=stamp(bp.get("end")) if isinstance(bp,dict) else None
+              current_month_cycle=isinstance(b,dict) and b.get("billingSystem")=="metronome" and period_start is not None and month_start<=period_start<=started and period_end==month_end
+              access=isinstance(st,dict) and st.get("hasAccess") is True and st.get("suspended") is False
+              metered=isinstance(plan,dict) and plan.get("usageBased") is True
+              valid=us=="ok" and bs=="ok" and group in auth_groups and isinstance(u,dict) and u.get("usageBased") is True and type(count) is int and current_month_cycle and access and metered
+              if valid:counts[group]=count
+              print(group+": billing "+json.dumps({"status":bs,"calendarMonthAligned":aligned,"currentMonthBillingCycle":current_month_cycle,"access":access,"usageBased":metered,"complete":valid,"periodStart":stamp(bp.get("start")).isoformat() if isinstance(bp,dict) and stamp(bp.get("start")) else None,"periodEnd":stamp(bp.get("end")).isoformat() if isinstance(bp,dict) and stamp(bp.get("end")) else None,"billingSystem":b.get("billingSystem") if isinstance(b,dict) and b.get("billingSystem") in ("metronome","stripe","shopify") else None}))
+              if not current_month_cycle and bs=="ok" and us=="ok":
+                  m,ms=get("usage/messages",{"fromDate":month_start.date().isoformat(),"toDate":min(month_end.date(),started.date().fromordinal(started.date().toordinal()+1)).isoformat()},key)
+                  totals=m.get("totals",{}) if isinstance(m,dict) else {}
+                  print(group+": calendar-message-diagnostic "+json.dumps({"status":ms,"fromDate":m.get("fromDate") if isinstance(m,dict) else None,"toDate":m.get("toDate") if isinstance(m,dict) else None,"sent":totals.get("sent") if isinstance(totals,dict) and type(totals.get("sent")) is int and totals["sent"]>=0 else None,"received":totals.get("received") if isinstance(totals,dict) and type(totals.get("received")) is int and totals["received"]>=0 else None,"unfiltered":isinstance(m,dict) and m.get("profileId") is None and m.get("groupBy") is None}))
+              native,ns=get("comment-automations",{},key,"v1")
+              rows=native.get("automations") if isinstance(native,dict) and native.get("success") is True else None
+              scope={aid for g,p,aid,u in routes if g==group}
+              valid_rows=isinstance(rows,list) and all(isinstance(x,dict) and isinstance(x.get("isActive"),bool) for x in rows)
+              active=[x for x in rows if x.get("accountId") in scope and x.get("isActive") is True] if valid_rows else []
+              if ns=="ok" and valid_rows and not active:native_clear.add(group)
+              print(group+": legacy-comment-automation "+json.dumps({"status":ns,"verified":valid_rows,"activeOwned":len(active) if valid_rows else None,"activeAccountIds":sorted(set(x["accountId"] for x in active)),"totalOwned":sum(x.get("accountId") in scope for x in rows) if valid_rows else None}))
+              if ns=="http-429":continue
+              w,ws=get("webhooks",{"limit":100},key)
+              if ws!="ok":
+                  print(group+": webhooks="+ws)
+                  continue
+              if not isinstance(w,dict) or not isinstance(w.get("data"),list) or not isinstance((w.get("pagination") or {}).get("hasMore"),bool):
+                  print(group+": webhooks=schema-unverified")
+                  continue
+              entries=w["data"]
+              matching=[]
+              for item in entries:
+                  if not isinstance(item,dict):continue
+                  url=urllib.parse.urlsplit(str(item.get("url","")))
+                  if url.scheme=="https" and url.path=="/social/webhook/"+group:
+                      matching.append(item)
+              print(group+": webhooks "+json.dumps({"listed":len(entries),"completeFirstPage":not w["pagination"]["hasMore"],"matchingSupportPath":len(matching),"activeSignedV2":sum(1 for a in matching if a.get("isActive") is True and a.get("hasSecret") is True and a.get("payloadVersion")==2),"commentSubscribed":sum(1 for a in matching if "comment.received" in (a.get("events") or [])),"dmSubscribed":sum(1 for a in matching if "message.received" in (a.get("events") or []))}))
+          complete=len(counts)==len(groups) and datetime.now(timezone.utc)<month_end
+          print("V2 usage evidence "+json.dumps({"month":started.strftime("%Y-%m"),"checkedAt":started.isoformat(),"verifiedGroups":len(counts),"expectedGroups":len(groups),"complete":complete,"sent":sum(counts.values()) if complete else None}))
+          print("Legacy comment automations clear: "+str(len(native_clear))+"/"+str(len(groups)))
+          sys.exit(0 if read_ok==len(routes) and complete else 1)
+          PY

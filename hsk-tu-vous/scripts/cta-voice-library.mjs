@@ -29,11 +29,13 @@ async function voiceProfiles(root) {
 }
 
 /** Every CTA narration of the review working copies (to name endings kept before receipts carried their text). */
-async function knownCtaTexts(root) {
+async function knownCtaTexts(root, profiles) {
   const texts = new Set();
   const review = path.join(root, "review");
+  const subs = ["", "tiktok", "threads", "instagram",
+    ...Object.keys(profiles ?? {}).filter((l) => l !== "ru").flatMap((l) => [l, `${l}/tiktok`, `${l}/instagram`])];
   for (const id of await fs.readdir(review).catch(() => []))
-    for (const sub of ["", "tiktok", "threads", "instagram", "tg", "tg/tiktok", "tg/instagram"]) {
+    for (const sub of subs) {
       const cta = (await readJson(path.join(review, id, sub, "episode.json")).catch(() => null))?.scenes?.at(-1);
       if (cta?.kind === "cta" && cta.narration) texts.add(cta.narration);
     }
@@ -55,7 +57,7 @@ export async function listSavedCtas(root = ROOT) {
       ? { transport: receipt.transport, locale: receipt.locale, text: receipt.text } : null;
     const candidates = [words.map((word) => word.text).join(" ")];
     for (let pass = 0; !match && pass < 2; pass++) {
-      if (pass === 1) candidates.push(...(known ??= await knownCtaTexts(root)));
+      if (pass === 1) candidates.push(...(known ??= await knownCtaTexts(root, profiles)));
       for (const text of candidates) for (const profile of Object.values(profiles)) for (const transport of TRANSPORTS)
         if (!match && profile && ctaVoiceKey(text, profile, transport) === key) match = { transport, locale: profile.locale, text };
     }

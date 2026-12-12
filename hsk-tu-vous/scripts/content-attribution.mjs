@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {contentTypeOf} from './content-schedule.mjs';
+import {configuredLanguages} from './language-context.mjs';
 const id=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const hash=/^[a-f0-9]{64}$/;
 export const sourceHash=source=>createHash('sha256').update(JSON.stringify(source)).digest('hex');
@@ -13,7 +14,7 @@ export function contentIdentity(item,{language,source}) {
 export function validateContentIdentity(value) {
  const errors=[];
  if(!value||!id.test(value.id??'')||!['lesson','advertisement','series-part','expert'].includes(value.type)||
-  !['ru','tg'].includes(value.language)||!hash.test(value.sourceHash??''))errors.push('invalid content identity: ID/type/language/sourceHash required');
+  !configuredLanguages().includes(value.language)||!hash.test(value.sourceHash??''))errors.push('invalid content identity: ID/type/language/sourceHash required');
  if(value?.type==='expert'&&!/^expert-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value.id??''))errors.push('Expert identity needs an exact Expert ID');
  if(value?.type==='series-part') {
   const s=value.series;

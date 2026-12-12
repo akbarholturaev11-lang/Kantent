@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "na-choice-platform-20261212",
+  "language": "uz-UZ",
+  "lessonTextHash": "20b28823f742df87a7cf67fffd142eb4319fe8e0dd77c47a0e9a4cddd74807e1",
+  "cover": {
+    "title": "QAYSI POYEZD?",
+    "kicker": "1-qism • Telefon aloqasi",
+    "hanzi": [
+      "哪",
+      "那个"
+    ],
+    "mood": "dark",
+    "stage": {
+      "type": "object",
+      "kind": "train"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Panda vokzalga",
+        "mood": "dark",
+        "headline": "Panda vokzalda",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left"
+            },
+            {
+              "id": "rabbit",
+              "slot": "right"
+            }
+          ],
+          "items": [
+            "train",
+            "sign"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "ikkita poyezd",
+            "set": {
+              "marks": {
+                "left": "?"
+              },
+              "moods": {
+                "left": "wrong"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Quyon telefonda",
+        "mood": "warm",
+        "headline": "那个 yoki 哪个?",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "call": true,
+          "ring": true,
+          "caller": "Quyon"
+        },
+        "steps": [
+          {
+            "cue": "那个",
+            "set": {
+              "badge": "那个 / 哪个?"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Panda eshitganini",
+            "set": {
+              "ring": false,
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Panda telefonda",
+        "mood": "dark",
+        "headline": "Eshitgan so‘zni eslang",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "phone",
+          "state": "confused"
+        },
+        "steps": [
+          {
+            "cue": "eslashga",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      },
+      {
+        "cue": "哪 iyeroglifining",
+        "mood": "blue",
+        "headline": "Chapdagi 口",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "哪",
+          "pinyin": "nǎ",
+          "meaning": "qaysi?"
+        },
+        "steps": [
+          {
+            "cue": "chapida 口 bor",
+            "set": {
+              "badge": "口",
+              "meaning": "qaysi?"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Shu belgini",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "uchinchi ton",
+            "set": {
+              "tone": 3,
+              "badge": "3-ton"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "example": [
+      {
+        "cue": "Panda yana so‘radi",
+        "mood": "blue",
+        "headline": "哪个？",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "哪个？",
+              "pinyin": "nǎge",
+              "sub": "Qaysi biri?"
+            }
+          ],
+          "count": 0,
+          "typing": true
+        },
+        "steps": [
+          {
+            "cue": "哪个",
+            "set": {
+              "count": 1,
+              "typing": false
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "nǎ ni alohida",
+        "mood": "warm",
+        "headline": "Uchinchi ton",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "哪个？",
+          "pinyin": "nǎge",
+          "meaning": "qaysi biri?"
+        },
+        "steps": [
+          {
+            "cue": "pastga tushib",
+            "set": {
+              "tone": 3,
+              "badge": "nǎ ↓"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "ko‘tariladi",
+            "set": {
+              "badge": "nǎ ↓↑"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "savol berishni",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Quyon 那",
+        "mood": "red",
+        "headline": "Aloqa uzildi",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "call": false,
+          "caller": "Quyon",
+          "ring": false,
+          "state": "wrong"
+        },
+        "steps": [
+          {
+            "cue": "aloqa uzildi",
+            "set": {
+              "state": "wrong",
+              "badge": "那…",
+              "call": false
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Poyezdlar ketay",
+        "mood": "dark",
+        "headline": "Birinchi yoki ikkinchi?",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "train",
+          "badge": "1 / 2 ?"
+        },
+        "steps": [
+          {
+            "cue": "Panda endi",
+            "set": {
+              "state": "confused"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "ikkinchisigami",
+            "set": {
+              "badge": "1 / 2 ?"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ]
+  },
+  "cta": []
+}

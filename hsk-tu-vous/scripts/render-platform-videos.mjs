@@ -12,7 +12,7 @@ import { reviewPromoPlan } from "./promo-plan.mjs";
 import { assertUnpostedComparison } from "./publication-ledger.mjs";
 import { validateContentIdentity } from "./content-attribution.mjs";
 import { validateStorytellingWordTiming } from "./storytelling-timing.mjs";
-import { activeLanguage, withLanguage, requireLanguage } from "./language-context.mjs";
+import { activeLanguage, configuredLanguageCodes, languageFromCode, withLanguage, requireLanguage } from "./language-context.mjs";
 import { APPROVED_PUBLICATION_PLATFORMS } from "./publication-policy.mjs";
 import {usesSeparateCtaVoice} from "./platform-cta.mjs";
 import visualSystem from "../content/visual-system.json" with {type:"json"};
@@ -302,8 +302,8 @@ export function motionComparisonFormat(episode) {
   const identity=episode.contentIdentity;
   const errors=validateContentIdentity(identity);
   if(errors.length || identity.id!==episode.id ||
-      identity.language!==(episode.languageCode==="tg-TJ"?"tg":"ru") ||
-      !["ru-RU","tg-TJ"].includes(episode.languageCode))
+      !configuredLanguageCodes().includes(episode.languageCode) ||
+      identity.language!==languageFromCode(episode.languageCode))
     throw Error("Motion comparison requires a valid existing content identity");
   if(identity.type==="expert" && episode.kind==="expert" &&
       episode.motionDesignStyle===visualSystem.expertPresentation.styleId)return identity.type;

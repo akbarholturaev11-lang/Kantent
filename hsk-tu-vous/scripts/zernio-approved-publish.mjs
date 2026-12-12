@@ -14,6 +14,8 @@ import {
   deterministicPostKey,safeSignedUploadUrl,parseZernioPostReply,artifactAbsolutePath,finalCoverDelivery,
 } from "./zernio-publication-core.mjs";
 
+import {publicationVersion,publicationApiRoot,receiptEndpoint,normalizeV2Account,beginV2Upload,completeV2Upload,v2PublicationBody,responsePost} from "./zernio-v2-publication.mjs";
+
 export const API_ROOT = "https://zernio.com/api/v1";
 const self = fileURLToPath(import.meta.url);
 
@@ -53,7 +55,7 @@ export async function jsonRequest(url, {method = "GET",token,body,headers = {}} 
     headers:{Accept:"application/json", ...(body ? {"Content-Type":"application/json"}:{}),
       ...(token ? {Authorization:"Bearer "+token}:{}),...headers},
     ...(body?{body:JSON.stringify(body)}:{}),
-    signal:AbortSignal.timeout(120000)});
+    redirect:"error",signal:AbortSignal.timeout(120000)});
   let data;
   try{data=await response.json();}catch{throw Error("API returned non-JSON response (HTTP "+response.status+").");}
   if(!response.ok) throw Error("API request failed (HTTP "+response.status+"). Check provider logs; do not retry posting blindly.");
@@ -79,14 +81,15 @@ export function normalizeUsername(value) {
 
 export function exactCaptionFromPostPreview(postBytes) {
   const preview=postBytes.toString("utf8");
-  const metadataStart=/\n\n(?:Тема|Мавзӯъ):/u.exec(preview);
+  const metadataStart=/\n\n(?:Тема|Мавзӯъ|Mavzu):/u.exec(preview);
   if(!metadataStart)throw Error("Post preview is missing its internal topic marker; refuse to guess the public caption.");
   const caption=preview.slice(0,metadataStart.index);
   if(!caption || caption!==caption.trim())throw Error("Post preview has an empty or malformed public caption.");
   return caption;
 }
 
-export async function verifyAccount(token,target) {
+export async function verifyAccount(token,target,version="v1") {
+  if(version==="v2"){const {data}=await jsonRequest(publicationApiRoot(version)+"/accounts/"+encodeURIComponent(target.accountId),{token});return normalizeV2Account(data,target);}
   const {data}=await jsonRequest(API_ROOT+"/accounts?platform="+encodeURIComponent(target.platform),{token});
   const accounts=data?.accounts;
   if(!Array.isArray(accounts))throw Error("Zernio did not return a valid social account list.");
@@ -138,30 +141,31 @@ export async function verifyTikTokCreatorSettings(token, target, settings) {
   };
 }
 
-async function uploadExactVideo(token,video,episodeId,language,platform) {
+async function uploadExactVideo(token,video,episodeId,language,platform,version,context) {
   const bytes=await fs.readFile(video);
   if(bytes.length<8000 || bytes.length>350*1024*1024)
     throw Error("MP4 must be 8 KB to 350 MB for protected GitHub runner upload.");
   const filename=[episodeId,language,platform,"approved"].join("-")+".mp4";
-  const {data}=await jsonRequest(API_ROOT+"/media/presign",{
-    method:"POST",token,body:{filename,contentType:"video/mp4",size:bytes.length}});
+  const body={filename,contentType:"video/mp4",size:bytes.length};
+  const data=version==="v2"?await beginV2Upload(jsonRequest,token,body,context):(await jsonRequest(API_ROOT+"/media/presign",{method:"POST",token,body})).data;
   const uploadUrl=safeSignedUploadUrl(data?.uploadUrl);
   if(!/^https:\/\/media\.zernio\.com\//.test(data?.publicUrl??""))
     throw Error("Zernio did not return an expected HTTPS media URL.");
   const result=await fetch(uploadUrl,{method:"PUT",headers:{"Content-Type":"video/mp4"},
     body:bytes,signal:AbortSignal.timeout(10*60*1000)});
   if(!result.ok)throw Error("Presigned Zernio media PUT failed (HTTP "+result.status+"). No post was created.");
-  return data.publicUrl;
+  return version==="v2"?await completeV2Upload(jsonRequest,token,data):data.publicUrl;
 }
 
-async function uploadExactCover(token, bytes, approval, episodeId) {
+async function uploadExactCover(token, bytes, approval, episodeId,version,context) {
   assertCoverBytes(bytes, approval);
-  const {data}=await jsonRequest(API_ROOT+"/media/presign",{
-    method:"POST",token,body:{filename:[episodeId,approval.language,approval.platform,"cover.jpg"].join("-"),contentType:"image/jpeg",size:bytes.length}});
+  const body={filename:[episodeId,approval.language,approval.platform,"cover.jpg"].join("-"),contentType:"image/jpeg",size:bytes.length};
+  const data=version==="v2"?await beginV2Upload(jsonRequest,token,body,context):(await jsonRequest(API_ROOT+"/media/presign",{method:"POST",token,body})).data;
   const uploadUrl=safeSignedUploadUrl(data?.uploadUrl);
   if(!/^https:\/\/media\.zernio\.com\//.test(data?.publicUrl??"")) throw Error("Unexpected cover URL.");
   const result=await fetch(uploadUrl,{method:"PUT",headers:{"Content-Type":"image/jpeg"},body:bytes,signal:AbortSignal.timeout(120000)});
   if(!result.ok)throw Error("Cover upload failed; no post was created.");
+  if(version==="v2")await completeV2Upload(jsonRequest,token,data);
   const remote=await fetch(data.publicUrl,{signal:AbortSignal.timeout(120000)});
   if(!remote.ok || new URL(remote.url).hostname!=="media.zernio.com")throw Error("Cover readback failed; no post was created.");
   assertCoverBytes(Buffer.from(await remote.arrayBuffer()), approval);
@@ -179,6 +183,7 @@ export async function executeApprovedPublication(root,env=process.env) {
      env.GITHUB_REF!=="refs/heads/main" || env.GITHUB_ACTOR!=="akbarholturaev11-lang") {
     throw Error("Only explicitly dispatched owner action on trusted default branch may publish.");
   }
+  const version=publicationVersion(env),api=publicationApiRoot(version);
   const approval=validateApprovedIntent(requestEnv(env),env);
   const manifest=JSON.parse(await fs.readFile(path.join(root,"manifest.json"),"utf8"));
   const chosen=selectApprovedArtifact(manifest,approval);
@@ -197,7 +202,7 @@ export async function executeApprovedPublication(root,env=process.env) {
   if(videoBytes.length<8000)throw Error("Missing real MP4.");
   const origin=await verifyReviewOrigin(approval.runId,manifest.sourceCommit,env.GITHUB_TOKEN);
   const zernio=zernioRoute(approval.language,env,approval.platform,approval.target.accountId);
-  const account=await verifyAccount(zernio.secret,{...approval.target,platform:approval.platform});
+  const account=await verifyAccount(zernio.secret,{...approval.target,platform:approval.platform},version);
   const verifiedTikTokCover=approval.platform==="tiktok" ? await verifyTikTokCoverConnection(zernio.secret,approval.target) : null;
   const verifiedTikTokSettings=approval.platform==="tiktok"
     ? await verifyTikTokCreatorSettings(zernio.secret,approval.target,approval.settings.tiktokSettings)
@@ -227,33 +232,34 @@ export async function executeApprovedPublication(root,env=process.env) {
     state:"validated-owner-approval-awaiting-upload",
   };
   await writeReceipt(safeReceipt,env);
-  const publicUrl=await uploadExactVideo(zernio.secret,expectedVideo,manifest.episodeId,approval.language,approval.platform);
+  const publicUrl=await uploadExactVideo(zernio.secret,expectedVideo,manifest.episodeId,approval.language,approval.platform,version,String(env.GITHUB_RUN_ID)+"-"+idempotencyKey);
   // This is the only social POST. Owner has supplied exact video and text hashes,
   // target, platform policy and mode, and typed a mode-specific confirmation.
-  const coverUrl=coverBytes ? await uploadExactCover(zernio.secret,coverBytes,approval,manifest.episodeId) : undefined;
+  const coverUrl=coverBytes ? await uploadExactCover(zernio.secret,coverBytes,approval,manifest.episodeId,version,String(env.GITHUB_RUN_ID)+"-"+idempotencyKey) : undefined;
   await writeReceipt({...safeReceipt,state:"media-uploaded-post-not-created",coverDelivery:"uploaded-not-submitted"},env);
-  const payload=publicationBody(approval,publicUrl,coverUrl);
+  const payload=version==="v2"?v2PublicationBody(approval,publicUrl,coverUrl):publicationBody(approval,publicUrl,coverUrl);
   await writeReceipt({...safeReceipt,state:"post-request-started-needs-reconciliation",coverDelivery:"submission-outcome-unknown"},env);
-  const created=await jsonRequest(API_ROOT+"/posts",{
+  const created=await jsonRequest(api+"/posts",{
     method:"POST",token:zernio.secret,
     headers:{"Idempotency-Key":idempotencyKey},
     body:payload,
   });
-  const rawId=created.data?.post?._id??created.data?.post?.id??null;
+  const createdPost=responsePost(created.data,version);
+  const rawId=createdPost?._id??createdPost?.id??null;
   if(!/^[a-f0-9]{24}$/.test(rawId??""))
     throw Error("Zernio create response did not return a real post ID. Check Zernio before retrying.");
   await writeReceipt({...safeReceipt,state:"post-created-awaiting-verification",coverDelivery:finalCoverDelivery(approval.platform),
-    postId:rawId,zernioPostId:rawId,reportedStatus:created.data?.post?.status??null},env);
+    postId:rawId,zernioPostId:rawId,reportedStatus:createdPost?.status??null},env);
   // A 2xx or transient `publishing` response is not completion; verify this exact
   // post/account with GET until the approved mode reaches a terminal state.
   const stopAt=Date.now()+120_000;
   let fromGet,readbackStatus="unknown";
   while(true){
-    const readback=await jsonRequest(API_ROOT+"/posts/"+encodeURIComponent(rawId),{token:zernio.secret});
-    fromGet=readback.data?.post??readback.data;
+    const readback=await jsonRequest(api+"/posts/"+encodeURIComponent(rawId),{token:zernio.secret});
+    fromGet=responsePost(readback.data,version);
     const platforms=Array.isArray(fromGet?.platforms)?fromGet.platforms:[];
     const entry=platforms.find(item=>item?.platform===approval.platform)??null;
-    if(platforms.length!==1||responseAccountId(entry?.accountId)!==approval.target.accountId)
+    if((fromGet?.id??fromGet?._id)!==rawId||platforms.length!==1||responseAccountId(entry?.accountId)!==approval.target.accountId)
       throw Error("Zernio GET readback did not prove the exact target account; do not retry or repost.");
     readbackStatus=fromGet?.status??entry?.status??"unknown";
     const expectedStatus=approval.mode==="draft"?readbackStatus==="draft"
@@ -268,7 +274,7 @@ export async function executeApprovedPublication(root,env=process.env) {
     zernioPostId:validated.zernioPostId,platformPostId:validated.platformPostId,
     platformPostUrl:validated.platformPostUrl,publishedAt:validated.publishedAt,
     scheduledFor:validated.scheduledFor,platformStatus:validated.platformStatus,
-    resultVerifiedBy:"Zernio GET /v1/posts/{id}",updatedAt:new Date().toISOString()};
+    resultVerifiedBy:receiptEndpoint(version),updatedAt:new Date().toISOString()};
   await writeReceipt(receipt,env);
   console.log("Zernio readback verified: "+receipt.language+"/"+receipt.platform+
     " status="+receipt.state+" postId="+receipt.postId);

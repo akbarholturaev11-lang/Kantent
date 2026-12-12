@@ -43,8 +43,10 @@ test("STT and clip recovery fall back on the SAME saved audio; per-run budget", 
 test("resume and checkpoints carry the actual transports; no OpenRouter key -> no silent resume", () => {
   const resume = between("if (RESUME_FOLDER_NAME) {\n  try {", "} else {\n  metadata = {");
   assert.match(resume, /config\.ttsTransport = metadata\.ttsTransport \?\? config\.apiProvider;/);
-  assert.match(resume, /config\.transcriptionTransport = useWhisperStt \? "whisper" : config\.apiProvider;/,
-    "STT on saved audio prioritizes local Whisper when enabled for RU, else requested transport");
+  assert.match(resume, /config\.transcriptionTransport = resolveVoiceTranscriptionTransport\(\{locale:voiceProfile\.locale,apiProvider:config\.apiProvider\}\);/,
+    "STT on saved audio uses the same language-specific guard as the first take");
+  assert.match(resume, /const useWhisperStt = config\.transcriptionTransport==="whisper";/);
+  assert.match(source, /const transcriptionTransport=resolveVoiceTranscriptionTransport\(\{locale:profile\.locale,apiProvider\}\);/);
   const cache = between("async function cachedClipTranscription(", "async function recoverActualWordClips(");
   assert.match(cache, /if \(saved && \(saved\.provider !== "openrouter" \|\| config\.transcriptionTransport === "openrouter"\) &&\s*\(config\.transcriptionTransport !== "whisper" \|\| saved\.provider === "whisper"\)\)/);
   assert.match(cache, /result = await request\(\{ allowBackup: !saved \}\);/, "no second paid backup call for a clip already answered");

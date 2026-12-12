@@ -1,5 +1,6 @@
 import {createHash} from "node:crypto";
 import {EXPERT_FREE_TTS_MODELS, openRouterModel} from "./openrouter-voice.mjs";
+import {readLanguages} from "./language-context.mjs";
 const nonempty=x=>typeof x==="string"&&x.trim().length>0;
 const SHA=/^[a-f0-9]{64}$/;
 export const EXPERT_FISH_AUDIO_PROVIDER="openrouter-fish-audio";
@@ -11,11 +12,11 @@ export function expertVoiceConfigHash(profile) {
 /** Use the existing locale's proven audio/STT contract, or the verified
  * OpenRouter Free Fish Audio adapter for Russian Expert. */
 export function resolveExpertCandidate(choice, primary, language) {
-  const locale={ru:"ru-RU",tg:"tg-TJ"}[language];
+  const locale=readLanguages().languages[language]?.languageCode;
   if(!locale||choice?.scope!=="expert"||choice.locale!==locale||primary?.locale!==locale||!["selected-unverified","pending-owner-approval","approved"].includes(choice.status)||![choice.voiceName,choice.ownerDecision].every(nonempty)) throw Error("Expert voice choice is missing or belongs to another locale");
   const isFish=choice.provider===EXPERT_FISH_AUDIO_PROVIDER;
   if(isFish){
-    if(language!=="ru"||!EXPERT_FREE_TTS_MODELS.has(choice.ttsModel))throw Error("OpenRouter Free Fish Audio TTS is verified only for Russian Expert");
+    if(!["ru","uz"].includes(language)||!EXPERT_FREE_TTS_MODELS.has(choice.ttsModel))throw Error("OpenRouter Free Fish Audio TTS is verified only for Russian and Uzbek Expert");
   } else if(choice.provider!==primary.provider||choice.ttsModel!==primary.ttsModel) {
     throw Error("Expert provider/model not supported by existing locale transport; verify and extend the adapter before any request");
   }
@@ -26,7 +27,8 @@ export function resolveExpertCandidate(choice, primary, language) {
   if(!["openrouter","gemini-direct"].includes(transport))throw Error("Unsupported Expert transport");
   const spokenStyle=choice.spokenStyle??"";
   if(typeof spokenStyle!=="string"||spokenStyle.trim())throw Error("Expert spoken style is not verified for this adapter; choose the voice without unsupported instructions");
-  if(transport==="openrouter"){openRouterModel(choice.ttsModel);openRouterModel(primary.transcriptionModel);}
+  const usesLocalWhisper=language==="uz"&&primary.transcriptionModel==="whisper-large-v3-turbo";
+  if(transport==="openrouter"){openRouterModel(choice.ttsModel);if(!usesLocalWhisper)openRouterModel(primary.transcriptionModel);}
   const runtime={schemaVersion:1,scope:"expert",locale,status:choice.status,provider:isFish?EXPERT_FISH_AUDIO_PROVIDER:primary.provider,serviceName:isFish?"OpenRouter Free (Fish Audio)":primary.serviceName,ttsModel:choice.ttsModel,transcriptionModel:primary.transcriptionModel,voiceName:choice.voiceName,spokenStyle,outputFormat:primary.outputFormat,mp3BitrateKbps:primary.mp3BitrateKbps,sampleRateHz:primary.sampleRateHz,channels:primary.channels,transport,ownerDecision:choice.ownerDecision};
   const configHash=expertVoiceConfigHash(runtime);
   return {...runtime,configHash,profileId:language+"-expert-"+configHash.slice(0,24)};

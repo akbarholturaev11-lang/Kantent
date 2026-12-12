@@ -1,0 +1,116 @@
+{
+  "id": "expert-real-conversation",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "So‘zni jonli suhbatda ishlatish",
+  "topic": "So‘zni jonli suhbatda ishlatish",
+  "durationTargetSec": 48,
+  "caption": "So‘zni bilish bilan uni suhbatda ishlata olish bir xil emas.",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "1910a36933fd285f55d1a247f044f8bc3c671375fb2e81210d91698118cfae96",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "So‘zni bilasiz-u, gapira olmaysizmi?",
+      "narration": "So‘zni bilasiz-u, kerak paytda tilingizga kelmaydimi?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "So‘zni bilasiz-u",
+          "assetPath": "lesson-art/expert-real-conversation/shot-1.jpg",
+          "focalSubject": "phone beside vocabulary notebook",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "So‘zni amalda ishlatish"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Tanish boshqa, ishlatish boshqa",
+      "narration": "Bugun bitta yangi so‘zni o‘rganib, suhbatda ishlatib ko‘ring. Daftaringizda yuzlab so‘z bor. Kartochkaga qarasangiz, tarjimasini ham bilasiz. Lekin kafe yoki do‘konda gapirishga kelganda oddiy jumla ham yodingizga tushmaydi. Chunki so‘zni ko‘rib tanish boshqa, kerak paytda esga tushirib aytish boshqa.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "bitta yangi so‘zni",
+          "assetPath": "lesson-art/expert-real-conversation/shot-2.jpg",
+          "focalSubject": "single card separated from stack",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "kafe yoki do‘konda",
+          "assetPath": "lesson-art/expert-real-conversation/shot-3.jpg",
+          "focalSubject": "two cups facing each other at cafe table",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Bugun bittasini ishlating",
+      "narration": "Bugun butun ro‘yxatni yodlash shart emas. Bitta foydali iborani tanlang. Masalan, 打包 — olib ketish uchun qadoqlab berish, yoki 换一下 — almashtirib berish. Buyurtma berayotganda yoki tanishingizga xabar yozayotganda shu iborani ishlating. Sizni tushunib javob berishsa, so‘z siz uchun aniq bir vaziyat bilan bog‘lanadi. Ertaga kitobga qaramay uni yana eslab, boshqa gapda ishlatib ko‘ring. Yigirmata so‘zni daftarga yozishning o‘zi yetmaydi. Muhimi, o‘sha so‘zni kerak paytda ayta olish.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Bugun butun ro‘yxatni",
+          "assetPath": "lesson-art/expert-real-conversation/shot-4.jpg",
+          "focalSubject": "closed book and single card",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/receptive-and-productive-vocabulary-learning-the-effects-of-reading-and-writing-on-word-knowledge/DDF362AE7B13D1949B1CD591DA2F3414",
+      "title": "Webb (2005), Receptive and Productive Vocabulary Learning",
+      "supports": "Receptive and productive tasks differ; sentence production is useful practice, not guaranteed speaking improvement.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and retrieval are supported, not a fixed universal interval.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.system.2025.103868",
+      "title": "Task repetition and L2 oral performance",
+      "supports": "Supports repeated oral tasks.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-real-conversation",
+    "sourceHash": "4bd68671f1923a74e5e5a58577dbe1d1821c04e8d484645ec3fd8f382ee542dd",
+    "authoredOn": "2026-12-10",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "9a49eb268bcd8fc9fed0016fcac0f0896e100927b62ffb06b6f04e1f94719630",
+    "reviewer": "ChatGPT — Uzbek localization text review",
+    "checkedAt": "2026-12-10",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI native-style Latin Uzbek editorial rewrite, compared against Russian canonical and original Uzbek brief; no native human or spoken pronunciation QA.",
+    "claimScope": "Preserve practical vocabulary use, response in context, next-day retrieval and memorable conclusion; not a guaranteed outcome. Existing evidence receipts retained."
+  }
+}

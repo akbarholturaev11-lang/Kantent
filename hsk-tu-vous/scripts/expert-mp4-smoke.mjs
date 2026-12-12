@@ -8,7 +8,8 @@ import {PROJECT_ROOT,narrationHash} from "./lib.mjs";
 import {compileCueTimeline} from "./compile-cue-timeline.mjs";
 import {lessonTextHash,liveEventTrackPath,assertLiveEventTrackReady,liveEventRenderProps} from "./live-event-render.mjs";
 import {prepareExportEpisodes} from "./platform-exports.mjs";
-import {enabledVideoPlatforms} from "./video-credentials.mjs";
+import {reviewVideoPlatforms} from "./video-credentials.mjs";
+import {languageFromCode} from "./language-context.mjs";
 import {renderSharedPlatformVideos,verifyPlatformVideo} from "./render-platform-videos.mjs";
 const output=process.argv[2];
 if(!output||!path.isAbsolute(output))throw Error("Usage: expert-mp4-smoke.mjs /absolute/output");
@@ -22,7 +23,7 @@ try{
  for(const [n,color] of ["0x214B59","0xA36B42","0x314C38","0x674D71"].entries())ff(["-f","lavfi","-i","color=c="+color+":s=360x640","-frames:v","1","-threads","1",path.join(art,"shot-"+(n+1)+".jpg")]);
  ff(["-f","lavfi","-i","sine=frequency=440:duration=4","-ar","24000","-ac","1",tone]);
  const audioSha256=hash(await fs.readFile(tone));
- for(const [locale,phrases] of [["ru-RU",["Слушай","Повтори слово","Проверь"]],["tg-TJ",["Гӯш кун","Калимаро такрор кун","Бисанҷ"]]]){
+ for(const [locale,phrases] of [["ru-RU",["Слушай","Повтори слово","Проверь"]],["tg-TJ",["Гӯш кун","Калимаро такрор кун","Бисанҷ"]],["uz-UZ",["Tingla","So‘zni takrorla","Tekshir"]]]){
   const captions=[],scenes=[];
   const durations=[30,60,30],kinds=["hook","solution","takeaway"];let startMs=0,shotNumber=1;
   for(let i=0;i<3;i++){
@@ -53,7 +54,7 @@ try{
   const events=liveEvents.scenes[1].events;
   if(events.length!==2||events[1].from<=events[0].from)throw Error("Missing speech-bound live-event change");
   const {episodes,registrations}=prepareExportEpisodes(episode,null);
-  if(registrations.length||JSON.stringify(Object.keys(episodes))!==JSON.stringify(enabledVideoPlatforms(locale==="ru-RU"?"ru":"tg")))throw Error("Unexpected CTA or export count");
+  if(registrations.length||JSON.stringify(Object.keys(episodes))!==JSON.stringify(reviewVideoPlatforms(languageFromCode(locale))))throw Error("Unexpected CTA or export count");
   const folder=path.join(output,locale),outputs=Object.fromEntries(Object.keys(episodes).map(p=>[p,path.join(folder,p+".mp4")]));
   const result=await renderSharedPlatformVideos({episodes,outputs,workDir:path.join(folder,"work"),cueTimeline,renderOptions:["--concurrency","1"]});
   if(result.totalFrames!==120)throw Error("Unexpected Expert frame count");

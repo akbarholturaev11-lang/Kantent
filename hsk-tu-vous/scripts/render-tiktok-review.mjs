@@ -173,9 +173,10 @@ await fs.writeFile(
 const hashtags = (episode.hashtags ?? []).join(" ");
 const postText=platform==="threads"?threadsLessonPostText(episode,lab):
   `${episode.caption || episode.title}\n\n${hashtags}\n\n${episode.cta}`;
+const TIKTOK_TOPIC_LABEL = episode.languageCode === "uz-UZ" ? "Mavzu" : "Тема";
 await fs.writeFile(
   path.join(folder, "post.md"),
-  `${postText}\n\nТема: ${episode.title}\nПлатформа: ${platform}\nСтатус: только локальная проверка; точное одобрение публикации ещё не дано\n`,
+  `${postText}\n\n${TIKTOK_TOPIC_LABEL}: ${episode.title}\nПлатформа: ${platform}\nСтатус: только локальная проверка; точное одобрение публикации ещё не дано\n`,
   "utf8",
 );
 await fs.rm(propsPath, { force: true });

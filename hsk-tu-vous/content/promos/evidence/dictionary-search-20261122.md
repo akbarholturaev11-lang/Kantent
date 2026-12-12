@@ -17,3 +17,7 @@ Claims supported: dictionary search by characters/pinyin/meaning; result rows di
 **Limitations:** Source verification is not a real-user search test, a live deployment test, proof that any particular word is in the catalog, a captured video, or an authenticated UI screenshot. No first-person testimonial, learning outcome, offline mode or guaranteed result is supported.
 
 **Required before product-demo/media readiness:** Obtain and inspect a genuine HSK AI dictionary screen capture from the current real application, with no invented text, responses, or translated fake UI; confirm language/privacy and match the exact source. The ad storyboard must remain blocked for media until this evidence exists.
+
+## 2026-12-10 Uzbek follow-up (source only)
+
+Current HSK-AI-Bot `main` `app/static/hsk-lugat.html` blob `456402e0dd341851173b6e4dbe632853d300a638`: Uzbek `UI.uz.title`, `placeholder` and locale-specific `text(w.m)` are present; `renderList` matches `w.h`, normalized `w._p` and `w._m`. This establishes the implemented feature, not a deployed-device result. Direct inspection of the existing PNG blob `ee8e36e14e540db10439496d9949cc332d65a9f3` found Russian search UI and Russian meanings; the existing crop is NOT language-neutral for UZ. Obtain real current UZ screenshots locally before clearing the promo limitation.

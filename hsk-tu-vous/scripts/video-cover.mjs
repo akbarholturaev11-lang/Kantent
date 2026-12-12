@@ -4,13 +4,14 @@ import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { liveEventActive, liveEventPolicy } from "./live-event-plan.mjs";
+import { languageFromCode } from "./language-context.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const hanzi = /^\p{Script=Han}{1,8}$/u;
 const clean = (text) => String(text ?? "").replace(/\s+/gu, " ").trim();
 const displayTitle = (text, languageCode) => {
   const trimmed = clean(text);
-  return languageCode === "tg-TJ" ? trimmed : trimmed.replace(/[\u0300\u0301]/gu, "");
+  return languageCode === "ru-RU" ? trimmed.replace(/[\u0300\u0301]/gu, "") : trimmed;
 };
 const artName = /^[a-z][a-z0-9-]{1,40}$/;
 const lessonArt = (id, name) => `lesson-art/${id}/${name}.jpg`;
@@ -97,7 +98,7 @@ function eventStageState(event) {
 }
 
 async function resolveLiveEventCoverVisual(episode, plan, publicDir) {
-  const lang = episode.languageCode === "tg-TJ" ? "tg" : "ru";
+  const lang = languageFromCode(episode.languageCode);
   let track = episode.liveEvents ?? null;
   try {
     track = JSON.parse(await fs.readFile(path.join(root, "content", "live-events", `${episode.id}.${lang}.json`), "utf8"));

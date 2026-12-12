@@ -1,6 +1,7 @@
 /** Read-only Expert proposal. Never mutates calendar, queues or provider posts.
  * Uses existing audience time converter supplied by the caller. Main items always win.
  */
+import {configuredLanguages} from "./language-context.mjs";
 const HOUR=3600000,DAY=/^\d{4}-\d{2}-\d{2}$/;
 const dateOf=ms=>new Date(ms+8*HOUR).toISOString().slice(0,10);
 const iso=ms=>new Date(ms+8*HOUR).toISOString().slice(0,19)+"+08:00";
@@ -110,7 +111,7 @@ export function validateExpertReservation(row,calendar){
  const keys=new Set(),accountTimes=new Map();
  for(const t of r.targets){
   const key=t.language+"/"+t.platform,delta=(Date.parse(t.primaryScheduledFor)-Date.parse(t.scheduledFor))/HOUR;
-  if(keys.has(key)||!["ru","tg"].includes(t.language)||!["instagram","youtube","tiktok","facebook","threads"].includes(t.platform)||(t.platform==="threads"&&t.language!=="ru")||!new RegExp("^"+t.platform+"/[a-f0-9]{24}$").test(t.accountKey??"")||typeof t.auto!=="boolean"||!timestamp(t.scheduledFor)||t.scheduledFor.slice(0,10)!==row.date||(r.schemaVersion===1&&(!timestamp(t.primaryScheduledFor)||t.primaryScheduledFor.slice(0,10)!==row.date||delta<4||delta>6||t.gapHours!==delta))||(r.schemaVersion===2&&(t.primaryScheduledFor!==undefined||t.gapHours!==undefined)))throw Error("Invalid Expert reserved target");
+  if(keys.has(key)||!configuredLanguages().includes(t.language)||!["instagram","youtube","tiktok","facebook","threads"].includes(t.platform)||(t.platform==="threads"&&t.language!=="ru")||!new RegExp("^"+t.platform+"/[a-f0-9]{24}$").test(t.accountKey??"")||typeof t.auto!=="boolean"||!timestamp(t.scheduledFor)||t.scheduledFor.slice(0,10)!==row.date||(r.schemaVersion===1&&(!timestamp(t.primaryScheduledFor)||t.primaryScheduledFor.slice(0,10)!==row.date||delta<4||delta>6||t.gapHours!==delta))||(r.schemaVersion===2&&(t.primaryScheduledFor!==undefined||t.gapHours!==undefined)))throw Error("Invalid Expert reserved target");
   const times=accountTimes.get(t.accountKey)??[];if(times.some(x=>Math.abs(x-Date.parse(t.scheduledFor))<30*60000))throw Error("Shared Expert account schedule collision");
   times.push(Date.parse(t.scheduledFor));accountTimes.set(t.accountKey,times);keys.add(key);
  }
