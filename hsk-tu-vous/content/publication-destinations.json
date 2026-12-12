@@ -31,7 +31,7 @@
           "zernioPublishingAuthorized": true,
           "verifiedAccountId": "6b145428ebb2edc0b5789da6",
           "credentialGroup": "ru-facebook-threads",
-          "notes": "Connection-scoped GitHub Actions credential and exact account verified read-only. Owner enabled the existing weekly video schedule on 2026-12-06; all existing QA/credential/trusted-main gates remain. Primary Expert reservations now allowed under exact account/time/preview gates; no automatic news authority.",
+          "notes": "Connection-scoped GitHub Actions credential and exact account verified read-only. Owner enabled the existing weekly video schedule on 2026-12-06; all existing QA/credential/trusted-main gates remain. Primary Expert reservations now allowed under exact account/time/preview gates; static photo-news follows its separate Dec 10 authorization.",
           "weeklyStandingApproval": true,
           "expertPrimaryPublicationAuthorized": true
         },
@@ -41,7 +41,7 @@
           "zernioPublishingAuthorized": true,
           "verifiedAccountId": "6b0e4c4607c1f06a91c319ed",
           "credentialGroup": "ru-facebook-threads",
-          "notes": "Connection-scoped GitHub Actions credential and exact account verified read-only. Owner enabled the existing weekly video schedule on 2026-12-06; all existing QA/credential/trusted-main gates remain. Primary Expert reservations now allowed under exact account/time/preview gates; no automatic news authority.",
+          "notes": "Connection-scoped GitHub Actions credential and exact account verified read-only. Owner enabled the existing weekly video schedule on 2026-12-06; all existing QA/credential/trusted-main gates remain. Primary Expert reservations now allowed under exact account/time/preview gates; static photo-news follows its separate Dec 10 authorization.",
           "weeklyStandingApproval": true,
           "expertPrimaryPublicationAuthorized": true
         }
@@ -92,7 +92,7 @@
           "reviewEnabled": true,
           "verifiedAccountId": "6b1a511951d03445f9fe0cc4",
           "credentialGroup": "uz-instagram-tiktok",
-          "notes": "Exact connected Uzbek account and GitHub Actions credential verified by read-only run 48495210606 (2026-12-10). Exact owner-approved preview and fresh live readback are mandatory; no weekly standing approval, automatic news, or inherited RU/TJ/Expert secondary permission. Real publication receipt and full voice acceptance remain pending.",
+          "notes": "Exact connected Uzbek account and GitHub Actions credential verified by read-only run 48495210606 (2026-12-10). Exact owner-approved preview and fresh live readback are mandatory; no weekly VIDEO standing approval or inherited RU/TJ/Expert secondary permission; static photo-news follows its separate Dec 10 authorization. Real publication receipt and full voice acceptance remain pending.",
           "weeklyStandingApproval": false
         },
         "youtube": {
@@ -151,7 +151,7 @@
       "publisher": "ChatGPT Planned Agent"
     }
   },
-  "routingGuard": "RU is Russian video, TJ is Tajik video: TikTok @hskai.tj is TJ; the same verified account ID previously used @hskai.ru. Prepare nine language/platform video review packages (five RU, four TJ). Threads RU has an exact-preview route and joins the existing owner-authorized weekly primary-video schedule; no TJ Threads route or static news approval. Future RU Facebook uses the separate verified HSK AI page; TJ stays on Akbarholturaev. Preserve historical bilingual-page receipts. RU Facebook joins the existing owner-authorized weekly primary-video schedule and exact-preview Zernio route; no automatic static news authorization. Verify exact account ID, username and credential group for each permitted upload. Every video publication requires exact-preview owner approval, or the existing weekly primary-video standing approval with all QA gates. Telegram @hskaiapp is TJ news text with 4:3 image via a separate scheduled agent, never video. The independently owner-authorized 3-day factual NEWS PHOTO task may auto-publish static caption+photo to exactly Telegram TJ, Instagram RU, Instagram TJ and Facebook TJ as listed in newsPhotoDestinations; this does NOT authorize RU Facebook news, any video, Reels, Stories, or change the separate manual video-preview publication rules.",
+  "routingGuard": "RU is Russian video, TJ is Tajik video: TikTok @hskai.tj is TJ; the same verified account ID previously used @hskai.ru. Prepare nine language/platform video review packages (five RU, four TJ). Threads RU has an exact-preview route and joins the existing owner-authorized weekly primary-video schedule; no TJ Threads route; static news uses its separately authorized map. Future RU Facebook uses the separate verified HSK AI page; TJ stays on Akbarholturaev. Preserve historical bilingual-page receipts. RU Facebook joins the existing owner-authorized weekly primary-video schedule and exact-preview Zernio route; static news uses its separate owner authorization. Verify exact account ID, username and credential group for each permitted upload. Every video publication requires exact-preview owner approval, or the existing weekly primary-video standing approval with all QA gates. Telegram @hskaiapp is TJ news text with 4:3 image via a separate scheduled agent, never video. The independently owner-authorized 3-day factual NEWS PHOTO task may auto-publish static caption+photo to exactly Telegram TJ, Instagram RU/TJ/UZ, Facebook TJ/RU and Threads RU as listed in newsPhotoDestinations; this does NOT authorize any video, Reels, Stories, or change the separate manual video-preview publication rules.",
   "verifiedBy": "Live connected Zernio accounts across four distinct Zernio connections on 2026-10-28; TJ TikTok same ID and credential group reverified with username @hskai.tj on 2026-11-30; readback before every external action. RU Facebook HSK AI and RU Threads hskai.app were connected and account-level health confirmed on 2026-12-06; Actions credential readiness is not established. GitHub Actions read-only run 47557820046 confirmed both exact RU Facebook/Threads accounts using ZERNIO_RU_FACEBOOK_THREADS_API_KEY; Expert key missing/unavailable under expected name. Corrected Expert key probe 47561114654 confirmed both Expert accounts. TJ Instagram read-only account list, exact-ID health and active HSK automation reverified 2026-12-06: same existing account ID, username @hskai.tj; not a different destination. On 2026-12-08 live Zernio exact-ID health readback confirmed renamed RU YouTube @hskai-app, TJ YouTube @hskai-tj and RU Expert Instagram/TikTok @kh.akbarjonn; all four retained their existing IDs and granted posting permissions. RU Threads requires platform login/check and reconnection; do not bypass live verification. Historical receipts remain unchanged.",
   "newsPhotoDestinations": {
     "scope": "3-day source-verified HSK AI product news only; photo/feed posts, NOT VIDEO nor Stories",
@@ -195,20 +195,47 @@
         "credentialGroup": "tiktok-facebook",
         "linkId": "link_6ae168dfda94819197ca6eabdaf72303",
         "photoWithCaption": true
+      },
+      {
+        "account": "@hskai.uz",
+        "verifiedAccountId": "6b1a511951d03445f9fe0cc4",
+        "credentialGroup": "uz-instagram-tiktok",
+        "platform": "instagram",
+        "language": "uz",
+        "photoWithCaption": true
+      },
+      {
+        "account": "HSK AI",
+        "verifiedAccountId": "6b145428ebb2edc0b5789da6",
+        "credentialGroup": "ru-facebook-threads",
+        "platform": "facebook",
+        "language": "ru",
+        "photoWithCaption": true
+      },
+      {
+        "account": "@hskai.app",
+        "verifiedAccountId": "6b0e4c4607c1f06a91c319ed",
+        "credentialGroup": "ru-facebook-threads",
+        "platform": "threads",
+        "language": "ru",
+        "photoWithCaption": true
       }
     ],
     "excluded": [
-      "Russian Facebook automatic news publication",
       "Instagram/Facebook Stories",
       "Instagram/Facebook Reels",
       "any video",
       "TikTok",
       "YouTube",
-      "auto DMs",
-      "Threads automatic news publication"
+      "auto DMs"
     ],
     "media": "One minimal original 4:3 photo/PNG/JPEG verified on immutable public GitHub RAW link; use language-neutral image for all or localized variants if image contains language-specific writing. No Adobe temporary URLs.",
-    "delivery": "Read current main and actual 72h changes; match exact Zernio account and language; verify image/media+caption and de-dupe per account; publish only supported Feed/photo posts; verify remote post ID/status; skip failures without crossposting. After verified website-first cutover apply content/telegram-agent.json#source.websiteFirst before generating or publishing; append the exact localized article URL and dedupe against pre-cutover receipts. No new accounts or schedule."
+    "delivery": "Read current main and actual 72h changes; match exact Zernio account and language; verify image/media+caption and de-dupe per account; publish only supported Feed/photo posts; verify remote post ID/status; skip failures without crossposting. After verified website-first cutover apply content/telegram-agent.json#source.websiteFirst before generating or publishing; append the exact localized article URL and dedupe against pre-cutover receipts. No new accounts or schedule.",
+    "expandedOwnerAuthorization": {
+      "date": "2026-12-10",
+      "source": "Existing ChatGPT task 6ae1893b53a08191803177bea34d82b5, saved prompt updated 2026-12-10T14:38:28Z; read back 2026-12-12. Its steps 5–6 explicitly authorize seven static photo targets and require both canonical configurations to agree before each target can run.",
+      "scope": "Adds Instagram UZ, Facebook RU and Threads RU only. No video, Stories, Reels, extra schedule or actual publication."
+    }
   },
   "shortSocialAcquisition": {
     "status": "staged-not-live",

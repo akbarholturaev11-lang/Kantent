@@ -8,11 +8,16 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ### EXP-013 — website-first static-news handoff (2026-12-10)
 
+- Dec 12 live-task audit found an unmigrated owner decision. Read-only Scheduled Tasks peek of exact ID 6ae1893b53a08191803177bea34d82b5, saved prompt updated Dec 10 14:38:28Z, explicitly authorizes Instagram UZ, Facebook RU and Threads RU in addition to the original four. Both source registries and active prose now carry all seven exact language/account/credential pairs, with cross-source tests. Historical receipts and video authority are untouched.
+- The same readback confirms enabled status, three-day cadence and next scheduled occurrence Dec 13 at 18:00 Asia/Shanghai. Repository schedule metadata now reflects this observed state. No external task, prompt, schedule, post or account was changed. Run completion alone does not establish delivery.
+- Keep this migration on #93 with website-first activation staged until the complete website gate and actual live readback. The saved-task one-time Google Play first-public-release priority retains its exact stable ID and 72h exception, with a matching live major article and actual public availability still mandatory after cutover. Each destination still needs fresh live identity/health, dedupe, media and final published receipt at execution. The 25 targeted news/credential/publication-policy tests and canonical consistency passed locally; new exact-head CI remains required. Threads login/reconnection may still block only that destination.
+
+
 - Symptom: existing 72h news agent lacks localized website verification; PR #93 diverged from current main (108 main commits, 2 draft commits).
 - Cause: website release catalog/short-link endpoints are not deployed; older draft was based on pre-Dec 10 content policies.
 - Remedy: integrate latest main without replacing its CTA, Expert reservations or authorized routing; carry forward only website-first news rules and focused tests, stage approved short-link transport contract in the existing destination registry. Do not activate until HSK-AI-Bot #403 deploy and exact live readbacks.
 - Evidence: main bdfd0fc9, former draft 9eb80660 (two workflows green on old revision only). Existing exact URL validations bind old DM evidence and Threads plain download; retain those until new link/delivery verification. No actual publication, automation edit, or new public URL.
-- Prevention: existing news-routing tests assert current four destinations, locale/article contract and staged short-link mapping. Keep canonical consistency and existing publication gates intact.
+- Prevention: news-routing tests assert the original four plus the three explicitly authorized Dec 10 destinations, locale/article contract and staged short-link mapping. Keep canonical consistency and existing publication gates intact.
 - Status: DRAFT; new CI and website readiness pending.
 ### Social Inbox — trusted policy wiring and owner-dependent setup
 - Support #34 `8868f058` (CI green) wires internal D1 evidence policy into existing Worker; `a2e9d7c7` adds pending retry and lease checks (verify latest CI). Empty evidence tables, no deployment. Owner handles Facebook RU reconnect and Zernio V2 migration. Remaining actual quota/permission proof and refresh, controlled acceptance, original S5/S6. No OpenRouter. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).
