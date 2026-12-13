@@ -856,6 +856,15 @@
         "totalParts": 2
       },
       "planningNote": "Live-event serial part 2 (2026-12-13): CTA-free (no-cta), ends on open story question, minimalist single-line cover."
+    },
+    {
+      "date": "2026-12-14",
+      "id": "mei-vs-bu-breakfast-20261214",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/mei-vs-bu-breakfast-20261214.json",
+      "discoveryFormatId": "common-mistake",
+      "planningNote": "CTA-free RU/TG source, exact frozen family, live-event dated policy; no voice or media approval."
     }
   ],
   "planningBuffer": {
