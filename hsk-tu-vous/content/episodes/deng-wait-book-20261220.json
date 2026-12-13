@@ -1,0 +1,245 @@
+{
+  "id": "deng-wait-book-20261220",
+  "date": "2026-12-20",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Подожди меня: подарок перед отправлением",
+  "level": "HSK 2",
+  "topic": "等我一下 — просьба немного подождать",
+  "durationTargetSec": 38,
+  "caption": "等我一下 — подожди меня немного. Успел ли Панда?",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "ru-gemini-kore-v1",
+  "learningFacts": [
+    "等一下 значит «подожди немного», а 等我一下 — «подожди меня немного»; 一下 указывает на короткое действие."
+  ],
+  "examples": [
+    "等我一下！ děng wǒ yíxià! — Подожди меня немного!",
+    "等一下！ děng yíxià! — Подожди немного!"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MAMA Mandarin — How to Say Wait a Moment in Mandarin",
+      "url": "https://learn.mamamandarin.com/blog/how-to-say-wait-a-moment-in-mandarin",
+      "checkedAt": "2026-12-13",
+      "supports": "等一下 means wait a moment; 等我一下 specifically means wait for me a moment."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 7,
+      "headline": "Автобус уже у остановки",
+      "narration": "Автобус подъезжает, а в пакете не подарок. Панда просит: 等我一下！ Подожди меня немного!",
+      "screenCaption": "Автобус уже у остановки",
+      "cards": [
+        {
+          "hanzi": "等我一下！",
+          "pinyin": "děng wǒ yíxià!",
+          "meaning": "Подожди меня немного!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "Автобус подъезжает",
+          "explains": "Показать выбор: Кролик уходит или ждёт у остановки.",
+          "visual": {
+            "title": "Автобус уже у остановки",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Подожди меня немного!",
+            "choices": [
+              "Уйти",
+              "Подождать"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "等我一下",
+          "explains": "Панда просит подождать; выделить нужное действие.",
+          "visual": {
+            "title": "Автобус уже у остановки",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Подожди меня немного!",
+            "choices": [
+              "Уйти",
+              "Подождать"
+            ],
+            "selected": "Подождать"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 13,
+      "headline": "Кого подождать?",
+      "narration": "等一下 — просто подожди немного. 等我一下 — подожди именно меня. Кролик кивает, Панда бежит к скамейке.",
+      "screenCaption": "Кого подождать?",
+      "cards": [
+        {
+          "hanzi": "等我一下！",
+          "pinyin": "děng wǒ yíxià!",
+          "meaning": "Подожди меня немного!"
+        },
+        {
+          "hanzi": "等一下！",
+          "pinyin": "děng yíxià!",
+          "meaning": "Подожди немного!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "等一下 — просто",
+          "explains": "Выделить просьбу ждать без названного лица.",
+          "visual": {
+            "title": "Кого подождать?",
+            "hanzi": "等一下！",
+            "pinyin": "děng yíxià!",
+            "meaning": "Подожди немного!",
+            "choices": [
+              "等一下",
+              "等我一下"
+            ],
+            "selected": "等一下"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "подожди именно меня",
+          "explains": "Выделить 我, человек просит ждать его.",
+          "visual": {
+            "title": "Кого подождать?",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Подожди меня немного!",
+            "choices": [
+              "等一下",
+              "等我一下"
+            ],
+            "selected": "等我一下"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 13,
+      "headline": "Настоящий подарок",
+      "narration": "Панда возвращается с подарочной книгой и забирает тетрадь. Кролик успел получить книгу и сесть в автобус. Какой из двух подарков он увёз?",
+      "screenCaption": "Настоящий подарок",
+      "cards": [
+        {
+          "hanzi": "等我一下！",
+          "pinyin": "děng wǒ yíxià!",
+          "meaning": "Подожди меня немного!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "возвращается с подарочной книгой",
+          "explains": "Показать обмен тетради на книгу; выбрать книгу.",
+          "visual": {
+            "title": "Настоящий подарок",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Подожди меня немного!",
+            "choices": [
+              "Тетрадь",
+              "Подарочная книга"
+            ],
+            "selected": "Подарочная книга"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "сесть в автобус",
+          "explains": "Показать Кролика с книгой в автобусе, Панду с тетрадью на остановке: миссия завершена.",
+          "visual": {
+            "title": "Настоящий подарок",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Подожди меня немного!",
+            "choices": [
+              "Автобус",
+              "Скамейка"
+            ],
+            "selected": "Автобус"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "deng-wait-book-20261220-ru-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Конкретная задача у остановки и ранняя реплика создают понятный повод следить за решением.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-13"
+  },
+  "audienceProblem": "Не знает, как попросить человека подождать короткое время.",
+  "learningOutcome": "Попросить подождать с 等我一下 и 等一下.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Автобусная остановка и скамейка",
+      "learnerGoal": "Вручить книгу до отъезда",
+      "obstacle": "Перепутанные пакеты и прибытие автобуса"
+    },
+    "selectionReason": "Миссия с реальным для вымышленного героя препятствием; полезная фраза помогает действовать, а исход раскрывается в паре.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Подожди меня немного!"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mission-obstacle",
+      "premise": "Панда хочет вручить Кролику книгу на день рождения у автобусной остановки.",
+      "stakes": "Кролик скоро уезжает, а Панда случайно принёс пакет с тетрадью вместо подарочной книги.",
+      "unresolvedQuestion": "Успеет ли Панда заменить подарок до отъезда автобуса?",
+      "payoffPlan": "Кролик соглашается немного подождать; Панда возвращается к скамейке, меняет тетрадь на книгу, Кролик получает подарок и садится в автобус.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Автобус подъезжает"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "Панда бежит к скамейке"
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "Кролик успел получить книгу и сесть в автобус."
+      }
+    }
+  }
+}
