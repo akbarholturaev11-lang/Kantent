@@ -1,0 +1,1272 @@
+{
+  "id": "cong-dao-route-20261216",
+  "date": "2026-12-16",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Откуда и куда: не перепутай 从 и 到",
+  "level": "HSK 2",
+  "topic": "从…到… — начальная и конечная точки маршрута",
+  "durationTargetSec": 35,
+  "caption": "从 — начало. 到 — конец. Поменяй места — поменяется маршрут.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "ru-gemini-kore-v1",
+  "learningFacts": [
+    "从 вводит исходную точку, а 到 — конечную. В конструкции 从 A 到 B порядок мест передаёт направление маршрута."
+  ],
+  "examples": [
+    "从 cóng — от / из, начало",
+    "到 dào — до / к, конец",
+    "从家到学校 cóng jiā dào xuéxiào — от дома до школы",
+    "从学校到家 cóng xuéxiào dào jiā — от школы до дома"
+  ],
+  "learningFactSources": [
+    {
+      "title": "HaoHSK — 从, HSK 2 grammar",
+      "url": "https://haohsk.com/learn/grammar/hsk2/14-preposition-cong",
+      "checkedAt": "2026-12-13",
+      "supports": "从 introduces a starting place/time and can pair with 到 to express from A to B."
+    },
+    {
+      "title": "Mandarin Temple — From a Place or a Time: 从",
+      "url": "https://mandarintemple.com/chinese-grammar/hsk-2/cong-from",
+      "checkedAt": "2026-12-13",
+      "supports": "从...到... gives both ends of a range, including 从我家到学校; reversing the places reverses the spatial range."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Откуда и куда?",
+      "narration": "От дома до школы: 从家到学校. Дом — старт, школа — конец.",
+      "screenCaption": "Откуда и куда?",
+      "cards": [
+        {
+          "hanzi": "从家到学校",
+          "pinyin": "cóng jiā dào xuéxiào",
+          "meaning": "от дома до школы"
+        },
+        {
+          "hanzi": "从家到学校",
+          "pinyin": "cóng jiā dào xuéxiào",
+          "meaning": "от дома до школы"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-start",
+          "kind": "graphic",
+          "cueText": "从家到学校",
+          "explains": "Показать дом и школу, подсветить исходную точку маршрута.",
+          "visual": {
+            "title": "Откуда и куда?",
+            "hanzi": "从家到学校",
+            "pinyin": "cóng jiā dào xuéxiào",
+            "meaning": "от дома до школы",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "muted"
+                  }
+                }
+              ],
+              "tracks": []
+            }
+          }
+        },
+        {
+          "id": "hook-destination",
+          "kind": "graphic",
+          "cueText": "школа — конец",
+          "explains": "Стрелка и движущаяся точка ведут от выбранного начала к конечному месту.",
+          "visual": {
+            "title": "Направление пути",
+            "hanzi": "从家到学校",
+            "pinyin": "cóng jiā dào xuéxiào",
+            "meaning": "от дома до школы",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "route",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "teal",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "arrow",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,300 605,279 605,321",
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "traveler",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 12,
+                    "fill": "foreground"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "traveler",
+                  "property": "x",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0
+                    },
+                    {
+                      "atMs": 900,
+                      "value": 500
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 12,
+      "headline": "Начало и конец",
+      "narration": "从 ставим перед начальной точкой. 到 — перед конечной. Получается 从家到学校, от дома до школы.",
+      "screenCaption": "Начало и конец",
+      "cards": [
+        {
+          "hanzi": "从",
+          "pinyin": "cóng",
+          "meaning": "от / из, начало"
+        },
+        {
+          "hanzi": "到",
+          "pinyin": "dào",
+          "meaning": "до / к, конец"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-start",
+          "kind": "graphic",
+          "cueText": "从 ставим",
+          "explains": "Показать дом и школу, подсветить исходную точку маршрута.",
+          "visual": {
+            "title": "Начало и конец",
+            "hanzi": "从",
+            "pinyin": "cóng",
+            "meaning": "от / из, начало",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "muted"
+                  }
+                }
+              ],
+              "tracks": []
+            }
+          }
+        },
+        {
+          "id": "answer-destination",
+          "kind": "graphic",
+          "cueText": "到 — перед конечной",
+          "explains": "Стрелка и движущаяся точка ведут от выбранного начала к конечному месту.",
+          "visual": {
+            "title": "Направление пути",
+            "hanzi": "到",
+            "pinyin": "dào",
+            "meaning": "до / к, конец",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "route",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "teal",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "arrow",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,300 605,279 605,321",
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "traveler",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 12,
+                    "fill": "foreground"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "traveler",
+                  "property": "x",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0
+                    },
+                    {
+                      "atMs": 900,
+                      "value": 500
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 13,
+      "headline": "А если обратно?",
+      "narration": "Теперь стартуем от школы. Меняем места: 从学校到家. От школы до дома. Стрелка идёт в обратную сторону.",
+      "screenCaption": "А если обратно?",
+      "cards": [
+        {
+          "hanzi": "从",
+          "pinyin": "cóng",
+          "meaning": "от / из, начало"
+        },
+        {
+          "hanzi": "从学校到家",
+          "pinyin": "cóng xuéxiào dào jiā",
+          "meaning": "от школы до дома"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-start",
+          "kind": "graphic",
+          "cueText": "стартуем от школы",
+          "explains": "Показать дом и школу, подсветить исходную точку маршрута.",
+          "visual": {
+            "title": "А если обратно?",
+            "hanzi": "从",
+            "pinyin": "cóng",
+            "meaning": "от / из, начало",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "muted"
+                  }
+                }
+              ],
+              "tracks": []
+            }
+          }
+        },
+        {
+          "id": "practice-destination",
+          "kind": "graphic",
+          "cueText": "从学校到家",
+          "explains": "Стрелка и движущаяся точка ведут от выбранного начала к конечному месту.",
+          "visual": {
+            "title": "Направление пути",
+            "hanzi": "从学校到家",
+            "pinyin": "cóng xuéxiào dào jiā",
+            "meaning": "от школы до дома",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "route",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 300,
+                    "x2": 150,
+                    "y2": 300,
+                    "stroke": "teal",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "arrow",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "150,300 195,279 195,321",
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "traveler",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 12,
+                    "fill": "foreground"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "traveler",
+                  "property": "x",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0
+                    },
+                    {
+                      "atMs": 900,
+                      "value": -500
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "cong-dao-route-20261216-ru-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "visual-contrast",
+    "hypothesis": "Контраст двух направлений на одной схеме с быстрым ответом удерживает внимание лучше отвлечённого перевода.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-13"
+  },
+  "audienceProblem": "Ученик меняет местами исходную и конечную точки.",
+  "learningOutcome": "Указать маршрут от дома до школы и обратно с 从…到…",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Схема пути от дома до школы",
+      "learnerGoal": "Объяснить направление маршрута",
+      "obstacle": "Путает два предлога и порядок мест"
+    },
+    "selectionReason": "Две точки и обратная стрелка наглядно показывают зависимость смысла от порядка слов.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "从家到学校"
+    },
+    "reHooks": []
+  }
+}
