@@ -856,6 +856,42 @@
         "totalParts": 2
       },
       "planningNote": "Live-event serial part 2 (2026-12-13): CTA-free (no-cta), ends on open story question, minimalist single-line cover."
+    },
+    {
+      "date": "2026-12-14",
+      "id": "mei-vs-bu-breakfast-20261214",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/mei-vs-bu-breakfast-20261214.json",
+      "discoveryFormatId": "common-mistake",
+      "planningNote": "CTA-free RU/TG source, exact frozen family, live-event dated policy; no voice or media approval."
+    },
+    {
+      "date": "2026-12-15",
+      "id": "taxi-destination-voice-20261215",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/taxi-destination-voice-20261215.json",
+      "topic": "AI Voice: устный ответ водителю такси",
+      "planningNote": "Distinct verified AI Voice benefit; genuine RU/TG captures visually rechecked 2026-12-13 and current app code verified. CTA-free live-event source. No media or approval."
+    },
+    {
+      "date": "2026-12-16",
+      "id": "cong-dao-route-20261216",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/cong-dao-route-20261216.json",
+      "discoveryFormatId": "visual-contrast",
+      "planningNote": "CTA-free RU/TG source, exact frozen family, new spatial grammar topic and validated route drawings. No live-event track, voice or media approval."
+    },
+    {
+      "date": "2026-12-17",
+      "id": "read-friend-message-hanzi-20261217",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/read-friend-message-hanzi-20261217.json",
+      "topic": "Распознавание иероглифов: прочитать сообщение друга",
+      "planningNote": "Distinct verified recognition benefit; genuine capture visually inspected 2026-12-13, neutral crop and current app code verified. CTA-free live-event source."
     }
   ],
   "planningBuffer": {
@@ -1006,6 +1042,54 @@
         },
         {
           "date": "2026-12-13",
+          "contentType": "series-part",
+          "action": "unchanged"
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-12-14",
+      "weekEnd": "2026-12-20",
+      "cutoff": "2026-12-13T00:00:00.000Z",
+      "slots": [
+        {
+          "date": "2026-12-14",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "common-mistake",
+          "hookFormat": "contrast"
+        },
+        {
+          "date": "2026-12-15",
+          "contentType": "advertisement",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-16",
+          "contentType": "lesson",
+          "action": "retry",
+          "discoveryFormatId": "visual-contrast",
+          "hookFormat": "contrast"
+        },
+        {
+          "date": "2026-12-17",
+          "contentType": "advertisement",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-18",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "textbook-vs-reality",
+          "hookFormat": "contrast"
+        },
+        {
+          "date": "2026-12-19",
+          "contentType": "series-part",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-20",
           "contentType": "series-part",
           "action": "unchanged"
         }

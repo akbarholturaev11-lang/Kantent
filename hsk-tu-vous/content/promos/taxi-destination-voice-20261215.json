@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "taxi-destination-voice-20261215",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Ответить водителю, а не показывать адрес",
+  "language": "ru",
+  "languageCode": "ru-RU",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "В HSK AI есть AI Voice для разговорной практики с микрофоном.",
+  "situation": {
+    "setting": "Поездка на такси в Китае",
+    "learnerGoal": "Назвать водителю своё место назначения голосом",
+    "friction": "Знает адрес, но теряется, когда нужно ответить вслух"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Представь",
+  "evidence": [
+    {
+      "id": "voice-ru-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-microphone-20261112.jpg",
+      "checkedAt": "2026-12-13",
+      "supports": "Original owner-provided Russian voice microphone screenshot, 2026-11-12, blob a5d69f0e917d5bd0226813a8d289d1bea4e44d33, 590x1280. Visually inspected 2026-12-13. Voice mode explicitly invites pressing microphone to start; no claim about response or unlimited access."
+    },
+    {
+      "id": "voice-tg-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/ai-voice-original.png",
+      "checkedAt": "2026-12-13",
+      "supports": "Genuine archived Tajik conversation screenshot, blob 81f7be1cbadeca7a820cc5877c893fc91e65f267, 1179x2556, inventory public/promo-captures/README.md. Inspected 2026-12-13: microphone and Tajik instructions, Chinese question with pinyin. Crop excludes Telegram wrapper and old response counter. Current HSK-AI-Bot main app/static/course-v3.html blob d8e233890f70d956072b6dca975d50626909e5a1 checked 2026-12-13 contains VOICE_HTML and vc-mic; supports spoken practice, not claimed proficiency."
+    }
+  ],
+  "claims": [
+    {
+      "id": "voice-practice",
+      "text": "В HSK AI есть AI Voice для разговорной практики с микрофоном.",
+      "evidenceIds": [
+        "voice-ru-microphone",
+        "voice-tg-microphone"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Представь: завтра едешь на такси в Китае. Хочешь сам сказать, куда тебе нужно, а не молча показывать экран. HSK AI — для такой подготовки.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Машина такси",
+        "action": "На сцену въезжает машина; Панда рядом держит телефон с условной точкой назначения. При HSK AI показать официальный логотип, не придумывать экран.",
+        "continuityKey": "taxi-destination-voice",
+        "cueText": "такси в Китае",
+        "backgroundToken": "foreground",
+        "drawingBrief": "На сцену въезжает машина; Панда рядом держит телефон с условной точкой назначения. При HSK AI показать официальный логотип, не придумывать экран.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "hesitation",
+      "role": "complication",
+      "narration": "Адрес ты знаешь. Но водитель задаёт вопрос, и слова вдруг пропадают. Одного чтения про себя мало для репетиции устного ответа.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Телефон и адрес",
+        "action": "Панда смотрит на адрес, открывает рот, но пузырь реплики остаётся пустым.",
+        "continuityKey": "taxi-destination-voice",
+        "cueText": "слова вдруг пропадают",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда смотрит на адрес, открывает рот, но пузырь реплики остаётся пустым.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "role": "product-demo",
+      "narration": "В HSK AI есть AI Voice для разговорной практики с микрофоном.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Реальный микрофон AI Voice",
+        "action": "Показать неизменённый реальный экран голосового режима, выделить микрофон; не изображать новый ответ системы.",
+        "continuityKey": "taxi-destination-voice",
+        "cueText": "микрофоном",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/ru/voice-microphone-20261112.jpg",
+        "screenImage": "promo-captures/ru/voice-microphone-20261112.jpg",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "ru-RU",
+        "crop": {
+          "x": 0,
+          "y": 95,
+          "width": 590,
+          "height": 1140,
+          "sourceWidth": 590,
+          "sourceHeight": 1280
+        }
+      },
+      "claimIds": [
+        "voice-practice"
+      ]
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "До поездки можно сделать первый шаг: произнести свой ответ вслух. Не обещание свободной речи, а настоящая репетиция. HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Панда и машина",
+        "action": "Панда репетирует у телефона; условная звуковая волна обозначает его собственную речь, а не реакцию приложения. В финале официальный бренд HSK AI.",
+        "continuityKey": "taxi-destination-voice",
+        "cueText": "произнести свой ответ вслух",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда репетирует у телефона; условная звуковая волна обозначает его собственную речь, а не реакцию приложения. В финале официальный бренд HSK AI.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Первый шаг к самостоятельному разговору — произнести ответ вслух. HSK AI.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык"
+  ],
+  "durationTargetSec": 38
+}

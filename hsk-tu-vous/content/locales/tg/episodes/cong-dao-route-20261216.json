@@ -1,0 +1,1279 @@
+{
+  "id": "cong-dao-route-20261216",
+  "date": "2026-12-16",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Аз куҷо то куҷо: 从 ва 到-ро омехта накун",
+  "level": "HSK 2",
+  "topic": "从…到… — нуқтаи оғоз ва анҷоми роҳ",
+  "durationTargetSec": 35,
+  "caption": "从 — оғоз. 到 — анҷом. Ҷойҳоро иваз кун — самт дигар мешавад.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "从 нуқтаи оғозро нишон медиҳад, 到 бошад нуқтаи анҷомро. Дар сохтори 从 A 到 B тартиби маконҳо самти роҳро муайян мекунад."
+  ],
+  "examples": [
+    "从 cóng — аз, нуқтаи оғоз",
+    "到 dào — то, нуқтаи анҷом",
+    "从家到学校 cóng jiā dào xuéxiào — аз хона то мактаб",
+    "从学校到家 cóng xuéxiào dào jiā — аз мактаб то хона"
+  ],
+  "learningFactSources": [
+    {
+      "title": "HaoHSK — 从, HSK 2 grammar",
+      "url": "https://haohsk.com/learn/grammar/hsk2/14-preposition-cong",
+      "checkedAt": "2026-12-13",
+      "supports": "从 introduces a starting place/time and can pair with 到 to express from A to B."
+    },
+    {
+      "title": "Mandarin Temple — From a Place or a Time: 从",
+      "url": "https://mandarintemple.com/chinese-grammar/hsk-2/cong-from",
+      "checkedAt": "2026-12-13",
+      "supports": "从...到... gives both ends of a range, including 从我家到学校; reversing the places reverses the spatial range."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Аз куҷо то куҷо?",
+      "narration": "Аз хона то мактаб: 从家到学校. Хона — оғоз, мактаб — анҷом.",
+      "screenCaption": "Аз куҷо то куҷо?",
+      "cards": [
+        {
+          "hanzi": "从家到学校",
+          "pinyin": "cóng jiā dào xuéxiào",
+          "meaning": "аз хона то мактаб"
+        },
+        {
+          "hanzi": "从家到学校",
+          "pinyin": "cóng jiā dào xuéxiào",
+          "meaning": "аз хона то мактаб"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-start",
+          "kind": "graphic",
+          "cueText": "从家到学校",
+          "explains": "Хона ва мактабро нишон дода, нуқтаи оғозро равшан кардан.",
+          "visual": {
+            "title": "Аз куҷо то куҷо?",
+            "hanzi": "从家到学校",
+            "pinyin": "cóng jiā dào xuéxiào",
+            "meaning": "аз хона то мактаб",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "muted"
+                  }
+                }
+              ],
+              "tracks": []
+            }
+          }
+        },
+        {
+          "id": "hook-destination",
+          "kind": "graphic",
+          "cueText": "мактаб — анҷом",
+          "explains": "Тирча ва нуқтаи ҳаракаткунанда аз оғоз ба макони анҷом мебаранд.",
+          "visual": {
+            "title": "Самти роҳ",
+            "hanzi": "从家到学校",
+            "pinyin": "cóng jiā dào xuéxiào",
+            "meaning": "аз хона то мактаб",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "route",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "teal",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "arrow",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,300 605,279 605,321",
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "traveler",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 12,
+                    "fill": "foreground"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "traveler",
+                  "property": "x",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0
+                    },
+                    {
+                      "atMs": 900,
+                      "value": 500
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 12,
+      "headline": "Оғоз ва анҷом",
+      "narration": "从 пеш аз нуқтаи оғоз меояд. 到 пеш аз нуқтаи анҷом. Ҳамин тавр 从家到学校, аз хона то мактаб.",
+      "screenCaption": "Оғоз ва анҷом",
+      "cards": [
+        {
+          "hanzi": "从",
+          "pinyin": "cóng",
+          "meaning": "аз, нуқтаи оғоз"
+        },
+        {
+          "hanzi": "到",
+          "pinyin": "dào",
+          "meaning": "то, нуқтаи анҷом"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-start",
+          "kind": "graphic",
+          "cueText": "从 пеш аз нуқтаи оғоз",
+          "explains": "Хона ва мактабро нишон дода, нуқтаи оғозро равшан кардан.",
+          "visual": {
+            "title": "Оғоз ва анҷом",
+            "hanzi": "从",
+            "pinyin": "cóng",
+            "meaning": "аз, нуқтаи оғоз",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "muted"
+                  }
+                }
+              ],
+              "tracks": []
+            }
+          }
+        },
+        {
+          "id": "answer-destination",
+          "kind": "graphic",
+          "cueText": "到 пеш аз нуқтаи анҷом",
+          "explains": "Тирча ва нуқтаи ҳаракаткунанда аз оғоз ба макони анҷом мебаранд.",
+          "visual": {
+            "title": "Самти роҳ",
+            "hanzi": "到",
+            "pinyin": "dào",
+            "meaning": "то, нуқтаи анҷом",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "route",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "teal",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "arrow",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,300 605,279 605,321",
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "traveler",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 12,
+                    "fill": "foreground"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "traveler",
+                  "property": "x",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0
+                    },
+                    {
+                      "atMs": 900,
+                      "value": 500
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 13,
+      "headline": "Агар баръакс бошад?",
+      "narration": "Акнун аз мактаб роҳ мебароем. Ҷойҳоро иваз мекунем: 从学校到家. Аз мактаб то хона. Самти тирча баръакс шуд.",
+      "screenCaption": "Агар баръакс бошад?",
+      "cards": [
+        {
+          "hanzi": "从",
+          "pinyin": "cóng",
+          "meaning": "аз, нуқтаи оғоз"
+        },
+        {
+          "hanzi": "从学校到家",
+          "pinyin": "cóng xuéxiào dào jiā",
+          "meaning": "аз мактаб то хона"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-start",
+          "kind": "graphic",
+          "cueText": "аз мактаб роҳ мебароем",
+          "explains": "Хона ва мактабро нишон дода, нуқтаи оғозро равшан кардан.",
+          "visual": {
+            "title": "Агар баръакс бошад?",
+            "hanzi": "从",
+            "pinyin": "cóng",
+            "meaning": "аз, нуқтаи оғоз",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "muted"
+                  }
+                }
+              ],
+              "tracks": []
+            }
+          }
+        },
+        {
+          "id": "practice-destination",
+          "kind": "graphic",
+          "cueText": "从学校到家",
+          "explains": "Тирча ва нуқтаи ҳаракаткунанда аз оғоз ба макони анҷом мебаранд.",
+          "visual": {
+            "title": "Самти роҳ",
+            "hanzi": "从学校到家",
+            "pinyin": "cóng xuéxiào dào jiā",
+            "meaning": "аз мактаб то хона",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "route",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 300,
+                    "x2": 150,
+                    "y2": 300,
+                    "stroke": "teal",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "arrow",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "150,300 195,279 195,321",
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "traveler",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 12,
+                    "fill": "foreground"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "traveler",
+                  "property": "x",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0
+                    },
+                    {
+                      "atMs": 900,
+                      "value": -500
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "cong-dao-route-20261216-tg-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "visual-contrast",
+    "hypothesis": "Муқоисаи ду самт дар як нақша ва ҷавоби зуд диққатро нигоҳ медорад.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-13"
+  },
+  "audienceProblem": "Хонанда ҷойи нуқтаи оғоз ва анҷомро иваз мекунад.",
+  "learningOutcome": "Бо 从…到… роҳро аз хона то мактаб ва баръакс гуфтан.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Нақшаи роҳ аз хона то мактаб",
+      "learnerGoal": "Самти роҳро фаҳмондан",
+      "obstacle": "Ду калима ва тартиби маконҳоро омехта мекунад"
+    },
+    "selectionReason": "Ду нуқта ва тирчаи баръакс нишон медиҳанд, ки маъно аз тартиби калимаҳо вобаста аст.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "从家到学校"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "cong-dao-route-20261216",
+    "sourceHash": "79607f2ef1badecbf28af190ff09d2c105aa590fff7dc64891a2e092ebc7c77d",
+    "authoredOn": "2026-12-13",
+    "status": "draft"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": "read-friend-message-hanzi-20261217",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Узнать знакомое слово в сообщении",
+  "language": "ru",
+  "languageCode": "ru-RU",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "В HSK AI есть упражнение на узнавание иероглифов: выбираешь один из четырёх вариантов, а правильный ответ подсвечивается.",
+  "situation": {
+    "setting": "Личное сообщение от друга на китайском",
+    "learnerGoal": "Узнавать знакомое слово по написанию",
+    "friction": "Знает звучание слова, но путает написание"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Представь",
+  "evidence": [
+    {
+      "id": "recognition-answer",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+      "checkedAt": "2026-12-13",
+      "supports": "Original genuine archived recognition answer capture, 1179x2556, blob a6843f97c5a79d46e305a15e340820d33a1a9492. Inspected 2026-12-13: four characters 刚, 了, 哭, 日; correct 哭 with kū highlighted green. Neutral crop excludes localized text, counters and personal data. Current HSK-AI-Bot main app/static/course_v3_recognition.html blob df2e87cf84959d8ac91f76146c41d3ade74fc8f9 constructs target plus three distractors and adds ok class to correct tile. No claim of guaranteed reading mastery."
+    }
+  ],
+  "claims": [
+    {
+      "id": "recognition-practice",
+      "text": "В HSK AI есть упражнение на узнавание иероглифов: выбираешь один из четырёх вариантов, а правильный ответ подсвечивается.",
+      "evidenceIds": [
+        "recognition-answer"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Представь: друг прислал сообщение на китайском. Хочешь прочитать его сам, а не угадывать по картинкам. HSK AI помогает тренировать узнавание знаков.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Телефон с условным сообщением",
+        "action": "Панда получает условный бумажный пузырь сообщения; при HSK AI показать официальный логотип, не изображать приложение.",
+        "continuityKey": "friend-message-character",
+        "cueText": "сообщение на китайском",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда получает условный бумажный пузырь сообщения; при HSK AI показать официальный логотип, не изображать приложение.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "friction",
+      "role": "complication",
+      "narration": "На слух ты знаешь слово 哭 — плакать. Но среди похожих незнакомых знаков трудно найти нужный.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Карточки иероглифов",
+        "action": "Показать отдельные карточки как учебные предметы, не экран; Панда сравнивает форму.",
+        "continuityKey": "friend-message-character",
+        "cueText": "трудно найти нужный",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Показать отдельные карточки как учебные предметы, не экран; Панда сравнивает форму.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo",
+      "role": "product-demo",
+      "narration": "В HSK AI есть упражнение на узнавание иероглифов: выбираешь один из четырёх вариантов, а правильный ответ подсвечивается.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Реальный результат упражнения",
+        "action": "Показать только исходную сетку из четырёх плиток с зелёной 哭; не анимировать ложное нажатие или переход между разными заданиями.",
+        "continuityKey": "friend-message-character",
+        "cueText": "правильный ответ подсвечивается",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/ru/hanzi-recognition-20261124-ru-answer.png",
+        "screenImage": "promo-captures/ru/hanzi-recognition-20261124-ru-answer.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 1125,
+          "width": 1090,
+          "height": 730,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      },
+      "claimIds": [
+        "recognition-practice"
+      ]
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Так можно отдельно тренировать связь между знаком и знакомым словом. А потом снова попробовать прочитать сообщение. HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Карточка и сообщение",
+        "action": "Панда сопоставляет бумажную карточку 哭 с условным сообщением, без обещания результата; финальный официальный бренд.",
+        "continuityKey": "friend-message-character",
+        "cueText": "снова попробовать прочитать",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда сопоставляет бумажную карточку 哭 с условным сообщением, без обещания результата; финальный официальный бренд.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Знакомое слово на слух — знакомый знак на письме. Практика с HSK AI.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык"
+  ],
+  "durationTargetSec": 35
+}
