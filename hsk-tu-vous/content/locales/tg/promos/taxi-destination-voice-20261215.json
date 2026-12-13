@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "taxi-destination-voice-20261215",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Ба ронанда худат ҷавоб деҳ",
+  "language": "tg",
+  "languageCode": "tg-TJ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "Дар HSK AI бахши AI Voice барои машқи гуфтугӯ бо микрофон мавҷуд аст.",
+  "situation": {
+    "setting": "Сафар бо таксӣ дар Чин",
+    "learnerGoal": "Бо овоз ба ронанда макони рафтанро гуфтан",
+    "friction": "Суроғаро медонад, аммо ҳангоми ҷавоб додан калимаҳоро фаромӯш мекунад"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Тасаввур кун",
+  "evidence": [
+    {
+      "id": "voice-ru-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-microphone-20261112.jpg",
+      "checkedAt": "2026-12-13",
+      "supports": "Original owner-provided Russian voice microphone screenshot, 2026-11-12, blob a5d69f0e917d5bd0226813a8d289d1bea4e44d33, 590x1280. Visually inspected 2026-12-13. Voice mode explicitly invites pressing microphone to start; no claim about response or unlimited access."
+    },
+    {
+      "id": "voice-tg-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/ai-voice-original.png",
+      "checkedAt": "2026-12-13",
+      "supports": "Genuine archived Tajik conversation screenshot, blob 81f7be1cbadeca7a820cc5877c893fc91e65f267, 1179x2556, inventory public/promo-captures/README.md. Inspected 2026-12-13: microphone and Tajik instructions, Chinese question with pinyin. Crop excludes Telegram wrapper and old response counter. Current HSK-AI-Bot main app/static/course-v3.html blob d8e233890f70d956072b6dca975d50626909e5a1 checked 2026-12-13 contains VOICE_HTML and vc-mic; supports spoken practice, not claimed proficiency."
+    }
+  ],
+  "claims": [
+    {
+      "id": "voice-practice",
+      "text": "Дар HSK AI бахши AI Voice барои машқи гуфтугӯ бо микрофон мавҷуд аст.",
+      "evidenceIds": [
+        "voice-ru-microphone",
+        "voice-tg-microphone"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Тасаввур кун: пагоҳ дар Чин бо таксӣ меравӣ. Мехоҳӣ худат бигӯӣ ба куҷо меравӣ, на ин ки хомӯшона экранро нишон диҳӣ. HSK AI барои чунин омодагӣ аст.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Мошини таксӣ",
+        "action": "Мошин ба саҳна медарояд; Панда телефон бо нишонаи шартии макон дорад. Ҳангоми HSK AI нишони аслии брендро нишон деҳ, экрани сохта накаш.",
+        "continuityKey": "taxi-destination-voice",
+        "cueText": "бо таксӣ меравӣ",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Мошин ба саҳна медарояд; Панда телефон бо нишонаи шартии макон дорад. Ҳангоми HSK AI нишони аслии брендро нишон деҳ, экрани сохта накаш.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "hesitation",
+      "role": "complication",
+      "narration": "Суроғаро медонӣ. Аммо ронанда савол медиҳад ва калимаҳо якбора аз ёдат мераванд. Барои машқи ҷавоби шифоҳӣ танҳо аз дил хондан кам аст.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Телефон ва суроға",
+        "action": "Панда ба суроға нигоҳ мекунад, даҳонашро мекушояд, вале абрчаи сухан холӣ мемонад.",
+        "continuityKey": "taxi-destination-voice",
+        "cueText": "аз ёдат мераванд",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда ба суроға нигоҳ мекунад, даҳонашро мекушояд, вале абрчаи сухан холӣ мемонад.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "role": "product-demo",
+      "narration": "Дар HSK AI бахши AI Voice барои машқи гуфтугӯ бо микрофон мавҷуд аст.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Микрофони аслии AI Voice",
+        "action": "Экрани воқеии гуфтугӯи тоҷикиро нишон деҳ; микрофонро ҷудо кун, ҷавоби нави сохта нишон надеҳ.",
+        "continuityKey": "taxi-destination-voice",
+        "cueText": "бо микрофон",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/tg/ai-voice-original.png",
+        "screenImage": "promo-captures/tg/ai-voice-original.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "tg-TJ",
+        "crop": {
+          "x": 35,
+          "y": 1190,
+          "width": 1109,
+          "height": 1250,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      },
+      "claimIds": [
+        "voice-practice"
+      ]
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Пеш аз сафар қадами аввалро гузошта метавонӣ: ҷавоби худро бо овоз бигӯ. Ин ваъдаи озодона гап задан нест, балки машқи воқеӣ аст. HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Панда ва мошин",
+        "action": "Панда дар назди телефон машқ мекунад; мавҷи овоз танҳо сухани худи ӯро нишон медиҳад, на ҷавоби барнома. Дар охир нишони аслии HSK AI.",
+        "continuityKey": "taxi-destination-voice",
+        "cueText": "ҷавоби худро бо овоз бигӯ",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда дар назди телефон машқ мекунад; мавҷи овоз танҳо сухани худи ӯро нишон медиҳад, на ҷавоби барнома. Дар охир нишони аслии HSK AI.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Қадами аввал ба суҳбати мустақилона — ҷавобро бо овоз гуфтан. HSK AI.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ"
+  ],
+  "durationTargetSec": 38,
+  "localization": {
+    "language": "tg",
+    "sourcePromoId": "taxi-destination-voice-20261215",
+    "sourceHash": "216fc1f77ae51d387675567bffe7a4daa0e7449ca675e396a68a1673cabada85",
+    "authoredOn": "2026-12-13",
+    "status": "draft"
+  }
+}
