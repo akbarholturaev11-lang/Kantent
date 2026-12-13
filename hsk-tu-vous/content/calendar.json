@@ -865,6 +865,15 @@
       "episodeFile": "episodes/mei-vs-bu-breakfast-20261214.json",
       "discoveryFormatId": "common-mistake",
       "planningNote": "CTA-free RU/TG source, exact frozen family, live-event dated policy; no voice or media approval."
+    },
+    {
+      "date": "2026-12-15",
+      "id": "taxi-destination-voice-20261215",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/taxi-destination-voice-20261215.json",
+      "topic": "AI Voice: устный ответ водителю такси",
+      "planningNote": "Distinct verified AI Voice benefit; genuine RU/TG captures visually rechecked 2026-12-13 and current app code verified. CTA-free live-event source. No media or approval."
     }
   ],
   "planningBuffer": {
