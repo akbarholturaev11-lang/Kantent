@@ -1,0 +1,257 @@
+{
+  "id": "gei-birthday-book-20261219",
+  "date": "2026-12-19",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Китоби зодрӯз: туҳфаи нодуруст",
+  "level": "HSK 2",
+  "topic": "给 + гиранда + ашё",
+  "durationTargetSec": 38,
+  "caption": "给 — аввал ба кӣ, баъд чӣ. Аммо дар халта чӣ буд?",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "Вақте 给 феъли «додан» аст, баъд аз он аввал гиранда ва баъд ашё меояд: 我给你一本书。"
+  ],
+  "examples": [
+    "我给你一本书。 wǒ gěi nǐ yì běn shū. — Ман ба ту як китоб медиҳам.",
+    "给你 gěi nǐ — ба ту додан",
+    "一本书 yì běn shū — як китоб"
+  ],
+  "learningFactSources": [
+    {
+      "title": "WordSwing HSK Grammar — Giving and telling: 给, 叫",
+      "url": "https://hsk.wordswing.com/grammar/gei-double-object/",
+      "checkedAt": "2026-12-13",
+      "supports": "给 as a double-object verb: recipient before thing; exact example 我给你一本书."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 7,
+      "headline": "Туҳфаро сари вақт додан",
+      "narration": "Харгӯш автобусро интизор аст. Панда халтаро дароз мекунад: 我给你一本书。 Ман ба ту як китоб медиҳам.",
+      "screenCaption": "Туҳфаро сари вақт додан",
+      "cards": [
+        {
+          "hanzi": "我给你一本书。",
+          "pinyin": "wǒ gěi nǐ yì běn shū.",
+          "meaning": "Ман ба ту як китоб медиҳам."
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "Харгӯш автобусро интизор аст",
+          "explains": "Интихобро нишон деҳ: туҳфаро ҳозир ё дертар диҳад.",
+          "visual": {
+            "title": "Туҳфаро сари вақт додан",
+            "hanzi": "我给你一本书。",
+            "pinyin": "wǒ gěi nǐ yì běn shū.",
+            "meaning": "Ман ба ту як китоб медиҳам.",
+            "choices": [
+              "Ҳозир",
+              "Дертар"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "我给你一本书",
+          "explains": "Додани китобро ба гиранда нишон деҳ.",
+          "visual": {
+            "title": "Туҳфаро сари вақт додан",
+            "hanzi": "我给你一本书。",
+            "pinyin": "wǒ gěi nǐ yì běn shū.",
+            "meaning": "Ман ба ту як китоб медиҳам.",
+            "choices": [
+              "Ҳозир",
+              "Дертар"
+            ],
+            "selected": "Ҳозир"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 13,
+      "headline": "Аввал ба кӣ, баъд чӣ",
+      "narration": "Баъд аз 给 аввал гиранда меояд: 你 — ба ту. Баъд ашё: 一本书 — як китоб. Харгӯш халтаро мегирад.",
+      "screenCaption": "Аввал ба кӣ, баъд чӣ",
+      "cards": [
+        {
+          "hanzi": "我给你一本书。",
+          "pinyin": "wǒ gěi nǐ yì běn shū.",
+          "meaning": "Ман ба ту як китоб медиҳам."
+        },
+        {
+          "hanzi": "给你",
+          "pinyin": "gěi nǐ",
+          "meaning": "ба ту додан"
+        },
+        {
+          "hanzi": "一本书",
+          "pinyin": "yì běn shū",
+          "meaning": "як китоб"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "你 — ба ту",
+          "explains": "Гиранда — Харгӯшро ҷудо кун.",
+          "visual": {
+            "title": "Аввал ба кӣ, баъд чӣ",
+            "hanzi": "给你",
+            "pinyin": "gěi nǐ",
+            "meaning": "ба ту додан",
+            "choices": [
+              "你",
+              "一本书"
+            ],
+            "selected": "你"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "一本书 — як китоб",
+          "explains": "Ашёи додашавандаро ҷудо кун.",
+          "visual": {
+            "title": "Аввал ба кӣ, баъд чӣ",
+            "hanzi": "一本书",
+            "pinyin": "yì běn shū",
+            "meaning": "як китоб",
+            "choices": [
+              "你",
+              "一本书"
+            ],
+            "selected": "一本书"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 13,
+      "headline": "Дар халта китоби дигар",
+      "narration": "Харгӯш халтаро мекушояд: дар он дафтари вазифаи хонагӣ будааст! Китоби туҳфагӣ дар рӯи харак мондааст, автобус бошад наздик мешавад. Оё Панда туҳфаро иваз карда мерасад?",
+      "screenCaption": "Дар халта китоби дигар",
+      "cards": [
+        {
+          "hanzi": "我给你一本书。",
+          "pinyin": "wǒ gěi nǐ yì běn shū.",
+          "meaning": "Ман ба ту як китоб медиҳам."
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "дафтари вазифаи хонагӣ",
+          "explains": "Халтаи шартиро кушода дафтарро нишон деҳ, на китобро.",
+          "visual": {
+            "title": "Дар халта китоби дигар",
+            "hanzi": "我给你一本书。",
+            "pinyin": "wǒ gěi nǐ yì běn shū.",
+            "meaning": "Ман ба ту як китоб медиҳам.",
+            "choices": [
+              "Китоби туҳфагӣ",
+              "Дафтар"
+            ],
+            "selected": "Дафтар"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "автобус бошад наздик мешавад",
+          "explains": "Ду роҳро нишон деҳ: ба назди харак рафтан ё назди автобус мондан, натиҷаро ҳоло ошкор накун.",
+          "visual": {
+            "title": "Дар халта китоби дигар",
+            "hanzi": "我给你一本书。",
+            "pinyin": "wǒ gěi nǐ yì běn shū.",
+            "meaning": "Ман ба ту як китоб медиҳам.",
+            "choices": [
+              "Харак",
+              "Автобус"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "gei-birthday-book-20261219-tg-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Вазъияти мушаххас дар истгоҳ ва ҷумлаи аввал барои пайгирии натиҷа сабаб медиҳанд.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-13"
+  },
+  "audienceProblem": "Намедонад чӣ тавр бигӯяд, ки ашёро ба кӣ медиҳад.",
+  "learningOutcome": "Бо тартиби дуруст бигӯяд «ман ба ту як китоб медиҳам».",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Истгоҳи автобус ва харак",
+      "learnerGoal": "Пеш аз рафтан китобро додан",
+      "obstacle": "Халтаҳои омехташуда ва омадани автобус"
+    },
+    "selectionReason": "Мақсади қаҳрамони тахайюлӣ бо монеаи мушаххас; ибораи муфид барои амал кумак мекунад ва натиҷа дар ду қисм ошкор мешавад.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Ман ба ту як китоб медиҳам."
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mission-obstacle",
+      "premise": "Панда мехоҳад назди истгоҳ ба Харгӯш барои зодрӯз китоб диҳад.",
+      "stakes": "Харгӯш ба зудӣ меравад, аммо Панда тасодуфан ба ҷои китоби туҳфагӣ халтаи дафтарро овардааст.",
+      "unresolvedQuestion": "Оё Панда пеш аз рафтани автобус туҳфаро иваз карда мерасад?",
+      "payoffPlan": "Харгӯш розӣ мешавад каме интизор шавад; Панда ба назди харак бармегардад, дафтарро ба китоб иваз мекунад ва Харгӯш туҳфаро гирифта ба автобус савор мешавад.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Харгӯш автобусро интизор аст"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "Харгӯш халтаро мегирад"
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "Оё Панда туҳфаро иваз карда мерасад?"
+      }
+    }
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "gei-birthday-book-20261219",
+    "sourceHash": "c1f2decde06c47b53acc1106d1e46868dfa89ca51d2ea58bdba619b75e434c5f",
+    "authoredOn": "2026-12-13",
+    "status": "draft"
+  }
+}
