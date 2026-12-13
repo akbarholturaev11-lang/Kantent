@@ -1010,6 +1010,54 @@
           "action": "unchanged"
         }
       ]
+    },
+    {
+      "weekStart": "2026-12-14",
+      "weekEnd": "2026-12-20",
+      "cutoff": "2026-12-13T00:00:00.000Z",
+      "slots": [
+        {
+          "date": "2026-12-14",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "common-mistake",
+          "hookFormat": "contrast"
+        },
+        {
+          "date": "2026-12-15",
+          "contentType": "advertisement",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-16",
+          "contentType": "lesson",
+          "action": "retry",
+          "discoveryFormatId": "visual-contrast",
+          "hookFormat": "contrast"
+        },
+        {
+          "date": "2026-12-17",
+          "contentType": "advertisement",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-18",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "textbook-vs-reality",
+          "hookFormat": "contrast"
+        },
+        {
+          "date": "2026-12-19",
+          "contentType": "series-part",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-20",
+          "contentType": "series-part",
+          "action": "unchanged"
+        }
+      ]
     }
   ],
   "expertQueue": {
