@@ -23,7 +23,7 @@ import { assertNotPreviouslyPublished } from "./published-evidence.mjs";
 import { assertImportedAudioHash } from "./voice-import-state.mjs";
 import { assertEpisodeLanguage } from "./language-context.mjs";
 import {episodeContentHash} from "./lib.mjs";
-import { assertCueTimelineMatches } from "./cue-timeline.mjs";
+import { assertCueTimelineMatches, cueTimelineSource } from "./cue-timeline.mjs";
 import { buildCaptionSections } from "./caption-utils.mjs";
 import { checkMix } from "./mix-check.mjs";
 
@@ -134,11 +134,23 @@ export async function renderSharedPlatformVideos({
   const expert=ctaFreeEpisode(base);
   const ranges=expert?{totalFrames:base.scenes.reduce((n,s)=>n+s.durationFrames,0)}:sharedRenderRanges(base);
   if(expert&&(!cueTimeline||!Number.isSafeInteger(ranges.totalFrames)||ranges.totalFrames<1||motionKitPlan))throw Error("CTA-free export requires exact cue timeline and aligned frames");
+  const trimTimelineForNoCta = (episode, timeline) => {
+    if (!timeline || episode?.threadsNoVideoCta !== true) return timeline;
+    return {
+      ...timeline,
+      wordCues: episode.captions ?? [],
+      cueSource: {
+        ...(cueTimelineSource(episode)),
+      },
+      scenes: timeline.scenes.slice(0, episode.scenes.length),
+    };
+  };
   for (const episode of Object.values(episodes)) {
     if(expert){noCtaExportIdentity(episode);if(episodeContentHash(episode)!==episodeContentHash(base))throw Error("CTA-free platform variants must be identical");}
     else assertSharedLesson(base, episode);
-    if (cueTimeline) assertCueTimelineMatches(episode, cueTimeline, FPS);
-    if (motionKitPlan) assertMotionKitCuePlanMatches(episode, cueTimeline, motionKitPlan);
+    const effectiveTimeline = trimTimelineForNoCta(episode, cueTimeline);
+    if (effectiveTimeline) assertCueTimelineMatches(episode, effectiveTimeline, FPS);
+    if (motionKitPlan) assertMotionKitCuePlanMatches(episode, effectiveTimeline, motionKitPlan);
   }
   await fs.mkdir(workDir, { recursive: true });
   const props = {};
@@ -148,15 +160,21 @@ export async function renderSharedPlatformVideos({
   const envelopes = new Map(); // one loudness envelope per distinct voice file
   for (const [platform, episode] of Object.entries(episodes)) {
     props[platform] = path.join(workDir, `${platform}-props.json`);
-    const live = await liveEventRenderProps({episode, cueTimeline, frames: ranges.totalFrames, motionKitPlan, envelope: envelopes.get(episode.audioSrc) ?? null});
-    if (live.voiceEnvelope) envelopes.set(episode.audioSrc, live.voiceEnvelope);
+    const effectiveTimeline = trimTimelineForNoCta(episode, cueTimeline);
+    const platformFrames = episode.threadsNoVideoCta === true ? ranges.ctaStart : ranges.totalFrames;
+    const baseEnvelope = envelopes.get(episode.audioSrc) ?? null;
+    const envelope = baseEnvelope
+      ? (platformFrames === ranges.totalFrames ? baseEnvelope : baseEnvelope.slice(0, platformFrames))
+      : null;
+    const live = await liveEventRenderProps({episode, cueTimeline: effectiveTimeline, frames: platformFrames, motionKitPlan, envelope});
+    if (live.voiceEnvelope && platformFrames === ranges.totalFrames) envelopes.set(episode.audioSrc, live.voiceEnvelope);
     // Platform-specific CTA differs, but assertSharedLesson already proves
     // narration/timing/lesson body matches the single exact-cue timeline.
     await writeJson(props[platform], {
       episode,
-      ...(cueTimeline ? { cueTimeline } : semanticTimeline ? { semanticTimeline } : {}),
+      ...(effectiveTimeline ? { cueTimeline: effectiveTimeline } : semanticTimeline ? { semanticTimeline } : {}),
       ...(motionKitPlan ? {motionKitPlan} : {}),
-      ...(cueTimeline ? { captionSections: buildCaptionSections(episode.scenes, FPS) } : {}),
+      ...(effectiveTimeline ? { captionSections: buildCaptionSections(episode.scenes, FPS) } : {}),
       ...live,
     });
   }
@@ -209,6 +227,33 @@ export async function renderSharedPlatformVideos({
   log("Rendering continuous shared voice and sound mix...");
   await render("instagram", audio, ["--codec", "aac"]);
   for (const platform of Object.keys(episodes)) {
+    if (episodes[platform]?.threadsNoVideoCta === true) {
+      log(`Rendering CTA-free ${platform} audio mix...`);
+      const platformAudio = path.join(workDir, `${platform}-audio.aac`);
+      await render(platform, platformAudio, ["--codec", "aac"]);
+      await fs.mkdir(path.dirname(outputs[platform]), { recursive: true });
+      await execute([
+        "ffmpeg",
+        "-y",
+        "-i",
+        body,
+        "-i",
+        platformAudio,
+        "-map",
+        "0:v:0",
+        "-map",
+        "1:a:0",
+        "-c",
+        "copy",
+        "-t",
+        String(ranges.ctaStart / FPS),
+        "-movflags",
+        "+faststart",
+        outputs[platform],
+      ]);
+      await verifyPlatformVideo(outputs[platform], ranges.ctaStart, execute);
+      continue;
+    }
     log(`Rendering ${platform} CTA ending...`);
     const ending = path.join(workDir, `${platform}-ending.mp4`);
     await render(platform, ending, [

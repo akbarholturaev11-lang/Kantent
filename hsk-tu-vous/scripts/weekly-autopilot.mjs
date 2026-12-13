@@ -74,7 +74,7 @@ function usesSharedPrivateMessage(root,item,language,platform){
   const lab=readJson(path.join(root,spec.contentRoot,"cta-lab.json"));
   if(!lab?.platformVariants?.instagram||!lab?.platformVariants?.facebook)
     throw Error("Missing canonical weekly CTA variants");
-  return sharedPrivateMessageProductionEnabled(lab,{languageCode:spec.languageCode,contentIdentity:{type:"lesson"}});
+  return sharedPrivateMessageProductionEnabled(lab,{languageCode:spec.languageCode,date:item.date,contentIdentity:{type:contentTypeOf(item)}});
 }
 function standingApprovalEnabled(policy){
   return policy?.enabled===true&&policy.approval?.standingOwnerApproval===true;

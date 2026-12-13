@@ -1,4 +1,4 @@
-import { ctaEndingByKind, validateCtaEndings } from "./cta-endings.mjs";
+import { ctaEndingByKind, unifiedCommentCtaRule, validateCtaEndings } from "./cta-endings.mjs";
 import { configuredLanguageCodes, languageFromCode } from "./language-context.mjs";
 import { zernioTargetAccount } from "./video-credentials.mjs";
 
@@ -48,6 +48,8 @@ function sharedDeliveryEvidence(e){
 /** Explicit owner rollout after actual preview QA and accepted delivery
  * evidence on both independent destinations. */
 export function sharedPrivateMessageProductionEnabled(lab,episode){
+  const contentType = episode?.contentIdentity?.type ?? (episode?.kind === "advertisement" ? "advertisement" : "lesson");
+  if(episode?.ctaMode==="unified-comment-hsk"||unifiedCommentCtaRule(lab,{contentType,date:episode?.date}))return false;
   if(lab?.platformVariants?.instagram?.reviewVariant?.productionEnabled!==true||
      episode?.kind==="expert"||episode?.contentIdentity?.type!=="lesson"||episode.ctaEnding!==undefined)return false;
   // The canonical original RU lab predates an explicit languageCode field.
@@ -61,6 +63,7 @@ export function sharedPrivateMessageProductionEnabled(lab,episode){
   return true;
 }
 export function instagramDmOffer(lab,episode){
+  if(episode?.ctaMode==="unified-comment-hsk")return null;
   const production=episode?.ctaSharedPrivateMessage===true;
   const shared=production||episode?.ctaReviewOnly===true;
   const variant=shared?lab?.platformVariants?.instagram?.reviewVariant:lab?.platformVariants?.instagram;
@@ -239,12 +242,14 @@ export function getPlatformCtaStatus(lab, platform,{reviewOnly=false}={}) {
   };
 }
 
-/** Existing separate-ending review pipeline: TikTok retains its universal
- * ending; RU Threads only needs new speech on ordinary lessons. */
-export function usesSeparateCtaVoice(episode,platform) {
-  return episode?.kind!=="expert" && (platform==="tiktok" ||
+/** Existing separate-ending review pipeline: unified-comment episodes reuse one voice for all comment platforms and body-only audio for Threads. */
+export function usesSeparateCtaVoice(episode,platform,lab) {
+  if(episode?.kind==="expert"||episode?.ctaMode==="unified-comment-hsk")return false;
+  const contentType=episode?.contentIdentity?.type??(episode?.kind==="advertisement"?"advertisement":"lesson");
+  if(lab && unifiedCommentCtaRule(lab,{contentType,date:episode?.date}))return false;
+  return platform==="tiktok" ||
     (platform==="threads" && episode?.languageCode==="ru-RU" &&
-      episode?.contentIdentity?.type==="lesson" && episode.ctaEnding===undefined));
+      episode?.contentIdentity?.type==="lesson" && episode.ctaEnding===undefined);
 }
 
 export function assertSeparateCtaReview(episode,platform,{variant=false}={}) {
@@ -266,6 +271,23 @@ export function threadsLessonPostText(episode,lab) {
   if(!state.readyForDraft || episode.cta!==state.copy)throw Error("Threads CTA must match approved wording");
   const content="Учи китайский на реальных жизненных примерах с HSK AI.\n\n"+state.postUrl;
   if([...content].length>500)throw Error("Threads post text exceeds 500 characters");
+  return content;
+}
+
+export function threadsNoCtaPostText(episode,lab) {
+  if(episode?.languageCode!=="ru-RU" || episode?.threadsNoVideoCta!==true)
+    throw Error("Threads no-CTA export requires a RU episode under unifiedCommentCta");
+  const contentType=episode?.contentIdentity?.type??(episode?.kind==="advertisement"?"advertisement":"lesson");
+  const unified=unifiedCommentCtaRule(lab,{contentType,date:episode?.date});
+  if(!unified)throw Error("unifiedCommentCta rule is missing for Threads no-CTA post text");
+  const baseCaption=String(episode.caption||episode.title||"").trim();
+  const hashtags=(episode.hashtags??[]).join(" ").trim();
+  const descLine=unified.threadsPostDescriptionLine;
+  let content=[baseCaption,hashtags,descLine].filter(Boolean).join("\n\n").trim();
+  if([...content].length>500)
+    content=[baseCaption,descLine].filter(Boolean).join("\n\n").trim();
+  if(!content||[...content].length>500)throw Error("Threads post text must contain 1–500 characters");
+  if(!content.includes(unified.threadsPostUrl))throw Error("Threads post text must include the HSK AI download URL");
   return content;
 }
 
@@ -292,6 +314,80 @@ export function preparePlatformCtaDraft(baseEpisode, lab, platform,{reviewOnly=f
   const scene = source.scenes.find((item) => item.kind === "cta");
   if (!scene || source.scenes.filter((item) => item.kind === "cta").length !== 1)
     throw new Error("Exactly one CTA scene is required");
+  const contentType = source.contentIdentity?.type ?? (source.kind === "advertisement" ? "advertisement" : "lesson");
+  const unified = !reviewOnly ? unifiedCommentCtaRule(lab, { contentType, date: source.date }) : null;
+  if (unified) {
+    delete source.ctaEnding;
+    if (unified.noVideoCtaPlatforms?.includes(platform)) {
+      const ctaStartFrames = source.scenes.slice(0, -1).reduce((a, s) =>
+        a + Math.max(1, s.durationFrames ?? Math.ceil((s.durationSec ?? 4) * 30)), 0);
+      const bodyDurationMs = Math.round((ctaStartFrames / 30) * 1000);
+      source.scenes = source.scenes.slice(0, -1);
+      source.endingPolicy = "no-cta";
+      source.threadsNoVideoCta = true;
+      source.ctaMode = "unified-comment-hsk";
+      source.ctaPlatform = platform;
+      delete source.cta;
+      delete source.ctaExperiment;
+      source.publishingStatus = "pending-owner-review";
+      if (source.audioSrc !== undefined || source.audioDurationMs !== undefined) {
+        source.audioTrimAfterFrames = ctaStartFrames;
+        source.audioDurationMs = bodyDurationMs;
+      }
+      if (Array.isArray(source.captions)) {
+        source.captions = source.captions
+          .filter((caption) => (caption.startMs ?? 0) < bodyDurationMs)
+          .map((caption) => ((caption.endMs ?? 0) > bodyDurationMs ? { ...caption, endMs: bodyDurationMs } : caption));
+      }
+      return source;
+    }
+    if (!unified.commentPlatforms?.includes(platform))
+      throw new Error(`${platform} is not configured under unifiedCommentCta`);
+    if (platform === "instagram") {
+      if (source.cta !== unified.copy || scene.narration !== unified.copy)
+        throw new Error("Instagram episode CTA does not match the canonical unified comment CTA. Re-assemble before rendering.");
+      source.ctaMode = "unified-comment-hsk";
+      return source;
+    }
+    const template = unified.sceneTemplate;
+    const previousNarration = source.scenes.map((item) => item.narration.trim()).join("\n\n");
+    source.cta = unified.copy;
+    scene.narration = unified.copy;
+    scene.headline = template.headline;
+    scene.screenCaption = template.screenCaption;
+    scene.editPlan = template.editPlan;
+    scene.visualBeats = structuredClone(template.visualBeats);
+    scene.cards = structuredClone(template.cards ?? []);
+    source.ctaPlatform = platform;
+    source.ctaMode = "unified-comment-hsk";
+    const nextNarration = source.scenes.map((item) => item.narration.trim()).join("\n\n");
+    const sameSceneDurations = source.scenes.length === baseEpisode.scenes.length &&
+      source.scenes.every((item, index) =>
+        (item.durationFrames ?? item.durationSec ?? null) ===
+        (baseEpisode.scenes[index].durationFrames ?? baseEpisode.scenes[index].durationSec ?? null));
+    const narrationChanged = previousNarration !== nextNarration || !sameSceneDurations;
+    delete source.ctaExperiment;
+    source.publishingStatus = "pending-owner-review";
+    if (narrationChanged) {
+      delete source.audioSrc;
+      delete source.audioSha256;
+      delete source.audioDurationMs;
+      delete source.sourceAudioDurationMs;
+      delete source.audioTrimAfterFrames;
+      delete source.voiceTextHash;
+      delete source.captions;
+      source.captionSource = "pending-gemini-generation";
+      for (const item of source.scenes) {
+        delete item.startMs;
+        delete item.endMs;
+        delete item.durationFrames;
+        delete item.audioSrc;
+        delete item.audioHash;
+        delete item.audioDurationMs;
+      }
+    }
+    return source;
+  }
   if (source.ctaEnding !== undefined && platform !== "tiktok") {
     // The ad/serial ending remains shared on Instagram/YouTube/Facebook.
     // TikTok has a separately voiced universal install-help CTA.

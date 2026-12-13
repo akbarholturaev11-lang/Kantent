@@ -1064,8 +1064,10 @@ export const createServer = () => {
         // Owner rule 2026-12-07: a CTA-free video (Expert, or a serial part
         // dated from then) is one master for every platform; no TikTok or
         // Threads CTA variant is prepared, voiced or rendered.
-        const ctaFreeRun = ctaFreeEpisode(await readJson(path.join(folder, "episode.json")));
-        if (!ctaFreeRun) try {
+        const ctaLabForPrepare = await readCtaLab();
+        const renderedForCta = await readJson(path.join(folder, "episode.json"));
+        const ctaFreeRun = ctaFreeEpisode(renderedForCta);
+        if (!ctaFreeRun && usesSeparateCtaVoice(renderedForCta, "tiktok", ctaLabForPrepare)) try {
           const preparedTikTok = await runScript("prepare-tiktok-review.mjs", item.id);
           stages.push(preparedTikTok.script);
           const tiktokEpisode = await readJson(path.join(folder, "tiktok", "episode.json"));
@@ -1084,7 +1086,7 @@ export const createServer = () => {
         } catch (error) {
           tiktokError = error.message;
         }
-        if(!ctaFreeRun&&usesSeparateCtaVoice(episode,"threads")&&enabledVideoPlatforms(activeLanguage()).includes("threads")){
+        if(!ctaFreeRun&&usesSeparateCtaVoice(renderedForCta,"threads",ctaLabForPrepare)&&enabledVideoPlatforms(activeLanguage()).includes("threads")){
           try{
             stages.push((await runScript("prepare-tiktok-review.mjs",item.id,"--platform","threads")).script);
             const threadsEpisode=await readJson(path.join(folder,"threads","episode.json"));
@@ -1093,6 +1095,8 @@ export const createServer = () => {
             await keepVerifiedCtas({language:activeLanguage(),episodeId:item.id});
             stages.push((await runScript("render-tiktok-review.mjs",item.id,"--platform","threads")).script);
           }catch(error){separateErrors.threads=error.message;}
+        } else if (!ctaFreeRun && !usesSeparateCtaVoice(renderedForCta, "tiktok", ctaLabForPrepare)) {
+          try { await keepVerifiedCtas({language:activeLanguage(),episodeId:item.id}); } catch {}
         }
 
         let renderedStatus = await readStatus(item.id);

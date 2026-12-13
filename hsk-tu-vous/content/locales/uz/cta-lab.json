@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 1,
+  "revision": 2,
   "languageCode": "uz-UZ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -260,6 +260,65 @@
       "ownerWording": "serial videolarada video oxiri savol blan tugashi kerak va CTA olip tashlanadi apisaniyasiga 1 chi qism tugadi degan matn 2 chisga tugadi matni.",
       "rule": "2026-12-07 dan boshlab serial qismlari hech bir platformada CTA olmaydi: video ochiq savol bilan tugaydi, post tavsifi qism tugaganini bildiruvchi qator bilan boshlanadi.",
       "postDescriptionFirstLine": "{part}-qism tugadi"
+    },
+    "unifiedCommentCta": {
+      "decidedOn": "2026-12-13",
+      "effectiveFromDate": "2026-12-14",
+      "appliesToContentTypes": [
+        "lesson",
+        "advertisement"
+      ],
+      "formatId": "unified-comment-hsk-v1",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "status": "approved",
+      "ownerApprovedWording": true,
+      "keyword": "HSK",
+      "commentPlatforms": [
+        "instagram",
+        "youtube",
+        "tiktok",
+        "facebook"
+      ],
+      "noVideoCtaPlatforms": [
+        "threads"
+      ],
+      "threadsPostUrl": "https://hskai.app/download",
+      "threadsPostDescriptionLine": "HSK AI ilovasini yuklab olish sayti: https://hskai.app/download",
+      "commentReplyWorkflow": {
+        "instagram": "«HSK» izohiga javoban yuklab olish havolasi shaxsiy xabarga (DM) yuboriladi.",
+        "facebook": "«HSK» izohiga javoban yuklab olish havolasi shaxsiy xabarga (DM) yuboriladi.",
+        "youtube": "Izoh javobida havolani kanal profilidan olish yo‘li ko‘rsatiladi.",
+        "tiktok": "Izoh javobida sayt manzili beriladi: hskai.app.",
+        "threads": "Videoning o‘zida CTA qo‘yilmaydi. Post tavsifida yuklab olish sayti va havola (https://hskai.app/download) beriladi."
+      },
+      "ownerWording": "xavola dep ayt UZ tilida",
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "sceneTemplate": {
+        "id": "cta",
+        "kind": "cta",
+        "captionStyleId": "pill",
+        "durationSec": 5,
+        "headline": "HSK → KOMMENTGA YOZ",
+        "screenCaption": "Kommentga «HSK» deb yoz",
+        "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims.",
+        "visualBeats": [
+          {
+            "hero": "HSK",
+            "actionIcon": "comment",
+            "syncCueText": "Kommentga",
+            "motion": "reveal",
+            "transitionStyle": "type-reveal"
+          },
+          {
+            "hero": "HSK AI",
+            "actionIcon": "app-download",
+            "syncCueText": "havolani",
+            "motion": "slide",
+            "transitionStyle": "slide-match"
+          }
+        ],
+        "cards": []
+      }
     }
   },
   "platformVariants": {

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 295,
+  "revision": 296,
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
     "id": "hsk-ai-profile-link-download-v1",
@@ -34598,6 +34598,65 @@
       "ownerWording": "serial videolarada video oxiri savol blan tugashi kerak va CTA olip tashlanadi apisaniyasiga 1 chi qism tugadi degan matn 2 chisga tugadi matni.",
       "rule": "From effectiveFromDate a serial part has no CTA on any platform: the video ends on the story's open question, and the post description starts with the part's end line. The series-next-part and series-final-part endings stay only for earlier parts.",
       "postDescriptionFirstLine": "Конец {part}-й части"
+    },
+    "unifiedCommentCta": {
+      "decidedOn": "2026-12-13",
+      "effectiveFromDate": "2026-12-14",
+      "appliesToContentTypes": [
+        "lesson",
+        "advertisement"
+      ],
+      "formatId": "unified-comment-hsk-v1",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "status": "approved",
+      "ownerApprovedWording": true,
+      "keyword": "HSK",
+      "commentPlatforms": [
+        "instagram",
+        "youtube",
+        "tiktok",
+        "facebook"
+      ],
+      "noVideoCtaPlatforms": [
+        "threads"
+      ],
+      "threadsPostUrl": "https://hskai.app/download",
+      "threadsPostDescriptionLine": "Скачать приложение HSK AI можно на сайте: https://hskai.app/download",
+      "commentReplyWorkflow": {
+        "instagram": "Отвечаем на комментарий «HSK» ссылкой в личные сообщения (DM).",
+        "facebook": "Отвечаем на комментарий «HSK» ссылкой в личные сообщения (DM).",
+        "youtube": "В ответе на комментарий направляем открыть ссылку в профиле канала.",
+        "tiktok": "В ответе на комментарий отправляем адрес сайта: hskai.app.",
+        "threads": "В самом видео CTA нет. В описании указываем сайт и ссылку для скачивания (https://hskai.app/download); в комментариях также можно оставить кликабельную ссылку."
+      },
+      "ownerWording": "Tik tok, instagaram, yutub, fesbook, CTA larini birxel qilish kerak mana bunday: Camentka HSK dep yoz silkani tashab beraman. tamom qisqagina platformalar padershka qilmasada shunday deymiz, masalan yutube, tik tok da kein kamentka javom berganda silkani profildan olishini yulini kursatamiz. tik tokda sayt manzilini tashlap beramiz, Threads da esa agar kamentka silka tashlab uni ochip bulsa shunday tashlab bermaiz bulmasa silkani opisaniyada qoldiramiz. Apisaniyada silkani va yuklab olish sayti ekanini aytamiz videoni uzida CTA qoymaymiz.",
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "sceneTemplate": {
+        "id": "cta",
+        "kind": "cta",
+        "captionStyleId": "pill",
+        "durationSec": 5,
+        "headline": "HSK → В КОММЕНТАРИИ",
+        "screenCaption": "Напиши «HSK» в комментариях",
+        "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims.",
+        "visualBeats": [
+          {
+            "hero": "HSK",
+            "actionIcon": "comment",
+            "syncCueText": "комментариях",
+            "motion": "reveal",
+            "transitionStyle": "type-reveal"
+          },
+          {
+            "hero": "HSK AI",
+            "actionIcon": "app-download",
+            "syncCueText": "ссылку",
+            "motion": "slide",
+            "transitionStyle": "slide-match"
+          }
+        ],
+        "cards": []
+      }
     }
   }
 }
