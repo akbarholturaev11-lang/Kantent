@@ -73,8 +73,8 @@ export async function liveCtaCopies(episode, {root = PROJECT_ROOT, lab = null} =
   const cta = lab ?? JSON.parse(await fs.readFile(path.join(root, "content", ...(language === "ru" ? ["cta-lab.json"] : ["locales", language, "cta-lab.json"])), "utf8"));
   const platforms = reviewVideoPlatforms(language);
   const copies = [...own];
-  if (platforms.includes("tiktok")) copies.push(getPlatformCtaStatus(cta, "tiktok").copy);
-  if (platforms.includes("threads") && usesSeparateCtaVoice(episode, "threads")) copies.push(getPlatformCtaStatus(cta, "threads").copy);
+  if (platforms.includes("tiktok") && usesSeparateCtaVoice(episode, "tiktok", cta)) copies.push(getPlatformCtaStatus(cta, "tiktok").copy);
+  if (platforms.includes("threads") && usesSeparateCtaVoice(episode, "threads", cta)) copies.push(getPlatformCtaStatus(cta, "threads").copy);
   if (platforms.some((platform) => platform === "instagram" || platform === "facebook") && sharedPrivateMessageProductionEnabled(cta, episode))
     copies.push(getPlatformCtaStatus(cta, "instagram", {reviewOnly: true}).copy);
   return [...new Set(copies.filter(Boolean).map((copy) => String(copy).trim()))];

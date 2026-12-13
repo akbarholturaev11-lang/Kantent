@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 175,
+  "revision": 176,
   "languageCode": "tg-TJ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -19045,6 +19045,65 @@
       "ownerWording": "serial videolarada video oxiri savol blan tugashi kerak va CTA olip tashlanadi apisaniyasiga 1 chi qism tugadi degan matn 2 chisga tugadi matni.",
       "rule": "From effectiveFromDate a serial part has no CTA on any platform: the video ends on the story's open question, and the post description starts with the part's end line. The series-next-part and series-final-part endings stay only for earlier parts.",
       "postDescriptionFirstLine": "Охири қисми {part}"
+    },
+    "unifiedCommentCta": {
+      "decidedOn": "2026-12-13",
+      "effectiveFromDate": "2026-12-14",
+      "appliesToContentTypes": [
+        "lesson",
+        "advertisement"
+      ],
+      "formatId": "unified-comment-hsk-v1",
+      "offerId": "hsk-ai-tg-unified-comment-hsk-v1",
+      "status": "approved",
+      "ownerApprovedWording": true,
+      "keyword": "HSK",
+      "commentPlatforms": [
+        "instagram",
+        "youtube",
+        "tiktok",
+        "facebook"
+      ],
+      "noVideoCtaPlatforms": [
+        "threads"
+      ],
+      "threadsPostUrl": "https://hskai.app/download",
+      "threadsPostDescriptionLine": "Барномаи HSK AI-ро аз сомона боргирӣ кунед: https://hskai.app/download",
+      "commentReplyWorkflow": {
+        "instagram": "Ба комментарияи «HSK» ссылкаро ба паёми шахсӣ мефиристем.",
+        "facebook": "Ба комментарияи «HSK» ссылкаро ба паёми шахсӣ мефиристем.",
+        "youtube": "Дар ҷавоб ба комментария роҳнамоӣ мекунем, ки ссылкаро аз профили канал кушоянд.",
+        "tiktok": "Дар ҷавоб ба комментария суроғаи сомонаро медиҳем: hskai.app.",
+        "threads": "Дар худи видео CTA нест. Дар тавсифи пост сомона ва ссылкаи боргирӣ (https://hskai.app/download) оварда мешавад."
+      },
+      "ownerWording": "TJ tilidayam ссылка ishlatilsin.",
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "sceneTemplate": {
+        "id": "cta",
+        "kind": "cta",
+        "captionStyleId": "pill",
+        "durationSec": 5,
+        "headline": "HSK → ДАР КОММЕНТАРИЯ",
+        "screenCaption": "Дар комментария «HSK» навис",
+        "editPlan": "One unified spoken Tajik CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментария» and the HSK AI app-download cue on «ссылкаро». No platform logos, fake UI or completed download claims.",
+        "visualBeats": [
+          {
+            "hero": "HSK",
+            "actionIcon": "comment",
+            "syncCueText": "комментария",
+            "motion": "reveal",
+            "transitionStyle": "type-reveal"
+          },
+          {
+            "hero": "HSK AI",
+            "actionIcon": "app-download",
+            "syncCueText": "ссылкаро",
+            "motion": "slide",
+            "transitionStyle": "slide-match"
+          }
+        ],
+        "cards": []
+      }
     }
   }
 }

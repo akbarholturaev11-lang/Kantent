@@ -1,4 +1,4 @@
-import { ctaEndingByKind, seriesPartWithoutCta } from "./cta-endings.mjs";
+import { ctaEndingByKind, seriesPartWithoutCta, unifiedCommentCtaRule } from "./cta-endings.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
@@ -373,12 +373,17 @@ export function validateCtaEpisode(
   { requireRegistration = true } = {},
 ) {
   if (episode.endingPolicy === "no-cta") {
-    // Owner rule 2026-12-07: only a dated serial part may end without a CTA.
+    // Owner rule 2026-12-07: a dated serial part may end without a CTA.
+    // Owner rule 2026-12-13: Threads also ends without a video CTA under unifiedCommentCta.
     const errors = [];
-    if (!seriesPartWithoutCta(lab, { contentType: episode.contentIdentity?.type, date: episode.date }))
+    const contentType = episode.contentIdentity?.type ?? (episode.kind === "advertisement" ? "advertisement" : "lesson");
+    const threadsNoCta = episode.threadsNoVideoCta === true && episode.ctaPlatform === "threads" &&
+      Boolean(unifiedCommentCtaRule(lab, { contentType, date: episode.date }));
+    if (!threadsNoCta && !seriesPartWithoutCta(lab, { contentType: episode.contentIdentity?.type, date: episode.date }))
       errors.push("Only a serial part dated from contentTypeEndings.seriesPart.effectiveFromDate may end without a CTA.");
     if (episode.scenes?.some((scene) => scene.kind === "cta") || episode.cta !== undefined ||
-        episode.ctaExperiment !== undefined || episode.ctaEnding !== undefined || episode.ctaPlatform !== undefined)
+        episode.ctaExperiment !== undefined || episode.ctaEnding !== undefined ||
+        (!threadsNoCta && episode.ctaPlatform !== undefined))
       errors.push("A CTA-free serial part must not carry a CTA scene, text, ending, platform or registration.");
     if (lab.languageCode && episode.languageCode !== lab.languageCode)
       errors.push("CTA lab language must match the episode language.");
@@ -400,6 +405,12 @@ export function validateCtaEpisode(
   if (lab.languageCode && episode.languageCode !== lab.languageCode)
     errors.push("CTA lab language must match the episode language.");
   const ending = episode.ctaEnding === undefined ? null : ctaEndingByKind(lab, episode.ctaEnding);
+  const contentType = episode.contentIdentity?.type ?? (episode.kind === "advertisement" ? "advertisement" : "lesson");
+  const unified = episode.ctaMode === "unified-comment-hsk"
+    ? unifiedCommentCtaRule(lab, { contentType, date: episode.date })
+    : null;
+  if (episode.ctaMode === "unified-comment-hsk" && !unified)
+    errors.push("Unified comment CTA requires an approved contentTypeEndings.unifiedCommentCta rule matching the episode type and date.");
   const dm=instagramDmOffer(lab,episode);
   if((episode.ctaReviewOnly===true||episode.ctaSharedPrivateMessage===true)&&!dm)
     errors.push("Shared private-message CTA requires its verified locale-specific creative and rollout mode.");
@@ -416,7 +427,16 @@ export function validateCtaEpisode(
         errors.push(`${ending.kind} CTA must be registered with formatId ${ending.formatId}.`);
     }
   }
-  if (!ending && episode.ctaPlatform === "tiktok") {
+  if (!ending && unified) {
+    if (!unified.commentPlatforms?.includes(episode.ctaPlatform))
+      errors.push(`Unified comment CTA does not apply to platform "${episode.ctaPlatform}".`);
+    if (snapshot.cta !== clean(unified.copy) || clean(spoken) !== clean(unified.copy))
+      errors.push("Unified CTA must use the exact approved comment-HSK copy.");
+    if (stable(snapshot.scenes[0]?.visualBeats ?? []) !== stable(unified.sceneTemplate.visualBeats))
+      errors.push("Unified CTA visuals must match the approved cue-linked template.");
+    if (experiment && (experiment.formatId !== unified.formatId || experiment.keyword !== unified.keyword))
+      errors.push(`Unified CTA must register with formatId ${unified.formatId} and keyword ${unified.keyword}.`);
+  } else if (!ending && episode.ctaPlatform === "tiktok") {
     const variant = lab.platformVariants?.tiktok;
     if (variant?.deliveryMode !== "ai-install-guide" ||
         snapshot.cta !== clean(variant?.canonicalRussian) ||
@@ -477,9 +497,9 @@ export function validateCtaEpisode(
         `${field}: remove unverified automation, speed, guarantee, or free-offer claims.`,
       );
   }
-  if (!dm && rule.commentDm.test(spoken))
+  if (!dm && !unified && rule.commentDm.test(spoken))
     errors.push("CTA narration: remove the superseded comment/DM route.");
-  if (!ending && !dm && active.some((item) => item.id === "cta-correction-0008")) {
+  if (!ending && !dm && !unified && active.some((item) => item.id === "cta-correction-0008")) {
     const screenshots = snapshot.scenes[0]?.visualBeats
       .filter((beat) => beat.screenImage)
       .map((beat) => ({ image: beat.screenImage, cue: beat.syncCueText }));
@@ -641,7 +661,16 @@ export function createCtaExperiment({
       "A revised CTA must supersede an existing registration for the same episode.",
     );
   const dm=instagramDmOffer(lab,episode);
-  if(dm && (formatId!==INSTAGRAM_DM_FORMAT||keyword!==dm.keyword))
+  const contentType = episode.contentIdentity?.type ?? (episode.kind === "advertisement" ? "advertisement" : "lesson");
+  const unified = episode.ctaMode === "unified-comment-hsk"
+    ? unifiedCommentCtaRule(lab, { contentType, date: episode.date })
+    : null;
+  const resolvedKeyword = keyword === undefined || (unified && keyword === lab.offer.keyword && unified.keyword)
+    ? (unified ? unified.keyword : keyword)
+    : keyword;
+  if(unified && (formatId!==unified.formatId||resolvedKeyword!==unified.keyword))
+    throw Error(`Register unified comment CTA using formatId ${unified.formatId} and keyword ${unified.keyword}.`);
+  if(dm && (formatId!==INSTAGRAM_DM_FORMAT||resolvedKeyword!==dm.keyword))
     throw Error("Register Instagram HSK CTA using its exact distinct format and keyword.");
   if(!dm && formatId===INSTAGRAM_DM_FORMAT)
     throw Error("Instagram HSK CTA registration requires verified matching platform/locale/lesson.");
@@ -652,8 +681,8 @@ export function createCtaExperiment({
     date: episode.date,
     formatId,
     ruleVersion: currentCtaRuleVersion(lab),
-    offerId: dm?.offerId??lab.offer.id,
-    keyword,
+    offerId: unified?.offerId??dm?.offerId??lab.offer.id,
+    keyword: resolvedKeyword,
     hypothesis: clean(hypothesis),
     changedVariable,
     comparisonGroupId,
@@ -664,7 +693,7 @@ export function createCtaExperiment({
     copySnapshot,
     placementHash: digest(copySnapshot.placement),
     contextSnapshot: ctaContextSnapshot(episode),
-    primaryMetric: dm?LEGACY_CTA_PRIMARY_METRIC:CTA_PRIMARY_METRIC,
+    primaryMetric: unified||dm?LEGACY_CTA_PRIMARY_METRIC:CTA_PRIMARY_METRIC,
     evidenceStatus: "unmeasured",
   };
 }

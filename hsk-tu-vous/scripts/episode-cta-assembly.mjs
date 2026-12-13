@@ -1,6 +1,6 @@
 import { ctaExperimentMetadata, validateCtaEpisode } from "./cta-lab.mjs";
 import { getPlatformCtaStatus } from "./platform-cta.mjs";
-import { ctaEndingFor, seriesPartWithoutCta } from "./cta-endings.mjs";
+import { ctaEndingFor, seriesPartWithoutCta, unifiedCommentCtaRule } from "./cta-endings.mjs";
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
@@ -48,6 +48,41 @@ export function composeLessonCta(baseEpisode, lab, { platform = "instagram", con
   if (seriesPartWithoutCta(lab, { contentType: type, date: baseEpisode.date })) {
     const episode = clone(baseEpisode);
     episode.endingPolicy = "no-cta";
+    return episode;
+  }
+  const unified = unifiedCommentCtaRule(lab, { contentType: type, date: baseEpisode.date });
+  if (unified) {
+    getPlatformCtaStatus(lab, platform);
+    if (unified.noVideoCtaPlatforms?.includes(platform)) {
+      const episode = clone(baseEpisode);
+      episode.endingPolicy = "no-cta";
+      episode.threadsNoVideoCta = true;
+      episode.ctaMode = "unified-comment-hsk";
+      episode.ctaPlatform = platform;
+      return episode;
+    }
+    if (!unified.commentPlatforms?.includes(platform))
+      throw new Error(platform + " is not configured under unifiedCommentCta.");
+    const template = unified.sceneTemplate;
+    const copy = unified.copy;
+    if (!template || template.kind !== "cta" || template.id !== "cta" ||
+        !Array.isArray(template.visualBeats) || template.visualBeats.length === 0) {
+      throw new Error(platform + " unified CTA does not have a valid sceneTemplate.");
+    }
+    if ("narration" in template || "cta" in template || "ctaExperiment" in template)
+      throw new Error("CTA template must not duplicate narration or immutable registration.");
+    const episode = clone(baseEpisode);
+    episode.cta = copy;
+    episode.scenes.push({ ...clone(template), narration: copy });
+    episode.ctaPlatform = platform;
+    episode.ctaMode = "unified-comment-hsk";
+    const candidates = [...lab.experiments].reverse()
+      .filter((experiment) => experiment.episodeId === episode.id);
+    for (const entry of candidates) {
+      episode.ctaExperiment = ctaExperimentMetadata(entry);
+      if (validateCtaEpisode(episode, lab).valid) return episode;
+    }
+    delete episode.ctaExperiment;
     return episode;
   }
   const status = getPlatformCtaStatus(lab, platform);

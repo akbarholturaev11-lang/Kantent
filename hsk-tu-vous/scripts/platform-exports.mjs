@@ -12,7 +12,7 @@ import {
 } from "./cta-lab.mjs";
 import {
   getPlatformCtaStatus,
-  preparePlatformCtaDraft, usesSeparateCtaVoice, threadsLessonPostText, threadsSharedPostText,
+  preparePlatformCtaDraft, usesSeparateCtaVoice, threadsLessonPostText, threadsNoCtaPostText, threadsSharedPostText,
   sharedPrivateMessageProductionEnabled, SHARED_PRIVATE_MESSAGE_PLATFORMS, INSTAGRAM_DM_FORMAT,
 } from "./platform-cta.mjs";
 import {reviewVideoPlatforms} from "./video-credentials.mjs";
@@ -22,7 +22,7 @@ import { APPROVED_PUBLICATION_PLATFORMS, publicationScheduledFor } from "./publi
 import { verifyVideoCover } from "./video-cover.mjs";
 import { assertExpertNarration } from "./expert-source.mjs";
 import {requireExpertPublicationGate,assertExpertApprovedPackage} from "./expert-publication.mjs";
-import {ctaFreeEpisode} from "./cta-endings.mjs";
+import {ctaFreeEpisode, unifiedCommentCtaRule} from "./cta-endings.mjs";
 
 // These destinations reuse the lesson's spoken CTA. TikTok has a separate
 // spoken AI-install-help CTA for all new video types, rendered by its own voice workflow.
@@ -69,6 +69,36 @@ export function sharedRenderRanges(episode) {
 
 export function assertSharedLesson(base, variant) {
   const ranges = sharedRenderRanges(base);
+  if (variant?.threadsNoVideoCta === true) {
+    const bodyDurationMs = Math.round((ranges.ctaStart / FPS) * 1000);
+    const expectedCaptions = Array.isArray(base.captions)
+      ? base.captions
+          .filter((caption) => (caption.startMs ?? 0) < bodyDurationMs)
+          .map((caption) => ((caption.endMs ?? 0) > bodyDurationMs ? { ...caption, endMs: bodyDurationMs } : caption))
+      : base.captions;
+    const expectedAudioDurationMs = base.audioDurationMs !== undefined ? bodyDurationMs : undefined;
+    if (
+      variant.endingPolicy !== "no-cta" ||
+      variant.ctaMode !== "unified-comment-hsk" ||
+      JSON.stringify(base.scenes.slice(0, -1)) !== JSON.stringify(variant.scenes) ||
+      variant.audioTrimAfterFrames !== ranges.ctaStart ||
+      variant.audioDurationMs !== expectedAudioDurationMs ||
+      [
+        "languageCode",
+        "audioSrc",
+        "voiceTextHash",
+        "voiceProfileId",
+        "backgroundMusicSrc",
+        "captionSource",
+      ].some((key) => base[key] !== variant[key]) ||
+      JSON.stringify(expectedCaptions) !== JSON.stringify(variant.captions)
+    ) {
+      throw new Error(
+        "Platform CTA changed shared narration, timing or lesson. Import matching speech before exporting; do not reuse stale audio.",
+      );
+    }
+    return;
+  }
   const next = sharedRenderRanges(variant);
   if (
     JSON.stringify(ranges) !== JSON.stringify(next) ||
@@ -98,9 +128,9 @@ export function expertExportIdentity(episode) {
   return {contentVersionId:episode.id+"-"+episodeContentHash(episode).slice(0,24),endingPolicy:"no-cta"};
 }
 
-/** Exact content version of a CTA-free serial part (owner 2026-12-07): every platform shows the same video. */
+/** Exact content version of a CTA-free serial part or no-CTA Threads export. */
 export function ctaFreeExportIdentity(episode) {
-  if (episode?.endingPolicy !== "no-cta" || episode.kind === "expert") throw Error("Only a CTA-free serial part has a no-CTA export identity");
+  if (episode?.endingPolicy !== "no-cta" || episode.kind === "expert") throw Error("Only a CTA-free serial part or no-CTA Threads export has a no-CTA export identity");
   return {contentVersionId:episode.id+"-"+episodeContentHash(episode).slice(0,24),endingPolicy:"no-cta"};
 }
 /** Expert or CTA-free serial part: the identity every package and approval is bound to. */
@@ -135,18 +165,26 @@ export function prepareExportEpisodes(base, lab) {
   sharedRenderRanges(base);
   const registrations = [];
   const episodes = {};
+  const contentType = base.contentIdentity?.type ?? (base.kind === "advertisement" ? "advertisement" : "lesson");
+  const unified = unifiedCommentCtaRule(lab, { contentType, date: base.date });
   const sharedProduction=sharedPrivateMessageProductionEnabled(lab,base);
   // Keep the legacy internal base used by the YouTube shared-voice renderer,
   // but do not render a second, obsolete Facebook ending in the active lesson route.
-  const sharedPlatforms=[...SHARED_VOICE_PLATFORMS.filter(p=>reviewPlatforms.includes(p)&&(!sharedProduction||p!=="facebook")),
-    ...(reviewPlatforms.includes("threads") && base.ctaEnding!==undefined ? ["threads"]:[])];
+  const sharedPlatforms = unified
+    ? reviewPlatforms.filter((p) => unified.commentPlatforms?.includes(p) || unified.noVideoCtaPlatforms?.includes(p))
+    : [...SHARED_VOICE_PLATFORMS.filter(p=>reviewPlatforms.includes(p)&&(!sharedProduction||p!=="facebook")),
+       ...(reviewPlatforms.includes("threads") && base.ctaEnding!==undefined ? ["threads"]:[])];
   for (const platform of sharedPlatforms) {
     const platformStatus = getPlatformCtaStatus(lab, platform);
     if (!platformStatus.publishingAuthorized && platform!=="threads") continue;
-    if (!(platform==="threads"?platformStatus.readyForDraft:platformStatus.readyForRendering))
+    if (!unified && !(platform==="threads"?platformStatus.readyForDraft:platformStatus.readyForRendering))
       throw new Error(`${platform} CTA is not approved for rendering.`);
     const episode = preparePlatformCtaDraft(base, lab, platform);
     assertSharedLesson(base, episode);
+    if (episode.endingPolicy === "no-cta") {
+      episodes[platform] = episode;
+      continue;
+    }
     if (platform !== "instagram") {
       const ledger = {
         ...lab,
@@ -172,6 +210,7 @@ export function prepareExportEpisodes(base, lab) {
           episode,
           id: `${base.id}-${platform}-cta-v${version}`,
           formatId: base.ctaExperiment.formatId,
+          keyword: base.ctaExperiment.keyword ?? lab.offer.keyword,
           comparisonGroupId: `${base.ctaExperiment.comparisonGroupId}-${platform}`,
           hypothesis:
             "Bind the owner-approved platform CTA visuals to the reviewed shared lesson and existing speech. This baseline registration makes no performance claim.",
@@ -401,12 +440,13 @@ export async function requirePlatformPackage(
   const paths = platformPackagePaths(base.id, platform);
   const episode =
     platform === "instagram" ? base : await readJson(paths.episode);
+  const noCtaThreads = platform === "threads" && (episode?.threadsNoVideoCta === true || stored?.threadsNoVideoCta === true);
   if (stored) {
     const expected = preparePlatformCtaDraft(base, lab, platform);
-    expected.ctaExperiment = episode.ctaExperiment;
-    // TikTok imports a separately voiced ending. The platform draft has
+    if (!noCtaThreads) expected.ctaExperiment = episode.ctaExperiment;
+    // TikTok imports a separately voiced ending before unifiedCommentCta. The platform draft has
     // pending audio by design; compare authored content separately there.
-    const separateVoice=usesSeparateCtaVoice(base,platform);
+    const separateVoice=usesSeparateCtaVoice(base,platform,lab);
     const matchesDraft = separateVoice
       ? JSON.stringify(ctaCopySnapshot(expected)) === JSON.stringify(ctaCopySnapshot(episode)) &&
         JSON.stringify(ctaContextSnapshot(expected)) === JSON.stringify(ctaContextSnapshot(episode)) &&
@@ -418,7 +458,7 @@ export async function requirePlatformPackage(
     if (
       stored.baseContentHash !== episodeContentHash(base) ||
       stored.contentHash !== episodeContentHash(episode) ||
-      stored.ctaExperimentId !== episode.ctaExperiment?.id ||
+      (noCtaThreads ? stored.ctaExperimentId !== undefined || stored.endingPolicy !== "no-cta" : stored.ctaExperimentId !== episode.ctaExperiment?.id) ||
       !matchesDraft
     )
       throw new Error(
@@ -438,6 +478,11 @@ export async function requirePlatformPackage(
     throw new Error(
       `${platform} rendered video changed. Render and review again.`,
     );
+  const captionsSha256 = noCtaThreads ? await videoHash(paths.captions) : undefined;
+  if (noCtaThreads && stored?.captionsSha256 && stored.captionsSha256 !== captionsSha256)
+    throw new Error(
+      `${platform} captions changed. Render and review again.`,
+    );
   const coverSha256 = requireCover || stored?.coverSha256
     ? await verifyVideoCover(paths.cover, stored?.coverSha256)
     : undefined;
@@ -446,8 +491,26 @@ export async function requirePlatformPackage(
     postSha256=await videoHash(paths.post);
     if(stored?.postSha256!==postSha256)throw Error("Threads exact post text changed; review again");
     const text=(await fs.readFile(paths.post,"utf8")).split(/\n\n(?:Тема|Мавзӯъ|Mavzu):/u)[0].trim();
-    const expected=usesSeparateCtaVoice(base,platform)?threadsLessonPostText(episode,lab):threadsSharedPostText(episode);
+    const expected = noCtaThreads
+      ? threadsNoCtaPostText(episode, lab)
+      : (usesSeparateCtaVoice(base,platform,lab)?threadsLessonPostText(episode,lab):threadsSharedPostText(episode));
     if(text!==expected)throw Error("Threads post text does not match the approved CTA/format");
+  }
+  if (noCtaThreads) {
+    const identity = noCtaExportIdentity(episode);
+    return {
+      ...paths,
+      ...(coverSha256 ? { coverSha256 } : {}),
+      ...identity,
+      threadsNoVideoCta: true,
+      ctaMode: episode.ctaMode,
+      contentHash: episodeContentHash(episode),
+      baseContentHash: episodeContentHash(base),
+      ctaRuleVersion: validation.ruleVersion,
+      videoSha256: hash,
+      captionsSha256,
+      postSha256,
+    };
   }
   return {
     ...paths,

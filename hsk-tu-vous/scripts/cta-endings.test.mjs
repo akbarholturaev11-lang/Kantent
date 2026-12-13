@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ctaEndingFor, validateCtaEndings } from "./cta-endings.mjs";
+import { ctaEndingFor, unifiedCommentCtaRule, validateCtaEndings } from "./cta-endings.mjs";
 import { composeLessonCta } from "./episode-cta-assembly.mjs";
 import { preparePlatformCtaDraft, validatePlatformCtaConfig } from "./platform-cta.mjs";
 import { validateCtaEpisode } from "./cta-lab.mjs";
@@ -68,6 +68,46 @@ test("new TikTok videos use AI install CTA for every content type while other pl
       const tampered = structuredClone(episode);
       tampered.cta = tampered.scenes.at(-1).narration = lab.offer.canonicalRussian;
       assert.equal(validateCtaEpisode(tampered, lab, { requireRegistration: false }).valid, false);
+    }
+  }
+});
+
+test("unifiedCommentCta applies to lesson and advertisement from 2026-12-14 across RU/TJ(ссылка)/UZ(havola)", () => {
+  const uzLab = read("content/locales/uz/cta-lab.json");
+  const uzLesson = read("content/locales/uz/episodes/na-answer-platform-20261213.json");
+  const allLabs = { ru: labs.ru, tg: labs.tg, uz: uzLab };
+  const allLessons = { ru: lessons.ru, tg: lessons.tg, uz: uzLesson };
+  assert.deepEqual(validateCtaEndings(uzLab), []);
+  for (const [lang, expectedCopy] of [
+    ["ru", "Напиши «HSK» в комментариях — отправлю ссылку."],
+    ["tg", "Дар комментария «HSK» навис — ссылкаро мефиристам."],
+    ["uz", "Kommentga «HSK» deb yoz — havolani tashlab beraman."],
+  ]) {
+    const lab = allLabs[lang];
+    assert.equal(unifiedCommentCtaRule(lab, { contentType: "lesson", date: "2026-12-13" }), null);
+    assert.equal(unifiedCommentCtaRule(lab, { contentType: "series-part", date: "2026-12-14" }), null);
+    const rule = unifiedCommentCtaRule(lab, { contentType: "lesson", date: "2026-12-14" });
+    assert.equal(rule.copy, expectedCopy);
+    const adRule = unifiedCommentCtaRule(lab, { contentType: "advertisement", date: "2026-12-14" });
+    assert.equal(adRule.copy, expectedCopy);
+    assert.equal(ctaEndingFor(lab, { contentType: "advertisement", date: "2026-12-14" }), null);
+    const datedBase = { ...allLessons[lang], date: "2026-12-14" };
+    for (const contentType of ["lesson", "advertisement"]) {
+      for (const platform of ["instagram", "youtube", "tiktok", "facebook"]) {
+        const ep = composeLessonCta(datedBase, lab, { platform, contentType });
+        assert.equal(ep.cta, expectedCopy);
+        assert.equal(ep.ctaMode, "unified-comment-hsk");
+        assert.equal(ep.ctaEnding, undefined);
+        assert.equal(ep.scenes.at(-1).narration, expectedCopy);
+        assert.equal(validateCtaEpisode(ep, lab, { requireRegistration: false }).valid, true);
+      }
+    }
+    if (lang === "ru") {
+      const threadsEp = composeLessonCta(datedBase, lab, { platform: "threads", contentType: "lesson" });
+      assert.equal(threadsEp.endingPolicy, "no-cta");
+      assert.equal(threadsEp.threadsNoVideoCta, true);
+      assert.equal(threadsEp.scenes.some((s) => s.kind === "cta"), false);
+      assert.equal(validateCtaEpisode(threadsEp, lab, { requireRegistration: false }).valid, true);
     }
   }
 });

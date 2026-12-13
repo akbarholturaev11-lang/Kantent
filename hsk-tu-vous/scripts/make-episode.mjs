@@ -209,13 +209,17 @@ const result = await prepareLanguagePackages(languages, async (language) => {
   // Owner rule 2026-12-07: a CTA-free serial part is one video for every
   // platform (render-episode already wrote the TikTok and Threads packages);
   // there is no separate CTA voice to prepare, keep or render.
+  const ctaLabForMake = await readCtaLab();
   if (episode.endingPolicy !== "no-cta") {
-    runStage("prepare-tiktok-review.mjs");
-    const tiktokEpisode = await readJson(path.join(folder, "tiktok", "episode.json"));
-    const hasTikTokVoice=await hasCurrentImportedVoice(tiktokEpisode,voiceProfile,{projectRoot:PROJECT_ROOT});
-    if (!hasTikTokVoice)
-      runStage("generate-voice-gemini.mjs", "--platform", "tiktok");
-    const threadsSeparate=usesSeparateCtaVoice(episode,"threads")&&reviewVideoPlatforms(language).includes("threads");
+    const tiktokSeparate = usesSeparateCtaVoice(episode, "tiktok", ctaLabForMake);
+    if (tiktokSeparate) {
+      runStage("prepare-tiktok-review.mjs");
+      const tiktokEpisode = await readJson(path.join(folder, "tiktok", "episode.json"));
+      const hasTikTokVoice=await hasCurrentImportedVoice(tiktokEpisode,voiceProfile,{projectRoot:PROJECT_ROOT});
+      if (!hasTikTokVoice)
+        runStage("generate-voice-gemini.mjs", "--platform", "tiktok");
+    }
+    const threadsSeparate=usesSeparateCtaVoice(episode,"threads",ctaLabForMake)&&reviewVideoPlatforms(language).includes("threads");
     if(threadsSeparate){
       runStage("prepare-tiktok-review.mjs","--platform","threads");
       const threadsEpisode=await readJson(path.join(folder,"threads","episode.json"));
@@ -227,7 +231,7 @@ const result = await prepareLanguagePackages(languages, async (language) => {
     const ctas = await keepVerifiedCtas({ language, episodeId: item.id });
     if (ctas.failed.length) console.warn(`CTA voice could not be kept for ${ctas.failed.map((c) => c.platform ?? "main").join(", ")}; ` +
       "run node scripts/cta-voice-library.mjs --seed (content/WORKFLOW.md#reusable-cta-voice).");
-    runStage("render-tiktok-review.mjs");
+    if (tiktokSeparate) runStage("render-tiktok-review.mjs");
     if(threadsSeparate)runStage("render-tiktok-review.mjs","--platform","threads");
   }
   console.log("Пакет готов для ручной проверки: " + folder);
