@@ -924,7 +924,7 @@ export const createServer = () => {
       withToolErrors(async () => {
         const { item, episode } = await currentEpisode(date);
         const voiceProfile = await requireApprovedVoiceProfile(item.id);
-        if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.locale==="uz-UZ"&&voiceProfile.provider==="openrouter-fish-audio"))
+        if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.provider === "openrouter-fish-audio" && (voiceProfile.scope === "expert" || ["ru-RU", "uz-UZ"].includes(voiceProfile.locale))))
           throw new Error("Faol ovoz profili ruxsat etilgan import provayderiga mos emas.");
         const { item: runItem } = await ensureRunCopy(date);
         const result = await runScript(
