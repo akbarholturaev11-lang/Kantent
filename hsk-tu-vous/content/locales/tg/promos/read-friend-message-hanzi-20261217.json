@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "read-friend-message-hanzi-20261217",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Калимаи шиносро дар паём шинохтан",
+  "language": "tg",
+  "languageCode": "tg-TJ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "Дар HSK AI машқи шинохтани иероглифҳо ҳаст: аз чор вариант яктоашро интихоб мекунӣ ва ҷавоби дуруст бо ранг нишон дода мешавад.",
+  "situation": {
+    "setting": "Паёми дӯст ба забони чинӣ",
+    "learnerGoal": "Калимаи шиносро аз рӯи навишташ шинохтан",
+    "friction": "Талаффузро медонад, аммо навишти калимаро омехта мекунад"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Тасаввур кун",
+  "evidence": [
+    {
+      "id": "recognition-answer",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+      "checkedAt": "2026-12-13",
+      "supports": "Original genuine archived recognition answer capture, 1179x2556, blob a6843f97c5a79d46e305a15e340820d33a1a9492. Inspected 2026-12-13: four characters 刚, 了, 哭, 日; correct 哭 with kū highlighted green. Neutral crop excludes localized text, counters and personal data. Current HSK-AI-Bot main app/static/course_v3_recognition.html blob df2e87cf84959d8ac91f76146c41d3ade74fc8f9 constructs target plus three distractors and adds ok class to correct tile. No claim of guaranteed reading mastery."
+    }
+  ],
+  "claims": [
+    {
+      "id": "recognition-practice",
+      "text": "Дар HSK AI машқи шинохтани иероглифҳо ҳаст: аз чор вариант яктоашро интихоб мекунӣ ва ҷавоби дуруст бо ранг нишон дода мешавад.",
+      "evidenceIds": [
+        "recognition-answer"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Тасаввур кун: дӯстат ба забони чинӣ паём фиристод. Мехоҳӣ худат онро бихонӣ, на аз рӯи расм тахмин кунӣ. HSK AI барои машқи шинохтани аломатҳо кумак мекунад.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Телефон бо паёми шартӣ",
+        "action": "Панда паёми шартии коғазиро мегирад; ҳангоми HSK AI логотипи расмӣ, бе тасвири барнома.",
+        "continuityKey": "friend-message-character",
+        "cueText": "ба забони чинӣ паём",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда паёми шартии коғазиро мегирад; ҳангоми HSK AI логотипи расмӣ, бе тасвири барнома.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "friction",
+      "role": "complication",
+      "narration": "Аз рӯи садо калимаи 哭 — гиря карданро медонӣ. Аммо аз байни аломатҳои ношиноси монанд ёфтани аломати лозим душвор аст.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Кортҳои иероглиф",
+        "action": "Панда шакли кортҳои алоҳидаро муқоиса мекунад, на экрани сохта.",
+        "continuityKey": "friend-message-character",
+        "cueText": "аломати лозим душвор аст",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда шакли кортҳои алоҳидаро муқоиса мекунад, на экрани сохта.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo",
+      "role": "product-demo",
+      "narration": "Дар HSK AI машқи шинохтани иероглифҳо ҳаст: аз чор вариант яктоашро интихоб мекунӣ ва ҷавоби дуруст бо ранг нишон дода мешавад.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Натиҷаи воқеии машқ",
+        "action": "Танҳо чор ҳуҷайраи воқеии тасвирро бо 哭-и сабз нишон деҳ; пахш ё гузариши сохта насоз.",
+        "continuityKey": "friend-message-character",
+        "cueText": "ҷавоби дуруст бо ранг нишон дода мешавад",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+        "screenImage": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 1125,
+          "width": 1090,
+          "height": 730,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      },
+      "claimIds": [
+        "recognition-practice"
+      ]
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Ҳамин тавр робитаи аломат ва калимаи шиносро алоҳида машқ кардан мумкин аст. Баъд боз кӯшиш кун паёмро бихонӣ. HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Корт ва паём",
+        "action": "Панда корти коғазии 哭-ро бо паёми шартӣ муқоиса мекунад; бе ваъдаи натиҷа, бренди расмӣ дар охир.",
+        "continuityKey": "friend-message-character",
+        "cueText": "паёмро бихонӣ",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда корти коғазии 哭-ро бо паёми шартӣ муқоиса мекунад; бе ваъдаи натиҷа, бренди расмӣ дар охир.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Калимаи шинос аз рӯи садо — аломати шинос дар навишт. Машқ бо HSK AI.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ"
+  ],
+  "durationTargetSec": 35,
+  "localization": {
+    "language": "tg",
+    "sourcePromoId": "read-friend-message-hanzi-20261217",
+    "sourceHash": "de1af83499605c5465d1d77fcc403d6c6eb5a5306667cfacf968cc07541d583b",
+    "authoredOn": "2026-12-13",
+    "status": "draft"
+  }
+}
