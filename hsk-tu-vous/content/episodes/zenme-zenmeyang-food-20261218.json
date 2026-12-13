@@ -13,8 +13,8 @@
     "#китайскийязык",
     "#HSK2"
   ],
-  "voiceProvider": "gemini-api",
-  "voiceProfileId": "ru-gemini-kore-v1",
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
   "learningFacts": [
     "В этих конструкциях 怎么 перед глаголом спрашивает о способе действия, а 怎么样 после темы — о состоянии или оценке."
   ],

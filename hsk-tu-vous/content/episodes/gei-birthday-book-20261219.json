@@ -13,8 +13,8 @@
     "#китайскийязык",
     "#HSK2"
   ],
-  "voiceProvider": "gemini-api",
-  "voiceProfileId": "ru-gemini-kore-v1",
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
   "learningFacts": [
     "Когда 给 — глагол «давать», за ним можно поставить получателя и затем предмет: 我给你一本书。"
   ],

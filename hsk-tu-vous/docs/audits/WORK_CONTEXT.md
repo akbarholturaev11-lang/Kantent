@@ -1,10 +1,18 @@
 # WORK_CONTEXT.md — Kantent engineering continuation
 
-**Active handoff updated:** 2026-12-10. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
+**Active handoff updated:** 2026-12-13. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
 
 This is the **one persistent task/handoff context file**. Update this file as part of each meaningful agent work session. It records progress and evidence, *not* a second source of production policy. Canonical sources: [root AGENTS](../../../AGENTS.md), [project AGENTS](../../AGENTS.md), [AI_RULES](../../AI_RULES.md), [WORKFLOW](../../content/WORKFLOW.md), [CURRENT_TASKS](CURRENT_TASKS.md), [full V1–V7 audit](KANTENT_FULL_TECHNICAL_AUDIT_V5_2026-11-05.md).
 
 ## Active experience — read first
+
+### EXP-013 — RU primary formats (1–3) switched to RU 4th-format Fish Audio voice + local Hafta Rejachisi automation (2026-12-13)
+- Symptom: Owner instructed configuring the RU 4th-format (Expert) Fish Audio voice (`03-energetic-narrator` in `content/expert-voice-profile.json`) for the remaining 3 Russian formats (`lesson`, `advertisement`, `series-part`) as well, plus scheduling weekly `Hafta Rejachisi` on this Mac.
+- Cause: `content/voice-profile.json` still pointed to the legacy `ru-gemini-kore-v1` Gemini voice, and `lib.mjs`, `generate-voice-gemini.mjs`, `import-voice.mjs`, `mcp-server.mjs`, `check-consistency.mjs`, `voice-checkpoint-artifact.mjs`, and `expert-voice.mjs` hardcoded RU primary to `gemini-api` / distinct `voiceName`; the Dec 14–20 unvoiced RU episodes also carried `gemini-api` / `ru-gemini-kore-v1`.
+- Remedy: Updated `content/voice-profile.json` to `ru-openrouter-fish-energetic-narrator-v1` (`approved`, matching the owner-approved RU Expert Fish Audio voice and sample hashes), generalized `lib.mjs`, `generate-voice-gemini.mjs`, `import-voice.mjs`, `mcp-server.mjs`, `check-consistency.mjs`, `voice-checkpoint-artifact.mjs`, and `expert-voice.mjs` so RU primary uses `openrouter-fish-audio` and can share the owner-selected RU Fish Audio voice with Expert, updated the Dec 14–20 unvoiced RU episodes and their TG `localization.sourceHash` bindings, updated `README.md`, `content/WORKFLOW.md`, and `content/weekly-autopilot.json`, and configured the local `Hafta Rejachisi` (`hsk-hafta-rejachisi`, `CRON_TZ=Asia/Shanghai 2 14 * * 0`) scheduled automation.
+- Evidence: `npm run check:consistency`, `npm run lint`, and `node --test scripts/*.test.mjs` verified on updated `main`; `readVoiceProfile()` and `requireApprovedVoiceProfile()` return `ru-openrouter-fish-energetic-narrator-v1` (`approved`); `node scripts/weekly-autopilot.mjs plan` shows Dec 14–20 `source ready` with `RU=whisper`, `TG=gemini`. Historical `ru-gemini-kore-v1` approved/published episodes and `.cta-voice-cache` keys stay untouched; no live TTS/video render or Zernio post was run here.
+- Prevention: `scripts/expert-voice-source.test.mjs` covers both Gemini distinct-voice enforcement and shared RU Fish Audio Expert acceptance; `scripts/voice-reuse-integration.test.mjs` assigns profile identity before CTA fixture registration; `scripts/check-consistency.mjs` validates `openrouter-fish-audio` primary configs.
+- Status: DONE (awaiting user enabling `Hafta Rejachisi` in the Automations dashboard).
 
 ### Social Inbox — trusted policy wiring and owner-dependent setup
 - Support #34 `8868f058` (CI green) wires internal D1 evidence policy into existing Worker; `a2e9d7c7` adds pending retry and lease checks (verify latest CI). Empty evidence tables, no deployment. Owner handles Facebook RU reconnect and Zernio V2 migration. Remaining actual quota/permission proof and refresh, controlled acceptance, original S5/S6. No OpenRouter. [Plan](../../content/feedback/SOCIAL_INBOX_PLAN.md).

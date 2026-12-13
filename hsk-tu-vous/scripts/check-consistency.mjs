@@ -299,7 +299,9 @@ export function validateConsistency(root = projectRoot) {
 
   const voiceProviderConfig = voice?.provider === "gemini-api"
     ? Boolean(voice?.ttsModel && voice?.transcriptionModel && voice?.outputFormat)
-    : Boolean(voice?.site);
+    : voice?.provider === "openrouter-fish-audio"
+      ? Boolean(voice?.ttsModel && voice?.transcriptionModel && voice?.outputFormat && voice?.transport === "openrouter")
+      : Boolean(voice?.site);
   if (!voice?.voiceName || !voice?.provider || !voice?.locale || !voice?.status || !voiceProviderConfig) {
     errors.push("content/voice-profile.json: missing canonical voice configuration");
   }

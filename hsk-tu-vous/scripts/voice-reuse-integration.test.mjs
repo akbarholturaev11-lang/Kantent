@@ -28,6 +28,12 @@ test("direct voice generation reuses an intact imported take before loading API 
     const item = await getCalendarItem("youdianr-vs-yidianr-price-20261111");
     let episode;
     await withLanguage("ru", async () => { episode = (await getPlannedEpisode(item.date)).episode; });
+    const profile = JSON.parse(await fs.readFile(path.join(fixture, "content/voice-profile.json"), "utf8"));
+    Object.assign(episode, {
+      voiceProvider: profile.provider,
+      voiceProfileId: profile.profileId,
+      voiceLocale: profile.locale,
+    });
     // The imported take carries a registered CTA; register it in the fixture
     // lab only, so the test does not depend on a production registration.
     const labPath = path.join(fixture, "content/cta-lab.json");
@@ -40,12 +46,8 @@ test("direct voice generation reuses an intact imported take before loading API 
     lab.experiments.push(record);
     await fs.writeFile(labPath, `${JSON.stringify(lab, null, 2)}\n`);
     episode.ctaExperiment = ctaExperimentMetadata(record);
-    const profile = JSON.parse(await fs.readFile(path.join(fixture, "content/voice-profile.json"), "utf8"));
     const bytes = Buffer.from("verified first take");
     Object.assign(episode, {
-      voiceProvider: profile.provider,
-      voiceProfileId: profile.profileId,
-      voiceLocale: profile.locale,
       audioSrc: `generated/${episode.id}/voice.mp3`,
       audioSha256: sha256(bytes),
       captionSource: "gemini-word-timestamps",

@@ -13,8 +13,8 @@
     "#китайскийязык",
     "#HSK2"
   ],
-  "voiceProvider": "gemini-api",
-  "voiceProfileId": "ru-gemini-kore-v1",
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
   "learningFacts": [
     "等一下 значит «подожди немного», а 等我一下 — «подожди меня немного»; 一下 указывает на короткое действие."
   ],

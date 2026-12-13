@@ -37,7 +37,9 @@ async function copyWithin(source, relative, outputRoot, projectRoot, files) {
 
 function packageableCheckpoint(checkpoint, episodeId, profile) {
   return checkpoint?.schemaVersion === 1 && checkpoint.production === true &&
-    checkpoint.episodeId === episodeId && checkpoint.provider === "gemini-api" &&
+    checkpoint.episodeId === episodeId &&
+    ["gemini-api", "openrouter-fish-audio"].includes(checkpoint.provider) &&
+    checkpoint.provider === profile.provider &&
     checkpoint.sampleOnly !== true && checkpoint.status !== "imported" &&
     checkpoint.status !== "ready-for-owner-audition" &&
     checkpoint.voiceProfileId === profile.profileId && checkpoint.languageCode === profile.locale &&

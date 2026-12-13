@@ -44,15 +44,14 @@ export async function readVoiceProfile() {
   const settings = languageSettings();
   const profile = await readJson(settings.voiceProfilePath);
   const lang = activeLanguage();
-  if (lang === "ru" || lang === "tg") {
-    const isRussian = lang === "ru";
+  if (lang === "tg") {
     if (
-      profile?.profileId !== (isRussian ? "ru-gemini-kore-v1" : "tg-gemini-kore-v1") ||
+      profile?.profileId !== "tg-gemini-kore-v1" ||
       profile.provider !== "gemini-api" ||
       profile.serviceName !== "Google Gemini API" ||
       profile.locale !== settings.languageCode ||
       profile.voiceName !== "Kore" ||
-      profile.ttsModel !== (isRussian ? "gemini-3.8-flash-lite-tts" : "gemini-3.8-flash-tts") ||
+      profile.ttsModel !== "gemini-3.8-flash-tts" ||
       profile.transcriptionModel !== "gemini-3.5-transcribe" ||
       profile.outputFormat !== "MP3" ||
       profile.mp3BitrateKbps !== 128 ||
@@ -75,7 +74,7 @@ export async function readVoiceProfile() {
       !profile.profileId.trim() ||
       (!isFish && !isGemini) ||
       profile.locale !== settings.languageCode ||
-      (isFish && (!FISH_AUDIO_FREE_TTS_MODELS.has(profile.ttsModel) || profile.transport !== "openrouter")) ||
+      (isFish && (!FISH_AUDIO_FREE_TTS_MODELS.has(profile.ttsModel) || profile.transport !== "openrouter" || !profile.transcriptionModel)) ||
       (isGemini && (!profile.ttsModel || !profile.transcriptionModel)) ||
       profile.outputFormat !== "MP3" ||
       profile.mp3BitrateKbps !== 128 ||

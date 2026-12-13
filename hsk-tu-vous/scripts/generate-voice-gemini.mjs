@@ -1652,7 +1652,7 @@ assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(EPISODE_ID),id:
 const voiceProfile = await requireApprovedVoiceProfile(EPISODE_ID);
 if(voiceProfile.scope==="expert")await assertExpertMediaUnposted(PROJECT_ROOT,EPISODE_ID,languageFromCode(voiceProfile.locale));
 if (voiceProfile.scope==="expert" && PLATFORM) throw Error("Expert uses a single CTA-free take; no platform-specific voice");
-if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.provider === "openrouter-fish-audio" && (voiceProfile.scope === "expert" || voiceProfile.locale === "uz-UZ"))) {
+if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.provider === "openrouter-fish-audio" && (voiceProfile.scope === "expert" || ["ru-RU", "uz-UZ"].includes(voiceProfile.locale)))) {
   throw new Error("Faol ovoz profili Gemini API yoki ruxsat etilgan OpenRouter Fish Audio provayderiga mos emas.");
 }
 const targetReviewDir = PLATFORM

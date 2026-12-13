@@ -6,11 +6,12 @@ import {assertReusableVoiceMetadata} from "./voice-language.mjs";
 const read=f=>JSON.parse(readFileSync(new URL("../content/"+f,import.meta.url),"utf8"));
 const primary=read("voice-profile.json"),tj=read("locales/tg/voice-profile.json"),policy=read("creative-formats.json").expertPolicy;
 const choice={scope:"expert",locale:"ru-RU",status:"selected-unverified",voiceName:"OtherVoice",provider:primary.provider,ttsModel:primary.ttsModel,ownerDecision:"synthetic fixture only"};
+const geminiPrimary={locale:"ru-RU",provider:"gemini-api",ttsModel:"gemini-3.8-flash-lite-tts",transcriptionModel:"gemini-3.5-transcribe",voiceName:"Kore",outputFormat:"MP3",mp3BitrateKbps:128,sampleRateHz:24000,channels:1};
 test("candidate inherits existing proven locale contract but has distinct fingerprint",()=>{
  const p=resolveExpertCandidate(choice,primary,"ru");assert.equal(p.transcriptionModel,primary.transcriptionModel);assert.notEqual(p.profileId,primary.profileId);
  assert.notEqual(resolveExpertCandidate({...choice,voiceName:"AnotherVoice"},primary,"ru").profileId,p.profileId);
  assert.throws(()=>resolveExpertCandidate(choice,tj,"tg"));assert.throws(()=>resolveExpertCandidate({...choice,provider:"unknown"},primary,"ru"));
- assert.throws(()=>resolveExpertCandidate({...choice,voiceName:primary.voiceName},primary,"ru"));assert.throws(()=>requireExpertVoiceReview(choice,primary,"ru","expert-x",policy));
+ assert.throws(()=>resolveExpertCandidate({scope:"expert",locale:"ru-RU",status:"selected-unverified",voiceName:geminiPrimary.voiceName,provider:geminiPrimary.provider,ttsModel:geminiPrimary.ttsModel,ownerDecision:"synthetic fixture only"},geminiPrimary,"ru"));assert.throws(()=>requireExpertVoiceReview(choice,primary,"ru","expert-x",policy));
  assert.throws(()=>assertExpertTransport(p,"gemini-direct"));assert.equal(expertVoiceProfilePath({voiceProfilePath:"/x/voice-profile.json"}),"/x/expert-voice-profile.json");
  assert.throws(()=>assertReusableVoiceMetadata({provider:p.provider,ttsModel:p.ttsModel,voice:p.voiceName,transcriptionModel:p.transcriptionModel},p));
 });
