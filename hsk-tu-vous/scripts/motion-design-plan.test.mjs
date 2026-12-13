@@ -71,6 +71,10 @@ test("keeps an opening word when ceil-snapped scene boundary is less than one fr
   const cues=[{text:"говорить?",startMs:1020,endMs:1710},{text:"Выучи",startMs:1710,endMs:1870},{text:"сегодня",startMs:1870,endMs:2260},{text:"одно",startMs:2260,endMs:2480}];
   const [beat]=resolveMotionBeats(snapped,cues,30,"ru-RU");
   assert.equal(beat.startFrame,52);assert.equal(beat.localFrame,0);
+  const exactEnd={id:"product-rows",startMs:17800,endMs:25567,narration:"Bir qatorda iyeroglif.",motionBeats:[{id:"promo-action",kind:"question",cueText:"Bir qatorda"}]};
+  const exactCues=[{text:"qidiring.",startMs:16850,endMs:17780},{text:"Bir",startMs:17780,endMs:17800},{text:"qatorda",startMs:17800,endMs:18450}];
+  const [uzBeat]=resolveMotionBeats(exactEnd,exactCues,30,"uz-UZ");
+  assert.equal(uzBeat.startFrame,534);assert.equal(uzBeat.localFrame,0);
 });
 test("matches cues whose final word has a hyphenated Tajik particle in imported VTT",()=>{
   const tg={id:"hook",startMs:0,endMs:6000,narration:"Агар 对不起 гӯянд-чӣ?",motionBeats:[{id:"sorry",kind:"example",cueText:"Агар 对不起 гӯянд"}]};

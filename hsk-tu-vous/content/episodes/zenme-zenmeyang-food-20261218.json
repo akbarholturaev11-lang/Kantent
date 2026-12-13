@@ -42,7 +42,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "durationSec": 7,
+      "durationSec": 6,
       "headline": "Оба — «как», но смысл разный",
       "narration": "В меню два «как»: 怎么 — каким способом, 怎么样 — каково это.",
       "screenCaption": "Оба — «как», но смысл разный",
@@ -99,7 +99,7 @@
     {
       "id": "answer",
       "kind": "answer",
-      "durationSec": 13,
+      "durationSec": 14,
       "headline": "Рецепт или мнение?",
       "narration": "Хочешь рецепт? 这个菜怎么做？ Хочешь узнать мнение о блюде? 这个菜怎么样？",
       "screenCaption": "Рецепт или мнение?",

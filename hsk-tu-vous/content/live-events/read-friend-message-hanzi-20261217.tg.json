@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "read-friend-message-hanzi-20261217",
+  "language": "tg-TJ",
+  "lessonTextHash": "a2f44fb05806da9e9428966be0b620151203ef48ca1a91eec3d3e342d6a26fcf",
+  "cover": {
+    "kicker": "Шинохтани иероглифҳо",
+    "title": "ПАЁМРО ХУДАТ ХОН",
+    "hanzi": [
+      "哭"
+    ],
+    "mood": "purple",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+      "crop": {
+        "x": 40,
+        "y": 1125,
+        "width": 1090,
+        "height": 730,
+        "sourceWidth": 1179
+      }
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Тасаввур",
+        "mood": "purple",
+        "headline": "Паёми дӯст ба забони чинӣ",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "别哭了！",
+              "pinyin": "bié kū le",
+              "sub": "Гиря накун!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "ба",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "паём",
+            "set": {
+              "pulse": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "худат",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "на",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "тахмин",
+            "set": {
+              "pulse": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "AI",
+            "set": {
+              "pulse": 3
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "аломатҳо",
+            "set": {
+              "pulse": 4
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "friction": [
+      {
+        "cue": "Аз",
+        "mood": "dark",
+        "headline": "哭 — гиря кардан",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "哭",
+          "pinyin": "kū",
+          "meaning": "бо садо шинос"
+        },
+        "steps": [
+          {
+            "cue": "哭",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "карданро",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Аммо",
+        "mood": "red",
+        "headline": "Дар байни монандҳо ёфтан",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "刚",
+            "了",
+            "哭",
+            "日"
+          ],
+          "answer": "哭"
+        },
+        "steps": [
+          {
+            "cue": "аломатҳои",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "ёфтани",
+            "set": {
+              "picked": "哭",
+              "state": "info"
+            },
+            "sfx": "click"
+          },
+          {
+            "cue": "душвор",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "demo": [
+      {
+        "cue": "Дар",
+        "mood": "green",
+        "headline": "4 вариант — ҷавоби дуруст",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+          "crop": {
+            "x": 40,
+            "y": 1125,
+            "width": 1090,
+            "height": 730,
+            "sourceWidth": 1179
+          },
+          "pointer": true
+        },
+        "steps": [
+          {
+            "cue": "шинохтани",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "чор",
+            "set": {
+              "pulse": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "интихоб",
+            "set": {
+              "pulse": 3
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "дуруст",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "нишон",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Ҳамин",
+        "mood": "blue",
+        "headline": "Пайванди аломат ва калима",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "哭",
+            "刚",
+            "了",
+            "日"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "аломат",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "калимаи",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "кардан",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Баъд",
+        "mood": "green",
+        "headline": "Аз нав паёмро хондан",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "correct",
+              "text": "哭 — OK",
+              "sub": "kū = гиря кардан"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "кун",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "бихонӣ",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+      "events": [
+        {
+          "cue": "HSK",
+          "mood": "brand",
+          "headline": "哭 · Hanzi",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "哭",
+              "别哭"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "забони",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "вақте",
+              "set": {
+                "pulse": 2
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "аст",
+              "set": {
+                "tiles": [
+                  "哭",
+                  "别哭"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+      "events": [
+        {
+          "cue": "Танҳо",
+          "mood": "night",
+          "headline": "Аз зеҳни сунъӣ пурс",
+          "caption": false,
+          "stage": {
+            "type": "phone"
+          },
+          "steps": [
+            {
+              "cue": "зеҳни",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "истифода",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "пурсед",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "барномаи",
+          "mood": "dark",
+          "headline": "HSK AI-ро чӣ тавр насб кунам?",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "hskai.app · Hanzi",
+                "sub": "HSK AI-ро чӣ хел насб кунам?"
+              }
+            ],
+            "count": 0,
+            "typing": true
+          },
+          "steps": [
+            {
+              "cue": "аз",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "hskai.app",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "насб",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -70,7 +70,7 @@ export function resolveMotionBeats(scene, captions, fps = 30, locale = "ru-RU") 
     // Scene boundaries snap up with Math.ceil(boundaryMs * fps / 1000), which can leave a
     // zero-gap opening word less than one frame before scene.startMs on the exact start frame.
     return word.startMs < scene.startMs &&
-      word.endMs > scene.startMs &&
+      word.endMs >= scene.startMs &&
       Math.ceil((word.startMs * fps) / 1000) >= sceneFrame &&
       (!firstToken || normalize(word.text, locale)[0] === firstToken);
   });

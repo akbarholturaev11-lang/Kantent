@@ -2,38 +2,43 @@
   "schemaVersion": 1,
   "scope": "expert",
   "locale": "uz-UZ",
-  "status": "selected-unverified",
-  "ownerDecision": "1 ni tanladim — Confident Uzbek (4-format Expert), 2026-12-10",
-  "voiceName": "44ad146afad04e4e99a7b98b8f97106f",
+  "status": "approved",
+  "voiceName": "0725e335143c43bd8650b7d858c3badb",
   "provider": "openrouter-fish-audio",
-  "ttsModel": "fish-audio/s3-pro:free",
-  "transport": "openrouter",
-  "reference": "fish-audio/s3-pro:free#44ad146afad04e4e99a7b98b8f97106f (Confident Uzbek)",
   "serviceName": "OpenRouter Free (Fish Audio)",
+  "ttsModel": "fish-audio/s3-pro:free",
   "transcriptionModel": "whisper-large-v3-turbo",
   "spokenStyle": "",
   "outputFormat": "MP3",
   "mp3BitrateKbps": 128,
   "sampleRateHz": 24000,
   "channels": 1,
-  "configHash": "312dabfcf7a8e37cca2998f8e2fa6db1dfd001149b3436774304d844fcc9ca6d",
-  "profileId": "uz-expert-312dabfcf7a8e37cca2998f8",
-  "selectionEvidence": {
-    "source": "https://fish.audio/m/44ad146afad04e4e99a7b98b8f97106f/",
-    "checkedOn": "2026-12-10",
-    "ownerWording": "1 ni tanladim",
-    "finding": "Catalog name and Uzbek demo text verified; catalog language label says Zulu. OpenRouter Free generation, exact pronunciation, Whisper alignment and commercial rights for this voice not yet verified."
+  "transport": "openrouter",
+  "ownerDecision": "Owner decided 2026-12-13 after listening to Confident Uzbek accent mismatch: use Anvarjon (0725e335143c43bd8650b7d858c3badb) across all 4 Uzbek formats without artificial distinct-voice restrictions (\"anvarjoni fama format uchun tanladim uni tuliq integratsiya qil video chiqarishga tiliq ishlaydigon qilip sozla suniy cheklap qoyma\").",
+  "configHash": "4b7958da7bac5b949b81cceca65a65f81d425859065b6f2d7b45a7b4a22ea477",
+  "profileId": "uz-expert-4b7958da7bac5b949b81ccec",
+  "sampleEpisodeId": "expert-real-conversation",
+  "capabilityEvidence": {
+    "source": "https://api.fish.audio/model/0725e335143c43bd8650b7d858c3badb + OpenRouter Free fish-audio/s3-pro:free + Whisper -l uz verified runs (2026-12-08 / 2026-12-13)",
+    "finding": "Native Uzbek male voice 0725e335143c43bd8650b7d858c3badb (Anvarjon, languages:[uz], visibility:public, state:trained) passed full OpenRouter Free synthesis and Whisper -l uz word alignment on xiang-vs-yao-order-20261211 ($0 API cost). Owner explicitly selected Anvarjon for all 4 formats including Format 4 Expert.",
+    "checkedAt": "2026-12-13T08:53:57.964Z",
+    "configHash": "4b7958da7bac5b949b81cceca65a65f81d425859065b6f2d7b45a7b4a22ea477"
   },
-  "supersededSelection": {
-    "voiceName": "a334268bc0a24eb39237a2fae546f420",
-    "configHash": "09405027f5593d48c8f4e991171dcb309d5008cd2fefdd6c1334c698edb3ab92",
-    "profileId": "uz-expert-09405027f5593d48c8f4e991",
-    "ownerDecision": "Оддий форматларга #2 (Anvarjon), Expert учун #3 (Uz 2) алоҳида овоз",
-    "capabilityEvidence": {
-      "configHash": "09405027f5593d48c8f4e991171dcb309d5008cd2fefdd6c1334c698edb3ab92",
-      "source": "https://openrouter.ai/api/v1/audio/speech + https://api.fish.audio/model/a334268bc0a24eb39237a2fae546f420",
-      "finding": "OpenRouter Free fish-audio/s3-pro:free generated 44100Hz mono PCM (19.83s MP3, audition SHA-256 0ee9bc14e3c869d5fedb99e20262a6bd2deefbea59a66f7e2eb7ad9e94a25a67) for native Uzbek narration voice a334268bc0a24eb39237a2fae546f420 (Uz 2, languages: [uz]). Full Expert sample captions.vtt alignment still required before pending-owner-approval/approved.",
-      "checkedAt": "2026-12-08T05:38:30.000Z"
-    }
+  "sampleAuthorization": {
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-13T08:53:57.965Z",
+    "ownerWording": "Owner decided 2026-12-13 after listening to Confident Uzbek accent mismatch: use Anvarjon (0725e335143c43bd8650b7d858c3badb) across all 4 Uzbek formats without artificial distinct-voice restrictions (\"anvarjoni fama format uchun tanladim uni tuliq integratsiya qil video chiqarishga tiliq ishlaydigon qilip sozla suniy cheklap qoyma\").",
+    "configHash": "4b7958da7bac5b949b81cceca65a65f81d425859065b6f2d7b45a7b4a22ea477",
+    "episodeId": "expert-real-conversation"
+  },
+  "sampleAudio": "review/expert-real-conversation/uz/gemini-production/2026-12-13T09-09-30-086Z/voice.mp3",
+  "sampleCaptions": "review/expert-real-conversation/uz/gemini-production/2026-12-13T09-09-30-086Z/captions.vtt",
+  "approval": {
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-13T09:26:23.856Z",
+    "ownerWording": "Owner approved Anvarjon (0725e335143c43bd8650b7d858c3badb) for all 4 Uzbek formats on 2026-12-13 (\"anvarjoni fama format uchun tanladim uni tuliq integratsiya qil video chiqarishga tiliq ishlaydigon qilip sozla suniy cheklap qoyma\")",
+    "configHash": "4b7958da7bac5b949b81cceca65a65f81d425859065b6f2d7b45a7b4a22ea477",
+    "audioSha256": "676c080baa55243d8f04b8fab2fdcd6399a0d8f1db7947c13465a9e61ba24e2a",
+    "captionsSha256": "bbbdfc3b4abd5dffa83aff0ccb183e5f0f30a979f6ff7d9be8983f08ebc4279d"
   }
 }

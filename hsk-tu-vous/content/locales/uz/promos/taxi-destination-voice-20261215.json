@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "taxi-destination-voice-20261215",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Haydovchiga manzilni ko‘rsatmay, o‘zingiz javob bering",
+  "language": "uz",
+  "languageCode": "uz-UZ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "HSK AI ilovasida mikrofon bilan og‘zaki suhbat mashqi uchun AI Voice bo‘limi bor.",
+  "situation": {
+    "setting": "Xitoyda taksida ketish",
+    "learnerGoal": "Haydovchiga boradigan joyni ovoz bilan aytish",
+    "friction": "Manzilni biladi, lekin ovoz chiqarib aytishga qiynaladi"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Tasavvur qiling",
+  "evidence": [
+    {
+      "id": "voice-ru-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-microphone-20261112.jpg",
+      "checkedAt": "2026-12-13",
+      "supports": "Original owner-provided Russian voice microphone screenshot, 2026-11-12, blob a5d69f0e917d5bd0226813a8d289d1bea4e44d33, 590x1280. Visually inspected 2026-12-13; localized Uzbek UI screen captured cleanly in public/promo-captures/uz/voice-microphone-20261213.png."
+    },
+    {
+      "id": "voice-tg-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/ai-voice-original.png",
+      "checkedAt": "2026-12-13",
+      "supports": "Genuine archived Tajik conversation screenshot, blob 81f7be1cbadeca7a820cc5877c893fc91e65f267, 1179x2556; current Uzbek AI Voice screen (472x1024) captured 2026-12-13 from HSK-AI-Bot course_v3_voice.html?lang=uz&theme=light into public/promo-captures/uz/voice-microphone-20261213.png."
+    }
+  ],
+  "claims": [
+    {
+      "id": "voice-practice",
+      "text": "HSK AI ilovasida mikrofon bilan og‘zaki suhbat mashqi uchun AI Voice bo‘limi bor.",
+      "evidenceIds": [
+        "voice-ru-microphone",
+        "voice-tg-microphone"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Tasavvur qiling: ertaga Xitoyda taksida ketasiz. Ekranni jim ko‘rsatmasdan, qayerga borishingizni o‘zingiz aytmoqchisiz. HSK AI shunday tayyorgarlik uchun.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Xitoyda taksida ketish",
+        "action": "Taksi oynasi oldida o‘ylangan Panda.",
+        "continuityKey": "taxi-destination-voice",
+        "cueText": "Xitoyda taksida",
+        "drawingBrief": "Live-event panda preparing to say taxi destination aloud in China.",
+        "backgroundToken": "foreground"
+      }
+    },
+    {
+      "id": "hesitation",
+      "role": "complication",
+      "narration": "Manzilni bilasiz. Lekin haydovchi savol berganida, so‘zlar birdan esdan chiqib qoladi. Og‘zaki javob mashqi uchun ichda o‘qish yetmaydi.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Haydovchi savoli va ikkilanish",
+        "action": "So‘zlar esdan chiqqan holat.",
+        "continuityKey": "taxi-destination-voice",
+        "cueText": "so‘zlar birdan",
+        "drawingBrief": "Live-event panda hesitating when asked aloud.",
+        "backgroundToken": "foreground"
+      }
+    },
+    {
+      "id": "voice",
+      "role": "product-demo",
+      "claimIds": [
+        "voice-practice"
+      ],
+      "narration": "HSK AI ilovasida mikrofon bilan og‘zaki suhbat mashqi uchun AI Voice bo‘limi bor.",
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "HSK AI AI Voice bo‘limi",
+        "action": "Haqiqiy o‘zbekcha mikrofon ekranini ko‘rsatish.",
+        "continuityKey": "taxi-destination-voice",
+        "cueText": "mikrofon",
+        "backgroundToken": "foreground",
+        "assetPath": "public/promo-captures/uz/voice-microphone-20261213.png",
+        "screenImage": "promo-captures/uz/voice-microphone-20261213.png",
+        "provenance": "genuine-product-capture",
+        "uiLanguage": "uz-UZ",
+        "sourceUiLanguage": "uz-UZ",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 472,
+          "height": 1024,
+          "sourceWidth": 472,
+          "sourceHeight": 1024
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Safardan oldin birinchi qadamni tashlash mumkin: javobingizni ovoz chiqarib aytish. Erkin nutq va’dasi emas, balki haqiqiy mashq. HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Ovoz chiqarib mashq qilish",
+        "action": "Mamnun Panda mikrofon oldida mashqni yakunlaydi.",
+        "continuityKey": "taxi-destination-voice",
+        "cueText": "ovoz chiqarib aytish",
+        "drawingBrief": "Live-event happy panda after rehearsing aloud.",
+        "backgroundToken": "foreground"
+      }
+    }
+  ],
+  "caption": "Mustaqil suhbatga birinchi qadam — javobni ovoz chiqarib aytish. HSK AI.",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#AIVoice"
+  ],
+  "durationTargetSec": 36,
+  "localization": {
+    "language": "uz",
+    "sourcePromoId": "taxi-destination-voice-20261215",
+    "sourceHash": "216fc1f77ae51d387675567bffe7a4daa0e7449ca675e396a68a1673cabada85",
+    "authoredOn": "2026-12-13",
+    "status": "draft"
+  }
+}

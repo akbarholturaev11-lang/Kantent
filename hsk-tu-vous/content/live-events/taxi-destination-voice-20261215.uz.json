@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "taxi-destination-voice-20261215",
+  "language": "uz-UZ",
+  "lessonTextHash": "b83d96f8e7e6041296224dea202cf0277df1090f1aa142df3d905d4642b0d9c4",
+  "cover": {
+    "kicker": "Mikrofon bilan og‘zaki mashq",
+    "title": "O‘ZINGIZ JAVOB BERING",
+    "hanzi": [
+      "去"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/uz/voice-microphone-20261213.png",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 472,
+        "height": 1024,
+        "sourceWidth": 472
+      }
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Tasavvur",
+        "mood": "warm",
+        "headline": "Xitoyda taksida ketish",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "items": [
+            "button",
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "去机场",
+              "pinyin": "qù jīchǎng",
+              "sub": "Aeroportga"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "Xitoyda",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Ekranni",
+            "set": {
+              "pulse": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "qayerga",
+            "set": {
+              "count": 1,
+              "moods": {
+                "passenger": "talk"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "aytmoqchisiz",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "shunday",
+            "set": {
+              "pulse": 2
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "hesitation": [
+      {
+        "cue": "Manzilni",
+        "mood": "red",
+        "headline": "So‘zlar birdan esdan chiqadi",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "去哪儿？",
+              "pinyin": "qù nǎr?",
+              "sub": "Qayerga?"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "haydovchi",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "so‘zlar",
+            "set": {
+              "pulse": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "chiqib",
+            "set": {
+              "marks": {
+                "passenger": "?"
+              },
+              "moods": {
+                "passenger": "wrong"
+              }
+            },
+            "sfx": "impact"
+          },
+          {
+            "cue": "javob",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "ichda",
+            "set": {
+              "pulse": 2
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "voice": [
+      {
+        "cue": "HSK",
+        "mood": "blue",
+        "headline": "AI Voice — mikrofon mashqi",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/uz/voice-microphone-20261213.png",
+          "crop": {
+            "x": 0,
+            "y": 0,
+            "width": 472,
+            "height": 1024,
+            "sourceWidth": 472
+          },
+          "pointer": true
+        },
+        "steps": [
+          {
+            "cue": "mikrofon",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "suhbat",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Voice",
+            "set": {
+              "pulse": 2
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Safardan",
+        "mood": "green",
+        "headline": "Javobni ovoz chiqarib aytish",
+        "caption": false,
+        "stage": {
+          "type": "audio"
+        },
+        "steps": [
+          {
+            "cue": "tashlash",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "chiqarib",
+            "set": {
+              "pulse": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "nutq",
+            "set": {
+              "pulse": 3
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "haqiqiy",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI — xitoy tili kerak bo‘lganda yoningizda.",
+      "events": [
+        {
+          "cue": "HSK",
+          "mood": "brand",
+          "headline": "AI Voice",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "去",
+              "去哪儿"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "tili",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "yoningizda",
+              "set": {
+                "tiles": [
+                  "去",
+                  "去哪儿",
+                  "去机场"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+      "events": [
+        {
+          "cue": "Foydalanayotgan",
+          "mood": "night",
+          "headline": "AI yordamchidan so‘ra",
+          "caption": false,
+          "stage": {
+            "type": "phone"
+          },
+          "steps": [
+            {
+              "cue": "yordamchingizdan",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "so‘rang",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "hskai.app",
+          "mood": "dark",
+          "headline": "hskai.app → HSK AI",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "hskai.app · AI Voice",
+                "sub": "HSK AI’ni qanday o‘rnataman?"
+              }
+            ],
+            "count": 0,
+            "typing": true
+          },
+          "steps": [
+            {
+              "cue": "ilovasini",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "o‘rnatish",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

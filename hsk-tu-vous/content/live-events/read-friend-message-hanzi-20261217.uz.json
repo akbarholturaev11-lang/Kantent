@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "read-friend-message-hanzi-20261217",
+  "language": "uz-UZ",
+  "lessonTextHash": "ae6bcd5f9e2eb37d0fa8622462d25e6ef1a5db9160449c85bbec42652ef0d477",
+  "cover": {
+    "kicker": "Iyerogliflarni tanish mashqi",
+    "title": "XABARNI O‘ZINGIZ O‘QING",
+    "hanzi": [
+      "哭"
+    ],
+    "mood": "purple",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+      "crop": {
+        "x": 40,
+        "y": 1125,
+        "width": 1090,
+        "height": 730,
+        "sourceWidth": 1179
+      }
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Tasavvur",
+        "mood": "purple",
+        "headline": "Do‘st yuborgan xitoycha xabar",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "别哭了！",
+              "pinyin": "bié kū le",
+              "sub": "Yig‘lama!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "xitoycha",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "qarab",
+            "set": {
+              "pulse": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "o‘zingiz",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "AI",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "qilishga",
+            "set": {
+              "pulse": 2
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "friction": [
+      {
+        "cue": "Eshitganda",
+        "mood": "dark",
+        "headline": "哭 — yig‘lamoq",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "哭",
+          "pinyin": "kū",
+          "meaning": "eshitganda tanish"
+        },
+        "steps": [
+          {
+            "cue": "哭",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "so‘zini",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Lekin",
+        "mood": "red",
+        "headline": "O‘xshashlar orasidan topish",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "刚",
+            "了",
+            "哭",
+            "日"
+          ],
+          "answer": "哭"
+        },
+        "steps": [
+          {
+            "cue": "belgilar",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "topish",
+            "set": {
+              "picked": "哭",
+              "state": "info"
+            },
+            "sfx": "click"
+          }
+        ]
+      }
+    ],
+    "demo": [
+      {
+        "cue": "HSK",
+        "mood": "green",
+        "headline": "To‘rt variant — to‘g‘risi yashil",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+          "crop": {
+            "x": 40,
+            "y": 1125,
+            "width": 1090,
+            "height": 730,
+            "sourceWidth": 1179
+          },
+          "pointer": true
+        },
+        "steps": [
+          {
+            "cue": "iyerogliflarni",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "to‘rt",
+            "set": {
+              "pulse": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "tanlaysiz",
+            "set": {
+              "pulse": 3
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "yashil",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Shunday",
+        "mood": "blue",
+        "headline": "Belgi va so‘z bog‘liqligi",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "哭",
+            "刚",
+            "了",
+            "日"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "bilan",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "so‘z",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "alohida",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Keyin",
+        "mood": "green",
+        "headline": "Xabarni qayta o‘qish",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "correct",
+              "text": "哭 — OK",
+              "sub": "kū = yig‘lamoq"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "o‘qib",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI — xitoy tili kerak bo‘lganda yoningizda.",
+      "events": [
+        {
+          "cue": "HSK",
+          "mood": "brand",
+          "headline": "哭 · Hanzi",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "哭",
+              "别哭"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "tili",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "yoningizda",
+              "set": {
+                "tiles": [
+                  "哭",
+                  "别哭"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+      "events": [
+        {
+          "cue": "Foydalanayotgan",
+          "mood": "night",
+          "headline": "AI yordamchidan so‘ra",
+          "caption": false,
+          "stage": {
+            "type": "phone"
+          },
+          "steps": [
+            {
+              "cue": "yordamchingizdan",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "so‘rang",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "hskai.app",
+          "mood": "dark",
+          "headline": "hskai.app → HSK AI",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "hskai.app · Hanzi",
+                "sub": "HSK AI’ni qanday o‘rnataman?"
+              }
+            ],
+            "count": 0,
+            "typing": true
+          },
+          "steps": [
+            {
+              "cue": "ilovasini",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "o‘rnatish",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

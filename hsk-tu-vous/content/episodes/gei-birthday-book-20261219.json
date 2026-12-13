@@ -35,7 +35,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "durationSec": 7,
+      "durationSec": 6,
       "headline": "Успеть вручить подарок",
       "narration": "Кролик ждёт автобус. Панда протягивает пакет: 我给你一本书。 Я даю тебе книгу.",
       "screenCaption": "Успеть вручить подарок",
@@ -86,7 +86,7 @@
     {
       "id": "answer",
       "kind": "answer",
-      "durationSec": 13,
+      "durationSec": 14,
       "headline": "Сначала кому, потом что",
       "narration": "После 给 сначала получатель: 你 — тебе. Затем предмет: 一本书 — одна книга. Кролик принимает пакет.",
       "screenCaption": "Сначала кому, потом что",
@@ -107,7 +107,7 @@
           "meaning": "одна книга"
         }
       ],
-      "captionStyleId": "highlight",
+      "captionStyleId": "pill",
       "motionBeats": [
         {
           "id": "answer-1",

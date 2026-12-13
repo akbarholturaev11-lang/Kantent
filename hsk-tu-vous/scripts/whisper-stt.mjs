@@ -105,7 +105,8 @@ export function extractWhisperWordAnnotations(
   const items = Array.isArray(payload?.transcription) ? payload.transcription : [];
   const annotations = [];
   for (const item of items) {
-    const rawText = String(item?.text ?? "").trim();
+    // whisper.cpp -ml 1 splits multi-byte Uzbek apostrophes (U+2018/U+02BB) into U+201F/U+2021/U+2027 between letters.
+    const rawText = String(item?.text ?? "").trim().replace(/(?<=\p{L})[\u201F\u2021\u2027](?=\p{L})/gu, "'");
     if (!rawText || !HAS_WORD_CHARS.test(rawText)) continue;
     const startMs = parseWhisperTimestampMs(item?.timestamps?.from);
     const endMs = parseWhisperTimestampMs(item?.timestamps?.to);
@@ -191,14 +192,37 @@ export async function transcribeWithWhisper({
     const rawDurationMs = rawDurationSec > 0 ? Math.round(rawDurationSec * 1000) : Number.POSITIVE_INFINITY;
     let transcribePath = wav16k;
     if (needsTrailingSilencePad(rawDurationSec)) {
-      // End-only silence pad leaves 0..rawDurationMs timestamps untouched while keeping chunk tails >= filter_width.
-      const paddedWav = path.join(tmpDir, "input-16k-padded.wav");
-      execFileSync(
-        ffmpeg,
-        ["-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", wav16k, "-af", "apad=pad_dur=1", "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", paddedWav],
-        { env: ffmpegEnv, stdio: ["ignore", "pipe", "pipe"] },
-      );
-      transcribePath = paddedWav;
+      const boundarySec = Math.floor(rawDurationSec / 30) * 30;
+      let trimSilentTail = false;
+      if (boundarySec > 0) {
+        const wavBytes = await fs.readFile(wav16k);
+        const startByte = 44 + boundarySec * 32000;
+        let peak = 0;
+        for (let offset = startByte; offset + 1 < wavBytes.length; offset += 2) {
+          const abs = Math.abs(wavBytes.readInt16LE(offset));
+          if (abs > peak) peak = abs;
+        }
+        // Only silence past a 30s chunk boundary: trimming avoids a <1s DTW crash AND avoids 2nd-chunk hallucinations.
+        trimSilentTail = peak < 328;
+      }
+      if (trimSilentTail) {
+        const trimmedWav = path.join(tmpDir, "input-16k-trimmed.wav");
+        execFileSync(
+          ffmpeg,
+          ["-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", wav16k, "-t", String(boundarySec), "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", trimmedWav],
+          { env: ffmpegEnv, stdio: ["ignore", "pipe", "pipe"] },
+        );
+        transcribePath = trimmedWav;
+      } else {
+        // End-only silence pad leaves 0..rawDurationMs timestamps untouched while keeping chunk tails >= filter_width.
+        const paddedWav = path.join(tmpDir, "input-16k-padded.wav");
+        execFileSync(
+          ffmpeg,
+          ["-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i", wav16k, "-af", "apad=pad_dur=1", "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", paddedWav],
+          { env: ffmpegEnv, stdio: ["ignore", "pipe", "pipe"] },
+        );
+        transcribePath = paddedWav;
+      }
     }
     const outPrefix = path.join(tmpDir, "out");
     const outJsonPath = outPrefix + ".json";

@@ -1,0 +1,253 @@
+{
+  "id": "zenme-zenmeyang-food-20261218",
+  "date": "2026-12-18",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "Qanday tayyorlanadi yoki mazzasi qanaqa: 怎么 va 怎么样",
+  "level": "HSK 2",
+  "topic": "怎么 (usul) va 怎么样 (baho) farqi",
+  "durationTargetSec": 38,
+  "caption": "怎么 + fe’l — usul. 怎么样 — ushbu misollarda baho.",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "怎么 harakatdan oldin kelib usulni so‘raydi; 怎么样 esa narsa yoki holatga baho va taassurotni so‘raydi."
+  ],
+  "examples": [
+    "这个菜怎么做？ zhè ge cài zěnme zuò? — Bu taom qanday tayyorlanadi?",
+    "这个菜怎么样？ zhè ge cài zěnmeyàng? — Bu taom qanaqa ekan?",
+    "你怎么学汉语？ nǐ zěnme xué Hànyǔ? — Xitoy tilini qanday o‘rganyapsan?",
+    "你的汉语课怎么样？ nǐ de Hànyǔ kè zěnmeyàng? — Xitoy tili darsing qanday o‘tyapti?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "GoChinese — 怎么样",
+      "url": "https://gochinese.ru/en/grammar/rule-137/",
+      "checkedAt": "2026-12-13",
+      "supports": "怎么样 asks about a state, quality or opinion; compare the manner question 怎么 before a verb."
+    },
+    {
+      "title": "WordSwing HSK Grammar — 怎么样",
+      "url": "https://hsk.wordswing.com/grammar/zenmeyang/",
+      "checkedAt": "2026-12-13",
+      "supports": "怎么样 can ask how something is; the episode uses a topic followed by 怎么样."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Ikkalasi ham «qanday», ma’no boshqa",
+      "narration": "Menyuda ikkita qanday bor: 怎么 — qaysi usulda, 怎么样 — taassurot qanaqa.",
+      "screenCaption": "Ikkalasi ham «qanday», ma’no boshqa",
+      "cards": [
+        {
+          "hanzi": "这个菜怎么做？",
+          "pinyin": "zhè ge cài zěnme zuò?",
+          "meaning": "Bu taom qanday tayyorlanadi?"
+        },
+        {
+          "hanzi": "这个菜怎么样？",
+          "pinyin": "zhè ge cài zěnmeyàng?",
+          "meaning": "Bu taom qanaqa ekan?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "怎么 — qaysi usulda",
+          "explains": "怎么 usul savoli ekanini ko‘rsatish.",
+          "visual": {
+            "title": "Qaysi usulda?",
+            "hanzi": "这个菜怎么做？",
+            "pinyin": "zhè ge cài zěnme zuò?",
+            "meaning": "Bu taom qanday tayyorlanadi?",
+            "choices": [
+              "这个菜怎么做？",
+              "这个菜怎么样？"
+            ],
+            "selected": "这个菜怎么做？"
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "怎么样 — taassurot",
+          "explains": "怎么样 baho savoli ekanini ajratish.",
+          "visual": {
+            "title": "Taassurot qanaqa?",
+            "hanzi": "这个菜怎么样？",
+            "pinyin": "zhè ge cài zěnmeyàng?",
+            "meaning": "Bu taom qanaqa ekan?",
+            "choices": [
+              "这个菜怎么做？",
+              "这个菜怎么样？"
+            ],
+            "selected": "这个菜怎么样？"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 14,
+      "headline": "Retseptmi yoki fikr?",
+      "narration": "Retseptni so‘ramoqchimisiz? 这个菜怎么做？ Taom haqida fikr bilmoqchimisiz? 这个菜怎么样？",
+      "screenCaption": "Retseptmi yoki fikr?",
+      "cards": [
+        {
+          "hanzi": "这个菜怎么做？",
+          "pinyin": "zhè ge cài zěnme zuò?",
+          "meaning": "Bu taom qanday tayyorlanadi?"
+        },
+        {
+          "hanzi": "这个菜怎么样？",
+          "pinyin": "zhè ge cài zěnmeyàng?",
+          "meaning": "Bu taom qanaqa ekan?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "这个菜怎么做？",
+          "explains": "Tayyorlash usuliga misol.",
+          "visual": {
+            "title": "Tayyorlash usuli",
+            "hanzi": "这个菜怎么做？",
+            "pinyin": "zhè ge cài zěnme zuò?",
+            "meaning": "Bu taom qanday tayyorlanadi?",
+            "choices": [
+              "这个菜怎么做？",
+              "这个菜怎么样？"
+            ],
+            "selected": "这个菜怎么做？"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "这个菜怎么样？",
+          "explains": "Taom ta’mi va bahosiga misol.",
+          "visual": {
+            "title": "Taomga baho",
+            "hanzi": "这个菜怎么样？",
+            "pinyin": "zhè ge cài zěnmeyàng?",
+            "meaning": "Bu taom qanaqa ekan?",
+            "choices": [
+              "这个菜怎么做？",
+              "这个菜怎么样？"
+            ],
+            "selected": "这个菜怎么样？"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 13,
+      "headline": "Qoidani hayotga ko‘chiring",
+      "narration": "O‘qish usulini so‘rash uchun: 你怎么学汉语？ Dars haqidagi taassurot uchun esa: 你的汉语课怎么样？",
+      "screenCaption": "Qoidani hayotga ko‘chiring",
+      "cards": [
+        {
+          "hanzi": "你怎么学汉语？",
+          "pinyin": "nǐ zěnme xué Hànyǔ?",
+          "meaning": "Xitoy tilini qanday o‘rganyapsan?"
+        },
+        {
+          "hanzi": "你的汉语课怎么样？",
+          "pinyin": "nǐ de Hànyǔ kè zěnmeyàng?",
+          "meaning": "Xitoy tili darsing qanday o‘tyapti?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "你怎么学汉语？",
+          "explains": "O‘rganish usulini so‘rash.",
+          "visual": {
+            "title": "O‘rganish usuli",
+            "hanzi": "你怎么学汉语？",
+            "pinyin": "nǐ zěnme xué Hànyǔ?",
+            "meaning": "Xitoy tilini qanday o‘rganyapsan?",
+            "choices": [
+              "你怎么学汉语？",
+              "你的汉语课怎么样？"
+            ],
+            "selected": "你怎么学汉语？"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "你的汉语课怎么样？",
+          "explains": "Dars taassurotini so‘rash.",
+          "visual": {
+            "title": "Darsga baho",
+            "hanzi": "你的汉语课怎么样？",
+            "pinyin": "nǐ de Hànyǔ kè zěnmeyàng?",
+            "meaning": "Xitoy tili darsing qanday o‘tyapti?",
+            "choices": [
+              "你怎么学汉语？",
+              "你的汉语课怎么样？"
+            ],
+            "selected": "你的汉语课怎么样？"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "zenme-zenmeyang-food-20261218-uz-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "textbook-vs-reality",
+    "hypothesis": "Bir xil tarjima va ikki real savol taqqoslanganda farq tez esda qoladi.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-13"
+  },
+  "audienceProblem": "怎么 va 怎么样 ni ikkisi ham «qanday» deb tarjima qilingani uchun chalkashtiradi.",
+  "learningOutcome": "Usul bilan bahoni 怎么 va 怎么样 orqali to‘g‘ri so‘rash.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Taom haqida suhbat",
+      "learnerGoal": "Tayyorlash usuli yoki mazzasini so‘rash",
+      "obstacle": "Ikkisi ham qanday deb tarjima qilinadi"
+    },
+    "selectionReason": "Bir vaziyatdagi ikki savol farqni aniq ko‘rsatadi.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "怎么样 — taassurot"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "zenme-zenmeyang-food-20261218",
+    "sourceHash": "0854315c4ac355cba579cd7a9c078925f10a663046a3458f59417c4dec83520f",
+    "authoredOn": "2026-12-13",
+    "status": "draft"
+  }
+}

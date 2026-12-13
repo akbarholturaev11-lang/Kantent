@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "deng-wait-book-20261220",
+  "language": "ru-RU",
+  "lessonTextHash": "0986f58e86a768c39531dda746ee938acfe125b256315572ed5bc8b5fa9ead3b",
+  "cover": {
+    "kicker": "Сериал · Часть 2",
+    "title": "ПОДОЖДИ МЕНЯ!",
+    "hanzi": [
+      "等我一下"
+    ],
+    "mood": "green",
+    "stage": {
+      "type": "object",
+      "kind": "book",
+      "badge": "2 / 2"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Автобус",
+        "mood": "sky",
+        "headline": "Автобус уже у остановки",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "left"
+            },
+            {
+              "id": "panda",
+              "slot": "right",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "sign",
+            "train"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "等我一下！",
+              "pinyin": "děng wǒ yíxià!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "пакете",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "пакете",
+        "mood": "red",
+        "headline": "В пакете не подарок",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "gift",
+          "state": "info"
+        },
+        "steps": [
+          {
+            "cue": "подарок",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "等我一下",
+        "mood": "brand",
+        "headline": "等我一下！— Подожди меня!",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "等我一下！",
+          "pinyin": "děng wǒ yíxià!",
+          "meaning": "именно меня"
+        },
+        "steps": [
+          {
+            "cue": "меня",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "等一下",
+        "mood": "blue",
+        "headline": "等一下 vs 等我一下",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "等一下",
+            "label": "просто подожди"
+          },
+          "right": {
+            "hanzi": "等我一下",
+            "label": "именно меня"
+          }
+        },
+        "steps": [
+          {
+            "cue": "подожди",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "等我一下",
+            "set": {
+              "linked": true,
+              "glow": "right"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "именно",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Кролик",
+        "mood": "warm",
+        "headline": "Панда бежит к скамейке",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "run",
+              "label": "Panda →"
+            },
+            {
+              "icon": "check",
+              "label": "OK"
+            },
+            {
+              "icon": "book",
+              "label": "书"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "бежит",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "скамейке",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Панда",
+        "mood": "green",
+        "headline": "Возвращается с книгой",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "correct"
+        },
+        "steps": [
+          {
+            "cue": "книгой",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "тетрадь",
+        "mood": "warm",
+        "headline": "Забирает тетрадь обратно",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "correct"
+            }
+          ],
+          "items": [
+            "notebook",
+            "clock"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "получить",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "и",
+            "set": {
+              "pulse": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "автобус",
+            "set": {
+              "marks": {
+                "writer": "✓"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Какой",
+        "mood": "purple",
+        "headline": "Какой подарок он увёз?",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "gift",
+          "state": "correct"
+        },
+        "steps": [
+          {
+            "cue": "подарков",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "увез",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "rabbit",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": []
+}

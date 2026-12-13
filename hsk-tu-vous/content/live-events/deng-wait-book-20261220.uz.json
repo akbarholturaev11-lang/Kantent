@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "deng-wait-book-20261220",
+  "language": "uz-UZ",
+  "lessonTextHash": "c0df5014ac75f222753c0478700385fda9ad6eaafc2f911d693ad18a860214ff",
+  "cover": {
+    "kicker": "Serial · 2-qism",
+    "title": "MENI KUTIB TUR!",
+    "hanzi": [
+      "等我一下"
+    ],
+    "mood": "green",
+    "stage": {
+      "type": "object",
+      "kind": "book",
+      "badge": "2 / 2"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Avtobus",
+        "mood": "sky",
+        "headline": "Avtobus bekatga kelyapti",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "left"
+            },
+            {
+              "id": "panda",
+              "slot": "right",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "sign",
+            "train"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "等我一下！",
+              "pinyin": "děng wǒ yíxià!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "paketda",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "sovg‘a",
+        "mood": "red",
+        "headline": "Paketda sovg‘a emas",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "gift",
+          "state": "info"
+        },
+        "steps": [
+          {
+            "cue": "Panda",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "等我一下",
+        "mood": "brand",
+        "headline": "等我一下！— Meni kutib tur!",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "等我一下！",
+          "pinyin": "děng wǒ yíxià!",
+          "meaning": "aynan meni"
+        },
+        "steps": [
+          {
+            "cue": "kutib",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "等一下",
+        "mood": "blue",
+        "headline": "等一下 va 等我一下",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "等一下",
+            "label": "biroz kut"
+          },
+          "right": {
+            "hanzi": "等我一下",
+            "label": "aynan meni"
+          }
+        },
+        "steps": [
+          {
+            "cue": "biroz",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "等我一下",
+            "set": {
+              "linked": true,
+              "glow": "right"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "meni",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Quyon",
+        "mood": "warm",
+        "headline": "Panda o‘rindiqqa yuguradi",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "run",
+              "label": "Panda →"
+            },
+            {
+              "icon": "check",
+              "label": "OK"
+            },
+            {
+              "icon": "book",
+              "label": "书"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "Panda",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "yuguradi",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Panda",
+        "mood": "green",
+        "headline": "Sovg‘a kitob bilan qaytadi",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "correct"
+        },
+        "steps": [
+          {
+            "cue": "qaytib",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "daftarni",
+        "mood": "warm",
+        "headline": "Daftarni qaytarib oladi",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "correct"
+            }
+          ],
+          "items": [
+            "notebook",
+            "clock"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "Quyon",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "avtobusga",
+            "set": {
+              "marks": {
+                "writer": "✓"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "U",
+        "mood": "purple",
+        "headline": "Qaysi sovg‘ani olib ketdi?",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "gift",
+          "state": "correct"
+        },
+        "steps": [
+          {
+            "cue": "qaysi",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "ketdi",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "rabbit",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": []
+}

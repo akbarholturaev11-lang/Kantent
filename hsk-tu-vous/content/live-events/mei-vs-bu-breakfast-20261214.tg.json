@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "mei-vs-bu-breakfast-20261214",
+  "language": "tg-TJ",
+  "lessonTextHash": "4df65d854c8eda4958c5fac7f7ca63a308365e105925ab4c8eb52def35594ef2",
+  "cover": {
+    "kicker": "Наҳорӣ: амал ё одат",
+    "title": "НАХӮРДАМ Ё НАМЕХӮРАМ?",
+    "hanzi": [
+      "没",
+      "不"
+    ],
+    "badIndex": 1,
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "cup",
+      "state": "info"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Дирӯз",
+        "mood": "dark",
+        "headline": "Дирӯз бе наҳорӣ?",
+        "highlight": "наҳорӣ",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "clock",
+              "label": "дирӯз"
+            },
+            {
+              "icon": "bowl",
+              "label": "нахӯрдӣ"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "наҳорӣ",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "Бигӯ",
+        "mood": "red",
+        "headline": "没 — воқеаи рӯйдода",
+        "highlight": "没",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "没",
+            "label": "дирӯз нашуд"
+          },
+          "right": {
+            "hanzi": "不",
+            "label": "不吃 нагӯ"
+          }
+        },
+        "steps": [
+          {
+            "cue": "昨天没吃早饭",
+            "set": {
+              "linked": true,
+              "glow": "left"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "不吃",
+            "set": {
+              "glow": "left",
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "我不吃早饭",
+        "mood": "blue",
+        "headline": "Одати доимӣ",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我不吃早饭",
+              "pinyin": "wǒ bù chī zǎofàn",
+              "sub": "Одатан намехӯрам"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "одатан",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "昨天没吃早饭",
+        "mood": "green",
+        "headline": "Воқеаи мушаххас",
+        "highlight": "没",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "昨天没吃早饭",
+          "pinyin": "zuótiān méi chī zǎofàn",
+          "meaning": "воқеаи дирӯз"
+        },
+        "steps": [
+          {
+            "cue": "нахӯрдам",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "бораи",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "на",
+            "set": {
+              "pulse": 2
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "correct"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Имрӯз",
+        "mood": "warm",
+        "headline": "Қарори имрӯза",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "house",
+            "label": "家"
+          },
+          "to": {
+            "icon": "school",
+            "label": "我不去学校"
+          }
+        },
+        "steps": [
+          {
+            "cue": "ки",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "我不去学校",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Агар дирӯз",
+        "mood": "brand",
+        "headline": "Маънои гузашта",
+        "highlight": "没去",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "clock",
+              "label": "дирӯз нарафтам"
+            },
+            {
+              "icon": "school",
+              "label": "我没去学校"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "бошӣ",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "我没去学校",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
+      "events": [
+        {
+          "cue": "HSK",
+          "mood": "brand",
+          "headline": "HSK AI-ро санҷ",
+          "highlight": "HSK AI-ро",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "没",
+              "不"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        },
+        {
+          "cue": "Ин ҷо",
+          "mood": "dark",
+          "headline": "Ин ҷо пахш кун",
+          "highlight": "Ин ҷо",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-left",
+            "label": "@hskai.app-tj"
+          }
+        },
+        {
+          "cue": "ин ҷо",
+          "mood": "light",
+          "headline": "ин ҷо",
+          "highlight": "ин ҷо",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-telegram-profile.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 770,
+              "width": 760,
+              "height": 300,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 40,
+              "y": 790,
+              "width": 700,
+              "height": 85
+            }
+          }
+        },
+        {
+          "cue": "ин ҷо",
+          "mood": "light",
+          "headline": "ва ин ҷо",
+          "highlight": "ин ҷо",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-open-link-browser.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 1240,
+              "width": 1178,
+              "height": 560,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 22,
+              "y": 1258,
+              "width": 1134,
+              "height": 248
+            }
+          },
+          "steps": [
+            {
+              "cue": "кун",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            }
+          ]
+        },
+        {
+          "cue": "ҳар",
+          "mood": "green",
+          "headline": "ва ҳар рӯз забони чиниро омӯз",
+          "highlight": "ҳар рӯз",
+          "highlightTone": "good",
+          "caption": false,
+          "stage": {
+            "type": "progress",
+            "label": "Ҳар рӯз · 没 vs 不",
+            "items": [
+              "我不吃早饭",
+              "昨天没吃早饭",
+              "我没去学校"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          },
+          "steps": [
+            {
+              "cue": "чиниро",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "copy": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
+      "events": [
+        {
+          "cue": "Танҳо",
+          "mood": "night",
+          "headline": "Аз зеҳни сунъӣ пурс",
+          "caption": false,
+          "stage": {
+            "type": "phone"
+          },
+          "steps": [
+            {
+              "cue": "зеҳни",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "истифода",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "пурсед",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "барномаи",
+          "mood": "dark",
+          "headline": "HSK AI-ро чӣ тавр насб кунам?",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "hskai.app · 没 vs 不",
+                "sub": "HSK AI-ро чӣ хел насб кунам?"
+              }
+            ],
+            "count": 0,
+            "typing": true
+          },
+          "steps": [
+            {
+              "cue": "аз",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "hskai.app",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "насб",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "copy": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
+      "events": [
+        {
+          "cue": "Дар",
+          "mood": "purple",
+          "headline": "Дар комментария HSK навис",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              "HSK"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "навис",
+              "set": {
+                "pressed": "HSK"
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "ссылкаи",
+          "mood": "green",
+          "headline": "Пайванд дар паёми шахсӣ",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "proud",
+                "text": "HSK → 没",
+                "sub": "HSK AI · 没 vs 不"
+              }
+            ],
+            "count": 0,
+            "typing": true
+          },
+          "steps": [
+            {
+              "cue": "личка",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "mei-vs-bu-breakfast-20261214",
+  "language": "ru-RU",
+  "lessonTextHash": "52c665b28faa16954f4963adf193d7ddea40a57f752c35518e41c4473c466d55",
+  "cover": {
+    "kicker": "Отрицание в завтраке",
+    "title": "НЕ ИЛИ НЕ БЫЛО?",
+    "hanzi": [
+      "没",
+      "不"
+    ],
+    "badIndex": 1,
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "cup",
+      "state": "info"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Вчера",
+        "mood": "dark",
+        "headline": "Вчера без завтрака?",
+        "highlight": "завтракал",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "clock",
+              "label": "вчера"
+            },
+            {
+              "icon": "bowl",
+              "label": "не ел"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "завтракал",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "Скажи",
+        "mood": "red",
+        "headline": "没 — про факт события",
+        "highlight": "没",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "没",
+            "label": "не было вчера"
+          },
+          "right": {
+            "hanzi": "不",
+            "label": "не путать с 不吃"
+          }
+        },
+        "steps": [
+          {
+            "cue": "昨天没吃早饭",
+            "set": {
+              "linked": true,
+              "glow": "left"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "不吃",
+            "set": {
+              "glow": "left",
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "我不吃早饭",
+        "mood": "blue",
+        "headline": "Обычная привычка",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我不吃早饭",
+              "pinyin": "wǒ bù chī zǎofàn",
+              "sub": "Обычно не завтракаю"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "обычно",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "昨天没吃早饭",
+        "mood": "green",
+        "headline": "Конкретное событие",
+        "highlight": "没",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "昨天没吃早饭",
+          "pinyin": "zuótiān méi chī zǎofàn",
+          "meaning": "событие вчера"
+        },
+        "steps": [
+          {
+            "cue": "завтрак",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "состоялся",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "просто",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "correct"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Сегодня",
+        "mood": "warm",
+        "headline": "Планы на сегодня",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "house",
+            "label": "家"
+          },
+          "to": {
+            "icon": "school",
+            "label": "我不去学校"
+          }
+        },
+        "steps": [
+          {
+            "cue": "我不去学校",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "А если вчера",
+        "mood": "brand",
+        "headline": "Факт в прошлом",
+        "highlight": "没去",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "clock",
+              "label": "не пошёл вчера"
+            },
+            {
+              "icon": "school",
+              "label": "我没去学校"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "не",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "我没去学校",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "не",
+            "occurrence": 2,
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+      "events": [
+        {
+          "cue": "Попробуй",
+          "mood": "brand",
+          "headline": "Попробуй HSK AI",
+          "highlight": "HSK AI",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "没",
+              "不"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        },
+        {
+          "cue": "Жми",
+          "mood": "dark",
+          "headline": "Жми сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-left",
+            "label": "@hskai_app"
+          }
+        },
+        {
+          "cue": "сюда",
+          "occurrence": 2,
+          "mood": "light",
+          "headline": "сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-telegram-profile.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 440,
+              "width": 1178,
+              "height": 595,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 40,
+              "y": 790,
+              "width": 1090,
+              "height": 85
+            }
+          }
+        },
+        {
+          "cue": "сюда",
+          "mood": "light",
+          "headline": "и сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-open-link-browser.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 1100,
+              "width": 1178,
+              "height": 960,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 22,
+              "y": 1258,
+              "width": 1134,
+              "height": 248
+            }
+          }
+        },
+        {
+          "cue": "учи",
+          "mood": "green",
+          "headline": "и учи китайский каждый день",
+          "highlight": "каждый день",
+          "highlightTone": "good",
+          "caption": false,
+          "stage": {
+            "type": "progress",
+            "label": "Каждый день · 没 vs 不",
+            "items": [
+              "我不吃早饭",
+              "昨天没吃早饭",
+              "我没去学校"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+      "events": [
+        {
+          "cue": "Просто",
+          "mood": "night",
+          "headline": "Спроси свой ИИ",
+          "caption": false,
+          "stage": {
+            "type": "phone"
+          },
+          "steps": [
+            {
+              "cue": "ИИ",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "пользуетесь",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "установить",
+          "mood": "dark",
+          "headline": "Как установить HSK AI?",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "hskai.app · 没 vs 不",
+                "sub": "Как скачать HSK AI?"
+              }
+            ],
+            "count": 0,
+            "typing": true
+          },
+          "steps": [
+            {
+              "cue": "HSK",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "hskai.app",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "copy": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
+      "events": [
+        {
+          "cue": "Хочешь",
+          "mood": "brand",
+          "headline": "Китайский на таких примерах",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "没",
+              "不"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "на",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "примерах",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "Ссылка",
+          "mood": "blue",
+          "headline": "Ссылка на HSK AI в описании",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom",
+            "label": "Описание"
+          },
+          "steps": [
+            {
+              "cue": "AI",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "в",
+              "set": {
+                "pulse": 2
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "видео",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "copy": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "purple",
+          "headline": "Напиши HSK в комментариях",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              "HSK"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "pressed": "HSK"
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "отправим",
+          "mood": "green",
+          "headline": "Ссылка в личные сообщения",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "proud",
+                "text": "HSK → 没",
+                "sub": "HSK AI · 没 vs 不"
+              }
+            ],
+            "count": 0,
+            "typing": true
+          },
+          "steps": [
+            {
+              "cue": "на",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "личные",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

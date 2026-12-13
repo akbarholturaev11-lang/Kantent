@@ -35,7 +35,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "durationSec": 7,
+      "durationSec": 6,
       "headline": "Туҳфаро сари вақт додан",
       "narration": "Харгӯш автобусро интизор аст. Панда халтаро дароз мекунад: 我给你一本书。 Ман ба ту як китоб медиҳам.",
       "screenCaption": "Туҳфаро сари вақт додан",
@@ -86,7 +86,7 @@
     {
       "id": "answer",
       "kind": "answer",
-      "durationSec": 13,
+      "durationSec": 14,
       "headline": "Аввал ба кӣ, баъд чӣ",
       "narration": "Баъд аз 给 аввал гиранда меояд: 你 — ба ту. Баъд ашё: 一本书 — як китоб. Харгӯш халтаро мегирад.",
       "screenCaption": "Аввал ба кӣ, баъд чӣ",
@@ -107,7 +107,7 @@
           "meaning": "як китоб"
         }
       ],
-      "captionStyleId": "highlight",
+      "captionStyleId": "pill",
       "motionBeats": [
         {
           "id": "answer-1",
@@ -250,7 +250,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "gei-birthday-book-20261219",
-    "sourceHash": "992874f054665db2d996163721f60a0dc214021967758677fd54a97b722f1d4a",
+    "sourceHash": "9d838b2c92458fb221656260dde93cbb1254067f8fbd5e47639fb7ad079081d9",
     "authoredOn": "2026-12-13",
     "status": "draft"
   }

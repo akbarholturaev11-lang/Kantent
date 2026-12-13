@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "cong-dao-route-20261216",
+  "language": "ru-RU",
+  "lessonTextHash": "fda9e6cdda1fca28ecd9b1aea4227af2ee45e963b24713d05e9037cc9d6c977c",
+  "cover": {
+    "kicker": "Направление движения",
+    "title": "ОТ И ДО",
+    "hanzi": [
+      "从",
+      "到"
+    ],
+    "mood": "sky",
+    "stage": {
+      "type": "route",
+      "from": {
+        "icon": "house",
+        "label": "家"
+      },
+      "to": {
+        "icon": "school",
+        "label": "学校"
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "От",
+        "mood": "sky",
+        "headline": "От дома до школы",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "house",
+            "label": "家"
+          },
+          "to": {
+            "icon": "school",
+            "label": "学校"
+          }
+        },
+        "steps": [
+          {
+            "cue": "从家到学校",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "Дом",
+        "mood": "blue",
+        "headline": "Старт и конечная точка",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "house",
+              "label": "старт"
+            },
+            {
+              "icon": "go",
+              "label": "从 → 到"
+            },
+            {
+              "icon": "school",
+              "label": "конец"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "конец",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "从",
+        "mood": "brand",
+        "headline": "从 — старт, 到 — финиш",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "从",
+            "label": "старт"
+          },
+          "right": {
+            "hanzi": "到",
+            "label": "конец"
+          }
+        },
+        "steps": [
+          {
+            "cue": "начальной",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "到",
+            "set": {
+              "linked": true,
+              "glow": "right"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Получается",
+        "mood": "green",
+        "headline": "从家到学校",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "correct",
+              "text": "从家到学校",
+              "pinyin": "cóng jiā dào xuéxiào",
+              "sub": "От дома до школы"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "从家到学校",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "до",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Теперь",
+        "mood": "warm",
+        "headline": "Меняем маршрут местами",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "school",
+              "label": "学校"
+            },
+            {
+              "icon": "run",
+              "label": "从 → 到"
+            },
+            {
+              "icon": "house",
+              "label": "家"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "школы",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "从学校到家",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "до",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Стрелка",
+        "mood": "green",
+        "headline": "Обратное направление",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "从学校到家",
+          "pinyin": "cóng xuéxiào dào jiā",
+          "meaning": "от школы до дома"
+        },
+        "steps": [
+          {
+            "cue": "обратную",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
+      "events": [
+        {
+          "cue": "Попробуй",
+          "mood": "brand",
+          "headline": "Попробуй HSK AI",
+          "highlight": "HSK AI",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "从",
+              "到"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          }
+        },
+        {
+          "cue": "Жми",
+          "mood": "dark",
+          "headline": "Жми сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-left",
+            "label": "@hskai_app"
+          }
+        },
+        {
+          "cue": "сюда",
+          "occurrence": 2,
+          "mood": "light",
+          "headline": "сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-telegram-profile.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 440,
+              "width": 1178,
+              "height": 595,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 40,
+              "y": 790,
+              "width": 1090,
+              "height": 85
+            }
+          }
+        },
+        {
+          "cue": "сюда",
+          "mood": "light",
+          "headline": "и сюда",
+          "highlight": "сюда",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "screen",
+            "image": "cta/youtube-open-link-browser.jpg",
+            "pointer": true,
+            "marked": true,
+            "crop": {
+              "x": 0,
+              "y": 1100,
+              "width": 1178,
+              "height": 960,
+              "sourceWidth": 1178
+            },
+            "ring": {
+              "x": 22,
+              "y": 1258,
+              "width": 1134,
+              "height": 248
+            }
+          }
+        },
+        {
+          "cue": "учи",
+          "mood": "green",
+          "headline": "и учи китайский каждый день",
+          "highlight": "каждый день",
+          "highlightTone": "good",
+          "caption": false,
+          "stage": {
+            "type": "progress",
+            "label": "Каждый день · 从…到…",
+            "items": [
+              "从家",
+              "到学校",
+              "从学校到家"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+      "events": [
+        {
+          "cue": "Просто",
+          "mood": "night",
+          "headline": "Спроси свой ИИ",
+          "caption": false,
+          "stage": {
+            "type": "phone"
+          },
+          "steps": [
+            {
+              "cue": "ИИ",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "пользуетесь",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "установить",
+          "mood": "dark",
+          "headline": "Как установить HSK AI?",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "hskai.app · 从…到…",
+                "sub": "Как скачать HSK AI?"
+              }
+            ],
+            "count": 0,
+            "typing": true
+          },
+          "steps": [
+            {
+              "cue": "HSK",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "hskai.app",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "copy": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
+      "events": [
+        {
+          "cue": "Хочешь",
+          "mood": "brand",
+          "headline": "Китайский на таких примерах",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "从",
+              "到"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "на",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "примерах",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "Ссылка",
+          "mood": "blue",
+          "headline": "Ссылка на HSK AI в описании",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom",
+            "label": "Описание"
+          },
+          "steps": [
+            {
+              "cue": "AI",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "в",
+              "set": {
+                "pulse": 2
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "видео",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "copy": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "purple",
+          "headline": "Напиши HSK в комментариях",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              "HSK"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "pressed": "HSK"
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "отправим",
+          "mood": "green",
+          "headline": "Ссылка в личные сообщения",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "proud",
+                "text": "HSK → 从",
+                "sub": "HSK AI · 从…到…"
+              }
+            ],
+            "count": 0,
+            "typing": true
+          },
+          "steps": [
+            {
+              "cue": "на",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "личные",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

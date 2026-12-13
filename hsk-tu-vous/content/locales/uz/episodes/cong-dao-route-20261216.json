@@ -1,0 +1,1279 @@
+{
+  "id": "cong-dao-route-20261216",
+  "date": "2026-12-16",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "Qayerdan va qayerga: 从 bilan 到 ni adashtirmang",
+  "level": "HSK 2",
+  "topic": "Yo‘nalish boshlanishi 从 va manzil 到 tartibi",
+  "durationTargetSec": 35,
+  "caption": "从 — boshlanish. 到 — tugash. O‘rnini almashtirsangiz — yo‘nalish o‘zgaradi.",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "Yo‘nalish sxemasida 从 boshlanish nuqtasi oldidan, 到 esa manzil oldidan qo‘yiladi. Joylar almashsa, butun yo‘nalish teskariga o‘zgaradi."
+  ],
+  "examples": [
+    "从 cóng — dan, boshlanish",
+    "到 dào — gacha, tugash",
+    "从家到学校 cóng jiā dào xuéxiào — uydan maktabgacha",
+    "从学校到家 cóng xuéxiào dào jiā — maktabdan uygacha"
+  ],
+  "learningFactSources": [
+    {
+      "title": "HaoHSK — 从, HSK 2 grammar",
+      "url": "https://haohsk.com/learn/grammar/hsk2/14-preposition-cong",
+      "checkedAt": "2026-12-13",
+      "supports": "从 introduces a starting place/time and can pair with 到 to express from A to B."
+    },
+    {
+      "title": "Mandarin Temple — From a Place or a Time: 从",
+      "url": "https://mandarintemple.com/chinese-grammar/hsk-2/cong-from",
+      "checkedAt": "2026-12-13",
+      "supports": "从...到... gives both ends of a range, including 从我家到学校; reversing the places reverses the spatial range."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Qayerdan va qayerga?",
+      "narration": "Uydan maktabgacha: 从家到学校. Uy — boshlanish nuqtasi, maktab — manzil.",
+      "screenCaption": "Qayerdan va qayerga?",
+      "cards": [
+        {
+          "hanzi": "从家到学校",
+          "pinyin": "cóng jiā dào xuéxiào",
+          "meaning": "uydan maktabgacha"
+        },
+        {
+          "hanzi": "从家到学校",
+          "pinyin": "cóng jiā dào xuéxiào",
+          "meaning": "uydan maktabgacha"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-start",
+          "kind": "graphic",
+          "cueText": "从家到学校",
+          "explains": "Uy va maktabni ko‘rsatib, boshlanish nuqtasini ajratish.",
+          "visual": {
+            "title": "Qayerdan va qayerga?",
+            "hanzi": "从家到学校",
+            "pinyin": "cóng jiā dào xuéxiào",
+            "meaning": "uydan maktabgacha",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "muted"
+                  }
+                }
+              ],
+              "tracks": []
+            }
+          }
+        },
+        {
+          "id": "hook-destination",
+          "kind": "graphic",
+          "cueText": "maktab — manzil",
+          "explains": "Strelka boshlanishdan manzil tomon yuradi.",
+          "visual": {
+            "title": "Yo‘l yo‘nalishi",
+            "hanzi": "从家到学校",
+            "pinyin": "cóng jiā dào xuéxiào",
+            "meaning": "uydan maktabgacha",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "route",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "teal",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "arrow",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,300 605,279 605,321",
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "traveler",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 12,
+                    "fill": "foreground"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "traveler",
+                  "property": "x",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0
+                    },
+                    {
+                      "atMs": 900,
+                      "value": 500
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 12,
+      "headline": "Boshlanish va manzil",
+      "narration": "从 ni boshlanish nuqtasidan oldin qo‘yamiz. 到 ni esa manzil oldidan. Natijada 从家到学校 — uydan maktabgacha.",
+      "screenCaption": "Boshlanish va manzil",
+      "cards": [
+        {
+          "hanzi": "从",
+          "pinyin": "cóng",
+          "meaning": "dan, boshlanish"
+        },
+        {
+          "hanzi": "到",
+          "pinyin": "dào",
+          "meaning": "gacha, tugash"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-start",
+          "kind": "graphic",
+          "cueText": "从 ni boshlanish",
+          "explains": "从 bilan boshlanish nuqtasini ajratish.",
+          "visual": {
+            "title": "Boshlanish va manzil",
+            "hanzi": "从",
+            "pinyin": "cóng",
+            "meaning": "dan, boshlanish",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "muted"
+                  }
+                }
+              ],
+              "tracks": []
+            }
+          }
+        },
+        {
+          "id": "answer-destination",
+          "kind": "graphic",
+          "cueText": "到 ni esa manzil",
+          "explains": "到 bilan yakuniy manzilni ko‘rsatish.",
+          "visual": {
+            "title": "Yakuniy nuqta",
+            "hanzi": "到",
+            "pinyin": "dào",
+            "meaning": "uydan maktabgacha",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "route",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "teal",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "arrow",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,300 605,279 605,321",
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "traveler",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 12,
+                    "fill": "foreground"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "traveler",
+                  "property": "x",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0
+                    },
+                    {
+                      "atMs": 900,
+                      "value": 500
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 13,
+      "headline": "Agar teskari bo‘lsa-chi?",
+      "narration": "Endi maktabdan boshlaymiz. O‘rnini almashtiramiz: 从学校到家. Maktabdan uygacha. Strelka teskari tomonga yuradi.",
+      "screenCaption": "Agar teskari bo‘lsa-chi?",
+      "cards": [
+        {
+          "hanzi": "从",
+          "pinyin": "cóng",
+          "meaning": "dan, boshlanish"
+        },
+        {
+          "hanzi": "从学校到家",
+          "pinyin": "cóng xuéxiào dào jiā",
+          "meaning": "maktabdan uygacha"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-start",
+          "kind": "graphic",
+          "cueText": "maktabdan boshlaymiz",
+          "explains": "Maktabni boshlanish nuqtasi sifatida ko‘rsatish.",
+          "visual": {
+            "title": "Teskari yo‘nalish",
+            "hanzi": "从",
+            "pinyin": "cóng",
+            "meaning": "maktabdan uygacha",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "muted"
+                  }
+                }
+              ],
+              "tracks": []
+            }
+          }
+        },
+        {
+          "id": "practice-destination",
+          "kind": "graphic",
+          "cueText": "从学校到家",
+          "explains": "Maktabdan uygacha strelkani ko‘rsatish.",
+          "visual": {
+            "title": "Maktabdan uygacha",
+            "hanzi": "从学校到家",
+            "pinyin": "cóng xuéxiào dào jiā",
+            "meaning": "maktabdan uygacha",
+            "graphic": {
+              "width": 800,
+              "height": 360,
+              "nodes": [
+                {
+                  "id": "house-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 90,
+                    "y": 130,
+                    "width": 120,
+                    "height": 115,
+                    "rx": 7,
+                    "fill": "gold"
+                  }
+                },
+                {
+                  "id": "house-roof",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "68,135 150,55 232,135",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "house-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 133,
+                    "y": 184,
+                    "width": 35,
+                    "height": 61,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "house-window",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 100,
+                    "y": 153,
+                    "width": 25,
+                    "height": 25,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-body",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 570,
+                    "y": 120,
+                    "width": 160,
+                    "height": 125,
+                    "rx": 7,
+                    "fill": "secondary"
+                  }
+                },
+                {
+                  "id": "school-door",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 632,
+                    "y": 189,
+                    "width": 37,
+                    "height": 56,
+                    "rx": 7,
+                    "fill": "foreground"
+                  }
+                },
+                {
+                  "id": "school-window-a",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 585,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "school-window-b",
+                  "type": "rect",
+                  "attrs": {
+                    "x": 680,
+                    "y": 140,
+                    "width": 35,
+                    "height": 30,
+                    "rx": 7,
+                    "fill": "poolWater"
+                  }
+                },
+                {
+                  "id": "flagpole",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 120,
+                    "x2": 650,
+                    "y2": 45,
+                    "stroke": "foreground",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "flag",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "650,46 707,46 650,86",
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "path",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 150,
+                    "y1": 300,
+                    "x2": 650,
+                    "y2": 300,
+                    "stroke": "muted",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "origin",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "target",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 150,
+                    "cy": 300,
+                    "r": 22,
+                    "fill": "red"
+                  }
+                },
+                {
+                  "id": "route",
+                  "type": "line",
+                  "attrs": {
+                    "x1": 650,
+                    "y1": 300,
+                    "x2": 150,
+                    "y2": 300,
+                    "stroke": "teal",
+                    "strokeWidth": 9,
+                    "strokeLinecap": "round"
+                  }
+                },
+                {
+                  "id": "arrow",
+                  "type": "polygon",
+                  "attrs": {
+                    "points": "150,300 195,279 195,321",
+                    "fill": "teal"
+                  }
+                },
+                {
+                  "id": "traveler",
+                  "type": "circle",
+                  "attrs": {
+                    "cx": 650,
+                    "cy": 300,
+                    "r": 12,
+                    "fill": "foreground"
+                  }
+                }
+              ],
+              "tracks": [
+                {
+                  "nodeId": "traveler",
+                  "property": "x",
+                  "keyframes": [
+                    {
+                      "atMs": 0,
+                      "value": 0
+                    },
+                    {
+                      "atMs": 900,
+                      "value": -500
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "cong-dao-route-20261216-uz-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "visual-contrast",
+    "hypothesis": "Bitta sxemada ikki yo‘nalishni taqqoslash va tez javob berish e’tiborni yaxshiroq ushlab turadi.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-13"
+  },
+  "audienceProblem": "Yo‘nalishda 从 va 到 o‘rnini adashtiradi.",
+  "learningOutcome": "Boshlanish bilan manzilni to‘g‘ri tartibda aytish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Uydan maktabgacha yo‘l sxemasi",
+      "learnerGoal": "Yo‘nalishni aniq tushuntirish",
+      "obstacle": "Ikki so‘z va joy tartibini chalkashtirish"
+    },
+    "selectionReason": "Ikki nuqta va teskari strelka so‘z tartibi ma’noni o‘zgartirishini darhol ko‘rsatadi.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "从家到学校"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "cong-dao-route-20261216",
+    "sourceHash": "db2d58c2e9804aff944b26c9d33b611a9d4126a222baaa5f4cb4d01dcc121ee7",
+    "authoredOn": "2026-12-13",
+    "status": "draft"
+  }
+}

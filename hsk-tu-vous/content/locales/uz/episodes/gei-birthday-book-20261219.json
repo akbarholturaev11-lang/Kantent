@@ -1,0 +1,258 @@
+{
+  "id": "gei-birthday-book-20261219",
+  "date": "2026-12-19",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "Tug‘ilgan kunga kitob: boshqa paket",
+  "level": "HSK 2",
+  "topic": "给 + oluvchi + narsa tartibi",
+  "durationTargetSec": 38,
+  "caption": "给 — avval kimga, keyin nimani. Lekin paket ichidan nima chiqdi?",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "给 fe’lidan keyin avval oluvchi shaxs, so‘ngra beriladigan narsa keladi."
+  ],
+  "examples": [
+    "我给你一本书。 wǒ gěi nǐ yì běn shū. — Men senga bir kitob beryapman.",
+    "给你 gěi nǐ — senga bermoq",
+    "一本书 yì běn shū — bir kitob"
+  ],
+  "learningFactSources": [
+    {
+      "title": "WordSwing HSK Grammar — Giving and telling: 给, 叫",
+      "url": "https://hsk.wordswing.com/grammar/gei-double-object/",
+      "checkedAt": "2026-12-13",
+      "supports": "给 as a double-object verb: recipient before thing; exact example 我给你一本书."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Sovg‘ani topshirib ulgurish",
+      "narration": "Quyon avtobus kutyapti. Panda paketni uzatadi: 我给你一本书。 Men senga bir kitob beryapman.",
+      "screenCaption": "Sovg‘ani topshirib ulgurish",
+      "cards": [
+        {
+          "hanzi": "我给你一本书。",
+          "pinyin": "wǒ gěi nǐ yì běn shū.",
+          "meaning": "Men senga bir kitob beryapman."
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "Quyon avtobus kutyapti",
+          "explains": "Bekatdagi vaziyatni ko‘rsatish.",
+          "visual": {
+            "title": "Bekatdagi sovg‘a",
+            "hanzi": "我给你一本书。",
+            "pinyin": "wǒ gěi nǐ yì běn shū.",
+            "meaning": "Men senga bir kitob beryapman.",
+            "choices": [
+              "Bekat",
+              "Uy"
+            ],
+            "selected": "Bekat"
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "我给你一本书",
+          "explains": "Panda beradigan iborani ko‘rsatish.",
+          "visual": {
+            "title": "Sovg‘ani uzatish",
+            "hanzi": "我给你一本书。",
+            "pinyin": "wǒ gěi nǐ yì běn shū.",
+            "meaning": "Men senga bir kitob beryapman.",
+            "choices": [
+              "我给你一本书。",
+              "一本书给你"
+            ],
+            "selected": "我给你一本书。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 14,
+      "headline": "Avval kimga, keyin nimani",
+      "narration": "给 dan keyin avval oluvchi keladi: 你 — senga. Keyin esa narsa: 一本书 — bir kitob. Quyon paketni oladi.",
+      "screenCaption": "Avval kimga, keyin nimani",
+      "cards": [
+        {
+          "hanzi": "我给你一本书。",
+          "pinyin": "wǒ gěi nǐ yì běn shū.",
+          "meaning": "Men senga bir kitob beryapman."
+        },
+        {
+          "hanzi": "给你",
+          "pinyin": "gěi nǐ",
+          "meaning": "senga bermoq"
+        },
+        {
+          "hanzi": "一本书",
+          "pinyin": "yì běn shū",
+          "meaning": "bir kitob"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "你 — senga",
+          "explains": "Oluvchini ajratish.",
+          "visual": {
+            "title": "Avval kimga",
+            "hanzi": "给你",
+            "pinyin": "gěi nǐ",
+            "meaning": "senga bermoq",
+            "choices": [
+              "你",
+              "一本书"
+            ],
+            "selected": "你"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "一本书 — bir kitob",
+          "explains": "Beriladigan kitobni ajratish.",
+          "visual": {
+            "title": "Keyin nimani",
+            "hanzi": "一本书",
+            "pinyin": "yì běn shū",
+            "meaning": "bir kitob",
+            "choices": [
+              "你",
+              "一本书"
+            ],
+            "selected": "一本书"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 13,
+      "headline": "Paketda boshqa narsa",
+      "narration": "Quyon paketni ochadi: ichida uy vazifasi yozilgan daftar bor ekan! Sovg‘a kitobi esa o‘rindiqda qolib ketibdi, avtobus esa yaqinlashib kelyapti. Panda sovg‘ani almashtirib ulguradimi?",
+      "screenCaption": "Almashtirib ulguradimi?",
+      "cards": [
+        {
+          "hanzi": "我给你一本书。",
+          "pinyin": "wǒ gěi nǐ yì běn shū.",
+          "meaning": "Men senga bir kitob beryapman."
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "uy vazifasi yozilgan daftar",
+          "explains": "Paketda kitob emas, daftar chiqqanini ko‘rsatish.",
+          "visual": {
+            "title": "Paketda daftar",
+            "hanzi": "我给你一本书。",
+            "pinyin": "wǒ gěi nǐ yì běn shū.",
+            "meaning": "Men senga bir kitob beryapman.",
+            "choices": [
+              "Sovg‘a kitob",
+              "Daftar"
+            ],
+            "selected": "Daftar"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "avtobus esa yaqinlashib kelyapti",
+          "explains": "O‘rindiq va avtobus tanlovini ochiq qoldirish.",
+          "visual": {
+            "title": "Vaqt oz qoldi",
+            "hanzi": "我给你一本书。",
+            "pinyin": "wǒ gěi nǐ yì běn shū.",
+            "meaning": "Men senga bir kitob beryapman.",
+            "choices": [
+              "O‘rindiq",
+              "Avtobus"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "gei-birthday-book-20261219-uz-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Bekatdagi aniq vaziyat va ilk gap davomini kuzatishga sabab bo‘ladi.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-13"
+  },
+  "audienceProblem": "Narsani kimga berayotganini qaysi tartibda aytishni bilmaydi.",
+  "learningOutcome": "To‘g‘ri tartibda «men senga bir kitob beryapman» deya olish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Avtobus bekati va o‘rindiq",
+      "learnerGoal": "Jo‘nashdan oldin kitobni berish",
+      "obstacle": "Almashgan paketlar va kelayotgan avtobus"
+    },
+    "selectionReason": "Qahramon maqsadi va aniq to‘siq foydali iborani hikoya davomida o‘rgatadi.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Men senga bir kitob beryapman."
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mission-obstacle",
+      "premise": "Panda bekatda Quyonga tug‘ilgan kun uchun kitob bermoqchi.",
+      "stakes": "Quyon tezda jo‘naydi, Panda esa adashib sovg‘a kitobi o‘rniga daftar paketini olib kelgan.",
+      "unresolvedQuestion": "Panda avtobus jo‘naguncha sovg‘ani almashtirib ulguradimi?",
+      "payoffPlan": "Quyon biroz kutishga rozi bo‘ladi; Panda o‘rindiqqa qaytib daftarni kitobga almashtiradi va Quyon sovg‘ani olib avtobusga chiqadi.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Quyon avtobus kutyapti"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "Quyon paketni oladi."
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "Panda sovg‘ani almashtirib ulguradimi?"
+      }
+    }
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "gei-birthday-book-20261219",
+    "sourceHash": "9d838b2c92458fb221656260dde93cbb1254067f8fbd5e47639fb7ad079081d9",
+    "authoredOn": "2026-12-13",
+    "status": "draft"
+  }
+}

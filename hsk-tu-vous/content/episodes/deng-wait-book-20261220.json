@@ -34,7 +34,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "durationSec": 7,
+      "durationSec": 6,
       "headline": "Автобус уже у остановки",
       "narration": "Автобус подъезжает, а в пакете не подарок. Панда просит: 等我一下！ Подожди меня немного!",
       "screenCaption": "Автобус уже у остановки",
@@ -85,7 +85,7 @@
     {
       "id": "answer",
       "kind": "answer",
-      "durationSec": 13,
+      "durationSec": 14,
       "headline": "Кого подождать?",
       "narration": "等一下 — просто подожди немного. 等我一下 — подожди именно меня. Кролик кивает, Панда бежит к скамейке.",
       "screenCaption": "Кого подождать?",
@@ -101,7 +101,7 @@
           "meaning": "Подожди немного!"
         }
       ],
-      "captionStyleId": "highlight",
+      "captionStyleId": "pill",
       "motionBeats": [
         {
           "id": "answer-1",

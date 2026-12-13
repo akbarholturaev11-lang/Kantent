@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "cong-dao-route-20261216",
+  "language": "uz-UZ",
+  "lessonTextHash": "11551af363295d788a2755ba66d5aec041b23c52aed10f06f2dca5bc668b7383",
+  "cover": {
+    "kicker": "Yo‘nalish ko‘rsatish",
+    "title": "QAYERDAN QAYERGA",
+    "hanzi": [
+      "从",
+      "到"
+    ],
+    "mood": "sky",
+    "stage": {
+      "type": "route",
+      "from": {
+        "icon": "house",
+        "label": "家"
+      },
+      "to": {
+        "icon": "school",
+        "label": "学校"
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Uydan",
+        "mood": "sky",
+        "headline": "Uydan maktabgacha",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "house",
+            "label": "家"
+          },
+          "to": {
+            "icon": "school",
+            "label": "学校"
+          }
+        },
+        "steps": [
+          {
+            "cue": "从家到学校",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "Uy",
+        "mood": "blue",
+        "headline": "Boshlanish va manzil",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "house",
+              "label": "boshlanish"
+            },
+            {
+              "icon": "go",
+              "label": "从 → 到"
+            },
+            {
+              "icon": "school",
+              "label": "manzil"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "nuqtasi",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "manzil",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "从",
+        "mood": "brand",
+        "headline": "从 — boshlanish, 到 — manzil",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "从",
+            "label": "boshlanish"
+          },
+          "right": {
+            "hanzi": "到",
+            "label": "manzil"
+          }
+        },
+        "steps": [
+          {
+            "cue": "nuqtasidan",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "到",
+            "set": {
+              "linked": true,
+              "glow": "right"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "manzil",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Natijada",
+        "mood": "green",
+        "headline": "从家到学校",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "correct",
+              "text": "从家到学校",
+              "pinyin": "cóng jiā dào xuéxiào",
+              "sub": "Uydan maktabgacha"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "从家到学校",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Endi",
+        "mood": "warm",
+        "headline": "Yo‘nalishni almashtiramiz",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "school",
+              "label": "学校"
+            },
+            {
+              "icon": "run",
+              "label": "从 → 到"
+            },
+            {
+              "icon": "house",
+              "label": "家"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "O‘rnini",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "从学校到家",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Strelka",
+        "mood": "green",
+        "headline": "Teskari yo‘nalish",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "从学校到家",
+          "pinyin": "cóng xuéxiào dào jiā",
+          "meaning": "maktabdan uygacha"
+        },
+        "steps": [
+          {
+            "cue": "teskari",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI'ni sinab ko‘r. Bu yerga, bu yerga va bu yerga bos — va har kuni xitoy tilini o‘rgan.",
+      "events": [
+        {
+          "cue": "HSK",
+          "mood": "brand",
+          "headline": "HSK AI’ni sinab ko‘r",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "从",
+              "到"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "AI'ni",
+              "set": {
+                "tiles": [
+                  "从",
+                  "到",
+                  "从家到学校"
+                ]
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "Bu yerga",
+          "mood": "dark",
+          "headline": "Bu yerga — profil",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-left",
+            "label": "@hskai.uz"
+          }
+        },
+        {
+          "cue": "bu yerga",
+          "mood": "blue",
+          "headline": "Bu yerga — havola",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom",
+            "label": "Havola"
+          }
+        },
+        {
+          "cue": "va bu yerga",
+          "mood": "light",
+          "headline": "Bu yerga — brauzer",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-right",
+            "label": "Brauzer"
+          },
+          "steps": [
+            {
+              "cue": "bos",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "click"
+            }
+          ]
+        },
+        {
+          "cue": "va har kuni",
+          "mood": "green",
+          "headline": "Har kuni xitoy tili",
+          "caption": false,
+          "stage": {
+            "type": "progress",
+            "label": "Har kuni · 从…到…",
+            "items": [
+              "从家",
+              "到学校",
+              "从学校到家"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "kuni",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "o‘rgan",
+              "set": {
+                "count": 3
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+      "events": [
+        {
+          "cue": "Foydalanayotgan",
+          "mood": "night",
+          "headline": "AI yordamchidan so‘ra",
+          "caption": false,
+          "stage": {
+            "type": "phone"
+          },
+          "steps": [
+            {
+              "cue": "yordamchingizdan",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "so‘rang",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "hskai.app",
+          "mood": "dark",
+          "headline": "hskai.app → HSK AI",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "hskai.app · 从…到…",
+                "sub": "HSK AI’ni qanday o‘rnataman?"
+              }
+            ],
+            "count": 0,
+            "typing": true
+          },
+          "steps": [
+            {
+              "cue": "ilovasini",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "o‘rnatish",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

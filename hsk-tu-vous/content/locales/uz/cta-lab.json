@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 1,
+  "revision": 6,
   "languageCode": "uz-UZ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -131,7 +131,572 @@
       "performanceEvidence": "not-a-performance-result"
     }
   ],
-  "experiments": [],
+  "experiments": [
+    {
+      "id": "xiang-vs-yao-order-20261211-uz-cta-v1",
+      "episodeId": "xiang-vs-yao-order-20261211",
+      "date": "2026-12-11",
+      "formatId": "benefit-profile-link-download",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Localized Uzbek baseline of the owner-approved «bu yerga» profile-link CTA sequence matching live-event scenes for the Anvarjon primary voice sample.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-12-13T06:53:06.648Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "e9532e760b7e87a3d25d088ba1c9ade932bdd223fdf3898a45397435525d04ed",
+      "copySnapshot": {
+        "cta": "HSK AI'ni sinab ko‘r. Bu yerga, bu yerga va bu yerga bos — va har kuni xitoy tilini o‘rgan.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI'ni sinab ko‘r. Bu yerga, bu yerga va bu yerga bos — va har kuni xitoy tilini o‘rgan.",
+            "headline": "HSK AI • BU YERGA BOS",
+            "screenCaption": "Kanal → havola → brauzer → HSK AI",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "meaning": "SINAB KO‘R",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "sinab",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "BU YERGA",
+                "motion": "slide",
+                "syncCueText": "yerga",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "BU YERGA",
+                "screenImage": "cta/instagram-profile.png",
+                "screenImageWidthPx": 860,
+                "screenImageHeightPx": 633,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 86,
+                  "widthPercent": 92,
+                  "heightPercent": 7
+                },
+                "motion": "slide",
+                "syncCueText": "yerga",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "BU YERGA",
+                "screenImage": "cta/instagram-links.png",
+                "screenImageWidthPx": 842,
+                "screenImageHeightPx": 1164,
+                "screenHighlight": {
+                  "leftPercent": 4,
+                  "topPercent": 52,
+                  "widthPercent": 92,
+                  "heightPercent": 15
+                },
+                "motion": "reveal",
+                "syncCueText": "yerga",
+                "transitionStyle": "mask-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "o‘rgan",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "Told inside content/live-events/<id>.uz.json#cta per EDITING_SPEC.md#live-event-motion; pointer beats align on «sinab», three «yerga», and «o‘rgan»."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 32
+          }
+        ]
+      },
+      "placementHash": "f3907cabbb98ba8fe99ff2a2917147736cffc5a190632bea6225038a98a8184a",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "想 (xiǎng) istak, 要 (yào) aniq tanlov",
+        "hookFormatId": "question",
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "f32285f8ec25614652d105a598c60afdafdf8ee7375fdc2e295c1f3f51d45380",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "xiang-vs-yao-order-20261211-tiktok-cta-v1",
+      "episodeId": "xiang-vs-yao-order-20261211",
+      "date": "2026-12-11",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved tiktok CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-12-13T09:39:36.858Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0002",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "5539cea1f485b0852015d0c30ff4f0f78a8a87e159a30f4864d009404e9d3dd4",
+      "copySnapshot": {
+        "cta": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+            "headline": "AI'DAN SO‘RANG",
+            "screenCaption": "hskai.app → HSK AI",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "AI",
+                "meaning": "SUN’IY INTELLEKT",
+                "motion": "slide",
+                "syncCueText": "AI",
+                "transitionStyle": "slide-match",
+                "aiAssistantLogos": true
+              },
+              {
+                "hero": "SO‘RANG",
+                "motion": "reveal",
+                "syncCueText": "so‘rang",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "SAYT MANZILI",
+                "motion": "slide",
+                "syncCueText": "saytidan",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "ILOVANI O‘RNATISH",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "o‘rnatish",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "On «AI» show ChatGPT, Claude and DeepSeek logos; on «so‘rang» show SO‘RANG; on «saytidan» show clear hskai.app address; on «o‘rnatish» show HSK AI with app-download icon."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 11,
+            "plannedStartSec": 32
+          }
+        ]
+      },
+      "placementHash": "f3907cabbb98ba8fe99ff2a2917147736cffc5a190632bea6225038a98a8184a",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "想 (xiǎng) istak, 要 (yào) aniq tanlov",
+        "hookFormatId": "question",
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "f32285f8ec25614652d105a598c60afdafdf8ee7375fdc2e295c1f3f51d45380",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "dictionary-search-menu-20261210-uz-cta-v1",
+      "episodeId": "dictionary-search-menu-20261210",
+      "date": "2026-12-10",
+      "formatId": "brand-recall-ending",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Canonical CTA registration for dictionary-search-menu-20261210 (uz).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-profile-link-download-v1",
+      "registeredAt": "2026-12-13T10:03:01.596Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "59a53dea52736d09eb527a3a6460260946915d39a791d2fea2c11d2d6801d9da",
+      "copySnapshot": {
+        "cta": "HSK AI — xitoy tili kerak bo‘lganda yoningizda.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "HSK AI — xitoy tili kerak bo‘lganda yoningizda.",
+            "headline": "HSK AI",
+            "screenCaption": "HSK AI — xitoy tili kerak bo‘lganda yoningizda",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK AI",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "HSK",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "XITOY TILI KERAK BO‘LGANDA YONINGIZDA",
+                "brandLogo": true,
+                "motion": "reveal",
+                "syncCueText": "xitoy",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "Brand ending for brand recall: one central stage, one HSK AI wordmark at a time. On «HSK» reveal HSK AI logo; on «xitoy» add the single line «xitoy tili kerak bo‘lganda yoningizda»."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "confusion",
+              "product-search",
+              "product-rows"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "d88e90c33d8a5754b842ab5c75f6a553ca04ca6d62e8da129b09ddce3c0fd0a0",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "Iyeroglif yoki pinyin orqali kerakli so‘zni izlash va lug‘atdagi ma’lumotlarni bir joyda ko‘rish.",
+        "hookFormatId": null,
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "ccdce64f14debc4cb205db8f7aefb3bf9834babcc4d3cef68af6e76e5ccb2667"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "dictionary-search-menu-20261210-tiktok-cta-v1",
+      "episodeId": "dictionary-search-menu-20261210",
+      "date": "2026-12-10",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Canonical CTA registration for dictionary-search-menu-20261210 (tiktok).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-12-13T10:03:01.603Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0002",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "a908e7169d05815f0e91e95586956f7bddbca031cafd6b55e61bd521bdff12f1",
+      "copySnapshot": {
+        "cta": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+            "headline": "AI'DAN SO‘RANG",
+            "screenCaption": "hskai.app → HSK AI",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "AI",
+                "meaning": "SUN’IY INTELLEKT",
+                "motion": "slide",
+                "syncCueText": "AI",
+                "transitionStyle": "slide-match",
+                "aiAssistantLogos": true
+              },
+              {
+                "hero": "SO‘RANG",
+                "motion": "reveal",
+                "syncCueText": "so‘rang",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "SAYT MANZILI",
+                "motion": "slide",
+                "syncCueText": "saytidan",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "ILOVANI O‘RNATISH",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "o‘rnatish",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "On «AI» show ChatGPT, Claude and DeepSeek logos; on «so‘rang» show SO‘RANG; on «saytidan» show clear hskai.app address; on «o‘rnatish» show HSK AI with app-download icon."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "confusion",
+              "product-search",
+              "product-rows"
+            ],
+            "durationSec": 10,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "0e40abd73e8d68c4780c40f8bfb99ad40a367987ee1e1be0025011889f934a14",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "Iyeroglif yoki pinyin orqali kerakli so‘zni izlash va lug‘atdagi ma’lumotlarni bir joyda ko‘rish.",
+        "hookFormatId": null,
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "ccdce64f14debc4cb205db8f7aefb3bf9834babcc4d3cef68af6e76e5ccb2667"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "dictionary-search-menu-20261210-tiktok-cta-v2",
+      "episodeId": "dictionary-search-menu-20261210",
+      "date": "2026-12-10",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved tiktok CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-12-13T10:30:02.722Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0002",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "1b2feea7366e9c521c0d9ede44544e8b1b31896fc936388edcc77fcc143c3e61",
+      "copySnapshot": {
+        "cta": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+            "headline": "AI'DAN SO‘RANG",
+            "screenCaption": "hskai.app → HSK AI",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "AI",
+                "meaning": "SUN’IY INTELLEKT",
+                "motion": "slide",
+                "syncCueText": "AI",
+                "transitionStyle": "slide-match",
+                "aiAssistantLogos": true
+              },
+              {
+                "hero": "SO‘RANG",
+                "motion": "reveal",
+                "syncCueText": "so‘rang",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "SAYT MANZILI",
+                "motion": "slide",
+                "syncCueText": "saytidan",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "ILOVANI O‘RNATISH",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "o‘rnatish",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "On «AI» show ChatGPT, Claude and DeepSeek logos; on «so‘rang» show SO‘RANG; on «saytidan» show clear hskai.app address; on «o‘rnatish» show HSK AI with app-download icon."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "confusion",
+              "product-search",
+              "product-rows"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "d88e90c33d8a5754b842ab5c75f6a553ca04ca6d62e8da129b09ddce3c0fd0a0",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "Iyeroglif yoki pinyin orqali kerakli so‘zni izlash va lug‘atdagi ma’lumotlarni bir joyda ko‘rish.",
+        "hookFormatId": null,
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "ccdce64f14debc4cb205db8f7aefb3bf9834babcc4d3cef68af6e76e5ccb2667"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "dictionary-search-menu-20261210-tiktok-cta-v3",
+      "episodeId": "dictionary-search-menu-20261210",
+      "date": "2026-12-10",
+      "formatId": "tiktok-ai-install",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-profile-link-download-v1",
+      "keyword": null,
+      "hypothesis": "Bind the owner-approved tiktok CTA and cue-synced typography to this reviewed video; performance remains unmeasured.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "tiktok-ai-install-v1",
+      "registeredAt": "2026-12-13T10:47:25.069Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0002",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "1b2feea7366e9c521c0d9ede44544e8b1b31896fc936388edcc77fcc143c3e61",
+      "copySnapshot": {
+        "cta": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+            "headline": "AI'DAN SO‘RANG",
+            "screenCaption": "hskai.app → HSK AI",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "AI",
+                "meaning": "SUN’IY INTELLEKT",
+                "motion": "slide",
+                "syncCueText": "AI",
+                "transitionStyle": "slide-match",
+                "aiAssistantLogos": true
+              },
+              {
+                "hero": "SO‘RANG",
+                "motion": "reveal",
+                "syncCueText": "so‘rang",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "hskai.app",
+                "meaning": "SAYT MANZILI",
+                "motion": "slide",
+                "syncCueText": "saytidan",
+                "transitionStyle": "slide-match"
+              },
+              {
+                "hero": "HSK AI",
+                "meaning": "ILOVANI O‘RNATISH",
+                "brandLogo": true,
+                "actionIcon": "app-download",
+                "motion": "reveal",
+                "syncCueText": "o‘rnatish",
+                "transitionStyle": "type-reveal"
+              }
+            ],
+            "editPlan": "On «AI» show ChatGPT, Claude and DeepSeek logos; on «so‘rang» show SO‘RANG; on «saytidan» show clear hskai.app address; on «o‘rnatish» show HSK AI with app-download icon."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "confusion",
+              "product-search",
+              "product-rows"
+            ],
+            "durationSec": 4,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "d88e90c33d8a5754b842ab5c75f6a553ca04ca6d62e8da129b09ddce3c0fd0a0",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "Iyeroglif yoki pinyin orqali kerakli so‘zni izlash va lug‘atdagi ma’lumotlarni bir joyda ko‘rish.",
+        "hookFormatId": null,
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "ccdce64f14debc4cb205db8f7aefb3bf9834babcc4d3cef68af6e76e5ccb2667"
+      },
+      "primaryMetric": "profile-link-clickers-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    }
+  ],
   "readbacks": [],
   "promotions": [],
   "contentTypeEndings": {

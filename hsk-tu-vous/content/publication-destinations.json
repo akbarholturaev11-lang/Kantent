@@ -92,8 +92,8 @@
           "reviewEnabled": true,
           "verifiedAccountId": "6b1a511951d03445f9fe0cc4",
           "credentialGroup": "uz-instagram-tiktok",
-          "notes": "Exact connected Uzbek account and GitHub Actions credential verified by read-only run 48495210606 (2026-12-10). Exact owner-approved preview and fresh live readback are mandatory; no weekly standing approval, automatic news, or inherited RU/TJ/Expert secondary permission. Real publication receipt and full voice acceptance remain pending.",
-          "weeklyStandingApproval": false
+          "notes": "Exact connected Uzbek account and GitHub Actions credential verified by read-only run 48495210606 (2026-12-10) and live Zernio list_accounts (2026-12-13: status=connected, isActive=true). Anvarjon (#2) primary and Expert voice profiles are approved (2026-12-13) and real local MP4 previews (lesson, ad, expert) are rendered; owner enabled weeklyStandingApproval in Hafta Rejachisi on 2026-12-13 (manual routes keep exact owner-approved preview and fresh live readback; no automatic news or cross-language routing).",
+          "weeklyStandingApproval": true
         },
         "youtube": {
           "account": null,
@@ -111,8 +111,8 @@
           "reviewEnabled": true,
           "verifiedAccountId": "6b1a4b7460ecbd4e0e077dff",
           "credentialGroup": "uz-instagram-tiktok",
-          "notes": "Exact connected Uzbek account and GitHub Actions credential verified by read-only run 48495210606 (2026-12-10). Exact owner-approved preview and fresh live readback are mandatory; no weekly standing approval, automatic news, or inherited RU/TJ/Expert secondary permission. Real publication receipt and full voice acceptance remain pending.",
-          "weeklyStandingApproval": false
+          "notes": "Exact connected Uzbek account and GitHub Actions credential verified by read-only run 48495210606 (2026-12-10) and live Zernio list_accounts (2026-12-13: status=connected, isActive=true). Anvarjon (#2) primary and Expert voice profiles are approved (2026-12-13) and real local MP4 previews (lesson, ad, expert) are rendered; owner enabled weeklyStandingApproval in Hafta Rejachisi on 2026-12-13 (manual routes keep exact owner-approved preview and fresh live readback; no automatic news or cross-language routing).",
+          "weeklyStandingApproval": true
         },
         "facebook": {
           "account": null,

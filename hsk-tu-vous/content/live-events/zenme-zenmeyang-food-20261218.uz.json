@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "zenme-zenmeyang-food-20261218",
+  "language": "uz-UZ",
+  "lessonTextHash": "4b4fa9681f1797b2434aa392ccb7ec411b5c045adf746ec303a9a27002142050",
+  "cover": {
+    "kicker": "Ikkita «qanday» farqi",
+    "title": "USULMI YO TAASSUROT?",
+    "hanzi": [
+      "怎么",
+      "怎么样"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "bowl"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Menyuda",
+        "mood": "warm",
+        "headline": "Menyudagi ikki savol",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "menu"
+          ],
+          "menu": [
+            "怎么",
+            "怎么样"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "怎么",
+            "set": {
+              "moods": {
+                "customer": "talk"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "怎么",
+        "mood": "blue",
+        "headline": "怎么 va 怎么样",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "怎么",
+            "label": "usul"
+          },
+          "right": {
+            "hanzi": "怎么样",
+            "label": "taassurot"
+          }
+        },
+        "steps": [
+          {
+            "cue": "怎么样",
+            "set": {
+              "linked": true,
+              "glow": "right"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Retseptni",
+        "mood": "warm",
+        "headline": "Retsept: 怎么做？",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "customer"
+            },
+            {
+              "id": "crane",
+              "slot": "staff"
+            }
+          ],
+          "items": [
+            "cup",
+            "menu"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "这个菜怎么做？",
+              "pinyin": "zhège cài zěnme zuò?",
+              "sub": "Bu taom qanday tayyorlanadi?"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "这个菜怎么做",
+            "set": {
+              "count": 1,
+              "moods": {
+                "staff": "correct"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Taom",
+        "mood": "green",
+        "headline": "Fikr: 怎么样？",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "crane",
+              "mood": "talk",
+              "text": "这个菜怎么样？",
+              "pinyin": "zhège cài zěnmeyàng?",
+              "sub": "Bu taom qanaqa ekan?"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "这个菜怎么样",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "O‘qish",
+        "mood": "brand",
+        "headline": "O‘qish usuli",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "你怎么学汉语？",
+          "pinyin": "nǐ zěnme xué Hànyǔ?",
+          "meaning": "qanday o‘rganasiz?"
+        },
+        "steps": [
+          {
+            "cue": "你怎么学汉语",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Dars",
+        "mood": "green",
+        "headline": "Dars haqida taassurot",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "student",
+              "label": "o‘qish"
+            },
+            {
+              "icon": "check",
+              "label": "taassurot"
+            },
+            {
+              "icon": "bowl",
+              "label": "这个菜"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "uchun",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "你的汉语课怎么样",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "HSK AI'ni sinab ko‘r. Bu yerga, bu yerga va bu yerga bos — va har kuni xitoy tilini o‘rgan.",
+      "events": [
+        {
+          "cue": "HSK",
+          "mood": "brand",
+          "headline": "HSK AI’ni sinab ko‘r",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "怎么",
+              "怎么样"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "AI'ni",
+              "set": {
+                "tiles": [
+                  "怎么",
+                  "怎么样",
+                  "这个菜怎么做？"
+                ]
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "Bu yerga",
+          "mood": "dark",
+          "headline": "Bu yerga — profil",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-left",
+            "label": "@hskai.uz"
+          }
+        },
+        {
+          "cue": "bu yerga",
+          "mood": "blue",
+          "headline": "Bu yerga — havola",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom",
+            "label": "Havola"
+          }
+        },
+        {
+          "cue": "va bu yerga",
+          "mood": "light",
+          "headline": "Bu yerga — brauzer",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom-right",
+            "label": "Brauzer"
+          },
+          "steps": [
+            {
+              "cue": "bos",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "click"
+            }
+          ]
+        },
+        {
+          "cue": "va har kuni",
+          "mood": "green",
+          "headline": "Har kuni xitoy tili",
+          "caption": false,
+          "stage": {
+            "type": "progress",
+            "label": "Har kuni · 怎么 / 怎么样",
+            "items": [
+              "怎么做？",
+              "怎么样？",
+              "你怎么学汉语？"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "kuni",
+              "set": {
+                "pulse": 1
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "o‘rgan",
+              "set": {
+                "count": 3
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    },
+    {
+      "copy": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+      "events": [
+        {
+          "cue": "Foydalanayotgan",
+          "mood": "night",
+          "headline": "AI yordamchidan so‘ra",
+          "caption": false,
+          "stage": {
+            "type": "phone"
+          },
+          "steps": [
+            {
+              "cue": "yordamchingizdan",
+              "set": {
+                "state": "info"
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "so‘rang",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "pop"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk"
+          }
+        },
+        {
+          "cue": "hskai.app",
+          "mood": "dark",
+          "headline": "hskai.app → HSK AI",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "hskai.app · 怎么",
+                "sub": "HSK AI’ni qanday o‘rnataman?"
+              }
+            ],
+            "count": 0,
+            "typing": true
+          },
+          "steps": [
+            {
+              "cue": "ilovasini",
+              "set": {
+                "count": 1,
+                "typing": false
+              },
+              "sfx": "pop"
+            },
+            {
+              "cue": "o‘rnatish",
+              "set": {
+                "state": "correct"
+              },
+              "sfx": "chime"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

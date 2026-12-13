@@ -42,7 +42,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "durationSec": 7,
+      "durationSec": 6,
       "headline": "Ҳар ду «чӣ хел», аммо маъно дигар",
       "narration": "Дар луғат ду «чӣ хел» ҳаст: 怎么 — бо кадом тарз, 怎么样 — чӣ гуна аст.",
       "screenCaption": "Ҳар ду «чӣ хел», аммо маъно дигар",
@@ -99,7 +99,7 @@
     {
       "id": "answer",
       "kind": "answer",
-      "durationSec": 13,
+      "durationSec": 14,
       "headline": "Тарзи пухтан ё фикр?",
       "narration": "Тарзи пухтанро донистан мехоҳӣ? 这个菜怎么做？ Фикр дар бораи таомро донистан мехоҳӣ? 这个菜怎么样？",
       "screenCaption": "Тарзи пухтан ё фикр?",
@@ -246,7 +246,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "zenme-zenmeyang-food-20261218",
-    "sourceHash": "ce732c856477ea4db2c03592c42a624f2d8aa12006d9d7bda973cb802c0b01e4",
+    "sourceHash": "0854315c4ac355cba579cd7a9c078925f10a663046a3458f59417c4dec83520f",
     "authoredOn": "2026-12-13",
     "status": "draft"
   }

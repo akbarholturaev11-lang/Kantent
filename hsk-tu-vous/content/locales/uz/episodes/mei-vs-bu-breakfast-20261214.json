@@ -1,0 +1,246 @@
+{
+  "id": "mei-vs-bu-breakfast-20261214",
+  "date": "2026-12-14",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "Kecha nonushta qilmadim: 不 yoki 没?",
+  "level": "HSK 2",
+  "topic": "Bajarilmagan ish inkori 没 va odatiy inkor 不",
+  "durationTargetSec": 38,
+  "caption": "Qilmagan ish — 没. Odatiy inkor — 不.",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK2"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "Aniq bir ish amalga oshmagan bo‘lsa, fe’ldan oldin 没(有) qo‘yiladi; 不 esa odatiy ish yoki niyatni bildiradi. Bu shunchaki zamon farqi emas."
+  ],
+  "examples": [
+    "昨天没吃早饭 zuótiān méi chī zǎofàn — kecha nonushta qilmadim",
+    "我不吃早饭 wǒ bù chī zǎofàn — men odatda nonushta qilmayman",
+    "我没去学校 wǒ méi qù xuéxiào — men maktabga bormadim",
+    "我不去学校 wǒ bú qù xuéxiào — men maktabga bormayman"
+  ],
+  "learningFactSources": [
+    {
+      "title": "HSK Guide — Negation: 不 versus 没(有)",
+      "url": "https://www.hsk.guide/zh/grammar/negation-bu-vs-mei",
+      "checkedAt": "2026-12-13",
+      "supports": "Negate a non-occurring action with 没(有); 不 expresses habits, intentions and states; past time alone does not determine the negator."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Qilmadimi yoki qilmaydimi?",
+      "narration": "Kecha nonushta qilmadingizmi? Bu ma’no uchun 昨天没吃早饭 deng, 不吃 emas.",
+      "screenCaption": "Qilmadimi yoki qilmaydimi?",
+      "cards": [
+        {
+          "hanzi": "昨天没吃早饭",
+          "pinyin": "zuótiān méi chī zǎofàn",
+          "meaning": "kecha nonushta qilmadim"
+        },
+        {
+          "hanzi": "我不吃早饭",
+          "pinyin": "wǒ bù chī zǎofàn",
+          "meaning": "men odatda nonushta qilmayman"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-contrast",
+          "kind": "choice",
+          "cueText": "Kecha nonushta qilmadingizmi",
+          "explains": "Ikki variant va birinchi gap vaziyatini ko‘rsatish.",
+          "visual": {
+            "title": "Qilmadimi yoki qilmaydimi?",
+            "hanzi": "昨天没吃早饭",
+            "pinyin": "zuótiān méi chī zǎofàn",
+            "meaning": "kecha nonushta qilmadim",
+            "choices": [
+              "昨天不吃早饭",
+              "昨天没吃早饭"
+            ]
+          }
+        },
+        {
+          "id": "hook-resolve",
+          "kind": "choice",
+          "cueText": "昨天没吃早饭 deng",
+          "explains": "Amalga oshmagan ish uchun to‘g‘ri variantni ajratish.",
+          "visual": {
+            "title": "Aniq voqea",
+            "hanzi": "昨天没吃早饭",
+            "pinyin": "zuótiān méi chī zǎofàn",
+            "meaning": "kecha nonushta qilmadim",
+            "choices": [
+              "昨天不吃早饭",
+              "昨天没吃早饭"
+            ],
+            "selected": "昨天没吃早饭"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 13,
+      "headline": "Bir fe’l, ikki ma’no",
+      "narration": "我不吃早饭 — men odatda nonushta qilmayman. 昨天没吃早饭 — kecha nonushta bo‘lmadi. Shunchaki o‘tgan zamon emas, aniq voqea.",
+      "screenCaption": "Bir fe’l, ikki ma’no",
+      "cards": [
+        {
+          "hanzi": "我不吃早饭",
+          "pinyin": "wǒ bù chī zǎofàn",
+          "meaning": "men odatda nonushta qilmayman"
+        },
+        {
+          "hanzi": "昨天没吃早饭",
+          "pinyin": "zuótiān méi chī zǎofàn",
+          "meaning": "kecha nonushta qilmadim"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-contrast",
+          "kind": "choice",
+          "cueText": "我不吃早饭",
+          "explains": "Odatiy inkorni 不 bilan ko‘rsatish.",
+          "visual": {
+            "title": "Bir fe’l, ikki ma’no",
+            "hanzi": "我不吃早饭",
+            "pinyin": "wǒ bù chī zǎofàn",
+            "meaning": "men odatda nonushta qilmayman",
+            "choices": [
+              "我不吃早饭",
+              "昨天没吃早饭"
+            ],
+            "selected": "我不吃早饭"
+          }
+        },
+        {
+          "id": "answer-resolve",
+          "kind": "choice",
+          "cueText": "昨天没吃早饭",
+          "explains": "Bajarilmagan aniq voqeani 没 bilan ko‘rsatish.",
+          "visual": {
+            "title": "Aniq voqea",
+            "hanzi": "昨天没吃早饭",
+            "pinyin": "zuótiān méi chī zǎofàn",
+            "meaning": "kecha nonushta qilmadim",
+            "choices": [
+              "我不吃早饭",
+              "昨天没吃早饭"
+            ],
+            "selected": "昨天没吃早饭"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 14,
+      "headline": "O‘zingizni sinang",
+      "narration": "Bugun bormaslikka qaror qildingizmi? 我不去学校. Kecha bormagan bo‘lsangiz, 我没去学校 deng. Faqat so‘z emas, ma’no o‘zgaradi.",
+      "screenCaption": "O‘zingizni sinang",
+      "cards": [
+        {
+          "hanzi": "我不去学校",
+          "pinyin": "wǒ bú qù xuéxiào",
+          "meaning": "men maktabga bormayman"
+        },
+        {
+          "hanzi": "我没去学校",
+          "pinyin": "wǒ méi qù xuéxiào",
+          "meaning": "men maktabga bormadim"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-contrast",
+          "kind": "choice",
+          "cueText": "我不去学校",
+          "explains": "Niyat inkori: 不 bilan misol.",
+          "visual": {
+            "title": "O‘zingizni sinang",
+            "hanzi": "我不去学校",
+            "pinyin": "wǒ bú qù xuéxiào",
+            "meaning": "men maktabga bormayman",
+            "choices": [
+              "我不去学校",
+              "我没去学校"
+            ],
+            "selected": "我不去学校"
+          }
+        },
+        {
+          "id": "practice-resolve",
+          "kind": "choice",
+          "cueText": "我没去学校",
+          "explains": "Bajarilmagan aniq ish: 没 bilan misol.",
+          "visual": {
+            "title": "Aniq voqea",
+            "hanzi": "我没去学校",
+            "pinyin": "wǒ méi qù xuéxiào",
+            "meaning": "men maktabga bormadim",
+            "choices": [
+              "我不去学校",
+              "我没去学校"
+            ],
+            "selected": "我没去学校"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "mei-vs-bu-breakfast-20261214-uz-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "common-mistake",
+    "hypothesis": "Nonushta haqidagi ikki javobni taqqoslash va darhol tuzatish tomoshabin diqqatini ushlab turadi.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-13"
+  },
+  "audienceProblem": "O‘rganuvchi kecha nonushta qilmaganini aytmoqchi, lekin 不 ishlatib qo‘yadi.",
+  "learningOutcome": "Voqea inkorini odat inkoridan aniq ajratish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Yotoqxona oshxonasi, nonushta haqida suhbat",
+      "learnerGoal": "Kecha nonushta qilgan-qilmaganini to‘g‘ri aytish",
+      "obstacle": "Ikkala so‘z ham inkor bildiradi"
+    },
+    "selectionReason": "Ikki vaziyatdagi bir xil harakat inkor so‘zi farqini darhol ochib beradi.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "昨天没吃早饭 deng"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "mei-vs-bu-breakfast-20261214",
+    "sourceHash": "5efcb20d0563e467102f73e58c8c0fbc8a68e8014f7e593a62a27a9fea3ac8ce",
+    "authoredOn": "2026-12-13",
+    "status": "draft"
+  }
+}

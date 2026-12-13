@@ -21,8 +21,8 @@ export function resolveExpertCandidate(choice, primary, language) {
     throw Error("Expert provider/model not supported by existing locale transport; verify and extend the adapter before any request");
   }
   const voicePattern=isFish?/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/:/^[A-Za-z][A-Za-z0-9_-]{0,79}$/;
-  const allowSharedRuFish=isFish&&language==="ru"&&primary.provider===EXPERT_FISH_AUDIO_PROVIDER;
-  if(!voicePattern.test(choice.voiceName)||(!allowSharedRuFish&&choice.voiceName.toLowerCase()===primary.voiceName.toLowerCase())) throw Error("Expert requires a distinct, explicitly selected AI voice");
+  const allowSharedFish=isFish&&["ru","uz"].includes(language)&&primary.provider===EXPERT_FISH_AUDIO_PROVIDER;
+  if(!voicePattern.test(choice.voiceName)||(!allowSharedFish&&choice.voiceName.toLowerCase()===primary.voiceName.toLowerCase())) throw Error("Expert requires a distinct, explicitly selected AI voice");
   const transport=choice.transport??"openrouter";
   if(isFish&&transport!=="openrouter")throw Error("Fish Audio Expert requires openrouter transport");
   if(!["openrouter","gemini-direct"].includes(transport))throw Error("Unsupported Expert transport");

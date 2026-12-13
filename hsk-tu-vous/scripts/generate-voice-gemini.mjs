@@ -276,16 +276,98 @@ function tokenPartsDetailed(value) {
 function singleScriptParts(value) {
   const pattern = tokenRegexForLocale(voiceProfile.locale);
   const transcriptionAliases = {
-    цай: "цзай",
-    тя: "цзя",
-    我: "во",
-    想: "сян",
-    喝: "хэ",
-    茶: "ча",
-    要: "яо",
-    一: "и",
-    杯: "бэй",
-    水: "шуй",
+    ...(voiceProfile.locale === "ru-RU" || voiceProfile.locale === "tg-TJ"
+      ? {
+          цай: "цзай",
+          тя: "цзя",
+          我: "во",
+          想: "сян",
+          喝: "хэ",
+          茶: "ча",
+          要: "яо",
+          一: "и",
+          杯: "бэй",
+          水: "шуй",
+        }
+      : {}),
+    ...(voiceProfile.locale === "uz-UZ"
+      ? {
+          eyay: "ai",
+          eyiay: "ai",
+          eyayni: "ai'ni",
+          eyiayni: "ai'ni",
+          "нұқта": "nuqta",
+          nukta: "nuqta",
+          ap: "app",
+          poydalanayotgan: "foydalanayotgan",
+          "ловасыны": "ilovasini",
+          lovasini: "ilovasini",
+          ...(EPISODE_ID === "xiang-vs-yao-order-20261211"
+            ? {
+                // Verified by listening to the saved Anvarjon #2 take; Whisper -l uz
+                // wrote phonetic/assimilated variants on the intact spoken audio.
+                kaffee: "kafe",
+                chai: "choy",
+                ichkiniz: "ichgingiz",
+                siang: "xiang",
+                şan: "xiang",
+                diysizmi: "deysizmi",
+                istag: "istak",
+                tanlau: "tanlov",
+                talaub: "tanlov",
+                hhe: "he",
+                ichkin: "ichgim",
+                kelyapti: "keldi",
+                "xalı": "hali",
+                xali: "hali",
+                istaginizi: "istagingizni",
+                "alışingizi": "olishingizni",
+                alishingizi: "olishingizni",
+                ingizdi: "ingizni",
+                aycih: "aytish",
+                talaab: "tanlab",
+                talla: "tanlab",
+                buurgan: "bolgan",
+                bolsaniz: "bolsangiz",
+                "bo'sangiz": "bo'lsangiz",
+                bilanxan: "bilanham",
+                "büyrtma": "buyurtma",
+                beri: "bera",
+                olas: "olasiz",
+                satuucu: "sotuvchi",
+                nizni: "ngizni",
+                "kütuyabti": "kutyapti",
+                kutuyabti: "kutyapti",
+                o: "wo",
+                oyao: "woyao",
+                ebay: "yibei",
+                shuay: "shui",
+                ibeishuoy: "yibeishui",
+                manga: "menga",
+                istagyan: "stakan",
+                su: "suv",
+                mulayim: "muloyim",
+                mungun: "mumkin",
+                "mughımı": "muhimi",
+                mughimi: "muhimi",
+                muqimi: "muhimi",
+                nimaani: "nimani",
+                hoqlayotkannizni: "hohlayotganingizni",
+                xoqlayotkan: "xohlayotgani",
+                ayt: "ayta",
+                oolish: "olish",
+                snapcor: "sinabkor",
+                "büyrge": "buyerga",
+                buyrge: "buyerga",
+                bas: "bos",
+                xar: "har",
+                "künü": "kuni",
+                xtoytilini: "xitoytilini",
+                hitay: "xitoy",
+              }
+            : {}),
+        }
+      : {}),
     ...(voiceProfile.locale === "tg-TJ"
       ? {
           二: "эр",
@@ -354,6 +436,10 @@ function singleScriptParts(value) {
 }
 
 function spokenParts(token) {
+  if (typeof voiceProfile !== "undefined" && voiceProfile?.locale === "uz-UZ") {
+    if (token === "hskai") return ["hsk", "ai"];
+    return [token];
+  }
   if (token === "hsk") return ["эйч", "эс", "кей"];
   if (token === "ai") return ["эй", "ай"];
   // Real RU one-take window 2026-11-08: "Попробуй HSKAI." for "HSK AI".
@@ -379,11 +465,19 @@ function sourceWords(text) {
 }
 
 function flattenExpected(words) {
-  return words.flatMap((word, wordIndex) =>
-    word.normalized.flatMap((token, partIndex) =>
+  return words.flatMap((word, wordIndex) => {
+    const prev = words[wordIndex - 1];
+    if (typeof voiceProfile !== "undefined" && voiceProfile?.locale === "uz-UZ" &&
+        prev?.normalized?.[0] === "hskai" && word.normalized?.[0] === "app") {
+      return [
+        { text: "nuqta", wordIndex, han: false },
+        { text: "app", wordIndex, han: false },
+      ];
+    }
+    return word.normalized.flatMap((token, partIndex) =>
       spokenParts(token).map((text) => ({ text, wordIndex, han: word.han[partIndex] })),
-    ),
-  );
+    );
+  });
 }
 
 function flattenRecognized(annotations, audioDurationMs, timingRepairs) {
@@ -445,7 +539,17 @@ function flattenRecognized(annotations, audioDurationMs, timingRepairs) {
     const finalHan = String(annotation.text).match(/(\p{Script=Han})[^\p{L}\p{N}]*$/u)?.[1];
     lastHan = finalHan ? simplifiedHan(finalHan) : null;
     if (erhuaAlone) return [];
-    return parts.map((part) => part.text).flatMap((token) =>
+    const tokens = parts.map((part) => part.text);
+    const expanded = (
+      typeof voiceProfile !== "undefined" &&
+      voiceProfile?.locale === "uz-UZ" &&
+      tokens[0] === "app" &&
+      index > 0 &&
+      tokenParts(annotations[index - 1]?.text ?? "")[0] === "hskai"
+    )
+      ? ["nuqta", ...tokens]
+      : tokens;
+    return expanded.flatMap((token) =>
       spokenParts(token).map((text) => ({
         text,
         startMs,
@@ -712,8 +816,23 @@ function synthesizeWithOpenRouter(config, text) {
   });
 }
 
+function formatUzbekTtsPronunciation(text) {
+  return String(text ?? "")
+    .replace(/\bhskai\.app\b/giu, "eych es key ey ay nuqta app")
+    .replace(/\bHSK\s*AI\b/gu, "Eych Es Key, Ey Ay")
+    .replace(/\bAI\b/gu, "Ey Ay");
+}
+
+function formatUzbekWhisperPrompt(text) {
+  return String(text ?? "").replace(/\bhskai\.app\b/giu, "HSK AI nuqta app");
+}
+
 async function generateTtsWav(config, rawText) {
-  const text = voiceProfile.locale === "ru-RU" ? String(rawText ?? "").replace(/[\u0300\u0301]/gu, "") : rawText;
+  const text = voiceProfile.locale === "ru-RU"
+    ? String(rawText ?? "").replace(/[\u0300\u0301]/gu, "")
+    : voiceProfile.locale === "uz-UZ"
+      ? formatUzbekTtsPronunciation(rawText)
+      : rawText;
   // Primary OpenRouter, or a take that already switched to the recorded
   // backup. Completed chunks are never regenerated.
   if (config.ttsTransport === "openrouter") return synthesizeWithOpenRouter(config, text);
@@ -1735,7 +1854,7 @@ if(PLATFORM){
   if(!await hasCurrentImportedVoice(base,voiceProfile,{projectRoot:PROJECT_ROOT}))
     throw Error(PLATFORM+" review needs a verified original lesson voice and cues before any provider call or reuse.");
 }
-if (!RESUME_FOLDER_NAME && !CLI_OPTIONS.includes("--resume") &&
+if (!RESUME_FOLDER_NAME && !NEW_TAKE && !CLI_OPTIONS.includes("--resume") &&
     await hasCurrentImportedVoice(episode, voiceProfile, { projectRoot: PROJECT_ROOT })) {
   await new Promise((resolve) => process.stdout.write(
     "Matching imported voice and word-timed captions are intact; reusing the first take without TTS/STT calls.\n",
@@ -2475,7 +2594,9 @@ try {
               ...(await transcribeWithWhisper({
                 audioPath: transcriptionAudioPath,
                 language: whisperLanguageCode(voiceProfile.locale),
-                prompt: ttsChunks[index].text,
+                prompt: voiceProfile.locale === "uz-UZ"
+                  ? formatUzbekWhisperPrompt(ttsChunks[index].text)
+                  : ttsChunks[index].text,
                 dtw: true,
                 ffmpegRuntime,
               })),

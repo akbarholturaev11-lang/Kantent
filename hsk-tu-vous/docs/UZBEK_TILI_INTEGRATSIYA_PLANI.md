@@ -1,8 +1,13 @@
 # Ўзбек тили интеграция плани
 
-**Ҳолат (2026-12-10, PR #115):** 1 ва 3-босқичлар учун умумий тил/формат инфратузилмаси кодда тайёр. 2-босқичда Anvarjon оддий форматлар учун танланган ва қисқа бепул аудио синови қайд этилган; янги Expert Confident Uzbek танланган, лекин унинг API синови ҳали очиқ; тўлиқ MP3/VTT, реал preview ва эгасининг эшитиб тасдиқлаши очиқ. 4-босқичда Instagram ва TikTok уланиши тасдиқланган ва мавжуд нашр йўлларига қўшилган; ҳақиқий тасдиқланган нашр ва HSK хабар/изоҳ далили очиқ. 5-босқичдаги default production ва автоматик нашр ҳали фаол эмас. 6-босқич — ҳужжатлар ва CI мувофиқлиги; якуний merge тасдиқланмаган.
-
-**2026-12-10 янгиланиши:** 4-босқичда Instagram ва TikTok аккаунтлари учун GitHub Actions API уланиши ҳақиқий read-only [48495210606](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/48495210606) орқали тасдиқланди; PR #115 да мавжуд нашр йўллари, аниқ аккаунт ва алоҳида credential routing мослаштирилди. Ҳақиқий тасдиқланган видео нашри, тўлиқ овоз/VTT синови, HSK изоҳ/хабар етказилиши ва 5-босқич ҳали очиқ. Бошқа UZ аккаунтларига ёки ҳафталик автоматик нашрга рухсат берилмади.
+**Ҳолат (2026-12-13, `uzbek-stage2-4`):**
+- **Босқич 1–4 ва 6 тайёр:** Барча 4 та ўзбекча формат (`lesson`, `advertisement`, `series-part`, `expert`) тизимга тўлиқ интеграция қилинди; **Anvarjon #2** (`0725e335143c43bd8650b7d858c3badb`, OpenRouter Free `fish-audio/s3-pro:free`, `$0` API + локал `whisper-cli -l uz`) барча 4 формат учун **тасдиқланди (`status: "approved"`)** (`voice-profile.json` ва `expert-voice-profile.json`). Аввалги `Confident Uzbek` (`44ad146afad04e4e99a7b98b8f97106f`) акценти мос келмагани учун эгаси томонидан рад этилди (`2026-12-13`).
+- **Реал видео ва UI назорати ўтди:**
+  - Ҳақиқий ўзбекча луғат скриншоти (`public/promo-captures/uz/hsk-dictionary-20261213.png`) олинди ва текширилди;
+  - 3 та формат бўйича тўлиқ MP4 + cover + `live-event-check.mjs --lang uz --stills` тайёрланди: `xiang-vs-yao-order-20261211` (Instagram + TikTok), `dictionary-search-menu-20261210` (Instagram + TikTok) ва `expert-real-conversation` (Instagram + TikTok). Эгасининг `2026-12-13` кўрсатмасига биноан нашр вақти ўтиб кетган `2026-12-12`/`2026-12-13` сериялари қайта рендер қилинмади.
+- **Нашр ва Hafta Rejachisi йўллари очиқ (2026-12-13):**
+  - `@hskai.uz` Instagram (`6b1a511951d03445f9fe0cc4`) ва TikTok (`6b1a4b7460ecbd4e0e077dff`) Zernio уланишлари (`zernio-uz:list_accounts`, `status: connected`, `isActive: true`), GitHub Actions / локал нашр оқимлари (`content:publish`, `zernio-approved-publish.yml`, `zernio-codex-local-publish.yml`) ҳамда **Hafta Rejachisi** (`content/weekly-autopilot.json#run.languages`, `weeklyStandingApproval: true`, локал `hsk-hafta-rejachisi/sidecar.json`) очиқ.
+  - **Ҳали уланмаган платформалар:** YouTube / Facebook / Threads учун UZ аккаунтлар (`account: null`) эгаси томонидан уланганда қўшилади.
 **Мақсад:** HSK AI контент тизимига ўзбек тилини рус ва тожик тиллари билан тенг имкониятларга эга учинчи контент тили сифатида қўшиш. Мавжуд ишлайдиган жараёнлардан фойдаланиб, харажат, вақт ва мураккабликни минималлаштириш.
 
 ## 1. Режанинг амал қилиш тартиби
@@ -20,13 +25,9 @@
 
 ## 3. Овоз ва субтитр
 
-- Оддий форматлар ва Expert учун эгаси танлаган Fish Audio овозлари тегишли алоҳида voice-profile файлларида сақланган. Anvarjon учун қисқа API аудио синови ва локал Whisper далили қайд этилган. Confident Uzbek учун аниқ OpenRouter Free синови, тил/талаффуз ва тижорий ҳуқуқ текшируви ҳали керак; овозни қайта танлаш шарт эмас. Тўлиқ намуна тайёрланиб, VTT ва MP3 хешлари текширилиб, эгаси эшитиб тасдиқламагунча профилни approved деб белгиламанг. Тижорий лицензия бўйича эгасининг қайд этилган қарори сақланади; уни мустақил ҳуқуқий тасдиқ деб кўрсатманг.
-- Мақсад — ўзбекча TTS ва STT учун $0 API харажати. OpenRouter Free орқали Anvarjon қисқа синови ўтган; янги Expert Confident Uzbek қисқа API синови ва иккала тўлиқ сценарий синови қолган. Провайдер ёки модель ўзгариши мумкин; сифат, бепуллик ва тасдиқланган овоз идентичлиги талаблари ўзгармасин.
-- Хитойча иероглифлар, тонлар, ўзбекча интонация ва тиллар ўртасидаги ўтиш тўғри бўлиши шарт. Иероглифларни ўтказиб юборадиган ёки Pinyin'ни нотўғри ўқийдиган вариант таълимий контент учун қабул қилинмасин.
-- Оддий форматлар учун Anvarjon №2 сақланди, Expert учун 2026-12-10 да Confident Uzbek №1 танланди (аввалги Uz 2 танловини алмаштиради); тўлиқ намуна тасдиғи алоҳида талаб қилинади. Аниқ жорий идентификаторлар voice-profile файлларида. Агар аввал танланган овоз шу форматга мос бўлса, эгасининг қарорини қайта сўраш шарт эмас; бошқа овозга автоматик ўтилмасин.
-- Агар TTS сўзларнинг ҳақиқий ва аниқ вақтларини қайтарса, мавжуд субтитр ва монтаж текширувларидан ўтган ҳолда улардан фойдаланилсин. Амалдаги UZ йўли локал Whisper билан ишлайди: Whisper йўқ бўлса, TTS'дан олдин тўхтатиш керак. Рухсатсиз cloud STT ёки пуллик fallback йўқ. Аниқ вақтлар исботланмасдан тахмин қилинмасин.
-- Аввал синовлар: ўзбекча-хитойча аралаш нутқ, тўлиқ видео давомида табиийлик, сўзлар ва вақтлар мослиги. Тасдиқланган аудио сақлансин; STT хатоси учун қайта TTS қилинмасин. Бепул лимит ёки сифат муаммосида фақат шу тил/видео блоклансин; рус ва тожик иши давом этсин. Рухсатсиз пуллик модел ёки бошқа овозга ўтилмасин.
-- Рус ва тожик тилларининг амалдаги тасдиқланган овозлари, моделлари ва ишлаш йўли ўзгармасин. Ўзбек тилини қўшиш олдинги аудио ёки видеоларни қайта генерация қилишга сабаб бўлмасин.
+- **Тасдиқланган овоз (`2026-12-13`):** Эгаси аввалги Expert номзоди (`Confident Uzbek`, `44ad146afad04e4e99a7b98b8f97106f`) акцентини рад этиб, **Anvarjon №2** (`0725e335143c43bd8650b7d858c3badb`, OpenRouter Free `fish-audio/s3-pro:free`) овозини **барча 4 та формат** (`lesson`, `advertisement`, `series-part`, `expert`) учун тасдиқлади (`content/locales/uz/voice-profile.json` ва `content/locales/uz/expert-voice-profile.json` -> `status: "approved"`, `scripts/expert-voice.mjs` `uz` учун бир хил Fish Audio овозига рухсат беради).
+- **Харажат ва STT (`$0` API):** TTS учун OpenRouter Free, сўз вақтлари (`captions.vtt`) учун локал бепул `whisper-cli -l uz` (`whisper-large-v3-turbo`) ишлайди (`HSK AI` / `hskai.app` талаффузи, BPE апостроф ва ўзбекча-туркий/кирилл Whisper имло фарқлари `generate-voice-gemini.mjs`, `whisper-stt.mjs` ва `spoken-token-match.mjs` орқали ҳал қилинган). Агар локал Whisper ўрнатилмаган бўлса, тизим пуллик API га ўтмасдан TTS дан олдин тўхтайди.
+- **Рус ва тожик тиллари:** РУ ва ТЖ тасдиқланган овозлари, моделлари ва нашр тарихи ўзгартирилмаган.
 
 ## 4. Аккаунтлар ва платформалар
 
@@ -69,27 +70,18 @@
 
 **Асосий принцип:** Ўзбек тилини янги лойиҳа сифатида эмас, мавжуд HSK AI контент тизимининг табиий кенгайтмаси сифатида қўшиш. Ушбу режани амалга оширишда жорий main асосий ҳақиқат манбаи; техник ечимлар эскириб қолмаслиги учун бу ҳужжатда код, аниқ конфигурация, аккаунт идентификаторлари ёки қатъий модель версиялари белгиланмайди.
 
-## 8. Local sinovga topshirish (2026-12-10)
+## 8. Локал синов ва якуний ҳолат (2026-12-13)
 
-**Branch:** `integrate_uzbek_language` / PR #115. Avval `git status --short`, `git fetch origin`, branchning eng yangi commitini tekshiring. `requireFreshGitMain` main va joriy remote branch ancestor bo‘lishini talab qiladi; uni chetlab o‘tmang. Lokal testlar egasiga qoldirilgan; yangi API xarajati yoki nashr yo‘q.
+**Branch:** `uzbek-stage2-4` (`origin/main@201d46d8` билан синхрон).
 
-| Format | Source ID | Holat |
+| Format | Source ID | 2026-12-13 Ҳолати |
 |---|---|---|
-| 1 — lesson | `xiang-vs-yao-order-20261211` | UZ source + live-event track + cover; designated Anvarjon sample |
-| 2 — ad | `dictionary-search-menu-20261210` | UZ source + track + cover; real UZ dictionary capture REQUIRED |
-| 3 — series | `na-choice-platform-20261212` / `na-answer-platform-20261213` | Both UZ source + track + covers; no CTA; UZ scene gate required |
-| 4 — Expert | `expert-real-conversation` | UZ source + track + cover; designated Confident Uzbek candidate |
+| 1 — lesson | `xiang-vs-yao-order-20261211` | **Тайёр ва текширилди:** Anvarjon овози тасдиқланди (`voice-profile.json`), Instagram + TikTok MP4 ва `live-event-check --stills` ўтди |
+| 2 — ad | `dictionary-search-menu-20261210` | **Тайёр ва текширилди:** ҳақиқий UZ луғат экрани (`public/promo-captures/uz/hsk-dictionary-20261213.png`), Instagram + TikTok MP4 ва `--stills` ўтди |
+| 3 — series | `na-choice-platform-20261212` / `na-answer-platform-20261213` | Эгасининг `2026-12-13` кўрсатмасига биноан нашр вақти ўтиб кетгани сабаб рендер қилинмади (манба + track + cover мавжуд) |
+| 4 — Expert | `expert-real-conversation` | **Тайёр ва текширилди:** Anvarjon Expert овози тасдиқланди (`expert-voice-profile.json`), Instagram + TikTok MP4 ва `--stills` ўтди |
 
-**Lokal tartib:**
+### 8.1. Очиқ нашр йўллари ва қолган чегаралар (2026-12-13)
 
-1. `cd hsk-tu-vous`; dependency lock bo‘yicha `npm ci`; `command -v whisper-cli`, `ffmpeg -version`, `ffprobe -version`. Existing local Whisper model `whisper-large-v3-turbo` and OpenRouter Free credential setup bo‘yicha project runbook'ni o‘qing. Hech qachon key/tokenni logga chiqarmang. `npm run check:consistency`, `npm run lint`, `node --test scripts/uzbek-integration.test.mjs scripts/live-event-scenes.test.mjs scripts/live-event-plan.test.mjs` — local validation (not executed in preparation).
-2. Primary sample: `HSK_CONTENT_LANGUAGE=uz npm run content:draft -- xiang-vs-yao-order-20261211`. `node scripts/live-event-check.mjs xiang-vs-yao-order-20261211 --lang uz`. Use existing `approve_voice_model_for_sample` with `language:uz`, `confirmation:Tasdiqlayman`, `ttsModel:fish-audio/s3-pro:free`, `episodeId:xiang-vs-yao-order-20261211`, actual owner wording from this chat (owner retained Anvarjon and explicitly said local testing). Do not approve the full voice yet. Run `HSK_CONTENT_LANGUAGE=uz npm run content:voice -- xiang-vs-yao-order-20261211`; inspect preserved MP3/VTT, exact word alignment and Chinese pronunciation. Use existing `approve_voice_profile` only after exact MP3/VTT listening and hashes.
-3. Expert: keep `44ad146afad04e4e99a7b98b8f97106f` (Confident Uzbek); catalog language label mismatch requires capability and commercial rights verification for this exact voice, no paid fallback. Use `authorize_expert_voice_sample` only with actual exact capability evidence, computed config hash and owner wording, `language:uz`, `episodeId:expert-real-conversation`. `npm run content:make -- expert-real-conversation --language uz` prepares only the designated audition while pending; use `get_expert_voice_sample`, then exact `approve_expert_voice_sample` after owner listening and audio/caption hashes. Do not regenerate existing verified takes. Voice choice alone is not sample approval.
-4. Capture the genuine current Uzbek dictionary search/results from the real app (no Russian translation, fake UI, account secrets or private information). Old image and crop are explicitly blocked; update the two promo source capture records and the two live-event `screen` assets/crops together using actual image dimensions. Clear `limitations` only after inspection. Verify real @hskai.uz Instagram profile link and browser route; replace any old @hskai.app screenshots in the UZ CTA visual template with exact UZ captures where needed. UZ lesson live-event CTA uses neutral pointer guidance, not fake screens. No HSK DM claim.
-5. After exact primary/Expert approvals and capture verification, run `npm run content:make -- 2026-12-11 --language uz`, `npm run content:make -- 2026-12-10 --language uz`, `npm run content:make -- 2026-12-12 --language uz`, `npm run content:make -- 2026-12-13 --language uz`, `npm run content:make -- expert-real-conversation --language uz`. Inspect actual MP4/cover, safe band, cue timing, scene gate, pronunciation and export metadata. Use `node scripts/live-event-check.mjs <id> --lang uz --stills` after cue timeline exists. No upload or scheduling without separate exact preview approval; use existing `content:publish` and verified account receipt only. UZ Instagram/TikTok routes ready, other platforms disabled, default production remains RU/TJ.
-
-### 8.1. Remote va lokal ishlar chegarasi (2026-12-10)
-
-Remote: locale-aware authored-track CI, source/track hash validation, scene-gate validation, existing branding paths, exact Instagram/TikTok routing, conservative inbox draft logic. No media claims based on static CI.
-
-Local: genuine UZ dictionary screens under `public/promo-captures/uz/` and exact UZ platform-route screenshots under `public/cta/` (matching templates); verify current crops; Anvarjon and Confident Uzbek exact free capability/licensing and authorized full samples; local Whisper alignment; five real previews/cover files; exact owner approval before any actual post. Verify publication readback and comment/DM delivery separately. Default UZ/standing publication activation requires separate real acceptance and owner authorization. No paid fallback or fake UI. Official logos stay under `public/branding/`.
+- **Очиқ:** Барча 4 формат учун `--language uz` / `prepare_today_video` видео яратиш; `$0` Anvarjon TTS + локал Whisper `-l uz`; `@hskai.uz` Instagram (`6b1a511951d03445f9fe0cc4`) ва TikTok (`6b1a4b7460ecbd4e0e077dff`) учун эгаси тасдиқлаган preview ва Hafta Rejachisi (`content/weekly-autopilot.json#run.languages: ["ru", "tg", "uz"]`, `weeklyStandingApproval: true`, локал `hsk-hafta-rejachisi/sidecar.json`) орқали Zernio нашр йўллари (`zernio-uz:list_accounts` 2026-12-13 да `connected` / `isActive: true` тасдиқланди).
+- **Қолган чегара:** YouTube / Facebook / Threads учун алоҳида UZ аккаунтлар уланиши керак (`publication-destinations.json` да `account: null`); эски Oct/Nov промо режаларига тегмаслик учун `content/languages.json#defaultProductionLanguages` (`["ru", "tg"]`) сақланади, лекин Hafta Rejachisi (`content/weekly-autopilot.json#run.languages`) орқали `ru`, `tg`, `uz` уччаласи ҳам тўлиқ тайёрланади ва режаланади.

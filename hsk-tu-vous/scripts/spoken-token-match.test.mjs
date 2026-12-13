@@ -191,3 +191,36 @@ test("Tajik -ng spelled \"нг\" and a Hanzi alias heard as Hangul", () => {
   assert.equal(tg("и", "이"), true);
   assert.equal(tg("и", "장"), false);
 });
+
+test("Uzbek Whisper alignment handles c->ch orthography, merged Hanzi phrases, and re-split compounds", () => {
+  const readings = buildHanziReadings([
+    { hanzi: "我想喝茶", pinyin: "wǒ xiǎng hē chá" },
+    { hanzi: "一杯水", pinyin: "yì bēi shuǐ" },
+  ]);
+  const uz = createSpokenMatcher({ locale: "uz-UZ", readings });
+  assert.equal(uz("birinchisi", "Birincisi"), true);
+  assert.equal(uz("birinchisi", "ikkinchisi"), false);
+  assert.equal(uz("bilasiz-u", "bilasizu"), true);
+  assert.equal(uz("kitobga", "kitapke"), true);
+  assert.equal(uz("berayotganda", "beriyotkende"), true);
+  assert.equal(uz("yigirmata", "yigirmatta"), true);
+  assert.equal(uz("jumla", "cümlə"), true);
+  assert.equal(uz("keldi", "ketdi"), false);
+  const res = alignSpokenTokens(
+    [{ text: "birinchisi" }, { text: "我" }, { text: "想" }, { text: "喝" }, { text: "茶" }, { text: "nima" }, { text: "olishingizni" }, { text: "一" }, { text: "杯" }, { text: "水" }],
+    [
+      { text: "Birincisi", startMs: 100, endMs: 400 },
+      { text: "我想喝茶", startMs: 400, endMs: 900 },
+      { text: "Nimaolish", startMs: 900, endMs: 1200 },
+      { text: "ingizni", startMs: 1200, endMs: 1500 },
+      { text: "yibeishui", startMs: 1500, endMs: 2000 },
+    ],
+    uz,
+  );
+  assert.equal(res.failedAt, undefined);
+  assert.equal(res.aligned.length, 10);
+  assert.equal(res.aligned[1].sharedBy, 4);
+  assert.equal(res.aligned[5].startMs, 900);
+  assert.equal(res.aligned[5].endMs, 1500);
+  assert.equal(res.aligned[7].sharedBy, 3);
+});

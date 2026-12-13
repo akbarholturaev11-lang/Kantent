@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "deng-wait-book-20261220",
+  "language": "tg-TJ",
+  "lessonTextHash": "bf9e62a42ab78baf526f19c83320e8b3c1dd54101a5a85b0b59aaafaf694dfd9",
+  "cover": {
+    "kicker": "Силсила · Қисми 2",
+    "title": "МАРО ИНТИЗОР ШАВ!",
+    "hanzi": [
+      "等我一下"
+    ],
+    "mood": "green",
+    "stage": {
+      "type": "object",
+      "kind": "book",
+      "badge": "2 / 2"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Автобус",
+        "mood": "sky",
+        "headline": "Автобус наздик мешавад",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "left"
+            },
+            {
+              "id": "panda",
+              "slot": "right",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "sign",
+            "train"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "等我一下！",
+              "pinyin": "děng wǒ yíxià!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "аммо",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "халта",
+        "mood": "red",
+        "headline": "Дар халта туҳфа нест",
+        "caption": false,
+        "stage": {
+          "type": "swap",
+          "kind": "bag"
+        },
+        "steps": [
+          {
+            "cue": "туҳфа",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          },
+          {
+            "cue": "хоҳиш",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "等我一下",
+        "mood": "brand",
+        "headline": "等我一下！— Маро интизор шав!",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "等我一下！",
+          "pinyin": "děng wǒ yíxià!",
+          "meaning": "маҳз маро"
+        },
+        "steps": [
+          {
+            "cue": "интизор",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "等一下",
+        "mood": "blue",
+        "headline": "等一下 ва 等我一下",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "等一下",
+            "label": "каме интизор шав"
+          },
+          "right": {
+            "hanzi": "等我一下",
+            "label": "маҳз маро"
+          }
+        },
+        "steps": [
+          {
+            "cue": "каме",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "等我一下",
+            "set": {
+              "linked": true,
+              "glow": "right"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "маро",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Харгӯш",
+        "mood": "warm",
+        "headline": "Панда ба назди харак медавад",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "run",
+              "label": "Panda →"
+            },
+            {
+              "icon": "check",
+              "label": "OK"
+            },
+            {
+              "icon": "book",
+              "label": "书"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "ба",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "медавад",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Панда",
+        "mood": "green",
+        "headline": "Бо китоби туҳфагӣ меояд",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "correct"
+        },
+        "steps": [
+          {
+            "cue": "бармегардад",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "дафтарро",
+        "mood": "warm",
+        "headline": "Дафтарро бозмегардонад",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "correct"
+            }
+          ],
+          "items": [
+            "notebook",
+            "clock"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "китобро",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "автобус",
+            "set": {
+              "marks": {
+                "writer": "✓"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Ӯ",
+        "mood": "purple",
+        "headline": "Кадом туҳфаро бурд?",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "gift",
+          "state": "correct"
+        },
+        "steps": [
+          {
+            "cue": "бо",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "бурд",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "rabbit",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": []
+}

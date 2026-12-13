@@ -163,7 +163,10 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
   const routeConfig = readJson(path.join(root, "content", "publication-destinations.json"));
   const destinations = routeConfig.videoDestinations;
   const languagesConfig = readJson(path.join(root, "content", "languages.json"));
-  const languages = languagesConfig.defaultProductionLanguages ?? ["ru"];
+  const configuredWeekly = Array.isArray(autopilot.run?.languages) && autopilot.run.languages.length
+    ? autopilot.run.languages
+    : (languagesConfig.defaultProductionLanguages ?? ["ru"]);
+  const languages = configuredWeekly.filter((language) => Boolean(languagesConfig.languages?.[language]));
   const registry=readJson(path.join(root,"content","feedback","publications.json"));
   if(registry.schemaVersion!==1||!Array.isArray(registry.records))throw Error("Invalid weekly publication ledger; reconcile before planning");
   const ledger=registry.records;

@@ -34,7 +34,7 @@
     {
       "id": "hook",
       "kind": "hook",
-      "durationSec": 7,
+      "durationSec": 6,
       "headline": "Автобус ба истгоҳ мерасад",
       "narration": "Автобус наздик мешавад, аммо дар халта туҳфа нест. Панда хоҳиш мекунад: 等我一下！ Маро каме интизор шав!",
       "screenCaption": "Автобус ба истгоҳ мерасад",
@@ -85,7 +85,7 @@
     {
       "id": "answer",
       "kind": "answer",
-      "durationSec": 13,
+      "durationSec": 14,
       "headline": "Киро интизор шавем?",
       "narration": "等一下 — танҳо каме интизор шав. 等我一下 — маҳз маро интизор шав. Харгӯш сар меҷунбонад, Панда ба назди харак медавад.",
       "screenCaption": "Киро интизор шавем?",
@@ -101,7 +101,7 @@
           "meaning": "Каме интизор шав!"
         }
       ],
-      "captionStyleId": "highlight",
+      "captionStyleId": "pill",
       "motionBeats": [
         {
           "id": "answer-1",
@@ -245,7 +245,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "deng-wait-book-20261220",
-    "sourceHash": "7c8791c7db9b87b159108ddc1dbe80fa5e2a26a3d7d7c9092c32fdb18b8b5def",
+    "sourceHash": "8763c0e632e5326cc142aa207a09dbb1ea1fea0ebc24b04d5ce808d5942a953a",
     "authoredOn": "2026-12-13",
     "status": "draft"
   }

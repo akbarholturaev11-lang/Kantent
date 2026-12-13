@@ -189,7 +189,14 @@ test("weekPlan surfaces independent RU/TG readiness, STT routing, live-event cov
  assert.equal(sun.noCta,true);
  const proposalTargets=(plan.expert?.proposals??[]).flatMap(p=>p.targets??[]);
  assert.ok(proposalTargets.length>0);
- assert.ok(proposalTargets.every(t=>t.language==="ru"));
+ assert.ok(proposalTargets.every(t=>["ru","uz"].includes(t.language)));
+ assert.ok(proposalTargets.some(t=>t.language==="uz"));
+ assert.ok(plan.days[0].items[0].languages.uz);
+ assert.equal(plan.fourthFormat.uz.active,true);
+ const satUz=sat.languages.uz.targets.find(t=>t.platform==="instagram");
+ assert.equal(satUz.account,"@hskai.uz");
+ assert.equal(satUz.auto,true);
+ assert.equal(satUz.scheduledFor,"2026-12-12T19:00:00+08:00");
  const elapsed=weekPlan({weekStart:"2026-12-07",now:new Date("2026-12-14T00:00:00Z")});
  assert.equal((elapsed.expert?.proposals??[]).flatMap(p=>p.targets??[]).length,0,"elapsed dates never generate Expert proposals");
 });

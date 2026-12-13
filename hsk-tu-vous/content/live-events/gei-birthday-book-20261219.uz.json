@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "gei-birthday-book-20261219",
+  "language": "uz-UZ",
+  "lessonTextHash": "6d6d9391949985e799e2b5fd3992eb114fd0ccb78c325530e72f755d196dfe16",
+  "cover": {
+    "kicker": "Serial · 1-qism",
+    "title": "PAKETDA NIMA BOR?",
+    "hanzi": [
+      "给",
+      "一本书"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "gift",
+      "badge": "1 / 2"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Quyon",
+        "mood": "sky",
+        "headline": "Quyon avtobus kutyapti",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "left"
+            },
+            {
+              "id": "panda",
+              "slot": "right"
+            }
+          ],
+          "items": [
+            "sign"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "avtobus",
+            "set": {
+              "moods": {
+                "right": "talk"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "paketni",
+        "mood": "warm",
+        "headline": "Panda paketni uzatadi",
+        "caption": false,
+        "stage": {
+          "type": "swap",
+          "kind": "bag"
+        },
+        "steps": [
+          {
+            "cue": "uzatadi",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "我给你一本书",
+        "mood": "green",
+        "headline": "Senga kitob beryapman",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "我",
+            "给",
+            "你",
+            "一本书"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "bir",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "beryapman",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "给",
+        "mood": "blue",
+        "headline": "给 → kimga → nima",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "给 + 你 + 一本书",
+          "pinyin": "gěi nǐ yì běn shū",
+          "meaning": "oluvchi → narsa"
+        },
+        "steps": [
+          {
+            "cue": "avval",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "你",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Keyin",
+            "occurrence": 2,
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "一本书",
+        "mood": "warm",
+        "headline": "一本书 — bir kitob",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "一",
+            "本",
+            "书"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "bir",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Quyon",
+        "mood": "green",
+        "headline": "Quyon paketni oladi",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bag",
+          "state": "info"
+        },
+        "steps": [
+          {
+            "cue": "oladi",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "rabbit",
+          "mood": "talk"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Quyon",
+        "mood": "red",
+        "headline": "Ichida daftar bor ekan!",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "writer",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "uy",
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "daftar",
+            "set": {
+              "marks": {
+                "writer": "!"
+              },
+              "moods": {
+                "writer": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Sovg‘a",
+        "mood": "dark",
+        "headline": "Sovg‘a kitob o‘rindiqda qoldi",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "gift",
+          "state": "wrong"
+        },
+        "steps": [
+          {
+            "cue": "o‘rindiqda",
+            "set": {
+              "state": "wrong"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "esa",
+            "occurrence": 2,
+            "set": {
+              "pulse": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Panda",
+        "mood": "purple",
+        "headline": "Panda sovg‘ani almashtiradimi?",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "wrong"
+        },
+        "steps": [
+          {
+            "cue": "ulguradimi",
+            "set": {
+              "state": "info"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ]
+  },
+  "cta": []
+}
