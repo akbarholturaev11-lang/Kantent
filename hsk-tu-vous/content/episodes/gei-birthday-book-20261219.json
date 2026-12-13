@@ -1,0 +1,250 @@
+{
+  "id": "gei-birthday-book-20261219",
+  "date": "2026-12-19",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Книга на день рождения: не тот подарок",
+  "level": "HSK 2",
+  "topic": "给 + получатель + предмет",
+  "durationTargetSec": 38,
+  "caption": "给 — сначала кому, потом что. Но что оказалось в пакете?",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "ru-gemini-kore-v1",
+  "learningFacts": [
+    "Когда 给 — глагол «давать», за ним можно поставить получателя и затем предмет: 我给你一本书。"
+  ],
+  "examples": [
+    "我给你一本书。 wǒ gěi nǐ yì běn shū. — Я даю тебе книгу.",
+    "给你 gěi nǐ — дать тебе",
+    "一本书 yì běn shū — одна книга"
+  ],
+  "learningFactSources": [
+    {
+      "title": "WordSwing HSK Grammar — Giving and telling: 给, 叫",
+      "url": "https://hsk.wordswing.com/grammar/gei-double-object/",
+      "checkedAt": "2026-12-13",
+      "supports": "给 as a double-object verb: recipient before thing; exact example 我给你一本书."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 7,
+      "headline": "Успеть вручить подарок",
+      "narration": "Кролик ждёт автобус. Панда протягивает пакет: 我给你一本书。 Я даю тебе книгу.",
+      "screenCaption": "Успеть вручить подарок",
+      "cards": [
+        {
+          "hanzi": "我给你一本书。",
+          "pinyin": "wǒ gěi nǐ yì běn shū.",
+          "meaning": "Я даю тебе книгу."
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "Кролик ждёт автобус",
+          "explains": "Показать выбор: отдать подарок сейчас или позже; Панда приближается с пакетом.",
+          "visual": {
+            "title": "Успеть вручить подарок",
+            "hanzi": "我给你一本书。",
+            "pinyin": "wǒ gěi nǐ yì běn shū.",
+            "meaning": "Я даю тебе книгу.",
+            "choices": [
+              "Сейчас",
+              "Позже"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "我给你一本书",
+          "explains": "Выделить передачу книги адресату сейчас.",
+          "visual": {
+            "title": "Успеть вручить подарок",
+            "hanzi": "我给你一本书。",
+            "pinyin": "wǒ gěi nǐ yì běn shū.",
+            "meaning": "Я даю тебе книгу.",
+            "choices": [
+              "Сейчас",
+              "Позже"
+            ],
+            "selected": "Сейчас"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 13,
+      "headline": "Сначала кому, потом что",
+      "narration": "После 给 сначала получатель: 你 — тебе. Затем предмет: 一本书 — одна книга. Кролик принимает пакет.",
+      "screenCaption": "Сначала кому, потом что",
+      "cards": [
+        {
+          "hanzi": "我给你一本书。",
+          "pinyin": "wǒ gěi nǐ yì běn shū.",
+          "meaning": "Я даю тебе книгу."
+        },
+        {
+          "hanzi": "给你",
+          "pinyin": "gěi nǐ",
+          "meaning": "дать тебе"
+        },
+        {
+          "hanzi": "一本书",
+          "pinyin": "yì běn shū",
+          "meaning": "одна книга"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "你 — тебе",
+          "explains": "Выделить получателя, Кролика.",
+          "visual": {
+            "title": "Сначала кому, потом что",
+            "hanzi": "给你",
+            "pinyin": "gěi nǐ",
+            "meaning": "дать тебе",
+            "choices": [
+              "你",
+              "一本书"
+            ],
+            "selected": "你"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "一本书 — одна книга",
+          "explains": "Выделить предмет передачи.",
+          "visual": {
+            "title": "Сначала кому, потом что",
+            "hanzi": "一本书",
+            "pinyin": "yì běn shū",
+            "meaning": "одна книга",
+            "choices": [
+              "你",
+              "一本书"
+            ],
+            "selected": "一本书"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 13,
+      "headline": "В пакете не та книга",
+      "narration": "Кролик открывает пакет: там тетрадь с домашней работой! Подарочная книга осталась на скамейке, а автобус уже подъезжает. Успеет ли Панда заменить подарок?",
+      "screenCaption": "В пакете не та книга",
+      "cards": [
+        {
+          "hanzi": "我给你一本书。",
+          "pinyin": "wǒ gěi nǐ yì běn shū.",
+          "meaning": "Я даю тебе книгу."
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "тетрадь с домашней работой",
+          "explains": "Открыть условный пакет и показать неожиданную тетрадь, не книгу-подарок.",
+          "visual": {
+            "title": "В пакете не та книга",
+            "hanzi": "我给你一本书。",
+            "pinyin": "wǒ gěi nǐ yì běn shū.",
+            "meaning": "Я даю тебе книгу.",
+            "choices": [
+              "Подарочная книга",
+              "Тетрадь"
+            ],
+            "selected": "Тетрадь"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "автобус уже подъезжает",
+          "explains": "Показать две конкретные альтернативы: добежать до скамейки или остаться у автобуса, не раскрывать исход.",
+          "visual": {
+            "title": "В пакете не та книга",
+            "hanzi": "我给你一本书。",
+            "pinyin": "wǒ gěi nǐ yì běn shū.",
+            "meaning": "Я даю тебе книгу.",
+            "choices": [
+              "Скамейка",
+              "Автобус"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "gei-birthday-book-20261219-ru-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Конкретная задача у остановки и ранняя реплика создают понятный повод следить за решением.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-13"
+  },
+  "audienceProblem": "Ученик не знает, как сказать, кому даёт предмет.",
+  "learningOutcome": "Сказать «я даю тебе книгу» с правильным порядком слов.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Автобусная остановка и скамейка",
+      "learnerGoal": "Вручить книгу до отъезда",
+      "obstacle": "Перепутанные пакеты и прибытие автобуса"
+    },
+    "selectionReason": "Миссия с реальным для вымышленного героя препятствием; полезная фраза помогает действовать, а исход раскрывается в паре.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Я даю тебе книгу."
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mission-obstacle",
+      "premise": "Панда хочет вручить Кролику книгу на день рождения у автобусной остановки.",
+      "stakes": "Кролик скоро уезжает, а Панда случайно принёс пакет с тетрадью вместо подарочной книги.",
+      "unresolvedQuestion": "Успеет ли Панда заменить подарок до отъезда автобуса?",
+      "payoffPlan": "Кролик соглашается немного подождать; Панда возвращается к скамейке, меняет тетрадь на книгу, Кролик получает подарок и садится в автобус.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Кролик ждёт автобус"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "Кролик принимает пакет"
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "Успеет ли Панда заменить подарок?"
+      }
+    }
+  }
+}

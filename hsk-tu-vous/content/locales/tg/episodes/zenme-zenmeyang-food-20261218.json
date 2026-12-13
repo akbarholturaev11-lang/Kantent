@@ -1,0 +1,253 @@
+{
+  "id": "zenme-zenmeyang-food-20261218",
+  "date": "2026-12-18",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Чӣ тавр мепазанд ё чӣ хел аст: 怎么 ва 怎么样",
+  "level": "HSK 2",
+  "topic": "Савол дар бораи тарзи амал ва баҳогузорӣ",
+  "durationTargetSec": 38,
+  "caption": "怎么 + амал — тарз. 怎么样 — баҳогузорӣ дар ин мисолҳо.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "Дар ин сохторҳо 怎么 пеш аз феъл дар бораи тарзи амал, 怎么样 баъд аз мавзӯъ дар бораи ҳолат ё баҳогузорӣ мепурсад."
+  ],
+  "examples": [
+    "这个菜怎么做？ zhè ge cài zěnme zuò? — Ин таомро чӣ тавр мепазанд?",
+    "这个菜怎么样？ zhè ge cài zěnmeyàng? — Ин таом чӣ хел аст?",
+    "你怎么学汉语？ nǐ zěnme xué Hànyǔ? — Ту забони чиниро чӣ тавр меомӯзӣ?",
+    "你的汉语课怎么样？ nǐ de Hànyǔ kè zěnmeyàng? — Дарси забони чиниат чӣ хел аст?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "GoChinese — 怎么样",
+      "url": "https://gochinese.ru/en/grammar/rule-137/",
+      "checkedAt": "2026-12-13",
+      "supports": "怎么样 asks about a state, quality or opinion; compare the manner question 怎么 before a verb."
+    },
+    {
+      "title": "WordSwing HSK Grammar — 怎么样",
+      "url": "https://hsk.wordswing.com/grammar/zenmeyang/",
+      "checkedAt": "2026-12-13",
+      "supports": "怎么样 can ask how something is; the episode uses a topic followed by 怎么样."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 7,
+      "headline": "Ҳар ду «чӣ хел», аммо маъно дигар",
+      "narration": "Дар луғат ду «чӣ хел» ҳаст: 怎么 — бо кадом тарз, 怎么样 — чӣ гуна аст.",
+      "screenCaption": "Ҳар ду «чӣ хел», аммо маъно дигар",
+      "cards": [
+        {
+          "hanzi": "这个菜怎么做？",
+          "pinyin": "zhè ge cài zěnme zuò?",
+          "meaning": "Ин таомро чӣ тавр мепазанд?"
+        },
+        {
+          "hanzi": "这个菜怎么样？",
+          "pinyin": "zhè ge cài zěnmeyàng?",
+          "meaning": "Ин таом чӣ хел аст?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "怎么 — бо кадом тарз",
+          "explains": "Савол дар бораи тарзи амалро нишон додан.",
+          "visual": {
+            "title": "Ҳар ду «чӣ хел», аммо маъно дигар",
+            "hanzi": "这个菜怎么做？",
+            "pinyin": "zhè ge cài zěnme zuò?",
+            "meaning": "Ин таомро чӣ тавр мепазанд?",
+            "choices": [
+              "这个菜怎么做？",
+              "这个菜怎么样？"
+            ],
+            "selected": "这个菜怎么做？"
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "怎么样 — чӣ гуна аст",
+          "explains": "Савол дар бораи баҳогузориро ҷудо кардан.",
+          "visual": {
+            "title": "Ҳар ду «чӣ хел», аммо маъно дигар",
+            "hanzi": "这个菜怎么样？",
+            "pinyin": "zhè ge cài zěnmeyàng?",
+            "meaning": "Ин таом чӣ хел аст?",
+            "choices": [
+              "这个菜怎么做？",
+              "这个菜怎么样？"
+            ],
+            "selected": "这个菜怎么样？"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 13,
+      "headline": "Тарзи пухтан ё фикр?",
+      "narration": "Тарзи пухтанро донистан мехоҳӣ? 这个菜怎么做？ Фикр дар бораи таомро донистан мехоҳӣ? 这个菜怎么样？",
+      "screenCaption": "Тарзи пухтан ё фикр?",
+      "cards": [
+        {
+          "hanzi": "这个菜怎么做？",
+          "pinyin": "zhè ge cài zěnme zuò?",
+          "meaning": "Ин таомро чӣ тавр мепазанд?"
+        },
+        {
+          "hanzi": "这个菜怎么样？",
+          "pinyin": "zhè ge cài zěnmeyàng?",
+          "meaning": "Ин таом чӣ хел аст?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "这个菜怎么做？",
+          "explains": "Савол дар бораи тарзи амалро нишон додан.",
+          "visual": {
+            "title": "Тарзи пухтан ё фикр?",
+            "hanzi": "这个菜怎么做？",
+            "pinyin": "zhè ge cài zěnme zuò?",
+            "meaning": "Ин таомро чӣ тавр мепазанд?",
+            "choices": [
+              "这个菜怎么做？",
+              "这个菜怎么样？"
+            ],
+            "selected": "这个菜怎么做？"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "这个菜怎么样？",
+          "explains": "Савол дар бораи баҳогузориро ҷудо кардан.",
+          "visual": {
+            "title": "Тарзи пухтан ё фикр?",
+            "hanzi": "这个菜怎么样？",
+            "pinyin": "zhè ge cài zěnmeyàng?",
+            "meaning": "Ин таом чӣ хел аст?",
+            "choices": [
+              "这个菜怎么做？",
+              "这个菜怎么样？"
+            ],
+            "selected": "这个菜怎么样？"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 13,
+      "headline": "Қоидаро дар зиндагӣ истифода бар",
+      "narration": "Дар бораи тарзи омӯзиш пурс: 你怎么学汉语？ Дар бораи таассурот аз дарс: 你的汉语课怎么样？",
+      "screenCaption": "Қоидаро дар зиндагӣ истифода бар",
+      "cards": [
+        {
+          "hanzi": "你怎么学汉语？",
+          "pinyin": "nǐ zěnme xué Hànyǔ?",
+          "meaning": "Ту забони чиниро чӣ тавр меомӯзӣ?"
+        },
+        {
+          "hanzi": "你的汉语课怎么样？",
+          "pinyin": "nǐ de Hànyǔ kè zěnmeyàng?",
+          "meaning": "Дарси забони чиниат чӣ хел аст?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "你怎么学汉语？",
+          "explains": "Савол дар бораи тарзи амалро нишон додан.",
+          "visual": {
+            "title": "Қоидаро дар зиндагӣ истифода бар",
+            "hanzi": "你怎么学汉语？",
+            "pinyin": "nǐ zěnme xué Hànyǔ?",
+            "meaning": "Ту забони чиниро чӣ тавр меомӯзӣ?",
+            "choices": [
+              "你怎么学汉语？",
+              "你的汉语课怎么样？"
+            ],
+            "selected": "你怎么学汉语？"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "你的汉语课怎么样？",
+          "explains": "Савол дар бораи баҳогузориро ҷудо кардан.",
+          "visual": {
+            "title": "Қоидаро дар зиндагӣ истифода бар",
+            "hanzi": "你的汉语课怎么样？",
+            "pinyin": "nǐ de Hànyǔ kè zěnmeyàng?",
+            "meaning": "Дарси забони чиниат чӣ хел аст?",
+            "choices": [
+              "你怎么学汉语？",
+              "你的汉语课怎么样？"
+            ],
+            "selected": "你的汉语课怎么样？"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "zenme-zenmeyang-food-20261218-tg-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "textbook-vs-reality",
+    "hypothesis": "Муқоисаи тарҷумаи монанд ва ду саволи воқеӣ диққатро нигоҳ медорад.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-13"
+  },
+  "audienceProblem": "Савол дар бораи тарзи пухтан ва таассуротро омехта мекунад.",
+  "learningOutcome": "Тарзи амал ва баҳогузориро дар ду сохтор фарқ кунад.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Суҳбат дар бораи таом",
+      "learnerGoal": "Тарзи пухтан ё маззаро пурсидан",
+      "obstacle": "Тарҷумаи монанди «чӣ хел»"
+    },
+    "selectionReason": "Ду савол дар як вазъият фарқи дақиқро бе қоидаи мутлақи нодуруст нишон медиҳад.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "怎么样 — чӣ гуна аст"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "zenme-zenmeyang-food-20261218",
+    "sourceHash": "6997d5df41e6c5c98a87de6bc17e3ac286637623a0cb3881e67e5fd0fb6a6f46",
+    "authoredOn": "2026-12-13",
+    "status": "draft"
+  }
+}

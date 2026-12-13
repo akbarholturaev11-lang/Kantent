@@ -892,6 +892,41 @@
       "promoFile": "promos/read-friend-message-hanzi-20261217.json",
       "topic": "Распознавание иероглифов: прочитать сообщение друга",
       "planningNote": "Distinct verified recognition benefit; genuine capture visually inspected 2026-12-13, neutral crop and current app code verified. CTA-free live-event source."
+    },
+    {
+      "date": "2026-12-18",
+      "id": "zenme-zenmeyang-food-20261218",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/zenme-zenmeyang-food-20261218.json",
+      "discoveryFormatId": "textbook-vs-reality",
+      "planningNote": "CTA-free RU/TG source, exact frozen family, practical question contrast, live-event dated policy."
+    },
+    {
+      "date": "2026-12-19",
+      "id": "gei-birthday-book-20261219",
+      "status": "planned",
+      "contentType": "series-part",
+      "episodeFile": "episodes/gei-birthday-book-20261219.json",
+      "series": {
+        "id": "birthday-book-bus-20261219",
+        "part": 1,
+        "totalParts": 2
+      },
+      "planningNote": "CTA-free paired RU/TG live-event source. Mission-obstacle exploration: selected birthday gift delivery over cafe order mix-up (social comedy) and lost umbrella choice (choice consequence); concrete wrong-package reversal and earned payoff. No media or approval."
+    },
+    {
+      "date": "2026-12-20",
+      "id": "deng-wait-book-20261220",
+      "status": "planned",
+      "contentType": "series-part",
+      "episodeFile": "episodes/deng-wait-book-20261220.json",
+      "series": {
+        "id": "birthday-book-bus-20261219",
+        "part": 2,
+        "totalParts": 2
+      },
+      "planningNote": "CTA-free paired RU/TG live-event source. Mission-obstacle exploration: selected birthday gift delivery over cafe order mix-up (social comedy) and lost umbrella choice (choice consequence); concrete wrong-package reversal and earned payoff. No media or approval."
     }
   ],
   "planningBuffer": {

@@ -1,0 +1,252 @@
+{
+  "id": "deng-wait-book-20261220",
+  "date": "2026-12-20",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Маро каме интизор шав: туҳфа пеш аз рафтан",
+  "level": "HSK 2",
+  "topic": "等我一下 — хоҳиши каме интизор шудан",
+  "durationTargetSec": 38,
+  "caption": "等我一下 — маро каме интизор шав. Оё Панда расид?",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "等一下 маънои «каме интизор шав» ва 等我一下 маънои «маро каме интизор шав»-ро дорад; 一下 кӯтоҳии амалро нишон медиҳад."
+  ],
+  "examples": [
+    "等我一下！ děng wǒ yíxià! — Маро каме интизор шав!",
+    "等一下！ děng yíxià! — Каме интизор шав!"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MAMA Mandarin — How to Say Wait a Moment in Mandarin",
+      "url": "https://learn.mamamandarin.com/blog/how-to-say-wait-a-moment-in-mandarin",
+      "checkedAt": "2026-12-13",
+      "supports": "等一下 means wait a moment; 等我一下 specifically means wait for me a moment."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 7,
+      "headline": "Автобус ба истгоҳ мерасад",
+      "narration": "Автобус наздик мешавад, аммо дар халта туҳфа нест. Панда хоҳиш мекунад: 等我一下！ Маро каме интизор шав!",
+      "screenCaption": "Автобус ба истгоҳ мерасад",
+      "cards": [
+        {
+          "hanzi": "等我一下！",
+          "pinyin": "děng wǒ yíxià!",
+          "meaning": "Маро каме интизор шав!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "Автобус наздик мешавад",
+          "explains": "Интихоби Харгӯшро нишон деҳ: рафтан ё интизор шудан.",
+          "visual": {
+            "title": "Автобус ба истгоҳ мерасад",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Маро каме интизор шав!",
+            "choices": [
+              "Рафтан",
+              "Интизор шудан"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "等我一下",
+          "explains": "Хоҳиши Пандаро нишон деҳ: интизор шав.",
+          "visual": {
+            "title": "Автобус ба истгоҳ мерасад",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Маро каме интизор шав!",
+            "choices": [
+              "Рафтан",
+              "Интизор шудан"
+            ],
+            "selected": "Интизор шудан"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 13,
+      "headline": "Киро интизор шавем?",
+      "narration": "等一下 — танҳо каме интизор шав. 等我一下 — маҳз маро интизор шав. Харгӯш сар меҷунбонад, Панда ба назди харак медавад.",
+      "screenCaption": "Киро интизор шавем?",
+      "cards": [
+        {
+          "hanzi": "等我一下！",
+          "pinyin": "děng wǒ yíxià!",
+          "meaning": "Маро каме интизор шав!"
+        },
+        {
+          "hanzi": "等一下！",
+          "pinyin": "děng yíxià!",
+          "meaning": "Каме интизор шав!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "等一下 — танҳо",
+          "explains": "Хоҳиши интизор шудан бе номи шахсро ҷудо кун.",
+          "visual": {
+            "title": "Киро интизор шавем?",
+            "hanzi": "等一下！",
+            "pinyin": "děng yíxià!",
+            "meaning": "Каме интизор шав!",
+            "choices": [
+              "等一下",
+              "等我一下"
+            ],
+            "selected": "等一下"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "маҳз маро интизор шав",
+          "explains": "我-ро ҷудо кун: Панда хоҳиш мекунад, ки ӯро интизор шаванд.",
+          "visual": {
+            "title": "Киро интизор шавем?",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Маро каме интизор шав!",
+            "choices": [
+              "等一下",
+              "等我一下"
+            ],
+            "selected": "等我一下"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 13,
+      "headline": "Туҳфаи ҳақиқӣ",
+      "narration": "Панда бо китоби туҳфагӣ бармегардад ва дафтарро мегирад. Харгӯш китобро гирифта, ба автобус савор шуд. Ӯ кадом туҳфаро бо худ бурд?",
+      "screenCaption": "Туҳфаи ҳақиқӣ",
+      "cards": [
+        {
+          "hanzi": "等我一下！",
+          "pinyin": "děng wǒ yíxià!",
+          "meaning": "Маро каме интизор шав!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "бо китоби туҳфагӣ бармегардад",
+          "explains": "Иваз кардани дафтар ба китобро нишон деҳ.",
+          "visual": {
+            "title": "Туҳфаи ҳақиқӣ",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Маро каме интизор шав!",
+            "choices": [
+              "Дафтар",
+              "Китоби туҳфагӣ"
+            ],
+            "selected": "Китоби туҳфагӣ"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "ба автобус савор шуд",
+          "explains": "Харгӯш бо китоб дар автобус, Панда бо дафтар дар истгоҳ: мақсад иҷро шуд.",
+          "visual": {
+            "title": "Туҳфаи ҳақиқӣ",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Маро каме интизор шав!",
+            "choices": [
+              "Автобус",
+              "Харак"
+            ],
+            "selected": "Автобус"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "deng-wait-book-20261220-tg-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Вазъияти мушаххас дар истгоҳ ва ҷумлаи аввал барои пайгирии натиҷа сабаб медиҳанд.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-13"
+  },
+  "audienceProblem": "Намедонад чӣ тавр аз касе каме интизор шуданро хоҳиш кунад.",
+  "learningOutcome": "Бо 等我一下 ва 等一下 хоҳиши интизор шуданро баён кунад.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Истгоҳи автобус ва харак",
+      "learnerGoal": "Пеш аз рафтан китобро додан",
+      "obstacle": "Халтаҳои омехташуда ва омадани автобус"
+    },
+    "selectionReason": "Мақсади қаҳрамони тахайюлӣ бо монеаи мушаххас; ибораи муфид барои амал кумак мекунад ва натиҷа дар ду қисм ошкор мешавад.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Маро каме интизор шав!"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mission-obstacle",
+      "premise": "Панда мехоҳад назди истгоҳ ба Харгӯш барои зодрӯз китоб диҳад.",
+      "stakes": "Харгӯш ба зудӣ меравад, аммо Панда тасодуфан ба ҷои китоби туҳфагӣ халтаи дафтарро овардааст.",
+      "unresolvedQuestion": "Оё Панда пеш аз рафтани автобус туҳфаро иваз карда мерасад?",
+      "payoffPlan": "Харгӯш розӣ мешавад каме интизор шавад; Панда ба назди харак бармегардад, дафтарро ба китоб иваз мекунад ва Харгӯш туҳфаро гирифта ба автобус савор мешавад.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Автобус наздик мешавад"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "Панда ба назди харак медавад"
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "Харгӯш китобро гирифта, ба автобус савор шуд."
+      }
+    }
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "deng-wait-book-20261220",
+    "sourceHash": "6dea00a8253dab770d633b8a44b944137e1a16ba5f42c55afd8d9ffc6297946c",
+    "authoredOn": "2026-12-13",
+    "status": "draft"
+  }
+}
