@@ -883,6 +883,15 @@
       "episodeFile": "episodes/cong-dao-route-20261216.json",
       "discoveryFormatId": "visual-contrast",
       "planningNote": "CTA-free RU/TG source, exact frozen family, new spatial grammar topic and validated route drawings. No live-event track, voice or media approval."
+    },
+    {
+      "date": "2026-12-17",
+      "id": "read-friend-message-hanzi-20261217",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/read-friend-message-hanzi-20261217.json",
+      "topic": "Распознавание иероглифов: прочитать сообщение друга",
+      "planningNote": "Distinct verified recognition benefit; genuine capture visually inspected 2026-12-13, neutral crop and current app code verified. CTA-free live-event source."
     }
   ],
   "planningBuffer": {
