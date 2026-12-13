@@ -570,6 +570,10 @@
       }
     }
   },
+  "sourcePolicy": {
+    "ctaFreeFromDate": "2026-10-09",
+    "description": "Canonical lessons on or after this date must exclude CTA and registration. Assemble from platformVariants at working-copy creation. Legacy source snapshots before this date are preserved."
+  },
   "localization": {
     "source": "content/cta-lab.json",
     "sourceHash": "c0042517dbbc4eb1c19403e3d69bd5c6f28a3b43d04efd9c04e223a0c3b72b5b",
