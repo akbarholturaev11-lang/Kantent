@@ -892,6 +892,15 @@
       "promoFile": "promos/read-friend-message-hanzi-20261217.json",
       "topic": "Распознавание иероглифов: прочитать сообщение друга",
       "planningNote": "Distinct verified recognition benefit; genuine capture visually inspected 2026-12-13, neutral crop and current app code verified. CTA-free live-event source."
+    },
+    {
+      "date": "2026-12-18",
+      "id": "zenme-zenmeyang-food-20261218",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/zenme-zenmeyang-food-20261218.json",
+      "discoveryFormatId": "textbook-vs-reality",
+      "planningNote": "CTA-free RU/TG source, exact frozen family, practical question contrast, live-event dated policy."
     }
   ],
   "planningBuffer": {
