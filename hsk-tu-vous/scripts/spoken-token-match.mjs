@@ -23,7 +23,7 @@
 const TAJIK_FOLD = [["ӣ", "и"], ["ӯ", "у"]];
 const UZBEK_APOSTROPHE = /['‘’ʻʼʹ`]/gu;
 const UZBEK_CYR_TO_LAT = [
-  ["ў", "o"], ["ғ", "g"], ["ш", "sh"], ["ч", "ch"], ["ё", "yo"], ["ю", "yu"], ["я", "ya"], ["ц", "s"], ["ң", "ng"],
+  ["дж", "j"], ["ў", "o"], ["ғ", "g"], ["ш", "sh"], ["ч", "ch"], ["ё", "yo"], ["ю", "yu"], ["я", "ya"], ["ц", "s"], ["ң", "ng"],
   ["а", "a"], ["б", "b"], ["в", "v"], ["г", "g"], ["д", "d"], ["е", "e"], ["ж", "j"], ["з", "z"],
   ["и", "i"], ["і", "i"], ["ы", "i"], ["й", "y"], ["к", "k"], ["қ", "q"], ["л", "l"], ["м", "m"], ["н", "n"], ["о", "o"],
   ["ө", "o"], ["п", "p"], ["р", "r"], ["с", "s"], ["т", "t"], ["у", "u"], ["ұ", "u"], ["ү", "u"],
@@ -67,6 +67,7 @@ export function uzbekSpellingFold(text) {
 
 function uzbekVoicedSkeleton(word) {
   const folded = uzbekSpellingFold(word)
+    .replace(/(?<=[ao])u(?=[ao])/gu, "v")
     .replace(/^bolm/u, "bom")
     .replace(/nl/gu, "l")
     .replace(/([ou])v(?=[bcdfghjklmnpqrstvwxz])/gu, "$1")
@@ -93,9 +94,19 @@ function uzbekConsonantMatch(expected, heard) {
   if (a === b) return true;
   const ca = a.replace(/[aeiouy]/gu, "");
   const cb = b.replace(/[aeiouy]/gu, "");
-  if (ca.length < 2 || ca !== cb) return false;
-  const isVowel = (ch) => /[aeiouy]/u.test(ch);
-  return isVowel(a[0]) === isVowel(b[0]) && (isVowel(a[0]) || a[0] === b[0]);
+  if (ca.length >= 2 && ca === cb) {
+    const isVowel = (ch) => /[aeiouy]/u.test(ch);
+    if (isVowel(a[0]) === isVowel(b[0]) && (isVowel(a[0]) || a[0] === b[0])) return true;
+  }
+  // Loanwords with Uzbek "ts" (e.g. "retsept") are often transcribed by Whisper
+  // as Cyrillic "ц" (folded to "s") or Latin soft "c" ("Recipt" / "Recept").
+  const rawExp = foldLocaleToken(expected, "uz-UZ");
+  if (rawExp.includes("ts")) {
+    const expSoft = rawExp.replace(/ts/gu, "s");
+    const heardSoft = foldLocaleToken(heard, "uz-UZ").replace(/c(?=[ei])/gu, "s");
+    if (expSoft !== rawExp) return uzbekConsonantMatch(expSoft, heardSoft);
+  }
+  return false;
 }
 
 // Cyrillic renderings of one syllable differ in soft signs, э/е and the
@@ -287,6 +298,8 @@ export function createSpokenMatcher({ locale, readings = new Map() }) {
       if (uzA === uzB) return true;
       if (uzbekConsonantMatch(expected, heard)) return true;
       if ((uzA === "ai" && /^(?:ey|eyi)ay$/u.test(uzB)) || (uzA === "aini" && /^(?:ey|eyi)ayni$/u.test(uzB))) return true;
+      if (uzA === "hsk" && /^(?:eych|ech|ich)eske[yi]?$/u.test(uzB)) return true;
+      if (foldLocaleToken(expected, "uz-UZ") === "voice" && uzB === "voys") return true;
       // Spoken Uzbek geminate assimilation in the unified CTA ("tashlab beraman" -> "tashla beraman").
       if (uzA === "tashlab" && uzB === "tashla") return true;
       // Same unstressed vowel-shift rule used by gemini-word-recovery.mjs#timedNearMiss

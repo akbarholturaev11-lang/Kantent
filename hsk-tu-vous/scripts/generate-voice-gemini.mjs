@@ -17,7 +17,7 @@ import { offsetAnnotations, parseSilences, planSttWindows, windowsTouching } fro
 import { resolveVoiceTranscriptionTransport, transcribeWithWhisper, whisperLanguageCode } from "./whisper-stt.mjs";
 import { redactCredentials, requireGeminiKeySlots, withGeminiKeyFailover } from "./video-credentials.mjs";
 import {
-  resolveVoiceApi, requireOpenRouterKey, synthesizeOpenRouterWav,
+  resolveVoiceApi, requireOpenRouterKey, synthesizeOpenRouterWav, FISH_AUDIO_FREE_TTS_MODELS,
   transcribeOpenRouter, transcribeUntilAligned, TranscriptionResponseError, openRouterLanguage,
   OPENROUTER_TTS_MAX_ATTEMPTS, STT_ATTEMPTS_PER_RUN,
 } from "./openrouter-voice.mjs";
@@ -807,6 +807,9 @@ function openRouterKeyFor(config) {
 }
 
 function synthesizeWithOpenRouter(config, text) {
+  const speed = voiceProfile.locale === "uz-UZ" && FISH_AUDIO_FREE_TTS_MODELS.has(config.ttsModel)
+    ? 1.12
+    : undefined;
   return synthesizeOpenRouterWav({
     apiKey: openRouterKeyFor(config),
     model: config.ttsModel,
@@ -815,15 +818,28 @@ function synthesizeWithOpenRouter(config, text) {
     style: config.style,
     sampleRateHz: config.sampleRateHz,
     channels: config.channels,
+    speed,
     onAttempt: () => { config.ttsRequestCount += 1; },
   });
 }
 
+function formatRussianFishTtsPronunciation(text) {
+  return String(text ?? "")
+    .replace(/[\u0300\u0301]/gu, "")
+    .replace(/\bhskai\.app\b/giu, "эйч-эс-кей эй-ай точка эпп")
+    .replace(/\bHSK\s*AI\b/gu, "Эйч-Эс-Кей Эй-Ай")
+    .replace(/\bAI\s+Voice\b/gu, "Эй-Ай Войс")
+    .replace(/\bHSK\b/gu, "Эйч-Эс-Кей")
+    .replace(/\bAI\b/gu, "Эй-Ай");
+}
+
 function formatUzbekTtsPronunciation(text) {
   return String(text ?? "")
-    .replace(/\bhskai\.app\b/giu, "eych es key ey ay nuqta app")
-    .replace(/\bHSK\s*AI\b/gu, "Eych Es Key, Ey Ay")
-    .replace(/\bAI\b/gu, "Ey Ay");
+    .replace(/\bhskai\.app\b/giu, "eych-es-key ey-ay nuqta app")
+    .replace(/\bHSK\s*AI\b/gu, "eych-es-key ey-ay")
+    .replace(/\bAI\s+Voice\b/gu, "ey-ay voys")
+    .replace(/\bHSK\b/gu, "eych-es-key")
+    .replace(/\bAI\b/gu, "ey-ay");
 }
 
 function formatUzbekWhisperPrompt(text) {
@@ -831,8 +847,9 @@ function formatUzbekWhisperPrompt(text) {
 }
 
 async function generateTtsWav(config, rawText) {
+  const isFish = FISH_AUDIO_FREE_TTS_MODELS.has(config.ttsModel);
   const text = voiceProfile.locale === "ru-RU"
-    ? String(rawText ?? "").replace(/[\u0300\u0301]/gu, "")
+    ? (isFish ? formatRussianFishTtsPronunciation(rawText) : String(rawText ?? "").replace(/[\u0300\u0301]/gu, ""))
     : voiceProfile.locale === "uz-UZ"
       ? formatUzbekTtsPronunciation(rawText)
       : rawText;
@@ -1235,8 +1252,14 @@ async function recoverActualWordClips({
   const whisperPromptFor = (hints, tokens = []) => {
     const code = whisperLanguageCode(hints[0]);
     if (code === "zh") {
-      const gapPhrase = Array.from(tokens.filter((t) => /\p{Script=Han}/u.test(t)).join(""), simplifiedHan).join("");
-      const vocab = [...new Set([gapPhrase, ...chunkMandarinPhrases].filter(Boolean))];
+      const gapHanzi = Array.from(tokens.filter((t) => /\p{Script=Han}/u.test(t)).join(""), simplifiedHan).join("");
+      const exactLenPhrases = gapHanzi
+        ? chunkMandarinPhrases.filter((p) => p.length === tokens.length && [...gapHanzi].every((ch) => p.includes(ch)))
+        : [];
+      const matchingPhrases = exactLenPhrases.length
+        ? exactLenPhrases
+        : (gapHanzi ? chunkMandarinPhrases.filter((p) => p.includes(gapHanzi) || [...gapHanzi].every((ch) => p.includes(ch))) : []);
+      const vocab = matchingPhrases.length ? matchingPhrases : (gapHanzi ? [gapHanzi] : chunkMandarinPhrases);
       return vocab.length ? `以下是普通话的句子：${vocab.join("，")}。` : "";
     }
     return tokens.join(" ");
@@ -1320,7 +1343,8 @@ async function recoverActualWordClips({
     const gapBlocks = [];
     const gapBlocksByHint = new Map();
     const gapBlockGroupsByHint = new Map();
-    const originalGapBlocks = originalPassBlocks.filter((b) => b.startMs >= gap.startMs && b.endMs <= gap.endMs);
+    const originalGapBlocks = originalPassBlocks.filter((b) =>
+      b.startMs >= gap.startMs - 40 && b.endMs <= gap.endMs + 40 && b.endMs - b.startMs >= 60);
     const substitutionGroups = originalGapBlocks.length ? [originalGapBlocks] : [];
     const timedClipBlocks = (annotations, clipDurationMs, clipStartMs) =>
       timedBlocks(annotations, clipDurationMs).map((block) => ({

@@ -222,6 +222,14 @@ test("Uzbek Whisper alignment handles c->ch orthography, merged Hanzi phrases, a
   assert.equal(uz("mumkin", "munkun"), true);
   assert.equal(uz("yashil", "yašil"), true);
   assert.equal(uz("yaqinlashyapti", "yaqilashyapdi"), true);
+  assert.equal(uz("hsk", "eycheskey"), true);
+  assert.equal(uz("voice", "voys"), true);
+  assert.equal(uz("javobingni", "Джауабиңні"), true);
+  assert.equal(uz("ovoz", "ауаз"), true);
+  assert.equal(uz("havolani", "хауаланы"), true);
+  assert.equal(uz("retsept", "Recipt"), true);
+  assert.equal(uz("retsept", "рецепт"), true);
+  assert.equal(uz("ovoz", "oz"), false);
   assert.equal(uz("keldi", "ketdi"), false);
   const tg = createSpokenMatcher({ locale: "tg-TJ" });
   assert.equal(tg("комментария", "комментарий"), true);
