@@ -6,6 +6,23 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-020 — website-first static-news handoff (2026-12-10)
+
+- Dec 12 live-task audit found an unmigrated owner decision. Read-only Scheduled Tasks peek of exact ID 6ae1893b53a08191803177bea34d82b5, saved prompt updated Dec 10 14:38:28Z, explicitly authorizes Instagram UZ, Facebook RU and Threads RU in addition to the original four. Both source registries and active prose now carry all seven exact language/account/credential pairs, with cross-source tests. Historical receipts and video authority are untouched.
+- The same readback confirms enabled status, three-day cadence and next scheduled occurrence Dec 13 at 18:00 Asia/Shanghai. Repository schedule metadata now reflects this observed state. No external task, prompt, schedule, post or account was changed. Run completion alone does not establish delivery.
+- Keep this migration on #93 with website-first activation staged until the complete website gate and actual live readback. The saved-task one-time Google Play first-public-release priority retains its exact stable ID and 72h exception, with a matching live major article and actual public availability still mandatory after cutover. Each destination still needs fresh live identity/health, dedupe, media and final published receipt at execution. The 25 targeted news/credential/publication-policy tests and canonical consistency passed locally; new exact-head CI remains required. Threads login/reconnection may still block only that destination.
+
+
+- Symptom: existing 72h news agent lacks localized website verification; PR #93 diverged from current main (108 main commits, 2 draft commits).
+- Cause: at initial staging, website release catalog/short-link endpoints were not deployed; older draft was based on pre-Dec 10 content policies.
+- Remedy: integrate latest main without replacing its CTA, Expert reservations or authorized routing; carry forward only website-first news rules and focused tests, stage approved short-link transport contract in the existing destination registry. Do not activate until HSK-AI-Bot #403 deploy and exact live readbacks.
+- Evidence: main bdfd0fc9, former draft 9eb80660 (two workflows green on old revision only). Existing exact URL validations bind old DM evidence and Threads plain download; retain those until new link/delivery verification. No actual publication, automation edit, or new public URL.
+- Prevention: news-routing tests assert the original four plus the three explicitly authorized Dec 10 destinations, locale/article contract and staged short-link mapping. Keep canonical consistency and existing publication gates intact.
+- Dec 14 readback: reconciled draft 4f4ff2ab with d2b3531c. Weekly UZ video approval is independent of photo-news routing. Existing enabled three-day task reads main; last run Dec 13, next due Dec 16 at 18:00 Asia/Shanghai. No prompt, provider, publication or schedule changed.
+- Website: 40/40 sitemap URLs served with matching canonical; RU, UZ and TJ news indexes lead to the Dec 12 first Play #66 articles (1.7.35, localized canonical/alternates, Play source). 24/24 aliases returned the expected 302, no-store, noindex and exact download language/source/social/term on HEAD and GET without following. No attribution, signup, purchase or DM delivery inferred.
+- Prior publication: Zernio readback confirmed six Dec 10 Play posts before the article (see source.websiteFirst.priorPublications). Exclude them per account. No matching Facebook RU receipt found in the records checked; verify pending, published and native records before action; do not infer eligibility. Instagram RU had a security challenge; re-check each provider at run time.
+- Status: DRAFT. Website-first cutover requires separate approval. Keep existing CTA links until separate rollout and real delivery/attribution checks.
+
 ### EXP-019 — Dec 14–20 editorial source reconciliation (2026-12-14)
 - Symptom: Owner explicitly rejected the previously produced, not-yet-published weekly videos and requested completion of PR #122 and merge to main. Latest main at reconciliation: `2faa5b83de068288e880fe9c61fc0e5a7a380a60`. Exact weekly publication ledger check returned no matching records for Dec 14–20. This is source replacement only, not approval or permission to publish.
 - Cause: The original PR diverged from main after independent weekly source and renderer work; 15 overlapping paths need owner-directed resolution.
