@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 182,
+  "revision": 183,
   "languageCode": "tg-TJ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -19315,6 +19315,82 @@
         "nonCtaContentHash": "7c5f3f35751d9d77540a3da19dece6d49a75e56ac4b3958f5154ebb146f6d133",
         "motionDesign": true,
         "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "read-friend-message-hanzi-20261217-tg-unified-cta-v3",
+      "episodeId": "read-friend-message-hanzi-20261217",
+      "date": "2026-12-17",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unchanged CTA, rebound to corrected recognition scenario; no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T06:43:00.000Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "read-friend-message-hanzi-20261217-tg-unified-cta-v2",
+      "copyHash": "fee87114fe9ba9dcd953f0836ced476ef5cb9d076b3168a4bab4bfae12873d62",
+      "copySnapshot": {
+        "cta": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+            "headline": "HSK → ДАР КОММЕНТАРИЯ",
+            "screenCaption": "Дар комментария «HSK» навис",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментария",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылкаро",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Tajik CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментария» and the HSK AI app-download cue on «ссылкаро». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "friction",
+              "demo",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "b18be7562abfb06047df929b109bac2f88e923d5e56189031b451840ece9a444",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "Дар HSK AI машқи шинохтани иероглифҳо ҳаст: аз чор вариант яктоашро интихоб мекунӣ ва ҷавоби дуруст бо ранг нишон дода мешавад.",
+        "hookFormatId": null,
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "58b46eb5be8db8db646623dbee660901f774cad3178b02365289bad861dbf1dd"
       },
       "primaryMetric": "hsk-commenters-per-1000-views",
       "evidenceStatus": "unmeasured"

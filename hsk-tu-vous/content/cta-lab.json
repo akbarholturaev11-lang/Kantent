@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 302,
+  "revision": 303,
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
     "id": "hsk-ai-profile-link-download-v1",
@@ -34878,6 +34878,86 @@
         "nonCtaContentHash": "deb5d58fd5a25bbf8a97e6567b43734b9e6e68df4a55ed459b6dd3bc5f08039b",
         "motionDesign": true,
         "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "read-friend-message-hanzi-20261217-ru-unified-cta-v3",
+      "episodeId": "read-friend-message-hanzi-20261217",
+      "date": "2026-12-17",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unchanged CTA, rebound to corrected recognition scenario; no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T06:43:00.000Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": "read-friend-message-hanzi-20261217-ru-unified-cta-v2",
+      "copyHash": "7c0ed529487c93c2cd597da8885504c3cad91f5942bc3bfc5033b7a6953a6771",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "friction",
+              "demo",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "b18be7562abfb06047df929b109bac2f88e923d5e56189031b451840ece9a444",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "В HSK AI есть упражнение на узнавание иероглифов: выбираешь один из четырёх вариантов, а правильный ответ подсвечивается.",
+        "hookFormatId": null,
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "f25bae82082bfb0505e17196b176440d80d3152bb3b7ee235cb658684422ef3d"
       },
       "primaryMetric": "hsk-commenters-per-1000-views",
       "evidenceStatus": "unmeasured"

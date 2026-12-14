@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "read-friend-message-hanzi-20261217",
   "language": "ru-RU",
-  "lessonTextHash": "ade1baa4420cba9d3d49766763033cdad57b7b90850a82381bb1fbda468130be",
+  "lessonTextHash": "639692d4754673f004a0d02fb33f32251b240ba83d4cd1d768b09518d9f87820",
   "cover": {
     "kicker": "Узнавание иероглифов",
-    "title": "УЗНАЁШЬ ЭТОТ ЗНАК?",
+    "title": "УЗНАЁШЬ СЛОВО?",
     "hanzi": [
       "哭"
     ],
@@ -34,36 +34,9 @@
     "opening": [
       {
         "cue": "Представь",
-        "mood": "green",
-        "headline": "Узнаёшь этот знак?",
-        "highlight": "знак",
-        "highlightTone": "gold",
-        "caption": false,
-        "stage": {
-          "type": "screen",
-          "image": "promo-captures/ru/hanzi-recognition-20261124-ru-answer.png",
-          "crop": {
-            "x": 40,
-            "y": 1125,
-            "width": 1090,
-            "height": 730,
-            "sourceWidth": 1179
-          },
-          "ring": {
-            "x": 54,
-            "y": 1506,
-            "width": 517,
-            "height": 320
-          },
-          "pointer": false,
-          "marked": true
-        }
-      },
-      {
-        "cue": "Друг",
         "mood": "purple",
-        "headline": "Сообщение от друга",
-        "highlight": "Сообщение",
+        "headline": "Узнаёшь слово в сообщении?",
+        "highlight": "сообщении",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -85,8 +58,8 @@
               "sub": "Не угадывать"
             }
           ],
-          "count": 0,
-          "typing": true
+          "count": 1,
+          "typing": false
         },
         "steps": [
           {
@@ -179,8 +152,8 @@
       {
         "cue": "Но",
         "mood": "red",
-        "headline": "Трудно найти среди похожих",
-        "highlight": "похожих",
+        "headline": "Найди нужный знак",
+        "highlight": "знак",
         "highlightTone": "bad",
         "caption": false,
         "stage": {
@@ -196,7 +169,7 @@
         },
         "steps": [
           {
-            "cue": "похожих",
+            "cue": "четырёх",
             "set": {
               "focus": 0
             },

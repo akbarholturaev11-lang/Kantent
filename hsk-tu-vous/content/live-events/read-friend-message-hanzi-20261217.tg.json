@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "read-friend-message-hanzi-20261217",
   "language": "tg-TJ",
-  "lessonTextHash": "f5bc27f9dc032451709c93f36d5eca6c21488a2035c5ea2c38c91e9ac09af172",
+  "lessonTextHash": "c17589cd52939cbd4d95f971e91d70b090e6051e13ff8e6704f8405e838dcb2f",
   "cover": {
     "kicker": "Шинохтани иероглифҳо",
-    "title": "ИН АЛОМАТРО МЕШИНОСӢ?",
+    "title": "КАЛИМАРО МЕШИНОСӢ?",
     "hanzi": [
       "哭"
     ],
@@ -27,36 +27,9 @@
     "opening": [
       {
         "cue": "Тасаввур",
-        "mood": "green",
-        "headline": "Ин аломатро мешиносӣ?",
-        "highlight": "аломатро",
-        "highlightTone": "gold",
-        "caption": false,
-        "stage": {
-          "type": "screen",
-          "image": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
-          "crop": {
-            "x": 40,
-            "y": 1125,
-            "width": 1090,
-            "height": 730,
-            "sourceWidth": 1179
-          },
-          "ring": {
-            "x": 54,
-            "y": 1506,
-            "width": 517,
-            "height": 320
-          },
-          "pointer": false,
-          "marked": true
-        }
-      },
-      {
-        "cue": "Дӯстат",
         "mood": "purple",
-        "headline": "Паёми дӯст ба чинӣ",
-        "highlight": "Паёми",
+        "headline": "Калимаро дар паём мешиносӣ?",
+        "highlight": "мешиносӣ",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -78,8 +51,8 @@
               "sub": "Тахмин накун"
             }
           ],
-          "count": 0,
-          "typing": true
+          "count": 1,
+          "typing": false
         },
         "steps": [
           {
@@ -172,8 +145,8 @@
       {
         "cue": "Аммо",
         "mood": "red",
-        "headline": "Дар байни монандҳо душвор",
-        "highlight": "монандҳо",
+        "headline": "Аломати дурустро ёб",
+        "highlight": "дурустро",
         "highlightTone": "bad",
         "caption": false,
         "stage": {
@@ -189,14 +162,14 @@
         },
         "steps": [
           {
-            "cue": "аломатҳои",
+            "cue": "аломати",
             "set": {
               "focus": 0
             },
             "sfx": "pop"
           },
           {
-            "cue": "монанд",
+            "cue": "гуногун",
             "set": {
               "focus": 1
             },

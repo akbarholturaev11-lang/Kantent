@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "read-friend-message-hanzi-20261217",
   "language": "uz-UZ",
-  "lessonTextHash": "1e24efd95d364a2c8071d4e0d8c0334f76c465cd14eb335a66d24e1117d5549d",
+  "lessonTextHash": "48ff6859cd3fbe3439dbc80793ed59885f23cb35e1eafb2f6a0f97f9f5e300c2",
   "cover": {
     "kicker": "Iyerogliflarni tanish mashqi",
-    "title": "BU BELGINI TANIYSANMI?",
+    "title": "SO‘ZNI TANIYSANMI?",
     "hanzi": [
       "哭"
     ],
@@ -27,36 +27,9 @@
     "opening": [
       {
         "cue": "Tasavvur",
-        "mood": "green",
-        "headline": "Bu belgini taniysanmi?",
-        "highlight": "belgini",
-        "highlightTone": "gold",
-        "caption": false,
-        "stage": {
-          "type": "screen",
-          "image": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
-          "crop": {
-            "x": 40,
-            "y": 1125,
-            "width": 1090,
-            "height": 730,
-            "sourceWidth": 1179
-          },
-          "ring": {
-            "x": 54,
-            "y": 1506,
-            "width": 517,
-            "height": 320
-          },
-          "pointer": false,
-          "marked": true
-        }
-      },
-      {
-        "cue": "Do‘sting",
         "mood": "purple",
-        "headline": "Do‘stingdan xitoycha xabar",
-        "highlight": "xabar",
+        "headline": "Xabardagi so‘zni taniysanmi?",
+        "highlight": "taniysanmi",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -78,8 +51,8 @@
               "sub": "Taxmin qilmay"
             }
           ],
-          "count": 0,
-          "typing": true
+          "count": 1,
+          "typing": false
         },
         "steps": [
           {
@@ -172,8 +145,8 @@
       {
         "cue": "Lekin",
         "mood": "red",
-        "headline": "O‘xshash belgilar orasidan top",
-        "highlight": "O‘xshash",
+        "headline": "Kerakli belgini top",
+        "highlight": "belgini",
         "highlightTone": "bad",
         "caption": false,
         "stage": {
@@ -189,7 +162,7 @@
         },
         "steps": [
           {
-            "cue": "o‘xshash",
+            "cue": "to‘rt",
             "set": {
               "focus": 0
             },
