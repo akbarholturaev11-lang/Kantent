@@ -346,7 +346,7 @@
           },
           "steps": [
             {
-              "cue": "yoz",
+              "cue": "HSK",
               "set": {
                 "active": 0
               },
@@ -358,7 +358,7 @@
             "mood": "talk",
             "moods": [
               {
-                "cue": "yoz",
+                "cue": "HSK",
                 "mood": "celebrate"
               }
             ]

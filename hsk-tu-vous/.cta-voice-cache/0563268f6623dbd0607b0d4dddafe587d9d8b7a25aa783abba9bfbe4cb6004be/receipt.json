@@ -1,15 +1,15 @@
 {
   "key": "0563268f6623dbd0607b0d4dddafe587d9d8b7a25aa783abba9bfbe4cb6004be",
-  "audioSha256": "4255ae7d3c410c667c1df4046ee9afc1fb9d6fd480a8ccff0aa496678b41d04c",
-  "wordsSha256": "5a02efee28ac4603e8438ad8f5dd6dcf5e83992c6ffa9e85393ffe46f4ae89c1",
-  "captionsSha256": "815c653ad574ffcef74ae7b160275d39fff1ba52abcc9386e2505ffcccd05298",
+  "audioSha256": "ef01321b0bd8d384a067b89b323a95718f490cff2702bb3fcf89cff4b6560a82",
+  "wordsSha256": "f780a43e00fa47cae487d6d455b454dc9daf3c855365f29854c7f68be407c90e",
+  "captionsSha256": "4e455cfcc3a9b18b22e0354e71571cc228b7be9dd268e8f55b2af58cfc28c5a0",
   "text": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
   "locale": "uz-UZ",
   "profileId": "uz-openrouter-fish-anvarjon-v1",
   "transport": "openrouter",
   "source": {
     "episodeId": "zenme-zenmeyang-food-20261218",
-    "startMs": 17600,
-    "wavSha256": "1da6a9878811b575a1c4f8a9f1b9bdd8f6a40d83704c97899ca81be611781b05"
+    "startMs": 16400,
+    "wavSha256": "79ac284d9bf507d8e1021d4406b6aa0b7376a4dbf332c3195a5afed353a84554"
   }
 }

@@ -5,7 +5,7 @@
  */
 import { phoneticFold, pinyinCyrillicCandidates, tonelessPinyin } from "./spoken-token-match.mjs";
 
-export function selectExactBlocks(expected, blocks, match = (wanted, heard) => wanted === heard) {
+export function selectExactBlocks(expected, blocks, match = (wanted, heard) => wanted === heard, { allowHanziSubslice = false } = {}) {
   if (!Array.isArray(expected) || !Array.isArray(blocks)) throw Error("Expected tokens and timed annotation blocks are required.");
   const n = expected.length, m = blocks.length;
   const scores = Array.from({length:m + 1}, () => Array(n + 1).fill(-Infinity));
@@ -32,14 +32,15 @@ export function selectExactBlocks(expected, blocks, match = (wanted, heard) => w
         // or "一本书") may include 1–2 already-anchored neighbour characters at
         // the edge; accept an exact contiguous Hanzi sub-slice of width ≥ 2
         // while keeping the provider-measured span.
-        if (tokens.length > 2 && tokens.every((t) => /^\p{Script=Han}$/u.test(t))) {
-          const minWidth = Math.max(2, tokens.length - 2);
+        const blockHanOnly = String(block.text ?? "").replace(/[\p{P}\s]/gu, "");
+        if (allowHanziSubslice && tokens.length > 2 && /^\p{Script=Han}+$/u.test(blockHanOnly)) {
+          const minWidth = tokens.length <= 4 ? 2 : 3;
           for (let width = Math.min(tokens.length - 1, n - j); width >= minWidth; width -= 1) {
             let matchedSlice = false;
             for (let start = 0; start + width <= tokens.length; start += 1) {
               let allOk = true;
               for (let k = 0; k < width; k += 1) {
-                if (!/^\p{Script=Han}$/u.test(expected[j + k].text) || !match(expected[j + k].text, tokens[start + k])) {
+                if (!match(expected[j + k].text, tokens[start + k])) {
                   allOk = false;
                   break;
                 }
@@ -62,7 +63,12 @@ export function selectExactBlocks(expected, blocks, match = (wanted, heard) => w
                 const recCyr = phoneticFold(rec);
                 let suffixMatched = false;
                 for (const syl of match.readings.get(span[0])) {
-                  if (recLower.startsWith(syl) && rec.length > syl.length && match(span[1], rec.slice(syl.length))) {
+                  const latinHeads = [
+                    syl,
+                    ...(syl.endsWith("ei") ? [syl.slice(0, -2) + "ey", syl.slice(0, -2) + "ay"] : []),
+                    ...(syl.endsWith("ai") ? [syl.slice(0, -2) + "ay"] : []),
+                  ];
+                  if (latinHeads.some((h) => recLower.startsWith(h) && rec.length > h.length && match(span[1], rec.slice(h.length)))) {
                     suffixMatched = true;
                     break;
                   }
@@ -223,7 +229,7 @@ export function buildRecoveryPlan(expected, blocks, durationMs, { match } = {}) 
 
 export function selectRecoveredBlocks(tokens,blocks,{ match } = {}) {
   const expected=tokens.map(text=>({text}));
-  const matches=selectExactBlocks(expected,blocks,match);
+  const matches=selectExactBlocks(expected,blocks,match,{allowHanziSubslice:true});
   if(matches.reduce((s,m)=>s+m.to-m.from,0)!==tokens.length)
     throw Error("Gemini recovery clip did not exactly transcribe every missing word.");
   if(!matches.length)throw Error("Recovery has no verified provider word annotations.");
@@ -349,6 +355,35 @@ export function selectTimedSubstitution(tokens, blocks, { match = (a, b) => a ==
         }],
         pairs: [{ expected: tokens.join(""), heard: said, kind: "translation", startMs: block.startMs, endMs: block.endMs }],
       };
+    }
+  }
+  // A single hyphenated transliteration block (e.g. "«дан-и-ся»" → ["дан","и","ся"]
+  // for ["等","и","下"]) has the exact expected token count; apply the same
+  // bounded 1:1 exact/near-miss check while keeping its single measured span.
+  if (inside.length === 1 && tokens.length >= 2 && inside[0].endMs - inside[0].startMs >= 150) {
+    const block = inside[0];
+    const rawTokens = block.tokens ?? [];
+    const parts = rawTokens.length === 1 && /-/.test(rawTokens[0]) ? rawTokens[0].split(/-+/u).filter(Boolean) : rawTokens;
+    if (parts.length === tokens.length) {
+      const subPairs = tokens.map((wanted, i) => {
+        const said = parts[i];
+        const kind = match(wanted, said) ? "exact" : timedNearMiss(wanted, said);
+        return kind ? { expected: wanted, heard: said, kind, startMs: block.startMs, endMs: block.endMs } : null;
+      });
+      const substituted = subPairs.every(Boolean) ? subPairs.filter((p) => p.kind !== "exact").length : 0;
+      if (subPairs.every(Boolean) && substituted && substituted <= Math.max(1, Math.floor(tokens.length / 2))) {
+        return {
+          blocks: [{
+            ...block,
+            text: tokens.join(" "),
+            tokens: [...tokens],
+            covers: tokens.length,
+            heardText: block.text,
+            ownerTimedSubstitution: substituted === 1 ? subPairs.find((p) => p.kind !== "exact").kind : "mixed",
+          }],
+          pairs: subPairs,
+        };
+      }
     }
   }
   if (heard.length !== inside.length || heard.length !== tokens.length || !tokens.length) return null;

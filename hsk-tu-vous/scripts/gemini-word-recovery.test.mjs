@@ -205,6 +205,18 @@ test("multi-Hanzi zh recovery block covers contiguous missing Hanzi prefix when 
   assert.throws(() => selectRecoveredBlocks(["给"], [
     block("我给你一本书", ["我", "给", "你", "一", "本", "书"], 8000, 8210),
   ]), /did not exactly/);
+  // Accept an exact 3+ char contiguous Hanzi sub-slice inside a full recovered sentence.
+  const mid = selectRecoveredBlocks(["的", "汉", "语"], [
+    block("你的汉语课怎么样", ["你", "的", "汉", "语", "课", "怎", "么", "样"], 15120, 15480),
+  ]);
+  assert.equal(mid.length, 1);
+  assert.equal(mid[0].covers, 3);
+  // Also works when RU transcription aliases map 我->во / 一->и inside a pure-Hanzi zh block.
+  const aliased = selectRecoveredBlocks(["во", "给", "你", "и", "本"], [
+    block("我给你一本书", ["во", "给", "你", "и", "本", "书"], 4410, 5400),
+  ]);
+  assert.equal(aliased.length, 1);
+  assert.equal(aliased[0].covers, 5);
 });
 
 test("recovery matches verified Hanzi plus Uzbek suffix joined into one spoken token", async () => {
@@ -213,6 +225,9 @@ test("recovery matches verified Hanzi plus Uzbek suffix joined into one spoken t
   const recovered = selectRecoveredBlocks(["给", "dan"], [block("Geidan", ["geidan"], 8000, 8420)], { match });
   assert.equal(recovered.length, 1);
   assert.equal(recovered[0].covers, 2);
+  const gaydan = selectRecoveredBlocks(["给", "dan"], [block("Gaydan", ["gaydan"], 10920, 11330)], { match });
+  assert.equal(gaydan.length, 1);
+  assert.equal(gaydan[0].covers, 2);
 });
 
 test("clamped context pass resolves 1-of-3 cross-script Hanzi transliteration inside verified gap", async () => {
@@ -233,4 +248,47 @@ test("clamped context pass resolves 1-of-3 cross-script Hanzi transliteration in
   assert.deepEqual(result.blocks.map((b) => [b.text, b.startMs, b.endMs]),
     [["等", 5260, 5590], ["и", 5590, 5730], ["ся", 5730, 5830]]);
   assert.equal(result.pairs.filter((p) => p.kind !== "exact").length, 1);
+});
+
+test("buildRecoveryPlan does not partially consume a misrecognized multi-Hanzi token into a noAudio gap", () => {
+  const words = expected(
+    ["способом", "locale"], ["怎", "zh"], ["么", "zh"], ["样", "zh"], ["каково", "locale"],
+  );
+  const original = [
+    block("способом,", ["способом"], 1890, 2710),
+    block("怎么眼,", ["怎", "么", "眼"], 2710, 3110),
+    block("каково", ["каково"], 3110, 3650),
+  ];
+  const plan = buildRecoveryPlan(words, original, 5000);
+  assert.equal(plan.gaps.length, 1);
+  assert.deepEqual(plan.gaps[0].tokens, ["怎", "么", "样"]);
+  assert.equal(plan.gaps[0].startMs, 2710);
+  assert.equal(plan.gaps[0].endMs, 3110);
+  assert.equal(Boolean(plan.gaps[0].noAudio), false);
+});
+
+test("single hyphenated transliteration block inside verified gap resolves 1-of-3 substitution", async () => {
+  const { selectTimedSubstitution } = await import("./gemini-word-recovery.mjs");
+  const { createSpokenMatcher } = await import("./spoken-token-match.mjs");
+  const match = createSpokenMatcher({
+    locale: "ru-RU",
+    readings: new Map([["等", new Set(["deng"])], ["下", new Set(["xia"])]]),
+  });
+  const gap = { startMs: 10161, endMs: 10870 };
+  const ok = selectTimedSubstitution(
+    ["等", "и", "下"],
+    [{ text: "«дан-и-ся»", tokens: ["дан-и-ся"], startMs: 10160, endMs: 10870 }],
+    { match, gap },
+  );
+  assert.ok(ok);
+  assert.equal(ok.blocks.length, 1);
+  assert.equal(ok.blocks[0].covers, 3);
+  assert.equal(ok.pairs.filter((p) => p.kind !== "exact").length, 1);
+  // Still fails closed if > half the sub-tokens do not match.
+  const bad = selectTimedSubstitution(
+    ["等", "и", "下"],
+    [{ text: "«дан-а-дом»", tokens: ["дан-а-дом"], startMs: 10160, endMs: 10870 }],
+    { match, gap },
+  );
+  assert.equal(bad, null);
 });

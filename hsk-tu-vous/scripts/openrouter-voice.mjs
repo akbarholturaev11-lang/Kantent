@@ -192,7 +192,7 @@ function ttsRetryWaitMs(response, attempt) {
 }
 
 export async function synthesizeOpenRouterWav({
-  apiKey, model, voice, text, style = "", sampleRateHz = 24000, channels = 1,
+  apiKey, model, voice, text, style = "", sampleRateHz = 24000, channels = 1, speed,
   fetchImpl = fetch, onAttempt = () => {}, maxAttempts = OPENROUTER_TTS_MAX_ATTEMPTS,
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 }) {
@@ -209,6 +209,7 @@ export async function synthesizeOpenRouterWav({
         headers: authHeaders(apiKey),
         body: JSON.stringify({
           model: slug, input: text, voice, response_format: "pcm",
+          ...(Number.isFinite(speed) && speed > 0 && speed !== 1 ? { speed } : {}),
         }),
         signal: AbortSignal.timeout(120000),
       });
