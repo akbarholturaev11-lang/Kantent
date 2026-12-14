@@ -1,5 +1,6 @@
 import type {CSSProperties, ReactNode} from "react";
 import {Img, staticFile} from "remotion";
+import {iconRowLayout} from "../../scripts/live-event-plan.mjs";
 import {MeaningIcon} from "../pro-motion/MeaningIcons";
 import {svgUri} from "../IllustratedLessonScene";
 import {ACCENT, Badge, Cursor, FONT, Glass, HANZI_FONT, cursorAt, easeIn, easeInOut, easeOut, clamp01, hanziStyle,
@@ -607,16 +608,16 @@ const IconsStage: React.FC<{s: StageInput}> = ({s}) => {
   const {props, f, from, mood} = s, m = moodOf(mood);
   const items: {icon: string; label?: string}[] = props.items;
   const count = props.count ?? items.length;
-  const size = Math.min(230, (s.w - (items.length - 1) * 40) / items.length);
+  const {size, column, gap, font} = iconRowLayout(items, s.w);
   return <Center>
-    <div style={{display: "flex", gap: 40, alignItems: "flex-start"}}>
+    <div style={{display: "flex", gap, alignItems: "flex-start"}}>
       {items.map((item, i) => {
         const at = s.when((p) => (p.count ?? items.length) > i);
         const age = f - at - (at === from ? i * 5 : 0);
-        return i < count && <div key={i} style={{display: "flex", flexDirection: "column", alignItems: "center", width: size, ...pop(age)}}>
+        return i < count && <div key={i} style={{display: "flex", flexDirection: "column", alignItems: "center", width: column, ...pop(age)}}>
           <div style={{width: size, height: size, borderRadius: size * .26, background: m.surface, border: `3px solid ${m.line}`, display: "grid", placeItems: "center"}}>
             <MeaningIcon kind={item.icon} age={Math.max(0, age)} size={size * .66} tint={m.ink}/></div>
-          {item.label && <div style={{marginTop: 18, fontFamily: item.label.match(/[㐀-鿿]/u) ? HANZI_FONT : FONT, fontWeight: 800, fontSize: 40, color: m.ink, whiteSpace: "nowrap", ...reveal(age - 5)}}>{item.label}</div>}
+          {item.label && <div style={{marginTop: 18, fontFamily: item.label.match(/[㐀-鿿]/u) ? HANZI_FONT : FONT, fontWeight: 800, fontSize: font, lineHeight: 1.2, color: m.ink, width: "100%", textAlign: "center", whiteSpace: "normal", overflowWrap: "anywhere", ...reveal(age - 5)}}>{item.label}</div>}
         </div>;
       })}
     </div>
@@ -659,7 +660,7 @@ export function stageNaturalHeight(p: Record<string, any>, w: number): number {
   case "logo": return 300 + 46 + 140 + (p.tiles?.length ? 190 : 0) + 40;
   case "question": return 540;
   case "buttons": return (p.items as any[]).length * 220;
-  case "icons": return Math.min(230, (w - ((p.items as any[]).length - 1) * 40) / (p.items as any[]).length) + 80;
+  case "icons": return iconRowLayout(p.items, w).height;
   default: return 0;
   }
 }
