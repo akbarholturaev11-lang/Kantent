@@ -43,9 +43,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Тарзи пухтан ё фикр?",
-      "narration": "Дар тарабхона: тарзи пухтан ё фикр? 怎么 — бо кадом тарз, 怎么样 — чӣ гуна аст.",
-      "screenCaption": "Тарзи пухтан ё фикр?",
+      "headline": "Тарзи пухтан ё мазза?",
+      "narration": "Дар тарабхона: тарзи пухтан ё мазза? 怎么 — бо кадом тарз, 怎么样 — чӣ гуна аст.",
+      "screenCaption": "Тарзи пухтан ё мазза?",
       "cards": [
         {
           "hanzi": "这个菜怎么做？",
@@ -246,7 +246,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "zenme-zenmeyang-food-20261218",
-    "sourceHash": "cca7846a35decc24289d09d4864dc0f0ef68c3366c2afdfd3fe1bf3e67403de6",
+    "sourceHash": "53f8f7578f50a733da0e394f931f27ffad91a5c1b1aa3821b47a8eb21f7e7c8a",
     "authoredOn": "2026-12-14",
     "status": "draft"
   }

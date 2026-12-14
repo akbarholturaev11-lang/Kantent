@@ -43,9 +43,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Retseptmi yoki fikr?",
-      "narration": "Menyuda retseptni so‘raysanmi yoki fikrni? 怎么 — qaysi usulda, 怎么样 — taassurot qanaqa.",
-      "screenCaption": "Retseptmi yoki fikr?",
+      "headline": "Retseptmi yoki ta’mi?",
+      "narration": "Restoranda: retseptmi yoki ta’mi? 怎么 — qaysi usulda, 怎么样 — taom qanaqa.",
+      "screenCaption": "Retseptmi yoki ta’mi?",
       "cards": [
         {
           "hanzi": "这个菜怎么做？",
@@ -80,7 +80,7 @@
         {
           "id": "hook-2",
           "kind": "choice",
-          "cueText": "怎么样 — taassurot",
+          "cueText": "怎么样 — taom",
           "explains": "怎么样 baho savoli ekanini ajratish.",
           "visual": {
             "title": "Taassurot qanaqa?",
@@ -239,14 +239,14 @@
     "selectionReason": "Haqiqiy restorandagi ikki savol va birinchi kadrdayoq aniq farq.",
     "firstPayoff": {
       "sceneId": "hook",
-      "cueText": "怎么样 — taassurot"
+      "cueText": "怎么样 — taom qanaqa"
     },
     "reHooks": []
   },
   "localization": {
     "language": "uz",
     "sourceEpisodeId": "zenme-zenmeyang-food-20261218",
-    "sourceHash": "cca7846a35decc24289d09d4864dc0f0ef68c3366c2afdfd3fe1bf3e67403de6",
+    "sourceHash": "53f8f7578f50a733da0e394f931f27ffad91a5c1b1aa3821b47a8eb21f7e7c8a",
     "authoredOn": "2026-12-14",
     "status": "draft"
   }

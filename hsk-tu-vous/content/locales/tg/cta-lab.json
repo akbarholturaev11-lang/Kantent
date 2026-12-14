@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 186,
+  "revision": 187,
   "languageCode": "tg-TJ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -19619,6 +19619,83 @@
         "voiceProfileId": "tg-gemini-kore-v1",
         "voiceProvider": "gemini-api",
         "nonCtaContentHash": "cdf9b14c28159c9fc65fd89faa594bfe88c087be3f216d999ca654d266f2a1b7",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "zenme-zenmeyang-food-20261218-tg-unified-cta-v3",
+      "episodeId": "zenme-zenmeyang-food-20261218",
+      "date": "2026-12-18",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unchanged CTA rebound after making the restaurant contrast concrete and natural; no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T06:50:00.000Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "zenme-zenmeyang-food-20261218-tg-unified-cta-v2",
+      "copyHash": "0f452050ac8216bc2db30c6a8a34ad9ee5427519040f92861a6945d3eeef5dc6",
+      "copySnapshot": {
+        "cta": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+            "headline": "HSK → ДАР КОММЕНТАРИЯ",
+            "screenCaption": "Дар комментария «HSK» навис",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментария",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылкаро",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Tajik CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментария» and the HSK AI app-download cue on «ссылкаро». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 33
+          }
+        ]
+      },
+      "placementHash": "6b77e1c3dd51e1289dc0d783e75443c1c93d10f3eedabff2e7f316594a537d1f",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Савол дар бораи тарзи амал ва баҳогузорӣ",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "ce7b497312294c9ce539171c2ae9b57e90118d31cf0469f89b34ced9f69002b5",
         "motionDesign": true,
         "motionDesignStyle": "explain-actions-v1"
       },

@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "zenme-zenmeyang-food-20261218",
   "language": "uz-UZ",
-  "lessonTextHash": "80304392d6784dede147e143cb29e0f2a93ab2f0bb30277b919f15c5352dfd04",
+  "lessonTextHash": "6f8d432e9dfc70fadf34f69aed78c7e2434c283690230c0b4078ba9c1224555d",
   "cover": {
     "kicker": "Menyu va nutqdagi farq",
-    "title": "RETSEPTMI YOKI FIKR?",
+    "title": "RETSEPTMI YOKI TA’MI?",
     "hanzi": [
       "怎么",
       "怎么样"
@@ -31,10 +31,10 @@
   "scenes": {
     "hook": [
       {
-        "cue": "Menyuda",
+        "cue": "Restoranda",
         "mood": "warm",
-        "headline": "Retseptmi yoki fikr?",
-        "highlight": "fikr",
+        "headline": "Retseptmi yoki ta’mi?",
+        "highlight": "ta’mi",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -76,8 +76,8 @@
       {
         "cue": "怎么样",
         "mood": "blue",
-        "headline": "Usul vs taassurot",
-        "highlight": "taassurot",
+        "headline": "Usul yoki ta’mi",
+        "highlight": "ta’mi",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -94,7 +94,7 @@
         },
         "steps": [
           {
-            "cue": "taassurot",
+            "cue": "qanaqa",
             "set": {
               "linked": true
             },
@@ -106,7 +106,7 @@
           "mood": "talk",
           "moods": [
             {
-              "cue": "taassurot",
+              "cue": "qanaqa",
               "mood": "proud"
             }
           ]

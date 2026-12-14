@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "zenme-zenmeyang-food-20261218",
   "language": "tg-TJ",
-  "lessonTextHash": "e0da3264e10cf81e6eab8adf694816f9d8febf0a8e0c96a50ec5e95979b603f4",
+  "lessonTextHash": "91836beb605872d9a357eae70a58d8fb9111699cd1e50aad98e3c944fb80e01c",
   "cover": {
     "kicker": "Фарқи ду «чӣ хел»",
-    "title": "ТАРЗ Ё ФИКР?",
+    "title": "ТАРЗ Ё МАЗЗА?",
     "hanzi": [
       "怎么",
       "怎么样"
@@ -33,8 +33,8 @@
       {
         "cue": "Дар",
         "mood": "warm",
-        "headline": "Тарзи пухтан ё фикр?",
-        "highlight": "фикр",
+        "headline": "Тарзи пухтан ё мазза?",
+        "highlight": "мазза",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
