@@ -864,7 +864,39 @@
       "contentType": "lesson",
       "episodeFile": "episodes/mei-vs-bu-breakfast-20261214.json",
       "discoveryFormatId": "common-mistake",
-      "planningNote": "CTA-free RU/TG source, exact frozen family, live-event dated policy; no voice or media approval."
+      "planningNote": "CTA-free RU/TG source, exact frozen family, live-event dated policy; no voice or media approval.",
+      "editorialReview": {
+        "record": "reviewed-weeks/2026-12-14.md",
+        "state": "independently-reviewed-script-only",
+        "reviewedVariants": [
+          {
+            "language": "ru-RU",
+            "platform": "facebook",
+            "scriptHash": "9091ee0dcb33bf19f67e737beefa7c2e675b92c9b2faf63aec25ed1f692b2026"
+          },
+          {
+            "language": "ru-RU",
+            "platform": "instagram",
+            "scriptHash": "9d0fe55d32f889b07bcf30683a306628e3b8fb3f04642eef36a2d1c30b36a526"
+          },
+          {
+            "language": "ru-RU",
+            "platform": "threads",
+            "scriptHash": "7abd9928cdbc1afd36585be6384a756a0b6d2cb7f599ce0240669af16c6721be"
+          },
+          {
+            "language": "ru-RU",
+            "platform": "tiktok",
+            "scriptHash": "dea0b599a1b9b17278ce5583891ad4522fc05efb8d8939ddb22e40165aecd4ba"
+          },
+          {
+            "language": "ru-RU",
+            "platform": "youtube",
+            "scriptHash": "3a7e5116fc13c24d83718cb6b1485563da5e849c7b4d5d9e3f0f892f90772392"
+          }
+        ],
+        "publicationAuthorized": false
+      }
     },
     {
       "date": "2026-12-15",
@@ -873,7 +905,19 @@
       "contentType": "advertisement",
       "promoFile": "promos/taxi-destination-voice-20261215.json",
       "topic": "AI Voice: устный ответ водителю такси",
-      "planningNote": "Distinct verified AI Voice benefit; genuine RU/TG captures visually rechecked 2026-12-13 and current app code verified. CTA-free live-event source. No media or approval."
+      "planningNote": "Distinct verified AI Voice benefit; genuine RU/TG captures visually rechecked 2026-12-13 and current app code verified. CTA-free live-event source. No media or approval.",
+      "editorialReview": {
+        "record": "reviewed-weeks/2026-12-14.md",
+        "state": "independently-reviewed-script-only",
+        "reviewedVariants": [
+          {
+            "language": "ru-RU",
+            "platform": "instagram",
+            "scriptHash": "f41e42a23584491c8e8e9806b4b3851ed24eb408545bd97976033f39e7baeb4d"
+          }
+        ],
+        "publicationAuthorized": false
+      }
     },
     {
       "date": "2026-12-16",
@@ -882,7 +926,13 @@
       "contentType": "lesson",
       "episodeFile": "episodes/cong-dao-route-20261216.json",
       "discoveryFormatId": "visual-contrast",
-      "planningNote": "CTA-free RU/TG source, exact frozen family, new spatial grammar topic and validated route drawings. No live-event track, voice or media approval."
+      "planningNote": "CTA-free RU/TG source, exact frozen family, new spatial grammar topic and validated route drawings. No live-event track, voice or media approval.",
+      "editorialReview": {
+        "record": "reviewed-weeks/2026-12-14.md",
+        "state": "no-reviewed-platform-variant",
+        "reviewedVariants": [],
+        "publicationAuthorized": false
+      }
     },
     {
       "date": "2026-12-17",
@@ -891,7 +941,13 @@
       "contentType": "advertisement",
       "promoFile": "promos/read-friend-message-hanzi-20261217.json",
       "topic": "Распознавание иероглифов: прочитать сообщение друга",
-      "planningNote": "Distinct verified recognition benefit; genuine capture visually inspected 2026-12-13, neutral crop and current app code verified. CTA-free live-event source."
+      "planningNote": "Distinct verified recognition benefit; genuine capture visually inspected 2026-12-13, neutral crop and current app code verified. CTA-free live-event source.",
+      "editorialReview": {
+        "record": "reviewed-weeks/2026-12-14.md",
+        "state": "no-reviewed-platform-variant",
+        "reviewedVariants": [],
+        "publicationAuthorized": false
+      }
     },
     {
       "date": "2026-12-18",
@@ -900,7 +956,13 @@
       "contentType": "lesson",
       "episodeFile": "episodes/zenme-zenmeyang-food-20261218.json",
       "discoveryFormatId": "textbook-vs-reality",
-      "planningNote": "CTA-free RU/TG source, exact frozen family, practical question contrast, live-event dated policy."
+      "planningNote": "CTA-free RU/TG source, exact frozen family, practical question contrast, live-event dated policy.",
+      "editorialReview": {
+        "record": "reviewed-weeks/2026-12-14.md",
+        "state": "no-reviewed-platform-variant",
+        "reviewedVariants": [],
+        "publicationAuthorized": false
+      }
     },
     {
       "date": "2026-12-19",
@@ -913,7 +975,19 @@
         "part": 1,
         "totalParts": 2
       },
-      "planningNote": "CTA-free paired RU/TG live-event source. Mission-obstacle exploration: selected birthday gift delivery over cafe order mix-up (social comedy) and lost umbrella choice (choice consequence); concrete wrong-package reversal and earned payoff. No media or approval."
+      "planningNote": "CTA-free paired RU/TG live-event source. Mission-obstacle exploration: selected birthday gift delivery over cafe order mix-up (social comedy) and lost umbrella choice (choice consequence); concrete wrong-package reversal and earned payoff. No media or approval.",
+      "editorialReview": {
+        "record": "reviewed-weeks/2026-12-14.md",
+        "state": "independently-reviewed-script-only",
+        "reviewedVariants": [
+          {
+            "language": "ru-RU",
+            "platform": "instagram",
+            "scriptHash": "61bece4bb1d3394b89e40bc8e924641edc984faeecd7c0200d5e90c4f4e02b5d"
+          }
+        ],
+        "publicationAuthorized": false
+      }
     },
     {
       "date": "2026-12-20",
@@ -926,7 +1000,13 @@
         "part": 2,
         "totalParts": 2
       },
-      "planningNote": "CTA-free paired RU/TG live-event source. Mission-obstacle exploration: selected birthday gift delivery over cafe order mix-up (social comedy) and lost umbrella choice (choice consequence); concrete wrong-package reversal and earned payoff. No media or approval."
+      "planningNote": "CTA-free paired RU/TG live-event source. Mission-obstacle exploration: selected birthday gift delivery over cafe order mix-up (social comedy) and lost umbrella choice (choice consequence); concrete wrong-package reversal and earned payoff. No media or approval.",
+      "editorialReview": {
+        "record": "reviewed-weeks/2026-12-14.md",
+        "state": "no-reviewed-platform-variant",
+        "reviewedVariants": [],
+        "publicationAuthorized": false
+      }
     }
   ],
   "planningBuffer": {
