@@ -28,8 +28,7 @@
         "cue": "Дирӯз",
         "mood": "dark",
         "headline": "不 ё 没?",
-        "highlight": "没",
-        "highlightTone": "gold",
+        "highlight": "",
         "caption": false,
         "stage": {
           "type": "icons",
@@ -43,7 +42,7 @@
               "label": "наҳорӣ"
             }
           ],
-          "count": 1
+          "count": 2
         },
         "steps": [
           {

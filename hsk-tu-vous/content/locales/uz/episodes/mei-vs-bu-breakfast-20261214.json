@@ -94,7 +94,7 @@
       "kind": "answer",
       "durationSec": 13,
       "headline": "Bir fe’l, ikki ma’no",
-      "narration": "我不吃早饭 — men odatda nonushta qilmayman. 昨天没吃早饭 — kecha nonushta bo‘lmadi. Bu aniq voqea, faqat zamon emas.",
+      "narration": "我不吃早饭 — men odatda nonushta qilmayman. 昨天没吃早饭 — kecha nonushta qilmadim. Bu aniq voqea, faqat zamon emas.",
       "screenCaption": "Bir fe’l, ikki ma’no",
       "cards": [
         {
@@ -239,7 +239,7 @@
   "localization": {
     "language": "uz",
     "sourceEpisodeId": "mei-vs-bu-breakfast-20261214",
-    "sourceHash": "8d75eac06e8377eb753fb0285cbed00b93a2a94556d2efda9e8f82f18b1da8e2",
+    "sourceHash": "491ce792522916fc2ad9e785cf669f49f4154defbab556b72755b9e33ac9ed6e",
     "authoredOn": "2026-12-14",
     "status": "draft"
   }

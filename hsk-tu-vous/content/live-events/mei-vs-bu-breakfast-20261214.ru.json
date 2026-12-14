@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "episodeId": "mei-vs-bu-breakfast-20261214",
   "language": "ru-RU",
-  "lessonTextHash": "d6460293effe8d336fe96832ac54b5f3f400c24e8d2355747f1e59593523cac0",
+  "lessonTextHash": "a347003f8b78c9a5bbf0431cd522351b9c265a1fcc8d40c50650594a5f899389",
   "cover": {
     "kicker": "Отрицание в завтраке",
     "title": "不 ИЛИ 没?",
@@ -28,8 +28,7 @@
         "cue": "Вчера",
         "mood": "dark",
         "headline": "不 или 没?",
-        "highlight": "没",
-        "highlightTone": "gold",
+        "highlight": "",
         "caption": false,
         "stage": {
           "type": "icons",
@@ -43,7 +42,7 @@
               "label": "завтрак"
             }
           ],
-          "count": 1
+          "count": 2
         },
         "steps": [
           {
@@ -153,7 +152,7 @@
         },
         "steps": [
           {
-            "cue": "состоялся",
+            "cue": "состоялось",
             "set": {
               "linked": true
             },
@@ -165,7 +164,7 @@
           "mood": "talk",
           "moods": [
             {
-              "cue": "состоялся",
+              "cue": "состоялось",
               "mood": "correct"
             },
             {

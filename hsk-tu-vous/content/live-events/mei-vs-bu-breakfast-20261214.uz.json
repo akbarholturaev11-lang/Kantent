@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "episodeId": "mei-vs-bu-breakfast-20261214",
   "language": "uz-UZ",
-  "lessonTextHash": "44cee0ba565559fc2957346b2fde1f307525ebdb2438ab6eb826be3a12f8bc10",
+  "lessonTextHash": "e75b1c8b8c1a60cc69d2b06ffb6978b283dea1f792acde222ecfe9f019a4dda4",
   "cover": {
     "kicker": "Nonushta: odatmi yo voqea",
     "title": "不 YOKI 没?",
@@ -28,8 +28,7 @@
         "cue": "Kecha",
         "mood": "dark",
         "headline": "不 yoki 没?",
-        "highlight": "没",
-        "highlightTone": "gold",
+        "highlight": "",
         "caption": false,
         "stage": {
           "type": "icons",
@@ -43,7 +42,7 @@
               "label": "nonushta"
             }
           ],
-          "count": 1
+          "count": 2
         },
         "steps": [
           {
@@ -82,7 +81,7 @@
           {
             "cue": "昨天没吃早饭",
             "set": {
-              "meaning": "kecha nonushta bo‘lmadi",
+              "meaning": "kecha nonushta qilmadim",
               "meaningTone": "good"
             },
             "sfx": "pop"
@@ -153,7 +152,7 @@
         },
         "steps": [
           {
-            "cue": "bo‘lmadi",
+            "cue": "qilmadim",
             "set": {
               "linked": true
             },
@@ -165,7 +164,7 @@
           "mood": "talk",
           "moods": [
             {
-              "cue": "bo‘lmadi",
+              "cue": "qilmadim",
               "mood": "correct"
             },
             {
