@@ -21,6 +21,8 @@ jobs:
           node-version: "22"
       - name: Install dependencies for semantic and graphic validation
         run: npm ci --no-audit --no-fund
+      - name: Verify native editorial routes, independent review and feedback (offline)
+        run: node --test scripts/editorial.test.mjs scripts/editorial-feedback.test.mjs
       - name: Check semantic contract, spoken word cues and legacy compatibility
         run: |
           node --check scripts/semantic-visual-plan.mjs

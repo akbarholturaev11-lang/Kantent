@@ -70,8 +70,16 @@ export function isPromoId(id) {
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id??''))throw Error('Invalid content ID');
   return fs.existsSync(path.join(root,'content/promos',id+'.json'));
 }
+export function editorialTarget() {
+  const value = process.env.HSK_EDITORIAL_TARGET;
+  if (value === undefined) return null;
+  if (!/^(instagram|youtube|tiktok|threads|facebook)\.[a-f0-9]{64}$/.test(value))
+    throw Error("Invalid native editorial target");
+  return value;
+}
 export function generatedVoicePath(id, language = activeLanguage()) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id ?? "")) throw new Error("Invalid episode ID.");
+  if(editorialTarget())return `generated/editorial/${requireLanguage(language)}/${id}/${editorialTarget()}`;
   if(isPromoId(id))return `generated/promos/${id}/${requireLanguage(language)}`;
   return requireLanguage(language) === "ru" ? `generated/${id}` : `generated/${language}/${id}`;
 }

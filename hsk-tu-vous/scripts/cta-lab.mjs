@@ -1,4 +1,4 @@
-import { ctaEndingByKind, seriesPartWithoutCta, unifiedCommentCtaRule } from "./cta-endings.mjs";
+import { editorialKeywordRule, ctaEndingByKind, seriesPartWithoutCta, unifiedCommentCtaRule } from "./cta-endings.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
@@ -306,6 +306,8 @@ export function ctaContextSnapshot(episode) {
     voiceProfileId: episode.voiceProfileId ?? null,
     voiceProvider: episode.voiceProvider ?? null,
     nonCtaContentHash: digest(nonCtaContent),
+    ...(episode.editorial ? {editorialScriptHash:episode.editorial.scriptHash,
+      platform:episode.editorial.platform,accountId:episode.editorial.accountId} : {}),
     ...(episode.scenes?.some(scene=>scene.motionBeats?.length)
       ? {motionDesign:episode.motionDesign === true,motionDesignStyle:episode.motionDesignStyle ?? null} : {}),
   };
@@ -406,9 +408,11 @@ export function validateCtaEpisode(
     errors.push("CTA lab language must match the episode language.");
   const ending = episode.ctaEnding === undefined ? null : ctaEndingByKind(lab, episode.ctaEnding);
   const contentType = episode.contentIdentity?.type ?? (episode.kind === "advertisement" ? "advertisement" : "lesson");
-  const unified = episode.ctaMode === "unified-comment-hsk"
+  const configuredUnified = episode.ctaMode === "unified-comment-hsk"
     ? unifiedCommentCtaRule(lab, { contentType, date: episode.date })
     : null;
+  const unified = configuredUnified && episode.editorial?.ctaRoute==="comment-keyword"
+    ? editorialKeywordRule(configuredUnified) : configuredUnified;
   if (episode.ctaMode === "unified-comment-hsk" && !unified)
     errors.push("Unified comment CTA requires an approved contentTypeEndings.unifiedCommentCta rule matching the episode type and date.");
   const dm=instagramDmOffer(lab,episode);

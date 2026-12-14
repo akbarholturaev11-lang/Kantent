@@ -1,5 +1,7 @@
 # Episode and review schema
 
+**From 2026-12-14:** [Platform-native writing and approval](EDITORIAL.md) supersedes shared-master and standing publication instructions below for new videos. Run `native_script_briefs` or `content:editorial packet` first. Preserve archived approvals, voices and receipts; no automatic reshares.
+
 The calendar is the index. Each calendar item points to one CTA-free planned JSON lesson in `content/episodes/` for new dates. CTA text and cue-synced visuals live **only** in the canonical CTA Lab. The assembly of an active *review copy* happens in `scripts/episode-cta-assembly.mjs` when the agent opens or creates the dated production plan. Older historical source files may retain previously registered CTA snapshots; do not rewrite published or approved history.
 
 ## Language and source identity

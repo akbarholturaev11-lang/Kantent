@@ -3,6 +3,7 @@
  * handoff. The video bytes travel from this machine straight to Zernio's
  * temporary presigned upload URL; GitHub receives no MP4 or unencrypted URL.
  */
+import {assertLegacyDispatch} from "./editorial-boundary.mjs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -157,6 +158,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
       ["published", "scheduled"].includes(episode.publishingStatus))
     throw Error("Only a current, unposted local review package can enter this handoff.");
 
+  if(!reconcileRequestId&&!episode.editorial)assertLegacyDispatch(episode);
   if(episode.ctaReviewOnly===true)throw Error("Isolated shared private-message preview cannot be dispatched directly");
   const expert=episode.kind==="expert";
   const ctaFree=expert||episode.endingPolicy==="no-cta";
@@ -253,6 +255,15 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   });
   if (preview.details.content !== approval.content)
     throw Error("Approved caption does not exactly match the local platform post preview.");
+  if(!reconcileRequestId&&episode.editorial){
+    await withLanguage(language,async()=>{
+      if(path.resolve(canonicalReviewDir(episode.id))!==reviewDir)throw Error("Select the exact native review scope");
+      const pkg=await requirePlatformPackage(episode,status,platform);
+      const saved=JSON.parse(await fs.readFile(path.join(reviewDir,"approval.json"),"utf8"));
+      const {assertNativeApproval}=await import("./editorial-media.mjs");
+      assertNativeApproval(saved,pkg,approval);
+    });
+  }
   if(platformStatus.sharedMediaOwner){
     const saved=JSON.parse(await fs.readFile(path.join(reviewDir,"approvals",platformStatus.ctaExperimentId+".json"),"utf8"));
     assertSharedPrivateMessageDispatchApproval({episodeId:episode.id,storedApproval:saved,current:platformStatus,approval});

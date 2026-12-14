@@ -1,0 +1,37 @@
+{
+  "writer": "kantent_platforms",
+  "variants": {
+    "instagram": {
+      "hook": "Uy bilan maktab bitta xaritada. Gapdagi ikki joy almashsa, yo‘l teskari bo‘ladi.",
+      "body": [
+        "从家到学校 — uydan maktabgacha. 从 yonida boshlanish, 到 yonida manzil.",
+        "Barmog‘ingni maktabdan uyga qaytar: 从学校到家. Qoidani emas, ikki joyni almashtirdik."
+      ],
+      "visual": "Xaritada uy va maktabni ikkita aniq belgi bilan ko‘rsat. Ekrandagi pinyin: 从家到学校 (cóng jiā dào xuéxiào), 从学校到家 (cóng xuéxiào dào jiā).",
+      "retention": "Yo‘nalishni qo‘l bilan teskari chizish.",
+      "caption": "从家到学校 (cóng jiā dào xuéxiào). Endi orqaga qaytamiz. O‘zing qanday aytasan?",
+      "seconds": [
+        6,
+        8,
+        8
+      ],
+      "bridge": "O‘zing har kuni boradigan ikki joyni ham qo‘yib ko‘r."
+    },
+    "tiktok": {
+      "hook": "Strelka maktabdan chiqdi. Endi 家 boshida turadimi yoki oxirida?",
+      "body": [
+        "Oxirida: 从学校到家. 家 — uy, demak yetib boradigan joy.",
+        "Endi strelkani teskari bur: 从家到学校. 从 har doim boshlangan joyni ko‘rsatadi."
+      ],
+      "visual": "Maktab belgisi yonida bir soniyalik A/B tanlov. Ekrandagi pinyin: 从家到学校 (cóng jiā dào xuéxiào), 从学校到家 (cóng xuéxiào dào jiā).",
+      "retention": "Avval uy qayerda turishini taxmin qilish, so‘ng yo‘lni teskari aytish.",
+      "caption": "Xaritani ag‘darsang, gapni ham ag‘dara olasanmi?",
+      "seconds": [
+        5,
+        8,
+        8
+      ],
+      "bridge": "Keyingi urinishda xaritaga qaramay, o‘z yo‘lingni ayt."
+    }
+  }
+}

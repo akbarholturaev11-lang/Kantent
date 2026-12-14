@@ -1,5 +1,7 @@
 # Standalone HSK AI advertisements
 
+**From 2026-12-14:** [Platform-native writing and approval](EDITORIAL.md) supersedes shared-master and standing publication instructions below for new videos. Run `native_script_briefs` or `content:editorial packet` first. Preserve archived approvals, voices and receipts; no automatic reshares.
+
 > **Live-event motion (owner 2026-12-07):** advertisements dated from `visual-system.json#liveEventMotion.effectiveFromDate` are rendered in [live-event motion](EDITING_SPEC.md#live-event-motion): each spoken idea is one large live event bound to its word, authored with its minimalist grid `cover` (`EDITING_SPEC.md#video-cover`, single-line intrigue hook + Chinese focus when taught + story-matched `screen` or `object` stage) in `content/live-events/<id>.<ru|tg|uz>.json` before voice. The story, genuine product captures and CTA rules below still apply; their frame looks apply only to earlier advertisements.
 
 The owner selected situation-led advertising and a minimalist visual treatment from an uploaded reference. The canonical story policy and reference audit live in `creative-formats.json#promoPolicy`; visual limits, backgrounds and direction live in `visual-system.json#promoPresentation`. An advertisement's goal is brand recall, not a direct download push: the goal, brand cues and closing live in `creative-formats.json#contentGoals.advertisement`. This procedure applies to newly authored, unapproved commercials. Preserve existing approved promo briefs, media and publication history.

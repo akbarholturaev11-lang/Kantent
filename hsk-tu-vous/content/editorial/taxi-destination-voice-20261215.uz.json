@@ -1,0 +1,41 @@
+{
+  "writer": "kantent_platforms",
+  "variants": {
+    "instagram": {
+      "hook": "Manzil telefonda turibdi. Haydovchi esa 去哪儿？ deb javob kutyapti.",
+      "body": [
+        "Aeroportga ketayotgan bo‘lsang: 去机场. Avval buni ovoz chiqarib aytib ko‘r.",
+        "Mana HSK AI’dagi AI Voice ekrani va mikrofon tugmasi. Javobni hozir o‘zimiz aytamiz.",
+        "Endi yozuvga qaramay takrorla: 去机场. Keyin aeroport o‘rniga o‘z manzilingni ayt."
+      ],
+      "visual": "Haydovchi savoli ustida xarita, keyin tekshirilgan mikrofon kadri. Ekrandagi pinyin: 去哪儿 (qù nǎr), 去机场 (qù jīchǎng).",
+      "retention": "Tanish manzilni javobga aylantirish va yozuvsiz takrorlash.",
+      "caption": "去哪儿？ (qù nǎr?) — «Qayerga?» Aeroportga ketsang, 去机场 (qù jīchǎng).",
+      "seconds": [
+        6,
+        7,
+        9,
+        8
+      ],
+      "bridge": "Safardan oldin o‘zing boradigan joyni bir marta aytib ko‘r."
+    },
+    "tiktok": {
+      "hook": "Taksiga o‘tirding. 去哪儿？ Hozir tarjimonga qarashga ulgurmasang-chi?",
+      "body": [
+        "Aeroportga: 去机场. Shu javobni ovozda ayt.",
+        "HSK AI’dagi AI Voice ekranida mikrofon tugmasi bor. Biz gapni hozir birga mashq qilamiz.",
+        "Haydovchining savoli yana: 去哪儿？ Bu safar subtitrga qaramay javob ber."
+      ],
+      "visual": "Eshik yopilishi ovozi va ochiq ekran; javob katta chiqadi. Ekrandagi pinyin: 去哪儿 (qù nǎr), 去机场 (qù jīchǎng).",
+      "retention": "Ikkinchi urinishda tomoshabin o‘zi gapiradi.",
+      "caption": "Haydovchi so‘rasa: 去哪儿？ Javobni subtitrdan oldin aytib ko‘r.",
+      "seconds": [
+        5,
+        6,
+        8,
+        7
+      ],
+      "bridge": "Keyin shu usulda o‘z yo‘nalishingni mashq qil."
+    }
+  }
+}

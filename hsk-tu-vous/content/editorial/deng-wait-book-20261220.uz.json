@@ -1,0 +1,37 @@
+{
+  "writer": "kantent_platforms",
+  "variants": {
+    "instagram": {
+      "hook": "Avtobus keldi. Kitob skameykada, Quyon esa eshik oldida. Panda: 等我一下！",
+      "body": [
+        "«Meni sal kut!» 等一下 — «biroz kut», 我 qo‘shilsa, Panda “meni kut” degan bo‘ladi.",
+        "Quyon bosh irg‘adi. Panda kitobli paketni olib qaytdi. Quyon sovg‘ani oldi va avtobusga ulgurdi. Panda «meni kut» deb qaysi iborani aytdi?"
+      ],
+      "visual": "Avtobus eshigi, keyin skameykaga yugurish. Ekrandagi pinyin: 等我一下 (děng wǒ yíxià), 等一下 (děng yíxià).",
+      "retention": "Iltimos natijani o‘zgartiradimi, shuni ko‘rsatish.",
+      "caption": "2/2. 等我一下 (děng wǒ yíxià) — «Meni sal kut». Kitob ham avtobusga ulgurdi.",
+      "seconds": [
+        8,
+        13,
+        19
+      ],
+      "bridge": ""
+    },
+    "tiktok": {
+      "hook": "Quyon avtobusga bir oyoq qo‘ydi. Orqadan: 等我一下！",
+      "body": [
+        "Bir lahza: kimni kutish kerak? 我 — meni. Shunchaki kut desang: 等一下.",
+        "Quyon kutadi. Panda skameykadan kitobni olib keladi. Bu safar paketni ochsa, rostdan ham sovg‘a kitobi. «Biroz kut»ga qaysi so‘zni qo‘shsa «meni kut» bo‘ladi?"
+      ],
+      "visual": "Eshik tovushi, pauza, keyin qo‘lda to‘g‘ri paket. Ekrandagi pinyin: 等我一下 (děng wǒ yíxià), 等一下 (děng yíxià).",
+      "retention": "Panda gapirishga emas, kitobni qaytarishga qancha vaqt topganini ko‘rish.",
+      "caption": "2/2. Bitta 我 aniq aytadi: kimni kutish kerak?",
+      "seconds": [
+        7,
+        11,
+        19
+      ],
+      "bridge": ""
+    }
+  }
+}

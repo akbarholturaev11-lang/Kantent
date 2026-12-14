@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "mei-vs-bu-breakfast-20261214",
+  "language": "ru-RU",
+  "lessonTextHash": "4fd09502ecacc96dc7409646140991dce2c0b01ff56b3225a72f984903d2419d",
+  "cover": {
+    "kicker": "Отрицание в завтраке",
+    "title": "ПРИВЫЧКА ИЛИ ФАКТ?",
+    "hanzi": [
+      "没",
+      "不"
+    ],
+    "badIndex": 1,
+    "mood": "warm",
+    "stage": {
+      "type": "chat",
+      "count": 2,
+      "typing": false,
+      "messages": [
+        {
+          "side": "left",
+          "cast": "panda",
+          "mood": "talk",
+          "text": "我不吃早饭",
+          "pinyin": "wǒ bù chī zǎofàn",
+          "sub": "обычно не завтракаю"
+        },
+        {
+          "side": "right",
+          "cast": "panda",
+          "mood": "talk",
+          "text": "昨天没吃早饭",
+          "pinyin": "zuótiān méi chī zǎofàn",
+          "sub": "вчера не завтракал"
+        }
+      ]
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "我不吃早饭",
+        "mood": "blue",
+        "headline": "不 и 没",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "count": 2,
+          "typing": false,
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我不吃早饭",
+              "pinyin": "wǒ bù chī zǎofàn",
+              "sub": "обычно не завтракаю"
+            },
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "昨天没吃早饭",
+              "pinyin": "zuótiān méi chī zǎofàn",
+              "sub": "вчера не завтракал"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "昨天没吃早饭",
+        "mood": "warm",
+        "headline": "Два разных смысла",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 2,
+          "items": [
+            {
+              "icon": "bowl",
+              "label": "завтрак"
+            },
+            {
+              "icon": "clock",
+              "label": "вчера"
+            }
+          ]
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "不 здесь",
+        "mood": "green",
+        "headline": "Обычная привычка",
+        "highlight": "不",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我不吃早饭",
+          "pinyin": "wǒ bù chī zǎofàn",
+          "accent": "不",
+          "meaning": "обычно не завтракаю",
+          "meaningTone": "good"
+        }
+      },
+      {
+        "cue": "没吃",
+        "mood": "brand",
+        "headline": "Вчера не было завтрака",
+        "highlight": "没",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "昨天没吃早饭",
+          "pinyin": "zuótiān méi chī zǎofàn",
+          "accent": "没",
+          "meaning": "вчера не завтракал",
+          "meaningTone": "good"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Для проверки",
+        "mood": "warm",
+        "headline": "Теперь — школа",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "house",
+            "label": "家"
+          },
+          "to": {
+            "icon": "school",
+            "label": "学校"
+          }
+        }
+      },
+      {
+        "cue": "我昨天没去学校",
+        "mood": "blue",
+        "headline": "Сегодня ≠ вчера",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "count": 2,
+          "typing": false,
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我今天不去学校",
+              "pinyin": "wǒ jīntiān bù qù xuéxiào",
+              "sub": "сегодня не пойду"
+            },
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我昨天没去学校",
+              "pinyin": "wǒ zuótiān méi qù xuéxiào",
+              "sub": "вчера не пошёл"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Проговори",
+        "mood": "warm",
+        "headline": "Проговори обе фразы",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 2,
+          "items": [
+            {
+              "icon": "clock",
+              "label": "сегодня"
+            },
+            {
+              "icon": "school",
+              "label": "вчера"
+            }
+          ]
+        },
+        "steps": []
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "purple",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "комментариях",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

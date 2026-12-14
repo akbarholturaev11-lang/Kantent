@@ -1,3 +1,5 @@
+import {nativeRequired} from "./editorial-boundary.mjs";
+const editorialPreflight=async (...args)=>(await import("./editorial.mjs")).editorialPreflight(...args);
 import { confirmedPublishedFor, confirmedPublishedInAllLanguages } from "./published-evidence.mjs";
 import { requireFreshGitMain } from './git-freshness.mjs';
 import { requestedLanguages, prepareLanguagePackages, prepareInstagramKeywordReview } from "./bilingual-production.mjs";
@@ -150,6 +152,7 @@ const result = await prepareLanguagePackages(languages, async (language) => {
     motionKitTest:{mode:"TEST_ONLY",language,status:"skipped-already-published",aiApiConnected:false},
     soundKitTest:{mode:"TEST_ONLY",language,status:"skipped-already-published",aiApiConnected:false,productionEffectsEnabled:false},
     reviewFolder: reviewDir(item.id) };
+  if(nativeRequired(item))return editorialPreflight(item.id,language);
   // Separate TEST briefs and Codex decisions for each narration language.
   // This advisory step does not enable effects or invoke a separate AI API.
   const motionKitTest = await prepareCodexMotionKitTestBrief(item.id,{language}).catch(error=>({

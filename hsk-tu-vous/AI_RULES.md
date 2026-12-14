@@ -1,5 +1,7 @@
 # HSK AI — active production guardrails
 
+**From 2026-12-14:** [Platform-native writing and approval](content/EDITORIAL.md) supersedes shared-master and standing publication instructions below for new videos. Run `native_script_briefs` or `content:editorial packet` first. Preserve archived approvals, voices and receipts; no automatic reshares.
+
 These are the **current global policies** for every agent and chat. They are deliberately not a copy of settings, calendar entries, creative Lab procedures or technical implementation details.
 
 ## Ownership and precedence

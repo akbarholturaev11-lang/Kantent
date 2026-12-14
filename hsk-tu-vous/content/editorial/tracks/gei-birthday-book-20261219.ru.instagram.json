@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "gei-birthday-book-20261219",
+  "language": "ru-RU",
+  "lessonTextHash": "8c212def87fecc189c9bb0f9db30a5f4617b134e67ab32ffce94a39dae0f5c04",
+  "cover": {
+    "kicker": "Мини-серия · часть 1 из 2",
+    "title": "ТОТ ЛИ ПАКЕТ?",
+    "hanzi": [
+      "给",
+      "一本书"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "swap",
+      "kind": "bag"
+    },
+    "cast": {
+      "id": "rabbit",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "На остановке",
+        "headline": "Подарок до отъезда",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "sign": "公交站",
+          "signSub": "Остановка",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "left"
+            },
+            {
+              "id": "panda",
+              "slot": "right"
+            }
+          ],
+          "items": [
+            "sign"
+          ]
+        },
+        "mood": "sky",
+        "steps": [
+          {
+            "cue": "тянет руку",
+            "set": {
+              "moods": {
+                "right": "talk"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "подарком",
+        "mood": "warm",
+        "headline": "Подарок в пакете",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "gift",
+          "label": "Для Кролика"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      },
+      {
+        "cue": "我给你一本书",
+        "headline": "Я дарю тебе книгу",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我给你一本书",
+          "pinyin": "wǒ gěi nǐ yì běn shū",
+          "accent": "我给",
+          "meaning": "я дарю тебе книгу"
+        },
+        "mood": "blue"
+      },
+      {
+        "cue": "слышит автобус",
+        "headline": "Автобус рядом",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "bus",
+              "label": "подъезжает"
+            }
+          ],
+          "count": 1
+        },
+        "mood": "warm",
+        "cast": {
+          "id": "rabbit",
+          "mood": "loading"
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Кролик берёт пакет",
+        "headline": "Пакет у Кролика",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "swap",
+          "kind": "bag"
+        },
+        "mood": "green",
+        "cast": {
+          "id": "rabbit",
+          "mood": "talk"
+        },
+        "steps": [
+          {
+            "cue": "показывает на него",
+            "set": {
+              "state": "swap"
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "给你",
+        "headline": "Кому? Тебе",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "给你",
+          "pinyin": "gěi nǐ",
+          "accent": "给你",
+          "meaning": "дать тебе"
+        },
+        "mood": "blue"
+      },
+      {
+        "cue": "Затем жестом",
+        "headline": "Что? Книгу",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "一",
+            "本",
+            "书"
+          ]
+        },
+        "mood": "warm",
+        "steps": [
+          {
+            "cue": "一本书",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Ручки раскрылись",
+        "headline": "Пакет раскрывается",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bag",
+          "ribbon": false,
+          "label": "Пакет у Кролика"
+        },
+        "mood": "warm",
+        "cast": {
+          "id": "rabbit",
+          "mood": "loading"
+        }
+      },
+      {
+        "cue": "тетрадь с домашкой",
+        "headline": "Это тетрадь!",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ]
+        },
+        "mood": "red",
+        "cast": {
+          "id": "rabbit",
+          "mood": "wrong"
+        }
+      },
+      {
+        "cue": "правильный пакет",
+        "headline": "Книга осталась там",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "chair",
+              "label": "скамейка"
+            },
+            {
+              "icon": "bag",
+              "label": "пакет с книгой"
+            }
+          ],
+          "count": 1
+        },
+        "mood": "blue",
+        "steps": [
+          {
+            "cue": "на скамейке",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Автобус подъезжает",
+        "headline": "Вот и автобус",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "bus",
+              "label": "двери скоро закроются"
+            },
+            {
+              "icon": "clock",
+              "label": "время уходит"
+            }
+          ],
+          "count": 1
+        },
+        "mood": "red",
+        "steps": [
+          {
+            "cue": "подъезжает",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      },
+      {
+        "cue": "Успеет ли Панда",
+        "headline": "Успеет ли Панда?",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "gift",
+          "state": "missing",
+          "label": "Продолжение в части 2"
+        },
+        "mood": "warm",
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ]
+  },
+  "cta": []
+}

@@ -61,6 +61,8 @@ const visualSystem = await readJson(
   path.join(PROJECT_ROOT, "content", "visual-system.json"),
 );
 validateEpisode(episode);
+const native=await (await import("./editorial-boundary.mjs")).guardEditorialMedia(episode);
+const basePlatform=episode.editorial?.platform??"instagram";
 const expert=episode.kind==="expert";
 // Owner rule 2026-12-07: a serial part ends on its story's question, no CTA on any platform.
 const ctaFreeSeries=episode.endingPolicy==="no-cta";
@@ -118,7 +120,7 @@ const durationValidation = expert?(()=>{const durationSec=episode.scenes.reduce(
 const semanticTimeline = prepareSemanticRender(episode);
 const promoTimeline=compilePromoTimeline(episode);
 const liveEventLang = languageFromCode(episode.languageCode);
-const hasLiveEventSpec = await fs.access(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url)).then(() => true, () => false);
+const hasLiveEventSpec = Boolean(native) || await fs.access(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url)).then(() => true, () => false);
 const motionTimeline = compileMotionDesignTimeline(episode, visualSystem.lessonPresentation, { skipVisualHold: hasLiveEventSpec });
 const cueTimeline = compileCueTimeline(episode, {
   fps: 30,
@@ -150,7 +152,7 @@ mediaGuard();
 await fs.mkdir(folder, { recursive: true });
 episode.publishingStatus = "pending-owner-review";
 const lab = expert?null:await readCtaLab();
-const seriesEndLine = ctaFreeSeries ? seriesPartEndLine(lab, episode.contentIdentity?.series?.part) : null;
+const seriesEndLine = ctaFreeSeries && !episode.threadsNoVideoCta ? seriesPartEndLine(lab, episode.contentIdentity?.series?.part) : null;
 const { episodes, registrations } = prepareExportEpisodes(episode, lab);
 if (registrations.length) {
   lab.experiments.push(...registrations);
@@ -200,10 +202,10 @@ try {
     motionKitPlan,
   });
   mediaGuard();
-  const cover = await renderVideoCover({ episode, video: paths.instagram.video, output: paths.instagram.cover });
+  const cover = await renderVideoCover({ episode, video: paths[basePlatform].video, output: paths[basePlatform].cover });
   for (const [platform, variant] of Object.entries(episodes)) {
     const files = paths[platform];
-    if (platform !== "instagram") await fs.copyFile(cover.cover, files.cover);
+    if (platform !== basePlatform) await fs.copyFile(cover.cover, files.cover);
     await writeJson(files.episode, variant);
     await fs.writeFile(
       files.captions,
@@ -225,7 +227,7 @@ try {
     if(platform==="threads" && (Math.max(variant.scenes.reduce((n,s)=>n+s.durationFrames,0),Math.ceil((variant.audioDurationMs??0)*30/1000))>300*30 || (await fs.stat(files.video)).size>1_000_000_000))
       throw Error("Threads shared review exceeds video limits");
     const noCtaThreads = variant.threadsNoVideoCta === true;
-    const postText = ctaFreeSeries
+    const postText = native ? native.post+"\n\n"+labels.topic+": "+variant.title+"\n"+labels.platform+": "+platform+"\n"+labels.status+": "+labels.ready+" HSK AI" : ctaFreeSeries
       ? `${seriesEndLine}\n\n${variant.caption || variant.title}\n\n${hashtags}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`
       : noCtaThreads
         ? `${threadsNoCtaPostText(variant, lab)}\n\n${labels.topic}: ${variant.title}\n${labels.platform}: ${platform}\n${labels.status}: ${labels.ready} HSK AI`
@@ -237,6 +239,8 @@ try {
     await fs.writeFile(files.post, `${postText}\n`, "utf8");
     platformPackages[platform] = {
       ...files,
+      ...(native ? {editorial:episode.editorial,auditVerified:true,postSha256:await videoHash(files.post),
+        captionsSha256:await videoHash(files.captions)}:{}),
       contentIdentity:episode.contentIdentity,
       contentHash: episodeContentHash(variant),
       baseContentHash: episodeContentHash(episode),
@@ -248,6 +252,10 @@ try {
       videoSha256: await videoHash(files.video),
       coverSha256: cover.coverSha256,
     };
+    if(native){
+      const {mediaDigest}=await import("./editorial-media.mjs");
+      platformPackages[platform].nativeMediaSha256=mediaDigest(platformPackages[platform]);
+    }
   }
 } catch (error) {
   await writeStatus(id, {
@@ -260,17 +268,18 @@ try {
 }
 // The legacy root profile video is only an internal review/base for YouTube
 // when the shared rollout is enabled. Never leave it eligible for Instagram.
-if(!expert&&sharedPrivateMessageProductionEnabled(lab,episode))delete platformPackages.instagram;
+if(!native&&!expert&&sharedPrivateMessageProductionEnabled(lab,episode))delete platformPackages.instagram;
 await writeStatus(id, {
   stage: "rendered-pending-owner-approval",
   sourceRevision,
   updatedAt: new Date().toISOString(),
-  video: paths.instagram.video,
-  captions: paths.instagram.captions,
-  post: paths.instagram.post,
-  cover: paths.instagram.cover,
+  video: paths[basePlatform].video,
+  captions: paths[basePlatform].captions,
+  post: paths[basePlatform].post,
+  cover: paths[basePlatform].cover,
   platformPackages,
-  sharedLessonRenderedOnce: true,
+  ...(native?{editorial:episode.editorial,auditVerified:true,publicationAuthorized:false}:{}),
+  sharedLessonRenderedOnce: !native,
   motionKitPlanSha256: motionKitPlan ? await videoHash(path.join(folder,"motion-kit-cue-plan.json")) : null,
   semanticReviewRendered: Boolean(semanticTimeline) && !motionTimeline,
   motionDesignRendered: Boolean(motionTimeline),

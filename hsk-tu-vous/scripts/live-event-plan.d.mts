@@ -37,3 +37,5 @@ export function liveEventCoverage(scenes: CompiledLiveEvents["scenes"], fps: num
 export function planLiveSfx(scenes: CompiledLiveEvents["scenes"], policy: unknown): LiveSfx[];
 export function stageStateAt(event: CompiledLiveEvent, frame: number): {props: Record<string, any>; changed: Record<string, number>};
 export function eventAt(scene: CompiledLiveEvents["scenes"][number], frame: number): CompiledLiveEvent;
+
+export function iconRowLayout(items: {label?: string}[], width: number): {size: number; column: number; gap: number; font: number; height: number};

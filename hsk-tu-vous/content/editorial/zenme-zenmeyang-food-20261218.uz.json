@@ -1,0 +1,37 @@
+{
+  "writer": "kantent_platforms",
+  "variants": {
+    "instagram": {
+      "hook": "Retsept so‘rayapsan. Do‘sting esa «mazali» deb javob berdi. Savolning qaysi joyi xato?",
+      "body": [
+        "这个菜怎么做？ — bu ovqat qanday tayyorlanadi? 这个菜怎么样？ — bu taom haqida nima deysan?",
+        "Endi darsga o‘t: 你怎么学汉语？ — qanday o‘rganasan? 你的汉语课怎么样？ — xitoy tili darsing qalay?"
+      ],
+      "visual": "Bir likopcha yoniga retsept va ta’m kartochkalari. Ekrandagi pinyin: 这个菜怎么做 (zhè ge cài zěnme zuò), 这个菜怎么样 (zhè ge cài zěnmeyàng), 你怎么学汉语 (nǐ zěnme xué Hànyǔ), 你的汉语课怎么样 (nǐ de Hànyǔ kè zěnmeyàng).",
+      "retention": "Taom haqidagi farqni o‘qish mavzusiga ko‘chirish.",
+      "caption": "怎么做 (zěnme zuò) — tayyorlash usuli. 怎么样 (zěnmeyàng) — taassurot.",
+      "seconds": [
+        6,
+        9,
+        9
+      ],
+      "bridge": "O‘zingga kerak bo‘lgan savolni shu ikki yo‘ldan biri bilan tuz."
+    },
+    "tiktok": {
+      "hook": "Bu taom qanday? Yo, to‘xta: mazasi qandaymi yoki qanday pishiriladi?",
+      "body": [
+        "Taassurot haqida: 这个菜怎么样？ Pishirishni so‘rasang: 这个菜怎么做？",
+        "Qisqa sinov: «Xitoy tilini qanday o‘rganasan?» 你怎么学汉语？ Usul so‘raldi."
+      ],
+      "visual": "Ta’m reaksiyasidan oshxona kadriga tez kesib o‘tish. Ekrandagi pinyin: 这个菜怎么做 (zhè ge cài zěnme zuò), 这个菜怎么样 (zhè ge cài zěnmeyàng), 你怎么学汉语 (nǐ zěnme xué Hànyǔ).",
+      "retention": "Birinchi kontrastdan keyin savolni mustaqil tanlash.",
+      "caption": "Ikki xil «qanday», ikki xil javob. O‘zing qaysi savolni aytarding?",
+      "seconds": [
+        5,
+        8,
+        8
+      ],
+      "bridge": "Keyingi gapda ovqat o‘rniga o‘qishni qo‘yib ko‘r."
+    }
+  }
+}

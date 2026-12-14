@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import crypto from "node:crypto";
 import {
-  LIVE_CANVAS_W, LIVE_STAGE_TYPES, compileLiveEvents, ctaEntryFor, findCue, headlineFit, liveEventActive, liveEventPolicy, normToken, planLiveSfx,
+  LIVE_CANVAS_W, LIVE_STAGE_TYPES, compileLiveEvents, ctaEntryFor, findCue, headlineFit, iconRowLayout, liveEventActive, liveEventPolicy, normToken, planLiveSfx,
   stageStateAt, validateLiveEventSource,
 } from "./live-event-plan.mjs";
 import {lessonTextHash} from "./live-event-render.mjs";
@@ -294,4 +294,19 @@ test("joined 2-word opening span starting <=400ms before scene start moves clean
   const compiled = compile({episode: ep, cueTimeline: ct, plan: pl});
   assert.equal(compiled.scenes[1].events.length, 1);
   assert.equal(compiled.scenes[1].events[0].cueFrame, Math.round((ct.scenes[1].startMs - 30) * 30 / 1000));
+});
+
+test("two cup labels have separate columns within the action-safe band", () => {
+  const track = JSON.parse(fs.readFileSync(new URL("../content/editorial/tracks/mei-vs-bu-breakfast-20261214.ru.instagram.json", import.meta.url)));
+  const items = track.scenes.hook[0].steps[0].set.items;
+  const width = LIVE_CANVAS_W - policy.layout.stageLeftPx - policy.layout.stageRightPx;
+  const {size, column, gap, font} = iconRowLayout(items, width);
+  assert.equal(items.length, 2);
+  assert.equal(size, 230);
+  assert.ok(column > size && 2 * column + gap <= width);
+  for (const {label} of items) assert.ok([...label].length * .62 * font <= column);
+  const short = iconRowLayout([{label: "вчера"}, {label: "школа"}], width);
+  assert.equal(short.column, size);
+  assert.equal(short.font, 40);
+  assert.ok(iconRowLayout(items, 490).height > short.height, "narrow rows allow wrapping");
 });

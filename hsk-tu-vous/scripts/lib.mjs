@@ -1,3 +1,4 @@
+import {editorialTarget} from "./language-context.mjs";
 import {reviewPromoPlan} from './promo-plan.mjs';
 import {materializePromo,validatePromoMedia} from './promo-production.mjs';
 import {contentIdentity} from './content-attribution.mjs';
@@ -148,8 +149,9 @@ export async function writeJson(filePath, value) {
 }
 
 export function reviewDir(id) {
-  if(isPromoId(id))return path.join(REVIEW_ROOT,"promos",safeId(id),activeLanguage());
-  return path.join(REVIEW_ROOT, safeId(id), ...(activeLanguage() === "ru" ? [] : [activeLanguage()]));
+  const base=isPromoId(id)?path.join(REVIEW_ROOT,"promos",safeId(id),activeLanguage())
+    :path.join(REVIEW_ROOT, safeId(id), ...(activeLanguage() === "ru" ? [] : [activeLanguage()]));
+  return editorialTarget()?path.join(base,"editorial",editorialTarget()):base;
 }
 
 export function safeId(value) {
@@ -412,7 +414,7 @@ export function normalizeEpisode(episode) {
   return episode;
 }
 
-async function getExpertEpisode(id,{seed,requireEditorialReview}) {
+export async function plannedExpertSource(id,requireEditorialReview=false) {
   const calendar=await readJson(CALENDAR_PATH);
   const row=calendar.expertQueue?.items.find(x=>x.id===id);
   if(!row||calendar.expertQueue.sourceFile!=="expert-videos-20261202.json")throw Error("Unknown Expert queue item");
@@ -423,7 +425,12 @@ async function getExpertEpisode(id,{seed,requireEditorialReview}) {
   assertExpertSource(canonical,row,brief,"ru");
   assertExpertSource(source,row,brief,activeLanguage(),canonical);
   if(requireEditorialReview){assertExpertEditorialReady(canonical);assertExpertEditorialReady(source);}
-  const identity=expertSourceIdentity(source,activeLanguage());
+  return {...source,contentIdentity:expertSourceIdentity(source,activeLanguage())};
+}
+
+async function getExpertEpisode(id,{seed,requireEditorialReview}) {
+  const source=await plannedExpertSource(id,requireEditorialReview);
+  const identity=source.contentIdentity;
   const filePath=path.join(reviewDir(id),"episode.json");
   try {
     const saved=await readJson(filePath);
@@ -439,6 +446,13 @@ async function getExpertEpisode(id,{seed,requireEditorialReview}) {
 }
 
 export async function getEpisode(id, { seed = true, requireEditorialReview = false } = {}) {
+  if(editorialTarget()){
+    const filePath=path.join(reviewDir(id),"episode.json");
+    const episode=await readJson(filePath);
+    if(episode.id!==id)throw Error("Editorial episode ID mismatch");
+    await (await import("./editorial.mjs")).assertCurrentEditorial(episode);
+    return {episode,filePath,isSeed:false};
+  }
   if(/^expert-[a-z0-9-]+$/.test(id??""))return getExpertEpisode(id,{seed,requireEditorialReview});
   const folder = reviewDir(id);
   const draft = path.join(folder, "episode.json");

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {createHash} from "node:crypto";
-import { scheduledFor, nextWeekStart, packageDir, postJson, voiceFallbackReady, sharedWeeklyApprovalIntent, validateRepairDiff, weekPlan } from "./weekly-autopilot.mjs";
+import { scheduledFor, nextWeekStart, packageDir, postJson, legacyPostPreview, voiceFallbackReady, sharedWeeklyApprovalIntent, validateRepairDiff, weekPlan } from "./weekly-autopilot.mjs";
 
 test("scheduledFor converts audience local time into the +08:00 calendar zone", () => {
   assert.equal(scheduledFor("2026-11-23", { localTime: "16:00", timezone: "Europe/Moscow" }), "2026-11-23T21:00:00+08:00");
@@ -224,7 +224,8 @@ test("unified comment CTA (2026-12-14+) bypasses legacy shared private-message p
   }
   write(base+"status.json",{stage:"rendered-pending-owner-approval",platformPackages:packages});
   for(const p of ["instagram","facebook","youtube","tiktok","threads"]){
-   const body=postJson({root,date:"2026-12-14",language:"ru",platform:p});
+   assert.throws(()=>postJson({root,date:"2026-12-14",language:"ru",platform:p}),/no shared dispatch/);
+   const body=legacyPostPreview({root,date:"2026-12-14",language:"ru",platform:p});
    assert.ok(body.content.length>0);
    if(p==="threads")assert.ok(body.content.includes("https://hskai.app/download"));
   }

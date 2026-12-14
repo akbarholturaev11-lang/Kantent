@@ -1,5 +1,7 @@
 # Agent entry point — HSK AI Content Studio
 
+**From 2026-12-14:** [Platform-native writing and approval](content/EDITORIAL.md) supersedes shared-master and standing publication instructions below for new videos. Run `native_script_briefs` or `content:editorial packet` first. Preserve archived approvals, voices and receipts; no automatic reshares.
+
 Before work, read `AI_RULES.md` (global guardrails), `PROJECT_MEMORY.md` (architecture), and the task-specific source below. Treat the current repository as truth, not previous chat content.
 
 **New-chat orientation:** From the repository root start at [`../START_HERE.md`](../START_HERE.md). For current unresolved tasks read [`docs/audits/CURRENT_TASKS.md`](docs/audits/CURRENT_TASKS.md); follow its links into the full V1–V7 evidence audit when needed. The task index is *not* a second production policy, and OPEN does not mean implemented. Check current main before resuming any prior work.

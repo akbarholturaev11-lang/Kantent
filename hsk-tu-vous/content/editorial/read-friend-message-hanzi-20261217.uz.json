@@ -1,0 +1,41 @@
+{
+  "writer": "kantent_platforms",
+  "variants": {
+    "instagram": {
+      "hook": "Do‘sting 别哭 deb yozdi. Eshitganingda taniysan, yozuvda qaysi belgi ekanini topolmayapsan.",
+      "body": [
+        "哭 — kū, yig‘lamoq. Avval shu belgini qidiramiz.",
+        "Bu safar HSK AI mashqining rasmini ko‘r: to‘rtta variant bor, to‘g‘ri javob 哭 ajratib ko‘rsatilgan.",
+        "Endi chatga qayt: 别哭 — yig‘lama. Belgini pininsiz ham ko‘ryapsanmi?"
+      ],
+      "visual": "Chatdan tekshirilgan mashq kadriga o‘tish va ortga qaytish. Ekrandagi pinyin: 别哭 (bié kū), 哭 (kū).",
+      "retention": "Matndagi belgini haqiqiy tanlovdan so‘ng tanish.",
+      "caption": "别哭 (bié kū) — «Yig‘lama». Ovozini bilishdan yozuvini tanishgacha.",
+      "seconds": [
+        6,
+        6,
+        8,
+        7
+      ],
+      "bridge": "Keyingi safar xabaringdan yana bitta tanish so‘zni tekshir."
+    },
+    "tiktok": {
+      "hook": "Biri yig‘lamoq, biri kulmoq: 哭 yoki 笑. «Yig‘lamoq»ni bosishdan oldin tanla.",
+      "body": [
+        "Javob: 哭 — kū. Tovush tanish bo‘lsa ham, yozuvni alohida tanish kerak.",
+        "Bu bizning savol edi. Endi HSK AI mashqining alohida rasmi: to‘g‘ri 哭 belgisi ajratilgan.",
+        "Endi ostidagi tarjimaga qaramay o‘qi: 别哭。 Shu xabarni o‘qib ber."
+      ],
+      "visual": "Ikki belgi yirik, javob bir urinishdan keyin. Ekrandagi pinyin: 别哭 (bié kū), 哭 (kū), 笑 (xiào).",
+      "retention": "Test bilan boshlanib, chatni o‘qish bilan tugaydi.",
+      "caption": "Subtitrdan oldin tanla: 哭 (kū) yoki 笑 (xiào)?",
+      "seconds": [
+        5,
+        7,
+        8,
+        6
+      ],
+      "bridge": "Shu tariqa yana bitta belgining ovozi bilan yozuvini bog‘la."
+    }
+  }
+}

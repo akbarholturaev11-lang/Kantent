@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "mei-vs-bu-breakfast-20261214",
+  "language": "ru",
+  "platform": "facebook",
+  "scriptHash": "9091ee0dcb33bf19f67e737beefa7c2e675b92c9b2faf63aec25ed1f692b2026",
+  "reviewer": "dot-editorial-audit",
+  "verdict": "pass",
+  "checks": {
+    "opening": "The friend chat «Всегда без завтрака?» now gives 昨天没吃早饭 in the opening, before any grammar lead-in.",
+    "retention": "The learner first resolves the misunderstanding with a specific breakfast answer, then tries whether the distinction survives a change of topic to school.",
+    "economy": "There is no general introduction to Chinese negation; the visit-to-school example provides the only transfer beat after the friend exchange. Actual timing remains unmeasured.",
+    "speech": "«Если ты вообще не завтракаешь» is a natural, direct Russian condition. «Только вчера пропустил» feels like an answer to a friend, not a narrated rule.",
+    "payoff": "The hook contrasts the friend assuming a habit with yesterday. «Вот что ему сказать: 昨天没吃早饭» resolves the mistaken assumption with a concrete reply.",
+    "mandarin": "昨天没吃早饭 and 我不吃早饭 retain the canonical distinction. The revised transfer 我昨天没去学校 correctly retains yesterday and supplies the destination.",
+    "visual": "The friend message leads; «昨天没吃早饭» cues the legible quick answer, then habit and school comparisons keep the context distinct.",
+    "cta": "Exact HSK keyword remains for the Facebook comment route and the conversational bridge offers further practice. The shown and spoken text neither promises a DM nor attempts a live action.",
+    "platform": "Facebook opens with contextual friend-to-friend dialogue, unlike TikTok's time-pressure quiz or YouTube's paired grammar-first opening. Readable graphics support watching without sound.",
+    "history": "The old RU Instagram cafe snapshot showed a steep early skip signal. This candidate uses context first and resolves it immediately, but the prior number is not an estimate of Facebook performance."
+  },
+  "signatureBase64": "6iWghqdFckROuOnKDR377s2MRbN1sll3DCthNNrmrR1sks3tKj1EOCYpIAZ1MvJgTEN9CN0SG7wHRizI8XvVCg=="
+}

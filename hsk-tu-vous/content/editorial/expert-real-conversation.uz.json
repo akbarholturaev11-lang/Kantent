@@ -1,0 +1,37 @@
+{
+  "writer": "kantent_platforms",
+  "variants": {
+    "instagram": {
+      "hook": "So‘zni kartochkadan taniysan. Kafeda esa nima deyishni eslolmaysan.",
+      "body": [
+        "Bu ikki xil mashq. Daftardagi ro‘yxatni yop. O‘zingga bitta vaziyat tanla: masalan, kafeda ovqat qolib ketdi. Ofitsiant kelguncha qog‘ozga qaramay nima deyishingni aytib ko‘r.",
+        "Shu joyda 打包 — dǎbāo, olib ketishga qadoqlash — kerak bo‘ladi. Masalan: 可以打包吗？ Kěyǐ dǎbāo ma? Ertasi kuni shu iborani boshqa buyurtmada qog‘ozga qaramay yana eslab ko‘r."
+      ],
+      "visual": "Ikki kadr: kartochka, so‘ng kafedagi qolgan ovqat. Ekrandagi pinyin: 可以打包吗 (kěyǐ dǎbāo ma).",
+      "retention": "Gap esga kelmasa, vaziyatdan qayta topishni ko‘rsatish.",
+      "caption": "Daftarda bilish boshqa, kerak joyida aytish boshqa. Bugun bitta iborani bir vaziyatga bog‘la.",
+      "seconds": [
+        6,
+        19,
+        21
+      ],
+      "bridge": ""
+    },
+    "tiktok": {
+      "hook": "Ofitsiant likopchani olib ketmoqchi. Qolgan ovqatni o‘zing bilan olib ketmoqchisan. Nima deysan?",
+      "body": [
+        "Daftarni hozir ochma: uch soniya ichida gapni eslashga harakat qil. Kartochkada ko‘rib tanish oson, lekin suhbatda qayerda ishlatishni o‘zing tanlaysan.",
+        "可以打包吗？ Kěyǐ dǎbāo ma? «Olib ketish uchun o‘rab berasizmi?» Endi likopcha emas, ichimlikni olib ketayotganingni tasavvur qil. Yana bir marta ayt."
+      ],
+      "visual": "Telefon emas, olib ketilayotgan likopcha bilan kirish; amaliy pauza. Ekrandagi pinyin: 可以打包吗 (kěyǐ dǎbāo ma).",
+      "retention": "Masalani ovoz chiqarib yechish, so‘ng iborani ikkinchi vaziyatga ko‘chirish.",
+      "caption": "Qarashdan oldin aytib ko‘r: 可以打包吗？",
+      "seconds": [
+        6,
+        17,
+        18
+      ],
+      "bridge": ""
+    }
+  }
+}

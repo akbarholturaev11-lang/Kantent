@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "mei-vs-bu-breakfast-20261214",
+  "language": "ru",
+  "platform": "instagram",
+  "scriptHash": "9d0fe55d32f889b07bcf30683a306628e3b8fb3f04642eef36a2d1c30b36a526",
+  "reviewer": "dot-editorial-audit",
+  "verdict": "pass",
+  "checks": {
+    "opening": "«Две чашки» places both labelled cups up front, and the concise four-second planned cue asks «Где 没?» before the answer begins immediately with 昨天没吃早饭.",
+    "retention": "The choice «Куда положишь 没?» is answered at the next beat; a second context, missing school yesterday, checks whether the learner can transfer the distinction.",
+    "economy": "Three distinct beats, no greeting before the choice and no repeated rule after the school example. Planned duration is not a measured voice timeline.",
+    "speech": "«Две чашки» and «Где 没?» read aloud as a quick game, followed by «обычно не завтракаю» to avoid over-generalizing 不.",
+    "payoff": "«Где 没?» is answered at the first next cue, «昨天没吃早饭 — ко второй чашке». The Chinese precedes the explanation.",
+    "mandarin": "Matched the canonical episode’s 昨天没吃早饭 and 我不吃早饭. Transfer 我昨天没去学校 (wǒ zuótiān méi qù xuéxiào) retains the requested yesterday and negates a non-occurring visit using 没 before 去.",
+    "visual": "The two labels are already visible before «Где» and the answer visually distinguishes yesterday. School is a separate transfer beat.",
+    "cta": "«Эту разницу проще запомнить, когда сам выбираешь ответ» bridges practice to the exact on-screen HSK keyword. The CTA does not promise a DM or delivery: live routing execution and final publication are outside this review.",
+    "platform": "Instagram builds the opening around a visible two-cup contrast; compared with TikTok’s late-start situation and Shorts’ explicit searchable grammar question, the initial action and spoken framing differ.",
+    "history": "The Dec 14 published snapshot for the older café Instagram lesson showed 74.1% skip. The two labelled cups test a concrete decision rather than assuming duration, hook, or distribution caused that result."
+  },
+  "signatureBase64": "r9ce9toDTtD9kGvw4N6A/Bm4Wh4C5HDP1Glqja8DRU2YfwW9oy4zcmpTuoYKkVwgNfpjw8azvkvK9vNu0HocAg=="
+}

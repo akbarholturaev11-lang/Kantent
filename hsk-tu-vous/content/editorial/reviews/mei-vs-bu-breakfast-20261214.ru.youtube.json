@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "mei-vs-bu-breakfast-20261214",
+  "language": "ru",
+  "platform": "youtube",
+  "scriptHash": "3a7e5116fc13c24d83718cb6b1485563da5e849c7b4d5d9e3f0f892f90772392",
+  "reviewer": "dot-editorial-audit",
+  "verdict": "pass",
+  "checks": {
+    "opening": "Opens with the two complete Chinese answers and spoken translations, not a preamble; the first frames display both lines.",
+    "retention": "The explanation supplies the breakfast answer, then adds a separate complete school pair for viewer transfer rather than hiding the answer until the end.",
+    "economy": "One contrast and one application, with the six-second spoken opening backed by a useful first-frame compare. Measured pace and subtitle fit remain media checks.",
+    "speech": "«Обычно не завтракаю» and «вчера не позавтракал» make the difference conversational. «Сегодня не пойду» supplies intentional context rather than defining 不 as a tense.",
+    "payoff": "Showing 我不吃早饭 beside 昨天没吃早饭 explains the difference promised by «Не путай 不 и 没» before the school proof.",
+    "mandarin": "我今天不去学校 is a current intention in this context; 我昨天没去学校 gives yesterday's non-occurrence. Both valid full Chinese sentences with result contrasts anchored to the canonical breakfast lesson.",
+    "visual": "Hanzi and translations appear together in the first compare; the changed cues distinguish past occurrence and ordinary habit before the later school test.",
+    "cta": "Ends with the existing HSK keyword and its exact recorded YouTube profile-route policy, but makes no clickable URL-in-comments or DM promise. No actual delivery tested.",
+    "platform": "YouTube gives both exact, searchable phrases immediately, then names the distinction before a fully contextualized transfer example.",
+    "history": "Prior episodes in Zernio showed a later serial part had 8 raw views at the early snapshot; age confounds that result. The revised approach delivers the whole learner answer in one Short."
+  },
+  "signatureBase64": "wtmqZ9rtRNUivLjLmTIMxjXC4ILimcD3CEgVOT86wEwNdQsrTm05sd+LvW2rLtuCb30o2opWf7M+rHmmUqZzCA=="
+}

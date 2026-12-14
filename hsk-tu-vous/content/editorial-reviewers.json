@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "reviewers": {
+    "dot-editorial-audit": {
+      "key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAaSHNxS/cHmqXg2D+NzBs16l4rK9DFfW/QivkDO6UjC8=\n-----END PUBLIC KEY-----\n",
+      "scope": "pilot"
+    }
+  }
+}

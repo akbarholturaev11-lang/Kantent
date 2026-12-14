@@ -74,6 +74,7 @@ const { episode, filePath } = platform
       filePath: path.join(targetReviewDir, "episode.json"),
     }
   : await getEpisode(id);
+await (await import("./editorial-boundary.mjs")).guardEditorialMedia(episode);
 if(platform)assertSeparateCtaReview(episode,platform,{variant:true});
 validateEpisode(episode);
 const visualSystem = JSON.parse(

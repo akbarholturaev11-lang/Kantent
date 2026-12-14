@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "gei-birthday-book-20261219",
+  "language": "ru",
+  "platform": "instagram",
+  "scriptHash": "61bece4bb1d3394b89e40bc8e924641edc984faeecd7c0200d5e90c4f4e02b5d",
+  "reviewer": "dot-editorial-audit",
+  "verdict": "pass",
+  "checks": {
+    "opening": "A reachable bus and a present already at the stop establish what Panda wants and the deadline before the lesson is explained.",
+    "retention": "The promised gift turns into a homework notebook; the book remains by the seat, with the bus nearing. The ending asks whether Panda reaches it in time.",
+    "economy": "The narration spends one beat on giving and one on the consequences of the wrong bag. Longer scene slots are planning only; no timing stamp is attested.",
+    "speech": "«Ручки раскрылись» and «Успеет ли Панда до закрытия дверей?» frame a small readable physical story rather than a narrator describing app benefits.",
+    "payoff": "The scene delivers the Mandarin construction now with 给你 and 一本书; only the physical gift problem carries over.",
+    "mandarin": "The canonical 我给你一本书 means 'I give you a book', natural in this gifting context. 给你 identifies the recipient while 一本书 is the item with book classifier 本.",
+    "visual": "The track shows the bus icon, gift handoff, notebook, then the correct package at the seat labelled скамейка. It distinguishes and preserves the location of both packages.",
+    "cta": "Series-part keeps its story question, no commercial offer, HSK keyword, product URL, CTA scene or delivery promise.",
+    "platform": "The Instagram version uses recognition of the missed visual detail and a reveal for a silent/mobile viewer instead of leading with a searchable rule.",
+    "history": "In the owner's earlier series the second part started with fewer views at the early snapshot. Unequal age precludes causation; this first part nonetheless closes the educational question without requiring part two."
+  },
+  "signatureBase64": "63mohxMznEv/THM1sGkqoskkiKLDPPn6tBbAYjQQnyUNQHOY2Xr6cXr/0XHcU1aYwHHyV3EILpyOYXhxNUa0DQ=="
+}

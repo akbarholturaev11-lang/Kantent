@@ -2,6 +2,12 @@
   "schemaVersion": 1,
   "description": "Single machine-readable owner for installed skill inventory, functional category and task/engine branches. SKILLS.md explains usage without replicating the registry.",
   "skills": {
+    "platform-script": {
+      "category": "social",
+      "route": "conditional",
+      "branch": "lesson",
+      "purpose": "Account-specific script direction and independent review for all four formats"
+    },
     "remotion-best-practices": {
       "category": "engine",
       "route": "remotion-default",

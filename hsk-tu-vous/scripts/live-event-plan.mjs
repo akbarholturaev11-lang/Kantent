@@ -148,6 +148,22 @@ export function headlineFit(tokens, layout) {
   return null;
 }
 
+/**
+ * Size every column for the widest label, not just its square icon. Keep
+ * short rows unchanged and reserve line breaks for long localized strings.
+ */
+export function iconRowLayout(items, width) {
+  const gap = 40;
+  const available = (width - (items.length - 1) * gap) / Math.max(1, items.length);
+  const size = Math.min(230, available);
+  const longest = Math.max(0, ...items.map(({label}) => [...String(label ?? "")]
+    .reduce((n, ch) => n + (hasCjk(ch) ? 1 : .62), 0)));
+  const column = Math.max(size, Math.min(available, Math.ceil(longest * 40)));
+  const font = Math.max(34, Math.min(40, Math.floor(column / Math.max(1, longest))));
+  const lines = Math.max(1, Math.ceil(longest * font / column));
+  return {size, column, gap, font, height: size + 80 + (lines - 1) * font * 1.2};
+}
+
 /** Comparison key of a spoken CTA copy (case, punctuation and ё ignored). */
 export const ctaCopyKey = (copy) => String(copy ?? "").split(/\s+/u).map(normToken).filter(Boolean).join(" ");
 

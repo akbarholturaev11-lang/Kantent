@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "purpose": "Creative packaging hypotheses for organic Instagram Reels / YouTube Shorts. Not a virality guarantee, CTA registry, or publishing permission.",
+  "purpose": "Format-specific organic hypotheses for approved Instagram, YouTube, TikTok, Facebook and Threads routes. No reach guarantee or publishing permission.",
   "aspiration": {
     "viewsPerSuccessfulVideo": {
       "min": 50000,
@@ -8,7 +8,7 @@
     },
     "businessGoal": "verified new HSK AI lesson starts",
     "measurementStatus": "not-connected",
-    "note": "Views do not imply downloads or users. No learner-app events or inferred conversions are collected here."
+    "note": "The editorial pilot measures 10,000 verified organic views, tracking 50,000 and 100,000 separately. The legacy planning band is not an approval gate. Views do not imply downloads or users."
   },
   "pilot": {
     "plannedPosts": 12,
@@ -273,9 +273,9 @@
       "lesson": {
         "goal": "direct-acquisition",
         "summary": "Bring the viewer straight into HSK AI and make them a user.",
-        "viewerAction": "Act now: use the one currently authorized language/platform lesson CTA resolved from the selected language's CTA lab. New Instagram/Facebook lessons use the enabled common keyword/private-message route with exact-account delivery evidence; never infer delivery on another account. YouTube retains the profile-link offer, TikTok and RU Threads retain their distinct approved routes.",
+        "viewerAction": "Let the learner try the Chinese distinction immediately. Use only a verified action from the current language, platform and CTA route. An HSK trigger is not evidence that a private message arrived.",
         "authoring": "For new unvoiced drafts, target a concrete problem faced by students already in China or preparing to arrive within a year (campus, shopping, transport, study or conversation). Open with the actual difficulty, deliver the promised answer early and completely, show a correct example and an independent practice task. Use verified learning sources and existing Hook Lab Discovery, 3,000-view threshold and retest rules; never guarantee fluency or invent results. The teaching body stays CTA-free and hands off to the existing platform-specific lesson CTA. Only claim HSK comment-to-DM on the independently verified account; keep the authorized route elsewhere.",
-        "closing": "Resolve the authorized lesson ending from the selected language's active CTA lab and platform variant. New Instagram/Facebook lessons share the enabled Instagram reviewVariant creative, voice, cues and exact MP4, with independent account/CTA/post approval records. YouTube retains its existing offer; TikTok retains its universal AI-install-help ending. RU Threads uses its authorized post-text-link ending and the actual post URL from its active variant. No TJ Threads route. Never substitute the internal profile-link base for an enabled private-message destination.",
+        "closing": "Close on one useful transfer task. For 2026-12-14+ the platform-script skill binds a topic-specific spoken bridge and the approved language’s HSK keyword action. No unverified delivery claim. RU Threads uses a post link only. Historical endings remain immutable.",
         "primaryMetric": "commentsPer1000Views",
         "primaryMetricNote": "Comments per 1000 views are a descriptive lesson engagement proxy, not acquisition. Evaluate the exact CTA version with its existing immutable registered metric: historical profile-link requests remain distinct from HSK keyword commenters. TikTok and RU Threads do not request keyword comments; their link/installation results remain unmeasured unless separately verified under existing evidence. No inferred conversion or advanced attribution requirement (M4 deferred). Business acquisition remains separate from the weekly lesson Discovery view threshold.",
         "supportingMetrics": [
@@ -292,7 +292,7 @@
         "summary": "Make HSK AI remembered, and recalled when the viewer later needs Chinese.",
         "viewerAction": "Remember the name HSK AI, its look and the one situation where it helps.",
         "authoring": "One recognisable life task for the target student, one checkable product benefit supported by existing PROMO_WORKFLOW evidence and a verified genuine localized demo (or an existing genuinely language-neutral crop permitted by promoCaptureLanguageMatches). Recheck current product behavior and relevant eligibility before media; code and a stored capture do not prove live availability. Show the real function rather than repeat the problem or generic praise; conditional trial/Pro terms require current eligibility evidence. The Hook promise must be fulfilled. Keep the spoken HSK AI name, logo, colours, panda and brand recall ending; no hard sell, fake urgency, invented UI, testimonial or claim.",
-        "closing": "Brand ending from the selected language's contentTypeEndings on Instagram/YouTube/Facebook and RU Threads. Every NEW TikTok advertisement retains the universal AI-install-help CTA from platformVariants.tiktok, per owner decision 2026-11-19. Do not insert the Threads lesson download CTA into advertisements.",
+        "closing": "Close on the product proof, not another claim. For 2026-12-14+ the platform-script skill binds a topic-specific spoken bridge and the approved language’s HSK keyword action. No unverified delivery claim. RU Threads uses a post link only. Historical endings remain immutable.",
         "primaryMetric": "reach",
         "primaryMetricNote": "Recall itself is not measured: reach (unique people who saw the brand) and averageWatchRatio (did they reach the brand ending) are proxies. Never claim a recall uplift.",
         "supportingMetrics": [

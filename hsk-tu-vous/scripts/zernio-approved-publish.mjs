@@ -187,6 +187,9 @@ export async function executeApprovedPublication(root,env=process.env) {
   const approval=validateApprovedIntent(requestEnv(env),env);
   const manifest=JSON.parse(await fs.readFile(path.join(root,"manifest.json"),"utf8"));
   const chosen=selectApprovedArtifact(manifest,approval);
+  const {assertLegacyArtifact}=await import("./editorial-boundary.mjs");
+  const calendar=JSON.parse(await fs.readFile(new URL("../content/calendar.json",import.meta.url),"utf8"));
+  assertLegacyArtifact(calendar,manifest);
   const expectedVideo=artifactAbsolutePath(root,chosen.videoRel);
   const expectedPost=artifactAbsolutePath(root,chosen.postRel);
   const [videoBytes,postBytes]=await Promise.all([fs.readFile(expectedVideo),fs.readFile(expectedPost)]);
