@@ -35,9 +35,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Автобус ба истгоҳ мерасад",
-      "narration": "Автобус наздик мешавад, аммо дар халта туҳфа нест. Панда хоҳиш мекунад: 等我一下！ Маро каме интизор шав!",
-      "screenCaption": "Автобус ба истгоҳ мерасад",
+      "headline": "Автобус наздик аст!",
+      "narration": "Автобус наздик мешавад, аммо дар халта туҳфа нест, дафтар аст! Панда хоҳиш мекунад: 等我一下！ Маро каме интизор шав!",
+      "screenCaption": "Автобус наздик аст!",
       "cards": [
         {
           "hanzi": "等我一下！",
@@ -198,7 +198,7 @@
   "hookExperiment": {
     "id": "deng-wait-book-20261220-tg-hook-v1",
     "formatId": "scenario",
-    "hypothesis": "Вазъияти мушаххас дар истгоҳ ва ҷумлаи аввал барои пайгирии натиҷа сабаб медиҳанд.",
+    "hypothesis": "Вазъият бе қисми аввал фаҳмо, ибора зуд ва анҷоми воқеа равшан.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-13"
@@ -216,7 +216,7 @@
       "learnerGoal": "Пеш аз рафтан китобро додан",
       "obstacle": "Халтаҳои омехташуда ва омадани автобус"
     },
-    "selectionReason": "Мақсади қаҳрамони тахайюлӣ бо монеаи мушаххас; ибораи муфид барои амал кумак мекунад ва натиҷа дар ду қисм ошкор мешавад.",
+    "selectionReason": "Вазъият бе қисми аввал фаҳмо, ибора зуд ва анҷоми воқеа равшан.",
     "firstPayoff": {
       "sceneId": "hook",
       "cueText": "Маро каме интизор шав!"
@@ -245,8 +245,8 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "deng-wait-book-20261220",
-    "sourceHash": "8763c0e632e5326cc142aa207a09dbb1ea1fea0ebc24b04d5ce808d5942a953a",
-    "authoredOn": "2026-12-13",
+    "sourceHash": "46a96dcd0328deb50c5f1b54a5690dda2aa5a931c3cba1cd64c65a27fd806e44",
+    "authoredOn": "2026-12-14",
     "status": "draft"
   }
 }

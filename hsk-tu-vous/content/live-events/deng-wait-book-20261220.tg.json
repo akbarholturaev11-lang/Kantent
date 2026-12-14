@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "deng-wait-book-20261220",
   "language": "tg-TJ",
-  "lessonTextHash": "bf9e62a42ab78baf526f19c83320e8b3c1dd54101a5a85b0b59aaafaf694dfd9",
+  "lessonTextHash": "585c135b9f683f42a123d3a6be8ffb3a2a7b0012756486fd5d641cc04a32071a",
   "cover": {
     "kicker": "Қисми 2 аз 2 · Мини-серия",
-    "title": "МАРО ИНТИЗОР ШАВ!",
+    "title": "АВТОБУС МЕРАВАД?",
     "hanzi": [
       "等我一下"
     ],
@@ -25,7 +25,7 @@
       {
         "cue": "Автобус",
         "mood": "red",
-        "headline": "Автобус наздик мешавад",
+        "headline": "Автобус наздик аст!",
         "highlight": "Автобус",
         "highlightTone": "gold",
         "caption": false,

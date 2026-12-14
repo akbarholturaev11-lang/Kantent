@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "gei-birthday-book-20261219",
   "language": "uz-UZ",
-  "lessonTextHash": "6d6d9391949985e799e2b5fd3992eb114fd0ccb78c325530e72f755d196dfe16",
+  "lessonTextHash": "f035dca8a3f81e46dae5fa82ec0d253c763379abad0354560b59cb18861de8bb",
   "cover": {
     "kicker": "Mini-seriya · 1-qism / 2",
-    "title": "BOSHQA PAKET",
+    "title": "BOSHQA SOVG‘A!",
     "hanzi": [
       "给",
       "一本书"
@@ -26,8 +26,8 @@
       {
         "cue": "Quyon",
         "mood": "sky",
-        "headline": "Quyon avtobus kutyapti",
-        "highlight": "avtobus",
+        "headline": "Boshqa sovg‘a!",
+        "highlight": "sovg‘a",
         "highlightTone": "gold",
         "caption": false,
         "stage": {

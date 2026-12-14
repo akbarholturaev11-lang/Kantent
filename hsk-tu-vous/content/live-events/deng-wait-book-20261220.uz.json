@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "deng-wait-book-20261220",
   "language": "uz-UZ",
-  "lessonTextHash": "c0df5014ac75f222753c0478700385fda9ad6eaafc2f911d693ad18a860214ff",
+  "lessonTextHash": "82aa350d3d8a81e22da0f4e1fa82c093726b307e86645df857556b86cf5dbd67",
   "cover": {
     "kicker": "Mini-seriya · 2-qism / 2",
-    "title": "MENI KUTIB TUR!",
+    "title": "AVTOBUS KETYAPTIMI?",
     "hanzi": [
       "等我一下"
     ],
@@ -25,7 +25,7 @@
       {
         "cue": "Avtobus",
         "mood": "red",
-        "headline": "Avtobus yaqinlashyapti",
+        "headline": "Avtobus keldi!",
         "highlight": "Avtobus",
         "highlightTone": "gold",
         "caption": false,

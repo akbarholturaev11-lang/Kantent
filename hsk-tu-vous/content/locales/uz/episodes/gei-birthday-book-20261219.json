@@ -36,9 +36,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Sovg‘ani topshirib ulgurish",
-      "narration": "Quyon avtobus kutyapti. Panda paketni uzatadi: 我给你一本书。 Men senga bir kitob beryapman.",
-      "screenCaption": "Sovg‘ani topshirib ulgurish",
+      "headline": "Boshqa sovg‘a!",
+      "narration": "Quyon avtobus kutyapti, Pandada esa boshqa sovg‘a! Panda paketni uzatadi: 我给你一本书。 Men senga bir kitob beryapman.",
+      "screenCaption": "Boshqa sovg‘a!",
       "cards": [
         {
           "hanzi": "我给你一本书。",
@@ -89,7 +89,7 @@
       "kind": "answer",
       "durationSec": 14,
       "headline": "Avval kimga, keyin nimani",
-      "narration": "给 dan keyin avval oluvchi keladi: 你 — senga. Keyin esa narsa: 一本书 — bir kitob. Quyon paketni oladi.",
+      "narration": "给 dan keyin avval kimga: 你 — senga. Keyin esa nima: 一本书 — bir kitob. Quyon paketni oladi.",
       "screenCaption": "Avval kimga, keyin nimani",
       "cards": [
         {
@@ -204,7 +204,7 @@
   "hookExperiment": {
     "id": "gei-birthday-book-20261219-uz-hook-v1",
     "formatId": "scenario",
-    "hypothesis": "Bekatdagi aniq vaziyat va ilk gap davomini kuzatishga sabab bo‘ladi.",
+    "hypothesis": "Konflikt boshidayoq aniq, ibora erta beriladi, oxirgi savol voqeaga tegishli.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-13"
@@ -222,7 +222,7 @@
       "learnerGoal": "Jo‘nashdan oldin kitobni berish",
       "obstacle": "Almashgan paketlar va kelayotgan avtobus"
     },
-    "selectionReason": "Qahramon maqsadi va aniq to‘siq foydali iborani hikoya davomida o‘rgatadi.",
+    "selectionReason": "Konflikt boshidayoq aniq, ibora erta beriladi, oxirgi savol voqeaga tegishli.",
     "firstPayoff": {
       "sceneId": "hook",
       "cueText": "Men senga bir kitob beryapman."
@@ -251,8 +251,8 @@
   "localization": {
     "language": "uz",
     "sourceEpisodeId": "gei-birthday-book-20261219",
-    "sourceHash": "9d838b2c92458fb221656260dde93cbb1254067f8fbd5e47639fb7ad079081d9",
-    "authoredOn": "2026-12-13",
+    "sourceHash": "3b1b7fe877fa095905b12590f5324aa8eec879c14550095459852b1083ee3a4f",
+    "authoredOn": "2026-12-14",
     "status": "draft"
   }
 }

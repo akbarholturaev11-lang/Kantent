@@ -35,9 +35,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Avtobus bekatda",
-      "narration": "Avtobus bekatga yaqinlashyapti, paketda esa sovg‘a emas. Panda iltimos qiladi: 等我一下！ Meni biroz kutib tur!",
-      "screenCaption": "Meni biroz kutib tur!",
+      "headline": "Avtobus keldi!",
+      "narration": "Avtobus bekatga yaqinlashyapti, paketda esa sovg‘a emas, daftar! Panda iltimos qiladi: 等我一下！ Meni biroz kutib tur!",
+      "screenCaption": "Avtobus keldi!",
       "cards": [
         {
           "hanzi": "等我一下！",
@@ -199,7 +199,7 @@
   "hookExperiment": {
     "id": "deng-wait-book-20261220-uz-hook-v1",
     "formatId": "scenario",
-    "hypothesis": "Bekatdagi davomiy vaziyat va ilk gap tomoshabinni yechimgacha olib boradi.",
+    "hypothesis": "Birinchi qismsiz ham tushunarli xavf, tez foydali ibora va yakuniy yechim.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-13"
@@ -217,7 +217,7 @@
       "learnerGoal": "Jo‘nashdan oldin kitobni berish",
       "obstacle": "Almashgan paketlar va kelayotgan avtobus"
     },
-    "selectionReason": "Birinchi qism davomida qahramon iborani qo‘llab muammoni hal qiladi.",
+    "selectionReason": "Birinchi qismsiz ham tushunarli xavf, tez foydali ibora va yakuniy yechim.",
     "firstPayoff": {
       "sceneId": "hook",
       "cueText": "Meni biroz kutib tur!"
@@ -246,8 +246,8 @@
   "localization": {
     "language": "uz",
     "sourceEpisodeId": "deng-wait-book-20261220",
-    "sourceHash": "8763c0e632e5326cc142aa207a09dbb1ea1fea0ebc24b04d5ce808d5942a953a",
-    "authoredOn": "2026-12-13",
+    "sourceHash": "46a96dcd0328deb50c5f1b54a5690dda2aa5a931c3cba1cd64c65a27fd806e44",
+    "authoredOn": "2026-12-14",
     "status": "draft"
   }
 }

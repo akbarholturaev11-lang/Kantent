@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "gei-birthday-book-20261219",
   "language": "ru-RU",
-  "lessonTextHash": "a43bec3d5639d2d8c99367eff108a92c5933232c6b660a14299e91e47d7b06d7",
+  "lessonTextHash": "9c699dcd6a10f7da6f355e8f760e55f89d4aca0b941d5e9799e63f944481e114",
   "cover": {
     "kicker": "Мини-серия · часть 1 из 2",
-    "title": "НЕ ТОТ ПОДАРОК",
+    "title": "НЕ ТОТ ПОДАРОК!",
     "hanzi": [
       "给",
       "一本书"
@@ -26,8 +26,8 @@
       {
         "cue": "Кролик",
         "mood": "sky",
-        "headline": "Кролик ждёт автобус",
-        "highlight": "автобус",
+        "headline": "Не тот подарок!",
+        "highlight": "подарок",
         "highlightTone": "gold",
         "caption": false,
         "stage": {

@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "deng-wait-book-20261220",
   "language": "ru-RU",
-  "lessonTextHash": "0986f58e86a768c39531dda746ee938acfe125b256315572ed5bc8b5fa9ead3b",
+  "lessonTextHash": "2793298731adfe5094ab397780da293b25755f4c98f374b9af6960eda0b1687a",
   "cover": {
     "kicker": "Мини-серия · часть 2 из 2",
-    "title": "ПОДОЖДИ МЕНЯ!",
+    "title": "АВТОБУС УЕЗЖАЕТ?",
     "hanzi": [
       "等我一下"
     ],
@@ -25,7 +25,7 @@
       {
         "cue": "Автобус",
         "mood": "red",
-        "headline": "Автобус уже подъезжает",
+        "headline": "Автобус уже здесь!",
         "highlight": "Автобус",
         "highlightTone": "gold",
         "caption": false,
