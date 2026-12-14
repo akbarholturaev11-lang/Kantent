@@ -89,6 +89,28 @@
         }
       },
       {
+        "cue": "дафтар",
+        "mood": "red",
+        "headline": "Дафтар ба ҷои туҳфа",
+        "highlight": "Дафтар",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "clock"
+          ]
+        }
+      },
+      {
         "cue": "等我一下",
         "mood": "warm",
         "headline": "等我一下 — маҳз маро!",

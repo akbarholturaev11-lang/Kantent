@@ -90,6 +90,28 @@
         }
       },
       {
+        "cue": "daftar",
+        "mood": "red",
+        "headline": "Sovg‘a o‘rniga daftar",
+        "highlight": "daftar",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "clock"
+          ]
+        }
+      },
+      {
         "cue": "等我一下",
         "mood": "warm",
         "headline": "等我一下 — meni kutib tur!",
