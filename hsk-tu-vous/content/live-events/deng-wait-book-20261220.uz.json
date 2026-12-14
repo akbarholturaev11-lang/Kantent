@@ -4,7 +4,7 @@
   "language": "uz-UZ",
   "lessonTextHash": "c0df5014ac75f222753c0478700385fda9ad6eaafc2f911d693ad18a860214ff",
   "cover": {
-    "kicker": "Serial · 2-qism",
+    "kicker": "Mini-seriya · 2-qism / 2",
     "title": "MENI KUTIB TUR!",
     "hanzi": [
       "等我一下"
@@ -13,19 +13,21 @@
     "stage": {
       "type": "object",
       "kind": "book",
-      "badge": "2 / 2"
+      "label": "2 / 2"
     },
     "cast": {
       "id": "panda",
-      "mood": "talk"
+      "mood": "proud"
     }
   },
   "scenes": {
     "hook": [
       {
         "cue": "Avtobus",
-        "mood": "sky",
-        "headline": "Avtobus bekatga kelyapti",
+        "mood": "red",
+        "headline": "Avtobus yaqinlashyapti",
+        "highlight": "Avtobus",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "scene",
@@ -33,84 +35,97 @@
           "actors": [
             {
               "id": "rabbit",
-              "slot": "left"
+              "slot": "left",
+              "mood": "wrong"
             },
             {
               "id": "panda",
               "slot": "right",
-              "mood": "wrong"
+              "mood": "talk"
             }
           ],
           "items": [
             "sign",
             "train"
-          ],
-          "says": [
-            {
-              "by": "right",
-              "text": "等我一下！",
-              "pinyin": "děng wǒ yíxià!"
-            }
-          ],
-          "count": 0
+          ]
         },
         "steps": [
           {
-            "cue": "paketda",
+            "cue": "yaqinlashyapti",
             "set": {
-              "count": 1
+              "marks": {
+                "left": "!"
+              }
             },
             "sfx": "pop"
           }
         ]
       },
       {
-        "cue": "sovg‘a",
-        "mood": "red",
-        "headline": "Paketda sovg‘a emas",
+        "cue": "paketda",
+        "mood": "dark",
+        "headline": "Paketda sovg‘a emas!",
+        "highlight": "sovg‘a",
+        "highlightTone": "bad",
         "caption": false,
         "stage": {
           "type": "object",
           "kind": "gift",
-          "state": "info"
+          "state": "missing",
+          "label": "Sovg‘a emas!"
         },
         "steps": [
           {
-            "cue": "Panda",
+            "cue": "sovg‘a",
             "set": {
-              "state": "wrong"
+              "state": "missing-x",
+              "labelTone": "bad"
             },
             "sfx": "impact"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
       },
       {
         "cue": "等我一下",
-        "mood": "brand",
-        "headline": "等我一下！— Meni kutib tur!",
+        "mood": "warm",
+        "headline": "等我一下 — meni kutib tur!",
+        "highlight": "meni",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "hanzi",
           "text": "等我一下！",
           "pinyin": "děng wǒ yíxià!",
-          "meaning": "aynan meni"
+          "accent": "我",
+          "meaning": "Meni biroz kutib tur!"
         },
         "steps": [
           {
             "cue": "kutib",
             "set": {
-              "state": "correct"
+              "state": "correct",
+              "meaningTone": "gold"
             },
             "sfx": "chime"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
       }
     ],
     "answer": [
       {
         "cue": "等一下",
         "mood": "blue",
-        "headline": "等一下 va 等我一下",
+        "headline": "等一下 vs 等我一下",
+        "highlight": "等我一下",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "link",
@@ -121,74 +136,73 @@
           "right": {
             "hanzi": "等我一下",
             "label": "aynan meni"
-          }
+          },
+          "linked": false
         },
         "steps": [
           {
-            "cue": "biroz",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "等我一下",
             "set": {
-              "linked": true,
-              "glow": "right"
+              "linked": true
             },
-            "sfx": "pop"
-          },
-          {
-            "cue": "meni",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
+            "sfx": "chime"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "等我一下",
+              "mood": "proud"
+            }
+          ]
+        }
       },
       {
         "cue": "Quyon",
-        "mood": "warm",
+        "mood": "sky",
         "headline": "Panda o‘rindiqqa yuguradi",
+        "highlight": "yuguradi",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "icons",
           "items": [
             {
-              "icon": "run",
-              "label": "Panda →"
+              "icon": "check",
+              "label": "rozilik"
             },
             {
-              "icon": "check",
-              "label": "OK"
+              "icon": "run",
+              "label": "yuguradi"
             },
             {
               "icon": "book",
-              "label": "书"
+              "label": "o‘rindiq"
             }
-          ]
+          ],
+          "count": 1
         },
         "steps": [
           {
             "cue": "Panda",
             "set": {
-              "pulse": 1
+              "count": 2
             },
             "sfx": "pop"
           },
           {
-            "cue": "yuguradi",
+            "cue": "o‘rindiq",
             "set": {
-              "state": "info"
+              "count": 3
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
         ],
         "cast": {
-          "id": "panda",
-          "mood": "talk"
+          "id": "rabbit",
+          "mood": "proud"
         }
       }
     ],
@@ -196,27 +210,36 @@
       {
         "cue": "Panda",
         "mood": "green",
-        "headline": "Sovg‘a kitob bilan qaytadi",
+        "headline": "Sovg‘a kitobi bilan qaytdi",
+        "highlight": "kitobi",
+        "highlightTone": "good",
         "caption": false,
         "stage": {
           "type": "object",
           "kind": "book",
-          "state": "correct"
+          "label": "Sovg‘a kitobi ✓"
         },
         "steps": [
           {
             "cue": "qaytib",
             "set": {
-              "state": "correct"
+              "state": "ok",
+              "labelTone": "good"
             },
             "sfx": "chime"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
       },
       {
         "cue": "daftarni",
         "mood": "warm",
         "headline": "Daftarni qaytarib oladi",
+        "highlight": "Daftarni",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "scene",
@@ -224,8 +247,7 @@
           "actors": [
             {
               "id": "panda",
-              "slot": "writer",
-              "mood": "correct"
+              "slot": "writer"
             }
           ],
           "items": [
@@ -237,18 +259,14 @@
           {
             "cue": "Quyon",
             "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "avtobusga",
-            "set": {
               "marks": {
                 "writer": "✓"
+              },
+              "moods": {
+                "writer": "proud"
               }
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
         ]
       },
@@ -256,24 +274,20 @@
         "cue": "U",
         "mood": "purple",
         "headline": "Qaysi sovg‘ani olib ketdi?",
+        "highlight": "Qaysi",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "object",
           "kind": "gift",
-          "state": "correct"
+          "label": "Qaysi biri?"
         },
         "steps": [
           {
-            "cue": "qaysi",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "ketdi",
             "set": {
-              "state": "correct"
+              "state": "ok",
+              "labelTone": "gold"
             },
             "sfx": "chime"
           }

@@ -5,7 +5,7 @@
   "lessonTextHash": "9fbc249e08c47ac929ff0f7bd9d2582c92cd4f6eda123669a97fcb16e2b20f23",
   "cover": {
     "kicker": "Узнавание иероглифов",
-    "title": "ПРОЧИТАЙ БЕЗ ПОДСКАЗКИ",
+    "title": "ПРОЧИТАЙ САМ",
     "hanzi": [
       "哭"
     ],
@@ -14,12 +14,20 @@
       "type": "screen",
       "image": "promo-captures/ru/hanzi-recognition-20261124-ru-answer.png",
       "crop": {
-        "x": 40,
-        "y": 1125,
-        "width": 1090,
-        "height": 730,
+        "x": 0,
+        "y": 180,
+        "width": 1179,
+        "height": 2060,
         "sourceWidth": 1179
-      }
+      },
+      "ring": {
+        "x": 54,
+        "y": 1506,
+        "width": 517,
+        "height": 320
+      },
+      "marked": true,
+      "pointer": true
     }
   },
   "scenes": {
@@ -28,6 +36,8 @@
         "cue": "Представь",
         "mood": "purple",
         "headline": "Сообщение от друга",
+        "highlight": "Сообщение",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "chat",
@@ -38,90 +48,113 @@
               "mood": "talk",
               "text": "别哭了！",
               "pinyin": "bié kū le",
-              "sub": "Не грусти!"
+              "sub": "Сообщение на китайском"
+            },
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "wrong",
+              "text": "？？？",
+              "sub": "Не угадывать"
             }
           ],
-          "count": 1
+          "count": 0,
+          "typing": true
         },
         "steps": [
           {
             "cue": "сообщение",
             "set": {
-              "pulse": 1
+              "count": 1,
+              "typing": false
             },
             "sfx": "pop"
           },
           {
             "cue": "Хочешь",
             "set": {
-              "pulse": 2
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "сам",
-            "set": {
-              "state": "info"
+              "count": 1,
+              "typing": true
             },
             "sfx": "pop"
           },
           {
             "cue": "угадывать",
             "set": {
-              "pulse": 1
+              "count": 2,
+              "typing": false
             },
-            "sfx": "pop"
-          },
-          {
-            "cue": "HSK",
-            "set": {
-              "pulse": 2
-            },
-            "sfx": "pop"
-          },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "HSK",
+        "mood": "brand",
+        "headline": "Тренируй узнавание знаков",
+        "highlight": "узнавание",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "哭"
+          ]
+        },
+        "steps": [
           {
             "cue": "тренировать",
             "set": {
-              "pulse": 3
+              "tiles": [
+                "哭",
+                "刚",
+                "日"
+              ]
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
       }
     ],
     "friction": [
       {
         "cue": "На",
         "mood": "dark",
-        "headline": "哭 — плакать",
+        "headline": "哭 — знакомо на слух",
+        "highlight": "哭",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "hanzi",
           "text": "哭",
           "pinyin": "kū",
-          "meaning": "знакомо на слух"
+          "meaning": "плакать"
         },
         "steps": [
           {
-            "cue": "знаешь",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "哭",
             "set": {
-              "state": "info"
+              "accent": "哭",
+              "meaningTone": "gold"
             },
             "sfx": "pop"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
       },
       {
         "cue": "Но",
         "mood": "red",
-        "headline": "Найти среди похожих",
+        "headline": "Трудно найти среди похожих",
+        "highlight": "похожих",
+        "highlightTone": "bad",
         "caption": false,
         "stage": {
           "type": "choice",
@@ -131,32 +164,45 @@
             "哭",
             "日"
           ],
-          "answer": "哭"
+          "answer": "哭",
+          "pinyin": "kū"
         },
         "steps": [
           {
-            "cue": "незнакомых",
+            "cue": "похожих",
             "set": {
-              "pulse": 1
+              "focus": 0
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "знаков",
+            "set": {
+              "focus": 1
             },
             "sfx": "pop"
           },
           {
             "cue": "найти",
             "set": {
-              "picked": "哭",
-              "state": "info"
+              "focus": 3
             },
-            "sfx": "click"
+            "sfx": "impact"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
       }
     ],
     "demo": [
       {
         "cue": "В",
         "mood": "green",
-        "headline": "4 варианта — зелёный верный",
+        "headline": "4 варианта — верный зелёный",
+        "highlight": "зелёный",
+        "highlightTone": "good",
         "caption": false,
         "stage": {
           "type": "screen",
@@ -168,43 +214,38 @@
             "height": 730,
             "sourceWidth": 1179
           },
-          "pointer": true
+          "ring": {
+            "x": 54,
+            "y": 1506,
+            "width": 517,
+            "height": 320
+          },
+          "pointer": false,
+          "marked": false
         },
         "steps": [
           {
-            "cue": "есть",
+            "cue": "выбираешь",
             "set": {
-              "pulse": 1
+              "pointer": true
             },
             "sfx": "pop"
           },
           {
-            "cue": "узнавание",
+            "cue": "правильный",
             "set": {
-              "pulse": 2
+              "marked": true,
+              "pointer": true
             },
-            "sfx": "pop"
-          },
-          {
-            "cue": "из",
-            "set": {
-              "pulse": 3
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "а",
-            "set": {
-              "pulse": 4
-            },
-            "sfx": "pop"
+            "sfx": "chime"
           },
           {
             "cue": "подсвечивается",
             "set": {
-              "state": "correct"
+              "marked": true,
+              "pointer": true
             },
-            "sfx": "chime"
+            "sfx": "pop"
           }
         ]
       }
@@ -214,49 +255,59 @@
         "cue": "Так",
         "mood": "blue",
         "headline": "Связь звука и знака",
+        "highlight": "Связь",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "phone",
-          "screen": "promo-captures/ru/hanzi-recognition-20261124-ru-answer.png"
+          "screen": "promo-captures/ru/hanzi-recognition-20261124-ru-answer.png",
+          "cropY": 0.44,
+          "logo": false
         },
         "steps": [
           {
-            "cue": "тренировать",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "знаком",
             "set": {
-              "pulse": 2
+              "logo": true
             },
-            "sfx": "pop"
-          },
-          {
-            "cue": "словом",
-            "set": {
-              "state": "info"
-            },
-            "sfx": "pop"
+            "sfx": "chime"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "словом",
+              "mood": "proud"
+            }
+          ]
+        }
       },
       {
         "cue": "А",
         "mood": "green",
-        "headline": "Попробовать прочитать снова",
+        "headline": "Попробуй прочитать снова",
+        "highlight": "прочитать",
+        "highlightTone": "good",
         "caption": false,
         "stage": {
           "type": "chat",
           "messages": [
             {
+              "side": "left",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "别哭了！",
+              "pinyin": "bié kū le",
+              "sub": "Сообщение от друга"
+            },
+            {
               "side": "right",
               "cast": "panda",
-              "mood": "correct",
-              "text": "哭 — OK",
-              "sub": "kū = плакать"
+              "mood": "proud",
+              "text": "哭 = kū ✓",
+              "sub": "哭 = плакать ✓"
             }
           ],
           "count": 1
@@ -265,7 +316,7 @@
           {
             "cue": "прочитать",
             "set": {
-              "state": "correct"
+              "count": 2
             },
             "sfx": "chime"
           }
@@ -275,34 +326,65 @@
   },
   "cta": [
     {
-      "copy": "HSK AI — китайский, когда он нужен.",
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
       "events": [
         {
-          "cue": "HSK",
-          "mood": "brand",
-          "headline": "哭 · Hanzi",
+          "cue": "Напиши",
+          "mood": "purple",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
           "caption": false,
           "stage": {
-            "type": "logo",
-            "tiles": [
-              "哭",
-              "别哭"
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
             ]
           },
           "steps": [
             {
-              "cue": "китайский",
+              "cue": "комментариях",
               "set": {
-                "pulse": 1
+                "active": 0
               },
-              "sfx": "pop"
-            },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "комментариях",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку",
+          "highlight": "ссылку",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "哭"
+            ]
+          },
+          "steps": [
             {
-              "cue": "нужен",
+              "cue": "ссылку",
               "set": {
                 "tiles": [
                   "哭",
-                  "别哭"
+                  "刚",
+                  "日"
                 ]
               },
               "sfx": "chime"
@@ -312,77 +394,6 @@
             "id": "panda",
             "mood": "proud"
           }
-        }
-      ]
-    },
-    {
-      "copy": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
-      "events": [
-        {
-          "cue": "Просто",
-          "mood": "night",
-          "headline": "Спроси свой ИИ",
-          "caption": false,
-          "stage": {
-            "type": "phone"
-          },
-          "steps": [
-            {
-              "cue": "ИИ",
-              "set": {
-                "state": "info"
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "пользуетесь",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "pop"
-            }
-          ],
-          "cast": {
-            "id": "panda",
-            "mood": "talk"
-          }
-        },
-        {
-          "cue": "установить",
-          "mood": "dark",
-          "headline": "Как установить HSK AI?",
-          "caption": false,
-          "stage": {
-            "type": "chat",
-            "messages": [
-              {
-                "side": "right",
-                "cast": "panda",
-                "mood": "talk",
-                "text": "hskai.app · Hanzi",
-                "sub": "Как скачать HSK AI?"
-              }
-            ],
-            "count": 0,
-            "typing": true
-          },
-          "steps": [
-            {
-              "cue": "HSK",
-              "set": {
-                "count": 1,
-                "typing": false
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "hskai.app",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "chime"
-            }
-          ]
         }
       ]
     }

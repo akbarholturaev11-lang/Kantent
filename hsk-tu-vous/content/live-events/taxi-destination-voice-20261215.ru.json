@@ -7,7 +7,7 @@
     "kicker": "Разговорная практика голосом",
     "title": "ОТВЕТЬ ВОДИТЕЛЮ",
     "hanzi": [
-      "去"
+      "去哪儿?"
     ],
     "mood": "blue",
     "stage": {
@@ -19,7 +19,15 @@
         "width": 590,
         "height": 1140,
         "sourceWidth": 590
-      }
+      },
+      "ring": {
+        "x": 420,
+        "y": 1136,
+        "width": 76,
+        "height": 76
+      },
+      "marked": true,
+      "pointer": true
     }
   },
   "scenes": {
@@ -28,10 +36,13 @@
         "cue": "Представь",
         "mood": "warm",
         "headline": "Едешь на такси в Китае",
+        "highlight": "такси",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "scene",
           "place": "taxi",
+          "drive": true,
           "actors": [
             {
               "id": "crane",
@@ -43,7 +54,6 @@
             }
           ],
           "items": [
-            "button",
             "sign"
           ],
           "says": [
@@ -58,23 +68,8 @@
         },
         "steps": [
           {
-            "cue": "на",
+            "cue": "такси",
             "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "Хочешь",
-            "set": {
-              "pulse": 2
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "куда",
-            "set": {
-              "count": 1,
               "moods": {
                 "passenger": "talk"
               }
@@ -82,25 +77,23 @@
             "sfx": "pop"
           },
           {
-            "cue": "не",
+            "cue": "куда",
             "set": {
-              "pulse": 1
+              "count": 1
             },
             "sfx": "pop"
           },
           {
-            "cue": "экран",
+            "cue": "HSK",
             "set": {
-              "pulse": 2
+              "marks": {
+                "passenger": "✓"
+              },
+              "moods": {
+                "passenger": "proud"
+              }
             },
-            "sfx": "pop"
-          },
-          {
-            "cue": "для",
-            "set": {
-              "pulse": 3
-            },
-            "sfx": "pop"
+            "sfx": "chime"
           }
         ]
       }
@@ -110,19 +103,23 @@
         "cue": "Адрес",
         "mood": "red",
         "headline": "Слова вдруг пропадают",
+        "highlight": "пропадают",
+        "highlightTone": "bad",
         "caption": false,
         "stage": {
           "type": "scene",
           "place": "taxi",
+          "drive": false,
           "actors": [
             {
               "id": "crane",
-              "slot": "driver"
+              "slot": "driver",
+              "mood": "talk"
             },
             {
               "id": "panda",
               "slot": "passenger",
-              "mood": "wrong"
+              "mood": "idle"
             }
           ],
           "items": [
@@ -133,23 +130,16 @@
               "by": "driver",
               "text": "去哪儿？",
               "pinyin": "qù nǎr?",
-              "sub": "Куда?"
+              "sub": "Куда едем?"
             }
           ],
-          "count": 1
+          "count": 0
         },
         "steps": [
           {
-            "cue": "Но",
+            "cue": "водитель",
             "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "и",
-            "set": {
-              "pulse": 2
+              "count": 1
             },
             "sfx": "pop"
           },
@@ -166,16 +156,11 @@
             "sfx": "impact"
           },
           {
-            "cue": "про",
+            "cue": "устного",
             "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "репетиции",
-            "set": {
-              "pulse": 2
+              "marks": {
+                "passenger": "✕"
+              }
             },
             "sfx": "pop"
           }
@@ -186,7 +171,9 @@
       {
         "cue": "В",
         "mood": "blue",
-        "headline": "AI Voice для устной практики",
+        "headline": "AI Voice — практика с микрофоном",
+        "highlight": "микрофоном",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "screen",
@@ -198,27 +185,27 @@
             "height": 1140,
             "sourceWidth": 590
           },
-          "pointer": true
+          "ring": {
+            "x": 420,
+            "y": 1136,
+            "width": 76,
+            "height": 76
+          },
+          "pointer": true,
+          "marked": false
         },
         "steps": [
           {
-            "cue": "есть",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "разговорной",
             "set": {
-              "pulse": 2
+              "marked": true
             },
             "sfx": "pop"
           },
           {
             "cue": "микрофоном",
             "set": {
-              "state": "correct"
+              "marked": true
             },
             "sfx": "chime"
           }
@@ -229,25 +216,21 @@
       {
         "cue": "До",
         "mood": "warm",
-        "headline": "Репетиция до поездки",
+        "headline": "Первый шаг до поездки",
+        "highlight": "первый",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "object",
           "kind": "train",
-          "state": "info"
+          "label": "До поездки"
         },
         "steps": [
           {
-            "cue": "сделать",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "шаг",
             "set": {
-              "state": "info"
+              "state": "ok",
+              "label": "Первый шаг ✓"
             },
             "sfx": "pop"
           }
@@ -260,72 +243,106 @@
       {
         "cue": "произнести",
         "mood": "green",
-        "headline": "Ответ вслух",
+        "headline": "Произнести ответ вслух",
+        "highlight": "вслух",
+        "highlightTone": "good",
         "caption": false,
         "stage": {
-          "type": "audio"
+          "type": "audio",
+          "playing": false,
+          "cursor": true,
+          "icon": "speech",
+          "label": "AI Voice"
         },
         "steps": [
           {
             "cue": "вслух",
             "set": {
-              "pulse": 1
+              "playing": true
             },
             "sfx": "pop"
           },
           {
-            "cue": "свободной",
+            "cue": "репетиция",
             "set": {
-              "pulse": 2
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "настоящая",
-            "set": {
-              "state": "correct"
+              "label": "Репетиция ✓"
             },
             "sfx": "chime"
           }
         ],
         "cast": {
           "id": "panda",
-          "mood": "proud"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "репетиция",
+              "mood": "proud"
+            }
+          ]
         }
       }
     ]
   },
   "cta": [
     {
-      "copy": "HSK AI — китайский, когда он нужен.",
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
       "events": [
         {
-          "cue": "HSK",
-          "mood": "brand",
-          "headline": "AI Voice",
+          "cue": "Напиши",
+          "mood": "purple",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
           "caption": false,
           "stage": {
-            "type": "logo",
-            "tiles": [
-              "去",
-              "去哪儿"
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
             ]
           },
           "steps": [
             {
-              "cue": "китайский",
+              "cue": "комментариях",
               "set": {
-                "pulse": 1
+                "active": 0
               },
-              "sfx": "pop"
-            },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "комментариях",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку на HSK AI",
+          "highlight": "ссылку",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "去"
+            ]
+          },
+          "steps": [
             {
-              "cue": "нужен",
+              "cue": "ссылку",
               "set": {
                 "tiles": [
                   "去",
-                  "去哪儿",
-                  "去机场"
+                  "去哪儿"
                 ]
               },
               "sfx": "chime"
@@ -335,77 +352,6 @@
             "id": "panda",
             "mood": "proud"
           }
-        }
-      ]
-    },
-    {
-      "copy": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
-      "events": [
-        {
-          "cue": "Просто",
-          "mood": "night",
-          "headline": "Спроси свой ИИ",
-          "caption": false,
-          "stage": {
-            "type": "phone"
-          },
-          "steps": [
-            {
-              "cue": "ИИ",
-              "set": {
-                "state": "info"
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "пользуетесь",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "pop"
-            }
-          ],
-          "cast": {
-            "id": "panda",
-            "mood": "talk"
-          }
-        },
-        {
-          "cue": "установить",
-          "mood": "dark",
-          "headline": "Как установить HSK AI?",
-          "caption": false,
-          "stage": {
-            "type": "chat",
-            "messages": [
-              {
-                "side": "right",
-                "cast": "panda",
-                "mood": "talk",
-                "text": "hskai.app · AI Voice",
-                "sub": "Как установить HSK AI?"
-              }
-            ],
-            "count": 0,
-            "typing": true
-          },
-          "steps": [
-            {
-              "cue": "HSK",
-              "set": {
-                "count": 1,
-                "typing": false
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "hskai.app",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "chime"
-            }
-          ]
         }
       ]
     }

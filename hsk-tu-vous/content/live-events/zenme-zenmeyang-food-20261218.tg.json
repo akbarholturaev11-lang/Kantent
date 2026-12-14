@@ -4,16 +4,24 @@
   "language": "tg-TJ",
   "lessonTextHash": "2ca9fd729a421447b6890aaa2797507232ecd32fdab6acd5bd9e5f0807f49cc7",
   "cover": {
-    "kicker": "Ду «чӣ хел» дар луғат",
-    "title": "ТАРЗ Ё ТААССУРОТ?",
+    "kicker": "Фарқи ду «чӣ хел»",
+    "title": "ЧӢ ТАВР Ё ЧӢ ХЕЛ?",
     "hanzi": [
       "怎么",
       "怎么样"
     ],
     "mood": "warm",
     "stage": {
-      "type": "object",
-      "kind": "bowl"
+      "type": "link",
+      "left": {
+        "hanzi": "怎么",
+        "label": "бо кадом тарз"
+      },
+      "right": {
+        "hanzi": "怎么样",
+        "label": "чӣ гуна аст"
+      },
+      "linked": true
     },
     "cast": {
       "id": "panda",
@@ -25,20 +33,24 @@
       {
         "cue": "Дар",
         "mood": "warm",
-        "headline": "Ду савол дар луғат",
+        "headline": "Дар луғат ду «чӣ хел»",
+        "highlight": "луғат",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "book",
           "chars": [
-            "怎么",
-            "怎么样"
+            "怎",
+            "么",
+            "样",
+            "？"
           ]
         },
         "steps": [
           {
-            "cue": "ду",
+            "cue": "怎么",
             "set": {
-              "state": "info"
+              "state": "confused"
             },
             "sfx": "pop"
           }
@@ -49,69 +61,69 @@
         }
       },
       {
-        "cue": "怎么",
+        "cue": "怎么样",
         "mood": "blue",
-        "headline": "怎么 ва 怎么样",
+        "headline": "Тарз vs фикр",
+        "highlight": "фикр",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "link",
           "left": {
             "hanzi": "怎么",
-            "label": "тарз"
+            "label": "бо кадом тарз"
           },
           "right": {
             "hanzi": "怎么样",
-            "label": "фикр"
-          }
+            "label": "чӣ гуна аст"
+          },
+          "linked": false
         },
         "steps": [
           {
-            "cue": "кадом",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "怎么样",
-            "set": {
-              "linked": true,
-              "glow": "right"
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "гуна",
             "set": {
-              "pulse": 1
+              "linked": true
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "гуна",
+              "mood": "proud"
+            }
+          ]
+        }
       }
     ],
     "answer": [
       {
         "cue": "Тарзи",
-        "mood": "warm",
-        "headline": "Тарзи пухтан: 怎么做？",
+        "mood": "brand",
+        "headline": "Тарзи пухтан — 怎么",
+        "highlight": "Тарзи",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "scene",
           "place": "cafe",
           "actors": [
             {
-              "id": "panda",
-              "slot": "customer"
-            },
-            {
               "id": "crane",
               "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
             }
           ],
           "items": [
-            "cup",
-            "menu"
+            "menu",
+            "cup"
           ],
           "says": [
             {
@@ -128,11 +140,14 @@
             "cue": "这个菜怎么做",
             "set": {
               "count": 1,
+              "marks": {
+                "customer": "✓"
+              },
               "moods": {
-                "staff": "correct"
+                "customer": "proud"
               }
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
         ]
       },
@@ -140,33 +155,30 @@
         "cue": "Фикр",
         "mood": "green",
         "headline": "Фикр дар бораи таом",
+        "highlight": "Фикр",
+        "highlightTone": "good",
         "caption": false,
         "stage": {
           "type": "chat",
           "messages": [
             {
               "side": "right",
-              "cast": "crane",
-              "mood": "talk",
+              "cast": "panda",
+              "mood": "proud",
               "text": "这个菜怎么样？",
               "pinyin": "zhège cài zěnmeyàng?",
-              "sub": "Таом чӣ гуна аст?"
+              "sub": "Ин таом чӣ хел аст?"
             }
           ],
-          "count": 1
+          "count": 0,
+          "typing": true
         },
         "steps": [
           {
-            "cue": "таомро",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "这个菜怎么样",
             "set": {
-              "state": "correct"
+              "count": 1,
+              "typing": false
             },
             "sfx": "chime"
           }
@@ -176,350 +188,162 @@
     "practice": [
       {
         "cue": "Дар",
-        "mood": "brand",
-        "headline": "Тарзи омӯзиш",
+        "mood": "purple",
+        "headline": "Тарзи омӯзиш — 怎么",
+        "highlight": "омӯзиш",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "hanzi",
           "text": "你怎么学汉语？",
           "pinyin": "nǐ zěnme xué Hànyǔ?",
-          "meaning": "чӣ тавр меомӯзӣ?"
+          "accent": "怎么",
+          "meaning": "Чӣ тавр чинӣ меомӯзӣ?"
         },
         "steps": [
-          {
-            "cue": "омӯзиш",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
           {
             "cue": "你怎么学汉语",
             "set": {
-              "state": "info"
-            },
-            "sfx": "pop"
-          }
-        ]
-      },
-      {
-        "cue": "Дар бораи таассурот",
-        "mood": "green",
-        "headline": "Таассурот аз дарс",
-        "caption": false,
-        "stage": {
-          "type": "icons",
-          "items": [
-            {
-              "icon": "student",
-              "label": "омӯзиш"
-            },
-            {
-              "icon": "check",
-              "label": "таассурот"
-            },
-            {
-              "icon": "bowl",
-              "label": "这个菜"
-            }
-          ]
-        },
-        "steps": [
-          {
-            "cue": "аз",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "你的汉语课怎么样",
-            "set": {
-              "state": "correct"
+              "state": "correct",
+              "meaningTone": "good"
             },
             "sfx": "chime"
           }
         ],
         "cast": {
           "id": "panda",
-          "mood": "proud"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "你怎么学汉语",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "таассурот",
+        "mood": "green",
+        "headline": "Таассурот — 怎么样",
+        "highlight": "Таассурот",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "book",
+              "label": "汉语课"
+            },
+            {
+              "icon": "speech",
+              "label": "怎么样？"
+            },
+            {
+              "icon": "check",
+              "label": "таассурот"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "дарс",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "你的汉语课怎么样",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "你的汉语课怎么样",
+              "mood": "celebrate"
+            }
+          ]
         }
       }
     ]
   },
   "cta": [
     {
-      "copy": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
-      "events": [
-        {
-          "cue": "HSK",
-          "mood": "brand",
-          "headline": "HSK AI-ро санҷ",
-          "highlight": "HSK AI-ро",
-          "highlightTone": "gold",
-          "caption": false,
-          "stage": {
-            "type": "logo",
-            "tiles": [
-              "怎么",
-              "怎么样"
-            ]
-          },
-          "cast": {
-            "id": "panda",
-            "mood": "celebrate"
-          }
-        },
-        {
-          "cue": "Ин ҷо",
-          "mood": "dark",
-          "headline": "Ин ҷо пахш кун",
-          "highlight": "Ин ҷо",
-          "highlightTone": "gold",
-          "caption": false,
-          "stage": {
-            "type": "point",
-            "toward": "bottom-left",
-            "label": "@hskai.app-tj"
-          }
-        },
-        {
-          "cue": "ин ҷо",
-          "mood": "light",
-          "headline": "ин ҷо",
-          "highlight": "ин ҷо",
-          "highlightTone": "gold",
-          "caption": false,
-          "stage": {
-            "type": "screen",
-            "image": "cta/youtube-telegram-profile.jpg",
-            "pointer": true,
-            "marked": true,
-            "crop": {
-              "x": 0,
-              "y": 770,
-              "width": 760,
-              "height": 300,
-              "sourceWidth": 1178
-            },
-            "ring": {
-              "x": 40,
-              "y": 790,
-              "width": 700,
-              "height": 85
-            }
-          }
-        },
-        {
-          "cue": "ин ҷо",
-          "mood": "light",
-          "headline": "ва ин ҷо",
-          "highlight": "ин ҷо",
-          "highlightTone": "gold",
-          "caption": false,
-          "stage": {
-            "type": "screen",
-            "image": "cta/youtube-open-link-browser.jpg",
-            "pointer": true,
-            "marked": true,
-            "crop": {
-              "x": 0,
-              "y": 1240,
-              "width": 1178,
-              "height": 560,
-              "sourceWidth": 1178
-            },
-            "ring": {
-              "x": 22,
-              "y": 1258,
-              "width": 1134,
-              "height": 248
-            }
-          },
-          "steps": [
-            {
-              "cue": "кун",
-              "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            }
-          ]
-        },
-        {
-          "cue": "ҳар",
-          "mood": "green",
-          "headline": "ва ҳар рӯз забони чиниро омӯз",
-          "highlight": "ҳар рӯз",
-          "highlightTone": "good",
-          "caption": false,
-          "stage": {
-            "type": "progress",
-            "label": "Ҳар рӯз · 怎么 / 怎么样",
-            "items": [
-              "怎么做？",
-              "怎么样？",
-              "你怎么学汉语？"
-            ]
-          },
-          "cast": {
-            "id": "panda",
-            "mood": "proud"
-          },
-          "steps": [
-            {
-              "cue": "чиниро",
-              "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "copy": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
-      "events": [
-        {
-          "cue": "Танҳо",
-          "mood": "night",
-          "headline": "Аз зеҳни сунъӣ пурс",
-          "caption": false,
-          "stage": {
-            "type": "phone"
-          },
-          "steps": [
-            {
-              "cue": "зеҳни",
-              "set": {
-                "state": "info"
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "истифода",
-              "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "пурсед",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "pop"
-            }
-          ],
-          "cast": {
-            "id": "panda",
-            "mood": "talk"
-          }
-        },
-        {
-          "cue": "барномаи",
-          "mood": "dark",
-          "headline": "HSK AI-ро чӣ тавр насб кунам?",
-          "caption": false,
-          "stage": {
-            "type": "chat",
-            "messages": [
-              {
-                "side": "right",
-                "cast": "panda",
-                "mood": "talk",
-                "text": "hskai.app · 怎么",
-                "sub": "HSK AI-ро чӣ хел насб кунам?"
-              }
-            ],
-            "count": 0,
-            "typing": true
-          },
-          "steps": [
-            {
-              "cue": "аз",
-              "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "hskai.app",
-              "set": {
-                "count": 1,
-                "typing": false
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "насб",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "chime"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "copy": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
       "events": [
         {
           "cue": "Дар",
           "mood": "purple",
-          "headline": "Дар комментария HSK навис",
+          "headline": "Дар комментария «HSK» навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
           "caption": false,
           "stage": {
             "type": "buttons",
             "items": [
-              "HSK"
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
             ]
           },
           "steps": [
             {
               "cue": "навис",
               "set": {
-                "pressed": "HSK"
+                "active": 0
               },
               "sfx": "click"
             }
           ],
           "cast": {
             "id": "panda",
-            "mood": "talk"
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "навис",
+                "mood": "celebrate"
+              }
+            ]
           }
         },
         {
-          "cue": "ссылкаи",
-          "mood": "green",
-          "headline": "Пайванд дар паёми шахсӣ",
+          "cue": "ссылкаро",
+          "mood": "brand",
+          "headline": "Ссылкаро мефиристам",
+          "highlight": "Ссылкаро",
+          "highlightTone": "gold",
           "caption": false,
           "stage": {
-            "type": "chat",
-            "messages": [
-              {
-                "side": "right",
-                "cast": "panda",
-                "mood": "proud",
-                "text": "HSK → 怎么",
-                "sub": "HSK AI · 怎么 / 怎么样"
-              }
-            ],
-            "count": 0,
-            "typing": true
+            "type": "logo",
+            "tiles": [
+              "怎么"
+            ]
           },
           "steps": [
             {
-              "cue": "личка",
+              "cue": "мефиристам",
               "set": {
-                "count": 1,
-                "typing": false
+                "tiles": [
+                  "怎么",
+                  "怎么样"
+                ]
               },
               "sfx": "chime"
             }
-          ]
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
         }
       ]
     }

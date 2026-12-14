@@ -7,19 +7,27 @@
     "kicker": "Машқи гуфтугӯ бо овоз",
     "title": "ХУДАТ ҶАВОБ ДЕҲ",
     "hanzi": [
-      "去"
+      "去哪儿?"
     ],
     "mood": "blue",
     "stage": {
       "type": "screen",
       "image": "promo-captures/tg/ai-voice-original.png",
       "crop": {
-        "x": 35,
-        "y": 1190,
-        "width": 1109,
-        "height": 1250,
+        "x": 0,
+        "y": 397,
+        "width": 1179,
+        "height": 2100,
         "sourceWidth": 1179
-      }
+      },
+      "ring": {
+        "x": 488,
+        "y": 2191,
+        "width": 203,
+        "height": 203
+      },
+      "marked": true,
+      "pointer": true
     }
   },
   "scenes": {
@@ -28,10 +36,13 @@
         "cue": "Тасаввур",
         "mood": "warm",
         "headline": "Сафар бо таксӣ дар Чин",
+        "highlight": "таксӣ",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "scene",
           "place": "taxi",
+          "drive": true,
           "actors": [
             {
               "id": "crane",
@@ -43,7 +54,6 @@
             }
           ],
           "items": [
-            "button",
             "sign"
           ],
           "says": [
@@ -58,30 +68,8 @@
         },
         "steps": [
           {
-            "cue": "дар",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "таксӣ",
             "set": {
-              "pulse": 2
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "худат",
-            "set": {
-              "pulse": 3
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "куҷо",
-            "set": {
-              "count": 1,
               "moods": {
                 "passenger": "talk"
               }
@@ -89,25 +77,32 @@
             "sfx": "pop"
           },
           {
-            "cue": "ки",
+            "cue": "куҷо",
             "set": {
-              "pulse": 1
+              "count": 1
             },
             "sfx": "pop"
           },
           {
-            "cue": "диҳӣ",
+            "cue": "экранро",
             "set": {
-              "pulse": 2
+              "moods": {
+                "passenger": "dismissive"
+              }
             },
             "sfx": "pop"
           },
           {
-            "cue": "барои",
+            "cue": "HSK",
             "set": {
-              "pulse": 3
+              "marks": {
+                "passenger": "✓"
+              },
+              "moods": {
+                "passenger": "proud"
+              }
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
         ]
       }
@@ -116,20 +111,24 @@
       {
         "cue": "Суроғаро",
         "mood": "red",
-        "headline": "Калимаҳо фаромӯш мешаванд",
+        "headline": "Калимаҳо аз ёд мераванд",
+        "highlight": "ёд",
+        "highlightTone": "bad",
         "caption": false,
         "stage": {
           "type": "scene",
           "place": "taxi",
+          "drive": false,
           "actors": [
             {
               "id": "crane",
-              "slot": "driver"
+              "slot": "driver",
+              "mood": "talk"
             },
             {
               "id": "panda",
               "slot": "passenger",
-              "mood": "wrong"
+              "mood": "idle"
             }
           ],
           "items": [
@@ -143,20 +142,13 @@
               "sub": "Ба куҷо?"
             }
           ],
-          "count": 1
+          "count": 0
         },
         "steps": [
           {
             "cue": "ронанда",
             "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "калимаҳо",
-            "set": {
-              "pulse": 2
+              "count": 1
             },
             "sfx": "pop"
           },
@@ -173,23 +165,11 @@
             "sfx": "impact"
           },
           {
-            "cue": "машқи",
+            "cue": "шифоҳӣ",
             "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "танҳо",
-            "set": {
-              "pulse": 2
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "хондан",
-            "set": {
-              "pulse": 3
+              "marks": {
+                "passenger": "✕"
+              }
             },
             "sfx": "pop"
           }
@@ -200,39 +180,49 @@
       {
         "cue": "Дар",
         "mood": "blue",
-        "headline": "AI Voice бо микрофон",
+        "headline": "AI Voice — машқ бо микрофон",
+        "highlight": "микрофон",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "screen",
           "image": "promo-captures/tg/ai-voice-original.png",
           "crop": {
-            "x": 35,
+            "x": 0,
             "y": 1190,
-            "width": 1109,
-            "height": 1250,
+            "width": 1179,
+            "height": 1300,
             "sourceWidth": 1179
           },
-          "pointer": true
+          "ring": {
+            "x": 488,
+            "y": 2191,
+            "width": 203,
+            "height": 203
+          },
+          "pointer": false,
+          "marked": false
         },
         "steps": [
           {
-            "cue": "бахши",
+            "cue": "Voice",
             "set": {
-              "pulse": 1
+              "pointer": true
             },
             "sfx": "pop"
           },
           {
-            "cue": "машқи",
+            "cue": "гуфтугӯ",
             "set": {
-              "pulse": 2
+              "marked": true
             },
             "sfx": "pop"
           },
           {
             "cue": "микрофон",
             "set": {
-              "state": "correct"
+              "marked": true,
+              "pointer": true
             },
             "sfx": "chime"
           }
@@ -242,101 +232,148 @@
     "resolve": [
       {
         "cue": "Пеш",
-        "mood": "green",
-        "headline": "Қадами аввал бо овоз",
+        "mood": "warm",
+        "headline": "Қадами аввал пеш аз сафар",
+        "highlight": "аввал",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "audio"
+          "type": "object",
+          "kind": "phone",
+          "label": "Қадами 1"
         },
         "steps": [
           {
             "cue": "аввалро",
             "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "худро",
-            "set": {
-              "pulse": 2
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "бигӯ",
-            "set": {
-              "pulse": 3
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "гап",
-            "set": {
-              "pulse": 4
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "машқи",
-            "set": {
-              "state": "correct"
-            },
-            "sfx": "chime"
-          },
-          {
-            "cue": "HSK",
-            "set": {
-              "pulse": 1
+              "state": "ok",
+              "label": "Қадами 1 ✓"
             },
             "sfx": "pop"
           }
         ],
         "cast": {
           "id": "panda",
-          "mood": "proud"
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "ҷавоби",
+        "mood": "green",
+        "headline": "Ҷавобро бо овоз бигӯ",
+        "highlight": "овоз",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "playing": false,
+          "cursor": true,
+          "icon": "speech",
+          "label": "AI Voice"
+        },
+        "steps": [
+          {
+            "cue": "овоз",
+            "set": {
+              "playing": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "озодона",
+            "set": {
+              "label": "Машқи воқеӣ"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "машқи",
+            "set": {
+              "label": "Машқи воқеӣ ✓"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "HSK",
+            "set": {
+              "label": "HSK AI · Voice"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "машқи",
+              "mood": "proud"
+            }
+          ]
         }
       }
     ]
   },
   "cta": [
     {
-      "copy": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
       "events": [
         {
-          "cue": "HSK",
-          "mood": "brand",
-          "headline": "AI Voice",
+          "cue": "Дар",
+          "mood": "purple",
+          "headline": "Дар комментария «HSK» навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
           "caption": false,
           "stage": {
-            "type": "logo",
-            "tiles": [
-              "去",
-              "去哪儿"
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
             ]
           },
           "steps": [
             {
-              "cue": "забони",
+              "cue": "навис",
               "set": {
-                "pulse": 1
+                "active": 0
               },
-              "sfx": "pop"
-            },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "навис",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "ссылкаро",
+          "mood": "brand",
+          "headline": "Ссылкаро мефиристам",
+          "highlight": "Ссылкаро",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "去"
+            ]
+          },
+          "steps": [
             {
-              "cue": "вақте",
-              "set": {
-                "pulse": 2
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "аст",
+              "cue": "мефиристам",
               "set": {
                 "tiles": [
                   "去",
-                  "去哪儿",
-                  "去机场"
+                  "去哪儿"
                 ]
               },
               "sfx": "chime"
@@ -346,91 +383,6 @@
             "id": "panda",
             "mood": "proud"
           }
-        }
-      ]
-    },
-    {
-      "copy": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
-      "events": [
-        {
-          "cue": "Танҳо",
-          "mood": "night",
-          "headline": "Аз зеҳни сунъӣ пурс",
-          "caption": false,
-          "stage": {
-            "type": "phone"
-          },
-          "steps": [
-            {
-              "cue": "зеҳни",
-              "set": {
-                "state": "info"
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "истифода",
-              "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "пурсед",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "pop"
-            }
-          ],
-          "cast": {
-            "id": "panda",
-            "mood": "talk"
-          }
-        },
-        {
-          "cue": "барномаи",
-          "mood": "dark",
-          "headline": "HSK AI-ро чӣ тавр насб кунам?",
-          "caption": false,
-          "stage": {
-            "type": "chat",
-            "messages": [
-              {
-                "side": "right",
-                "cast": "panda",
-                "mood": "talk",
-                "text": "hskai.app · AI Voice",
-                "sub": "Чӣ тавр насб кунам?"
-              }
-            ],
-            "count": 0,
-            "typing": true
-          },
-          "steps": [
-            {
-              "cue": "аз",
-              "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "hskai.app",
-              "set": {
-                "count": 1,
-                "typing": false
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "насб",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "chime"
-            }
-          ]
         }
       ]
     }

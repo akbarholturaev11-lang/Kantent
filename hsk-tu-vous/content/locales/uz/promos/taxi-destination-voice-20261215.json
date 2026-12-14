@@ -8,14 +8,14 @@
   "languageCode": "uz-UZ",
   "styleId": "minimal-story-v1",
   "formatId": "life-friction-demo",
-  "benefit": "HSK AI ilovasida mikrofon bilan og‘zaki suhbat mashqi uchun AI Voice bo‘limi bor.",
+  "benefit": "Mikrofon bilan og‘zaki mashq uchun HSK AI dasturida AI Voice bo‘limi bor.",
   "situation": {
     "setting": "Xitoyda taksida ketish",
     "learnerGoal": "Haydovchiga boradigan joyni ovoz bilan aytish",
     "friction": "Manzilni biladi, lekin ovoz chiqarib aytishga qiynaladi"
   },
   "storyType": "illustrative",
-  "storyDisclosure": "Tasavvur qiling",
+  "storyDisclosure": "Tasavvur qil",
   "evidence": [
     {
       "id": "voice-ru-microphone",
@@ -35,7 +35,7 @@
   "claims": [
     {
       "id": "voice-practice",
-      "text": "HSK AI ilovasida mikrofon bilan og‘zaki suhbat mashqi uchun AI Voice bo‘limi bor.",
+      "text": "Mikrofon bilan og‘zaki mashq uchun HSK AI dasturida AI Voice bo‘limi bor.",
       "evidenceIds": [
         "voice-ru-microphone",
         "voice-tg-microphone"
@@ -46,7 +46,7 @@
     {
       "id": "opening",
       "role": "situation",
-      "narration": "Tasavvur qiling: ertaga Xitoyda taksida ketasiz. Ekranni jim ko‘rsatmasdan, qayerga borishingizni o‘zingiz aytmoqchisiz. HSK AI shunday tayyorgarlik uchun.",
+      "narration": "Tasavvur qil: ertaga Xitoyda taksida ketasan. Ekranni jim ko‘rsatmasdan, qayerga borishingni o‘zing aytmoqchisan. HSK AI shunday tayyorgarlik uchun.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Xitoyda taksida ketish",
@@ -60,7 +60,7 @@
     {
       "id": "hesitation",
       "role": "complication",
-      "narration": "Manzilni bilasiz. Lekin haydovchi savol berganida, so‘zlar birdan esdan chiqib qoladi. Og‘zaki javob mashqi uchun ichda o‘qish yetmaydi.",
+      "narration": "Manzilni bilasan. Lekin haydovchi savol berganda, so‘zlar birdan esdan chiqadi. Og‘zaki javob uchun ovozsiz o‘qish yetmaydi.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Haydovchi savoli va ikkilanish",
@@ -77,13 +77,13 @@
       "claimIds": [
         "voice-practice"
       ],
-      "narration": "HSK AI ilovasida mikrofon bilan og‘zaki suhbat mashqi uchun AI Voice bo‘limi bor.",
+      "narration": "Mikrofon bilan og‘zaki mashq uchun HSK AI dasturida AI Voice bo‘limi bor.",
       "visual": {
         "type": "product-capture",
         "focalSubject": "HSK AI AI Voice bo‘limi",
         "action": "Haqiqiy o‘zbekcha mikrofon ekranini ko‘rsatish.",
         "continuityKey": "taxi-destination-voice",
-        "cueText": "mikrofon",
+        "cueText": "Mikrofon",
         "backgroundToken": "foreground",
         "assetPath": "public/promo-captures/uz/voice-microphone-20261213.png",
         "screenImage": "promo-captures/uz/voice-microphone-20261213.png",
@@ -103,7 +103,7 @@
     {
       "id": "resolve",
       "role": "resolution",
-      "narration": "Safardan oldin birinchi qadamni tashlash mumkin: javobingizni ovoz chiqarib aytish. Erkin nutq va’dasi emas, balki haqiqiy mashq. HSK AI.",
+      "narration": "Safardan oldin birinchi qadam qo‘yish mumkin: javobingni ovoz chiqarib aytish. Erkin nutq va’dasi emas, balki haqiqiy amaliyot. HSK AI.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Ovoz chiqarib mashq qilish",

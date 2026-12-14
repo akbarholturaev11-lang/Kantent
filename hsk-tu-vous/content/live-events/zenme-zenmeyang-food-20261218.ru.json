@@ -4,7 +4,7 @@
   "language": "ru-RU",
   "lessonTextHash": "be19ec808b664fab1fc8de668ba74cab3babaf3f757ff4c5d58253be9e894702",
   "cover": {
-    "kicker": "Два «как» в меню",
+    "kicker": "Разница в меню и речи",
     "title": "КАК ИЛИ КАКОВО?",
     "hanzi": [
       "怎么",
@@ -12,8 +12,16 @@
     ],
     "mood": "warm",
     "stage": {
-      "type": "object",
-      "kind": "bowl"
+      "type": "link",
+      "left": {
+        "hanzi": "怎么",
+        "label": "способ"
+      },
+      "right": {
+        "hanzi": "怎么样",
+        "label": "мнение"
+      },
+      "linked": true
     },
     "cast": {
       "id": "panda",
@@ -25,12 +33,18 @@
       {
         "cue": "В",
         "mood": "warm",
-        "headline": "Два вопроса в меню",
+        "headline": "В меню два «как»",
+        "highlight": "меню",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "scene",
           "place": "cafe",
           "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
             {
               "id": "panda",
               "slot": "customer"
@@ -39,27 +53,32 @@
           "items": [
             "menu"
           ],
-          "menu": [
-            "怎么",
-            "怎么样"
-          ]
+          "says": [
+            {
+              "by": "customer",
+              "text": "怎么？",
+              "pinyin": "zěnme?",
+              "sub": "способ"
+            }
+          ],
+          "count": 0
         },
         "steps": [
           {
             "cue": "怎么",
             "set": {
-              "moods": {
-                "customer": "talk"
-              }
+              "count": 1
             },
             "sfx": "pop"
           }
         ]
       },
       {
-        "cue": "怎么",
+        "cue": "怎么样",
         "mood": "blue",
-        "headline": "怎么 vs 怎么样",
+        "headline": "Способ vs впечатление",
+        "highlight": "впечатление",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "link",
@@ -70,97 +89,101 @@
           "right": {
             "hanzi": "怎么样",
             "label": "мнение"
-          }
+          },
+          "linked": false
         },
         "steps": [
           {
-            "cue": "怎么样",
+            "cue": "каково",
             "set": {
-              "linked": true,
-              "glow": "right"
+              "linked": true
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "каково",
+              "mood": "proud"
+            }
+          ]
+        }
       }
     ],
     "answer": [
       {
-        "cue": "Хочешь рецепт",
-        "mood": "warm",
-        "headline": "Рецепт: 怎么做？",
+        "cue": "Хочешь",
+        "mood": "brand",
+        "headline": "Рецепт — 怎么",
+        "highlight": "Рецепт",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "scene",
-          "place": "cafe",
-          "actors": [
-            {
-              "id": "panda",
-              "slot": "customer"
-            },
-            {
-              "id": "crane",
-              "slot": "staff"
-            }
-          ],
-          "items": [
-            "cup",
-            "menu"
-          ],
-          "says": [
-            {
-              "by": "customer",
-              "text": "这个菜怎么做？",
-              "pinyin": "zhège cài zěnme zuò?",
-              "sub": "Как готовить?"
-            }
-          ],
-          "count": 0
+          "type": "audio",
+          "playing": false,
+          "cursor": true,
+          "icon": "speech",
+          "label": "这个菜怎么做？",
+          "labelHanzi": true
         },
         "steps": [
           {
-            "cue": "这个菜怎么做",
+            "cue": "рецепт",
             "set": {
-              "count": 1,
-              "moods": {
-                "staff": "correct"
-              }
+              "playing": true
             },
             "sfx": "pop"
+          },
+          {
+            "cue": "这个菜怎么做",
+            "set": {
+              "label": "怎么做 ✓"
+            },
+            "sfx": "chime"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "这个菜怎么做",
+              "mood": "proud"
+            }
+          ]
+        }
       },
       {
-        "cue": "Хочешь узнать",
+        "cue": "узнать",
         "mood": "green",
-        "headline": "Мнение: 怎么样？",
+        "headline": "Мнение — 怎么样",
+        "highlight": "Мнение",
+        "highlightTone": "good",
         "caption": false,
         "stage": {
           "type": "chat",
           "messages": [
             {
               "side": "right",
-              "cast": "crane",
-              "mood": "talk",
+              "cast": "panda",
+              "mood": "proud",
               "text": "这个菜怎么样？",
               "pinyin": "zhège cài zěnmeyàng?",
-              "sub": "Как вам блюдо?"
+              "sub": "Как это блюдо на вкус?"
             }
           ],
-          "count": 1
+          "count": 0,
+          "typing": true
         },
         "steps": [
           {
-            "cue": "о",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "这个菜怎么样",
             "set": {
-              "state": "correct"
+              "count": 1,
+              "typing": false
             },
             "sfx": "chime"
           }
@@ -170,391 +193,162 @@
     "practice": [
       {
         "cue": "Спросить",
-        "mood": "brand",
-        "headline": "Способ учёбы",
+        "mood": "purple",
+        "headline": "Способ учёбы — 怎么",
+        "highlight": "Способ",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "hanzi",
           "text": "你怎么学汉语？",
           "pinyin": "nǐ zěnme xué Hànyǔ?",
-          "meaning": "как учишь?"
+          "accent": "怎么",
+          "meaning": "Как ты учишь китайский?"
         },
         "steps": [
           {
             "cue": "你怎么学汉语",
             "set": {
-              "state": "info"
-            },
-            "sfx": "pop"
-          }
-        ]
-      },
-      {
-        "cue": "А",
-        "mood": "green",
-        "headline": "Впечатление от урока",
-        "caption": false,
-        "stage": {
-          "type": "icons",
-          "items": [
-            {
-              "icon": "student",
-              "label": "учёба"
-            },
-            {
-              "icon": "check",
-              "label": "впечатление"
-            },
-            {
-              "icon": "bowl",
-              "label": "这个菜"
-            }
-          ]
-        },
-        "steps": [
-          {
-            "cue": "от",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "你的汉语课怎么样",
-            "set": {
-              "state": "correct"
+              "state": "correct",
+              "meaningTone": "good"
             },
             "sfx": "chime"
           }
         ],
         "cast": {
           "id": "panda",
-          "mood": "proud"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "你怎么学汉语",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "А",
+        "mood": "green",
+        "headline": "Впечатление — 怎么样",
+        "highlight": "Впечатление",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "book",
+              "label": "汉语课"
+            },
+            {
+              "icon": "speech",
+              "label": "怎么样？"
+            },
+            {
+              "icon": "check",
+              "label": "отзыв"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "урока",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "你的汉语课怎么样",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "你的汉语课怎么样",
+              "mood": "celebrate"
+            }
+          ]
         }
       }
     ]
   },
   "cta": [
     {
-      "copy": "Попробуй HSK AI. Жми сюда, сюда и сюда — и учи китайский каждый день.",
-      "events": [
-        {
-          "cue": "Попробуй",
-          "mood": "brand",
-          "headline": "Попробуй HSK AI",
-          "highlight": "HSK AI",
-          "highlightTone": "gold",
-          "caption": false,
-          "stage": {
-            "type": "logo",
-            "tiles": [
-              "怎么",
-              "怎么样"
-            ]
-          },
-          "cast": {
-            "id": "panda",
-            "mood": "celebrate"
-          }
-        },
-        {
-          "cue": "Жми",
-          "mood": "dark",
-          "headline": "Жми сюда",
-          "highlight": "сюда",
-          "highlightTone": "gold",
-          "caption": false,
-          "stage": {
-            "type": "point",
-            "toward": "bottom-left",
-            "label": "@hskai_app"
-          }
-        },
-        {
-          "cue": "сюда",
-          "occurrence": 2,
-          "mood": "light",
-          "headline": "сюда",
-          "highlight": "сюда",
-          "highlightTone": "gold",
-          "caption": false,
-          "stage": {
-            "type": "screen",
-            "image": "cta/youtube-telegram-profile.jpg",
-            "pointer": true,
-            "marked": true,
-            "crop": {
-              "x": 0,
-              "y": 440,
-              "width": 1178,
-              "height": 595,
-              "sourceWidth": 1178
-            },
-            "ring": {
-              "x": 40,
-              "y": 790,
-              "width": 1090,
-              "height": 85
-            }
-          }
-        },
-        {
-          "cue": "сюда",
-          "mood": "light",
-          "headline": "и сюда",
-          "highlight": "сюда",
-          "highlightTone": "gold",
-          "caption": false,
-          "stage": {
-            "type": "screen",
-            "image": "cta/youtube-open-link-browser.jpg",
-            "pointer": true,
-            "marked": true,
-            "crop": {
-              "x": 0,
-              "y": 1100,
-              "width": 1178,
-              "height": 960,
-              "sourceWidth": 1178
-            },
-            "ring": {
-              "x": 22,
-              "y": 1258,
-              "width": 1134,
-              "height": 248
-            }
-          }
-        },
-        {
-          "cue": "учи",
-          "mood": "green",
-          "headline": "и учи китайский каждый день",
-          "highlight": "каждый день",
-          "highlightTone": "good",
-          "caption": false,
-          "stage": {
-            "type": "progress",
-            "label": "Каждый день · 怎么 / 怎么样",
-            "items": [
-              "怎么做？",
-              "怎么样？",
-              "你怎么学汉语？"
-            ]
-          },
-          "cast": {
-            "id": "panda",
-            "mood": "proud"
-          }
-        }
-      ]
-    },
-    {
-      "copy": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
-      "events": [
-        {
-          "cue": "Просто",
-          "mood": "night",
-          "headline": "Спроси свой ИИ",
-          "caption": false,
-          "stage": {
-            "type": "phone"
-          },
-          "steps": [
-            {
-              "cue": "ИИ",
-              "set": {
-                "state": "info"
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "пользуетесь",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "pop"
-            }
-          ],
-          "cast": {
-            "id": "panda",
-            "mood": "talk"
-          }
-        },
-        {
-          "cue": "установить",
-          "mood": "dark",
-          "headline": "Как установить HSK AI?",
-          "caption": false,
-          "stage": {
-            "type": "chat",
-            "messages": [
-              {
-                "side": "right",
-                "cast": "panda",
-                "mood": "talk",
-                "text": "hskai.app · 怎么",
-                "sub": "Как скачать HSK AI?"
-              }
-            ],
-            "count": 0,
-            "typing": true
-          },
-          "steps": [
-            {
-              "cue": "HSK",
-              "set": {
-                "count": 1,
-                "typing": false
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "hskai.app",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "chime"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "copy": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
-      "events": [
-        {
-          "cue": "Хочешь",
-          "mood": "brand",
-          "headline": "Китайский на таких примерах",
-          "caption": false,
-          "stage": {
-            "type": "logo",
-            "tiles": [
-              "怎么",
-              "怎么样"
-            ]
-          },
-          "steps": [
-            {
-              "cue": "на",
-              "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "примерах",
-              "set": {
-                "state": "info"
-              },
-              "sfx": "pop"
-            }
-          ],
-          "cast": {
-            "id": "panda",
-            "mood": "talk"
-          }
-        },
-        {
-          "cue": "Ссылка",
-          "mood": "blue",
-          "headline": "Ссылка на HSK AI в описании",
-          "caption": false,
-          "stage": {
-            "type": "point",
-            "toward": "bottom",
-            "label": "Описание"
-          },
-          "steps": [
-            {
-              "cue": "AI",
-              "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "в",
-              "set": {
-                "pulse": 2
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "видео",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "chime"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "copy": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
       "events": [
         {
           "cue": "Напиши",
           "mood": "purple",
-          "headline": "Напиши HSK в комментариях",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
           "caption": false,
           "stage": {
             "type": "buttons",
             "items": [
-              "HSK"
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
             ]
           },
           "steps": [
             {
               "cue": "комментариях",
               "set": {
-                "pressed": "HSK"
+                "active": 0
               },
               "sfx": "click"
             }
           ],
           "cast": {
             "id": "panda",
-            "mood": "talk"
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "комментариях",
+                "mood": "celebrate"
+              }
+            ]
           }
         },
         {
-          "cue": "отправим",
-          "mood": "green",
-          "headline": "Ссылка в личные сообщения",
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку",
+          "highlight": "ссылку",
+          "highlightTone": "gold",
           "caption": false,
           "stage": {
-            "type": "chat",
-            "messages": [
-              {
-                "side": "right",
-                "cast": "panda",
-                "mood": "proud",
-                "text": "HSK → 怎么",
-                "sub": "HSK AI · 怎么 / 怎么样"
-              }
-            ],
-            "count": 0,
-            "typing": true
+            "type": "logo",
+            "tiles": [
+              "怎么"
+            ]
           },
           "steps": [
             {
-              "cue": "на",
+              "cue": "ссылку",
               "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "личные",
-              "set": {
-                "count": 1,
-                "typing": false
+                "tiles": [
+                  "怎么",
+                  "怎么样"
+                ]
               },
               "sfx": "chime"
             }
-          ]
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
         }
       ]
     }

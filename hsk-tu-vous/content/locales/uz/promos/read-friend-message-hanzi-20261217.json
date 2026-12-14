@@ -3,19 +3,19 @@
   "id": "read-friend-message-hanzi-20261217",
   "kind": "advertisement",
   "status": "draft",
-  "title": "Xabardagi tanish so‘zni iyeroglifdan tanib oling",
+  "title": "Xabardagi tanish so‘zni iyeroglifdan tanib ol",
   "language": "uz",
   "languageCode": "uz-UZ",
   "styleId": "minimal-story-v1",
   "formatId": "life-friction-demo",
-  "benefit": "HSK AI ilovasida iyerogliflarni tanish mashqi bor: to‘rt variantdan birini tanlaysiz, to‘g‘ri javob yashil rangda ajralib ko‘rinadi.",
+  "benefit": "HSK AI dasturida iyerogliflarni tanish mashqi bor: to‘rt variantdan birini tanlaysan, to‘g‘ri javob yashil rangda ajralib ko‘rinadi.",
   "situation": {
     "setting": "Do‘st yuborgan xitoycha xabar",
     "learnerGoal": "Tanish so‘zni yozilishidan tanib olish",
     "friction": "So‘z talaffuzini biladi, lekin yozilishini chalkashtiradi"
   },
   "storyType": "illustrative",
-  "storyDisclosure": "Tasavvur qiling",
+  "storyDisclosure": "Tasavvur qil",
   "evidence": [
     {
       "id": "recognition-answer",
@@ -28,7 +28,7 @@
   "claims": [
     {
       "id": "recognition-practice",
-      "text": "HSK AI ilovasida iyerogliflarni tanish mashqi bor: to‘rt variantdan birini tanlaysiz, to‘g‘ri javob yashil rangda ajralib ko‘rinadi.",
+      "text": "HSK AI dasturida iyerogliflarni tanish mashqi bor: to‘rt variantdan birini tanlaysan, to‘g‘ri javob yashil rangda ajralib ko‘rinadi.",
       "evidenceIds": [
         "recognition-answer"
       ]
@@ -38,7 +38,7 @@
     {
       "id": "opening",
       "role": "situation",
-      "narration": "Tasavvur qiling: do‘stingiz xitoycha xabar yubordi. Rasmlarga qarab taxmin qilmay, o‘zingiz o‘qimoqchisiz. HSK AI belgilarni tanishni mashq qilishga yordam beradi.",
+      "narration": "Tasavvur qil: do‘sting xitoycha xabar yubordi. Rasmlarga qarab taxmin qilmay, o‘zing o‘qimoqchisan. HSK AI belgilarni tanishda ko‘mak beradi.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Xitoycha xabar",
@@ -52,7 +52,7 @@
     {
       "id": "friction",
       "role": "complication",
-      "narration": "Eshitganda 哭 — yig‘lamoq so‘zini bilasiz. Lekin o‘xshash notanish belgilar orasidan keraklisini topish qiyin.",
+      "narration": "Ovozidan 哭 — yig‘lamoq so‘zini bilasan. Lekin o‘xshash notanish belgilar orasidan keraklisini topish qiyin.",
       "visual": {
         "type": "illustration",
         "focalSubject": "O‘xshash iyerogliflar orasidan topish",
@@ -69,7 +69,7 @@
       "claimIds": [
         "recognition-practice"
       ],
-      "narration": "HSK AI ilovasida iyerogliflarni tanish mashqi bor: to‘rt variantdan birini tanlaysiz, to‘g‘ri javob yashil rangda ajralib ko‘rinadi.",
+      "narration": "HSK AI dasturida iyerogliflarni tanish mashqi bor: to‘rt variantdan birini tanlaysan, to‘g‘ri javob yashil rangda ajralib ko‘rinadi.",
       "visual": {
         "type": "product-capture",
         "focalSubject": "To‘g‘ri javob yashil ajraladi",
@@ -96,7 +96,7 @@
     {
       "id": "resolve",
       "role": "resolution",
-      "narration": "Shunday qilib, belgi bilan tanish so‘z o‘rtasidagi bog‘liqlikni alohida mashq qilasiz. Keyin esa xabarni qayta o‘qib ko‘rasiz. HSK AI.",
+      "narration": "Shunday qilib, belgi bilan tanish so‘z o‘rtasidagi bog‘liqlikni alohida mashq qilasan. Keyin esa xabarni qayta o‘qib ko‘rasan. HSK AI.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Xabarni o‘qish",
@@ -108,7 +108,7 @@
       }
     }
   ],
-  "caption": "Eshitganda tanish so‘z — yozuvda ham tanish belgi. HSK AI bilan mashq qiling.",
+  "caption": "Eshitganda tanish so‘z — yozuvda ham tanish belgi. HSK AI bilan mashq qil.",
   "hashtags": [
     "#HSKAI",
     "#xitoytili",

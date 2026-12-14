@@ -28,12 +28,56 @@ export function selectExactBlocks(expected, blocks, match = (wanted, heard) => w
             tokens.every((x,k)=>match(expected[j+k].text,x))) {
           set(i+1,j+tokens.length,score+tokens.length,{i,j,matched:true,count:1});
         }
+        // A multi-Hanzi phrase block from a zh recovery pass (e.g. "我给你一本书"
+        // or "一本书") may include 1–2 already-anchored neighbour characters at
+        // the edge; accept an exact contiguous Hanzi sub-slice of width ≥ 2
+        // while keeping the provider-measured span.
+        if (tokens.length > 2 && tokens.every((t) => /^\p{Script=Han}$/u.test(t))) {
+          const minWidth = Math.max(2, tokens.length - 2);
+          for (let width = Math.min(tokens.length - 1, n - j); width >= minWidth; width -= 1) {
+            let matchedSlice = false;
+            for (let start = 0; start + width <= tokens.length; start += 1) {
+              let allOk = true;
+              for (let k = 0; k < width; k += 1) {
+                if (!/^\p{Script=Han}$/u.test(expected[j + k].text) || !match(expected[j + k].text, tokens[start + k])) {
+                  allOk = false;
+                  break;
+                }
+              }
+              if (allOk) { matchedSlice = true; break; }
+            }
+            if (matchedSlice) set(i + 1, j + width, score + width - 0.003, { i, j, matched: true, count: 1 });
+          }
+        }
         // One recognized token may be the exact join of 2–3 written locale
-        // words ("тоже" for "то же"); the covered words share its span.
+        // words ("тоже" for "то же"), or 1 verified Hanzi + locale suffix
+        // ("Geidan" for "给 dan"); the covered words share its span.
         if (tokens.length===1) {
           for (let words=2; words<=3 && j+words<=n; words++) {
             const span=expected.slice(j,j+words).map(x=>x.text);
-            if (span.some(x=>/\p{Script=Han}/u.test(x))) break;
+            if (span.some(x=>/\p{Script=Han}/u.test(x))) {
+              if (words===2 && /^\p{Script=Han}$/u.test(span[0]) && !/\p{Script=Han}/u.test(span[1]) && match.readings?.has(span[0])) {
+                const rec = String(tokens[0]);
+                const recLower = rec.toLocaleLowerCase("und");
+                const recCyr = phoneticFold(rec);
+                let suffixMatched = false;
+                for (const syl of match.readings.get(span[0])) {
+                  if (recLower.startsWith(syl) && rec.length > syl.length && match(span[1], rec.slice(syl.length))) {
+                    suffixMatched = true;
+                    break;
+                  }
+                  for (const cyr of pinyinCyrillicCandidates(syl)) {
+                    if (recCyr.startsWith(cyr) && recCyr.length > cyr.length && match(span[1], recCyr.slice(cyr.length))) {
+                      suffixMatched = true;
+                      break;
+                    }
+                  }
+                  if (suffixMatched) break;
+                }
+                if (suffixMatched) set(i+1,j+2,score+2-0.002,{i,j,matched:true,count:1});
+              }
+              break;
+            }
             if (match(span.join(""),tokens[0])) {
               set(i+1,j+words,score+words,{i,j,matched:true,count:1});
               break;
@@ -198,7 +242,7 @@ export function selectRecoveredBlocks(tokens,blocks,{ match } = {}) {
 export function spanBlock(blocks,m) {
   const count=m.blockCount??1;
   const covered=m.to-m.from;
-  if(count===1)return covered>(blocks[m.blockIndex].tokens??[]).length
+  if(count===1)return covered!==(blocks[m.blockIndex].tokens??[]).length
     ?{...blocks[m.blockIndex],covers:covered}:blocks[m.blockIndex];
   const span=blocks.slice(m.blockIndex,m.blockIndex+count);
   return {...span[0],text:span.map(b=>b.text).join(""),tokens:[span.map(b=>b.tokens[0]).join("")],

@@ -194,9 +194,16 @@ test("Tajik -ng spelled \"нг\" and a Hanzi alias heard as Hangul", () => {
 
 test("Uzbek Whisper alignment handles c->ch orthography, merged Hanzi phrases, and re-split compounds", () => {
   const readings = buildHanziReadings([
+    ...collectHanziPinyinPairs({ stage: { type: "hanzi", text: "哭", pinyin: "kū" } }),
+    { hanzi: "给", pinyin: "gěi" },
     { hanzi: "我想喝茶", pinyin: "wǒ xiǎng hē chá" },
     { hanzi: "一杯水", pinyin: "yì bēi shuǐ" },
   ]);
+  const ru = createSpokenMatcher({ locale: "ru-RU", readings });
+  assert.equal(ru("哭", "ку"), true);
+  assert.equal(ru("哭", "қу"), true);
+  assert.equal(ru("哭", "Q"), true);
+  assert.equal(ru("哭", "ма"), false);
   const uz = createSpokenMatcher({ locale: "uz-UZ", readings });
   assert.equal(uz("birinchisi", "Birincisi"), true);
   assert.equal(uz("birinchisi", "ikkinchisi"), false);
@@ -205,7 +212,22 @@ test("Uzbek Whisper alignment handles c->ch orthography, merged Hanzi phrases, a
   assert.equal(uz("berayotganda", "beriyotkende"), true);
   assert.equal(uz("yigirmata", "yigirmatta"), true);
   assert.equal(uz("jumla", "cümlə"), true);
+  assert.equal(uz("bo‘lmadi", "bomadi"), true);
+  assert.equal(uz("tashlab", "taşla"), true);
+  assert.equal(uz("haydovchi", "хайдаучы"), true);
+  assert.equal(uz("haydovchi", "xaydaochi"), true);
+  assert.equal(uz("ovoz", "awas"), true);
+  assert.equal(uz("ovozsiz", "awasuz"), true);
+  assert.equal(uz("emas", "imaz"), true);
+  assert.equal(uz("mumkin", "munkun"), true);
+  assert.equal(uz("yashil", "yašil"), true);
+  assert.equal(uz("yaqinlashyapti", "yaqilashyapdi"), true);
   assert.equal(uz("keldi", "ketdi"), false);
+  const tg = createSpokenMatcher({ locale: "tg-TJ" });
+  assert.equal(tg("комментария", "комментарий"), true);
+  assert.equal(tg("комментария", "комментарии"), true);
+  assert.equal(tg("навис", "Navis"), true);
+  assert.equal(tg("комментария", "барнома"), false);
   const res = alignSpokenTokens(
     [{ text: "birinchisi" }, { text: "我" }, { text: "想" }, { text: "喝" }, { text: "茶" }, { text: "nima" }, { text: "olishingizni" }, { text: "一" }, { text: "杯" }, { text: "水" }],
     [
@@ -217,6 +239,14 @@ test("Uzbek Whisper alignment handles c->ch orthography, merged Hanzi phrases, a
     ],
     uz,
   );
+  const geidan = alignSpokenTokens(
+    [{ text: "给" }, { text: "dan" }, { text: "keyin" }],
+    [{ text: "Geidan", startMs: 100, endMs: 400 }, { text: "keyin", startMs: 400, endMs: 700 }],
+    uz,
+  );
+  assert.equal(geidan.failedAt, undefined);
+  assert.equal(geidan.aligned.length, 3);
+  assert.equal(geidan.aligned[0].sharedBy, 2);
   assert.equal(res.failedAt, undefined);
   assert.equal(res.aligned.length, 10);
   assert.equal(res.aligned[1].sharedBy, 4);

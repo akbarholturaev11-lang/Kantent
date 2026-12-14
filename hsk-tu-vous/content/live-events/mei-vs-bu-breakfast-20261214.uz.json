@@ -15,7 +15,7 @@
     "stage": {
       "type": "object",
       "kind": "cup",
-      "state": "info"
+      "label": "早饭 · nonushta"
     },
     "cast": {
       "id": "panda",
@@ -27,8 +27,9 @@
       {
         "cue": "Kecha",
         "mood": "dark",
-        "headline": "Kecha nonushtasizmi?",
+        "headline": "Kecha nonushta bo‘lmadimi?",
         "highlight": "nonushta",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "icons",
@@ -39,54 +40,58 @@
             },
             {
               "icon": "bowl",
-              "label": "bo‘lmadi"
+              "label": "nonushta"
             }
-          ]
+          ],
+          "count": 1
         },
         "steps": [
           {
-            "cue": "nonushta",
+            "cue": "qilmadingizmi",
             "set": {
-              "state": "info"
+              "count": 2
             },
             "sfx": "pop"
           }
         ],
         "cast": {
           "id": "panda",
-          "mood": "talk"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "qilmadingizmi",
+              "mood": "wrong"
+            }
+          ]
         }
       },
       {
         "cue": "Bu ma’no",
         "mood": "red",
-        "headline": "没 — sodir bo‘lgan voqea",
-        "highlight": "没",
+        "headline": "没吃 — voqea, 不吃 emas",
+        "highlight": "没吃",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "link",
-          "left": {
-            "hanzi": "没",
-            "label": "kecha bo‘lmadi"
-          },
-          "right": {
-            "hanzi": "不",
-            "label": "不吃 emas"
-          }
+          "type": "hanzi",
+          "text": "昨天没吃早饭",
+          "pinyin": "zuótiān méi chī zǎofàn",
+          "accent": "没"
         },
         "steps": [
           {
             "cue": "昨天没吃早饭",
             "set": {
-              "linked": true,
-              "glow": "left"
+              "meaning": "kecha nonushta bo‘lmadi",
+              "meaningTone": "good"
             },
             "sfx": "pop"
           },
           {
             "cue": "不吃",
             "set": {
-              "glow": "left",
+              "meaning": "bu ma’noda 不吃 emas!",
+              "meaningTone": "bad",
               "state": "correct"
             },
             "sfx": "chime"
@@ -99,6 +104,8 @@
         "cue": "我不吃早饭",
         "mood": "blue",
         "headline": "Doimiy odat",
+        "highlight": "odat",
+        "highlightTone": "info",
         "caption": false,
         "stage": {
           "type": "chat",
@@ -112,13 +119,15 @@
               "sub": "Odatda nonushta qilmayman"
             }
           ],
-          "count": 1
+          "count": 0,
+          "typing": true
         },
         "steps": [
           {
             "cue": "odatda",
             "set": {
-              "state": "info"
+              "count": 1,
+              "typing": false
             },
             "sfx": "pop"
           }
@@ -128,41 +137,42 @@
         "cue": "昨天没吃早饭",
         "mood": "green",
         "headline": "Aniq voqea",
-        "highlight": "没",
+        "highlight": "voqea",
         "highlightTone": "good",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "昨天没吃早饭",
-          "pinyin": "zuótiān méi chī zǎofàn",
-          "meaning": "kechagi voqea"
+          "type": "link",
+          "left": {
+            "hanzi": "昨天",
+            "label": "kecha"
+          },
+          "right": {
+            "hanzi": "没吃",
+            "label": "aniq voqea"
+          }
         },
         "steps": [
           {
-            "cue": "nonushta",
+            "cue": "bo‘lmadi",
             "set": {
-              "pulse": 1
+              "linked": true
             },
             "sfx": "pop"
-          },
-          {
-            "cue": "zamon",
-            "set": {
-              "pulse": 2
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "voqea",
-            "set": {
-              "state": "correct"
-            },
-            "sfx": "chime"
           }
         ],
         "cast": {
           "id": "panda",
-          "mood": "correct"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "bo‘lmadi",
+              "mood": "correct"
+            },
+            {
+              "cue": "voqea",
+              "mood": "proud"
+            }
+          ]
         }
       }
     ],
@@ -171,6 +181,8 @@
         "cue": "Bugun",
         "mood": "warm",
         "headline": "Bugungi qaror",
+        "highlight": "Bugungi",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "route",
@@ -187,157 +199,137 @@
           {
             "cue": "我不去学校",
             "set": {
-              "state": "info"
-            },
-            "sfx": "pop"
-          }
-        ]
-      },
-      {
-        "cue": "Kecha bormagan",
-        "mood": "brand",
-        "headline": "O‘tgan aniq holat",
-        "highlight": "没去",
-        "highlightTone": "good",
-        "caption": false,
-        "stage": {
-          "type": "icons",
-          "items": [
-            {
-              "icon": "clock",
-              "label": "kecha bormadim"
-            },
-            {
-              "icon": "school",
-              "label": "我没去学校"
-            }
-          ]
-        },
-        "steps": [
-          {
-            "cue": "我没去学校",
-            "set": {
-              "state": "correct"
-            },
-            "sfx": "chime"
-          },
-          {
-            "cue": "emas",
-            "set": {
-              "pulse": 1
+              "reverse": true
             },
             "sfx": "pop"
           }
         ],
         "cast": {
           "id": "panda",
-          "mood": "proud"
+          "mood": "idle",
+          "moods": [
+            {
+              "cue": "我不去学校",
+              "mood": "dismissive"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Kecha",
+        "mood": "brand",
+        "headline": "Kecha bormadingiz — 没去",
+        "highlight": "没去",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "clock",
+              "label": "kecha"
+            },
+            {
+              "icon": "school",
+              "label": "我没去"
+            },
+            {
+              "icon": "check",
+              "label": "ma’no ✓"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "我没去学校",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "ma’no",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "ma’no",
+              "mood": "proud"
+            }
+          ]
         }
       }
     ]
   },
   "cta": [
     {
-      "copy": "HSK AI'ni sinab ko‘r. Bu yerga, bu yerga va bu yerga bos — va har kuni xitoy tilini o‘rgan.",
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
       "events": [
         {
-          "cue": "HSK",
-          "mood": "brand",
-          "headline": "HSK AI’ni sinab ko‘r",
+          "cue": "Kommentga",
+          "mood": "purple",
+          "headline": "Kommentga «HSK» deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
           "caption": false,
           "stage": {
-            "type": "logo",
-            "tiles": [
-              "没",
-              "不"
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
             ]
           },
           "steps": [
             {
-              "cue": "AI'ni",
+              "cue": "yoz",
               "set": {
-                "tiles": [
-                  "没",
-                  "不",
-                  "昨天没吃早饭"
-                ]
+                "active": 0
               },
-              "sfx": "pop"
+              "sfx": "click"
             }
           ],
           "cast": {
             "id": "panda",
-            "mood": "talk"
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "yoz",
+                "mood": "celebrate"
+              }
+            ]
           }
         },
         {
-          "cue": "Bu yerga",
-          "mood": "dark",
-          "headline": "Bu yerga — profil",
+          "cue": "havolani",
+          "mood": "brand",
+          "headline": "Havolani tashlab beraman",
+          "highlight": "Havolani",
+          "highlightTone": "gold",
           "caption": false,
           "stage": {
-            "type": "point",
-            "toward": "bottom-left",
-            "label": "@hskai.uz"
-          }
-        },
-        {
-          "cue": "bu yerga",
-          "mood": "blue",
-          "headline": "Bu yerga — havola",
-          "caption": false,
-          "stage": {
-            "type": "point",
-            "toward": "bottom",
-            "label": "Havola"
-          }
-        },
-        {
-          "cue": "va bu yerga",
-          "mood": "light",
-          "headline": "Bu yerga — brauzer",
-          "caption": false,
-          "stage": {
-            "type": "point",
-            "toward": "bottom-right",
-            "label": "Brauzer"
-          },
-          "steps": [
-            {
-              "cue": "bos",
-              "set": {
-                "state": "info"
-              },
-              "sfx": "click"
-            }
-          ]
-        },
-        {
-          "cue": "va har kuni",
-          "mood": "green",
-          "headline": "Har kuni xitoy tili",
-          "caption": false,
-          "stage": {
-            "type": "progress",
-            "label": "Har kuni · 没 vs 不",
-            "items": [
-              "我不吃早饭",
-              "昨天没吃早饭",
-              "我没去学校"
+            "type": "logo",
+            "tiles": [
+              "没"
             ]
           },
           "steps": [
             {
-              "cue": "kuni",
+              "cue": "beraman",
               "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "o‘rgan",
-              "set": {
-                "count": 3
+                "tiles": [
+                  "没",
+                  "不"
+                ]
               },
               "sfx": "chime"
             }
@@ -346,77 +338,6 @@
             "id": "panda",
             "mood": "proud"
           }
-        }
-      ]
-    },
-    {
-      "copy": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
-      "events": [
-        {
-          "cue": "Foydalanayotgan",
-          "mood": "night",
-          "headline": "AI yordamchidan so‘ra",
-          "caption": false,
-          "stage": {
-            "type": "phone"
-          },
-          "steps": [
-            {
-              "cue": "yordamchingizdan",
-              "set": {
-                "state": "info"
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "so‘rang",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "pop"
-            }
-          ],
-          "cast": {
-            "id": "panda",
-            "mood": "talk"
-          }
-        },
-        {
-          "cue": "hskai.app",
-          "mood": "dark",
-          "headline": "hskai.app → HSK AI",
-          "caption": false,
-          "stage": {
-            "type": "chat",
-            "messages": [
-              {
-                "side": "right",
-                "cast": "panda",
-                "mood": "talk",
-                "text": "hskai.app · 没 vs 不",
-                "sub": "HSK AI’ni qanday o‘rnataman?"
-              }
-            ],
-            "count": 0,
-            "typing": true
-          },
-          "steps": [
-            {
-              "cue": "ilovasini",
-              "set": {
-                "count": 1,
-                "typing": false
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "o‘rnatish",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "chime"
-            }
-          ]
         }
       ]
     }

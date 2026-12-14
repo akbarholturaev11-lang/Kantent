@@ -1,0 +1,15 @@
+{
+  "key": "10a883d2ae301dc43272a859915486780964f1774452d2be81d870a80f50bf44",
+  "audioSha256": "1c6e1e1f8ebb2e041abc875c83c5b178062b6722ac62b156d57615db4bca65ac",
+  "wordsSha256": "30f8a196944ddf8894b101ae90ddd51fe5be7ce89ec9e732993bc4805776ed0f",
+  "captionsSha256": "f9d044269a19a857bfa1e206fe0513ab3ef98f184e37de864420ef67a17203e8",
+  "text": "Хочешь учить китайский на таких примерах? Ссылка на HSK AI — в описании к видео.",
+  "locale": "ru-RU",
+  "profileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "transport": "openrouter",
+  "source": {
+    "episodeId": "mei-vs-bu-breakfast-20261214",
+    "startMs": 0,
+    "wavSha256": "1c6e1e1f8ebb2e041abc875c83c5b178062b6722ac62b156d57615db4bca65ac"
+  }
+}

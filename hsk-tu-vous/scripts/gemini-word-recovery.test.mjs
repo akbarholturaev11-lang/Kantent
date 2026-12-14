@@ -183,3 +183,54 @@ test("pure Hanzi phrase matches one provider-timed phonetic transliteration bloc
   assert.equal(result.blocks[0].startMs, 1100);
   assert.equal(result.blocks[0].endMs, 1790);
 });
+
+test("multi-Hanzi zh recovery block covers contiguous missing Hanzi prefix when tail is already anchored", () => {
+  const words = expected(
+    ["uzatadi", "locale"], ["我", "zh"], ["给", "zh"], ["你", "zh"], ["一", "zh"], ["本", "zh"], ["书", "zh"], ["men", "locale"],
+  );
+  const original = [
+    block("uzatadi", ["uzatadi"], 2710, 3600),
+    block("shu", ["书"], 4630, 5210),
+    block("men", ["men"], 5210, 5920),
+  ];
+  const plan = buildRecoveryPlan(words, original, 6500);
+  assert.deepEqual(plan.gaps[0].tokens, ["我", "给", "你", "一", "本"]);
+  const recovered = selectRecoveredBlocks(plan.gaps[0].tokens, [
+    block("我给你一本书", ["我", "给", "你", "一", "本", "书"], 3600, 4630),
+  ]);
+  assert.equal(recovered[0].covers, 5);
+  const merged = mergeRecoveredBlocks(words, original, plan, [recovered]);
+  assert.deepEqual(merged.map((b) => b.tokens), [["uzatadi"], ["我", "给", "你", "一", "本"], ["书"], ["men"]]);
+  // Reject matching a single char against a long unrelated 6-Hanzi prompt hallucination.
+  assert.throws(() => selectRecoveredBlocks(["给"], [
+    block("我给你一本书", ["我", "给", "你", "一", "本", "书"], 8000, 8210),
+  ]), /did not exactly/);
+});
+
+test("recovery matches verified Hanzi plus Uzbek suffix joined into one spoken token", async () => {
+  const { createSpokenMatcher } = await import("./spoken-token-match.mjs");
+  const match = createSpokenMatcher({ locale: "uz-UZ", readings: new Map([["给", new Set(["gei"])]]) });
+  const recovered = selectRecoveredBlocks(["给", "dan"], [block("Geidan", ["geidan"], 8000, 8420)], { match });
+  assert.equal(recovered.length, 1);
+  assert.equal(recovered[0].covers, 2);
+});
+
+test("clamped context pass resolves 1-of-3 cross-script Hanzi transliteration inside verified gap", async () => {
+  const { selectTimedSubstitution } = await import("./gemini-word-recovery.mjs");
+  const { createSpokenMatcher } = await import("./spoken-token-match.mjs");
+  const match = createSpokenMatcher({
+    locale: "ru-RU",
+    readings: new Map([["等", new Set(["deng"])], ["下", new Set(["xia"])]]),
+  });
+  const gap = { startMs: 5260, endMs: 5830 };
+  const clamped = [
+    { text: "дам", tokens: ["дам"], startMs: 5260, endMs: 5590, clampedToVerifiedGap: true },
+    { text: "и", tokens: ["и"], startMs: 5590, endMs: 5730 },
+    { text: "ся", tokens: ["ся"], startMs: 5730, endMs: 5830, clampedToVerifiedGap: true },
+  ];
+  const result = selectTimedSubstitution(["等", "и", "下"], clamped, { match, gap });
+  assert.ok(result);
+  assert.deepEqual(result.blocks.map((b) => [b.text, b.startMs, b.endMs]),
+    [["等", 5260, 5590], ["и", 5590, 5730], ["ся", 5730, 5830]]);
+  assert.equal(result.pairs.filter((p) => p.kind !== "exact").length, 1);
+});

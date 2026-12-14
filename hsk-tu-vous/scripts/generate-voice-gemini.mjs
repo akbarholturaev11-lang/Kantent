@@ -609,7 +609,10 @@ let cachedPairs;
 function verifiedHanziPairs() {
   if (cachedPairs) return cachedPairs;
   const pairs = collectHanziPinyinPairs(episode);
-  const dirs = [path.join(PROJECT_ROOT, "content", "episodes")];
+  const dirs = [
+    path.join(PROJECT_ROOT, "content", "episodes"),
+    path.join(PROJECT_ROOT, "content", "live-events"),
+  ];
   try {
     for (const locale of readdirSync(path.join(PROJECT_ROOT, "content", "locales")))
       dirs.push(path.join(PROJECT_ROOT, "content", "locales", locale, "episodes"));
@@ -1193,7 +1196,8 @@ async function recoverActualWordClips({
   const directory = path.join(outputDir, "recovery-diagnostic", "chunk-" + chunkNumber);
   await fs.mkdir(directory, { recursive: true });
   const byTime = (a, b) => a.startMs - b.startMs || a.endMs - b.endMs;
-  const blocks = timedBlocks(originalAnnotations, durationMs).sort(byTime);
+  const originalPassBlocks = timedBlocks(originalAnnotations, durationMs).sort(byTime);
+  const blocks = [...originalPassBlocks];
   const focusedTranscriptSources = [];
   // A focused provider pass can resolve repeated-phrase timing collisions in
   // the broad window transcripts. Use it only when the saved record explicitly
@@ -1316,7 +1320,8 @@ async function recoverActualWordClips({
     const gapBlocks = [];
     const gapBlocksByHint = new Map();
     const gapBlockGroupsByHint = new Map();
-    const substitutionGroups = [];
+    const originalGapBlocks = originalPassBlocks.filter((b) => b.startMs >= gap.startMs && b.endMs <= gap.endMs);
+    const substitutionGroups = originalGapBlocks.length ? [originalGapBlocks] : [];
     const timedClipBlocks = (annotations, clipDurationMs, clipStartMs) =>
       timedBlocks(annotations, clipDurationMs).map((block) => ({
         ...block,
@@ -1574,6 +1579,7 @@ async function recoverActualWordClips({
                 return endMs - startMs >= 60 ? [{ ...b, startMs, endMs, clampedToVerifiedGap: true }] : [];
               });
             gapBlocks.push(...inside);
+            if (inside.length) substitutionGroups.push(inside);
             try {
               selected = selectRecoveredBlocks(gap.tokens, inside, { match });
               break;

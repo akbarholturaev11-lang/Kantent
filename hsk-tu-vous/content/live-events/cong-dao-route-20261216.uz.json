@@ -4,8 +4,8 @@
   "language": "uz-UZ",
   "lessonTextHash": "11551af363295d788a2755ba66d5aec041b23c52aed10f06f2dca5bc668b7383",
   "cover": {
-    "kicker": "Yo‘nalish ko‘rsatish",
-    "title": "QAYERDAN QAYERGA",
+    "kicker": "Yo‘nalish tartibi",
+    "title": "DAN VA GACHA",
     "hanzi": [
       "从",
       "到"
@@ -20,7 +20,8 @@
       "to": {
         "icon": "school",
         "label": "学校"
-      }
+      },
+      "traveller": "crane"
     },
     "cast": {
       "id": "panda",
@@ -33,43 +34,35 @@
         "cue": "Uydan",
         "mood": "sky",
         "headline": "Uydan maktabgacha",
+        "highlight": "Uydan",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "route",
           "from": {
             "icon": "house",
-            "label": "家"
+            "label": "家 · uy"
           },
           "to": {
             "icon": "school",
-            "label": "学校"
-          }
-        },
-        "steps": [
-          {
-            "cue": "从家到学校",
-            "set": {
-              "state": "info"
-            },
-            "sfx": "pop"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "talk"
+            "label": "学校 · maktab"
+          },
+          "traveller": "panda"
         }
       },
       {
         "cue": "Uy",
         "mood": "blue",
         "headline": "Boshlanish va manzil",
+        "highlight": "Boshlanish",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "icons",
           "items": [
             {
               "icon": "house",
-              "label": "boshlanish"
+              "label": "start"
             },
             {
               "icon": "go",
@@ -79,24 +72,35 @@
               "icon": "school",
               "label": "manzil"
             }
-          ]
+          ],
+          "count": 1
         },
         "steps": [
           {
-            "cue": "nuqtasi",
+            "cue": "maktab",
             "set": {
-              "pulse": 1
+              "count": 2
             },
             "sfx": "pop"
           },
           {
             "cue": "manzil",
             "set": {
-              "state": "correct"
+              "count": 3
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "manzil",
+              "mood": "proud"
+            }
+          ]
+        }
       }
     ],
     "answer": [
@@ -104,47 +108,47 @@
         "cue": "从",
         "mood": "brand",
         "headline": "从 — boshlanish, 到 — manzil",
+        "highlight": "从",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "link",
           "left": {
             "hanzi": "从",
-            "label": "boshlanish"
+            "label": "dan · start"
           },
           "right": {
             "hanzi": "到",
-            "label": "manzil"
-          }
+            "label": "gacha · manzil"
+          },
+          "linked": false
         },
         "steps": [
           {
-            "cue": "nuqtasidan",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "到",
             "set": {
-              "linked": true,
-              "glow": "right"
+              "linked": true
             },
-            "sfx": "pop"
-          },
-          {
-            "cue": "manzil",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
+            "sfx": "chime"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "到",
+              "mood": "proud"
+            }
+          ]
+        }
       },
       {
         "cue": "Natijada",
         "mood": "green",
         "headline": "从家到学校",
+        "highlight": "从家到学校",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "chat",
@@ -152,19 +156,21 @@
             {
               "side": "left",
               "cast": "panda",
-              "mood": "correct",
+              "mood": "proud",
               "text": "从家到学校",
               "pinyin": "cóng jiā dào xuéxiào",
-              "sub": "Uydan maktabgacha"
+              "sub": "uydan maktabgacha"
             }
           ],
-          "count": 1
+          "count": 0,
+          "typing": true
         },
         "steps": [
           {
             "cue": "从家到学校",
             "set": {
-              "state": "correct"
+              "count": 1,
+              "typing": false
             },
             "sfx": "chime"
           }
@@ -175,171 +181,153 @@
       {
         "cue": "Endi",
         "mood": "warm",
-        "headline": "Yo‘nalishni almashtiramiz",
+        "headline": "O‘rnini almashtiramiz",
+        "highlight": "almashtiramiz",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "icons",
           "items": [
             {
               "icon": "school",
-              "label": "学校"
+              "label": "学校 · 从"
             },
             {
               "icon": "run",
-              "label": "从 → 到"
+              "label": "→"
             },
             {
               "icon": "house",
-              "label": "家"
+              "label": "家 · 到"
             }
-          ]
+          ],
+          "count": 1
         },
         "steps": [
           {
             "cue": "O‘rnini",
             "set": {
-              "pulse": 1
+              "count": 2
             },
             "sfx": "pop"
           },
           {
-            "cue": "从学校到家",
+            "cue": "uygacha",
             "set": {
-              "state": "info"
-            },
-            "sfx": "pop"
-          }
-        ]
-      },
-      {
-        "cue": "Strelka",
-        "mood": "green",
-        "headline": "Teskari yo‘nalish",
-        "caption": false,
-        "stage": {
-          "type": "hanzi",
-          "text": "从学校到家",
-          "pinyin": "cóng xuéxiào dào jiā",
-          "meaning": "maktabdan uygacha"
-        },
-        "steps": [
-          {
-            "cue": "teskari",
-            "set": {
-              "state": "correct"
+              "count": 3
             },
             "sfx": "chime"
           }
         ],
         "cast": {
           "id": "panda",
-          "mood": "proud"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "uygacha",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Strelka",
+        "mood": "green",
+        "headline": "Teskari yo‘nalish",
+        "highlight": "Teskari",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "从学校到家",
+          "pinyin": "cóng xuéxiào dào jiā",
+          "accent": "从到",
+          "meaning": "maktabdan uygacha"
+        },
+        "steps": [
+          {
+            "cue": "teskari",
+            "set": {
+              "state": "correct",
+              "meaningTone": "good"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "teskari",
+              "mood": "celebrate"
+            }
+          ]
         }
       }
     ]
   },
   "cta": [
     {
-      "copy": "HSK AI'ni sinab ko‘r. Bu yerga, bu yerga va bu yerga bos — va har kuni xitoy tilini o‘rgan.",
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
       "events": [
         {
-          "cue": "HSK",
-          "mood": "brand",
-          "headline": "HSK AI’ni sinab ko‘r",
+          "cue": "Kommentga",
+          "mood": "purple",
+          "headline": "Kommentga «HSK» deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
           "caption": false,
           "stage": {
-            "type": "logo",
-            "tiles": [
-              "从",
-              "到"
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
             ]
           },
           "steps": [
             {
-              "cue": "AI'ni",
+              "cue": "yoz",
               "set": {
-                "tiles": [
-                  "从",
-                  "到",
-                  "从家到学校"
-                ]
+                "active": 0
               },
-              "sfx": "pop"
+              "sfx": "click"
             }
           ],
           "cast": {
             "id": "panda",
-            "mood": "talk"
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "yoz",
+                "mood": "celebrate"
+              }
+            ]
           }
         },
         {
-          "cue": "Bu yerga",
-          "mood": "dark",
-          "headline": "Bu yerga — profil",
+          "cue": "havolani",
+          "mood": "brand",
+          "headline": "Havolani tashlab beraman",
+          "highlight": "Havolani",
+          "highlightTone": "gold",
           "caption": false,
           "stage": {
-            "type": "point",
-            "toward": "bottom-left",
-            "label": "@hskai.uz"
-          }
-        },
-        {
-          "cue": "bu yerga",
-          "mood": "blue",
-          "headline": "Bu yerga — havola",
-          "caption": false,
-          "stage": {
-            "type": "point",
-            "toward": "bottom",
-            "label": "Havola"
-          }
-        },
-        {
-          "cue": "va bu yerga",
-          "mood": "light",
-          "headline": "Bu yerga — brauzer",
-          "caption": false,
-          "stage": {
-            "type": "point",
-            "toward": "bottom-right",
-            "label": "Brauzer"
-          },
-          "steps": [
-            {
-              "cue": "bos",
-              "set": {
-                "state": "info"
-              },
-              "sfx": "click"
-            }
-          ]
-        },
-        {
-          "cue": "va har kuni",
-          "mood": "green",
-          "headline": "Har kuni xitoy tili",
-          "caption": false,
-          "stage": {
-            "type": "progress",
-            "label": "Har kuni · 从…到…",
-            "items": [
-              "从家",
-              "到学校",
-              "从学校到家"
+            "type": "logo",
+            "tiles": [
+              "从"
             ]
           },
           "steps": [
             {
-              "cue": "kuni",
+              "cue": "beraman",
               "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "o‘rgan",
-              "set": {
-                "count": 3
+                "tiles": [
+                  "从",
+                  "到"
+                ]
               },
               "sfx": "chime"
             }
@@ -348,77 +336,6 @@
             "id": "panda",
             "mood": "proud"
           }
-        }
-      ]
-    },
-    {
-      "copy": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
-      "events": [
-        {
-          "cue": "Foydalanayotgan",
-          "mood": "night",
-          "headline": "AI yordamchidan so‘ra",
-          "caption": false,
-          "stage": {
-            "type": "phone"
-          },
-          "steps": [
-            {
-              "cue": "yordamchingizdan",
-              "set": {
-                "state": "info"
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "so‘rang",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "pop"
-            }
-          ],
-          "cast": {
-            "id": "panda",
-            "mood": "talk"
-          }
-        },
-        {
-          "cue": "hskai.app",
-          "mood": "dark",
-          "headline": "hskai.app → HSK AI",
-          "caption": false,
-          "stage": {
-            "type": "chat",
-            "messages": [
-              {
-                "side": "right",
-                "cast": "panda",
-                "mood": "talk",
-                "text": "hskai.app · 从…到…",
-                "sub": "HSK AI’ni qanday o‘rnataman?"
-              }
-            ],
-            "count": 0,
-            "typing": true
-          },
-          "steps": [
-            {
-              "cue": "ilovasini",
-              "set": {
-                "count": 1,
-                "typing": false
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "o‘rnatish",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "chime"
-            }
-          ]
         }
       ]
     }

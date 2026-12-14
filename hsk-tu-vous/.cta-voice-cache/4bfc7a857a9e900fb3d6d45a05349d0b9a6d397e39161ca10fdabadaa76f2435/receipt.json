@@ -1,0 +1,15 @@
+{
+  "key": "4bfc7a857a9e900fb3d6d45a05349d0b9a6d397e39161ca10fdabadaa76f2435",
+  "audioSha256": "6d600663f3308bf33c0082e5cae246491081a9543eed958f706b321b88f4a31b",
+  "wordsSha256": "b522610fd9d4de559609760cd1b9c83eaf3db8e7e34f4349a788da47f9d3988a",
+  "captionsSha256": "dcd112b13297a4fa3cd83cce860ee808960cb28cfb5dda92744375974b632f47",
+  "text": "Foydalanayotgan AI yordamchingizdan so‘rang: hskai.app saytidan HSK AI ilovasini qanday o‘rnatish mumkin?",
+  "locale": "uz-UZ",
+  "profileId": "uz-openrouter-fish-anvarjon-v1",
+  "transport": "openrouter",
+  "source": {
+    "episodeId": "xiang-vs-yao-order-20261211",
+    "startMs": 0,
+    "wavSha256": "45d4875ec48b80d372aa4598c3f6b284d9b69214db4fd4db8030174438a222cc"
+  }
+}

@@ -5,21 +5,22 @@
   "lessonTextHash": "a2f44fb05806da9e9428966be0b620151203ef48ca1a91eec3d3e342d6a26fcf",
   "cover": {
     "kicker": "Шинохтани иероглифҳо",
-    "title": "ПАЁМРО ХУДАТ ХОН",
+    "title": "ХУДАТ БИХОН",
     "hanzi": [
       "哭"
     ],
     "mood": "purple",
     "stage": {
-      "type": "screen",
-      "image": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
-      "crop": {
-        "x": 40,
-        "y": 1125,
-        "width": 1090,
-        "height": 730,
-        "sourceWidth": 1179
-      }
+      "type": "choice",
+      "options": [
+        "刚",
+        "了",
+        "哭",
+        "日"
+      ],
+      "answer": "哭",
+      "pinyin": "kū",
+      "pick": true
     }
   },
   "scenes": {
@@ -27,7 +28,9 @@
       {
         "cue": "Тасаввур",
         "mood": "purple",
-        "headline": "Паёми дӯст ба забони чинӣ",
+        "headline": "Паёми дӯст ба чинӣ",
+        "highlight": "Паёми",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "chat",
@@ -38,97 +41,113 @@
               "mood": "talk",
               "text": "别哭了！",
               "pinyin": "bié kū le",
-              "sub": "Гиря накун!"
+              "sub": "Паём ба чинӣ"
+            },
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "wrong",
+              "text": "？？？",
+              "sub": "Тахмин накун"
             }
           ],
-          "count": 1
+          "count": 0,
+          "typing": true
         },
         "steps": [
           {
-            "cue": "ба",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "паём",
             "set": {
-              "pulse": 2
+              "count": 1,
+              "typing": false
             },
             "sfx": "pop"
           },
           {
-            "cue": "худат",
+            "cue": "Мехоҳӣ",
             "set": {
-              "state": "info"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "на",
-            "set": {
-              "pulse": 1
+              "count": 1,
+              "typing": true
             },
             "sfx": "pop"
           },
           {
             "cue": "тахмин",
             "set": {
-              "pulse": 2
+              "count": 2,
+              "typing": false
             },
-            "sfx": "pop"
-          },
-          {
-            "cue": "AI",
-            "set": {
-              "pulse": 3
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "аломатҳо",
-            "set": {
-              "pulse": 4
-            },
-            "sfx": "pop"
+            "sfx": "impact"
           }
         ]
+      },
+      {
+        "cue": "HSK",
+        "mood": "brand",
+        "headline": "Машқи шинохтани аломатҳо",
+        "highlight": "шинохтани",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "哭"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "шинохтани",
+            "set": {
+              "tiles": [
+                "哭",
+                "刚",
+                "日"
+              ]
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
       }
     ],
     "friction": [
       {
         "cue": "Аз",
         "mood": "dark",
-        "headline": "哭 — гиря кардан",
+        "headline": "哭 — аз садо шинос аст",
+        "highlight": "哭",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "hanzi",
           "text": "哭",
           "pinyin": "kū",
-          "meaning": "бо садо шинос"
+          "meaning": "гиря кардан"
         },
         "steps": [
           {
             "cue": "哭",
             "set": {
-              "state": "info"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "карданро",
-            "set": {
-              "pulse": 1
+              "accent": "哭",
+              "meaningTone": "gold"
             },
             "sfx": "pop"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
       },
       {
         "cue": "Аммо",
         "mood": "red",
-        "headline": "Дар байни монандҳо ёфтан",
+        "headline": "Дар байни монандҳо душвор",
+        "highlight": "монандҳо",
+        "highlightTone": "bad",
         "caption": false,
         "stage": {
           "type": "choice",
@@ -138,39 +157,45 @@
             "哭",
             "日"
           ],
-          "answer": "哭"
+          "answer": "哭",
+          "pinyin": "kū"
         },
         "steps": [
           {
             "cue": "аломатҳои",
             "set": {
-              "pulse": 1
+              "focus": 0
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "монанд",
+            "set": {
+              "focus": 1
             },
             "sfx": "pop"
           },
           {
             "cue": "ёфтани",
             "set": {
-              "picked": "哭",
-              "state": "info"
+              "focus": 3
             },
-            "sfx": "click"
-          },
-          {
-            "cue": "душвор",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
+            "sfx": "impact"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
       }
     ],
     "demo": [
       {
         "cue": "Дар",
         "mood": "green",
-        "headline": "4 вариант — ҷавоби дуруст",
+        "headline": "4 вариант — дуруст бо ранг",
+        "highlight": "дуруст",
+        "highlightTone": "good",
         "caption": false,
         "stage": {
           "type": "screen",
@@ -182,41 +207,36 @@
             "height": 730,
             "sourceWidth": 1179
           },
-          "pointer": true
+          "ring": {
+            "x": 54,
+            "y": 1506,
+            "width": 517,
+            "height": 320
+          },
+          "pointer": false,
+          "marked": false
         },
         "steps": [
           {
-            "cue": "шинохтани",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "чор",
-            "set": {
-              "pulse": 2
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "интихоб",
             "set": {
-              "pulse": 3
+              "pointer": true
             },
             "sfx": "pop"
           },
           {
             "cue": "дуруст",
             "set": {
-              "state": "correct"
+              "marked": true,
+              "pointer": true
             },
             "sfx": "chime"
           },
           {
             "cue": "нишон",
             "set": {
-              "pulse": 1
+              "marked": true,
+              "pointer": true
             },
             "sfx": "pop"
           }
@@ -227,71 +247,77 @@
       {
         "cue": "Ҳамин",
         "mood": "blue",
-        "headline": "Пайванди аломат ва калима",
+        "headline": "Робитаи садо ва аломат",
+        "highlight": "аломат",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "book",
-          "chars": [
-            "哭",
-            "刚",
-            "了",
-            "日"
-          ]
+          "type": "audio",
+          "playing": false,
+          "cursor": true,
+          "icon": "speech",
+          "label": "哭 · kū"
         },
         "steps": [
           {
-            "cue": "аломат",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "калимаи",
             "set": {
-              "state": "info"
+              "playing": true
             },
             "sfx": "pop"
           },
           {
-            "cue": "кардан",
+            "cue": "машқ",
             "set": {
-              "pulse": 1
+              "label": "哭 · kū ✓"
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "машқ",
+              "mood": "proud"
+            }
+          ]
+        }
       },
       {
         "cue": "Баъд",
         "mood": "green",
-        "headline": "Аз нав паёмро хондан",
+        "headline": "Боз кӯшиш кун бихонӣ",
+        "highlight": "бихонӣ",
+        "highlightTone": "good",
         "caption": false,
         "stage": {
           "type": "chat",
           "messages": [
             {
+              "side": "left",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "别哭了！",
+              "pinyin": "bié kū le",
+              "sub": "Паём ба чинӣ"
+            },
+            {
               "side": "right",
               "cast": "panda",
-              "mood": "correct",
-              "text": "哭 — OK",
-              "sub": "kū = гиря кардан"
+              "mood": "proud",
+              "text": "哭 = kū ✓",
+              "sub": "哭 = гиря кардан ✓"
             }
           ],
           "count": 1
         },
         "steps": [
           {
-            "cue": "кун",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "бихонӣ",
             "set": {
-              "state": "correct"
+              "count": 2
             },
             "sfx": "chime"
           }
@@ -301,41 +327,65 @@
   },
   "cta": [
     {
-      "copy": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
       "events": [
         {
-          "cue": "HSK",
-          "mood": "brand",
-          "headline": "哭 · Hanzi",
+          "cue": "Дар",
+          "mood": "purple",
+          "headline": "Дар комментария «HSK» навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
           "caption": false,
           "stage": {
-            "type": "logo",
-            "tiles": [
-              "哭",
-              "别哭"
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
             ]
           },
           "steps": [
             {
-              "cue": "забони",
+              "cue": "навис",
               "set": {
-                "pulse": 1
+                "active": 0
               },
-              "sfx": "pop"
-            },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "навис",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "ссылкаро",
+          "mood": "brand",
+          "headline": "Ссылкаро мефиристам",
+          "highlight": "Ссылкаро",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "哭"
+            ]
+          },
+          "steps": [
             {
-              "cue": "вақте",
-              "set": {
-                "pulse": 2
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "аст",
+              "cue": "мефиристам",
               "set": {
                 "tiles": [
                   "哭",
-                  "别哭"
+                  "刚",
+                  "日"
                 ]
               },
               "sfx": "chime"
@@ -345,91 +395,6 @@
             "id": "panda",
             "mood": "proud"
           }
-        }
-      ]
-    },
-    {
-      "copy": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
-      "events": [
-        {
-          "cue": "Танҳо",
-          "mood": "night",
-          "headline": "Аз зеҳни сунъӣ пурс",
-          "caption": false,
-          "stage": {
-            "type": "phone"
-          },
-          "steps": [
-            {
-              "cue": "зеҳни",
-              "set": {
-                "state": "info"
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "истифода",
-              "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "пурсед",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "pop"
-            }
-          ],
-          "cast": {
-            "id": "panda",
-            "mood": "talk"
-          }
-        },
-        {
-          "cue": "барномаи",
-          "mood": "dark",
-          "headline": "HSK AI-ро чӣ тавр насб кунам?",
-          "caption": false,
-          "stage": {
-            "type": "chat",
-            "messages": [
-              {
-                "side": "right",
-                "cast": "panda",
-                "mood": "talk",
-                "text": "hskai.app · Hanzi",
-                "sub": "HSK AI-ро чӣ хел насб кунам?"
-              }
-            ],
-            "count": 0,
-            "typing": true
-          },
-          "steps": [
-            {
-              "cue": "аз",
-              "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "hskai.app",
-              "set": {
-                "count": 1,
-                "typing": false
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "насб",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "chime"
-            }
-          ]
         }
       ]
     }

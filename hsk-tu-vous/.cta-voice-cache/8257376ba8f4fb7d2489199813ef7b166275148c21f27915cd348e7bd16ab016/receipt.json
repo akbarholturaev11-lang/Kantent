@@ -1,0 +1,15 @@
+{
+  "key": "8257376ba8f4fb7d2489199813ef7b166275148c21f27915cd348e7bd16ab016",
+  "audioSha256": "5848907cf00dfe13487bcf74845285878ee521da29ac997e689a0a4b0e820288",
+  "wordsSha256": "3b52a01bbc2e7b4c60d373064f1a018d2725df75c156d336597b79f328043e2a",
+  "captionsSha256": "5310940de670dbff4c9987aa8597eff70f29a53db306211aeef102444dc23281",
+  "text": "Просто спросите у ИИ, которым пользуетесь: «Как установить приложение HSK AI с сайта hskai.app?»",
+  "locale": "ru-RU",
+  "profileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "transport": "openrouter",
+  "source": {
+    "episodeId": "mei-vs-bu-breakfast-20261214",
+    "startMs": 0,
+    "wavSha256": "5848907cf00dfe13487bcf74845285878ee521da29ac997e689a0a4b0e820288"
+  }
+}

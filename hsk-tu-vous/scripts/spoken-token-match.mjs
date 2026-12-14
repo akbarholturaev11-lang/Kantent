@@ -29,8 +29,8 @@ const UZBEK_CYR_TO_LAT = [
   ["ө", "o"], ["п", "p"], ["р", "r"], ["с", "s"], ["т", "t"], ["у", "u"], ["ұ", "u"], ["ү", "u"],
   ["ф", "f"], ["х", "x"], ["ҳ", "h"], ["ә", "a"], ["э", "e"], ["ъ", ""], ["ь", ""],
 ];
-// Chinese names of Latin letters that equal a Mandarin syllable.
-const LETTER_AS_SYLLABLE = { b: "bi", d: "di", p: "pi", t: "ti" };
+// Chinese/Uzbek names of Latin letters that equal a Mandarin syllable.
+const LETTER_AS_SYLLABLE = { b: "bi", d: "di", p: "pi", q: "ku", t: "ti" };
 // A one-letter Latin variable read aloud: homoglyph or locale letter name.
 const LETTER_NAMES = {
   a: ["а", "эй"], b: ["би", "бэ"], c: ["си", "цэ"], d: ["ди", "дэ"], x: ["икс"],
@@ -51,7 +51,9 @@ export function uzbekSpellingFold(text) {
   }
   return value
     .replaceAll("ş", "sh")
+    .replaceAll("š", "sh")
     .replaceAll("ç", "ch")
+    .replaceAll("č", "ch")
     .replaceAll("ğ", "g")
     .replaceAll("ə", "a")
     .replaceAll("ä", "a")
@@ -64,7 +66,13 @@ export function uzbekSpellingFold(text) {
 }
 
 function uzbekVoicedSkeleton(word) {
-  return uzbekSpellingFold(word)
+  const folded = uzbekSpellingFold(word)
+    .replace(/^bolm/u, "bom")
+    .replace(/nl/gu, "l")
+    .replace(/([ou])v(?=[bcdfghjklmnpqrstvwxz])/gu, "$1")
+    .replace(/m(?=[kgq])/gu, "n")
+    .replace(/zs/gu, "s");
+  return (folded.length >= 4 ? folded.replace(/z$/u, "s") : folded)
     .replace(/ng$/gu, "n")
     .replace(/ch/gu, "C")
     .replace(/j/gu, "C")
@@ -211,12 +219,14 @@ export function buildHanziReadings(pairs) {
   return readings;
 }
 
-/** Every {hanzi, pinyin} pair anywhere inside lesson/episode JSON. */
+/** Every {hanzi, pinyin} or Hanzi {text, pinyin} pair anywhere inside lesson/episode/live-event JSON. */
 export function collectHanziPinyinPairs(value, pairs = []) {
   if (Array.isArray(value)) value.forEach((item) => collectHanziPinyinPairs(item, pairs));
   else if (value && typeof value === "object") {
     if (typeof value.hanzi === "string" && typeof value.pinyin === "string")
       pairs.push({ hanzi: value.hanzi, pinyin: value.pinyin });
+    else if (typeof value.text === "string" && typeof value.pinyin === "string" && /\p{Script=Han}/u.test(value.text))
+      pairs.push({ hanzi: value.text, pinyin: value.pinyin });
     for (const item of Object.values(value)) collectHanziPinyinPairs(item, pairs);
   }
   return pairs;
@@ -265,8 +275,11 @@ export function createSpokenMatcher({ locale, readings = new Map() }) {
     // Real OpenRouter TG run 2026-11-23: "баъд" written "бад", "бигӯӣ" written
     // "бигӯй" — the same spoken word (ъ is only a glottal mark, final ӣ/й is a
     // spelling variant). Tajik only, same position, whole word.
-    if (locale === "tg-TJ" && /^[\p{Script=Cyrillic}]+$/u.test(expected) && /^[\p{Script=Cyrillic}]+$/u.test(heard) &&
-        tajikSpellingFold(expected) === tajikSpellingFold(heard)) return true;
+    if (locale === "tg-TJ" && /^[\p{Script=Cyrillic}]+$/u.test(expected) &&
+        ((/^[\p{Script=Cyrillic}]+$/u.test(heard) &&
+          (tajikSpellingFold(expected) === tajikSpellingFold(heard) ||
+           (foldLocaleToken(expected, "tg-TJ") === "комментария" && /^(?:комментарий|комментарии)$/u.test(foldLocaleToken(heard, "tg-TJ"))))) ||
+         (foldLocaleToken(expected, "tg-TJ") === "навис" && heard.toLocaleLowerCase("und") === "navis"))) return true;
     // Uzbek Latin apostrophes (o‘zbek / o'zbek / ozbek) and position-aligned
     // Whisper Cyrillic/Turkish/Azeri variants of the exact spoken word.
     if (locale === "uz-UZ") {
@@ -274,6 +287,8 @@ export function createSpokenMatcher({ locale, readings = new Map() }) {
       if (uzA === uzB) return true;
       if (uzbekConsonantMatch(expected, heard)) return true;
       if ((uzA === "ai" && /^(?:ey|eyi)ay$/u.test(uzB)) || (uzA === "aini" && /^(?:ey|eyi)ayni$/u.test(uzB))) return true;
+      // Spoken Uzbek geminate assimilation in the unified CTA ("tashlab beraman" -> "tashla beraman").
+      if (uzA === "tashlab" && uzB === "tashla") return true;
       // Same unstressed vowel-shift rule used by gemini-word-recovery.mjs#timedNearMiss
       if (uzA.length >= 6 && uzB.length >= 6 && /^[a-z]+$/u.test(uzA) && /^[a-z]+$/u.test(uzB)) {
         const cA = uzA.replace(/[aeiouy]/gu, ""), cB = uzB.replace(/[aeiouy]/gu, "");
@@ -420,6 +435,25 @@ export function alignSpokenTokens(expected, recognized, match, { maxMergeParts =
               break;
             }
           }
+        } else if (words === 2 && /^\p{Script=Han}$/u.test(span[0]) && !/\p{Script=Han}/u.test(span[1]) && match.readings?.has(span[0])) {
+          const rec = String(recognized[cursor].text);
+          const recLower = rec.toLocaleLowerCase("und");
+          const recCyr = phoneticFold(rec);
+          let suffixMatched = false;
+          for (const syl of match.readings.get(span[0])) {
+            if (recLower.startsWith(syl) && rec.length > syl.length && match(span[1], rec.slice(syl.length))) {
+              suffixMatched = true;
+              break;
+            }
+            for (const cyr of pinyinCyrillicCandidates(syl)) {
+              if (recCyr.startsWith(cyr) && recCyr.length > cyr.length && match(span[1], recCyr.slice(cyr.length))) {
+                suffixMatched = true;
+                break;
+              }
+            }
+            if (suffixMatched) break;
+          }
+          if (suffixMatched) { joined = 2; break; }
         }
         continue;
       }

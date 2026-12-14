@@ -4,8 +4,8 @@
   "language": "tg-TJ",
   "lessonTextHash": "433e60d7b7b966699beea5f88339b39d68b990999d0d5e3568d1ac9b9952cac1",
   "cover": {
-    "kicker": "Самти ҳаракат: 从…到…",
-    "title": "АЗ КУҶО ТО КУҶО",
+    "kicker": "Самти роҳ дар чинӣ",
+    "title": "АЗ ВА ТО",
     "hanzi": [
       "从",
       "到"
@@ -20,7 +20,8 @@
       "to": {
         "icon": "school",
         "label": "学校"
-      }
+      },
+      "traveller": "crane"
     },
     "cast": {
       "id": "panda",
@@ -33,36 +34,28 @@
         "cue": "Аз",
         "mood": "sky",
         "headline": "Аз хона то мактаб",
+        "highlight": "хона",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "route",
           "from": {
             "icon": "house",
-            "label": "家"
+            "label": "家 · хона"
           },
           "to": {
             "icon": "school",
-            "label": "学校"
-          }
-        },
-        "steps": [
-          {
-            "cue": "从家到学校",
-            "set": {
-              "state": "info"
-            },
-            "sfx": "pop"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "talk"
+            "label": "学校 · мактаб"
+          },
+          "traveller": "panda"
         }
       },
       {
         "cue": "Хона",
         "mood": "blue",
         "headline": "Оғоз ва анҷоми роҳ",
+        "highlight": "Оғоз",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "icons",
@@ -79,24 +72,35 @@
               "icon": "school",
               "label": "анҷом"
             }
-          ]
+          ],
+          "count": 1
         },
         "steps": [
           {
-            "cue": "从家到学校",
+            "cue": "мактаб",
             "set": {
-              "pulse": 1
+              "count": 2
             },
             "sfx": "pop"
           },
           {
             "cue": "анҷом",
             "set": {
-              "state": "correct"
+              "count": 3
             },
-            "sfx": "pop"
+            "sfx": "chime"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "анҷом",
+              "mood": "proud"
+            }
+          ]
+        }
       }
     ],
     "answer": [
@@ -104,48 +108,47 @@
         "cue": "从",
         "mood": "brand",
         "headline": "从 — оғоз, 到 — анҷом",
+        "highlight": "从",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "link",
           "left": {
             "hanzi": "从",
-            "label": "оғоз"
+            "label": "аз · оғоз"
           },
           "right": {
             "hanzi": "到",
-            "label": "анҷом"
-          }
+            "label": "то · анҷом"
+          },
+          "linked": false
         },
         "steps": [
           {
-            "cue": "нуқтаи",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "到",
             "set": {
-              "linked": true,
-              "glow": "right"
+              "linked": true
             },
-            "sfx": "pop"
-          },
-          {
-            "cue": "нуқтаи",
-            "occurrence": 2,
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
+            "sfx": "chime"
           }
-        ]
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "到",
+              "mood": "proud"
+            }
+          ]
+        }
       },
       {
         "cue": "Ҳамин",
         "mood": "green",
         "headline": "从家到学校",
+        "highlight": "从家到学校",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "chat",
@@ -153,28 +156,23 @@
             {
               "side": "left",
               "cast": "panda",
-              "mood": "correct",
+              "mood": "proud",
               "text": "从家到学校",
               "pinyin": "cóng jiā dào xuéxiào",
-              "sub": "Аз хона то мактаб"
+              "sub": "аз хона то мактаб"
             }
           ],
-          "count": 1
+          "count": 0,
+          "typing": true
         },
         "steps": [
           {
             "cue": "从家到学校",
             "set": {
-              "state": "correct"
+              "count": 1,
+              "typing": false
             },
             "sfx": "chime"
-          },
-          {
-            "cue": "то",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
           }
         ]
       }
@@ -184,355 +182,160 @@
         "cue": "Акнун",
         "mood": "warm",
         "headline": "Ҷойҳоро иваз мекунем",
+        "highlight": "иваз",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "icons",
           "items": [
             {
               "icon": "school",
-              "label": "学校"
+              "label": "学校 · 从"
             },
             {
               "icon": "run",
-              "label": "从 → 到"
+              "label": "→"
             },
             {
               "icon": "house",
-              "label": "家"
+              "label": "家 · 到"
             }
-          ]
+          ],
+          "count": 1
         },
         "steps": [
-          {
-            "cue": "роҳ",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          },
           {
             "cue": "Ҷойҳоро",
             "set": {
-              "pulse": 2
+              "count": 2
             },
             "sfx": "pop"
           },
           {
-            "cue": "从学校到家",
+            "cue": "хона",
             "set": {
-              "state": "info"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "то",
-            "set": {
-              "pulse": 1
-            },
-            "sfx": "pop"
-          }
-        ]
-      },
-      {
-        "cue": "Самти",
-        "mood": "green",
-        "headline": "Тирча баръакс шуд",
-        "caption": false,
-        "stage": {
-          "type": "hanzi",
-          "text": "从学校到家",
-          "pinyin": "cóng xuéxiào dào jiā",
-          "meaning": "аз мактаб то хона"
-        },
-        "steps": [
-          {
-            "cue": "баръакс",
-            "set": {
-              "state": "correct"
+              "count": 3
             },
             "sfx": "chime"
           }
         ],
         "cast": {
           "id": "panda",
-          "mood": "proud"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "хона",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Самти",
+        "mood": "green",
+        "headline": "Самти баръакс",
+        "highlight": "баръакс",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "从学校到家",
+          "pinyin": "cóng xuéxiào dào jiā",
+          "accent": "从到",
+          "meaning": "аз мактаб то хона"
+        },
+        "steps": [
+          {
+            "cue": "баръакс",
+            "set": {
+              "state": "correct",
+              "meaningTone": "good"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "баръакс",
+              "mood": "celebrate"
+            }
+          ]
         }
       }
     ]
   },
   "cta": [
     {
-      "copy": "HSK AI-ро санҷ. Ин ҷо, ин ҷо ва ин ҷо пахш кун ва ҳар рӯз забони чиниро омӯз.",
-      "events": [
-        {
-          "cue": "HSK",
-          "mood": "brand",
-          "headline": "HSK AI-ро санҷ",
-          "highlight": "HSK AI-ро",
-          "highlightTone": "gold",
-          "caption": false,
-          "stage": {
-            "type": "logo",
-            "tiles": [
-              "从",
-              "到"
-            ]
-          },
-          "cast": {
-            "id": "panda",
-            "mood": "celebrate"
-          }
-        },
-        {
-          "cue": "Ин ҷо",
-          "mood": "dark",
-          "headline": "Ин ҷо пахш кун",
-          "highlight": "Ин ҷо",
-          "highlightTone": "gold",
-          "caption": false,
-          "stage": {
-            "type": "point",
-            "toward": "bottom-left",
-            "label": "@hskai.app-tj"
-          }
-        },
-        {
-          "cue": "ин ҷо",
-          "mood": "light",
-          "headline": "ин ҷо",
-          "highlight": "ин ҷо",
-          "highlightTone": "gold",
-          "caption": false,
-          "stage": {
-            "type": "screen",
-            "image": "cta/youtube-telegram-profile.jpg",
-            "pointer": true,
-            "marked": true,
-            "crop": {
-              "x": 0,
-              "y": 770,
-              "width": 760,
-              "height": 300,
-              "sourceWidth": 1178
-            },
-            "ring": {
-              "x": 40,
-              "y": 790,
-              "width": 700,
-              "height": 85
-            }
-          }
-        },
-        {
-          "cue": "ин ҷо",
-          "mood": "light",
-          "headline": "ва ин ҷо",
-          "highlight": "ин ҷо",
-          "highlightTone": "gold",
-          "caption": false,
-          "stage": {
-            "type": "screen",
-            "image": "cta/youtube-open-link-browser.jpg",
-            "pointer": true,
-            "marked": true,
-            "crop": {
-              "x": 0,
-              "y": 1240,
-              "width": 1178,
-              "height": 560,
-              "sourceWidth": 1178
-            },
-            "ring": {
-              "x": 22,
-              "y": 1258,
-              "width": 1134,
-              "height": 248
-            }
-          },
-          "steps": [
-            {
-              "cue": "кун",
-              "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            }
-          ]
-        },
-        {
-          "cue": "ҳар",
-          "mood": "green",
-          "headline": "ва ҳар рӯз забони чиниро омӯз",
-          "highlight": "ҳар рӯз",
-          "highlightTone": "good",
-          "caption": false,
-          "stage": {
-            "type": "progress",
-            "label": "Ҳар рӯз · 从…到…",
-            "items": [
-              "从家",
-              "到学校",
-              "从学校到家"
-            ]
-          },
-          "cast": {
-            "id": "panda",
-            "mood": "proud"
-          },
-          "steps": [
-            {
-              "cue": "чиниро",
-              "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "copy": "Танҳо аз зеҳни сунъие, ки истифода мебаред, пурсед: «Чӣ тавр барномаи HSK AI-ро аз сайти hskai.app насб кунам?»",
-      "events": [
-        {
-          "cue": "Танҳо",
-          "mood": "night",
-          "headline": "Аз зеҳни сунъӣ пурс",
-          "caption": false,
-          "stage": {
-            "type": "phone"
-          },
-          "steps": [
-            {
-              "cue": "зеҳни",
-              "set": {
-                "state": "info"
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "истифода",
-              "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "пурсед",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "pop"
-            }
-          ],
-          "cast": {
-            "id": "panda",
-            "mood": "talk"
-          }
-        },
-        {
-          "cue": "барномаи",
-          "mood": "dark",
-          "headline": "HSK AI-ро чӣ тавр насб кунам?",
-          "caption": false,
-          "stage": {
-            "type": "chat",
-            "messages": [
-              {
-                "side": "right",
-                "cast": "panda",
-                "mood": "talk",
-                "text": "hskai.app · 从…到…",
-                "sub": "HSK AI-ро чӣ хел насб кунам?"
-              }
-            ],
-            "count": 0,
-            "typing": true
-          },
-          "steps": [
-            {
-              "cue": "аз",
-              "set": {
-                "pulse": 1
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "hskai.app",
-              "set": {
-                "count": 1,
-                "typing": false
-              },
-              "sfx": "pop"
-            },
-            {
-              "cue": "насб",
-              "set": {
-                "state": "correct"
-              },
-              "sfx": "chime"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "copy": "Дар комментария «HSK» навис, ссылкаи барномаро ба личка мефиристем!",
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
       "events": [
         {
           "cue": "Дар",
           "mood": "purple",
-          "headline": "Дар комментария HSK навис",
+          "headline": "Дар комментария «HSK» навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
           "caption": false,
           "stage": {
             "type": "buttons",
             "items": [
-              "HSK"
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
             ]
           },
           "steps": [
             {
               "cue": "навис",
               "set": {
-                "pressed": "HSK"
+                "active": 0
               },
               "sfx": "click"
             }
           ],
           "cast": {
             "id": "panda",
-            "mood": "talk"
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "навис",
+                "mood": "celebrate"
+              }
+            ]
           }
         },
         {
-          "cue": "ссылкаи",
-          "mood": "green",
-          "headline": "Пайванд дар паёми шахсӣ",
+          "cue": "ссылкаро",
+          "mood": "brand",
+          "headline": "Ссылкаро мефиристам",
+          "highlight": "Ссылкаро",
+          "highlightTone": "gold",
           "caption": false,
           "stage": {
-            "type": "chat",
-            "messages": [
-              {
-                "side": "right",
-                "cast": "panda",
-                "mood": "proud",
-                "text": "HSK → 从",
-                "sub": "HSK AI · 从…到…"
-              }
-            ],
-            "count": 0,
-            "typing": true
+            "type": "logo",
+            "tiles": [
+              "从"
+            ]
           },
           "steps": [
             {
-              "cue": "личка",
+              "cue": "мефиристам",
               "set": {
-                "count": 1,
-                "typing": false
+                "tiles": [
+                  "从",
+                  "到"
+                ]
               },
               "sfx": "chime"
             }
-          ]
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
         }
       ]
     }
