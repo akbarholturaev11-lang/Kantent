@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "deng-wait-book-20261220",
   "language": "uz-UZ",
-  "lessonTextHash": "c759e56c2919071bf71637b0a2d33534a172e5613c184b35d5ec889ea37fa466",
+  "lessonTextHash": "8f8d75cfb338b071e67476613601002c7c23c688f169279349be0ad4e6081a1a",
   "cover": {
     "kicker": "Mini-seriya · 2-qism / 2",
-    "title": "MENI KUTIB TUR!",
+    "title": "PANDA ULGURADIMI?",
     "hanzi": [
       "等我一下"
     ],
@@ -25,8 +25,8 @@
       {
         "cue": "Avtobus",
         "mood": "red",
-        "headline": "Eshiklar yopilyapti!",
-        "highlight": "Eshiklar",
+        "headline": "Avtobus keldi!",
+        "highlight": "Avtobus",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -51,20 +51,48 @@
         },
         "steps": [
           {
-            "cue": "yopilyapti",
+            "cue": "yaqinlashyapti",
             "set": {
               "marks": {
                 "left": "!"
               }
             },
-            "sfx": "impact"
+            "sfx": "pop"
           }
         ]
       },
       {
-        "cue": "eski",
+        "cue": "paketda",
         "mood": "dark",
-        "headline": "Qo‘lida haliyam daftar!",
+        "headline": "Paketda sovg‘a emas!",
+        "highlight": "sovg‘a",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "gift",
+          "state": "missing",
+          "label": "Sovg‘a emas!"
+        },
+        "steps": [
+          {
+            "cue": "sovg‘a",
+            "set": {
+              "state": "missing-x",
+              "labelTone": "bad"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      },
+      {
+        "cue": "daftar",
+        "mood": "red",
+        "headline": "Sovg‘a o‘rniga daftar",
         "highlight": "daftar",
         "highlightTone": "bad",
         "caption": false,
@@ -73,26 +101,15 @@
           "place": "desk",
           "actors": [
             {
-              "id": "rabbit",
-              "slot": "writer",
-              "mood": "wrong"
+              "id": "panda",
+              "slot": "writer"
             }
           ],
           "items": [
-            "notebook"
+            "notebook",
+            "pencil"
           ]
-        },
-        "steps": [
-          {
-            "cue": "daftari",
-            "set": {
-              "marks": {
-                "writer": "✕"
-              }
-            },
-            "sfx": "impact"
-          }
-        ]
+        }
       },
       {
         "cue": "等我一下",
@@ -106,11 +123,11 @@
           "text": "等我一下！",
           "pinyin": "děng wǒ yíxià!",
           "accent": "我",
-          "meaning": "Meni bir soniya kutib tur!"
+          "meaning": "Meni biroz kutib tur!"
         },
         "steps": [
           {
-            "cue": "soniya",
+            "cue": "kutib",
             "set": {
               "state": "correct",
               "meaningTone": "gold"
@@ -126,64 +143,8 @@
     ],
     "answer": [
       {
-        "cue": "Bu",
+        "cue": "等一下",
         "mood": "blue",
-        "headline": "等一下 — oddiy «biroz kut»",
-        "highlight": "等一下",
-        "highlightTone": "gold",
-        "caption": false,
-        "stage": {
-          "type": "scene",
-          "place": "cafe",
-          "actors": [
-            {
-              "id": "crane",
-              "slot": "staff",
-              "mood": "talk"
-            },
-            {
-              "id": "panda",
-              "slot": "customer",
-              "mood": "talk"
-            }
-          ],
-          "items": [
-            "cup"
-          ]
-        },
-        "steps": [
-          {
-            "cue": "等一下",
-            "set": {
-              "moods": {
-                "staff": "proud"
-              }
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "kut",
-            "set": {
-              "marks": {
-                "staff": "✓"
-              }
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "kafeda",
-            "set": {
-              "marks": {
-                "customer": "!"
-              }
-            },
-            "sfx": "pop"
-          }
-        ]
-      },
-      {
-        "cue": "Lekin",
-        "mood": "brand",
         "headline": "等一下 vs 等我一下",
         "highlight": "等我一下",
         "highlightTone": "gold",
@@ -192,7 +153,7 @@
           "type": "link",
           "left": {
             "hanzi": "等一下",
-            "label": "navbat / kafeda"
+            "label": "biroz kut"
           },
           "right": {
             "hanzi": "等我一下",
@@ -207,57 +168,24 @@
               "linked": true
             },
             "sfx": "chime"
-          },
-          {
-            "cue": "meni",
-            "set": {
-              "right": {
-                "hanzi": "等我一下",
-                "label": "aynan meni ✓"
-              }
-            },
-            "sfx": "pop"
           }
         ],
         "cast": {
           "id": "panda",
-          "mood": "proud"
-        }
-      },
-      {
-        "cue": "一下",
-        "mood": "green",
-        "headline": "一下 — muloyim iltimos",
-        "highlight": "一下",
-        "highlightTone": "good",
-        "caption": false,
-        "stage": {
-          "type": "hanzi",
-          "text": "一下",
-          "pinyin": "yíxià",
-          "accent": "一",
-          "meaning": "qisqa va muloyim"
-        },
-        "steps": [
-          {
-            "cue": "muloyim",
-            "set": {
-              "state": "correct",
-              "meaningTone": "good"
-            },
-            "sfx": "chime"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "proud"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "等我一下",
+              "mood": "proud"
+            }
+          ]
         }
       },
       {
         "cue": "Quyon",
         "mood": "sky",
-        "headline": "Quyon eshikni ushlab turadi!",
-        "highlight": "eshikni",
+        "headline": "Panda o‘rindiqqa yuguradi",
+        "highlight": "yuguradi",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -265,7 +193,7 @@
           "items": [
             {
               "icon": "check",
-              "label": "eshikni ushladi"
+              "label": "rozilik"
             },
             {
               "icon": "run",
@@ -302,23 +230,24 @@
     ],
     "practice": [
       {
-        "cue": "O‘rindiqda",
-        "mood": "warm",
-        "headline": "O‘sha kerakli paket!",
-        "highlight": "paket",
-        "highlightTone": "gold",
+        "cue": "Panda",
+        "mood": "green",
+        "headline": "Sovg‘a kitobi bilan qaytdi",
+        "highlight": "kitobi",
+        "highlightTone": "good",
         "caption": false,
         "stage": {
           "type": "object",
-          "kind": "gift",
-          "label": "Sovg‘a topildi!"
+          "kind": "book",
+          "label": "Sovg‘a kitobi ✓"
         },
         "steps": [
           {
-            "cue": "Panda",
+            "cue": "qaytib",
             "set": {
               "state": "ok",
-              "labelTone": "good"
+              "labelTone": "good",
+              "kind": "gift"
             },
             "sfx": "chime"
           }
@@ -329,36 +258,11 @@
         }
       },
       {
-        "cue": "ortga",
-        "mood": "red",
-        "headline": "Avtobus signal chalyapti!",
-        "highlight": "signal",
-        "highlightTone": "gold",
-        "caption": false,
-        "stage": {
-          "type": "swap",
-          "kind": "bag"
-        },
-        "steps": [
-          {
-            "cue": "avtobus",
-            "set": {
-              "state": "swap"
-            },
-            "sfx": "pop"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "talk"
-        }
-      },
-      {
         "cue": "daftarni",
-        "mood": "dark",
-        "headline": "Daftarni qaytarib oladi!",
+        "mood": "warm",
+        "headline": "Daftarni qaytarib oladi",
         "highlight": "Daftarni",
-        "highlightTone": "bad",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "scene",
@@ -366,102 +270,48 @@
           "actors": [
             {
               "id": "panda",
-              "slot": "writer",
-              "mood": "proud"
+              "slot": "writer"
             }
           ],
           "items": [
             "notebook",
-            "pencil"
+            "clock"
           ]
-        }
-      },
-      {
-        "cue": "tasmali",
-        "mood": "green",
-        "headline": "Tasmali haqiqiy kitob!",
-        "highlight": "kitobga",
-        "highlightTone": "good",
-        "caption": false,
-        "stage": {
-          "type": "object",
-          "kind": "book",
-          "label": "Haqiqiy sovg‘a ✓"
         },
         "steps": [
           {
-            "cue": "kitobga",
+            "cue": "Quyon",
             "set": {
-              "state": "ok",
-              "labelTone": "good"
+              "marks": {
+                "writer": "✓"
+              },
+              "moods": {
+                "writer": "proud"
+              }
             },
             "sfx": "chime"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "proud"
-        }
+        ]
       },
       {
-        "cue": "Eshik",
-        "mood": "sky",
-        "headline": "Quyon derazadan silkitadi!",
-        "highlight": "silkitib",
-        "highlightTone": "good",
-        "caption": false,
-        "stage": {
-          "type": "object",
-          "kind": "train",
-          "label": "Ulgurishdi! ✓"
-        },
-        "steps": [
-          {
-            "cue": "jo‘naydi",
-            "set": {
-              "label": "Avtobus jo‘naydi!"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "silkitib",
-            "set": {
-              "state": "ok",
-              "label": "Ulgurishdi! ✓",
-              "labelTone": "good"
-            },
-            "sfx": "chime"
-          }
-        ],
-        "cast": {
-          "id": "rabbit",
-          "mood": "proud"
-        }
-      },
-      {
-        "cue": "Do‘sting",
+        "cue": "Panda Quyondan",
         "mood": "purple",
-        "headline": "Do‘stingga qaysi iborani aytasan?",
-        "highlight": "iborani",
+        "headline": "Qanday iltimos qildi?",
+        "highlight": "iltimos",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "question",
-          "glyph": "?",
-          "tone": "gold"
+          "type": "choice",
+          "options": [
+            "等一下",
+            "等我一下"
+          ],
+          "answer": "等我一下",
+          "pinyin": "děng wǒ yíxià"
         },
-        "steps": [
-          {
-            "cue": "kutishi",
-            "set": {
-              "tone": "good"
-            },
-            "sfx": "chime"
-          }
-        ],
         "cast": {
           "id": "rabbit",
-          "mood": "proud"
+          "mood": "talk"
         }
       }
     ]

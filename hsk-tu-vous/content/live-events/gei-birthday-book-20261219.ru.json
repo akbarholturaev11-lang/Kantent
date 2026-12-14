@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "episodeId": "gei-birthday-book-20261219",
   "language": "ru-RU",
-  "lessonTextHash": "b73acf71cccb2b41dee3ec5dc6fe295984c39e41e39f677b00429745df425d15",
+  "lessonTextHash": "c22d2d142163cd310e2782e46dd9814defb86bc78ec7aea05b3456233761d003",
   "cover": {
     "kicker": "Мини-серия · часть 1 из 2",
-    "title": "ОШИБКА В ПАКЕТЕ!",
+    "title": "ТОТ ЛИ ПАКЕТ?",
     "hanzi": [
       "给",
       "一本书"
     ],
-    "mood": "red",
+    "mood": "warm",
     "stage": {
       "type": "object",
       "kind": "gift",
@@ -18,37 +18,46 @@
     },
     "cast": {
       "id": "panda",
-      "mood": "wrong"
+      "mood": "talk"
     }
   },
   "scenes": {
     "hook": [
       {
-        "cue": "До",
-        "mood": "red",
-        "headline": "Минута до отправления!",
-        "highlight": "Минута",
+        "cue": "Кролик",
+        "mood": "sky",
+        "headline": "Тот ли пакет?",
+        "highlight": "пакет",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "object",
-          "kind": "clock",
-          "label": "1 минута!"
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "left"
+            },
+            {
+              "id": "panda",
+              "slot": "right"
+            }
+          ],
+          "items": [
+            "sign"
+          ]
         },
         "steps": [
           {
-            "cue": "минута",
+            "cue": "автобус",
             "set": {
-              "state": "missing",
-              "labelTone": "bad"
+              "moods": {
+                "right": "talk"
+              }
             },
-            "sfx": "impact"
+            "sfx": "pop"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "talk"
-        }
+        ]
       },
       {
         "cue": "Панда",
@@ -72,7 +81,7 @@
         ],
         "cast": {
           "id": "panda",
-          "mood": "proud"
+          "mood": "talk"
         }
       },
       {
@@ -86,100 +95,33 @@
           "type": "book",
           "chars": [
             "给",
-            "你"
+            "你",
+            "本",
+            "书"
           ]
         },
-        "steps": [
-          {
-            "cue": "книгу",
-            "set": {
-              "chars": [
-                "给",
-                "你",
-                "本",
-                "书"
-              ]
-            },
-            "sfx": "pop"
-          }
-        ],
         "cast": {
           "id": "panda",
-          "mood": "proud"
-        }
-      },
-      {
-        "cue": "Но",
-        "mood": "dark",
-        "headline": "В пакете — катастрофа!",
-        "highlight": "катастрофа",
-        "highlightTone": "bad",
-        "caption": false,
-        "stage": {
-          "type": "object",
-          "kind": "bag",
-          "state": "missing",
-          "label": "Катастрофа!"
-        },
-        "steps": [
-          {
-            "cue": "катастрофа",
-            "set": {
-              "state": "missing-x",
-              "labelTone": "bad"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "книгу",
+              "mood": "proud"
             },
-            "sfx": "impact"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
+            {
+              "cue": "Но",
+              "mood": "wrong"
+            }
+          ]
         }
       }
     ],
     "answer": [
       {
-        "cue": "Запомни",
-        "mood": "red",
-        "headline": "После 给 сначала не вещь!",
-        "highlight": "给",
-        "highlightTone": "bad",
-        "caption": false,
-        "stage": {
-          "type": "hanzi",
-          "text": "给一本书你",
-          "pinyin": "gěi yì běn shū nǐ",
-          "strike": "一本书你",
-          "meaning": "неверный порядок"
-        },
-        "steps": [
-          {
-            "cue": "给",
-            "set": {
-              "accent": "给",
-              "meaning": "после 给 не вещь!"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "вещь",
-            "set": {
-              "state": "wrong",
-              "meaningTone": "bad"
-            },
-            "sfx": "impact"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
-        }
-      },
-      {
-        "cue": "Сначала — кому",
+        "cue": "После",
         "mood": "brand",
-        "headline": "Сначала 你, потом 一本书",
-        "highlight": "你",
+        "headline": "给 + кому + что",
+        "highlight": "给",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -187,7 +129,7 @@
           "text": "给你一本书",
           "pinyin": "gěi nǐ yì běn shū",
           "accent": "给",
-          "meaning": "кому: тебе"
+          "meaning": "сначала получатель"
         },
         "steps": [
           {
@@ -198,22 +140,6 @@
               "meaningTone": "good"
             },
             "sfx": "chime"
-          },
-          {
-            "cue": "потом",
-            "set": {
-              "meaning": "потом: что?"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "一本书",
-            "set": {
-              "accent": "一本书",
-              "meaning": "что: одну книгу",
-              "meaningTone": "gold"
-            },
-            "sfx": "pop"
           }
         ],
         "cast": {
@@ -228,63 +154,47 @@
         }
       },
       {
-        "cue": "Получается",
+        "cue": "Затем",
         "mood": "warm",
-        "headline": "Порядок важен: 我给你一本书",
-        "highlight": "我给你一本书",
+        "headline": "Затем предмет — 一本书",
+        "highlight": "一本书",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "book",
           "chars": [
-            "我",
-            "给",
-            "你",
+            "一",
+            "本",
             "书"
           ]
         },
-        "steps": [
-          {
-            "cue": "Если",
-            "set": {
-              "chars": [
-                "给",
-                "书",
-                "你",
-                "？"
-              ]
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "зависнет",
-            "set": {
-              "state": "confused"
-            },
-            "sfx": "impact"
-          }
-        ],
         "cast": {
           "id": "panda",
-          "mood": "talk"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "книга",
+              "mood": "proud"
+            }
+          ]
         }
       },
       {
         "cue": "Кролик",
         "mood": "green",
-        "headline": "Кролик открывает пакет",
-        "highlight": "открывает",
+        "headline": "Кролик принимает пакет",
+        "highlight": "пакет",
         "highlightTone": "good",
         "caption": false,
         "stage": {
           "type": "object",
           "kind": "bag",
           "ribbon": false,
-          "label": "Перед посадкой"
+          "label": "Пакет принят"
         },
         "steps": [
           {
-            "cue": "открывает",
+            "cue": "пакет",
             "set": {
               "ribbon": true,
               "state": "ok",
@@ -301,9 +211,9 @@
     ],
     "practice": [
       {
-        "cue": "И тут",
+        "cue": "Кролик",
         "mood": "red",
-        "headline": "Внутри помятая тетрадь!",
+        "headline": "В пакете тетрадь!",
         "highlight": "тетрадь",
         "highlightTone": "bad",
         "caption": false,
@@ -323,15 +233,6 @@
         },
         "steps": [
           {
-            "cue": "пропадает",
-            "set": {
-              "moods": {
-                "writer": "wrong"
-              }
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "тетрадь",
             "set": {
               "marks": {
@@ -346,106 +247,21 @@
         ]
       },
       {
-        "cue": "настоящая",
+        "cue": "Подарочная",
         "mood": "dark",
-        "headline": "Подарочная книга забыта!",
-        "highlight": "книга",
-        "highlightTone": "bad",
-        "caption": false,
-        "stage": {
-          "type": "object",
-          "kind": "book",
-          "state": "missing",
-          "label": "Книга не тут!"
-        },
-        "steps": [
-          {
-            "cue": "лежит",
-            "set": {
-              "state": "missing-x",
-              "labelTone": "bad"
-            },
-            "sfx": "impact"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
-        }
-      },
-      {
-        "cue": "в точно",
-        "mood": "warm",
-        "headline": "В таком же пакете на скамейке!",
+        "headline": "Подарок остался на скамейке",
         "highlight": "скамейке",
-        "highlightTone": "gold",
-        "caption": false,
-        "stage": {
-          "type": "object",
-          "kind": "bag",
-          "state": "crossed",
-          "label": "На дальней скамейке!"
-        },
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
-        }
-      },
-      {
-        "cue": "Фары",
-        "mood": "sky",
-        "headline": "Двери автобуса открываются!",
-        "highlight": "двери",
-        "highlightTone": "gold",
-        "caption": false,
-        "stage": {
-          "type": "scene",
-          "place": "station",
-          "actors": [
-            {
-              "id": "rabbit",
-              "slot": "left",
-              "mood": "wrong"
-            },
-            {
-              "id": "panda",
-              "slot": "right",
-              "mood": "talk"
-            }
-          ],
-          "items": [
-            "sign",
-            "train"
-          ]
-        },
-        "steps": [
-          {
-            "cue": "открываются",
-            "set": {
-              "marks": {
-                "left": "!"
-              }
-            },
-            "sfx": "pop"
-          }
-        ]
-      },
-      {
-        "cue": "Успеет",
-        "mood": "purple",
-        "headline": "Успеет ли Панда вернуть подарок?",
-        "highlight": "Успеет",
-        "highlightTone": "gold",
+        "highlightTone": "bad",
         "caption": false,
         "stage": {
           "type": "object",
           "kind": "gift",
           "state": "missing",
-          "label": "Часть 2 →"
+          "label": "На скамейке!"
         },
         "steps": [
           {
-            "cue": "подарок",
+            "cue": "осталась",
             "set": {
               "state": "missing-x",
               "labelTone": "bad"
@@ -456,6 +272,33 @@
         "cast": {
           "id": "panda",
           "mood": "wrong"
+        }
+      },
+      {
+        "cue": "автобус",
+        "mood": "purple",
+        "headline": "Успеет ли Панда заменить?",
+        "highlight": "Успеет",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "label": "Часть 2 →"
+        },
+        "steps": [
+          {
+            "cue": "Успеет",
+            "set": {
+              "state": "crossed",
+              "labelTone": "bad"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
         }
       }
     ]

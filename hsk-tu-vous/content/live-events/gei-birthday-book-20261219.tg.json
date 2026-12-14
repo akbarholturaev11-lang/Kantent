@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "episodeId": "gei-birthday-book-20261219",
   "language": "tg-TJ",
-  "lessonTextHash": "33f38cb32bd978dab7e133589ce4fed3d3f7223ac729ed277bfa4fb8ee8f2553",
+  "lessonTextHash": "21cb1b140390ed77944debc9816265b5484d3e27ccc72dfe4cc89fcfe7eaad2a",
   "cover": {
-    "kicker": "Мини-серия · қисми 1 аз 2",
-    "title": "ХАТО ДАР ХАЛТА!",
+    "kicker": "Қисми 1 аз 2 · Мини-серия",
+    "title": "ҲАМИН ХАЛТА?",
     "hanzi": [
       "给",
       "一本书"
     ],
-    "mood": "red",
+    "mood": "warm",
     "stage": {
       "type": "object",
       "kind": "gift",
@@ -18,37 +18,46 @@
     },
     "cast": {
       "id": "panda",
-      "mood": "wrong"
+      "mood": "talk"
     }
   },
   "scenes": {
     "hook": [
       {
-        "cue": "То",
-        "mood": "red",
-        "headline": "Як дақиқа то автобус!",
-        "highlight": "дақиқа",
+        "cue": "Харгӯш",
+        "mood": "sky",
+        "headline": "Халта дуруст аст?",
+        "highlight": "Халта",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "object",
-          "kind": "clock",
-          "label": "1 дақиқа!"
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "left"
+            },
+            {
+              "id": "panda",
+              "slot": "right"
+            }
+          ],
+          "items": [
+            "sign"
+          ]
         },
         "steps": [
           {
-            "cue": "дақиқа",
+            "cue": "автобусро",
             "set": {
-              "state": "missing",
-              "labelTone": "bad"
+              "moods": {
+                "right": "talk"
+              }
             },
-            "sfx": "impact"
+            "sfx": "pop"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "talk"
-        }
+        ]
       },
       {
         "cue": "Панда",
@@ -72,13 +81,13 @@
         ],
         "cast": {
           "id": "panda",
-          "mood": "proud"
+          "mood": "talk"
         }
       },
       {
         "cue": "我给你一本书",
         "mood": "blue",
-        "headline": "Ман ба ту як китоб медиҳам",
+        "headline": "Ман ба ту китоб медиҳам",
         "highlight": "китоб",
         "highlightTone": "gold",
         "caption": false,
@@ -93,73 +102,26 @@
         },
         "cast": {
           "id": "panda",
-          "mood": "proud"
-        }
-      },
-      {
-        "cue": "Аммо",
-        "mood": "dark",
-        "headline": "Дар халта хатои калон аст!",
-        "highlight": "хатои",
-        "highlightTone": "bad",
-        "caption": false,
-        "stage": {
-          "type": "object",
-          "kind": "bag",
-          "state": "missing",
-          "label": "Хатои калон!"
-        },
-        "steps": [
-          {
-            "cue": "хатои",
-            "set": {
-              "state": "missing-x",
-              "labelTone": "bad"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "китоб",
+              "mood": "proud"
             },
-            "sfx": "impact"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
+            {
+              "cue": "Аммо",
+              "mood": "wrong"
+            }
+          ]
         }
       }
     ],
     "answer": [
       {
-        "cue": "Ин",
-        "mood": "red",
-        "headline": "Баъд аз 给 аввал ашё нест!",
-        "highlight": "给",
-        "highlightTone": "bad",
-        "caption": false,
-        "stage": {
-          "type": "hanzi",
-          "text": "给一本书你",
-          "pinyin": "gěi yì běn shū nǐ",
-          "strike": "一本书你",
-          "meaning": "тартиби нодуруст"
-        },
-        "steps": [
-          {
-            "cue": "ашёро",
-            "set": {
-              "state": "wrong",
-              "meaningTone": "bad"
-            },
-            "sfx": "impact"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
-        }
-      },
-      {
-        "cue": "Аввал — ба кӣ",
+        "cue": "Баъд",
         "mood": "brand",
-        "headline": "Аввал 你, баъд 一本书",
-        "highlight": "你",
+        "headline": "给 + ба кӣ + чӣ",
+        "highlight": "给",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -167,7 +129,7 @@
           "text": "给你一本书",
           "pinyin": "gěi nǐ yì běn shū",
           "accent": "给",
-          "meaning": "ба кӣ: ба ту"
+          "meaning": "аввал гиранда"
         },
         "steps": [
           {
@@ -178,15 +140,6 @@
               "meaningTone": "good"
             },
             "sfx": "chime"
-          },
-          {
-            "cue": "一本书",
-            "set": {
-              "accent": "一本书",
-              "meaning": "чӣ: як китоб",
-              "meaningTone": "gold"
-            },
-            "sfx": "pop"
           }
         ],
         "cast": {
@@ -201,51 +154,47 @@
         }
       },
       {
-        "cue": "Ҳосил",
+        "cue": "ашё",
         "mood": "warm",
-        "headline": "Тартиб муҳим: 我给你一本书",
-        "highlight": "我给你一本书",
+        "headline": "Баъд ашё — 一本书",
+        "highlight": "一本书",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "book",
           "chars": [
-            "我",
-            "给",
-            "你",
+            "一",
+            "本",
             "书"
           ]
         },
-        "steps": [
-          {
-            "cue": "намефаҳмад",
-            "set": {
-              "state": "confused"
-            },
-            "sfx": "impact"
-          }
-        ],
         "cast": {
           "id": "panda",
-          "mood": "talk"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "китоб",
+              "mood": "proud"
+            }
+          ]
         }
       },
       {
         "cue": "Харгӯш",
         "mood": "green",
-        "headline": "Харгӯш халтаро мекушояд",
-        "highlight": "мекушояд",
+        "headline": "Харгӯш халтаро мегирад",
+        "highlight": "халтаро",
         "highlightTone": "good",
         "caption": false,
         "stage": {
           "type": "object",
           "kind": "bag",
           "ribbon": false,
-          "label": "Пеш аз саворшавӣ"
+          "label": "Халтаро гирифт"
         },
         "steps": [
           {
-            "cue": "мекушояд",
+            "cue": "халтаро",
             "set": {
               "ribbon": true,
               "state": "ok",
@@ -262,10 +211,36 @@
     ],
     "practice": [
       {
-        "cue": "Дар як",
+        "cue": "Харгӯш",
+        "mood": "warm",
+        "headline": "Харгӯш халтаро мекушояд",
+        "highlight": "халтаро",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bag",
+          "label": "Чӣ дар дарун?"
+        },
+        "steps": [
+          {
+            "cue": "мекушояд",
+            "set": {
+              "state": "missing"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "rabbit",
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "дафтари",
         "mood": "red",
-        "headline": "Дарун дафтари вазифаи хонагӣ!",
-        "highlight": "дафтари",
+        "headline": "Дар халта дафтар будааст!",
+        "highlight": "дафтар",
         "highlightTone": "bad",
         "caption": false,
         "stage": {
@@ -284,7 +259,7 @@
         },
         "steps": [
           {
-            "cue": "дафтари",
+            "cue": "хонагӣ",
             "set": {
               "marks": {
                 "writer": "!"
@@ -300,104 +275,19 @@
       {
         "cue": "Китоби",
         "mood": "dark",
-        "headline": "Китоби туҳфагӣ мондааст!",
-        "highlight": "Китоби",
+        "headline": "Туҳфа дар харак мондааст",
+        "highlight": "харак",
         "highlightTone": "bad",
-        "caption": false,
-        "stage": {
-          "type": "object",
-          "kind": "book",
-          "state": "missing",
-          "label": "Китоб ин ҷо нест!"
-        },
-        "steps": [
-          {
-            "cue": "туҳфагӣ",
-            "set": {
-              "state": "missing-x",
-              "labelTone": "bad"
-            },
-            "sfx": "impact"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
-        }
-      },
-      {
-        "cue": "дар ҳамин",
-        "mood": "warm",
-        "headline": "Дар ҳамин халта рӯи харак!",
-        "highlight": "хараки",
-        "highlightTone": "gold",
-        "caption": false,
-        "stage": {
-          "type": "object",
-          "kind": "bag",
-          "state": "crossed",
-          "label": "Рӯи хараки дуртар!"
-        },
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
-        }
-      },
-      {
-        "cue": "Чароғҳои",
-        "mood": "sky",
-        "headline": "Дарҳои автобус кушода мешаванд!",
-        "highlight": "дарҳо",
-        "highlightTone": "gold",
-        "caption": false,
-        "stage": {
-          "type": "scene",
-          "place": "station",
-          "actors": [
-            {
-              "id": "rabbit",
-              "slot": "left",
-              "mood": "wrong"
-            },
-            {
-              "id": "panda",
-              "slot": "right",
-              "mood": "talk"
-            }
-          ],
-          "items": [
-            "sign",
-            "train"
-          ]
-        },
-        "steps": [
-          {
-            "cue": "кушода",
-            "set": {
-              "marks": {
-                "left": "!"
-              }
-            },
-            "sfx": "pop"
-          }
-        ]
-      },
-      {
-        "cue": "Оё",
-        "mood": "purple",
-        "headline": "Оё Панда туҳфаро баргардонда мерасад?",
-        "highlight": "мерасад",
-        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "object",
           "kind": "gift",
           "state": "missing",
-          "label": "Қисми 2 →"
+          "label": "Дар харак!"
         },
         "steps": [
           {
-            "cue": "мерасад",
+            "cue": "мондааст",
             "set": {
               "state": "missing-x",
               "labelTone": "bad"
@@ -408,6 +298,33 @@
         "cast": {
           "id": "panda",
           "mood": "wrong"
+        }
+      },
+      {
+        "cue": "автобус",
+        "mood": "purple",
+        "headline": "Оё Панда иваз мекунад?",
+        "highlight": "Панда",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "label": "Қисми 2 →"
+        },
+        "steps": [
+          {
+            "cue": "Панда",
+            "set": {
+              "state": "crossed",
+              "labelTone": "bad"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
         }
       }
     ]

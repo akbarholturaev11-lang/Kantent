@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "episodeId": "gei-birthday-book-20261219",
   "language": "uz-UZ",
-  "lessonTextHash": "b321cd5b43bbf7d8fe4ff9944fd50033994934ce49be44a5d7b8356b4ac77c45",
+  "lessonTextHash": "9fc28ed5c3c03ff9d47ec094e38a3fba0e3e084620c96c422a24ad110251ddac",
   "cover": {
     "kicker": "Mini-seriya · 1-qism / 2",
-    "title": "PAKETDAGI XATO!",
+    "title": "PAKET TO‘G‘RIMI?",
     "hanzi": [
       "给",
       "一本书"
     ],
-    "mood": "red",
+    "mood": "warm",
     "stage": {
       "type": "object",
       "kind": "gift",
@@ -18,37 +18,46 @@
     },
     "cast": {
       "id": "panda",
-      "mood": "wrong"
+      "mood": "talk"
     }
   },
   "scenes": {
     "hook": [
       {
-        "cue": "Jo‘nashga",
-        "mood": "red",
-        "headline": "Jo‘nashga bir daqiqa!",
-        "highlight": "daqiqa",
+        "cue": "Quyon",
+        "mood": "sky",
+        "headline": "Paket to‘g‘rimi?",
+        "highlight": "Paket",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "object",
-          "kind": "clock",
-          "label": "1 daqiqa!"
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "left"
+            },
+            {
+              "id": "panda",
+              "slot": "right"
+            }
+          ],
+          "items": [
+            "sign"
+          ]
         },
         "steps": [
           {
-            "cue": "daqiqa",
+            "cue": "avtobus",
             "set": {
-              "state": "missing",
-              "labelTone": "bad"
+              "moods": {
+                "right": "talk"
+              }
             },
-            "sfx": "impact"
+            "sfx": "pop"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "talk"
-        }
+        ]
       },
       {
         "cue": "Panda",
@@ -72,7 +81,7 @@
         ],
         "cast": {
           "id": "panda",
-          "mood": "proud"
+          "mood": "talk"
         }
       },
       {
@@ -86,100 +95,33 @@
           "type": "book",
           "chars": [
             "给",
-            "你"
+            "你",
+            "本",
+            "书"
           ]
         },
-        "steps": [
-          {
-            "cue": "kitob",
-            "set": {
-              "chars": [
-                "给",
-                "你",
-                "本",
-                "书"
-              ]
-            },
-            "sfx": "pop"
-          }
-        ],
         "cast": {
           "id": "panda",
-          "mood": "proud"
-        }
-      },
-      {
-        "cue": "Lekin",
-        "mood": "dark",
-        "headline": "Paketda katta xato bor!",
-        "highlight": "xato",
-        "highlightTone": "bad",
-        "caption": false,
-        "stage": {
-          "type": "object",
-          "kind": "bag",
-          "state": "missing",
-          "label": "Katta xato!"
-        },
-        "steps": [
-          {
-            "cue": "xato",
-            "set": {
-              "state": "missing-x",
-              "labelTone": "bad"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "kitob",
+              "mood": "proud"
             },
-            "sfx": "impact"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
+            {
+              "cue": "Lekin",
+              "mood": "wrong"
+            }
+          ]
         }
       }
     ],
     "answer": [
       {
-        "cue": "Bu",
-        "mood": "red",
-        "headline": "给 dan keyin avval narsa emas!",
-        "highlight": "给",
-        "highlightTone": "bad",
-        "caption": false,
-        "stage": {
-          "type": "hanzi",
-          "text": "给一本书你",
-          "pinyin": "gěi yì běn shū nǐ",
-          "strike": "一本书你",
-          "meaning": "noto‘g‘ri tartib"
-        },
-        "steps": [
-          {
-            "cue": "给",
-            "set": {
-              "accent": "给",
-              "meaning": "给 dan keyin narsa emas!"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "narsani",
-            "set": {
-              "state": "wrong",
-              "meaningTone": "bad"
-            },
-            "sfx": "impact"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
-        }
-      },
-      {
-        "cue": "Avval — kimga",
+        "cue": "给",
         "mood": "brand",
-        "headline": "Avval 你, keyin 一本书",
-        "highlight": "你",
+        "headline": "给 + kimga + nima",
+        "highlight": "给",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -187,7 +129,7 @@
           "text": "给你一本书",
           "pinyin": "gěi nǐ yì běn shū",
           "accent": "给",
-          "meaning": "kimga: senga"
+          "meaning": "avval oluvchi"
         },
         "steps": [
           {
@@ -198,22 +140,6 @@
               "meaningTone": "good"
             },
             "sfx": "chime"
-          },
-          {
-            "cue": "Keyin",
-            "set": {
-              "meaning": "keyin: nima?"
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "一本书",
-            "set": {
-              "accent": "一本书",
-              "meaning": "nima: bir kitob",
-              "meaningTone": "gold"
-            },
-            "sfx": "pop"
           }
         ],
         "cast": {
@@ -228,63 +154,47 @@
         }
       },
       {
-        "cue": "Natijada",
+        "cue": "Keyin esa",
         "mood": "warm",
-        "headline": "Tartib muhim: 我给你一本书",
-        "highlight": "我给你一本书",
+        "headline": "Keyin narsa — 一本书",
+        "highlight": "一本书",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "book",
           "chars": [
-            "我",
-            "给",
-            "你",
+            "一",
+            "本",
             "书"
           ]
         },
-        "steps": [
-          {
-            "cue": "almashtirib",
-            "set": {
-              "chars": [
-                "给",
-                "书",
-                "你",
-                "？"
-              ]
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "tushunmay",
-            "set": {
-              "state": "confused"
-            },
-            "sfx": "impact"
-          }
-        ],
         "cast": {
           "id": "panda",
-          "mood": "talk"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "kitob",
+              "mood": "proud"
+            }
+          ]
         }
       },
       {
         "cue": "Quyon",
         "mood": "green",
-        "headline": "Quyon paketni ochadi",
-        "highlight": "ochadi",
+        "headline": "Quyon paketni oladi",
+        "highlight": "paketni",
         "highlightTone": "good",
         "caption": false,
         "stage": {
           "type": "object",
           "kind": "bag",
           "ribbon": false,
-          "label": "Chiqishdan oldin"
+          "label": "Paketni oldi"
         },
         "steps": [
           {
-            "cue": "ochadi",
+            "cue": "paketni",
             "set": {
               "ribbon": true,
               "state": "ok",
@@ -301,10 +211,10 @@
     ],
     "practice": [
       {
-        "cue": "Shu",
+        "cue": "Quyon",
         "mood": "red",
-        "headline": "Ichida eski uy vazifasi daftari!",
-        "highlight": "daftar",
+        "headline": "Ichida uy vazifasi daftari!",
+        "highlight": "daftari",
         "highlightTone": "bad",
         "caption": false,
         "stage": {
@@ -323,15 +233,6 @@
         },
         "steps": [
           {
-            "cue": "yo‘qoladi",
-            "set": {
-              "moods": {
-                "writer": "wrong"
-              }
-            },
-            "sfx": "pop"
-          },
-          {
             "cue": "daftar",
             "set": {
               "marks": {
@@ -346,106 +247,21 @@
         ]
       },
       {
-        "cue": "Haqiqiy",
+        "cue": "Sovg‘a",
         "mood": "dark",
-        "headline": "Sovg‘a kitobi qolib ketgan!",
-        "highlight": "kitobi",
-        "highlightTone": "bad",
-        "caption": false,
-        "stage": {
-          "type": "object",
-          "kind": "book",
-          "state": "missing",
-          "label": "Kitob yo‘q!"
-        },
-        "steps": [
-          {
-            "cue": "esa",
-            "set": {
-              "state": "missing-x",
-              "labelTone": "bad"
-            },
-            "sfx": "impact"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
-        }
-      },
-      {
-        "cue": "xuddi",
-        "mood": "warm",
-        "headline": "Xuddi shunday paketda o‘rindiqda!",
+        "headline": "Sovg‘a o‘rindiqda qoldi",
         "highlight": "o‘rindiqda",
-        "highlightTone": "gold",
-        "caption": false,
-        "stage": {
-          "type": "object",
-          "kind": "bag",
-          "state": "crossed",
-          "label": "Narigi o‘rindiqda!"
-        },
-        "cast": {
-          "id": "panda",
-          "mood": "wrong"
-        }
-      },
-      {
-        "cue": "Avtobus",
-        "mood": "sky",
-        "headline": "Avtobus eshiklari ochildi!",
-        "highlight": "eshiklar",
-        "highlightTone": "gold",
-        "caption": false,
-        "stage": {
-          "type": "scene",
-          "place": "station",
-          "actors": [
-            {
-              "id": "rabbit",
-              "slot": "left",
-              "mood": "wrong"
-            },
-            {
-              "id": "panda",
-              "slot": "right",
-              "mood": "talk"
-            }
-          ],
-          "items": [
-            "sign",
-            "train"
-          ]
-        },
-        "steps": [
-          {
-            "cue": "ochildi",
-            "set": {
-              "marks": {
-                "left": "!"
-              }
-            },
-            "sfx": "pop"
-          }
-        ]
-      },
-      {
-        "cue": "Panda",
-        "mood": "purple",
-        "headline": "Panda sovg‘ani qaytarib ulguradimi?",
-        "highlight": "ulguradimi",
-        "highlightTone": "gold",
+        "highlightTone": "bad",
         "caption": false,
         "stage": {
           "type": "object",
           "kind": "gift",
           "state": "missing",
-          "label": "2-qism →"
+          "label": "O‘rindiqda qoldi!"
         },
         "steps": [
           {
-            "cue": "ulguradimi",
+            "cue": "qolib",
             "set": {
               "state": "missing-x",
               "labelTone": "bad"
@@ -456,6 +272,42 @@
         "cast": {
           "id": "panda",
           "mood": "wrong"
+        }
+      },
+      {
+        "cue": "avtobus",
+        "mood": "purple",
+        "headline": "Panda ulguradimi?",
+        "highlight": "ulguradimi",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "label": "2-qism →"
+        },
+        "steps": [
+          {
+            "cue": "Panda",
+            "set": {
+              "label": "Almashtiradimi?",
+              "labelTone": "gold"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "ulguradimi",
+            "set": {
+              "state": "crossed",
+              "label": "2-qism →",
+              "labelTone": "bad"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
         }
       }
     ]

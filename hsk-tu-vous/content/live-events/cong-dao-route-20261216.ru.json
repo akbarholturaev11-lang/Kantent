@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "cong-dao-route-20261216",
   "language": "ru-RU",
-  "lessonTextHash": "fda9e6cdda1fca28ecd9b1aea4227af2ee45e963b24713d05e9037cc9d6c977c",
+  "lessonTextHash": "e86a3396df0ae5ccc9720d4cc2cdb600a19358645fa94080d3583c5cac0b5a7d",
   "cover": {
     "kicker": "Направление движения",
-    "title": "ОТ И ДО",
+    "title": "КАК СКАЗАТЬ МАРШРУТ?",
     "hanzi": [
       "从",
       "到"
@@ -31,11 +31,10 @@
   "scenes": {
     "hook": [
       {
-        "cue": "От",
+        "cue": "Как",
         "mood": "sky",
-        "headline": "От дома до школы",
-        "highlight": "дома",
-        "highlightTone": "gold",
+        "headline": "От дома до школы?",
+        "highlight": "",
         "caption": false,
         "stage": {
           "type": "route",

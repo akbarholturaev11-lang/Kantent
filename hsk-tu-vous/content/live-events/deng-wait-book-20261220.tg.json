@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "deng-wait-book-20261220",
   "language": "tg-TJ",
-  "lessonTextHash": "86aca043a281b24536a9e55b4870f0150403d2c7839c28c0264ca75f46ccc279",
+  "lessonTextHash": "702c01de0441c77a9fce34029c2831351e721728f19d64434ecbe604c057d89c",
   "cover": {
-    "kicker": "Мини-серия · қисми 2 аз 2",
-    "title": "МАРО ИНТИЗОР ШАВ!",
+    "kicker": "Қисми 2 аз 2 · Мини-серия",
+    "title": "ПАНДА МЕРАСАД?",
     "hanzi": [
       "等我一下"
     ],
@@ -23,10 +23,10 @@
   "scenes": {
     "hook": [
       {
-        "cue": "Дарҳои",
+        "cue": "Автобус",
         "mood": "red",
-        "headline": "Дарҳо пӯшида мешаванд!",
-        "highlight": "Дарҳо",
+        "headline": "Автобус наздик аст!",
+        "highlight": "Автобус",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -51,21 +51,48 @@
         },
         "steps": [
           {
-            "cue": "пӯшида",
+            "cue": "наздик",
             "set": {
               "marks": {
                 "left": "!"
               }
             },
-            "sfx": "impact"
+            "sfx": "pop"
           }
         ]
       },
       {
-        "cue": "дафтари",
+        "cue": "халта",
         "mood": "dark",
-        "headline": "Дар даст дафтари бегона!",
-        "highlight": "дафтари",
+        "headline": "Дар халта туҳфа нест!",
+        "highlight": "туҳфа",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bag",
+          "label": "Туҳфа нест!"
+        },
+        "steps": [
+          {
+            "cue": "туҳфа",
+            "set": {
+              "state": "crossed",
+              "labelTone": "bad"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      },
+      {
+        "cue": "дафтар",
+        "mood": "red",
+        "headline": "Дафтар ба ҷои туҳфа",
+        "highlight": "Дафтар",
         "highlightTone": "bad",
         "caption": false,
         "stage": {
@@ -73,31 +100,20 @@
           "place": "desk",
           "actors": [
             {
-              "id": "rabbit",
-              "slot": "writer",
-              "mood": "wrong"
+              "id": "panda",
+              "slot": "writer"
             }
           ],
           "items": [
-            "notebook"
+            "notebook",
+            "pencil"
           ]
-        },
-        "steps": [
-          {
-            "cue": "хонагӣ",
-            "set": {
-              "marks": {
-                "writer": "✕"
-              }
-            },
-            "sfx": "impact"
-          }
-        ]
+        }
       },
       {
         "cue": "等我一下",
         "mood": "warm",
-        "headline": "等我一下 — маро интизор шав!",
+        "headline": "等我一下 — маҳз маро!",
         "highlight": "маро",
         "highlightTone": "gold",
         "caption": false,
@@ -106,11 +122,11 @@
           "text": "等我一下！",
           "pinyin": "děng wǒ yíxià!",
           "accent": "我",
-          "meaning": "Маро як сония интизор шав!"
+          "meaning": "Маро каме интизор шав!"
         },
         "steps": [
           {
-            "cue": "сония",
+            "cue": "интизор",
             "set": {
               "state": "correct",
               "meaningTone": "gold"
@@ -126,46 +142,8 @@
     ],
     "answer": [
       {
-        "cue": "Сирри",
+        "cue": "等一下",
         "mood": "blue",
-        "headline": "等一下 — умумӣ «интизор шав»",
-        "highlight": "等一下",
-        "highlightTone": "gold",
-        "caption": false,
-        "stage": {
-          "type": "scene",
-          "place": "cafe",
-          "actors": [
-            {
-              "id": "crane",
-              "slot": "staff",
-              "mood": "talk"
-            },
-            {
-              "id": "panda",
-              "slot": "customer",
-              "mood": "talk"
-            }
-          ],
-          "items": [
-            "cup"
-          ]
-        },
-        "steps": [
-          {
-            "cue": "қаҳвахона",
-            "set": {
-              "marks": {
-                "customer": "!"
-              }
-            },
-            "sfx": "pop"
-          }
-        ]
-      },
-      {
-        "cue": "Аммо",
-        "mood": "brand",
         "headline": "等一下 vs 等我一下",
         "highlight": "等我一下",
         "highlightTone": "gold",
@@ -174,7 +152,7 @@
           "type": "link",
           "left": {
             "hanzi": "等一下",
-            "label": "навбат / қаҳвахона"
+            "label": "интизор шав"
           },
           "right": {
             "hanzi": "等我一下",
@@ -193,43 +171,20 @@
         ],
         "cast": {
           "id": "panda",
-          "mood": "proud"
-        }
-      },
-      {
-        "cue": "一下",
-        "mood": "green",
-        "headline": "一下 — хоҳиши мулоим",
-        "highlight": "一下",
-        "highlightTone": "good",
-        "caption": false,
-        "stage": {
-          "type": "hanzi",
-          "text": "一下",
-          "pinyin": "yíxià",
-          "accent": "一",
-          "meaning": "кӯтоҳ ва мулоим"
-        },
-        "steps": [
-          {
-            "cue": "мулоим",
-            "set": {
-              "state": "correct",
-              "meaningTone": "good"
-            },
-            "sfx": "chime"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "proud"
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "等我一下",
+              "mood": "proud"
+            }
+          ]
         }
       },
       {
         "cue": "Харгӯш",
         "mood": "sky",
-        "headline": "Харгӯш дарро нигоҳ медорад!",
-        "highlight": "дарро",
+        "headline": "Панда ба сӯи харак медавад",
+        "highlight": "медавад",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -237,7 +192,7 @@
           "items": [
             {
               "icon": "check",
-              "label": "дарро дошт"
+              "label": "сар ҷунбонд"
             },
             {
               "icon": "run",
@@ -274,23 +229,24 @@
     ],
     "practice": [
       {
-        "cue": "Дар рӯи",
-        "mood": "warm",
-        "headline": "Ҳамон халтаи лозима!",
-        "highlight": "халтаи",
-        "highlightTone": "gold",
+        "cue": "Панда",
+        "mood": "green",
+        "headline": "Китоби туҳфагӣ баргашт",
+        "highlight": "Китоби",
+        "highlightTone": "good",
         "caption": false,
         "stage": {
           "type": "object",
-          "kind": "gift",
-          "label": "Туҳфа ёфт шуд!"
+          "kind": "book",
+          "label": "Китоби туҳфагӣ ✓"
         },
         "steps": [
           {
-            "cue": "гирифта",
+            "cue": "бармегардад",
             "set": {
               "state": "ok",
-              "labelTone": "good"
+              "labelTone": "good",
+              "kind": "gift"
             },
             "sfx": "chime"
           }
@@ -301,36 +257,11 @@
         }
       },
       {
-        "cue": "бармегардад",
-        "mood": "red",
-        "headline": "Автобус сигнал медиҳад!",
-        "highlight": "сигнал",
-        "highlightTone": "gold",
-        "caption": false,
-        "stage": {
-          "type": "swap",
-          "kind": "bag"
-        },
-        "steps": [
-          {
-            "cue": "охирин",
-            "set": {
-              "state": "swap"
-            },
-            "sfx": "pop"
-          }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "talk"
-        }
-      },
-      {
         "cue": "дафтарро",
-        "mood": "dark",
-        "headline": "Дафтарро пас мегирад!",
+        "mood": "warm",
+        "headline": "Дафтарро бозпас мегирад",
         "highlight": "Дафтарро",
-        "highlightTone": "bad",
+        "highlightTone": "gold",
         "caption": false,
         "stage": {
           "type": "scene",
@@ -338,85 +269,48 @@
           "actors": [
             {
               "id": "panda",
-              "slot": "writer",
-              "mood": "proud"
+              "slot": "writer"
             }
           ],
           "items": [
             "notebook",
-            "pencil"
+            "clock"
           ]
-        }
-      },
-      {
-        "cue": "китоби",
-        "mood": "green",
-        "headline": "Китоби ҳақиқии лентадор!",
-        "highlight": "китоби",
-        "highlightTone": "good",
-        "caption": false,
-        "stage": {
-          "type": "object",
-          "kind": "book",
-          "label": "Туҳфаи ҳақиқӣ ✓"
         },
         "steps": [
           {
-            "cue": "лентадор",
+            "cue": "Харгӯш",
             "set": {
-              "state": "ok",
-              "labelTone": "good"
+              "marks": {
+                "writer": "✓"
+              },
+              "moods": {
+                "writer": "proud"
+              }
             },
             "sfx": "chime"
           }
-        ],
-        "cast": {
-          "id": "panda",
-          "mood": "proud"
-        }
+        ]
       },
       {
-        "cue": "Дар пӯшида",
-        "mood": "sky",
-        "headline": "Харгӯш аз тиреза хайрухуш мекунад!",
-        "highlight": "тиреза",
-        "highlightTone": "good",
-        "caption": false,
-        "stage": {
-          "type": "object",
-          "kind": "train",
-          "label": "Расиданд! ✓"
-        },
-        "steps": [
-          {
-            "cue": "тиреза",
-            "set": {
-              "state": "ok",
-              "labelTone": "good"
-            },
-            "sfx": "chime"
-          }
-        ],
-        "cast": {
-          "id": "rabbit",
-          "mood": "proud"
-        }
-      },
-      {
-        "cue": "Ту кадом",
+        "cue": "Панда аз",
         "mood": "purple",
-        "headline": "Кадом ибораро фарёд мезанӣ?",
-        "highlight": "ибораро",
+        "headline": "Чӣ тавр хоҳиш кард?",
+        "highlight": "хоҳиш",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "question",
-          "glyph": "?",
-          "tone": "gold"
+          "type": "choice",
+          "options": [
+            "等一下",
+            "等我一下"
+          ],
+          "answer": "等我一下",
+          "pinyin": "děng wǒ yíxià"
         },
         "cast": {
           "id": "rabbit",
-          "mood": "proud"
+          "mood": "talk"
         }
       }
     ]

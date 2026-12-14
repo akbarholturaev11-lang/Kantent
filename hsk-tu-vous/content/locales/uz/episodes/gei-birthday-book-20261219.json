@@ -3,11 +3,11 @@
   "date": "2026-12-19",
   "timezone": "Asia/Shanghai",
   "languageCode": "uz-UZ",
-  "title": "Jo‘nashga bir daqiqa: paketdagi katta xato",
+  "title": "Tug‘ilgan kunga kitob: boshqa paket",
   "level": "HSK 2",
   "topic": "给 + oluvchi + narsa tartibi",
-  "durationTargetSec": 40,
-  "caption": "给 — avval kimga, keyin nima. Lekin jo‘nashga bir daqiqa qolganda paket ichidan nima chiqdi?",
+  "durationTargetSec": 38,
+  "caption": "给 — avval kimga, keyin nimani. Lekin paket ichidan nima chiqdi?",
   "hashtags": [
     "#HSKAI",
     "#xitoytili",
@@ -36,9 +36,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Jo‘nashga bir daqiqa!",
-      "narration": "Jo‘nashga bir daqiqa qoldi! Panda Quyonga paketni faxr bilan uzatadi: 我给你一本书 — «senga bir kitob beryapman». Lekin paketning ichida katta xato bor!",
-      "screenCaption": "Jo‘nashga bir daqiqa!",
+      "headline": "Paket to‘g‘rimi?",
+      "narration": "Quyon avtobus kutyapti. Panda paketni uzatadi: 我给你一本书。 Men senga bir kitob beryapman. Lekin paket to‘g‘rimi?",
+      "screenCaption": "Paket to‘g‘rimi?",
       "cards": [
         {
           "hanzi": "我给你一本书。",
@@ -51,8 +51,8 @@
         {
           "id": "hook-1",
           "kind": "choice",
-          "cueText": "Jo‘nashga bir daqiqa qoldi",
-          "explains": "Bekatdagi shoshilinch soniyalarni ko‘rsatish.",
+          "cueText": "Quyon avtobus kutyapti",
+          "explains": "Bekatdagi vaziyatni ko‘rsatish.",
           "visual": {
             "title": "Bekatdagi sovg‘a",
             "hanzi": "我给你一本书。",
@@ -69,7 +69,7 @@
           "id": "hook-2",
           "kind": "choice",
           "cueText": "我给你一本书",
-          "explains": "Panda sovg‘a paketini Quyonga faxr bilan uzatadi.",
+          "explains": "Panda beradigan iborani ko‘rsatish.",
           "visual": {
             "title": "Sovg‘ani uzatish",
             "hanzi": "我给你一本书。",
@@ -87,10 +87,10 @@
     {
       "id": "answer",
       "kind": "answer",
-      "durationSec": 17,
-      "headline": "Avval kimga, keyin nima",
-      "narration": "Bu qoidani eslab qol, har joyda qo‘l keladi: 给 dan keyin avval narsani aytib bo‘lmaydi! Avval — kimga: 你 — «senga». Keyin esa — nima: 一本书 — «bir kitob». Natijada 我给你一本书 bo‘ladi. O‘rnini almashtirib qo‘ysang, xitoylik tushunmay qoladi. Quyon xursand kulib, avtobusga chiqishdan oldin paketni ochadi.",
-      "screenCaption": "Avval kimga, keyin nima",
+      "durationSec": 14,
+      "headline": "Avval kimga, keyin nimani",
+      "narration": "给 dan keyin avval kimga: 你 — senga. Keyin esa nima: 一本书 — bir kitob. Quyon paketni oladi.",
+      "screenCaption": "Avval kimga, keyin nimani",
       "cards": [
         {
           "hanzi": "我给你一本书。",
@@ -113,8 +113,8 @@
         {
           "id": "answer-1",
           "kind": "choice",
-          "cueText": "你 — «senga»",
-          "explains": "给 dan keyin avval oluvchi kelishini ajratish.",
+          "cueText": "你 — senga",
+          "explains": "Oluvchini ajratish.",
           "visual": {
             "title": "Avval kimga",
             "hanzi": "给你",
@@ -130,8 +130,8 @@
         {
           "id": "answer-2",
           "kind": "choice",
-          "cueText": "一本书 — «bir kitob»",
-          "explains": "Oluvchidan keyin narsa kelishini ajratish.",
+          "cueText": "一本书 — bir kitob",
+          "explains": "Beriladigan kitobni ajratish.",
           "visual": {
             "title": "Keyin nimani",
             "hanzi": "一本书",
@@ -149,10 +149,10 @@
     {
       "id": "practice",
       "kind": "practice",
-      "durationSec": 17,
-      "headline": "Paketda sovg‘a emas!",
-      "narration": "Shu zahoti Quyonning tabassumi yo‘qoladi! Paket ichida eski uy vazifasi yozilgan daftar turibdi! Haqiqiy sovg‘a kitobi esa xuddi shunday paketda narigi o‘rindiqda qolib ketgan. Avtobus chiroqlari bekatni yoritdi, eshiklar ochildi! Panda do‘stini to‘xtatib, haqiqiy sovg‘ani qaytarib ulguradimi?",
-      "screenCaption": "Paketda sovg‘a emas!",
+      "durationSec": 13,
+      "headline": "Paketda boshqa narsa",
+      "narration": "Quyon paketni ochadi: ichida uy vazifasi yozilgan daftar bor ekan! Sovg‘a kitobi esa o‘rindiqda qolib ketibdi, avtobus esa yaqinlashib kelyapti. Panda sovg‘ani almashtirib ulguradimi?",
+      "screenCaption": "Almashtirib ulguradimi?",
       "cards": [
         {
           "hanzi": "我给你一本书。",
@@ -165,8 +165,8 @@
         {
           "id": "practice-1",
           "kind": "choice",
-          "cueText": "eski uy vazifasi yozilgan daftar",
-          "explains": "Paket ichida sovg‘a o‘rniga uy vazifasi daftari chiqqanini ko‘rsatish.",
+          "cueText": "uy vazifasi yozilgan daftar",
+          "explains": "Paketda kitob emas, daftar chiqqanini ko‘rsatish.",
           "visual": {
             "title": "Paketda daftar",
             "hanzi": "我给你一本书。",
@@ -182,8 +182,8 @@
         {
           "id": "practice-2",
           "kind": "choice",
-          "cueText": "Avtobus chiroqlari bekatni yoritdi",
-          "explains": "Oxirgi soniyalarda o‘rindiq yoki avtobus tanlovini ko‘rsatish.",
+          "cueText": "avtobus esa yaqinlashib kelyapti",
+          "explains": "O‘rindiq va avtobus tanlovini ochiq qoldirish.",
           "visual": {
             "title": "Vaqt oz qoldi",
             "hanzi": "我给你一本书。",
@@ -204,7 +204,7 @@
   "hookExperiment": {
     "id": "gei-birthday-book-20261219-uz-hook-v1",
     "formatId": "scenario",
-    "hypothesis": "Bekatdagi aniq vaziyat va ilk gap davomini kuzatishga sabab bo‘ladi.",
+    "hypothesis": "Konflikt boshidayoq aniq, ibora erta beriladi, oxirgi savol voqeaga tegishli.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-13"
@@ -222,10 +222,10 @@
       "learnerGoal": "Jo‘nashdan oldin kitobni berish",
       "obstacle": "Almashgan paketlar va kelayotgan avtobus"
     },
-    "selectionReason": "Qahramon maqsadi va aniq to‘siq foydali iborani hikoya davomida o‘rgatadi.",
+    "selectionReason": "Konflikt boshidayoq aniq, ibora erta beriladi, oxirgi savol voqeaga tegishli.",
     "firstPayoff": {
       "sceneId": "hook",
-      "cueText": "senga bir kitob beryapman"
+      "cueText": "Men senga bir kitob beryapman."
     },
     "reHooks": [],
     "serialArc": {
@@ -236,23 +236,23 @@
       "payoffPlan": "Quyon biroz kutishga rozi bo‘ladi; Panda o‘rindiqqa qaytib daftarni kitobga almashtiradi va Quyon sovg‘ani olib avtobusga chiqadi.",
       "opening": {
         "sceneId": "hook",
-        "cueText": "Jo‘nashga bir daqiqa qoldi!"
+        "cueText": "Quyon avtobus kutyapti"
       },
       "progress": {
         "sceneId": "answer",
-        "cueText": "Quyon xursand kulib, avtobusga chiqishdan oldin paketni ochadi"
+        "cueText": "Quyon paketni oladi."
       },
       "cliffhanger": {
         "sceneId": "practice",
-        "cueText": "Panda do‘stini to‘xtatib, haqiqiy sovg‘ani qaytarib ulguradimi?"
+        "cueText": "Panda sovg‘ani almashtirib ulguradimi?"
       }
     }
   },
   "localization": {
     "language": "uz",
     "sourceEpisodeId": "gei-birthday-book-20261219",
-    "sourceHash": "0fec25a8a77aa0866ca18d77cb69d85f3f7b124b76500d865d284b713940112e",
-    "authoredOn": "2026-12-13",
+    "sourceHash": "2870687ac4f3928c4a79d858927e3c7419bd606cfb52dcf188537d76769b331c",
+    "authoredOn": "2026-12-14",
     "status": "draft"
   }
 }

@@ -37,9 +37,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Накардӣ ё намекунӣ?",
-      "narration": "Дирӯз наҳорӣ нахӯрдӣ? Бигӯ 昨天没吃早饭, барои ин маъно 不吃 не.",
-      "screenCaption": "Накардӣ ё намекунӣ?",
+      "headline": "不 ё 没?",
+      "narration": "Дирӯз наҳорӣ нахӯрдӣ? 不 ё 没? Бигӯ 昨天没吃早饭, на 不吃.",
+      "screenCaption": "不 ё 没?",
       "cards": [
         {
           "hanzi": "昨天没吃早饭",
@@ -94,7 +94,7 @@
       "kind": "answer",
       "durationSec": 13,
       "headline": "Як феъл, ду маъно",
-      "narration": "我不吃早饭 — ман одатан наҳорӣ намехӯрам. 昨天没吃早饭 — дирӯз наҳорӣ нахӯрдам. Сухан дар бораи воқеа меравад, на танҳо замон.",
+      "narration": "我不吃早饭 — ман одатан наҳорӣ намехӯрам. 昨天没吃早饭 — дирӯз наҳорӣ нахӯрдам. Ин воқеа аст, на танҳо замон.",
       "screenCaption": "Як феъл, ду маъно",
       "cards": [
         {
@@ -151,7 +151,7 @@
       "kind": "practice",
       "durationSec": 14,
       "headline": "Худро бисанҷ",
-      "narration": "Имрӯз қарор додӣ, ки наравӣ? 我不去学校. Агар дирӯз нарафта бошӣ, бигӯ 我没去学校. Маъно дигар мешавад.",
+      "narration": "Имрӯз намеравӣ? 我不去学校. Агар дирӯз нарафта бошӣ: 我没去学校. Маъно дигар.",
       "screenCaption": "Худро бисанҷ",
       "cards": [
         {
@@ -211,7 +211,7 @@
     "id": "mei-vs-bu-breakfast-20261214-tg-hook-v1",
     "formatId": "contrast",
     "discoveryFormatId": "common-mistake",
-    "hypothesis": "Муқоисаи ду ҷавоб дар бораи наҳорӣ ва ислоҳи фаврӣ диққатро нигоҳ медорад.",
+    "hypothesis": "Интихоб дар оғоз, ҷавоби фаврӣ ва санҷиши мустақили қоида.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-13"
@@ -229,7 +229,7 @@
       "learnerGoal": "Ҷавоб додан, ки дирӯз наҳорӣ хӯрд ё не",
       "obstacle": "Ҳар ду калима маънои инкор доранд"
     },
-    "selectionReason": "Муқоисаи як амал дар ду вазъият интихоби калимаи инкорро равшан мекунад.",
+    "selectionReason": "Интихоб дар оғоз, ҷавоби фаврӣ ва санҷиши мустақили қоида.",
     "firstPayoff": {
       "sceneId": "hook",
       "cueText": "Бигӯ 昨天没吃早饭"
@@ -239,8 +239,8 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "mei-vs-bu-breakfast-20261214",
-    "sourceHash": "5efcb20d0563e467102f73e58c8c0fbc8a68e8014f7e593a62a27a9fea3ac8ce",
-    "authoredOn": "2026-12-13",
+    "sourceHash": "491ce792522916fc2ad9e785cf669f49f4154defbab556b72755b9e33ac9ed6e",
+    "authoredOn": "2026-12-14",
     "status": "draft"
   }
 }

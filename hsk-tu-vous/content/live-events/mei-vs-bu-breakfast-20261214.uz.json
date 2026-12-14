@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "mei-vs-bu-breakfast-20261214",
   "language": "uz-UZ",
-  "lessonTextHash": "e7fca4e2731c982b9907fe843c919ab823afdad13abd084ea1a7f28913589d16",
+  "lessonTextHash": "e75b1c8b8c1a60cc69d2b06ffb6978b283dea1f792acde222ecfe9f019a4dda4",
   "cover": {
     "kicker": "Nonushta: odatmi yo voqea",
-    "title": "ODATMI YOKI VOQEA?",
+    "title": "不 YOKI 没?",
     "hanzi": [
       "没",
       "不"
@@ -27,9 +27,8 @@
       {
         "cue": "Kecha",
         "mood": "dark",
-        "headline": "Kecha nonushta bo‘lmadimi?",
-        "highlight": "nonushta",
-        "highlightTone": "gold",
+        "headline": "不 yoki 没?",
+        "highlight": "",
         "caption": false,
         "stage": {
           "type": "icons",
@@ -43,7 +42,7 @@
               "label": "nonushta"
             }
           ],
-          "count": 1
+          "count": 2
         },
         "steps": [
           {
@@ -82,7 +81,7 @@
           {
             "cue": "昨天没吃早饭",
             "set": {
-              "meaning": "kecha nonushta bo‘lmadi",
+              "meaning": "kecha nonushta qilmadim",
               "meaningTone": "good"
             },
             "sfx": "pop"
@@ -153,7 +152,7 @@
         },
         "steps": [
           {
-            "cue": "bo‘lmadi",
+            "cue": "qilmadim",
             "set": {
               "linked": true
             },
@@ -165,7 +164,7 @@
           "mood": "talk",
           "moods": [
             {
-              "cue": "bo‘lmadi",
+              "cue": "qilmadim",
               "mood": "correct"
             },
             {

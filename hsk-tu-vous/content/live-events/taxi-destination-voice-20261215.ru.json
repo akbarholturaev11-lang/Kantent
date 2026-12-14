@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "taxi-destination-voice-20261215",
   "language": "ru-RU",
-  "lessonTextHash": "4ca81a6e3cf6bb2ced0521c8f7730a79be8264d6742c67250397bffbb0be77fe",
+  "lessonTextHash": "93d650258eb41bd285b030ebbe2ce27915a3d0396866ca459c7ead4121c5c59f",
   "cover": {
     "kicker": "Разговорная практика голосом",
-    "title": "ОТВЕТЬ ВОДИТЕЛЮ",
+    "title": "КУДА ЕДЕШЬ?",
     "hanzi": [
       "去哪儿?"
     ],
@@ -35,8 +35,8 @@
       {
         "cue": "Представь",
         "mood": "warm",
-        "headline": "Едешь на такси в Китае",
-        "highlight": "такси",
+        "headline": "Куда едешь?",
+        "highlight": "Куда",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -58,13 +58,13 @@
           ],
           "says": [
             {
-              "by": "passenger",
-              "text": "去机场",
-              "pinyin": "qù jīchǎng",
-              "sub": "В аэропорт"
+              "by": "driver",
+              "text": "去哪儿？",
+              "pinyin": "qù nǎr?",
+              "sub": "Куда едем?"
             }
           ],
-          "count": 0
+          "count": 1
         },
         "steps": [
           {
@@ -77,23 +77,14 @@
             "sfx": "pop"
           },
           {
-            "cue": "куда",
+            "cue": "Куда",
             "set": {
-              "count": 1
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "HSK",
-            "set": {
-              "marks": {
-                "passenger": "✓"
-              },
+              "count": 1,
               "moods": {
-                "passenger": "proud"
+                "passenger": "talk"
               }
             },
-            "sfx": "chime"
+            "sfx": "pop"
           }
         ]
       }
@@ -127,10 +118,9 @@
           ],
           "says": [
             {
-              "by": "driver",
-              "text": "去哪儿？",
-              "pinyin": "qù nǎr?",
-              "sub": "Куда едем?"
+              "by": "passenger",
+              "text": "…",
+              "sub": "Что сказать?"
             }
           ],
           "count": 0
@@ -259,6 +249,13 @@
             "cue": "вслух",
             "set": {
               "playing": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "去机场",
+            "set": {
+              "label": "去机场 · qù jīchǎng — В аэропорт"
             },
             "sfx": "pop"
           },

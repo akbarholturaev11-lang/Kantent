@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "read-friend-message-hanzi-20261217",
   "language": "uz-UZ",
-  "lessonTextHash": "809ce8e3f4d6bfcef2ac0fcb2002642bb039f7eabbee91c606e35ae646707a42",
+  "lessonTextHash": "48ff6859cd3fbe3439dbc80793ed59885f23cb35e1eafb2f6a0f97f9f5e300c2",
   "cover": {
     "kicker": "Iyerogliflarni tanish mashqi",
-    "title": "O‘ZING O‘QI",
+    "title": "SO‘ZNI TANIYSANMI?",
     "hanzi": [
       "哭"
     ],
@@ -28,8 +28,8 @@
       {
         "cue": "Tasavvur",
         "mood": "purple",
-        "headline": "Do‘stingdan xitoycha xabar",
-        "highlight": "xabar",
+        "headline": "Xabardagi so‘zni taniysanmi?",
+        "highlight": "taniysanmi",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -51,8 +51,8 @@
               "sub": "Taxmin qilmay"
             }
           ],
-          "count": 0,
-          "typing": true
+          "count": 1,
+          "typing": false
         },
         "steps": [
           {
@@ -145,8 +145,8 @@
       {
         "cue": "Lekin",
         "mood": "red",
-        "headline": "O‘xshash belgilar orasidan top",
-        "highlight": "O‘xshash",
+        "headline": "Kerakli belgini top",
+        "highlight": "belgini",
         "highlightTone": "bad",
         "caption": false,
         "stage": {
@@ -162,7 +162,7 @@
         },
         "steps": [
           {
-            "cue": "o‘xshash",
+            "cue": "to‘rt",
             "set": {
               "focus": 0
             },
@@ -346,7 +346,7 @@
           },
           "steps": [
             {
-              "cue": "HSK",
+              "cue": "yoz",
               "set": {
                 "active": 0
               },
@@ -358,7 +358,7 @@
             "mood": "talk",
             "moods": [
               {
-                "cue": "HSK",
+                "cue": "yoz",
                 "mood": "celebrate"
               }
             ]

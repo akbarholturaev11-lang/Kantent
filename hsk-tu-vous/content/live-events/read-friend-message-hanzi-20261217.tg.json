@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "read-friend-message-hanzi-20261217",
   "language": "tg-TJ",
-  "lessonTextHash": "a2f44fb05806da9e9428966be0b620151203ef48ca1a91eec3d3e342d6a26fcf",
+  "lessonTextHash": "c17589cd52939cbd4d95f971e91d70b090e6051e13ff8e6704f8405e838dcb2f",
   "cover": {
     "kicker": "Шинохтани иероглифҳо",
-    "title": "ХУДАТ БИХОН",
+    "title": "КАЛИМАРО МЕШИНОСӢ?",
     "hanzi": [
       "哭"
     ],
@@ -28,8 +28,8 @@
       {
         "cue": "Тасаввур",
         "mood": "purple",
-        "headline": "Паёми дӯст ба чинӣ",
-        "highlight": "Паёми",
+        "headline": "Калимаро дар паём мешиносӣ?",
+        "highlight": "мешиносӣ",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -51,8 +51,8 @@
               "sub": "Тахмин накун"
             }
           ],
-          "count": 0,
-          "typing": true
+          "count": 1,
+          "typing": false
         },
         "steps": [
           {
@@ -145,8 +145,8 @@
       {
         "cue": "Аммо",
         "mood": "red",
-        "headline": "Дар байни монандҳо душвор",
-        "highlight": "монандҳо",
+        "headline": "Аломати дурустро ёб",
+        "highlight": "дурустро",
         "highlightTone": "bad",
         "caption": false,
         "stage": {
@@ -162,14 +162,14 @@
         },
         "steps": [
           {
-            "cue": "аломатҳои",
+            "cue": "аломати",
             "set": {
               "focus": 0
             },
             "sfx": "pop"
           },
           {
-            "cue": "монанд",
+            "cue": "гуногун",
             "set": {
               "focus": 1
             },

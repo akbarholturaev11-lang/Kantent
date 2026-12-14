@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "read-friend-message-hanzi-20261217",
   "language": "ru-RU",
-  "lessonTextHash": "9fbc249e08c47ac929ff0f7bd9d2582c92cd4f6eda123669a97fcb16e2b20f23",
+  "lessonTextHash": "639692d4754673f004a0d02fb33f32251b240ba83d4cd1d768b09518d9f87820",
   "cover": {
     "kicker": "Узнавание иероглифов",
-    "title": "ПРОЧИТАЙ САМ",
+    "title": "УЗНАЁШЬ СЛОВО?",
     "hanzi": [
       "哭"
     ],
@@ -35,8 +35,8 @@
       {
         "cue": "Представь",
         "mood": "purple",
-        "headline": "Сообщение от друга",
-        "highlight": "Сообщение",
+        "headline": "Узнаёшь слово в сообщении?",
+        "highlight": "сообщении",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -58,8 +58,8 @@
               "sub": "Не угадывать"
             }
           ],
-          "count": 0,
-          "typing": true
+          "count": 1,
+          "typing": false
         },
         "steps": [
           {
@@ -152,8 +152,8 @@
       {
         "cue": "Но",
         "mood": "red",
-        "headline": "Трудно найти среди похожих",
-        "highlight": "похожих",
+        "headline": "Найди нужный знак",
+        "highlight": "знак",
         "highlightTone": "bad",
         "caption": false,
         "stage": {
@@ -169,7 +169,7 @@
         },
         "steps": [
           {
-            "cue": "похожих",
+            "cue": "четырёх",
             "set": {
               "focus": 0
             },

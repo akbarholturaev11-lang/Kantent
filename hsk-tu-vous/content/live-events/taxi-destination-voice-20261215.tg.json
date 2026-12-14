@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "taxi-destination-voice-20261215",
   "language": "tg-TJ",
-  "lessonTextHash": "4fe34d3c5fe82f809b4b60696cc21894f8767f9b2ae87c996b47e7745e982c46",
+  "lessonTextHash": "b055df0cf04985a2cd8ff6aeb0f163a4655e7ab57f14b0d58a48335641240cfc",
   "cover": {
     "kicker": "Машқи гуфтугӯ бо овоз",
-    "title": "ХУДАТ ҶАВОБ ДЕҲ",
+    "title": "БА КУҶО МЕРАВӢ?",
     "hanzi": [
       "去哪儿?"
     ],
@@ -35,8 +35,8 @@
       {
         "cue": "Тасаввур",
         "mood": "warm",
-        "headline": "Сафар бо таксӣ дар Чин",
-        "highlight": "таксӣ",
+        "headline": "Ба куҷо меравӣ?",
+        "highlight": "Ба",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -58,13 +58,13 @@
           ],
           "says": [
             {
-              "by": "passenger",
-              "text": "去机场",
-              "pinyin": "qù jīchǎng",
-              "sub": "Ба фурудгоҳ"
+              "by": "driver",
+              "text": "去哪儿？",
+              "pinyin": "qù nǎr?",
+              "sub": "Ба куҷо?"
             }
           ],
-          "count": 0
+          "count": 1
         },
         "steps": [
           {
@@ -79,30 +79,12 @@
           {
             "cue": "куҷо",
             "set": {
-              "count": 1
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "экранро",
-            "set": {
+              "count": 1,
               "moods": {
-                "passenger": "dismissive"
+                "passenger": "talk"
               }
             },
             "sfx": "pop"
-          },
-          {
-            "cue": "HSK",
-            "set": {
-              "marks": {
-                "passenger": "✓"
-              },
-              "moods": {
-                "passenger": "proud"
-              }
-            },
-            "sfx": "chime"
           }
         ]
       }
@@ -136,10 +118,9 @@
           ],
           "says": [
             {
-              "by": "driver",
-              "text": "去哪儿？",
-              "pinyin": "qù nǎr?",
-              "sub": "Ба куҷо?"
+              "by": "passenger",
+              "text": "…",
+              "sub": "Чӣ гӯям?"
             }
           ],
           "count": 0
@@ -280,9 +261,9 @@
             "sfx": "pop"
           },
           {
-            "cue": "озодона",
+            "cue": "去机场",
             "set": {
-              "label": "Машқи воқеӣ"
+              "label": "去机场 · qù jīchǎng — Ба фурудгоҳ"
             },
             "sfx": "pop"
           },

@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "cong-dao-route-20261216",
   "language": "uz-UZ",
-  "lessonTextHash": "11551af363295d788a2755ba66d5aec041b23c52aed10f06f2dca5bc668b7383",
+  "lessonTextHash": "63113d1ac2e0509274c288187a1e1abcae1bd3cc0e2452fa1b68ce64da50ab91",
   "cover": {
     "kicker": "Yo‘nalish tartibi",
-    "title": "DAN VA GACHA",
+    "title": "XITOYCHADA QANDAY?",
     "hanzi": [
       "从",
       "到"
@@ -33,9 +33,8 @@
       {
         "cue": "Uydan",
         "mood": "sky",
-        "headline": "Uydan maktabgacha",
-        "highlight": "Uydan",
-        "highlightTone": "gold",
+        "headline": "Uydan maktabgacha?",
+        "highlight": "",
         "caption": false,
         "stage": {
           "type": "route",

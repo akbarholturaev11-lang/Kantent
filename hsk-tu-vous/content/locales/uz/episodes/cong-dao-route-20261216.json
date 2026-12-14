@@ -43,9 +43,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Qayerdan va qayerga?",
-      "narration": "Uydan maktabgacha: 从家到学校. Uy — boshlanish nuqtasi, maktab — manzil.",
-      "screenCaption": "Qayerdan va qayerga?",
+      "headline": "Uydan maktabgacha?",
+      "narration": "Uydan maktabgacha xitoychada qanday? 从家到学校. Uy — boshlanish nuqtasi, maktab — manzil.",
+      "screenCaption": "Uydan maktabgacha?",
       "cards": [
         {
           "hanzi": "从家到学校",
@@ -443,7 +443,7 @@
       "kind": "answer",
       "durationSec": 12,
       "headline": "Boshlanish va manzil",
-      "narration": "从 ni boshlanish nuqtasidan oldin qo‘yamiz. 到 ni esa manzil oldidan. Natijada 从家到学校 — uydan maktabgacha.",
+      "narration": "从 ni boshlanish nuqtasidan oldin qo‘yamiz. 到 ni esa manzil oldidan. Natijada 从家到学校.",
       "screenCaption": "Boshlanish va manzil",
       "cards": [
         {
@@ -842,7 +842,7 @@
       "kind": "practice",
       "durationSec": 13,
       "headline": "Agar teskari bo‘lsa-chi?",
-      "narration": "Endi maktabdan boshlaymiz. O‘rnini almashtiramiz: 从学校到家. Maktabdan uygacha. Strelka teskari tomonga yuradi.",
+      "narration": "Endi maktabdan boshlaymiz. O‘rnini almashtiramiz — qanday aytasan? 从学校到家. Maktabdan uygacha. Strelka teskari tomonga yuradi.",
       "screenCaption": "Agar teskari bo‘lsa-chi?",
       "cards": [
         {
@@ -1244,7 +1244,7 @@
     "id": "cong-dao-route-20261216-uz-hook-v1",
     "formatId": "contrast",
     "discoveryFormatId": "visual-contrast",
-    "hypothesis": "Bitta sxemada ikki yo‘nalishni taqqoslash va tez javob berish e’tiborni yaxshiroq ushlab turadi.",
+    "hypothesis": "Birinchi kadrda vizual savol, darhol javob, keyin teskari yo‘nalishni mustaqil sinash.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-13"
@@ -1262,7 +1262,7 @@
       "learnerGoal": "Yo‘nalishni aniq tushuntirish",
       "obstacle": "Ikki so‘z va joy tartibini chalkashtirish"
     },
-    "selectionReason": "Ikki nuqta va teskari strelka so‘z tartibi ma’noni o‘zgartirishini darhol ko‘rsatadi.",
+    "selectionReason": "Birinchi kadrda vizual savol, darhol javob, keyin teskari yo‘nalishni mustaqil sinash.",
     "firstPayoff": {
       "sceneId": "hook",
       "cueText": "从家到学校"
@@ -1272,8 +1272,8 @@
   "localization": {
     "language": "uz",
     "sourceEpisodeId": "cong-dao-route-20261216",
-    "sourceHash": "db2d58c2e9804aff944b26c9d33b611a9d4126a222baaa5f4cb4d01dcc121ee7",
-    "authoredOn": "2026-12-13",
+    "sourceHash": "4ad9f1c8fdaa3deed2e47ef9b05a8c0536c08415f6cd9945ae2882487ca508e8",
+    "authoredOn": "2026-12-14",
     "status": "draft"
   }
 }

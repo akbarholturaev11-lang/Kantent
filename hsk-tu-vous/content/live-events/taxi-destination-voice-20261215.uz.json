@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "taxi-destination-voice-20261215",
   "language": "uz-UZ",
-  "lessonTextHash": "e0b0118947a376c0873b884b9666b3df322871f0e75fbef36e459843b2630dce",
+  "lessonTextHash": "9c23664cdef5e67cf38f430aa69f846e3b11f7cd1395e064df99398c3f10641e",
   "cover": {
     "kicker": "Mikrofon bilan og‘zaki mashq",
-    "title": "O‘ZING JAVOB BER",
+    "title": "QAYERGA BORASAN?",
     "hanzi": [
       "去哪儿?"
     ],
@@ -35,8 +35,8 @@
       {
         "cue": "Tasavvur",
         "mood": "warm",
-        "headline": "Xitoyda taksida ketasan",
-        "highlight": "taksida",
+        "headline": "Qayerga borasan?",
+        "highlight": "Qayerga",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -58,13 +58,13 @@
           ],
           "says": [
             {
-              "by": "passenger",
-              "text": "去机场",
-              "pinyin": "qù jīchǎng",
-              "sub": "Aeroportga"
+              "by": "driver",
+              "text": "去哪儿？",
+              "pinyin": "qù nǎr?",
+              "sub": "Qayerga?"
             }
           ],
-          "count": 0
+          "count": 1
         },
         "steps": [
           {
@@ -77,16 +77,7 @@
             "sfx": "pop"
           },
           {
-            "cue": "Ekranni",
-            "set": {
-              "moods": {
-                "passenger": "dismissive"
-              }
-            },
-            "sfx": "pop"
-          },
-          {
-            "cue": "qayerga",
+            "cue": "Qayerga",
             "set": {
               "count": 1,
               "moods": {
@@ -94,18 +85,6 @@
               }
             },
             "sfx": "pop"
-          },
-          {
-            "cue": "HSK",
-            "set": {
-              "marks": {
-                "passenger": "✓"
-              },
-              "moods": {
-                "passenger": "proud"
-              }
-            },
-            "sfx": "chime"
           }
         ]
       }
@@ -139,10 +118,9 @@
           ],
           "says": [
             {
-              "by": "driver",
-              "text": "去哪儿？",
-              "pinyin": "qù nǎr?",
-              "sub": "Qayerga?"
+              "by": "passenger",
+              "text": "…",
+              "sub": "Nima deyman?"
             }
           ],
           "count": 0
@@ -283,9 +261,9 @@
             "sfx": "pop"
           },
           {
-            "cue": "va’dasi",
+            "cue": "去机场",
             "set": {
-              "label": "Haqiqiy amaliyot"
+              "label": "去机场 · qù jīchǎng — Aeroportga"
             },
             "sfx": "pop"
           },
@@ -339,7 +317,7 @@
           },
           "steps": [
             {
-              "cue": "HSK",
+              "cue": "yoz",
               "set": {
                 "active": 0
               },
@@ -351,7 +329,7 @@
             "mood": "talk",
             "moods": [
               {
-                "cue": "HSK",
+                "cue": "yoz",
                 "mood": "celebrate"
               }
             ]

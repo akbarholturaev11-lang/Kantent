@@ -43,9 +43,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Ikkalasi ham «qanday», ma’no boshqa",
-      "narration": "Menyuda ikkita qanday bor: 怎么 — qaysi usulda, 怎么样 — taassurot qanaqa.",
-      "screenCaption": "Ikkalasi ham «qanday», ma’no boshqa",
+      "headline": "Retseptmi yoki ta’mi?",
+      "narration": "Restoranda: retseptmi yoki ta’mi? 怎么 — qaysi usulda, 怎么样 — taom qanaqa.",
+      "screenCaption": "Retseptmi yoki ta’mi?",
       "cards": [
         {
           "hanzi": "这个菜怎么做？",
@@ -80,7 +80,7 @@
         {
           "id": "hook-2",
           "kind": "choice",
-          "cueText": "怎么样 — taassurot",
+          "cueText": "怎么样 — taom",
           "explains": "怎么样 baho savoli ekanini ajratish.",
           "visual": {
             "title": "Taassurot qanaqa?",
@@ -158,7 +158,7 @@
       "kind": "practice",
       "durationSec": 13,
       "headline": "Qoidani hayotga ko‘chiring",
-      "narration": "O‘qish usulini so‘rash uchun: 你怎么学汉语？ Dars haqidagi taassurot uchun esa: 你的汉语课怎么样？",
+      "narration": "O‘qish usulini so‘rash uchun: 你怎么学汉语？ Dars haqidagi taassurot: 你的汉语课怎么样？",
       "screenCaption": "Qoidani hayotga ko‘chiring",
       "cards": [
         {
@@ -218,7 +218,7 @@
     "id": "zenme-zenmeyang-food-20261218-uz-hook-v1",
     "formatId": "contrast",
     "discoveryFormatId": "textbook-vs-reality",
-    "hypothesis": "Bir xil tarjima va ikki real savol taqqoslanganda farq tez esda qoladi.",
+    "hypothesis": "Haqiqiy restorandagi ikki savol va birinchi kadrdayoq aniq farq.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-13"
@@ -236,18 +236,18 @@
       "learnerGoal": "Tayyorlash usuli yoki mazzasini so‘rash",
       "obstacle": "Ikkisi ham qanday deb tarjima qilinadi"
     },
-    "selectionReason": "Bir vaziyatdagi ikki savol farqni aniq ko‘rsatadi.",
+    "selectionReason": "Haqiqiy restorandagi ikki savol va birinchi kadrdayoq aniq farq.",
     "firstPayoff": {
       "sceneId": "hook",
-      "cueText": "怎么样 — taassurot"
+      "cueText": "怎么样 — taom qanaqa"
     },
     "reHooks": []
   },
   "localization": {
     "language": "uz",
     "sourceEpisodeId": "zenme-zenmeyang-food-20261218",
-    "sourceHash": "0854315c4ac355cba579cd7a9c078925f10a663046a3458f59417c4dec83520f",
-    "authoredOn": "2026-12-13",
+    "sourceHash": "53f8f7578f50a733da0e394f931f27ffad91a5c1b1aa3821b47a8eb21f7e7c8a",
+    "authoredOn": "2026-12-14",
     "status": "draft"
   }
 }

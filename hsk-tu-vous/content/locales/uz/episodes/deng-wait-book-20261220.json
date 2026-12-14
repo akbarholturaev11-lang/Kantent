@@ -3,11 +3,11 @@
   "date": "2026-12-20",
   "timezone": "Asia/Shanghai",
   "languageCode": "uz-UZ",
-  "title": "Eshiklar yopilyapti: 等我一下 sovg‘ani qutqardi",
+  "title": "Meni kutib tur: jo‘nashdan oldingi sovg‘a",
   "level": "HSK 2",
   "topic": "等我一下 va 等一下 farqi",
-  "durationTargetSec": 40,
-  "caption": "等我一下 — «aynan meni bir soniya kutib tur!». Panda oxirgi soniyada ulgurdimi?",
+  "durationTargetSec": 38,
+  "caption": "等我一下 — meni biroz kutib tur. Panda ulgurdimi?",
   "hashtags": [
     "#HSKAI",
     "#xitoytili",
@@ -35,9 +35,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Eshiklar yopilyapti!",
-      "narration": "Avtobus eshiklari yopilyapti, Quyonning qo‘lida esa haliyam eski uy vazifasi daftari! Panda oldinga otilib baqiradi: 等我一下！ — «Meni bir soniya kutib tur!»",
-      "screenCaption": "Eshiklar yopilyapti!",
+      "headline": "Avtobus keldi!",
+      "narration": "Avtobus bekatga yaqinlashyapti, paketda esa sovg‘a emas, daftar! Panda iltimos qiladi: 等我一下！ Meni biroz kutib tur!",
+      "screenCaption": "Avtobus keldi!",
       "cards": [
         {
           "hanzi": "等我一下！",
@@ -50,8 +50,8 @@
         {
           "id": "hook-1",
           "kind": "choice",
-          "cueText": "Avtobus eshiklari yopilyapti",
-          "explains": "Yopilayotgan eshik va shoshilinch qarorni ko‘rsatish.",
+          "cueText": "Avtobus bekatga yaqinlashyapti",
+          "explains": "Avvalgi qismdagi shoshilinch vaziyatni davom ettirish.",
           "visual": {
             "title": "Shoshilinch lahza",
             "hanzi": "等我一下！",
@@ -68,7 +68,7 @@
           "id": "hook-2",
           "kind": "choice",
           "cueText": "等我一下",
-          "explains": "Panda Quyonni to‘xtatadigan iborani aytadi.",
+          "explains": "Kerakli iborani ajratish.",
           "visual": {
             "title": "Meni kutib tur",
             "hanzi": "等我一下！",
@@ -86,9 +86,9 @@
     {
       "id": "answer",
       "kind": "answer",
-      "durationSec": 17,
-      "headline": "等一下 vs 等我一下",
-      "narration": "Bu iboraning siri nimada? Oddiy 等一下 — shunchaki «biroz kut», navbatda yoki kafeda aytiladi. Lekin o‘rtasiga 我 qo‘shsang — 等我一下 — aynan meni kut degani bo‘ladi, 一下 esa iltimosni muloyim qiladi. Quyon zinada to‘xtab eshikni ushlab turadi, Panda esa o‘rindiq tomonga yuguradi!",
+      "durationSec": 14,
+      "headline": "Kimni kutish kerak?",
+      "narration": "等一下 — shunchaki biroz kut. 等我一下 — aynan meni kutib tur. Quyon bosh irg‘aydi, Panda o‘rindiq tomonga yuguradi.",
       "screenCaption": "等一下 vs 等我一下",
       "cards": [
         {
@@ -107,8 +107,8 @@
         {
           "id": "answer-1",
           "kind": "choice",
-          "cueText": "Oddiy 等一下",
-          "explains": "Umumiy kutish iborasini ajratish.",
+          "cueText": "等一下 — shunchaki",
+          "explains": "Umumiy kutish iborasini ko‘rsatish.",
           "visual": {
             "title": "Shunchaki kutish",
             "hanzi": "等一下！",
@@ -124,8 +124,8 @@
         {
           "id": "answer-2",
           "kind": "choice",
-          "cueText": "aynan meni kut",
-          "explains": "O‘rtadagi 我 va muloyim 一下 ni ko‘rsatish.",
+          "cueText": "aynan meni kutib tur",
+          "explains": "我 bilan shaxsni ko‘rsatish.",
           "visual": {
             "title": "Aynan meni",
             "hanzi": "等我一下！",
@@ -143,10 +143,10 @@
     {
       "id": "practice",
       "kind": "practice",
-      "durationSec": 17,
-      "headline": "Oxirgi soniyadagi almashuv!",
-      "narration": "O‘rindiqda — o‘sha kerakli paket! Panda uni olib ortga yuguradi, avtobus signal chalayotgan paytda oxirgi soniyada daftarni tasmali haqiqiy kitobga almashtiradi! Eshik yopilib avtobus jo‘naydi, Quyon esa derazadan kitobni silkitib xursand ketadi. Do‘sting aynan seni kutishi uchun qaysi iborani aytasan?",
-      "screenCaption": "Oxirgi soniyadagi almashuv!",
+      "durationSec": 13,
+      "headline": "Haqiqiy sovg‘a",
+      "narration": "Panda sovg‘a kitobi bilan qaytib keladi va daftarni qaytarib oladi. Quyon kitobni olib, avtobusga chiqishga ulgurdi. Panda Quyondan qanday qilib kutib turishini so‘radi?",
+      "screenCaption": "Qaysi birini olib ketdi?",
       "cards": [
         {
           "hanzi": "等我一下！",
@@ -159,8 +159,8 @@
         {
           "id": "practice-1",
           "kind": "choice",
-          "cueText": "daftarni tasmali haqiqiy kitobga almashtiradi",
-          "explains": "Oxirgi soniyada daftar sovg‘a kitobiga almashtirilishini ko‘rsatish.",
+          "cueText": "sovg‘a kitobi bilan qaytib keladi",
+          "explains": "Daftarni sovg‘a kitobiga almashtirish.",
           "visual": {
             "title": "Sovg‘a topildi",
             "hanzi": "等我一下！",
@@ -176,8 +176,8 @@
         {
           "id": "practice-2",
           "kind": "choice",
-          "cueText": "derazadan kitobni silkitib",
-          "explains": "Quyon haqiqiy sovg‘a bilan xursand jo‘nab ketganini yakunlash.",
+          "cueText": "avtobusga chiqishga ulgurdi",
+          "explains": "Quyon kitob bilan avtobusga chiqqanini yakunlash.",
           "visual": {
             "title": "Ulgurishdi!",
             "hanzi": "等我一下！",
@@ -199,7 +199,7 @@
   "hookExperiment": {
     "id": "deng-wait-book-20261220-uz-hook-v1",
     "formatId": "scenario",
-    "hypothesis": "Bekatdagi davomiy vaziyat va ilk gap tomoshabinni yechimgacha olib boradi.",
+    "hypothesis": "Birinchi qismsiz ham tushunarli xavf, tez foydali ibora va yakuniy yechim.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-13"
@@ -217,10 +217,10 @@
       "learnerGoal": "Jo‘nashdan oldin kitobni berish",
       "obstacle": "Almashgan paketlar va kelayotgan avtobus"
     },
-    "selectionReason": "Birinchi qism davomida qahramon iborani qo‘llab muammoni hal qiladi.",
+    "selectionReason": "Birinchi qismsiz ham tushunarli xavf, tez foydali ibora va yakuniy yechim.",
     "firstPayoff": {
       "sceneId": "hook",
-      "cueText": "Meni bir soniya kutib tur!"
+      "cueText": "Meni biroz kutib tur!"
     },
     "reHooks": [],
     "serialArc": {
@@ -231,23 +231,23 @@
       "payoffPlan": "Quyon biroz kutishga rozi bo‘ladi; Panda o‘rindiqqa qaytib daftarni kitobga almashtiradi va Quyon sovg‘ani olib avtobusga chiqadi.",
       "opening": {
         "sceneId": "hook",
-        "cueText": "Avtobus eshiklari yopilyapti"
+        "cueText": "Avtobus bekatga yaqinlashyapti"
       },
       "progress": {
         "sceneId": "answer",
-        "cueText": "Panda esa o‘rindiq tomonga yuguradi!"
+        "cueText": "Panda o‘rindiq tomonga yuguradi."
       },
       "resolution": {
         "sceneId": "practice",
-        "cueText": "Quyon esa derazadan kitobni silkitib xursand ketadi."
+        "cueText": "Quyon kitobni olib, avtobusga chiqishga ulgurdi."
       }
     }
   },
   "localization": {
     "language": "uz",
     "sourceEpisodeId": "deng-wait-book-20261220",
-    "sourceHash": "2921b19c50b59a3c92406faa19de30effeb810ba0daa98ba31ba8df8c623af2c",
-    "authoredOn": "2026-12-13",
+    "sourceHash": "84d2dd6280e37a1789ab644287ce79693055c324b361b176580d97d2619b3fbf",
+    "authoredOn": "2026-12-14",
     "status": "draft"
   }
 }

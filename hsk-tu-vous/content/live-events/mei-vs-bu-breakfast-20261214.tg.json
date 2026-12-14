@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "mei-vs-bu-breakfast-20261214",
   "language": "tg-TJ",
-  "lessonTextHash": "4df65d854c8eda4958c5fac7f7ca63a308365e105925ab4c8eb52def35594ef2",
+  "lessonTextHash": "d40148655fde86df34529b219068dc12868aff64e7453e9a6025695466eb41f4",
   "cover": {
     "kicker": "Наҳорӣ: амал ё одат",
-    "title": "НАХӮРДАМ Ё НАМЕХӮРАМ?",
+    "title": "不 Ё 没?",
     "hanzi": [
       "没",
       "不"
@@ -27,9 +27,8 @@
       {
         "cue": "Дирӯз",
         "mood": "dark",
-        "headline": "Дирӯз бе наҳорӣ?",
-        "highlight": "наҳорӣ",
-        "highlightTone": "gold",
+        "headline": "不 ё 没?",
+        "highlight": "",
         "caption": false,
         "stage": {
           "type": "icons",
@@ -43,7 +42,7 @@
               "label": "наҳорӣ"
             }
           ],
-          "count": 1
+          "count": 2
         },
         "steps": [
           {
