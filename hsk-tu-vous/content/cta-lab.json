@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 303,
+  "revision": 304,
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
     "id": "hsk-ai-profile-link-download-v1",
@@ -34958,6 +34958,86 @@
         "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
         "voiceProvider": "openrouter-fish-audio",
         "nonCtaContentHash": "f25bae82082bfb0505e17196b176440d80d3152bb3b7ee235cb658684422ef3d"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "taxi-destination-voice-20261215-ru-unified-cta-v3",
+      "episodeId": "taxi-destination-voice-20261215",
+      "date": "2026-12-15",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unchanged CTA rebound to corrected taxi dialogue; no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T06:44:00.000Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": "taxi-destination-voice-20261215-ru-unified-cta-v2",
+      "copyHash": "dc45314d1ac56d01ea82ad32907afc622be7dc18e48299004040f00e164b33d1",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "hesitation",
+              "voice",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "daf28eff285c2f2f772aa3cb452df6e78877f9a65b553b69db90999049a9a828",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "В HSK AI есть AI Voice для разговорной практики с микрофоном.",
+        "hookFormatId": null,
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "eacb099b73ff6895aa5aa633c5e41b547dfa08ac4e4f10e75d5f01dccd4262a2"
       },
       "primaryMetric": "hsk-commenters-per-1000-views",
       "evidenceStatus": "unmeasured"

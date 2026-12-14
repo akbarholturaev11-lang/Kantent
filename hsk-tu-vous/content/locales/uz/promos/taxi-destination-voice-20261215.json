@@ -46,7 +46,7 @@
     {
       "id": "opening",
       "role": "situation",
-      "narration": "Tasavvur qil: Xitoyda taksida ketayapsan. Ekranni ko‘rsatma: qayerga borasan? HSK AI bilan mashq qil.",
+      "narration": "Tasavvur qil: Xitoyda taksida ketayapsan. Haydovchi so‘raydi: 去哪儿？ Qayerga borasan?",
       "visual": {
         "type": "illustration",
         "focalSubject": "Xitoyda taksida ketish",
@@ -60,7 +60,7 @@
     {
       "id": "hesitation",
       "role": "complication",
-      "narration": "Manzilni bilasan, haydovchi so‘raganda so‘zlar birdan esdan chiqadi. Og‘zaki javobni mashq qil.",
+      "narration": "Manzilni bilasan, haydovchi kutyapti, ammo so‘zlar birdan esdan chiqadi. Og‘zaki javobni mashq qil.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Haydovchi savoli va ikkilanish",
@@ -103,7 +103,7 @@
     {
       "id": "resolve",
       "role": "resolution",
-      "narration": "Safardan oldin birinchi qadam: javobingni ovoz chiqarib aytish. Bu erkin nutq va’dasi emas, amaliyot. HSK AI.",
+      "narration": "Safardan oldin birinchi qadam: javobingni ovoz chiqarib aytish. 去机场 — aeroportga. Bu amaliyot. HSK AI.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Ovoz chiqarib mashq qilish",
@@ -125,7 +125,7 @@
   "localization": {
     "language": "uz",
     "sourcePromoId": "taxi-destination-voice-20261215",
-    "sourceHash": "48dc1fb6b6b4d412a24ed462bd65d827da8038ff245e37ab82d30614dcc7c49b",
+    "sourceHash": "a4c5cc17056c10d11b237b24b6ea68bf6603f5bb6430382fc55741e513c22ebb",
     "authoredOn": "2026-12-14",
     "status": "draft"
   }
