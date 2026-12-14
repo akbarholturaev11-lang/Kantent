@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "deng-wait-book-20261220",
   "language": "ru-RU",
-  "lessonTextHash": "2793298731adfe5094ab397780da293b25755f4c98f374b9af6960eda0b1687a",
+  "lessonTextHash": "dfc05c91bd2203267ee86b0886342ae00aef1468167abb89ed6034a9879913e3",
   "cover": {
     "kicker": "Мини-серия · часть 2 из 2",
-    "title": "АВТОБУС УЕЗЖАЕТ?",
+    "title": "УСПЕЕТ ДО АВТОБУСА?",
     "hanzi": [
       "等我一下"
     ],
@@ -107,7 +107,7 @@
           ],
           "items": [
             "notebook",
-            "clock"
+            "pencil"
           ]
         }
       },
@@ -293,30 +293,24 @@
         ]
       },
       {
-        "cue": "Какой",
+        "cue": "Как",
         "mood": "purple",
-        "headline": "Какой подарок он увёз?",
-        "highlight": "Какой",
+        "headline": "Как попросил подождать?",
+        "highlight": "подождать",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "object",
-          "kind": "gift",
-          "label": "Какой из двух?"
+          "type": "choice",
+          "options": [
+            "等一下",
+            "等我一下"
+          ],
+          "answer": "等我一下",
+          "pinyin": "děng wǒ yíxià"
         },
-        "steps": [
-          {
-            "cue": "увёз",
-            "set": {
-              "state": "ok",
-              "labelTone": "gold"
-            },
-            "sfx": "chime"
-          }
-        ],
         "cast": {
           "id": "rabbit",
-          "mood": "proud"
+          "mood": "talk"
         }
       }
     ]

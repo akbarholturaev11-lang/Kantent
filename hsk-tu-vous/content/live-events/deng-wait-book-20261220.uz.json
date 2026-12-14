@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "deng-wait-book-20261220",
   "language": "uz-UZ",
-  "lessonTextHash": "82aa350d3d8a81e22da0f4e1fa82c093726b307e86645df857556b86cf5dbd67",
+  "lessonTextHash": "8f8d75cfb338b071e67476613601002c7c23c688f169279349be0ad4e6081a1a",
   "cover": {
     "kicker": "Mini-seriya · 2-qism / 2",
-    "title": "AVTOBUS KETYAPTIMI?",
+    "title": "PANDA ULGURADIMI?",
     "hanzi": [
       "等我一下"
     ],
@@ -107,7 +107,7 @@
           ],
           "items": [
             "notebook",
-            "clock"
+            "pencil"
           ]
         }
       },
@@ -293,30 +293,24 @@
         ]
       },
       {
-        "cue": "U",
+        "cue": "Panda Quyondan",
         "mood": "purple",
-        "headline": "Qaysi sovg‘ani olib ketdi?",
-        "highlight": "Qaysi",
+        "headline": "Qanday iltimos qildi?",
+        "highlight": "iltimos",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "object",
-          "kind": "gift",
-          "label": "Qaysi biri?"
+          "type": "choice",
+          "options": [
+            "等一下",
+            "等我一下"
+          ],
+          "answer": "等我一下",
+          "pinyin": "děng wǒ yíxià"
         },
-        "steps": [
-          {
-            "cue": "ketdi",
-            "set": {
-              "state": "ok",
-              "labelTone": "gold"
-            },
-            "sfx": "chime"
-          }
-        ],
         "cast": {
           "id": "rabbit",
-          "mood": "proud"
+          "mood": "talk"
         }
       }
     ]

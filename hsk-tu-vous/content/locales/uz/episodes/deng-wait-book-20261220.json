@@ -145,7 +145,7 @@
       "kind": "practice",
       "durationSec": 13,
       "headline": "Haqiqiy sovg‘a",
-      "narration": "Panda sovg‘a kitobi bilan qaytib keladi va daftarni qaytarib oladi. Quyon kitobni olib, avtobusga chiqishga ulgurdi. U ikkala sovg‘adan qaysi birini olib ketdi?",
+      "narration": "Panda sovg‘a kitobi bilan qaytib keladi va daftarni qaytarib oladi. Quyon kitobni olib, avtobusga chiqishga ulgurdi. Panda Quyondan qanday qilib kutib turishini so‘radi?",
       "screenCaption": "Qaysi birini olib ketdi?",
       "cards": [
         {
@@ -246,7 +246,7 @@
   "localization": {
     "language": "uz",
     "sourceEpisodeId": "deng-wait-book-20261220",
-    "sourceHash": "46a96dcd0328deb50c5f1b54a5690dda2aa5a931c3cba1cd64c65a27fd806e44",
+    "sourceHash": "84d2dd6280e37a1789ab644287ce79693055c324b361b176580d97d2619b3fbf",
     "authoredOn": "2026-12-14",
     "status": "draft"
   }

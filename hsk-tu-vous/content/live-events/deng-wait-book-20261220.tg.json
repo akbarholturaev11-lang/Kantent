@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "deng-wait-book-20261220",
   "language": "tg-TJ",
-  "lessonTextHash": "585c135b9f683f42a123d3a6be8ffb3a2a7b0012756486fd5d641cc04a32071a",
+  "lessonTextHash": "702c01de0441c77a9fce34029c2831351e721728f19d64434ecbe604c057d89c",
   "cover": {
     "kicker": "Қисми 2 аз 2 · Мини-серия",
-    "title": "АВТОБУС МЕРАВАД?",
+    "title": "ПАНДА МЕРАСАД?",
     "hanzi": [
       "等我一下"
     ],
@@ -106,7 +106,7 @@
           ],
           "items": [
             "notebook",
-            "clock"
+            "pencil"
           ]
         }
       },
@@ -292,30 +292,24 @@
         ]
       },
       {
-        "cue": "Ӯ",
+        "cue": "Панда аз",
         "mood": "purple",
-        "headline": "Кадом туҳфаро бурд?",
-        "highlight": "Кадом",
+        "headline": "Чӣ тавр хоҳиш кард?",
+        "highlight": "хоҳиш",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
-          "type": "object",
-          "kind": "gift",
-          "label": "Кадом туҳфа?"
+          "type": "choice",
+          "options": [
+            "等一下",
+            "等我一下"
+          ],
+          "answer": "等我一下",
+          "pinyin": "děng wǒ yíxià"
         },
-        "steps": [
-          {
-            "cue": "бурд",
-            "set": {
-              "state": "ok",
-              "labelTone": "gold"
-            },
-            "sfx": "chime"
-          }
-        ],
         "cast": {
           "id": "rabbit",
-          "mood": "proud"
+          "mood": "talk"
         }
       }
     ]
