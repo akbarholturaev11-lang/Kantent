@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "cong-dao-route-20261216",
   "language": "tg-TJ",
-  "lessonTextHash": "433e60d7b7b966699beea5f88339b39d68b990999d0d5e3568d1ac9b9952cac1",
+  "lessonTextHash": "c14282cc2f10fe5ac24a5706ecafd9a06be9728c603398f44d2d42363a46d857",
   "cover": {
     "kicker": "Самти роҳ дар чинӣ",
-    "title": "АЗ ВА ТО",
+    "title": "ТИРЧА БА КУҶО?",
     "hanzi": [
       "从",
       "到"
@@ -31,10 +31,10 @@
   "scenes": {
     "hook": [
       {
-        "cue": "Аз",
+        "cue": "Тирча",
         "mood": "sky",
-        "headline": "Аз хона то мактаб",
-        "highlight": "хона",
+        "headline": "Тирча ба куҷо меравад?",
+        "highlight": "Тирча",
         "highlightTone": "gold",
         "caption": false,
         "stage": {

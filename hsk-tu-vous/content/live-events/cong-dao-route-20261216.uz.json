@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "cong-dao-route-20261216",
   "language": "uz-UZ",
-  "lessonTextHash": "11551af363295d788a2755ba66d5aec041b23c52aed10f06f2dca5bc668b7383",
+  "lessonTextHash": "cc65e4f70dc10a71ed5d5bde49315f52fc43fde27ec995ac810a2ee5fe4eaec7",
   "cover": {
     "kicker": "Yo‘nalish tartibi",
-    "title": "DAN VA GACHA",
+    "title": "STRELKA QAYERGA?",
     "hanzi": [
       "从",
       "到"
@@ -31,10 +31,10 @@
   "scenes": {
     "hook": [
       {
-        "cue": "Uydan",
+        "cue": "Strelka",
         "mood": "sky",
-        "headline": "Uydan maktabgacha",
-        "highlight": "Uydan",
+        "headline": "Strelka qayerga ketyapti?",
+        "highlight": "Strelka",
         "highlightTone": "gold",
         "caption": false,
         "stage": {

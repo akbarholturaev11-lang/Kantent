@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "cong-dao-route-20261216",
   "language": "ru-RU",
-  "lessonTextHash": "fda9e6cdda1fca28ecd9b1aea4227af2ee45e963b24713d05e9037cc9d6c977c",
+  "lessonTextHash": "6c57f4f4e150921d9becde6c3663d719d781f478c69654b748ba0ba3038a48b8",
   "cover": {
     "kicker": "Направление движения",
-    "title": "ОТ И ДО",
+    "title": "КУДА ВЕДЁТ СТРЕЛКА?",
     "hanzi": [
       "从",
       "到"
@@ -31,10 +31,10 @@
   "scenes": {
     "hook": [
       {
-        "cue": "От",
+        "cue": "Куда",
         "mood": "sky",
-        "headline": "От дома до школы",
-        "highlight": "дома",
+        "headline": "Куда ведёт стрелка?",
+        "highlight": "Куда",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
