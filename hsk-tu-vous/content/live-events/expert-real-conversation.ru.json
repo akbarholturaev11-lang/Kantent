@@ -41,14 +41,13 @@
             "说",
             "记",
             "好"
-          ],
-          "state": "confused"
+          ]
         },
         "steps": [
           {
             "cue": "говорить",
             "set": {
-              "state": "missing-x"
+              "state": "confused"
             },
             "sfx": "impact"
           }
@@ -98,13 +97,15 @@
               "sub": "начни разговор"
             }
           ],
-          "count": 1
+          "count": 0,
+          "typing": true
         },
         "steps": [
           {
             "cue": "китайцем",
             "set": {
-              "count": 1
+              "count": 1,
+              "typing": false
             },
             "sfx": "chime"
           }
@@ -197,14 +198,15 @@
         "stage": {
           "type": "object",
           "kind": "book",
-          "label": "учебник",
-          "state": "confused"
+          "label": "в учебнике"
         },
         "steps": [
           {
             "cue": "давлением",
             "set": {
-              "state": "wrong"
+              "state": "crossed",
+              "label": "в живой речи",
+              "labelTone": "bad"
             },
             "sfx": "impact"
           }
@@ -333,7 +335,7 @@
               "sub": "хорошо"
             }
           ],
-          "count": 2
+          "count": 1
         },
         "steps": [
           {
@@ -353,14 +355,16 @@
         "stage": {
           "type": "object",
           "kind": "book",
-          "label": "без учебника",
-          "state": "correct"
+          "state": "missing",
+          "label": "завтра"
         },
         "steps": [
           {
             "cue": "учебника",
             "set": {
-              "state": "correct"
+              "state": "ok",
+              "label": "без учебника ✓",
+              "labelTone": "good"
             },
             "sfx": "chime"
           }

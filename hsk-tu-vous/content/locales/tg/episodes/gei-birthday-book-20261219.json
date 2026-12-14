@@ -35,10 +35,10 @@
     {
       "id": "hook",
       "kind": "hook",
-      "durationSec": 7,
-      "headline": "Туҳфаро сари вақт додан",
-      "narration": "Харгӯш автобусро интизор аст. Панда халтаро дароз мекунад: 我给你一本书。 Ман ба ту як китоб медиҳам.",
-      "screenCaption": "Туҳфаро сари вақт додан",
+      "durationSec": 6,
+      "headline": "Халта дуруст аст?",
+      "narration": "Харгӯш автобусро интизор аст. Панда халтаро дароз мекунад: 我给你一本书。 Ман ба ту як китоб медиҳам. Аммо халта дуруст аст?",
+      "screenCaption": "Халта дуруст аст?",
       "cards": [
         {
           "hanzi": "我给你一本书。",
@@ -86,9 +86,9 @@
     {
       "id": "answer",
       "kind": "answer",
-      "durationSec": 13,
+      "durationSec": 14,
       "headline": "Аввал ба кӣ, баъд чӣ",
-      "narration": "Баъд аз 给 аввал гиранда меояд: 你 — ба ту. Баъд ашё: 一本书 — як китоб. Харгӯш халтаро мегирад.",
+      "narration": "Баъд аз 给 аввал ба кӣ: 你 — ба ту. Баъд ашё: 一本书 — як китоб. Харгӯш халтаро мегирад.",
       "screenCaption": "Аввал ба кӣ, баъд чӣ",
       "cards": [
         {
@@ -107,7 +107,7 @@
           "meaning": "як китоб"
         }
       ],
-      "captionStyleId": "highlight",
+      "captionStyleId": "pill",
       "motionBeats": [
         {
           "id": "answer-1",
@@ -203,7 +203,7 @@
   "hookExperiment": {
     "id": "gei-birthday-book-20261219-tg-hook-v1",
     "formatId": "scenario",
-    "hypothesis": "Вазъияти мушаххас дар истгоҳ ва ҷумлаи аввал барои пайгирии натиҷа сабаб медиҳанд.",
+    "hypothesis": "Монеа аз аввал равшан аст, ибораи муфид зуд гуфта мешавад ва саволи охир ба воқеа дахл дорад.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-13"
@@ -221,7 +221,7 @@
       "learnerGoal": "Пеш аз рафтан китобро додан",
       "obstacle": "Халтаҳои омехташуда ва омадани автобус"
     },
-    "selectionReason": "Мақсади қаҳрамони тахайюлӣ бо монеаи мушаххас; ибораи муфид барои амал кумак мекунад ва натиҷа дар ду қисм ошкор мешавад.",
+    "selectionReason": "Монеа аз аввал равшан аст, ибораи муфид зуд гуфта мешавад ва саволи охир ба воқеа дахл дорад.",
     "firstPayoff": {
       "sceneId": "hook",
       "cueText": "Ман ба ту як китоб медиҳам."
@@ -250,8 +250,8 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "gei-birthday-book-20261219",
-    "sourceHash": "c1f2decde06c47b53acc1106d1e46868dfa89ca51d2ea58bdba619b75e434c5f",
-    "authoredOn": "2026-12-13",
+    "sourceHash": "2870687ac4f3928c4a79d858927e3c7419bd606cfb52dcf188537d76769b331c",
+    "authoredOn": "2026-12-14",
     "status": "draft"
   }
 }

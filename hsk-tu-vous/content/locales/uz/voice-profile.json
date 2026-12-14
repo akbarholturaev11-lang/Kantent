@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "profileId": "uz-openrouter-fish-anvarjon-v1",
   "revision": 2,
-  "status": "selected-unverified",
+  "status": "approved",
   "modelDecisionRequired": false,
   "provider": "openrouter-fish-audio",
   "serviceName": "OpenRouter Free (Fish Audio)",
@@ -18,7 +18,7 @@
   "sampleRateHz": 24000,
   "channels": 1,
   "scope": "Uzbek HSK AI videos (lesson, advertisement, series-part); Fish Audio via OpenRouter Free + local Whisper STT ($0 API target)",
-  "ownerDecision": "2026-12-10: Anvarjon №2 retained for formats 1–3; owner confirmed listening choice: buladi bu tastiq lekin 4 format uchun adelniy ovoz danlaymiz variantlani ber. Expert choice is recorded separately in expert-voice-profile.json.",
+  "ownerDecision": "Owner approved Anvarjon (0725e335143c43bd8650b7d858c3badb) for all formats on 2026-12-13 after HSK AI fix (\"anvarjoni fama format uchun tanladim uni tuliq integratsiya qil video chiqarishga tiliq ishlaydigon qilip sozla suniy cheklap qoyma\").",
   "auditionSelection": {
     "selectedBy": "owner",
     "selectedAt": "2026-12-08T05:38:30Z",
@@ -35,5 +35,24 @@
     "status": "owner-confirmed-public-openrouter-free",
     "note": "Owner confirmed commercial license status in UZBEK_TILI_INTEGRATSIYA_PLANI.md. Runs on OpenRouter Free tier (fish-audio/s3-pro:free) with public Fish Audio model 0725e335143c43bd8650b7d858c3badb (same public tier/licensed:false flag as approved RU Expert 48ec28a45588422b977a86460c11977f)."
   },
-  "changeRule": "Keep status selected-unverified (fail-closed) until a designated sample episode is generated, aligned 100% with exact captions.vtt timestamps, and owner-approved into approved. Never switch silently to a paid provider or mutate RU/TG voice profiles."
+  "changeRule": "Keep status selected-unverified (fail-closed) until a designated sample episode is generated, aligned 100% with exact captions.vtt timestamps, and owner-approved into approved. Never switch silently to a paid provider or mutate RU/TG voice profiles.",
+  "sampleEpisodeId": "xiang-vs-yao-order-20261211",
+  "sampleAuthorization": {
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-13T06:53:06.659Z",
+    "ownerWording": "ха намуна таёрла. 2. авал буни кураелик (Anvarjon #2 on xiang-vs-yao-order-20261211 per §8)",
+    "episodeId": "xiang-vs-yao-order-20261211",
+    "voiceName": "0725e335143c43bd8650b7d858c3badb",
+    "ttsModel": "fish-audio/s3-pro:free"
+  },
+  "sampleAudio": "review/xiang-vs-yao-order-20261211/uz/gemini-production/2026-12-13T08-56-22-518Z/voice.mp3",
+  "sampleCaptions": "review/xiang-vs-yao-order-20261211/uz/gemini-production/2026-12-13T08-56-22-518Z/captions.vtt",
+  "sampleAudioSha256": "ae7d3144455c1509dc50a8a5c75bb64f0b75b778f725eea9ded2ef68ff0a54c5",
+  "sampleCaptionsSha256": "9fa4042a953cb949bfc3230d5dab9ae2f2041cfd7588c16ff301b0bb52771674",
+  "approval": {
+    "approvedAt": "2026-12-13T09:06:37.840Z",
+    "approvedBy": "owner",
+    "audioSha256": "ae7d3144455c1509dc50a8a5c75bb64f0b75b778f725eea9ded2ef68ff0a54c5",
+    "captionsSha256": "9fa4042a953cb949bfc3230d5dab9ae2f2041cfd7588c16ff301b0bb52771674"
+  }
 }

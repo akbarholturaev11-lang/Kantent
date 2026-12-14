@@ -554,3 +554,95 @@ test("shared private-message production is gated and projects one media owner wi
  assert.throws(()=>assertSharedPrivateMessageDispatchApproval({...args,approval:{...approval,settings:{...approval.settings,isAiGenerated:false}}}),/platform settings/);
  assert.throws(()=>assertSharedPrivateMessageDispatchApproval({...args,storedApproval:{...storedApproval,episodeId:"other"}}),/exact owner approval/);
 });
+
+test("unified comment CTA (2026-12-14+) prepares IG/YT/TT/FB plus no-CTA Threads, muxes trimmed Threads video, and validates package", async()=>{
+ const ruLab = await readCtaLab();
+ const unified = ruLab.contentTypeEndings.unifiedCommentCta;
+ const base = {
+   id: "unified-export-20261214",
+   date: "2026-12-14",
+   languageCode: "ru-RU",
+   title: "Unified CTA export test",
+   caption: "Короткий разбор",
+   hashtags: ["#hsk"],
+   contentIdentity: { type: "lesson", language: "ru" },
+   voiceProfileId: "ru-test",
+   voiceProvider: "openrouter-fish-audio",
+   audioSrc: "generated/unified.mp3",
+   audioSha256: "a".repeat(64),
+   audioDurationMs: 12000,
+   voiceTextHash: "b".repeat(64),
+   captionSource: "gemini-word-timestamps",
+   captions: [
+     { text: "Один", startMs: 0, endMs: 4000 },
+     { text: "Два", startMs: 4000, endMs: 7900 },
+     { text: "HSK", startMs: 8100, endMs: 11800 },
+   ],
+   scenes: [
+     { id: "hook", kind: "hook", durationFrames: 120, durationSec: 4, narration: "Один" },
+     { id: "lesson", kind: "lesson", durationFrames: 120, durationSec: 4, narration: "Два" },
+   ],
+ };
+ const assembled = composeLessonCta(base, ruLab);
+ assert.equal(assembled.ctaMode, "unified-comment-hsk");
+ assert.equal(assembled.cta, unified.copy);
+ const rec = createCtaExperiment({
+   lab: ruLab,
+   episode: assembled,
+   id: "unified-export-20261214-cta-v1",
+   formatId: unified.formatId,
+   keyword: unified.keyword,
+   comparisonGroupId: "unified-comment-hsk-v1",
+   hypothesis: "Unified HSK comment CTA across IG/YT/TT/FB and no-CTA Threads video.",
+   acknowledgedCorrectionIds: getActiveCtaCorrections(ruLab, { formatId: unified.formatId }).map((r) => r.id),
+ });
+ const labWithReg = { ...ruLab, experiments: [...ruLab.experiments, rec] };
+ const fullBase = { ...assembled, ctaExperiment: ctaExperimentMetadata(rec), ctaExperimentId: rec.id };
+ const prepared = prepareExportEpisodes(fullBase, labWithReg);
+ assert.deepEqual(Object.keys(prepared.episodes).sort(), ["facebook", "instagram", "threads", "tiktok", "youtube"]);
+ assert.equal(prepared.episodes.tiktok.cta, unified.copy);
+ assert.equal(prepared.episodes.tiktok.ctaMode, "unified-comment-hsk");
+ assert.equal(prepared.episodes.threads.endingPolicy, "no-cta");
+ assert.equal(prepared.episodes.threads.threadsNoVideoCta, true);
+ assert.equal(prepared.episodes.threads.ctaExperiment, undefined);
+ assert.equal(prepared.episodes.threads.audioTrimAfterFrames, 240);
+ const renderLab = structuredClone(labWithReg);
+ renderLab.contentTypeEndings.unifiedCommentCta.effectiveFromDate = "2026-12-01";
+ const renderEpisodes = prepareExportEpisodes({ ...fullBase, date: "2026-12-02" }, renderLab).episodes;
+ const folder = await fs.mkdtemp(path.join(os.tmpdir(), "hsk-unified-render-"));
+ const seenCommands = [];
+ try {
+   await renderSharedPlatformVideos({
+     episodes: renderEpisodes,
+     outputs: Object.fromEntries(Object.keys(renderEpisodes).map((p) => [p, path.join(folder, `${p}.mp4`)])),
+     workDir: path.join(folder, "work"),
+     execute: async (args) => {
+       seenCommands.push(args);
+       if (args[0] === "ffprobe") {
+         const file = args.at(-1);
+         const isThreads = file.endsWith(`${path.sep}threads.mp4`);
+         const frames = isThreads ? 240 : 390;
+         return JSON.stringify({
+           streams: [
+             { codec_type: "video", codec_name: "h264", width: 1080, height: 1920, pix_fmt: "yuv420p", color_space: "bt709", r_frame_rate: "30/1", nb_frames: String(frames), duration: String(frames / 30) },
+             { codec_type: "audio", codec_name: "aac", duration: String(frames / 30) },
+           ],
+         });
+       }
+       const outFile = args[0] === "ffmpeg" || args[0] === "render" ? args.find((a) => String(a).endsWith(".mp4") || String(a).endsWith(".aac")) : null;
+       const target = args[0] === "ffmpeg" ? args.at(-1) : args[0] === "render" ? args[3] : outFile;
+       if (target) {
+         await fs.mkdir(path.dirname(target), { recursive: true });
+         await fs.writeFile(target, "mock-media");
+       }
+       return "";
+     },
+   });
+   const threadsCmd = seenCommands.find((cmd) => cmd[0] === "ffmpeg" && cmd.at(-1).endsWith("threads.mp4"));
+   assert.ok(threadsCmd, "threads video mux command was executed");
+   assert.ok(threadsCmd.includes("8"), "threads video trimmed at ctaStart (240 / 30 = 8s)");
+   assert.ok(seenCommands.some((cmd) => cmd[0] === "render" && String(cmd[3]).endsWith("threads-audio.aac")));
+ } finally {
+   await fs.rm(folder, { recursive: true, force: true });
+ }
+});

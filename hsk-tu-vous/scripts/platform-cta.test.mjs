@@ -382,3 +382,66 @@ test("TJ shared keyword CTA uses owner-approved conversational words and exact o
  assert.equal(shared.sceneTemplate.screenCaption,"HSK → личка");
  assert.equal(tg.platformVariants.facebook.reviewVariant.source,"platformVariants.instagram.reviewVariant");
 });
+
+test("unified comment CTA (2026-12-14+) disables legacy shared DM and separate voices while preparing IG/YT/TT/FB and no-CTA Threads", async()=>{
+ const {sharedPrivateMessageProductionEnabled,threadsNoCtaPostText,usesSeparateCtaVoice}=await import("./platform-cta.mjs");
+ for (const [lang, code, expectedCopy, expectedWord] of [
+   ["ru", "ru-RU", "Напиши «HSK» в комментариях — отправлю ссылку.", "ссылку"],
+   ["tg", "tg-TJ", "Дар комментария «HSK» навис — ссылкаро мефиристам.", "ссылкаро"],
+   ["uz", "uz-UZ", "Kommentga «HSK» deb yoz — havolani tashlab beraman.", "havolani"],
+ ]) {
+   const currentLab = await withLanguage(lang, () => readCtaLab());
+   const unifiedBase = {
+     id: `unified-test-${lang}`,
+     date: "2026-12-14",
+     languageCode: code,
+     title: "HSK 1",
+     caption: "Учи китайский каждый день",
+     hashtags: ["#китайский"],
+     contentIdentity: { type: "lesson", language: lang },
+     audioSrc: "generated/voice.mp3",
+     audioSha256: "a".repeat(64),
+     audioDurationMs: 12000,
+     voiceTextHash: "b".repeat(64),
+     captionSource: "gemini-word-timestamps",
+     captions: [
+       { text: "Урок", startMs: 0, endMs: 5000 },
+       { text: "HSK", startMs: 8000, endMs: 11800 },
+     ],
+     cta: expectedCopy,
+     ctaMode: "unified-comment-hsk",
+     ctaPlatform: "instagram",
+     scenes: [
+       { id: "hook", kind: "hook", durationFrames: 120, durationSec: 4, narration: "Привет" },
+       { id: "lesson", kind: "lesson", durationFrames: 120, durationSec: 4, narration: "Слово" },
+       { id: "cta", kind: "cta", durationFrames: 120, durationSec: 4, narration: expectedCopy, headline: "H", screenCaption: "S", editPlan: "E", visualBeats: currentLab.contentTypeEndings.unifiedCommentCta.sceneTemplate.visualBeats },
+     ],
+   };
+   assert.ok(expectedCopy.includes(expectedWord));
+   assert.equal(sharedPrivateMessageProductionEnabled(currentLab, unifiedBase), false);
+   assert.equal(usesSeparateCtaVoice(unifiedBase, "tiktok", currentLab), false);
+   assert.equal(usesSeparateCtaVoice(unifiedBase, "threads", currentLab), false);
+   for (const p of ["instagram", "youtube", "tiktok", "facebook"]) {
+     const variant = preparePlatformCtaDraft(unifiedBase, currentLab, p);
+     assert.equal(variant.cta, expectedCopy);
+     assert.equal(variant.ctaPlatform, p);
+     assert.equal(variant.ctaMode, "unified-comment-hsk");
+     assert.equal(variant.audioSha256, unifiedBase.audioSha256);
+     assert.equal(variant.captions.length, 2);
+   }
+   if (lang === "ru") {
+     const threads = preparePlatformCtaDraft(unifiedBase, currentLab, "threads");
+     assert.equal(threads.endingPolicy, "no-cta");
+     assert.equal(threads.threadsNoVideoCta, true);
+     assert.equal(threads.ctaMode, "unified-comment-hsk");
+     assert.equal(threads.cta, undefined);
+     assert.equal(threads.scenes.length, 2);
+     assert.equal(threads.audioTrimAfterFrames, 240);
+     assert.equal(threads.audioDurationMs, 8000);
+     assert.deepEqual(threads.captions, [{ text: "Урок", startMs: 0, endMs: 5000 }]);
+     const postBody = threadsNoCtaPostText(threads, currentLab);
+     assert.ok(postBody.includes("https://hskai.app/download"));
+     assert.ok(postBody.includes("сайте"));
+   }
+ }
+});

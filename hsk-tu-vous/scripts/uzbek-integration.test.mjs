@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import {
   activeLanguage,
@@ -34,7 +36,8 @@ import { alignSpokenTokens, buildHanziReadings, createSpokenMatcher, uzbekSpelli
 import { timedNearMiss } from "./gemini-word-recovery.mjs";
 import { normToken, findCue } from "./live-event-plan.mjs";
 import { FISH_AUDIO_FREE_TTS_MODELS } from "./openrouter-voice.mjs";
-import { resolveExpertCandidate } from "./expert-voice.mjs";
+import { resolveExpertCandidate, requireExpertVoiceReview } from "./expert-voice.mjs";
+import { verifyExpertAudition } from "./expert-audition.mjs";
 import { assertExpertSource, expertSourceIdentity } from "./expert-source.mjs";
 import { compileExpertShots, EXPERT_STYLE } from "./expert-presentation.mjs";
 import { splitExpertLanguages, inspectExpertWeeklyReadiness } from "./today-formats.mjs";
@@ -77,9 +80,14 @@ test("Uzbek voice profile uses free Fish Audio candidate + fail-closed gate unti
     assert.equal(profile.provider, "openrouter-fish-audio");
     assert.equal(profile.transport, "openrouter");
     assert.ok(FISH_AUDIO_FREE_TTS_MODELS.has(profile.ttsModel));
-    assert.equal(profile.status, "selected-unverified");
+    assert.equal(profile.status, "approved");
     assert.equal(profile.voiceName, "0725e335143c43bd8650b7d858c3badb");
-    await assert.rejects(() => requireApprovedVoiceProfile("demo-lesson"), /tanlanmagan|tasdiqlanmagan/);
+    assert.equal(profile.sampleEpisodeId, "xiang-vs-yao-order-20261211");
+    assert.equal(profile.approval?.approvedBy, "owner");
+    assert.match(profile.approval?.audioSha256 ?? "", /^[a-f0-9]{64}$/);
+    assert.match(profile.approval?.captionsSha256 ?? "", /^[a-f0-9]{64}$/);
+    const approvedLessonProfile = await requireApprovedVoiceProfile("demo-lesson");
+    assert.equal(approvedLessonProfile.voiceName, "0725e335143c43bd8650b7d858c3badb");
   });
 
   assert.deepEqual(voiceTranscriptionLanguages({ locale: "uz-UZ" }), ["uz-UZ", "zh-CN"]);
@@ -219,23 +227,26 @@ test("All 4 Uzbek content formats (lesson, ad, series-part, expert) plan and exp
     assert.equal(registrations.length, 0);
     assert.deepEqual(Object.keys(seriesExports), ["instagram", "tiktok"]);
 
-    // Format 4: Expert (Fish Audio Confident Uzbek selected-unverified on UZ, TJ paused while unselected)
+    // Format 4: Expert (Fish Audio Anvarjon approved on UZ across all formats, TJ paused while unselected)
     const split = splitExpertLanguages(PROJECT_ROOT, ["ru", "uz", "tg"]);
     assert.deepEqual(split.active, ["ru", "uz"]);
     assert.deepEqual(split.paused.map((x) => x.language), ["tg"]);
     const uzExpertReadiness = inspectExpertWeeklyReadiness({ root: PROJECT_ROOT, calendar, autopilot }).uz;
     assert.equal(uzExpertReadiness.paused, false);
-    assert.equal(uzExpertReadiness.voiceStatus, "selected-unverified");
+    assert.equal(uzExpertReadiness.voiceStatus, "approved");
 
     const primaryUz = await readVoiceProfile();
     const expertUzProfile = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, "content/locales/uz/expert-voice-profile.json"), "utf8"));
     const resolved = resolveExpertCandidate(expertUzProfile, primaryUz, "uz");
     assert.equal(resolved.locale, "uz-UZ");
-    assert.equal(resolved.voiceName, "44ad146afad04e4e99a7b98b8f97106f");
-    assert.notEqual(resolved.voiceName, primaryUz.voiceName);
-    assert.equal(expertUzProfile.status, "selected-unverified");
-    assert.equal(expertUzProfile.capabilityEvidence, undefined);
-    assert.equal(expertUzProfile.approval, undefined);
+    assert.equal(resolved.voiceName, "0725e335143c43bd8650b7d858c3badb");
+    assert.equal(resolved.voiceName, primaryUz.voiceName);
+    assert.equal(expertUzProfile.status, "approved");
+    assert.equal(expertUzProfile.sampleEpisodeId, "expert-real-conversation");
+    assert.equal(expertUzProfile.capabilityEvidence?.configHash, expertUzProfile.configHash);
+    assert.equal(expertUzProfile.approval?.approvedBy, "owner");
+    assert.match(expertUzProfile.approval?.audioSha256 ?? "", /^[a-f0-9]{64}$/);
+    assert.match(expertUzProfile.approval?.captionsSha256 ?? "", /^[a-f0-9]{64}$/);
     assert.equal(resolved.configHash, expertUzProfile.configHash);
     assert.equal(resolved.profileId, expertUzProfile.profileId);
     assert.throws(() => resolveExpertCandidate({ ...expertUzProfile, locale: "tg-TJ" }, { locale: "tg-TJ", voiceName: "Kore", provider: "gemini-api", ttsModel: "gemini-3.8-flash-tts", transcriptionModel: "gemini-3.5-transcribe" }, "tg"), /only for Russian and Uzbek/);
@@ -285,7 +296,7 @@ test("Only exact Uzbek Instagram/TikTok routes are authorized; other targets fai
     assert.equal(target.credentialGroup,"uz-instagram-tiktok");
     assert.equal(zernioRoute("uz",env,platform).secretName,"ZERNIO_UZ_INSTAGRAM_TIKTOK_API_KEY");
     assert.doesNotThrow(()=>assertZernioPublishingAuthorized("uz",platform,id));
-    assert.equal(map.videoDestinations.uz.platforms[platform].weeklyStandingApproval,false);
+    assert.equal(map.videoDestinations.uz.platforms[platform].weeklyStandingApproval,true);
     assert.throws(()=>zernioRoute("uz",{ZERNIO_RU_API_KEY:"ru",ZERNIO_TG_API_KEY:"tg"},platform),/No Zernio API key/);
     assert.throws(()=>zernioRoute("ru",env,platform),/No Zernio API key/);
     assert.throws(()=>zernioRoute("tg",env,platform),/No Zernio API key/);
@@ -332,23 +343,112 @@ test("Only exact Uzbek Instagram/TikTok routes are authorized; other targets fai
     assert.ok(tools.get_promo_plan.inputSchema.safeParse({ id: "speaking-cafe-example", language: "uz" }).success);
     const uzVoice = await tools.get_voice_profile.handler({ language: "uz" });
     assert.equal(uzVoice.structuredContent.profile.locale, "uz-UZ");
-    assert.equal(uzVoice.structuredContent.profile.status, "selected-unverified");
-    const denied=await tools.get_expert_voice_sample.handler({language:"uz"});
-    assert.equal(denied.isError,true);
-    // Confident Uzbek is selected but has no verified capability receipt yet.
-    assert.match(denied.content[0].text,/Exact Expert voice capability verification is required/);
+    assert.equal(uzVoice.structuredContent.profile.status, "approved");
+    // CI does not have the owner's gitignored review/generated media. Verify
+    // the approved configuration independently, then assert the real MCP
+    // response for the actual local working-copy state (never skip the call).
+    const expertProfile = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, "content/locales/uz/expert-voice-profile.json"), "utf8"));
+    const primary = await withLanguage("uz", () => readVoiceProfile());
+    const policy = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, "content/creative-formats.json"), "utf8")).expertPolicy;
+    assert.equal(expertProfile.status, "approved");
+    assert.equal(requireExpertVoiceReview(expertProfile, primary, "uz", expertProfile.sampleEpisodeId, policy).profileId, expertProfile.profileId);
+    const workingCopy = path.join(withLanguage("uz", () => reviewDir(expertProfile.sampleEpisodeId)), "episode.json");
+    const hadWorkingCopy = fs.existsSync(workingCopy);
+    const expertSample = await tools.get_expert_voice_sample.handler({ language: "uz" });
+    if (hadWorkingCopy) {
+      // Real media is available for verification: fail on any mismatch.
+      assert.equal(expertSample.isError ?? false, false, expertSample.content?.[0]?.text);
+      assert.equal(expertSample.structuredContent?.audioSha256, expertProfile.approval.audioSha256);
+      assert.equal(expertSample.structuredContent?.captionsSha256, expertProfile.approval.captionsSha256);
+    } else {
+      assert.equal(expertSample.isError, true);
+      assert.match(expertSample.content[0].text, /^Expert working copy is missing$/);
+      assert.equal(fs.existsSync(workingCopy), false, "read-only lookup must not seed missing media");
+    }
     assert.equal(tools.get_expert_voice_sample.inputSchema.safeParse({}).success,false);
     const notAuthorized=await tools.approve_voice_model_for_sample.handler({language:"uz",confirmation:"Tasdiqlayman",ttsModel:uzVoice.structuredContent.profile.ttsModel});
     assert.equal(notAuthorized.isError,true);
-    assert.match(notAuthorized.content[0].text,/exactly one existing Uzbek lesson/);
+    assert.match(notAuthorized.content[0].text,/The pending profile and exact model must match|exactly one existing Uzbek lesson/);
   } finally {
     await server.close();
   }
 });
 
 
+
+test("Uzbek approved Expert audition verification works on a clean checkout with an isolated fixture and fails closed on missing or changed media", async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "uz-expert-audition-"));
+  const hash = value => createHash("sha256").update(value).digest("hex");
+  const put = (relative, data) => {
+    const file = path.join(root, relative);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, typeof data === "string" ? data : JSON.stringify(data));
+  };
+  // Synthetic test bytes only; do not create a real voice take, write an
+  // approval, modify the committed profile, or call any speech provider.
+  const approved = JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, "content/locales/uz/expert-voice-profile.json"), "utf8"));
+  const id = "expert-ci-fixture";
+  const review = `review/${id}/uz`;
+  const folder = `${review}/gemini-production/2026-12-14T00-00-00-000Z`;
+  const audio = "synthetic Uzbek Expert test audio";
+  const vtt = "WEBVTT\n\n00:00:00.000 --> 00:00:01.000\nSalom\n";
+  const profile = {
+    ...approved,
+    sampleEpisodeId: id,
+    sampleAudio: folder + "/voice.mp3",
+    sampleCaptions: folder + "/captions.vtt",
+    approval: { ...approved.approval, audioSha256: hash(audio), captionsSha256: hash(vtt) },
+  };
+  const episode = {
+    id, kind: "expert", languageCode: "uz-UZ", voiceLocale: "uz-UZ",
+    voiceProfileId: profile.profileId, voiceProvider: profile.provider,
+    voiceTextHash: hash("Salom\n"), audioSrc: `generated/uz/${id}/voice.mp3`,
+    audioSha256: hash(audio), captionSource: "gemini-word-timestamps",
+    captions: [{ text: "Salom", startMs: 0, endMs: 1000 }],
+    scenes: [{ narration: "Salom" }],
+  };
+  const metadata = {
+    production: true, status: "imported", episodeId: id,
+    episodeNarrationHash: episode.voiceTextHash, voiceProfileId: profile.profileId,
+    languageCode: profile.locale, provider: profile.provider, ttsModel: profile.ttsModel,
+    transcriptionModel: profile.transcriptionModel, voice: profile.voiceName,
+    apiTransport: profile.transport, ttsTransport: profile.transport, transcriptionTransport: "whisper",
+    captionWordCount: 1, mp3Sha256: hash(audio), captionsSha256: hash(vtt),
+  };
+  const args = { projectRoot: root, profile, episode, language: "uz" };
+  try {
+    await assert.rejects(verifyExpertAudition(args), { code: "ENOENT" });
+    put(profile.sampleAudio, audio);
+    put(profile.sampleCaptions, vtt);
+    put(folder + "/metadata.json", metadata);
+    put(review + "/gemini-word-timestamps.vtt", vtt);
+    put("public/" + episode.audioSrc, audio);
+    const sample = await verifyExpertAudition(args);
+    assert.equal(sample.sampleAudio, profile.sampleAudio);
+    assert.equal(sample.sampleCaptions, profile.sampleCaptions);
+    assert.equal(sample.audioSha256, profile.approval.audioSha256);
+    assert.equal(sample.captionsSha256, profile.approval.captionsSha256);
+
+    await assert.rejects(verifyExpertAudition({ ...args, language: "tg" }), /Exact imported Expert audition/);
+    await assert.rejects(verifyExpertAudition({ ...args, episode: { ...episode, scenes: [{ narration: "Boshqa" }] } }), /source changed/);
+    await assert.rejects(verifyExpertAudition({ ...args, profile: { ...profile, approval: { ...profile.approval, audioSha256: hash("wrong approval") } } }), /exactly one hash-verified/);
+    put(profile.sampleAudio, "tampered audio");
+    await assert.rejects(verifyExpertAudition(args), /exactly one hash-verified/);
+    put(profile.sampleAudio, audio);
+    put(profile.sampleCaptions, "tampered captions");
+    await assert.rejects(verifyExpertAudition(args), /exactly one hash-verified/);
+    put(profile.sampleCaptions, vtt);
+    fs.unlinkSync(path.join(root, "public", episode.audioSrc));
+    await assert.rejects(verifyExpertAudition(args), /exactly one hash-verified/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("Uzbek audition is one exact localized lesson, never voice approval or a paid fallback", async()=>{
- const profile=await withLanguage("uz",()=>readVoiceProfile());
+ const live=await withLanguage("uz",()=>readVoiceProfile());
+ const { sampleEpisodeId: _a, sampleAuthorization: _b, sampleAudio: _c, sampleCaptions: _d, sampleAudioSha256: _e, sampleCaptionsSha256: _f, approval: _g, ...rest } = live;
+ const profile={...rest,status:"selected-unverified"};
  const episode={id:"uz-sample",languageCode:"uz-UZ",contentIdentity:{id:"uz-sample",type:"lesson",language:"uz"}};
  const input={ttsModel:profile.ttsModel,ownerWording:"fixture explicit sample approval",now:"2026-12-10T00:00:00Z"};
  const next=authorizeUzbekPrimarySample(profile,episode,input);

@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "taxi-destination-voice-20261215",
+  "language": "tg-TJ",
+  "lessonTextHash": "b055df0cf04985a2cd8ff6aeb0f163a4655e7ab57f14b0d58a48335641240cfc",
+  "cover": {
+    "kicker": "Машқи гуфтугӯ бо овоз",
+    "title": "БА КУҶО МЕРАВӢ?",
+    "hanzi": [
+      "去哪儿?"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/tg/ai-voice-original.png",
+      "crop": {
+        "x": 0,
+        "y": 397,
+        "width": 1179,
+        "height": 2100,
+        "sourceWidth": 1179
+      },
+      "ring": {
+        "x": 488,
+        "y": 2191,
+        "width": 203,
+        "height": 203
+      },
+      "marked": true,
+      "pointer": true
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Тасаввур",
+        "mood": "warm",
+        "headline": "Ба куҷо меравӣ?",
+        "highlight": "Ба",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "drive": true,
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "去哪儿？",
+              "pinyin": "qù nǎr?",
+              "sub": "Ба куҷо?"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "таксӣ",
+            "set": {
+              "moods": {
+                "passenger": "talk"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "куҷо",
+            "set": {
+              "count": 1,
+              "moods": {
+                "passenger": "talk"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "hesitation": [
+      {
+        "cue": "Суроғаро",
+        "mood": "red",
+        "headline": "Калимаҳо аз ёд мераванд",
+        "highlight": "ёд",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "drive": false,
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "…",
+              "sub": "Чӣ гӯям?"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "ронанда",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "ёдат",
+            "set": {
+              "marks": {
+                "passenger": "?"
+              },
+              "moods": {
+                "passenger": "wrong"
+              }
+            },
+            "sfx": "impact"
+          },
+          {
+            "cue": "шифоҳӣ",
+            "set": {
+              "marks": {
+                "passenger": "✕"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "voice": [
+      {
+        "cue": "Дар",
+        "mood": "blue",
+        "headline": "AI Voice — машқ бо микрофон",
+        "highlight": "микрофон",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/tg/ai-voice-original.png",
+          "crop": {
+            "x": 0,
+            "y": 1190,
+            "width": 1179,
+            "height": 1300,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 488,
+            "y": 2191,
+            "width": 203,
+            "height": 203
+          },
+          "pointer": false,
+          "marked": false
+        },
+        "steps": [
+          {
+            "cue": "Voice",
+            "set": {
+              "pointer": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "гуфтугӯ",
+            "set": {
+              "marked": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "микрофон",
+            "set": {
+              "marked": true,
+              "pointer": true
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Пеш",
+        "mood": "warm",
+        "headline": "Қадами аввал пеш аз сафар",
+        "highlight": "аввал",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "phone",
+          "label": "Қадами 1"
+        },
+        "steps": [
+          {
+            "cue": "аввалро",
+            "set": {
+              "state": "ok",
+              "label": "Қадами 1 ✓"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "ҷавоби",
+        "mood": "green",
+        "headline": "Ҷавобро бо овоз бигӯ",
+        "highlight": "овоз",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "playing": false,
+          "cursor": true,
+          "icon": "speech",
+          "label": "AI Voice"
+        },
+        "steps": [
+          {
+            "cue": "овоз",
+            "set": {
+              "playing": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "去机场",
+            "set": {
+              "label": "去机场 · qù jīchǎng — Ба фурудгоҳ"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "машқи",
+            "set": {
+              "label": "Машқи воқеӣ ✓"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "HSK",
+            "set": {
+              "label": "HSK AI · Voice"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "машқи",
+              "mood": "proud"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "events": [
+        {
+          "cue": "Дар",
+          "mood": "purple",
+          "headline": "Дар комментария «HSK» навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "навис",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "навис",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "ссылкаро",
+          "mood": "brand",
+          "headline": "Ссылкаро мефиристам",
+          "highlight": "Ссылкаро",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "去"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "мефиристам",
+              "set": {
+                "tiles": [
+                  "去",
+                  "去哪儿"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

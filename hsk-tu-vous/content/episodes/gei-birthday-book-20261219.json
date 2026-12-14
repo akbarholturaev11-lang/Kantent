@@ -13,8 +13,8 @@
     "#китайскийязык",
     "#HSK2"
   ],
-  "voiceProvider": "gemini-api",
-  "voiceProfileId": "ru-gemini-kore-v1",
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
   "learningFacts": [
     "Когда 给 — глагол «давать», за ним можно поставить получателя и затем предмет: 我给你一本书。"
   ],
@@ -35,10 +35,10 @@
     {
       "id": "hook",
       "kind": "hook",
-      "durationSec": 7,
-      "headline": "Успеть вручить подарок",
-      "narration": "Кролик ждёт автобус. Панда протягивает пакет: 我给你一本书。 Я даю тебе книгу.",
-      "screenCaption": "Успеть вручить подарок",
+      "durationSec": 6,
+      "headline": "Тот ли пакет?",
+      "narration": "Кролик ждёт автобус. Панда протягивает пакет: 我给你一本书。 Я даю тебе книгу. Но тот ли это пакет?",
+      "screenCaption": "Тот ли пакет?",
       "cards": [
         {
           "hanzi": "我给你一本书。",
@@ -86,9 +86,9 @@
     {
       "id": "answer",
       "kind": "answer",
-      "durationSec": 13,
+      "durationSec": 14,
       "headline": "Сначала кому, потом что",
-      "narration": "После 给 сначала получатель: 你 — тебе. Затем предмет: 一本书 — одна книга. Кролик принимает пакет.",
+      "narration": "После 给 сначала кому: 你 — тебе. Затем что: 一本书 — одна книга. Кролик принимает пакет.",
       "screenCaption": "Сначала кому, потом что",
       "cards": [
         {
@@ -107,7 +107,7 @@
           "meaning": "одна книга"
         }
       ],
-      "captionStyleId": "highlight",
+      "captionStyleId": "pill",
       "motionBeats": [
         {
           "id": "answer-1",
@@ -203,7 +203,7 @@
   "hookExperiment": {
     "id": "gei-birthday-book-20261219-ru-hook-v1",
     "formatId": "scenario",
-    "hypothesis": "Конкретная задача у остановки и ранняя реплика создают понятный повод следить за решением.",
+    "hypothesis": "Конфликт виден с первого кадра; реплика сразу полезна, а финальный вопрос касается сюжета, не скрытого ответа.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-13"
@@ -221,7 +221,7 @@
       "learnerGoal": "Вручить книгу до отъезда",
       "obstacle": "Перепутанные пакеты и прибытие автобуса"
     },
-    "selectionReason": "Миссия с реальным для вымышленного героя препятствием; полезная фраза помогает действовать, а исход раскрывается в паре.",
+    "selectionReason": "Конфликт виден с первого кадра; реплика сразу полезна, а финальный вопрос касается сюжета, не скрытого ответа.",
     "firstPayoff": {
       "sceneId": "hook",
       "cueText": "Я даю тебе книгу."

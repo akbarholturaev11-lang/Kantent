@@ -130,9 +130,9 @@ test("active shared weekly lesson uses one MP4 and two exact approval targets; n
   write("content/publication-destinations.json",routes);
   const lab=JSON.parse(fs.readFileSync(new URL("../content/cta-lab.json",import.meta.url),"utf8"));
   write("content/cta-lab.json",lab);
-  write("content/calendar.json",{items:[{id:"ep",date:"2099-12-07",contentType:"lesson"}]});
+  write("content/calendar.json",{items:[{id:"ep",date:"2026-12-07",contentType:"lesson"}]});
   write("content/weekly-autopilot.json",{enabled:true,approval:{standingOwnerApproval:true},publishTimes:{default:{ru:{localTime:"16:00",timezone:"Europe/Moscow"}}}});
-  const args={root,date:"2099-12-07",language:"ru"},base="review/ep/",hash=x=>createHash("sha256").update(x).digest("hex");
+  const args={root,date:"2026-12-07",language:"ru"},base="review/ep/",hash=x=>createHash("sha256").update(x).digest("hex");
   const video=Buffer.from("synthetic video"),captions=Buffer.from("synthetic captions"),cover=Buffer.from([255,216,255,192,0,11,8,7,128,4,56,1,1,17,0,255,217]);
   write(base+"video.mp4","OLD PROFILE LINK");
   write(base+"instagram/video.mp4",video);write(base+"instagram/captions.srt",captions);write(base+"instagram/cover.jpg",cover);
@@ -189,7 +189,45 @@ test("weekPlan surfaces independent RU/TG readiness, STT routing, live-event cov
  assert.equal(sun.noCta,true);
  const proposalTargets=(plan.expert?.proposals??[]).flatMap(p=>p.targets??[]);
  assert.ok(proposalTargets.length>0);
- assert.ok(proposalTargets.every(t=>t.language==="ru"));
+ assert.ok(proposalTargets.every(t=>["ru","uz"].includes(t.language)));
+ assert.ok(proposalTargets.some(t=>t.language==="uz"));
+ assert.ok(plan.days[0].items[0].languages.uz);
+ assert.equal(plan.fourthFormat.uz.active,true);
+ const satUz=sat.languages.uz.targets.find(t=>t.platform==="instagram");
+ assert.equal(satUz.account,"@hskai.uz");
+ assert.equal(satUz.auto,true);
+ assert.equal(satUz.scheduledFor,"2026-12-12T19:00:00+08:00");
  const elapsed=weekPlan({weekStart:"2026-12-07",now:new Date("2026-12-14T00:00:00Z")});
  assert.equal((elapsed.expert?.proposals??[]).flatMap(p=>p.targets??[]).length,0,"elapsed dates never generate Expert proposals");
+});
+
+test("unified comment CTA (2026-12-14+) bypasses legacy shared private-message package across all RU destinations",()=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),"autopilot-unified-"));
+ try{
+  const write=(rel,data)=>{const file=path.join(root,rel);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,typeof data==="string"||Buffer.isBuffer(data)?data:JSON.stringify(data));};
+  const routes=JSON.parse(fs.readFileSync(new URL("../content/publication-destinations.json",import.meta.url),"utf8"));
+  write("content/publication-destinations.json",routes);
+  write("content/cta-lab.json",JSON.parse(fs.readFileSync(new URL("../content/cta-lab.json",import.meta.url),"utf8")));
+  write("content/calendar.json",{items:[{id:"ep-unified",date:"2026-12-14",contentType:"lesson"}]});
+  write("content/weekly-autopilot.json",{enabled:true,approval:{standingOwnerApproval:true},publishTimes:{default:{ru:{localTime:"16:00",timezone:"Europe/Moscow"}}}});
+  const cover=Buffer.from([255,216,255,192,0,11,8,7,128,4,56,1,1,17,0,255,217]);
+  const base="review/ep-unified/";
+  const coverSha=createHash("sha256").update(cover).digest("hex");
+  const packages={};
+  for(const p of ["instagram","facebook","youtube","tiktok","threads"]){
+   const dir=p==="instagram"?base:base+p+"/";
+   const caption=p==="threads"?"Скачать приложение HSK AI можно на сайте: https://hskai.app/download":"HSK CTA "+p;
+   write(dir+"post.md",caption+"\n\nТема: fixture\nПлатформа: "+p+"\n");
+   write(dir+"episode.json",{id:"ep-unified",date:"2026-12-14",title:"Fixture",languageCode:"ru-RU",contentIdentity:{type:"lesson",language:"ru"}});
+   write(dir+"cover.jpg",cover);
+   packages[p]={platform:p,cover:dir+"cover.jpg",coverSha256:coverSha};
+  }
+  write(base+"status.json",{stage:"rendered-pending-owner-approval",platformPackages:packages});
+  for(const p of ["instagram","facebook","youtube","tiktok","threads"]){
+   const body=postJson({root,date:"2026-12-14",language:"ru",platform:p});
+   assert.ok(body.content.length>0);
+   if(p==="threads")assert.ok(body.content.includes("https://hskai.app/download"));
+  }
+  assert.throws(()=>sharedWeeklyApprovalIntent({root,date:"2026-12-14",language:"ru",now:0}),/No active shared lesson/);
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
 });

@@ -56,7 +56,7 @@ export function describeSourceTree({ run, cwd = projectRoot, readFile = fs.readF
 
 export function verifyFetchedMain({ run, cwd = projectRoot, readFile = fs.readFileSync }) {
   const exec = (...args) => {
-    const r = run('git', args, { cwd, encoding: 'utf8', timeout: 30000, windowsHide: true });
+    const r = run('git', args, { cwd, encoding: 'utf8', timeout: 120000, windowsHide: true });
     if (r.error || r.status !== 0) {
       throw new Error('GitHub freshness check blocked: git ' + args.join(' ') +
         ' failed. ' + String(r.stderr || r.error?.message || 'unknown git error').slice(0, 260));

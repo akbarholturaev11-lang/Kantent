@@ -1,0 +1,371 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "taxi-destination-voice-20261215",
+  "language": "uz-UZ",
+  "lessonTextHash": "9c23664cdef5e67cf38f430aa69f846e3b11f7cd1395e064df99398c3f10641e",
+  "cover": {
+    "kicker": "Mikrofon bilan og‘zaki mashq",
+    "title": "QAYERGA BORASAN?",
+    "hanzi": [
+      "去哪儿?"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/uz/voice-microphone-20261213.png",
+      "crop": {
+        "x": 0,
+        "y": 78,
+        "width": 472,
+        "height": 946,
+        "sourceWidth": 472
+      },
+      "ring": {
+        "x": 196,
+        "y": 902,
+        "width": 80,
+        "height": 80
+      },
+      "marked": true,
+      "pointer": true
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Tasavvur",
+        "mood": "warm",
+        "headline": "Qayerga borasan?",
+        "highlight": "Qayerga",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "drive": true,
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "去哪儿？",
+              "pinyin": "qù nǎr?",
+              "sub": "Qayerga?"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "taksida",
+            "set": {
+              "moods": {
+                "passenger": "talk"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Qayerga",
+            "set": {
+              "count": 1,
+              "moods": {
+                "passenger": "talk"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "hesitation": [
+      {
+        "cue": "Manzilni",
+        "mood": "red",
+        "headline": "So‘zlar birdan esdan chiqadi",
+        "highlight": "esdan",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "drive": false,
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "…",
+              "sub": "Nima deyman?"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "haydovchi",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "chiqadi",
+            "set": {
+              "marks": {
+                "passenger": "?"
+              },
+              "moods": {
+                "passenger": "wrong"
+              }
+            },
+            "sfx": "impact"
+          },
+          {
+            "cue": "Og‘zaki",
+            "set": {
+              "marks": {
+                "passenger": "✕"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "voice": [
+      {
+        "cue": "Mikrofon",
+        "mood": "blue",
+        "headline": "AI Voice — mikrofon mashqi",
+        "highlight": "mikrofon",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/uz/voice-microphone-20261213.png",
+          "crop": {
+            "x": 0,
+            "y": 78,
+            "width": 472,
+            "height": 946,
+            "sourceWidth": 472
+          },
+          "ring": {
+            "x": 196,
+            "y": 902,
+            "width": 80,
+            "height": 80
+          },
+          "pointer": false,
+          "marked": false
+        },
+        "steps": [
+          {
+            "cue": "mashq",
+            "set": {
+              "pointer": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "HSK",
+            "set": {
+              "marked": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Voice",
+            "set": {
+              "marked": true,
+              "pointer": true
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Safardan",
+        "mood": "warm",
+        "headline": "Safardan oldin birinchi qadam",
+        "highlight": "birinchi",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "phone",
+          "label": "1-qadam"
+        },
+        "steps": [
+          {
+            "cue": "birinchi",
+            "set": {
+              "state": "ok",
+              "label": "1-qadam ✓"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "javobingni",
+        "mood": "green",
+        "headline": "Javobni ovoz chiqarib ayt",
+        "highlight": "ovoz",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "playing": false,
+          "cursor": true,
+          "icon": "speech",
+          "label": "AI Voice"
+        },
+        "steps": [
+          {
+            "cue": "ovoz",
+            "set": {
+              "playing": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "去机场",
+            "set": {
+              "label": "去机场 · qù jīchǎng — Aeroportga"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "amaliyot",
+            "set": {
+              "label": "Amaliyot ✓"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "HSK",
+            "set": {
+              "label": "HSK AI · Voice"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "amaliyot",
+              "mood": "proud"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "events": [
+        {
+          "cue": "Kommentga",
+          "mood": "purple",
+          "headline": "Kommentga «HSK» deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "yoz",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "yoz",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "havolani",
+          "mood": "brand",
+          "headline": "Havolani tashlab beraman",
+          "highlight": "Havolani",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "去"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "beraman",
+              "set": {
+                "tiles": [
+                  "去",
+                  "去哪儿"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

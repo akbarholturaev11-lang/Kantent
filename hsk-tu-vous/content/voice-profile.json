@@ -1,26 +1,45 @@
 {
-  "profileId": "ru-gemini-kore-v1",
-  "revision": 1,
+  "schemaVersion": 1,
+  "profileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "revision": 2,
   "status": "approved",
-  "provider": "gemini-api",
-  "serviceName": "Google Gemini API",
+  "provider": "openrouter-fish-audio",
+  "serviceName": "OpenRouter Free (Fish Audio)",
   "locale": "ru-RU",
-  "voiceName": "Kore",
-  "ttsModel": "gemini-3.8-flash-lite-tts",
+  "voiceName": "48ec28a45588422b977a86460c11977f",
+  "reference": "fish-audio/s3-pro:free#48ec28a45588422b977a86460c11977f (03-energetic-narrator)",
+  "ttsModel": "fish-audio/s3-pro:free",
+  "transport": "openrouter",
   "transcriptionModel": "gemini-3.5-transcribe",
   "spokenStyle": "",
   "outputFormat": "MP3",
   "mp3BitrateKbps": 128,
   "sampleRateHz": 24000,
   "channels": 1,
-  "scope": "all Russian HSK AI videos, fixed series voice",
-  "sampleEpisodeId": "zai-location-cinematic-v2",
-  "sampleAudio": "review/zai-location-cinematic-v2/gemini-audition/2026-10-12T03-15-35-002Z/voice.mp3",
-  "sampleCaptions": "review/zai-location-cinematic-v2/gemini-audition/2026-10-12T03-15-35-002Z/captions.vtt",
-  "approval": {
-    "approvedAt": "2026-10-14T16:30:16Z",
-    "approvedBy": "owner",
-    "basis": "Owner explicitly approved Kore as the main fixed voice for all Russian HSK videos on 2026-10-15 Asia/Shanghai."
+  "scope": "all Russian HSK AI primary videos (lesson, advertisement, series-part); Fish Audio via OpenRouter Free (same owner-approved voice as RU Expert)",
+  "ownerDecision": "2026-12-13: Owner instructed applying RU 4th-format (Expert) voice (03-energetic-narrator, fish-audio/s3-pro:free#48ec28a45588422b977a86460c11977f) to the remaining 3 Russian formats from now on.",
+  "sampleEpisodeId": "expert-real-conversation",
+  "sampleAudio": "review/expert-real-conversation/gemini-production/2026-12-07T08-18-55-651Z/voice.mp3",
+  "sampleCaptions": "review/expert-real-conversation/gemini-production/2026-12-07T08-18-55-651Z/captions.vtt",
+  "capabilityEvidence": {
+    "source": "https://openrouter.ai/api/v1/audio/speech + https://api.fish.audio/model/48ec28a45588422b977a86460c11977f",
+    "finding": "OpenRouter Free fish-audio/s3-pro:free returns 44100Hz mono PCM for Russian male voice 48ec28a45588422b977a86460c11977f (Энергичный Рассказчик); aligned 25/25 by local Whisper STT.",
+    "checkedAt": "2026-12-07T08:17:28.848Z"
   },
-  "changeRule": "Use this owner-approved profile as the fixed voice for every Russian HSK video. Do not ask the owner to identify or reconfirm it per episode. A later voice or provider change requires an explicit owner decision and a freshly approved sample."
+  "previousApprovedProfile": {
+    "profileId": "ru-gemini-kore-v1",
+    "provider": "gemini-api",
+    "voiceName": "Kore",
+    "ttsModel": "gemini-3.8-flash-lite-tts",
+    "approvedAt": "2026-10-14T16:30:16Z",
+    "until": "2026-12-13"
+  },
+  "approval": {
+    "approvedAt": "2026-12-13T08:56:33Z",
+    "approvedBy": "owner",
+    "basis": "Owner explicitly approved 03-energetic-narrator (48ec28a45588422b977a86460c11977f, fish-audio/s3-pro:free) on 2026-12-07 and instructed applying it to the remaining 3 Russian formats on 2026-12-13.",
+    "audioSha256": "a28b648df2be4704229ace6070a416219999841ec984dc139d6db527964894a9",
+    "captionsSha256": "a6a5bc309f443261588b8c2e43eb8fb0ebde2cd2ab56d12569afda71b5d6a7f7"
+  },
+  "changeRule": "Use this owner-approved profile as the fixed voice for every Russian primary HSK video (lesson, advertisement, series-part). Do not ask the owner to identify or reconfirm it per episode. A later voice or provider change requires an explicit owner decision and a freshly approved sample."
 }

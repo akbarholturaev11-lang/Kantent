@@ -1,0 +1,15 @@
+{
+  "key": "30e5205d6af38d44c75b83e4b4d173c80ae6d7cf079b451e11c3dacdb7200e07",
+  "audioSha256": "c61b1372f054de0f6439c27cbae104ec25cf81ddca8acf83ccf2450c163862b8",
+  "wordsSha256": "9475d2d156f31b67d6f80250370a9d5c7d724c045d626320ba0eec704a7b5580",
+  "captionsSha256": "af1bb6b23cf3031003fb40ad5decad1bd0d14b1641170c79b45eb6208d2cfb24",
+  "text": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+  "locale": "tg-TJ",
+  "profileId": "tg-gemini-kore-v1",
+  "transport": "gemini-direct",
+  "source": {
+    "episodeId": "mei-vs-bu-breakfast-20261214",
+    "startMs": 26266.666666666664,
+    "wavSha256": "b0c1b30a23c8bc72811751c4e39cc73579e6ee07a98c172c62582d687708f323"
+  }
+}

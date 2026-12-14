@@ -71,7 +71,8 @@ test("video scheduling and static-news authorization remain separately scoped",(
   assert.equal(routes.videoDestinations.tg.platforms.instagram.account,"@hskai.tj");
   assert.equal(news.socialNewsDistribution.videoPolicy.includes("owner-approval gates"),true);
   assert.equal(routes.newsPhotoDestinations.excluded.some(x=>x.includes("video")),true);
-  assert.equal(routes.videoDestinations.uz.platforms.instagram.weeklyStandingApproval,false);
+  // Dec 13 weekly VIDEO approval is independent of Dec 10 photo news.
+  for(const platform of ["instagram","tiktok"])assert.equal(routes.videoDestinations.uz.platforms[platform].weeklyStandingApproval,true);
 });
 
 test("Threads static news is Russian only under the Dec 10 task authorization",()=>{
@@ -127,4 +128,29 @@ test("approved short acquisition mapping is staged without changing live CTA or 
   assert.match(policy.activationGate,/actual delivery again/);
   assert.match(policy.newsLinks,/localized article URL/);
   assert.equal(routes.newsPhotoDestinations.targets.length,7);
+});
+
+test("pre-cutover Play posts block duplicate news on six exact destinations only",()=>{
+  const {dedupe,priorPublications}=news.source.websiteFirst;
+  assert.match(dedupe,/priorPublications/);
+  assert.match(dedupe,/if uncertain, skip/);
+  const receipts=new Map(priorPublications.map(p=>[p.accountId,p]));
+  assert.equal(receipts.size,6);
+  assert.equal(priorPublications.length,receipts.size);
+  const hosts={telegram:"t.me",instagram:"www.instagram.com",facebook:"www.facebook.com",threads:"www.threads.com"};
+  const urls=new Set();
+  for(const {platform,language,verifiedAccountId} of routes.newsPhotoDestinations.targets){
+    const receipt=receipts.get(verifiedAccountId);
+    if(platform==="facebook" && language==="ru"){
+      assert.equal(receipt,undefined); // Unknown, not a send instruction.
+      continue;
+    }
+    assert.equal(receipt.releaseId,"hsk-ai-google-play-first-public-release-66");
+    assert.equal(new Date(receipt.publishedAt).toISOString().slice(0,10),"2026-12-10");
+    const url=new URL(receipt.postUrl);
+    assert.equal(url.origin,"https://"+hosts[platform]);
+    assert.ok(url.pathname.length>1);
+    urls.add(url.href);
+  }
+  assert.equal(urls.size,receipts.size);
 });

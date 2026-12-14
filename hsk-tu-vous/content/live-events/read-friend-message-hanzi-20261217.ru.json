@@ -1,0 +1,401 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "read-friend-message-hanzi-20261217",
+  "language": "ru-RU",
+  "lessonTextHash": "639692d4754673f004a0d02fb33f32251b240ba83d4cd1d768b09518d9f87820",
+  "cover": {
+    "kicker": "Узнавание иероглифов",
+    "title": "УЗНАЁШЬ СЛОВО?",
+    "hanzi": [
+      "哭"
+    ],
+    "mood": "purple",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/ru/hanzi-recognition-20261124-ru-answer.png",
+      "crop": {
+        "x": 0,
+        "y": 180,
+        "width": 1179,
+        "height": 2060,
+        "sourceWidth": 1179
+      },
+      "ring": {
+        "x": 54,
+        "y": 1506,
+        "width": 517,
+        "height": 320
+      },
+      "marked": true,
+      "pointer": true
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Представь",
+        "mood": "purple",
+        "headline": "Узнаёшь слово в сообщении?",
+        "highlight": "сообщении",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "别哭了！",
+              "pinyin": "bié kū le",
+              "sub": "Сообщение на китайском"
+            },
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "wrong",
+              "text": "？？？",
+              "sub": "Не угадывать"
+            }
+          ],
+          "count": 1,
+          "typing": false
+        },
+        "steps": [
+          {
+            "cue": "сообщение",
+            "set": {
+              "count": 1,
+              "typing": false
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Хочешь",
+            "set": {
+              "count": 1,
+              "typing": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "угадывать",
+            "set": {
+              "count": 2,
+              "typing": false
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "HSK",
+        "mood": "brand",
+        "headline": "Тренируй узнавание знаков",
+        "highlight": "узнавание",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "哭"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "тренировать",
+            "set": {
+              "tiles": [
+                "哭",
+                "刚",
+                "日"
+              ]
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ],
+    "friction": [
+      {
+        "cue": "На",
+        "mood": "dark",
+        "headline": "哭 — знакомо на слух",
+        "highlight": "哭",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "哭",
+          "pinyin": "kū",
+          "meaning": "плакать"
+        },
+        "steps": [
+          {
+            "cue": "哭",
+            "set": {
+              "accent": "哭",
+              "meaningTone": "gold"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "Но",
+        "mood": "red",
+        "headline": "Найди нужный знак",
+        "highlight": "знак",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "刚",
+            "了",
+            "哭",
+            "日"
+          ],
+          "answer": "哭",
+          "pinyin": "kū"
+        },
+        "steps": [
+          {
+            "cue": "четырёх",
+            "set": {
+              "focus": 0
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "знаков",
+            "set": {
+              "focus": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "найти",
+            "set": {
+              "focus": 3
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ],
+    "demo": [
+      {
+        "cue": "В",
+        "mood": "green",
+        "headline": "4 варианта — верный зелёный",
+        "highlight": "зелёный",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/hanzi-recognition-20261124-ru-answer.png",
+          "crop": {
+            "x": 40,
+            "y": 1125,
+            "width": 1090,
+            "height": 730,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 54,
+            "y": 1506,
+            "width": 517,
+            "height": 320
+          },
+          "pointer": false,
+          "marked": false
+        },
+        "steps": [
+          {
+            "cue": "выбираешь",
+            "set": {
+              "pointer": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "правильный",
+            "set": {
+              "marked": true,
+              "pointer": true
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "подсвечивается",
+            "set": {
+              "marked": true,
+              "pointer": true
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Так",
+        "mood": "blue",
+        "headline": "Связь звука и знака",
+        "highlight": "Связь",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "screen": "promo-captures/ru/hanzi-recognition-20261124-ru-answer.png",
+          "cropY": 0.44,
+          "logo": false
+        },
+        "steps": [
+          {
+            "cue": "знаком",
+            "set": {
+              "logo": true
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "словом",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "А",
+        "mood": "green",
+        "headline": "Попробуй прочитать снова",
+        "highlight": "прочитать",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "别哭了！",
+              "pinyin": "bié kū le",
+              "sub": "Сообщение от друга"
+            },
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "proud",
+              "text": "哭 = kū ✓",
+              "sub": "哭 = плакать ✓"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "прочитать",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "purple",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "комментариях",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку",
+          "highlight": "ссылку",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "哭"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "ссылку",
+              "set": {
+                "tiles": [
+                  "哭",
+                  "刚",
+                  "日"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

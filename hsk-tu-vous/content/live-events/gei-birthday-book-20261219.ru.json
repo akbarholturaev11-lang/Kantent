@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "gei-birthday-book-20261219",
+  "language": "ru-RU",
+  "lessonTextHash": "c22d2d142163cd310e2782e46dd9814defb86bc78ec7aea05b3456233761d003",
+  "cover": {
+    "kicker": "Мини-серия · часть 1 из 2",
+    "title": "ТОТ ЛИ ПАКЕТ?",
+    "hanzi": [
+      "给",
+      "一本书"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "gift",
+      "label": "1 / 2"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Кролик",
+        "mood": "sky",
+        "headline": "Тот ли пакет?",
+        "highlight": "пакет",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "left"
+            },
+            {
+              "id": "panda",
+              "slot": "right"
+            }
+          ],
+          "items": [
+            "sign"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "автобус",
+            "set": {
+              "moods": {
+                "right": "talk"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Панда",
+        "mood": "warm",
+        "headline": "Панда протягивает пакет",
+        "highlight": "пакет",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "swap",
+          "kind": "bag"
+        },
+        "steps": [
+          {
+            "cue": "пакет",
+            "set": {
+              "state": "swap"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "我给你一本书",
+        "mood": "blue",
+        "headline": "Я даю тебе книгу",
+        "highlight": "книгу",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "给",
+            "你",
+            "本",
+            "书"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "книгу",
+              "mood": "proud"
+            },
+            {
+              "cue": "Но",
+              "mood": "wrong"
+            }
+          ]
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "После",
+        "mood": "brand",
+        "headline": "给 + кому + что",
+        "highlight": "给",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "给你一本书",
+          "pinyin": "gěi nǐ yì běn shū",
+          "accent": "给",
+          "meaning": "сначала получатель"
+        },
+        "steps": [
+          {
+            "cue": "你",
+            "set": {
+              "accent": "给你",
+              "state": "correct",
+              "meaningTone": "good"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "你",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Затем",
+        "mood": "warm",
+        "headline": "Затем предмет — 一本书",
+        "highlight": "一本书",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "一",
+            "本",
+            "书"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "книга",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Кролик",
+        "mood": "green",
+        "headline": "Кролик принимает пакет",
+        "highlight": "пакет",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bag",
+          "ribbon": false,
+          "label": "Пакет принят"
+        },
+        "steps": [
+          {
+            "cue": "пакет",
+            "set": {
+              "ribbon": true,
+              "state": "ok",
+              "labelTone": "good"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "rabbit",
+          "mood": "proud"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Кролик",
+        "mood": "red",
+        "headline": "В пакете тетрадь!",
+        "highlight": "тетрадь",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "тетрадь",
+            "set": {
+              "marks": {
+                "writer": "!"
+              },
+              "moods": {
+                "writer": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Подарочная",
+        "mood": "dark",
+        "headline": "Подарок остался на скамейке",
+        "highlight": "скамейке",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "gift",
+          "state": "missing",
+          "label": "На скамейке!"
+        },
+        "steps": [
+          {
+            "cue": "осталась",
+            "set": {
+              "state": "missing-x",
+              "labelTone": "bad"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      },
+      {
+        "cue": "автобус",
+        "mood": "purple",
+        "headline": "Успеет ли Панда заменить?",
+        "highlight": "Успеет",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "label": "Часть 2 →"
+        },
+        "steps": [
+          {
+            "cue": "Успеет",
+            "set": {
+              "state": "crossed",
+              "labelTone": "bad"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      }
+    ]
+  },
+  "cta": []
+}

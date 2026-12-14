@@ -157,3 +157,17 @@ The existing shared reviewVariant is the only creative source. Its productionEna
 ### Staged Uzbek CTA scope (2026-12-10, PR #115)
 
 Read `locales/uz/cta-lab.json` and the canonical publication map. Uzbek Instagram/TikTok exact routes have been credential-verified; this does not verify the profile-link destination, comment replies or HSK private-message delivery. Use the active localized platform CTA only after its own gates; the shared IG/FB HSK-DM variant stays disabled for UZ. The RU/TJ shared-media decisions and historical measurements above are not Uzbek approval or evidence. No CTA source hashes or registrations are changed by this documentation update.
+
+### Unified «HSK» comment CTA across IG/YT/TT/FB and no-CTA Threads (`effectiveFromDate: 2026-12-14`, owner 2026-12-13)
+
+- Scope: applies to CTA-bearing formats (`lesson` and `advertisement`) dated from `2026-12-14` onward (`contentTypeEndings.unifiedCommentCta` in `cta-lab.json`, `locales/tg/cta-lab.json`, `locales/uz/cta-lab.json`). `series-part` (from `2026-12-07`) and `expert` remain CTA-free (`no-cta`); historical episodes dated before `2026-12-14` keep their original CTAs and artifacts unchanged.
+- Spoken CTA copy (identical across Instagram, YouTube, TikTok, Facebook — even on platforms without auto-DM):
+  - **RU:** «Напиши «HSK» в комментариях — отправлю ссылку.»
+  - **TJ:** «Дар комментария «HSK» навис — ссылкаро мефиристам.» (must use `ссылка`, not `пайванд`)
+  - **UZ:** «Kommentga «HSK» deb yoz — havolani tashlab beraman.» (must use `havola`)
+- Shared voice & render optimization: because Instagram, YouTube, TikTok and Facebook speak the exact same CTA wording, they share the single episode voice take (`usesSeparateCtaVoice` is `false` for all platforms); only Threads changes the export cut.
+- Comment-reply workflow:
+  - **Instagram / Facebook:** reply to «HSK» comments with the app download link in DM.
+  - **YouTube:** reply directing commenters to open the link in the channel profile.
+  - **TikTok:** reply with the website address `hskai.app`.
+- **Threads (`ru` only):** NO CTA inside the video (`threadsNoVideoCta: true`, `endingPolicy: "no-cta"`, audio and video trimmed at `ctaStart`). Post description includes the HSK AI download site sentence and URL (`https://hskai.app/download`); Threads auto-linkifies URLs in comments too (no auto-DM), so comment replies can include the clickable URL directly when appropriate.

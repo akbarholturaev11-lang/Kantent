@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "zenme-zenmeyang-food-20261218",
+  "language": "uz-UZ",
+  "lessonTextHash": "6f8d432e9dfc70fadf34f69aed78c7e2434c283690230c0b4078ba9c1224555d",
+  "cover": {
+    "kicker": "Menyu va nutqdagi farq",
+    "title": "RETSEPTMI YOKI TA’MI?",
+    "hanzi": [
+      "怎么",
+      "怎么样"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "link",
+      "left": {
+        "hanzi": "怎么",
+        "label": "qaysi usulda"
+      },
+      "right": {
+        "hanzi": "怎么样",
+        "label": "qanaqa"
+      },
+      "linked": true
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Restoranda",
+        "mood": "warm",
+        "headline": "Retseptmi yoki ta’mi?",
+        "highlight": "ta’mi",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "menu"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "怎么？",
+              "pinyin": "zěnme?",
+              "sub": "qaysi usulda"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "怎么",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "怎么样",
+        "mood": "blue",
+        "headline": "Usul yoki ta’mi",
+        "highlight": "ta’mi",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "怎么",
+            "label": "qaysi usulda"
+          },
+          "right": {
+            "hanzi": "怎么样",
+            "label": "qanaqa"
+          },
+          "linked": false
+        },
+        "steps": [
+          {
+            "cue": "qanaqa",
+            "set": {
+              "linked": true
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "qanaqa",
+              "mood": "proud"
+            }
+          ]
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Retsept",
+        "mood": "brand",
+        "headline": "Retsept — 怎么",
+        "highlight": "Retsept",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "playing": false,
+          "cursor": true,
+          "icon": "speech",
+          "label": "这个菜怎么做？",
+          "labelHanzi": true
+        },
+        "steps": [
+          {
+            "cue": "kerakmi",
+            "set": {
+              "playing": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "这个菜怎么做",
+            "set": {
+              "label": "怎么做 ✓"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "这个菜怎么做",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Taom",
+        "mood": "green",
+        "headline": "Fikr — 怎么样",
+        "highlight": "Fikr",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "proud",
+              "text": "这个菜怎么样？",
+              "pinyin": "zhège cài zěnmeyàng?",
+              "sub": "Taom qanaqa chiqdi?"
+            }
+          ],
+          "count": 0,
+          "typing": true
+        },
+        "steps": [
+          {
+            "cue": "这个菜怎么样",
+            "set": {
+              "count": 1,
+              "typing": false
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "O‘qish",
+        "mood": "purple",
+        "headline": "O‘qish usuli — 怎么",
+        "highlight": "usuli",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "你怎么学汉语？",
+          "pinyin": "nǐ zěnme xué Hànyǔ?",
+          "accent": "怎么",
+          "meaning": "Xitoy tilini qanday o‘rganasan?"
+        },
+        "steps": [
+          {
+            "cue": "你怎么学汉语",
+            "set": {
+              "state": "correct",
+              "meaningTone": "good"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "你怎么学汉语",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Dars",
+        "mood": "green",
+        "headline": "Taassurot — 怎么样",
+        "highlight": "Taassurot",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "book",
+              "label": "汉语课"
+            },
+            {
+              "icon": "speech",
+              "label": "怎么样？"
+            },
+            {
+              "icon": "check",
+              "label": "taassurot"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "taassurot",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "你的汉语课怎么样",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "你的汉语课怎么样",
+              "mood": "celebrate"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "events": [
+        {
+          "cue": "Kommentga",
+          "mood": "purple",
+          "headline": "Kommentga «HSK» deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "yoz",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "yoz",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "havolani",
+          "mood": "brand",
+          "headline": "Havolani tashlab beraman",
+          "highlight": "Havolani",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "怎么"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "beraman",
+              "set": {
+                "tiles": [
+                  "怎么",
+                  "怎么样"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

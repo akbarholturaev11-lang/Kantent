@@ -309,9 +309,24 @@ function assignSceneWords(wordCues, timeScenes, episode) {
   const tokens = (sceneId) => String(episode.scenes.find((scene) => scene.id === sceneId)?.narration ?? "")
     .split(/\s+/u).map(normToken).filter(Boolean);
   for (let s = 1; s < timeScenes.length; s++) {
-    const first = tokens(timeScenes[s].sceneId)[0], prevLast = tokens(timeScenes[s - 1].sceneId).at(-1);
-    const k = owner.lastIndexOf(s - 1);
-    if (k >= 0 && first && first !== prevLast && normToken(words[k].text) === first && timeScenes[s].startMs - words[k].startMs <= 400) owner[k] = s;
+    const nextTokens = tokens(timeScenes[s].sceneId), prevTokens = tokens(timeScenes[s - 1].sceneId);
+    const lastIdx = owner.lastIndexOf(s - 1);
+    if (lastIdx < 0 || !nextTokens.length) continue;
+    const maxLead = Math.min(3, nextTokens.length);
+    for (let len = maxLead; len >= 1; len -= 1) {
+      const startIdx = lastIdx - len + 1;
+      if (startIdx < 0 || owner[startIdx] !== s - 1) continue;
+      if (prevTokens.slice(-len).join(" ") === nextTokens.slice(0, len).join(" ")) continue;
+      const matches = Array.from({ length: len }, (_, j) =>
+        owner[startIdx + j] === s - 1 &&
+        normToken(words[startIdx + j].text) === nextTokens[j] &&
+        timeScenes[s].startMs - words[startIdx + j].startMs <= 400,
+      ).every(Boolean);
+      if (matches) {
+        for (let j = 0; j < len; j += 1) owner[startIdx + j] = s;
+        break;
+      }
+    }
   }
   return timeScenes.map((_, s) => words.filter((_, i) => owner[i] === s));
 }

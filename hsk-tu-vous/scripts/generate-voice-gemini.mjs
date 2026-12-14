@@ -17,7 +17,7 @@ import { offsetAnnotations, parseSilences, planSttWindows, windowsTouching } fro
 import { resolveVoiceTranscriptionTransport, transcribeWithWhisper, whisperLanguageCode } from "./whisper-stt.mjs";
 import { redactCredentials, requireGeminiKeySlots, withGeminiKeyFailover } from "./video-credentials.mjs";
 import {
-  resolveVoiceApi, requireOpenRouterKey, synthesizeOpenRouterWav,
+  resolveVoiceApi, requireOpenRouterKey, synthesizeOpenRouterWav, FISH_AUDIO_FREE_TTS_MODELS,
   transcribeOpenRouter, transcribeUntilAligned, TranscriptionResponseError, openRouterLanguage,
   OPENROUTER_TTS_MAX_ATTEMPTS, STT_ATTEMPTS_PER_RUN,
 } from "./openrouter-voice.mjs";
@@ -276,16 +276,98 @@ function tokenPartsDetailed(value) {
 function singleScriptParts(value) {
   const pattern = tokenRegexForLocale(voiceProfile.locale);
   const transcriptionAliases = {
-    цай: "цзай",
-    тя: "цзя",
-    我: "во",
-    想: "сян",
-    喝: "хэ",
-    茶: "ча",
-    要: "яо",
-    一: "и",
-    杯: "бэй",
-    水: "шуй",
+    ...(voiceProfile.locale === "ru-RU" || voiceProfile.locale === "tg-TJ"
+      ? {
+          цай: "цзай",
+          тя: "цзя",
+          我: "во",
+          想: "сян",
+          喝: "хэ",
+          茶: "ча",
+          要: "яо",
+          一: "и",
+          杯: "бэй",
+          水: "шуй",
+        }
+      : {}),
+    ...(voiceProfile.locale === "uz-UZ"
+      ? {
+          eyay: "ai",
+          eyiay: "ai",
+          eyayni: "ai'ni",
+          eyiayni: "ai'ni",
+          "нұқта": "nuqta",
+          nukta: "nuqta",
+          ap: "app",
+          poydalanayotgan: "foydalanayotgan",
+          "ловасыны": "ilovasini",
+          lovasini: "ilovasini",
+          ...(EPISODE_ID === "xiang-vs-yao-order-20261211"
+            ? {
+                // Verified by listening to the saved Anvarjon #2 take; Whisper -l uz
+                // wrote phonetic/assimilated variants on the intact spoken audio.
+                kaffee: "kafe",
+                chai: "choy",
+                ichkiniz: "ichgingiz",
+                siang: "xiang",
+                şan: "xiang",
+                diysizmi: "deysizmi",
+                istag: "istak",
+                tanlau: "tanlov",
+                talaub: "tanlov",
+                hhe: "he",
+                ichkin: "ichgim",
+                kelyapti: "keldi",
+                "xalı": "hali",
+                xali: "hali",
+                istaginizi: "istagingizni",
+                "alışingizi": "olishingizni",
+                alishingizi: "olishingizni",
+                ingizdi: "ingizni",
+                aycih: "aytish",
+                talaab: "tanlab",
+                talla: "tanlab",
+                buurgan: "bolgan",
+                bolsaniz: "bolsangiz",
+                "bo'sangiz": "bo'lsangiz",
+                bilanxan: "bilanham",
+                "büyrtma": "buyurtma",
+                beri: "bera",
+                olas: "olasiz",
+                satuucu: "sotuvchi",
+                nizni: "ngizni",
+                "kütuyabti": "kutyapti",
+                kutuyabti: "kutyapti",
+                o: "wo",
+                oyao: "woyao",
+                ebay: "yibei",
+                shuay: "shui",
+                ibeishuoy: "yibeishui",
+                manga: "menga",
+                istagyan: "stakan",
+                su: "suv",
+                mulayim: "muloyim",
+                mungun: "mumkin",
+                "mughımı": "muhimi",
+                mughimi: "muhimi",
+                muqimi: "muhimi",
+                nimaani: "nimani",
+                hoqlayotkannizni: "hohlayotganingizni",
+                xoqlayotkan: "xohlayotgani",
+                ayt: "ayta",
+                oolish: "olish",
+                snapcor: "sinabkor",
+                "büyrge": "buyerga",
+                buyrge: "buyerga",
+                bas: "bos",
+                xar: "har",
+                "künü": "kuni",
+                xtoytilini: "xitoytilini",
+                hitay: "xitoy",
+              }
+            : {}),
+        }
+      : {}),
     ...(voiceProfile.locale === "tg-TJ"
       ? {
           二: "эр",
@@ -354,6 +436,10 @@ function singleScriptParts(value) {
 }
 
 function spokenParts(token) {
+  if (typeof voiceProfile !== "undefined" && voiceProfile?.locale === "uz-UZ") {
+    if (token === "hskai") return ["hsk", "ai"];
+    return [token];
+  }
   if (token === "hsk") return ["эйч", "эс", "кей"];
   if (token === "ai") return ["эй", "ай"];
   // Real RU one-take window 2026-11-08: "Попробуй HSKAI." for "HSK AI".
@@ -379,11 +465,19 @@ function sourceWords(text) {
 }
 
 function flattenExpected(words) {
-  return words.flatMap((word, wordIndex) =>
-    word.normalized.flatMap((token, partIndex) =>
+  return words.flatMap((word, wordIndex) => {
+    const prev = words[wordIndex - 1];
+    if (typeof voiceProfile !== "undefined" && voiceProfile?.locale === "uz-UZ" &&
+        prev?.normalized?.[0] === "hskai" && word.normalized?.[0] === "app") {
+      return [
+        { text: "nuqta", wordIndex, han: false },
+        { text: "app", wordIndex, han: false },
+      ];
+    }
+    return word.normalized.flatMap((token, partIndex) =>
       spokenParts(token).map((text) => ({ text, wordIndex, han: word.han[partIndex] })),
-    ),
-  );
+    );
+  });
 }
 
 function flattenRecognized(annotations, audioDurationMs, timingRepairs) {
@@ -445,7 +539,17 @@ function flattenRecognized(annotations, audioDurationMs, timingRepairs) {
     const finalHan = String(annotation.text).match(/(\p{Script=Han})[^\p{L}\p{N}]*$/u)?.[1];
     lastHan = finalHan ? simplifiedHan(finalHan) : null;
     if (erhuaAlone) return [];
-    return parts.map((part) => part.text).flatMap((token) =>
+    const tokens = parts.map((part) => part.text);
+    const expanded = (
+      typeof voiceProfile !== "undefined" &&
+      voiceProfile?.locale === "uz-UZ" &&
+      tokens[0] === "app" &&
+      index > 0 &&
+      tokenParts(annotations[index - 1]?.text ?? "")[0] === "hskai"
+    )
+      ? ["nuqta", ...tokens]
+      : tokens;
+    return expanded.flatMap((token) =>
       spokenParts(token).map((text) => ({
         text,
         startMs,
@@ -505,7 +609,10 @@ let cachedPairs;
 function verifiedHanziPairs() {
   if (cachedPairs) return cachedPairs;
   const pairs = collectHanziPinyinPairs(episode);
-  const dirs = [path.join(PROJECT_ROOT, "content", "episodes")];
+  const dirs = [
+    path.join(PROJECT_ROOT, "content", "episodes"),
+    path.join(PROJECT_ROOT, "content", "live-events"),
+  ];
   try {
     for (const locale of readdirSync(path.join(PROJECT_ROOT, "content", "locales")))
       dirs.push(path.join(PROJECT_ROOT, "content", "locales", locale, "episodes"));
@@ -700,6 +807,9 @@ function openRouterKeyFor(config) {
 }
 
 function synthesizeWithOpenRouter(config, text) {
+  const speed = voiceProfile.locale === "uz-UZ" && FISH_AUDIO_FREE_TTS_MODELS.has(config.ttsModel)
+    ? 1.12
+    : undefined;
   return synthesizeOpenRouterWav({
     apiKey: openRouterKeyFor(config),
     model: config.ttsModel,
@@ -708,12 +818,41 @@ function synthesizeWithOpenRouter(config, text) {
     style: config.style,
     sampleRateHz: config.sampleRateHz,
     channels: config.channels,
+    speed,
     onAttempt: () => { config.ttsRequestCount += 1; },
   });
 }
 
+function formatRussianFishTtsPronunciation(text) {
+  return String(text ?? "")
+    .replace(/[\u0300\u0301]/gu, "")
+    .replace(/\bhskai\.app\b/giu, "эйч-эс-кей эй-ай точка эпп")
+    .replace(/\bHSK\s*AI\b/gu, "Эйч-Эс-Кей Эй-Ай")
+    .replace(/\bAI\s+Voice\b/gu, "Эй-Ай Войс")
+    .replace(/\bHSK\b/gu, "Эйч-Эс-Кей")
+    .replace(/\bAI\b/gu, "Эй-Ай");
+}
+
+function formatUzbekTtsPronunciation(text) {
+  return String(text ?? "")
+    .replace(/\bhskai\.app\b/giu, "eych-es-key ey-ay nuqta app")
+    .replace(/\bHSK\s*AI\b/gu, "eych-es-key ey-ay")
+    .replace(/\bAI\s+Voice\b/gu, "ey-ay voys")
+    .replace(/\bHSK\b/gu, "eych-es-key")
+    .replace(/\bAI\b/gu, "ey-ay");
+}
+
+function formatUzbekWhisperPrompt(text) {
+  return String(text ?? "").replace(/\bhskai\.app\b/giu, "HSK AI nuqta app");
+}
+
 async function generateTtsWav(config, rawText) {
-  const text = voiceProfile.locale === "ru-RU" ? String(rawText ?? "").replace(/[\u0300\u0301]/gu, "") : rawText;
+  const isFish = FISH_AUDIO_FREE_TTS_MODELS.has(config.ttsModel);
+  const text = voiceProfile.locale === "ru-RU"
+    ? (isFish ? formatRussianFishTtsPronunciation(rawText) : String(rawText ?? "").replace(/[\u0300\u0301]/gu, ""))
+    : voiceProfile.locale === "uz-UZ"
+      ? formatUzbekTtsPronunciation(rawText)
+      : rawText;
   // Primary OpenRouter, or a take that already switched to the recorded
   // backup. Completed chunks are never regenerated.
   if (config.ttsTransport === "openrouter") return synthesizeWithOpenRouter(config, text);
@@ -1074,7 +1213,8 @@ async function recoverActualWordClips({
   const directory = path.join(outputDir, "recovery-diagnostic", "chunk-" + chunkNumber);
   await fs.mkdir(directory, { recursive: true });
   const byTime = (a, b) => a.startMs - b.startMs || a.endMs - b.endMs;
-  const blocks = timedBlocks(originalAnnotations, durationMs).sort(byTime);
+  const originalPassBlocks = timedBlocks(originalAnnotations, durationMs).sort(byTime);
+  const blocks = [...originalPassBlocks];
   const focusedTranscriptSources = [];
   // A focused provider pass can resolve repeated-phrase timing collisions in
   // the broad window transcripts. Use it only when the saved record explicitly
@@ -1112,8 +1252,14 @@ async function recoverActualWordClips({
   const whisperPromptFor = (hints, tokens = []) => {
     const code = whisperLanguageCode(hints[0]);
     if (code === "zh") {
-      const gapPhrase = Array.from(tokens.filter((t) => /\p{Script=Han}/u.test(t)).join(""), simplifiedHan).join("");
-      const vocab = [...new Set([gapPhrase, ...chunkMandarinPhrases].filter(Boolean))];
+      const gapHanzi = Array.from(tokens.filter((t) => /\p{Script=Han}/u.test(t)).join(""), simplifiedHan).join("");
+      const exactLenPhrases = gapHanzi
+        ? chunkMandarinPhrases.filter((p) => p.length === tokens.length && [...gapHanzi].every((ch) => p.includes(ch)))
+        : [];
+      const matchingPhrases = exactLenPhrases.length
+        ? exactLenPhrases
+        : (gapHanzi ? chunkMandarinPhrases.filter((p) => p.includes(gapHanzi) || [...gapHanzi].every((ch) => p.includes(ch))) : []);
+      const vocab = matchingPhrases.length ? matchingPhrases : (gapHanzi ? [gapHanzi] : chunkMandarinPhrases);
       return vocab.length ? `以下是普通话的句子：${vocab.join("，")}。` : "";
     }
     return tokens.join(" ");
@@ -1197,7 +1343,9 @@ async function recoverActualWordClips({
     const gapBlocks = [];
     const gapBlocksByHint = new Map();
     const gapBlockGroupsByHint = new Map();
-    const substitutionGroups = [];
+    const originalGapBlocks = originalPassBlocks.filter((b) =>
+      b.startMs >= gap.startMs - 40 && b.endMs <= gap.endMs + 40 && b.endMs - b.startMs >= 60);
+    const substitutionGroups = originalGapBlocks.length ? [originalGapBlocks] : [];
     const timedClipBlocks = (annotations, clipDurationMs, clipStartMs) =>
       timedBlocks(annotations, clipDurationMs).map((block) => ({
         ...block,
@@ -1455,6 +1603,7 @@ async function recoverActualWordClips({
                 return endMs - startMs >= 60 ? [{ ...b, startMs, endMs, clampedToVerifiedGap: true }] : [];
               });
             gapBlocks.push(...inside);
+            if (inside.length) substitutionGroups.push(inside);
             try {
               selected = selectRecoveredBlocks(gap.tokens, inside, { match });
               break;
@@ -1652,7 +1801,7 @@ assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(EPISODE_ID),id:
 const voiceProfile = await requireApprovedVoiceProfile(EPISODE_ID);
 if(voiceProfile.scope==="expert")await assertExpertMediaUnposted(PROJECT_ROOT,EPISODE_ID,languageFromCode(voiceProfile.locale));
 if (voiceProfile.scope==="expert" && PLATFORM) throw Error("Expert uses a single CTA-free take; no platform-specific voice");
-if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.provider === "openrouter-fish-audio" && (voiceProfile.scope === "expert" || voiceProfile.locale === "uz-UZ"))) {
+if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.provider === "openrouter-fish-audio" && (voiceProfile.scope === "expert" || ["ru-RU", "uz-UZ"].includes(voiceProfile.locale)))) {
   throw new Error("Faol ovoz profili Gemini API yoki ruxsat etilgan OpenRouter Fish Audio provayderiga mos emas.");
 }
 const targetReviewDir = PLATFORM
@@ -1735,7 +1884,7 @@ if(PLATFORM){
   if(!await hasCurrentImportedVoice(base,voiceProfile,{projectRoot:PROJECT_ROOT}))
     throw Error(PLATFORM+" review needs a verified original lesson voice and cues before any provider call or reuse.");
 }
-if (!RESUME_FOLDER_NAME && !CLI_OPTIONS.includes("--resume") &&
+if (!RESUME_FOLDER_NAME && !NEW_TAKE && !CLI_OPTIONS.includes("--resume") &&
     await hasCurrentImportedVoice(episode, voiceProfile, { projectRoot: PROJECT_ROOT })) {
   await new Promise((resolve) => process.stdout.write(
     "Matching imported voice and word-timed captions are intact; reusing the first take without TTS/STT calls.\n",
@@ -2475,7 +2624,9 @@ try {
               ...(await transcribeWithWhisper({
                 audioPath: transcriptionAudioPath,
                 language: whisperLanguageCode(voiceProfile.locale),
-                prompt: ttsChunks[index].text,
+                prompt: voiceProfile.locale === "uz-UZ"
+                  ? formatUzbekWhisperPrompt(ttsChunks[index].text)
+                  : ttsChunks[index].text,
                 dtw: true,
                 ffmpegRuntime,
               })),

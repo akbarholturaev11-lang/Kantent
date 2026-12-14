@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "cong-dao-route-20261216",
+  "language": "ru-RU",
+  "lessonTextHash": "e86a3396df0ae5ccc9720d4cc2cdb600a19358645fa94080d3583c5cac0b5a7d",
+  "cover": {
+    "kicker": "Направление движения",
+    "title": "КАК СКАЗАТЬ МАРШРУТ?",
+    "hanzi": [
+      "从",
+      "到"
+    ],
+    "mood": "sky",
+    "stage": {
+      "type": "route",
+      "from": {
+        "icon": "house",
+        "label": "家"
+      },
+      "to": {
+        "icon": "school",
+        "label": "学校"
+      },
+      "traveller": "crane"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Как",
+        "mood": "sky",
+        "headline": "От дома до школы?",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "house",
+            "label": "家 · дом"
+          },
+          "to": {
+            "icon": "school",
+            "label": "学校 · школа"
+          },
+          "traveller": "panda"
+        }
+      },
+      {
+        "cue": "Дом",
+        "mood": "blue",
+        "headline": "Старт и конечная точка",
+        "highlight": "Старт",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "house",
+              "label": "старт"
+            },
+            {
+              "icon": "go",
+              "label": "从 → 到"
+            },
+            {
+              "icon": "school",
+              "label": "конец"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "школа",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "конец",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "конец",
+              "mood": "proud"
+            }
+          ]
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "从",
+        "mood": "brand",
+        "headline": "从 — старт, 到 — конец",
+        "highlight": "从",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "从",
+            "label": "от · старт"
+          },
+          "right": {
+            "hanzi": "到",
+            "label": "до · конец"
+          },
+          "linked": false
+        },
+        "steps": [
+          {
+            "cue": "到",
+            "set": {
+              "linked": true
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "到",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Получается",
+        "mood": "green",
+        "headline": "从家到学校",
+        "highlight": "从家到学校",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "proud",
+              "text": "从家到学校",
+              "pinyin": "cóng jiā dào xuéxiào",
+              "sub": "от дома до школы"
+            }
+          ],
+          "count": 0,
+          "typing": true
+        },
+        "steps": [
+          {
+            "cue": "从家到学校",
+            "set": {
+              "count": 1,
+              "typing": false
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Теперь",
+        "mood": "warm",
+        "headline": "Меняем маршрут местами",
+        "highlight": "Меняем",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "school",
+              "label": "学校 · 从"
+            },
+            {
+              "icon": "run",
+              "label": "→"
+            },
+            {
+              "icon": "house",
+              "label": "家 · 到"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "Меняем",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "дома",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "дома",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Стрелка",
+        "mood": "green",
+        "headline": "Обратное направление",
+        "highlight": "Обратное",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "从学校到家",
+          "pinyin": "cóng xuéxiào dào jiā",
+          "accent": "从到",
+          "meaning": "от школы до дома"
+        },
+        "steps": [
+          {
+            "cue": "обратную",
+            "set": {
+              "state": "correct",
+              "meaningTone": "good"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "обратную",
+              "mood": "celebrate"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "purple",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "комментариях",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку",
+          "highlight": "ссылку",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "从"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "ссылку",
+              "set": {
+                "tiles": [
+                  "从",
+                  "到"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

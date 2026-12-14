@@ -292,3 +292,15 @@ test("OpenRouter STT sends one ISO-639-1 hint only when asked", async () => {
   assert.equal(bodies[0].language, "tg");
   assert.equal("language" in bodies[1], false);
 });
+
+test("OpenRouter Fish Audio TTS forwards optional non-1 speed and omits default speed", async () => {
+  const bodies = [];
+  const fetchImpl = async (_url, init) => {
+    bodies.push(JSON.parse(init.body));
+    return new Response(Buffer.alloc(8), { status: 200, headers: { "content-type": "audio/pcm; rate=24000; channels=1" } });
+  };
+  await synthesizeOpenRouterWav({ apiKey: "k", model: "fish-audio/s3-pro:free", voice: "v", text: "Salom", speed: 1.12, fetchImpl });
+  await synthesizeOpenRouterWav({ apiKey: "k", model: "fish-audio/s3-pro:free", voice: "v", text: "Salom", speed: 1, fetchImpl });
+  assert.equal(bodies[0].speed, 1.12);
+  assert.equal("speed" in bodies[1], false);
+});

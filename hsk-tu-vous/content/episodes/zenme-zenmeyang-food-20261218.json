@@ -13,8 +13,8 @@
     "#китайскийязык",
     "#HSK2"
   ],
-  "voiceProvider": "gemini-api",
-  "voiceProfileId": "ru-gemini-kore-v1",
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
   "learningFacts": [
     "В этих конструкциях 怎么 перед глаголом спрашивает о способе действия, а 怎么样 после темы — о состоянии или оценке."
   ],
@@ -42,10 +42,10 @@
     {
       "id": "hook",
       "kind": "hook",
-      "durationSec": 7,
-      "headline": "Оба — «как», но смысл разный",
-      "narration": "В меню два «как»: 怎么 — каким способом, 怎么样 — каково это.",
-      "screenCaption": "Оба — «как», но смысл разный",
+      "durationSec": 6,
+      "headline": "Рецепт или вкус?",
+      "narration": "В ресторане: рецепт или вкус? 怎么 — каким способом, 怎么样 — каково это.",
+      "screenCaption": "Рецепт или вкус?",
       "cards": [
         {
           "hanzi": "这个菜怎么做？",
@@ -99,9 +99,9 @@
     {
       "id": "answer",
       "kind": "answer",
-      "durationSec": 13,
+      "durationSec": 14,
       "headline": "Рецепт или мнение?",
-      "narration": "Хочешь рецепт? 这个菜怎么做？ Хочешь узнать мнение о блюде? 这个菜怎么样？",
+      "narration": "Хочешь рецепт? 这个菜怎么做？ А узнать мнение о блюде? 这个菜怎么样？",
       "screenCaption": "Рецепт или мнение?",
       "cards": [
         {
@@ -158,7 +158,7 @@
       "kind": "practice",
       "durationSec": 13,
       "headline": "Перенеси правило в жизнь",
-      "narration": "Спросить о способе учёбы: 你怎么学汉语？ А о впечатлении от урока: 你的汉语课怎么样？",
+      "narration": "Спросить о способе учёбы: 你怎么学汉语？ А узнать впечатление от урока: 你的汉语课怎么样？",
       "screenCaption": "Перенеси правило в жизнь",
       "cards": [
         {
@@ -218,7 +218,7 @@
     "id": "zenme-zenmeyang-food-20261218-ru-hook-v1",
     "formatId": "contrast",
     "discoveryFormatId": "textbook-vs-reality",
-    "hypothesis": "Контраст одинакового перевода и двух реальных вопросов помогает удержать внимание.",
+    "hypothesis": "Реальная ресторанная ситуация и контраст двух вопросов на первом экране; полезный ответ без задержки.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-13"
@@ -236,7 +236,7 @@
       "learnerGoal": "Спросить о рецепте или вкусе",
       "obstacle": "Одинаковый перевод слова «как»"
     },
-    "selectionReason": "Два вопроса в одном бытовом контексте показывают точное различие без ложного абсолютного правила.",
+    "selectionReason": "Реальная ресторанная ситуация и контраст двух вопросов на первом экране; полезный ответ без задержки.",
     "firstPayoff": {
       "sceneId": "hook",
       "cueText": "怎么样 — каково это"

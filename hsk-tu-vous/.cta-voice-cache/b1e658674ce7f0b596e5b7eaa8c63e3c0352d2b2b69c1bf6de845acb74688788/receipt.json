@@ -1,0 +1,15 @@
+{
+  "key": "b1e658674ce7f0b596e5b7eaa8c63e3c0352d2b2b69c1bf6de845acb74688788",
+  "audioSha256": "d9bc0765450fe236f27931627bf896c03d1ca093bce23aab648602124bed9424",
+  "wordsSha256": "f4cd9089418c54a12d7b93be85acacd5d0e81a3b6f35e5b8da5eb9875efa2aa9",
+  "captionsSha256": "ee8fdc8bb58041d54dfedaf44c1909eab4daf2dea73be03fae38ca979d649f0c",
+  "text": "Напиши „HSK“ в комментариях, и мы отправим тебе ссылку на приложение в личные сообщения!",
+  "locale": "ru-RU",
+  "profileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "transport": "openrouter",
+  "source": {
+    "episodeId": "mei-vs-bu-breakfast-20261214",
+    "startMs": 0,
+    "wavSha256": "d9bc0765450fe236f27931627bf896c03d1ca093bce23aab648602124bed9424"
+  }
+}

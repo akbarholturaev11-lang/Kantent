@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "ownerInstructionDate": "2026-10-28",
-  "actor": "Single scheduled ChatGPT HSK AI product-news agent; 3-day Telegram+Instagram+Facebook distribution, NO VIDEO",
+  "actor": "Single scheduled ChatGPT HSK AI product-news agent; 3-day static photo distribution to approved feeds only, NO VIDEO",
   "source": {
     "repository": "akbarholturaev11-lang/HSK-AI-Bot",
     "branch": "main",
@@ -27,8 +27,46 @@
         "tg": "tj"
       },
       "readback": "For each relevant locale fetch the exact production article before image generation or posting. Require HTTP 200 on the exact HTTPS official URL (no off-origin/other-page redirect), matching self canonical, HTML language, visible title, release date/version/platform/source evidence and reciprocal RU/UZ/TJ article alternates. Reject noindex, empty content, generic index/404, missing or mismatched release. If shared release evidence is invalid, skip all; if only a destination language article is unavailable, skip that destination. No raw GitHub link or homepage substitute after cutover.",
-      "caption": "Use one brief factual caption in the target language and append that language's canonical article URL. No link to English notes, no automatic Uzbek social destination. Use existing original 4:3 image/media/account gates unchanged.",
-      "dedupe": "Use stable release id plus existing source commit/release fingerprints, per exact account, pending/published history and prior receipts. Compare old pre-cutover posts for the same underlying release; correction or translation update never resets identity. Missing or ambiguous readback means no blind retry. Keep each destination independent.",
+      "caption": "Use one brief factual caption in the target language and append that language's canonical article URL. No link to English notes, Uzbek static news is limited to the approved Instagram UZ feed. Preserve the official installation link for the one-time Play priority alongside the article. Use existing original 4:3 image/media/account gates unchanged.",
+      "dedupe": "Use stable release id plus existing source commit/release fingerprints, per exact account, pending/published history and prior receipts. Compare old pre-cutover posts for the same underlying release; correction or translation update never resets identity. Missing or ambiguous readback means no blind retry. Keep each destination independent. For a matching (releaseId, accountId) in priorPublications, skip that destination: published before the article is still published. A missing receipt is not authorization: check provider and native pending/published history first; if uncertain, skip.",
+      "priorPublications": [
+        {
+          "releaseId": "hsk-ai-google-play-first-public-release-66",
+          "accountId": "6ae1661bf80a20df8f31158e",
+          "publishedAt": "2026-12-10T14:08:59.816Z",
+          "postUrl": "https://t.me/hskaiapp/40"
+        },
+        {
+          "releaseId": "hsk-ai-google-play-first-public-release-66",
+          "accountId": "6a411e989d9472faae10a430",
+          "publishedAt": "2026-12-10T14:08:41.178Z",
+          "postUrl": "https://www.instagram.com/p/DgxVUELAuhW/"
+        },
+        {
+          "releaseId": "hsk-ai-google-play-first-public-release-66",
+          "accountId": "6ae0f16205fd6f5357f8503d",
+          "publishedAt": "2026-12-10T14:09:46.116Z",
+          "postUrl": "https://www.instagram.com/p/DgxVcsTCjA4/"
+        },
+        {
+          "releaseId": "hsk-ai-google-play-first-public-release-66",
+          "accountId": "6b1a511951d03445f9fe0cc4",
+          "publishedAt": "2026-12-10T14:18:26.091Z",
+          "postUrl": "https://www.instagram.com/p/DgxWcb_DsEY/"
+        },
+        {
+          "releaseId": "hsk-ai-google-play-first-public-release-66",
+          "accountId": "6ae161de384955d3b3ff194b",
+          "publishedAt": "2026-12-10T14:09:09.241Z",
+          "postUrl": "https://www.facebook.com/1159152280609531_122125181175319062"
+        },
+        {
+          "releaseId": "hsk-ai-google-play-first-public-release-66",
+          "accountId": "6b0e4c4607c1f06a91c319ed",
+          "publishedAt": "2026-12-10T14:08:55.358Z",
+          "postUrl": "https://www.threads.com/@hskai.app/post/DgxVXNqjDxN"
+        }
+      ],
       "failure": "After cutover, fail closed for unavailable site/article/catalog or unverifiable facts, never revert to commit-only publication automatically. Report blocker. No extra agent, schedule, CMS, paid service, new target or actual publish during integration QA."
     }
   },
@@ -50,13 +88,13 @@
     "publisher": "scheduled ChatGPT agent, not GitHub Actions (avoid duplicates)",
     "automationId": "6ae1893b53a08191803177bea34d82b5",
     "startLocalTime": "18:00",
-    "clockTimeNote": "Live saved-task readback on 2026-12-12 confirms the existing three-day schedule at 18:00 Asia/Shanghai and next occurrence 2026-12-13T18:00:00+08:00. Original 09:00 intent is historical. This file does not run or reschedule the external task.",
+    "clockTimeNote": "The saved task governs the actual schedule. This file does not run or reschedule the external task.",
     "recurrence": "FREQ=DAILY;INTERVAL=3",
     "activation": {
-      "verifiedDate": "2026-12-12",
-      "verifiedThrough": "Read-only ChatGPT Scheduled Tasks peek of exact automation ID",
+      "verifiedDate": "2026-12-14",
+      "verifiedThrough": "Read-only task definition of exact automation ID",
       "wasEnabled": true,
-      "note": "Enabled at readback. Latest recorded run completed 2026-12-10; next scheduled occurrence 2026-12-13 18:00 Asia/Shanghai. Completed run status is not proof of posts. No schedule or prompt update performed."
+      "note": "Enabled at readback. Last run Dec 13; next scheduled occurrence Dec 16 at 18:00 Asia/Shanghai. Neither state nor schedule is proof of post delivery."
     }
   },
   "output": {
@@ -166,13 +204,13 @@
       }
     },
     "noApprovalNeeded": true,
-    "publication": "Automatically publish verified news to Telegram TJ, Instagram RU, Instagram TJ and Facebook TJ as separate image+localized caption Feed posts. No stories/reels/video. No publication without independent media/account checks."
+    "publication": "Verified image and localized caption only to the intersection of socialNewsDistribution (including existingTelegram), newsPhotoDestinations and the saved task. Validate every destination independently. No Stories, Reels or video."
   },
   "safety": {
     "deduplication": "Check the prior 72h product-news fingerprint on EACH target independently; do not post duplicates or retry after ambiguous Zernio responses without remote readback.",
     "emptyWindow": "Skip; report no verified updates",
     "missingPhotoOrAccount": "If no genuine image bytes, immutable public validated media URL or exact active connected social account for a target, skip that target and report blocker; never substitute a video or unrelated image.",
-    "readback": "Individually verify Zernio post status, target account, language, image URL and link for Telegram, Instagram RU, Instagram TJ and Facebook TJ; report per-account success/skip/failure.",
+    "readback": "Individually verify Zernio post status, target account, language, image URL and link for each authorized feed. Report per-account success/skip/failure.",
     "noSecretsInText": true,
     "publicationProof": "An enabled schedule is not proof of a published Telegram post; verify each actual Zernio post."
   },
@@ -264,12 +302,12 @@
       "missingBytes": "If generated image bytes or valid HTTPS hosting cannot be obtained, DO NOT publish text-only or substitute unrelated assets; report blocker, do not invent public URL."
     },
     "deliveryPolicy": {
-      "preflight": "For each of seven destinations independently verify exact Zernio connection, account ID, username and active status; match canonical account map and correct language. Never use the RU API key for TJ and keep Russian Facebook HSK AI separate from Tajik Facebook Akbarholturaev.",
+      "preflight": "For each of seven destinations independently verify exact Zernio connection, account ID, username and active status; match canonical account map and correct language. Never use the RU API key for TJ and keep Russian Facebook HSK AI separate from Tajik Facebook Akbarholturaev. Require healthy status as well as permission to post. A disconnected account or provider security challenge blocks that destination even when scopes still appear granted.",
       "validate": "Use each connection's Zernio media validation and content validation, and separately verify post type is Feed photo (not story/reel). Validate format before auto-post.",
       "dedupe": "Inspect published and pending posts PER ACCOUNT for the same source product-news fingerprints/commit SHAs. A prior Telegram post must not block a yet-unpublished Instagram photo, and vice versa. NEVER blindly retry ambiguous results. Enforce source.websiteFirst.dedupe across the pre-cutover history and stable release IDs.",
       "partialFailure": "Process target independently: one failure must not cause reposting to successful targets. Preserve receipts and report which channel succeeded, failed or skipped; retries only for unposted targets after fresh readback.",
       "readback": "For every destination verify Zernio returned published status, exact platform and account ID, media image and post URL if available. Do not report success for scheduled/draft/publishing as though posted.",
-      "ownerApproval": "Owner explicitly authorized these factual static photo-news posts to the specified accounts without per-post approval. Video publishing remains manual and outside this task."
+      "ownerApproval": "This static news authorization does not modify or inherit any video permissions."
     },
     "expandedOwnerAuthorization": {
       "date": "2026-12-10",

@@ -15,6 +15,7 @@ import { exactCaptionFromPostPreview, requestEnv } from "./zernio-approved-publi
 import { zernioTargetAccount } from "./video-credentials.mjs";
 import {withLanguage, configuredLanguages, languageFromCode} from "./language-context.mjs";
 import {readCtaLab} from "./cta-lab.mjs";
+import {sharedPrivateMessageProductionEnabled} from "./platform-cta.mjs";
 import {requirePlatformPackage,assertSharedPrivateMessageDispatchApproval} from "./platform-exports.mjs";
 import {reviewDir as canonicalReviewDir} from "./lib.mjs";
 import { LEDGER_PATH, syncPublicationLedger,summarizeLocalPublications } from "./publication-ledger.mjs";
@@ -165,14 +166,16 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
     if(episode.contentIdentity?.type!=="expert"||episode.contentIdentity.id!==episode.id)throw Error("Invalid Expert content identity");
   }
   const platformStatus = status.platformPackages?.[platform];
+  const noCtaThreads = platform === "threads" && platformStatus?.threadsNoVideoCta === true;
+  const platformNoCta = ctaFree || noCtaThreads;
   if (!platformStatus || platformStatus.platform !== platform ||
       !isSha256(platformStatus.videoSha256) || !isSha256(platformStatus.contentHash) ||
-      (!ctaFree && (typeof platformStatus.ctaExperimentId !== "string" || !platformStatus.ctaExperimentId)))
+      (!platformNoCta && (typeof platformStatus.ctaExperimentId !== "string" || !platformStatus.ctaExperimentId)))
     throw Error("The selected language/platform does not have a registered rendered MP4 and CTA package.");
   if(!ctaFree&&["instagram","facebook"].includes(platform)){
     await withLanguage(language,async()=>{
       const lab=await readCtaLab();
-      if(platformStatus.sharedMediaOwner||lab.platformVariants.instagram.reviewVariant?.productionEnabled===true){
+      if(platformStatus.sharedMediaOwner||sharedPrivateMessageProductionEnabled(lab,episode)){
         if(path.resolve(canonicalReviewDir(episode.id))!==reviewDir)throw Error("Shared private-message dispatch requires the canonical root review");
         await requirePlatformPackage(episode,status,platform,{lab,requireCover:true});
       }
@@ -190,7 +193,13 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   if (platformEpisode.id !== episode.id || localPackageLanguage(platformEpisode) !== language ||
       platformEpisode.contentIdentity?.language !== language ||
       localEpisodeHash(platformEpisode) !== platformStatus.contentHash ||
-      (ctaFree?((expert?platformEpisode.kind!=="expert":platformEpisode.endingPolicy!=="no-cta")||platformEpisode.ctaExperiment!==undefined||localEpisodeHash(episode)!==platformStatus.contentHash||platformStatus.endingPolicy!=="no-cta") : platformEpisode.ctaExperiment?.id !== platformStatus.ctaExperimentId))
+      (noCtaThreads
+        ? (platformEpisode.endingPolicy !== "no-cta" || platformEpisode.threadsNoVideoCta !== true ||
+           platformEpisode.ctaExperiment !== undefined || platformStatus.endingPolicy !== "no-cta" ||
+           platformStatus.baseContentHash !== localEpisodeHash(episode))
+        : ctaFree
+          ? ((expert?platformEpisode.kind!=="expert":platformEpisode.endingPolicy!=="no-cta")||platformEpisode.ctaExperiment!==undefined||localEpisodeHash(episode)!==platformStatus.contentHash||platformStatus.endingPolicy!=="no-cta")
+          : platformEpisode.ctaExperiment?.id !== platformStatus.ctaExperimentId))
     throw Error("Platform episode, language, content hash and registered CTA do not match the review package.");
   if (videoBytes.length < 8_000 || videoBytes.length > MAX_LOCAL_VIDEO_BYTES ||
       sha256(videoBytes) !== platformStatus.videoSha256)

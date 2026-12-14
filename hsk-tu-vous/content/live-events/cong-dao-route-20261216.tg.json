@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "cong-dao-route-20261216",
+  "language": "tg-TJ",
+  "lessonTextHash": "39e8ae82fba1481042c5ceeafe8690f634b8a27ac85305f6885dd8cb0f1cf21d",
+  "cover": {
+    "kicker": "Самти роҳ дар чинӣ",
+    "title": "РОҲРО БА ЧИНӢ ГӮЙ",
+    "hanzi": [
+      "从",
+      "到"
+    ],
+    "mood": "sky",
+    "stage": {
+      "type": "route",
+      "from": {
+        "icon": "house",
+        "label": "家"
+      },
+      "to": {
+        "icon": "school",
+        "label": "学校"
+      },
+      "traveller": "crane"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Ба",
+        "mood": "sky",
+        "headline": "Аз хона то мактаб?",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "house",
+            "label": "家 · хона"
+          },
+          "to": {
+            "icon": "school",
+            "label": "学校 · мактаб"
+          },
+          "traveller": "panda"
+        }
+      },
+      {
+        "cue": "Хона",
+        "mood": "blue",
+        "headline": "Оғоз ва анҷоми роҳ",
+        "highlight": "Оғоз",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "house",
+              "label": "оғоз"
+            },
+            {
+              "icon": "go",
+              "label": "从 → 到"
+            },
+            {
+              "icon": "school",
+              "label": "анҷом"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "мактаб",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "анҷом",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "анҷом",
+              "mood": "proud"
+            }
+          ]
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "从",
+        "mood": "brand",
+        "headline": "从 — оғоз, 到 — анҷом",
+        "highlight": "从",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "从",
+            "label": "аз · оғоз"
+          },
+          "right": {
+            "hanzi": "到",
+            "label": "то · анҷом"
+          },
+          "linked": false
+        },
+        "steps": [
+          {
+            "cue": "到",
+            "set": {
+              "linked": true
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "到",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Ҳамин",
+        "mood": "green",
+        "headline": "从家到学校",
+        "highlight": "从家到学校",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "proud",
+              "text": "从家到学校",
+              "pinyin": "cóng jiā dào xuéxiào",
+              "sub": "аз хона то мактаб"
+            }
+          ],
+          "count": 0,
+          "typing": true
+        },
+        "steps": [
+          {
+            "cue": "从家到学校",
+            "set": {
+              "count": 1,
+              "typing": false
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Акнун",
+        "mood": "warm",
+        "headline": "Ҷойҳоро иваз мекунем",
+        "highlight": "иваз",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "school",
+              "label": "学校 · 从"
+            },
+            {
+              "icon": "run",
+              "label": "→"
+            },
+            {
+              "icon": "house",
+              "label": "家 · 到"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "Ҷойҳоро",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "хона",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "хона",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Самти",
+        "mood": "green",
+        "headline": "Самти баръакс",
+        "highlight": "баръакс",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "从学校到家",
+          "pinyin": "cóng xuéxiào dào jiā",
+          "accent": "从到",
+          "meaning": "аз мактаб то хона"
+        },
+        "steps": [
+          {
+            "cue": "баръакс",
+            "set": {
+              "state": "correct",
+              "meaningTone": "good"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "баръакс",
+              "mood": "celebrate"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "events": [
+        {
+          "cue": "Дар",
+          "mood": "purple",
+          "headline": "Дар комментария «HSK» навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "навис",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "навис",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "ссылкаро",
+          "mood": "brand",
+          "headline": "Ссылкаро мефиристам",
+          "highlight": "Ссылкаро",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "从"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "мефиристам",
+              "set": {
+                "tiles": [
+                  "从",
+                  "到"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

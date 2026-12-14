@@ -99,21 +99,20 @@
         "continuityKey": "dictionary-search-menu",
         "cueText": "pinyin orqali qidiring",
         "backgroundToken": "foreground",
-        "assetPath": "public/promo-captures/hsk-dictionary-20261126.png",
-        "screenImage": "promo-captures/hsk-dictionary-20261126.png",
+        "assetPath": "public/promo-captures/uz/hsk-dictionary-20261213.png",
+        "screenImage": "promo-captures/uz/hsk-dictionary-20261213.png",
         "provenance": "genuine-product-capture",
-        "uiLanguage": "ru-RU",
-        "sourceUiLanguage": "ru-RU",
+        "uiLanguage": "uz-UZ",
+        "sourceUiLanguage": "uz-UZ",
         "languageNeutralCrop": false,
         "crop": {
-          "x": 40,
-          "y": 420,
-          "width": 1090,
-          "height": 1450,
-          "sourceWidth": 1179,
-          "sourceHeight": 2556
-        },
-        "limitations": "BLOCKED for UZ media: inspected exact hsk-dictionary-20261126.png (Git blob ee8e36e14e540db10439496d9949cc332d65a9f3) contains Russian title, search text and translations in the proposed crop. Replace with a genuine current Uzbek dictionary capture, confirm visible search/result and privacy, update both promo beats and corresponding live-event screen crops, then remove this limitation. Do not fake the interface."
+          "x": 0,
+          "y": 0,
+          "width": 472,
+          "height": 960,
+          "sourceWidth": 472,
+          "sourceHeight": 1024
+        }
       },
       "claimIds": [
         "dictionary-search"
@@ -130,21 +129,20 @@
         "continuityKey": "dictionary-search-menu",
         "cueText": "Bir qatorda",
         "backgroundToken": "foreground",
-        "assetPath": "public/promo-captures/hsk-dictionary-20261126.png",
-        "screenImage": "promo-captures/hsk-dictionary-20261126.png",
+        "assetPath": "public/promo-captures/uz/hsk-dictionary-20261213.png",
+        "screenImage": "promo-captures/uz/hsk-dictionary-20261213.png",
         "provenance": "genuine-product-capture",
-        "uiLanguage": "ru-RU",
-        "sourceUiLanguage": "ru-RU",
+        "uiLanguage": "uz-UZ",
+        "sourceUiLanguage": "uz-UZ",
         "languageNeutralCrop": false,
         "crop": {
-          "x": 40,
-          "y": 420,
-          "width": 1090,
-          "height": 1450,
-          "sourceWidth": 1179,
-          "sourceHeight": 2556
-        },
-        "limitations": "BLOCKED for UZ media: inspected exact hsk-dictionary-20261126.png (Git blob ee8e36e14e540db10439496d9949cc332d65a9f3) contains Russian title, search text and translations in the proposed crop. Replace with a genuine current Uzbek dictionary capture, confirm visible search/result and privacy, update both promo beats and corresponding live-event screen crops, then remove this limitation. Do not fake the interface."
+          "x": 12,
+          "y": 155,
+          "width": 448,
+          "height": 600,
+          "sourceWidth": 472,
+          "sourceHeight": 1024
+        }
       },
       "claimIds": [
         "dictionary-result-rows"

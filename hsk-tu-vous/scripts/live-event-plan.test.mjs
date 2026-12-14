@@ -273,3 +273,25 @@ test("owner cover rule: every active format (lesson, series-part, advertisement,
   plan.cover.stage = {type: "phone", screen: "promo-captures/uz/dictionary.png"};
   assert.ok(validateLiveEventSource(episode, plan, policy).some(e => /cover: UI capture language mismatch/.test(e)));
 });
+
+test("joined 2-word opening span starting <=400ms before scene start moves cleanly to that scene", () => {
+  const {episode, cueTimeline, plan} = fixture();
+  const ep = structuredClone(episode);
+  const ct = structuredClone(cueTimeline);
+  const pl = structuredClone(plan);
+  ep.scenes[1].narration = "HSK AI показывает ответ.";
+  pl.scenes.next[0].cue = "HSK";
+  pl.scenes.next[0].steps[0].cue = "ответ";
+  ct.wordCues = [
+    ...ct.wordCues.filter((w) => w.startMs < ct.scenes[1].startMs),
+    {text: "HSK", startMs: ct.scenes[1].startMs - 30, endMs: ct.scenes[1].startMs + 250},
+    {text: "AI", startMs: ct.scenes[1].startMs - 30, endMs: ct.scenes[1].startMs + 250},
+    {text: "показывает", startMs: ct.scenes[1].startMs + 250, endMs: ct.scenes[1].startMs + 900},
+    {text: "ответ", startMs: ct.scenes[1].startMs + 900, endMs: ct.scenes[1].endMs - 100},
+    ...ct.wordCues.filter((w) => w.startMs >= ct.scenes[2].startMs),
+  ];
+  pl.lessonTextHash = lessonTextHash(ep);
+  const compiled = compile({episode: ep, cueTimeline: ct, plan: pl});
+  assert.equal(compiled.scenes[1].events.length, 1);
+  assert.equal(compiled.scenes[1].events[0].cueFrame, Math.round((ct.scenes[1].startMs - 30) * 30 / 1000));
+});

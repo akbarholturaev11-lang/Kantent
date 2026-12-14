@@ -31,7 +31,16 @@ export function seriesPartEndLine(lab, part) {
   return line.replace("{part}", String(part));
 }
 
-/** Episodes that end without any CTA: Expert, and serial parts under the owner's no-CTA rule. */
+/** Owner rule 2026-12-13: lessons and ads from effectiveFromDate share one "HSK" comment CTA on IG/YT/TT/FB, while Threads carries no video CTA. */
+export function unifiedCommentCtaRule(lab, { contentType, date } = {}) {
+  const rule = lab?.contentTypeEndings?.unifiedCommentCta;
+  if (!rule || rule.status !== "approved" || rule.ownerApprovedWording !== true) return null;
+  if (!Array.isArray(rule.appliesToContentTypes) || !rule.appliesToContentTypes.includes(contentType)) return null;
+  if (!ISO_DATE.test(rule.effectiveFromDate ?? "") || !ISO_DATE.test(date ?? "") || date < rule.effectiveFromDate) return null;
+  return rule;
+}
+
+/** Episodes that end without any CTA: Expert, serial parts under the owner's no-CTA rule, and Threads under unifiedCommentCta. */
 export function ctaFreeEpisode(episode) {
   return episode?.kind === "expert" || episode?.endingPolicy === "no-cta";
 }
@@ -71,6 +80,32 @@ export function validateCtaEndings(lab) {
     }
     if (kind === "series-next-part" && !Number.isSafeInteger(ending.forNextPart)) errors.push(`${where} must name the part number its copy promises`);
   }
+  const unified = config?.unifiedCommentCta;
+  if (unified !== undefined) {
+    const where = "contentTypeEndings.unifiedCommentCta";
+    if (!unified || typeof unified !== "object") errors.push(`${where} must be an object`);
+    else {
+      if (unified.status !== "approved" || unified.ownerApprovedWording !== true) errors.push(`${where} needs the owner's approved wording`);
+      if (!ISO_DATE.test(unified.effectiveFromDate ?? "")) errors.push(`${where}.effectiveFromDate must be YYYY-MM-DD`);
+      if (!isText(unified.copy) || !isText(unified.keyword) || !/^[a-z][a-z0-9-]{2,63}$/.test(unified.formatId ?? ""))
+        errors.push(`${where} needs copy, keyword, and formatId`);
+      if (!Array.isArray(unified.appliesToContentTypes) || !unified.appliesToContentTypes.length)
+        errors.push(`${where}.appliesToContentTypes is required`);
+      if (!Array.isArray(unified.commentPlatforms) || !["instagram", "youtube", "tiktok", "facebook"].every((p) => unified.commentPlatforms.includes(p)))
+        errors.push(`${where}.commentPlatforms must cover instagram, youtube, tiktok, facebook`);
+      if (unified.threadsPostUrl !== "https://hskai.app/download" || !isText(unified.threadsPostDescriptionLine) ||
+          !unified.threadsPostDescriptionLine.includes(unified.threadsPostUrl))
+        errors.push(`${where} needs the HSK AI download URL and description line for Threads`);
+      const template = unified.sceneTemplate;
+      if (!template || template.kind !== "cta" || template.id !== "cta" || !Array.isArray(template.visualBeats) ||
+          !template.visualBeats.length || !isText(template.headline) || !isText(template.screenCaption) ||
+          !isText(template.editPlan) || "narration" in template || "cta" in template || "ctaExperiment" in template)
+        errors.push(`${where} needs a cue-linked CTA sceneTemplate without duplicated narration`);
+      for (const beat of template?.visualBeats ?? [])
+        if (!isText(beat.syncCueText) || !unified.copy?.includes(beat.syncCueText))
+          errors.push(`${where}: cue "${beat.syncCueText}" is not in the spoken copy`);
+    }
+  }
   return errors;
 }
 
@@ -85,6 +120,7 @@ export function ctaEndingByKind(lab, kind) {
  */
 export function ctaEndingFor(lab, { contentType = "lesson", series, date } = {}) {
   if (!contentType || contentType === "lesson") return null;
+  if (unifiedCommentCtaRule(lab, { contentType, date })) return null;
   // Earlier items keep the CTA they were prepared and registered with.
   const from = lab?.contentTypeEndings?.effectiveFromDate;
   if (date && from && date < from) return null;

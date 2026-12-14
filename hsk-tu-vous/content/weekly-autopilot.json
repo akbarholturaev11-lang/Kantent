@@ -11,17 +11,22 @@
     "agentName": "Hafta Rejachisi",
     "runner": "scheduled task on the owner's Mac (owner choice 2026-11-17: keys, VPN and Remotion are local)",
     "taskName": "hsk-hafta-rejachisi",
-    "coversWeek": "the next Monday through Sunday in calendar.json primary items, every primary content type, every default production language; Expert is separate and not covered by standing approval"
+    "languages": [
+      "ru",
+      "tg",
+      "uz"
+    ],
+    "coversWeek": "the next Monday through Sunday in calendar.json primary items, every primary content type, every active autopilot language (ru, tg, uz); Expert is separate and not covered by standing approval"
   },
   "approval": {
     "standingOwnerApproval": true,
     "independentLanguages": true,
-    "scope": "Only videos produced by this weekly run that pass every automated gate below. Each configured language (RU, TG) completes and is scheduled independently on its own date so one language's STT/quota block never stops the other. The run records the owner's standing approval with the exact video, cover and post hashes it published; it never covers a manual or Expert route.",
+    "scope": "Only videos produced by this weekly run that pass every automated gate below. Each active autopilot language (RU, TG, UZ) completes and is scheduled independently on its own date so one language's STT/quota block never stops the others. The run records the owner's standing approval with the exact video, cover and post hashes it published; it never covers a manual or Expert route.",
     "requiredGates": [
       "complete source draft in each target language (content:buffer), with frozen Discovery family for new lessons, CTA-free open-question ending on series-part from 2026-12-07, or stored arm of an applicable non-Discovery experiment (content:experiments -- --check)",
-      "active live-event motion (from visual-system.json#liveEventMotion.effectiveFromDate across all formats): content/live-events/<id>.<ru|tg>.json authored (per-word live events, cta events for lessons/ads, minimalist 1-line hook cover with Chinese focus, story stage and cast), detail gate passed (detailAudit by the producing agent: every frame shows its scenario's own detail, missing components built first; EDITING_SPEC.md#live-event-motion item 12), live-event-check --lang <ru|tg> --stills passed and visually verified inside safe band (historical pre-live-event items only: lesson-art frames + content:art:review + meaning-visual-check --strict)",
+      "active live-event motion (from visual-system.json#liveEventMotion.effectiveFromDate across all formats): content/live-events/<id>.<ru|tg|uz>.json authored (per-word live events, cta events for lessons/ads, minimalist 1-line hook cover with Chinese focus, story stage and cast), detail gate passed (detailAudit by the producing agent: every frame shows its scenario's own detail, missing components built first; EDITING_SPEC.md#live-event-motion item 12), live-event-check --lang <ru|tg|uz> --stills passed and visually verified inside safe band (historical pre-live-event items only: lesson-art frames + content:art:review + meaning-visual-check --strict)",
       "CTA rule applied: series-part from 2026-12-07 keeps endingPolicy no-cta with postDescriptionFirstLine on all platforms; lessons/ads keep registered CTA, live-event CTA frames (incl. YouTube «сюда ×3»), shared IG/FB lesson private-message approval intent (shared-approval-intent) and verified kept .cta-voice-cache audio where matching",
-      "verified voice & exact-token word timestamps (never guessed; never regenerate saved audio): primary RU prioritizes free local whisper-cli STT (Gemini STT fallback), TG uses Gemini Transcribe; Expert RU uses approved free OpenRouter Fish Audio outside standing approval while TJ Expert stays paused",
+      "verified voice & exact-token word timestamps (never guessed; never regenerate saved audio): primary RU and UZ use approved free OpenRouter Fish Audio from content/voice-profile.json and content/locales/uz/voice-profile.json with local whisper-cli STT prioritized/required, TG uses Gemini Transcribe; Expert RU and UZ use approved free OpenRouter Fish Audio from content/expert-voice-profile.json and content/locales/uz/expert-voice-profile.json outside standing approval while TJ Expert stays paused",
       "cue timeline, render gates and (for pro-motion) node scripts/mix-check.mjs pass",
       "the agent looked at cue/event stills and decoded cue frames of every final MP4 (EDITING_SPEC.md#review-before-delivery)",
       "exact localized cover.jpg follows minimalist 1-line hook + Chinese pills + stage + reaction cast (EDITING_SPEC.md#video-cover), reviewed at phone and profile-grid crops, SHA-256 included in approved post JSON; report cover delivery separately from platform-visible verification"
@@ -50,7 +55,7 @@
     "sttByLocale": {
       "ru-RU": "whisper-cli local STT prioritized (zero API cost/quota); Gemini Transcribe fallback only if local Whisper is unavailable",
       "tg-TJ": "Gemini Transcribe (gemini-3.5-transcribe); OpenRouter backup on 429/5xx, then wait for Gemini reset on the same saved audio",
-      "uz-UZ": "Local Whisper STT only; stop before free TTS if Whisper is unavailable, preserve the saved take, no implicit paid fallback. UZ stays outside default production until actual sample and publication acceptance."
+      "uz-UZ": "Local Whisper STT only; stop before free TTS if Whisper is unavailable, preserve the saved take, no implicit paid fallback. Owner enabled Hafta Rejachisi (weeklyStandingApproval) for verified UZ Instagram/TikTok (@hskai.uz) on 2026-12-13 after full Anvarjon approval and 3-format QA."
     },
     "rateLimits": "Owner 2026-11-17 / 2026-12-07: primary RU STT runs free locally on whisper-cli; for Gemini TTS or Tajik STT when Gemini free-tier quota is exhausted (HTTP 429), switch to the approved OpenRouter transport (HSK_AI_OPENROUTER_FALLBACK_ENABLED=true + OPENROUTER_API_KEY; the voice script does this itself) on the SAME saved speech. Only if OpenRouter also cannot verify the words, wait for the Gemini quota reset and --resume the kept take. Never rotate Google keys, never mix TTS providers inside a saved take, never accept unverified words.",
     "paidCaps": {
@@ -109,12 +114,19 @@
         "active": false,
         "status": "paused",
         "reason": "Paused pending owner-selected Tajik Expert voice in content/locales/tg/expert-voice-profile.json"
+      },
+      "uz": {
+        "active": true,
+        "provider": "openrouter-fish-audio",
+        "ttsModel": "fish-audio/s3-pro:free",
+        "stt": "whisper-local",
+        "note": "Approved voice in content/locales/uz/expert-voice-profile.json; explicit/manual exact-preview preparation active while defaultProductionLanguages keeps ru and tg."
       }
     },
     "creativeRules": [
-      "Author or verify content/live-events/<id>.ru.json and minimalist 1-line hook cover matching EDITING_SPEC.md#video-cover before paid voice/render",
+      "Author or verify content/live-events/<id>.<ru|uz>.json and minimalist 1-line hook cover matching EDITING_SPEC.md#video-cover before free/paid voice/render",
       "Keep CTA-free (endingPolicy: no-cta)",
-      "Prepare RU preview only via prepare_expert_video / content:make -- expert --language ru; never auto-approve or auto-schedule under standingOwnerApproval"
+      "Prepare RU and UZ previews in preview-required mode via prepare_expert_video / content:make -- expert --language ru|uz; never auto-approve or auto-schedule under standingOwnerApproval"
     ],
     "secondaryDuplicates": "Run node scripts/weekly-autopilot.mjs expert-duplicates only after verified actual primary publication readback"
   }

@@ -124,7 +124,7 @@ const ChatStage: React.FC<{s: StageInput}> = ({s}) => {
           borderBottomLeftRadius: right ? 48 : 14, borderBottomRightRadius: right ? 14 : 48, background: bubbleBg,
           border: right || isLight(mood) ? "none" : `2px solid ${m.line}`, boxShadow: "0 20px 50px rgba(0,0,0,.25)"}}>
           {shown ? <>
-            <div style={hanziStyle(118, color)}>{msg.text}</div>
+            <div style={hanziStyle(Math.min(118, Math.floor((s.w - 284) / Math.max(1, Array.from(String(msg.text ?? "")).reduce((n, ch) => n + (PUNCT.test(ch) ? .5 : 1), 0)))), color)}>{msg.text}</div>
             {msg.pinyin && <div style={{fontFamily: FONT, fontSize: 46, fontWeight: 600, color: right ? "rgba(255,255,255,.85)" : m.muted, marginTop: 14}}>{msg.pinyin}</div>}
             {msg.sub && <div style={{fontFamily: FONT, fontSize: 40, fontWeight: 600, color: right ? "rgba(255,255,255,.85)" : m.muted, marginTop: 8}}>{msg.sub}</div>}
           </> : <div style={{display: "flex", gap: 16}}>{[0, 1, 2].map((k) =>
@@ -162,7 +162,9 @@ const AudioStage: React.FC<{s: StageInput}> = ({s}) => {
       <div style={{position: "absolute", left: 240, top: 66, right: 40}}>
         <div style={{display: "flex", alignItems: "center", gap: 18}}>
           {props.icon && <MeaningIcon kind={props.icon} age={f - from} size={70} tint={m.ink}/>}
-          <div style={{fontFamily: props.labelHanzi ? HANZI_FONT : FONT, fontWeight: 800, fontSize: 60, color: m.ink, whiteSpace: "nowrap"}}>{props.label ?? ""}</div>
+          <div style={{fontFamily: props.labelHanzi ? HANZI_FONT : FONT, fontWeight: 800,
+            fontSize: Math.min(60, Math.floor((cardW - (props.icon ? 310 : 230)) / Math.max(6, Array.from(String(props.label ?? "")).length * 0.56))),
+            color: m.ink, whiteSpace: "nowrap"}}>{props.label ?? ""}</div>
         </div>
         <div style={{fontFamily: FONT, fontWeight: 600, fontSize: 38, color: m.muted, marginTop: 10}}>
           {`0:${String(Math.max(0, Math.floor(playAge / 30))).length < 2 ? "0" : ""}${Math.max(0, Math.floor(playAge / 30))}`}</div>

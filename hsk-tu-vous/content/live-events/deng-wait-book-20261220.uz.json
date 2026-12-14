@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "deng-wait-book-20261220",
+  "language": "uz-UZ",
+  "lessonTextHash": "8f8d75cfb338b071e67476613601002c7c23c688f169279349be0ad4e6081a1a",
+  "cover": {
+    "kicker": "Mini-seriya · 2-qism / 2",
+    "title": "PANDA ULGURADIMI?",
+    "hanzi": [
+      "等我一下"
+    ],
+    "mood": "green",
+    "stage": {
+      "type": "object",
+      "kind": "book",
+      "label": "2 / 2"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "proud"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Avtobus",
+        "mood": "red",
+        "headline": "Avtobus keldi!",
+        "highlight": "Avtobus",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "left",
+              "mood": "wrong"
+            },
+            {
+              "id": "panda",
+              "slot": "right",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "sign",
+            "train"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "yaqinlashyapti",
+            "set": {
+              "marks": {
+                "left": "!"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "paketda",
+        "mood": "dark",
+        "headline": "Paketda sovg‘a emas!",
+        "highlight": "sovg‘a",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "gift",
+          "state": "missing",
+          "label": "Sovg‘a emas!"
+        },
+        "steps": [
+          {
+            "cue": "sovg‘a",
+            "set": {
+              "state": "missing-x",
+              "labelTone": "bad"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      },
+      {
+        "cue": "daftar",
+        "mood": "red",
+        "headline": "Sovg‘a o‘rniga daftar",
+        "highlight": "daftar",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ]
+        }
+      },
+      {
+        "cue": "等我一下",
+        "mood": "warm",
+        "headline": "等我一下 — meni kutib tur!",
+        "highlight": "meni",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "等我一下！",
+          "pinyin": "děng wǒ yíxià!",
+          "accent": "我",
+          "meaning": "Meni biroz kutib tur!"
+        },
+        "steps": [
+          {
+            "cue": "kutib",
+            "set": {
+              "state": "correct",
+              "meaningTone": "gold"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "等一下",
+        "mood": "blue",
+        "headline": "等一下 vs 等我一下",
+        "highlight": "等我一下",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "等一下",
+            "label": "biroz kut"
+          },
+          "right": {
+            "hanzi": "等我一下",
+            "label": "aynan meni"
+          },
+          "linked": false
+        },
+        "steps": [
+          {
+            "cue": "等我一下",
+            "set": {
+              "linked": true
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "等我一下",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Quyon",
+        "mood": "sky",
+        "headline": "Panda o‘rindiqqa yuguradi",
+        "highlight": "yuguradi",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "check",
+              "label": "rozilik"
+            },
+            {
+              "icon": "run",
+              "label": "yuguradi"
+            },
+            {
+              "icon": "book",
+              "label": "o‘rindiq"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "Panda",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "o‘rindiq",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "rabbit",
+          "mood": "proud"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Panda",
+        "mood": "green",
+        "headline": "Sovg‘a kitobi bilan qaytdi",
+        "highlight": "kitobi",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "label": "Sovg‘a kitobi ✓"
+        },
+        "steps": [
+          {
+            "cue": "qaytib",
+            "set": {
+              "state": "ok",
+              "labelTone": "good",
+              "kind": "gift"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      },
+      {
+        "cue": "daftarni",
+        "mood": "warm",
+        "headline": "Daftarni qaytarib oladi",
+        "highlight": "Daftarni",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "clock"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "Quyon",
+            "set": {
+              "marks": {
+                "writer": "✓"
+              },
+              "moods": {
+                "writer": "proud"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Panda Quyondan",
+        "mood": "purple",
+        "headline": "Qanday iltimos qildi?",
+        "highlight": "iltimos",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "等一下",
+            "等我一下"
+          ],
+          "answer": "等我一下",
+          "pinyin": "děng wǒ yíxià"
+        },
+        "cast": {
+          "id": "rabbit",
+          "mood": "talk"
+        }
+      }
+    ]
+  },
+  "cta": []
+}

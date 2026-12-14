@@ -1,0 +1,253 @@
+{
+  "id": "deng-wait-book-20261220",
+  "date": "2026-12-20",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "Meni kutib tur: jo‘nashdan oldingi sovg‘a",
+  "level": "HSK 2",
+  "topic": "等我一下 va 等一下 farqi",
+  "durationTargetSec": 38,
+  "caption": "等我一下 — meni biroz kutib tur. Panda ulgurdimi?",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "等一下 — umuman biroz kut; 等我一下 — aynan meni kutib tur."
+  ],
+  "examples": [
+    "等我一下！ děng wǒ yíxià! — Meni biroz kutib tur!",
+    "等一下！ děng yíxià! — Biroz kutib tur!"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MAMA Mandarin — How to Say Wait a Moment in Mandarin",
+      "url": "https://learn.mamamandarin.com/blog/how-to-say-wait-a-moment-in-mandarin",
+      "checkedAt": "2026-12-13",
+      "supports": "等一下 means wait a moment; 等我一下 specifically means wait for me a moment."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Avtobus keldi!",
+      "narration": "Avtobus bekatga yaqinlashyapti, paketda esa sovg‘a emas, daftar! Panda iltimos qiladi: 等我一下！ Meni biroz kutib tur!",
+      "screenCaption": "Avtobus keldi!",
+      "cards": [
+        {
+          "hanzi": "等我一下！",
+          "pinyin": "děng wǒ yíxià!",
+          "meaning": "Meni biroz kutib tur!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "Avtobus bekatga yaqinlashyapti",
+          "explains": "Avvalgi qismdagi shoshilinch vaziyatni davom ettirish.",
+          "visual": {
+            "title": "Shoshilinch lahza",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Meni biroz kutib tur!",
+            "choices": [
+              "Kutish",
+              "Jo‘nash"
+            ],
+            "selected": "Kutish"
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "等我一下",
+          "explains": "Kerakli iborani ajratish.",
+          "visual": {
+            "title": "Meni kutib tur",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Meni biroz kutib tur!",
+            "choices": [
+              "等我一下！",
+              "等一下！"
+            ],
+            "selected": "等我一下！"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 14,
+      "headline": "Kimni kutish kerak?",
+      "narration": "等一下 — shunchaki biroz kut. 等我一下 — aynan meni kutib tur. Quyon bosh irg‘aydi, Panda o‘rindiq tomonga yuguradi.",
+      "screenCaption": "等一下 vs 等我一下",
+      "cards": [
+        {
+          "hanzi": "等我一下！",
+          "pinyin": "děng wǒ yíxià!",
+          "meaning": "Meni biroz kutib tur!"
+        },
+        {
+          "hanzi": "等一下！",
+          "pinyin": "děng yíxià!",
+          "meaning": "Biroz kutib tur!"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "等一下 — shunchaki",
+          "explains": "Umumiy kutish iborasini ko‘rsatish.",
+          "visual": {
+            "title": "Shunchaki kutish",
+            "hanzi": "等一下！",
+            "pinyin": "děng yíxià!",
+            "meaning": "Biroz kutib tur!",
+            "choices": [
+              "等一下！",
+              "等我一下！"
+            ],
+            "selected": "等一下！"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "aynan meni kutib tur",
+          "explains": "我 bilan shaxsni ko‘rsatish.",
+          "visual": {
+            "title": "Aynan meni",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Meni biroz kutib tur!",
+            "choices": [
+              "等一下！",
+              "等我一下！"
+            ],
+            "selected": "等我一下！"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 13,
+      "headline": "Haqiqiy sovg‘a",
+      "narration": "Panda sovg‘a kitobi bilan qaytib keladi va daftarni qaytarib oladi. Quyon kitobni olib, avtobusga chiqishga ulgurdi. Panda Quyondan qanday qilib kutib turishini so‘radi?",
+      "screenCaption": "Qaysi birini olib ketdi?",
+      "cards": [
+        {
+          "hanzi": "等我一下！",
+          "pinyin": "děng wǒ yíxià!",
+          "meaning": "Meni biroz kutib tur!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "sovg‘a kitobi bilan qaytib keladi",
+          "explains": "Daftarni sovg‘a kitobiga almashtirish.",
+          "visual": {
+            "title": "Sovg‘a topildi",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Meni biroz kutib tur!",
+            "choices": [
+              "Daftar",
+              "Sovg‘a kitobi"
+            ],
+            "selected": "Sovg‘a kitobi"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "avtobusga chiqishga ulgurdi",
+          "explains": "Quyon kitob bilan avtobusga chiqqanini yakunlash.",
+          "visual": {
+            "title": "Ulgurishdi!",
+            "hanzi": "等我一下！",
+            "pinyin": "děng wǒ yíxià!",
+            "meaning": "Meni biroz kutib tur!",
+            "choices": [
+              "Qolib ketdi",
+              "Ulgurdi"
+            ],
+            "selected": "Ulgurdi"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "deng-wait-book-20261220-uz-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Birinchi qismsiz ham tushunarli xavf, tez foydali ibora va yakuniy yechim.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-13"
+  },
+  "audienceProblem": "等一下 bilan 等我一下 o‘rtasidagi farqni ajrata olmaydi.",
+  "learningOutcome": "等我一下 iborasini to‘g‘ri vaziyatda ishlata olish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Avtobus bekati va o‘rindiq",
+      "learnerGoal": "Jo‘nashdan oldin kitobni berish",
+      "obstacle": "Almashgan paketlar va kelayotgan avtobus"
+    },
+    "selectionReason": "Birinchi qismsiz ham tushunarli xavf, tez foydali ibora va yakuniy yechim.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Meni biroz kutib tur!"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "mission-obstacle",
+      "premise": "Panda bekatda Quyonga tug‘ilgan kun uchun kitob bermoqchi.",
+      "stakes": "Quyon tezda jo‘naydi, Panda esa adashib sovg‘a kitobi o‘rniga daftar paketini olib kelgan.",
+      "unresolvedQuestion": "Panda avtobus jo‘naguncha sovg‘ani almashtirib ulguradimi?",
+      "payoffPlan": "Quyon biroz kutishga rozi bo‘ladi; Panda o‘rindiqqa qaytib daftarni kitobga almashtiradi va Quyon sovg‘ani olib avtobusga chiqadi.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Avtobus bekatga yaqinlashyapti"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "Panda o‘rindiq tomonga yuguradi."
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "Quyon kitobni olib, avtobusga chiqishga ulgurdi."
+      }
+    }
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "deng-wait-book-20261220",
+    "sourceHash": "84d2dd6280e37a1789ab644287ce79693055c324b361b176580d97d2619b3fbf",
+    "authoredOn": "2026-12-14",
+    "status": "draft"
+  }
+}

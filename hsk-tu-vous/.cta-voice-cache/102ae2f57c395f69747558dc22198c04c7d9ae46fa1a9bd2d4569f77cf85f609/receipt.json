@@ -1,0 +1,15 @@
+{
+  "key": "102ae2f57c395f69747558dc22198c04c7d9ae46fa1a9bd2d4569f77cf85f609",
+  "audioSha256": "fa9e10c5ffdc1b267ca1c1d5fa814039d324db155124f1f176031b26b60d28bc",
+  "wordsSha256": "cd61bbaea8377fe9daaf58d63a6943db706f7f96c0670a43f9cdf9da616dba9d",
+  "captionsSha256": "4d65fbbf31129d93aa28b3e3bd64679079158e63be9a28acfb70f30084d7f87e",
+  "text": "HSK AI — китайский, когда он нужен.",
+  "locale": "ru-RU",
+  "profileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "transport": "openrouter",
+  "source": {
+    "episodeId": "taxi-destination-voice-20261215",
+    "startMs": 26700,
+    "wavSha256": "d0b92af21e5123ce01f4fc3b0f8016abb71e841bb476024043fa970c84007b51"
+  }
+}

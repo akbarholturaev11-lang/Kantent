@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "read-friend-message-hanzi-20261217",
+  "language": "tg-TJ",
+  "lessonTextHash": "c17589cd52939cbd4d95f971e91d70b090e6051e13ff8e6704f8405e838dcb2f",
+  "cover": {
+    "kicker": "Шинохтани иероглифҳо",
+    "title": "КАЛИМАРО МЕШИНОСӢ?",
+    "hanzi": [
+      "哭"
+    ],
+    "mood": "purple",
+    "stage": {
+      "type": "choice",
+      "options": [
+        "刚",
+        "了",
+        "哭",
+        "日"
+      ],
+      "answer": "哭",
+      "pinyin": "kū",
+      "pick": true
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Тасаввур",
+        "mood": "purple",
+        "headline": "Калимаро дар паём мешиносӣ?",
+        "highlight": "мешиносӣ",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "别哭了！",
+              "pinyin": "bié kū le",
+              "sub": "Паём ба чинӣ"
+            },
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "wrong",
+              "text": "？？？",
+              "sub": "Тахмин накун"
+            }
+          ],
+          "count": 1,
+          "typing": false
+        },
+        "steps": [
+          {
+            "cue": "паём",
+            "set": {
+              "count": 1,
+              "typing": false
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "Мехоҳӣ",
+            "set": {
+              "count": 1,
+              "typing": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "тахмин",
+            "set": {
+              "count": 2,
+              "typing": false
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "HSK",
+        "mood": "brand",
+        "headline": "Машқи шинохтани аломатҳо",
+        "highlight": "шинохтани",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "哭"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "шинохтани",
+            "set": {
+              "tiles": [
+                "哭",
+                "刚",
+                "日"
+              ]
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ],
+    "friction": [
+      {
+        "cue": "Аз",
+        "mood": "dark",
+        "headline": "哭 — аз садо шинос аст",
+        "highlight": "哭",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "哭",
+          "pinyin": "kū",
+          "meaning": "гиря кардан"
+        },
+        "steps": [
+          {
+            "cue": "哭",
+            "set": {
+              "accent": "哭",
+              "meaningTone": "gold"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "Аммо",
+        "mood": "red",
+        "headline": "Аломати дурустро ёб",
+        "highlight": "дурустро",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "刚",
+            "了",
+            "哭",
+            "日"
+          ],
+          "answer": "哭",
+          "pinyin": "kū"
+        },
+        "steps": [
+          {
+            "cue": "аломати",
+            "set": {
+              "focus": 0
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "гуногун",
+            "set": {
+              "focus": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "ёфтани",
+            "set": {
+              "focus": 3
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ],
+    "demo": [
+      {
+        "cue": "Дар",
+        "mood": "green",
+        "headline": "4 вариант — дуруст бо ранг",
+        "highlight": "дуруст",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+          "crop": {
+            "x": 40,
+            "y": 1125,
+            "width": 1090,
+            "height": 730,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 54,
+            "y": 1506,
+            "width": 517,
+            "height": 320
+          },
+          "pointer": false,
+          "marked": false
+        },
+        "steps": [
+          {
+            "cue": "интихоб",
+            "set": {
+              "pointer": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "дуруст",
+            "set": {
+              "marked": true,
+              "pointer": true
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "нишон",
+            "set": {
+              "marked": true,
+              "pointer": true
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Ҳамин",
+        "mood": "blue",
+        "headline": "Робитаи садо ва аломат",
+        "highlight": "аломат",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "playing": false,
+          "cursor": true,
+          "icon": "speech",
+          "label": "哭 · kū"
+        },
+        "steps": [
+          {
+            "cue": "калимаи",
+            "set": {
+              "playing": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "машқ",
+            "set": {
+              "label": "哭 · kū ✓"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "машқ",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Баъд",
+        "mood": "green",
+        "headline": "Боз кӯшиш кун бихонӣ",
+        "highlight": "бихонӣ",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "别哭了！",
+              "pinyin": "bié kū le",
+              "sub": "Паём ба чинӣ"
+            },
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "proud",
+              "text": "哭 = kū ✓",
+              "sub": "哭 = гиря кардан ✓"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "бихонӣ",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "events": [
+        {
+          "cue": "Дар",
+          "mood": "purple",
+          "headline": "Дар комментария «HSK» навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "навис",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "навис",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "ссылкаро",
+          "mood": "brand",
+          "headline": "Ссылкаро мефиристам",
+          "highlight": "Ссылкаро",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "哭"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "мефиристам",
+              "set": {
+                "tiles": [
+                  "哭",
+                  "刚",
+                  "日"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

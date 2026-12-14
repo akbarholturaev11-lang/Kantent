@@ -86,7 +86,7 @@ const beatEntryLeadFrames = visualSystem.motion.beatEntryLeadFrames;
 const voiceProfile = await requireApprovedVoiceProfile(id);
 if(voiceProfile.scope==="expert"&&platform)throw Error("Expert does not import a separate platform CTA");
 assertVoiceEpisodeLanguage(episode, voiceProfile);
-if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.provider === "openrouter-fish-audio" && (voiceProfile.scope === "expert" || voiceProfile.locale === "uz-UZ"))) {
+if (voiceProfile.provider !== "gemini-api" && !(voiceProfile.provider === "openrouter-fish-audio" && (voiceProfile.scope === "expert" || ["ru-RU", "uz-UZ"].includes(voiceProfile.locale)))) {
   throw new Error("Faol ovoz profili ruxsat etilgan import provayderiga mos emas.");
 }
 // A separate TikTok review episode may be created after the base lesson has

@@ -101,9 +101,20 @@ function weeklyTasks(root,date,language,now){
   }
   return {tasks,errors};
 }
+const allowedLanguages=(root,mode)=>{
+  const langs=config(root,"languages.json");
+  const defaults=langs.defaultProductionLanguages??[];
+  const base=Object.keys(langs.languages??{});
+  if(mode==="weekly-qa-passed"){
+    const autopilot=optionalJson(path.join(root,"content","weekly-autopilot.json"));
+    const configured=Array.isArray(autopilot?.run?.languages)&&autopilot.run.languages.length?autopilot.run.languages:defaults;
+    return [...new Set([...defaults,...configured])];
+  }
+  return [...new Set([...defaults,...base])];
+};
 export function buildBatch(root,mode,selections,now=new Date()){
   if(!["approved","secondary","weekly-qa-passed"].includes(mode)||!selections.length)throw Error("Use publish approved ID:lang ... or publish weekly-qa-passed DATE:lang ... (Expert secondary: publish secondary ID:lang).");
-  const languages=config(root,"languages.json").defaultProductionLanguages;
+  const languages=allowedLanguages(root,mode);
   const tasks=[],errors=[],keys=new Set();
   for(const input of selections){
     const [id,language,...extra]=input.split(":");
@@ -147,7 +158,8 @@ function ensureSharedApproval(root,t,dir,p){
   execFileSync(process.execPath,[path.join(root,"scripts/approve-package.mjs"),t.id,JSON.stringify(intent)],{cwd:root,env:{...process.env,HSK_CONTENT_LANGUAGE:t.language},stdio:"pipe"});
 }
 export async function dispatch(root,t,{publish=runLocalPublication,reconcilePublish=reconcileLocalPublication}={}){
-  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.id??"")||!config(root,"languages.json").defaultProductionLanguages.includes(t.language))throw Error("Invalid saved target");
+  const allowed=allowedLanguages(root,t.weekly?"weekly-qa-passed":"approved");
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.id??"")||!allowed.includes(t.language))throw Error("Invalid saved target");
   const spec=currentRoute(root,t),{dir,p,identity}=registered(root,t);
   if(!same(identity,t.identity))throw Error("Saved batch no longer matches exact reviewed media");
   if(t.weekly){

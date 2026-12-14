@@ -163,19 +163,19 @@
         "caption": false,
         "stage": {
           "type": "screen",
-          "image": "promo-captures/hsk-dictionary-20261126.png",
+          "image": "promo-captures/uz/hsk-dictionary-20261213.png",
           "crop": {
             "x": 0,
-            "y": 140,
-            "width": 1179,
-            "height": 2250,
-            "sourceWidth": 1179
+            "y": 0,
+            "width": 472,
+            "height": 960,
+            "sourceWidth": 472
           },
           "ring": {
-            "x": 40,
-            "y": 310,
-            "width": 1099,
-            "height": 150
+            "x": 16,
+            "y": 84,
+            "width": 440,
+            "height": 62
           }
         },
         "steps": [
@@ -204,19 +204,19 @@
         "caption": false,
         "stage": {
           "type": "screen",
-          "image": "promo-captures/hsk-dictionary-20261126.png",
+          "image": "promo-captures/uz/hsk-dictionary-20261213.png",
           "crop": {
-            "x": 40,
-            "y": 420,
-            "width": 1090,
-            "height": 1450,
-            "sourceWidth": 1179
+            "x": 12,
+            "y": 155,
+            "width": 448,
+            "height": 600,
+            "sourceWidth": 472
           },
           "ring": {
-            "x": 40,
-            "y": 690,
-            "width": 1099,
-            "height": 740
+            "x": 16,
+            "y": 240,
+            "width": 440,
+            "height": 318
           }
         },
         "steps": [

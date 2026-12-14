@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "cong-dao-route-20261216",
+  "language": "uz-UZ",
+  "lessonTextHash": "63113d1ac2e0509274c288187a1e1abcae1bd3cc0e2452fa1b68ce64da50ab91",
+  "cover": {
+    "kicker": "Yo‘nalish tartibi",
+    "title": "XITOYCHADA QANDAY?",
+    "hanzi": [
+      "从",
+      "到"
+    ],
+    "mood": "sky",
+    "stage": {
+      "type": "route",
+      "from": {
+        "icon": "house",
+        "label": "家"
+      },
+      "to": {
+        "icon": "school",
+        "label": "学校"
+      },
+      "traveller": "crane"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Uydan",
+        "mood": "sky",
+        "headline": "Uydan maktabgacha?",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "house",
+            "label": "家 · uy"
+          },
+          "to": {
+            "icon": "school",
+            "label": "学校 · maktab"
+          },
+          "traveller": "panda"
+        }
+      },
+      {
+        "cue": "Uy",
+        "mood": "blue",
+        "headline": "Boshlanish va manzil",
+        "highlight": "Boshlanish",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "house",
+              "label": "start"
+            },
+            {
+              "icon": "go",
+              "label": "从 → 到"
+            },
+            {
+              "icon": "school",
+              "label": "manzil"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "maktab",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "manzil",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "manzil",
+              "mood": "proud"
+            }
+          ]
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "从",
+        "mood": "brand",
+        "headline": "从 — boshlanish, 到 — manzil",
+        "highlight": "从",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "从",
+            "label": "dan · start"
+          },
+          "right": {
+            "hanzi": "到",
+            "label": "gacha · manzil"
+          },
+          "linked": false
+        },
+        "steps": [
+          {
+            "cue": "到",
+            "set": {
+              "linked": true
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "到",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Natijada",
+        "mood": "green",
+        "headline": "从家到学校",
+        "highlight": "从家到学校",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "proud",
+              "text": "从家到学校",
+              "pinyin": "cóng jiā dào xuéxiào",
+              "sub": "uydan maktabgacha"
+            }
+          ],
+          "count": 0,
+          "typing": true
+        },
+        "steps": [
+          {
+            "cue": "从家到学校",
+            "set": {
+              "count": 1,
+              "typing": false
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Endi",
+        "mood": "warm",
+        "headline": "O‘rnini almashtiramiz",
+        "highlight": "almashtiramiz",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "school",
+              "label": "学校 · 从"
+            },
+            {
+              "icon": "run",
+              "label": "→"
+            },
+            {
+              "icon": "house",
+              "label": "家 · 到"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "O‘rnini",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "uygacha",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "uygacha",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Strelka",
+        "mood": "green",
+        "headline": "Teskari yo‘nalish",
+        "highlight": "Teskari",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "从学校到家",
+          "pinyin": "cóng xuéxiào dào jiā",
+          "accent": "从到",
+          "meaning": "maktabdan uygacha"
+        },
+        "steps": [
+          {
+            "cue": "teskari",
+            "set": {
+              "state": "correct",
+              "meaningTone": "good"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "teskari",
+              "mood": "celebrate"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "events": [
+        {
+          "cue": "Kommentga",
+          "mood": "purple",
+          "headline": "Kommentga «HSK» deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "yoz",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "yoz",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "havolani",
+          "mood": "brand",
+          "headline": "Havolani tashlab beraman",
+          "highlight": "Havolani",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "从"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "beraman",
+              "set": {
+                "tiles": [
+                  "从",
+                  "到"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}
