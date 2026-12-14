@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "mei-vs-bu-breakfast-20261214",
+  "language": "ru-RU",
+  "lessonTextHash": "2bba407d598addaa41a8249374df9899755eba7f4c70bb92fa02e86b48b0c64d",
+  "cover": {
+    "kicker": "Отрицание в завтраке",
+    "title": "不 ИЛИ 没?",
+    "hanzi": [
+      "没",
+      "不"
+    ],
+    "badIndex": 1,
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "cup",
+      "label": "早饭 · завтрак"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Две чашки",
+        "mood": "dark",
+        "headline": "Две чашки, два смысла",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "cup",
+          "label": "не завтракаю"
+        },
+        "steps": [
+          {
+            "cue": "вчера",
+            "set": {
+              "type": "icons",
+              "items": [
+                {
+                  "icon": "cup",
+                  "label": "не завтракаю"
+                },
+                {
+                  "icon": "cup",
+                  "label": "вчера не завтракал"
+                }
+              ],
+              "count": 2
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Где",
+        "mood": "red",
+        "headline": "Куда положишь 没?",
+        "highlight": "没",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "没",
+          "pinyin": "méi",
+          "accent": "没"
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "昨天没吃早饭",
+        "mood": "green",
+        "headline": "Конкретное событие",
+        "highlight": "событие",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "cup",
+          "label": "昨天没吃早饭"
+        },
+        "steps": [
+          {
+            "cue": "вчера не завтракал",
+            "set": {
+              "label": "вчера не завтракал"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "我不吃早饭",
+        "mood": "blue",
+        "headline": "Обычная привычка",
+        "highlight": "привычка",
+        "highlightTone": "info",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我不吃早饭",
+              "pinyin": "wǒ bù chī zǎofàn",
+              "sub": "Я обычно не завтракаю"
+            }
+          ],
+          "count": 0,
+          "typing": true
+        },
+        "steps": [
+          {
+            "cue": "обычно",
+            "set": {
+              "count": 1,
+              "typing": false
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Сдвинь чашки",
+        "mood": "warm",
+        "headline": "А со школой?",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "cup",
+          "label": "раньше — завтрак"
+        },
+        "steps": [
+          {
+            "cue": "другом примере",
+            "set": {
+              "type": "icons",
+              "items": [
+                {
+                  "icon": "clock",
+                  "label": "вчера"
+                },
+                {
+                  "icon": "school",
+                  "label": "школа"
+                }
+              ],
+              "count": 2
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "我昨天没去学校",
+        "mood": "brand",
+        "headline": "Вчера не пошёл — 没去",
+        "highlight": "没去",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我昨天没去学校",
+          "pinyin": "wǒ zuótiān méi qù xuéxiào",
+          "accent": "没",
+          "meaning": "вчера не пошёл в школу",
+          "meaningTone": "good"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "purple",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "комментариях",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

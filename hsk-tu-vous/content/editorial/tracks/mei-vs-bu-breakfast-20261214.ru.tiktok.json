@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "mei-vs-bu-breakfast-20261214",
+  "language": "ru-RU",
+  "lessonTextHash": "e3dbb30ed82c904098ef547357f29dfc8c2fc52d2528e75cbb17ea098cf14846",
+  "cover": {
+    "kicker": "Отрицание в завтраке",
+    "title": "不 ИЛИ 没?",
+    "hanzi": [
+      "没",
+      "不"
+    ],
+    "badIndex": 1,
+    "mood": "warm",
+    "stage": {
+      "type": "icons",
+      "count": 2,
+      "items": [
+        {
+          "icon": "door",
+          "label": "выход"
+        },
+        {
+          "icon": "clock",
+          "label": "время"
+        }
+      ]
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Вчера проспал",
+        "mood": "dark",
+        "headline": "Вчера проспал?",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 3,
+          "items": [
+            {
+              "icon": "door",
+              "label": "выход"
+            },
+            {
+              "icon": "clock",
+              "label": "⏱"
+            },
+            {
+              "icon": "bowl",
+              "label": "завтрак"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "不 или 没",
+        "mood": "red",
+        "headline": "不 или 没?",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "不",
+            "没"
+          ],
+          "answer": "没"
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "没",
+        "mood": "green",
+        "headline": "Вчера: 没",
+        "highlight": "没",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 3,
+          "items": [
+            {
+              "icon": "clock",
+              "label": "昨天 · вчера"
+            },
+            {
+              "icon": "bowl",
+              "label": "没吃 · не ел"
+            },
+            {
+              "icon": "check",
+              "label": "没"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "А",
+        "mood": "blue",
+        "headline": "Привычка: 不",
+        "highlight": "不",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我不吃早饭",
+          "pinyin": "wǒ bù chī zǎofàn",
+          "accent": "不",
+          "meaning": "обычно не завтракаю",
+          "meaningTone": "good"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Быстрый второй раунд",
+        "mood": "warm",
+        "headline": "Быстрый второй раунд",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 2,
+          "items": [
+            {
+              "icon": "clock",
+              "label": "вчера"
+            },
+            {
+              "icon": "school",
+              "label": "школа"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "我昨天没去学校",
+        "mood": "brand",
+        "headline": "Вчера: 没去",
+        "highlight": "没去",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我昨天没去学校",
+          "pinyin": "wǒ zuótiān méi qù xuéxiào",
+          "accent": "没",
+          "meaning": "вчера не пошёл в школу",
+          "meaningTone": "good"
+        }
+      },
+      {
+        "cue": "Успел",
+        "mood": "warm",
+        "headline": "Проверь свой выбор",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 2,
+          "items": [
+            {
+              "icon": "school",
+              "label": "学校"
+            },
+            {
+              "icon": "check",
+              "label": "没去"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "попробуй",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "purple",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "комментариях",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

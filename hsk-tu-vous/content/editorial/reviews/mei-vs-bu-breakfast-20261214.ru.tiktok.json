@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "mei-vs-bu-breakfast-20261214",
+  "language": "ru",
+  "platform": "tiktok",
+  "scriptHash": "dea0b599a1b9b17278ce5583891ad4522fc05efb8d8939ddb22e40165aecd4ba",
+  "reviewer": "dot-editorial-audit",
+  "verdict": "pass",
+  "checks": {
+    "opening": "The scene starts at a missed morning with «Вчера проспал» and moves directly to the binary choice; the door/clock is the first visual cue.",
+    "retention": "The first round gives 没 at the start of the answer, then asks viewers to choose again for school before checking the actual Chinese line.",
+    "economy": "There is no setup before the relatable incident. The pause implied by «Успел выбрать» belongs to the second quick round, not a held answer; voice timing remains to be measured.",
+    "speech": "«Вчера проспал и не успел позавтракать» is natural past-time Russian and no longer mixes an imaginary present with a completed missed breakfast.",
+    "payoff": "«不 или 没?» resolves as «没. 昨天没吃早饭», with 我不吃早饭 offered only for the habit contrast.",
+    "mandarin": "The canonical breakfast contrast is retained; 我昨天没去学校 matches the fully expressed Russian past example and has méi before 去.",
+    "visual": "The scene opens on the actual door/time symbols, changes to the choice at «不 или 没», then uses school and the highlighted 没去 for the second round. The added self-check event gives a new picture tied to the exact spoken prompt.",
+    "cta": "Exact final comment token HSK is preserved, paired with a further-practice bridge. The copy makes no clickable comment link or private delivery claim; the recorded TikTok reply channel is not live-tested here.",
+    "platform": "TikTok starts with the missed-morning incident and two fast rounds, distinct from the Instagram cup setup and the YouTube searchable explanation.",
+    "history": "Self-contained second exercise avoids depending on next episode; independent outcomes data already showed that serial parts may have unequal reach and age, not that the hook alone caused it."
+  },
+  "signatureBase64": "LAHoDPxQJ0ERfD7OzNpkyBW3C6WqJ4cp0ySMQzOadu3d/9+ASyFK4u6dNODMdM2zJo73nwQF1NjOEWClv5BiBQ=="
+}

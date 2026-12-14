@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "mei-vs-bu-breakfast-20261214",
+  "language": "ru-RU",
+  "lessonTextHash": "a0f3788b74cdde8338e6dc661fb8f1bcc5ccd35b87d4964d88bd0118d267e2a4",
+  "cover": {
+    "kicker": "Китайский в разговоре",
+    "title": "ВЧЕРА ИЛИ ОБЫЧНО?",
+    "hanzi": [
+      "没",
+      "不"
+    ],
+    "badIndex": 1,
+    "mood": "warm",
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    },
+    "stage": {
+      "type": "icons",
+      "items": [
+        {
+          "icon": "clock",
+          "label": "вчера"
+        },
+        {
+          "icon": "cup",
+          "label": "обычно"
+        }
+      ],
+      "count": 2
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "昨天没吃早饭",
+        "headline": "昨天没吃早饭",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "clock",
+              "label": "昨天 · вчера"
+            },
+            {
+              "icon": "cup",
+              "label": "没吃早饭 · без завтрака"
+            }
+          ],
+          "count": 2
+        },
+        "mood": "warm"
+      },
+      {
+        "cue": "А обычно",
+        "headline": "А если обычно?",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "没",
+            "不"
+          ],
+          "answer": "没"
+        },
+        "mood": "red"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "昨天没吃早饭",
+        "headline": "Что было вчера",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "昨天",
+            "label": "вчера"
+          },
+          "right": {
+            "hanzi": "没吃",
+            "label": "не ел"
+          },
+          "linked": true
+        },
+        "mood": "green"
+      },
+      {
+        "cue": "我不吃早饭",
+        "headline": "Что бывает обычно",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我不吃早饭",
+          "pinyin": "wǒ bù chī zǎofàn",
+          "accent": "不",
+          "meaning": "обычно не завтракаю",
+          "meaningTone": "good"
+        },
+        "mood": "blue"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "А теперь про школу",
+        "headline": "Тот же выбор: школа",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "school",
+          "label": "Вчера не пошёл"
+        },
+        "mood": "warm"
+      },
+      {
+        "cue": "我昨天没去学校",
+        "headline": "Действие не случилось",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "text": "我昨天没去学校",
+              "sub": "Не пошёл в школу",
+              "pinyin": "wǒ zuótiān méi qù xuéxiào",
+              "side": "right",
+              "cast": "panda",
+              "mood": "talk"
+            }
+          ],
+          "count": 1,
+          "typing": false
+        },
+        "mood": "green"
+      },
+      {
+        "cue": "Здесь речь",
+        "headline": "Событие, а не план",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "school",
+              "label": "не пошёл"
+            },
+            {
+              "icon": "clock",
+              "label": "вчера"
+            }
+          ],
+          "count": 2
+        },
+        "mood": "blue"
+      }
+    ]
+  },
+  "cta": []
+}

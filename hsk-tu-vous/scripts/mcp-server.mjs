@@ -1,3 +1,5 @@
+import {nativeRequired} from "./editorial-boundary.mjs";
+const editorialPreflight=async (...args)=>(await import("./editorial.mjs")).editorialPreflight(...args);
 import fs from "node:fs/promises";
 import path from "node:path";
 import { spawn } from "node:child_process";
@@ -423,6 +425,14 @@ export const createServer = () => {
   async function ensureRunCopy(date) {
     return getRunEpisodeByDate(date);
   }
+
+  server.registerTool(
+    "native_script_briefs",
+    { title:"Get platform writing packets and independent review holds",
+      description:"Read before writing any new script. Returns each authorized platform’s skill, source beats, audience, hypothesis, CTA route, feedback and blockers. No media or publishing.",
+      inputSchema:z.object({episodeId:z.string().min(1),language:z.string().min(2)})},
+    async ({episodeId,language})=>withToolErrors(()=>editorialPreflight(episodeId,language))
+  );
 
   server.registerTool(
     "recommend_skills",
@@ -1007,7 +1017,8 @@ export const createServer = () => {
           };
         }
         const sourceRevision = requireFreshGitMain();
-          const { item, episode } = await currentEpisode(date);
+        const { item, episode } = await currentEpisode(date);
+        if(nativeRequired(item))return editorialPreflight(item.id,activeLanguage());
         const { item: runItem } = await ensureRunCopy(date);
         const motionKitTest=await prepareCodexMotionKitTestBrief(item.id)
           .catch(error=>({mode:"TEST_ONLY",status:"source-not-ready",

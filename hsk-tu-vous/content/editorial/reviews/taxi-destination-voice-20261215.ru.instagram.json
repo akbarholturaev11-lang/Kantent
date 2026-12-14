@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "taxi-destination-voice-20261215",
+  "language": "ru",
+  "platform": "instagram",
+  "scriptHash": "f41e42a23584491c8e8e9806b4b3851ed24eb408545bd97976033f39e7baeb4d",
+  "reviewer": "dot-editorial-audit",
+  "verdict": "pass",
+  "checks": {
+    "opening": "The authentic taxi question 去哪儿 opens the scene; the address on the phone versus having no spoken answer is immediately legible.",
+    "retention": "The first pass teaches 去机场, the local app example gives practice context, and the same driver question returns without the hint.",
+    "economy": "One real affordance, the mic, replaces a feature list; the final repeat verifies the same promised task instead of introducing a new lesson.",
+    "speech": "The terse «Адрес у тебя в телефоне. А ответ — нет» connects naturally to a driver waiting for an answer.",
+    "payoff": "The video turns the silent moment into a usable answer 去机场 and gives the listener a second chance to say it independently.",
+    "mandarin": "去哪儿 (qù nǎr) is natural destination shorthand; 去机场 (qù jīchǎng) answers it directly. The canonical promo teaches this exact direction.",
+    "visual": "Inspected public/promo-captures/ru/voice-microphone-20261112.jpg, SHA-256 ending b1d08a1d: genuine RU idle mic screen. The exact track crops to affordance and instruction; it shows neither tap nor result.",
+    "cta": "The bridge offers a one-place practice task and retains the exact approved HSK comment keyword. It neither claims private delivery nor authorizes publishing.",
+    "platform": "Instagram sets up a visible phone-address/voice-result contrast and supports a useful saved phrase, unlike the YouTube airport-question first or the TikTok waiting-door beat.",
+    "history": "Low-watch earlier RU dictionary and tones variants are diagnostics only. This candidate replaces a long feature claim with one verified screen affordance and a transferable line."
+  },
+  "signatureBase64": "xJ//DwO7f4N/nGPSg+req++8fUuQaTVNZiA5EP1daFfU05fIv8/g5hbRhsqjoxxmeOJoHmUVHsKU6L7x6GvdAg=="
+}

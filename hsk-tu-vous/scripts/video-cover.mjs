@@ -101,9 +101,12 @@ async function resolveLiveEventCoverVisual(episode, plan, publicDir) {
   const lang = languageFromCode(episode.languageCode);
   let track = episode.liveEvents ?? null;
   try {
-    track = JSON.parse(await fs.readFile(path.join(root, "content", "live-events", `${episode.id}.${lang}.json`), "utf8"));
+    const file=episode.editorial
+      ? path.join(root,"content","editorial","tracks",episode.id+"."+lang+"."+episode.editorial.platform+".json")
+      : path.join(root,"content","live-events",episode.id+"."+lang+".json");
+    track = JSON.parse(await fs.readFile(file,"utf8"));
   } catch (error) {
-    if (error.code !== "ENOENT") throw error;
+    if (episode.editorial || error.code !== "ENOENT") throw error;
   }
   const authoredCover = track?.cover ?? episode.cover;
   if (authoredCover && typeof authoredCover === "object") {

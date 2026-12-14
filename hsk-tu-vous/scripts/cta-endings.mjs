@@ -40,6 +40,23 @@ export function unifiedCommentCtaRule(lab, { contentType, date } = {}) {
   return rule;
 }
 
+/**
+ * A native script leads into the already approved on-screen keyword request.
+ * Do not turn an account routing rule into a promise of actual link delivery.
+ * Keep the same keyword/automation, but register this shorter copy separately.
+ */
+export function editorialKeywordRule(rule) {
+  const {screenCaption,visualBeats} = rule.sceneTemplate;
+  const [comment] = visualBeats;
+  if (rule.keyword!=="HSK" || !screenCaption.includes("HSK") ||
+      !rule.copy.startsWith(screenCaption) || comment?.actionIcon!=="comment" ||
+      !screenCaption.includes(comment.syncCueText))
+    throw Error("No verified HSK keyword-only CTA in the current locale");
+  return {...rule, copy:screenCaption, sceneTemplate:{...rule.sceneTemplate,
+    editPlan:"Show only the verified HSK comment action. Never claim delivery.",
+    visualBeats:[comment],durationSec:3}};
+}
+
 /** Episodes that end without any CTA: Expert, serial parts under the owner's no-CTA rule, and Threads under unifiedCommentCta. */
 export function ctaFreeEpisode(episode) {
   return episode?.kind === "expert" || episode?.endingPolicy === "no-cta";

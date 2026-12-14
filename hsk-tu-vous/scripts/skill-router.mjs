@@ -71,7 +71,7 @@ export function recommendSkills(task, { existingEngine = "unknown", root = DEFAU
         policy:'content/creative-formats.json#promoPolicy',
         presentation:'content/visual-system.json#promoPresentation',
         workflow:'content/PROMO_WORKFLOW.md',
-        nextAction:'Author the shared original promo and source-bound versions with independently translated cue-linked visuals for every defaultProductionLanguages entry, then validate all of them with content:promo-plan or get_promo_plan before media production. An explicit language request narrows the set.',
+        nextAction:'Verify shared product facts, then author platform-native promos with independent spoken copy and cue-linked visuals for every defaultProductionLanguages entry, then validate all of them with content:promo-plan or get_promo_plan before media production. An explicit language request narrows the set.',
       }} : {}),
       skills: unique.map((name) => ({
         name,
@@ -82,6 +82,8 @@ export function recommendSkills(task, { existingEngine = "unknown", root = DEFAU
       caution: "Recommendations only. Preserve existing work; no new voice, transcriber, dependency, brand source, upload, migration or publication is authorized.",
     };
   };
+  if(!mediaExecution && /(?:scriptwrit|video script|script for|сценар|ssenariy|senariy|platform-script)/iu.test(t))
+    return make("none",["platform-script"],"Use native_script_briefs or content:editorial packet for each language. Never translate or reshare a master.");
   const stage = (id, branch) => {
     const recipe = catalog.recipes[id]?.[branch];
     if (!recipe) throw new Error("Missing stage recipe: " + id + "/" + branch);

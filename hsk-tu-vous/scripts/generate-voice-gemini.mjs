@@ -1812,6 +1812,7 @@ const episodePath = PLATFORM
   : (await getEpisode(EPISODE_ID,{requireEditorialReview:voiceProfile.scope==="expert"})).filePath;
 const rawEpisode = await readJson(episodePath);
 const episode = normalizeEpisode(rawEpisode);
+await (await import("./editorial-boundary.mjs")).guardEditorialMedia(episode);
 if(PLATFORM)assertSeparateCtaReview(episode,PLATFORM,{variant:true});
 assertVoiceEpisodeLanguage(episode, voiceProfile);
 if (episode.id !== EPISODE_ID) {

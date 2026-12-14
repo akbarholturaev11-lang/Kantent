@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-real-conversation",
+  "language": "uz-UZ",
+  "lessonTextHash": "ea56bd46a68a83d85ea5c4c3fc3754970b158754276e63b3a0e22ef230acd41e",
+  "cover": {
+    "title": "ESINGGA KELADIMI?",
+    "kicker": "Yodlashdan suhbatga",
+    "hanzi": [
+      "打包"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "book",
+      "state": "confused"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "So‘zni kartochkadan",
+        "headline": "Kartochkada taniysan",
+        "mood": "blue",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "词",
+            "说",
+            "记",
+            "好"
+          ],
+          "state": "info"
+        }
+      },
+      {
+        "cue": "Kafeda",
+        "headline": "Kafeda-chi?",
+        "mood": "warm",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register"
+          ],
+          "says": [],
+          "count": 0
+        }
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Bu ikki xil mashq",
+        "headline": "Tanish va eslash",
+        "mood": "blue",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "一",
+            "用",
+            "词"
+          ],
+          "state": "info"
+        }
+      },
+      {
+        "cue": "Daftardagi ro‘yxatni yop",
+        "headline": "Ro‘yxatni yop",
+        "mood": "warm",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ],
+          "notes": [
+            "词",
+            "记"
+          ]
+        }
+      },
+      {
+        "cue": "O‘zingga bitta vaziyat",
+        "headline": "Bitta vaziyat",
+        "mood": "blue",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "menu"
+          ],
+          "says": [],
+          "count": 0
+        }
+      },
+      {
+        "cue": "kafeda ovqat qolib ketdi",
+        "headline": "Kafeda ovqat qoldi",
+        "mood": "warm",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "cup",
+            "menu"
+          ],
+          "says": [],
+          "count": 0
+        }
+      },
+      {
+        "cue": "Ofitsiant kelguncha",
+        "headline": "Qaramasdan aytib ko‘r",
+        "mood": "purple",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register",
+            "cup"
+          ],
+          "says": [],
+          "count": 0
+        }
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Shu joyda 打包",
+        "headline": "打包",
+        "mood": "green",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "打包",
+          "pinyin": "dǎbāo",
+          "meaning": "Olib ketish uchun qadoqlash"
+        }
+      },
+      {
+        "cue": "Masalan",
+        "headline": "可以打包吗？",
+        "mood": "green",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "register"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "可以打包吗？",
+              "pinyin": "kěyǐ dǎbāo ma?",
+              "sub": "Olib ketish uchun qadoqlab berasizmi?"
+            }
+          ],
+          "count": 1
+        }
+      },
+      {
+        "cue": "Ertasi kuni",
+        "headline": "Ertaga eslab ko‘r",
+        "mood": "blue",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil",
+            "clock"
+          ],
+          "notes": [
+            "说"
+          ]
+        }
+      },
+      {
+        "cue": "boshqa buyurtmada",
+        "headline": "Boshqa buyurtmada",
+        "mood": "warm",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "staff"
+            },
+            {
+              "id": "panda",
+              "slot": "customer"
+            }
+          ],
+          "items": [
+            "water",
+            "register"
+          ],
+          "says": [],
+          "count": 0
+        }
+      },
+      {
+        "cue": "qog‘ozga qaramay",
+        "headline": "Qog‘ozga qaramasdan",
+        "mood": "green",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "correct",
+          "label": "Kitobsiz"
+        }
+      }
+    ]
+  }
+}

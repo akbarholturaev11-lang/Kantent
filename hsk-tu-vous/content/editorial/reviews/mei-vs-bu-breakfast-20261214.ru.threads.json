@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "mei-vs-bu-breakfast-20261214",
+  "language": "ru",
+  "platform": "threads",
+  "scriptHash": "7abd9928cdbc1afd36585be6384a756a0b6d2cb7f599ce0240669af16c6721be",
+  "reviewer": "dot-editorial-audit",
+  "verdict": "pass",
+  "checks": {
+    "opening": "Opens with 昨天没吃早饭 and «вчера без завтрака» in the first line, then asks what ordinarily happens.",
+    "retention": "The video has a complete payoff now, then adds a school example; the standalone post follows with an authentic question about another pair rather than requiring part two.",
+    "economy": "The shortened opening removes a redundant explanation of habit. The body does not repeat the CTA and ends with the event-versus-plan clarification.",
+    "speech": "«Вчера без завтрака. А обычно?» is compact conversational Russian and is more idiomatic as an opening than two long explanatory clauses.",
+    "payoff": "«昨天没吃早饭 — вчера не завтракал. 我不吃早饭 — обычно не завтракаю» answers the exact contrast promised up front.",
+    "mandarin": "The two canonical breakfast examples are unchanged. 我昨天没去学校 maps precisely to «Вчера я не пошёл» in the school shot; it does not pretend 没 is a general marker for all past negatives.",
+    "visual": "The first answer card displays 昨天没吃早饭; «А обычно» flips to a secondary comparison and the school icon opens a distinct transfer beat.",
+    "cta": "There is no in-video promotional CTA or keyword. Copy keeps only the configured Threads description link and a genuine reader question; it promises no comment-triggered DM.",
+    "platform": "Threads supplies a compact self-contained contrast plus an answerable text discussion. Facebook uses a friend-chat scene instead; TikTok uses a timed choice.",
+    "history": "A newer serial example had only 8 views at the early Zernio snapshot. That does not show causal failure; the defensible editorial change is to make the answer useful without another part."
+  },
+  "signatureBase64": "sMud9p9gYh9qJ+S0+HEUIpBPCtm5D/AubL31kL7opOxdZdPQLiF8u1tFxdBPC36wh7r2gcLVRAcWthm4lMRbCQ=="
+}

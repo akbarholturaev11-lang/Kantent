@@ -6,6 +6,14 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-020 — Native platform scripting and independent review (2026-12-14)
+- Symptom: Different destinations could inherit one complete lesson, voice, or on-screen action while the delivery workflow and available evidence differed.
+- Cause: CTA-only exports and account-level observations did not establish the performance or review of a particular script variant.
+- Remedy: Use the native packet, route-specific source/track, signed review and exact scoped media digest in `content/EDITORIAL.md`; reject stale versions, failed hypotheses and unsupported direct-message promises.
+- Evidence: `scripts/editorial.test.mjs`, `scripts/editorial-feedback.test.mjs` and the three editorial audit documents in this directory. The simulated cues are not provider transcripts.
+- Prevention: A successful source review is not an owner preview. Preserve exact voice profiles and prior takes. Verify the actual publication receipt separately.
+- Status: Offline editorial pilot. No paid call, audio regeneration, post or schedule runs as part of this change.
+
 ### EXP-019 — Dec 14–20 editorial source reconciliation (2026-12-14)
 - Symptom: Owner explicitly rejected the previously produced, not-yet-published weekly videos and requested completion of PR #122 and merge to main. Latest main at reconciliation: `2faa5b83de068288e880fe9c61fc0e5a7a380a60`. Exact weekly publication ledger check returned no matching records for Dec 14–20. This is source replacement only, not approval or permission to publish.
 - Cause: The original PR diverged from main after independent weekly source and renderer work; 15 overlapping paths need owner-directed resolution.

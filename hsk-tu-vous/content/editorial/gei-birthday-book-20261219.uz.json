@@ -1,0 +1,37 @@
+{
+  "writer": "kantent_platforms",
+  "variants": {
+    "instagram": {
+      "hook": "Quyon bekatda avtobus kutyapti. Panda unga tug‘ilgan kun sovg‘asini uzatadi: 我给你一本书。",
+      "body": [
+        "«Senga kitob beraman». 给 dan keyin avval oluvchi: 你, keyin nima — 一本书.",
+        "Quyon paketni ochadi: ichida uy vazifasi yozilgan daftar! Kitob skameykada qolgan, avtobus esa yaqin. Panda eshik yopilguncha kitobni olib kelishga ulguradimi?"
+      ],
+      "visual": "Paket uzatilishi, keyin daftar ochilishi. Ekrandagi pinyin: 我给你一本书 (wǒ gěi nǐ yì běn shū), 给你 (gěi nǐ), 一本书 (yì běn shū).",
+      "retention": "Sovg‘a nimaga almashganini ko‘rish.",
+      "caption": "1/2. 我给你一本书 (wǒ gěi nǐ yì běn shū). Gap to‘g‘ri, paket boshqa.",
+      "seconds": [
+        8,
+        12,
+        19
+      ],
+      "bridge": ""
+    },
+    "tiktok": {
+      "hook": "Panda «kitob» dedi. Quyon paketdan uy vazifasi yozilgan daftar chiqdi. Qanday qilib?",
+      "body": [
+        "Avvalgi kadr: bekat. Panda 我给你一本书 deydi. 给你 — senga beraman, 一本书 — bitta kitob.",
+        "Ikki paket almashgan. To‘g‘risi skameykada. Quyon qo‘lida daftar, avtobus allaqachon burilishda. Quyon avtobusga chiqib ketmasidan Panda nima qiladi?"
+      ],
+      "visual": "Daftar ochilishidan boshlab, vaqtni orqaga qaytar. Ekrandagi pinyin: 我给你一本书 (wǒ gěi nǐ yì běn shū), 给你 (gěi nǐ), 一本书 (yì běn shū).",
+      "retention": "Tomoshabin ikkita paketni solishtirib xatoni o‘zi topadi.",
+      "caption": "1/2. Bu safar xato xitoycha gapda emas.",
+      "seconds": [
+        7,
+        13,
+        19
+      ],
+      "bridge": ""
+    }
+  }
+}

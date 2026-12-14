@@ -47,6 +47,8 @@ export function languageKey(episode) {
 }
 
 export const liveEventTrackPath = (episode, root = PROJECT_ROOT) =>
+  episode.editorial ? path.join(root,"content","editorial","tracks",
+    `${episode.id}.${languageKey(episode)}.${episode.editorial.platform}.json`) :
   path.join(root, "content", "live-events", `${episode.id}.${languageKey(episode)}.json`);
 
 /** Whether the episode is produced in live-event motion (owner switch + date). */
@@ -69,6 +71,7 @@ export function lessonTextHash(episode) {
 export async function liveCtaCopies(episode, {root = PROJECT_ROOT, lab = null} = {}) {
   const own = episode.scenes.filter((scene) => scene.kind === "cta").map((scene) => String(scene.narration ?? "").trim()).filter(Boolean);
   if (episode.kind === "expert" || !own.length) return [];
+  if (episode.editorial) return own;
   const language = languageKey(episode);
   const cta = lab ?? JSON.parse(await fs.readFile(path.join(root, "content", ...(language === "ru" ? ["cta-lab.json"] : ["locales", language, "cta-lab.json"])), "utf8"));
   const platforms = reviewVideoPlatforms(language);

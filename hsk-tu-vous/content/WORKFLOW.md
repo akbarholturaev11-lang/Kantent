@@ -1,5 +1,7 @@
 # HSK AI video production — operating procedure
 
+**From 2026-12-14:** [Platform-native writing and approval](EDITORIAL.md) supersedes shared-master and standing publication instructions below for new videos. Run `native_script_briefs` or `content:editorial packet` first. Preserve archived approvals, voices and receipts; no automatic reshares.
+
 This file describes **the sequence of operations**, not the values of production settings. Start with `AGENTS.md` and `AI_RULES.md`. Read current values from the canonical files listed in `AGENTS.md`; never substitute remembered dates, voice profiles or CTA wording.
 
 For a new standalone advertisement, enter `content/PROMO_WORKFLOW.md` before authoring. `recommend_skills` returns those advertising references as `creativeGuidance`, and `get_promo_plan` / `content:promo-plan` validates its original story and frame plan read-only. The calendar selects the required production path by content type; Calendar Reserve drafts the typed future source reserve described below.

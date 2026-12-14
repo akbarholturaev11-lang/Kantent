@@ -1,5 +1,7 @@
 # Project memory — current architecture
 
+**From 2026-12-14:** [Platform-native writing and approval](content/EDITORIAL.md) supersedes shared-master and standing publication instructions below for new videos. Run `native_script_briefs` or `content:editorial packet` first. Preserve archived approvals, voices and receipts; no automatic reshares.
+
 This file is **not another policy document**. Keep only architecture, current technical state and hard-to-discover implementation constraints. For active behavior, read `AI_RULES.md` and the canonical sources in `AGENTS.md`. Delete superseded architecture notes when the implementation changes.
 
 ## Language architecture

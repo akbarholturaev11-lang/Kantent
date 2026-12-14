@@ -24,6 +24,7 @@
     "typescript": "5.9.3"
   },
   "scripts": {
+    "content:editorial": "node scripts/editorial.mjs",
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",

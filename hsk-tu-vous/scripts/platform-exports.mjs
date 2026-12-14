@@ -139,6 +139,14 @@ export function noCtaExportIdentity(episode) {
 }
 
 export function prepareExportEpisodes(base, lab) {
+  if(base.editorial){
+    if(base.kind==="expert")expertExportIdentity(base);
+    else {
+      const validation=validateCtaEpisode(base,lab);
+      if(!validation.valid)throw Error(validation.errors.join("; "));
+    }
+    return {episodes:{[base.editorial.platform]:structuredClone(base)},registrations:[]};
+  }
   const language=base.languageCode?languageFromCode(base.languageCode):activeLanguage();
   const reviewPlatforms=reviewVideoPlatforms(language);
   if(base.kind==="expert"){
@@ -410,6 +418,29 @@ export async function requirePlatformPackage(
   platform,
   { lab, requireCover = false } = {},
 ) {
+  if(base.editorial){
+    const checked=await (await import("./editorial.mjs")).assertCurrentEditorial(base);
+    const stored=status.platformPackages?.[platform];
+    const files=platformPackagePaths(base.id,platform);
+    const contentHash=episodeContentHash(base);
+    if(platform!==base.editorial.platform||!stored||status.contentHash!==contentHash||
+       stored.contentHash!==contentHash||stored.baseContentHash!==contentHash||stored.sharedMediaOwner||
+       JSON.stringify(stored.editorial)!==JSON.stringify(base.editorial)||
+       episodeContentHash(await readJson(files.episode))!==contentHash||
+       Object.keys(files).some(key=>stored[key]!==files[key]))
+      throw Error("Native package does not match the reviewed platform and episode");
+    for(const field of ["video","cover","captions","post"]){
+      if(await videoHash(files[field])!==stored[field+"Sha256"])throw Error("Changed native "+field);
+    }
+    const post=await fs.readFile(files.post,"utf8");
+    if(!post.startsWith(checked.post+"\n\n") ||
+       (base.ctaExperiment && (stored.ctaExperimentId!==base.ctaExperiment.id ||
+        stored.ctaRuleVersion!==base.ctaExperiment.ruleVersion || stored.ctaCopyHash!==base.ctaExperiment.copyHash)))
+      throw Error("Stale native post or CTA");
+    const {mediaDigest}=await import("./editorial-media.mjs");
+    if(mediaDigest(stored)!==stored.nativeMediaSha256)throw Error("Stale native media digest");
+    return {...stored,approvedPostText:checked.post};
+  }
   if(ctaFreeEpisode(base)){
     const label=base.kind==="expert"?"Expert":"CTA-free serial part";
     if(base.kind!=="expert"){
@@ -557,6 +588,11 @@ export async function requireApprovedPlatformPackages(
   approval,
   { lab } = {},
 ) {
+  if(base.editorial){
+    const pkg=await requirePlatformPackage(base,status,base.editorial.platform);
+    const {assertNativeApproval}=await import("./editorial-media.mjs");
+    assertNativeApproval(approval,pkg);
+  }
   if(base.kind==="expert"){
     const policy=(await readJson(path.join(PROJECT_ROOT,"content/creative-formats.json"))).expertPolicy;
     requireExpertPublicationGate(policy);

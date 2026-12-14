@@ -129,13 +129,17 @@ export async function renderSharedPlatformVideos({
 }) {
   if (motionKitPlan && !cueTimeline)
     throw Error("MotionKit review must use the exact imported cue timeline");
-  const base = episodes.instagram;
+  const only = Object.keys(episodes).length===1 ? Object.values(episodes)[0] : null;
+  const nativePlatform=only?.editorial?.platform;
+  if(Object.values(episodes).some(x=>x.editorial) && (!nativePlatform||!episodes[nativePlatform]))
+    throw Error("Cannot fan out an independent script");
+  const base = only ?? episodes.instagram;
   // Expert and CTA-free serial parts (owner 2026-12-07) render one master for every platform.
-  const expert=ctaFreeEpisode(base);
+  const expert=Boolean(nativePlatform)||ctaFreeEpisode(base);
   const ranges=expert?{totalFrames:base.scenes.reduce((n,s)=>n+s.durationFrames,0)}:sharedRenderRanges(base);
   if(expert&&(!cueTimeline||!Number.isSafeInteger(ranges.totalFrames)||ranges.totalFrames<1||motionKitPlan))throw Error("CTA-free export requires exact cue timeline and aligned frames");
   const trimTimelineForNoCta = (episode, timeline) => {
-    if (!timeline || episode?.threadsNoVideoCta !== true) return timeline;
+    if (nativePlatform || !timeline || episode?.threadsNoVideoCta !== true) return timeline;
     return {
       ...timeline,
       wordCues: episode.captions ?? [],
@@ -146,7 +150,8 @@ export async function renderSharedPlatformVideos({
     };
   };
   for (const episode of Object.values(episodes)) {
-    if(expert){noCtaExportIdentity(episode);if(episodeContentHash(episode)!==episodeContentHash(base))throw Error("CTA-free platform variants must be identical");}
+    if(nativePlatform){if(!cueTimeline)throw Error("Exact native cue timeline is required");}
+    else if(expert){noCtaExportIdentity(episode);if(episodeContentHash(episode)!==episodeContentHash(base))throw Error("CTA-free platform variants must be identical");}
     else assertSharedLesson(base, episode);
     const effectiveTimeline = trimTimelineForNoCta(episode, cueTimeline);
     if (effectiveTimeline) assertCueTimelineMatches(episode, effectiveTimeline, FPS);
@@ -161,7 +166,7 @@ export async function renderSharedPlatformVideos({
   for (const [platform, episode] of Object.entries(episodes)) {
     props[platform] = path.join(workDir, `${platform}-props.json`);
     const effectiveTimeline = trimTimelineForNoCta(episode, cueTimeline);
-    const platformFrames = episode.threadsNoVideoCta === true ? ranges.ctaStart : ranges.totalFrames;
+    const platformFrames = !nativePlatform && episode.threadsNoVideoCta === true ? ranges.ctaStart : ranges.totalFrames;
     const baseEnvelope = envelopes.get(episode.audioSrc) ?? null;
     const envelope = baseEnvelope
       ? (platformFrames === ranges.totalFrames ? baseEnvelope : baseEnvelope.slice(0, platformFrames))
@@ -205,9 +210,9 @@ export async function renderSharedPlatformVideos({
     "--muted",
   ];
   if(expert){
-    const master=path.join(workDir,"no-cta-master.mp4");
-    log("Rendering single CTA-free master...");
-    await render("instagram",master,["--codec","h264","--image-format","png","--pixel-format","yuv420p","--color-space","bt709","--audio-codec","aac"]);
+    const master=path.join(workDir,nativePlatform?"native-master.mp4":"no-cta-master.mp4");
+    log(nativePlatform?"Rendering isolated "+nativePlatform+" master...":"Rendering single CTA-free master...");
+    await render(nativePlatform??"instagram",master,["--codec","h264","--image-format","png","--pixel-format","yuv420p","--color-space","bt709","--audio-codec","aac"]);
     await verifyPlatformVideo(master,ranges.totalFrames,execute);
     for(const platform of Object.keys(episodes)){
       await fs.mkdir(path.dirname(outputs[platform]),{recursive:true});

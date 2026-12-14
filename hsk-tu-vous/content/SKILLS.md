@@ -1,5 +1,7 @@
 # HSK AI — Skills routing guide
 
+**From 2026-12-14:** [Platform-native writing and approval](EDITORIAL.md) supersedes shared-master and standing publication instructions below for new videos. Run `native_script_briefs` or `content:editorial packet` first. Preserve archived approvals, voices and receipts; no automatic reshares.
+
 ## Single source of truth
 
 **`content/skill-catalog.json` is the only active machine-readable inventory.** It assigns every installed `.agents/skills/<name>/SKILL.md` to exactly one functional category, an engine compatibility route, and a main usage branch. It also defines one *owner* and optional *helpers* for each task branch.

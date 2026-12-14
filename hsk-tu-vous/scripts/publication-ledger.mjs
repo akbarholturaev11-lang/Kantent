@@ -21,6 +21,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { TRACKED_PLATFORMS, normalizeUsername, validatePublicationMapping } from "./content-attribution.mjs";
+import { editorialPublicationFields } from "./editorial-feedback.mjs";
 import { configuredLanguages } from "./language-context.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -149,19 +150,30 @@ export function creativeRecord(episode, experiments = null) {
 export function publicationPackages(root = ROOT) {
   const review = path.join(root, "review");
   const out = [];
+  const collect=dir=>{
+    if(fs.existsSync(path.join(dir,"publications.json")))out.push(dir);
+    const folder=path.join(dir,"editorial");
+    if(!fs.existsSync(folder))return;
+    const entries=fs.readdirSync(folder,{withFileTypes:true}).filter(x=>x.isDirectory())
+      .map(x=>x.name).sort();
+    for(const name of entries){
+      if(!/^(instagram|tiktok|youtube|facebook|threads)\.[a-f0-9]{64}$/.test(name))continue;
+      if(fs.existsSync(path.join(folder,name,"publications.json")))out.push(path.join(folder,name));
+    }
+  };
   for (const id of fs.existsSync(review) ? fs.readdirSync(review).sort() : []) {
     if(id==="promos"){
       const promos=path.join(review,id);
       for(const promo of fs.readdirSync(promos,{withFileTypes:true}).filter(x=>x.isDirectory()).map(x=>x.name).sort())
         for(const language of ledgerLanguages(root)){
           const dir=path.join(promos,promo,language);
-          if(fs.existsSync(path.join(dir,"publications.json")))out.push(dir);
+          collect(dir);
         }
       continue;
     }
     for (const sub of ledgerLanguages(root).map(l => (l === "ru" ? "" : l))) {
       const dir = path.join(review, id, sub);
-      if (fs.existsSync(path.join(dir, "publications.json"))) out.push(dir);
+      collect(dir);
     }
   }
   return out;
@@ -282,6 +294,15 @@ export function mappingsFromPackage(dir, experiments = null) {
       source: { provider: "Zernio", endpoint: item.resultVerifiedBy ?? "Zernio GET /v1/posts/{id}", localRequestId: item.localRequestId ?? null,
         sourceCommit: item.sourceCommit ?? null },
     };
+    if(platformEpisode?.editorial && item.contentHash && item.resultVerifiedBy){
+      const status=tryJson(path.join(dir,"status.json"));
+      const platformStatus=status?.platformPackages?.[item.platform];
+      const saved=platformStatus??status;
+      const verified=saved?.auditVerified===true&&saved?.contentHash===item.contentHash&&
+        saved?.videoSha256===item.videoSha256&&
+        JSON.stringify(saved?.editorial)===JSON.stringify(platformEpisode.editorial);
+      Object.assign(mapping,editorialPublicationFields(platformEpisode.editorial,mapping,{auditVerified:verified}));
+    }
     const errors = validatePublicationMapping(mapping);
     if (errors.length) skipped.push({ dir: label, reason: errors.join("; ") });
     else mappings.push(mapping);
@@ -312,8 +333,12 @@ export function mergeLedger(registry, mappings) {
       throw Error(`Conflicting publication timestamp for ${mapping.zernioPostId}`);
     if (existing.coverSha256 && mapping.coverSha256 && existing.coverSha256 !== mapping.coverSha256)
       throw Error(`Conflicting approved cover hash for ${mapping.zernioPostId}`);
+    if(existing.editorialProvenance&&mapping.editorialProvenance&&
+      JSON.stringify(existing.editorialProvenance)!==JSON.stringify(mapping.editorialProvenance))
+      throw Error("Conflicting audited editorial provenance for "+mapping.zernioPostId);
     const next = {
       ...existing,
+      ...(!existing.editorialProvenance&&mapping.editorialProvenance?{editorialProvenance:mapping.editorialProvenance}:{}),
       ...(!existing.coverSha256 && mapping.coverSha256 ? {coverSha256:mapping.coverSha256,coverDelivery:mapping.coverDelivery} : {}),
       status: existing.status === "published" ? "published" : mapping.status,
       platformPostId: existing.platformPostId ?? mapping.platformPostId,

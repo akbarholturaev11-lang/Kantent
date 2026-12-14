@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "mei-vs-bu-breakfast-20261214",
+  "language": "ru-RU",
+  "lessonTextHash": "eee931eb58324995d886fc0c8ab8f2fa7b0cff87d94d282f55ee038161231c33",
+  "cover": {
+    "kicker": "Китайский в разговоре",
+    "title": "ВЧЕРА ИЛИ ОБЫЧНО?",
+    "hanzi": [
+      "没",
+      "不"
+    ],
+    "badIndex": 1,
+    "mood": "warm",
+    "cast": {
+      "id": "rabbit",
+      "mood": "wrong"
+    },
+    "stage": {
+      "type": "chat",
+      "messages": [
+        {
+          "text": "Ты всегда без завтрака?",
+          "sub": "",
+          "pinyin": "",
+          "side": "left",
+          "cast": "rabbit",
+          "mood": "talk"
+        }
+      ],
+      "count": 1,
+      "typing": false
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Друг спрашивает",
+        "headline": "Вопрос друга",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "text": "Всегда без завтрака?",
+              "sub": "",
+              "pinyin": "",
+              "side": "left",
+              "cast": "rabbit",
+              "mood": "talk"
+            }
+          ],
+          "count": 1,
+          "typing": false
+        },
+        "mood": "blue"
+      },
+      {
+        "cue": "昨天没吃早饭",
+        "headline": "昨天没吃早饭",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "clock",
+              "label": "昨天 · вчера"
+            },
+            {
+              "icon": "cup",
+              "label": "без завтрака"
+            }
+          ],
+          "count": 2
+        },
+        "mood": "warm"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Вот что ему сказать",
+        "headline": "Один пропуск",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "text": "昨天没吃早饭",
+              "sub": "Вчера не завтракал",
+              "pinyin": "zuótiān méi chī zǎofàn",
+              "side": "right",
+              "cast": "panda",
+              "mood": "talk"
+            }
+          ],
+          "count": 0,
+          "typing": true
+        },
+        "mood": "green",
+        "steps": [
+          {
+            "cue": "昨天没吃早饭",
+            "set": {
+              "count": 1,
+              "typing": false
+            },
+            "sfx": "pop"
+          }
+        ]
+      },
+      {
+        "cue": "Если ты вообще",
+        "headline": "Обычная привычка",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "不吃",
+            "label": "не завтракаю"
+          },
+          "right": {
+            "hanzi": "早饭",
+            "label": "завтрак"
+          },
+          "linked": false
+        },
+        "mood": "warm",
+        "steps": [
+          {
+            "cue": "我不吃早饭",
+            "set": {
+              "linked": true
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ],
+    "practice": [
+      {
+        "cue": "А если разговор",
+        "headline": "Другой пример",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "school",
+              "label": "школа"
+            },
+            {
+              "icon": "clock",
+              "label": "вчера"
+            }
+          ],
+          "count": 2
+        },
+        "mood": "blue"
+      },
+      {
+        "cue": "我昨天没去学校",
+        "headline": "Так было вчера",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我昨天没去学校",
+          "pinyin": "wǒ zuótiān méi qù xuéxiào",
+          "accent": "没",
+          "meaning": "не пошёл в школу",
+          "meaningTone": "good"
+        },
+        "mood": "green"
+      },
+      {
+        "cue": "Слова помогают",
+        "headline": "Случай ≠ привычка",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "没",
+            "label": "не произошло"
+          },
+          "right": {
+            "hanzi": "不",
+            "label": "обычно не"
+          },
+          "linked": false
+        },
+        "mood": "warm",
+        "steps": [
+          {
+            "cue": "потренировать",
+            "set": {
+              "linked": true
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях",
+      "events": [
+        {
+          "cue": "Напиши",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "mood": "purple",
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "active": 0
+              },
+              "sfx": "pop"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

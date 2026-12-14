@@ -1,3 +1,4 @@
+import {assertLegacyDispatch} from "./editorial-boundary.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import {
@@ -58,6 +59,7 @@ const scheduleErrors = validatePublicationSchedule(publicationIntent);
 if (scheduleErrors.length) throw new Error(scheduleErrors.join("; "));
 
 const { episode } = await getEpisode(id, { seed: false, requireEditorialReview:expertId });
+if(!episode.editorial)assertLegacyDispatch(episode);
 if(episode.ctaReviewOnly===true)throw Error("Isolated Instagram CTA candidate cannot be approved for publication.");
 const expert=episode.kind==="expert";
 // Expert and (owner 2026-12-07) dated serial parts have one CTA-free video for
@@ -97,7 +99,7 @@ if (
   throw new Error(
     "Rendered package no longer matches this episode/CTA version. Render the current plan before approval.",
   );
-for (const filename of ["video.mp4", "captions.srt", "post.md"]) {
+if(!episode.editorial)for (const filename of ["video.mp4", "captions.srt", "post.md"]) {
   try {
     await fs.access(path.join(folder, filename));
   } catch {
@@ -113,6 +115,10 @@ for (const target of publicationIntent.platforms) {
     status,
     target.platform,
   );
+}
+if(episode.editorial){
+  const {exactNativeTarget}=await import("./editorial-media.mjs");
+  exactNativeTarget(publicationIntent,platformPackages[episode.editorial.platform]);
 }
 for(const target of publicationIntent.platforms.filter(t=>t.platform==="threads"||platformPackages[t.platform]?.sharedMediaOwner)){
   const exported=platformPackages[target.platform];

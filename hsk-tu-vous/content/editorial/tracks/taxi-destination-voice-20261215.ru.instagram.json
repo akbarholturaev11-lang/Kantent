@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "taxi-destination-voice-20261215",
+  "language": "ru-RU",
+  "lessonTextHash": "8ae2513cc09a5837b21425b18c10abb69689939f85ea2724e23db0b01322b57b",
+  "cover": {
+    "kicker": "Разговорная практика голосом",
+    "title": "КУДА ЕДЕШЬ?",
+    "hanzi": [
+      "去哪儿?"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/ru/voice-microphone-20261112.jpg",
+      "marked": false,
+      "pointer": false,
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 590,
+        "height": 1280,
+        "sourceWidth": 590,
+        "sourceHeight": 1280
+      }
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Водитель",
+        "mood": "warm",
+        "headline": "Куда едешь?",
+        "highlight": "Куда",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "drive": true,
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "去哪儿？",
+              "pinyin": "qù nǎr?",
+              "sub": "Куда едем?"
+            }
+          ],
+          "count": 1
+        }
+      },
+      {
+        "cue": "Адрес",
+        "mood": "dark",
+        "headline": "Адрес есть",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "phone",
+          "label": "Адрес"
+        }
+      }
+    ],
+    "hesitation": [
+      {
+        "cue": "Назови",
+        "mood": "blue",
+        "headline": "Назови место голосом",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "drive": false,
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [],
+          "count": 0
+        }
+      },
+      {
+        "cue": "去机场",
+        "mood": "green",
+        "headline": "去机场 · В аэропорт",
+        "highlight": "去机场",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "drive": false,
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "去机场",
+              "pinyin": "qù jīchǎng",
+              "sub": "В аэропорт"
+            }
+          ],
+          "count": 1
+        }
+      }
+    ],
+    "voice": [
+      {
+        "cue": "Вот экран",
+        "mood": "brand",
+        "headline": "AI Voice в HSK AI",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/voice-microphone-20261112.jpg",
+          "marked": false,
+          "pointer": false,
+          "crop": {
+            "x": 0,
+            "y": 0,
+            "width": 590,
+            "height": 1280,
+            "sourceWidth": 590,
+            "sourceHeight": 1280
+          }
+        },
+        "steps": [
+          {
+            "cue": "микрофон",
+            "set": {
+              "crop": {
+                "x": 0,
+                "y": 740,
+                "width": 590,
+                "height": 510,
+                "sourceWidth": 590,
+                "sourceHeight": 1280
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Вернись",
+        "mood": "blue",
+        "headline": "Куда едем?",
+        "highlight": "",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "drive": false,
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger"
+            }
+          ],
+          "items": [
+            "sign",
+            "button"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "去哪儿？",
+              "pinyin": "qù nǎr?",
+              "sub": "Куда едем?"
+            }
+          ],
+          "count": 1
+        }
+      },
+      {
+        "cue": "去机场",
+        "mood": "green",
+        "headline": "去机场",
+        "highlight": "去机场",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "去机场",
+          "pinyin": "qù jīchǎng",
+          "accent": "机场",
+          "meaning": "В аэропорт",
+          "meaningTone": "good"
+        }
+      },
+      {
+        "cue": "без подсказки",
+        "mood": "warm",
+        "headline": "Теперь сам",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "count": 2,
+          "items": [
+            {
+              "icon": "speech",
+              "label": "去哪儿？"
+            },
+            {
+              "icon": "plane",
+              "label": "机场"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "cue": "маршрут",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "purple",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "комментариях",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

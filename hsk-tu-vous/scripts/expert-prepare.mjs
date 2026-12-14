@@ -52,6 +52,11 @@ export async function prepareExpertLanguage({id,language,policy,loadEpisode,load
 
 export async function prepareExpertReview(selector,languages,runStage){
  const preflight=await readExpertPreflight(PROJECT_ROOT,selector,languages);
+ if(preflight.contentId&&preflight.date>="2026-12-14"){
+  const {editorialPreflight}=await import("./editorial.mjs");
+  return {contentId:preflight.contentId,date:preflight.date,...await prepareLanguagePackages(languages,
+    language=>editorialPreflight(preflight.contentId,language))};
+ }
  const policy=(await readJson(path.join(PROJECT_ROOT,"content/creative-formats.json"))).expertPolicy;
  if(!["expert-audition-required","expert-voice-approved"].includes(preflight.stage)||!policy.voiceReviewEnabled)return {...preflight,voiceReviewEnabled:policy.voiceReviewEnabled,renderReviewEnabled:policy.renderReviewEnabled};
  requireFreshGitMain(); // all entrypoints, including date/today MCP, must verify canonical main before media work

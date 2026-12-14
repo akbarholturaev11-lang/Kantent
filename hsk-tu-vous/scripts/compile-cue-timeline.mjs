@@ -27,7 +27,7 @@ export function compileCueTimeline(episode, {
     throw new Error("Cue timeline narration hash does not match the imported voice text.");
   }
   const liveEventLang = languageFromCode(episode.languageCode);
-  const hasLiveEventSpec = fs.existsSync(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url));
+  const hasLiveEventSpec = Boolean(episode.editorial) || fs.existsSync(new URL(`../content/live-events/${episode.id}.${liveEventLang}.json`, import.meta.url));
   const expertPolicy=episode.motionDesignStyle==="expert-editorial-v1" && !hasLiveEventSpec ? JSON.parse(fs.readFileSync(new URL("../content/visual-system.json",import.meta.url),"utf8")).expertPresentation : undefined;
   const expert = hasLiveEventSpec ? null : compileExpertShots(episode,expertPolicy,fps);
   const motion = compileMotionDesignTimeline(episode, presentationPolicy, { skipVisualHold: hasLiveEventSpec });

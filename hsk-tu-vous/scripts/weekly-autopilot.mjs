@@ -10,6 +10,7 @@
  *        the exact post JSON (caption from the package's post.md, settings, time)
  *        for scripts/codex-local-video-publish.mjs under the standing approval
  */
+import {nativeRequired, assertLegacyDispatch} from "./editorial-boundary.mjs";
 import fs from "node:fs";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
@@ -198,7 +199,13 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
             const sharedActive=usesSharedPrivateMessage(root,item,language,platform);
             const base=packageDir(root,item.id,language,"instagram"),rootStatus=tryJson(path.join(base,"status.json"));
             const sharedReady=rootStatus?.platformPackages?.[platform]?.sharedMediaOwner==="instagram";
-            return { platform, account: spec.account, auto: standingApprovalEnabled(autopilot)&&spec.ownerAuthorized===true&&spec.zernioPublishingAuthorized === true && spec.weeklyStandingApproval!==false,
+            return { platform, account: spec.account,
+              ...(nativeRequired(item)?{editorial:{mode:"independent",scheduled:Boolean(scheduled),
+                next:scheduled?"reconcile-only":"node scripts/editorial.mjs packet "+item.id+" "+language,
+                sourceAvailable:Boolean(tryJson(path.join(root,"content","editorial",item.id+"."+language+".json"))?.variants?.[platform]),
+                trackAvailable:fs.existsSync(path.join(root,"content","editorial","tracks",item.id+"."+language+"."+platform+".json")),
+                mediaApprovalRequired:true}}:{}),
+              auto: !nativeRequired(item)&&standingApprovalEnabled(autopilot)&&spec.ownerAuthorized===true&&spec.zernioPublishingAuthorized === true && spec.weeklyStandingApproval!==false,
               ...(sharedActive?{requiresSharedExactApprovalArchive:true}:{}),
               stage: sharedActive?(sharedReady?rootStatus.stage:"shared-preview-required"):(tryJson(path.join(dir,"status.json"))?.stage??null),
               video: sharedActive?(sharedReady&&fs.existsSync(path.join(base,"instagram","video.mp4"))):fs.existsSync(path.join(dir,"video.mp4")),
@@ -229,7 +236,13 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
 }
 
 /** The exact post JSON for the local Zernio publisher (caption = post.md up to its metadata footer). */
-export function postJson({ root = ROOT, date, language, platform }) {
+export function postJson(args) {
+  assertLegacyDispatch({date:args.date});
+  return legacyPostPreview(args);
+}
+
+// Read-only compatibility for archived authoring comparisons, not dispatch.
+export function legacyPostPreview({ root = ROOT, date, language, platform }) {
   // Canonical route flags are authoritative; no hardcoded new-account denial.
   const destinations=readJson(path.join(root,"content","publication-destinations.json")).videoDestinations;
   const spec=destinations?.[language]?.platforms?.[platform];
