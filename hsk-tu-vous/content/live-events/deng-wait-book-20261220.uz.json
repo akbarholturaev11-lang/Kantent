@@ -246,7 +246,8 @@
             "cue": "qaytib",
             "set": {
               "state": "ok",
-              "labelTone": "good"
+              "labelTone": "good",
+              "kind": "gift"
             },
             "sfx": "chime"
           }
