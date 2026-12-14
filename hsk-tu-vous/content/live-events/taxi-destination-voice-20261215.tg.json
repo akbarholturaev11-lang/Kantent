@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "taxi-destination-voice-20261215",
   "language": "tg-TJ",
-  "lessonTextHash": "4fe34d3c5fe82f809b4b60696cc21894f8767f9b2ae87c996b47e7745e982c46",
+  "lessonTextHash": "c67e4e6a7cf9575e3493e286bed5963b8abef953fa27fb0df0078be575a5aa18",
   "cover": {
     "kicker": "Машқи гуфтугӯ бо овоз",
-    "title": "ХУДАТ ҶАВОБ ДЕҲ",
+    "title": "БА КУҶО МЕРАВӢ?",
     "hanzi": [
       "去哪儿?"
     ],
@@ -35,8 +35,8 @@
       {
         "cue": "Тасаввур",
         "mood": "warm",
-        "headline": "Сафар бо таксӣ дар Чин",
-        "highlight": "таксӣ",
+        "headline": "Ба ронанда худат ҷавоб деҳ",
+        "highlight": "ҷавоб",
         "highlightTone": "gold",
         "caption": false,
         "stage": {

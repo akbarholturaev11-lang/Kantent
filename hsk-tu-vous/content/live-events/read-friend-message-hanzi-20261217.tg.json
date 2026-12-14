@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "read-friend-message-hanzi-20261217",
   "language": "tg-TJ",
-  "lessonTextHash": "a2f44fb05806da9e9428966be0b620151203ef48ca1a91eec3d3e342d6a26fcf",
+  "lessonTextHash": "f5bc27f9dc032451709c93f36d5eca6c21488a2035c5ea2c38c91e9ac09af172",
   "cover": {
     "kicker": "Шинохтани иероглифҳо",
-    "title": "ХУДАТ БИХОН",
+    "title": "ИН АЛОМАТРО МЕШИНОСӢ?",
     "hanzi": [
       "哭"
     ],
@@ -27,6 +27,33 @@
     "opening": [
       {
         "cue": "Тасаввур",
+        "mood": "green",
+        "headline": "Ин аломатро мешиносӣ?",
+        "highlight": "аломатро",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+          "crop": {
+            "x": 40,
+            "y": 1125,
+            "width": 1090,
+            "height": 730,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 54,
+            "y": 1506,
+            "width": 517,
+            "height": 320
+          },
+          "pointer": false,
+          "marked": true
+        }
+      },
+      {
+        "cue": "Дӯстат",
         "mood": "purple",
         "headline": "Паёми дӯст ба чинӣ",
         "highlight": "Паёми",

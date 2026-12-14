@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "read-friend-message-hanzi-20261217",
   "language": "uz-UZ",
-  "lessonTextHash": "809ce8e3f4d6bfcef2ac0fcb2002642bb039f7eabbee91c606e35ae646707a42",
+  "lessonTextHash": "1e24efd95d364a2c8071d4e0d8c0334f76c465cd14eb335a66d24e1117d5549d",
   "cover": {
     "kicker": "Iyerogliflarni tanish mashqi",
-    "title": "O‘ZING O‘QI",
+    "title": "BU BELGINI TANIYSANMI?",
     "hanzi": [
       "哭"
     ],
@@ -27,6 +27,33 @@
     "opening": [
       {
         "cue": "Tasavvur",
+        "mood": "green",
+        "headline": "Bu belgini taniysanmi?",
+        "highlight": "belgini",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+          "crop": {
+            "x": 40,
+            "y": 1125,
+            "width": 1090,
+            "height": 730,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 54,
+            "y": 1506,
+            "width": 517,
+            "height": 320
+          },
+          "pointer": false,
+          "marked": true
+        }
+      },
+      {
+        "cue": "Do‘sting",
         "mood": "purple",
         "headline": "Do‘stingdan xitoycha xabar",
         "highlight": "xabar",

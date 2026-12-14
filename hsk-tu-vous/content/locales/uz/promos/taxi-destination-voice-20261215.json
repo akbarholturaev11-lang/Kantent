@@ -46,7 +46,7 @@
     {
       "id": "opening",
       "role": "situation",
-      "narration": "Tasavvur qil: ertaga Xitoyda taksida ketasan. Ekranni jim ko‘rsatmasdan, qayerga borishingni o‘zing aytmoqchisan. HSK AI shunday tayyorgarlik uchun.",
+      "narration": "Tasavvur qil: Xitoyda taksida ketayapsan. Ekranni ko‘rsatma: qayerga borasan? HSK AI bilan mashq qil.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Xitoyda taksida ketish",
@@ -60,7 +60,7 @@
     {
       "id": "hesitation",
       "role": "complication",
-      "narration": "Manzilni bilasan. Lekin haydovchi savol berganda, so‘zlar birdan esdan chiqadi. Og‘zaki javob uchun ovozsiz o‘qish yetmaydi.",
+      "narration": "Manzilni bilasan, haydovchi so‘raganda so‘zlar birdan esdan chiqadi. Og‘zaki javobni mashq qil.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Haydovchi savoli va ikkilanish",
@@ -103,7 +103,7 @@
     {
       "id": "resolve",
       "role": "resolution",
-      "narration": "Safardan oldin birinchi qadam qo‘yish mumkin: javobingni ovoz chiqarib aytish. Erkin nutq va’dasi emas, balki haqiqiy amaliyot. HSK AI.",
+      "narration": "Safardan oldin birinchi qadam: javobingni ovoz chiqarib aytish. Bu erkin nutq va’dasi emas, amaliyot. HSK AI.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Ovoz chiqarib mashq qilish",
@@ -125,8 +125,8 @@
   "localization": {
     "language": "uz",
     "sourcePromoId": "taxi-destination-voice-20261215",
-    "sourceHash": "216fc1f77ae51d387675567bffe7a4daa0e7449ca675e396a68a1673cabada85",
-    "authoredOn": "2026-12-13",
+    "sourceHash": "48dc1fb6b6b4d412a24ed462bd65d827da8038ff245e37ab82d30614dcc7c49b",
+    "authoredOn": "2026-12-14",
     "status": "draft"
   }
 }

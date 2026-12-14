@@ -38,7 +38,7 @@
     {
       "id": "opening",
       "role": "situation",
-      "narration": "Tasavvur qil: do‘sting xitoycha xabar yubordi. Rasmlarga qarab taxmin qilmay, o‘zing o‘qimoqchisan. HSK AI belgilarni tanishda ko‘mak beradi.",
+      "narration": "Tasavvur qil: 哭 so‘zini eshitding. Do‘sting xitoycha xabar yubordi. Endi o‘zing o‘qimoqchisan. HSK AI belgilarni tanishda ko‘mak beradi.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Xitoycha xabar",
@@ -52,7 +52,7 @@
     {
       "id": "friction",
       "role": "complication",
-      "narration": "Ovozidan 哭 — yig‘lamoq so‘zini bilasan. Lekin o‘xshash notanish belgilar orasidan keraklisini topish qiyin.",
+      "narration": "Ovozidan 哭 — yig‘lamoq so‘zini bilasan. Lekin o‘xshash belgilar orasidan keraklisini topish qiyin.",
       "visual": {
         "type": "illustration",
         "focalSubject": "O‘xshash iyerogliflar orasidan topish",
@@ -96,7 +96,7 @@
     {
       "id": "resolve",
       "role": "resolution",
-      "narration": "Shunday qilib, belgi bilan tanish so‘z o‘rtasidagi bog‘liqlikni alohida mashq qilasan. Keyin esa xabarni qayta o‘qib ko‘rasan. HSK AI.",
+      "narration": "Shunday qilib, belgi bilan tanish so‘z o‘rtasidagi bog‘liqlikni mashq qilasan. Keyin xabarni qayta o‘qib ko‘r. HSK AI.",
       "visual": {
         "type": "illustration",
         "focalSubject": "Xabarni o‘qish",
@@ -118,8 +118,8 @@
   "localization": {
     "language": "uz",
     "sourcePromoId": "read-friend-message-hanzi-20261217",
-    "sourceHash": "de1af83499605c5465d1d77fcc403d6c6eb5a5306667cfacf968cc07541d583b",
-    "authoredOn": "2026-12-13",
+    "sourceHash": "ce0a0a45570e761270f1e832e61a9dd2e9ed6fa88d1d98510a24050d4085da3c",
+    "authoredOn": "2026-12-14",
     "status": "draft"
   }
 }

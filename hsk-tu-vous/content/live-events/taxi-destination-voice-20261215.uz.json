@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "taxi-destination-voice-20261215",
   "language": "uz-UZ",
-  "lessonTextHash": "e0b0118947a376c0873b884b9666b3df322871f0e75fbef36e459843b2630dce",
+  "lessonTextHash": "f1e9e0d3aa38ac5f88b5e2d3de6b8fe9396ec38ac72a1a2d0de9b79cb1904123",
   "cover": {
     "kicker": "Mikrofon bilan og‘zaki mashq",
-    "title": "O‘ZING JAVOB BER",
+    "title": "QAYERGA BORASAN?",
     "hanzi": [
       "去哪儿?"
     ],
@@ -35,8 +35,8 @@
       {
         "cue": "Tasavvur",
         "mood": "warm",
-        "headline": "Xitoyda taksida ketasan",
-        "highlight": "taksida",
+        "headline": "Haydovchiga o‘zing javob ber",
+        "highlight": "javob",
         "highlightTone": "gold",
         "caption": false,
         "stage": {

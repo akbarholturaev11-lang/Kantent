@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "taxi-destination-voice-20261215",
   "language": "ru-RU",
-  "lessonTextHash": "4ca81a6e3cf6bb2ced0521c8f7730a79be8264d6742c67250397bffbb0be77fe",
+  "lessonTextHash": "5b7cacf9c32d82046f2e9a82b1b04e50571bf6119d76346bc50649cecda71a03",
   "cover": {
     "kicker": "Разговорная практика голосом",
-    "title": "ОТВЕТЬ ВОДИТЕЛЮ",
+    "title": "КУДА ЕДЕШЬ?",
     "hanzi": [
       "去哪儿?"
     ],
@@ -35,8 +35,8 @@
       {
         "cue": "Представь",
         "mood": "warm",
-        "headline": "Едешь на такси в Китае",
-        "highlight": "такси",
+        "headline": "Ответь водителю без экрана",
+        "highlight": "Ответь",
         "highlightTone": "gold",
         "caption": false,
         "stage": {

@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "read-friend-message-hanzi-20261217",
   "language": "ru-RU",
-  "lessonTextHash": "9fbc249e08c47ac929ff0f7bd9d2582c92cd4f6eda123669a97fcb16e2b20f23",
+  "lessonTextHash": "ade1baa4420cba9d3d49766763033cdad57b7b90850a82381bb1fbda468130be",
   "cover": {
     "kicker": "Узнавание иероглифов",
-    "title": "ПРОЧИТАЙ САМ",
+    "title": "УЗНАЁШЬ ЭТОТ ЗНАК?",
     "hanzi": [
       "哭"
     ],
@@ -34,6 +34,33 @@
     "opening": [
       {
         "cue": "Представь",
+        "mood": "green",
+        "headline": "Узнаёшь этот знак?",
+        "highlight": "знак",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/hanzi-recognition-20261124-ru-answer.png",
+          "crop": {
+            "x": 40,
+            "y": 1125,
+            "width": 1090,
+            "height": 730,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 54,
+            "y": 1506,
+            "width": 517,
+            "height": 320
+          },
+          "pointer": false,
+          "marked": true
+        }
+      },
+      {
+        "cue": "Друг",
         "mood": "purple",
         "headline": "Сообщение от друга",
         "highlight": "Сообщение",
