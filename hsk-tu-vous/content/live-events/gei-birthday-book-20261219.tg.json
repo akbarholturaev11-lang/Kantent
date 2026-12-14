@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "gei-birthday-book-20261219",
   "language": "tg-TJ",
-  "lessonTextHash": "cbf736c9f6ca86c125078c3312504aad6de0082860bee2b810c982d0114b8d11",
+  "lessonTextHash": "21cb1b140390ed77944debc9816265b5484d3e27ccc72dfe4cc89fcfe7eaad2a",
   "cover": {
     "kicker": "Қисми 1 аз 2 · Мини-серия",
-    "title": "ТУҲФАИ НОДУРУСТ!",
+    "title": "ҲАМИН ХАЛТА?",
     "hanzi": [
       "给",
       "一本书"
@@ -26,8 +26,8 @@
       {
         "cue": "Харгӯш",
         "mood": "sky",
-        "headline": "Туҳфаи нодуруст!",
-        "highlight": "Туҳфаи",
+        "headline": "Халта дуруст аст?",
+        "highlight": "Халта",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -107,6 +107,10 @@
             {
               "cue": "китоб",
               "mood": "proud"
+            },
+            {
+              "cue": "Аммо",
+              "mood": "wrong"
             }
           ]
         }

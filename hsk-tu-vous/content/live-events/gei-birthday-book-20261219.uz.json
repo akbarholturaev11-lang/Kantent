@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "gei-birthday-book-20261219",
   "language": "uz-UZ",
-  "lessonTextHash": "f035dca8a3f81e46dae5fa82ec0d253c763379abad0354560b59cb18861de8bb",
+  "lessonTextHash": "9fc28ed5c3c03ff9d47ec094e38a3fba0e3e084620c96c422a24ad110251ddac",
   "cover": {
     "kicker": "Mini-seriya · 1-qism / 2",
-    "title": "BOSHQA SOVG‘A!",
+    "title": "PAKET TO‘G‘RIMI?",
     "hanzi": [
       "给",
       "一本书"
@@ -26,8 +26,8 @@
       {
         "cue": "Quyon",
         "mood": "sky",
-        "headline": "Boshqa sovg‘a!",
-        "highlight": "sovg‘a",
+        "headline": "Paket to‘g‘rimi?",
+        "highlight": "Paket",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
@@ -107,6 +107,10 @@
             {
               "cue": "kitob",
               "mood": "proud"
+            },
+            {
+              "cue": "Lekin",
+              "mood": "wrong"
             }
           ]
         }

@@ -36,9 +36,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Boshqa sovg‘a!",
-      "narration": "Quyon avtobus kutyapti, Pandada esa boshqa sovg‘a! Panda paketni uzatadi: 我给你一本书。 Men senga bir kitob beryapman.",
-      "screenCaption": "Boshqa sovg‘a!",
+      "headline": "Paket to‘g‘rimi?",
+      "narration": "Quyon avtobus kutyapti. Panda paketni uzatadi: 我给你一本书。 Men senga bir kitob beryapman. Lekin paket to‘g‘rimi?",
+      "screenCaption": "Paket to‘g‘rimi?",
       "cards": [
         {
           "hanzi": "我给你一本书。",
@@ -251,7 +251,7 @@
   "localization": {
     "language": "uz",
     "sourceEpisodeId": "gei-birthday-book-20261219",
-    "sourceHash": "3b1b7fe877fa095905b12590f5324aa8eec879c14550095459852b1083ee3a4f",
+    "sourceHash": "2870687ac4f3928c4a79d858927e3c7419bd606cfb52dcf188537d76769b331c",
     "authoredOn": "2026-12-14",
     "status": "draft"
   }

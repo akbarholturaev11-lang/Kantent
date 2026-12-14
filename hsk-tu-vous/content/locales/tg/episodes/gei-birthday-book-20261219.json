@@ -36,9 +36,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Туҳфаи нодуруст!",
-      "narration": "Харгӯш автобусро интизор аст, аммо туҳфаи Панда нодуруст! Панда халтаро дароз мекунад: 我给你一本书。 Ман ба ту як китоб медиҳам.",
-      "screenCaption": "Туҳфаи нодуруст!",
+      "headline": "Халта дуруст аст?",
+      "narration": "Харгӯш автобусро интизор аст. Панда халтаро дароз мекунад: 我给你一本书。 Ман ба ту як китоб медиҳам. Аммо халта дуруст аст?",
+      "screenCaption": "Халта дуруст аст?",
       "cards": [
         {
           "hanzi": "我给你一本书。",
@@ -250,7 +250,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "gei-birthday-book-20261219",
-    "sourceHash": "3b1b7fe877fa095905b12590f5324aa8eec879c14550095459852b1083ee3a4f",
+    "sourceHash": "2870687ac4f3928c4a79d858927e3c7419bd606cfb52dcf188537d76769b331c",
     "authoredOn": "2026-12-14",
     "status": "draft"
   }
