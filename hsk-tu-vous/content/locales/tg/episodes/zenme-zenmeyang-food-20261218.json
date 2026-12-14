@@ -43,9 +43,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Ҳар ду «чӣ хел», аммо маъно дигар",
-      "narration": "Дар луғат ду «чӣ хел» ҳаст: 怎么 — бо кадом тарз, 怎么样 — чӣ гуна аст.",
-      "screenCaption": "Ҳар ду «чӣ хел», аммо маъно дигар",
+      "headline": "Тарзи пухтан ё фикр?",
+      "narration": "Дар тарабхона: тарзи пухтан ё фикр? 怎么 — бо кадом тарз, 怎么样 — чӣ гуна аст.",
+      "screenCaption": "Тарзи пухтан ё фикр?",
       "cards": [
         {
           "hanzi": "这个菜怎么做？",
@@ -101,7 +101,7 @@
       "kind": "answer",
       "durationSec": 14,
       "headline": "Тарзи пухтан ё фикр?",
-      "narration": "Тарзи пухтанро донистан мехоҳӣ? 这个菜怎么做？ Фикр дар бораи таомро донистан мехоҳӣ? 这个菜怎么样？",
+      "narration": "Тарзи пухтанро донистан мехоҳӣ? 这个菜怎么做？ Фикр дар бораи таом? 这个菜怎么样？",
       "screenCaption": "Тарзи пухтан ё фикр?",
       "cards": [
         {
@@ -218,7 +218,7 @@
     "id": "zenme-zenmeyang-food-20261218-tg-hook-v1",
     "formatId": "contrast",
     "discoveryFormatId": "textbook-vs-reality",
-    "hypothesis": "Муқоисаи тарҷумаи монанд ва ду саволи воқеӣ диққатро нигоҳ медорад.",
+    "hypothesis": "Вазъияти воқеии тарабхона ва ду саволи гуногун дар оғоз.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-13"
@@ -236,7 +236,7 @@
       "learnerGoal": "Тарзи пухтан ё маззаро пурсидан",
       "obstacle": "Тарҷумаи монанди «чӣ хел»"
     },
-    "selectionReason": "Ду савол дар як вазъият фарқи дақиқро бе қоидаи мутлақи нодуруст нишон медиҳад.",
+    "selectionReason": "Вазъияти воқеии тарабхона ва ду саволи гуногун дар оғоз.",
     "firstPayoff": {
       "sceneId": "hook",
       "cueText": "怎么样 — чӣ гуна аст"
@@ -246,8 +246,8 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "zenme-zenmeyang-food-20261218",
-    "sourceHash": "0854315c4ac355cba579cd7a9c078925f10a663046a3458f59417c4dec83520f",
-    "authoredOn": "2026-12-13",
+    "sourceHash": "cca7846a35decc24289d09d4864dc0f0ef68c3366c2afdfd3fe1bf3e67403de6",
+    "authoredOn": "2026-12-14",
     "status": "draft"
   }
 }

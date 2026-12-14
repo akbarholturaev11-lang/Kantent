@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "mei-vs-bu-breakfast-20261214",
   "language": "uz-UZ",
-  "lessonTextHash": "e7fca4e2731c982b9907fe843c919ab823afdad13abd084ea1a7f28913589d16",
+  "lessonTextHash": "44cee0ba565559fc2957346b2fde1f307525ebdb2438ab6eb826be3a12f8bc10",
   "cover": {
     "kicker": "Nonushta: odatmi yo voqea",
-    "title": "ODATMI YOKI VOQEA?",
+    "title": "不 YOKI 没?",
     "hanzi": [
       "没",
       "不"
@@ -27,8 +27,8 @@
       {
         "cue": "Kecha",
         "mood": "dark",
-        "headline": "Kecha nonushta bo‘lmadimi?",
-        "highlight": "nonushta",
+        "headline": "不 yoki 没?",
+        "highlight": "没",
         "highlightTone": "gold",
         "caption": false,
         "stage": {

@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "mei-vs-bu-breakfast-20261214",
   "language": "ru-RU",
-  "lessonTextHash": "52c665b28faa16954f4963adf193d7ddea40a57f752c35518e41c4473c466d55",
+  "lessonTextHash": "d6460293effe8d336fe96832ac54b5f3f400c24e8d2355747f1e59593523cac0",
   "cover": {
     "kicker": "Отрицание в завтраке",
-    "title": "НЕ ИЛИ НЕ БЫЛО?",
+    "title": "不 ИЛИ 没?",
     "hanzi": [
       "没",
       "不"
@@ -27,8 +27,8 @@
       {
         "cue": "Вчера",
         "mood": "dark",
-        "headline": "Вчера без завтрака?",
-        "highlight": "завтрака",
+        "headline": "不 или 没?",
+        "highlight": "没",
         "highlightTone": "gold",
         "caption": false,
         "stage": {

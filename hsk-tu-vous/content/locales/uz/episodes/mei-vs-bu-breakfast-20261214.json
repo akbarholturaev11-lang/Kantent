@@ -37,9 +37,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Qilmadimi yoki qilmaydimi?",
-      "narration": "Kecha nonushta qilmadingizmi? Bu ma’no uchun 昨天没吃早饭 deng, 不吃 emas.",
-      "screenCaption": "Qilmadimi yoki qilmaydimi?",
+      "headline": "不 yoki 没?",
+      "narration": "Kecha nonushta qilmadingizmi? 不 yoki 没? Bu ma’no uchun 昨天没吃早饭 deng, 不吃 emas.",
+      "screenCaption": "不 yoki 没?",
       "cards": [
         {
           "hanzi": "昨天没吃早饭",
@@ -94,7 +94,7 @@
       "kind": "answer",
       "durationSec": 13,
       "headline": "Bir fe’l, ikki ma’no",
-      "narration": "我不吃早饭 — men odatda nonushta qilmayman. 昨天没吃早饭 — kecha nonushta bo‘lmadi. Shunchaki o‘tgan zamon emas, aniq voqea.",
+      "narration": "我不吃早饭 — men odatda nonushta qilmayman. 昨天没吃早饭 — kecha nonushta bo‘lmadi. Bu aniq voqea, faqat zamon emas.",
       "screenCaption": "Bir fe’l, ikki ma’no",
       "cards": [
         {
@@ -151,7 +151,7 @@
       "kind": "practice",
       "durationSec": 14,
       "headline": "O‘zingizni sinang",
-      "narration": "Bugun bormaslikka qaror qildingizmi? 我不去学校. Kecha bormagan bo‘lsangiz, 我没去学校 deng. Faqat so‘z emas, ma’no o‘zgaradi.",
+      "narration": "Bugun bormaysizmi? 我不去学校. Kecha bormagan bo‘lsangiz: 我没去学校. Ma’no o‘zgaradi.",
       "screenCaption": "O‘zingizni sinang",
       "cards": [
         {
@@ -211,7 +211,7 @@
     "id": "mei-vs-bu-breakfast-20261214-uz-hook-v1",
     "formatId": "contrast",
     "discoveryFormatId": "common-mistake",
-    "hypothesis": "Nonushta haqidagi ikki javobni taqqoslash va darhol tuzatish tomoshabin diqqatini ushlab turadi.",
+    "hypothesis": "Boshida tanlov, tez javob va qoidani mustaqil qo‘llash.",
     "primaryMetric": "three-second-hold-rate",
     "fallbackMetric": "average-watch-ratio",
     "registeredAt": "2026-12-13"
@@ -229,7 +229,7 @@
       "learnerGoal": "Kecha nonushta qilgan-qilmaganini to‘g‘ri aytish",
       "obstacle": "Ikkala so‘z ham inkor bildiradi"
     },
-    "selectionReason": "Ikki vaziyatdagi bir xil harakat inkor so‘zi farqini darhol ochib beradi.",
+    "selectionReason": "Boshida tanlov, tez javob va qoidani mustaqil qo‘llash.",
     "firstPayoff": {
       "sceneId": "hook",
       "cueText": "昨天没吃早饭 deng"
@@ -239,8 +239,8 @@
   "localization": {
     "language": "uz",
     "sourceEpisodeId": "mei-vs-bu-breakfast-20261214",
-    "sourceHash": "5efcb20d0563e467102f73e58c8c0fbc8a68e8014f7e593a62a27a9fea3ac8ce",
-    "authoredOn": "2026-12-13",
+    "sourceHash": "8d75eac06e8377eb753fb0285cbed00b93a2a94556d2efda9e8f82f18b1da8e2",
+    "authoredOn": "2026-12-14",
     "status": "draft"
   }
 }

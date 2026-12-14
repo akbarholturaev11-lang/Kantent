@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "zenme-zenmeyang-food-20261218",
   "language": "ru-RU",
-  "lessonTextHash": "be19ec808b664fab1fc8de668ba74cab3babaf3f757ff4c5d58253be9e894702",
+  "lessonTextHash": "7ff2e3b2c65a7fde4bd2e3a419079d3b001ca96e7023a8cfdd92b904db9b118e",
   "cover": {
     "kicker": "Разница в меню и речи",
-    "title": "КАК ИЛИ КАКОВО?",
+    "title": "РЕЦЕПТ ИЛИ МНЕНИЕ?",
     "hanzi": [
       "怎么",
       "怎么样"
@@ -33,8 +33,8 @@
       {
         "cue": "В",
         "mood": "warm",
-        "headline": "В меню два «как»",
-        "highlight": "меню",
+        "headline": "Рецепт или мнение?",
+        "highlight": "Рецепт",
         "highlightTone": "gold",
         "caption": false,
         "stage": {

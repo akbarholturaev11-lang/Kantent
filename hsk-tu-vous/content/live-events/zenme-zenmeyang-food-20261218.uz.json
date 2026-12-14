@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "zenme-zenmeyang-food-20261218",
   "language": "uz-UZ",
-  "lessonTextHash": "558e65c2f149c925a9b725629ea3ee660cb138c529c6789f7440dfe10d6a2377",
+  "lessonTextHash": "80304392d6784dede147e143cb29e0f2a93ab2f0bb30277b919f15c5352dfd04",
   "cover": {
     "kicker": "Menyu va nutqdagi farq",
-    "title": "QANDAY YOKI QANAQA?",
+    "title": "RETSEPTMI YOKI FIKR?",
     "hanzi": [
       "怎么",
       "怎么样"
@@ -33,8 +33,8 @@
       {
         "cue": "Menyuda",
         "mood": "warm",
-        "headline": "Menyuda ikkita «qanday»",
-        "highlight": "Menyuda",
+        "headline": "Retseptmi yoki fikr?",
+        "highlight": "fikr",
         "highlightTone": "gold",
         "caption": false,
         "stage": {
