@@ -43,9 +43,9 @@
       "id": "hook",
       "kind": "hook",
       "durationSec": 6,
-      "headline": "Strelka qayerga ketyapti?",
-      "narration": "Strelka qayerga ketyapti? 从家到学校 — uydan maktabgacha. Uy — boshlanish nuqtasi, maktab — manzil.",
-      "screenCaption": "Strelka qayerga ketyapti?",
+      "headline": "Uydan maktabgacha?",
+      "narration": "Uydan maktabgacha xitoychada qanday? 从家到学校. Uy — boshlanish nuqtasi, maktab — manzil.",
+      "screenCaption": "Uydan maktabgacha?",
       "cards": [
         {
           "hanzi": "从家到学校",
@@ -1272,7 +1272,7 @@
   "localization": {
     "language": "uz",
     "sourceEpisodeId": "cong-dao-route-20261216",
-    "sourceHash": "08d96dcf157927d24bb59c0a91e19f09a4ec1f11440823224cd5c5b603164e85",
+    "sourceHash": "4ad9f1c8fdaa3deed2e47ef9b05a8c0536c08415f6cd9945ae2882487ca508e8",
     "authoredOn": "2026-12-14",
     "status": "draft"
   }

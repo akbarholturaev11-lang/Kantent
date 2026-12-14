@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 25,
+  "revision": 26,
   "languageCode": "uz-UZ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -2446,6 +2446,83 @@
         "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
         "voiceProvider": "openrouter-fish-audio",
         "nonCtaContentHash": "17da7698b7f6257ee3cfaa8d76ec5c124f752bdfde61306fb63ba5f3ce7efd01",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "cong-dao-route-20261216-uz-unified-cta-v3",
+      "episodeId": "cong-dao-route-20261216",
+      "date": "2026-12-16",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unchanged CTA rebound to route translation challenge; no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T06:48:00.000Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "cong-dao-route-20261216-uz-unified-cta-v2",
+      "copyHash": "b15177af2d9ea2cc53b662336d4fca3c600e680ef2c173bfe62a94e3887c2d68",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 31
+          }
+        ]
+      },
+      "placementHash": "bab68122954a0a4cea04d5734a8296e6bb4abaa611dd39b6147022c648690e3f",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Yo‘nalish boshlanishi 从 va manzil 到 tartibi",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "fd7e6d618d13227bb367a7411ff3878b7445a00248e411ff77c581493f1c1780",
         "motionDesign": true,
         "motionDesignStyle": "explain-actions-v1"
       },

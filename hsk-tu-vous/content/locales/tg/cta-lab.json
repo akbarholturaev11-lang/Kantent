@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 185,
+  "revision": 186,
   "languageCode": "tg-TJ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -19542,6 +19542,83 @@
         "voiceProfileId": "tg-gemini-kore-v1",
         "voiceProvider": "gemini-api",
         "nonCtaContentHash": "ca2dccc308c53c7afdcc1274f7127cba0b286474d40379c0a23721fc208e6616",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "cong-dao-route-20261216-tg-unified-cta-v3",
+      "episodeId": "cong-dao-route-20261216",
+      "date": "2026-12-16",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unchanged CTA rebound to route translation challenge; no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T06:48:00.000Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "cong-dao-route-20261216-tg-unified-cta-v2",
+      "copyHash": "cc6b4b40602ad5f45cecd290e93e76c8661b0a55292608c33968548150c09865",
+      "copySnapshot": {
+        "cta": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+            "headline": "HSK → ДАР КОММЕНТАРИЯ",
+            "screenCaption": "Дар комментария «HSK» навис",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментария",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылкаро",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Tajik CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментария» and the HSK AI app-download cue on «ссылкаро». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 31
+          }
+        ]
+      },
+      "placementHash": "bab68122954a0a4cea04d5734a8296e6bb4abaa611dd39b6147022c648690e3f",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "从…到… — нуқтаи оғоз ва анҷоми роҳ",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "cdf9b14c28159c9fc65fd89faa594bfe88c087be3f216d999ca654d266f2a1b7",
         "motionDesign": true,
         "motionDesignStyle": "explain-actions-v1"
       },

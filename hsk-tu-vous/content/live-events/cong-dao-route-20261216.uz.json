@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "episodeId": "cong-dao-route-20261216",
   "language": "uz-UZ",
-  "lessonTextHash": "cc65e4f70dc10a71ed5d5bde49315f52fc43fde27ec995ac810a2ee5fe4eaec7",
+  "lessonTextHash": "63113d1ac2e0509274c288187a1e1abcae1bd3cc0e2452fa1b68ce64da50ab91",
   "cover": {
     "kicker": "Yo‘nalish tartibi",
-    "title": "STRELKA QAYERGA?",
+    "title": "XITOYCHADA QANDAY?",
     "hanzi": [
       "从",
       "到"
@@ -31,11 +31,10 @@
   "scenes": {
     "hook": [
       {
-        "cue": "Strelka",
+        "cue": "Uydan",
         "mood": "sky",
-        "headline": "Strelka qayerga ketyapti?",
-        "highlight": "Strelka",
-        "highlightTone": "gold",
+        "headline": "Uydan maktabgacha?",
+        "highlight": "",
         "caption": false,
         "stage": {
           "type": "route",
