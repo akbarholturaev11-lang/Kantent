@@ -1,0 +1,318 @@
+{
+  "id": "bu-vs-mei-refusal-20261221",
+  "date": "2026-12-21",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Ба ҷойи 我没吃 «我不吃» нагӯ!",
+  "level": "HSK 2",
+  "topic": "Рад кардан ва одат (不) бар зидди воқеаи рухнадода (没)",
+  "durationTargetSec": 20,
+  "caption": "Аз доми «фардо намеравам» гузашта тавонистӣ? Шпаргалкаи 不 ва 没-ро сабт кун, то дар Чин хато накунӣ!",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "不 рад кардан, одат ё қарори ояндаро мефаҳмонад (我不吃, 明天不去); 没 воқеаи муайяни иҷронашударо инкор мекунад (我没吃, 昨天没去)."
+  ],
+  "examples": [
+    "我不吃 wǒ bù chī — ман намехӯрам (рад / одат)",
+    "我没吃 wǒ méi chī — ман нахӯрдам / ҳоло нахӯрдам",
+    "昨天没去 zuótiān méi qù — дирӯз нарафтам",
+    "明天不去 míngtiān bú qù — фардо намеравам"
+  ],
+  "learningFactSources": [
+    {
+      "title": "HSK Guide — Negation: 不 versus 没(有)",
+      "url": "https://www.hsk.guide/zh/grammar/negation-bu-vs-mei",
+      "checkedAt": "2026-12-15",
+      "supports": "Negate a non-occurring action with 没(有); 不 expresses habits, refusal and future decisions; past time alone does not determine the negator."
+    },
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Standard negation with \"bu\"",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Standard_negation_with_%22bu%22",
+      "checkedAt": "2026-12-15",
+      "supports": "不 negates present/habitual actions and future intentions/refusals (我不吃, 明天不去 with tone sandhi bú qù)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "我不吃 ≠ 我没吃!",
+      "narration": "Ба чинӣ «我不吃» гӯӣ, фикр мекунад, ки рад мекунӣ! «Ҳоло нахӯрдам» гуфтанӣ бошӣ? «我没吃» бигӯ!",
+      "screenCaption": "我不吃 ≠ 我没吃",
+      "cards": [
+        {
+          "hanzi": "我不吃",
+          "pinyin": "wǒ bù chī",
+          "meaning": "ман намехӯрам (рад / одат)"
+        },
+        {
+          "hanzi": "我没吃",
+          "pinyin": "wǒ méi chī",
+          "meaning": "ман ҳоло нахӯрдам"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "我不吃",
+          "explains": "Нишон додани рад кардан ҳангоми 我不吃.",
+          "visual": {
+            "title": "Рад ё нахӯрдӣ?",
+            "hanzi": "我不吃",
+            "pinyin": "wǒ bù chī",
+            "meaning": "ман намехӯрам (рад)",
+            "choices": [
+              "我不吃",
+              "我没吃"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "«我没吃» бигӯ",
+          "explains": "Ҷудо кардани варианти дурусти 我没吃.",
+          "visual": {
+            "title": "Амал рух надод",
+            "hanzi": "我没吃",
+            "pinyin": "wǒ méi chī",
+            "meaning": "ман ҳоло нахӯрдам",
+            "choices": [
+              "我不吃",
+              "我没吃"
+            ],
+            "selected": "我没吃"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 6,
+      "headline": "Қоида дар 1 сония",
+      "narration": "Қоида осон аст: 不 — рад кардан ё одат. 没 — амал рух надодааст. Як ҷуфт, ду маъно.",
+      "screenCaption": "不 = рад · 没 = факт",
+      "cards": [
+        {
+          "hanzi": "不",
+          "pinyin": "bù",
+          "meaning": "рад кардан, одат, қарор"
+        },
+        {
+          "hanzi": "没",
+          "pinyin": "méi",
+          "meaning": "амал рух надодааст"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "不 — рад кардан",
+          "explains": "Маънои 不-ро мустаҳкам кардан.",
+          "visual": {
+            "title": "Қоидаи 不 ва 没",
+            "hanzi": "不",
+            "pinyin": "bù",
+            "meaning": "рад кардан ё одат",
+            "choices": [
+              "不 = рад",
+              "没 = факт"
+            ],
+            "selected": "不 = рад"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "没 — амал",
+          "explains": "Маънои 没-ро мустаҳкам кардан.",
+          "visual": {
+            "title": "Қоидаи 不 ва 没",
+            "hanzi": "没",
+            "pinyin": "méi",
+            "meaning": "амал рух надодааст",
+            "choices": [
+              "不 = рад",
+              "没 = факт"
+            ],
+            "selected": "没 = факт"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Санҷиши домдор дар 2 сония",
+      "narration": "Санҷиш дар ду сония: «дирӯз нарафтам» — 昨天没去. Акнун дом: «фардо намеравам» — 不 ё 没? 明天不去! Ин қарор аст, на воқеаи гузашта.",
+      "screenCaption": "明天不去 (bú qù)",
+      "cards": [
+        {
+          "hanzi": "昨天没去",
+          "pinyin": "zuótiān méi qù",
+          "meaning": "дирӯз нарафтам",
+          "pinyinSegments": [
+            {
+              "hanzi": "昨天",
+              "pinyin": "zuótiān"
+            },
+            {
+              "hanzi": "没",
+              "pinyin": "méi"
+            },
+            {
+              "hanzi": "去",
+              "pinyin": "qù"
+            }
+          ]
+        },
+        {
+          "hanzi": "明天不去",
+          "pinyin": "míngtiān bú qù",
+          "meaning": "фардо намеравам",
+          "pinyinSegments": [
+            {
+              "hanzi": "明天",
+              "pinyin": "míngtiān"
+            },
+            {
+              "hanzi": "不",
+              "pinyin": "bú"
+            },
+            {
+              "hanzi": "去",
+              "pinyin": "qù"
+            }
+          ]
+        },
+        {
+          "hanzi": "不",
+          "pinyin": "bù",
+          "meaning": "рад кардан, одат, қарор"
+        },
+        {
+          "hanzi": "没",
+          "pinyin": "méi",
+          "meaning": "амал рух надодааст"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "昨天没去",
+          "explains": "Даври аввали тез барои дирӯз.",
+          "visual": {
+            "title": "Дирӯз нарафтам",
+            "hanzi": "昨天没去",
+            "pinyin": "zuótiān méi qù",
+            "meaning": "дирӯз нарафтам",
+            "choices": [
+              "昨天不去",
+              "昨天没去"
+            ],
+            "selected": "昨天没去",
+            "pinyinSegments": [
+              {
+                "hanzi": "昨天",
+                "pinyin": "zuótiān"
+              },
+              {
+                "hanzi": "没",
+                "pinyin": "méi"
+              },
+              {
+                "hanzi": "去",
+                "pinyin": "qù"
+              }
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "明天不去",
+          "explains": "Даври домдор барои қарори фардо.",
+          "visual": {
+            "title": "Фардо намеравам",
+            "hanzi": "明天不去",
+            "pinyin": "míngtiān bú qù",
+            "meaning": "фардо намеравам",
+            "choices": [
+              "明天不去",
+              "明天没去"
+            ],
+            "selected": "明天不去",
+            "pinyinSegments": [
+              {
+                "hanzi": "明天",
+                "pinyin": "míngtiān"
+              },
+              {
+                "hanzi": "不",
+                "pinyin": "bú"
+              },
+              {
+                "hanzi": "去",
+                "pinyin": "qù"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "bu-vs-mei-refusal-20261221-tg-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "common-mistake",
+    "hypothesis": "Хатои ноқулай дар 0–2с + ҷавоби фаврӣ дар хук + шпаргалка + санҷиши домдор барои қарори оянда.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-15"
+  },
+  "audienceProblem": "Хонанда ба ҷойи 我没吃 «我不吃» мегӯяд ва мисли радди сахт садо медиҳад.",
+  "learningOutcome": "Фарқ кардани рад/қарор (不) аз амали рухнадода (没).",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Суҳбат бо дӯсти чинӣ сари хӯрок",
+      "learnerGoal": "Бе рад кардан гуфтан, ки ҳоло нахӯрдааст",
+      "obstacle": "Ҳар ду калима инкор мебошанд"
+    },
+    "selectionReason": "Хатои ноқулай дар 0–2с + ҷавоби фаврӣ дар хук + шпаргалка + санҷиши домдор барои қарори оянда.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "рад мекунӣ"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "bu-vs-mei-refusal-20261221",
+    "sourceHash": "28a7fc58a8930f14b5b57537eca71d38570ca1c7fd3d620e65128bc9f84c1ca5",
+    "authoredOn": "2026-12-15",
+    "status": "draft"
+  }
+}

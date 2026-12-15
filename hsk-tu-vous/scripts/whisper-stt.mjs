@@ -98,12 +98,29 @@ export function needsTrailingSilencePad(durationSec, chunkSec = 30, minTailSec =
   return tailSec > 0 && tailSec < minTailSec;
 }
 
+export function hasWhisperRepetitionLoop(wordAnnotations, minStreak = 4) {
+  let prev = "";
+  let streak = 0;
+  for (const w of wordAnnotations ?? []) {
+    const norm = String(w?.text ?? "").toLocaleLowerCase("und").replace(/[^\p{L}\p{N}]+/gu, "");
+    if (!norm) continue;
+    if (norm === prev) {
+      streak += 1;
+      if (streak >= minStreak) return true;
+    } else {
+      prev = norm;
+      streak = 1;
+    }
+  }
+  return false;
+}
+
 export function extractWhisperWordAnnotations(
   payload,
   { maxStartMs = Number.POSITIVE_INFINITY } = {},
 ) {
   const items = Array.isArray(payload?.transcription) ? payload.transcription : [];
-  const annotations = [];
+  const raw = [];
   for (const item of items) {
     // whisper.cpp -ml 1 splits multi-byte Uzbek apostrophes (U+2018/U+02BB) into U+201F/U+2021/U+2027 between letters.
     const rawText = String(item?.text ?? "").trim().replace(/(?<=\p{L})[\u201F\u2021\u2027](?=\p{L})/gu, "'");
@@ -111,12 +128,58 @@ export function extractWhisperWordAnnotations(
     const startMs = parseWhisperTimestampMs(item?.timestamps?.from);
     const endMs = parseWhisperTimestampMs(item?.timestamps?.to);
     if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || startMs < 0 || endMs < 0) continue;
+    const dtwMs = Array.isArray(item?.tokens)
+      ? item.tokens
+        .map((t) => Number(t?.t_dtw))
+        .filter((v) => Number.isFinite(v) && v > 0)
+        .map((v) => Math.round(v * 10))
+      : [];
+    raw.push({
+      text: rawText,
+      startMs,
+      endMs,
+      dtwStartMs: dtwMs.length ? Math.min(...dtwMs) : Number.NaN,
+      dtwEndMs: dtwMs.length ? Math.max(...dtwMs) : Number.NaN,
+    });
+  }
+  // When whisper-cli runs with -dtw, token-level t_dtw gives the real acoustic
+  // alignment even when a long prompted segment linearly drifts timestamps.from/to
+  // by >1s. Use t_dtw whenever >=80% of words have valid, monotonic DTW timings.
+  const dtwValidCount = raw.filter((w) => Number.isFinite(w.dtwStartMs)).length;
+  let useDtw = raw.length > 0 && dtwValidCount >= Math.ceil(raw.length * 0.8);
+  if (useDtw) {
+    let lastDtw = -1;
+    for (const w of raw) {
+      if (!Number.isFinite(w.dtwStartMs)) continue;
+      if (lastDtw >= 0 && w.dtwStartMs < lastDtw - 200) { useDtw = false; break; }
+      lastDtw = Math.max(lastDtw, w.dtwStartMs);
+    }
+  }
+  const annotations = [];
+  let prevEndMs = 0;
+  for (let i = 0; i < raw.length; i += 1) {
+    const w = raw[i];
+    let startMs = w.startMs;
+    let endMs = w.endMs;
+    if (useDtw && Number.isFinite(w.dtwStartMs)) {
+      let nextDtwStartMs = Number.NaN;
+      for (let j = i + 1; j < raw.length; j += 1) {
+        if (Number.isFinite(raw[j].dtwStartMs)) { nextDtwStartMs = raw[j].dtwStartMs; break; }
+      }
+      startMs = Math.max(prevEndMs, w.dtwStartMs);
+      const naturalEnd = Math.max(w.dtwEndMs + 180, startMs + 80);
+      endMs = Number.isFinite(nextDtwStartMs) && nextDtwStartMs > startMs
+        ? Math.min(nextDtwStartMs, naturalEnd)
+        : Math.max(naturalEnd, w.endMs);
+    }
     if (Number.isFinite(maxStartMs) && startMs >= maxStartMs) continue;
     const boundedEndMs = Number.isFinite(maxStartMs) ? Math.min(endMs, maxStartMs) : endMs;
+    const finalEndMs = Math.max(boundedEndMs, startMs + 1);
+    prevEndMs = useDtw ? finalEndMs : prevEndMs;
     annotations.push({
-      text: rawText,
+      text: w.text,
       startOffset: (startMs / 1000).toFixed(3) + "s",
-      endOffset: (Math.max(boundedEndMs, startMs + 1) / 1000).toFixed(3) + "s",
+      endOffset: (finalEndMs / 1000).toFixed(3) + "s",
     });
   }
   return annotations;
@@ -189,7 +252,7 @@ export async function transcribeWithWhisper({
     );
     const wavStat = await fs.stat(wav16k);
     const rawDurationSec = Math.max(0, (wavStat.size - 44) / 32000);
-    const rawDurationMs = rawDurationSec > 0 ? Math.round(rawDurationSec * 1000) : Number.POSITIVE_INFINITY;
+    const rawDurationMs = rawDurationSec > 0 ? Math.floor(rawDurationSec * 1000) : Number.POSITIVE_INFINITY;
     let transcribePath = wav16k;
     if (needsTrailingSilencePad(rawDurationSec)) {
       const boundarySec = Math.floor(rawDurationSec / 30) * 30;
@@ -231,22 +294,31 @@ export async function transcribeWithWhisper({
       { dtw, noGpu: true },
       ...(dtw ? [{ dtw: false, noGpu: false }, { dtw: false, noGpu: true }] : []),
     ];
-    let lastRun = null;
-    let metalBlocked = false;
-    for (const mode of attempts) {
-      if (!mode.noGpu && metalBlocked) continue;
-      await fs.rm(outJsonPath, { force: true });
-      const args = buildWhisperArgs({ model, wavPath: transcribePath, lang, prompt, outPrefix, ...mode });
-      lastRun = runWhisperCli(bin, args, { env });
-      if (lastRun.status === 0 && existsSync(outJsonPath)) break;
-      if (String(lastRun.stderr ?? "").includes("ggml_metal")) metalBlocked = true;
+    const runPass = async (passPrompt) => {
+      let lastRun = null;
+      let metalBlocked = false;
+      for (const mode of attempts) {
+        if (!mode.noGpu && metalBlocked) continue;
+        await fs.rm(outJsonPath, { force: true });
+        const args = buildWhisperArgs({ model, wavPath: transcribePath, lang, prompt: passPrompt, outPrefix, ...mode });
+        lastRun = runWhisperCli(bin, args, { env });
+        if (lastRun.status === 0 && existsSync(outJsonPath)) break;
+        if (String(lastRun.stderr ?? "").includes("ggml_metal")) metalBlocked = true;
+      }
+      if (!lastRun || lastRun.status !== 0 || !existsSync(outJsonPath)) {
+        const stderr = String(lastRun?.stderr ?? "").slice(-600);
+        throw new Error(`Local whisper-cli failed (status ${lastRun?.status ?? "unknown"}): ${stderr}`);
+      }
+      const payload = JSON.parse(await fs.readFile(outJsonPath, "utf8"));
+      return extractWhisperWordAnnotations(payload, { maxStartMs: rawDurationMs });
+    };
+    let wordAnnotations = await runPass(prompt);
+    if (prompt && hasWhisperRepetitionLoop(wordAnnotations)) {
+      const unprompted = await runPass("");
+      if (unprompted.length && !hasWhisperRepetitionLoop(unprompted)) {
+        wordAnnotations = unprompted;
+      }
     }
-    if (!lastRun || lastRun.status !== 0 || !existsSync(outJsonPath)) {
-      const stderr = String(lastRun?.stderr ?? "").slice(-600);
-      throw new Error(`Local whisper-cli failed (status ${lastRun?.status ?? "unknown"}): ${stderr}`);
-    }
-    const payload = JSON.parse(await fs.readFile(outJsonPath, "utf8"));
-    const wordAnnotations = extractWhisperWordAnnotations(payload, { maxStartMs: rawDurationMs });
     if (!wordAnnotations.length) {
       return { transcript: "", wordAnnotations: [] };
     }

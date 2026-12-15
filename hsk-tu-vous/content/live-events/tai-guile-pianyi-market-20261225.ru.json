@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "tai-guile-pianyi-market-20261225",
+  "language": "ru-RU",
+  "lessonTextHash": "328b948150a2d8f916d5cbfb24f889624eb9449adbbbed4adfb954506d44ebba",
+  "cover": {
+    "kicker": "Спасает на каждом рынке",
+    "title": "СБЕЙ ЦЕНУ В КИТАЕ!",
+    "hanzi": [
+      "太贵了",
+      "便宜一点"
+    ],
+    "badIndex": 0,
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "price"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "proud"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "На",
+        "mood": "red",
+        "headline": "Цена в 3 раза выше?!",
+        "highlight": "3",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "shop",
+          "label": "3× цена!",
+          "labelTone": "bad"
+        },
+        "steps": [
+          {
+            "cue": "выше",
+            "set": {
+              "state": "crossed"
+            },
+            "sfx": "impact"
+          },
+          {
+            "cue": "太贵了",
+            "set": {
+              "state": "ok",
+              "labelTone": "good"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong",
+          "moods": [
+            {
+              "cue": "太贵了",
+              "mood": "proud"
+            }
+          ]
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "太贵了",
+        "mood": "red",
+        "headline": "太贵了 — слишком дорого!",
+        "highlight": "дорого",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "太贵了！",
+          "pinyin": "tài guì le!",
+          "accent": "贵"
+        },
+        "steps": [
+          {
+            "cue": "дорого",
+            "set": {
+              "meaning": "слишком дорого!",
+              "meaningTone": "bad",
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        }
+      },
+      {
+        "cue": "便宜一点",
+        "mood": "green",
+        "headline": "便宜一点 — чуть подешевле!",
+        "highlight": "подешевле",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "coin",
+          "label": "便宜一点 · дешевле"
+        },
+        "steps": [
+          {
+            "cue": "подешевле",
+            "set": {
+              "state": "ok",
+              "labelTone": "good"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "Формула",
+            "set": {
+              "label": "太… 了"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "подешевле",
+              "mood": "proud"
+            }
+          ]
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Соедини",
+        "mood": "warm",
+        "headline": "Скажи с улыбкой!",
+        "highlight": "улыбкой",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "rabbit",
+              "slot": "right",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "太贵了，便宜一点！",
+              "pinyin": "tài guì le, piányi yìdiǎn!",
+              "sub": "Дорого, подешевле!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "太贵了，便宜一点",
+            "set": {
+              "count": 1,
+              "moods": {
+                "left": "proud"
+              }
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "улыбнись",
+            "set": {
+              "marks": {
+                "right": "✓"
+              },
+              "moods": {
+                "left": "celebrate",
+                "right": "celebrate"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "purple",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "комментариях",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку на HSK AI",
+          "highlight": "ссылку",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "贵"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "ссылку",
+              "set": {
+                "tiles": [
+                  "贵",
+                  "便"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

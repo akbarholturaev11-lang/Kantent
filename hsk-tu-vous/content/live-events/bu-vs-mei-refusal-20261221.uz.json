@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "bu-vs-mei-refusal-20261221",
+  "language": "uz-UZ",
+  "lessonTextHash": "974ac454fb7a3f0363670703506c8db75470c7a76f4413eb04eecba760a62abe",
+  "cover": {
+    "kicker": "Rad etish bilan adashtirma!",
+    "title": "BUNI ADASHTIRMA!",
+    "hanzi": [
+      "我没吃",
+      "✕ 我不吃"
+    ],
+    "badIndex": 1,
+    "mood": "red",
+    "stage": {
+      "type": "object",
+      "kind": "bowl",
+      "state": "crossed"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "dismissive"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Xitoylikka",
+        "mood": "red",
+        "headline": "«我不吃» — rad etish!",
+        "highlight": "rad",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "staff",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "dismissive"
+            }
+          ],
+          "items": [
+            "menu",
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我不吃！",
+              "pinyin": "wǒ bù chī",
+              "sub": "Men yemayman (rad)!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "o‘ylaydi",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "✕"
+              },
+              "moods": {
+                "staff": "wrong",
+                "customer": "dismissive"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Hali",
+        "mood": "green",
+        "headline": "«我没吃» deb ayt!",
+        "highlight": "我没吃",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "吃饭了吗？",
+              "pinyin": "chīfàn le ma?",
+              "sub": "Ovqatlandingmi?"
+            },
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "proud",
+              "text": "我没吃",
+              "pinyin": "wǒ méi chī",
+              "sub": "men hali yemadim"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "我没吃",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Qoida",
+        "mood": "blue",
+        "headline": "不 — rad etish yoki odat",
+        "highlight": "rad",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "不",
+            "label": "bù"
+          },
+          "right": {
+            "hanzi": "✕",
+            "label": "rad"
+          }
+        },
+        "steps": [
+          {
+            "cue": "odat",
+            "set": {
+              "linked": true
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "没",
+        "mood": "brand",
+        "headline": "没 — ish sodir bo‘lmagan",
+        "highlight": "sodir",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "cup",
+          "label": "没 · sodir"
+        },
+        "steps": [
+          {
+            "cue": "bo‘lmagani",
+            "set": {
+              "state": "ok",
+              "labelTone": "good"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Ikki",
+        "mood": "warm",
+        "headline": "Kecha bormadim — 昨天没去",
+        "highlight": "没去",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "昨天没去",
+              "pinyin": "zuótiān méi qù",
+              "sub": "kecha bormadim"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "昨天没去",
+            "set": {
+              "count": 1,
+              "marks": {
+                "left": "✓"
+              },
+              "moods": {
+                "left": "correct"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Endi",
+        "mood": "dark",
+        "headline": "Tuzoq: ertaga bormayman?",
+        "highlight": "明天不去",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "明天不去",
+            "明天没去"
+          ],
+          "answer": "明天不去",
+          "pinyin": "míngtiān bú qù"
+        },
+        "steps": [
+          {
+            "cue": "明天不去",
+            "set": {
+              "pick": true
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "明天不去",
+              "mood": "celebrate"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "events": [
+        {
+          "cue": "Kommentga",
+          "mood": "purple",
+          "headline": "Kommentga «HSK» deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "yoz",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "yoz",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "havolani",
+          "mood": "brand",
+          "headline": "Havolani tashlab beraman",
+          "highlight": "Havolani",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "没"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "beraman",
+              "set": {
+                "tiles": [
+                  "没",
+                  "不"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

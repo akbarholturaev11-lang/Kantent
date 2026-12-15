@@ -228,6 +228,11 @@ test("recovery matches verified Hanzi plus Uzbek suffix joined into one spoken t
   const gaydan = selectRecoveredBlocks(["给", "dan"], [block("Gaydan", ["gaydan"], 10920, 11330)], { match });
   assert.equal(gaydan.length, 1);
   assert.equal(gaydan[0].covers, 2);
+  const kuMatch = createSpokenMatcher({ locale: "uz-UZ", readings: new Map([["哭", new Set(["ku"])]]) });
+  const kunu = selectRecoveredBlocks(["哭", "ni"], [block("ku'nu", ["ku'nu"], 22100, 22440)], { match: kuMatch });
+  assert.equal(kunu.length, 1);
+  assert.equal(kunu[0].covers, 2);
+  assert.throws(() => selectRecoveredBlocks(["哭", "ni"], [block("kuxx", ["kuxx"], 22100, 22440)], { match: kuMatch }));
 });
 
 test("clamped context pass resolves 1-of-3 cross-script Hanzi transliteration inside verified gap", async () => {

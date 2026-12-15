@@ -1,0 +1,395 @@
+{
+  "id": "bushi-shuijiao-fix-20261227",
+  "date": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Не спать, а пельмени: 不是…是…",
+  "level": "HSK 2",
+  "topic": "Исправить ошибку на месте: 等一下！不是睡觉，是水饺！",
+  "durationTargetSec": 20,
+  "caption": "Конец 2-й части. Формула 不是 A，是 B («не A, а B») спасёт в любой путанице в Китае!",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK2"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "learningFacts": [
+    "Конструкция 不是 A，是 B используется в живой речи, чтобы быстро исправить недоразумение: «не A, а B»; 等一下 значит «подождите немного»."
+  ],
+  "examples": [
+    "等一下！ děng yíxià! — Подождите!",
+    "不是睡觉，是水饺！ búshì shuìjiào, shì shuǐjiǎo! — Не спать, а пельмени!"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MAMA Mandarin — How to Say Wait a Moment in Mandarin",
+      "url": "https://learn.mamamandarin.com/blog/how-to-say-wait-a-moment-in-mandarin",
+      "checkedAt": "2026-12-15",
+      "supports": "等一下 (děng yíxià) means wait a moment to pause someone politely."
+    },
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Standard negation with \"bu\"",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Standard_negation_with_%22bu%22",
+      "checkedAt": "2026-12-15",
+      "supports": "是 is negated with 不 as 不是 (búshì, tone sandhi before 4th tone shì); used for direct correction 不是 A，是 B."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Подушка прямо за столиком!",
+      "narration": "Официант-Кролик протягивает Панде подушку прямо в кафе! Панда кричит: «等一下！» — «Подождите!»",
+      "screenCaption": "等一下! = Подождите!",
+      "cards": [
+        {
+          "hanzi": "等一下！",
+          "pinyin": "děng yíxià!",
+          "meaning": "Подождите!",
+          "pinyinSegments": [
+            {
+              "hanzi": "等",
+              "pinyin": "děng"
+            },
+            {
+              "hanzi": "一",
+              "pinyin": "yí"
+            },
+            {
+              "hanzi": "下",
+              "pinyin": "xià"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "протягивает Панде подушку",
+          "explains": "Кролик протягивает подушку, Панда в панике.",
+          "visual": {
+            "title": "Спасти ужин!",
+            "hanzi": "等一下！",
+            "pinyin": "děng yíxià!",
+            "meaning": "Подождите!",
+            "choices": [
+              "Промолчать",
+              "等一下！"
+            ],
+            "pinyinSegments": [
+              {
+                "hanzi": "等",
+                "pinyin": "děng"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yí"
+              },
+              {
+                "hanzi": "下",
+                "pinyin": "xià"
+              }
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "等一下",
+          "explains": "Панда останавливает Кролика фразой 等一下.",
+          "visual": {
+            "title": "Остановить ошибку",
+            "hanzi": "等一下！",
+            "pinyin": "děng yíxià!",
+            "meaning": "Подождите!",
+            "choices": [
+              "Промолчать",
+              "等一下！"
+            ],
+            "selected": "等一下！",
+            "pinyinSegments": [
+              {
+                "hanzi": "等",
+                "pinyin": "děng"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yí"
+              },
+              {
+                "hanzi": "下",
+                "pinyin": "xià"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 8,
+      "headline": "不是 A，是 B — исправь сразу!",
+      "narration": "Как быстро исправить ошибку по-китайски? Говори: «不是睡觉，是水饺！» — «Не спать, а пельмени!» Формула 不是… 是… спасёт в любом споре.",
+      "screenCaption": "不是睡觉，是水饺！",
+      "cards": [
+        {
+          "hanzi": "不是睡觉，是水饺！",
+          "pinyin": "búshì shuìjiào, shì shuǐjiǎo!",
+          "meaning": "Не спать, а пельмени!",
+          "pinyinSegments": [
+            {
+              "hanzi": "不是",
+              "pinyin": "búshì"
+            },
+            {
+              "hanzi": "睡觉",
+              "pinyin": "shuìjiào"
+            },
+            {
+              "hanzi": "是",
+              "pinyin": "shì"
+            },
+            {
+              "hanzi": "水饺",
+              "pinyin": "shuǐjiǎo"
+            }
+          ]
+        },
+        {
+          "hanzi": "不是… 是…",
+          "pinyin": "búshì… shì…",
+          "meaning": "не …, а …",
+          "pinyinSegments": [
+            {
+              "hanzi": "不是",
+              "pinyin": "búshì"
+            },
+            {
+              "hanzi": "是",
+              "pinyin": "shì"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "不是睡觉，是水饺",
+          "explains": "Прямое исправление: не 睡觉, а 水饺.",
+          "visual": {
+            "title": "Не A, а B",
+            "hanzi": "不是睡觉，是水饺！",
+            "pinyin": "búshì shuìjiào, shì shuǐjiǎo!",
+            "meaning": "Не спать, а пельмени!",
+            "choices": [
+              "睡觉",
+              "水饺"
+            ],
+            "selected": "水饺",
+            "pinyinSegments": [
+              {
+                "hanzi": "不是",
+                "pinyin": "búshì"
+              },
+              {
+                "hanzi": "睡觉",
+                "pinyin": "shuìjiào"
+              },
+              {
+                "hanzi": "是",
+                "pinyin": "shì"
+              },
+              {
+                "hanzi": "水饺",
+                "pinyin": "shuǐjiǎo"
+              }
+            ]
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "Формула 不是",
+          "explains": "Закрепить формулу 不是… 是… для любого исправления.",
+          "visual": {
+            "title": "Формула 不是… 是…",
+            "hanzi": "不是… 是…",
+            "pinyin": "búshì… shì…",
+            "meaning": "не …, а …",
+            "choices": [
+              "不是",
+              "是"
+            ],
+            "selected": "是",
+            "pinyinSegments": [
+              {
+                "hanzi": "不是",
+                "pinyin": "búshì"
+              },
+              {
+                "hanzi": "是",
+                "pinyin": "shì"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 6,
+      "headline": "Ужин спасён!",
+      "narration": "Кролик смеётся, забирает подушку и приносит Панде горячие пельмени «水饺»! Попробуй сказать сам: «不是睡觉，是水饺！»",
+      "screenCaption": "不是睡觉，是水饺！",
+      "cards": [
+        {
+          "hanzi": "不是睡觉，是水饺！",
+          "pinyin": "búshì shuìjiào, shì shuǐjiǎo!",
+          "meaning": "Не спать, а пельмени!",
+          "pinyinSegments": [
+            {
+              "hanzi": "不是",
+              "pinyin": "búshì"
+            },
+            {
+              "hanzi": "睡觉",
+              "pinyin": "shuìjiào"
+            },
+            {
+              "hanzi": "是",
+              "pinyin": "shì"
+            },
+            {
+              "hanzi": "水饺",
+              "pinyin": "shuǐjiǎo"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "приносит Панде горячие пельмени",
+          "explains": "Кролик приносит горячие пельмени, конфликт решён.",
+          "visual": {
+            "title": "Ужин спасён!",
+            "hanzi": "水饺",
+            "pinyin": "shuǐjiǎo",
+            "meaning": "горячие пельмени",
+            "choices": [
+              "Подушка",
+              "Пельмени"
+            ],
+            "selected": "Пельмени",
+            "pinyinSegments": [
+              {
+                "hanzi": "水",
+                "pinyin": "shuǐ"
+              },
+              {
+                "hanzi": "饺",
+                "pinyin": "jiǎo"
+              }
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Попробуй сказать сам",
+          "explains": "Закрепить самостоятельное повторение 不是睡觉，是水饺.",
+          "visual": {
+            "title": "Повтори вслух",
+            "hanzi": "不是睡觉，是水饺！",
+            "pinyin": "búshì shuìjiào, shì shuǐjiǎo!",
+            "meaning": "Не спать, а пельмени!",
+            "choices": [
+              "睡觉",
+              "水饺"
+            ],
+            "selected": "水饺",
+            "pinyinSegments": [
+              {
+                "hanzi": "不是",
+                "pinyin": "búshì"
+              },
+              {
+                "hanzi": "睡觉",
+                "pinyin": "shuìjiào"
+              },
+              {
+                "hanzi": "是",
+                "pinyin": "shì"
+              },
+              {
+                "hanzi": "水饺",
+                "pinyin": "shuǐjiǎo"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "bushi-shuijiao-fix-20261227-ru-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Старт сразу с кадра с подушкой без долгого пересказа, мгновенная формула исправления 不是…是… и весёлая развязка.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-15"
+  },
+  "audienceProblem": "После оговорки ученик не знает, как быстро и вежливо исправить недоразумение по-китайски.",
+  "learningOutcome": "Использовать 等一下 и 不是 A，是 B для мгновенного исправления ошибки.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Кафе в Пекине",
+      "learnerGoal": "Остановить официанта с подушкой и получить пельмени",
+      "obstacle": "Нужно чётко поправить тональную ошибку"
+    },
+    "selectionReason": "Старт сразу с кадра с подушкой без долгого пересказа, мгновенная формула исправления 不是…是… и весёлая развязка.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "等一下！"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "misunderstanding-reversal",
+      "premise": "Панда в кафе в Пекине хочет заказать пельмени 水饺, но из-за тона кричит официанту-Кролику 我要睡觉 («хочу спать»).",
+      "stakes": "Весь зал оглянулся, а официант-Кролик уже несёт Панде к столику подушку вместо ужина.",
+      "unresolvedQuestion": "Как Панда выкрутится перед всем залом?",
+      "payoffPlan": "Панда останавливает Кролика фразой 等一下！不是睡觉，是水饺！, Кролик смеётся, забирает подушку и приносит горячие пельмени.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "протягивает Панде подушку"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "不是睡觉，是水饺！"
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "приносит Панде горячие пельмени"
+      }
+    }
+  }
+}

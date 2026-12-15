@@ -70,3 +70,22 @@ test("Tajik lesson and series-part covers follow the exact same single-line intr
   assert.equal(tgPlan.coverVisual?.stageState, "spilled");
   assert.equal(tgPlan.pandaMood, "wrong");
 });
+
+test("owner rule 2026-12-15: authored live-event covers never duplicate hanzi cards or fall back to raw video screenshots", async () => {
+  for (const rel of [
+    "../content/episodes/bu-vs-mei-refusal-20261221.json",
+    "../content/locales/uz/episodes/bu-vs-mei-refusal-20261221.json",
+    "../content/episodes/shuijiao-sleep-order-20261226.json",
+    "../content/locales/uz/episodes/shuijiao-sleep-order-20261226.json",
+    "../content/episodes/bushi-shuijiao-fix-20261227.json",
+  ]) {
+    const ep = JSON.parse(await fs.readFile(new URL(rel, import.meta.url)));
+    const plan = await prepareCoverPlan(ep);
+    assert.ok(plan.coverVisual || plan.screenCard, `${rel}: must use native coverVisual/screenCard, not raw video frameData`);
+    assert.equal(plan.frameData, undefined, `${rel}: no cropped video screenshot fallback`);
+    for (const term of plan.terms) {
+      const pure = term.replace(/^✕\s*/u, "");
+      assert.equal(plan.title.includes(pure), false, `${rel}: title "${plan.title}" should not duplicate hanzi pill "${term}"`);
+    }
+  }
+});

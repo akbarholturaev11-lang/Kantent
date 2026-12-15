@@ -1,0 +1,433 @@
+{
+  "id": "mai-dongxi-east-west-20261223",
+  "date": "2026-12-23",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "Nega Xitoyda «sharq-g‘arb sotib olishadi»?",
+  "level": "HSK 1",
+  "topic": "HSK 1 kutilmagan fakti: 买东西 (xarid qilish)",
+  "durationTargetSec": 21,
+  "caption": "Xitoy tilida «narsa» so‘zi aslida «sharq + g‘arb» dan tuzilishini bilarmiding? 买东西 (mǎi dōngxi) ni saqlab qo‘y va do‘stingga yubor!",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "东 (dōng) — sharq, 西 (xī) — g‘arb, lekin ikkinchi bo‘g‘in yengil tonda 东西 (dōngxi) «narsa» degani; xarid qilish — 买东西."
+  ],
+  "examples": [
+    "买东西 mǎi dōngxi — xarid qilish",
+    "我去买东西 wǒ qù mǎi dōngxi — men xaridga ketyapman",
+    "这是什么东西？ zhè shì shénme dōngxi? — bu nima narsa?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "Wiktionary — 东西 (dōngxi)",
+      "url": "https://en.wiktionary.org/wiki/%E4%B8%9C%E8%A5%BF",
+      "checkedAt": "2026-12-15",
+      "supports": "东 (dōng, east) + 西 (xī, west) form 东西 (dōngxi, neutral 2nd syllable) meaning thing/object; 买东西 means to go shopping."
+    },
+    {
+      "title": "MDBG Chinese Dictionary — 东西",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E4%B8%9C%E8%A5%BF",
+      "checkedAt": "2026-12-15",
+      "supports": "Verified HSK 1 vocabulary entry 东西 (dōngxi, thing) and usage in 买东西 (mǎi dōngxi)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Sharq-g‘arb sotib olish?!",
+      "narration": "Nega Xitoyda do‘konga borganda «sharq-g‘arb olaman» — 买东西 deyishadi?! Tomonlar bunga nega kerak?",
+      "screenCaption": "买东西 = xarid qilish!",
+      "cards": [
+        {
+          "hanzi": "买东西",
+          "pinyin": "mǎi dōngxi",
+          "meaning": "xarid qilish",
+          "pinyinSegments": [
+            {
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "do‘konga borganda",
+          "explains": "买东西 so‘zidagi qiziq ziddiyatni ko‘rsatish.",
+          "visual": {
+            "title": "Xitoy tili jumboq",
+            "hanzi": "买东西",
+            "pinyin": "mǎi dōngxi",
+            "meaning": "xarid qilish",
+            "pinyinSegments": [
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "Tomonlar",
+              "Xarid"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "sharq-g‘arb olaman",
+          "explains": "买东西 do‘konda xarid qilishini bog‘lash.",
+          "visual": {
+            "title": "Do‘konda",
+            "hanzi": "买东西",
+            "pinyin": "mǎi dōngxi",
+            "meaning": "xarid qilish",
+            "pinyinSegments": [
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "Tomonlar",
+              "Xarid"
+            ],
+            "selected": "Xarid"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "东 + 西 = narsa!",
+      "narration": "东 — sharq, 西 — g‘arb. Lekin birga yengil tonda «东西» — «narsa» degani! Shuning uchun xarid qilish «买东西» deyiladi.",
+      "screenCaption": "东西 (dōngxi) = narsa",
+      "cards": [
+        {
+          "hanzi": "东",
+          "pinyin": "dōng",
+          "meaning": "sharq"
+        },
+        {
+          "hanzi": "西",
+          "pinyin": "xī",
+          "meaning": "g‘arb"
+        },
+        {
+          "hanzi": "东西",
+          "pinyin": "dōngxi",
+          "meaning": "narsa",
+          "pinyinSegments": [
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        },
+        {
+          "hanzi": "买东西",
+          "pinyin": "mǎi dōngxi",
+          "meaning": "xarid qilish",
+          "pinyinSegments": [
+            {
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "东 — sharq",
+          "explains": "东 va 西 belgilarini birlashtirish.",
+          "visual": {
+            "title": "Ikki belgi",
+            "hanzi": "东西",
+            "pinyin": "dōngxi",
+            "meaning": "narsa",
+            "pinyinSegments": [
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "东 (sharq)",
+              "西 (g‘arb)"
+            ]
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "«narsa» degani",
+          "explains": "东西 narsa degan ma’nosini ajratish.",
+          "visual": {
+            "title": "Yengil ton siri",
+            "hanzi": "买东西",
+            "pinyin": "mǎi dōngxi",
+            "meaning": "xarid qilish",
+            "pinyinSegments": [
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "Sharq-g‘arb",
+              "Narsa"
+            ],
+            "selected": "Narsa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Har kunlik ikki ibora",
+      "narration": "Sinab ko‘r: «xaridga ketyapman» — 我去买东西. «Bu nima narsa?» — 这是什么东西？ Eslab qol: ikkinchi bo‘g‘inda ton tushib qoladi!",
+      "screenCaption": "我去买东西 · 这是什么东西？",
+      "cards": [
+        {
+          "hanzi": "我去买东西",
+          "pinyin": "wǒ qù mǎi dōngxi",
+          "meaning": "men xaridga ketyapman",
+          "pinyinSegments": [
+            {
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "去",
+              "pinyin": "qù"
+            },
+            {
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        },
+        {
+          "hanzi": "这是什么东西？",
+          "pinyin": "zhè shì shénme dōngxi?",
+          "meaning": "bu nima narsa?",
+          "pinyinSegments": [
+            {
+              "hanzi": "这",
+              "pinyin": "zhè"
+            },
+            {
+              "hanzi": "是",
+              "pinyin": "shì"
+            },
+            {
+              "hanzi": "什么",
+              "pinyin": "shénme"
+            },
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "我去买东西",
+          "explains": "Xaridga ketyapman iborasini ko‘rsatish.",
+          "visual": {
+            "title": "Xaridga ketyapman",
+            "hanzi": "我去买东西",
+            "pinyin": "wǒ qù mǎi dōngxi",
+            "meaning": "men xaridga ketyapman",
+            "pinyinSegments": [
+              {
+                "hanzi": "我",
+                "pinyin": "wǒ"
+              },
+              {
+                "hanzi": "去",
+                "pinyin": "qù"
+              },
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "我去买东西",
+              "这是什么东西？"
+            ],
+            "selected": "我去买东西"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "这是什么东西",
+          "explains": "Bu nima narsa savolini ko‘rsatish.",
+          "visual": {
+            "title": "Bu nima narsa?",
+            "hanzi": "这是什么东西？",
+            "pinyin": "zhè shì shénme dōngxi?",
+            "meaning": "bu nima narsa?",
+            "pinyinSegments": [
+              {
+                "hanzi": "这",
+                "pinyin": "zhè"
+              },
+              {
+                "hanzi": "是",
+                "pinyin": "shì"
+              },
+              {
+                "hanzi": "什么",
+                "pinyin": "shénme"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "我去买东西",
+              "这是什么东西？"
+            ],
+            "selected": "这是什么东西？"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "mai-dongxi-east-west-20261223-uz-hook-v1",
+    "formatId": "question",
+    "discoveryFormatId": "unexpected-fact",
+    "hypothesis": "0–2s da kutilmagan savol-fakt («sharq-g‘arb sotib olish») qiziqish va ulashishni oshiradi, ikki jonli gap esa HSK 1 ni mustahkamlaydi.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-15"
+  },
+  "audienceProblem": "Yangi o‘rganuvchi «sharq + g‘arb» dan iborat 东西 nega «narsa» deyilishini tushunmaydi.",
+  "learningOutcome": "东西 ni yengil tonda to‘g‘ri aytish va 买东西 ni kundalik nutqda qo‘llash.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "speed-quiz",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Xitoyda do‘konga xaridga chiqish",
+      "learnerGoal": "东西 so‘zini tushunib to‘g‘ri ishlatish",
+      "obstacle": "So‘zma-so‘z «sharq-g‘arb» tarjimasi chalg‘itadi"
+    },
+    "selectionReason": "0–2s da kutilmagan savol-fakt («sharq-g‘arb sotib olish») qiziqish va ulashishni oshiradi, ikki jonli gap esa HSK 1 ni mustahkamlaydi.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "买东西"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "mai-dongxi-east-west-20261223",
+    "sourceHash": "ee9b3dcb933eb0200d1090c23a1b159888e8868f4fe9dd4aad554d4627d84e4d",
+    "authoredOn": "2026-12-15",
+    "status": "draft"
+  }
+}

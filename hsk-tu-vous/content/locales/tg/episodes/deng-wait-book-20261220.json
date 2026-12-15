@@ -219,7 +219,7 @@
     "selectionReason": "Вазъият бе қисми аввал фаҳмо, ибора зуд ва анҷоми воқеа равшан.",
     "firstPayoff": {
       "sceneId": "hook",
-      "cueText": "Маро каме интизор шав!"
+      "cueText": "等我一下"
     },
     "reHooks": [],
     "serialArc": {
@@ -245,7 +245,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "deng-wait-book-20261220",
-    "sourceHash": "84d2dd6280e37a1789ab644287ce79693055c324b361b176580d97d2619b3fbf",
+    "sourceHash": "35b17e88c3e4e27e7311c2c47d030bf4288c029895512e9eca46f8ccce89b43e",
     "authoredOn": "2026-12-14",
     "status": "draft"
   }

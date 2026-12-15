@@ -1,0 +1,402 @@
+{
+  "id": "bushi-shuijiao-fix-20261227",
+  "date": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "Uxlash emas, chuchvara: 不是…是…",
+  "level": "HSK 2",
+  "topic": "Xatoni joyida to‘g‘rilash: 等一下！不是睡觉，是水饺！",
+  "durationTargetSec": 20,
+  "caption": "2-qism yakuni. 不是 A，是 B («A emas, B») formulasi Xitoyda har qanday tushunmovchilikda qutqaradi!",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK2"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "Jonli nutqda 不是 A，是 B «A emas, B» deb xatoni tez to‘g‘rilash uchun ishlatiladi; 等一下 esa «bir oz kuting» ma’nosini beradi."
+  ],
+  "examples": [
+    "等一下！ děng yíxià! — Bir oz kuting!",
+    "不是睡觉，是水饺！ búshì shuìjiào, shì shuǐjiǎo! — Uxlash emas, chuchvara!"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MAMA Mandarin — How to Say Wait a Moment in Mandarin",
+      "url": "https://learn.mamamandarin.com/blog/how-to-say-wait-a-moment-in-mandarin",
+      "checkedAt": "2026-12-15",
+      "supports": "等一下 (děng yíxià) means wait a moment to pause someone politely."
+    },
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Standard negation with \"bu\"",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Standard_negation_with_%22bu%22",
+      "checkedAt": "2026-12-15",
+      "supports": "是 is negated with 不 as 不是 (búshì, tone sandhi before 4th tone shì); used for direct correction 不是 A，是 B."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Kafeda yostiq uzatib turibdi!",
+      "narration": "Ofitsiant Quyon kafeda Pandaga yostiq uzatib turibdi! Panda baqiradi: «等一下！» — «Bir oz kuting!»",
+      "screenCaption": "等一下! = Bir oz kuting!",
+      "cards": [
+        {
+          "hanzi": "等一下！",
+          "pinyin": "děng yíxià!",
+          "meaning": "Bir oz kuting!",
+          "pinyinSegments": [
+            {
+              "hanzi": "等",
+              "pinyin": "děng"
+            },
+            {
+              "hanzi": "一",
+              "pinyin": "yí"
+            },
+            {
+              "hanzi": "下",
+              "pinyin": "xià"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "Pandaga yostiq uzatib",
+          "explains": "Quyon yostiq uzatmoqda, Panda to‘xtatmoqchi.",
+          "visual": {
+            "title": "Tushlikni qutqar!",
+            "hanzi": "等一下！",
+            "pinyin": "děng yíxià!",
+            "meaning": "Bir oz kuting!",
+            "choices": [
+              "Indamaslik",
+              "等一下！"
+            ],
+            "pinyinSegments": [
+              {
+                "hanzi": "等",
+                "pinyin": "děng"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yí"
+              },
+              {
+                "hanzi": "下",
+                "pinyin": "xià"
+              }
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "等一下",
+          "explains": "Panda 等一下 deb Quyonni to‘xtatadi.",
+          "visual": {
+            "title": "Xatoni to‘xtatish",
+            "hanzi": "等一下！",
+            "pinyin": "děng yíxià!",
+            "meaning": "Bir oz kuting!",
+            "choices": [
+              "Indamaslik",
+              "等一下！"
+            ],
+            "selected": "等一下！",
+            "pinyinSegments": [
+              {
+                "hanzi": "等",
+                "pinyin": "děng"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yí"
+              },
+              {
+                "hanzi": "下",
+                "pinyin": "xià"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 8,
+      "headline": "不是 A，是 B — darhol tuzat!",
+      "narration": "Xitoychada xatoni tez qanday to‘g‘rilaysan? Ayt: «不是睡觉，是水饺！» — «Uxlash emas, chuchvara!» 不是… 是… formulasi har qanday bahsda qutqaradi.",
+      "screenCaption": "不是睡觉，是水饺！",
+      "cards": [
+        {
+          "hanzi": "不是睡觉，是水饺！",
+          "pinyin": "búshì shuìjiào, shì shuǐjiǎo!",
+          "meaning": "Uxlash emas, chuchvara!",
+          "pinyinSegments": [
+            {
+              "hanzi": "不是",
+              "pinyin": "búshì"
+            },
+            {
+              "hanzi": "睡觉",
+              "pinyin": "shuìjiào"
+            },
+            {
+              "hanzi": "是",
+              "pinyin": "shì"
+            },
+            {
+              "hanzi": "水饺",
+              "pinyin": "shuǐjiǎo"
+            }
+          ]
+        },
+        {
+          "hanzi": "不是… 是…",
+          "pinyin": "búshì… shì…",
+          "meaning": "… emas, …",
+          "pinyinSegments": [
+            {
+              "hanzi": "不是",
+              "pinyin": "búshì"
+            },
+            {
+              "hanzi": "是",
+              "pinyin": "shì"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "不是睡觉，是水饺",
+          "explains": "Aniq tuzatish: 睡觉 emas, 水饺.",
+          "visual": {
+            "title": "A emas, B",
+            "hanzi": "不是睡觉，是水饺！",
+            "pinyin": "búshì shuìjiào, shì shuǐjiǎo!",
+            "meaning": "Uxlash emas, chuchvara!",
+            "choices": [
+              "睡觉",
+              "水饺"
+            ],
+            "selected": "水饺",
+            "pinyinSegments": [
+              {
+                "hanzi": "不是",
+                "pinyin": "búshì"
+              },
+              {
+                "hanzi": "睡觉",
+                "pinyin": "shuìjiào"
+              },
+              {
+                "hanzi": "是",
+                "pinyin": "shì"
+              },
+              {
+                "hanzi": "水饺",
+                "pinyin": "shuǐjiǎo"
+              }
+            ]
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "不是… 是… formulasi",
+          "explains": "不是… 是… formulasini mustahkamlash.",
+          "visual": {
+            "title": "不是… 是… formulasi",
+            "hanzi": "不是… 是…",
+            "pinyin": "búshì… shì…",
+            "meaning": "… emas, …",
+            "choices": [
+              "不是",
+              "是"
+            ],
+            "selected": "是",
+            "pinyinSegments": [
+              {
+                "hanzi": "不是",
+                "pinyin": "búshì"
+              },
+              {
+                "hanzi": "是",
+                "pinyin": "shì"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 6,
+      "headline": "Tushlik qutqarildi!",
+      "narration": "Quyon kulib, yostiqni oladi va Pandaga issiq chuchvara «水饺» olib keladi! O‘zing aytib ko‘r: «不是睡觉，是水饺！»",
+      "screenCaption": "不是睡觉，是水饺！",
+      "cards": [
+        {
+          "hanzi": "不是睡觉，是水饺！",
+          "pinyin": "búshì shuìjiào, shì shuǐjiǎo!",
+          "meaning": "Uxlash emas, chuchvara!",
+          "pinyinSegments": [
+            {
+              "hanzi": "不是",
+              "pinyin": "búshì"
+            },
+            {
+              "hanzi": "睡觉",
+              "pinyin": "shuìjiào"
+            },
+            {
+              "hanzi": "是",
+              "pinyin": "shì"
+            },
+            {
+              "hanzi": "水饺",
+              "pinyin": "shuǐjiǎo"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "Pandaga issiq chuchvara",
+          "explains": "Quyon issiq chuchvara olib keladi, voqea hal bo‘ladi.",
+          "visual": {
+            "title": "Tushlik qutqarildi!",
+            "hanzi": "水饺",
+            "pinyin": "shuǐjiǎo",
+            "meaning": "issiq chuchvara",
+            "choices": [
+              "Yostiq",
+              "Chuchvara"
+            ],
+            "selected": "Chuchvara",
+            "pinyinSegments": [
+              {
+                "hanzi": "水",
+                "pinyin": "shuǐ"
+              },
+              {
+                "hanzi": "饺",
+                "pinyin": "jiǎo"
+              }
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "O‘zing aytib ko‘r",
+          "explains": "不是睡觉，是水饺 iborasini ovoz chiqarib takrorlash.",
+          "visual": {
+            "title": "O‘zing takrorla",
+            "hanzi": "不是睡觉，是水饺！",
+            "pinyin": "búshì shuìjiào, shì shuǐjiǎo!",
+            "meaning": "Uxlash emas, chuchvara!",
+            "choices": [
+              "睡觉",
+              "水饺"
+            ],
+            "selected": "水饺",
+            "pinyinSegments": [
+              {
+                "hanzi": "不是",
+                "pinyin": "búshì"
+              },
+              {
+                "hanzi": "睡觉",
+                "pinyin": "shuìjiào"
+              },
+              {
+                "hanzi": "是",
+                "pinyin": "shì"
+              },
+              {
+                "hanzi": "水饺",
+                "pinyin": "shuǐjiǎo"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "bushi-shuijiao-fix-20261227-uz-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Uzun eslatmasiz yostiq sahnasidan boshlash, 不是…是… tezkor tuzatish formulasi va quvnoq yechim.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-15"
+  },
+  "audienceProblem": "Talaffuzda adashgach, o‘rganuvchi xitoychada tushunmovchilikni tez to‘g‘rilay olmaydi.",
+  "learningOutcome": "等一下 va 不是 A，是 B orqali xatoni joyida tuzatish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Pekindagi kafe",
+      "learnerGoal": "Yostiq ko‘targan ofitsiantni to‘xtatib chuchvara olish",
+      "obstacle": "Ton xatosini aniq to‘g‘rilash kerak"
+    },
+    "selectionReason": "Uzun eslatmasiz yostiq sahnasidan boshlash, 不是…是… tezkor tuzatish formulasi va quvnoq yechim.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "等一下！"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "misunderstanding-reversal",
+      "premise": "Panda Pekindagi kafeda chuchvara 水饺 buyurtma qilmoqchi, lekin tonni adashtirib ofitsiant Quyonga 我要睡觉 («uxlamoqchiman») deb baqirib yuboradi.",
+      "stakes": "Butun zal qaradi, ofitsiant Quyon esa Pandaga tushlik o‘rniga yostiq ko‘tarib kelmoqda.",
+      "unresolvedQuestion": "Panda butun zal oldida qanday qutuladi?",
+      "payoffPlan": "Panda Quyonni 等一下！不是睡觉，是水饺！ deb to‘xtatadi, Quyon kulib yostiqni oladi va issiq chuchvara olib keladi.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Pandaga yostiq uzatib"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "不是睡觉，是水饺！"
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "Pandaga issiq chuchvara"
+      }
+    }
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "bushi-shuijiao-fix-20261227",
+    "sourceHash": "9360bc3f3b1f74e2069727b1586a354ce88d95fdab838c1cb3166b57ae101c26",
+    "authoredOn": "2026-12-15",
+    "status": "draft"
+  }
+}

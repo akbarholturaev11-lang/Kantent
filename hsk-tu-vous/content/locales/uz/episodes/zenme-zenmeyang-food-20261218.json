@@ -239,14 +239,14 @@
     "selectionReason": "Haqiqiy restorandagi ikki savol va birinchi kadrdayoq aniq farq.",
     "firstPayoff": {
       "sceneId": "hook",
-      "cueText": "怎么样 — taom qanaqa"
+      "cueText": "怎么 — qaysi usulda"
     },
     "reHooks": []
   },
   "localization": {
     "language": "uz",
     "sourceEpisodeId": "zenme-zenmeyang-food-20261218",
-    "sourceHash": "53f8f7578f50a733da0e394f931f27ffad91a5c1b1aa3821b47a8eb21f7e7c8a",
+    "sourceHash": "95b2858e95a2adc745a527719596e5069eecfcd10f2b616dba9d4d1cfaf1d555",
     "authoredOn": "2026-12-14",
     "status": "draft"
   }

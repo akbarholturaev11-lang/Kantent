@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "spot-cry-hanzi-quiz-20261224",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Найди иероглиф «плакать» за 2 секунды!",
+  "language": "ru",
+  "languageCode": "ru-RU",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "В HSK AI есть упражнение на узнавание иероглифов: выбираешь один из четырёх вариантов, а правильный ответ подсвечивается.",
+  "situation": {
+    "setting": "Мини-тест на узнавание китайских иероглифов",
+    "learnerGoal": "Быстро узнавать знакомое слово 哭 среди похожих знаков",
+    "friction": "Без практики похожие иероглифы путаются в чате"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Представь",
+  "evidence": [
+    {
+      "id": "recognition-answer",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+      "checkedAt": "2026-12-13",
+      "supports": "Original genuine archived recognition answer capture, 1179x2556, blob a6843f97c5a79d46e305a15e340820d33a1a9492. Four characters 刚, 了, 哭, 日 with correct 哭 (kū) highlighted green. Neutral crop excludes localized text and counters."
+    }
+  ],
+  "claims": [
+    {
+      "id": "recognition-practice",
+      "text": "В HSK AI есть упражнение на узнавание иероглифов: выбираешь один из четырёх вариантов, а правильный ответ подсвечивается.",
+      "evidenceIds": [
+        "recognition-answer"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Представь: на экране четыре похожих иероглифа! У тебя две секунды — найди глазами знак «плакать»!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Четыре похожих иероглифа",
+        "action": "Показать четыре плитки иероглифов для 2-секундной проверки зрения.",
+        "continuityKey": "spot-cry-hanzi-quiz",
+        "cueText": "четыре похожих иероглифа",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Показать четыре плитки иероглифов для 2-секундной проверки зрения.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "friction",
+      "role": "complication",
+      "narration": "Подсказка: в знаке 哭 сверху два глаза — легко запомнить «плакать»! Но в переписке без тренировки глаза разбегаются.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Иероглиф 哭 в переписке",
+        "action": "Выделить 哭 как визуальный образ и показать реальную переписку.",
+        "continuityKey": "spot-cry-hanzi-quiz",
+        "cueText": "сверху два глаза",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Выделить 哭 как визуальный образ и показать реальную переписку.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo",
+      "role": "product-demo",
+      "narration": "В HSK AI есть упражнение на узнавание иероглифов: выбираешь один из четырёх вариантов, а правильный ответ подсвечивается.",
+      "claimIds": [
+        "recognition-practice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Экран упражнения HSK AI",
+        "action": "Показать реальный экран с четырьмя плитками и подсвеченной 哭.",
+        "continuityKey": "spot-cry-hanzi-quiz",
+        "cueText": "правильный ответ подсвечивается",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/ru/hanzi-recognition-20261124-ru-answer.png",
+        "screenImage": "promo-captures/ru/hanzi-recognition-20261124-ru-answer.png",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 1125,
+          "width": 1090,
+          "height": 730,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Успел найти 哭 до подсказки? Тренируй знаки каждый день. HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Результат мини-теста",
+        "action": "Панда радуется узнаванию 哭; в финале официальный бренд HSK AI.",
+        "continuityKey": "spot-cry-hanzi-quiz",
+        "cueText": "до подсказки",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда радуется узнаванию 哭; в финале официальный бренд HSK AI.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "celebrate",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Успел найти 哭 (kū — плакать) за 2 секунды? Тренируй узнавание иероглифов в HSK AI.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#иероглифы"
+  ],
+  "durationTargetSec": 22
+}

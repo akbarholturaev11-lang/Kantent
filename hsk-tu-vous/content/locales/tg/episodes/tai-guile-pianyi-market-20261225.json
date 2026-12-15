@@ -1,0 +1,445 @@
+{
+  "id": "tai-guile-pianyi-market-20261225",
+  "date": "2026-12-25",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Чӣ тавр дар бозори Чин нарх фарорӣ!",
+  "level": "HSK 2",
+  "topic": "Ибораи муҳим дар бозор: 太贵了，便宜一点！",
+  "durationTargetSec": 21,
+  "caption": "Ба Чин меравӣ? «太贵了，便宜一点！» (tài guì le, piányi yìdiǎn)-ро сабт кун — аз рӯзи аввал даркор мешавад!",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "Сохтори 太 + сифат + 了 маънои «хеле…»-ро медиҳад (太贵了 — хеле гарон); 便宜一点 (piányi yìdiǎn) — хоҳиши нарм барои арзонтар кардан."
+  ],
+  "examples": [
+    "太贵了！ tài guì le! — Хеле гарон аст!",
+    "便宜一点！ piányi yìdiǎn! — Каме арзонтар!",
+    "太贵了，便宜一点！ tài guì le, piányi yìdiǎn! — Хеле гарон аст, каме арзонтар кунед!"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Expressing \"excessively\" with \"tai\"",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_%22excessively%22_with_%22tai%22",
+      "checkedAt": "2026-12-15",
+      "supports": "太 + Adjective + 了 expresses 'too Adj' (太贵了 tài guì le — too expensive)."
+    },
+    {
+      "title": "WordSwing HSK Grammar — 太…了 (too / excessively)",
+      "url": "https://hsk.wordswing.com/grammar/tai-le/",
+      "checkedAt": "2026-12-15",
+      "supports": "Core HSK 1–2 pattern 太 + adjective + 了 paired with everyday bargaining phrase 便宜一点 (piányi yìdiǎn)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Нарх 3 баробар гарон?!",
+      "narration": "Дар бозори Чин ба ту нархро се баробар гарон гуфтанд! Ду иборае, ки нархро фавран мефарорад: «太贵了！» «便宜一点！»",
+      "screenCaption": "太贵了！便宜一点！",
+      "cards": [
+        {
+          "hanzi": "太贵了！",
+          "pinyin": "tài guì le!",
+          "meaning": "Хеле гарон аст!",
+          "pinyinSegments": [
+            {
+              "hanzi": "太",
+              "pinyin": "tài"
+            },
+            {
+              "hanzi": "贵",
+              "pinyin": "guì"
+            },
+            {
+              "hanzi": "了",
+              "pinyin": "le"
+            }
+          ]
+        },
+        {
+          "hanzi": "便宜一点！",
+          "pinyin": "piányi yìdiǎn!",
+          "meaning": "Каме арзонтар!",
+          "pinyinSegments": [
+            {
+              "hanzi": "便宜",
+              "pinyin": "piányi"
+            },
+            {
+              "hanzi": "一",
+              "pinyin": "yì"
+            },
+            {
+              "hanzi": "点",
+              "pinyin": "diǎn"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "се баробар гарон",
+          "explains": "Нишон додани нархи гарон дар бозор.",
+          "visual": {
+            "title": "Нархи гарон",
+            "hanzi": "太贵了！",
+            "pinyin": "tài guì le!",
+            "meaning": "Хеле гарон аст!",
+            "pinyinSegments": [
+              {
+                "hanzi": "太",
+                "pinyin": "tài"
+              },
+              {
+                "hanzi": "贵",
+                "pinyin": "guì"
+              },
+              {
+                "hanzi": "了",
+                "pinyin": "le"
+              }
+            ],
+            "choices": [
+              "Зиёд додан",
+              "Савдо кардан"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "фавран мефарорад",
+          "explains": "Ду ибораи фаврии савдо.",
+          "visual": {
+            "title": "Нархро мефарорем!",
+            "hanzi": "便宜一点！",
+            "pinyin": "piányi yìdiǎn!",
+            "meaning": "Каме арзонтар!",
+            "pinyinSegments": [
+              {
+                "hanzi": "便宜",
+                "pinyin": "piányi"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yì"
+              },
+              {
+                "hanzi": "点",
+                "pinyin": "diǎn"
+              }
+            ],
+            "choices": [
+              "Зиёд додан",
+              "Савдо кардан"
+            ],
+            "selected": "Савдо кардан"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Ду ибора барои савдо",
+      "narration": "«太贵了» — хеле гарон аст! «便宜一点» — каме арзонтар кунед! Формулаи «太… 了» ҳар сифатро пурзӯр мекунад.",
+      "screenCaption": "太贵了 · 便宜一点",
+      "cards": [
+        {
+          "hanzi": "太贵了",
+          "pinyin": "tài guì le",
+          "meaning": "хеле гарон",
+          "pinyinSegments": [
+            {
+              "hanzi": "太",
+              "pinyin": "tài"
+            },
+            {
+              "hanzi": "贵",
+              "pinyin": "guì"
+            },
+            {
+              "hanzi": "了",
+              "pinyin": "le"
+            }
+          ]
+        },
+        {
+          "hanzi": "便宜一点",
+          "pinyin": "piányi yìdiǎn",
+          "meaning": "каме арзонтар",
+          "pinyinSegments": [
+            {
+              "hanzi": "便宜",
+              "pinyin": "piányi"
+            },
+            {
+              "hanzi": "一",
+              "pinyin": "yì"
+            },
+            {
+              "hanzi": "点",
+              "pinyin": "diǎn"
+            }
+          ]
+        },
+        {
+          "hanzi": "太",
+          "pinyin": "tài",
+          "meaning": "хеле"
+        },
+        {
+          "hanzi": "了",
+          "pinyin": "le",
+          "meaning": "ҳиссачаи пурзӯркунанда"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "хеле гарон",
+          "explains": "Мустаҳкам кардани 太贵了.",
+          "visual": {
+            "title": "Хеле гарон",
+            "hanzi": "太贵了",
+            "pinyin": "tài guì le",
+            "meaning": "хеле гарон",
+            "pinyinSegments": [
+              {
+                "hanzi": "太",
+                "pinyin": "tài"
+              },
+              {
+                "hanzi": "贵",
+                "pinyin": "guì"
+              },
+              {
+                "hanzi": "了",
+                "pinyin": "le"
+              }
+            ],
+            "choices": [
+              "太贵了",
+              "便宜一点"
+            ],
+            "selected": "太贵了"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "каме арзонтар",
+          "explains": "Мустаҳкам кардани 便宜一点.",
+          "visual": {
+            "title": "Каме арзонтар",
+            "hanzi": "便宜一点",
+            "pinyin": "piányi yìdiǎn",
+            "meaning": "каме арзонтар",
+            "pinyinSegments": [
+              {
+                "hanzi": "便宜",
+                "pinyin": "piányi"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yì"
+              },
+              {
+                "hanzi": "点",
+                "pinyin": "diǎn"
+              }
+            ],
+            "choices": [
+              "太贵了",
+              "便宜一点"
+            ],
+            "selected": "便宜一点"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 6,
+      "headline": "Дар мағоза якҷоя бигӯ!",
+      "narration": "Дар мағоза якҷоя бигӯ: «太贵了，便宜一点！» Ва табассум кун — аз ҳисобкунак ҳам беҳтар кор мекунад!",
+      "screenCaption": "太贵了，便宜一点！",
+      "cards": [
+        {
+          "hanzi": "太贵了，便宜一点！",
+          "pinyin": "tài guì le, piányi yìdiǎn!",
+          "meaning": "Хеле гарон аст, каме арзонтар!",
+          "pinyinSegments": [
+            {
+              "hanzi": "太",
+              "pinyin": "tài"
+            },
+            {
+              "hanzi": "贵",
+              "pinyin": "guì"
+            },
+            {
+              "hanzi": "了",
+              "pinyin": "le"
+            },
+            {
+              "hanzi": "便宜",
+              "pinyin": "piányi"
+            },
+            {
+              "hanzi": "一",
+              "pinyin": "yì"
+            },
+            {
+              "hanzi": "点",
+              "pinyin": "diǎn"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "太贵了，便宜一点",
+          "explains": "Ҷамъ кардани ҷумлаи пурра барои мағоза.",
+          "visual": {
+            "title": "Ҷумлаи пурра",
+            "hanzi": "太贵了，便宜一点！",
+            "pinyin": "tài guì le, piányi yìdiǎn!",
+            "meaning": "Хеле гарон аст, каме арзонтар!",
+            "pinyinSegments": [
+              {
+                "hanzi": "太",
+                "pinyin": "tài"
+              },
+              {
+                "hanzi": "贵",
+                "pinyin": "guì"
+              },
+              {
+                "hanzi": "了",
+                "pinyin": "le"
+              },
+              {
+                "hanzi": "便宜",
+                "pinyin": "piányi"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yì"
+              },
+              {
+                "hanzi": "点",
+                "pinyin": "diǎn"
+              }
+            ],
+            "choices": [
+              "Ҳисобкунак",
+              "Чинии зинда"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "табассум кун",
+          "explains": "Савдо бо табассум дар Чин натиҷаи беҳтар медиҳад.",
+          "visual": {
+            "title": "Бо табассум!",
+            "hanzi": "太贵了，便宜一点！",
+            "pinyin": "tài guì le, piányi yìdiǎn!",
+            "meaning": "Хеле гарон аст, каме арзонтар!",
+            "pinyinSegments": [
+              {
+                "hanzi": "太",
+                "pinyin": "tài"
+              },
+              {
+                "hanzi": "贵",
+                "pinyin": "guì"
+              },
+              {
+                "hanzi": "了",
+                "pinyin": "le"
+              },
+              {
+                "hanzi": "便宜",
+                "pinyin": "piányi"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yì"
+              },
+              {
+                "hanzi": "点",
+                "pinyin": "diǎn"
+              }
+            ],
+            "choices": [
+              "Ҳисобкунак",
+              "Чинии зинда"
+            ],
+            "selected": "Чинии зинда"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "tai-guile-pianyi-market-20261225-tg-hook-v1",
+    "formatId": "scenario",
+    "discoveryFormatId": "survival-phrase",
+    "hypothesis": "Ибораи амалии савдо дар бозори Чин (0–2с) сабткунӣ ва ирсолро зиёд мекунад.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-15"
+  },
+  "audienceProblem": "Сайёҳ ва донишҷӯ дар бозори Чин ибораи савдоро надониста, гарон мехарад.",
+  "learningOutcome": "Бо 太贵了 ва 便宜一点 озодона савдо кардан.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "street-situation",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Бозор ва мағоза дар Чин",
+      "learnerGoal": "Хоҳиши арзонтар кардани нархи гарон",
+      "obstacle": "Ибораи табиии савдоро намедонад"
+    },
+    "selectionReason": "Ибораи амалии савдо дар бозори Чин (0–2с) сабткунӣ ва ирсолро зиёд мекунад.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "се баробар гарон"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "tai-guile-pianyi-market-20261225",
+    "sourceHash": "04b089b8386562022ff9f14216c57f887ed944aa1ad408cbbb1b29827ca7509d",
+    "authoredOn": "2026-12-15",
+    "status": "draft"
+  }
+}

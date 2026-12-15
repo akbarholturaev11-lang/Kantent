@@ -1,0 +1,245 @@
+{
+  "id": "shuijiao-sleep-order-20261226",
+  "date": "2026-12-26",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Панда крикнул «我要睡觉!» в кафе",
+  "level": "HSK 1",
+  "topic": "Тон решает всё: 水饺 (пельмени) vs 睡觉 (спать)",
+  "durationTargetSec": 19,
+  "caption": "Конец 1-й части. Один тон в китайском — и вместо пельменей тебе несут подушку! Отправь другу, который учит китайский.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "learningFacts": [
+    "水饺 (shuǐjiǎo, 3+3 тон) означает пельмени, а 睡觉 (shuìjiào, 4+4 тон) означает спать — одинаковые буквы пиньиня, но разный смысл из-за тона."
+  ],
+  "examples": [
+    "我要睡觉！ wǒ yào shuìjiào! — Я хочу спать!",
+    "水饺 shuǐjiǎo — пельмени",
+    "睡觉 shuìjiào — спать"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Pronunciation Wiki — Tone pairs",
+      "url": "https://resources.allsetlearning.com/chinese/pronunciation/Tone_pairs",
+      "checkedAt": "2026-12-15",
+      "supports": "Mandarin tone-pair minimal contrast: 3rd+3rd tone 水饺 (shuǐjiǎo, dumplings) versus 4th+4th tone 睡觉 (shuìjiào, to sleep)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Заказал сон в кафе?!",
+      "narration": "Панда хотел заказать пельмени в кафе в Пекине — и на весь зал крикнул: «我要睡觉！» — «Я хочу СПАТЬ!»",
+      "screenCaption": "我要睡觉! = Я хочу спать!",
+      "cards": [
+        {
+          "hanzi": "我要睡觉！",
+          "pinyin": "wǒ yào shuìjiào!",
+          "meaning": "Я хочу спать!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "Панда хотел заказать",
+          "explains": "Панда в кафе делает заказ с ошибкой тона.",
+          "visual": {
+            "title": "Заказ в кафе",
+            "hanzi": "我要睡觉！",
+            "pinyin": "wǒ yào shuìjiào!",
+            "meaning": "Я хочу спать!",
+            "choices": [
+              "水饺",
+              "睡觉"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "Я хочу СПАТЬ",
+          "explains": "Неловкая реакция зала на фразу 我要睡觉.",
+          "visual": {
+            "title": "Не тот тон!",
+            "hanzi": "我要睡觉！",
+            "pinyin": "wǒ yào shuìjiào!",
+            "meaning": "Я хочу спать!",
+            "choices": [
+              "水饺",
+              "睡觉"
+            ],
+            "selected": "睡觉"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Один тон — другой смысл",
+      "narration": "Официант-Кролик замер. Всего один тон — и другой смысл! «水饺» — пельмени. «睡觉» — спать.",
+      "screenCaption": "水饺 (пельмени) vs 睡觉 (спать)",
+      "cards": [
+        {
+          "hanzi": "水饺",
+          "pinyin": "shuǐjiǎo",
+          "meaning": "пельмени"
+        },
+        {
+          "hanzi": "睡觉",
+          "pinyin": "shuìjiào",
+          "meaning": "спать"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "水饺",
+          "explains": "Показать 水饺 — пельмени.",
+          "visual": {
+            "title": "Один тон меняет смысл",
+            "hanzi": "水饺",
+            "pinyin": "shuǐjiǎo",
+            "meaning": "пельмени",
+            "choices": [
+              "水饺",
+              "睡觉"
+            ],
+            "selected": "水饺"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "睡觉",
+          "explains": "Показать 睡觉 — спать.",
+          "visual": {
+            "title": "Один тон меняет смысл",
+            "hanzi": "睡觉",
+            "pinyin": "shuìjiào",
+            "meaning": "спать",
+            "choices": [
+              "水饺",
+              "睡觉"
+            ],
+            "selected": "睡觉"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 6,
+      "headline": "Несут подушку?!",
+      "narration": "Панда покраснел, а Кролик уже несёт ему вместо тарелки подушку! Как Панда выкрутится перед всем залом?",
+      "screenCaption": "Как Панда выкрутится?",
+      "cards": [
+        {
+          "hanzi": "水饺 / 睡觉",
+          "pinyin": "shuǐjiǎo / shuìjiào",
+          "meaning": "пельмени / спать"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "несёт ему вместо",
+          "explains": "Кролик приносит подушку вместо пельменей.",
+          "visual": {
+            "title": "Неожиданный поворот",
+            "hanzi": "睡觉",
+            "pinyin": "shuìjiào",
+            "meaning": "подушка вместо ужина",
+            "choices": [
+              "Тарелка",
+              "Подушка"
+            ],
+            "selected": "Подушка"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "выкрутится перед всем",
+          "explains": "Панда должен срочно исправить ошибку перед залом.",
+          "visual": {
+            "title": "Как выкрутиться?",
+            "hanzi": "水饺",
+            "pinyin": "shuǐjiǎo",
+            "meaning": "исправить заказ",
+            "choices": [
+              "Сбежать",
+              "Исправить"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "shuijiao-sleep-order-20261226-ru-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Мгновенная комедия тональной ошибки в 0–2с, полный языковой разбор внутри 1-й части и сюжетный поворот с подушкой.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-15"
+  },
+  "audienceProblem": "Новичок путает одинаковый без тонов пиньинь shuijiao и попадает в неловкую ситуацию в кафе.",
+  "learningOutcome": "Различать на слух и по тону 水饺 (пельмени) и 睡觉 (спать).",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Кафе в Пекине",
+      "learnerGoal": "Заказать пельмени по-китайски",
+      "obstacle": "Ошибка в тоне превратила заказ в «хочу спать»"
+    },
+    "selectionReason": "Мгновенная комедия тональной ошибки в 0–2с, полный языковой разбор внутри 1-й части и сюжетный поворот с подушкой.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "我要睡觉！"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "misunderstanding-reversal",
+      "premise": "Панда в кафе в Пекине хочет заказать пельмени 水饺, но из-за тона кричит официанту-Кролику 我要睡觉 («хочу спать»).",
+      "stakes": "Весь зал оглянулся, а официант-Кролик уже несёт Панде к столику подушку вместо ужина.",
+      "unresolvedQuestion": "Как Панда выкрутится перед всем залом?",
+      "payoffPlan": "Панда останавливает Кролика фразой 等一下！不是睡觉，是水饺！, Кролик смеётся, забирает подушку и приносит горячие пельмени.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Панда хотел заказать пельмени"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "Официант-Кролик замер."
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "Как Панда выкрутится перед всем залом?"
+      }
+    }
+  }
+}

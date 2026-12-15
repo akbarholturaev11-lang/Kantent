@@ -1,0 +1,311 @@
+{
+  "id": "bu-vs-mei-refusal-20261221",
+  "date": "2026-12-21",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Не скажи 我不吃 вместо 我没吃!",
+  "level": "HSK 2",
+  "topic": "Отказ и привычка (不) против несостоявшегося факта (没)",
+  "durationTargetSec": 20,
+  "caption": "Угадал «завтра не пойду» до подсказки? Сохрани шпаргалку по 不 и 没, чтобы не обидеть отказом в Китае.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK2"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "learningFacts": [
+    "不 выражает отказ, привычку или решение на будущее (我不吃, 明天不去); 没 отрицает конкретный несостоявшийся факт (我没吃, 昨天没去)."
+  ],
+  "examples": [
+    "我不吃 wǒ bù chī — я не ем (отказ / привычка)",
+    "我没吃 wǒ méi chī — я не ел / ещё не ел",
+    "昨天没去 zuótiān méi qù — вчера не пошёл",
+    "明天不去 míngtiān bú qù — завтра не пойду"
+  ],
+  "learningFactSources": [
+    {
+      "title": "HSK Guide — Negation: 不 versus 没(有)",
+      "url": "https://www.hsk.guide/zh/grammar/negation-bu-vs-mei",
+      "checkedAt": "2026-12-15",
+      "supports": "Negate a non-occurring action with 没(有); 不 expresses habits, refusal and future decisions; past time alone does not determine the negator."
+    },
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Standard negation with \"bu\"",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Standard_negation_with_%22bu%22",
+      "checkedAt": "2026-12-15",
+      "supports": "不 negates present/habitual actions and future intentions/refusals (我不吃, 明天不去 with tone sandhi bú qù)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Не путай 我不吃 и 我没吃!",
+      "narration": "Скажешь китайцу «我不吃» — и он решит, что ты отказываешься! Хотел сказать «я ещё не ел»? Говори «我没吃»!",
+      "screenCaption": "我不吃 ≠ 我没吃",
+      "cards": [
+        {
+          "hanzi": "我不吃",
+          "pinyin": "wǒ bù chī",
+          "meaning": "я не ем (отказ / привычка)"
+        },
+        {
+          "hanzi": "我没吃",
+          "pinyin": "wǒ méi chī",
+          "meaning": "я не ел / ещё не ел"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "我不吃",
+          "explains": "Показать неловкий отказ при выборе 我不吃.",
+          "visual": {
+            "title": "Отказ или не ел?",
+            "hanzi": "我不吃",
+            "pinyin": "wǒ bù chī",
+            "meaning": "я не ем (отказ)",
+            "choices": [
+              "我不吃",
+              "我没吃"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "Говори «我没吃»",
+          "explains": "Выделить правильный вариант 我没吃.",
+          "visual": {
+            "title": "Факт не случился",
+            "hanzi": "我没吃",
+            "pinyin": "wǒ méi chī",
+            "meaning": "я ещё не ел",
+            "choices": [
+              "我不吃",
+              "我没吃"
+            ],
+            "selected": "我没吃"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 6,
+      "headline": "Правило на 1 секунду",
+      "narration": "Правило простое: 不 — отказ или привычка. 没 — факт просто не случился. Одна пара, два смысла.",
+      "screenCaption": "不 = отказ · 没 = факт",
+      "cards": [
+        {
+          "hanzi": "不",
+          "pinyin": "bù",
+          "meaning": "отказ, привычка, решение"
+        },
+        {
+          "hanzi": "没",
+          "pinyin": "méi",
+          "meaning": "факт не случился"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "不 — отказ",
+          "explains": "Закрепить значение 不.",
+          "visual": {
+            "title": "Правило 不 и 没",
+            "hanzi": "不",
+            "pinyin": "bù",
+            "meaning": "отказ или привычка",
+            "choices": [
+              "不 = отказ",
+              "没 = факт"
+            ],
+            "selected": "不 = отказ"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "没 — факт",
+          "explains": "Закрепить значение 没.",
+          "visual": {
+            "title": "Правило 不 и 没",
+            "hanzi": "没",
+            "pinyin": "méi",
+            "meaning": "факт не случился",
+            "choices": [
+              "不 = отказ",
+              "没 = факт"
+            ],
+            "selected": "没 = факт"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Тест-ловушка за 2 секунды",
+      "narration": "Тест за две секунды: «вчера не пошёл» — 昨天没去. А «завтра не пойду» — 不 или 没? 明天不去! Это решение, а не факт прошлого.",
+      "screenCaption": "明天不去 (bú qù)",
+      "cards": [
+        {
+          "hanzi": "昨天没去",
+          "pinyin": "zuótiān méi qù",
+          "meaning": "вчера не пошёл",
+          "pinyinSegments": [
+            {
+              "hanzi": "昨天",
+              "pinyin": "zuótiān"
+            },
+            {
+              "hanzi": "没",
+              "pinyin": "méi"
+            },
+            {
+              "hanzi": "去",
+              "pinyin": "qù"
+            }
+          ]
+        },
+        {
+          "hanzi": "明天不去",
+          "pinyin": "míngtiān bú qù",
+          "meaning": "завтра не пойду",
+          "pinyinSegments": [
+            {
+              "hanzi": "明天",
+              "pinyin": "míngtiān"
+            },
+            {
+              "hanzi": "不",
+              "pinyin": "bú"
+            },
+            {
+              "hanzi": "去",
+              "pinyin": "qù"
+            }
+          ]
+        },
+        {
+          "hanzi": "不",
+          "pinyin": "bù",
+          "meaning": "отказ, привычка, решение"
+        },
+        {
+          "hanzi": "没",
+          "pinyin": "méi",
+          "meaning": "факт не случился"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "昨天没去",
+          "explains": "Быстрый первый раунд на вчерашний факт.",
+          "visual": {
+            "title": "Вчера не пошёл",
+            "hanzi": "昨天没去",
+            "pinyin": "zuótiān méi qù",
+            "meaning": "вчера не пошёл",
+            "choices": [
+              "昨天不去",
+              "昨天没去"
+            ],
+            "selected": "昨天没去",
+            "pinyinSegments": [
+              {
+                "hanzi": "昨天",
+                "pinyin": "zuótiān"
+              },
+              {
+                "hanzi": "没",
+                "pinyin": "méi"
+              },
+              {
+                "hanzi": "去",
+                "pinyin": "qù"
+              }
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "明天不去",
+          "explains": "Ловушка на решение о завтрашнем дне.",
+          "visual": {
+            "title": "Завтра не пойду",
+            "hanzi": "明天不去",
+            "pinyin": "míngtiān bú qù",
+            "meaning": "завтра не пойду",
+            "choices": [
+              "明天不去",
+              "明天没去"
+            ],
+            "selected": "明天不去",
+            "pinyinSegments": [
+              {
+                "hanzi": "明天",
+                "pinyin": "míngtiān"
+              },
+              {
+                "hanzi": "不",
+                "pinyin": "bú"
+              },
+              {
+                "hanzi": "去",
+                "pinyin": "qù"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "bu-vs-mei-refusal-20261221-ru-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "common-mistake",
+    "hypothesis": "Шокирующая бытовая ошибка в 0–2с + мгновенный ответ в хуке + шпаргалка + тест-ловушка на будущее решение.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-15"
+  },
+  "audienceProblem": "Ученик говорит 我不吃 вместо 我没吃 и звучит так, будто резко отказывается от еды.",
+  "learningOutcome": "Безошибочно различать отказ/решение (不) и несостоявшийся факт (没).",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Разговор с другом-китайцем за едой",
+      "learnerGoal": "Сказать, что ещё не ел, а не отказываешься",
+      "obstacle": "Оба слова переводятся как «не»"
+    },
+    "selectionReason": "Шокирующая бытовая ошибка в 0–2с + мгновенный ответ в хуке + шпаргалка + тест-ловушка на будущее решение.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "отказываешься"
+    },
+    "reHooks": []
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "shuijiao-sleep-order-20261226",
+  "language": "tg-TJ",
+  "lessonTextHash": "4f33ce9a5ab58f2d12c7e31bb00ab8967227230a19409263f7936be2df64f07f",
+  "cover": {
+    "kicker": "Мини-серия · қисми 1 аз 2",
+    "title": "ДАР КАФЕ ХОБ ФАРМОИШ?!",
+    "hanzi": [
+      "水饺",
+      "✕ 睡觉"
+    ],
+    "badIndex": 1,
+    "mood": "red",
+    "stage": {
+      "type": "object",
+      "kind": "sleep",
+      "state": "wrong"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Панда",
+        "mood": "red",
+        "headline": "Панда дод зад: «我要睡觉!»",
+        "highlight": "我要睡觉",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "staff",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "menu",
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要睡觉！",
+              "pinyin": "wǒ yào shuìjiào!",
+              "sub": "Ман хоб рафтаниям!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "我要睡觉",
+            "set": {
+              "count": 1,
+              "marks": {
+                "staff": "?"
+              },
+              "moods": {
+                "staff": "wrong",
+                "customer": "proud"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Пешхизмат",
+        "mood": "green",
+        "headline": "水饺 — ин тушбера!",
+        "highlight": "水饺",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "水饺",
+          "pinyin": "shuǐjiǎo",
+          "accent": "水"
+        },
+        "steps": [
+          {
+            "cue": "水饺",
+            "set": {
+              "meaning": "тушбера (3+3)",
+              "meaningTone": "good",
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "水饺",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "睡觉",
+        "mood": "red",
+        "headline": "睡觉 — ин хоб рафтан!",
+        "highlight": "睡觉",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "睡觉",
+          "pinyin": "shuìjiào",
+          "accent": "睡"
+        },
+        "steps": [
+          {
+            "cue": "хоб",
+            "set": {
+              "meaning": "хоб рафтан (4+4)",
+              "meaningTone": "bad",
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Панда",
+        "mood": "warm",
+        "headline": "Харгӯш болишт меорад?!",
+        "highlight": "болишт",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "staff",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "menu"
+          ],
+          "says": [
+            {
+              "by": "staff",
+              "text": "💤",
+              "sub": "Болишти шумо…"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "болишт",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "!"
+              },
+              "moods": {
+                "customer": "wrong"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ]
+  }
+}

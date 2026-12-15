@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "bushi-shuijiao-fix-20261227",
+  "language": "tg-TJ",
+  "lessonTextHash": "79f06af247691f4bb0cbb12d53f16f5b2a98eec3d4d0473c3be1229514cab701",
+  "cover": {
+    "kicker": "Мини-серия · қисми 2 аз 2",
+    "title": "ХОБ НЕ, ТУШБЕРА!",
+    "hanzi": [
+      "不是",
+      "水饺"
+    ],
+    "mood": "green",
+    "stage": {
+      "type": "object",
+      "kind": "bowl"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "celebrate"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Пешхизмат",
+        "mood": "red",
+        "headline": "Панда дод мезанад: «等一下!»",
+        "highlight": "等一下",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "staff",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "menu"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "等一下！",
+              "pinyin": "děng yíxià!",
+              "sub": "Як лаҳза истед!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "болишт",
+            "set": {
+              "marks": {
+                "staff": "?"
+              },
+              "moods": {
+                "customer": "wrong"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "等一下",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "!"
+              },
+              "moods": {
+                "customer": "talk"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Чӣ",
+        "mood": "green",
+        "headline": "Хоб не, тушбера!",
+        "highlight": "水饺",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "不是睡觉，是水饺",
+          "pinyin": "búshì shuìjiào, shì shuǐjiǎo",
+          "accent": "水饺"
+        },
+        "steps": [
+          {
+            "cue": "不是睡觉，是水饺",
+            "set": {
+              "meaning": "Хоб не, тушбера!",
+              "meaningTone": "good",
+              "state": "correct"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "тушбера",
+            "set": {
+              "accent": "水饺"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "不是睡觉，是水饺",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "Формулаи",
+        "mood": "blue",
+        "headline": "Формула: 不是… 是…",
+        "highlight": "不是",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "不是",
+            "label": "búshì"
+          },
+          "right": {
+            "hanzi": "是",
+            "label": "A не, B"
+          }
+        },
+        "steps": [
+          {
+            "cue": "медиҳад",
+            "set": {
+              "linked": true
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Харгӯш",
+        "mood": "warm",
+        "headline": "Харгӯш тушбераи гарм овард!",
+        "highlight": "тушбераи",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "staff",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "menu",
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "staff",
+              "text": "水饺！",
+              "pinyin": "shuǐjiǎo!",
+              "sub": "Тушбераи 水饺!"
+            },
+            {
+              "by": "customer",
+              "text": "不是睡觉，是水饺！",
+              "pinyin": "búshì shuìjiào, shì shuǐjiǎo",
+              "sub": "Тушбера! ✓"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "болиштро",
+            "set": {
+              "moods": {
+                "staff": "proud",
+                "customer": "talk"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "水饺",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "celebrate",
+                "customer": "celebrate"
+              }
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "Худат",
+            "set": {
+              "count": 2,
+              "moods": {
+                "customer": "proud"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "不是睡觉，是水饺",
+            "set": {
+              "marks": {
+                "staff": "✓",
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "celebrate",
+                "customer": "celebrate"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ]
+  }
+}

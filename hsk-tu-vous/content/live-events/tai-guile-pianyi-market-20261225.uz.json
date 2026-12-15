@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "tai-guile-pianyi-market-20261225",
+  "language": "uz-UZ",
+  "lessonTextHash": "a2331e32ba1ec2a0be9293d0d5ae1a28821d420a72cc93f4f0a90a20c13ff0c4",
+  "cover": {
+    "kicker": "Har bozorda asqatadi",
+    "title": "XITOYDA NARX TUSHIR!",
+    "hanzi": [
+      "太贵了",
+      "便宜一点"
+    ],
+    "badIndex": 0,
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "price"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "proud"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Xitoy",
+        "mood": "red",
+        "headline": "Narx 3 barobar qimmatmi?!",
+        "highlight": "qimmatmi",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "shop",
+          "label": "3× narx!",
+          "labelTone": "bad"
+        },
+        "steps": [
+          {
+            "cue": "aytishdi",
+            "set": {
+              "state": "crossed"
+            },
+            "sfx": "impact"
+          },
+          {
+            "cue": "太贵了",
+            "set": {
+              "state": "ok",
+              "labelTone": "good"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong",
+          "moods": [
+            {
+              "cue": "太贵了",
+              "mood": "proud"
+            }
+          ]
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "太贵了",
+        "mood": "red",
+        "headline": "太贵了 — juda qimmat!",
+        "highlight": "qimmat",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "太贵了！",
+          "pinyin": "tài guì le!",
+          "accent": "贵"
+        },
+        "steps": [
+          {
+            "cue": "qimmat",
+            "set": {
+              "meaning": "juda qimmat!",
+              "meaningTone": "bad",
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        }
+      },
+      {
+        "cue": "便宜一点",
+        "mood": "green",
+        "headline": "便宜一点 — biroz arzonroq!",
+        "highlight": "arzonroq",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "coin",
+          "label": "便宜一点 · arzonroq"
+        },
+        "steps": [
+          {
+            "cue": "qiling",
+            "set": {
+              "state": "ok",
+              "labelTone": "good"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "formulasi",
+            "set": {
+              "label": "太… 了"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "qiling",
+              "mood": "proud"
+            }
+          ]
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Do‘konda",
+        "mood": "warm",
+        "headline": "Tabassum bilan ayt!",
+        "highlight": "Tabassum",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "rabbit",
+              "slot": "right",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "太贵了，便宜一点！",
+              "pinyin": "tài guì le, piányi yìdiǎn!",
+              "sub": "Qimmat, arzonroq!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "太贵了，便宜一点",
+            "set": {
+              "count": 1,
+              "moods": {
+                "left": "proud"
+              }
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "jilmayib",
+            "set": {
+              "marks": {
+                "right": "✓"
+              },
+              "moods": {
+                "left": "celebrate",
+                "right": "celebrate"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "events": [
+        {
+          "cue": "Kommentga",
+          "mood": "purple",
+          "headline": "Kommentga «HSK» deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "yoz",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "yoz",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "havolani",
+          "mood": "brand",
+          "headline": "Havolani tashlab beraman",
+          "highlight": "Havolani",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "贵"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "beraman",
+              "set": {
+                "tiles": [
+                  "贵",
+                  "便"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

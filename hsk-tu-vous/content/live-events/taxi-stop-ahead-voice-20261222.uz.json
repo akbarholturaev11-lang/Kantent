@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "taxi-stop-ahead-voice-20261222",
+  "language": "uz-UZ",
+  "lessonTextHash": "d87f6283b118f765a3868088fbcafa9098c1db6ce68fc6484d8025823fd1699e",
+  "cover": {
+    "kicker": "Xitoyda taksi uchun ibora",
+    "title": "SHU YERDA TO‘XTATING!",
+    "hanzi": [
+      "前面停一下"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/uz/voice-microphone-20261213.png",
+      "crop": {
+        "x": 0,
+        "y": 78,
+        "width": 472,
+        "height": 946,
+        "sourceWidth": 472
+      },
+      "ring": {
+        "x": 196,
+        "y": 902,
+        "width": 80,
+        "height": 80
+      },
+      "marked": true,
+      "pointer": true
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Tasavvur",
+        "mood": "red",
+        "headline": "Taksichi burilishdan o‘tdi!",
+        "highlight": "burilishdan",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "drive": true,
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "!",
+              "sub": "Burilish o‘tib ketdi!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "ketyapti",
+            "set": {
+              "marks": {
+                "passenger": "!"
+              },
+              "moods": {
+                "passenger": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "telefonni",
+        "mood": "dark",
+        "headline": "Telefonni ko‘rsatib bo‘lmaydi",
+        "highlight": "Telefonni",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "phone",
+          "label": "Ko‘rsatib bo‘lmaydi!",
+          "labelTone": "bad"
+        },
+        "steps": [
+          {
+            "cue": "aytasan",
+            "set": {
+              "state": "crossed"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ],
+    "hesitation": [
+      {
+        "cue": "Har",
+        "mood": "green",
+        "headline": "Oldinda, shu yerda to‘xtating!",
+        "highlight": "to‘xtating",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "前面停一下",
+          "pinyin": "qiánmiàn tíng yíxià",
+          "accent": "停"
+        },
+        "steps": [
+          {
+            "cue": "前面停一下",
+            "set": {
+              "meaning": "Oldinda to‘xtating!",
+              "meaningTone": "good",
+              "state": "correct"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "to‘xtating",
+            "set": {
+              "accent": "前面停一下"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      },
+      {
+        "cue": "Lekin",
+        "mood": "red",
+        "headline": "Mashqsiz til aylanmay qoladi",
+        "highlight": "aylanmay",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "drive": false,
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "station"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "?"
+            },
+            {
+              "by": "passenger",
+              "text": "…",
+              "sub": "Jimlik…"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "aylanmay",
+            "set": {
+              "count": 2,
+              "marks": {
+                "passenger": "?"
+              },
+              "moods": {
+                "passenger": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "voice": [
+      {
+        "cue": "HSK",
+        "mood": "blue",
+        "headline": "AI Voice — mikrofon bilan mashq",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/uz/voice-microphone-20261213.png",
+          "crop": {
+            "x": 0,
+            "y": 78,
+            "width": 472,
+            "height": 946,
+            "sourceWidth": 472
+          },
+          "ring": {
+            "x": 196,
+            "y": 902,
+            "width": 80,
+            "height": 80
+          },
+          "marked": false,
+          "pointer": false
+        },
+        "steps": [
+          {
+            "cue": "Voice",
+            "set": {
+              "pointer": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "mikrofonini",
+            "set": {
+              "marked": true,
+              "pointer": true
+            },
+            "sfx": "click"
+          }
+        ]
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Hozirning",
+        "mood": "warm",
+        "headline": "Ovoz chiqarib ayt: 前面停一下！",
+        "highlight": "前面停一下",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "前面停一下！",
+          "labelHanzi": true,
+          "playing": false,
+          "cursor": true
+        },
+        "steps": [
+          {
+            "cue": "前面停一下",
+            "set": {
+              "playing": true
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "saqlab",
+            "set": {
+              "label": "前面停一下 ✓"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "前面停一下",
+              "mood": "celebrate"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "HSK",
+        "mood": "brand",
+        "headline": "HSK AI bilan mashq qil",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "停",
+            "下"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "events": [
+        {
+          "cue": "Kommentga",
+          "mood": "purple",
+          "headline": "Kommentga «HSK» deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "yoz",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "yoz",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "havolani",
+          "mood": "brand",
+          "headline": "Havolani tashlab beraman",
+          "highlight": "Havolani",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "停"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "beraman",
+              "set": {
+                "tiles": [
+                  "停",
+                  "下"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

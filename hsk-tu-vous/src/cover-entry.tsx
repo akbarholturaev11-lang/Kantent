@@ -61,6 +61,7 @@ const Cover = ({ kicker, title, terms, badTermIndex, images, background, frameDa
   const objKind = coverVisual?.objectKind;
   const isBackdropStage = !split && !screenCard && objKind === "open-book";
   const isSideProp = !split && !screenCard && Boolean(objKind) && !isBackdropStage;
+  const hasStageFrame = Boolean(frameData && !background && !coverVisual && !screenCard);
 
   return <AbsoluteFill style={{
     background: "linear-gradient(175deg, #07090D 0%, #0D1119 52%, #0A0D13 100%)",
@@ -140,8 +141,12 @@ const Cover = ({ kicker, title, terms, badTermIndex, images, background, frameDa
     </div>}
 
     {/* Sharp stage-only video crop fallback */}
-    {frameData && !background && !coverVisual && !screenCard && <Img src={frameData} style={{
-      position: "absolute", left: 160, top: 760, width: 760, height: 610,
+    {hasStageFrame && frameData && <Img src={frameData} style={{
+      position: "absolute",
+      left: svg ? 140 : 160,
+      top: svg ? 675 : 760,
+      width: svg ? 800 : 760,
+      height: svg ? 455 : 610,
       borderRadius: 38, objectFit: "cover", objectPosition: "center 50%",
       border: "1.5px solid rgba(255,255,255,0.16)", boxShadow: "0 32px 84px rgba(0,0,0,0.68)",
     }} />}
@@ -169,9 +174,9 @@ const Cover = ({ kicker, title, terms, badTermIndex, images, background, frameDa
     {/* Large reaction character rising cleanly from bottom edge */}
     {svg && <Img src={"data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg)} style={{
       position: "absolute",
-      left: screenCard ? 45 : isSideProp ? 45 : split ? 180 : 150,
-      top: screenCard ? 885 : isBackdropStage ? 925 : split ? 895 : isSideProp ? 890 : 840,
-      width: screenCard ? 610 : isSideProp ? 720 : split ? 720 : 780,
+      left: screenCard ? 45 : isSideProp ? 45 : hasStageFrame ? 270 : split ? 180 : 150,
+      top: screenCard ? 885 : isBackdropStage ? 925 : hasStageFrame ? 1150 : split ? 895 : isSideProp ? 890 : 840,
+      width: screenCard ? 610 : isSideProp ? 720 : hasStageFrame ? 540 : split ? 720 : 780,
       height: "auto",
       filter: "drop-shadow(0 32px 48px rgba(0,0,0,0.78))",
     }} />}

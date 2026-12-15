@@ -1,0 +1,15 @@
+{
+  "key": "f083322866fc6b390743ad4c5697fc2711611940f1dabcdc52215f5baa62d2a9",
+  "audioSha256": "c92fe270dc3340975dfdaef30243fcdc273ad93e0bf98f53e76f00f5e3222cf3",
+  "wordsSha256": "97b1d8560b447e714317ecee1fa0a4e8cf7acaf11f28e6c272f70cb0bf631d4d",
+  "captionsSha256": "822858b78cec3c77bf468398007488b59c6b43d41e642f92df593508e35f0533",
+  "text": "Напиши «HSK» в комментариях — отправлю ссылку.",
+  "locale": "ru-RU",
+  "profileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "transport": "openrouter",
+  "source": {
+    "episodeId": "zenme-zenmeyang-food-20261218",
+    "startMs": 15900,
+    "wavSha256": "9fee1f2aa68ae1984a6f6635cfd11898e34827fba10614202f004d59762699f6"
+  }
+}

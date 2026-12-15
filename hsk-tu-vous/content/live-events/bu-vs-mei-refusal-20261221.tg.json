@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "bu-vs-mei-refusal-20261221",
+  "language": "tg-TJ",
+  "lessonTextHash": "d7d09bc6de13a2856ccf549d4d24651d841ceade19216db86e3c0e701c3b078a",
+  "cover": {
+    "kicker": "Бо рад кардан омехта накун!",
+    "title": "ИНРО ОМЕХТА НАКУН!",
+    "hanzi": [
+      "我没吃",
+      "✕ 我不吃"
+    ],
+    "badIndex": 1,
+    "mood": "red",
+    "stage": {
+      "type": "object",
+      "kind": "bowl",
+      "state": "crossed"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "dismissive"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Ба",
+        "mood": "red",
+        "headline": "«我不吃» — рад кардан!",
+        "highlight": "рад",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "staff",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "dismissive"
+            }
+          ],
+          "items": [
+            "menu",
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我不吃！",
+              "pinyin": "wǒ bù chī",
+              "sub": "Намехӯрам (рад)!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "мекунӣ",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "✕"
+              },
+              "moods": {
+                "staff": "wrong",
+                "customer": "dismissive"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Ҳоло",
+        "mood": "green",
+        "headline": "«我没吃» бигӯ!",
+        "highlight": "我没吃",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "吃饭了吗？",
+              "pinyin": "chīfàn le ma?",
+              "sub": "Хӯрок хӯрдӣ?"
+            },
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "proud",
+              "text": "我没吃",
+              "pinyin": "wǒ méi chī",
+              "sub": "ман ҳоло нахӯрдам"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "我没吃",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Қоида",
+        "mood": "blue",
+        "headline": "不 — рад кардан ё одат",
+        "highlight": "рад",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "不",
+            "label": "bù"
+          },
+          "right": {
+            "hanzi": "✕",
+            "label": "рад"
+          }
+        },
+        "steps": [
+          {
+            "cue": "одат",
+            "set": {
+              "linked": true
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "没",
+        "mood": "brand",
+        "headline": "没 — амал рух надод",
+        "highlight": "рух",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "cup",
+          "label": "没 · рух"
+        },
+        "steps": [
+          {
+            "cue": "надодааст",
+            "set": {
+              "state": "ok",
+              "labelTone": "good"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Санҷиш",
+        "mood": "warm",
+        "headline": "Дирӯз нарафтам — 昨天没去",
+        "highlight": "没去",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "昨天没去",
+              "pinyin": "zuótiān méi qù",
+              "sub": "дирӯз нарафтам"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "昨天没去",
+            "set": {
+              "count": 1,
+              "marks": {
+                "left": "✓"
+              },
+              "moods": {
+                "left": "correct"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "Акнун",
+        "mood": "dark",
+        "headline": "Дом: фардо намеравам?",
+        "highlight": "明天不去",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "明天不去",
+            "明天没去"
+          ],
+          "answer": "明天不去",
+          "pinyin": "míngtiān bú qù"
+        },
+        "steps": [
+          {
+            "cue": "明天不去",
+            "set": {
+              "pick": true
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "明天不去",
+              "mood": "celebrate"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "events": [
+        {
+          "cue": "Дар",
+          "mood": "purple",
+          "headline": "Дар комментария «HSK» навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "навис",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "навис",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "ссылкаро",
+          "mood": "brand",
+          "headline": "Ссылкаро мефиристам",
+          "highlight": "Ссылкаро",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "没"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "мефиристам",
+              "set": {
+                "tiles": [
+                  "没",
+                  "不"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

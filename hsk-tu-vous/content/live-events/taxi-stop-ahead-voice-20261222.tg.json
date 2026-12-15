@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "taxi-stop-ahead-voice-20261222",
+  "language": "tg-TJ",
+  "lessonTextHash": "3f729a66f1a42690f4656e7889ab9bfa63c106810181059ee0d08f35b4362a5d",
+  "cover": {
+    "kicker": "Ибора барои таксӣ дар Чин",
+    "title": "ҲАМИН ҶО МАНЪ КУНЕД!",
+    "hanzi": [
+      "前面停一下"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/tg/ai-voice-original.png",
+      "crop": {
+        "x": 0,
+        "y": 397,
+        "width": 1179,
+        "height": 2100,
+        "sourceWidth": 1179
+      },
+      "ring": {
+        "x": 488,
+        "y": 2191,
+        "width": 203,
+        "height": 203
+      },
+      "marked": true,
+      "pointer": true
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Тасаввур",
+        "mood": "red",
+        "headline": "Таксист аз гардиш гузашт!",
+        "highlight": "гардиш",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "drive": true,
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "!",
+              "sub": "Гардиш гузашт!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "истодааст",
+            "set": {
+              "marks": {
+                "passenger": "!"
+              },
+              "moods": {
+                "passenger": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "телефонро",
+        "mood": "dark",
+        "headline": "Телефон нишон дода намешавад",
+        "highlight": "Телефон",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "phone",
+          "label": "Нишон дода намешавад!",
+          "labelTone": "bad"
+        },
+        "steps": [
+          {
+            "cue": "мегӯӣ",
+            "set": {
+              "state": "crossed"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ],
+    "hesitation": [
+      {
+        "cue": "Иборае",
+        "mood": "green",
+        "headline": "Дар пеш, ҳамин ҷо манъ кунед!",
+        "highlight": "манъ",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "前面停一下",
+          "pinyin": "qiánmiàn tíng yíxià",
+          "accent": "停"
+        },
+        "steps": [
+          {
+            "cue": "前面停一下",
+            "set": {
+              "meaning": "Дар пеш манъ кунед!",
+              "meaningTone": "good",
+              "state": "correct"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "кунед",
+            "set": {
+              "accent": "前面停一下"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      },
+      {
+        "cue": "Аммо",
+        "mood": "red",
+        "headline": "Бе машқ забонат мегирад",
+        "highlight": "мегирад",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "drive": false,
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "station"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "?"
+            },
+            {
+              "by": "passenger",
+              "text": "…",
+              "sub": "Хомушӣ…"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "мегирад",
+            "set": {
+              "count": 2,
+              "marks": {
+                "passenger": "?"
+              },
+              "moods": {
+                "passenger": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "voice": [
+      {
+        "cue": "Дар",
+        "mood": "blue",
+        "headline": "AI Voice — машқ бо микрофон",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/tg/ai-voice-original.png",
+          "crop": {
+            "x": 0,
+            "y": 397,
+            "width": 1179,
+            "height": 2100,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 488,
+            "y": 2191,
+            "width": 203,
+            "height": 203
+          },
+          "marked": false,
+          "pointer": false
+        },
+        "steps": [
+          {
+            "cue": "Voice",
+            "set": {
+              "pointer": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "микрофонро",
+            "set": {
+              "marked": true,
+              "pointer": true
+            },
+            "sfx": "click"
+          }
+        ]
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Ҳозир",
+        "mood": "warm",
+        "headline": "Бо садо бигӯ: 前面停一下！",
+        "highlight": "前面停一下",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "前面停一下！",
+          "labelHanzi": true,
+          "playing": false,
+          "cursor": true
+        },
+        "steps": [
+          {
+            "cue": "前面停一下",
+            "set": {
+              "playing": true
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "Сабт",
+            "set": {
+              "label": "前面停一下 ✓"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "前面停一下",
+              "mood": "celebrate"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "HSK",
+        "mood": "brand",
+        "headline": "Бо HSK AI машқ кун",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "停",
+            "下"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "events": [
+        {
+          "cue": "Дар",
+          "mood": "purple",
+          "headline": "Дар комментария «HSK» навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "навис",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "навис",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "ссылкаро",
+          "mood": "brand",
+          "headline": "Ссылкаро мефиристам",
+          "highlight": "Ссылкаро",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "停"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "мефиристам",
+              "set": {
+                "tiles": [
+                  "停",
+                  "下"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

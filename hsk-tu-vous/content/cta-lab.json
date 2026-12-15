@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 307,
+  "revision": 316,
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
     "id": "hsk-ai-profile-link-download-v1",
@@ -35279,6 +35279,732 @@
         "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
         "voiceProvider": "openrouter-fish-audio",
         "nonCtaContentHash": "87369d46f9105d088926f1794c187352ed000090aafb884d673b6bd6b577fe48",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "bu-vs-mei-refusal-20261221-ru-unified-cta-v1",
+      "episodeId": "bu-vs-mei-refusal-20261221",
+      "date": "2026-12-21",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified comment-HSK baseline registration (2026-12-14+ policy) for bu-vs-mei-refusal-20261221 (ru). Makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T16:50:12.729Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "d51e6e92ec6d94b65110b36dc183a3c804957de2283dd5abe7b7108a96692598",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 18
+          }
+        ]
+      },
+      "placementHash": "fa6cc6cff51dd36c27983c13a6da3808d85d7ba1e08ce051a9b8a11ce128c015",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Отказ и привычка (不) против несостоявшегося факта (没)",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "489972058eb11c082c7e169bce15eac9a26222e04c32432ef2d5d1dc92cdac21",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "bu-vs-mei-refusal-20261221-ru-unified-cta-v2",
+      "episodeId": "bu-vs-mei-refusal-20261221",
+      "date": "2026-12-21",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified comment-HSK baseline registration (2026-12-14+ policy) for bu-vs-mei-refusal-20261221 (ru) with complete practice pinyin cards. Makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T16:51:23.605Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": "bu-vs-mei-refusal-20261221-ru-unified-cta-v1",
+      "copyHash": "d51e6e92ec6d94b65110b36dc183a3c804957de2283dd5abe7b7108a96692598",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 18
+          }
+        ]
+      },
+      "placementHash": "fa6cc6cff51dd36c27983c13a6da3808d85d7ba1e08ce051a9b8a11ce128c015",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Отказ и привычка (不) против несостоявшегося факта (没)",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "0e024c64707dd455306a3520ec247c39933917e95f3f4e4a59aebb901a38a00f",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "bu-vs-mei-refusal-20261221-ru-unified-cta-v3",
+      "episodeId": "bu-vs-mei-refusal-20261221",
+      "date": "2026-12-21",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified comment-HSK baseline registration (2026-12-14+ policy) for bu-vs-mei-refusal-20261221 (ru) with verified pinyinSegments. Makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T16:52:36.310Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": "bu-vs-mei-refusal-20261221-ru-unified-cta-v2",
+      "copyHash": "d51e6e92ec6d94b65110b36dc183a3c804957de2283dd5abe7b7108a96692598",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 18
+          }
+        ]
+      },
+      "placementHash": "fa6cc6cff51dd36c27983c13a6da3808d85d7ba1e08ce051a9b8a11ce128c015",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Отказ и привычка (不) против несостоявшегося факта (没)",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "8cb83adcb6021e5b6f5adb33a495b908b93ead120d530d970ebba5caee091d55",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "taxi-stop-ahead-voice-20261222-ru-unified-cta-v1",
+      "episodeId": "taxi-stop-ahead-voice-20261222",
+      "date": "2026-12-22",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified comment-HSK baseline registration (2026-12-15 10k+ week) for taxi-stop-ahead-voice-20261222 (ru). Makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T18:03:56.653Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "dc45314d1ac56d01ea82ad32907afc622be7dc18e48299004040f00e164b33d1",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "hesitation",
+              "voice",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "daf28eff285c2f2f772aa3cb452df6e78877f9a65b553b69db90999049a9a828",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "В HSK AI открываешь AI Voice, жмёшь микрофон и проговариваешь фразу заранее.",
+        "hookFormatId": null,
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "ea9dfc1a09416883c8b9ac219c3463812a0b0d6cb4659ac1df56ef65d614b3c3"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "mai-dongxi-east-west-20261223-ru-unified-cta-v1",
+      "episodeId": "mai-dongxi-east-west-20261223",
+      "date": "2026-12-23",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified comment-HSK baseline registration (2026-12-15 10k+ week) for mai-dongxi-east-west-20261223 (ru). Makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T18:03:56.801Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "d6922418c0c22e916b04c98d7dbf41f96656eefc3224556d538d59473087142a",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 19
+          }
+        ]
+      },
+      "placementHash": "0592742e48e1fdf6f2efe866a812ab5821c93edd041bbb45a5c1388afc676103",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Неожиданный факт HSK 1: 买东西 (покупать вещи)",
+        "hookFormatId": "question",
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "c7ad9a5e75199553991fcb25ecd5897566174a0f83776f05cfb998fac76229a2",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "spot-cry-hanzi-quiz-20261224-ru-unified-cta-v1",
+      "episodeId": "spot-cry-hanzi-quiz-20261224",
+      "date": "2026-12-24",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified comment-HSK baseline registration (2026-12-15 10k+ week) for spot-cry-hanzi-quiz-20261224 (ru). Makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T18:03:56.920Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "7c0ed529487c93c2cd597da8885504c3cad91f5942bc3bfc5033b7a6953a6771",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "friction",
+              "demo",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "b18be7562abfb06047df929b109bac2f88e923d5e56189031b451840ece9a444",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "В HSK AI есть упражнение на узнавание иероглифов: выбираешь один из четырёх вариантов, а правильный ответ подсвечивается.",
+        "hookFormatId": null,
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "b70f003c68576c96c7630cf98066535799c1f5cb853f1ab27808ba5ab6e96611"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "tai-guile-pianyi-market-20261225-ru-unified-cta-v1",
+      "episodeId": "tai-guile-pianyi-market-20261225",
+      "date": "2026-12-25",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified comment-HSK baseline registration (2026-12-15 10k+ week) for tai-guile-pianyi-market-20261225 (ru). Makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T18:03:57.043Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "d51e6e92ec6d94b65110b36dc183a3c804957de2283dd5abe7b7108a96692598",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 18
+          }
+        ]
+      },
+      "placementHash": "fa6cc6cff51dd36c27983c13a6da3808d85d7ba1e08ce051a9b8a11ce128c015",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Фраза выживания на рынке: 太贵了，便宜一点！",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "5c237b541ff705025ef58263ab44ce1d09f3c852b2ffcf9dfc5841e1194bf563",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "taxi-stop-ahead-voice-20261222-ru-unified-cta-v2",
+      "episodeId": "taxi-stop-ahead-voice-20261222",
+      "date": "2026-12-22",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Aligned Russian polite imperative Остановитесь for taxi-stop-ahead-voice-20261222 (ru). Makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T18:07:12.591Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": "taxi-stop-ahead-voice-20261222-ru-unified-cta-v1",
+      "copyHash": "dc45314d1ac56d01ea82ad32907afc622be7dc18e48299004040f00e164b33d1",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "hesitation",
+              "voice",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "daf28eff285c2f2f772aa3cb452df6e78877f9a65b553b69db90999049a9a828",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "В HSK AI открываешь AI Voice, жмёшь микрофон и проговариваешь фразу заранее.",
+        "hookFormatId": null,
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "ccc121dd5f0aa739cb424bd5595890af31a915d9c5571b1cff273c48fb04f00b"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "mai-dongxi-east-west-20261223-ru-unified-cta-v2",
+      "episodeId": "mai-dongxi-east-west-20261223",
+      "date": "2026-12-23",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Isolated 东 as Знак «东» so TTS pronounces dōng accurately instead of echoing dōngxi. Makes no performance claim.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-14T18:57:04.462Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": "mai-dongxi-east-west-20261223-ru-unified-cta-v1",
+      "copyHash": "d6922418c0c22e916b04c98d7dbf41f96656eefc3224556d538d59473087142a",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 19
+          }
+        ]
+      },
+      "placementHash": "0592742e48e1fdf6f2efe866a812ab5821c93edd041bbb45a5c1388afc676103",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Неожиданный факт HSK 1: 买东西 (покупать вещи)",
+        "hookFormatId": "question",
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "89fdb0e8b3381944e91628d1358fb1cde4c73c28636586500f65d4035c39d3dc",
         "motionDesign": true,
         "motionDesignStyle": "explain-actions-v1"
       },

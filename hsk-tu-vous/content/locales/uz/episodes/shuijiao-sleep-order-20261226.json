@@ -1,0 +1,252 @@
+{
+  "id": "shuijiao-sleep-order-20261226",
+  "date": "2026-12-26",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "Panda kafeda «我要睡觉!» deb baqirdi",
+  "level": "HSK 1",
+  "topic": "Ton hamma narsani o‘zgartiradi: 水饺 (chuchvara) vs 睡觉 (uxlash)",
+  "durationTargetSec": 19,
+  "caption": "1-qism yakuni. Xitoy tilida bitta ton — va chuchvara o‘rniga yostiq olib kelishadi! Xitoy tili o‘rganayotgan do‘stingga yubor.",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "水饺 (shuǐjiǎo, 3+3 ton) chuchvara degani, 睡觉 (shuìjiào, 4+4 ton) esa uxlash degani — harflari bir xil, lekin ton ma’noni butunlay o‘zgartiradi."
+  ],
+  "examples": [
+    "我要睡觉！ wǒ yào shuìjiào! — Men uxlamoqchiman!",
+    "水饺 shuǐjiǎo — chuchvara",
+    "睡觉 shuìjiào — uxlash"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Pronunciation Wiki — Tone pairs",
+      "url": "https://resources.allsetlearning.com/chinese/pronunciation/Tone_pairs",
+      "checkedAt": "2026-12-15",
+      "supports": "Mandarin tone-pair minimal contrast: 3rd+3rd tone 水饺 (shuǐjiǎo, dumplings) versus 4th+4th tone 睡觉 (shuìjiào, to sleep)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Kafeda uyqu buyurtma qildimi?!",
+      "narration": "Panda Pekindagi kafeda chuchvara buyurtma qilmoqchi edi — butun zalga baqirib yubordi: «我要睡觉！» — «Men UXLAMOQCHIMAN!»",
+      "screenCaption": "我要睡觉! = Men uxlamoqchiman!",
+      "cards": [
+        {
+          "hanzi": "我要睡觉！",
+          "pinyin": "wǒ yào shuìjiào!",
+          "meaning": "Men uxlamoqchiman!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "Panda Pekindagi kafeda",
+          "explains": "Panda kafeda ton xatosi bilan buyurtma beradi.",
+          "visual": {
+            "title": "Kafedagi buyurtma",
+            "hanzi": "我要睡觉！",
+            "pinyin": "wǒ yào shuìjiào!",
+            "meaning": "Men uxlamoqchiman!",
+            "choices": [
+              "水饺",
+              "睡觉"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "Men UXLAMOQCHIMAN",
+          "explains": "Zalning hayratli reaksiyasi.",
+          "visual": {
+            "title": "Noto‘g‘ri ton!",
+            "hanzi": "我要睡觉！",
+            "pinyin": "wǒ yào shuìjiào!",
+            "meaning": "Men uxlamoqchiman!",
+            "choices": [
+              "水饺",
+              "睡觉"
+            ],
+            "selected": "睡觉"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Bitta ton — boshqa ma’no",
+      "narration": "Ofitsiant Quyon qotib qoldi. Bitta ton — butunlay boshqa ma’no! «水饺» — chuchvara. «睡觉» — uxlash.",
+      "screenCaption": "水饺 (chuchvara) vs 睡觉 (uxlash)",
+      "cards": [
+        {
+          "hanzi": "水饺",
+          "pinyin": "shuǐjiǎo",
+          "meaning": "chuchvara"
+        },
+        {
+          "hanzi": "睡觉",
+          "pinyin": "shuìjiào",
+          "meaning": "uxlash"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "水饺",
+          "explains": "水饺 — chuchvara ekanini ko‘rsatish.",
+          "visual": {
+            "title": "Bitta ton farqi",
+            "hanzi": "水饺",
+            "pinyin": "shuǐjiǎo",
+            "meaning": "chuchvara",
+            "choices": [
+              "水饺",
+              "睡觉"
+            ],
+            "selected": "水饺"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "睡觉",
+          "explains": "睡觉 — uxlash ekanini ko‘rsatish.",
+          "visual": {
+            "title": "Bitta ton farqi",
+            "hanzi": "睡觉",
+            "pinyin": "shuìjiào",
+            "meaning": "uxlash",
+            "choices": [
+              "水饺",
+              "睡觉"
+            ],
+            "selected": "睡觉"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 6,
+      "headline": "Yostiq ko‘tarib kelyaptimi?!",
+      "narration": "Panda qizarib ketdi, Quyon esa unga likopcha o‘rniga yostiq ko‘tarib kelyapti! Panda butun zal oldida qanday qutuladi?",
+      "screenCaption": "Panda qanday qutuladi?",
+      "cards": [
+        {
+          "hanzi": "水饺 / 睡觉",
+          "pinyin": "shuǐjiǎo / shuìjiào",
+          "meaning": "chuchvara / uxlash"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "yostiq ko‘tarib",
+          "explains": "Quyon likopcha o‘rniga yostiq olib kelmoqda.",
+          "visual": {
+            "title": "Kutilmagan burilish",
+            "hanzi": "睡觉",
+            "pinyin": "shuìjiào",
+            "meaning": "ovqat o‘rniga yostiq",
+            "choices": [
+              "Likopcha",
+              "Yostiq"
+            ],
+            "selected": "Yostiq"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "zal oldida qanday",
+          "explains": "Panda butun zal oldida xatoni tez tuzatishi kerak.",
+          "visual": {
+            "title": "Qanday qutuladi?",
+            "hanzi": "水饺",
+            "pinyin": "shuǐjiǎo",
+            "meaning": "buyurtmani tuzatish",
+            "choices": [
+              "Qochish",
+              "Tuzatish"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "shuijiao-sleep-order-20261226-uz-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "0–2s da ton xatosi komediyasi, 1-qismning o‘zida to‘liq til darsi va yostiq bilan syujet burilishi.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-15"
+  },
+  "audienceProblem": "O‘rganuvchi tonsiz bir xil yoziladigan shuijiao so‘zini adashtirib kafeda noqulay ahvolga tushadi.",
+  "learningOutcome": "水饺 (chuchvara) va 睡觉 (uxlash) ton farqini eslab qolish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Pekindagi kafe",
+      "learnerGoal": "Xitoychada chuchvara buyurtma qilish",
+      "obstacle": "Ton xatosi buyurtmani «uxlamoqchiman»ga aylantirdi"
+    },
+    "selectionReason": "0–2s da ton xatosi komediyasi, 1-qismning o‘zida to‘liq til darsi va yostiq bilan syujet burilishi.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "我要睡觉！"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "misunderstanding-reversal",
+      "premise": "Panda Pekindagi kafeda chuchvara 水饺 buyurtma qilmoqchi, lekin tonni adashtirib ofitsiant Quyonga 我要睡觉 («uxlamoqchiman») deb baqirib yuboradi.",
+      "stakes": "Butun zal qaradi, ofitsiant Quyon esa Pandaga tushlik o‘rniga yostiq ko‘tarib kelmoqda.",
+      "unresolvedQuestion": "Panda butun zal oldida qanday qutuladi?",
+      "payoffPlan": "Panda Quyonni 等一下！不是睡觉，是水饺！ deb to‘xtatadi, Quyon kulib yostiqni oladi va issiq chuchvara olib keladi.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Panda Pekindagi kafeda chuchvara"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "Ofitsiant Quyon qotib qoldi."
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "Panda butun zal oldida qanday qutuladi?"
+      }
+    }
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "shuijiao-sleep-order-20261226",
+    "sourceHash": "5fb011c3c08e63dbb16a8652283e5f6d8b3792299b7574f47e32d5c339eb70cb",
+    "authoredOn": "2026-12-15",
+    "status": "draft"
+  }
+}

@@ -1249,7 +1249,13 @@ async function recoverActualWordClips({
   const chunkMandarinPhrases = [...new Set(
     (chunkText.match(/\p{Script=Han}+/gu) ?? []).map((p) => Array.from(p, simplifiedHan).join("")),
   )];
-  const whisperPromptFor = (hints, tokens = []) => {
+  const joinPromptTokens = (list) => list.reduce((out, tok) => {
+    const s = String(tok ?? "");
+    if (!s) return out;
+    if (!out) return s;
+    return (/\p{Script=Han}$/u.test(out) && /^\p{Script=Han}/u.test(s)) ? out + s : `${out} ${s}`;
+  }, "");
+  const whisperPromptFor = (hints, tokens = [], { from, to, padTokens = 0 } = {}) => {
     const code = whisperLanguageCode(hints[0]);
     if (code === "zh") {
       const gapHanzi = Array.from(tokens.filter((t) => /\p{Script=Han}/u.test(t)).join(""), simplifiedHan).join("");
@@ -1262,7 +1268,11 @@ async function recoverActualWordClips({
       const vocab = matchingPhrases.length ? matchingPhrases : (gapHanzi ? [gapHanzi] : chunkMandarinPhrases);
       return vocab.length ? `以下是普通话的句子：${vocab.join("，")}。` : "";
     }
-    return tokens.join(" ");
+    if (padTokens > 0 && Number.isInteger(from) && Number.isInteger(to)) {
+      const ctx = expected.slice(Math.max(0, from - padTokens), Math.min(expected.length, to + padTokens)).map((x) => x.text);
+      return joinPromptTokens(ctx);
+    }
+    return joinPromptTokens(tokens);
   };
   let plan = buildRecoveryPlan(expected, blocks, durationMs, { match });
   // X-10 (real 2026-11-08 runs): a mixed-hint pass drops one language — RU
@@ -1582,7 +1592,7 @@ async function recoverActualWordClips({
                 const actualMs = cutWavClip(audioPath, contextStart, contextEnd, contextPath, ffmpegRuntime);
                 return { ...(await transcribeSavedAudio(contextPath, hints.length ? hints : transcriptionLanguages,
                   `hsk-recovery-${EPISODE_ID}-${chunkNumber}-${contextName}-${label}`,
-                  { stage: "stt-recovery", chunk, allowBackup, prompt: whisperPromptFor(hints, gap.tokens), ffmpegRuntime })),
+                  { stage: "stt-recovery", chunk, allowBackup, prompt: whisperPromptFor(hints, gap.tokens, { from: gap.from, to: gap.to, padTokens: padMs >= 1500 ? 5 : 3 }), ffmpegRuntime })),
                 clipStartMs: contextStart, clipEndMs: contextEnd, actualClipDurationMs: actualMs };
               });
             const inside = [record.annotations, ...(record.alternates ?? [])]
@@ -1597,9 +1607,12 @@ async function recoverActualWordClips({
               // INTERSECTION of its provider span and the verified gap: both
               // bounds are provider-measured, nothing is estimated.
               .flatMap((b) => {
-                if (b.startMs >= gap.startMs - 120 && b.endMs <= gap.endMs + 120) return [b];
+                if (b.startMs >= gap.startMs && b.endMs <= gap.endMs) return [b];
                 const startMs = Math.max(b.startMs, gap.startMs);
                 const endMs = Math.min(b.endMs, gap.endMs);
+                if (b.startMs >= gap.startMs - 120 && b.endMs <= gap.endMs + 120 && endMs > startMs) {
+                  return [{ ...b, startMs, endMs }];
+                }
                 return endMs - startMs >= 60 ? [{ ...b, startMs, endMs, clampedToVerifiedGap: true }] : [];
               });
             gapBlocks.push(...inside);
@@ -1609,6 +1622,14 @@ async function recoverActualWordClips({
               break;
             } catch { /* Try the next language hint. */ }
           }
+        }
+        // Combine verified provider-timed blocks gathered across focused/context
+        // passes of this same immutable take (e.g. one context pass hears "Бу ё мей"
+        // and another hears "Бигӯ", strictly in time order inside the gap).
+        if (!selected && gapBlocks.length) {
+          try {
+            selected = selectRecoveredBlocks(gap.tokens, dedupeSameWordBlocks(gapBlocks), { match });
+          } catch { /* Fall through to bounded timed substitution. */ }
         }
         // Owner rule 2026-11-23: a word timed at its exact place but written
         // as a translation or with one trivial letter wrong takes the

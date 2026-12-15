@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "id": "taxi-stop-ahead-voice-20261222",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Таксист аз гардиш гузашт: 前面停一下 бигӯ!",
+  "language": "tg",
+  "languageCode": "tg-TJ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "Дар HSK AI ба AI Voice даромада, микрофонро пахш мекуниву пеш аз сафар худат бо садо машқ мекунӣ.",
+  "situation": {
+    "setting": "Сафар бо таксӣ дар Чин",
+    "learnerGoal": "Дар ҷойи лозимӣ таксиро бо садо сари вақт манъ кардан",
+    "friction": "Дар роҳ экрани телефонро нишон дода намешавад; бе машқ забон мегирад"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Тасаввур кун",
+  "evidence": [
+    {
+      "id": "voice-ru-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-microphone-20261112.jpg",
+      "checkedAt": "2026-12-13",
+      "supports": "Original owner-provided Russian voice microphone screenshot, 2026-11-12, blob a5d69f0e917d5bd0226813a8d289d1bea4e44d33, 590x1280. Visually inspected 2026-12-13. Voice mode explicitly invites pressing microphone to start; no claim about response or unlimited access."
+    },
+    {
+      "id": "voice-tg-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/ai-voice-original.png",
+      "checkedAt": "2026-12-13",
+      "supports": "Genuine archived Tajik conversation screenshot, blob 81f7be1cbadeca7a820cc5877c893fc91e65f267, 1179x2556. Inspected 2026-12-13: microphone and Tajik instructions, Chinese question with pinyin. Crop excludes Telegram wrapper and old response counter."
+    },
+    {
+      "id": "voice-uz-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/voice-microphone-20261213.png",
+      "checkedAt": "2026-12-13",
+      "supports": "Genuine Uzbek AI Voice screen (472x1024) captured 2026-12-13 from HSK-AI-Bot course_v3_voice.html?lang=uz&theme=light. Shows microphone button for spoken practice aloud."
+    }
+  ],
+  "claims": [
+    {
+      "id": "voice-practice",
+      "text": "Дар HSK AI ба AI Voice даромада, микрофонро пахш мекуниву пеш аз сафар худат бо садо машқ мекунӣ.",
+      "evidenceIds": [
+        "voice-ru-microphone",
+        "voice-tg-microphone",
+        "voice-uz-microphone"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Тасаввур кун: таксист дар Чин аз гардишат гузашта истодааст! Ҳозир телефонро нишон дода наметавонӣ — чӣ мегӯӣ?",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Таксӣ аз гардиш мегузарад",
+        "action": "Мошини таксӣ аз гардиш мегузарад; Панда ба ронанда телефон нишон дода наметавонад.",
+        "continuityKey": "taxi-stop-ahead-voice",
+        "cueText": "аз гардишат гузашта",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Мошини таксӣ аз гардиш мегузарад; Панда ба ронанда телефон нишон дода наметавонад.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "hesitation",
+      "role": "complication",
+      "narration": "Иборае, ки дар ҳар сафар наҷот медиҳад: 前面停一下！ Дар пеш, ҳамин ҷо манъ кунед! Аммо дар таксии воқеӣ, агар пештар бо садо нагуфта бошӣ, забонат мегирад.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Ибораи 前面停一下 дар таксӣ",
+        "action": "Ибораи наҷотбахши 前面停一下 ва дудилагӣ бидуни машқи пешакӣ.",
+        "continuityKey": "taxi-stop-ahead-voice",
+        "cueText": "забонат мегирад",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Ибораи наҷотбахши 前面停一下 ва дудилагӣ бидуни машқи пешакӣ.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "role": "product-demo",
+      "narration": "Дар HSK AI ба AI Voice даромада, микрофонро пахш мекуниву пеш аз сафар худат бо садо машқ мекунӣ.",
+      "claimIds": [
+        "voice-practice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Экрани воқеии AI Voice",
+        "action": "Экрани аслии тоҷикии AI Voice бо микрофон; ҷавоби сохтаи барнома нишон дода нашавад.",
+        "continuityKey": "taxi-stop-ahead-voice",
+        "cueText": "микрофонро пахш",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/tg/ai-voice-original.png",
+        "screenImage": "promo-captures/tg/ai-voice-original.png",
+        "uiLanguage": "tg-TJ",
+        "crop": {
+          "x": 35,
+          "y": 1190,
+          "width": 1109,
+          "height": 1250,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Ҳозир бо садо бигӯ: 前面停一下！ Сабт кун, дар Чин ҳатман лозим мешавад. HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Машқи шифоҳӣ бо садо",
+        "action": "Панда бо боварӣ 前面停一下-ро бо садо мегӯяд; дар охир нишони аслии HSK AI.",
+        "continuityKey": "taxi-stop-ahead-voice",
+        "cueText": "бо садо бигӯ",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда бо боварӣ 前面停一下-ро бо садо мегӯяд; дар охир нишони аслии HSK AI.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "proud",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Суроғаро дар экран нишон додан мумкин аст, аммо «ҳамин ҷо манъ кунед!»-ро бояд бо садо гуфт. 前面停一下 (qiánmiàn tíng yíxià) — пеш аз сафар ба Чин сабт кун. HSK AI.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ"
+  ],
+  "durationTargetSec": 22,
+  "localization": {
+    "language": "tg",
+    "sourcePromoId": "taxi-stop-ahead-voice-20261222",
+    "sourceHash": "3e032af8dddeebab4026676503d578ca22689a4804b9e81824b320324f1095ad",
+    "authoredOn": "2026-12-15",
+    "status": "draft"
+  }
+}

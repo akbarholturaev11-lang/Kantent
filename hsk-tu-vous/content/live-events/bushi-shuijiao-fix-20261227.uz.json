@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "bushi-shuijiao-fix-20261227",
+  "language": "uz-UZ",
+  "lessonTextHash": "281db615468d167f4bf6ddf4883185a5625f43001f942c0d4878864d76369ca2",
+  "cover": {
+    "kicker": "Mini-serial · 2-qism / 2",
+    "title": "UXLASH EMAS, CHUCHVARA!",
+    "hanzi": [
+      "不是",
+      "水饺"
+    ],
+    "mood": "green",
+    "stage": {
+      "type": "object",
+      "kind": "bowl"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "celebrate"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Ofitsiant",
+        "mood": "red",
+        "headline": "Panda baqiradi: «等一下!»",
+        "highlight": "等一下",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "staff",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "menu"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "等一下！",
+              "pinyin": "děng yíxià!",
+              "sub": "Bir oz kuting!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "yostiq",
+            "set": {
+              "marks": {
+                "staff": "?"
+              },
+              "moods": {
+                "customer": "wrong"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "等一下",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "!"
+              },
+              "moods": {
+                "customer": "talk"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Xitoychada",
+        "mood": "green",
+        "headline": "Uxlash emas, chuchvara!",
+        "highlight": "水饺",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "不是睡觉，是水饺",
+          "pinyin": "búshì shuìjiào, shì shuǐjiǎo",
+          "accent": "水饺"
+        },
+        "steps": [
+          {
+            "cue": "不是睡觉，是水饺",
+            "set": {
+              "meaning": "Uxlash emas, chuchvara!",
+              "meaningTone": "good",
+              "state": "correct"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "chuchvara",
+            "set": {
+              "accent": "水饺"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "不是睡觉，是水饺",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "不是",
+        "mood": "blue",
+        "headline": "Formula: 不是… 是…",
+        "highlight": "不是",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "不是",
+            "label": "búshì"
+          },
+          "right": {
+            "hanzi": "是",
+            "label": "A emas, B"
+          }
+        },
+        "steps": [
+          {
+            "cue": "qutqaradi",
+            "set": {
+              "linked": true
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Quyon",
+        "mood": "warm",
+        "headline": "Quyon issiq chuchvara keltirdi!",
+        "highlight": "chuchvara",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "staff",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "menu",
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "staff",
+              "text": "水饺！",
+              "pinyin": "shuǐjiǎo!",
+              "sub": "Issiq 水饺!"
+            },
+            {
+              "by": "customer",
+              "text": "不是睡觉，是水饺！",
+              "pinyin": "búshì shuìjiào, shì shuǐjiǎo",
+              "sub": "Chuchvara! ✓"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "yostiqni",
+            "set": {
+              "moods": {
+                "staff": "proud",
+                "customer": "talk"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "水饺",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "celebrate",
+                "customer": "celebrate"
+              }
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "O‘zing",
+            "set": {
+              "count": 2,
+              "moods": {
+                "customer": "proud"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "不是睡觉，是水饺",
+            "set": {
+              "marks": {
+                "staff": "✓",
+                "customer": "✓"
+              },
+              "moods": {
+                "staff": "celebrate",
+                "customer": "celebrate"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ]
+  }
+}

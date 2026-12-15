@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "taxi-stop-ahead-voice-20261222",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Таксист пролетает поворот: скажи 前面停一下!",
+  "language": "ru",
+  "languageCode": "ru-RU",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "В HSK AI открываешь AI Voice, жмёшь микрофон и проговариваешь фразу заранее.",
+  "situation": {
+    "setting": "Поездка на такси в Китае",
+    "learnerGoal": "Вовремя остановить такси голосом в нужном месте",
+    "friction": "Невозможно показать экран телефона на ходу; без репетиции слова застревают"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Представь",
+  "evidence": [
+    {
+      "id": "voice-ru-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-microphone-20261112.jpg",
+      "checkedAt": "2026-12-13",
+      "supports": "Original owner-provided Russian voice microphone screenshot, 2026-11-12, blob a5d69f0e917d5bd0226813a8d289d1bea4e44d33, 590x1280. Visually inspected 2026-12-13. Voice mode explicitly invites pressing microphone to start; no claim about response or unlimited access."
+    },
+    {
+      "id": "voice-tg-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/ai-voice-original.png",
+      "checkedAt": "2026-12-13",
+      "supports": "Genuine archived Tajik conversation screenshot, blob 81f7be1cbadeca7a820cc5877c893fc91e65f267, 1179x2556. Inspected 2026-12-13: microphone and Tajik instructions, Chinese question with pinyin. Crop excludes Telegram wrapper and old response counter."
+    },
+    {
+      "id": "voice-uz-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/voice-microphone-20261213.png",
+      "checkedAt": "2026-12-13",
+      "supports": "Genuine Uzbek AI Voice screen (472x1024) captured 2026-12-13 from HSK-AI-Bot course_v3_voice.html?lang=uz&theme=light. Shows microphone button for spoken practice aloud."
+    }
+  ],
+  "claims": [
+    {
+      "id": "voice-practice",
+      "text": "В HSK AI открываешь AI Voice, жмёшь микрофон и проговариваешь фразу заранее.",
+      "evidenceIds": [
+        "voice-ru-microphone",
+        "voice-tg-microphone",
+        "voice-uz-microphone"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Представь: таксист в Китае пролетает твой поворот! Телефон ему сейчас не покажешь — что крикнешь?",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Такси проезжает поворот",
+        "action": "Машина такси проезжает мимо поворота; Панда не может показать телефон водителю.",
+        "continuityKey": "taxi-stop-ahead-voice",
+        "cueText": "пролетает твой поворот",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Машина такси проезжает мимо поворота; Панда не может показать телефон водителю.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "hesitation",
+      "role": "complication",
+      "narration": "Запомни главную фразу в Китае: 前面停一下！ Остановитесь здесь, впереди! Но в реальном такси слова застревают в горле, если ни разу не сказал их вслух.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Фраза 前面停一下 в такси",
+        "action": "Показать спасительную фразу 前面停一下 и ступор Панды без репетиции.",
+        "continuityKey": "taxi-stop-ahead-voice",
+        "cueText": "слова застревают в горле",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Показать спасительную фразу 前面停一下 и ступор Панды без репетиции.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "role": "product-demo",
+      "narration": "В HSK AI открываешь AI Voice, жмёшь микрофон и проговариваешь фразу заранее.",
+      "claimIds": [
+        "voice-practice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Реальный экран AI Voice",
+        "action": "Показать неизменённый реальный экран AI Voice с микрофоном; не придумывать ответ системы.",
+        "continuityKey": "taxi-stop-ahead-voice",
+        "cueText": "жмёшь микрофон",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/ru/voice-microphone-20261112.jpg",
+        "screenImage": "promo-captures/ru/voice-microphone-20261112.jpg",
+        "uiLanguage": "ru-RU",
+        "crop": {
+          "x": 0,
+          "y": 95,
+          "width": 590,
+          "height": 1140,
+          "sourceWidth": 590,
+          "sourceHeight": 1280
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Попробуй прямо сейчас вслух: 前面停一下！ Сохрани, чтобы не растеряться в Китае. HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Репетиция фразы вслух",
+        "action": "Панда уверенно репетирует 前面停一下 вслух; в финале официальный бренд HSK AI.",
+        "continuityKey": "taxi-stop-ahead-voice",
+        "cueText": "прямо сейчас вслух",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда уверенно репетирует 前面停一下 вслух; в финале официальный бренд HSK AI.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "proud",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Адрес можно показать на экране, а вот «остановите здесь!» приходится говорить вслух. 前面停一下 (qiánmiàn tíng yíxià) — сохрани перед поездкой в Китай. HSK AI.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык"
+  ],
+  "durationTargetSec": 22
+}

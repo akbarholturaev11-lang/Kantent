@@ -1,0 +1,426 @@
+{
+  "id": "mai-dongxi-east-west-20261223",
+  "date": "2026-12-23",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Почему в Китае «покупают восток-запад»?",
+  "level": "HSK 1",
+  "topic": "Неожиданный факт HSK 1: 买东西 (покупать вещи)",
+  "durationTargetSec": 21,
+  "caption": "Знал, что «вещь» по-китайски буквально состоит из «восток + запад»? Сохрани 买东西 (mǎi dōngxi) и отправь другу!",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "learningFacts": [
+    "东 (dōng) — восток, 西 (xī) — запад, но вместе с лёгким вторым слогом 东西 (dōngxi) означает «вещь»; «покупать вещи / идти за покупками» — 买东西."
+  ],
+  "examples": [
+    "买东西 mǎi dōngxi — покупать вещи",
+    "我去买东西 wǒ qù mǎi dōngxi — я иду за покупками",
+    "这是什么东西？ zhè shì shénme dōngxi? — что это за вещь?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "Wiktionary — 东西 (dōngxi)",
+      "url": "https://en.wiktionary.org/wiki/%E4%B8%9C%E8%A5%BF",
+      "checkedAt": "2026-12-15",
+      "supports": "东 (dōng, east) + 西 (xī, west) form 东西 (dōngxi, neutral 2nd syllable) meaning thing/object; 买东西 means to go shopping."
+    },
+    {
+      "title": "MDBG Chinese Dictionary — 东西",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E4%B8%9C%E8%A5%BF",
+      "checkedAt": "2026-12-15",
+      "supports": "Verified HSK 1 vocabulary entry 东西 (dōngxi, thing) and usage in 买东西 (mǎi dōngxi)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Купить восток-запад?!",
+      "narration": "Почему в Китае говорят «купить восток-запад» — 买东西, когда идут в магазин?! При чём здесь стороны света?",
+      "screenCaption": "买东西 = покупать вещи!",
+      "cards": [
+        {
+          "hanzi": "买东西",
+          "pinyin": "mǎi dōngxi",
+          "meaning": "покупать вещи",
+          "pinyinSegments": [
+            {
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "купить восток-запад",
+          "explains": "Показать загадочное слово 买东西.",
+          "visual": {
+            "title": "Загадка китайского",
+            "hanzi": "买东西",
+            "pinyin": "mǎi dōngxi",
+            "meaning": "покупать вещи",
+            "pinyinSegments": [
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "Стороны света",
+              "Покупки"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "идут в магазин",
+          "explains": "Связать 买东西 с походом в магазин.",
+          "visual": {
+            "title": "В магазине",
+            "hanzi": "买东西",
+            "pinyin": "mǎi dōngxi",
+            "meaning": "покупать вещи",
+            "pinyinSegments": [
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "Стороны света",
+              "Покупки"
+            ],
+            "selected": "Покупки"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "东 + 西 = вещь!",
+      "narration": "Знак «东» — это восток, а «西» — запад. Но вместе без тона «东西» значит «вещь»! Поэтому в Китае говорят «买东西» — покупать вещи.",
+      "screenCaption": "东西 (dōngxi) = вещь",
+      "cards": [
+        {
+          "hanzi": "东",
+          "pinyin": "dōng",
+          "meaning": "восток"
+        },
+        {
+          "hanzi": "西",
+          "pinyin": "xī",
+          "meaning": "запад"
+        },
+        {
+          "hanzi": "东西",
+          "pinyin": "dōngxi",
+          "meaning": "вещь",
+          "pinyinSegments": [
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        },
+        {
+          "hanzi": "买东西",
+          "pinyin": "mǎi dōngxi",
+          "meaning": "покупать вещи",
+          "pinyinSegments": [
+            {
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "это восток",
+          "explains": "Соединить иероглифы 东 и 西.",
+          "visual": {
+            "title": "Два иероглифа",
+            "hanzi": "东西",
+            "pinyin": "dōngxi",
+            "meaning": "вещь",
+            "pinyinSegments": [
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "东 (восток)",
+              "西 (запад)"
+            ]
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "значит «вещь»",
+          "explains": "Выделить значение 东西 — вещь.",
+          "visual": {
+            "title": "Лёгкий тон меняет смысл",
+            "hanzi": "买东西",
+            "pinyin": "mǎi dōngxi",
+            "meaning": "покупать вещи",
+            "pinyinSegments": [
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "Восток-запад",
+              "Вещь"
+            ],
+            "selected": "Вещь"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Две фразы на каждый день",
+      "narration": "Проверка: «иду за покупками» — 我去买东西. А «что это за вещь?» — 这是什么东西？ Запомни: второй слог читается легко!",
+      "screenCaption": "我去买东西 · 这是什么东西？",
+      "cards": [
+        {
+          "hanzi": "我去买东西",
+          "pinyin": "wǒ qù mǎi dōngxi",
+          "meaning": "я иду за покупками",
+          "pinyinSegments": [
+            {
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "去",
+              "pinyin": "qù"
+            },
+            {
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        },
+        {
+          "hanzi": "这是什么东西？",
+          "pinyin": "zhè shì shénme dōngxi?",
+          "meaning": "что это за вещь?",
+          "pinyinSegments": [
+            {
+              "hanzi": "这",
+              "pinyin": "zhè"
+            },
+            {
+              "hanzi": "是",
+              "pinyin": "shì"
+            },
+            {
+              "hanzi": "什么",
+              "pinyin": "shénme"
+            },
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "我去买东西",
+          "explains": "Показать фразу «иду за покупками».",
+          "visual": {
+            "title": "Иду за покупками",
+            "hanzi": "我去买东西",
+            "pinyin": "wǒ qù mǎi dōngxi",
+            "meaning": "я иду за покупками",
+            "pinyinSegments": [
+              {
+                "hanzi": "我",
+                "pinyin": "wǒ"
+              },
+              {
+                "hanzi": "去",
+                "pinyin": "qù"
+              },
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "我去买东西",
+              "这是什么东西？"
+            ],
+            "selected": "我去买东西"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "这是什么东西",
+          "explains": "Показать вопрос «что это за вещь?».",
+          "visual": {
+            "title": "Что это за вещь?",
+            "hanzi": "这是什么东西？",
+            "pinyin": "zhè shì shénme dōngxi?",
+            "meaning": "что это за вещь?",
+            "pinyinSegments": [
+              {
+                "hanzi": "这",
+                "pinyin": "zhè"
+              },
+              {
+                "hanzi": "是",
+                "pinyin": "shì"
+              },
+              {
+                "hanzi": "什么",
+                "pinyin": "shénme"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "我去买东西",
+              "这是什么东西？"
+            ],
+            "selected": "这是什么东西？"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "mai-dongxi-east-west-20261223-ru-hook-v1",
+    "formatId": "question",
+    "discoveryFormatId": "unexpected-fact",
+    "hypothesis": "Неожиданный факт-вопрос в 0–2с («купить восток-запад») вызывает интерес и репосты, а две бытовые фразы закрепляют HSK 1.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-15"
+  },
+  "audienceProblem": "Новичок путается, почему слово 东西 из «восток» и «запад» переводится как «вещь».",
+  "learningOutcome": "Уверенно произносить 东西 с лёгким тоном и использовать 买东西 в речи.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "speed-quiz",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Поход за покупками в Китае",
+      "learnerGoal": "Понять и использовать базовое слово 东西",
+      "obstacle": "Дословный перевод «восток-запад» сбивает с толку"
+    },
+    "selectionReason": "Неожиданный факт-вопрос в 0–2с («купить восток-запад») вызывает интерес и репосты, а две бытовые фразы закрепляют HSK 1.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "买东西"
+    },
+    "reHooks": []
+  }
+}

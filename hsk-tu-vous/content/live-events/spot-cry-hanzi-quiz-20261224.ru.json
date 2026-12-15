@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "spot-cry-hanzi-quiz-20261224",
+  "language": "ru-RU",
+  "lessonTextHash": "5cc7c43b4f7feec679e755813b50bbb3cafa5b0985182f26b3a62c5cb07d0445",
+  "cover": {
+    "kicker": "Мини-тест на 2 секунды",
+    "title": "НАЙДИ «ПЛАКАТЬ»!",
+    "hanzi": [
+      "哭"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/ru/hanzi-recognition-20261124-ru-answer.png",
+      "crop": {
+        "x": 0,
+        "y": 180,
+        "width": 1179,
+        "height": 2060,
+        "sourceWidth": 1179
+      },
+      "ring": {
+        "x": 54,
+        "y": 1506,
+        "width": 517,
+        "height": 320
+      },
+      "marked": true,
+      "pointer": true
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Представь",
+        "mood": "dark",
+        "headline": "Найди знак «плакать» за 2с!",
+        "highlight": "плакать",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "刚",
+            "了",
+            "哭",
+            "日"
+          ],
+          "answer": "哭",
+          "pinyin": "kū"
+        },
+        "steps": [
+          {
+            "cue": "две",
+            "set": {
+              "focus": 0
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "плакать",
+            "set": {
+              "focus": 2
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      }
+    ],
+    "friction": [
+      {
+        "cue": "Подсказка",
+        "mood": "green",
+        "headline": "В 哭 сверху два глаза!",
+        "highlight": "глаза",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "哭",
+          "pinyin": "kū",
+          "accent": "哭"
+        },
+        "steps": [
+          {
+            "cue": "плакать",
+            "set": {
+              "meaning": "kū — плакать",
+              "meaningTone": "good",
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      },
+      {
+        "cue": "Но",
+        "mood": "red",
+        "headline": "В переписке знаки путаются",
+        "highlight": "путаются",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "别哭！",
+              "pinyin": "bié kū!",
+              "sub": "Не плачь!"
+            },
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "wrong",
+              "text": "刚 / 了 / 哭 / 日 ?",
+              "sub": "Какой это знак?!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "глаза",
+            "set": {
+              "count": 2
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "demo": [
+      {
+        "cue": "В",
+        "mood": "blue",
+        "headline": "Упражнение на узнавание",
+        "highlight": "узнавание",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/hanzi-recognition-20261124-ru-answer.png",
+          "crop": {
+            "x": 40,
+            "y": 1125,
+            "width": 1090,
+            "height": 730,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 54,
+            "y": 1506,
+            "width": 517,
+            "height": 320
+          },
+          "marked": false,
+          "pointer": false
+        },
+        "steps": [
+          {
+            "cue": "выбираешь",
+            "set": {
+              "pointer": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "четырёх",
+            "set": {
+              "marked": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "подсвечивается",
+            "set": {
+              "marked": true,
+              "pointer": true
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Успел",
+        "mood": "warm",
+        "headline": "Успел найти 哭 сам?",
+        "highlight": "哭",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "eye",
+          "label": "哭 · kū"
+        },
+        "steps": [
+          {
+            "cue": "день",
+            "set": {
+              "state": "ok",
+              "labelTone": "good"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        }
+      },
+      {
+        "cue": "HSK",
+        "mood": "brand",
+        "headline": "Тренируй знаки в HSK AI",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "哭"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "purple",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "комментариях",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку на HSK AI",
+          "highlight": "ссылку",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "哭"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "ссылку",
+              "set": {
+                "tiles": [
+                  "哭"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

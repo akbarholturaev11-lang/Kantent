@@ -1,0 +1,252 @@
+{
+  "id": "shuijiao-sleep-order-20261226",
+  "date": "2026-12-26",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Панда дар кафе «我要睡觉!» гуфт",
+  "level": "HSK 1",
+  "topic": "Оҳанг ҳама чизро тағйир медиҳад: 水饺 (тушбера) vs 睡觉 (хоб)",
+  "durationTargetSec": 19,
+  "caption": "Охири қисми 1. Як оҳанг дар забони чинӣ — ва ба ҷойи тушбера болишт меоранд! Ба дӯстат, ки чинӣ меомӯзад, фирист.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "水饺 (shuǐjiǎo, оҳанги 3+3) тушбера аст, 睡觉 (shuìjiào, оҳанги 4+4) хоб рафтан — ҳарфҳои пинйин якхелаанд, аммо оҳанг маъноро комилан дигар мекунад."
+  ],
+  "examples": [
+    "我要睡觉！ wǒ yào shuìjiào! — Ман хоб рафтаниям!",
+    "水饺 shuǐjiǎo — тушбера",
+    "睡觉 shuìjiào — хоб рафтан"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Pronunciation Wiki — Tone pairs",
+      "url": "https://resources.allsetlearning.com/chinese/pronunciation/Tone_pairs",
+      "checkedAt": "2026-12-15",
+      "supports": "Mandarin tone-pair minimal contrast: 3rd+3rd tone 水饺 (shuǐjiǎo, dumplings) versus 4th+4th tone 睡觉 (shuìjiào, to sleep)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Дар кафе хоб фармоиш дод?!",
+      "narration": "Панда дар кафеи Пекин тушбера фармоиш доданӣ буд — ва ба тамоми толор дод зад: «我要睡觉！» — «Ман ХОБ РАФТАНИЯМ!»",
+      "screenCaption": "我要睡觉! = Ман хоб рафтаниям!",
+      "cards": [
+        {
+          "hanzi": "我要睡觉！",
+          "pinyin": "wǒ yào shuìjiào!",
+          "meaning": "Ман хоб рафтаниям!"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "Панда дар кафеи",
+          "explains": "Панда дар кафе бо хатои оҳанг фармоиш медиҳад.",
+          "visual": {
+            "title": "Фармоиш дар кафе",
+            "hanzi": "我要睡觉！",
+            "pinyin": "wǒ yào shuìjiào!",
+            "meaning": "Ман хоб рафтаниям!",
+            "choices": [
+              "水饺",
+              "睡觉"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "Ман ХОБ РАФТАНИЯМ",
+          "explains": "Ҳайрати ҳама аз ибораи 我要睡觉.",
+          "visual": {
+            "title": "Оҳанги нодуруст!",
+            "hanzi": "我要睡觉！",
+            "pinyin": "wǒ yào shuìjiào!",
+            "meaning": "Ман хоб рафтаниям!",
+            "choices": [
+              "水饺",
+              "睡觉"
+            ],
+            "selected": "睡觉"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Як оҳанг — маънои дигар",
+      "narration": "Пешхизмат Харгӯш дар ҷояш шах шуд. Танҳо як оҳанг — ва маънои тамоман дигар! «水饺» — тушбера. «睡觉» — хоб рафтан.",
+      "screenCaption": "水饺 (тушбера) vs 睡觉 (хоб)",
+      "cards": [
+        {
+          "hanzi": "水饺",
+          "pinyin": "shuǐjiǎo",
+          "meaning": "тушбера"
+        },
+        {
+          "hanzi": "睡觉",
+          "pinyin": "shuìjiào",
+          "meaning": "хоб рафтан"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "水饺",
+          "explains": "Нишон додани 水饺 — тушбера.",
+          "visual": {
+            "title": "Фарқи як оҳанг",
+            "hanzi": "水饺",
+            "pinyin": "shuǐjiǎo",
+            "meaning": "тушбера",
+            "choices": [
+              "水饺",
+              "睡觉"
+            ],
+            "selected": "水饺"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "睡觉",
+          "explains": "Нишон додани 睡觉 — хоб рафтан.",
+          "visual": {
+            "title": "Фарқи як оҳанг",
+            "hanzi": "睡觉",
+            "pinyin": "shuìjiào",
+            "meaning": "хоб рафтан",
+            "choices": [
+              "水饺",
+              "睡觉"
+            ],
+            "selected": "睡觉"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 6,
+      "headline": "Болишт оварда истодааст?!",
+      "narration": "Панда сурх шуд, Харгӯш бошад, ба ҷойи табақ ба ӯ болишт оварда истодааст! Панда дар пеши ҳама чӣ тавр халос мешавад?",
+      "screenCaption": "Панда чӣ тавр халос мешавад?",
+      "cards": [
+        {
+          "hanzi": "水饺 / 睡觉",
+          "pinyin": "shuǐjiǎo / shuìjiào",
+          "meaning": "тушбера / хоб"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "болишт оварда",
+          "explains": "Харгӯш ба ҷойи хӯрок болишт меорад.",
+          "visual": {
+            "title": "Гардиши ногаҳонӣ",
+            "hanzi": "睡觉",
+            "pinyin": "shuìjiào",
+            "meaning": "болишт ба ҷойи хӯрок",
+            "choices": [
+              "Табақ",
+              "Болишт"
+            ],
+            "selected": "Болишт"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "чӣ тавр халос",
+          "explains": "Панда бояд дар пеши ҳама хаторо зуд ислоҳ кунад.",
+          "visual": {
+            "title": "Чӣ тавр халос мешавад?",
+            "hanzi": "水饺",
+            "pinyin": "shuǐjiǎo",
+            "meaning": "ислоҳи фармоиш",
+            "choices": [
+              "Гурехтан",
+              "Ислоҳ кардан"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "shuijiao-sleep-order-20261226-tg-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Комедияи фаврии хатои оҳанг дар 0–2с, шарҳи пурраи забон дар қисми 1 ва гардиши сюжетии болишт.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-15"
+  },
+  "audienceProblem": "Хонандаи нав пинйини якхелаи shuijiao-ро омехта карда, дар кафе ба ҳолати ноқулай меафтад.",
+  "learningOutcome": "Фарқ кардани оҳанги 水饺 (тушбера) аз 睡觉 (хоб рафтан).",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Кафе дар Пекин",
+      "learnerGoal": "Бо чинӣ тушбера фармоиш додан",
+      "obstacle": "Хатои оҳанг фармоишро ба «хоб рафтаниям» табдил дод"
+    },
+    "selectionReason": "Комедияи фаврии хатои оҳанг дар 0–2с, шарҳи пурраи забон дар қисми 1 ва гардиши сюжетии болишт.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "我要睡觉！"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "misunderstanding-reversal",
+      "premise": "Панда дар кафеи Пекин мехоҳад тушбера 水饺 фармоиш диҳад, аммо оҳангро омехта карда, ба пешхизмат Харгӯш 我要睡觉 («хоб рафтаниям») мегӯяд.",
+      "stakes": "Тамоми толор нигоҳ кард ва пешхизмат Харгӯш ба ҷойи хӯрок ба Панда болишт оварда истодааст.",
+      "unresolvedQuestion": "Панда дар пеши ҳама чӣ тавр халос мешавад?",
+      "payoffPlan": "Панда Харгӯшро бо ибораи 等一下！不是睡觉，是水饺！ бозмедорад, Харгӯш механдад, болиштро мебарад ва тушбераи гарм меорад.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Панда дар кафеи Пекин тушбера"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "Пешхизмат Харгӯш дар ҷояш шах шуд."
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "Панда дар пеши ҳама чӣ тавр халос мешавад?"
+      }
+    }
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "shuijiao-sleep-order-20261226",
+    "sourceHash": "5fb011c3c08e63dbb16a8652283e5f6d8b3792299b7574f47e32d5c339eb70cb",
+    "authoredOn": "2026-12-15",
+    "status": "draft"
+  }
+}

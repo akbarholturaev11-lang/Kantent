@@ -316,20 +316,26 @@ const PLACES: Record<string, Place> = {taxi, cafe, desk, street, station};
 
 const fitHanzi = (text: string, width: number, max: number) =>
   Math.min(max, width / Math.max(1, Array.from(text).reduce((n, ch) => n + (/[？。！，?!.,]/u.test(ch) ? .5 : 1), 0)));
+const fitLine = (text: string, width: number, max: number, min = 18) =>
+  Math.max(min, Math.min(max, width / Math.max(1, Array.from(text).reduce((n, ch) =>
+    n + (/\p{Script=Han}/u.test(ch) ? 1.05 : ch === " " ? .32 : /[.,!?;:'‘’]/u.test(ch) ? .35 : .6), 0))));
 
 /** Speech bubble whose tail points at its speaker; `wide` when it is the only bubble on screen. */
 const Bubble: React.FC<{line: Line; anchor: {x: number; y: number; side: "left" | "right"}; age: number; wide: number}> = ({line, anchor, age, wide}) => {
   const width = wide || 350;
   const left = Math.max(16, Math.min(SCENE_W - 16 - width, anchor.side === "left" ? anchor.x - (wide ? 140 : 200) : anchor.x + (wide ? 140 : 200) - width));
-  const size = fitHanzi(line.text, width - 52, 96);
+  const inner = width - 52;
+  const size = fitHanzi(line.text, inner, 96);
+  const pinyinSize = line.pinyin ? fitLine(line.pinyin, inner, 32, 18) : 32;
+  const subSize = line.sub ? fitLine(line.sub, inner, 34, 20) : 34;
   const style: CSSProperties = {position: "absolute", left, bottom: SCENE_H - anchor.y + 26, width, boxSizing: "border-box",
     padding: "20px 26px 22px", borderRadius: 40, background: "#FFFFFF", boxShadow: "0 18px 40px rgba(20,24,40,.28)",
     textAlign: "center", ...pop(age, .5, 3, .6), transformOrigin: `${anchor.x - left}px 120%`};
   return <>
     <div style={style}>
       <div style={{fontFamily: HANZI_FONT, fontWeight: 800, fontSize: size, lineHeight: 1.1, color: "#16181D", whiteSpace: "nowrap"}}>{line.text}</div>
-      {line.pinyin && <div style={{fontFamily: FONT, fontWeight: 600, fontSize: 32, color: "#5B6170", marginTop: 6, whiteSpace: "nowrap"}}>{line.pinyin}</div>}
-      {line.sub && <div style={{fontFamily: FONT, fontWeight: 700, fontSize: 34, color: "#2F6BFF", marginTop: 4, whiteSpace: "nowrap"}}>{line.sub}</div>}
+      {line.pinyin && <div style={{fontFamily: FONT, fontWeight: 600, fontSize: pinyinSize, color: "#5B6170", marginTop: 6, whiteSpace: "nowrap"}}>{line.pinyin}</div>}
+      {line.sub && <div style={{fontFamily: FONT, fontWeight: 700, fontSize: subSize, color: "#2F6BFF", marginTop: 4, whiteSpace: "nowrap"}}>{line.sub}</div>}
     </div>
     <svg width="60" height="34" viewBox="0 0 60 34" style={{position: "absolute", left: anchor.x - 30, top: anchor.y - 30, opacity: clamp01(age / 3)}}>
       <path d={anchor.side === "left" ? "M10 0 L50 0 L18 34 Z" : "M10 0 L50 0 L42 34 Z"} fill="#FFFFFF"/>

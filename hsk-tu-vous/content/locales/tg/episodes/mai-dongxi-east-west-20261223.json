@@ -1,0 +1,433 @@
+{
+  "id": "mai-dongxi-east-west-20261223",
+  "date": "2026-12-23",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Чаро дар Чин «шарқу ғарб мехаранд»?",
+  "level": "HSK 1",
+  "topic": "Факти аҷиби HSK 1: 买东西 (харид кардан)",
+  "durationTargetSec": 21,
+  "caption": "Медонистӣ, ки «чиз» ба чинӣ аз «шарқ + ғарб» сохта шудааст? 买东西 (mǎi dōngxi)-ро сабт кун ва ба дӯстат фирист!",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "东 (dōng) — шарқ, 西 (xī) — ғарб, аммо якҷоя бо ҳиҷои дуюми сабук 东西 (dōngxi) маънои «чиз»-ро дорад; харид кардан — 买东西."
+  ],
+  "examples": [
+    "买东西 mǎi dōngxi — харид кардан",
+    "我去买东西 wǒ qù mǎi dōngxi — ман ба харид меравам",
+    "这是什么东西？ zhè shì shénme dōngxi? — ин чӣ чиз аст?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "Wiktionary — 东西 (dōngxi)",
+      "url": "https://en.wiktionary.org/wiki/%E4%B8%9C%E8%A5%BF",
+      "checkedAt": "2026-12-15",
+      "supports": "东 (dōng, east) + 西 (xī, west) form 东西 (dōngxi, neutral 2nd syllable) meaning thing/object; 买东西 means to go shopping."
+    },
+    {
+      "title": "MDBG Chinese Dictionary — 东西",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E4%B8%9C%E8%A5%BF",
+      "checkedAt": "2026-12-15",
+      "supports": "Verified HSK 1 vocabulary entry 东西 (dōngxi, thing) and usage in 买东西 (mǎi dōngxi)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Шарқу ғарб мехарам?!",
+      "narration": "Чаро дар Чин ба мағоза рафта «шарқу ғарб мехарам» — 买东西 мегӯянд?! Самтҳо ба ин чӣ дахл доранд?",
+      "screenCaption": "买东西 = харид кардан!",
+      "cards": [
+        {
+          "hanzi": "买东西",
+          "pinyin": "mǎi dōngxi",
+          "meaning": "харид кардан",
+          "pinyinSegments": [
+            {
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "ба мағоза рафта",
+          "explains": "Нишон додани калимаи аҷиби 买东西.",
+          "visual": {
+            "title": "Муаммои чинӣ",
+            "hanzi": "买东西",
+            "pinyin": "mǎi dōngxi",
+            "meaning": "харид кардан",
+            "pinyinSegments": [
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "Самтҳо",
+              "Харид"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "шарқу ғарб мехарам",
+          "explains": "Пайвастани 买东西 бо мағоза.",
+          "visual": {
+            "title": "Дар мағоза",
+            "hanzi": "买东西",
+            "pinyin": "mǎi dōngxi",
+            "meaning": "харид кардан",
+            "pinyinSegments": [
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "Самтҳо",
+              "Харид"
+            ],
+            "selected": "Харид"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "东 + 西 = чиз!",
+      "narration": "东 — шарқ, 西 — ғарб. Аммо якҷоя бо оҳанги сабук «东西» маънои «чиз»-ро дорад! Барои ҳамин харид кардан «买东西» аст.",
+      "screenCaption": "东西 (dōngxi) = чиз",
+      "cards": [
+        {
+          "hanzi": "东",
+          "pinyin": "dōng",
+          "meaning": "шарқ"
+        },
+        {
+          "hanzi": "西",
+          "pinyin": "xī",
+          "meaning": "ғарб"
+        },
+        {
+          "hanzi": "东西",
+          "pinyin": "dōngxi",
+          "meaning": "чиз",
+          "pinyinSegments": [
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        },
+        {
+          "hanzi": "买东西",
+          "pinyin": "mǎi dōngxi",
+          "meaning": "харид кардан",
+          "pinyinSegments": [
+            {
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "东 — шарқ",
+          "explains": "Пайваст кардани 东 ва 西.",
+          "visual": {
+            "title": "Ду иероглиф",
+            "hanzi": "东西",
+            "pinyin": "dōngxi",
+            "meaning": "чиз",
+            "pinyinSegments": [
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "东 (шарқ)",
+              "西 (ғарб)"
+            ]
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "маънои «чиз»",
+          "explains": "Ҷудо кардани маънои 东西 — чиз.",
+          "visual": {
+            "title": "Сирри оҳанги сабук",
+            "hanzi": "买东西",
+            "pinyin": "mǎi dōngxi",
+            "meaning": "харид кардан",
+            "pinyinSegments": [
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "Шарқу ғарб",
+              "Чиз"
+            ],
+            "selected": "Чиз"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Ду ибораи ҳаррӯза",
+      "narration": "Санҷиш: «ба харид меравам» — 我去买东西. «Ин чӣ чиз аст?» — 这是什么东西？ Дар хотир дор: ҳиҷои дуюм бе оҳанг хонда мешавад!",
+      "screenCaption": "我去买东西 · 这是什么东西？",
+      "cards": [
+        {
+          "hanzi": "我去买东西",
+          "pinyin": "wǒ qù mǎi dōngxi",
+          "meaning": "ман ба харид меравам",
+          "pinyinSegments": [
+            {
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "去",
+              "pinyin": "qù"
+            },
+            {
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        },
+        {
+          "hanzi": "这是什么东西？",
+          "pinyin": "zhè shì shénme dōngxi?",
+          "meaning": "ин чӣ чиз аст?",
+          "pinyinSegments": [
+            {
+              "hanzi": "这",
+              "pinyin": "zhè"
+            },
+            {
+              "hanzi": "是",
+              "pinyin": "shì"
+            },
+            {
+              "hanzi": "什么",
+              "pinyin": "shénme"
+            },
+            {
+              "hanzi": "东",
+              "pinyin": "dōng"
+            },
+            {
+              "hanzi": "西",
+              "pinyin": "xi"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "我去买东西",
+          "explains": "Ибораи «ба харид меравам».",
+          "visual": {
+            "title": "Ба харид меравам",
+            "hanzi": "我去买东西",
+            "pinyin": "wǒ qù mǎi dōngxi",
+            "meaning": "ман ба харид меравам",
+            "pinyinSegments": [
+              {
+                "hanzi": "我",
+                "pinyin": "wǒ"
+              },
+              {
+                "hanzi": "去",
+                "pinyin": "qù"
+              },
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "我去买东西",
+              "这是什么东西？"
+            ],
+            "selected": "我去买东西"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "这是什么东西",
+          "explains": "Саволи «ин чӣ чиз аст?».",
+          "visual": {
+            "title": "Ин чӣ чиз аст?",
+            "hanzi": "这是什么东西？",
+            "pinyin": "zhè shì shénme dōngxi?",
+            "meaning": "ин чӣ чиз аст?",
+            "pinyinSegments": [
+              {
+                "hanzi": "这",
+                "pinyin": "zhè"
+              },
+              {
+                "hanzi": "是",
+                "pinyin": "shì"
+              },
+              {
+                "hanzi": "什么",
+                "pinyin": "shénme"
+              },
+              {
+                "hanzi": "东",
+                "pinyin": "dōng"
+              },
+              {
+                "hanzi": "西",
+                "pinyin": "xi"
+              }
+            ],
+            "choices": [
+              "我去买东西",
+              "这是什么东西？"
+            ],
+            "selected": "这是什么东西？"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "mai-dongxi-east-west-20261223-tg-hook-v1",
+    "formatId": "question",
+    "discoveryFormatId": "unexpected-fact",
+    "hypothesis": "Факт-саволи ғайричашмдошт дар 0–2с («шарқу ғарб мехарам») кунҷковӣ ва ирсолро зиёд мекунад.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-15"
+  },
+  "audienceProblem": "Хонандаи нав намефаҳмад, чаро «шарқ + ғарб» (东西) маънои «чиз»-ро дорад.",
+  "learningOutcome": "Талаффузи дурусти 东西 бо оҳанги сабук ва истифодаи 买东西.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "speed-quiz",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Харид дар мағоза дар Чин",
+      "learnerGoal": "Фаҳмидан ва истифодаи калимаи 东西",
+      "obstacle": "Тарҷумаи таҳтуллафзии «шарқу ғарб» нофаҳмост"
+    },
+    "selectionReason": "Факт-саволи ғайричашмдошт дар 0–2с («шарқу ғарб мехарам») кунҷковӣ ва ирсолро зиёд мекунад.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "买东西"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "mai-dongxi-east-west-20261223",
+    "sourceHash": "ee9b3dcb933eb0200d1090c23a1b159888e8868f4fe9dd4aad554d4627d84e4d",
+    "authoredOn": "2026-12-15",
+    "status": "draft"
+  }
+}

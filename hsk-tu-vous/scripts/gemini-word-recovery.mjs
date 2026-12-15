@@ -34,7 +34,7 @@ export function selectExactBlocks(expected, blocks, match = (wanted, heard) => w
         // while keeping the provider-measured span.
         const blockHanOnly = String(block.text ?? "").replace(/[\p{P}\s]/gu, "");
         if (allowHanziSubslice && tokens.length > 2 && /^\p{Script=Han}+$/u.test(blockHanOnly)) {
-          const minWidth = tokens.length <= 4 ? 2 : 3;
+          const minWidth = 2;
           for (let width = Math.min(tokens.length - 1, n - j); width >= minWidth; width -= 1) {
             let matchedSlice = false;
             for (let start = 0; start + width <= tokens.length; start += 1) {
@@ -68,7 +68,14 @@ export function selectExactBlocks(expected, blocks, match = (wanted, heard) => w
                     ...(syl.endsWith("ei") ? [syl.slice(0, -2) + "ey", syl.slice(0, -2) + "ay"] : []),
                     ...(syl.endsWith("ai") ? [syl.slice(0, -2) + "ay"] : []),
                   ];
-                  if (latinHeads.some((h) => recLower.startsWith(h) && rec.length > h.length && match(span[1], rec.slice(h.length)))) {
+                  if (latinHeads.some((h) => {
+                    if (!recLower.startsWith(h) || rec.length <= h.length) return false;
+                    const tail = rec.slice(h.length).replace(/^['‘’ʻʼ-]/u, "");
+                    if (!tail) return false;
+                    if (match(span[1], tail)) return true;
+                    // Whisper Turkish/Uzbek rounded-vowel harmony: "哭 ni" -> "kunu" / "ku'nu" after u/o.
+                    return span[1] === "ni" && /[uo]$/u.test(h) && /^n[iuo]$/u.test(tail.toLocaleLowerCase("und"));
+                  })) {
                     suffixMatched = true;
                     break;
                   }

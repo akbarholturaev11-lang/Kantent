@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "taxi-stop-ahead-voice-20261222",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Taksichi burilishdan o‘tib ketyapti: 前面停一下 de!",
+  "language": "uz",
+  "languageCode": "uz-UZ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "HSK AI dagi AI Voice mikrofonini bosib, safardan oldin o‘zing aytib mashq qilasan.",
+  "situation": {
+    "setting": "Xitoyda taksida ketish",
+    "learnerGoal": "Kerakli joyda taksini ovoz bilan o‘z vaqtida to‘xtatish",
+    "friction": "Harakat paytida telefon ekranini ko‘rsatib bo‘lmaydi; mashqsiz til aylanmay qoladi"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Tasavvur qil",
+  "evidence": [
+    {
+      "id": "voice-ru-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-microphone-20261112.jpg",
+      "checkedAt": "2026-12-13",
+      "supports": "Original owner-provided Russian voice microphone screenshot, 2026-11-12, blob a5d69f0e917d5bd0226813a8d289d1bea4e44d33, 590x1280. Visually inspected 2026-12-13. Voice mode explicitly invites pressing microphone to start; no claim about response or unlimited access."
+    },
+    {
+      "id": "voice-tg-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/ai-voice-original.png",
+      "checkedAt": "2026-12-13",
+      "supports": "Genuine archived Tajik conversation screenshot, blob 81f7be1cbadeca7a820cc5877c893fc91e65f267, 1179x2556. Inspected 2026-12-13: microphone and Tajik instructions, Chinese question with pinyin. Crop excludes Telegram wrapper and old response counter."
+    },
+    {
+      "id": "voice-uz-microphone",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/voice-microphone-20261213.png",
+      "checkedAt": "2026-12-13",
+      "supports": "Genuine Uzbek AI Voice screen (472x1024) captured 2026-12-13 from HSK-AI-Bot course_v3_voice.html?lang=uz&theme=light. Shows microphone button for spoken practice aloud."
+    }
+  ],
+  "claims": [
+    {
+      "id": "voice-practice",
+      "text": "HSK AI dagi AI Voice mikrofonini bosib, safardan oldin o‘zing aytib mashq qilasan.",
+      "evidenceIds": [
+        "voice-ru-microphone",
+        "voice-tg-microphone",
+        "voice-uz-microphone"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Tasavvur qil: Xitoyda taksichi burilishingdan o‘tib ketyapti! Hozir telefonni ko‘rsatolmaysan — nima deb aytasan?",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Taksi burilishdan o‘tib ketmoqda",
+        "action": "Taksi burilishdan o‘tib ketmoqda; Panda haydovchiga telefon ko‘rsata olmaydi.",
+        "continuityKey": "taxi-stop-ahead-voice",
+        "cueText": "burilishingdan o‘tib ketyapti",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Taksi burilishdan o‘tib ketmoqda; Panda haydovchiga telefon ko‘rsata olmaydi.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "hesitation",
+      "role": "complication",
+      "narration": "Har bir safarda qutqaradigan ibora: 前面停一下！ Oldinda, shu yerda to‘xtating! Lekin real taksida ilgari ovoz chiqarib aytmagan bo‘lsang, til aylanmay qoladi.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Taksida 前面停一下 iborasi",
+        "action": "Foydali 前面停一下 iborasini va mashqsiz ikkilanishni ko‘rsatish.",
+        "continuityKey": "taxi-stop-ahead-voice",
+        "cueText": "til aylanmay qoladi",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Foydali 前面停一下 iborasini va mashqsiz ikkilanishni ko‘rsatish.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "role": "product-demo",
+      "narration": "HSK AI dagi AI Voice mikrofonini bosib, safardan oldin o‘zing aytib mashq qilasan.",
+      "claimIds": [
+        "voice-practice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Haqiqiy AI Voice ekrani",
+        "action": "O‘zgartirilmagan o‘zbekcha AI Voice mikrofon ekranini ko‘rsatish; soxta javob qo‘shmaslik.",
+        "continuityKey": "taxi-stop-ahead-voice",
+        "cueText": "mikrofonini bosib",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/uz/voice-microphone-20261213.png",
+        "screenImage": "promo-captures/uz/voice-microphone-20261213.png",
+        "uiLanguage": "uz-UZ",
+        "sourceUiLanguage": "uz-UZ",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 472,
+          "height": 1024,
+          "sourceWidth": 472,
+          "sourceHeight": 1024
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Hozirning o‘zida ovoz chiqarib aytib ko‘r: 前面停一下！ Xitoyda kerak bo‘ladi — saqlab qo‘y. HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Ovoz chiqarib mashq",
+        "action": "Panda ishonch bilan 前面停一下 ni ovoz chiqarib mashq qiladi; yakunda HSK AI brendi.",
+        "continuityKey": "taxi-stop-ahead-voice",
+        "cueText": "ovoz chiqarib aytib ko‘r",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Panda ishonch bilan 前面停一下 ni ovoz chiqarib mashq qiladi; yakunda HSK AI brendi.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "proud",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Manzilni ekranda ko‘rsatish mumkin, lekin «shu yerda to‘xtating!» deyishga baribir ovoz kerak. 前面停一下 (qiánmiàn tíng yíxià) — Xitoyga ketishdan oldin saqlab qo‘y. HSK AI.",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili"
+  ],
+  "durationTargetSec": 22,
+  "localization": {
+    "language": "uz",
+    "sourcePromoId": "taxi-stop-ahead-voice-20261222",
+    "sourceHash": "3e032af8dddeebab4026676503d578ca22689a4804b9e81824b320324f1095ad",
+    "authoredOn": "2026-12-15",
+    "status": "draft"
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "tai-guile-pianyi-market-20261225",
+  "language": "tg-TJ",
+  "lessonTextHash": "204a36a616011ccb748d619ffd6229991fa673e5d14e8de412b6abdb34408eb9",
+  "cover": {
+    "kicker": "Дар ҳар бозор наҷот медиҳад",
+    "title": "ДАР ЧИН НАРХ ФАРОР!",
+    "hanzi": [
+      "太贵了",
+      "便宜一点"
+    ],
+    "badIndex": 0,
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "price"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "proud"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Дар",
+        "mood": "red",
+        "headline": "Нарх 3 баробар гарон?!",
+        "highlight": "гарон",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "shop",
+          "label": "3× нарх!",
+          "labelTone": "bad"
+        },
+        "steps": [
+          {
+            "cue": "гуфтанд",
+            "set": {
+              "state": "crossed"
+            },
+            "sfx": "impact"
+          },
+          {
+            "cue": "太贵了",
+            "set": {
+              "state": "ok",
+              "labelTone": "good"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong",
+          "moods": [
+            {
+              "cue": "太贵了",
+              "mood": "proud"
+            }
+          ]
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "太贵了",
+        "mood": "red",
+        "headline": "太贵了 — хеле гарон аст!",
+        "highlight": "гарон",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "太贵了！",
+          "pinyin": "tài guì le!",
+          "accent": "贵"
+        },
+        "steps": [
+          {
+            "cue": "гарон",
+            "set": {
+              "meaning": "хеле гарон аст!",
+              "meaningTone": "bad",
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        }
+      },
+      {
+        "cue": "便宜一点",
+        "mood": "green",
+        "headline": "便宜一点 — каме арзонтар!",
+        "highlight": "арзонтар",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "coin",
+          "label": "便宜一点 · арзонтар"
+        },
+        "steps": [
+          {
+            "cue": "кунед",
+            "set": {
+              "state": "ok",
+              "labelTone": "good"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "Формулаи",
+            "set": {
+              "label": "太… 了"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "кунед",
+              "mood": "proud"
+            }
+          ]
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Дар",
+        "mood": "warm",
+        "headline": "Бо табассум бигӯ!",
+        "highlight": "табассум",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "rabbit",
+              "slot": "right",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "太贵了，便宜一点！",
+              "pinyin": "tài guì le, piányi yìdiǎn!",
+              "sub": "Гарон, арзонтар!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "太贵了，便宜一点",
+            "set": {
+              "count": 1,
+              "moods": {
+                "left": "proud"
+              }
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "табассум",
+            "set": {
+              "marks": {
+                "right": "✓"
+              },
+              "moods": {
+                "left": "celebrate",
+                "right": "celebrate"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "events": [
+        {
+          "cue": "Дар",
+          "mood": "purple",
+          "headline": "Дар комментария «HSK» навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "навис",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "навис",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "ссылкаро",
+          "mood": "brand",
+          "headline": "Ссылкаро мефиристам",
+          "highlight": "Ссылкаро",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "贵"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "мефиристам",
+              "set": {
+                "tiles": [
+                  "贵",
+                  "便"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

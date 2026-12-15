@@ -1007,6 +1007,77 @@
         "reviewedVariants": [],
         "publicationAuthorized": false
       }
+    },
+    {
+      "date": "2026-12-21",
+      "id": "bu-vs-mei-refusal-20261221",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/bu-vs-mei-refusal-20261221.json",
+      "discoveryFormatId": "common-mistake",
+      "planningNote": "Owner-approved 10k+ viral pack (2026-12-15): CTA-free RU/UZ/TJ source, belief-reversal hook + 2s future-decision trap, live-event tracks authored; no voice or media approval."
+    },
+    {
+      "date": "2026-12-22",
+      "id": "taxi-stop-ahead-voice-20261222",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/taxi-stop-ahead-voice-20261222.json",
+      "topic": "AI Voice: остановить такси в Китае голосом (前面停一下)",
+      "planningNote": "Owner-approved 10k+ viral pack (2026-12-15): can't-show-phone urgency + verified RU/UZ/TJ AI Voice captures + spoken rehearsal challenge; CTA-free live-event source. No media or approval."
+    },
+    {
+      "date": "2026-12-23",
+      "id": "mai-dongxi-east-west-20261223",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/mai-dongxi-east-west-20261223.json",
+      "discoveryFormatId": "unexpected-fact",
+      "planningNote": "Owner-approved 10k+ week (2026-12-15): unexpected-fact RU/UZ/TJ lesson (买东西), clean native cover, CTA-free live-event source."
+    },
+    {
+      "date": "2026-12-24",
+      "id": "spot-cry-hanzi-quiz-20261224",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/spot-cry-hanzi-quiz-20261224.json",
+      "topic": "Мини-тест на иероглифы: найди 哭 за 2 секунды",
+      "planningNote": "Owner-approved 10k+ week (2026-12-15): 2s interactive Hanzi challenge + verified language-neutral recognition capture; CTA-free live-event source."
+    },
+    {
+      "date": "2026-12-25",
+      "id": "tai-guile-pianyi-market-20261225",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/tai-guile-pianyi-market-20261225.json",
+      "discoveryFormatId": "survival-phrase",
+      "planningNote": "Owner-approved 10k+ week (2026-12-15): survival-phrase RU/UZ/TJ market bargaining lesson (太贵了，便宜一点), clean native cover, CTA-free live-event source."
+    },
+    {
+      "date": "2026-12-26",
+      "id": "shuijiao-sleep-order-20261226",
+      "status": "planned",
+      "contentType": "series-part",
+      "episodeFile": "episodes/shuijiao-sleep-order-20261226.json",
+      "series": {
+        "id": "shuijiao-sleep-cafe-20261226",
+        "part": 1,
+        "totalParts": 2
+      },
+      "planningNote": "Owner-approved 10k+ viral pack (2026-12-15): misunderstanding-reversal RU/UZ/TJ serial part 1 (水饺 vs 睡觉), no-cta, live-event tracks authored. No media or approval."
+    },
+    {
+      "date": "2026-12-27",
+      "id": "bushi-shuijiao-fix-20261227",
+      "status": "planned",
+      "contentType": "series-part",
+      "episodeFile": "episodes/bushi-shuijiao-fix-20261227.json",
+      "series": {
+        "id": "shuijiao-sleep-cafe-20261226",
+        "part": 2,
+        "totalParts": 2
+      },
+      "planningNote": "Owner-approved 10k+ viral pack (2026-12-15): misunderstanding-reversal RU/UZ/TJ serial part 2 (等一下！不是睡觉，是水饺！), no-cta, live-event tracks authored. No media or approval."
     }
   ],
   "planningBuffer": {
@@ -1205,6 +1276,54 @@
         },
         {
           "date": "2026-12-20",
+          "contentType": "series-part",
+          "action": "unchanged"
+        }
+      ]
+    },
+    {
+      "weekStart": "2026-12-21",
+      "weekEnd": "2026-12-27",
+      "cutoff": "2026-12-20T00:00:00.000Z",
+      "slots": [
+        {
+          "date": "2026-12-21",
+          "contentType": "lesson",
+          "action": "retry",
+          "discoveryFormatId": "common-mistake",
+          "hookFormat": "contrast"
+        },
+        {
+          "date": "2026-12-22",
+          "contentType": "advertisement",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-23",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "unexpected-fact",
+          "hookFormat": "question"
+        },
+        {
+          "date": "2026-12-24",
+          "contentType": "advertisement",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-25",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "survival-phrase",
+          "hookFormat": "scenario"
+        },
+        {
+          "date": "2026-12-26",
+          "contentType": "series-part",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-27",
           "contentType": "series-part",
           "action": "unchanged"
         }

@@ -1,0 +1,445 @@
+{
+  "id": "tai-guile-pianyi-market-20261225",
+  "date": "2026-12-25",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "Xitoy bozorida narxni qanday tushirasan!",
+  "level": "HSK 2",
+  "topic": "Bozorda qutqaruvchi ibora: 太贵了，便宜一点！",
+  "durationTargetSec": 21,
+  "caption": "Xitoyga sayohatga yoki Iu/Guanchjouga tovar olishga ketyapsanmi? «太贵了，便宜一点！» (tài guì le, piányi yìdiǎn) ni saqlab qo‘y — birinchi kundanoq asqatadi!",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK2"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "太 + sifat + 了 «juda…» ma’nosini beradi (太贵了 — juda qimmat); 便宜一点 (piányi yìdiǎn) esa «biroz arzonroq» degan muloyim so‘rov."
+  ],
+  "examples": [
+    "太贵了！ tài guì le! — Juda qimmat!",
+    "便宜一点！ piányi yìdiǎn! — Biroz arzonroq!",
+    "太贵了，便宜一点！ tài guì le, piányi yìdiǎn! — Juda qimmat, biroz arzonroq qiling!"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Expressing \"excessively\" with \"tai\"",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_%22excessively%22_with_%22tai%22",
+      "checkedAt": "2026-12-15",
+      "supports": "太 + Adjective + 了 expresses 'too Adj' (太贵了 tài guì le — too expensive)."
+    },
+    {
+      "title": "WordSwing HSK Grammar — 太…了 (too / excessively)",
+      "url": "https://hsk.wordswing.com/grammar/tai-le/",
+      "checkedAt": "2026-12-15",
+      "supports": "Core HSK 1–2 pattern 太 + adjective + 了 paired with everyday bargaining phrase 便宜一点 (piányi yìdiǎn)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Narx 3 barobar qimmatmi?!",
+      "narration": "Xitoy bozorida senga narxni uch barobar qimmat aytishdi! Narxni darhol tushiradigan ikki ibora: «太贵了！» «便宜一点！»",
+      "screenCaption": "太贵了！便宜一点！",
+      "cards": [
+        {
+          "hanzi": "太贵了！",
+          "pinyin": "tài guì le!",
+          "meaning": "Juda qimmat!",
+          "pinyinSegments": [
+            {
+              "hanzi": "太",
+              "pinyin": "tài"
+            },
+            {
+              "hanzi": "贵",
+              "pinyin": "guì"
+            },
+            {
+              "hanzi": "了",
+              "pinyin": "le"
+            }
+          ]
+        },
+        {
+          "hanzi": "便宜一点！",
+          "pinyin": "piányi yìdiǎn!",
+          "meaning": "Biroz arzonroq!",
+          "pinyinSegments": [
+            {
+              "hanzi": "便宜",
+              "pinyin": "piányi"
+            },
+            {
+              "hanzi": "一",
+              "pinyin": "yì"
+            },
+            {
+              "hanzi": "点",
+              "pinyin": "diǎn"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "uch barobar qimmat",
+          "explains": "Bozorda oshirilgan narxni ko‘rsatish.",
+          "visual": {
+            "title": "Oshirilgan narx",
+            "hanzi": "太贵了！",
+            "pinyin": "tài guì le!",
+            "meaning": "Juda qimmat!",
+            "pinyinSegments": [
+              {
+                "hanzi": "太",
+                "pinyin": "tài"
+              },
+              {
+                "hanzi": "贵",
+                "pinyin": "guì"
+              },
+              {
+                "hanzi": "了",
+                "pinyin": "le"
+              }
+            ],
+            "choices": [
+              "Qimmat olish",
+              "Savdolashish"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "darhol tushiradigan",
+          "explains": "Darhol ikki qutqaruvchi iborani berish.",
+          "visual": {
+            "title": "Narxni tushiramiz!",
+            "hanzi": "便宜一点！",
+            "pinyin": "piányi yìdiǎn!",
+            "meaning": "Biroz arzonroq!",
+            "pinyinSegments": [
+              {
+                "hanzi": "便宜",
+                "pinyin": "piányi"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yì"
+              },
+              {
+                "hanzi": "点",
+                "pinyin": "diǎn"
+              }
+            ],
+            "choices": [
+              "Qimmat olish",
+              "Savdolashish"
+            ],
+            "selected": "Savdolashish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Savdolashish uchun 2 ibora",
+      "narration": "«太贵了» — juda qimmat! «便宜一点» — biroz arzonroq qiling! «太… 了» formulasi har qanday sifatni kuchaytiradi.",
+      "screenCaption": "太贵了 · 便宜一点",
+      "cards": [
+        {
+          "hanzi": "太贵了",
+          "pinyin": "tài guì le",
+          "meaning": "juda qimmat",
+          "pinyinSegments": [
+            {
+              "hanzi": "太",
+              "pinyin": "tài"
+            },
+            {
+              "hanzi": "贵",
+              "pinyin": "guì"
+            },
+            {
+              "hanzi": "了",
+              "pinyin": "le"
+            }
+          ]
+        },
+        {
+          "hanzi": "便宜一点",
+          "pinyin": "piányi yìdiǎn",
+          "meaning": "biroz arzonroq",
+          "pinyinSegments": [
+            {
+              "hanzi": "便宜",
+              "pinyin": "piányi"
+            },
+            {
+              "hanzi": "一",
+              "pinyin": "yì"
+            },
+            {
+              "hanzi": "点",
+              "pinyin": "diǎn"
+            }
+          ]
+        },
+        {
+          "hanzi": "太",
+          "pinyin": "tài",
+          "meaning": "juda"
+        },
+        {
+          "hanzi": "了",
+          "pinyin": "le",
+          "meaning": "kuchaytiruvchi yuklama"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "juda qimmat",
+          "explains": "太贵了 iborasini mustahkamlash.",
+          "visual": {
+            "title": "Juda qimmat",
+            "hanzi": "太贵了",
+            "pinyin": "tài guì le",
+            "meaning": "juda qimmat",
+            "pinyinSegments": [
+              {
+                "hanzi": "太",
+                "pinyin": "tài"
+              },
+              {
+                "hanzi": "贵",
+                "pinyin": "guì"
+              },
+              {
+                "hanzi": "了",
+                "pinyin": "le"
+              }
+            ],
+            "choices": [
+              "太贵了",
+              "便宜一点"
+            ],
+            "selected": "太贵了"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "biroz arzonroq",
+          "explains": "便宜一点 iborasini mustahkamlash.",
+          "visual": {
+            "title": "Biroz arzonroq",
+            "hanzi": "便宜一点",
+            "pinyin": "piányi yìdiǎn",
+            "meaning": "biroz arzonroq",
+            "pinyinSegments": [
+              {
+                "hanzi": "便宜",
+                "pinyin": "piányi"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yì"
+              },
+              {
+                "hanzi": "点",
+                "pinyin": "diǎn"
+              }
+            ],
+            "choices": [
+              "太贵了",
+              "便宜一点"
+            ],
+            "selected": "便宜一点"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 6,
+      "headline": "Do‘konda birga ayt!",
+      "narration": "Do‘konda bitta gap qilib ayt: «太贵了，便宜一点！» Va jilmayib qo‘y — kalkulyatordan ham yaxshi ishlaydi!",
+      "screenCaption": "太贵了，便宜一点！",
+      "cards": [
+        {
+          "hanzi": "太贵了，便宜一点！",
+          "pinyin": "tài guì le, piányi yìdiǎn!",
+          "meaning": "Juda qimmat, arzonroq qiling!",
+          "pinyinSegments": [
+            {
+              "hanzi": "太",
+              "pinyin": "tài"
+            },
+            {
+              "hanzi": "贵",
+              "pinyin": "guì"
+            },
+            {
+              "hanzi": "了",
+              "pinyin": "le"
+            },
+            {
+              "hanzi": "便宜",
+              "pinyin": "piányi"
+            },
+            {
+              "hanzi": "一",
+              "pinyin": "yì"
+            },
+            {
+              "hanzi": "点",
+              "pinyin": "diǎn"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "太贵了，便宜一点",
+          "explains": "Do‘kon uchun to‘liq gapni jamlash.",
+          "visual": {
+            "title": "To‘liq ibora",
+            "hanzi": "太贵了，便宜一点！",
+            "pinyin": "tài guì le, piányi yìdiǎn!",
+            "meaning": "Juda qimmat, arzonroq qiling!",
+            "pinyinSegments": [
+              {
+                "hanzi": "太",
+                "pinyin": "tài"
+              },
+              {
+                "hanzi": "贵",
+                "pinyin": "guì"
+              },
+              {
+                "hanzi": "了",
+                "pinyin": "le"
+              },
+              {
+                "hanzi": "便宜",
+                "pinyin": "piányi"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yì"
+              },
+              {
+                "hanzi": "点",
+                "pinyin": "diǎn"
+              }
+            ],
+            "choices": [
+              "Kalkulyator",
+              "Jonli xitoycha"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "jilmayib qo‘y",
+          "explains": "Xitoyda kulib savdolashish samarali ekanini ko‘rsatish.",
+          "visual": {
+            "title": "Tabassum bilan!",
+            "hanzi": "太贵了，便宜一点！",
+            "pinyin": "tài guì le, piányi yìdiǎn!",
+            "meaning": "Juda qimmat, arzonroq qiling!",
+            "pinyinSegments": [
+              {
+                "hanzi": "太",
+                "pinyin": "tài"
+              },
+              {
+                "hanzi": "贵",
+                "pinyin": "guì"
+              },
+              {
+                "hanzi": "了",
+                "pinyin": "le"
+              },
+              {
+                "hanzi": "便宜",
+                "pinyin": "piányi"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yì"
+              },
+              {
+                "hanzi": "点",
+                "pinyin": "diǎn"
+              }
+            ],
+            "choices": [
+              "Kalkulyator",
+              "Jonli xitoycha"
+            ],
+            "selected": "Jonli xitoycha"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "tai-guile-pianyi-market-20261225-uz-hook-v1",
+    "formatId": "scenario",
+    "discoveryFormatId": "survival-phrase",
+    "hypothesis": "Xitoy bozorida darhol foyda beradigan savdolashish iborasi yuqori saqlash (Save) va ulashish (Share) beradi.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-15"
+  },
+  "audienceProblem": "Xitoyga borgan talaba va savdogarlar oddiy savdolashish iborasini bilmay ortiqcha to‘lab qo‘yadi.",
+  "learningOutcome": "太贵了 va 便宜一点 bilan xitoychada bemalol savdolashish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "street-situation",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Xitoyda bozor va do‘kon",
+      "learnerGoal": "Oshirilgan narxni tushirishni so‘rash",
+      "obstacle": "Tabiiy savdolashish iborasini bilmaydi"
+    },
+    "selectionReason": "Xitoy bozorida darhol foyda beradigan savdolashish iborasi yuqori saqlash (Save) va ulashish (Share) beradi.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "uch barobar qimmat"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "tai-guile-pianyi-market-20261225",
+    "sourceHash": "04b089b8386562022ff9f14216c57f887ed944aa1ad408cbbb1b29827ca7509d",
+    "authoredOn": "2026-12-15",
+    "status": "draft"
+  }
+}

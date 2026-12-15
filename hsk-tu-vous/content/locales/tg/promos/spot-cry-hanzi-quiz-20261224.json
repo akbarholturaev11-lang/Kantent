@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "spot-cry-hanzi-quiz-20261224",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Аломати «гиря кардан»-ро дар 2 сония ёб!",
+  "language": "tg",
+  "languageCode": "tg-TJ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "Дар HSK AI машқи шинохтани иероглифҳо ҳаст: аз чор вариант якеро интихоб мекунӣ ва ҷавоби дуруст бо ранги сабз равшан мешавад.",
+  "situation": {
+    "setting": "Мини-санҷиши шинохтани иероглифҳои чинӣ",
+    "learnerGoal": "Дар байни аломатҳои монанд 哭-ро зуд шинохтан",
+    "friction": "Бе машқ дар паёмҳо аломатҳои монанд омехта мешаванд"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Тасаввур кун",
+  "evidence": [
+    {
+      "id": "recognition-answer",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+      "checkedAt": "2026-12-13",
+      "supports": "Original genuine archived recognition answer capture, 1179x2556, blob a6843f97c5a79d46e305a15e340820d33a1a9492. Four characters 刚, 了, 哭, 日 with correct 哭 (kū) highlighted green. Neutral crop excludes localized text and counters."
+    }
+  ],
+  "claims": [
+    {
+      "id": "recognition-practice",
+      "text": "Дар HSK AI машқи шинохтани иероглифҳо ҳаст: аз чор вариант якеро интихоб мекунӣ ва ҷавоби дуруст бо ранги сабз равшан мешавад.",
+      "evidenceIds": [
+        "recognition-answer"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Тасаввур кун: дар экран чор аломати монанд! Ду сония вақт дорӣ — бо чашмат аломати «гиря кардан»-ро ёб!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Чор аломати монанд",
+        "action": "Нишон додани чор корти иероглиф барои санҷиши 2-сониягӣ.",
+        "continuityKey": "spot-cry-hanzi-quiz",
+        "cueText": "чор аломати монанд",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Нишон додани чор корти иероглиф барои санҷиши 2-сониягӣ.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "friction",
+      "role": "complication",
+      "narration": "Кӯмак: дар аломати 哭 дар боло ду чашм ҳаст — «гиря кардан»-ро ба хотир гирифтан осон! Аммо дар паём бе машқ зуд омехта мекунӣ.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Аломати 哭 дар паём",
+        "action": "Нишон додани шакли 哭 ва мушкили хондан дар паём.",
+        "continuityKey": "spot-cry-hanzi-quiz",
+        "cueText": "боло ду чашм",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Нишон додани шакли 哭 ва мушкили хондан дар паём.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo",
+      "role": "product-demo",
+      "narration": "Дар HSK AI машқи шинохтани иероглифҳо ҳаст: аз чор вариант якеро интихоб мекунӣ ва ҷавоби дуруст бо ранги сабз равшан мешавад.",
+      "claimIds": [
+        "recognition-practice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Экрани машқи HSK AI",
+        "action": "Нишон додани экрани воқеӣ бо чор вариант ва 哭-и сабз.",
+        "continuityKey": "spot-cry-hanzi-quiz",
+        "cueText": "бо ранги сабз",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+        "screenImage": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 1125,
+          "width": 1090,
+          "height": 730,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "То кӯмак 哭-ро ёфта тавонистӣ? Аломатҳоро ҳар рӯз машқ кун. HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Натиҷаи санҷиш",
+        "action": "Панда аз шинохтани 哭 шод аст; дар охир нишони аслии HSK AI.",
+        "continuityKey": "spot-cry-hanzi-quiz",
+        "cueText": "ёфта тавонистӣ",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда аз шинохтани 哭 шод аст; дар охир нишони аслии HSK AI.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "celebrate",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Дар 2 сония 哭 (kū — гиря кардан)-ро ёфта тавонистӣ? Иероглифҳоро дар HSK AI машқ кун.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ"
+  ],
+  "durationTargetSec": 22,
+  "localization": {
+    "language": "tg",
+    "sourcePromoId": "spot-cry-hanzi-quiz-20261224",
+    "sourceHash": "bb02797e019929872cebddcf37e858e62c508462da8af258ee738bdd5f7b1ac9",
+    "authoredOn": "2026-12-15",
+    "status": "draft"
+  }
+}

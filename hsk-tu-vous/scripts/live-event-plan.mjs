@@ -320,7 +320,8 @@ function assignSceneWords(wordCues, timeScenes, episode) {
       const matches = Array.from({ length: len }, (_, j) =>
         owner[startIdx + j] === s - 1 &&
         normToken(words[startIdx + j].text) === nextTokens[j] &&
-        timeScenes[s].startMs - words[startIdx + j].startMs <= 400,
+        (timeScenes[s].startMs - words[startIdx + j].startMs <= 400 ||
+          (Number.isFinite(words[startIdx + j].endMs) && timeScenes[s].startMs - words[startIdx + j].endMs <= 150)),
       ).every(Boolean);
       if (matches) {
         for (let j = 0; j < len; j += 1) owner[startIdx + j] = s;

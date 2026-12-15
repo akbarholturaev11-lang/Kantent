@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "taxi-stop-ahead-voice-20261222",
+  "language": "ru-RU",
+  "lessonTextHash": "5ccfb4f271bb9afb0192f4a019591243ee5bb43c7ffc9da9d9a2f97d78c045e8",
+  "cover": {
+    "kicker": "Фраза для такси в Китае",
+    "title": "ОСТАНОВИТЕ ЗДЕСЬ!",
+    "hanzi": [
+      "前面停一下"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/ru/voice-microphone-20261112.jpg",
+      "crop": {
+        "x": 0,
+        "y": 95,
+        "width": 590,
+        "height": 1140,
+        "sourceWidth": 590
+      },
+      "ring": {
+        "x": 420,
+        "y": 1136,
+        "width": 76,
+        "height": 76
+      },
+      "marked": true,
+      "pointer": true
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Представь",
+        "mood": "red",
+        "headline": "Таксист пролетает поворот!",
+        "highlight": "поворот",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "drive": true,
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "!",
+              "sub": "Поворот мимо!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "поворот",
+            "set": {
+              "marks": {
+                "passenger": "!"
+              },
+              "moods": {
+                "passenger": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      },
+      {
+        "cue": "Телефон",
+        "mood": "dark",
+        "headline": "Телефон сейчас не покажешь",
+        "highlight": "Телефон",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "phone",
+          "label": "Не показать!",
+          "labelTone": "bad"
+        },
+        "steps": [
+          {
+            "cue": "крикнешь",
+            "set": {
+              "state": "crossed"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ],
+    "hesitation": [
+      {
+        "cue": "Запомни",
+        "mood": "green",
+        "headline": "Остановитесь здесь, впереди!",
+        "highlight": "впереди",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "前面停一下",
+          "pinyin": "qiánmiàn tíng yíxià",
+          "accent": "停"
+        },
+        "steps": [
+          {
+            "cue": "前面停一下",
+            "set": {
+              "meaning": "Остановитесь впереди!",
+              "meaningTone": "good",
+              "state": "correct"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "впереди",
+            "set": {
+              "accent": "前面停一下"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      },
+      {
+        "cue": "Но",
+        "mood": "red",
+        "headline": "Без практики слова пропадают",
+        "highlight": "пропадают",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "drive": false,
+          "actors": [
+            {
+              "id": "crane",
+              "slot": "driver",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "station"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "?"
+            },
+            {
+              "by": "passenger",
+              "text": "…",
+              "sub": "Тишина…"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "застревают",
+            "set": {
+              "count": 2,
+              "marks": {
+                "passenger": "?"
+              },
+              "moods": {
+                "passenger": "wrong"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "voice": [
+      {
+        "cue": "В",
+        "mood": "blue",
+        "headline": "AI Voice — репетиция голосом",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/voice-microphone-20261112.jpg",
+          "crop": {
+            "x": 0,
+            "y": 95,
+            "width": 590,
+            "height": 1140,
+            "sourceWidth": 590
+          },
+          "ring": {
+            "x": 420,
+            "y": 1136,
+            "width": 76,
+            "height": 76
+          },
+          "marked": false,
+          "pointer": false
+        },
+        "steps": [
+          {
+            "cue": "Voice",
+            "set": {
+              "pointer": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "микрофон",
+            "set": {
+              "marked": true,
+              "pointer": true
+            },
+            "sfx": "click"
+          }
+        ]
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Попробуй",
+        "mood": "warm",
+        "headline": "Скажи вслух: 前面停一下！",
+        "highlight": "前面停一下",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "前面停一下！",
+          "labelHanzi": true,
+          "playing": false,
+          "cursor": true
+        },
+        "steps": [
+          {
+            "cue": "前面停一下",
+            "set": {
+              "playing": true
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "Сохрани",
+            "set": {
+              "label": "前面停一下 ✓"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "前面停一下",
+              "mood": "celebrate"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "HSK",
+        "mood": "brand",
+        "headline": "Практикуй в HSK AI",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "停",
+            "下"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "purple",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "комментариях",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку на HSK AI",
+          "highlight": "ссылку",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "停"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "ссылку",
+              "set": {
+                "tiles": [
+                  "停",
+                  "下"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

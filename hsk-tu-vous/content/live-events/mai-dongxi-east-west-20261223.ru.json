@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "mai-dongxi-east-west-20261223",
+  "language": "ru-RU",
+  "lessonTextHash": "c1f62e89cd92646f17e4c613372f82952d4c95da85879b9fbd0fac1b8f587185",
+  "cover": {
+    "kicker": "Секрет китайского языка",
+    "title": "ПОЧЕМУ «ВОСТОК-ЗАПАД»?",
+    "hanzi": [
+      "买东西"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "bag"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Почему",
+        "mood": "warm",
+        "headline": "Купить восток-запад?!",
+        "highlight": "восток-запад",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "shop",
+          "label": "买东西 · покупки"
+        },
+        "steps": [
+          {
+            "cue": "买东西",
+            "set": {
+              "state": "ok",
+              "labelTone": "good"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "света",
+            "set": {
+              "state": "missing"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "света",
+              "mood": "wrong"
+            }
+          ]
+        }
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Знак",
+        "mood": "blue",
+        "headline": "东 (восток) + 西 (запад)",
+        "highlight": "восток",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "东",
+            "label": "восток"
+          },
+          "right": {
+            "hanzi": "西",
+            "label": "запад"
+          }
+        },
+        "steps": [
+          {
+            "cue": "запад",
+            "set": {
+              "linked": true
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      },
+      {
+        "cue": "Но",
+        "mood": "green",
+        "headline": "Вместе 东西 — это «вещь»!",
+        "highlight": "вещь",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bag",
+          "label": "东西 · dōngxi"
+        },
+        "steps": [
+          {
+            "cue": "вещь",
+            "set": {
+              "state": "ok",
+              "labelTone": "good"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "买东西",
+            "set": {
+              "tag": "东西"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Проверка",
+        "mood": "sky",
+        "headline": "Я иду за покупками",
+        "highlight": "покупками",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "去哪儿？",
+              "pinyin": "qù nǎr?",
+              "sub": "Куда идёшь?"
+            },
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "proud",
+              "text": "我去买东西",
+              "pinyin": "wǒ qù mǎi dōngxi",
+              "sub": "Иду за покупками"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "我去买东西",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
+          }
+        ]
+      },
+      {
+        "cue": "А",
+        "mood": "dark",
+        "headline": "Что это за вещь?",
+        "highlight": "вещь",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "这是什么东西？",
+          "pinyin": "zhè shì shénme dōngxi?",
+          "accent": "东西"
+        },
+        "steps": [
+          {
+            "cue": "这是什么东西",
+            "set": {
+              "meaning": "что это за вещь?",
+              "meaningTone": "good",
+              "state": "correct"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "легко",
+            "set": {
+              "accent": "西"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "这是什么东西",
+              "mood": "celebrate"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "purple",
+          "headline": "Напиши «HSK» в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "комментариях",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "комментариях",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку на HSK AI",
+          "highlight": "ссылку",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "东"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "ссылку",
+              "set": {
+                "tiles": [
+                  "东",
+                  "西"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

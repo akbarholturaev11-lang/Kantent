@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import {
   extractWhisperWordAnnotations,
+  hasWhisperRepetitionLoop,
   needsTrailingSilencePad,
   parseWhisperTimestampMs,
   resolveWhisperConfig,
@@ -82,4 +83,26 @@ test("extractWhisperWordAnnotations drops padded/hallucinated tokens starting at
   assert.deepEqual(annotations, [
     { text: "нужен.", startOffset: "28.890s", endOffset: "29.780s" },
   ]);
+});
+
+test("extractWhisperWordAnnotations prefers monotonic acoustic t_dtw over drifted segment timestamps", () => {
+  const annotations = extractWhisperWordAnnotations({
+    transcription: [
+      { text: " блюде?", timestamps: { from: "00:00:07,770", to: "00:00:08,380" }, tokens: [{ t_dtw: 848 }, { t_dtw: 886 }] },
+      { text: " 这个菜怎么样", timestamps: { from: "00:00:08,380", to: "00:00:09,080" }, tokens: [{ t_dtw: 910 }, { t_dtw: 986 }] },
+      { text: " Спросить", timestamps: { from: "00:00:09,080", to: "00:00:09,640" }, tokens: [{ t_dtw: 1048 }, { t_dtw: 1074 }] },
+    ],
+  }, { maxStartMs: 12000 });
+  assert.deepEqual(annotations, [
+    { text: "блюде?", startOffset: "8.480s", endOffset: "9.040s" },
+    { text: "这个菜怎么样", startOffset: "9.100s", endOffset: "10.040s" },
+    { text: "Спросить", startOffset: "10.480s", endOffset: "10.920s" },
+  ]);
+});
+
+test("hasWhisperRepetitionLoop detects prompt-induced CJK echo loops while ignoring normal text", () => {
+  const normal = [{ text: "太贵了！" }, { text: "便宜一点！" }, { text: "太贵了" }, { text: "слишком" }];
+  assert.equal(hasWhisperRepetitionLoop(normal), false);
+  const looped = [{ text: "太贵了！" }, { text: "便宜一点！" }, { text: "便宜一点！" }, { text: "便宜一点！" }, { text: "便宜一点！" }];
+  assert.equal(hasWhisperRepetitionLoop(looped), true);
 });

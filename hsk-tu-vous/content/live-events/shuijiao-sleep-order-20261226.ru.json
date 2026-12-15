@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "shuijiao-sleep-order-20261226",
+  "language": "ru-RU",
+  "lessonTextHash": "8ec12dff9bfee933a8030293ee4db34bc5618b3f2e04c9b5a1dae89e80a396eb",
+  "cover": {
+    "kicker": "Мини-серия · часть 1 из 2",
+    "title": "ЗАКАЗАЛ СОН В КАФЕ?!",
+    "hanzi": [
+      "水饺",
+      "✕ 睡觉"
+    ],
+    "badIndex": 1,
+    "mood": "red",
+    "stage": {
+      "type": "object",
+      "kind": "sleep",
+      "state": "wrong"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Панда",
+        "mood": "red",
+        "headline": "Панда крикнул: «我要睡觉!»",
+        "highlight": "我要睡觉",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "staff",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "menu",
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要睡觉！",
+              "pinyin": "wǒ yào shuìjiào!",
+              "sub": "Я хочу спать!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "我要睡觉",
+            "set": {
+              "count": 1,
+              "marks": {
+                "staff": "?"
+              },
+              "moods": {
+                "staff": "wrong",
+                "customer": "proud"
+              }
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Официант-Кролик",
+        "mood": "green",
+        "headline": "水饺 — это пельмени!",
+        "highlight": "水饺",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "水饺",
+          "pinyin": "shuǐjiǎo",
+          "accent": "水"
+        },
+        "steps": [
+          {
+            "cue": "水饺",
+            "set": {
+              "meaning": "пельмени (3+3 тон)",
+              "meaningTone": "good",
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk",
+          "moods": [
+            {
+              "cue": "水饺",
+              "mood": "proud"
+            }
+          ]
+        }
+      },
+      {
+        "cue": "睡觉",
+        "mood": "red",
+        "headline": "睡觉 — это спать!",
+        "highlight": "睡觉",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "睡觉",
+          "pinyin": "shuìjiào",
+          "accent": "睡"
+        },
+        "steps": [
+          {
+            "cue": "спать",
+            "set": {
+              "meaning": "спать (4+4 тон)",
+              "meaningTone": "bad",
+              "state": "wrong"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Панда",
+        "mood": "warm",
+        "headline": "Кролик несёт подушку?!",
+        "highlight": "подушку",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "staff",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "menu"
+          ],
+          "says": [
+            {
+              "by": "staff",
+              "text": "💤",
+              "sub": "Ваша подушка…"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "подушку",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "!"
+              },
+              "moods": {
+                "customer": "wrong"
+              }
+            },
+            "sfx": "pop"
+          }
+        ]
+      }
+    ]
+  }
+}

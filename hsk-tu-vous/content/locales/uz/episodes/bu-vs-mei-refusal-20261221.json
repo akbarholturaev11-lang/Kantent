@@ -1,0 +1,318 @@
+{
+  "id": "bu-vs-mei-refusal-20261221",
+  "date": "2026-12-21",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "我没吃 o‘rniga 我不吃 dema!",
+  "level": "HSK 2",
+  "topic": "Rad etish va odat (不) hamda sodir bo‘lmagan fakt (没) farqi",
+  "durationTargetSec": 20,
+  "caption": "«Ertaga bormayman» degan tuzoqdan o‘ta oldingmi? 不 va 没 farqini adashtirmaslik uchun saqlab qo‘y!",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK2"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "不 rad etish, odat yoki kelajak qarorini bildiradi (我不吃, 明天不去); 没 esa sodir bo‘lmagan aniq faktni inkor qiladi (我没吃, 昨天没去)."
+  ],
+  "examples": [
+    "我不吃 wǒ bù chī — men yemayman (rad etish / odat)",
+    "我没吃 wǒ méi chī — men yemadim / hali yemadim",
+    "昨天没去 zuótiān méi qù — kecha bormadim",
+    "明天不去 míngtiān bú qù — ertaga bormayman"
+  ],
+  "learningFactSources": [
+    {
+      "title": "HSK Guide — Negation: 不 versus 没(有)",
+      "url": "https://www.hsk.guide/zh/grammar/negation-bu-vs-mei",
+      "checkedAt": "2026-12-15",
+      "supports": "Negate a non-occurring action with 没(有); 不 expresses habits, refusal and future decisions; past time alone does not determine the negator."
+    },
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Standard negation with \"bu\"",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Standard_negation_with_%22bu%22",
+      "checkedAt": "2026-12-15",
+      "supports": "不 negates present/habitual actions and future intentions/refusals (我不吃, 明天不去 with tone sandhi bú qù)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "我不吃 ≠ 我没吃!",
+      "narration": "Xitoylikka «我不吃» desang, u rad qilyapsan deb o‘ylaydi! «Hali yemadim» demoqchimisan? «我没吃» de!",
+      "screenCaption": "我不吃 ≠ 我没吃",
+      "cards": [
+        {
+          "hanzi": "我不吃",
+          "pinyin": "wǒ bù chī",
+          "meaning": "men yemayman (rad / odat)"
+        },
+        {
+          "hanzi": "我没吃",
+          "pinyin": "wǒ méi chī",
+          "meaning": "men hali yemadim"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "我不吃",
+          "explains": "我不吃 deganda rad etishdek eshitilishini ko‘rsatish.",
+          "visual": {
+            "title": "Radmi yoki yemadimmi?",
+            "hanzi": "我不吃",
+            "pinyin": "wǒ bù chī",
+            "meaning": "men yemayman (rad)",
+            "choices": [
+              "我不吃",
+              "我没吃"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "«我没吃» de",
+          "explains": "To‘g‘ri variant 我没吃 ni ajratish.",
+          "visual": {
+            "title": "Sodir bo‘lmagan fakt",
+            "hanzi": "我没吃",
+            "pinyin": "wǒ méi chī",
+            "meaning": "men hali yemadim",
+            "choices": [
+              "我不吃",
+              "我没吃"
+            ],
+            "selected": "我没吃"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 6,
+      "headline": "1 soniyalik qoida",
+      "narration": "Qoida oddiy: 不 — rad etish yoki odat. 没 — ish sodir bo‘lmagani. Bitta juftlik, ikki ma’no.",
+      "screenCaption": "不 = rad · 没 = fakt",
+      "cards": [
+        {
+          "hanzi": "不",
+          "pinyin": "bù",
+          "meaning": "rad etish, odat, qaror"
+        },
+        {
+          "hanzi": "没",
+          "pinyin": "méi",
+          "meaning": "ish sodir bo‘lmagan"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "不 — rad etish",
+          "explains": "不 ma’nosini mustahkamlash.",
+          "visual": {
+            "title": "不 va 没 qoidasi",
+            "hanzi": "不",
+            "pinyin": "bù",
+            "meaning": "rad etish yoki odat",
+            "choices": [
+              "不 = rad",
+              "没 = fakt"
+            ],
+            "selected": "不 = rad"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "没 — ish sodir",
+          "explains": "没 ma’nosini mustahkamlash.",
+          "visual": {
+            "title": "不 va 没 qoidasi",
+            "hanzi": "没",
+            "pinyin": "méi",
+            "meaning": "ish sodir bo‘lmagani",
+            "choices": [
+              "不 = rad",
+              "没 = fakt"
+            ],
+            "selected": "没 = fakt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "2 soniyalik tuzoq-test",
+      "narration": "Ikki soniyalik test: «kecha bormadim» — 昨天没去. Endi tuzoq: «ertaga bormayman» — 不 mi yoki 没? 明天不去! Bu o‘tgan fakt emas, qaror.",
+      "screenCaption": "明天不去 (bú qù)",
+      "cards": [
+        {
+          "hanzi": "昨天没去",
+          "pinyin": "zuótiān méi qù",
+          "meaning": "kecha bormadim",
+          "pinyinSegments": [
+            {
+              "hanzi": "昨天",
+              "pinyin": "zuótiān"
+            },
+            {
+              "hanzi": "没",
+              "pinyin": "méi"
+            },
+            {
+              "hanzi": "去",
+              "pinyin": "qù"
+            }
+          ]
+        },
+        {
+          "hanzi": "明天不去",
+          "pinyin": "míngtiān bú qù",
+          "meaning": "ertaga bormayman",
+          "pinyinSegments": [
+            {
+              "hanzi": "明天",
+              "pinyin": "míngtiān"
+            },
+            {
+              "hanzi": "不",
+              "pinyin": "bú"
+            },
+            {
+              "hanzi": "去",
+              "pinyin": "qù"
+            }
+          ]
+        },
+        {
+          "hanzi": "不",
+          "pinyin": "bù",
+          "meaning": "rad etish, odat, qaror"
+        },
+        {
+          "hanzi": "没",
+          "pinyin": "méi",
+          "meaning": "ish sodir bo‘lmagan"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "昨天没去",
+          "explains": "Kecha bormadim uchun tezkor 1-raund.",
+          "visual": {
+            "title": "Kecha bormadim",
+            "hanzi": "昨天没去",
+            "pinyin": "zuótiān méi qù",
+            "meaning": "kecha bormadim",
+            "choices": [
+              "昨天不去",
+              "昨天没去"
+            ],
+            "selected": "昨天没去",
+            "pinyinSegments": [
+              {
+                "hanzi": "昨天",
+                "pinyin": "zuótiān"
+              },
+              {
+                "hanzi": "没",
+                "pinyin": "méi"
+              },
+              {
+                "hanzi": "去",
+                "pinyin": "qù"
+              }
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "明天不去",
+          "explains": "Ertangi qaror bo‘yicha tuzoq raund.",
+          "visual": {
+            "title": "Ertaga bormayman",
+            "hanzi": "明天不去",
+            "pinyin": "míngtiān bú qù",
+            "meaning": "ertaga bormayman",
+            "choices": [
+              "明天不去",
+              "明天没去"
+            ],
+            "selected": "明天不去",
+            "pinyinSegments": [
+              {
+                "hanzi": "明天",
+                "pinyin": "míngtiān"
+              },
+              {
+                "hanzi": "不",
+                "pinyin": "bú"
+              },
+              {
+                "hanzi": "去",
+                "pinyin": "qù"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "bu-vs-mei-refusal-20261221-uz-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "common-mistake",
+    "hypothesis": "0–2s da hayotiy xato shoki + hukda darhol javob + shpargalka + ertangi qaror bo‘yicha tuzoq-test.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-15"
+  },
+  "audienceProblem": "O‘rganuvchi 我没吃 o‘rniga 我不吃 deb qo‘yadi va keskin rad qilgandek eshitiladi.",
+  "learningOutcome": "Rad/qaror (不) bilan sodir bo‘lmagan faktni (没) adashtirmasdan ishlatish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Xitoylik do‘st bilan ovqat ustida suhbat",
+      "learnerGoal": "Rad qilmay, hali yemaganini to‘g‘ri aytish",
+      "obstacle": "Ikkalasi ham inkor bildiradi"
+    },
+    "selectionReason": "0–2s da hayotiy xato shoki + hukda darhol javob + shpargalka + ertangi qaror bo‘yicha tuzoq-test.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "rad qilyapsan"
+    },
+    "reHooks": []
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "bu-vs-mei-refusal-20261221",
+    "sourceHash": "28a7fc58a8930f14b5b57537eca71d38570ca1c7fd3d620e65128bc9f84c1ca5",
+    "authoredOn": "2026-12-15",
+    "status": "draft"
+  }
+}

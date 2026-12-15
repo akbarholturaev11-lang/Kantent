@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "spot-cry-hanzi-quiz-20261224",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "2 soniyada «yig‘lamoq» belgisini top!",
+  "language": "uz",
+  "languageCode": "uz-UZ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "HSK AI dasturida iyerogliflarni tanish mashqi bor: to‘rt variantdan birini tanlaysan, to‘g‘ri javob yashil rangda ajralib ko‘rinadi.",
+  "situation": {
+    "setting": "Xitoy iyerogliflarini tez tanish mini-testi",
+    "learnerGoal": "O‘xshash belgilar orasidan 哭 ni darhol topish",
+    "friction": "Mashqsiz xabarlarda o‘xshash belgilar chalkashib ketadi"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Tasavvur qil",
+  "evidence": [
+    {
+      "id": "recognition-answer",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+      "checkedAt": "2026-12-13",
+      "supports": "Original genuine archived recognition answer capture, 1179x2556, blob a6843f97c5a79d46e305a15e340820d33a1a9492. Four characters 刚, 了, 哭, 日 with correct 哭 (kū) highlighted green. Neutral crop excludes localized text and counters."
+    }
+  ],
+  "claims": [
+    {
+      "id": "recognition-practice",
+      "text": "HSK AI dasturida iyerogliflarni tanish mashqi bor: to‘rt variantdan birini tanlaysan, to‘g‘ri javob yashil rangda ajralib ko‘rinadi.",
+      "evidenceIds": [
+        "recognition-answer"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Tasavvur qil: ekranda to‘rtta o‘xshash iyeroglif! Ikki soniya vaqting bor — ko‘zing bilan «yig‘lamoq» belgisini top!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "To‘rtta o‘xshash iyeroglif",
+        "action": "2 soniyalik test uchun to‘rtta iyeroglif kartasini ko‘rsatish.",
+        "continuityKey": "spot-cry-hanzi-quiz",
+        "cueText": "to‘rtta o‘xshash iyeroglif",
+        "backgroundToken": "foreground",
+        "drawingBrief": "2 soniyalik test uchun to‘rtta iyeroglif kartasini ko‘rsatish.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "friction",
+      "role": "complication",
+      "narration": "Yordam: 哭 belgisining tepasida ikki ko‘z bor — «yig‘lamoq» deb eslash oson! Lekin xabar ichida mashqsiz tez adashasan.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Xabardagi 哭 belgisi",
+        "action": "哭 belgisidagi ikki ko‘zni ko‘rsatish va xabarda adashishni tushuntirish.",
+        "continuityKey": "spot-cry-hanzi-quiz",
+        "cueText": "tepasida ikki ko‘z",
+        "backgroundToken": "foreground",
+        "drawingBrief": "哭 belgisidagi ikki ko‘zni ko‘rsatish va xabarda adashishni tushuntirish.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo",
+      "role": "product-demo",
+      "narration": "HSK AI dasturida iyerogliflarni tanish mashqi bor: to‘rt variantdan birini tanlaysan, to‘g‘ri javob yashil rangda ajralib ko‘rinadi.",
+      "claimIds": [
+        "recognition-practice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "HSK AI tanish mashqi ekrani",
+        "action": "To‘rt variantdan 哭 yashil ajralgan haqiqiy ekranni ko‘rsatish.",
+        "continuityKey": "spot-cry-hanzi-quiz",
+        "cueText": "to‘g‘ri javob yashil",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/hanzi-recognition-20261124-ru-answer.png",
+        "screenImage": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+        "uiLanguage": "zxx",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": true,
+        "crop": {
+          "x": 40,
+          "y": 1125,
+          "width": 1090,
+          "height": 730,
+          "sourceWidth": 1179,
+          "sourceHeight": 2556
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Yordamdan oldin 哭 ni topa oldingmi? Belgilarni har kuni mashq qil. HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Mini-test natijasi",
+        "action": "Panda 哭 ni topganidan xursand; yakunda HSK AI brendi.",
+        "continuityKey": "spot-cry-hanzi-quiz",
+        "cueText": "topa oldingmi",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Panda 哭 ni topganidan xursand; yakunda HSK AI brendi.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "celebrate",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "2 soniyada 哭 (kū — yig‘lamoq) belgisini topa oldingmi? Iyerogliflarni HSK AI da mashq qil.",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#iyeroglif"
+  ],
+  "durationTargetSec": 22,
+  "localization": {
+    "language": "uz",
+    "sourcePromoId": "spot-cry-hanzi-quiz-20261224",
+    "sourceHash": "bb02797e019929872cebddcf37e858e62c508462da8af258ee738bdd5f7b1ac9",
+    "authoredOn": "2026-12-15",
+    "status": "draft"
+  }
+}

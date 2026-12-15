@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "spot-cry-hanzi-quiz-20261224",
+  "language": "uz-UZ",
+  "lessonTextHash": "fccd44127fc0f783a6905702325d49481a63490c82b52013b68e87751138de70",
+  "cover": {
+    "kicker": "2 soniyalik mini-test",
+    "title": "«YIG‘LAMOQ»NI TOP!",
+    "hanzi": [
+      "哭"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "object",
+      "kind": "eye"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Tasavvur",
+        "mood": "dark",
+        "headline": "2 soniyada «yig‘lamoq»ni top!",
+        "highlight": "yig‘lamoq",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "刚",
+            "了",
+            "哭",
+            "日"
+          ],
+          "answer": "哭",
+          "pinyin": "kū"
+        },
+        "steps": [
+          {
+            "cue": "Ikki",
+            "set": {
+              "focus": 0
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "top",
+            "set": {
+              "focus": 2
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        }
+      }
+    ],
+    "friction": [
+      {
+        "cue": "Yordam",
+        "mood": "green",
+        "headline": "哭 tepasida ikki ko‘z bor!",
+        "highlight": "ko‘z",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "哭",
+          "pinyin": "kū",
+          "accent": "哭"
+        },
+        "steps": [
+          {
+            "cue": "ko‘z",
+            "set": {
+              "meaning": "ikki ko‘z 👀",
+              "meaningTone": "gold"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "oson",
+            "set": {
+              "meaning": "kū — yig‘lamoq",
+              "meaningTone": "good",
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      },
+      {
+        "cue": "Lekin",
+        "mood": "red",
+        "headline": "Xabarda belgilar chalkashadi",
+        "highlight": "chalkashadi",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "rabbit",
+              "mood": "talk",
+              "text": "别哭！",
+              "pinyin": "bié kū!",
+              "sub": "Yig‘lama!"
+            },
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "wrong",
+              "text": "刚 / 了 / 哭 / 日 ?",
+              "sub": "Qaysi belgi edi?!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "adashasan",
+            "set": {
+              "count": 2
+            },
+            "sfx": "impact"
+          }
+        ]
+      }
+    ],
+    "demo": [
+      {
+        "cue": "HSK",
+        "mood": "blue",
+        "headline": "Iyerogliflarni tanish mashqi",
+        "highlight": "tanish",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/hanzi-recognition-20261124-ru-answer.png",
+          "crop": {
+            "x": 40,
+            "y": 1125,
+            "width": 1090,
+            "height": 730,
+            "sourceWidth": 1179
+          },
+          "ring": {
+            "x": 54,
+            "y": 1506,
+            "width": 517,
+            "height": 320
+          },
+          "marked": false,
+          "pointer": false
+        },
+        "steps": [
+          {
+            "cue": "tanish",
+            "set": {
+              "pointer": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "tanlaysan",
+            "set": {
+              "marked": true
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "yashil",
+            "set": {
+              "marked": true,
+              "pointer": true
+            },
+            "sfx": "chime"
+          }
+        ]
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Yordamdan",
+        "mood": "warm",
+        "headline": "哭 ni o‘zing topdingmi?",
+        "highlight": "哭",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "eye",
+          "label": "哭 · kū"
+        },
+        "steps": [
+          {
+            "cue": "mashq",
+            "set": {
+              "state": "ok",
+              "labelTone": "good"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        }
+      },
+      {
+        "cue": "HSK",
+        "mood": "brand",
+        "headline": "HSK AI da har kuni mashq qil",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "哭"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        }
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "events": [
+        {
+          "cue": "Kommentga",
+          "mood": "purple",
+          "headline": "Kommentga «HSK» deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "buttons",
+            "items": [
+              {
+                "label": "💬  HSK",
+                "tone": "gold"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "cue": "yoz",
+              "set": {
+                "active": 0
+              },
+              "sfx": "click"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "talk",
+            "moods": [
+              {
+                "cue": "yoz",
+                "mood": "celebrate"
+              }
+            ]
+          }
+        },
+        {
+          "cue": "havolani",
+          "mood": "brand",
+          "headline": "Havolani tashlab beraman",
+          "highlight": "Havolani",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "哭"
+            ]
+          },
+          "steps": [
+            {
+              "cue": "beraman",
+              "set": {
+                "tiles": [
+                  "哭"
+                ]
+              },
+              "sfx": "chime"
+            }
+          ],
+          "cast": {
+            "id": "panda",
+            "mood": "proud"
+          }
+        }
+      ]
+    }
+  ]
+}

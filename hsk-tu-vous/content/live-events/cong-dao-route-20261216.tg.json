@@ -47,7 +47,23 @@
             "label": "学校 · мактаб"
           },
           "traveller": "panda"
-        }
+        },
+        "steps": [
+          {
+            "cue": "从家到学校",
+            "set": {
+              "from": {
+                "icon": "house",
+                "label": "从家 · аз хона"
+              },
+              "to": {
+                "icon": "school",
+                "label": "到学校 · то мактаб"
+              }
+            },
+            "sfx": "chime"
+          }
+        ]
       },
       {
         "cue": "Хона",
@@ -211,7 +227,7 @@
             "sfx": "pop"
           },
           {
-            "cue": "хона",
+            "cue": "从学校到家",
             "set": {
               "count": 3
             },
@@ -223,7 +239,7 @@
           "mood": "talk",
           "moods": [
             {
-              "cue": "хона",
+              "cue": "从学校到家",
               "mood": "proud"
             }
           ]

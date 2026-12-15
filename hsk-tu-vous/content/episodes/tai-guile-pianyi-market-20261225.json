@@ -1,0 +1,438 @@
+{
+  "id": "tai-guile-pianyi-market-20261225",
+  "date": "2026-12-25",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Как сбить цену на рынке в Китае!",
+  "level": "HSK 2",
+  "topic": "Фраза выживания на рынке: 太贵了，便宜一点！",
+  "durationTargetSec": 21,
+  "caption": "Едешь в Китай или закупаешься в Иу/Гуанчжоу? Сохрани «太贵了，便宜一点！» (tài guì le, piányi yìdiǎn) — пригодится с первого дня!",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK2"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "learningFacts": [
+    "Конструкция 太 + прилагательное + 了 выражает «слишком…» (太贵了 — слишком дорого); 便宜一点 (piányi yìdiǎn) — вежливая просьба «чуть подешевле»."
+  ],
+  "examples": [
+    "太贵了！ tài guì le! — Слишком дорого!",
+    "便宜一点！ piányi yìdiǎn! — Чуть подешевле!",
+    "太贵了，便宜一点！ tài guì le, piányi yìdiǎn! — Слишком дорого, сделайте подешевле!"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Expressing \"excessively\" with \"tai\"",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_%22excessively%22_with_%22tai%22",
+      "checkedAt": "2026-12-15",
+      "supports": "太 + Adjective + 了 expresses 'too Adj' (太贵了 tài guì le — too expensive)."
+    },
+    {
+      "title": "WordSwing HSK Grammar — 太…了 (too / excessively)",
+      "url": "https://hsk.wordswing.com/grammar/tai-le/",
+      "checkedAt": "2026-12-15",
+      "supports": "Core HSK 1–2 pattern 太 + adjective + 了 paired with everyday bargaining phrase 便宜一点 (piányi yìdiǎn)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 5,
+      "headline": "Цена в 3 раза выше?!",
+      "narration": "На рынке в Китае тебе назвали цену в три раза выше! Вот две фразы, которые сбивают цену сразу: «太贵了！» «便宜一点！»",
+      "screenCaption": "太贵了！便宜一点！",
+      "cards": [
+        {
+          "hanzi": "太贵了！",
+          "pinyin": "tài guì le!",
+          "meaning": "Слишком дорого!",
+          "pinyinSegments": [
+            {
+              "hanzi": "太",
+              "pinyin": "tài"
+            },
+            {
+              "hanzi": "贵",
+              "pinyin": "guì"
+            },
+            {
+              "hanzi": "了",
+              "pinyin": "le"
+            }
+          ]
+        },
+        {
+          "hanzi": "便宜一点！",
+          "pinyin": "piányi yìdiǎn!",
+          "meaning": "Чуть подешевле!",
+          "pinyinSegments": [
+            {
+              "hanzi": "便宜",
+              "pinyin": "piányi"
+            },
+            {
+              "hanzi": "一",
+              "pinyin": "yì"
+            },
+            {
+              "hanzi": "点",
+              "pinyin": "diǎn"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "цену в три раза выше",
+          "explains": "Показать завышенную цену на рынке.",
+          "visual": {
+            "title": "Завышенная цена",
+            "hanzi": "太贵了！",
+            "pinyin": "tài guì le!",
+            "meaning": "Слишком дорого!",
+            "pinyinSegments": [
+              {
+                "hanzi": "太",
+                "pinyin": "tài"
+              },
+              {
+                "hanzi": "贵",
+                "pinyin": "guì"
+              },
+              {
+                "hanzi": "了",
+                "pinyin": "le"
+              }
+            ],
+            "choices": [
+              "Переплатить",
+              "Торговаться"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "сбивают цену сразу",
+          "explains": "Дать две спасительные фразы сразу.",
+          "visual": {
+            "title": "Сбиваем цену!",
+            "hanzi": "便宜一点！",
+            "pinyin": "piányi yìdiǎn!",
+            "meaning": "Чуть подешевле!",
+            "pinyinSegments": [
+              {
+                "hanzi": "便宜",
+                "pinyin": "piányi"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yì"
+              },
+              {
+                "hanzi": "点",
+                "pinyin": "diǎn"
+              }
+            ],
+            "choices": [
+              "Переплатить",
+              "Торговаться"
+            ],
+            "selected": "Торговаться"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Две фразы для торга",
+      "narration": "«太贵了» — слишком дорого! «便宜一点» — сделайте чуть подешевле! Формула «太… 了» усиливает любое качество.",
+      "screenCaption": "太贵了 · 便宜一点",
+      "cards": [
+        {
+          "hanzi": "太贵了",
+          "pinyin": "tài guì le",
+          "meaning": "слишком дорого",
+          "pinyinSegments": [
+            {
+              "hanzi": "太",
+              "pinyin": "tài"
+            },
+            {
+              "hanzi": "贵",
+              "pinyin": "guì"
+            },
+            {
+              "hanzi": "了",
+              "pinyin": "le"
+            }
+          ]
+        },
+        {
+          "hanzi": "便宜一点",
+          "pinyin": "piányi yìdiǎn",
+          "meaning": "чуть подешевле",
+          "pinyinSegments": [
+            {
+              "hanzi": "便宜",
+              "pinyin": "piányi"
+            },
+            {
+              "hanzi": "一",
+              "pinyin": "yì"
+            },
+            {
+              "hanzi": "点",
+              "pinyin": "diǎn"
+            }
+          ]
+        },
+        {
+          "hanzi": "太",
+          "pinyin": "tài",
+          "meaning": "слишком"
+        },
+        {
+          "hanzi": "了",
+          "pinyin": "le",
+          "meaning": "усилительная частица"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "слишком дорого",
+          "explains": "Закрепить 太贵了.",
+          "visual": {
+            "title": "Слишком дорого",
+            "hanzi": "太贵了",
+            "pinyin": "tài guì le",
+            "meaning": "слишком дорого",
+            "pinyinSegments": [
+              {
+                "hanzi": "太",
+                "pinyin": "tài"
+              },
+              {
+                "hanzi": "贵",
+                "pinyin": "guì"
+              },
+              {
+                "hanzi": "了",
+                "pinyin": "le"
+              }
+            ],
+            "choices": [
+              "太贵了",
+              "便宜一点"
+            ],
+            "selected": "太贵了"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "чуть подешевле",
+          "explains": "Закрепить 便宜一点.",
+          "visual": {
+            "title": "Чуть подешевле",
+            "hanzi": "便宜一点",
+            "pinyin": "piányi yìdiǎn",
+            "meaning": "чуть подешевле",
+            "pinyinSegments": [
+              {
+                "hanzi": "便宜",
+                "pinyin": "piányi"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yì"
+              },
+              {
+                "hanzi": "点",
+                "pinyin": "diǎn"
+              }
+            ],
+            "choices": [
+              "太贵了",
+              "便宜一点"
+            ],
+            "selected": "便宜一点"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 6,
+      "headline": "Скажи в магазине!",
+      "narration": "Соедини в одну фразу в магазине: «太贵了，便宜一点！» И улыбнись — работает лучше калькулятора!",
+      "screenCaption": "太贵了，便宜一点！",
+      "cards": [
+        {
+          "hanzi": "太贵了，便宜一点！",
+          "pinyin": "tài guì le, piányi yìdiǎn!",
+          "meaning": "Слишком дорого, подешевле!",
+          "pinyinSegments": [
+            {
+              "hanzi": "太",
+              "pinyin": "tài"
+            },
+            {
+              "hanzi": "贵",
+              "pinyin": "guì"
+            },
+            {
+              "hanzi": "了",
+              "pinyin": "le"
+            },
+            {
+              "hanzi": "便宜",
+              "pinyin": "piányi"
+            },
+            {
+              "hanzi": "一",
+              "pinyin": "yì"
+            },
+            {
+              "hanzi": "点",
+              "pinyin": "diǎn"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "太贵了，便宜一点",
+          "explains": "Собрать полную фразу для магазина.",
+          "visual": {
+            "title": "Полная фраза",
+            "hanzi": "太贵了，便宜一点！",
+            "pinyin": "tài guì le, piányi yìdiǎn!",
+            "meaning": "Слишком дорого, подешевле!",
+            "pinyinSegments": [
+              {
+                "hanzi": "太",
+                "pinyin": "tài"
+              },
+              {
+                "hanzi": "贵",
+                "pinyin": "guì"
+              },
+              {
+                "hanzi": "了",
+                "pinyin": "le"
+              },
+              {
+                "hanzi": "便宜",
+                "pinyin": "piányi"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yì"
+              },
+              {
+                "hanzi": "点",
+                "pinyin": "diǎn"
+              }
+            ],
+            "choices": [
+              "Калькулятор",
+              "Живой китайский"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "улыбнись",
+          "explains": "Показать доброжелательный торг в Китае.",
+          "visual": {
+            "title": "С улыбкой!",
+            "hanzi": "太贵了，便宜一点！",
+            "pinyin": "tài guì le, piányi yìdiǎn!",
+            "meaning": "Слишком дорого, подешевле!",
+            "pinyinSegments": [
+              {
+                "hanzi": "太",
+                "pinyin": "tài"
+              },
+              {
+                "hanzi": "贵",
+                "pinyin": "guì"
+              },
+              {
+                "hanzi": "了",
+                "pinyin": "le"
+              },
+              {
+                "hanzi": "便宜",
+                "pinyin": "piányi"
+              },
+              {
+                "hanzi": "一",
+                "pinyin": "yì"
+              },
+              {
+                "hanzi": "点",
+                "pinyin": "diǎn"
+              }
+            ],
+            "choices": [
+              "Калькулятор",
+              "Живой китайский"
+            ],
+            "selected": "Живой китайский"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "tai-guile-pianyi-market-20261225-ru-hook-v1",
+    "formatId": "scenario",
+    "discoveryFormatId": "survival-phrase",
+    "hypothesis": "Максимально прикладная фраза выживания на рынке в Китае (0–2с) даёт высокий процент сохранений и пересылок.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-15"
+  },
+  "audienceProblem": "Турист и студент на рынке в Китае переплачивают, не зная простой фразы для торга.",
+  "learningOutcome": "Уверенно торговаться по-китайски с 太贵了 и 便宜一点.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "street-situation",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Рынок и магазин в Китае",
+      "learnerGoal": "Попросить снизить завышенную цену",
+      "obstacle": "Не знает естественную фразу для торга"
+    },
+    "selectionReason": "Максимально прикладная фраза выживания на рынке в Китае (0–2с) даёт высокий процент сохранений и пересылок.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "в три раза выше"
+    },
+    "reHooks": []
+  }
+}

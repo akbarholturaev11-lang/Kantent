@@ -97,6 +97,25 @@ function eventStageState(event) {
   return (event.steps ?? []).map((s) => s.set?.state).filter(Boolean).at(-1) ?? event.stage?.state;
 }
 
+const SCENE_PLACE_COVER_OBJECT = {
+  cafe: "cup",
+  taxi: "car",
+  station: "train",
+  desk: "open-book",
+  street: "shop",
+};
+
+function stripDuplicateHanziTerms(title, terms) {
+  if (!title || !Array.isArray(terms) || !terms.length) return terms;
+  const normalizedTitle = clean(title);
+  // If every Hanzi tag is already written verbatim inside the title, drop redundant pills.
+  const allInsideTitle = terms.every((term) => {
+    const pure = clean(term).replace(/^✕\s*/u, "");
+    return pure.length > 0 && normalizedTitle.includes(pure);
+  });
+  return allInsideTitle ? [] : terms;
+}
+
 async function resolveLiveEventCoverVisual(episode, plan, publicDir) {
   const lang = languageFromCode(episode.languageCode);
   let track = episode.liveEvents ?? null;
@@ -108,22 +127,41 @@ async function resolveLiveEventCoverVisual(episode, plan, publicDir) {
   const authoredCover = track?.cover ?? episode.cover;
   if (authoredCover && typeof authoredCover === "object") {
     const { kicker, title, hanzi: coverHanzi, badIndex, mood, cast, stage } = authoredCover;
+    const spotlight = STAGE_SPOTLIGHT[mood ?? "dark"] ?? STAGE_SPOTLIGHT.dark;
     if (title) plan.title = displayTitle(title, episode.languageCode);
     if (kicker) plan.kicker = displayTitle(kicker, episode.languageCode);
-    if (Array.isArray(coverHanzi) && coverHanzi.length) plan.terms = coverHanzi.map(clean).filter(Boolean);
-    if (Number.isInteger(badIndex)) plan.badTermIndex = badIndex;
+    if (Array.isArray(coverHanzi) && coverHanzi.length) {
+      plan.terms = stripDuplicateHanziTerms(plan.title, coverHanzi.map(clean).filter(Boolean));
+    }
+    if (Number.isInteger(badIndex) && plan.terms.length > badIndex) plan.badTermIndex = badIndex;
     if (cast?.mood) plan.pandaMood = cast.mood;
     if (stage?.type === "object" && stage.kind) {
       plan.coverVisual = {
         objectKind: stage.kind,
         ...(stage.state ? { stageState: stage.state } : {}),
         ...(Array.isArray(stage.chars) ? { chars: stage.chars } : {}),
-        spotlight: STAGE_SPOTLIGHT[mood ?? "dark"] ?? STAGE_SPOTLIGHT.dark,
+        spotlight,
+      };
+    } else if (stage?.type === "book") {
+      plan.coverVisual = {
+        objectKind: "open-book",
+        ...(stage.state ? { stageState: stage.state } : {}),
+        ...(Array.isArray(stage.chars) ? { chars: stage.chars } : {}),
+        spotlight,
       };
     } else if (stage?.type === "screen" && stage.image) {
       await fs.access(path.join(publicDir, stage.image));
       plan.screenCard = { image: stage.image, crop: stage.crop ?? null };
-      plan.spotlight = STAGE_SPOTLIGHT[mood ?? "dark"] ?? STAGE_SPOTLIGHT.dark;
+      plan.spotlight = spotlight;
+    } else if (stage?.type === "scene" && SCENE_PLACE_COVER_OBJECT[stage.place]) {
+      // Render a clean native vector prop instead of cropping a duplicate video frame.
+      plan.coverVisual = {
+        objectKind: SCENE_PLACE_COVER_OBJECT[stage.place],
+        spotlight,
+      };
+    } else if (stage) {
+      // Never fall back to cropping a duplicate text/hanzi/link video screenshot onto an authored cover.
+      plan.coverVisual = { spotlight };
     }
     if (!plan.pandaMood && episode.kind !== "advertisement") plan.pandaMood = "wrong";
     return;
@@ -221,13 +259,13 @@ export async function renderVideoCover({ episode, video, output }) {
   };
   try {
     if (!plan.background && !plan.coverVisual && !plan.screenCard) {
-      // Fallback for bare legacy drawings/promos: crop strictly below the top headline and above captions.
+      // Sample at 28% into the teaching scene (never 50%, which hits the mid-scene crossfade of 2-event scenes).
       const scene = episode.scenes.find(s => s.kind !== "hook" && s.kind !== "cta") ?? episode.scenes[0];
       const start = (scene.startMs ?? 0) / 1000;
       const end = (scene.endMs ?? (start + 1) * 1000) / 1000;
       const frame = path.join(work, "context.jpg");
-      run("ffmpeg", ["-nostdin", "-v", "error", "-ss", String(start + (end - start) / 2), "-i", video,
-        "-frames:v", "1", "-vf", "crop=iw:ih*0.40:0:ih*0.325,scale=900:-2", frame]);
+      run("ffmpeg", ["-nostdin", "-v", "error", "-ss", String(start + (end - start) * 0.28), "-i", video,
+        "-frames:v", "1", "-vf", "crop=iw:ih*0.30:0:ih*0.285,scale=900:-2", frame]);
       plan.frameData = "data:image/jpeg;base64," + (await fs.readFile(frame)).toString("base64");
     }
     const props = path.join(work, "props.json");
