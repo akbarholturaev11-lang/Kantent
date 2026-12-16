@@ -157,7 +157,7 @@
     "scope": "3-day source-verified HSK AI product news only; photo/feed posts, NOT VIDEO nor Stories",
     "authorizedDate": "2026-10-28",
     "canonicalBrief": "content/telegram-agent.json",
-    "externalScheduledTaskId": "6ae1893b53a08191803177bea34d82b5",
+    "externalScheduledTaskId": "6b229d443bcc8191a63682727b8c9010",
     "ownerPerPostApprovalRequired": false,
     "targets": [
       {
