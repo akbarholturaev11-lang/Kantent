@@ -8,7 +8,9 @@ const news=JSON.parse(fs.readFileSync(root+"telegram-agent.json","utf8"));
 const routes=JSON.parse(fs.readFileSync(root+"publication-destinations.json","utf8"));
 
 test("three-day agent and original Telegram authorization are preserved",()=>{
-  assert.equal(news.schedule.automationId,"6ae1893b53a08191803177bea34d82b5");
+  assert.equal(news.schedule.automationId,"6b229d443bcc8191a63682727b8c9010");
+  assert.equal(routes.newsPhotoDestinations.externalScheduledTaskId,news.schedule.automationId);
+  assert.ok(news.socialNewsDistribution.scheduleOwner.includes(news.schedule.automationId));
   assert.equal(news.schedule.everyDays,3);
   assert.equal(news.schedule.timezone,"Asia/Shanghai");
   assert.equal(news.schedule.startLocalTime,"18:00");

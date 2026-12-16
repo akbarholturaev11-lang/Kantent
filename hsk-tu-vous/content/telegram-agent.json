@@ -86,7 +86,7 @@
     "timezone": "Asia/Shanghai",
     "intendedWindow": "evening",
     "publisher": "scheduled ChatGPT agent, not GitHub Actions (avoid duplicates)",
-    "automationId": "6ae1893b53a08191803177bea34d82b5",
+    "automationId": "6b229d443bcc8191a63682727b8c9010",
     "startLocalTime": "18:00",
     "clockTimeNote": "The saved task governs the actual schedule. This file does not run or reschedule the external task.",
     "recurrence": "FREQ=DAILY;INTERVAL=3",
@@ -218,7 +218,7 @@
     "schemaVersion": 1,
     "authorizedByOwnerOn": "2026-10-28",
     "purpose": "Same verified HSK AI user-facing product news released in the previous 72h, as separate localized photo/feed updates across accounts. Extends Telegram-only auto-news authorization, NOT manual video publishing.",
-    "scheduleOwner": "Existing ChatGPT Scheduled Task 6ae1893b53a08191803177bea34d82b5. Do not create another agent or schedule, GitHub cron, or auto-video workflow.",
+    "scheduleOwner": "HSK AI team Growth news lane, ChatGPT Scheduled Task 6b229d443bcc8191a63682727b8c9010 (owner transfer 2026-12-16; predecessor paused). Do not create a duplicate schedule, GitHub cron, or auto-video workflow.",
     "postType": "photo-feed-post",
     "perPostOwnerApprovalRequired": false,
     "destinations": [
