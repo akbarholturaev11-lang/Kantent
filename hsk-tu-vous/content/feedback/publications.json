@@ -4081,7 +4081,7 @@
       "accountId": "6b145428ebb2edc0b5789da6",
       "accountUsername": "HSK AI",
       "zernioPostId": "6b16ffcf587b8c7d86ecca21",
-      "platformPostId": null,
+      "platformPostId": "1441148949088080_122106792873572203",
       "status": "published",
       "videoSha256": "94da0f608bc14c2aae146b50fb7b74bee138e32c12339059122a6c7c573540a3",
       "approvedVideoSha256": "94da0f608bc14c2aae146b50fb7b74bee138e32c12339059122a6c7c573540a3",
@@ -4116,8 +4116,8 @@
         "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio GET /v1/posts/{id}",
-          "verifiedAt": "2026-12-13T02:29:53.785Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.669Z",
           "accountId": "6b145428ebb2edc0b5789da6",
           "zernioPostId": "6b16ffcf587b8c7d86ecca21"
         }
@@ -4258,7 +4258,7 @@
       "accountId": "6ae161de384955d3b3ff194b",
       "accountUsername": "Akbarholturaev",
       "zernioPostId": "6b17019fdbe9140984d1cf7d",
-      "platformPostId": null,
+      "platformPostId": "1159152280609531_122125332939319062",
       "status": "published",
       "videoSha256": "68b129b88b4af04bbff98b076354aa5c99db6df395745d225bf36b5f0ad3f822",
       "approvedVideoSha256": "68b129b88b4af04bbff98b076354aa5c99db6df395745d225bf36b5f0ad3f822",
@@ -4293,8 +4293,8 @@
         "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio GET /v1/posts/{id}",
-          "verifiedAt": "2026-12-13T02:29:53.785Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.669Z",
           "accountId": "6ae161de384955d3b3ff194b",
           "zernioPostId": "6b17019fdbe9140984d1cf7d"
         }
@@ -4317,7 +4317,7 @@
       "accountId": "6a411e989d9472faae10a430",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b1701fe47b2b97fb50c59f3",
-      "platformPostId": null,
+      "platformPostId": "18171898408524771",
       "status": "published",
       "videoSha256": "d8fc9f83ffc78f393f2265276cfd07e33f397b86a1b8439333c624a045d8e515",
       "approvedVideoSha256": "d8fc9f83ffc78f393f2265276cfd07e33f397b86a1b8439333c624a045d8e515",
@@ -4352,8 +4352,8 @@
         "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio GET /v1/posts/{id}",
-          "verifiedAt": "2026-12-16T00:41:01.816Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.669Z",
           "accountId": "6a411e989d9472faae10a430",
           "zernioPostId": "6b1701fe47b2b97fb50c59f3"
         },
@@ -4504,7 +4504,7 @@
       "accountId": "6b145428ebb2edc0b5789da6",
       "accountUsername": "HSK AI",
       "zernioPostId": "6b170340296fbae53f719011",
-      "platformPostId": null,
+      "platformPostId": "1441148949088080_122107786887572203",
       "status": "published",
       "videoSha256": "d8fc9f83ffc78f393f2265276cfd07e33f397b86a1b8439333c624a045d8e515",
       "approvedVideoSha256": "d8fc9f83ffc78f393f2265276cfd07e33f397b86a1b8439333c624a045d8e515",
@@ -4539,8 +4539,8 @@
         "sourceCommit": "cea1fbd0b1c5fd63cf590bfe181a537c92ea7e23",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio GET /v1/posts/{id}",
-          "verifiedAt": "2026-12-14T00:58:20.073Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.669Z",
           "accountId": "6b145428ebb2edc0b5789da6",
           "zernioPostId": "6b170340296fbae53f719011"
         }
@@ -4780,7 +4780,7 @@
       "accountId": "6b145428ebb2edc0b5789da6",
       "accountUsername": "HSK AI",
       "zernioPostId": "6b18260c52c3835c2a638d4d",
-      "platformPostId": null,
+      "platformPostId": "1441148949088080_122103682395572203",
       "status": "published",
       "videoSha256": "3a55955b9840c0ad64cf300a93ab37e96a20c7d188ad0ec8acbeb6428eb636a4",
       "approvedVideoSha256": "3a55955b9840c0ad64cf300a93ab37e96a20c7d188ad0ec8acbeb6428eb636a4",
@@ -4813,8 +4813,8 @@
         "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio get_post (native ID unverified; watch/reel URL mismatch)",
-          "verifiedAt": "2026-12-10T02:41:34.717Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.669Z",
           "accountId": "6b145428ebb2edc0b5789da6",
           "zernioPostId": "6b18260c52c3835c2a638d4d"
         }
@@ -5034,7 +5034,7 @@
       "accountId": "6b145428ebb2edc0b5789da6",
       "accountUsername": "HSK AI",
       "zernioPostId": "6b1832610a94411e7edebcb2",
-      "platformPostId": null,
+      "platformPostId": "1441148949088080_122105766207572203",
       "status": "published",
       "videoSha256": "15d43620b21dbde7946fb0c259c25bb19b0dc818a13a32c5359b1ea7e0dc56fa",
       "approvedVideoSha256": "15d43620b21dbde7946fb0c259c25bb19b0dc818a13a32c5359b1ea7e0dc56fa",
@@ -5067,8 +5067,8 @@
         "sourceCommit": "ca4e1b433bea7ba25c2bfac504fcdda517e87d46",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio get_post (native ID pending: watch/reel permalink mismatch)",
-          "verifiedAt": "2026-12-12T03:58:38.699Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.669Z",
           "accountId": "6b145428ebb2edc0b5789da6",
           "zernioPostId": "6b1832610a94411e7edebcb2"
         }
@@ -5433,7 +5433,7 @@
       "accountId": "6b145428ebb2edc0b5789da6",
       "accountUsername": "HSK AI",
       "zernioPostId": "6b18494c22794cf39eb4b389",
-      "platformPostId": null,
+      "platformPostId": "1441148949088080_122105523069572203",
       "status": "published",
       "videoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
       "approvedVideoSha256": "a62e3f67e9b92e4310082209f22f5b653c9267a96e9b4f623efb4885361e0c8c",
@@ -5465,8 +5465,8 @@
         "sourceCommit": "4ee11d97e1721fc028239cf776baaf4ebcfcc671",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio get_post (native ID pending: watch/reel permalink mismatch)",
-          "verifiedAt": "2026-12-12T03:58:38.699Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.669Z",
           "accountId": "6b145428ebb2edc0b5789da6",
           "zernioPostId": "6b18494c22794cf39eb4b389"
         }
@@ -5484,7 +5484,7 @@
       "accountId": "6a411e989d9472faae10a430",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b184ef196c24e3f454761a0",
-      "platformPostId": null,
+      "platformPostId": "17916924912483934",
       "status": "published",
       "videoSha256": "9a89dc0d2e7153795156f4d5a8a9cb725064cf802cd16e4cd034779c7face369",
       "approvedVideoSha256": "9a89dc0d2e7153795156f4d5a8a9cb725064cf802cd16e4cd034779c7face369",
@@ -5516,8 +5516,8 @@
         "sourceCommit": "e61704659bd937a7062f3d7949fed1f1f134b8cb",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio GET /v1/posts/{id}",
-          "verifiedAt": "2026-12-13T02:29:53.785Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.669Z",
           "accountId": "6a411e989d9472faae10a430",
           "zernioPostId": "6b184ef196c24e3f454761a0"
         },
@@ -5649,7 +5649,7 @@
       "accountId": "6b145428ebb2edc0b5789da6",
       "accountUsername": "HSK AI",
       "zernioPostId": "6b185017af572a840ed8c97b",
-      "platformPostId": null,
+      "platformPostId": "1441148949088080_122106596403572203",
       "status": "published",
       "videoSha256": "9a89dc0d2e7153795156f4d5a8a9cb725064cf802cd16e4cd034779c7face369",
       "approvedVideoSha256": "9a89dc0d2e7153795156f4d5a8a9cb725064cf802cd16e4cd034779c7face369",
@@ -5681,8 +5681,8 @@
         "sourceCommit": "e61704659bd937a7062f3d7949fed1f1f134b8cb",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio GET /v1/posts/{id}",
-          "verifiedAt": "2026-12-13T02:29:53.785Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.669Z",
           "accountId": "6b145428ebb2edc0b5789da6",
           "zernioPostId": "6b185017af572a840ed8c97b"
         }
@@ -5700,7 +5700,7 @@
       "accountId": "6a411e989d9472faae10a430",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b185146552e8202255b1539",
-      "platformPostId": null,
+      "platformPostId": "18421553449086349",
       "status": "published",
       "videoSha256": "83a02e099645c8fed766b76e54aed06e4c33b57c3ae032d240a45494c1c03b92",
       "approvedVideoSha256": "83a02e099645c8fed766b76e54aed06e4c33b57c3ae032d240a45494c1c03b92",
@@ -5732,8 +5732,8 @@
         "sourceCommit": "e61704659bd937a7062f3d7949fed1f1f134b8cb",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio GET /v1/posts/{id}",
-          "verifiedAt": "2026-12-16T00:41:01.816Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.669Z",
           "accountId": "6a411e989d9472faae10a430",
           "zernioPostId": "6b185146552e8202255b1539"
         },
@@ -5868,7 +5868,7 @@
       "accountId": "6b145428ebb2edc0b5789da6",
       "accountUsername": "HSK AI",
       "zernioPostId": "6b18528daa646f4f65e2adcd",
-      "platformPostId": null,
+      "platformPostId": "1441148949088080_122107559313572203",
       "status": "published",
       "videoSha256": "83a02e099645c8fed766b76e54aed06e4c33b57c3ae032d240a45494c1c03b92",
       "approvedVideoSha256": "83a02e099645c8fed766b76e54aed06e4c33b57c3ae032d240a45494c1c03b92",
@@ -5900,8 +5900,8 @@
         "sourceCommit": "e61704659bd937a7062f3d7949fed1f1f134b8cb",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio GET /v1/posts/{id}",
-          "verifiedAt": "2026-12-14T00:58:20.073Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.669Z",
           "accountId": "6b145428ebb2edc0b5789da6",
           "zernioPostId": "6b18528daa646f4f65e2adcd"
         }
@@ -5919,7 +5919,7 @@
       "accountId": "6a411e989d9472faae10a430",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b1854798cc7165335385f02",
-      "platformPostId": null,
+      "platformPostId": "18079327583779697",
       "status": "published",
       "videoSha256": "d01ac0e5d0d140a11c1f2b11e12ccbc14ecd5a60d0a688d7c971ddc741e82f2c",
       "approvedVideoSha256": "d01ac0e5d0d140a11c1f2b11e12ccbc14ecd5a60d0a688d7c971ddc741e82f2c",
@@ -5951,8 +5951,8 @@
         "sourceCommit": "6bf1571352572a41b129a0d1ab94b14b06dd6f04",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio GET /v1/posts/{id}",
-          "verifiedAt": "2026-12-16T00:41:01.816Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.670Z",
           "accountId": "6a411e989d9472faae10a430",
           "zernioPostId": "6b1854798cc7165335385f02"
         },
@@ -6082,7 +6082,7 @@
       "accountId": "6b145428ebb2edc0b5789da6",
       "accountUsername": "HSK AI",
       "zernioPostId": "6b1855b923c165d3060a7702",
-      "platformPostId": null,
+      "platformPostId": "1441148949088080_122108724249572203",
       "status": "published",
       "videoSha256": "d01ac0e5d0d140a11c1f2b11e12ccbc14ecd5a60d0a688d7c971ddc741e82f2c",
       "approvedVideoSha256": "d01ac0e5d0d140a11c1f2b11e12ccbc14ecd5a60d0a688d7c971ddc741e82f2c",
@@ -6114,8 +6114,8 @@
         "sourceCommit": "6bf1571352572a41b129a0d1ab94b14b06dd6f04",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio GET /v1/posts/{id}",
-          "verifiedAt": "2026-12-15T02:34:23.327Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.670Z",
           "accountId": "6b145428ebb2edc0b5789da6",
           "zernioPostId": "6b1855b923c165d3060a7702"
         }
@@ -6133,7 +6133,7 @@
       "accountId": "6a411e989d9472faae10a430",
       "accountUsername": "hskai.app",
       "zernioPostId": "6b185617088d68c08ddfda92",
-      "platformPostId": null,
+      "platformPostId": "18250171111315117",
       "status": "published",
       "videoSha256": "0478f38e8e3ad19cbb57c94986c1a9156f0d2e41ad567f13b0b1e78bc825d147",
       "approvedVideoSha256": "0478f38e8e3ad19cbb57c94986c1a9156f0d2e41ad567f13b0b1e78bc825d147",
@@ -6165,8 +6165,8 @@
         "sourceCommit": "6bf1571352572a41b129a0d1ab94b14b06dd6f04",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio GET /v1/posts/{id}",
-          "verifiedAt": "2026-12-16T00:41:01.816Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.670Z",
           "accountId": "6a411e989d9472faae10a430",
           "zernioPostId": "6b185617088d68c08ddfda92"
         },
@@ -6306,7 +6306,7 @@
       "accountId": "6b145428ebb2edc0b5789da6",
       "accountUsername": "HSK AI",
       "zernioPostId": "6b18575dd05d0d9f5d6648f1",
-      "platformPostId": null,
+      "platformPostId": "1441148949088080_122109396297572203",
       "status": "published",
       "videoSha256": "0478f38e8e3ad19cbb57c94986c1a9156f0d2e41ad567f13b0b1e78bc825d147",
       "approvedVideoSha256": "0478f38e8e3ad19cbb57c94986c1a9156f0d2e41ad567f13b0b1e78bc825d147",
@@ -6338,8 +6338,8 @@
         "sourceCommit": "6bf1571352572a41b129a0d1ab94b14b06dd6f04",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio GET /v1/posts/{id} (exact account; native ID not separately exposed)",
-          "verifiedAt": "2026-12-16T00:41:01.816Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.670Z",
           "accountId": "6b145428ebb2edc0b5789da6",
           "zernioPostId": "6b18575dd05d0d9f5d6648f1"
         }
@@ -7217,7 +7217,7 @@
       "accountId": "6ae161de384955d3b3ff194b",
       "accountUsername": "Akbarholturaev",
       "zernioPostId": "6b1a21682226ca7b68fae8b1",
-      "platformPostId": null,
+      "platformPostId": "1159152280609531_122125254555319062",
       "status": "published",
       "videoSha256": "b3d3b3cbb87a7f3053bff00b1cf2e9600436a4b7f9bc8c6ed803c6e6d6f25af0",
       "approvedVideoSha256": "b3d3b3cbb87a7f3053bff00b1cf2e9600436a4b7f9bc8c6ed803c6e6d6f25af0",
@@ -7250,8 +7250,8 @@
         "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio get_post (native ID pending: watch/reel permalink mismatch)",
-          "verifiedAt": "2026-12-12T03:58:38.699Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.670Z",
           "accountId": "6ae161de384955d3b3ff194b",
           "zernioPostId": "6b1a21682226ca7b68fae8b1"
         }
@@ -7398,7 +7398,7 @@
       "accountId": "6ae161de384955d3b3ff194b",
       "accountUsername": "Akbarholturaev",
       "zernioPostId": "6b1a33e9d2689e8aa2b8281c",
-      "platformPostId": null,
+      "platformPostId": "1159152280609531_122125419579319062",
       "status": "published",
       "videoSha256": "88a9ff02d396187887b22f161f82e3715020bdf15afd61e709462fa9bd595b96",
       "approvedVideoSha256": "88a9ff02d396187887b22f161f82e3715020bdf15afd61e709462fa9bd595b96",
@@ -7433,8 +7433,8 @@
         "sourceCommit": "7d13b5610787b452fc38d69c31a6627b581ea7dc",
         "lastReadback": {
           "provider": "Zernio",
-          "endpoint": "Zernio GET /v1/posts/{id}",
-          "verifiedAt": "2026-12-14T00:58:20.073Z",
+          "endpoint": "Zernio GET /v1/posts/{id}; get_post_analytics by exact Zernio ID; accounts_get_account_posts exact account, platform and analytics permalink",
+          "verifiedAt": "2026-12-17T00:08:56.670Z",
           "accountId": "6ae161de384955d3b3ff194b",
           "zernioPostId": "6b1a33e9d2689e8aa2b8281c"
         }
