@@ -58,10 +58,11 @@
         "headline": "Учебник: 你好",
         "caption": false,
         "stage": {
-          "type": "hanzi",
-          "text": "你好",
-          "pinyin": "nǐ hǎo",
-          "meaning": "привет"
+          "type": "book",
+          "chars": [
+            "你",
+            "好"
+          ]
         }
       },
       {
@@ -70,8 +71,27 @@
         "headline": "На улице речь другая",
         "caption": false,
         "stage": {
-          "type": "object",
-          "kind": "shop"
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "吃了吗？",
+              "pinyin": "chī le ma",
+              "sub": "ты уже поел?"
+            }
+          ],
+          "count": 0
         }
       },
       {
@@ -95,6 +115,20 @@
         },
         "steps": [
           {
+            "cue": "соседями",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "коллегами",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "приветствие",
             "set": {
               "count": 1
@@ -116,6 +150,20 @@
         },
         "steps": [
           {
+            "cue": "растеряться",
+            "set": {
+              "state": "confused"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "обедать",
+            "set": {
+              "state": "confused"
+            },
+            "sfx": "pop"
+          },
+          {
             "cue": "здоровается",
             "set": {
               "state": "correct"
@@ -132,34 +180,41 @@
         "headline": "Живые фразы на прощание",
         "caption": false,
         "stage": {
-          "type": "chat",
-          "messages": [
-            {
-              "side": "left",
-              "cast": "panda",
-              "mood": "talk",
-              "text": "拜拜",
-              "pinyin": "bàibài",
-              "sub": "пока"
-            },
-            {
-              "side": "right",
-              "cast": "dragon",
-              "mood": "talk",
-              "text": "慢走",
-              "pinyin": "mànzǒu",
-              "sub": "счастливого пути"
-            }
-          ],
-          "count": 2
+          "type": "book",
+          "chars": [
+            "拜",
+            "慢",
+            "走"
+          ]
         },
         "steps": [
           {
-            "cue": "慢走",
+            "cue": "учебникового",
             "set": {
-              "count": 2
+              "state": "confused"
             },
             "sfx": "pop"
+          },
+          {
+            "cue": "прощания",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          },
+          {
+            "cue": "拜拜",
+            "set": {
+              "state": "confused"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "慢走",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
           }
         ]
       },
@@ -173,7 +228,23 @@
           "text": "没事",
           "pinyin": "méishì",
           "meaning": "ничего страшного"
-        }
+        },
+        "steps": [
+          {
+            "cue": "вежливых",
+            "set": {
+              "state": "confused"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "короткое",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "chime"
+          }
+        ]
       },
       {
         "cue": "Если держаться",
@@ -189,7 +260,23 @@
             "说"
           ],
           "state": "confused"
-        }
+        },
+        "steps": [
+          {
+            "cue": "книжные",
+            "set": {
+              "state": "confused"
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "быстрым",
+            "set": {
+              "state": "confused"
+            },
+            "sfx": "pop"
+          }
+        ]
       },
       {
         "cue": "Поэтому",
@@ -197,17 +284,76 @@
         "headline": "Слушай живые разговоры",
         "caption": false,
         "stage": {
-          "type": "phone"
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "rabbit",
+              "slot": "staff",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "menu",
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "没事",
+              "pinyin": "méishì",
+              "sub": "ничего страшного"
+            },
+            {
+              "by": "staff",
+              "text": "慢走",
+              "pinyin": "mànzǒu",
+              "sub": "счастливого пути"
+            }
+          ],
+          "count": 0
         },
         "steps": [
           {
-            "cue": "переписке",
+            "cue": "кафе",
             "set": {
-              "state": "correct"
+              "count": 1
             },
             "sfx": "pop"
+          },
+          {
+            "cue": "видео",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
           }
         ]
+      },
+      {
+        "cue": "переписке",
+        "mood": "green",
+        "headline": "Слушай и в переписке",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "没事",
+              "pinyin": "méishì",
+              "sub": "ничего страшного"
+            }
+          ],
+          "count": 1
+        }
       },
       {
         "cue": "и отмечай",
