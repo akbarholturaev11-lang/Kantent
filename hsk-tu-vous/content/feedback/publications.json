@@ -3682,8 +3682,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "11310c37044e268e29d39902",
-        "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0"
-      }
+        "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "get_post",
+          "verifiedAt": "2026-12-19T00:08:51.727Z",
+          "accountId": "6ac96e053f8f4ffc10b0655f",
+          "zernioPostId": "6b16f1934a19d0f039a8f19d"
+        }
+      },
+      "platformPostUrl": "https://www.youtube.com/watch?v=TM7xBkwtA4I"
     },
     {
       "content": {
@@ -3723,8 +3731,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "eeb191c0ba3b9efc54130462",
-        "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0"
-      }
+        "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "get_post",
+          "verifiedAt": "2026-12-19T00:08:51.728Z",
+          "accountId": "6a411e989d9472faae10a430",
+          "zernioPostId": "6b16f40ef65091ec8c8faff8"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DgqBbWHiHEH/"
     },
     {
       "content": {
@@ -3764,8 +3780,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "6c2439be53d9de1cdfa9d70a",
-        "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0"
-      }
+        "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "get_post",
+          "verifiedAt": "2026-12-19T00:08:51.728Z",
+          "accountId": "6ac96e053f8f4ffc10b0655f",
+          "zernioPostId": "6b16f4ba721ea25d62916678"
+        }
+      },
+      "platformPostUrl": "https://www.youtube.com/watch?v=ZxQtX4EFhVU"
     },
     {
       "content": {
@@ -3846,8 +3870,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "48f4b33d30bf8caaa1e10ddb",
-        "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0"
-      }
+        "sourceCommit": "76d0233d4118bfb6e2da9bfbc168fee44547d8d0",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "get_post",
+          "verifiedAt": "2026-12-19T00:08:51.728Z",
+          "accountId": "6ae0f16205fd6f5357f8503d",
+          "zernioPostId": "6b16f6e0b53e4b2f16cddb45"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DgqCyyWzx9k/"
     },
     {
       "content": {
@@ -3938,8 +3970,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "57b8ec96da68a6f30a195e9f",
-        "sourceCommit": "9d1fc9b7f424b8642161cbeaf07fb6bc6a6b28d2"
-      }
+        "sourceCommit": "9d1fc9b7f424b8642161cbeaf07fb6bc6a6b28d2",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "get_post",
+          "verifiedAt": "2026-12-19T00:08:51.728Z",
+          "accountId": "6a411e989d9472faae10a430",
+          "zernioPostId": "6b16fcf2810195e457428a08"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DgqFwrBBtWX/"
     },
     {
       "content": {
