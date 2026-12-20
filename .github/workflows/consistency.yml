@@ -56,7 +56,7 @@ jobs:
           node --check scripts/live-event-render.mjs
           node --check scripts/live-event-check.mjs
           node --check scripts/live-event-scenes.mjs
-          node --test scripts/live-event-plan.test.mjs scripts/live-event-render.test.mjs scripts/live-event-scenes.test.mjs scripts/video-cover.test.mjs scripts/series-no-cta.test.mjs
+          node --test scripts/live-event-plan.test.mjs scripts/live-event-render.test.mjs scripts/live-event-scenes.test.mjs scripts/video-cover.test.mjs scripts/series-no-cta.test.mjs scripts/tone-contrast-claims.test.mjs
       - name: Ensure SFX subprocess failures persist a non-stuck render status
         run: |
           node --check scripts/render-episode.mjs
