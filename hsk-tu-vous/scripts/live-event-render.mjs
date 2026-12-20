@@ -1,3 +1,4 @@
+import {assertToneContrastClaims, toneContrastClaimErrors} from "./tone-contrast-claims.mjs";
 /**
  * Node side of live-event motion (content/EDITING_SPEC.md#live-event-motion,
  * owner-approved 2026-12-07). Every production render path and the pre-voice
@@ -152,6 +153,7 @@ export async function assertLiveEventScenes(episode, plan, options = {}) {
 /** Early render gate: an active episode cannot start rendering without a current track that passes the scene gate. */
 export async function assertLiveEventTrackReady(episode, options = {}) {
   if (!liveEventActive(episode, options.policy ?? LIVE_POLICY)) return null;
+  assertToneContrastClaims(episode);
   const plan = await requireLiveEventTrack(episode, {...options, ctaCopies: options.ctaCopies ?? await liveCtaCopies(episode, options)});
   await assertLiveEventScenes(episode, plan, options);
   return plan;
@@ -266,6 +268,10 @@ ${coverCastRule}
 /** Production preflight, run BEFORE paid voice. */
 export async function liveEventPreflight(episode, {root = PROJECT_ROOT, policy = LIVE_POLICY} = {}) {
   if (!liveEventActive(episode, policy)) return {required: false, ready: true};
+  const toneErrors = toneContrastClaimErrors(episode);
+  if (toneErrors.length)
+    return {required: true, ready: false, stage: "tone-contrast-mismatch", missing: toneErrors,
+      nextAgentAction: "Verify the dictionary tone patterns and correct the localized source claims before voice/render."};
   const ctaCopies = await liveCtaCopies(episode, {root});
   const plan = await readLiveEventTrack(episode, root);
   const errors = liveEventTrackErrors(episode, plan, policy, {ctaCopies});

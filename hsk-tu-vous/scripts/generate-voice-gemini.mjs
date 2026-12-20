@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import {assertToneContrastClaims} from "./tone-contrast-claims.mjs";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -1839,6 +1840,7 @@ if (episode.id !== EPISODE_ID) {
   throw new Error("Review episode ID does not match the requested episode.");
 }
 validateEpisode(episode);
+assertToneContrastClaims(episode);
 const visualSystem = await readJson(path.join(PROJECT_ROOT, "content", "visual-system.json"));
 if(episode.kind==="expert"&&voiceProfile.scope==="expert") {
   // Source/shot contract was validated by getEpisode and validateEpisode. No CTA cache or registration.

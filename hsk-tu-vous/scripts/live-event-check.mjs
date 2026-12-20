@@ -17,6 +17,7 @@ import path from "node:path";
 import {withLanguage, requireLanguage} from "./language-context.mjs";
 import {getEpisode, getCalendarItem, getPlannedEpisode, reviewDir, readJson, FPS, PROJECT_ROOT} from "./lib.mjs";
 import {buildCaptionSections} from "./caption-utils.mjs";
+import {assertToneContrastClaims} from "./tone-contrast-claims.mjs";
 import {liveEventScenes, liveEventRenderProps, liveEventTrackErrors, readLiveEventTrack, liveEventTrackPath} from "./live-event-render.mjs";
 
 const args = process.argv.slice(2);
@@ -41,6 +42,7 @@ async function loadCheckEpisode() {
 
 async function check() {
   const episode = await loadCheckEpisode();
+  assertToneContrastClaims(episode);
   const plan = await readLiveEventTrack(episode);
   const errors = liveEventTrackErrors(episode, plan);
   if (errors.length) {

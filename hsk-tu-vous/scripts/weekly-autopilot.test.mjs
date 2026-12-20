@@ -163,7 +163,7 @@ test("active shared weekly lesson uses one MP4 and two exact approval targets; n
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
 
-test("weekPlan surfaces independent RU/TG readiness, STT routing, live-event cover and 4th-format preview-required policy",()=>{
+test("weekPlan reports Expert policy and readiness without authorizing publication",()=>{
  const plan=weekPlan({weekStart:"2026-12-07",now:new Date("2026-12-07T00:00:00Z")});
  assert.equal(plan.independentLanguages,true);
  assert.equal(plan.stt.tg,"gemini");
@@ -176,7 +176,8 @@ test("weekPlan surfaces independent RU/TG readiness, STT routing, live-event cov
  assert.equal(mon.languages.tg.liveEvents.trackAuthored,true);
  assert.equal(mon.languages.tg.liveEvents.coverAuthored,true);
  assert.equal(plan.fourthFormat.contentType,"expert");
- assert.equal(plan.fourthFormat.approvalMode,"preview-required");
+ assert.equal(plan.fourthFormat.approvalMode,"owner-standing-approval-2026-12-19");
+ assert.equal(plan.expert?.publicationAuthorized,false,"standing policy metadata does not authorize an individual post");
  assert.equal(plan.fourthFormat.ru.active,true);
  assert.equal(plan.fourthFormat.ru.liveEventAuthored,true);
  assert.equal(plan.fourthFormat.ru.coverAuthored,true);
