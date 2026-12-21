@@ -63,6 +63,7 @@ Har test uchun quyidagilar ko'rinadi:
 | 1 | `lesson-opening-v1` | dars | Challenge → Answer → Practice | Mistake → Correction → Practice | **arxiv (stopped)**, 2026-11-30 dan yangi darsga qo‘llanmaydi |
 | 2 | `ad-brand-demo-v1` | reklama | hozirgi reklama uslubi | birinchi 2 soniyada brend + haqiqiy mahsulot demosi | navbatda (egasining alohida qarori; Discovery o'tishi avtomatik boshlamaydi) |
 | 3 | `serial-micro-drama-v1` | serial | hozirgi ikki qismli hikoya | Micro-Drama: takrorlanuvchi qahramon, davom etuvchi hikoya; har qism o'zi dars beradi | navbatda (2-testdan keyin) |
+| 4 | `lesson-visual-format-v1` | dars | hozirgi vizual (proMotion / live-event) | 2026-11-16 dan oldingi vizual, xuddi shu ssenariy, ovoz va CTA bilan | navbatda (egasining alohida qarori; B arm uchun render yo'li hali yo'q) |
 
 Ikkala dars armi ham to'liq foydali dars bo'ladi; faqat ochilish farq qiladi. Birinchi videolar:
 

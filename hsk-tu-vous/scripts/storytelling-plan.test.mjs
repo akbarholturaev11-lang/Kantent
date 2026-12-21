@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
-import { inspectStorytelling, validateStorytellingEpisode, readStorytellingPolicy } from "./storytelling-plan.mjs";
+import { inspectStorytelling, validateStorytellingEpisode, readStorytellingPolicy, validateCharacterDrama, characterDramaApplies } from "./storytelling-plan.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const getEpisode = id => JSON.parse(fs.readFileSync(path.join(root, "content", "episodes", id + ".json"), "utf8"));
@@ -28,7 +28,9 @@ test("policy is read from the sole creative format registry", () => {
   const p = readStorytellingPolicy();
   assert.equal(p.schemaVersion, 1);
   assert.equal(p.maxRehooks, 2);
-  assert.equal(p.firstPayoffLatestRatio, .3);
+  assert.equal(p.firstPayoffLatestRatio, .85);
+  assert.equal(p.characterDrama.effectiveFromDate, "2026-12-28");
+  assert.equal(p.characterDrama.firstPayoffEarliestRatio, undefined);
 });
 
 test("all existing dated lessons remain valid with no storytelling metadata", () => {
@@ -98,10 +100,13 @@ test("overlapping open loops and recycled opening cues are refused", () => {
   assert.match(validateStorytellingEpisode(e).join(" "), /resolve the previous reHook|order must be/);
 });
 
-test("first payoff cannot start after first 30% of lesson", () => {
+test("first payoff cannot start after the latest-payoff boundary", () => {
   const e = annotated();
+  e.storytelling.pattern = "direct"; e.storytelling.reHooks = [];
   e.storytelling.firstPayoff = { sceneId: "order", cueText: "Можно сказать: 我要两杯茶。" };
-  assert.match(validateStorytellingEpisode(e).join(" "), /early-payoff/);
+  assert.deepEqual(validateStorytellingEpisode(e), []);
+  e.storytelling.firstPayoff = { sceneId: "recap", cueText: "Две чашки — 两杯茶." };
+  assert.match(validateStorytellingEpisode(e, {...readStorytellingPolicy(), firstPayoffLatestRatio: .5}).join(" "), /latest-payoff/);
 });
 
 test("read-only advisor does not mutate narration, scenes, CTA, or source JSON", () => {
@@ -183,3 +188,64 @@ test("strict new-draft CLI reports missing authoring decisions without rewriting
   assert.ok(JSON.parse(result.stdout).authoringGaps.length > 0);
   assert.equal(fs.readFileSync(file,"utf8"),before);
 });
+
+const drama = () => ({
+  id: "panda-tea-drama-20261228", date: "2026-12-28",
+  scenes: [
+    {id:"hook",kind:"hook",durationSec:8,narration:"Панда попросила две чашки чая, а официант принёс двадцать!"},
+    {id:"fix",kind:"vocabulary",durationSec:7,narration:"Ван лаоши: перед 杯 говорят 两. 两杯茶 — две чашки чая."},
+    {id:"use",kind:"example",durationSec:8,narration:"Панда снова: 我要两杯茶。 Официант кивает и несёт две."},
+    {id:"ask",kind:"context",durationSec:6,narration:"А как попросить три чашки? Напишите по-китайски в комментариях."},
+    {id:"cta",kind:"cta",durationSec:4,narration:"Учите в HSK AI."}
+  ],
+  storytelling: {schemaVersion:1, pattern:"direct", cast:["panda","monkey","crane"],
+    situation:{setting:"Кафе в Китае",learnerGoal:"Заказать две чашки чая",obstacle:"Официант путает 二 и 两"},
+    selectionReason:"Один конфликт в кафе и один ответ после него, без второго вопроса.",
+    firstPayoff:{sceneId:"fix",cueText:"перед 杯 говорят 两"}, reHooks:[]}
+});
+
+test("character drama applies only to dated lessons from the effective date", () => {
+  const p = readStorytellingPolicy();
+  assert.equal(characterDramaApplies(drama(), p), true);
+  assert.equal(characterDramaApplies({...drama(), date:"2026-12-27"}, p), false);
+  assert.equal(characterDramaApplies({...drama(), kind:"expert"}, p), false);
+  assert.equal(characterDramaApplies({...drama(), kind:"advertisement"}, p), false);
+});
+
+test("a conflict-first cast lesson with a later answer passes", () => {
+  assert.deepEqual(validateStorytellingEpisode(drama()), []);
+});
+
+test("character drama allows the character's Chinese line and its answer in the opening", () => {
+  // Own data 2026-12-21: the 2026-10-12 answer-first lesson reached 24,991 Instagram views.
+  const e = drama();
+  e.scenes[0].narration = "Панда кричит официанту: 我要两杯茶！ А он несёт двадцать чашек.";
+  e.storytelling.firstPayoff = {sceneId:"hook",cueText:"我要两杯茶"};
+  assert.deepEqual(validateCharacterDrama(e, readStorytellingPolicy(), ["panda","monkey","crane"]), []);
+});
+
+test("first-sentence word count ignores dashes and punctuation-only tokens", () => {
+  const e = drama();
+  e.scenes[0].narration = "Панда хотел заказать пельмени в кафе в Пекине — и на весь зал крикнул: «我要睡觉！»";
+  assert.deepEqual(validateCharacterDrama(e, readStorytellingPolicy(), ["panda","monkey","crane"]), []);
+});
+
+test("character drama rejects lesson-first and part-number openings", () => {
+  for (const opening of ["Правило: перед 杯 ставится 两.", "Конец 1-й части. Панда в кафе.", "HSK AI покажет, как заказать чай.", "Во второй части панда снова в кафе."]) {
+    const e = drama(); e.scenes[0].narration = opening;
+    assert.match(validateStorytellingEpisode(e).join(" "), /banned lesson-first pattern/, opening);
+  }
+  const e = drama();
+  e.scenes[0].narration = "Панда пришла в маленькое кафе возле вокзала и очень долго выбирала самый вкусный зелёный чай в меню.";
+  assert.match(validateStorytellingEpisode(e).join(" "), /first spoken sentence has/);
+});
+
+test("character drama requires a cast from the HSK AI characters only", () => {
+  let e = drama(); delete e.storytelling.cast;
+  assert.match(validateStorytellingEpisode(e).join(" "), /storytelling.cast must list/);
+  e = drama(); e.storytelling.cast = ["panda", "teacher-wang"];
+  assert.match(validateStorytellingEpisode(e).join(" "), /'teacher-wang' is not in/);
+  e = drama(); delete e.storytelling;
+  assert.match(validateStorytellingEpisode(e).join(" "), /annotation is required/);
+});
+

@@ -56,7 +56,7 @@
       "hookFormats": [
         "question"
       ],
-      "concept": "Present one credible question with visible answer options in the first second. Reveal the answer early and explain why.",
+      "concept": "Present one credible question a character faces, with visible answer options in the first second. Let the viewer guess while the character struggles; reveal the answer after the guess window and explain why.",
       "beats": [
         {
           "fromSec": 0,
@@ -202,10 +202,32 @@
           }
         ],
         "selection": "Before drafting the Saturday/Sunday pair, pitch three genuinely different loglines, with the ending and payoff known. Select the strongest specific premise with an unresolved outcome the audience cares about; use verified comparable serial results and public examples where available, not a score. Prefer an untried family when evidence is missing. Reuse a proven structure with a different story; no copied plot, fake metric, obligatory duration or new scheduler.",
-        "beats": "Part 1 starts in action: show the concrete conflict immediately, give the Chinese answer early, let the characters make progress, then end on a specific new event/choice/question with stakes. Part 2 opens on the exact unresolved event, reveals its consequence without a long recap, escalates or reverses naturally, then resolves the full story and its own Chinese point. Teach through character decisions and dialogue; not a lecture with a teaser appended.",
+        "beats": "Part 1 starts in action: show the concrete conflict immediately, let the character fail or misunderstand first, then the Chinese phrase turns the situation, then end on a specific new event/choice/question with stakes. Part 2 opens on the exact unresolved event, reveals its consequence without a long recap, escalates or reverses naturally, then resolves the full story and its own Chinese point. Teach through character decisions and dialogue; not a lecture with a teaser appended.",
         "editorialCheck": "Before registration, read both scripts without the instructional explanation: is the story still interesting? Would the viewer want to know the outcome rather than merely learn tomorrow's word? Is there a genuine change in the situation? Is the final reveal worth waiting for? Revise weak pitches before voice/art; no fabricated quality score or claim of measured virality.",
         "measurement": "Evaluate the complete pair, not isolated Hook views. Primary: actual provider-reported follows per 1000 views on part 1, plus post-attributed profile visits only if available. Supporting: matching-age continuation view ratio, part 1 ending retention if available, part 2 opening retention, absolute reach. Ratio is not individual viewer return. Compare same language/platform/account; keep 3,000-view lesson rule separate."
       }
+    },
+    "characterDrama": {
+      "effectiveFromDate": "2026-12-28",
+      "ownerDecision": "Owner 2026-12-21: no real person will ever appear on camera; an existing character can. The fix must change the whole script system, not only a few scripts, so that lesson-first scripts that give the answer in the opening cannot return.",
+      "appliesTo": "Every new or deliberately revised, unapproved and unvoiced lesson and series part dated on or after effectiveFromDate, in every configured language. Advertisements keep promoPolicy; Expert keeps expertPolicy. Approved, voiced or published episodes are unchanged.",
+      "cast": "Only characters in content/characters/hsk-ai-characters.json. Never a real or drawn human and never a new mascot. Roles: panda = the learner (я) who wants something and makes the mistake; monkey = the local in the dialogue (driver, seller, waiter, neighbour, classmate); crane = the strict teacher who gives the correct phrase; rabbit = the phone translator that misleads, or a warning; dragon = the win. List the characters on screen in storytelling.cast.",
+      "hook": "The first 2 seconds show a cast character inside an event: a conflict, a mistake with a visible consequence, a shock line, or a bold claim that contradicts what the viewer expects. Chinese may already be heard in the opening as the character's attempt or the phrase in action. The opening never starts with a grammar term or rule explanation, never with HSK AI, and never with a part number or recap.",
+      "beats": "conflict -> the character's wrong attempt -> an unexpected reaction -> the correct phrase (Hanzi + pinyin + meaning) resolves the dramatic question -> the character uses it and wins, or a specific new problem opens -> one closing question the viewer answers in Chinese in the comments.",
+      "payoff": "The promised Chinese answer is always delivered completely inside the same video, before the CTA. It may come in the opening when it is the character's own line in the event. Never withhold it to force a follow.",
+      "seriesParts": "Every part, including part 2, opens with its own conflict hook; 'Конец 1-й части', 'часть 2' or a recap is never the opening line.",
+      "openingScene": {
+        "maxFirstSentenceWords": 14,
+        "bannedPatterns": [
+          "^\\s*(?:конец|часть|қисми|qism)\\s*\\d",
+          "^\\s*\\d+\\s*[-–—]?\\s*(?:я|й)?\\s*(?:часть|қисм|qism)",
+          "(?:в|во)\\s+(?:первой|второй)\\s+части",
+          "^\\s*hsk\\s*ai\\b",
+          "стоит\\s+перед|ставится\\s+перед|грамматик|правило|қоида|грамматика|qoida|grammatika"
+        ]
+      },
+      "measurement": "Judge each content type by its contentGoals metric. Discovery also counts an Instagram reading whose skip rate is at or above hook-lab.json#policy.discoveryPilot.maximumSkipRatePercent as a miss, so a format that loses viewers in the first seconds leaves the rotation after its existing two attempts. The skip rise that starts with proMotion (2026-11-16) is a visual-format question, not a hook rule: test it as its own experiment with the same script in two visual versions before changing visual-system.json.",
+      "evidence": "Checked 2026-12-21 against own Instagram data (Zernio): the 2026-10-12 lesson that opened with the answer reached 24,991 views at 43% skip, so answer placement is not banned. Lesson openings with a grammar term or a part number (2026-11-27 '正在 до 看 или после?', 2026-12-07 and 2026-12-15 part openings) had 70-83% skip. Within the same Expert format, bold-claim openings (2026-12-11, 2026-12-20: 2,455 and 1,919 views) beat pain-question openings (2026-12-12 to 2026-12-15: 224-318 views). Median Instagram reel skip moved from about 53% before 2026-11-16 to about 69% after it, while hook wording stayed similar, so the visual format is tested separately (see measurement)."
     },
     "allowedPatterns": [
       "direct",
@@ -213,14 +235,14 @@
       "layered"
     ],
     "maxRehooks": 2,
-    "firstPayoffLatestRatio": 0.3,
+    "firstPayoffLatestRatio": 0.85,
     "durationHintsSec": {
       "shortMax": 20,
       "standardMax": 35
     },
     "rolePolicy": {
-      "direct": "Give an early truthful answer and finish with useful context or recall. No invented suspense.",
-      "singleRehook": "After an early answer, pose one genuinely different problem and resolve it later in the existing teaching narration.",
+      "direct": "Open on the conflict or event, deliver one complete truthful answer in the same video, and finish with useful context or recall. No invented suspense.",
+      "singleRehook": "After the first answer, pose one genuinely different problem and resolve it later in the existing teaching narration.",
       "layered": "For a genuinely more complex teaching point, exactly two distinct source-supported later questions, each resolved before opening the next or finishing the lesson. Length alone is not a reason to add them."
     },
     "validationNotes": [
@@ -274,7 +296,7 @@
         "goal": "direct-acquisition",
         "summary": "Bring the viewer straight into HSK AI and make them a user.",
         "viewerAction": "Act now: use the one currently authorized language/platform lesson CTA resolved from the selected language's CTA lab. New Instagram/Facebook lessons use the enabled common keyword/private-message route with exact-account delivery evidence; never infer delivery on another account. YouTube retains the profile-link offer, TikTok and RU Threads retain their distinct approved routes.",
-        "authoring": "For new unvoiced drafts, target a concrete problem faced by students already in China or preparing to arrive within a year (campus, shopping, transport, study or conversation). Open with the actual difficulty, deliver the promised answer early and completely, show a correct example and an independent practice task. Use verified learning sources and existing Hook Lab Discovery, 3,000-view threshold and retest rules; never guarantee fluency or invent results. The teaching body stays CTA-free and hands off to the existing platform-specific lesson CTA. Only claim HSK comment-to-DM on the independently verified account; keep the authorized route elsewhere.",
+        "authoring": "For new unvoiced drafts, target a concrete problem faced by students already in China or preparing to arrive within a year (campus, shopping, transport, study or conversation). Follow storytellingPolicy.characterDrama: open on a cast character already in the actual difficulty (the character's Chinese line may be heard there), deliver the promised answer completely in the same video, show a correct example and end on a question the viewer answers in Chinese. Use verified learning sources and existing Hook Lab Discovery, 3,000-view threshold and retest rules; never guarantee fluency or invent results. The teaching body stays CTA-free and hands off to the existing platform-specific lesson CTA. Only claim HSK comment-to-DM on the independently verified account; keep the authorized route elsewhere.",
         "closing": "Resolve the authorized lesson ending from the selected language's active CTA lab and platform variant. New Instagram/Facebook lessons share the enabled Instagram reviewVariant creative, voice, cues and exact MP4, with independent account/CTA/post approval records. YouTube retains its existing offer; TikTok retains its universal AI-install-help ending. RU Threads uses its authorized post-text-link ending and the actual post URL from its active variant. No TJ Threads route. Never substitute the internal profile-link base for an enabled private-message destination.",
         "primaryMetric": "commentsPer1000Views",
         "primaryMetricNote": "Comments per 1000 views are a descriptive lesson engagement proxy, not acquisition. Evaluate the exact CTA version with its existing immutable registered metric: historical profile-link requests remain distinct from HSK keyword commenters. TikTok and RU Threads do not request keyword comments; their link/installation results remain unmeasured unless separately verified under existing evidence. No inferred conversion or advanced attribution requirement (M4 deferred). Business acquisition remains separate from the weekly lesson Discovery view threshold.",
@@ -309,7 +331,7 @@
         "goal": "audience-growth",
         "summary": "Grow followers/subscribers on each social account.",
         "viewerAction": "Watch to the open question and come back for the next part; the post description names the part that ended. No spoken or shown CTA (owner 2026-12-07).",
-        "authoring": "Follow storytellingPolicy.seriesPartPolicy and narrativeDiscovery: begin with a concrete event, character goal and consequence; show progress, a truthful next-part question and earned resolution in the registered pair. Deliver the promised Chinese answer early and completely and a practical example in each part. From 2026-12-07 a part ends on the story's open question with no CTA on any platform (cta-lab.json contentTypeEndings.seriesPart); never manufacture intrigue by withholding the answer.",
+        "authoring": "Follow storytellingPolicy.seriesPartPolicy and narrativeDiscovery: begin with a concrete event, character goal and consequence; show progress, a truthful next-part question and earned resolution in the registered pair. Each part opens with its own cast conflict (storytellingPolicy.characterDrama) and delivers the promised Chinese answer completely inside that part, with a practical example. From 2026-12-07 a part ends on the story's open question with no CTA on any platform (cta-lab.json contentTypeEndings.seriesPart); never manufacture intrigue by withholding the answer.",
         "closing": "Owner rule 2026-12-07: a serial part dated from 2026-12-07 ends on the story's open question and has no CTA on any platform (Instagram, YouTube, Facebook, TikTok, Threads); the post description starts with the selected language's contentTypeEndings.seriesPart.postDescriptionFirstLine for that part (RU «Конец N-й части», TG «Охири қисми N»). Earlier parts keep their registered follow/TikTok endings.",
         "primaryMetric": "followsPer1000Views",
         "primaryMetricNote": "Uses the provider-reported follows from the post (observation metrics.follows) when available; otherwise partContinuationRatio = next-part views / previous-part views on the same account, language and fixed window, reported as descriptive only.",
@@ -328,12 +350,12 @@
     {
       "id": "real-life-conflict",
       "hookFormat": "scenario",
-      "brief": "Open with a concrete immediate misunderstanding in China; show the consequence and a useful verified phrase quickly."
+      "brief": "Open with a character already inside a concrete misunderstanding in China; show the consequence first, then the useful verified phrase resolves it."
     },
     {
       "id": "common-mistake",
       "hookFormat": "contrast",
-      "brief": "Show a genuinely common error as wrong, correct it immediately and demonstrate one useful example."
+      "brief": "A character makes a genuinely common error and gets an unexpected reaction; the error is clearly marked wrong, then corrected and demonstrated with one useful example."
     },
     {
       "id": "textbook-vs-reality",
@@ -348,7 +370,7 @@
     {
       "id": "quick-challenge",
       "hookFormat": "question",
-      "brief": "An immediately answerable learner challenge; reveal and explain promptly, without artificial suspense."
+      "brief": "An immediately answerable challenge the character faces; give the viewer a short guess window, then reveal and explain, without artificial suspense."
     },
     {
       "id": "unexpected-fact",
@@ -371,8 +393,7 @@
       "brief": "Start with a short natural Mandarin utterance, let the viewer identify its meaning, then explain and practice."
     }
   ],
-  "discoveryFamiliesNote": "Editorial hypotheses, not verified winners. Weekly allocation and real threshold results use Hook Lab Discovery; legacy four-format storyboard remains a compatibility/advisory path."
-,
+  "discoveryFamiliesNote": "Editorial hypotheses, not verified winners. Weekly allocation and real threshold results use Hook Lab Discovery; legacy four-format storyboard remains a compatibility/advisory path.",
   "expertPolicy": {
     "schemaVersion": 1,
     "contentType": "expert",

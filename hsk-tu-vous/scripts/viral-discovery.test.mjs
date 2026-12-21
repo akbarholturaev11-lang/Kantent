@@ -134,3 +134,16 @@ test('one mature miss with an unavailable platform permits the second attempt bu
  const second=run([...one,...two],[observation(one[0],100),observation(two[0],150)]).families[0];
  assert.equal(second.nextAction,'await-existing-attempt');assert.notEqual(second.state,'retired');
 });
+test('instagram reading above the skip limit is a miss even past the view threshold',()=>{
+ const obs=one.map(p=>{const o=observation(p,5000);o.metrics.skipRatePercent=p.platform==='instagram'?70:null;return o;});
+ const x=evaluateDiscovery({publications:one,observations:obs,destinations,
+  policy:{minimumViews:3000,minimumAgeHours:72,maximumSkipRatePercent:65},asOf:new Date('2026-11-10T00:00:00Z')});
+ assert.equal(x.maximumSkipRatePercent,65);
+ const a=x.families[0].attempts[0];
+ assert.equal(a.platforms.instagram.status,'miss');assert.equal(a.platforms.youtube.status,'hit');
+ const low=one.map(p=>{const o=observation(p,5000);o.metrics.skipRatePercent=40;return o;});
+ const y=evaluateDiscovery({publications:one,observations:low,destinations,
+  policy:{minimumViews:3000,minimumAgeHours:72,maximumSkipRatePercent:65},asOf:new Date('2026-11-10T00:00:00Z')});
+ assert.equal(y.families[0].attempts[0].platforms.instagram.status,'hit');
+ assert.equal(run(one,obs).families[0].attempts[0].platforms.instagram.status,'hit');
+});

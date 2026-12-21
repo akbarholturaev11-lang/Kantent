@@ -49,8 +49,20 @@
     }
   ],
   "readbacks": [],
-  "ownerCorrections": [],
-  "revision": 1,
+  "ownerCorrections": [
+    {
+      "id": "hook-correction-0004",
+      "createdAt": "2026-12-21T14:17:23.000Z",
+      "source": "owner-correction",
+      "scope": {
+        "type": "series"
+      },
+      "ownerWording": "Lekin nega men bilgan relsda uchratadigon videolarda daxuya prasmotr bor ? yiban sen AI blanligidamas videoni senariy va hook kidan qidirishing kerak edi. seni topkaning ros bulsada men chiqib video qilmayman mavjud persanaj chqiqarishimiz mumkin pajalusta lekin xaqiqiy odam yoq video qiladigon | Bir neshta senarini yozishblanmas btun bir sistemani shunga moslash kerak bulmasam kein yana shu eski 1tinga qimat senarilar paydo bulishi mumkin",
+      "rule": "Character-drama hooks (creative-formats.json#storytellingPolicy.characterDrama, from 2026-12-28): never a real person on camera; only the HSK AI cast from content/characters/hsk-ai-characters.json. Open in the first 2 seconds on a cast character inside an event: a conflict, a mistake with a visible consequence, a shock line or a bold claim. The character's Chinese line may be heard in the opening. The opening never starts with a grammar term or rule explanation, HSK AI or a part number. Deliver the promised Chinese answer completely inside the same video and close on one question the viewer answers in Chinese. Every series part opens with its own event hook. This supersedes the earlier 'deliver its answer early' wording: answer placement is free, the opening line is what is checked.",
+      "supersedes": []
+    }
+  ],
+  "revision": 2,
   "languageCode": "uz-UZ",
   "localization": {
     "source": "content/hook-lab.json",

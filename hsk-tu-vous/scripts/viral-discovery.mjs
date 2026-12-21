@@ -15,6 +15,9 @@ const same = (a,b) => a?.id===b?.id && a?.type===b?.type &&
 export function evaluateDiscovery({observations, publications, destinations, policy, asOf=new Date()}) {
   const cutoff=+asOf;
   const {minimumViews,minimumAgeHours}=policy;
+  // Owner 2026-12-21: an Instagram reading that loses this share of viewers in the
+  // first seconds is a miss even when it reaches the view threshold.
+  const maxSkip=Number.isFinite(policy.maximumSkipRatePercent)?policy.maximumSkipRatePercent:null;
   if(!Number.isFinite(cutoff)||!Number.isSafeInteger(minimumViews)||minimumViews<1||
       !Number.isFinite(minimumAgeHours)||minimumAgeHours<1) throw Error('Invalid discovery policy or cutoff');
   const expected = Object.fromEntries(Object.entries(destinations.videoDestinations).map(([lang,entry])=>
@@ -50,7 +53,7 @@ export function evaluateDiscovery({observations, publications, destinations, pol
     // A dashboard timestamp is a weaker proxy, never an exact post-age window.
     const measured=Number.isFinite(perPost)?Math.min(observed,perPost):Math.min(observed,synced);
     if(!Number.isFinite(measured)||measured>cutoff||measured<timestamp(p.publishedAt))continue;
-    const row={views:o.metrics.views,observedAt:o.observedAt,ageHours:(measured-timestamp(p.publishedAt))/HOUR,
+    const row={views:o.metrics.views,skipRatePercent:o.metrics.skipRatePercent??null,observedAt:o.observedAt,ageHours:(measured-timestamp(p.publishedAt))/HOUR,
       timestampKind:Number.isFinite(perPost)?'provider-post-update':'dashboard-or-sync-proxy',
       evidenceWindow:'lifetime',postUrl:o.postUrl??p.platformPostUrl??null};
     if(!matched.has(p))matched.set(p,[]);
@@ -78,7 +81,8 @@ export function evaluateDiscovery({observations, publications, destinations, pol
     if(timestamp(p.publishedAt)<timestamp(a.publishedAt))a.publishedAt=p.publishedAt;
     const readings=(matched.get(p)??[]).sort((a,b)=>timestamp(a.observedAt)-timestamp(b.observedAt));
     const first=readings.find(x=>x.ageHours>=minimumAgeHours)??null;
-    const laterHit=first&&readings.find(x=>x.ageHours>=minimumAgeHours&&x.views>=minimumViews);
+    const skipped=x=>maxSkip!==null&&p.platform==='instagram'&&x.skipRatePercent!=null&&x.skipRatePercent>=maxSkip;
+    const laterHit=first&&readings.find(x=>x.ageHours>=minimumAgeHours&&x.views>=minimumViews&&!skipped(x));
     const peak=readings.filter(x=>x.ageHours>=minimumAgeHours).sort((a,b)=>b.views-a.views||timestamp(a.observedAt)-timestamp(b.observedAt))[0]??null;
     a.platforms[p.platform]={status:!first?'pending':laterHit?'hit':'miss',first,hit:laterHit??null,peak};
   }
@@ -115,7 +119,7 @@ export function evaluateDiscovery({observations, publications, destinations, pol
   // Multiple snapshots of the same unlinked hit are a diagnostic, not trials.
   const unknown=new Map();
   for(const o of unattributed){const k=key(o.platform,o.accountId,o.platformPostId);if(!unknown.has(k)||timestamp(unknown.get(k).observedAt)<timestamp(o.observedAt))unknown.set(k,o);}
-  return {mode:'shadow-read-only',asOf:new Date(cutoff).toISOString(),minimumViews,minimumAgeHours,
+  return {mode:'shadow-read-only',asOf:new Date(cutoff).toISOString(),minimumViews,minimumAgeHours,maximumSkipRatePercent:maxSkip,
     families,unattributedHits:[...unknown.values()],publicationAuthorized:false,assignmentAuthorized:false};
 }
 
