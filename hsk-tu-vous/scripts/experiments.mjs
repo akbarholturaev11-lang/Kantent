@@ -284,7 +284,7 @@ export function reviewExperiments({ root = ROOT, asOf = new Date(), registry = r
   const experiments = registry.experiments.map((exp) => exp.status === "queued"
     ? { id: exp.id, status: exp.status, contentType: exp.contentType, goal: context.goals[exp.contentType]?.goal ?? null,
         variable: exp.variable, arms: exp.arms.map(({ id, role, name }) => ({ id, role, name })), startsAfter: exp.startsAfter ?? null,
-        recommendation: "queued", reason: `Starts after ${exp.startsAfter} is decided by the owner.` }
+        recommendation: "queued", reason: exp.startsAfter ? `Starts after ${exp.startsAfter} is decided by the owner.` : "Starts only on a separate owner decision." }
     : { ...experimentResults(registry, exp, { publications: pubs, observations: obs, goals: context.goals, thresholds: context.thresholds, asOf }),
         decision: exp.decision ?? null });
   for(const exp of experiments)if(exp.status==='stopped'){exp.recommendation='archived';exp.reason='Historical readout only; lesson discovery supersedes the A/B assignment. No promotion or new arm.';}

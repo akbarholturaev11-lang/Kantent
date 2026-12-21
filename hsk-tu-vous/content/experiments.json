@@ -225,6 +225,51 @@
       },
       "assignments": [],
       "decision": null
+    },
+    {
+      "id": "lesson-visual-format-v1",
+      "status": "queued",
+      "contentType": "lesson",
+      "unit": "video",
+      "variable": "lesson-visual-format",
+      "hypothesis": "Own Instagram data (Zernio, 2026-12-21): median reel skip was about 53% before 2026-11-16 and about 69% after the proMotion visual change, while hook wording stayed similar. If the visual format causes it, the same script rendered in the pre-2026-11-16 visual (B) loses fewer viewers in the first seconds than the current visual (A). Diagnostic metrics: Instagram reelsSkipRate (lower is better) and views at the same post age; the lesson goal metric from contentGoals is still reported.",
+      "arms": [
+        {
+          "id": "A",
+          "role": "control",
+          "name": "Current visual (proMotion / live-event motion)",
+          "steps": [
+            "same-script",
+            "current-visual"
+          ],
+          "scriptBrief": "Arm A (current style). The script follows the active Hook Lab and storytellingPolicy.characterDrama; render with the visual system active on the episode date."
+        },
+        {
+          "id": "B",
+          "role": "candidate",
+          "name": "Pre-2026-11-16 visual",
+          "steps": [
+            "same-script",
+            "pre-2026-11-16-visual"
+          ],
+          "scriptBrief": "Arm B (candidate). The exact same script, voice and CTA as arm A; only the visual changes to the lesson presentation used before visual-system.json#proMotion.effectiveFromDate (2026-11-16)."
+        }
+      ],
+      "rule": "Each test script is rendered in both visuals so the owner can compare them side by side. Which version is published follows balanced alternation; the other version stays a review render. Publishing either version still needs the owner's exact final-preview approval.",
+      "constants": [
+        "script and hook",
+        "voice profile",
+        "CTA",
+        "duration",
+        "publishing time slot",
+        "language and account"
+      ],
+      "assignment": {
+        "method": "balanced-alternation"
+      },
+      "assignments": [],
+      "decision": null,
+      "queueNote": "Added on the owner's yes on 2026-12-21. Queued for a separate owner decision to start. Before activation, arm B needs a production path: the current renderer applies live-event motion to every format dated from visual-system.json#liveEventMotion.effectiveFromDate, and scripts/render-live-event-comparison.mjs only makes review comparisons."
     }
   ],
   "linkedTests": [
