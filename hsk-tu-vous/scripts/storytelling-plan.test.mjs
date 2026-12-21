@@ -30,7 +30,7 @@ test("policy is read from the sole creative format registry", () => {
   assert.equal(p.maxRehooks, 2);
   assert.equal(p.firstPayoffLatestRatio, .85);
   assert.equal(p.characterDrama.effectiveFromDate, "2026-12-28");
-  assert.equal(p.characterDrama.firstPayoffEarliestRatio, .2);
+  assert.equal(p.characterDrama.firstPayoffEarliestRatio, undefined);
 });
 
 test("all existing dated lessons remain valid with no storytelling metadata", () => {
@@ -216,13 +216,18 @@ test("a conflict-first cast lesson with a later answer passes", () => {
   assert.deepEqual(validateStorytellingEpisode(drama()), []);
 });
 
-test("character drama rejects an answer in the hook", () => {
+test("character drama allows the character's Chinese line and its answer in the opening", () => {
+  // Own data 2026-12-21: the 2026-10-12 answer-first lesson reached 24,991 Instagram views.
   const e = drama();
-  e.scenes[0].narration = "Две чашки чая? Перед 杯 говорят 两, а не 二.";
-  e.storytelling.firstPayoff = {sceneId:"hook",cueText:"Перед 杯 говорят 两"};
-  const errors = validateStorytellingEpisode(e).join(" ");
-  assert.match(errors, /cannot be in the opening scene/);
-  assert.match(errors, /already says the firstPayoff answer/);
+  e.scenes[0].narration = "Панда кричит официанту: 我要两杯茶！ А он несёт двадцать чашек.";
+  e.storytelling.firstPayoff = {sceneId:"hook",cueText:"我要两杯茶"};
+  assert.deepEqual(validateCharacterDrama(e, readStorytellingPolicy(), ["panda","monkey","crane"]), []);
+});
+
+test("first-sentence word count ignores dashes and punctuation-only tokens", () => {
+  const e = drama();
+  e.scenes[0].narration = "Панда хотел заказать пельмени в кафе в Пекине — и на весь зал крикнул: «我要睡觉！»";
+  assert.deepEqual(validateCharacterDrama(e, readStorytellingPolicy(), ["panda","monkey","crane"]), []);
 });
 
 test("character drama rejects lesson-first and part-number openings", () => {
@@ -244,7 +249,3 @@ test("character drama requires a cast from the HSK AI characters only", () => {
   assert.match(validateStorytellingEpisode(e).join(" "), /annotation is required/);
 });
 
-test("character drama rejects an answer before the conflict has played out", () => {
-  const e = drama(); e.scenes[0].durationSec = 3;
-  assert.match(validateCharacterDrama(e, readStorytellingPolicy(), ["panda","monkey","crane"]).join(" "), /before the conflict/);
-});

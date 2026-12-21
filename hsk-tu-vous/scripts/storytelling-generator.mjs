@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readStorytellingPolicy, inspectStorytelling, validateStorytellingEpisode } from "./storytelling-plan.mjs";
+import { readStorytellingPolicy, inspectStorytelling, validateStorytellingEpisode, characterDramaApplies } from "./storytelling-plan.mjs";
 import { validateMotionBeatNarration } from "./motion-design-plan.mjs";
 import { readLanguages } from "./language-context.mjs";
 
@@ -67,7 +67,10 @@ export function makeAdaptiveBrief(source, policy = readStorytellingPolicy()) {
       "Preserve every existing motionCues cueText verbatim and in order in its edited scene; do not change the cue plan.",
       `May reword only ${selected.name} narration in existing non-hook scenes; no new/deleted/reordered scenes. Return the matching languageCode.`,
       "Preserve each exact Chinese spoken example and learning fact; never invent a new Chinese teaching claim.",
-      "First real answer must be in the first 30 percent of the teaching video.",
+      `First real answer must start before ${Math.round(policy.firstPayoffLatestRatio * 100)} percent of the teaching video.`,
+      ...(characterDramaApplies(source, policy) ? [
+        "Character drama (storytellingPolicy.characterDrama): only the HSK AI cast in storytelling.cast, no humans; the opening line is an event, mistake or bold claim, never a grammar term, HSK AI or a part number."
+      ] : []),
       "An optional later rehook must be meaningfully distinct and resolved in a subsequent teaching scene.",
       "The output MUST reference exact verbatim firstPayoff, reHooks and payoffCueText in the proposed narration.",
       "No CTA or requests for comments, app downloads or external publication within lesson narration.",

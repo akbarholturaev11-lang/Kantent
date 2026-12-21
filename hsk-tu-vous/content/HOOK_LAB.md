@@ -19,7 +19,7 @@ Har ssenariy uchun quyidagilarni ishlating:
 
 - Birinchi soniyada vaziyat yoki tanlovni ko‘rsating; salomlashuv, logo, mavzu nomi va cho‘zilgan kirish bo‘lmasin.
 - Dars mavzusini real hayotdagi ishlatilishiga ulang: mini-dialog, keng tarqalgan xato, ikki shaklning sezilarli farqi yoki javobi tez ochiladigan sinov.
-- Tomoshabin uchun aniq natija va’da qiling. 2026-12-28 dan boshlab xitoycha javob konflikt ko‘rsatilgandan keyin, shu videoning o‘zida to‘liq beriladi (`storytellingPolicy.characterDrama`), so‘ng qaytarish yoki eslab aytish imkoni bo‘ladi. Bitta darsda bitta til fakti qoladi.
+- Tomoshabin uchun aniq natija va’da qiling. 2026-12-28 dan boshlab xitoycha javob shu videoning o‘zida to‘liq beriladi (`storytellingPolicy.characterDrama`); personajning xitoycha gapi boshida eshitilishi mumkin. So‘ng qaytarish yoki eslab aytish imkoni bo‘ladi. Bitta darsda bitta til fakti qoladi.
 - “Do‘stga yuborish/saqlash”ga arziydigan dars bo‘lsin: kundalik ibora, eslab qolishga yordam beradigan farq yoki takrorlab ko‘rish mumkin bo‘lgan qisqa challenge. Sun’iy engagement so‘ramang.
 - Haftadagi uch postda formatni mavzuga qarab aylantiring: vaziyat/dialog; “xato–to‘g‘ri” yoki textbook–real-life taqqoslash; tezkor tanlov/recall. Bu g‘oliblar ro‘yxati emas, sinash uchun gipotezalar.
 - Platformaga joylashdan oldin sarlavha va captionning birinchi qatorini qidiruvga mos yozing. TikTok’ning qidiruv takliflarini va Instagram/YouTube’dagi o‘z ko‘rsatkichlarini vaqt-vaqti bilan tekshiring. Trend audio faqat darsga mos va foydalanishga ruxsatli bo‘lsa ishlatiladi.
@@ -34,7 +34,7 @@ Oldingi renderdagi aniq kamchilik tuzatildi: dars uch shaklni va’da qilganida 
 
 ## Adaptive o‘rta-qism dramaturgiyasi (2026-10-27)
 
-2026-12-21 dagi egasining tuzatishi (`hook-correction-0004`) bilan bu bo‘lim yangilandi: javobni boshida aytish talabi bekor qilindi. 2026-12-28 va undan keyingi yangi darslarda javob konfliktdan keyin keladi (pastdagi “Personaj-drama qoidasi”ga qarang). Kelajakdagi **tasdiqlanmagan** ssenariylarda ikkinchi savol / re-hook faqat boshqa haqiqiy amaliy farq ochilsa qo‘shiladi. Birinchi Hook’ni takrorlash, o‘quv javobini videoning oxiriga ataylab yashirish yoki ma’nosiz suspense yasash mumkin emas. Ba’zi mavzularda re-hook bo‘lmagani yaxshiroq; sakkiz qismli tuzilma majburiy emas.
+2026-12-21 dagi egasining tuzatishi (`hook-correction-0004`) bilan bu bo‘lim yangilandi: javobni boshida aytish majburiy emas, lekin taqiqlanmaydi ham. 2026-12-28 va undan keyingi yangi darslarda birinchi gap tekshiriladi (pastdagi “Personaj-drama qoidasi”ga qarang). Kelajakdagi **tasdiqlanmagan** ssenariylarda ikkinchi savol / re-hook faqat boshqa haqiqiy amaliy farq ochilsa qo‘shiladi. Birinchi Hook’ni takrorlash, o‘quv javobini videoning oxiriga ataylab yashirish yoki ma’nosiz suspense yasash mumkin emas. Ba’zi mavzularda re-hook bo‘lmagani yaxshiroq; sakkiz qismli tuzilma majburiy emas.
 
 Adaptive hikoya naqshlari va minimal ma’lumot kontraktining yagona manbasi `content/creative-formats.json#storytellingPolicy` va `content/EPISODE_SCHEMA.md`. Re-hook metadata’si faqat allaqachon yozilgan ovoz matnidagi so‘zma-so‘z cue va keyingi payoff’ga havola qiladi; bu retention isboti emas. `npm run content:storytelling-plan -- <episode-id>` faqat maslahat beradi, JSON yoki audio/video o‘zgartirmaydi. Hook tajribasining haqiqiy g‘olibini 7d bir xil oynali platforma dalillari bo‘lmaguncha e’lon qilmang.
 
@@ -43,7 +43,7 @@ Adaptive hikoya naqshlari va minimal ma’lumot kontraktining yagona manbasi `co
 
 Har bir dars uchun hook alohida va mavzuga mos bo‘ladi; bitta jumlani barcha roliklarga ko‘chirmang. Uni `content/calendar.json` ichidagi `planningBuffer` ko‘rsatgan kelgusi epizodlar zaxirasi bilan birga, ovoz yozish va montajdan oldin yozing. Joriy playbook, egasining faol tuzatishlari va mavjud readbacklardan foydalaning. Oddiy roliklarda egadan hook tanlashni so‘ramang.
 
-Hook bitta boshlang‘ich o‘rganuvchining aniq muammosini birinchi soniyalarda personaj boshidan o‘tayotgan konflikt sifatida ko‘rsatsin, bitta rost va’da bersin va javobi shu videoning o‘zida, konfliktdan keyin to‘liq ochilsin. Dars shu muammoni tekshirilgan, foydali xitoycha izoh bilan yechadi. HSK AI o‘rganishni davom ettirish uchun doimiy CTA bo‘ladi; ilova funksiyalari haqida manbasiz da’vo qo‘shmang.
+Hook bitta boshlang‘ich o‘rganuvchining aniq muammosini birinchi soniyalarda personaj boshidan o‘tayotgan konflikt sifatida ko‘rsatsin, bitta rost va’da bersin va javobi shu videoning o‘zida to‘liq ochilsin. Dars shu muammoni tekshirilgan, foydali xitoycha izoh bilan yechadi. HSK AI o‘rganishni davom ettirish uchun doimiy CTA bo‘ladi; ilova funksiyalari haqida manbasiz da’vo qo‘shmang.
 
 Egasining hook tuzatishlarini `hook-lab.json`dagi `ownerCorrections` ro‘yxatiga original iborasi, bajariladigan qoidasi va `supersedes` bilan yozing. Yangi bir xil doiradagi tuzatish eski faol qoidani almashtiradi; tarix o‘chmaydi va boshqa chatlarda ham yangi qoida ustun turadi.
 
@@ -62,7 +62,7 @@ Har renderdan oldingi tahririy tekshiruv: quyidagi 5 banddan kamida 4 tasi “ha
 1. Tomoshabin kimga va qanday foyda va’da qilinayotganini darhol tushunadimi?
 2. Savol, xato yoki vaziyat bitta aniq HSK mavzusiga bog‘langanmi?
 3. Birinchi kadr gapdagi va’daga mos, kerakli xitoycha shaklni ko‘rsatadimi?
-4. Birinchi kadrda HSK AI personaji allaqachon konflikt, hayrat yoki tushunmovchilik ichidami, va javob hookda emas, konflikt ko‘rsatilgandan keyin keladimi (oxirida tomoshabin xitoycha javob beradigan bitta savol bilan)?
+4. Birinchi kadrda HSK AI personaji allaqachon voqea, xato, hayrat yoki dadil da’vo ichidami, birinchi gap grammatika atamasi, “HSK AI” yoki qism raqami bilan boshlanmaydimi, va javob shu videoda to‘liq beriladimi (oxirida tomoshabin xitoycha javob beradigan bitta savol bilan)?
 5. Bu darsni tomoshabin saqlashi, qayta ko‘rishi yoki kimgadir yuborishi uchun aniq sabab bormi?
 
 Matnning sodda va telefon ekranida o‘qilishi shu besh banddan tashqari majburiy tekshiruvdir. Xitoy tili aniqligi ham hard requirement bo‘lib qoladi. Ball faqat chiqarishdan oldingi sifat filtri; u ko‘rish statistikasi o‘rnini bosmaydi.
@@ -71,10 +71,11 @@ Matnning sodda va telefon ekranida o‘qilishi shu besh banddan tashqari majburi
 
 Egasining 2026-12-21 dagi tuzatishi (`hook-correction-0004`): videoda hech qachon haqiqiy odam bo‘lmaydi, faqat `content/characters/hsk-ai-characters.json` dagi personajlar (panda, turna, ajdar, maymun, quyon). Muammo AI’da emas, ssenariy va hook’da. Yagona manba: `content/creative-formats.json#storytellingPolicy.characterDrama`; kod tekshiruvi `scripts/storytelling-plan.mjs` (`validateCharacterDrama`) va real Gemini vaqti bo‘yicha `scripts/storytelling-timing.mjs`.
 
-- Birinchi 2 soniya: personaj allaqachon konflikt ichida (xato aytdi, noto‘g‘ri narsa keldi, kulishdi), oqibati ko‘rinadi. Birinchi gap 14 so‘zdan oshmaydi.
-- Hook’da javob, qoida yoki grammatika atamasi yo‘q; “HSK AI” yoki qism raqami bilan boshlanmaydi.
-- `storytelling.cast` personaj ID’larini ko‘rsatadi; `firstPayoff` birinchi sahnada bo‘lmaydi va video davomiyligining 20 foizidan oldin boshlanmaydi.
-- Javob shu videoda to‘liq beriladi; oxiri tomoshabin xitoycha javob beradigan bitta savol.
+- Birinchi 2 soniya: personaj allaqachon voqea ichida (xato aytdi, noto‘g‘ri narsa keldi, kulishdi) yoki dadil da’vo aytiladi, oqibati ko‘rinadi. Personajning xitoycha gapi shu yerda eshitilishi mumkin. Birinchi gap 14 so‘zdan oshmaydi.
+- Birinchi sahnada qoida yoki grammatika atamasi yo‘q; “HSK AI” yoki qism raqami bilan boshlanmaydi.
+- `storytelling.cast` personaj ID’larini ko‘rsatadi.
+- Javob qayerda kelishi tekshirilmaydi: 2026-10-12 dagi javob boshida aytilgan rolik Instagram’da 24 991 ko‘rish oldi. Javob shu videoda to‘liq beriladi; oxiri tomoshabin xitoycha javob beradigan bitta savol.
+- Ko‘rish 2026-11-16 dan keyin (proMotion vizual formati) boshida chiqib ketish ~53% dan ~69% ga oshdi, hook so‘zlari esa deyarli o‘zgarmadi. Bu vizual savol: bir xil ssenariy ikki vizual variantda alohida sinaladi (`characterDrama.measurement`).
 - Seriya qismlarining har biri o‘z konflikt hook’i bilan ochiladi.
 - Instagram skip rate `hook-lab.json#policy.discoveryPilot.maximumSkipRatePercent` dan yuqori bo‘lsa, ko‘rish soni chegaradan oshsa ham reading g‘olib deb hisoblanmaydi.
 

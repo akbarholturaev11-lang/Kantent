@@ -30,7 +30,9 @@ export function readStorytellingPolicy(root = ROOT) {
   return policy;
 }
 
-/** Owner 2026-12-21: character-drama rule for new dated lessons and series parts. */
+/** Owner 2026-12-21: character-drama rule for new dated lessons and series parts.
+ * Answer placement is not gated: own data shows answer-first openings can win
+ * (storytellingPolicy.characterDrama.evidence). The gate checks the cast and the opening line. */
 export function readCastIds(root = ROOT) {
   const cast = JSON.parse(fs.readFileSync(
     path.join(root, "content", "characters", "hsk-ai-characters.json"), "utf8"
@@ -65,24 +67,12 @@ export function validateCharacterDrama(episode, policy, castIds = readCastIds())
     for (const id of cast) if (!castIds.includes(id))
       errors.push("characterDrama: cast member '" + id + "' is not in content/characters/hsk-ai-characters.json (no humans, no new mascots)");
   }
-  const words = firstSentence(opening).split(/\s+/u).filter(Boolean).length;
+  const words = firstSentence(opening).split(/\s+/u).filter(t => /[\p{L}\p{N}]/u.test(t)).length;
   if (words > rule.openingScene.maxFirstSentenceWords)
     errors.push("characterDrama: the first spoken sentence has " + words + " words; the hook allows at most " + rule.openingScene.maxFirstSentenceWords);
   for (const source of rule.openingScene.bannedPatterns) {
     if (new RegExp(source, "iu").test(opening))
       errors.push("characterDrama: the opening scene matches a banned lesson-first pattern: " + source);
-  }
-  const payoffIndex = scenes.findIndex(s => s.id === info.firstPayoff?.sceneId);
-  if (payoffIndex === 0)
-    errors.push("characterDrama: the Chinese answer (firstPayoff) cannot be in the opening scene; open on the conflict");
-  const payoffCue = word(info.firstPayoff?.cueText);
-  if (payoffCue && word(opening).includes(payoffCue))
-    errors.push("characterDrama: the opening scene already says the firstPayoff answer");
-  if (payoffIndex > 0 && scenes.every(s => seconds(s) != null)) {
-    const total = scenes.reduce((sum, s) => sum + seconds(s), 0);
-    const start = scenes.slice(0, payoffIndex).reduce((sum, s) => sum + seconds(s), 0);
-    if (total && start / total < rule.firstPayoffEarliestRatio)
-      errors.push("characterDrama: the answer arrives before the conflict has played out");
   }
   return errors;
 }

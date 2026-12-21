@@ -57,13 +57,3 @@ test("matches a cue whose final word carries a Tajik hyphenated particle",()=>{
   e.captions[1].text="сказать-то";
   assert.equal(validateStorytellingWordTiming(e,policy).firstPayoff.endMs,1000);
 });
-test("character-drama answer spoken in the opening seconds fails on real word timing",()=>{
-  const drama={firstPayoffLatestRatio:.85,characterDrama:{effectiveFromDate:"2026-12-28",firstPayoffEarliestRatio:.2}};
-  const e={...sample(),date:"2026-12-28"};
-  assert.throws(()=>validateStorytellingWordTiming(e,drama),/before the conflict/);
-  const later={...sample(),date:"2026-12-28"};
-  later.storytelling.firstPayoff={sceneId:"request",cueText:"А если"};
-  later.storytelling.reHooks=[];
-  assert.equal(validateStorytellingWordTiming(later,drama).firstPayoff.startMs,4000);
-  assert.equal(validateStorytellingWordTiming(sample(),drama).firstPayoff.endMs,1000);
-});
