@@ -30,6 +30,63 @@ export function readStorytellingPolicy(root = ROOT) {
   return policy;
 }
 
+/** Owner 2026-12-21: character-drama rule for new dated lessons and series parts. */
+export function readCastIds(root = ROOT) {
+  const cast = JSON.parse(fs.readFileSync(
+    path.join(root, "content", "characters", "hsk-ai-characters.json"), "utf8"
+  ));
+  return (cast.characters ?? []).map(c => c.id).filter(id => typeof id === "string");
+}
+
+export function characterDramaApplies(episode, policy) {
+  const rule = policy?.characterDrama;
+  return Boolean(rule?.effectiveFromDate && typeof episode?.date === "string" &&
+    episode.date >= rule.effectiveFromDate &&
+    !["advertisement", "expert"].includes(episode?.kind));
+}
+
+function firstSentence(text) {
+  const match = String(text ?? "").trim().match(/^[^.!?…。！？]*[.!?…。！？]?/u);
+  return match ? match[0] : "";
+}
+
+export function validateCharacterDrama(episode, policy, castIds = readCastIds()) {
+  if (!characterDramaApplies(episode, policy)) return [];
+  const rule = policy.characterDrama;
+  const errors = [];
+  const info = episode.storytelling;
+  if (info == null) return ["characterDrama: storytelling annotation is required from " + rule.effectiveFromDate];
+  const scenes = teachingScenes(episode);
+  const opening = scenes[0]?.narration ?? "";
+  const cast = info.cast;
+  if (!Array.isArray(cast) || cast.length === 0) {
+    errors.push("characterDrama: storytelling.cast must list the HSK AI characters on screen");
+  } else {
+    for (const id of cast) if (!castIds.includes(id))
+      errors.push("characterDrama: cast member '" + id + "' is not in content/characters/hsk-ai-characters.json (no humans, no new mascots)");
+  }
+  const words = firstSentence(opening).split(/\s+/u).filter(Boolean).length;
+  if (words > rule.openingScene.maxFirstSentenceWords)
+    errors.push("characterDrama: the first spoken sentence has " + words + " words; the hook allows at most " + rule.openingScene.maxFirstSentenceWords);
+  for (const source of rule.openingScene.bannedPatterns) {
+    if (new RegExp(source, "iu").test(opening))
+      errors.push("characterDrama: the opening scene matches a banned lesson-first pattern: " + source);
+  }
+  const payoffIndex = scenes.findIndex(s => s.id === info.firstPayoff?.sceneId);
+  if (payoffIndex === 0)
+    errors.push("characterDrama: the Chinese answer (firstPayoff) cannot be in the opening scene; open on the conflict");
+  const payoffCue = word(info.firstPayoff?.cueText);
+  if (payoffCue && word(opening).includes(payoffCue))
+    errors.push("characterDrama: the opening scene already says the firstPayoff answer");
+  if (payoffIndex > 0 && scenes.every(s => seconds(s) != null)) {
+    const total = scenes.reduce((sum, s) => sum + seconds(s), 0);
+    const start = scenes.slice(0, payoffIndex).reduce((sum, s) => sum + seconds(s), 0);
+    if (total && start / total < rule.firstPayoffEarliestRatio)
+      errors.push("characterDrama: the answer arrives before the conflict has played out");
+  }
+  return errors;
+}
+
 function teachingScenes(episode) {
   return Array.isArray(episode?.scenes)
     ? episode.scenes.filter(scene => scene?.kind !== "cta")
@@ -93,9 +150,10 @@ export function inspectStorytelling(episode, policy = readStorytellingPolicy()) 
 
 export function validateStorytellingEpisode(episode, policy = null) {
   const info = episode?.storytelling;
-  if (info == null) return []; // Backwards compatibility with every historical plan.
   const rules = policy ?? readStorytellingPolicy();
-  const errors = [];
+  const dramaErrors = validateCharacterDrama(episode, rules);
+  if (info == null) return dramaErrors; // Backwards compatibility with every historical plan.
+  const errors = [...dramaErrors];
   const scenes = teachingScenes(episode);
   const ids = scenes.map(s => s.id);
   const getIndex = (id) => ids.indexOf(id);
@@ -118,7 +176,7 @@ export function validateStorytellingEpisode(episode, policy = null) {
     const total = scenes.reduce((sum, s) => sum + seconds(s), 0);
     const firstSceneStart = scenes.slice(0, firstIndex).reduce((sum, s) => sum + seconds(s), 0);
     if (total && firstSceneStart / total > rules.firstPayoffLatestRatio) {
-      errors.push("storytelling.firstPayoff scene starts after the early-payoff advisory boundary");
+      errors.push("storytelling.firstPayoff scene starts after the latest-payoff boundary; resolve the answer inside the teaching body");
     }
   }
   if (!Array.isArray(info.reHooks)) {

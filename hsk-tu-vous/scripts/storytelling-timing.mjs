@@ -1,4 +1,4 @@
-import { readStorytellingPolicy } from "./storytelling-plan.mjs";
+import { readStorytellingPolicy, characterDramaApplies } from "./storytelling-plan.mjs";
 
 const tokens = text => String(text ?? "").normalize("NFKC").toLocaleLowerCase("und")
   .replace(/ё/gu,"е").replace(/['‘’ʻʼʹ`]/gu,"'").match(/[\p{L}\p{M}\p{N}]+(?:[-‐‑'][\p{L}\p{M}\p{N}]+)*/gu) ?? [];
@@ -35,6 +35,9 @@ export function validateStorytellingWordTiming(episode, policy = readStorytellin
   const first=timedCue(episode,episode.storytelling.firstPayoff.sceneId,episode.storytelling.firstPayoff.cueText);
   if((first.endMs-start)/(end-start)>policy.firstPayoffLatestRatio)
     throw Error("Adaptive first payoff is too late in actual Gemini word timing");
+  if(characterDramaApplies(episode,policy) &&
+      (first.startMs-start)/(end-start)<policy.characterDrama.firstPayoffEarliestRatio)
+    throw Error("Character-drama answer is spoken before the conflict in actual Gemini word timing");
   const reHooks=episode.storytelling.reHooks.map(x=>{
     const rehook=timedCue(episode,x.sceneId,x.cueText);
     const payoff=timedCue(episode,x.payoffSceneId,x.payoffCueText);
