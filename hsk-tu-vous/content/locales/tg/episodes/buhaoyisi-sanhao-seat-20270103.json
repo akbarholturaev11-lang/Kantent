@@ -1,0 +1,291 @@
+{
+  "id": "buhaoyisi-sanhao-seat-20270103",
+  "date": "2027-01-03",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Кӣ вагонро хато кард? 不好意思，这是三号!",
+  "level": "HSK 2",
+  "topic": "Боадабона равшан кардан: 不好意思 ва рақами вагон 这是三号",
+  "durationTargetSec": 20,
+  "caption": "Охири қисми 2. Панда боадабона 不好意思，这是三号 гуфт — маълум шуд, ки Турна вагонро хато кардааст! Ибораи 不好意思-ро сабт кун.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "不好意思 (bù hǎoyìsi) ибораи нарму боадабонаи «мебахшед» дар ҳолатҳои ноқулай аст; 这是三号 (zhè shì sān hào) — «ин рақами се аст»."
+  ],
+  "examples": [
+    "不好意思 bù hǎoyìsi — мебахшед / бубахшед",
+    "这是三号 zhè shì sān hào — ин рақами се аст"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Polite apology / excuse me with 不好意思",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_%22excuse_me%22_with_%22bu_haoyisi%22",
+      "checkedAt": "2026-12-21",
+      "supports": "不好意思 (bù hǎoyìsi) is the everyday polite way to say excuse me / sorry in mild awkward situations."
+    },
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Numbers and room/seat numbers with 号 (hào)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Structure_of_numbers",
+      "checkedAt": "2026-12-21",
+      "supports": "号 (hào) marks seat, carriage, or room numbers, e.g. 这是三号 (zhè shì sān hào — this is number 3)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Турна чиптаро нишон медиҳад!",
+      "narration": "Турна дар вагон чиптаашро ба Панда нишон медиҳад! Панда оромона чиптаи худро бароварда мегӯяд: «不好意思！» — «Мебахшед!»",
+      "screenCaption": "不好意思 = Мебахшед!",
+      "cards": [
+        {
+          "hanzi": "不好意思",
+          "pinyin": "bù hǎoyìsi",
+          "meaning": "мебахшед",
+          "pinyinSegments": [
+            {
+              "hanzi": "不",
+              "pinyin": "bù"
+            },
+            {
+              "hanzi": "好意思",
+              "pinyin": "hǎoyìsi"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "чиптаашро ба Панда",
+          "explains": "Турна дар вагон чиптаро нишон медиҳад.",
+          "visual": {
+            "title": "Баҳс дар вагон",
+            "hanzi": "不好意思",
+            "pinyin": "bù hǎoyìsi",
+            "meaning": "мебахшед",
+            "choices": [
+              "Баҳс кардан",
+              "不好意思"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "不好意思",
+          "explains": "Панда боадабона бо 不好意思 оғоз мекунад.",
+          "visual": {
+            "title": "Орому боадаб",
+            "hanzi": "不好意思",
+            "pinyin": "bù hǎoyìsi",
+            "meaning": "мебахшед",
+            "choices": [
+              "Баҳс кардан",
+              "不好意思"
+            ],
+            "selected": "不好意思"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Рақами вагонро месанҷем!",
+      "narration": "Панда ба рақам ишора мекунад: «这是三号» — «Ин рақами се аст!» Дар Чин «不好意思» узри нармтар аст — барои чунин ҳолатҳо беҳтарин.",
+      "screenCaption": "这是三号 = Ин рақами 3",
+      "cards": [
+        {
+          "hanzi": "这是三号",
+          "pinyin": "zhè shì sān hào",
+          "meaning": "ин рақами се аст",
+          "pinyinSegments": [
+            {
+              "hanzi": "这",
+              "pinyin": "zhè"
+            },
+            {
+              "hanzi": "是",
+              "pinyin": "shì"
+            },
+            {
+              "hanzi": "三号",
+              "pinyin": "sān hào"
+            }
+          ]
+        },
+        {
+          "hanzi": "不好意思",
+          "pinyin": "bù hǎoyìsi",
+          "meaning": "узри нарм"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "这是三号",
+          "explains": "Панда рақами вагонро нишон медиҳад.",
+          "visual": {
+            "title": "Вагони рақами 3",
+            "hanzi": "这是三号",
+            "pinyin": "zhè shì sān hào",
+            "meaning": "ин рақами се",
+            "choices": [
+              "三号",
+              "四号"
+            ],
+            "selected": "三号"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "不好意思",
+          "explains": "Маънои нарми 不好意思.",
+          "visual": {
+            "title": "Узри нарм",
+            "hanzi": "不好意思",
+            "pinyin": "bù hǎoyìsi",
+            "meaning": "мебахшед",
+            "choices": [
+              "Сахт",
+              "Нарм"
+            ],
+            "selected": "Нарм"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Натиҷаи қисса!",
+      "narration": "Турна ба чиптааш менигарад — вагони чорум будааст! Ӯ механдад, «不好意思！» мегӯяду меравад. Ҷойи назди тиреза ба Панда монд!",
+      "screenCaption": "Ҷой ба Панда монд!",
+      "cards": [
+        {
+          "hanzi": "不好意思",
+          "pinyin": "bù hǎoyìsi",
+          "meaning": "мебахшед"
+        },
+        {
+          "hanzi": "这是三号",
+          "pinyin": "zhè shì sān hào",
+          "meaning": "ин рақами се"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "вагони чорум",
+          "explains": "Маълум мешавад, ки Турна вагонро хато кардааст.",
+          "visual": {
+            "title": "Турна хато кард!",
+            "hanzi": "这是三号",
+            "pinyin": "zhè shì sān hào",
+            "meaning": "вагони 3 vs 4",
+            "choices": [
+              "Панда (3)",
+              "Турна (4)"
+            ],
+            "selected": "Панда (3)"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "ба Панда монд",
+          "explains": "Панда дар ҷойи худ мемонад.",
+          "visual": {
+            "title": "Офарин!",
+            "hanzi": "不好意思",
+            "pinyin": "bù hǎoyìsi",
+            "meaning": "масъала ҳал шуд",
+            "choices": [
+              "Кӯчидан",
+              "Мондан"
+            ],
+            "selected": "Мондан"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "buhaoyisi-sanhao-seat-20270103-tg-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Ҳалли фаврии қиссаи вагон бо 不好意思 ва 这是三号 ва хотимаи хуш.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "Дар нофаҳмии хурди рӯзмарра навкор узри нарми 不好意思-ро намедонад.",
+  "learningOutcome": "Бо 不好意思 ва 这是三号 оромона нофаҳмиро ҳал кардан.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Вагони поезд дар Чин",
+      "learnerGoal": "Рақами вагонро санҷида ҷойро нигоҳ доштан",
+      "obstacle": "Турна фикр мекунад Панда ҷойи ӯро гирифтааст"
+    },
+    "selectionReason": "Анҷоми қисми 2-и силсилаи choice-consequence.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "不好意思"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "choice-consequence",
+      "premise": "Панда ба поезд даромада 这里有人吗？ мепурсад, 没有人 мешунавад ва мешинад, аммо Турна бо чипта меояд.",
+      "stakes": "Поезд аллакай ҳаракат кард — кадомашон вагонро хато кардааст?",
+      "unresolvedQuestion": "Кадомашон вагонро хато кард?",
+      "payoffPlan": "Панда боадабона 不好意思，这是三号 мегӯяд ва чиптаи №3-ро нишон медиҳад; маълум мешавад, ки вагони Турна №4 будааст.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Турна дар вагон чиптаашро"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "这是三号"
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "Ҷойи назди тиреза ба Панда монд"
+      }
+    },
+    "cast": [
+      "panda",
+      "crane"
+    ]
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "buhaoyisi-sanhao-seat-20270103",
+    "sourceHash": "1dc336cd2a827e930f3d2d2e3c80a0eae42cd91348201fa28eae0a849f52a7bd",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  }
+}

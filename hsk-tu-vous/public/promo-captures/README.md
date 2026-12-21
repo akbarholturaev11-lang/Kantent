@@ -20,4 +20,20 @@ Use the matching language folder for new product screens, e.g. `screenImage: "pr
 | RU | `ru/voice-microphone-20261112.jpg` | AI Voice mikrofon | `campus-voice-rehearsal-20261112/voice-microphone.jpg` |
 | TG | `tg/ai-voice-original.png` | AI Voice suhbat; Telegram tashqi sarlavhasi ruscha, crop bilan chiqarib tashlash kerak | `ai-voice-original.png` |
 
-RU voice captures are backed by the existing owner-provided evidence in [campus voice promo](../../content/promos/campus-voice-rehearsal-20261112.json); dictionary and recognition files are genuine existing source captures. Recheck dated screenshots against current UI before new usage. The Tajik voice screenshot has Russian Telegram wrapper text: exclude that wrapper in a new video, and inspect the crop. No Uzbek image has been verified yet. Add genuine dictionary search/results, lesson, AI Voice, recognition, and other needed app screens here; do not create placeholder images.
+## Fresh local PWA captures (`origin/main` `bd52b837a`, 2026-12-21, 3x Retina `1170×2532`)
+
+Captured directly from the local HSK AI PWA (`iphone-pwa-voice.html?topic=food` and `hsk-lugat.html`, authentic localized UI without external Telegram wrapper chrome) with owner permission (2026-12-21):
+
+| Language | Library file | Screen | Notes |
+|---|---|---|---|
+| RU | `ru/voice-v8-food-20261221.png` | AI Voice V8 (`food` mavzusi, tayyor holat) | Haqiqiy V8 kafe fonli ekran, ruscha «Нажмите микрофон, чтобы начать» va «+ Спросить...» |
+| TG | `tg/voice-v8-food-20261221.png` | AI Voice V8 (`food` mavzusi, tayyor holat) | Haqiqiy V8 kafe fonli ekran, tojikcha «Барои оғоз микрофонро пахш кунед» va «+ Пурсед...» |
+| UZ | `uz/voice-v8-food-20261221.png` | AI Voice V8 (`food` mavzusi, tayyor holat) | Haqiqiy V8 kafe fonli ekran, o‘zbekcha «Mikrofonni bosing — suhbat boshlanadi» va «+ So'rang...» |
+| RU | `ru/hsk-dictionary-20261221.png` | HSK 3.0 lug‘at bosh ekrani | Sof ruscha UI («Словарь иероглифов», 1605 so‘z, qidiruv satri) |
+| TG | `tg/hsk-dictionary-20261221.png` | HSK 3.0 lug‘at bosh ekrani | Sof tojikcha UI («Луғати иероглифҳо», 1605 so‘z, qidiruv satri) |
+| UZ | `uz/hsk-dictionary-20261221.png` | HSK 3.0 lug‘at bosh ekrani | Sof o‘zbekcha UI («Ierogliflar lug‘ati», 1605 so‘z, qidiruv satri) |
+| RU | `ru/hsk-dictionary-search-20261221.png` | HSK 3.0 lug‘at — pinyin qidiruv natijasi (`xiexie` → `谢谢 xièxie`) | Sof ruscha ma’no: «благодарить, спасибо» |
+| TG | `tg/hsk-dictionary-search-20261221.png` | HSK 3.0 lug‘at — pinyin qidiruv natijasi (`xiexie` → `谢谢 xièxie`) | Sof tojikcha ma’no: «ташаккур гуфтан, раҳмат» |
+| UZ | `uz/hsk-dictionary-search-20261221.png` | HSK 3.0 lug‘at — pinyin qidiruv natijasi (`xiexie` → `谢谢 xièxie`) | Sof o‘zbekcha ma’no: «rahmat aytmoq, rahmat» |
+
+RU voice captures are backed by the existing owner-provided evidence in [campus voice promo](../../content/promos/campus-voice-rehearsal-20261112.json); dictionary and recognition files are genuine existing source captures. Recheck dated screenshots against current UI before new usage. The Tajik legacy voice screenshot (`tg/ai-voice-original.png`) has Russian Telegram wrapper text and is superseded for new videos by `tg/voice-v8-food-20261221.png`. All three languages (`ru`, `tg`, `uz`) now have verified 2026-12-21 PWA captures for AI Voice V8 and HSK Dictionary (home + pinyin search result). Add other needed app screens here as new features are shown; do not create placeholder images.

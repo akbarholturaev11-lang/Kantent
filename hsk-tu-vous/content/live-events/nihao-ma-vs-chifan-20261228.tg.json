@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "nihao-ma-vs-chifan-20261228",
+  "language": "tg-TJ",
+  "lessonTextHash": "33c16025c7311f36622a1054819b3e236c1be6da44336167857ee7262a9e8523",
+  "cover": {
+    "kicker": "Чинии зинда бе қолаб",
+    "title": "«你好吗» НАГӮЙ?",
+    "hanzi": [
+      "你好吗？",
+      "吃饭了吗？"
+    ],
+    "badIndex": 0,
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "bowl"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "китоб",
+        "mood": "blue",
+        "headline": "Дар китоб «你好吗？» меомӯзанд",
+        "highlight": "你好吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "你",
+            "好",
+            "吗",
+            "?"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "дуруст",
+        "mood": "red",
+        "headline": "Миёни дӯстон — хеле расмӣ!",
+        "highlight": "你好吗",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "你好吗？",
+          "pinyin": "nǐ hǎo ma?",
+          "meaning": "хеле расмӣ",
+          "accent": "bad"
+        },
+        "steps": [
+          {
+            "cue": "расмӣ",
+            "set": {
+              "state": "wrong",
+              "strike": true
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Дар ҳаёт",
+        "mood": "warm",
+        "headline": "Дар ҳаёт мепурсанд «吃饭了吗？»",
+        "highlight": "吃饭了吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "idle"
+            },
+            {
+              "id": "dragon",
+              "slot": "right",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "北京",
+            "美食"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "吃饭了吗？",
+              "pinyin": "chīfàn le ma?",
+              "sub": "Хӯрок хӯрдӣ?"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "吃饭了吗",
+            "set": {
+              "count": 1,
+              "moods": {
+                "right": "celebrate"
+              },
+              "marks": {
+                "right": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "whoosh"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Ин савол",
+        "mood": "sky",
+        "headline": "Маънояш: «Хӯрок хӯрдӣ?»",
+        "highlight": "吃饭了吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bowl",
+          "emerge": true,
+          "label": "吃饭了吗？ = Хӯрок хӯрдӣ?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Хӯрок",
+        "mood": "blue",
+        "headline": "吃饭了吗？ — «Хӯрок хӯрдӣ?»",
+        "highlight": "吃饭了吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "吃饭了吗？",
+          "pinyin": "chīfàn le ma?",
+          "meaning": "Хӯрок хӯрдӣ?",
+          "accent": "gold",
+          "objects": [
+            "bowl"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "меҳрубонӣ",
+        "mood": "brand",
+        "headline": "Нишонаи меҳрубонӣ",
+        "highlight": "Меҳрубонӣ",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "heart",
+          "state": "ok",
+          "label": "Меҳрубонӣ"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "дӯст",
+        "mood": "green",
+        "headline": "Ба дӯст гӯй «最近怎么样？»",
+        "highlight": "最近怎么样",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "talk"
+            },
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "最近怎么样？",
+              "pinyin": "zuìjìn zěnmeyàng?",
+              "sub": "Вақтҳои охир чӣ хелӣ?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Вақтҳои",
+        "mood": "blue",
+        "headline": "«Вақтҳои охир чӣ хелӣ?»",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "最近怎么样？",
+              "pinyin": "zuìjìn zěnmeyàng?"
+            },
+            {
+              "side": "right",
+              "cast": "monkey",
+              "mood": "celebrate",
+              "text": "很好！",
+              "pinyin": "hěn hǎo!",
+              "sub": "Олӣ!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "охир",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "whoosh"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Санҷиш",
+        "mood": "purple",
+        "headline": "Санҷиш дар 1 сония!",
+        "highlight": "1",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "1 сония!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "дӯсти наздик",
+        "mood": "warm",
+        "headline": "Бо дӯсти наздик вохӯрдӣ!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "monkey",
+              "slot": "right",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "朋友",
+            "见面"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "嗨！",
+              "sub": "Салом!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "зиндатар",
+        "mood": "night",
+        "headline": "Кадомаш зиндатар аст?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "你好吗？",
+              "tone": "bad"
+            },
+            {
+              "label": "最近怎么样？",
+              "tone": "good"
+            }
+          ],
+          "active": -1
+        },
+        "steps": [
+          {
+            "cue": "最近怎么样",
+            "set": {
+              "active": 1
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "Албатта",
+        "mood": "green",
+        "headline": "Албатта: «最近怎么样？»",
+        "highlight": "最近怎么样",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "最近怎么样？",
+          "pinyin": "zuìjìn zěnmeyàng?",
+          "meaning": "Вақтҳои охир чӣ хелӣ?",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "speech",
+            "heart"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "events": [
+        {
+          "cue": "Дар комментария",
+          "mood": "dark",
+          "headline": "Дар комментария HSK навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Ссылкаи дарси HSK AI"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "мефиристам",
+          "mood": "brand",
+          "headline": "Ссылкаро дарҳол мефиристам",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "吃饭了吗",
+              "最近怎么样"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

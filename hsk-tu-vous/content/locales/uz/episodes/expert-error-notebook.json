@@ -1,0 +1,139 @@
+{
+  "id": "expert-error-notebook",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "Xatolaring ustida alohida ishla",
+  "topic": "Xatolaring ustida alohida ishla",
+  "durationTargetSec": 48,
+  "caption": "Doim bir xil xatoni takrorlayapsanmi?",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "0875179f221f81609f8acead1927e16d3af2782a11495f5191cf8417e5889ef0",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Doim bir xil xatoni takrorlayapsanmi?",
+      "narration": "Doim bir xil xatoni takrorlayapsanmi?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Doim bir xil",
+          "assetPath": "lesson-art/expert-error-notebook/shot-1.jpg",
+          "focalSubject": "workbook and red pencil",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Xatolaring ustida alohida ishla"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Xatolaring ustida alohida ishla",
+      "narration": "Sen darslarda oldinga ketyapsan, lekin eski xatolar orqangdan ergashib yuribdi: yana o‘sha tonni yoki tanish iboradagi so‘z tartibini adashtirasan. Umumiy daftarda bu kamchiliklar yuzlab boshqa yozuvlar orasida yo‘qolib ketadi va miya ularni avtomatik tarzda takrorlayveradi.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Sen darslarda",
+          "assetPath": "lesson-art/expert-error-notebook/shot-2.jpg",
+          "focalSubject": "one marked card separate from stack",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Umumiy daftarda",
+          "assetPath": "lesson-art/expert-error-notebook/shot-3.jpg",
+          "focalSubject": "two blank cards side by side",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Xatolaring ustida alohida ishla",
+      "narration": "Buni nuqtali tuzatish osonroq: xato qilgan so‘zlaringni alohida ro‘yxatga yoz — alohida qaydga yoki kichik bloknotga. Har bir xato uchun bitta to‘g‘ri gap tuz, shunda so‘z real bog‘lanishda esda qoladi, va ertasi kuni yangi mavzudan oldin o‘zingni tekshir.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Buni nuqtali",
+          "assetPath": "lesson-art/expert-error-notebook/shot-4.jpg",
+          "focalSubject": "notebook under morning light",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "brand-ending",
+      "kind": "brand-ending",
+      "headline": "Xatolaring ustida alohida ishla",
+      "narration": "Aynan shuning uchun HSK AI ga xatolar ustida ishlash bo‘limini qo‘shdim.",
+      "durationSec": 6,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-5",
+          "cueText": "Aynan shuning uchun",
+          "assetPath": "lesson-art/expert-error-notebook/shot-5.jpg",
+          "focalSubject": "phone with dark screen beside review notebook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/abs/oral-feedback-in-classroom-sla/4999EE1C8379B2BF026B148EAF373CA1",
+      "title": "Lyster and Saito (2010), Oral Feedback in Classroom SLA",
+      "supports": "Supports corrective feedback, not the exact notebook schedule.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Retrieval and distributed practice are supported; exact schedule or dose is a practical suggestion.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/434c7af3b557dd147ff1977abf7c13d7d4e985cd/app/services/course_mistake_service.py",
+      "title": "HSK AI main: course mistake service",
+      "supports": "Mistake review service exists in source.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/434c7af3b557dd147ff1977abf7c13d7d4e985cd/android/app/src/main/java/com/pomp/hskai/feature/practice/MistakesScreen.kt",
+      "title": "HSK AI main: MistakesScreen",
+      "supports": "Personal mistake overview and review interface in Android source.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-error-notebook",
+    "sourceHash": "e06d722fbf100da4d361e28d7dbba3f41166e068e6ba9b1a3c8630656c0c7abf",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "1bb7a8a135ec0f1917bbdcc1e2684a6830e06101a8666d53b57983b2da904718",
+    "reviewer": "Hafta Rejachisi — Uzbek editorial review",
+    "checkedAt": "2026-12-21",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI Latin Uzbek editorial localization aligned with canonical RU & owner sourceUz; spoken QA on generated take.",
+    "claimScope": "Matches canonical RU error-notebook scope and verified HSK AI mistake review feature."
+  }
+}

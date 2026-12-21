@@ -1,0 +1,15 @@
+{
+  "key": "ef7d366264b989c22a54cf37dd6420b44e8fb30c9ee0ef41f3ebe90b070fd76b",
+  "audioSha256": "a270d49dfb5b587ef8351993b3597a1fa5fda9ead6b4d03f53989464da6f0db7",
+  "wordsSha256": "52217e6afba9b6167d1a6b9031442db46e63128ecd26305e007de12f8f41113c",
+  "captionsSha256": "6ae557a4afa4e8b630c3fe1c18e4b30e552361022b9f57978de6ccc18b69f275",
+  "text": "HSK AI — забони чинӣ, вақте ки лозим аст.",
+  "locale": "tg-TJ",
+  "profileId": "tg-gemini-kore-v1",
+  "transport": "gemini-direct",
+  "source": {
+    "episodeId": "lookalike-hanzi-sign-20261208",
+    "startMs": 28766.666666666664,
+    "wavSha256": "ae8508351d4620e11e641a735c9779c26d10f553bf3b8945d58a04af3ccfca5d"
+  }
+}

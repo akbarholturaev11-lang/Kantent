@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-001",
+  "language": "ru-RU",
+  "lessonTextHash": "15fe35fa8544aef1e622ace872dd9a6fa71e262b36cc341d70b25e51193f96c3",
+  "cover": {
+    "kicker": "Реалистичный план без мифов",
+    "title": "СКОЛЬКО ЛЕТ УЧИТЬ?",
+    "hanzi": [
+      "20 мин",
+      "140 мин"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "object",
+      "kind": "clock",
+      "state": "ok",
+      "label": "20 мин × 7 = 140 мин"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Сколько лет",
+        "mood": "purple",
+        "headline": "Сколько лет нужно на китайский?",
+        "highlight": "лет",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "Сколько времени?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Одной цифры",
+        "mood": "dark",
+        "headline": "Одной цифры не существует!",
+        "highlight": "нет",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "number",
+          "state": "crossed",
+          "label": "Нет одной цифры"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "заказать еду",
+        "mood": "warm",
+        "headline": "Заказать еду в кафе в Китае…",
+        "highlight": "еду",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "staff",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "menu",
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要茶！",
+              "sub": "Заказ еды"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "понимать лекции",
+        "mood": "blue",
+        "headline": "Или понимать лекции в вузе?",
+        "highlight": "лекции",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "school",
+          "label": "Университет"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "разные цели",
+        "mood": "night",
+        "headline": "Это совершенно разные цели!",
+        "highlight": "разные",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "icon": "bowl",
+            "label": "Быт"
+          },
+          "right": {
+            "icon": "school",
+            "label": "Вуз"
+          },
+          "linked": true
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "двадцать минут",
+        "mood": "sky",
+        "headline": "20 минут практики каждый день",
+        "highlight": "20",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "day",
+          "state": "ok",
+          "label": "20 мин / день"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "сто сорок",
+        "mood": "green",
+        "headline": "= 140 минут живой практики в неделю!",
+        "highlight": "140",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "140 мин за неделю",
+          "value": 100,
+          "run": true,
+          "items": [
+            "20",
+            "×7"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "На первый месяц",
+        "mood": "blue",
+        "headline": "Цель на первый месяц:",
+        "highlight": "месяц",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ],
+          "char": "1",
+          "written": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "представиться",
+        "mood": "warm",
+        "headline": "Представиться, спросить цену…",
+        "highlight": "цену",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "speech",
+              "label": "Привет"
+            },
+            {
+              "icon": "coin",
+              "label": "Цена"
+            },
+            {
+              "icon": "ear",
+              "label": "Ответ"
+            }
+          ],
+          "count": 3
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "понять простой",
+        "mood": "sky",
+        "headline": "И понять простой ответ!",
+        "highlight": "ответ",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "多少钱？"
+            },
+            {
+              "side": "left",
+              "cast": "dragon",
+              "mood": "celebrate",
+              "text": "十块！",
+              "sub": "Понял!"
+            }
+          ],
+          "count": 2
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "проверь результат",
+        "mood": "purple",
+        "headline": "Проверь результат и скорректируй план",
+        "highlight": "план",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "check",
+          "state": "ok",
+          "label": "Проверка плана"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Измеряй",
+        "mood": "green",
+        "headline": "Измеряй тем, что уже умеешь!",
+        "highlight": "умеешь",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "skill",
+          "state": "ok",
+          "label": "Реальный навык"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  }
+}

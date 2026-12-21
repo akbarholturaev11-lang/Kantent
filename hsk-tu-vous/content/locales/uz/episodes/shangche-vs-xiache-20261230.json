@@ -1,0 +1,350 @@
+{
+  "id": "shangche-vs-xiache-20261230",
+  "date": "2026-12-30",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "上 va 下: bitta yo‘nalish — o‘nlab so‘z!",
+  "level": "HSK 1",
+  "topic": "Vizual kontrast: 上 (yuqoriga / chiqish / boshlash) va 下 (pastga / tushish / tugatish)",
+  "durationTargetSec": 22,
+  "caption": "上 yuqoriga qaraydi (上车 — taksiga chiqish, 上课 — dars boshlandi), 下 pastga qaraydi (下车 — taksidan tushish, 下课 — dars tugadi). 2 soniyada o‘zing topdingmi?",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "上 (shàng) yuqoriga harakat, transportga chiqish yoki boshlashni bildiradi (上车, 上课); 下 (xià) pastga, tushish yoki tugashni bildiradi (下车, 下课)."
+  ],
+  "examples": [
+    "上车 shàngchē — taksiga chiqish",
+    "下车 xiàchē — taksidan tushish",
+    "上课 shàngkè — dars boshlash",
+    "下课 xiàkè — dars tugashi"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Direction and action verbs 上 (shàng) and 下 (xià)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_direction_with_%22shang%22_and_%22xia%22",
+      "checkedAt": "2026-12-21",
+      "supports": "上 (shàng) means up/board/begin (上车 board a vehicle, 上课 start/attend class), while 下 (xià) means down/get off/finish (下车 get off, 下课 finish class)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Ikki belgi farqini ko‘r!",
+      "narration": "Ikki belgiga qara: 上 yuqoriga intiladi, 下 esa pastga qaraydi! Bitta yo‘nalish o‘nlab xitoycha so‘zning ma’nosini o‘zgartiradi!",
+      "screenCaption": "上 (yuqori) vs 下 (past)",
+      "cards": [
+        {
+          "hanzi": "上",
+          "pinyin": "shàng",
+          "meaning": "yuqori / chiqish / boshlash"
+        },
+        {
+          "hanzi": "下",
+          "pinyin": "xià",
+          "meaning": "past / tushish / tugash"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "上",
+          "explains": "上 belgisining yuqoriga yo‘nalishini ko‘rsatish.",
+          "visual": {
+            "title": "Shaklga qara!",
+            "hanzi": "上",
+            "pinyin": "shàng",
+            "meaning": "yuqoriga",
+            "choices": [
+              "上",
+              "下"
+            ],
+            "selected": "上"
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "下",
+          "explains": "下 belgisining pastga yo‘nalishini ko‘rsatish.",
+          "visual": {
+            "title": "Shaklga qara!",
+            "hanzi": "下",
+            "pinyin": "xià",
+            "meaning": "pastga",
+            "choices": [
+              "上",
+              "下"
+            ],
+            "selected": "下"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 8,
+      "headline": "Chiqish va boshlash mantig‘i",
+      "narration": "Transportda: 上车 — taksiga chiqish, 下车 — taksidan tushish! Maktabda esa 上 darsni boshlaydi: 上课 — dars boshlandi!",
+      "screenCaption": "上车 / 下车 · 上课",
+      "cards": [
+        {
+          "hanzi": "上车",
+          "pinyin": "shàngchē",
+          "meaning": "taksiga chiqish",
+          "pinyinSegments": [
+            {
+              "hanzi": "上",
+              "pinyin": "shàng"
+            },
+            {
+              "hanzi": "车",
+              "pinyin": "chē"
+            }
+          ]
+        },
+        {
+          "hanzi": "下车",
+          "pinyin": "xiàchē",
+          "meaning": "taksidan tushish",
+          "pinyinSegments": [
+            {
+              "hanzi": "下",
+              "pinyin": "xià"
+            },
+            {
+              "hanzi": "车",
+              "pinyin": "chē"
+            }
+          ]
+        },
+        {
+          "hanzi": "上课",
+          "pinyin": "shàngkè",
+          "meaning": "dars boshlandi",
+          "pinyinSegments": [
+            {
+              "hanzi": "上",
+              "pinyin": "shàng"
+            },
+            {
+              "hanzi": "课",
+              "pinyin": "kè"
+            }
+          ]
+        },
+        {
+          "hanzi": "上",
+          "pinyin": "shàng",
+          "meaning": "yuqori / boshlash"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "上车",
+          "explains": "Transportdagi 上车 / 下车 juftligi.",
+          "visual": {
+            "title": "Transportda",
+            "hanzi": "上车",
+            "pinyin": "shàngchē",
+            "meaning": "taksiga chiqish",
+            "choices": [
+              "上车",
+              "下车"
+            ],
+            "selected": "上车",
+            "pinyinSegments": [
+              {
+                "hanzi": "上",
+                "pinyin": "shàng"
+              },
+              {
+                "hanzi": "车",
+                "pinyin": "chē"
+              }
+            ]
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "上课",
+          "explains": "上 belgisi darsni boshlaydi — 上课.",
+          "visual": {
+            "title": "Maktabda",
+            "hanzi": "上课",
+            "pinyin": "shàngkè",
+            "meaning": "dars boshlandi",
+            "choices": [
+              "上课",
+              "下课"
+            ],
+            "selected": "上课",
+            "pinyinSegments": [
+              {
+                "hanzi": "上",
+                "pinyin": "shàng"
+              },
+              {
+                "hanzi": "课",
+                "pinyin": "kè"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 8,
+      "headline": "2 soniyada o‘zing top!",
+      "narration": "Endi ikki soniyada o‘zing top: «dars tugadi» qanday aytiladi — 上课 mi yoki 下课? To‘g‘ri, 下课! 下 belgisi doim harakatni tugatadi!",
+      "screenCaption": "Dars tugadi = 下课",
+      "cards": [
+        {
+          "hanzi": "上课",
+          "pinyin": "shàngkè",
+          "meaning": "dars boshlandi",
+          "pinyinSegments": [
+            {
+              "hanzi": "上",
+              "pinyin": "shàng"
+            },
+            {
+              "hanzi": "课",
+              "pinyin": "kè"
+            }
+          ]
+        },
+        {
+          "hanzi": "下课",
+          "pinyin": "xiàkè",
+          "meaning": "dars tugadi",
+          "pinyinSegments": [
+            {
+              "hanzi": "下",
+              "pinyin": "xià"
+            },
+            {
+              "hanzi": "课",
+              "pinyin": "kè"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "dars tugadi",
+          "explains": "上课 va 下课 o‘rtasida spoylersiz tanlov.",
+          "visual": {
+            "title": "Dars tugadimi?",
+            "hanzi": "下课",
+            "pinyin": "xiàkè",
+            "meaning": "dars tugadi",
+            "choices": [
+              "上课",
+              "下课"
+            ],
+            "pinyinSegments": [
+              {
+                "hanzi": "下",
+                "pinyin": "xià"
+              },
+              {
+                "hanzi": "课",
+                "pinyin": "kè"
+              }
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "To‘g‘ri, 下课",
+          "explains": "下课 javobini tasdiqlash.",
+          "visual": {
+            "title": "To‘g‘ri!",
+            "hanzi": "下课",
+            "pinyin": "xiàkè",
+            "meaning": "dars tugadi",
+            "choices": [
+              "上课",
+              "下课"
+            ],
+            "selected": "下课",
+            "pinyinSegments": [
+              {
+                "hanzi": "下",
+                "pinyin": "xià"
+              },
+              {
+                "hanzi": "课",
+                "pinyin": "kè"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "shangche-vs-xiache-20261230-uz-hook-v2",
+    "formatId": "contrast",
+    "discoveryFormatId": "visual-contrast",
+    "hypothesis": "上 va 下 shaklining vizual kontrasti 上车/下车 hamda 上课 ni bog‘laydi va 下课 ni spoylersiz testga qoldiradi.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "Yangi o‘rganuvchi 上车, 下车, 上课, 下课 so‘zlarini alohida yodlab adashtiradi.",
+  "learningOutcome": "Yo‘nalish mantig‘i orqali 上 va 下 juftliklarini ajratib, 下课 ni o‘zi topa olish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Transport va maktabdagi kundalik harakatlar",
+      "learnerGoal": "上/下 mantig‘ini tushunib 下课 ni mustaqil topish",
+      "obstacle": "So‘zlar alohida ko‘rinib chalkashib ketadi"
+    },
+    "selectionReason": "visual-contrast discovery formati uchun spoylersiz aniq vizual yo‘nalish kontrasti.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "yuqoriga"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "dragon"
+    ]
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "shangche-vs-xiache-20261230",
+    "sourceHash": "0590693e62d7042cd40601da37b850fa8700a1668f52699ab4c52a4ce36c4e7e",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  }
+}

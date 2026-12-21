@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "cafe-order-voice-20261229",
+  "language": "tg-TJ",
+  "lessonTextHash": "6f80de027ba1798d0dc821fbbe03a5d7deff55f9730286a3666b8bc1f841adc6",
+  "cover": {
+    "kicker": "Машқи фармоиш дар AI Voice",
+    "title": "БО САДО ФАРМОИШ ДЕҲ!",
+    "hanzi": [
+      "我要一杯热茶"
+    ],
+    "mood": "dark",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/tg/voice-v8-food-20261221.png",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1170,
+        "height": 2532,
+        "sourceWidth": 1170
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Тасаввур",
+        "mood": "warm",
+        "headline": "Дар хазинаи кафеи чинӣ",
+        "highlight": "кафе",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "staff",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "register",
+            "menu"
+          ],
+          "menuTitle": "热茶 · 咖啡",
+          "says": [
+            {
+              "by": "staff",
+              "text": "点什么？",
+              "pinyin": "Diǎn shénme?",
+              "sub": "Чӣ фармоиш медиҳед?"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "кафеи",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "навбат",
+        "mood": "dark",
+        "headline": "Аз қафо навбат — бариста интизор",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "student",
+              "label": "1"
+            },
+            {
+              "icon": "student",
+              "label": "2"
+            },
+            {
+              "icon": "student",
+              "label": "3"
+            },
+            {
+              "icon": "clock",
+              "label": "Интизор!"
+            }
+          ],
+          "count": 2
+        },
+        "steps": [
+          {
+            "cue": "интизор",
+            "set": {
+              "count": 4
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "хомӯш",
+        "mood": "red",
+        "headline": "Ту бошӣ хомӯш мемонӣ…",
+        "highlight": "…",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "Калима гум шуд!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "hesitation": [
+      {
+        "cue": "Ибора",
+        "mood": "sky",
+        "headline": "Ибора хеле осон аст!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "tea",
+          "state": "ok",
+          "label": "Фармоиши осон"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "我要一杯热茶",
+        "mood": "blue",
+        "headline": "我要一杯热茶",
+        "highlight": "热茶",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我要一杯热茶",
+          "pinyin": "wǒ yào yì bēi rè chá",
+          "meaning": "Як пиёла чойи гарм",
+          "objects": [
+            "tea",
+            "hot"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "пиёла",
+        "mood": "warm",
+        "headline": "Як пиёла чойи гарм",
+        "highlight": "热茶",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "cup",
+          "emerge": true,
+          "label": "热茶 · Чойи гарм"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "бе машқи",
+        "mood": "red",
+        "headline": "Бе машқ калимаҳо гум мешаванд",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "cup",
+          "state": "spilled",
+          "label": "Калима гум шуд!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "voice": [
+      {
+        "cue": "HSK AI",
+        "mood": "dark",
+        "headline": "Дар HSK AI ба AI Voice даро",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "logo": true,
+          "width": 470
+        },
+        "steps": [
+          {
+            "cue": "AI Voice",
+            "set": {
+              "logo": false,
+              "screen": "promo-captures/tg/voice-v8-food-20261221.png",
+              "cropY": 0
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "микрофонро",
+        "mood": "night",
+        "headline": "Микрофонро пахш кун!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/tg/voice-v8-food-20261221.png",
+          "crop": {
+            "x": 0,
+            "y": 1200,
+            "width": 1170,
+            "height": 1332,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 845,
+            "y": 2365,
+            "width": 132,
+            "height": 132
+          },
+          "marked": true,
+          "pointer": true
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "машқ",
+        "mood": "blue",
+        "headline": "Фармоишро пешакӣ машқ кун",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "AI Voice · Машқ",
+          "labelHanzi": "我要一杯热茶",
+          "icon": "tea",
+          "playing": true,
+          "cursor": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Ҳозир",
+        "mood": "green",
+        "headline": "Ҳозир бигӯ: 我要一杯热茶!",
+        "highlight": "热茶",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "staff",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "cup",
+            "register"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要一杯热茶！",
+              "pinyin": "wǒ yào yì bēi rè chá"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "我要一杯热茶",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "Ибораҳои",
+        "mood": "brand",
+        "headline": "Ибораҳои зинда дар HSK AI",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "我要",
+            "热茶"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "pop"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "events": [
+        {
+          "cue": "Дар комментария",
+          "mood": "dark",
+          "headline": "Дар комментария HSK навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "мефиристам",
+          "mood": "night",
+          "headline": "Ссылкаро дарҳол мефиристам",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom",
+            "label": "HSK"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

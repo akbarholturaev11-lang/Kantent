@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 35,
+  "revision": 50,
   "languageCode": "uz-UZ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -3214,6 +3214,1157 @@
         "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
         "voiceProvider": "openrouter-fish-audio",
         "nonCtaContentHash": "37858bc5c5643a695129008fb1381cdea36c5568841a9c2e63246d027801ef5e",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "nihao-ma-vs-chifan-20261228-uz-unified-cta-v1",
+      "episodeId": "nihao-ma-vs-chifan-20261228",
+      "date": "2026-12-28",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across IG/TT for 2026-12-28 textbook-vs-reality lesson (UZ).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-20T20:27:19.702Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "1ab02b2943f5b47dae9087295936da409cf15befa8bfce42bd1555567b8fd72d",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 20
+          }
+        ]
+      },
+      "placementHash": "c1fb5dd2d233a18a59e2c772d1e1b1c50d343ce84b14077fd306285996b3ab40",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Darslikdagi 你好吗？ va jonli salomlashuvlar 吃饭了吗？ hamda 最近怎么样？",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "b31a34ab26dc1843db2da1aade48b147ad72fd50efcfdbacea125b494a18a435",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "cafe-order-voice-20261229-uz-unified-cta-v1",
+      "episodeId": "cafe-order-voice-20261229",
+      "date": "2026-12-29",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across IG/TT for 2026-12-29 cafe AI Voice ad (UZ).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-20T20:27:28.173Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "96906dee854e41bdd692afedd0ea4bc9a8d9530818b1bf5817cd1c80faf11b8b",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "hesitation",
+              "voice",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "daf28eff285c2f2f772aa3cb452df6e78877f9a65b553b69db90999049a9a828",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "HSK AI dagi AI Voice mikrofonini bosib, buyurtmani oldindan ovoz chiqarib mashq qilasan.",
+        "hookFormatId": null,
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "21a3b36ac3ee3e78ceff2b2f2bfb767b0ce0ce8ab89253a95d62460026fb7eb6"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "shangche-vs-xiache-20261230-uz-unified-cta-v1",
+      "episodeId": "shangche-vs-xiache-20261230",
+      "date": "2026-12-30",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across IG/TT for 2026-12-30 visual-contrast lesson (UZ).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-20T20:27:37.820Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "e4d5779984476e7dc52858562d9587815ba4d5e61de038a211073fe7376c2e0f",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 19
+          }
+        ]
+      },
+      "placementHash": "0592742e48e1fdf6f2efe866a812ab5821c93edd041bbb45a5c1388afc676103",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Vizual kontrast: 上 (yuqoriga / chiqish / boshlash) va 下 (pastga / tushish / tugatish)",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "89bc6042c0f4b25c5bb2976e63f87dfdbe7a7e35733782add1ab14ae129a7f3d",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "dictionary-pinyin-lookup-20261231-uz-unified-cta-v1",
+      "episodeId": "dictionary-pinyin-lookup-20261231",
+      "date": "2026-12-31",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across IG/TT for 2026-12-31 dictionary ad (UZ).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-20T20:27:46.895Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "f5cc64e5a690c4e72bb5b297009587f321905cebe3e336169a76862832e1ecca",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "friction",
+              "demo",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "b18be7562abfb06047df929b109bac2f88e923d5e56189031b451840ece9a444",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "HSK AI lug‘atida iyeroglif, pinyin yoki tarjima orqali qidirib, aniq qatorni darhol ko‘rasan.",
+        "hookFormatId": null,
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "a5a20877411c012e6cfd825508de97c272c87fbbdbb0ba90621f6aafc3720ef6"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "tingbudong-man-yidian-20270101-uz-unified-cta-v1",
+      "episodeId": "tingbudong-man-yidian-20270101",
+      "date": "2027-01-01",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across IG/TT for 2027-01-01 micro-drama lesson (UZ).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-20T20:27:55.387Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "1ab02b2943f5b47dae9087295936da409cf15befa8bfce42bd1555567b8fd72d",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 20
+          }
+        ]
+      },
+      "placementHash": "c1fb5dd2d233a18a59e2c772d1e1b1c50d343ce84b14077fd306285996b3ab40",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Jonli suhbatda qutqaradigan juftlik: 我听不懂 va 请慢一点",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "fa8c055bbaa2ce20ee0eef6b62e3d00ae560736c17367d2c7cdf1ea8b9dc847a",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "nihao-ma-vs-chifan-20261228-uz-unified-cta-v2",
+      "episodeId": "nihao-ma-vs-chifan-20261228",
+      "date": "2026-12-28",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across enabled destinations for 2026-12-28 (UZ, updated firstPayoff).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-21T05:53:05.871Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "nihao-ma-vs-chifan-20261228-uz-unified-cta-v1",
+      "copyHash": "1ab02b2943f5b47dae9087295936da409cf15befa8bfce42bd1555567b8fd72d",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 20
+          }
+        ]
+      },
+      "placementHash": "c1fb5dd2d233a18a59e2c772d1e1b1c50d343ce84b14077fd306285996b3ab40",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Darslikdagi 你好吗？ va jonli salomlashuvlar 吃饭了吗？ hamda 最近怎么样？",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "b31a34ab26dc1843db2da1aade48b147ad72fd50efcfdbacea125b494a18a435",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "tingbudong-man-yidian-20270101-uz-unified-cta-v2",
+      "episodeId": "tingbudong-man-yidian-20270101",
+      "date": "2027-01-01",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across enabled destinations for 2027-01-01 (UZ, updated firstPayoff).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-21T05:53:05.892Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "tingbudong-man-yidian-20270101-uz-unified-cta-v1",
+      "copyHash": "1ab02b2943f5b47dae9087295936da409cf15befa8bfce42bd1555567b8fd72d",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 20
+          }
+        ]
+      },
+      "placementHash": "c1fb5dd2d233a18a59e2c772d1e1b1c50d343ce84b14077fd306285996b3ab40",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Jonli suhbatda qutqaradigan juftlik: 我听不懂 va 请慢一点",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "fa8c055bbaa2ce20ee0eef6b62e3d00ae560736c17367d2c7cdf1ea8b9dc847a",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "nihao-ma-vs-chifan-20261228-uz-unified-cta-v3",
+      "episodeId": "nihao-ma-vs-chifan-20261228",
+      "date": "2026-12-28",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across enabled destinations for 2026-12-28 (UZ, unambiguous hook-2 cue).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-21T06:06:37.983Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "nihao-ma-vs-chifan-20261228-uz-unified-cta-v2",
+      "copyHash": "1ab02b2943f5b47dae9087295936da409cf15befa8bfce42bd1555567b8fd72d",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 20
+          }
+        ]
+      },
+      "placementHash": "c1fb5dd2d233a18a59e2c772d1e1b1c50d343ce84b14077fd306285996b3ab40",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Darslikdagi 你好吗？ va jonli salomlashuvlar 吃饭了吗？ hamda 最近怎么样？",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "5361151c008bd70f05acc5583e7a928214716d746abf290a206be636eef2ae14",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "tingbudong-man-yidian-20270101-uz-unified-cta-v3",
+      "episodeId": "tingbudong-man-yidian-20270101",
+      "date": "2027-01-01",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across enabled destinations for 2027-01-01 (UZ, hook deb ayt timing fix).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-21T06:49:21.733Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "tingbudong-man-yidian-20270101-uz-unified-cta-v2",
+      "copyHash": "1ab02b2943f5b47dae9087295936da409cf15befa8bfce42bd1555567b8fd72d",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 20
+          }
+        ]
+      },
+      "placementHash": "c1fb5dd2d233a18a59e2c772d1e1b1c50d343ce84b14077fd306285996b3ab40",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Jonli suhbatda qutqaradigan juftlik: 我听不懂 va 请慢一点",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "3bb4490babd228b793d72f74caeda62ab44800cfa73addc2659540388d468616",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "shangche-vs-xiache-20261230-uz-unified-cta-v2",
+      "episodeId": "shangche-vs-xiache-20261230",
+      "date": "2026-12-30",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across IG/TT for rewritten no-spoiler 2026-12-30 visual-contrast lesson (UZ).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-21T10:13:08.736Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "shangche-vs-xiache-20261230-uz-unified-cta-v1",
+      "copyHash": "db9bf612db77a249e5c445e6eb22efecc3fb7c8b02b253552598d2fa2303b6c1",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 22
+          }
+        ]
+      },
+      "placementHash": "bcbf4640cde54d361b80bf65439d06579cf0e073921c95b20306575233c2f34b",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Vizual kontrast: 上 (yuqoriga / chiqish / boshlash) va 下 (pastga / tushish / tugatish)",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "ee945d781365030297c9ff687335629645821b821de4747a5cce3167e190e371",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "shangche-vs-xiache-20261230-uz-unified-cta-v3",
+      "episodeId": "shangche-vs-xiache-20261230",
+      "date": "2026-12-30",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across IG/TT for rewritten no-spoiler 2026-12-30 visual-contrast lesson with standalone 上 pinyin card (UZ).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-21T10:17:59.252Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "shangche-vs-xiache-20261230-uz-unified-cta-v2",
+      "copyHash": "db9bf612db77a249e5c445e6eb22efecc3fb7c8b02b253552598d2fa2303b6c1",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 22
+          }
+        ]
+      },
+      "placementHash": "bcbf4640cde54d361b80bf65439d06579cf0e073921c95b20306575233c2f34b",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Vizual kontrast: 上 (yuqoriga / chiqish / boshlash) va 下 (pastga / tushish / tugatish)",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "fed8e76cdc0fe44fc27071a4c979a7fd17d753eb2cd585df19d8869d405cebe2",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "shangche-vs-xiache-20261230-uz-unified-cta-v4",
+      "episodeId": "shangche-vs-xiache-20261230",
+      "date": "2026-12-30",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across IG/TT for rewritten no-spoiler 2026-12-30 visual-contrast lesson with verified pinyinSegments (UZ).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-21T10:21:39.782Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "shangche-vs-xiache-20261230-uz-unified-cta-v3",
+      "copyHash": "db9bf612db77a249e5c445e6eb22efecc3fb7c8b02b253552598d2fa2303b6c1",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 22
+          }
+        ]
+      },
+      "placementHash": "bcbf4640cde54d361b80bf65439d06579cf0e073921c95b20306575233c2f34b",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Vizual kontrast: 上 (yuqoriga / chiqish / boshlash) va 下 (pastga / tushish / tugatish)",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "4657eb0efd6f46a1ade5376420c586edb524f7389185508cf36694a70473cc36",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "cafe-order-voice-20261229-uz-unified-cta-v2",
+      "episodeId": "cafe-order-voice-20261229",
+      "date": "2026-12-29",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Updated 2026-12-29 AI Voice promo with fresh 3x Retina localized V8 PWA capture (UZ) while keeping verified voice.",
+      "changedVariable": "visual",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-21T10:21:56.237Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "cafe-order-voice-20261229-uz-unified-cta-v1",
+      "copyHash": "96906dee854e41bdd692afedd0ea4bc9a8d9530818b1bf5817cd1c80faf11b8b",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "hesitation",
+              "voice",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "daf28eff285c2f2f772aa3cb452df6e78877f9a65b553b69db90999049a9a828",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "HSK AI dagi AI Voice mikrofonini bosib, buyurtmani oldindan ovoz chiqarib mashq qilasan.",
+        "hookFormatId": null,
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "13a511741a52de7524c2950da9c6e0711df831ce8f21e36dd2d49b3dc8e11fe5"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "dictionary-pinyin-lookup-20261231-uz-unified-cta-v2",
+      "episodeId": "dictionary-pinyin-lookup-20261231",
+      "date": "2026-12-31",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Updated 2026-12-31 Dictionary promo with fresh 3x Retina localized HSK Dictionary PWA captures (UZ) while keeping verified voice.",
+      "changedVariable": "visual",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-21T10:21:56.428Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "dictionary-pinyin-lookup-20261231-uz-unified-cta-v1",
+      "copyHash": "f5cc64e5a690c4e72bb5b297009587f321905cebe3e336169a76862832e1ecca",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "friction",
+              "demo",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "b18be7562abfb06047df929b109bac2f88e923d5e56189031b451840ece9a444",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "HSK AI lug‘atida iyeroglif, pinyin yoki tarjima orqali qidirib, aniq qatorni darhol ko‘rasan.",
+        "hookFormatId": null,
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "4e9f18a5472ac8ea2d371e67e38abe39a6169f479d603394114bf9fcf97e94ca"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "shangche-vs-xiache-20261230-uz-unified-cta-v5",
+      "episodeId": "shangche-vs-xiache-20261230",
+      "date": "2026-12-30",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-uz-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across IG/TT for rewritten no-spoiler 2026-12-30 visual-contrast lesson with taksiga/taksidan phrasing aligned to taxi visual and Whisper UZ STT (UZ).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-21T14:05:50.756Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "shangche-vs-xiache-20261230-uz-unified-cta-v4",
+      "copyHash": "db9bf612db77a249e5c445e6eb22efecc3fb7c8b02b253552598d2fa2303b6c1",
+      "copySnapshot": {
+        "cta": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+            "headline": "HSK → KOMMENTGA YOZ",
+            "screenCaption": "Kommentga «HSK» deb yoz",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "Kommentga",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "havolani",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Uzbek CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «Kommentga» and the HSK AI app-download cue on «havolani». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 22
+          }
+        ]
+      },
+      "placementHash": "bcbf4640cde54d361b80bf65439d06579cf0e073921c95b20306575233c2f34b",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Vizual kontrast: 上 (yuqoriga / chiqish / boshlash) va 下 (pastga / tushish / tugatish)",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "49fb1cb27a4d9f54cc1aac13836e643240e4e2673e04df595f3e5a17f6284937",
         "motionDesign": true,
         "motionDesignStyle": "explain-actions-v1"
       },

@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-spaced-review",
+  "language": "uz-UZ",
+  "lessonTextHash": "c7df0e164791425b9c58d65a75ecf330025289347530e7a72554fbe643ca7db0",
+  "cover": {
+    "kicker": "Uzoq muddatli xotira siri",
+    "title": "KECHA YODLAB UNUTDINGMI?",
+    "hanzi": [
+      "1 · 3 · 7",
+      "kun"
+    ],
+    "mood": "purple",
+    "stage": {
+      "type": "object",
+      "kind": "day"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "loading"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Kecha o‘rganding",
+        "mood": "red",
+        "headline": "Kecha o‘rganding — bugun unutdingmi?",
+        "highlight": "unutdingmi",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "think",
+          "state": "missing",
+          "label": "Qayerga ketdi?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Tanish holat",
+        "mood": "blue",
+        "headline": "Kechqurun 20 ta so‘z yodlaysan…",
+        "highlight": "20",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "notebook",
+            "clock"
+          ],
+          "char": "20",
+          "written": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "ertalab esa",
+        "mood": "red",
+        "headline": "Ertalab yarmi uchib ketadi!",
+        "highlight": "yarmi",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "crossed",
+          "label": "50% unutildi!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "Gap yomon",
+        "mood": "dark",
+        "headline": "Xotirang yomon emas — miya o‘chiradi",
+        "highlight": "o‘chiradi",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "think",
+          "label": "Qaytmasang o‘chiradi"
+        },
+        "steps": [
+          {
+            "cue": "qaytib",
+            "set": {
+              "state": "crossed"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "faqat bir marta",
+        "mood": "warm",
+        "headline": "1 martalik takror — tonggacha xolos",
+        "highlight": "tonggacha",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "Faqat 1 tun…"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "idle"
+        },
+        "sfx": "swish"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Boshqa ritmni",
+        "mood": "green",
+        "headline": "Ritm: bugun → ertaga → 3 kun → 7 kun!",
+        "highlight": "7",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "day",
+              "label": "Bugun"
+            },
+            {
+              "icon": "day",
+              "label": "Ertaga"
+            },
+            {
+              "icon": "day",
+              "label": "3 kun"
+            },
+            {
+              "icon": "check",
+              "label": "7 kun"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "ertaga",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "uch kundan",
+            "set": {
+              "count": 3
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "yetti",
+            "set": {
+              "count": 4
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "Muhimi",
+        "mood": "blue",
+        "headline": "Tarjimaga qaramasdan o‘zing esla!",
+        "highlight": "o‘zing",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "词",
+            "?",
+            "?",
+            "?"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "xotirani",
+            "set": {
+              "state": "confused"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Oson eslasang",
+        "mood": "sky",
+        "headline": "Oson eslasang — keyingi bosqichga!",
+        "highlight": "keyingi",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "day",
+            "label": "1-kun"
+          },
+          "to": {
+            "icon": "check",
+            "label": "7-kun"
+          },
+          "traveller": "panda"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Eslolmagan",
+        "mood": "warm",
+        "headline": "Eslolmaganing bilan qisqa gap tuz!",
+        "highlight": "gap tuz",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我每天学习",
+              "sub": "Qisqa gap bilan ✓"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "qisqa gap",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "uzoq muddatli",
+        "mood": "green",
+        "headline": "So‘zlar uzoq xotiraga o‘tadi!",
+        "highlight": "xotiraga",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Uzoq muddatli xotira",
+          "value": 100,
+          "run": true,
+          "items": [
+            "1k",
+            "3k",
+            "7k"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  }
+}

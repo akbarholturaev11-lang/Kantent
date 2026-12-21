@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "shangche-vs-xiache-20261230",
+  "language": "ru-RU",
+  "lessonTextHash": "1f759038dcf74f78375c7c7395fa43a661bcabb36116c29f1ebdfc39f508f842",
+  "cover": {
+    "kicker": "Одна логика для десятков слов",
+    "title": "ВВЕРХ ИЛИ ВНИЗ?",
+    "hanzi": [
+      "上 shàng",
+      "下 xià"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "scene",
+      "place": "taxi",
+      "actors": [
+        {
+          "id": "dragon",
+          "slot": "driver",
+          "mood": "idle"
+        },
+        {
+          "id": "panda",
+          "slot": "passenger",
+          "mood": "talk"
+        }
+      ],
+      "items": [
+        "sign"
+      ],
+      "says": [
+        {
+          "by": "passenger",
+          "text": "上车 / 下车",
+          "pinyin": "shàngchē · xiàchē"
+        }
+      ],
+      "count": 1
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Посмотри",
+        "mood": "night",
+        "headline": "Посмотри на два знака!",
+        "highlight": "два",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "上",
+            "下"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "上",
+        "mood": "blue",
+        "headline": "上 — вверх ↑",
+        "highlight": "上",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "上",
+          "pinyin": "shàng",
+          "meaning": "вверх / зайти",
+          "accent": "info",
+          "objects": [
+            "on"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "下",
+        "mood": "warm",
+        "headline": "下 — вниз ↓",
+        "highlight": "下",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "下",
+          "pinyin": "xià",
+          "meaning": "вниз / выйти",
+          "accent": "gold",
+          "objects": [
+            "under"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "одна черта",
+        "mood": "dark",
+        "headline": "Одна черта → десятки слов",
+        "highlight": "→",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "car",
+              "label": "上车"
+            },
+            {
+              "icon": "bus",
+              "label": "下车"
+            },
+            {
+              "icon": "school",
+              "label": "上课"
+            },
+            {
+              "icon": "done",
+              "label": "下…"
+            }
+          ],
+          "count": 2
+        },
+        "steps": [
+          {
+            "cue": "десятков",
+            "set": {
+              "count": 4
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "whoosh"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "В транспорте",
+        "mood": "sky",
+        "headline": "上车 — сесть в машину",
+        "highlight": "上车",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "driver",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "上车！",
+              "pinyin": "shàngchē",
+              "sub": "Сажусь в машину!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "上车",
+            "set": {
+              "count": 1,
+              "marks": {
+                "passenger": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "下车",
+        "mood": "warm",
+        "headline": "下车 — выйти из машины",
+        "highlight": "下车",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "car",
+            "label": "Машина"
+          },
+          "to": {
+            "icon": "pin",
+            "label": "Выход"
+          },
+          "traveller": "panda"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "в школе",
+        "mood": "blue",
+        "headline": "В школе — тот же знак 上",
+        "highlight": "上",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "school",
+          "label": "上 → Начало"
+        },
+        "steps": [
+          {
+            "cue": "открывает",
+            "set": {
+              "state": "ok"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "上课",
+        "mood": "green",
+        "headline": "上课 — урок начался!",
+        "highlight": "上课",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil",
+            "clock"
+          ],
+          "char": "课",
+          "written": 0,
+          "says": [
+            {
+              "by": "writer",
+              "text": "上课！",
+              "pinyin": "shàngkè",
+              "sub": "Урок начался!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "урок начался",
+            "set": {
+              "written": 1,
+              "marks": {
+                "writer": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "угадай",
+        "mood": "purple",
+        "headline": "Угадай за 2 секунды!",
+        "highlight": "2",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "2 сек!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "урок закончился",
+        "mood": "night",
+        "headline": "Урок закончился — 上课 или 下课?",
+        "highlight": "下课",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "上课",
+            "下课"
+          ],
+          "answer": "下课",
+          "pinyin": "xiàkè",
+          "focus": 0,
+          "cursor": true
+        },
+        "steps": [
+          {
+            "cue": "下课",
+            "set": {
+              "focus": 1
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "Точно",
+        "mood": "green",
+        "headline": "Точно: 下课!",
+        "highlight": "下课",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "下课",
+          "pinyin": "xiàkè",
+          "meaning": "урок закончился",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "done"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Знак",
+        "mood": "dark",
+        "headline": "下 всегда завершает",
+        "highlight": "下",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "done",
+          "state": "ok",
+          "label": "下 = финал ↓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "dark",
+          "headline": "Напиши HSK в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Получить курс HSK 1"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку сразу",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "上车",
+              "下课"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

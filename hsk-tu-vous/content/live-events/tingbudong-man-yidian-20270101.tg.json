@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "tingbudong-man-yidian-20270101",
+  "language": "tg-TJ",
+  "lessonTextHash": "7041f8317df522ead0d97ad5cac6a3c042e69d00b1385a11fa77d2e37a116ba1",
+  "cover": {
+    "kicker": "Ибораи наҷотбахш дар кӯча",
+    "title": "ХЕЛЕ ТЕЗ ГАП МЕЗАНАНД?",
+    "hanzi": [
+      "我听不懂",
+      "请慢一点"
+    ],
+    "mood": "red",
+    "stage": {
+      "type": "object",
+      "kind": "ear",
+      "state": "missing"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Чинӣ",
+        "mood": "warm",
+        "headline": "Чинӣ дар кӯча ҷавоб медиҳад…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "right",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "地铁",
+            "出口"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "往前走左转直走！",
+              "sub": "Хеле тез!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "суръати",
+        "mood": "red",
+        "headline": "Бо суръати баланд!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speed",
+          "state": "crossed",
+          "label": "Хеле тез!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "намефаҳмӣ",
+        "mood": "dark",
+        "headline": "Ҳеҷ чизро намефаҳмӣ…",
+        "highlight": "…",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ear",
+          "state": "missing",
+          "label": "Нофаҳмо шуд"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Беҳуда",
+        "mood": "night",
+        "headline": "Беҳуда хомӯш намон!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "Хомӯш намон"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "我听不懂",
+        "mood": "blue",
+        "headline": "Дарҳол бигӯ: 我听不懂",
+        "highlight": "我听不懂",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我听不懂",
+          "pinyin": "wǒ tīng bu dǒng",
+          "meaning": "Намефаҳмам",
+          "accent": "brand",
+          "objects": [
+            "ear"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Барои",
+        "mood": "warm",
+        "headline": "Барои оромтар такрор кардан",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speed",
+          "state": "ok",
+          "label": "Оҳистатар ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "请慢一点",
+        "mood": "green",
+        "headline": "Илова кун: 请慢一点",
+        "highlight": "请慢一点",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "请慢一点",
+          "pinyin": "qǐng màn yìdiǎn",
+          "meaning": "Лутфан, оҳистатар!",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "speed"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Лутфан",
+        "mood": "blue",
+        "headline": "«Лутфан, каме оҳистатар!»",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ear",
+          "state": "ok",
+          "label": "Лутфан, оҳистатар!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Ҳамсуҳбат",
+        "mood": "sky",
+        "headline": "Табассум карда ором мефаҳмонад!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "left",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "right",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "地铁",
+            "直走"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "请慢一点！",
+              "pinyin": "qǐng màn yìdiǎn"
+            },
+            {
+              "by": "left",
+              "text": "好，直走！",
+              "pinyin": "hǎo, zhízǒu",
+              "sub": "Хуб, рост рав!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "содатар",
+            "set": {
+              "count": 2,
+              "marks": {
+                "left": "✓",
+                "right": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Якҷо",
+        "mood": "blue",
+        "headline": "Якҷо бо садо санҷ!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "Бо садо такрор кун",
+          "labelHanzi": "我听不懂",
+          "icon": "ear",
+          "playing": true,
+          "cursor": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "我听不懂",
+        "mood": "green",
+        "headline": "我听不懂，请慢一点！",
+        "highlight": "请慢一点",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我听不懂，请慢一点！",
+              "pinyin": "wǒ tīng bu dǒng, qǐng màn yìdiǎn"
+            },
+            {
+              "side": "left",
+              "cast": "dragon",
+              "mood": "celebrate",
+              "text": "没问题！",
+              "pinyin": "méi wèntí!",
+              "sub": "Бе мушкилӣ!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "请慢一点",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "Ду",
+        "mood": "dark",
+        "headline": "Ду ибораи кӯтоҳ",
+        "highlight": "2",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "我听不懂",
+            "label": "нафаҳмидам"
+          },
+          "right": {
+            "hanzi": "请慢一点",
+            "label": "оҳистатар"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "суръати",
+        "mood": "green",
+        "headline": "Суръати суҳбат дар дасти туст!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Дар дасти туст",
+          "value": 100,
+          "run": true,
+          "items": [
+            "听不懂",
+            "慢一点"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "events": [
+        {
+          "cue": "Дар комментария",
+          "mood": "dark",
+          "headline": "Дар комментария HSK навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Ссылкаи дарси HSK AI"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "мефиристам",
+          "mood": "brand",
+          "headline": "Ссылкаро дарҳол мефиристам",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "听不懂",
+              "慢一点"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

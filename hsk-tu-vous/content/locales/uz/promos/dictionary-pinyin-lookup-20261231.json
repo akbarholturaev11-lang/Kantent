@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "id": "dictionary-pinyin-lookup-20261231",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "So‘zning tonini unutdingmi? HSK AI lug‘atida tekshir!",
+  "language": "uz",
+  "languageCode": "uz-UZ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "HSK AI lug‘atida iyeroglif, pinyin yoki tarjima orqali qidirib, aniq qatorni darhol ko‘rasan.",
+  "situation": {
+    "setting": "Kitob o‘qishda yangi xitoycha so‘z uchrashi",
+    "learnerGoal": "Iyeroglif, pinyin va tarjimani tez tekshirish",
+    "friction": "So‘z tanish, lekin aniq toni va tarjimasi yoddan chiqib qoladi"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Tasavvur qil",
+  "evidence": [
+    {
+      "id": "verified-dictionary-search-code-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hsk-dictionary-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) localized HSK AI Dictionary home and pinyin search captures (ru/tg/uz hsk-dictionary-20261221.png and hsk-dictionary-search-20261221.png) captured 2026-12-21 from local PWA (hsk-lugat.html, origin/main bd52b837a) with owner permission."
+    }
+  ],
+  "claims": [
+    {
+      "id": "dictionary-search",
+      "text": "HSK AI lug‘atida iyeroglif, pinyin yoki tarjima orqali qidir — aniq qator darhol chiqadi.",
+      "evidenceIds": [
+        "verified-dictionary-search-code-20261221"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Tasavvur qil: kitob o‘qiyapsan, tanish so‘z chiqdi — lekin aniq toni va tarjimasi yodingdan chiqib qoldi!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Kitobdagi unutilgan ton",
+        "action": "Panda kitobga qarab so‘zning aniq pinyinini eslashga urinmoqda.",
+        "continuityKey": "dictionary-pinyin-lookup",
+        "cueText": "yodingdan chiqib qoldi",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Panda kitobga qarab so‘zning aniq pinyinini eslashga urinmoqda.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "friction",
+      "role": "complication",
+      "narration": "Qog‘oz lug‘at varaqlash uzoq, tonni taxmin qilish esa ma’noni butunlay o‘zgartirib yuboradi.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Qog‘oz lug‘atda uzoq qidiruv",
+        "action": "Kitobda uzoq qidirishni tez tekshiruv bilan solishtirish.",
+        "continuityKey": "dictionary-pinyin-lookup",
+        "cueText": "ma’noni butunlay",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Kitobda uzoq qidirishni tez tekshiruv bilan solishtirish.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "idle",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo",
+      "role": "product-demo",
+      "narration": "HSK AI lug‘atida iyeroglif, pinyin yoki tarjima orqali qidir — aniq qator darhol chiqadi.",
+      "claimIds": [
+        "dictionary-search"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "HSK AI lug‘ati ekrani",
+        "action": "Haqiqiy o‘zbekcha HSK AI lug‘ati qidiruv ekranini ko‘rsatish.",
+        "continuityKey": "dictionary-pinyin-lookup",
+        "cueText": "aniq qator darhol",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/uz/hsk-dictionary-20261221.png",
+        "screenImage": "promo-captures/uz/hsk-dictionary-20261221.png",
+        "uiLanguage": "uz-UZ",
+        "sourceUiLanguage": "uz-UZ",
+        "languageNeutralCrop": false,
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1170,
+          "height": 1500,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "So‘zlarni bir necha soniyada tekshir va ishonch bilan o‘rgan. HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Tezkor tekshiruv",
+        "action": "Panda so‘zni tez topganidan mamnun; yakunda HSK AI brendi.",
+        "continuityKey": "dictionary-pinyin-lookup",
+        "cueText": "bir necha soniyada",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Panda so‘zni tez topganidan mamnun; yakunda HSK AI brendi.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "proud",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Xitoycha so‘zlarni iyeroglif, pinyin yoki tarjima orqali HSK AI lug‘atida tez top.",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#lugat"
+  ],
+  "durationTargetSec": 20,
+  "localization": {
+    "language": "uz",
+    "sourcePromoId": "dictionary-pinyin-lookup-20261231",
+    "sourceHash": "2c0e73bfec7bbb12acbee43ae389df2a176aefaa125e04a2e43de66a3944e78b",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-error-notebook",
+  "language": "uz-UZ",
+  "lessonTextHash": "1dc8284cb8e1229e523e93b4341d547e645bff6061ff6e6c579f44133e222068",
+  "cover": {
+    "kicker": "Xatolar ustida tizimli ish",
+    "title": "BIR XIL XATO TAKRORMI?",
+    "hanzi": [
+      "错 cuò",
+      "对 duì"
+    ],
+    "badIndex": 0,
+    "mood": "red",
+    "stage": {
+      "type": "scene",
+      "place": "desk",
+      "actors": [
+        {
+          "id": "panda",
+          "slot": "writer",
+          "mood": "wrong"
+        }
+      ],
+      "items": [
+        "notebook",
+        "pencil"
+      ],
+      "char": "错",
+      "written": 1,
+      "marks": {
+        "writer": "!"
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Doim bir xil",
+        "mood": "red",
+        "headline": "Doim bir xil xatoni takrorlayapsanmi?",
+        "highlight": "xatoni",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "pencil",
+          "state": "crossed",
+          "label": "Yana o‘sha xato"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Sen darslarda",
+        "mood": "blue",
+        "headline": "Darslarda oldinga ketyapsan…",
+        "highlight": "oldinga",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "book",
+            "label": "1-dars"
+          },
+          "to": {
+            "icon": "book",
+            "label": "10-dars"
+          },
+          "traveller": "panda"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "eski xatolar",
+        "mood": "red",
+        "headline": "Eski xatolar orqangdan ergashadi!",
+        "highlight": "eski",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "no",
+          "state": "crossed",
+          "label": "Eski xatolar qolgan"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "tonni",
+        "mood": "warm",
+        "headline": "Yana o‘sha ton yoki so‘z tartibi",
+        "highlight": "tonni",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "mā",
+            "label": "1-ton"
+          },
+          "right": {
+            "hanzi": "mǎ",
+            "label": "3-ton"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Umumiy daftarda",
+        "mood": "night",
+        "headline": "Umumiy daftarda xatolar yo‘qoladi",
+        "highlight": "yo‘qoladi",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "notebook"
+          ],
+          "char": "?",
+          "written": 0
+        },
+        "steps": [
+          {
+            "cue": "yuzlab",
+            "set": {
+              "written": 1,
+              "marks": {
+                "writer": "?"
+              }
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "miya ularni",
+        "mood": "red",
+        "headline": "Miya ularni avtomatik takrorlaydi",
+        "highlight": "avtomatik",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "think",
+          "state": "crossed",
+          "label": "Xato odati"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Buni nuqtali",
+        "mood": "green",
+        "headline": "Nuqtali tuzat: alohida ro‘yxat och!",
+        "highlight": "alohida",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "pin",
+          "label": "Alohida xatolar ro‘yxati"
+        },
+        "steps": [
+          {
+            "cue": "ro‘yxatga",
+            "set": {
+              "state": "ok"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "qaydga",
+        "mood": "blue",
+        "headline": "Telefonda qayd yoki kichik bloknot",
+        "highlight": "bloknotga",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "title": "Xatolarim",
+          "subtitle": "Alohida ro‘yxat"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Har bir xato",
+        "mood": "warm",
+        "headline": "Har xato uchun 1 ta to‘g‘ri gap tuz!",
+        "highlight": "to‘g‘ri gap",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "今天我去学校",
+              "sub": "To‘g‘ri bog‘lanish ✓"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "esda qoladi",
+        "mood": "sky",
+        "headline": "So‘z real bog‘lanishda esda qoladi",
+        "highlight": "bog‘lanishda",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "check",
+          "state": "ok",
+          "label": "Kontekstda mustahkam"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "ertasi kuni",
+        "mood": "purple",
+        "headline": "Ertasi kuni yangi mavzudan oldin tekshir!",
+        "highlight": "tekshir",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "state": "ok",
+          "label": "Tonggi tekshiruv"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "brand-ending": [
+      {
+        "cue": "Aynan shuning uchun",
+        "mood": "blue",
+        "headline": "Xatolar ustida ishlash bo‘limi!",
+        "highlight": "xatolar",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "skill",
+          "state": "ok",
+          "label": "Xatolar ustida ish"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "HSK AI da xatolar ustida ishlash!",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "错",
+            "对"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  }
+}

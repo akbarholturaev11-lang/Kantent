@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "keyi-ma-seat-20270102",
+  "language": "ru-RU",
+  "lessonTextHash": "19f0ed06382267e5662c7a850dda5cddd315bf06cc6152083c6e3666c77d149b",
+  "cover": {
+    "kicker": "Серия · Поезд · Часть 1",
+    "title": "ЧЬЁ ЭТО МЕСТО?!",
+    "hanzi": [
+      "这里有人吗？",
+      "没有人"
+    ],
+    "mood": "sky",
+    "stage": {
+      "type": "scene",
+      "place": "station",
+      "actors": [
+        {
+          "id": "panda",
+          "slot": "left",
+          "mood": "talk"
+        },
+        {
+          "id": "crane",
+          "slot": "right",
+          "mood": "dismissive"
+        }
+      ],
+      "items": [
+        "train",
+        "sign"
+      ],
+      "sign": "3号",
+      "says": [
+        {
+          "by": "left",
+          "text": "这里有人吗？",
+          "pinyin": "zhèlǐ yǒu rén ma?"
+        }
+      ],
+      "count": 1
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "loading"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Панда",
+        "mood": "sky",
+        "headline": "Панда заходит в поезд",
+        "highlight": "3号",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "train",
+          "emerge": true,
+          "label": "Скорый поезд"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "свободное",
+        "mood": "blue",
+        "headline": "Свободное место у окна!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "rabbit",
+              "slot": "right",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "train",
+            "sign"
+          ],
+          "sign": "3号",
+          "signSub": "У окна"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "спрашивает",
+        "mood": "warm",
+        "headline": "Спрашивает Кролика…",
+        "highlight": "这里有人吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "这里有人吗？",
+              "pinyin": "zhèlǐ yǒu rén ma?",
+              "sub": "Здесь кто-нибудь сидит?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Здесь",
+        "mood": "night",
+        "headline": "这里有人吗？",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "这里有人吗？",
+          "pinyin": "zhèlǐ yǒu rén ma?",
+          "meaning": "Здесь кто-нибудь сидит?",
+          "accent": "gold",
+          "objects": [
+            "chair"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Кролик",
+        "mood": "green",
+        "headline": "Кролик улыбается: 没有人!",
+        "highlight": "没有人",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "idle",
+              "text": "这里有人吗？"
+            },
+            {
+              "side": "right",
+              "cast": "rabbit",
+              "mood": "celebrate",
+              "text": "没有人！",
+              "pinyin": "méiyǒu rén!",
+              "sub": "Никого нет!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "没有人",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "Никого",
+        "mood": "sky",
+        "headline": "没有人 — Никого нет!",
+        "highlight": "没有人",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "没有人",
+          "pinyin": "méiyǒu rén",
+          "meaning": "Никого нет!",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "check"
+          ]
+        },
+        "cast": {
+          "id": "rabbit",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "сумку",
+        "mood": "brand",
+        "headline": "Ставит сумку у окна",
+        "highlight": "!",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bag",
+          "ribbon": "present",
+          "tag": "3号",
+          "state": "ok",
+          "label": "Место у окна!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Поезд",
+        "mood": "blue",
+        "headline": "Поезд трогается…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "train",
+            "label": "Старт"
+          },
+          "to": {
+            "icon": "pin",
+            "label": "В путь!"
+          },
+          "traveller": "panda"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Журавль",
+        "mood": "red",
+        "headline": "Вдруг подходит Журавль!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "wrong"
+            },
+            {
+              "id": "crane",
+              "slot": "right",
+              "mood": "dismissive"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "sign": "3号",
+          "says": [
+            {
+              "by": "right",
+              "text": "我的座位！",
+              "sub": "Это моё место!"
+            }
+          ],
+          "count": 1,
+          "marks": {
+            "right": "!"
+          }
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "показывает",
+        "mood": "warm",
+        "headline": "Показывает на это место!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ticket",
+          "state": "missing",
+          "label": "Спор за место!"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "dismissive"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Кто",
+        "mood": "purple",
+        "headline": "Кто перепутал вагон?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "loading"
+            },
+            {
+              "id": "crane",
+              "slot": "right",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "train",
+            "sign"
+          ],
+          "sign": "3号 / 4号?",
+          "signSub": "Кто ошибся?!",
+          "marks": {
+            "left": "?",
+            "right": "?"
+          }
+        },
+        "sfx": "pop"
+      }
+    ]
+  }
+}

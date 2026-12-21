@@ -1,0 +1,104 @@
+{
+  "id": "expert-spaced-review",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "Xotiradan qayta eslash",
+  "topic": "Xotiradan qayta eslash",
+  "durationTargetSec": 48,
+  "caption": "Kecha o‘rganding, bugun yana unutdingmi?",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "1733ac8ec2f7c4ea0df31e7939df9a7f4cca213c7b55d380f58de2c2d7bc05d3",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Kecha o‘rganding, bugun yana unutdingmi?",
+      "narration": "Kecha o‘rganding, bugun yana unutdingmi?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Kecha o‘rganding",
+          "assetPath": "lesson-art/expert-spaced-review/shot-1.jpg",
+          "focalSubject": "study cards on desk",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Xotiradan qayta eslash"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Xotiradan qayta eslash",
+      "narration": "Tanish holat: kechqurun yigirmata yangi so‘z yodlaysan, ertalab esa yarmi boshingdan uchib ketadi. Gap yomon xotirada emas — miya kerakli paytda qaytib kelmagan ma’lumotni tez o‘chiradi. Agar so‘zni faqat bir marta takrorlasang, u keyingi tonggacha saqlanadi xolos.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Tanish holat",
+          "assetPath": "lesson-art/expert-spaced-review/shot-2.jpg",
+          "focalSubject": "closed book and cards",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "miya kerakli",
+          "assetPath": "lesson-art/expert-spaced-review/shot-3.jpg",
+          "focalSubject": "blank weekly planner",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Xotiradan qayta eslash",
+      "narration": "Boshqa ritmni sinab ko‘r: yangi so‘zni darsliksiz bugun, ertaga, uch kundan va yetti kundan keyin eslab ko‘r. Muhimi — darhol tarjimaga qaramasdan xotirani ishga solib so‘zni o‘zing topishing. Oson eslasang — keyingi bosqichga o‘tasan. Eslolmagan so‘zingni ertaroq qaytar va u bilan qisqa gap tuz. Shunda so‘zlar uzoq muddatli xotiraga o‘tadi.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Boshqa ritmni",
+          "assetPath": "lesson-art/expert-spaced-review/shot-4.jpg",
+          "focalSubject": "single difficult card separated",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and retrieval are supported, not a fixed universal interval.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-spaced-review",
+    "sourceHash": "8c7df6a208aa83f962f0b8d3c57bbdc023f10d350abcf93b858291f6f5d4927b",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "b9782a0742c5f365eb408601749ab267105287ca6c4651da4caacf2504939f1d",
+    "reviewer": "Hafta Rejachisi — Uzbek editorial review",
+    "checkedAt": "2026-12-21",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI Latin Uzbek editorial localization aligned with canonical RU & owner sourceUz; spoken QA on generated take.",
+    "claimScope": "Today/tomorrow/3/7 days is a practical retrieval rhythm, not a fixed universal interval."
+  }
+}

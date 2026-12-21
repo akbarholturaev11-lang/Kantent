@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "nihao-ma-vs-chifan-20261228",
+  "language": "uz-UZ",
+  "lessonTextHash": "7250f40b90d50f8babdc90216695cfd9436e1a937abec7c08def2b60441419fc",
+  "cover": {
+    "kicker": "Qolipsiz jonli xitoy tili",
+    "title": "«你好吗» DEMA?",
+    "hanzi": [
+      "你好吗？",
+      "吃饭了吗？"
+    ],
+    "badIndex": 0,
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "bowl"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Darslikda",
+        "mood": "blue",
+        "headline": "Darslikda «你好吗？» o‘rgatiladi",
+        "highlight": "你好吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "你",
+            "好",
+            "吗",
+            "?"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "to‘g‘ri",
+        "mood": "red",
+        "headline": "Do‘stlar orasida — rasmiy!",
+        "highlight": "你好吗",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "你好吗？",
+          "pinyin": "nǐ hǎo ma?",
+          "meaning": "biroz rasmiy",
+          "accent": "bad"
+        },
+        "steps": [
+          {
+            "cue": "rasmiy",
+            "set": {
+              "state": "wrong",
+              "strike": true
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Hayotda",
+        "mood": "warm",
+        "headline": "Hayotda so‘rashadi: «吃饭了吗？»",
+        "highlight": "吃饭了吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "idle"
+            },
+            {
+              "id": "dragon",
+              "slot": "right",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "北京",
+            "美食"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "吃饭了吗？",
+              "pinyin": "chīfàn le ma?",
+              "sub": "Ovqatlandingmi?"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "吃饭了吗",
+            "set": {
+              "count": 1,
+              "moods": {
+                "right": "celebrate"
+              },
+              "marks": {
+                "right": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "whoosh"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "so‘zma-so‘z",
+        "mood": "sky",
+        "headline": "So‘zma-so‘z: «Ovqatlandingmi?»",
+        "highlight": "吃饭了吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bowl",
+          "emerge": true,
+          "label": "吃饭了吗？ = Ovqatlandingmi?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Ovqatlandingmi",
+        "mood": "blue",
+        "headline": "吃饭了吗？ — «Ovqatlandingmi?»",
+        "highlight": "吃饭了吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "吃饭了吗？",
+          "pinyin": "chīfàn le ma?",
+          "meaning": "Ovqatlandingmi?",
+          "accent": "gold",
+          "objects": [
+            "bowl"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "e’tibor",
+        "mood": "brand",
+        "headline": "Samimiy e’tibor belgisi",
+        "highlight": "Samimiy",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "heart",
+          "state": "ok",
+          "label": "Samimiy e’tibor"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Do‘stga",
+        "mood": "green",
+        "headline": "Do‘stga de: «最近怎么样？»",
+        "highlight": "最近怎么样",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "talk"
+            },
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "最近怎么样？",
+              "pinyin": "zuìjìn zěnmeyàng?",
+              "sub": "Oxirgi paytda qalaysan?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Oxirgi",
+        "mood": "blue",
+        "headline": "«Oxirgi paytda qalaysan?»",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "最近怎么样？",
+              "pinyin": "zuìjìn zěnmeyàng?"
+            },
+            {
+              "side": "right",
+              "cast": "monkey",
+              "mood": "celebrate",
+              "text": "很好！",
+              "pinyin": "hěn hǎo!",
+              "sub": "Zo‘r!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "qalaysan",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "whoosh"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Bir soniyalik",
+        "mood": "purple",
+        "headline": "1 soniyalik test!",
+        "highlight": "1",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "1 soniya!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "uchratding",
+        "mood": "warm",
+        "headline": "Yaqin do‘stingni uchratding!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "monkey",
+              "slot": "right",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "朋友",
+            "见面"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "嗨！",
+              "sub": "Salom!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "jonliroq",
+        "mood": "night",
+        "headline": "Qaysi biri jonliroq?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "你好吗？",
+              "tone": "bad"
+            },
+            {
+              "label": "最近怎么样？",
+              "tone": "good"
+            }
+          ],
+          "active": -1
+        },
+        "steps": [
+          {
+            "cue": "最近怎么样",
+            "set": {
+              "active": 1
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "Albatta",
+        "mood": "green",
+        "headline": "Albatta: «最近怎么样？»",
+        "highlight": "最近怎么样",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "最近怎么样？",
+          "pinyin": "zuìjìn zěnmeyàng?",
+          "meaning": "Oxirgi paytda qalaysan?",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "speech",
+            "heart"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "events": [
+        {
+          "cue": "Kommentga",
+          "mood": "dark",
+          "headline": "Kommentga HSK deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "HSK AI dars havolasi"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "tashlab",
+          "mood": "brand",
+          "headline": "Havolani darhol yuboraman",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "吃饭了吗",
+              "最近怎么样"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

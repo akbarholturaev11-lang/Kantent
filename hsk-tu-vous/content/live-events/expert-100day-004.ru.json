@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-004",
+  "language": "ru-RU",
+  "lessonTextHash": "a68077d7d5e57f736fac911318746a716937b57de0e61e59f14dd0e63c30af63",
+  "cover": {
+    "kicker": "Закулисье сильного урока",
+    "title": "ЧТО СТОИТ ЗА УРОКОМ?",
+    "hanzi": [
+      "Задача",
+      "Диалог"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "object",
+      "kind": "coin"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Что стоит",
+        "mood": "blue",
+        "headline": "Что стоит за одним сильным уроком?",
+        "highlight": "уроком",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "school",
+          "label": "Из чего сделан урок?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Представь",
+        "mood": "warm",
+        "headline": "Задача: спросить цену в Китае",
+        "highlight": "цену",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "shop",
+          "label": "Покупка в Китае"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "принцип",
+        "mood": "sky",
+        "headline": "Сначала — практическая задача!",
+        "highlight": "задача",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "pin",
+          "label": "1. Реальная задача"
+        },
+        "steps": [
+          {
+            "cue": "определить",
+            "set": {
+              "state": "ok"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "задать вопрос",
+        "mood": "blue",
+        "headline": "Задать вопрос и понять ответ",
+        "highlight": "вопрос",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "多少钱？",
+              "sub": "Вопрос"
+            },
+            {
+              "side": "left",
+              "cast": "dragon",
+              "mood": "celebrate",
+              "text": "十五块！",
+              "sub": "Ответ"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "понять ответ",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "подобрать слова",
+        "mood": "night",
+        "headline": "Затем: слова, диалог, грамматика",
+        "highlight": "диалог",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "book",
+              "label": "Слова"
+            },
+            {
+              "icon": "speech",
+              "label": "Диалог"
+            },
+            {
+              "icon": "pencil",
+              "label": "Грамматика"
+            }
+          ],
+          "count": 2
+        },
+        "steps": [
+          {
+            "cue": "грамматики",
+            "set": {
+              "count": 3
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "swish"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "В упражнении",
+        "mood": "purple",
+        "headline": "В упражнении ты ищешь ответ сам!",
+        "highlight": "сам",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "多少",
+            "哪里"
+          ],
+          "answer": "多少",
+          "focus": 0,
+          "pick": true
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "Главный вопрос",
+        "mood": "sky",
+        "headline": "Главный критерий сильного урока:",
+        "highlight": "Главный",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "question",
+          "label": "Сможешь в жизни?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "использовать",
+        "mood": "green",
+        "headline": "Использовать изученное в жизни!",
+        "highlight": "в жизни",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "staff",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "register",
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "多少钱？",
+              "sub": "Работает в жизни!"
+            }
+          ],
+          "count": 1,
+          "marks": {
+            "customer": "✓"
+          }
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Просто выдать",
+        "mood": "red",
+        "headline": "Горы теории сами по себе не работают",
+        "highlight": "недостаточно",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "crossed",
+          "label": "Теория ≠ практика"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "impact"
+      }
+    ]
+  }
+}

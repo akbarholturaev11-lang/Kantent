@@ -1078,6 +1078,77 @@
         "totalParts": 2
       },
       "planningNote": "Owner-approved 10k+ viral pack (2026-12-15): misunderstanding-reversal RU/UZ/TJ serial part 2 (等一下！不是睡觉，是水饺！), no-cta, live-event tracks authored. No media or approval."
+    },
+    {
+      "date": "2026-12-28",
+      "id": "nihao-ma-vs-chifan-20261228",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/nihao-ma-vs-chifan-20261228.json",
+      "discoveryFormatId": "textbook-vs-reality",
+      "planningNote": "Hafta Rejachisi weekly reserve (2026-12-21): textbook-vs-reality RU/TG/UZ lesson (你好吗？ vs 吃饭了吗？ / 最近怎么样？), CTA-free live-event source."
+    },
+    {
+      "date": "2026-12-29",
+      "id": "cafe-order-voice-20261229",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/cafe-order-voice-20261229.json",
+      "topic": "AI Voice: заказать горячий чай в кафе голосом (我要一杯热茶)",
+      "planningNote": "Hafta Rejachisi weekly reserve (2026-12-21): cafe counter urgency + verified RU/TG/UZ AI Voice captures + spoken rehearsal; CTA-free live-event source."
+    },
+    {
+      "date": "2026-12-30",
+      "id": "shangche-vs-xiache-20261230",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/shangche-vs-xiache-20261230.json",
+      "discoveryFormatId": "visual-contrast",
+      "planningNote": "Hafta Rejachisi weekly reserve (2026-12-21): visual-contrast RU/TG/UZ lesson (上 vs 下: 上车/下车, 上课/下课), CTA-free live-event source."
+    },
+    {
+      "date": "2026-12-31",
+      "id": "dictionary-pinyin-lookup-20261231",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/dictionary-pinyin-lookup-20261231.json",
+      "topic": "Словарь HSK AI: проверить тон и перевод по иероглифам или пиньиню",
+      "planningNote": "Hafta Rejachisi weekly reserve (2026-12-21): forgotten tone friction + verified HSK AI dictionary captures (neutral RU/TG + native UZ); CTA-free live-event source."
+    },
+    {
+      "date": "2027-01-01",
+      "id": "tingbudong-man-yidian-20270101",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/tingbudong-man-yidian-20270101.json",
+      "discoveryFormatId": "micro-drama",
+      "planningNote": "Hafta Rejachisi weekly reserve (2026-12-21): micro-drama RU/TG/UZ lesson (我听不懂，请慢一点), CTA-free live-event source."
+    },
+    {
+      "date": "2027-01-02",
+      "id": "keyi-ma-seat-20270102",
+      "status": "planned",
+      "contentType": "series-part",
+      "episodeFile": "episodes/keyi-ma-seat-20270102.json",
+      "series": {
+        "id": "train-seat-choice-20270102",
+        "part": 1,
+        "totalParts": 2
+      },
+      "planningNote": "Hafta Rejachisi weekly reserve (2026-12-21): choice-consequence RU/TG/UZ serial part 1 (这里有人吗？ / 没有人), no-cta, live-event source."
+    },
+    {
+      "date": "2027-01-03",
+      "id": "buhaoyisi-sanhao-seat-20270103",
+      "status": "planned",
+      "contentType": "series-part",
+      "episodeFile": "episodes/buhaoyisi-sanhao-seat-20270103.json",
+      "series": {
+        "id": "train-seat-choice-20270102",
+        "part": 2,
+        "totalParts": 2
+      },
+      "planningNote": "Hafta Rejachisi weekly reserve (2026-12-21): choice-consequence RU/TG/UZ serial part 2 (不好意思，这是三号), no-cta, live-event source."
     }
   ],
   "planningBuffer": {
@@ -1328,6 +1399,54 @@
           "action": "unchanged"
         }
       ]
+    },
+    {
+      "weekStart": "2026-12-28",
+      "weekEnd": "2027-01-03",
+      "cutoff": "2026-12-27T00:00:00.000Z",
+      "slots": [
+        {
+          "date": "2026-12-28",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "textbook-vs-reality",
+          "hookFormat": "contrast"
+        },
+        {
+          "date": "2026-12-29",
+          "contentType": "advertisement",
+          "action": "unchanged"
+        },
+        {
+          "date": "2026-12-30",
+          "contentType": "lesson",
+          "action": "retry",
+          "discoveryFormatId": "visual-contrast",
+          "hookFormat": "contrast"
+        },
+        {
+          "date": "2026-12-31",
+          "contentType": "advertisement",
+          "action": "unchanged"
+        },
+        {
+          "date": "2027-01-01",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "micro-drama",
+          "hookFormat": "scenario"
+        },
+        {
+          "date": "2027-01-02",
+          "contentType": "series-part",
+          "action": "unchanged"
+        },
+        {
+          "date": "2027-01-03",
+          "contentType": "series-part",
+          "action": "unchanged"
+        }
+      ]
     }
   ],
   "expertQueue": {
@@ -1343,8 +1462,33 @@
       {
         "id": "expert-textbook-vs-life",
         "order": 2,
-        "date": null,
-        "status": "queued"
+        "date": "2026-12-26",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 2,
+          "priority": "first-booked",
+          "checkedAt": "2026-12-21T19:01:18.328Z",
+          "source": "Verified complete live Zernio account health and scheduled calendars across ru-primary, ru-tt-tj-tg, ru-fb-threads, uz, and ru-expert on 2026-12-22.",
+          "ownerWording": "Owner 2026-12-22 after reviewing all 35 video+cover previews: \"Xamasi chotka rejalashtir\".",
+          "targets": [
+            {
+              "language": "uz",
+              "platform": "instagram",
+              "account": "@hskai.uz",
+              "accountKey": "instagram/6b1a511951d03445f9fe0cc4",
+              "auto": true,
+              "scheduledFor": "2026-12-26T16:00:00+08:00"
+            },
+            {
+              "language": "uz",
+              "platform": "tiktok",
+              "account": "@hskai.uz",
+              "accountKey": "tiktok/6b1a4b7460ecbd4e0e077dff",
+              "auto": true,
+              "scheduledFor": "2026-12-26T16:00:00+08:00"
+            }
+          ]
+        }
       },
       {
         "id": "expert-handwriting-priority",
@@ -1511,8 +1655,33 @@
       {
         "id": "expert-conversation-fear",
         "order": 6,
-        "date": null,
-        "status": "queued"
+        "date": "2026-12-27",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 2,
+          "priority": "first-booked",
+          "checkedAt": "2026-12-21T19:01:18.328Z",
+          "source": "Verified complete live Zernio account health and scheduled calendars across ru-primary, ru-tt-tj-tg, ru-fb-threads, uz, and ru-expert on 2026-12-22.",
+          "ownerWording": "Owner 2026-12-22 after reviewing all 35 video+cover previews: \"Xamasi chotka rejalashtir\".",
+          "targets": [
+            {
+              "language": "uz",
+              "platform": "instagram",
+              "account": "@hskai.uz",
+              "accountKey": "instagram/6b1a511951d03445f9fe0cc4",
+              "auto": true,
+              "scheduledFor": "2026-12-27T16:00:00+08:00"
+            },
+            {
+              "language": "uz",
+              "platform": "tiktok",
+              "account": "@hskai.uz",
+              "accountKey": "tiktok/6b1a4b7460ecbd4e0e077dff",
+              "auto": true,
+              "scheduledFor": "2026-12-27T16:00:00+08:00"
+            }
+          ]
+        }
       },
       {
         "id": "expert-pinyin-independence",
@@ -1564,8 +1733,73 @@
       {
         "id": "expert-error-notebook",
         "order": 8,
-        "date": null,
-        "status": "queued"
+        "date": "2026-12-28",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 2,
+          "priority": "first-booked",
+          "checkedAt": "2026-12-21T19:01:18.328Z",
+          "source": "Verified complete live Zernio account health and scheduled calendars across ru-primary, ru-tt-tj-tg, ru-fb-threads, uz, and ru-expert on 2026-12-22.",
+          "ownerWording": "Owner 2026-12-22 after reviewing all 35 video+cover previews: \"Xamasi chotka rejalashtir\".",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "scheduledFor": "2026-12-28T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "scheduledFor": "2026-12-28T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "scheduledFor": "2026-12-28T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "scheduledFor": "2026-12-28T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "threads",
+              "account": "@hskai.app",
+              "accountKey": "threads/6b0e4c4607c1f06a91c319ed",
+              "auto": true,
+              "scheduledFor": "2026-12-28T16:00:00+08:00"
+            },
+            {
+              "language": "uz",
+              "platform": "instagram",
+              "account": "@hskai.uz",
+              "accountKey": "instagram/6b1a511951d03445f9fe0cc4",
+              "auto": true,
+              "scheduledFor": "2026-12-28T16:00:00+08:00"
+            },
+            {
+              "language": "uz",
+              "platform": "tiktok",
+              "account": "@hskai.uz",
+              "accountKey": "tiktok/6b1a4b7460ecbd4e0e077dff",
+              "auto": true,
+              "scheduledFor": "2026-12-28T16:00:00+08:00"
+            }
+          ]
+        }
       },
       {
         "id": "expert-active-vocabulary",
@@ -1617,38 +1851,332 @@
       {
         "id": "expert-hsk-and-speaking",
         "order": 10,
-        "date": null,
-        "status": "queued"
+        "date": "2026-12-29",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 2,
+          "priority": "first-booked",
+          "checkedAt": "2026-12-21T19:01:18.328Z",
+          "source": "Verified complete live Zernio account health and scheduled calendars across ru-primary, ru-tt-tj-tg, ru-fb-threads, uz, and ru-expert on 2026-12-22.",
+          "ownerWording": "Owner 2026-12-22 after reviewing all 35 video+cover previews: \"Xamasi chotka rejalashtir\".",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "scheduledFor": "2026-12-29T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "scheduledFor": "2026-12-29T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "scheduledFor": "2026-12-29T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "scheduledFor": "2026-12-29T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "threads",
+              "account": "@hskai.app",
+              "accountKey": "threads/6b0e4c4607c1f06a91c319ed",
+              "auto": true,
+              "scheduledFor": "2026-12-29T16:00:00+08:00"
+            }
+          ]
+        }
       },
       {
         "id": "expert-100day-001",
         "order": 11,
-        "date": null,
-        "status": "queued"
+        "date": "2026-12-30",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 2,
+          "priority": "first-booked",
+          "checkedAt": "2026-12-21T19:01:18.328Z",
+          "source": "Verified complete live Zernio account health and scheduled calendars across ru-primary, ru-tt-tj-tg, ru-fb-threads, uz, and ru-expert on 2026-12-22.",
+          "ownerWording": "Owner 2026-12-22 after reviewing all 35 video+cover previews: \"Xamasi chotka rejalashtir\".",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "scheduledFor": "2026-12-30T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "scheduledFor": "2026-12-30T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "scheduledFor": "2026-12-30T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "scheduledFor": "2026-12-30T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "threads",
+              "account": "@hskai.app",
+              "accountKey": "threads/6b0e4c4607c1f06a91c319ed",
+              "auto": true,
+              "scheduledFor": "2026-12-30T16:00:00+08:00"
+            }
+          ]
+        }
       },
       {
         "id": "expert-100day-002",
         "order": 12,
-        "date": null,
-        "status": "queued"
+        "date": "2026-12-31",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 2,
+          "priority": "first-booked",
+          "checkedAt": "2026-12-21T19:01:18.328Z",
+          "source": "Verified complete live Zernio account health and scheduled calendars across ru-primary, ru-tt-tj-tg, ru-fb-threads, uz, and ru-expert on 2026-12-22.",
+          "ownerWording": "Owner 2026-12-22 after reviewing all 35 video+cover previews: \"Xamasi chotka rejalashtir\".",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "scheduledFor": "2026-12-31T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "scheduledFor": "2026-12-31T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "scheduledFor": "2026-12-31T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "scheduledFor": "2026-12-31T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "threads",
+              "account": "@hskai.app",
+              "accountKey": "threads/6b0e4c4607c1f06a91c319ed",
+              "auto": true,
+              "scheduledFor": "2026-12-31T16:00:00+08:00"
+            }
+          ]
+        }
       },
       {
         "id": "expert-100day-003",
         "order": 13,
-        "date": null,
-        "status": "queued"
+        "date": "2027-01-01",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 2,
+          "priority": "first-booked",
+          "checkedAt": "2026-12-21T19:01:18.328Z",
+          "source": "Verified complete live Zernio account health and scheduled calendars across ru-primary, ru-tt-tj-tg, ru-fb-threads, uz, and ru-expert on 2026-12-22.",
+          "ownerWording": "Owner 2026-12-22 after reviewing all 35 video+cover previews: \"Xamasi chotka rejalashtir\".",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "scheduledFor": "2027-01-01T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "scheduledFor": "2027-01-01T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "scheduledFor": "2027-01-01T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "scheduledFor": "2027-01-01T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "threads",
+              "account": "@hskai.app",
+              "accountKey": "threads/6b0e4c4607c1f06a91c319ed",
+              "auto": true,
+              "scheduledFor": "2027-01-01T16:00:00+08:00"
+            }
+          ]
+        }
       },
       {
         "id": "expert-100day-004",
         "order": 14,
-        "date": null,
-        "status": "queued"
+        "date": "2027-01-02",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 2,
+          "priority": "first-booked",
+          "checkedAt": "2026-12-21T19:01:18.328Z",
+          "source": "Verified complete live Zernio account health and scheduled calendars across ru-primary, ru-tt-tj-tg, ru-fb-threads, uz, and ru-expert on 2026-12-22.",
+          "ownerWording": "Owner 2026-12-22 after reviewing all 35 video+cover previews: \"Xamasi chotka rejalashtir\".",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "scheduledFor": "2027-01-02T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "scheduledFor": "2027-01-02T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "scheduledFor": "2027-01-02T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "scheduledFor": "2027-01-02T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "threads",
+              "account": "@hskai.app",
+              "accountKey": "threads/6b0e4c4607c1f06a91c319ed",
+              "auto": true,
+              "scheduledFor": "2027-01-02T16:00:00+08:00"
+            }
+          ]
+        }
       },
       {
         "id": "expert-100day-005",
         "order": 15,
-        "date": null,
-        "status": "queued"
+        "date": "2027-01-03",
+        "status": "reserved",
+        "reservation": {
+          "schemaVersion": 2,
+          "priority": "first-booked",
+          "checkedAt": "2026-12-21T19:01:18.328Z",
+          "source": "Verified complete live Zernio account health and scheduled calendars across ru-primary, ru-tt-tj-tg, ru-fb-threads, uz, and ru-expert on 2026-12-22.",
+          "ownerWording": "Owner 2026-12-22 after reviewing all 35 video+cover previews: \"Xamasi chotka rejalashtir\".",
+          "targets": [
+            {
+              "language": "ru",
+              "platform": "instagram",
+              "account": "@hskai.app",
+              "accountKey": "instagram/6a411e989d9472faae10a430",
+              "auto": true,
+              "scheduledFor": "2027-01-03T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "youtube",
+              "account": "@hskai-app",
+              "accountKey": "youtube/6ac96e053f8f4ffc10b0655f",
+              "auto": true,
+              "scheduledFor": "2027-01-03T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "tiktok",
+              "account": "@hskai.app",
+              "accountKey": "tiktok/6ae16327a2845fbdb07e5ccb",
+              "auto": true,
+              "scheduledFor": "2027-01-03T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "facebook",
+              "account": "HSK AI",
+              "accountKey": "facebook/6b145428ebb2edc0b5789da6",
+              "auto": true,
+              "scheduledFor": "2027-01-03T16:00:00+08:00"
+            },
+            {
+              "language": "ru",
+              "platform": "threads",
+              "account": "@hskai.app",
+              "accountKey": "threads/6b0e4c4607c1f06a91c319ed",
+              "auto": true,
+              "scheduledFor": "2027-01-03T16:00:00+08:00"
+            }
+          ]
+        }
       },
       {
         "id": "expert-100day-006",

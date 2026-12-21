@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "buhaoyisi-sanhao-seat-20270103",
+  "language": "tg-TJ",
+  "lessonTextHash": "77dea1fbb3e3d70044f80605763e0835a655656a436140fe7992230325d84224",
+  "cover": {
+    "kicker": "Силсила · Поезд · Анҷом",
+    "title": "ВАГОНРО ХАТО КАРД!",
+    "hanzi": [
+      "不好意思",
+      "这是三号"
+    ],
+    "mood": "green",
+    "stage": {
+      "type": "scene",
+      "place": "station",
+      "actors": [
+        {
+          "id": "panda",
+          "slot": "left",
+          "mood": "proud"
+        },
+        {
+          "id": "crane",
+          "slot": "right",
+          "mood": "wrong"
+        }
+      ],
+      "items": [
+        "sign"
+      ],
+      "sign": "3号",
+      "says": [
+        {
+          "by": "left",
+          "text": "这是三号！",
+          "pinyin": "zhè shì sān hào"
+        }
+      ],
+      "count": 1
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "proud"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Турна",
+        "mood": "red",
+        "headline": "Турна чиптаашро нишон медиҳад!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "idle"
+            },
+            {
+              "id": "crane",
+              "slot": "right",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "train"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "看我的票！",
+              "sub": "Чипта дар даст!"
+            }
+          ],
+          "count": 1,
+          "marks": {
+            "right": "!"
+          }
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "Панда оромона",
+        "mood": "sky",
+        "headline": "Панда оромона чипта мебарорад",
+        "highlight": "3号",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ticket",
+          "label": "Чиптаи Панда · 3号"
+        },
+        "steps": [
+          {
+            "cue": "чиптаи",
+            "set": {
+              "state": "ok"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "不好意思",
+        "mood": "blue",
+        "headline": "不好意思 — «Мебахшед!»",
+        "highlight": "不好意思",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "不好意思",
+          "pinyin": "bù hǎoyìsi",
+          "meaning": "Мебахшед (нарм)",
+          "accent": "gold",
+          "objects": [
+            "speech"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "рақам",
+        "mood": "green",
+        "headline": "Ба рақами 3号 ишора мекунад",
+        "highlight": "3号",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "crane",
+              "slot": "right",
+              "mood": "loading"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "sign": "3号",
+          "signSub": "Вагони 3",
+          "says": [
+            {
+              "by": "left",
+              "text": "这是三号！",
+              "pinyin": "zhè shì sān hào"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "这是三号",
+            "set": {
+              "count": 1,
+              "marks": {
+                "left": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "рақами се",
+        "mood": "sky",
+        "headline": "这是三号 — Ин рақами се!",
+        "highlight": "这是三号",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "这是三号",
+          "pinyin": "zhè shì sān hào",
+          "meaning": "Ин рақами се аст!",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "number"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Дар Чин",
+        "mood": "warm",
+        "headline": "Узри нармтар дар Чин",
+        "highlight": "不好意思",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "不好意思",
+            "label": "нарм ✓"
+          },
+          "right": {
+            "hanzi": "对不起",
+            "label": "ҷиддӣ"
+          },
+          "linked": false
+        },
+        "steps": [
+          {
+            "cue": "нармтар",
+            "set": {
+              "linked": true
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Турна",
+        "mood": "warm",
+        "headline": "Турна ба чиптааш менигарад…",
+        "highlight": "4",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ticket",
+          "state": "crossed",
+          "label": "Вагони №4!"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "вагони чорум",
+        "mood": "red",
+        "headline": "Вагони чорум будааст!",
+        "highlight": "4",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "proud"
+            },
+            {
+              "id": "crane",
+              "slot": "right",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "sign",
+            "train"
+          ],
+          "sign": "4号",
+          "signSub": "Вагони 4!",
+          "marks": {
+            "right": "!"
+          }
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "механдад",
+        "mood": "green",
+        "headline": "Механдад: «不好意思！»",
+        "highlight": "不好意思",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "crane",
+              "mood": "celebrate",
+              "text": "不好意思！",
+              "pinyin": "bù hǎoyìsi!",
+              "sub": "Мебахшед!"
+            },
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "proud",
+              "text": "没关系！",
+              "pinyin": "méi guānxi!",
+              "sub": "Ҳеҷ гап не!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "不好意思",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "меравад",
+        "mood": "purple",
+        "headline": "Ба вагони №4 меравад",
+        "highlight": "4",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "train",
+            "label": "3号"
+          },
+          "to": {
+            "icon": "train",
+            "label": "4号"
+          },
+          "traveller": "crane"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Ҷойи",
+        "mood": "brand",
+        "headline": "Ҷойи тиреза ба Панда монд!",
+        "highlight": "!",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "chair",
+          "state": "ok",
+          "label": "Ба Панда монд!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  }
+}

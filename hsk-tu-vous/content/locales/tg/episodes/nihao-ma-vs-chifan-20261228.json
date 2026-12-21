@@ -1,0 +1,289 @@
+{
+  "id": "nihao-ma-vs-chifan-20261228",
+  "date": "2026-12-28",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Китоб ё ҳаёт: 你好吗 ё 吃饭了吗？",
+  "level": "HSK 1",
+  "topic": "Китобии 你好吗？ бар зидди саломҳои зиндаи 吃饭了吗？ ва 最近怎么样？",
+  "durationTargetSec": 21,
+  "caption": "你好吗？ дуруст аст, аммо дӯстон дар Чин бештар 吃饭了吗？ ё 最近怎么样？ мегӯянд. Ҳар ду варианти зиндаро сабт кун!",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "你好吗？ (nǐ hǎo ma?) аз ҷиҳати грамматика дуруст аст, аммо миёни дӯстон китобӣ садо медиҳад; дар зиндагӣ бештар 吃饭了吗？ ё 最近怎么样？ мегӯянд."
+  ],
+  "examples": [
+    "你好吗？ nǐ hǎo ma? — Чӣ ҳол дорӣ? (расмӣ/китобӣ)",
+    "吃饭了吗？ chīfàn le ma? — Хӯрок хӯрдӣ? (саломи самимӣ)",
+    "最近怎么样？ zuìjìn zěnmeyàng? — Вақтҳои охир чӣ хелӣ?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Asking \"how are you\" and everyday greetings",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Questions_with_%22ma%22",
+      "checkedAt": "2026-12-21",
+      "supports": "你好吗？ (nǐ hǎo ma?) is grammatically correct but often sounds formal/textbook among close friends."
+    },
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Expressing \"how is it\" with zenmeyang",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Asking_how_something_is_with_%22zenmeyang%22",
+      "checkedAt": "2026-12-21",
+      "supports": "最近怎么样？ (zuìjìn zěnmeyàng?) and 吃饭了吗？ (chīfàn le ma?) are natural everyday greetings in Mandarin."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Китоб ё Чин дар воқеият?",
+      "narration": "Дар китоб «你好吗？» меомӯзанд — ин дуруст аст, аммо миёни дӯстон расмӣ менамояд! Дар ҳаёт чиниҳо бештар чунин мепурсанд: «吃饭了吗？»",
+      "screenCaption": "你好吗？ vs 吃饭了吗？",
+      "cards": [
+        {
+          "hanzi": "你好吗？",
+          "pinyin": "nǐ hǎo ma?",
+          "meaning": "Чӣ ҳол дорӣ? (китобӣ)"
+        },
+        {
+          "hanzi": "吃饭了吗？",
+          "pinyin": "chīfàn le ma?",
+          "meaning": "Хӯрок хӯрдӣ? (зинда)"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "你好吗",
+          "explains": "Нишон додани ибораи китобии 你好吗？.",
+          "visual": {
+            "title": "Аз китоб",
+            "hanzi": "你好吗？",
+            "pinyin": "nǐ hǎo ma?",
+            "meaning": "дуруст, вале китобӣ",
+            "choices": [
+              "你好吗？",
+              "吃饭了吗？"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "бештар",
+          "explains": "Нишон додани саломи зиндаи 吃饭了吗？.",
+          "visual": {
+            "title": "Нутқи зинда",
+            "hanzi": "吃饭了吗？",
+            "pinyin": "chīfàn le ma?",
+            "meaning": "Хӯрок хӯрдӣ?",
+            "choices": [
+              "你好吗？",
+              "吃饭了吗？"
+            ],
+            "selected": "吃饭了吗？"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Ду саломи зинда",
+      "narration": "Ин савол маънои «Хӯрок хӯрдӣ?» дорад — ин нишонаи меҳрубонӣ аст. Ба дӯст бошад «最近怎么样？» гӯй — «Вақтҳои охир чӣ хелӣ?»",
+      "screenCaption": "最近怎么样？ = Чӣ хелӣ?",
+      "cards": [
+        {
+          "hanzi": "吃饭了吗？",
+          "pinyin": "chīfàn le ma?",
+          "meaning": "Хӯрок хӯрдӣ?",
+          "pinyinSegments": [
+            {
+              "hanzi": "吃饭",
+              "pinyin": "chīfàn"
+            },
+            {
+              "hanzi": "了",
+              "pinyin": "le"
+            },
+            {
+              "hanzi": "吗",
+              "pinyin": "ma"
+            }
+          ]
+        },
+        {
+          "hanzi": "最近怎么样？",
+          "pinyin": "zuìjìn zěnmeyàng?",
+          "meaning": "Вақтҳои охир чӣ хелӣ?",
+          "pinyinSegments": [
+            {
+              "hanzi": "最近",
+              "pinyin": "zuìjìn"
+            },
+            {
+              "hanzi": "怎么样",
+              "pinyin": "zěnmeyàng"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "Хӯрок хӯрдӣ",
+          "explains": "Фаҳмондани маънои самимии 吃饭了吗？.",
+          "visual": {
+            "title": "Меҳрубонӣ",
+            "hanzi": "吃饭了吗？",
+            "pinyin": "chīfàn le ma?",
+            "meaning": "Хӯрок хӯрдӣ?",
+            "choices": [
+              "Расмӣ",
+              "Самимӣ"
+            ],
+            "selected": "Самимӣ"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "最近怎么样",
+          "explains": "Додани варианти зинда барои дӯст 最近怎么样？.",
+          "visual": {
+            "title": "Барои дӯст",
+            "hanzi": "最近怎么样？",
+            "pinyin": "zuìjìn zěnmeyàng?",
+            "meaning": "Чӣ хелӣ?",
+            "choices": [
+              "你好吗？",
+              "最近怎么样？"
+            ],
+            "selected": "最近怎么样？"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Ба дӯст чӣ мегӯӣ?",
+      "narration": "Санҷиш дар як сония: бо дӯсти наздик вохӯрдӣ — кадомаш зиндатар аст: «你好吗？» ё «最近怎么样？»? Албатта «最近怎么样？»!",
+      "screenCaption": "Ба дӯст: 最近怎么样？",
+      "cards": [
+        {
+          "hanzi": "你好吗？",
+          "pinyin": "nǐ hǎo ma?",
+          "meaning": "расмӣ"
+        },
+        {
+          "hanzi": "最近怎么样？",
+          "pinyin": "zuìjìn zěnmeyàng?",
+          "meaning": "саломи зинда",
+          "pinyinSegments": [
+            {
+              "hanzi": "最近",
+              "pinyin": "zuìjìn"
+            },
+            {
+              "hanzi": "怎么样",
+              "pinyin": "zěnmeyàng"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "дӯсти наздик вохӯрдӣ",
+          "explains": "Интихоби салом ҳангоми вохӯрӣ бо дӯст.",
+          "visual": {
+            "title": "Ба дӯст чӣ бигӯӣ?",
+            "hanzi": "最近怎么样？",
+            "pinyin": "zuìjìn zěnmeyàng?",
+            "meaning": "зиндатар барои дӯст",
+            "choices": [
+              "你好吗？",
+              "最近怎么样？"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Албатта «最近怎么样",
+          "explains": "Тасдиқи интихоби дурусти 最近怎么样？.",
+          "visual": {
+            "title": "Интихоби дуруст!",
+            "hanzi": "最近怎么样？",
+            "pinyin": "zuìjìn zěnmeyàng?",
+            "meaning": "Вақтҳои охир чӣ хелӣ?",
+            "choices": [
+              "你好吗？",
+              "最近怎么样？"
+            ],
+            "selected": "最近怎么样？"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "nihao-ma-vs-chifan-20261228-tg-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "textbook-vs-reality",
+    "hypothesis": "Муқоисаи китоб (你好吗？) ва нутқи зиндаи дӯстон (吃饭了吗？ / 最近怎么样？) бо санҷиши фаврӣ.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "Хонанда ба дӯстон танҳо 你好吗？ мегӯяд ва саволи 吃饭了吗？-ро намефаҳмад.",
+  "learningOutcome": "Фаҳмидани 吃饭了吗？ ва бо дӯстон табиӣ бо 最近怎么样？ салом кардан.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Вохӯрӣ бо дӯсти чинӣ",
+      "learnerGoal": "Табиӣ ва зинда салом кардан",
+      "obstacle": "Дар китоб танҳо 你好吗？ дода мешавад"
+    },
+    "selectionReason": "Муқоисаи китоб ва муоширати зинда барои формати textbook-vs-reality.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "расмӣ менамояд"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "dragon",
+      "monkey"
+    ]
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "nihao-ma-vs-chifan-20261228",
+    "sourceHash": "ccec85fe0532fbe8084790bc91bed381acc6a2f9451044ec2a6e0e919325f3c6",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  }
+}

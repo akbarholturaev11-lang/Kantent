@@ -1,0 +1,110 @@
+{
+  "id": "expert-tone-confidence",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "Tondan qo‘rqib jim turmaslik",
+  "topic": "Tondan qo‘rqib jim turmaslik",
+  "durationTargetSec": 48,
+  "caption": "Tondan qo‘rqib, gapirmay yuribsanmi?",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "0e81943240d580dbf3971bb87637005bd3a36ea1912d3463bd5f23aa007ca3bf",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Tondan qo‘rqib, gapirmay yuribsanmi?",
+      "narration": "Tondan qo‘rqib, gapirmay yuribsanmi?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Tondan qo‘rqib",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-1.jpg",
+          "focalSubject": "headphones and study book",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Tondan qo‘rqib jim turmaslik"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Tondan qo‘rqib jim turmaslik",
+      "narration": "Tonlarni o‘rgan, lekin mukammal talaffuzni kutmasdan gapirishni boshla. Ko‘pchilik ikkinchi ton bilan uchinchi tonni adashtirib kulgiga qolaman deb oylab og‘iz ochmaydi. Lekin jim yurish rivojlanishni har qanday xatodan kuchliroq to‘xtatadi. Xitoy tilida tonlar chindan ham muhim, chunki o‘xshash bo‘g‘inlarning ma’nosini o‘zgartiradi.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Tonlarni o‘rgan",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-2.jpg",
+          "focalSubject": "voice recorder",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Xitoy tilida",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-3.jpg",
+          "focalSubject": "two empty chairs facing each other",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Tondan qo‘rqib jim turmaslik",
+      "narration": "Ammo jonli suhbatda sen bo‘shliqda bitta bo‘g‘in aytmaysan — seni vaziyat va butun gap ichida eshitishadi. Agar seni tushunishmasa, yopilib qolma: shunchaki talaffuzingni to‘g‘rila va ton ohangini biroz aniqroq ajratib yana takrorla. Kontekst yordam beradi, lekin tonlar ham muhim — ular aynan ovoz chiqarib gapirganingda charxlanadi.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Ammo jonli",
+          "assetPath": "lesson-art/expert-tone-confidence/shot-4.jpg",
+          "focalSubject": "microphone beside earphones",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://journals.sagepub.com/doi/10.1177/0267658320941546",
+      "title": "From sounds to words: L2 Mandarin tone processing",
+      "supports": "Tonal cues matter in real-time word recognition.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0167639317301425",
+      "title": "Contextual effect in Mandarin tone perception and production",
+      "supports": "Phonetic context affects tone perception and production.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-tone-confidence",
+    "sourceHash": "81d08e88082db83b94b01e7abb9b9568b99cf1b7c54cae933bdf892bffd3194e",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "9543a1981383a12ab3b25d9e4f6e2d969b3710f2e47546c5eb02a6c45006a8a1",
+    "reviewer": "Hafta Rejachisi — Uzbek editorial review",
+    "checkedAt": "2026-12-21",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI Latin Uzbek editorial localization aligned with canonical RU & owner sourceUz; spoken QA on generated take.",
+    "claimScope": "Matches canonical RU tone-confidence scope; tones remain important alongside context."
+  }
+}

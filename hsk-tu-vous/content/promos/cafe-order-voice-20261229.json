@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "cafe-order-voice-20261229",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Закажи горячий чай в Китае голосом: 我要一杯热茶!",
+  "language": "ru",
+  "languageCode": "ru-RU",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "В HSK AI открываешь AI Voice, жмёшь микрофон и проговариваешь заказ заранее.",
+  "situation": {
+    "setting": "Очередь на кассе в кафе в Китае",
+    "learnerGoal": "Уверенно заказать горячий чай голосом",
+    "friction": "Сзади очередь, бариста ждёт, а без репетиции вслух слова путаются"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Представь",
+  "evidence": [
+    {
+      "id": "voice-ru-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Russian AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real ready state («Нажмите микрофон, чтобы начать») and microphone button."
+    },
+    {
+      "id": "voice-tg-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Tajik AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real Tajik ready state («Барои оғоз микрофонро пахш кунед») and microphone button without legacy Telegram wrapper."
+    },
+    {
+      "id": "voice-uz-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Uzbek AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real Uzbek ready state («Mikrofonni bosing — suhbat boshlanadi») and microphone button."
+    }
+  ],
+  "claims": [
+    {
+      "id": "voice-practice",
+      "text": "В HSK AI открываешь AI Voice, жмёшь микрофон и проговариваешь заказ заранее.",
+      "evidenceIds": [
+        "voice-ru-v8-20261221",
+        "voice-tg-v8-20261221",
+        "voice-uz-v8-20261221"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Представь: ты у кассы в китайском кафе, сзади очередь, бариста ждёт заказ — а ты замираешь!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Касса в кафе",
+        "action": "Панда стоит у кассы кафе перед бариста и не решается произнести заказ.",
+        "continuityKey": "cafe-order-voice",
+        "cueText": "у кассы в китайском кафе",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда стоит у кассы кафе перед бариста и не решается произнести заказ.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "hesitation",
+      "role": "complication",
+      "narration": "Фраза простая: 我要一杯热茶 — «Мне чашку горячего чая». Но без практики вслух на кассе язык путается.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Заказ чая 我要一杯热茶",
+        "action": "Показать фразу 我要一杯热茶 и чашку горячего чая на стойке.",
+        "continuityKey": "cafe-order-voice",
+        "cueText": "чашку горячего чая",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Показать фразу 我要一杯热茶 и чашку горячего чая на стойке.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "role": "product-demo",
+      "narration": "В HSK AI открываешь AI Voice, жмёшь микрофон и проговариваешь заказ заранее.",
+      "claimIds": [
+        "voice-practice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Реальный экран AI Voice",
+        "action": "Показать реальный русский экран AI Voice с кнопкой микрофона без выдуманного ответа.",
+        "continuityKey": "cafe-order-voice",
+        "cueText": "жмёшь микрофон",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/ru/voice-v8-food-20261221.png",
+        "screenImage": "promo-captures/ru/voice-v8-food-20261221.png",
+        "uiLanguage": "ru-RU",
+        "crop": {
+          "x": 0,
+          "y": 920,
+          "width": 1170,
+          "height": 1612,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        },
+        "sourceUiLanguage": "ru-RU"
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Скажи прямо сейчас вслух: 我要一杯热茶! Тренируй живые фразы в HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Уверенная репетиция заказа",
+        "action": "Панда уверенно произносит 我要一杯热茶 вслух; финал с брендом HSK AI.",
+        "continuityKey": "cafe-order-voice",
+        "cueText": "прямо сейчас вслух",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда уверенно произносит 我要一杯热茶 вслух; финал с брендом HSK AI.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "proud",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Фраза для любого кафе в Китае: 我要一杯热茶 (wǒ yào yì bēi rè chá) — мне чашку горячего чая. Проговори её заранее в AI Voice в HSK AI.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык"
+  ],
+  "durationTargetSec": 21
+}

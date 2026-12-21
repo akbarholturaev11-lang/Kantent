@@ -1,0 +1,103 @@
+{
+  "id": "expert-100day-004",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Как устроен сильный урок",
+  "topic": "Как устроен сильный урок",
+  "durationTargetSec": 48,
+  "caption": "Что стоит за одним уроком?",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "fe63a0b69fe9798c96fd6bbed08f9ebf2da7b9d5d7971fc6c27ead0bf6d30979",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Что стоит за одним уроком?",
+      "narration": "Что стоит за одним уроком?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "что стоит за",
+          "assetPath": "lesson-art/expert-100day-004/shot-1.jpg",
+          "focalSubject": "lesson structure cards",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Как устроен сильный урок"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Как устроен сильный урок",
+      "narration": "Представь, что тебе нужно спросить цену в Китае. Вот принцип, по которому стоит строить урок: сначала определить практическую задачу. Нужно задать вопрос и попробовать понять ответ. Затем подобрать слова, диалог и пример грамматики.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "представь что тебе",
+          "assetPath": "lesson-art/expert-100day-004/shot-2.jpg",
+          "focalSubject": "real shop counter scene",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "затем подобрать слова",
+          "assetPath": "lesson-art/expert-100day-004/shot-3.jpg",
+          "focalSubject": "words, dialogue and grammar cards",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Как устроен сильный урок",
+      "narration": "В упражнении ты уже сам ищешь ответ. Главный вопрос при оценке урока — сможет ли ученик использовать изученное в жизни? Просто выдать много информации недостаточно.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "в упражнении ты",
+          "assetPath": "lesson-art/expert-100day-004/shot-4.jpg",
+          "focalSubject": "active learner exercise notebook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/main/AGENTS.md",
+      "title": "HSK AI product repository rules",
+      "supports": "Existing lesson order, grammar data and quiz logic are protected; does not establish that every proposed editorial check is implemented.",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "url": "https://studycli.org/learn-chinese/things-to-know-before-you-learn-mandarin/",
+      "title": "Chinese Language Institute: Things to Know Before You Learn Mandarin",
+      "supports": "Structured study combined with actual interaction and varied practice.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "bcf334a8b423fda49e941a5b48fbfb8f6cee6b49f8e65b616360b562004b9496",
+    "reviewer": "Hafta Rejachisi editorial & source audit",
+    "checkedAt": "2026-12-21",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU editorial check aligned with approved 100-day expert draft; spoken QA on generated take.",
+    "claimScope": "Editorial lesson-design principle grounded in communicative task practice."
+  }
+}

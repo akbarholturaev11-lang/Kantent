@@ -1,0 +1,122 @@
+{
+  "id": "expert-textbook-vs-life",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "Kitob tili va jonli xitoy tili",
+  "topic": "Kitob tili va jonli xitoy tili",
+  "durationTargetSec": 48,
+  "caption": "Xitoyliklar har doim ham kitobdagidek gaplashmaydi!",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "c8d1004d0e873483476c27908a968119a10deab0cfc7da4ea64f79446c11305e",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Xitoyliklar har doim ham kitobdagidek gaplashmaydi!",
+      "narration": "Xitoyliklar har doim ham kitobdagidek gaplashmaydi!",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Xitoyliklar har doim",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-1.jpg",
+          "focalSubject": "open textbook",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Kitob tili va jonli xitoy tili"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Kitob tili va jonli xitoy tili",
+      "narration": "Darslikda «你好» — salom iborasini o‘rganasan, lekin ko‘chaga chiqqaningda butunlay boshqacha nutqni eshitasan. Tanishlar, qo‘shnilar yoki hamkasblar orasida ba’zan «吃了吗» — ovqatlandingmi degan iborani salomlashish sifatida eshitasan. Buni so‘zma-so‘z tushunsang, hayron qolasan: suhbatdosh seni tushlikka chaqirmayapti, shunchaki iliq hol-ahvol so‘rab e’tibor ko‘rsatyapti.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Darslikda",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-2.jpg",
+          "focalSubject": "blank study cards",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "吃了吗",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-3.jpg",
+          "focalSubject": "Chinese courtyard gate",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ],
+      "cards": [
+        {
+          "hanzi": "你好",
+          "pinyin": "nǐ hǎo",
+          "meaning": "salom"
+        },
+        {
+          "hanzi": "吃了吗",
+          "pinyin": "chī le ma",
+          "meaning": "ovqatlandingmi?"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Kitob tili va jonli xitoy tili",
+      "narration": "Boshqa kundalik vaziyatlarda ham xuddi shunday: quruq kitobiy xayrlashuv o‘rniga ko‘pincha «拜拜» yoki «慢走» eshitiladi, uzun rasmiy javoblar o‘rniga esa qisqa «没事» ishlatiladi. Faqat darslikdagi iboralarga yopishib olsang, jonli suhbat juda tez va begona tuyuladi. Shuning uchun atrofdagi haqiqiy nutqqa — kafeda, qisqa videolarda yoki yozishmalarda — diqqat bilan quloq sol va odamlar har kuni aytadigan real iboralarni yozib bor.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Boshqa kundalik",
+          "assetPath": "lesson-art/expert-textbook-vs-life/shot-4.jpg",
+          "focalSubject": "restaurant table with bowls",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.open.edu/openlearn/languages/beginners-chinese-taster-course/content-section-4",
+      "title": "Open University: Greetings",
+      "supports": "你好 is a greeting; 你吃了吗 historically used between neighbours.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.macalaoshi.com/en/guides/chinese-greetings",
+      "title": "Everyday Chinese Greetings",
+      "supports": "吃了吗 can be contextual among acquaintances, especially older speakers.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-textbook-vs-life",
+    "sourceHash": "dab24535cd0f1f38c8620339fa6c7bb27deee1d3d50ab72e856c9f215e47441a",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "7e8a281f745b544421e80c3de12714aee5da81e0a324289c895ac0ba4e148cd9",
+    "reviewer": "Codex — Uzbek localization text review",
+    "checkedAt": "2026-12-21",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI native-style Latin Uzbek editorial translation aligned with canonical Russian and original Uzbek brief; no native human or spoken pronunciation QA.",
+    "claimScope": "Retain sometimes among acquaintances; not universal, not a replacement for 你好. Existing evidence receipts retained."
+  }
+}

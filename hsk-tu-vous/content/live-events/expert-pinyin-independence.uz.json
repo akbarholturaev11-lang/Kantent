@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-pinyin-independence",
+  "language": "uz-UZ",
+  "lessonTextHash": "96f55effadfed85fbb594010503ade515d546d23c0511ce9cbb54bdb1f042ac7",
+  "cover": {
+    "kicker": "Iyeroglifni mustaqil o‘qish",
+    "title": "PINYINSIZ O‘QISH!",
+    "hanzi": [
+      "菜单",
+      "消息"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "book",
+      "chars": [
+        "菜",
+        "单",
+        "热",
+        "茶"
+      ]
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "loading"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Pinyinsiz",
+        "mood": "red",
+        "headline": "Pinyinsiz xitoycha o‘qiy olmaysanmi?",
+        "highlight": "Pinyinsiz",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "热",
+            "茶",
+            "?",
+            "?"
+          ],
+          "state": "confused"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Ko‘pchilik",
+        "mood": "purple",
+        "headline": "Oylab xitoy tili o‘rganadi…",
+        "highlight": "oylab",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "Oylab o‘rganish"
+        },
+        "steps": [
+          {
+            "cue": "tepadagi",
+            "set": {
+              "state": "crossed"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "idle"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "oddiy menyu",
+        "mood": "dark",
+        "headline": "Pinyinni olsang — menyu topishmoq!",
+        "highlight": "menyu",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "menu"
+          ],
+          "menuTitle": "菜单 · ???",
+          "marks": {
+            "customer": "?"
+          }
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "qisqa xabar",
+        "mood": "night",
+        "headline": "Oddiy xabar ham o‘qilmay qoladi",
+        "highlight": "xabar",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "dragon",
+              "mood": "talk",
+              "text": "明天见！",
+              "sub": "Pinyinsiz ???"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Sababi ko‘z",
+        "mood": "warm",
+        "headline": "Ko‘z avtomatik lotin harfiga sakraydi",
+        "highlight": "lotin",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "eye",
+          "label": "Ko‘z → pinyin"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "iyeroglifning",
+        "mood": "red",
+        "headline": "Miya iyeroglifni e’tiborsiz qoldiradi",
+        "highlight": "e’tiborsiz",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "no",
+          "state": "crossed",
+          "label": "Belgi unutiladi"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Bu odatni",
+        "mood": "green",
+        "headline": "Har kuni kichik tekshiruv qil!",
+        "highlight": "tekshiruv",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "day",
+          "state": "ok",
+          "label": "Kunlik 2 daqiqa"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Yangi so‘zning",
+        "mood": "blue",
+        "headline": "Pinyinni yop — faqat iyeroglifga qara!",
+        "highlight": "yopib",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "谢谢",
+          "meaning": "Avval belgini o‘qi!",
+          "objects": [
+            "eye"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "iyeroglifga",
+            "set": {
+              "state": "correct",
+              "accent": "good"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Avvaliga sekin",
+        "mood": "warm",
+        "headline": "Avvaliga sekin — bu mutlaqo tabiiy!",
+        "highlight": "sekin",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speed",
+          "state": "ok",
+          "label": "Shoshilma ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "aynan shu",
+        "mood": "sky",
+        "headline": "Shakl va tovush o‘rtasida bog‘lanish!",
+        "highlight": "bog‘lanish",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "茶",
+            "label": "Shakl"
+          },
+          "right": {
+            "kind": "wave",
+            "label": "Tovush"
+          },
+          "linked": false
+        },
+        "steps": [
+          {
+            "cue": "bog‘lanish",
+            "set": {
+              "linked": true
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Har kuni",
+        "mood": "green",
+        "headline": "Kuniga 5–10 so‘z — pinyinsiz o‘qiysan!",
+        "highlight": "5–10",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Pinyinsiz o‘qish",
+          "value": 100,
+          "run": false,
+          "items": [
+            "你好",
+            "谢谢",
+            "再见"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "tez orada",
+            "set": {
+              "run": true
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "pop"
+      }
+    ]
+  }
+}

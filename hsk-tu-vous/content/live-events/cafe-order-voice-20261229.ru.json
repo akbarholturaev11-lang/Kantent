@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "cafe-order-voice-20261229",
+  "language": "ru-RU",
+  "lessonTextHash": "07f8a2c65e8cdcf7db695d907d148c07f666f7f7cf2999ec51a75dc290f10018",
+  "cover": {
+    "kicker": "Репетиция заказа в AI Voice",
+    "title": "ЗАКАЖИ ЧАЙ ГОЛОСОМ!",
+    "hanzi": [
+      "我要一杯热茶"
+    ],
+    "mood": "dark",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/ru/voice-v8-food-20261221.png",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1170,
+        "height": 2532,
+        "sourceWidth": 1170
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Представь",
+        "mood": "warm",
+        "headline": "У кассы в китайском кафе",
+        "highlight": "кафе",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "staff",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "register",
+            "menu"
+          ],
+          "menuTitle": "热茶 · 咖啡",
+          "says": [
+            {
+              "by": "staff",
+              "text": "点什么？",
+              "pinyin": "Diǎn shénme?",
+              "sub": "Что закажете?"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "кафе",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "очередь",
+        "mood": "dark",
+        "headline": "Сзади очередь — бариста ждёт",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "student",
+              "label": "1"
+            },
+            {
+              "icon": "student",
+              "label": "2"
+            },
+            {
+              "icon": "student",
+              "label": "3"
+            },
+            {
+              "icon": "clock",
+              "label": "Ждут!"
+            }
+          ],
+          "count": 2
+        },
+        "steps": [
+          {
+            "cue": "ждёт",
+            "set": {
+              "count": 4
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "замираешь",
+        "mood": "red",
+        "headline": "А ты замираешь…",
+        "highlight": "…",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "Слова пропали!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "hesitation": [
+      {
+        "cue": "Фраза",
+        "mood": "sky",
+        "headline": "Фраза совсем простая!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "tea",
+          "state": "ok",
+          "label": "Простой заказ"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "我要一杯热茶",
+        "mood": "blue",
+        "headline": "我要一杯热茶",
+        "highlight": "热茶",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我要一杯热茶",
+          "pinyin": "wǒ yào yì bēi rè chá",
+          "meaning": "Мне чашку горячего чая",
+          "objects": [
+            "tea",
+            "hot"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "чашку",
+        "mood": "warm",
+        "headline": "Чашка горячего чая",
+        "highlight": "热茶",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "cup",
+          "emerge": true,
+          "label": "热茶 · Горячий чай"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "без практики",
+        "mood": "red",
+        "headline": "Без практики язык путается",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "cup",
+          "state": "spilled",
+          "label": "Язык путается!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "voice": [
+      {
+        "cue": "HSK AI",
+        "mood": "dark",
+        "headline": "Открой AI Voice в HSK AI",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "logo": true,
+          "width": 470
+        },
+        "steps": [
+          {
+            "cue": "AI Voice",
+            "set": {
+              "logo": false,
+              "screen": "promo-captures/ru/voice-v8-food-20261221.png",
+              "cropY": 0
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "микрофон",
+        "mood": "night",
+        "headline": "Нажми микрофон!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/voice-v8-food-20261221.png",
+          "crop": {
+            "x": 0,
+            "y": 1200,
+            "width": 1170,
+            "height": 1332,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 845,
+            "y": 2365,
+            "width": 132,
+            "height": 132
+          },
+          "marked": true,
+          "pointer": true
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "проговариваешь",
+        "mood": "blue",
+        "headline": "Проговори заказ заранее",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "AI Voice · Репетиция",
+          "labelHanzi": "我要一杯热茶",
+          "icon": "tea",
+          "playing": true,
+          "cursor": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Скажи",
+        "mood": "green",
+        "headline": "Скажи вслух: 我要一杯热茶!",
+        "highlight": "热茶",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "staff",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "cup",
+            "register"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要一杯热茶！",
+              "pinyin": "wǒ yào yì bēi rè chá"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "我要一杯热茶",
+            "set": {
+              "count": 1,
+              "marks": {
+                "customer": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "Тренируй",
+        "mood": "brand",
+        "headline": "Тренируй живые фразы в HSK AI",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "我要",
+            "热茶"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "pop"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "dark",
+          "headline": "Напиши HSK в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "отправлю",
+          "mood": "night",
+          "headline": "Отправлю ссылку сразу",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom",
+            "label": "HSK"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

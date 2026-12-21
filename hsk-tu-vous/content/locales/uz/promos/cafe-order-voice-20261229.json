@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "cafe-order-voice-20261229",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Kafeda ovoz bilan issiq choy buyur: 我要一杯热茶!",
+  "language": "uz",
+  "languageCode": "uz-UZ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "HSK AI dagi AI Voice mikrofonini bosib, buyurtmani oldindan ovoz chiqarib mashq qilasan.",
+  "situation": {
+    "setting": "Xitoydagi kafening kassasida navbat",
+    "learnerGoal": "Issiq choyni ishonch bilan ovoz chiqarib buyurtma qilish",
+    "friction": "Orqada navbat bor, kassir kutmoqda, mashqsiz esa til aylanmay qoladi"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Tasavvur qil",
+  "evidence": [
+    {
+      "id": "voice-ru-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Russian AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real ready state («Нажмите микрофон, чтобы начать») and microphone button."
+    },
+    {
+      "id": "voice-tg-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Tajik AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real Tajik ready state («Барои оғоз микрофонро пахш кунед») and microphone button without legacy Telegram wrapper."
+    },
+    {
+      "id": "voice-uz-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Uzbek AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real Uzbek ready state («Mikrofonni bosing — suhbat boshlanadi») and microphone button."
+    }
+  ],
+  "claims": [
+    {
+      "id": "voice-practice",
+      "text": "HSK AI dagi AI Voice mikrofonini bosib, buyurtmani oldindan ovoz chiqarib mashq qilasan.",
+      "evidenceIds": [
+        "voice-ru-v8-20261221",
+        "voice-tg-v8-20261221",
+        "voice-uz-v8-20261221"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Tasavvur qil: Xitoydagi kafe kassasidasan, orqada navbat bor — buyurtma aytishga kelganda jim qolasan!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Kafe kassasi",
+        "action": "Panda kafe kassasi oldida buyurtma berishga ikkilanib turibdi.",
+        "continuityKey": "cafe-order-voice",
+        "cueText": "kafe kassasidasan",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Panda kafe kassasi oldida buyurtma berishga ikkilanib turibdi.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "hesitation",
+      "role": "complication",
+      "narration": "Ibora oddiy: 我要一杯热茶 — «Menga bir finjon issiq choy». Lekin oldindan ovoz chiqarib mashq qilmasang, kassada so‘zlar chalkashadi.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Choy buyurtmasi 我要一杯热茶",
+        "action": "我要一杯热茶 iborasi va bir finjon issiq choyni ko‘rsatish.",
+        "continuityKey": "cafe-order-voice",
+        "cueText": "issiq choy",
+        "backgroundToken": "foreground",
+        "drawingBrief": "我要一杯热茶 iborasi va bir finjon issiq choyni ko‘rsatish.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "role": "product-demo",
+      "narration": "HSK AI dagi AI Voice mikrofonini bosib, buyurtmani oldindan ovoz chiqarib mashq qilasan.",
+      "claimIds": [
+        "voice-practice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Haqiqiy AI Voice ekrani",
+        "action": "O‘zgartirilmagan o‘zbekcha AI Voice mikrofon ekranini ko‘rsatish.",
+        "continuityKey": "cafe-order-voice",
+        "cueText": "mikrofonini bosib",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/uz/voice-v8-food-20261221.png",
+        "screenImage": "promo-captures/uz/voice-v8-food-20261221.png",
+        "uiLanguage": "uz-UZ",
+        "sourceUiLanguage": "uz-UZ",
+        "crop": {
+          "x": 0,
+          "y": 920,
+          "width": 1170,
+          "height": 1612,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Hozir ovoz chiqarib aytib ko‘r: 我要一杯热茶! Jonli iboralarni HSK AI da mashq qil.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Ovozli mashq",
+        "action": "Panda ishonch bilan 我要一杯热茶 ni aytadi; yakunda HSK AI brendi.",
+        "continuityKey": "cafe-order-voice",
+        "cueText": "ovoz chiqarib aytib ko‘r",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Panda ishonch bilan 我要一杯热茶 ni aytadi; yakunda HSK AI brendi.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "proud",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Xitoydagi har qanday kafe uchun ibora: 我要一杯热茶 (wǒ yào yì bēi rè chá) — menga bir finjon issiq choy. Oldindan HSK AI dagi AI Voice da mashq qil.",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili"
+  ],
+  "durationTargetSec": 21,
+  "localization": {
+    "language": "uz",
+    "sourcePromoId": "cafe-order-voice-20261229",
+    "sourceHash": "f292db8b6b42bf22ccfc082474caad451d9f735a3156e2db3c5a377048e63b82",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  }
+}

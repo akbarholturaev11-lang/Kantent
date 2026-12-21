@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "dictionary-pinyin-lookup-20261231",
+  "language": "ru-RU",
+  "lessonTextHash": "8bcd6de1b8d295071bd84c3336b71898850f922703b0497ef175c784ffa05e51",
+  "cover": {
+    "kicker": "Словарь HSK AI — поиск за секунду",
+    "title": "ЗАБЫЛ ТОН СЛОВА?",
+    "hanzi": [
+      "谢谢 xièxie"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/ru/hsk-dictionary-search-20261221.png",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1170,
+        "height": 2532,
+        "sourceWidth": 1170
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "proud"
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Представь",
+        "mood": "blue",
+        "headline": "Читаешь книгу — новое слово",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "谢",
+            "谢",
+            "你",
+            "好"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "знакомое",
+        "mood": "sky",
+        "headline": "Знакомое слово: 谢谢…",
+        "highlight": "谢谢",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "谢谢",
+          "pinyin": "xièxie?",
+          "meaning": "Какой здесь тон?",
+          "accent": "gold",
+          "objects": [
+            "question"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "вылетели",
+        "mood": "red",
+        "headline": "А тон вылетел из головы!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "谢",
+            "?",
+            "?",
+            "?"
+          ],
+          "state": "confused"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "friction": [
+      {
+        "cue": "Листать",
+        "mood": "dark",
+        "headline": "Листать бумажный словарь…",
+        "highlight": "…",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "crossed",
+          "label": "Бумажный словарь"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "долго",
+        "mood": "warm",
+        "headline": "Долго и неудобно",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "state": "crossed",
+          "label": "Минуты впустую"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "угадывать тон",
+        "mood": "red",
+        "headline": "Угадывать тон опасно!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "mā",
+            "label": "мама"
+          },
+          "right": {
+            "hanzi": "mǎ",
+            "label": "лошадь"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "demo": [
+      {
+        "cue": "В словаре",
+        "mood": "sky",
+        "headline": "Словарь HSK AI — 1605 слов",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "ok",
+          "label": "HSK 3.0 · 1605 слов"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "иероглифам",
+        "mood": "blue",
+        "headline": "Ищи по иероглифам или переводу",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/hsk-dictionary-20261221.png",
+          "crop": {
+            "x": 0,
+            "y": 0,
+            "width": 1170,
+            "height": 1500,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 42,
+            "y": 215,
+            "width": 1086,
+            "height": 145
+          },
+          "marked": true,
+          "pointer": true
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "пиньиню",
+        "mood": "night",
+        "headline": "Введи пиньинь прямо в поиск",
+        "highlight": "xiexie",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "typing": {
+            "pinyin": "xiexie",
+            "candidates": [
+              "谢谢",
+              "写写",
+              "斜斜"
+            ],
+            "pick": 0,
+            "text": ""
+          }
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "точную строку",
+        "mood": "green",
+        "headline": "Сразу видишь точную строку!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/hsk-dictionary-search-20261221.png",
+          "crop": {
+            "x": 0,
+            "y": 0,
+            "width": 1170,
+            "height": 1150,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 36,
+            "y": 455,
+            "width": 1098,
+            "height": 245
+          },
+          "marked": true
+        },
+        "sfx": "chime"
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Проверяй",
+        "mood": "green",
+        "headline": "Проверка за 2 секунды",
+        "highlight": "2",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Точный перевод",
+          "value": 100,
+          "run": true,
+          "items": [
+            "谢谢",
+            "你好"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "уверенно",
+        "mood": "sky",
+        "headline": "Учи китайский уверенно!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "check",
+          "state": "ok",
+          "label": "Уверенно ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "Учи уверенно с HSK AI",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "谢谢",
+            "HSK"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "dark",
+          "headline": "Напиши HSK в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "отправлю",
+          "mood": "night",
+          "headline": "Отправлю ссылку сразу",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom",
+            "label": "HSK"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

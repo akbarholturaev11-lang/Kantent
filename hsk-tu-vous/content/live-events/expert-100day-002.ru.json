@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-002",
+  "language": "ru-RU",
+  "lessonTextHash": "dc64eaf87fd7cc826777291d69cd0b53454ff6d4bc0beeba901c87db5c3d0d49",
+  "cover": {
+    "kicker": "Фокус вместо хаоса",
+    "title": "5 ПРИЛОЖЕНИЙ — 0 ТОЛКУ?",
+    "hanzi": [
+      "1 курс",
+      "7 дней"
+    ],
+    "mood": "red",
+    "stage": {
+      "type": "object",
+      "kind": "phone",
+      "state": "crossed"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Пять приложений",
+        "mood": "red",
+        "headline": "5 приложений в телефоне — а где результат?",
+        "highlight": "5",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "title": "5 приложений",
+          "subtitle": "Результат?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Открываешь",
+        "mood": "dark",
+        "headline": "Прыгаешь из приложения в приложение",
+        "highlight": "другое",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "phone",
+              "label": "App 1"
+            },
+            {
+              "icon": "phone",
+              "label": "App 2"
+            },
+            {
+              "icon": "book",
+              "label": "Книга"
+            },
+            {
+              "icon": "laptop",
+              "label": "Курс"
+            }
+          ],
+          "count": 4
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "новый учебник",
+        "mood": "warm",
+        "headline": "Ищешь очередной учебник…",
+        "highlight": "учебник",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "书",
+            "课",
+            "词",
+            "?"
+          ],
+          "state": "confused"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "выбор материалов",
+        "mood": "red",
+        "headline": "Выбор съедает больше времени, чем учёба!",
+        "highlight": "времени",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "state": "crossed",
+          "label": "Время на поиск"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Сегодня выбери",
+        "mood": "green",
+        "headline": "Выбери ОДИН основной курс!",
+        "highlight": "ОДИН",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "school",
+          "state": "ok",
+          "label": "1 основной курс"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Словарь оставь",
+        "mood": "blue",
+        "headline": "Словарь — только для проверки слов",
+        "highlight": "Словарь",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "ok",
+          "label": "Словарь = проверка"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "аудио",
+        "mood": "sky",
+        "headline": "Аудио — для тренировки слуха",
+        "highlight": "слуха",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "Тренировка слуха",
+          "icon": "ear",
+          "playing": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Остальное",
+        "mood": "dark",
+        "headline": "Остальное временно отложи",
+        "highlight": "отложи",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "no",
+          "label": "Без лишнего шума"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Семь дней",
+        "mood": "purple",
+        "headline": "7 дней следуй одному плану!",
+        "highlight": "7",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "day",
+          "state": "ok",
+          "label": "7 дней по 1 плану"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "вспомнить",
+        "mood": "blue",
+        "headline": "В конце недели вспомни без подсказок",
+        "highlight": "вспомнить",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ],
+          "char": "✓",
+          "written": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Важно не количество",
+        "mood": "green",
+        "headline": "Важна задача каждого инструмента!",
+        "highlight": "задача",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Чёткая система",
+          "value": 100,
+          "run": true,
+          "items": [
+            "Курс",
+            "Слух"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  }
+}

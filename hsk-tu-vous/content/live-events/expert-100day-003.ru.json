@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-003",
+  "language": "ru-RU",
+  "lessonTextHash": "7e25df6393598b882354631b7ee5d29517f35f87f91c9b16ef865fd0feb97b7c",
+  "cover": {
+    "kicker": "Учёба без свободных часов",
+    "title": "НЕТ ВРЕМЕНИ УЧИТЬ?",
+    "hanzi": [
+      "5+5+5",
+      "15 мин"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "clock"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "proud"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "У него",
+        "mood": "dark",
+        "headline": "У него совсем не было времени!",
+        "highlight": "времени",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "state": "crossed",
+          "label": "0 свободных часов"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Представь студента",
+        "mood": "blue",
+        "headline": "Утром пары, вечером усталость",
+        "highlight": "усталость",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "student",
+          "label": "Утром занятия"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "idle"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "возвращается",
+        "mood": "night",
+        "headline": "Вечером сил почти не остаётся",
+        "highlight": "уставшим",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "sleep",
+          "label": "Устал к вечеру"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "целый час",
+        "mood": "red",
+        "headline": "Планирует целый час — и не начинает!",
+        "highlight": "не начинает",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "1",
+            "ч",
+            "а",
+            "с"
+          ],
+          "state": "confused"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Теперь он меняет",
+        "mood": "sky",
+        "headline": "Но он меняет расписание!",
+        "highlight": "расписание",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "clock",
+            "label": "1 час ✕"
+          },
+          "to": {
+            "icon": "check",
+            "label": "3×5 мин ✓"
+          },
+          "traveller": "panda"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "после завтрака",
+        "mood": "warm",
+        "headline": "5 мин утром — вспоминает слова",
+        "highlight": "5",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "sun",
+          "state": "ok",
+          "label": "Утро · 5 мин слов"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "в обед",
+        "mood": "blue",
+        "headline": "5 мин в обед — слушает аудио",
+        "highlight": "аудио",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "Обед · 5 мин аудио",
+          "icon": "ear",
+          "playing": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "вечером",
+        "mood": "purple",
+        "headline": "5 мин вечером — одно упражнение",
+        "highlight": "вечером",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ],
+          "char": "练",
+          "written": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Всего пятнадцать",
+        "mood": "green",
+        "headline": "Всего 15 минут в день!",
+        "highlight": "15",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "sun",
+              "label": "5 мин"
+            },
+            {
+              "icon": "ear",
+              "label": "5 мин"
+            },
+            {
+              "icon": "pencil",
+              "label": "5 мин"
+            }
+          ],
+          "count": 3
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "не превратит",
+        "mood": "dark",
+        "headline": "Не магия за один день…",
+        "highlight": "сразу",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speed",
+          "label": "Без сказок, но стабильно"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "поможет найти",
+        "mood": "green",
+        "headline": "Но учёба входит в обычный день!",
+        "highlight": "обычном дне",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Ритм 15 мин/день",
+          "value": 100,
+          "run": true,
+          "items": [
+            "Утро",
+            "Обед",
+            "Вечер"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  }
+}

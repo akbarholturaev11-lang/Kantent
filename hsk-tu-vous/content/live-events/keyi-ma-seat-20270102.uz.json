@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "keyi-ma-seat-20270102",
+  "language": "uz-UZ",
+  "lessonTextHash": "94ec3a5f338f352a2d67454abfcb98afa012b97429b88ab0fc7028c655dbfb06",
+  "cover": {
+    "kicker": "Serial · Poyezd · 1-qism",
+    "title": "BU KIMNING JOYI?!",
+    "hanzi": [
+      "这里有人吗？",
+      "没有人"
+    ],
+    "mood": "sky",
+    "stage": {
+      "type": "scene",
+      "place": "station",
+      "actors": [
+        {
+          "id": "panda",
+          "slot": "left",
+          "mood": "talk"
+        },
+        {
+          "id": "crane",
+          "slot": "right",
+          "mood": "dismissive"
+        }
+      ],
+      "items": [
+        "train",
+        "sign"
+      ],
+      "sign": "3号",
+      "says": [
+        {
+          "by": "left",
+          "text": "这里有人吗？",
+          "pinyin": "zhèlǐ yǒu rén ma?"
+        }
+      ],
+      "count": 1
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "loading"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Panda",
+        "mood": "sky",
+        "headline": "Panda poyezdga chiqadi",
+        "highlight": "3号",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "train",
+          "emerge": true,
+          "label": "Tezyurar poyezd"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "deraza",
+        "mood": "blue",
+        "headline": "Deraza yonida bo‘sh joy!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "rabbit",
+              "slot": "right",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "train",
+            "sign"
+          ],
+          "sign": "3号",
+          "signSub": "Deraza yoni"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "so‘raydi",
+        "mood": "warm",
+        "headline": "Quyondan so‘raydi…",
+        "highlight": "这里有人吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "这里有人吗？",
+              "pinyin": "zhèlǐ yǒu rén ma?",
+              "sub": "Bu yerda odam bormi?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Bu yerda",
+        "mood": "night",
+        "headline": "这里有人吗？",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "这里有人吗？",
+          "pinyin": "zhèlǐ yǒu rén ma?",
+          "meaning": "Bu yerda odam bormi?",
+          "accent": "gold",
+          "objects": [
+            "chair"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Quyon",
+        "mood": "green",
+        "headline": "Quyon jilmayadi: 没有人!",
+        "highlight": "没有人",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "idle",
+              "text": "这里有人吗？"
+            },
+            {
+              "side": "right",
+              "cast": "rabbit",
+              "mood": "celebrate",
+              "text": "没有人！",
+              "pinyin": "méiyǒu rén!",
+              "sub": "Hech kim yo‘q!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "没有人",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "Hech kim",
+        "mood": "sky",
+        "headline": "没有人 — Hech kim yo‘q!",
+        "highlight": "没有人",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "没有人",
+          "pinyin": "méiyǒu rén",
+          "meaning": "Hech kim yo‘q!",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "check"
+          ]
+        },
+        "cast": {
+          "id": "rabbit",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "sumkasini",
+        "mood": "brand",
+        "headline": "Sumkasini qo‘yib o‘tiradi",
+        "highlight": "!",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bag",
+          "ribbon": "present",
+          "tag": "3号",
+          "state": "ok",
+          "label": "Deraza yonidagi joy!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Poyezd",
+        "mood": "blue",
+        "headline": "Poyezd qo‘zg‘aladi…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "train",
+            "label": "Bekat"
+          },
+          "to": {
+            "icon": "pin",
+            "label": "Yo‘lga!"
+          },
+          "traveller": "panda"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Turna",
+        "mood": "red",
+        "headline": "To‘satdan Turna keladi!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "wrong"
+            },
+            {
+              "id": "crane",
+              "slot": "right",
+              "mood": "dismissive"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "sign": "3号",
+          "says": [
+            {
+              "by": "right",
+              "text": "我的座位！",
+              "sub": "Bu mening joyim!"
+            }
+          ],
+          "count": 1,
+          "marks": {
+            "right": "!"
+          }
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "shu joyni",
+        "mood": "warm",
+        "headline": "Shu joyni ko‘rsatadi!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ticket",
+          "state": "missing",
+          "label": "Joy bahsi!"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "dismissive"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Qaysi",
+        "mood": "purple",
+        "headline": "Qaysi biri adashtirdi?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "loading"
+            },
+            {
+              "id": "crane",
+              "slot": "right",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "train",
+            "sign"
+          ],
+          "sign": "3号 / 4号?",
+          "signSub": "Kim adashdi?!",
+          "marks": {
+            "left": "?",
+            "right": "?"
+          }
+        },
+        "sfx": "pop"
+      }
+    ]
+  }
+}

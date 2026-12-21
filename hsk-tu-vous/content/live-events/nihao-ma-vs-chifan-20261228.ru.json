@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "nihao-ma-vs-chifan-20261228",
+  "language": "ru-RU",
+  "lessonTextHash": "ee37f6fa9b1da25294123bf8b886b4024f5542d3014712e99237757ad9b87a04",
+  "cover": {
+    "kicker": "Живой китайский без шаблонов",
+    "title": "НЕ ГОВОРИ «你好吗»?",
+    "hanzi": [
+      "你好吗？",
+      "吃饭了吗？"
+    ],
+    "badIndex": 0,
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "bowl"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "учебнике",
+        "mood": "blue",
+        "headline": "В учебнике учат «你好吗？»",
+        "highlight": "你好吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "你",
+            "好",
+            "吗",
+            "?"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "правильно",
+        "mood": "red",
+        "headline": "Среди друзей — слишком книжно!",
+        "highlight": "你好吗",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "你好吗？",
+          "pinyin": "nǐ hǎo ma?",
+          "meaning": "слишком книжно",
+          "accent": "bad"
+        },
+        "steps": [
+          {
+            "cue": "книжно",
+            "set": {
+              "state": "wrong",
+              "strike": true
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "В жизни",
+        "mood": "warm",
+        "headline": "В жизни спросят «吃饭了吗？»",
+        "highlight": "吃饭了吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "idle"
+            },
+            {
+              "id": "dragon",
+              "slot": "right",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "北京",
+            "美食"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "吃饭了吗？",
+              "pinyin": "chīfàn le ma?",
+              "sub": "Ты поел?"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "吃饭了吗",
+            "set": {
+              "count": 1,
+              "moods": {
+                "right": "celebrate"
+              },
+              "marks": {
+                "right": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "whoosh"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "буквально",
+        "mood": "sky",
+        "headline": "Буквально: «Ты поел?»",
+        "highlight": "吃饭了吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bowl",
+          "emerge": true,
+          "label": "吃饭了吗？ = Ты поел?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Ты поел",
+        "mood": "blue",
+        "headline": "吃饭了吗？ — «Ты поел?»",
+        "highlight": "吃饭了吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "吃饭了吗？",
+          "pinyin": "chīfàn le ma?",
+          "meaning": "Ты поел?",
+          "accent": "gold",
+          "objects": [
+            "bowl"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "заботу",
+        "mood": "brand",
+        "headline": "Так показывают заботу",
+        "highlight": "Тёплая",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "heart",
+          "state": "ok",
+          "label": "Тёплая забота"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "другу",
+        "mood": "green",
+        "headline": "Другу скажи «最近怎么样？»",
+        "highlight": "最近怎么样",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "talk"
+            },
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "最近怎么样？",
+              "pinyin": "zuìjìn zěnmeyàng?",
+              "sub": "Как ты последнее время?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Как ты",
+        "mood": "blue",
+        "headline": "«Как ты последнее время?»",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "最近怎么样？",
+              "pinyin": "zuìjìn zěnmeyàng?"
+            },
+            {
+              "side": "right",
+              "cast": "monkey",
+              "mood": "celebrate",
+              "text": "很好！",
+              "pinyin": "hěn hǎo!",
+              "sub": "Отлично!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "последнее",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "whoosh"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Проверка",
+        "mood": "purple",
+        "headline": "Проверка за 1 секунду!",
+        "highlight": "1",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "1 сек!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "встретил",
+        "mood": "warm",
+        "headline": "Встретил близкого друга!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "monkey",
+              "slot": "right",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "朋友",
+            "见面"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "嗨！",
+              "sub": "Привет!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "живее",
+        "mood": "night",
+        "headline": "Что звучит живее?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "你好吗？",
+              "tone": "bad"
+            },
+            {
+              "label": "最近怎么样？",
+              "tone": "good"
+            }
+          ],
+          "active": -1
+        },
+        "steps": [
+          {
+            "cue": "最近怎么样",
+            "set": {
+              "active": 1
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "Конечно",
+        "mood": "green",
+        "headline": "Конечно: «最近怎么样？»",
+        "highlight": "最近怎么样",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "最近怎么样？",
+          "pinyin": "zuìjìn zěnmeyàng?",
+          "meaning": "Как ты последнее время?",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "speech",
+            "heart"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "dark",
+          "headline": "Напиши HSK в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Ссылка на урок HSK AI"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку сразу",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "吃饭了吗",
+              "最近怎么样"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

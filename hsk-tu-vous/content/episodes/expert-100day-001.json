@@ -1,0 +1,103 @@
+{
+  "id": "expert-100day-001",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Сколько нужно, чтобы выучить китайский",
+  "topic": "Сколько нужно, чтобы выучить китайский",
+  "durationTargetSec": 48,
+  "caption": "Сколько лет нужно, чтобы выучить китайский?",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "773e1ec5c484d320410786918aaf5d6fbae56b22000584eed80a1b301480b615",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Сколько лет нужно, чтобы выучить китайский?",
+      "narration": "Сколько лет нужно, чтобы выучить китайский?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "сколько лет нужно",
+          "assetPath": "lesson-art/expert-100day-001/shot-1.jpg",
+          "focalSubject": "study calendar and timer",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Сколько нужно, чтобы выучить китайский"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Сколько нужно, чтобы выучить китайский",
+      "narration": "Одной цифры здесь не существует. Тебе нужно заказать еду в Китае или понимать лекции в университете? Это разные цели. Если заниматься двадцать минут в день, за неделю получится сто сорок минут практики.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "одной цифры здесь",
+          "assetPath": "lesson-art/expert-100day-001/shot-2.jpg",
+          "focalSubject": "cafe table versus lecture hall",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "если заниматься двадцать",
+          "assetPath": "lesson-art/expert-100day-001/shot-3.jpg",
+          "focalSubject": "twenty-minute practice timer",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Сколько нужно, чтобы выучить китайский",
+      "narration": "На первый месяц поставь конкретную цель: представиться, спросить цену и попробовать понять простой ответ. Затем проверь результат и скорректируй план. Измеряй не обещанный срок, а то, что уже умеешь делать.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "на первый месяц",
+          "assetPath": "lesson-art/expert-100day-001/shot-4.jpg",
+          "focalSubject": "practical monthly checklist",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://studycli.org/learn-chinese/things-to-know-before-you-learn-mandarin/",
+      "title": "Chinese Language Institute: Things to Know Before You Learn Mandarin",
+      "supports": "Structured study combined with actual interaction and varied practice.",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and practice testing; not a guarantee of fluency or a fixed duration.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "94fa3865f0879dd2d7c50eda2532af257c98e8eee8961d521b856040e137c1d4",
+    "reviewer": "Hafta Rejachisi editorial & source audit",
+    "checkedAt": "2026-12-21",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU editorial check aligned with approved 100-day expert draft; spoken QA on generated take.",
+    "claimScope": "20 minutes/day = 140 minutes/week is simple arithmetic; exact time to fluency is intentionally unpromised."
+  }
+}

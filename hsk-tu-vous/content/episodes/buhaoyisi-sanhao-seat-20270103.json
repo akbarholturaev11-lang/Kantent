@@ -1,0 +1,284 @@
+{
+  "id": "buhaoyisi-sanhao-seat-20270103",
+  "date": "2027-01-03",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Кто перепутал вагон? 不好意思，这是三号!",
+  "level": "HSK 2",
+  "topic": "Вежливое прояснение: 不好意思 и номер вагона/места 这是三号",
+  "durationTargetSec": 20,
+  "caption": "Конец 2-й части. Панда вежливо сказал 不好意思，这是三号 — оказалось, вагон перепутал Журавль! Сохрани фразу 不好意思.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK2"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "learningFacts": [
+    "不好意思 (bù hǎoyìsi) — естественное вежливое «извините / простите» в неловкой ситуации; 这是三号 (zhè shì sān hào) — «это номер три»."
+  ],
+  "examples": [
+    "不好意思 bù hǎoyìsi — извините / простите",
+    "这是三号 zhè shì sān hào — это номер три"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Polite apology / excuse me with 不好意思",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_%22excuse_me%22_with_%22bu_haoyisi%22",
+      "checkedAt": "2026-12-21",
+      "supports": "不好意思 (bù hǎoyìsi) is the everyday polite way to say excuse me / sorry in mild awkward situations."
+    },
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Numbers and room/seat numbers with 号 (hào)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Structure_of_numbers",
+      "checkedAt": "2026-12-21",
+      "supports": "号 (hào) marks seat, carriage, or room numbers, e.g. 这是三号 (zhè shì sān hào — this is number 3)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Журавль держит билет!",
+      "narration": "Журавль машет билетом прямо перед Пандой в вагоне! Панда спокойно достаёт свой билет и говорит: «不好意思！» — «Извините!»",
+      "screenCaption": "不好意思 = Извините!",
+      "cards": [
+        {
+          "hanzi": "不好意思",
+          "pinyin": "bù hǎoyìsi",
+          "meaning": "извините / простите",
+          "pinyinSegments": [
+            {
+              "hanzi": "不",
+              "pinyin": "bù"
+            },
+            {
+              "hanzi": "好意思",
+              "pinyin": "hǎoyìsi"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "машет билетом",
+          "explains": "Журавль показывает билет в вагоне.",
+          "visual": {
+            "title": "Спор в вагоне",
+            "hanzi": "不好意思",
+            "pinyin": "bù hǎoyìsi",
+            "meaning": "извините",
+            "choices": [
+              "Спорить",
+              "不好意思"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "不好意思",
+          "explains": "Панда мягко начинает с 不好意思.",
+          "visual": {
+            "title": "Вежливо и спокойно",
+            "hanzi": "不好意思",
+            "pinyin": "bù hǎoyìsi",
+            "meaning": "извините",
+            "choices": [
+              "Спорить",
+              "不好意思"
+            ],
+            "selected": "不好意思"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Сверяем номер вагона!",
+      "narration": "Панда показывает на табличку: «这是三号» — «Это номер три!» В Китае «不好意思» мягче, чем строгое извинение — идеально для таких ситуаций.",
+      "screenCaption": "这是三号 = Это номер 3",
+      "cards": [
+        {
+          "hanzi": "这是三号",
+          "pinyin": "zhè shì sān hào",
+          "meaning": "это номер три",
+          "pinyinSegments": [
+            {
+              "hanzi": "这",
+              "pinyin": "zhè"
+            },
+            {
+              "hanzi": "是",
+              "pinyin": "shì"
+            },
+            {
+              "hanzi": "三号",
+              "pinyin": "sān hào"
+            }
+          ]
+        },
+        {
+          "hanzi": "不好意思",
+          "pinyin": "bù hǎoyìsi",
+          "meaning": "мягкое «извините»"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "这是三号",
+          "explains": "Панда показывает табличку вагона №3.",
+          "visual": {
+            "title": "Вагон номер 3",
+            "hanzi": "这是三号",
+            "pinyin": "zhè shì sān hào",
+            "meaning": "это номер три",
+            "choices": [
+              "三号",
+              "四号"
+            ],
+            "selected": "三号"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "不好意思",
+          "explains": "Объяснить мягкий оттенок 不好意思.",
+          "visual": {
+            "title": "Мягкое «извините»",
+            "hanzi": "不好意思",
+            "pinyin": "bù hǎoyìsi",
+            "meaning": "извините",
+            "choices": [
+              "Строго",
+              "Мягко"
+            ],
+            "selected": "Мягко"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Развязка!",
+      "narration": "Журавль смотрит на свой билет — там четвёртый вагон! Он смеётся, говорит «不好意思！» и уходит. Место у окна остаётся за Пандой!",
+      "screenCaption": "Место осталось за Пандой!",
+      "cards": [
+        {
+          "hanzi": "不好意思",
+          "pinyin": "bù hǎoyìsi",
+          "meaning": "извините / простите"
+        },
+        {
+          "hanzi": "这是三号",
+          "pinyin": "zhè shì sān hào",
+          "meaning": "это номер три"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "четвёртый вагон",
+          "explains": "Оказалось, у Журавля четвёртый вагон.",
+          "visual": {
+            "title": "Ошибся Журавль!",
+            "hanzi": "这是三号",
+            "pinyin": "zhè shì sān hào",
+            "meaning": "вагон 3 vs 4",
+            "choices": [
+              "Панда (3)",
+              "Журавль (4)"
+            ],
+            "selected": "Панда (3)"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "остаётся за Пандой",
+          "explains": "Панда остаётся у окна, история завершена.",
+          "visual": {
+            "title": "Ура!",
+            "hanzi": "不好意思",
+            "pinyin": "bù hǎoyìsi",
+            "meaning": "вопрос решён",
+            "choices": [
+              "Пересесть",
+              "Остаться"
+            ],
+            "selected": "Остаться"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "buhaoyisi-sanhao-seat-20270103-ru-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Мгновенная развязка спора в вагоне: Панда проверяет билет фразой 不好意思，这是三号 и остаётся у окна.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "В мелкой бытовой путанице новичок теряется и не знает мягкого «извините» 不好意思.",
+  "learningOutcome": "Вежливо прояснять недоразумение фразами 不好意思 и 这是三号.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Вагон поезда в Китае",
+      "learnerGoal": "Спокойно сверить номер вагона и отстоять своё место",
+      "obstacle": "Журавль уверен, что Панда занял его место"
+    },
+    "selectionReason": "Развязка 2-й части сериала choice-consequence без длинного пересказа.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "不好意思"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "choice-consequence",
+      "premise": "Панда садится в поезд, спрашивает Кролика 这里有人吗？, слышит 没有人 и занимает место у окна, но подходит Журавль с билетом.",
+      "stakes": "Поезд уже тронулся, у Журавля билет на это место — кому придётся уходить?",
+      "unresolvedQuestion": "Кто из них перепутал вагон?",
+      "payoffPlan": "Панда вежливо говорит 不好意思，这是三号 и показывает свой билет №3; выясняется, что у Журавля вагон №4, он извиняется и уходит.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Журавль машет билетом"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "这是三号"
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "Место у окна остаётся за Пандой"
+      }
+    },
+    "cast": [
+      "panda",
+      "crane"
+    ]
+  }
+}

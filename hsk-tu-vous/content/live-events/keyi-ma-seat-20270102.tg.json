@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "keyi-ma-seat-20270102",
+  "language": "tg-TJ",
+  "lessonTextHash": "4b0de218ad6fdf93568fe21435c166e8360a38aa791053f5a64cd5f750829ac6",
+  "cover": {
+    "kicker": "Силсила · Поезд · Қисми 1",
+    "title": "ҶОЙИ КӢ АСТ?!",
+    "hanzi": [
+      "这里有人吗？",
+      "没有人"
+    ],
+    "mood": "sky",
+    "stage": {
+      "type": "scene",
+      "place": "station",
+      "actors": [
+        {
+          "id": "panda",
+          "slot": "left",
+          "mood": "talk"
+        },
+        {
+          "id": "crane",
+          "slot": "right",
+          "mood": "dismissive"
+        }
+      ],
+      "items": [
+        "train",
+        "sign"
+      ],
+      "sign": "3号",
+      "says": [
+        {
+          "by": "left",
+          "text": "这里有人吗？",
+          "pinyin": "zhèlǐ yǒu rén ma?"
+        }
+      ],
+      "count": 1
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "loading"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Панда",
+        "mood": "sky",
+        "headline": "Панда ба поезд медарояд",
+        "highlight": "3号",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "train",
+          "emerge": true,
+          "label": "Поезди тезгард"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "назди тиреза",
+        "mood": "blue",
+        "headline": "Назди тиреза ҷойи холӣ!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "rabbit",
+              "slot": "right",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "train",
+            "sign"
+          ],
+          "sign": "3号",
+          "signSub": "Назди тиреза"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "мепурсад",
+        "mood": "warm",
+        "headline": "Аз Харгӯш мепурсад…",
+        "highlight": "这里有人吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "这里有人吗？",
+              "pinyin": "zhèlǐ yǒu rén ma?",
+              "sub": "Ин ҷо касе ҳаст?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Ин ҷо",
+        "mood": "night",
+        "headline": "这里有人吗？",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "这里有人吗？",
+          "pinyin": "zhèlǐ yǒu rén ma?",
+          "meaning": "Ин ҷо касе ҳаст?",
+          "accent": "gold",
+          "objects": [
+            "chair"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Харгӯш",
+        "mood": "green",
+        "headline": "Харгӯш табассум мекунад: 没有人!",
+        "highlight": "没有人",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "idle",
+              "text": "这里有人吗？"
+            },
+            {
+              "side": "right",
+              "cast": "rabbit",
+              "mood": "celebrate",
+              "text": "没有人！",
+              "pinyin": "méiyǒu rén!",
+              "sub": "Касе нест!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "没有人",
+            "set": {
+              "count": 2
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "Касе",
+        "mood": "sky",
+        "headline": "没有人 — Касе нест!",
+        "highlight": "没有人",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "没有人",
+          "pinyin": "méiyǒu rén",
+          "meaning": "Касе нест!",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "check"
+          ]
+        },
+        "cast": {
+          "id": "rabbit",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "сумкаашро",
+        "mood": "brand",
+        "headline": "Сумкаашро мегузорад",
+        "highlight": "!",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bag",
+          "ribbon": "present",
+          "tag": "3号",
+          "state": "ok",
+          "label": "Ҷойи назди тиреза!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Поезд",
+        "mood": "blue",
+        "headline": "Поезд ба роҳ мебарояд…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "train",
+            "label": "Оғоз"
+          },
+          "to": {
+            "icon": "pin",
+            "label": "Ба роҳ!"
+          },
+          "traveller": "panda"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Турна",
+        "mood": "red",
+        "headline": "Ногаҳон Турна меояд!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "wrong"
+            },
+            {
+              "id": "crane",
+              "slot": "right",
+              "mood": "dismissive"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "sign": "3号",
+          "says": [
+            {
+              "by": "right",
+              "text": "我的座位！",
+              "sub": "Ин ҷойи ман!"
+            }
+          ],
+          "count": 1,
+          "marks": {
+            "right": "!"
+          }
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "ба ҳамин ҷой",
+        "mood": "warm",
+        "headline": "Ба ҳамин ҷой ишора мекунад!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ticket",
+          "state": "missing",
+          "label": "Баҳси ҷой!"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "dismissive"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Кадомашон",
+        "mood": "purple",
+        "headline": "Кӣ вагонро хато кард?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "station",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "loading"
+            },
+            {
+              "id": "crane",
+              "slot": "right",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "train",
+            "sign"
+          ],
+          "sign": "3号 / 4号?",
+          "signSub": "Кӣ хато кард?!",
+          "marks": {
+            "left": "?",
+            "right": "?"
+          }
+        },
+        "sfx": "pop"
+      }
+    ]
+  }
+}

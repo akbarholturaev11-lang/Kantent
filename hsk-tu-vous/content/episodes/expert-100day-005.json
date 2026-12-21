@@ -1,0 +1,97 @@
+{
+  "id": "expert-100day-005",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Жизнь в Китае не учит сама",
+  "topic": "Жизнь в Китае не учит сама",
+  "durationTargetSec": 48,
+  "caption": "Можно жить в Китае и не знать китайский.",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "55741823af4d95d0cdad25b8b151c9788d6e7ffae73f480b2b8543b120036328",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Можно жить в Китае и не знать китайский.",
+      "narration": "Можно жить в Китае и не знать китайский.",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "можно жить в",
+          "assetPath": "lesson-art/expert-100day-005/shot-1.jpg",
+          "focalSubject": "Chinese city street",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Жизнь в Китае не учит сама"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Жизнь в Китае не учит сама",
+      "narration": "Потому что жить в Китае и каждый день общаться на китайском — разные вещи. Если говорить только на родном языке, пользоваться переводчиком при покупках и не практиковаться вне уроков, ты не полностью используешь окружающую среду.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "потому что жить",
+          "assetPath": "lesson-art/expert-100day-005/shot-2.jpg",
+          "focalSubject": "native-language chat bubble in China",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "если говорить только",
+          "assetPath": "lesson-art/expert-100day-005/shot-3.jpg",
+          "focalSubject": "translator phone at shop counter",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Жизнь в Китае не учит сама",
+      "narration": "Сегодня выбери маленькую задачу: спросить цену в магазине. Завтра другую: спросить дорогу. Если не понял ответ, попроси повторить. Китай даёт языковую среду, но практиковаться нужно самому.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "сегодня выбери маленькую",
+          "assetPath": "lesson-art/expert-100day-005/shot-4.jpg",
+          "focalSubject": "real price question in shop",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://studycli.org/learn-chinese/things-to-know-before-you-learn-mandarin/",
+      "title": "Chinese Language Institute: Things to Know Before You Learn Mandarin",
+      "supports": "Structured study combined with actual interaction and varied practice.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "059e39924708f2d2cb0cb70a33b3138b3688d9ea47582f2b7a1e670e39cb4e79",
+    "reviewer": "Hafta Rejachisi editorial & source audit",
+    "checkedAt": "2026-12-21",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU editorial check aligned with approved 100-day expert draft; spoken QA on generated take.",
+    "claimScope": "Residence alone does not guarantee speaking fluency without active daily output."
+  }
+}

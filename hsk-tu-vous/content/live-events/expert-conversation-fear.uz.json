@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-conversation-fear",
+  "language": "uz-UZ",
+  "lessonTextHash": "da6aeb6b0bb61f46b1944da1b9e0b6776205e2140de87e1a2231b923212b6725",
+  "cover": {
+    "kicker": "Til to‘sig‘ini yengish",
+    "title": "XITOYDA JIM QOLASANMI?",
+    "hanzi": [
+      "这个多少钱"
+    ],
+    "mood": "purple",
+    "stage": {
+      "type": "scene",
+      "place": "street",
+      "actors": [
+        {
+          "id": "panda",
+          "slot": "left",
+          "mood": "wrong"
+        },
+        {
+          "id": "dragon",
+          "slot": "right",
+          "mood": "idle"
+        }
+      ],
+      "items": [
+        "sign"
+      ],
+      "signs": [
+        "商店",
+        "出口"
+      ],
+      "says": [
+        {
+          "by": "left",
+          "text": "这个多少钱？",
+          "pinyin": "zhège duōshao qián"
+        }
+      ],
+      "count": 1
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Uyda gapirasan",
+        "mood": "sky",
+        "headline": "Uyda gapirasan, xitoylik oldida jimsanmi?",
+        "highlight": "jimsanmi",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "house",
+          "state": "ok",
+          "label": "Uyda erkin…"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Uyda tinchlikda",
+        "mood": "blue",
+        "headline": "Tinchlikda iboralar oson chiqadi",
+        "highlight": "oson",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "notebook"
+          ],
+          "says": [
+            {
+              "by": "writer",
+              "text": "你好！谢谢！",
+              "sub": "Uyda oson"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "oson",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "jonli suhbatdosh",
+        "mood": "red",
+        "headline": "Jonli suhbatdosh oldida — qotib qolasan!",
+        "highlight": "qotib",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "right",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "北京",
+            "商店"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "qotib",
+            "set": {
+              "marks": {
+                "right": "!"
+              }
+            },
+            "sfx": "impact"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "Bu to‘siqni",
+        "mood": "night",
+        "headline": "To‘siqni faqat qoida yengolmaydi",
+        "highlight": "qoidalar",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "crossed",
+          "label": "Qoida ≠ tajriba"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "miyaga",
+        "mood": "green",
+        "headline": "Miyaga xotirjam jonli tajriba kerak!",
+        "highlight": "tajriba",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "heart",
+          "label": "Gaplashish xavfsiz"
+        },
+        "steps": [
+          {
+            "cue": "xotirjam",
+            "set": {
+              "state": "ok"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Uzoq suhbat",
+        "mood": "purple",
+        "headline": "Uzoq suhbat kunini kutma!",
+        "highlight": "kutib o‘tirma",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "state": "crossed",
+          "label": "Kutib o‘tirma"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Har kuni",
+        "mood": "blue",
+        "headline": "Har kuni bitta oddiy savol ber!",
+        "highlight": "bitta",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "day",
+          "state": "ok",
+          "label": "1 kun = 1 savol"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Masalan",
+        "mood": "warm",
+        "headline": "这个多少钱？ — Bu qancha turadi?",
+        "highlight": "多少钱",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "这个多少钱？",
+          "pinyin": "zhège duōshao qián",
+          "meaning": "Bu qancha turadi?",
+          "objects": [
+            "coin",
+            "price"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "chiqish yo‘lini",
+        "mood": "sky",
+        "headline": "Yoki chiqish yo‘lini so‘ra!",
+        "highlight": "yo‘lini",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "shop",
+            "label": "Do‘kon"
+          },
+          "to": {
+            "icon": "pin",
+            "label": "Chiqish"
+          },
+          "traveller": "panda"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Javobdagi",
+        "mood": "dark",
+        "headline": "Har so‘zni emas, ma’noni ilg‘a!",
+        "highlight": "ma’nosini",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ear",
+          "label": "Asosiy ma’noni tushun"
+        },
+        "steps": [
+          {
+            "cue": "ma’nosini",
+            "set": {
+              "state": "ok"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "ertasi kuni",
+        "mood": "blue",
+        "headline": "Ertasi kuni yana takrorla!",
+        "highlight": "takrorla",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "这个多少钱？"
+            },
+            {
+              "side": "left",
+              "cast": "dragon",
+              "mood": "celebrate",
+              "text": "二十块！",
+              "sub": "20 yuan!"
+            }
+          ],
+          "count": 2
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Bir haftada",
+        "mood": "green",
+        "headline": "Qo‘rquv o‘rnini odat egallaydi!",
+        "highlight": "odat",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Suhbat odati",
+          "value": 100,
+          "run": true,
+          "items": [
+            "你好",
+            "多少钱"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  }
+}

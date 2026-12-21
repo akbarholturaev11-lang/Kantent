@@ -1,0 +1,350 @@
+{
+  "id": "shangche-vs-xiache-20261230",
+  "date": "2026-12-30",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "上 ва 下: як самт — даҳҳо калима!",
+  "level": "HSK 1",
+  "topic": "Муқоисаи басарии 上 (боло / савор / оғоз) ва 下 (поён / фаромадан / анҷом)",
+  "durationTargetSec": 22,
+  "caption": "上 ба боло менигарад (上车 — ба мошин савор шудан, 上课 — дарс сар шуд), 下 ба поён (下车 — фаромадан, 下课 — дарс тамом шуд). Бе кӯмак дар 2 сония ёфтӣ?",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "上 (shàng) ҳаракат ба боло, савор шудан ё оғозро мефаҳмонад (上车, 上课); 下 (xià) ҳаракат ба поён, фаромадан ё анҷомро (下车, 下课)."
+  ],
+  "examples": [
+    "上车 shàngchē — ба мошин савор шудан",
+    "下车 xiàchē — аз мошин фаромадан",
+    "上课 shàngkè — дарсро оғоз кардан",
+    "下课 xiàkè — дарсро анҷом додан"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Direction and action verbs 上 (shàng) and 下 (xià)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_direction_with_%22shang%22_and_%22xia%22",
+      "checkedAt": "2026-12-21",
+      "supports": "上 (shàng) means up/board/begin (上车 board a vehicle, 上课 start/attend class), while 下 (xià) means down/get off/finish (下车 get off, 下课 finish class)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Фарқи ду аломатро бин!",
+      "narration": "Ба ду аломат нигар: 上 ба боло мекашад, 下 бошад ба поён менигарад! Танҳо як самт маънои даҳҳо калимаи чиниро иваз мекунад!",
+      "screenCaption": "上 (боло) vs 下 (поён)",
+      "cards": [
+        {
+          "hanzi": "上",
+          "pinyin": "shàng",
+          "meaning": "боло / савор / оғоз"
+        },
+        {
+          "hanzi": "下",
+          "pinyin": "xià",
+          "meaning": "поён / фаромадан / анҷом"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "上",
+          "explains": "Нишон додани аломати 上 — ба боло.",
+          "visual": {
+            "title": "Ба шакл нигар!",
+            "hanzi": "上",
+            "pinyin": "shàng",
+            "meaning": "ба боло",
+            "choices": [
+              "上",
+              "下"
+            ],
+            "selected": "上"
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "下",
+          "explains": "Нишон додани аломати 下 — ба поён.",
+          "visual": {
+            "title": "Ба шакл нигар!",
+            "hanzi": "下",
+            "pinyin": "xià",
+            "meaning": "ба поён",
+            "choices": [
+              "上",
+              "下"
+            ],
+            "selected": "下"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 8,
+      "headline": "Як қоида барои савору оғоз",
+      "narration": "Дар нақлиёт: 上车 — ба мошин савор шудан, 下车 — аз мошин фаромадан! Дар мактаб 上 дарсро мекушояд: 上课 — дарс сар шуд!",
+      "screenCaption": "上车 / 下车 · 上课",
+      "cards": [
+        {
+          "hanzi": "上车",
+          "pinyin": "shàngchē",
+          "meaning": "ба мошин савор шудан",
+          "pinyinSegments": [
+            {
+              "hanzi": "上",
+              "pinyin": "shàng"
+            },
+            {
+              "hanzi": "车",
+              "pinyin": "chē"
+            }
+          ]
+        },
+        {
+          "hanzi": "下车",
+          "pinyin": "xiàchē",
+          "meaning": "аз мошин фаромадан",
+          "pinyinSegments": [
+            {
+              "hanzi": "下",
+              "pinyin": "xià"
+            },
+            {
+              "hanzi": "车",
+              "pinyin": "chē"
+            }
+          ]
+        },
+        {
+          "hanzi": "上课",
+          "pinyin": "shàngkè",
+          "meaning": "дарс сар шуд",
+          "pinyinSegments": [
+            {
+              "hanzi": "上",
+              "pinyin": "shàng"
+            },
+            {
+              "hanzi": "课",
+              "pinyin": "kè"
+            }
+          ]
+        },
+        {
+          "hanzi": "上",
+          "pinyin": "shàng",
+          "meaning": "боло / оғоз"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "上车",
+          "explains": "Ҷуфти 上车 / 下车 дар нақлиёт.",
+          "visual": {
+            "title": "Дар нақлиёт",
+            "hanzi": "上车",
+            "pinyin": "shàngchē",
+            "meaning": "савор шудан",
+            "choices": [
+              "上车",
+              "下车"
+            ],
+            "selected": "上车",
+            "pinyinSegments": [
+              {
+                "hanzi": "上",
+                "pinyin": "shàng"
+              },
+              {
+                "hanzi": "车",
+                "pinyin": "chē"
+              }
+            ]
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "上课",
+          "explains": "Аломати 上 дарсро мекушояд — 上课.",
+          "visual": {
+            "title": "Дар мактаб",
+            "hanzi": "上课",
+            "pinyin": "shàngkè",
+            "meaning": "дарс сар шуд",
+            "choices": [
+              "上课",
+              "下课"
+            ],
+            "selected": "上课",
+            "pinyinSegments": [
+              {
+                "hanzi": "上",
+                "pinyin": "shàng"
+              },
+              {
+                "hanzi": "课",
+                "pinyin": "kè"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 8,
+      "headline": "Худат дар 2 сония ёб!",
+      "narration": "Акнун худат дар ду сония ёб: «дарс тамом шуд» чӣ мешавад — 上课 ё 下课? Дуруст, 下课! Аломати 下 ҳамеша амалро ба анҷом мерасонад!",
+      "screenCaption": "Дарс тамом шуд = 下课",
+      "cards": [
+        {
+          "hanzi": "上课",
+          "pinyin": "shàngkè",
+          "meaning": "дарс сар шуд",
+          "pinyinSegments": [
+            {
+              "hanzi": "上",
+              "pinyin": "shàng"
+            },
+            {
+              "hanzi": "课",
+              "pinyin": "kè"
+            }
+          ]
+        },
+        {
+          "hanzi": "下课",
+          "pinyin": "xiàkè",
+          "meaning": "дарс тамом шуд",
+          "pinyinSegments": [
+            {
+              "hanzi": "下",
+              "pinyin": "xià"
+            },
+            {
+              "hanzi": "课",
+              "pinyin": "kè"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "дарс тамом шуд",
+          "explains": "Интихоби миёни 上课 ва 下课 бе пешгӯӣ.",
+          "visual": {
+            "title": "Дарс тамом шуд?",
+            "hanzi": "下课",
+            "pinyin": "xiàkè",
+            "meaning": "дарс тамом шуд",
+            "choices": [
+              "上课",
+              "下课"
+            ],
+            "pinyinSegments": [
+              {
+                "hanzi": "下",
+                "pinyin": "xià"
+              },
+              {
+                "hanzi": "课",
+                "pinyin": "kè"
+              }
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Дуруст, 下课",
+          "explains": "Тасдиқи ҷавоби 下课.",
+          "visual": {
+            "title": "Дуруст!",
+            "hanzi": "下课",
+            "pinyin": "xiàkè",
+            "meaning": "дарс тамом шуд",
+            "choices": [
+              "上课",
+              "下课"
+            ],
+            "selected": "下课",
+            "pinyinSegments": [
+              {
+                "hanzi": "下",
+                "pinyin": "xià"
+              },
+              {
+                "hanzi": "课",
+                "pinyin": "kè"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "shangche-vs-xiache-20261230-tg-hook-v2",
+    "formatId": "contrast",
+    "discoveryFormatId": "visual-contrast",
+    "hypothesis": "Муқоисаи басарии шакли 上 ва 下 самтро бо 上车/下车 ва 上课 пайваста, 下课-ро барои санҷиши ҳақиқӣ мемонад.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "Навкор 上车, 下车, 上课, 下课-ро алоҳида ёд гирифта оғозу анҷомро омехта мекунад.",
+  "learningOutcome": "Бо мантиқи басарии самт ҷуфтҳои 上 ва 下-ро дарҳол фарқ карда 下课-ро худаш ёфтан.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Амалҳои ҳаррӯза дар нақлиёт ва дар мактаб",
+      "learnerGoal": "Бо як нигоҳ ёд гирифтани мантиқи 上/下 ва худаш ёфтани 下课",
+      "obstacle": "Калимаҳо ҷудогона метобанд ва омехта мешаванд"
+    },
+    "selectionReason": "Муқоисаи равшани басарӣ бе фош кардани ҷавоб пеш аз санҷиш.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "боло"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "dragon"
+    ]
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "shangche-vs-xiache-20261230",
+    "sourceHash": "0590693e62d7042cd40601da37b850fa8700a1668f52699ab4c52a4ce36c4e7e",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "id": "tingbudong-man-yidian-20270101",
+  "date": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "Juda tez gapiryaptimi? 请慢一点 de!",
+  "level": "HSK 2",
+  "topic": "Jonli suhbatda qutqaradigan juftlik: 我听不懂 va 请慢一点",
+  "durationTargetSec": 21,
+  "caption": "Xitoylik juda tez gapirib ketdimi? Jim bosh irg‘ama — 我听不懂 (tushunmadim) va 请慢一点 (iltimos, sekinroq) deb ayt!",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK2"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "我听不懂 (wǒ tīng bù dǒng) «eshitib tushunmadim» degani, 请慢一点 (qǐng màn yìdiǎn) esa «iltimos, biroz sekinroq» degan xushmuomala iltimosdir."
+  ],
+  "examples": [
+    "我听不懂 wǒ tīng bù dǒng — men eshitib tushunmadim",
+    "请慢一点 qǐng màn yìdiǎn — iltimos, biroz sekinroq"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Potential complements (听不懂)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Potential_complement_%22-budong%22_for_not_understanding",
+      "checkedAt": "2026-12-21",
+      "supports": "听不懂 (tīng bù dǒng) expresses inability to understand what is heard."
+    },
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Expressing \"a little more\" with 一点儿 / 一点",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_%22a_little_more%22_with_%22yi_dian%22",
+      "checkedAt": "2026-12-21",
+      "supports": "请慢一点 (qǐng màn yìdiǎn) politely asks someone to speak or go a little slower."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Juda tez gapiryaptimi?!",
+      "narration": "Ko‘chada xitoylik yashindek tez javob beradi — sen esa hech narsani ilg‘amaysan! Bekorga bosh irg‘ama — darhol «我听不懂» deb ayt!",
+      "screenCaption": "我听不懂 = tushunmadim",
+      "cards": [
+        {
+          "hanzi": "我听不懂",
+          "pinyin": "wǒ tīng bù dǒng",
+          "meaning": "eshitib tushunmadim",
+          "pinyinSegments": [
+            {
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "听",
+              "pinyin": "tīng"
+            },
+            {
+              "hanzi": "不懂",
+              "pinyin": "bù dǒng"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "yashindek tez",
+          "explains": "Ko‘chada suhbatdosh juda tez gapirib ketadi.",
+          "visual": {
+            "title": "Juda tez!",
+            "hanzi": "我听不懂",
+            "pinyin": "wǒ tīng bù dǒng",
+            "meaning": "tushunmadim",
+            "choices": [
+              "Bosh irg‘ash",
+              "我听不懂"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "我听不懂",
+          "explains": "To‘g‘ri ibora 我听不懂 ni aytish.",
+          "visual": {
+            "title": "Ochiq ayt!",
+            "hanzi": "我听不懂",
+            "pinyin": "wǒ tīng bù dǒng",
+            "meaning": "tushunmadim",
+            "choices": [
+              "Bosh irg‘ash",
+              "我听不懂"
+            ],
+            "selected": "我听不懂"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Xushmuomala iltimos qo‘sh!",
+      "narration": "Sekinroq qaytarishi uchun «请慢一点» qo‘sh — «Iltimos, biroz sekinroq!» U darhol jilmayib sodda so‘zlar bilan tushuntiradi.",
+      "screenCaption": "请慢一点 = Biroz sekinroq!",
+      "cards": [
+        {
+          "hanzi": "请慢一点",
+          "pinyin": "qǐng màn yìdiǎn",
+          "meaning": "iltimos, biroz sekinroq",
+          "pinyinSegments": [
+            {
+              "hanzi": "请",
+              "pinyin": "qǐng"
+            },
+            {
+              "hanzi": "慢",
+              "pinyin": "màn"
+            },
+            {
+              "hanzi": "一点",
+              "pinyin": "yìdiǎn"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "请慢一点",
+          "explains": "请慢一点 iborasini ko‘rsatish.",
+          "visual": {
+            "title": "Biroz sekinroq",
+            "hanzi": "请慢一点",
+            "pinyin": "qǐng màn yìdiǎn",
+            "meaning": "iltimos sekinroq",
+            "choices": [
+              "Tezroq",
+              "请慢一点"
+            ],
+            "selected": "请慢一点"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "sodda so‘zlar",
+          "explains": "Suhbatdosh sekinlashadi va muloqot davom etadi.",
+          "visual": {
+            "title": "Suhbat qutqarildi!",
+            "hanzi": "请慢一点",
+            "pinyin": "qǐng màn yìdiǎn",
+            "meaning": "iltimos sekinroq",
+            "choices": [
+              "Vahima",
+              "Suhbat"
+            ],
+            "selected": "Suhbat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Ikkalasini birga ayt!",
+      "narration": "Ovoz chiqarib birga aytib ko‘r: «我听不懂，请慢一点！» Ikki qisqa ibora — va Xitoydagi har qanday suhbat tezligi sening qo‘lingda!",
+      "screenCaption": "我听不懂，请慢一点！",
+      "cards": [
+        {
+          "hanzi": "我听不懂",
+          "pinyin": "wǒ tīng bù dǒng",
+          "meaning": "eshitib tushunmadim"
+        },
+        {
+          "hanzi": "请慢一点",
+          "pinyin": "qǐng màn yìdiǎn",
+          "meaning": "iltimos, biroz sekinroq"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "我听不懂",
+          "explains": "我听不懂 va 请慢一点 juftligini birga mustahkamlash.",
+          "visual": {
+            "title": "Qutqaruvchi juftlik",
+            "hanzi": "我听不懂，请慢一点",
+            "pinyin": "wǒ tīng bù dǒng, qǐng màn yìdiǎn",
+            "meaning": "tushunmadim, sekinroq",
+            "choices": [
+              "Jim turish",
+              "我听不懂，请慢一点"
+            ],
+            "selected": "我听不懂，请慢一点"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "suhbat tezligi",
+          "explains": "Suhbat tezligini boshqarish.",
+          "visual": {
+            "title": "Tezlik qo‘lingda!",
+            "hanzi": "请慢一点",
+            "pinyin": "qǐng màn yìdiǎn",
+            "meaning": "iltimos sekinroq",
+            "choices": [
+              "Juda tez",
+              "Qulay tezlik"
+            ],
+            "selected": "Qulay tezlik"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "tingbudong-man-yidian-20270101-uz-hook-v1",
+    "formatId": "scenario",
+    "discoveryFormatId": "micro-drama",
+    "hypothesis": "Ko‘chadagi tez nutq mikro-dramasi va 我听不懂 + 请慢一点 bilan darhol yechim.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "Xitoylik tez gapirganda o‘rganuvchi jim bosh irg‘aydi va sekinroq gapirishni so‘rolmaydi.",
+  "learningOutcome": "Jonli suhbatda 我听不懂 va 请慢一点 bilan tezlikni bemalol boshqarish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Xitoy ko‘chasida jonli suhbat",
+      "learnerGoal": "Suhbatdoshdan sekinroq gapirishni so‘rash",
+      "obstacle": "Suhbatdosh juda tez gapiradi"
+    },
+    "selectionReason": "micro-drama discovery formati uchun darhol to‘siq va yechimli hayotiy sahna.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Bekorga bosh"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "dragon"
+    ]
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "tingbudong-man-yidian-20270101",
+    "sourceHash": "229a93058052f169448dfce560ff7ecaa23ef8d756a8d24877a4a305ca4143c4",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  }
+}

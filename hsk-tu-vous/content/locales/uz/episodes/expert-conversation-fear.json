@@ -1,0 +1,117 @@
+{
+  "id": "expert-conversation-fear",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "Har kuni bitta savol",
+  "topic": "Har kuni bitta savol",
+  "durationTargetSec": 48,
+  "caption": "Uyda gapirasan, xitoylik oldida jimsanmi?",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "229e155caf66b7ed3a2df59638bc0c105a86609fccf7626d4c7be53a75f9287f",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Uyda gapirasan, xitoylik oldida jimsanmi?",
+      "narration": "Uyda gapirasan, xitoylik oldida jimsanmi?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Uyda gapirasan",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-1.jpg",
+          "focalSubject": "quiet study desk",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Har kuni bitta savol"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Har kuni bitta savol",
+      "narration": "Uyda tinchlikda mashq qilganingda iboralar oson chiqadi, lekin jonli suhbatdosh oldida to‘satdan qotib qolasan va hammasi esingdan chiqadi. Bu to‘siqni faqat qoidalar bilan yo‘qotib bo‘lmaydi — miyaga xitoylik bilan gaplashish xavfsiz va oddiy ekanini ko‘rsatadigan xotirjam tajriba kerak.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Uyda tinchlikda",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-2.jpg",
+          "focalSubject": "two chairs in a cafe",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Bu to‘siqni",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-3.jpg",
+          "focalSubject": "shop counter with item and coins",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ],
+      "cards": [
+        {
+          "hanzi": "这个多少钱",
+          "pinyin": "zhège duōshao qián",
+          "meaning": "bu qancha turadi?"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Har kuni bitta savol",
+      "narration": "Uzoq suhbat qura oladigan kuningni kutib o‘tirma. Har kuni xitoylikka bitta oddiy savol ber. Masalan: «这个多少钱？» — bu qancha turadi, yoki chiqish yo‘lini so‘ra. Javobdagi har bir so‘zni tushunishni o‘zingdan talab qilma — ma’nosini ilg‘ashga urin va mashqni ertasi kuni yana takrorla. Bir haftada qo‘rquv o‘rnini odat egallaydi.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Uzoq suhbat",
+          "assetPath": "lesson-art/expert-conversation-fear/shot-4.jpg",
+          "focalSubject": "empty calculator screen",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.futurelearn.com/info/courses/chinese-conversation-sc/0/steps/64864",
+      "title": "How to pay the bill — Chinese conversation",
+      "supports": "这个多少钱？ Zhège duōshao qián? means how much is this?",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.system.2025.103868",
+      "title": "Task repetition and L2 oral performance",
+      "supports": "Repeated oral tasks support L2 performance; no guaranteed improvement.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-conversation-fear",
+    "sourceHash": "cca06aa7ca6ef59608f23342cdef70d78d1e3ea15b20aa6c945247f9fe017fa0",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "82d6f05a5df7a350264f7ac01a43f25e73c7a13b7b1085a2e2b9329afc66b0e0",
+    "reviewer": "Hafta Rejachisi — Uzbek editorial review",
+    "checkedAt": "2026-12-21",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI Latin Uzbek editorial localization aligned with canonical RU & owner sourceUz; spoken QA on generated take.",
+    "claimScope": "One simple question per day is a practical oral repetition exercise, not a guaranteed outcome."
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-handwriting-priority",
+  "language": "uz-UZ",
+  "lessonTextHash": "125880ce45b0c46d7094aacfd2a8de799205d42f1066c30a4140040c464ffc6f",
+  "cover": {
+    "kicker": "Samarali o‘rganish usuli",
+    "title": "SOATLAB YOZISH SHARTMI?",
+    "hanzi": [
+      "写 xiě",
+      "认 rèn"
+    ],
+    "badIndex": 0,
+    "mood": "blue",
+    "stage": {
+      "type": "scene",
+      "place": "desk",
+      "actors": [
+        {
+          "id": "panda",
+          "slot": "writer",
+          "mood": "wrong"
+        }
+      ],
+      "items": [
+        "notebook",
+        "pencil",
+        "clock"
+      ],
+      "char": "字",
+      "written": 1,
+      "marks": {
+        "writer": "?"
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Iyerogliflarni",
+        "mood": "red",
+        "headline": "Soatlab iyeroglif yozish shart emas!",
+        "highlight": "shart emas",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "pencil",
+          "state": "crossed",
+          "label": "Soatlab chizish ✕"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Ko‘p yangi",
+        "mood": "warm",
+        "headline": "Qalin daftarga 20–30 marta chizish…",
+        "highlight": "20–30",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil",
+            "clock"
+          ],
+          "char": "爱",
+          "written": 0
+        },
+        "steps": [
+          {
+            "cue": "yarim soatlab",
+            "set": {
+              "marks": {
+                "writer": "?"
+              }
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "yigirma-o‘ttiz",
+            "set": {
+              "written": 1
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "Qo‘l charchaydi",
+        "mood": "red",
+        "headline": "Qo‘l charchaydi, vaqt ketadi!",
+        "highlight": "vaqt",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "state": "crossed",
+          "label": "Vaqt behuda ketadi"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "real matnda",
+        "mood": "dark",
+        "headline": "Bir haftadan keyin baribir tanimaydi!",
+        "highlight": "tanimaydi",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "爱",
+            "?",
+            "?",
+            "?"
+          ],
+          "state": "confused"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Agar maqsading",
+        "mood": "blue",
+        "headline": "Maqsading gapirish va o‘qish bo‘lsa…",
+        "highlight": "o‘qish",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "label": "Gapirish va o‘qish"
+        },
+        "steps": [
+          {
+            "cue": "yigirma marta",
+            "set": {
+              "state": "ok"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "uni tanish",
+        "mood": "green",
+        "headline": "Tanish, o‘qish va gapda ishlatish!",
+        "highlight": "gapda",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "eye",
+              "label": "Tanish"
+            },
+            {
+              "icon": "book",
+              "label": "O‘qish"
+            },
+            {
+              "icon": "speech",
+              "label": "Gapda"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "gapda",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Bugun telefonda",
+        "mood": "sky",
+        "headline": "Telefon va kompyuterda yozamiz!",
+        "highlight": "kompyuterda",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "laptop",
+          "state": "ok",
+          "label": "Telefon + kompyuter"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "pinyin",
+        "mood": "blue",
+        "headline": "Pinyin orqali darhol teramiz!",
+        "highlight": "pinyin",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "typing": {
+            "pinyin": "nihao",
+            "candidates": [
+              "你好",
+              "拟好",
+              "泥好"
+            ],
+            "pick": 0,
+            "text": ""
+          }
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "ko‘z bilan",
+        "mood": "sky",
+        "headline": "Asosiysi — ko‘z bilan tez tanish!",
+        "highlight": "tanish",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "eye",
+          "label": "Tez tanish + tovush"
+        },
+        "steps": [
+          {
+            "cue": "eshitilishini",
+            "set": {
+              "state": "ok"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "qatorlar",
+        "mood": "warm",
+        "headline": "Bitta belgini 3–4 qisqa gapda o‘qi!",
+        "highlight": "gapda",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我喜欢茶",
+              "sub": "Gap ichida o‘qish ✓"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "ovoz chiqarib",
+        "mood": "blue",
+        "headline": "Va ovoz chiqarib ayt!",
+        "highlight": "ovoz",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "Ovoz chiqarib mashq",
+          "icon": "speech",
+          "playing": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "maqsadingga",
+        "mood": "green",
+        "headline": "Qo‘lda yozish — faqat maqsadga qarab!",
+        "highlight": "maqsadingga",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "school",
+          "state": "ok",
+          "label": "Imtihon / ish uchun"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  }
+}

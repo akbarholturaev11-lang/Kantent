@@ -1,0 +1,291 @@
+{
+  "id": "buhaoyisi-sanhao-seat-20270103",
+  "date": "2027-01-03",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "Vagonni kim adashtirdi? 不好意思，这是三号!",
+  "level": "HSK 2",
+  "topic": "Xushmuomala aniqlashtirish: 不好意思 va vagon raqami 这是三号",
+  "durationTargetSec": 20,
+  "caption": "2-qism tugadi. Panda muloyimlik bilan 不好意思，这是三号 dedi — vagonni Turna adashtirgan ekan! 不好意思 iborasini saqlab qo‘y.",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK2"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "不好意思 (bù hǎoyìsi) noqulay vaziyatdagi muloyim «kechirasiz» iborasidir; 这是三号 (zhè shì sān hào) — «bu uchinchi raqam»."
+  ],
+  "examples": [
+    "不好意思 bù hǎoyìsi — kechirasiz / uzr",
+    "这是三号 zhè shì sān hào — bu uchinchi raqam"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Polite apology / excuse me with 不好意思",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_%22excuse_me%22_with_%22bu_haoyisi%22",
+      "checkedAt": "2026-12-21",
+      "supports": "不好意思 (bù hǎoyìsi) is the everyday polite way to say excuse me / sorry in mild awkward situations."
+    },
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Numbers and room/seat numbers with 号 (hào)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Structure_of_numbers",
+      "checkedAt": "2026-12-21",
+      "supports": "号 (hào) marks seat, carriage, or room numbers, e.g. 这是三号 (zhè shì sān hào — this is number 3)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Turna chiptasini ko‘rsatyapti!",
+      "narration": "Turna vagonda chiptasini Pandaning oldida silkitadi! Panda xotirjam o‘z chiptasini chiqarib deydi: «不好意思！» — «Kechirasiz!»",
+      "screenCaption": "不好意思 = Kechirasiz!",
+      "cards": [
+        {
+          "hanzi": "不好意思",
+          "pinyin": "bù hǎoyìsi",
+          "meaning": "kechirasiz / uzr",
+          "pinyinSegments": [
+            {
+              "hanzi": "不",
+              "pinyin": "bù"
+            },
+            {
+              "hanzi": "好意思",
+              "pinyin": "hǎoyìsi"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "chiptasini Pandaning",
+          "explains": "Turna vagonda chiptasini ko‘rsatmoqda.",
+          "visual": {
+            "title": "Vagondagi bahs",
+            "hanzi": "不好意思",
+            "pinyin": "bù hǎoyìsi",
+            "meaning": "kechirasiz",
+            "choices": [
+              "Tortishish",
+              "不好意思"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "不好意思",
+          "explains": "Panda muloyimlik bilan 不好意思 deydi.",
+          "visual": {
+            "title": "Xotirjam va muloyim",
+            "hanzi": "不好意思",
+            "pinyin": "bù hǎoyìsi",
+            "meaning": "kechirasiz",
+            "choices": [
+              "Tortishish",
+              "不好意思"
+            ],
+            "selected": "不好意思"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Vagon raqamini tekshiramiz!",
+      "narration": "Panda lavhani ko‘rsatadi: «这是三号» — «Bu uchinchi raqam!» Xitoyda «不好意思» yumshoq uzr — bunday vaziyatlar uchun ayni muddao.",
+      "screenCaption": "这是三号 = Bu 3-raqam",
+      "cards": [
+        {
+          "hanzi": "这是三号",
+          "pinyin": "zhè shì sān hào",
+          "meaning": "bu uchinchi raqam",
+          "pinyinSegments": [
+            {
+              "hanzi": "这",
+              "pinyin": "zhè"
+            },
+            {
+              "hanzi": "是",
+              "pinyin": "shì"
+            },
+            {
+              "hanzi": "三号",
+              "pinyin": "sān hào"
+            }
+          ]
+        },
+        {
+          "hanzi": "不好意思",
+          "pinyin": "bù hǎoyìsi",
+          "meaning": "yumshoq «kechirasiz»"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "这是三号",
+          "explains": "Panda 3-vagon raqamini ko‘rsatadi.",
+          "visual": {
+            "title": "3-raqamli vagon",
+            "hanzi": "这是三号",
+            "pinyin": "zhè shì sān hào",
+            "meaning": "bu uchinchi raqam",
+            "choices": [
+              "三号",
+              "四号"
+            ],
+            "selected": "三号"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "不好意思",
+          "explains": "不好意思 ning yumshoq ma’nosi.",
+          "visual": {
+            "title": "Yumshoq uzr",
+            "hanzi": "不好意思",
+            "pinyin": "bù hǎoyìsi",
+            "meaning": "kechirasiz",
+            "choices": [
+              "Keskin",
+              "Yumshoq"
+            ],
+            "selected": "Yumshoq"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Yechim!",
+      "narration": "Turna chiptasiga qaraydi — unda to‘rtinchi vagon yozilgan! U kulib «不好意思！» deydi va ketadi. Deraza yonidagi joy Pandada qoldi!",
+      "screenCaption": "Joy Pandada qoldi!",
+      "cards": [
+        {
+          "hanzi": "不好意思",
+          "pinyin": "bù hǎoyìsi",
+          "meaning": "kechirasiz / uzr"
+        },
+        {
+          "hanzi": "这是三号",
+          "pinyin": "zhè shì sān hào",
+          "meaning": "bu uchinchi raqam"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "to‘rtinchi vagon",
+          "explains": "Turna 4-vagonni adashtirgani ma’lum bo‘ladi.",
+          "visual": {
+            "title": "Turna adashibdi!",
+            "hanzi": "这是三号",
+            "pinyin": "zhè shì sān hào",
+            "meaning": "3-vagon vs 4-vagon",
+            "choices": [
+              "Panda (3)",
+              "Turna (4)"
+            ],
+            "selected": "Panda (3)"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Pandada qoldi",
+          "explains": "Panda deraza yonida qoladi, hikoya tugadi.",
+          "visual": {
+            "title": "Barakalla!",
+            "hanzi": "不好意思",
+            "pinyin": "bù hǎoyìsi",
+            "meaning": "masala hal bo‘ldi",
+            "choices": [
+              "Turish",
+              "Qolish"
+            ],
+            "selected": "Qolish"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "buhaoyisi-sanhao-seat-20270103-uz-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Vagondagi bahsning tezkor yechimi: 不好意思，这是三号 va quvnoq yakun.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "Kichik kundalik tushunmovchilikda o‘rganuvchi yumshoq «kechirasiz» 不好意思 ni bilmaydi.",
+  "learningOutcome": "不好意思 va 这是三号 bilan tushunmovchilikni xotirjam hal qilish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Xitoydagi poyezd vagoni",
+      "learnerGoal": "Vagon raqamini aniqlab o‘z joyida qolish",
+      "obstacle": "Turna Panda uning joyiga o‘tirgan deb o‘ylaydi"
+    },
+    "selectionReason": "choice-consequence serialining 2-qism yechimi.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "不好意思"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "choice-consequence",
+      "premise": "Panda poyezdda Quyondan 这里有人吗？ deb so‘rab, 没有人 javobini olib o‘tiradi, lekin Turna chipta bilan keladi.",
+      "stakes": "Poyezd qo‘zg‘aldi — qaysi biri vagonni adashtirgan?",
+      "unresolvedQuestion": "Qaysi biri vagonni adashtirdi?",
+      "payoffPlan": "Panda xushmuomala qilib 不好意思，这是三号 deydi va 3-raqamli chiptasini ko‘rsatadi; Turna esa 4-vagondaligini tushunib uzr so‘raydi.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Turna vagonda chiptasini"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "这是三号"
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "Deraza yonidagi joy Pandada qoldi"
+      }
+    },
+    "cast": [
+      "panda",
+      "crane"
+    ]
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "buhaoyisi-sanhao-seat-20270103",
+    "sourceHash": "1dc336cd2a827e930f3d2d2e3c80a0eae42cd91348201fa28eae0a849f52a7bd",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  }
+}

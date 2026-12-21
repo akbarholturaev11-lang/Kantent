@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "tingbudong-man-yidian-20270101",
+  "language": "uz-UZ",
+  "lessonTextHash": "ea2f3aca8f6593ebbd0cecf104d391a9b35234389f7e4dcb6fab9101b177df5e",
+  "cover": {
+    "kicker": "Ko‘chadagi qutqaruvchi ibora",
+    "title": "JUDA TEZ GAPIRSA-CHI?",
+    "hanzi": [
+      "我听不懂",
+      "请慢一点"
+    ],
+    "mood": "red",
+    "stage": {
+      "type": "object",
+      "kind": "ear",
+      "state": "missing"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Ko‘chada",
+        "mood": "warm",
+        "headline": "Ko‘chada xitoylik javob beradi…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "right",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "地铁",
+            "出口"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "往前走左转直走！",
+              "sub": "Juda tez!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "yashindek",
+        "mood": "red",
+        "headline": "Yashindek tez!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speed",
+          "state": "crossed",
+          "label": "Juda tez!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "ilg‘amaysan",
+        "mood": "dark",
+        "headline": "Hech narsani ilg‘amaysan…",
+        "highlight": "…",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ear",
+          "state": "missing",
+          "label": "Tushunarsiz"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Bekorga",
+        "mood": "night",
+        "headline": "Bekorga bosh irg‘ama!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "Jim bosh irg‘ama"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "我听不懂",
+        "mood": "blue",
+        "headline": "Darhol ayt: 我听不懂",
+        "highlight": "我听不懂",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我听不懂",
+          "pinyin": "wǒ tīng bu dǒng",
+          "meaning": "Eshitib tushunmayapman",
+          "accent": "brand",
+          "objects": [
+            "ear"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Sekinroq",
+        "mood": "warm",
+        "headline": "Sekinroq qaytarishi uchun!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speed",
+          "state": "ok",
+          "label": "Sekinroq ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "请慢一点",
+        "mood": "green",
+        "headline": "Qo‘sh: 请慢一点",
+        "highlight": "请慢一点",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "请慢一点",
+          "pinyin": "qǐng màn yìdiǎn",
+          "meaning": "Iltimos, sekinroq!",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "speed"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Iltimos",
+        "mood": "blue",
+        "headline": "«Iltimos, biroz sekinroq!»",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ear",
+          "state": "ok",
+          "label": "Iltimos, sekinroq!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "jilmayib",
+        "mood": "sky",
+        "headline": "Jilmayib sodda tushuntiradi!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "left",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "right",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "地铁",
+            "直走"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "请慢一点！",
+              "pinyin": "qǐng màn yìdiǎn"
+            },
+            {
+              "by": "left",
+              "text": "好，直走！",
+              "pinyin": "hǎo, zhízǒu",
+              "sub": "Yaxshi, to‘g‘riga!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "sodda",
+            "set": {
+              "count": 2,
+              "marks": {
+                "left": "✓",
+                "right": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Ovoz",
+        "mood": "blue",
+        "headline": "Ovoz chiqarib aytib ko‘r!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "Birga takrorla",
+          "labelHanzi": "我听不懂",
+          "icon": "ear",
+          "playing": true,
+          "cursor": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "我听不懂，请慢一点",
+        "mood": "green",
+        "headline": "我听不懂，请慢一点！",
+        "highlight": "请慢一点",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我听不懂，请慢一点！",
+              "pinyin": "wǒ tīng bu dǒng, qǐng màn yìdiǎn"
+            },
+            {
+              "side": "left",
+              "cast": "dragon",
+              "mood": "celebrate",
+              "text": "没问题！",
+              "pinyin": "méi wèntí!",
+              "sub": "Muammo yo‘q!"
+            }
+          ],
+          "count": 2
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Ikki",
+        "mood": "dark",
+        "headline": "Ikki qisqa ibora",
+        "highlight": "2",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "我听不懂",
+            "label": "tushunmadim"
+          },
+          "right": {
+            "hanzi": "请慢一点",
+            "label": "sekinroq"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "tezligi",
+        "mood": "green",
+        "headline": "Suhbat tezligi qo‘lingda!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Sening qo‘lingda",
+          "value": 100,
+          "run": true,
+          "items": [
+            "听不懂",
+            "慢一点"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "events": [
+        {
+          "cue": "Kommentga",
+          "mood": "dark",
+          "headline": "Kommentga HSK deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "HSK AI dars havolasi"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "tashlab",
+          "mood": "brand",
+          "headline": "Havolani darhol yuboraman",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "听不懂",
+              "慢一点"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

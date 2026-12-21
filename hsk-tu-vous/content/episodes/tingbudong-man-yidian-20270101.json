@@ -1,0 +1,265 @@
+{
+  "id": "tingbudong-man-yidian-20270101",
+  "date": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Говорят слишком быстро? Скажи 请慢一点!",
+  "level": "HSK 2",
+  "topic": "Спасительная пара в живом разговоре: 我听不懂 и 请慢一点",
+  "durationTargetSec": 21,
+  "caption": "Собеседник тараторит по-китайски? Не молчи — скажи 我听不懂 (не понимаю на слух) и 请慢一点 (помедленнее, пожалуйста)!",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK2"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "learningFacts": [
+    "我听不懂 (wǒ tīng bù dǒng) означает «я не понимаю на слух», а 请慢一点 (qǐng màn yìdiǎn) — вежливая просьба «пожалуйста, помедленнее»."
+  ],
+  "examples": [
+    "我听不懂 wǒ tīng bù dǒng — я не понимаю на слух",
+    "请慢一点 qǐng màn yìdiǎn — пожалуйста, помедленнее"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Potential complements (听不懂)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Potential_complement_%22-budong%22_for_not_understanding",
+      "checkedAt": "2026-12-21",
+      "supports": "听不懂 (tīng bù dǒng) expresses inability to understand what is heard."
+    },
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Expressing \"a little more\" with 一点儿 / 一点",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_%22a_little_more%22_with_%22yi_dian%22",
+      "checkedAt": "2026-12-21",
+      "supports": "请慢一点 (qǐng màn yìdiǎn) politely asks someone to speak or go a little slower."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Собеседник тараторит?!",
+      "narration": "Китаец на улице отвечает со скоростью света — и ты теряешь нить! Не кивай впустую — сразу скажи «我听不懂»!",
+      "screenCaption": "我听不懂 = не понимаю на слух",
+      "cards": [
+        {
+          "hanzi": "我听不懂",
+          "pinyin": "wǒ tīng bù dǒng",
+          "meaning": "я не понимаю на слух",
+          "pinyinSegments": [
+            {
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "听",
+              "pinyin": "tīng"
+            },
+            {
+              "hanzi": "不懂",
+              "pinyin": "bù dǒng"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "со скоростью света",
+          "explains": "Собеседник говорит слишком быстро на улице.",
+          "visual": {
+            "title": "Слишком быстро!",
+            "hanzi": "我听不懂",
+            "pinyin": "wǒ tīng bù dǒng",
+            "meaning": "не понимаю на слух",
+            "choices": [
+              "Кивать",
+              "我听不懂"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "我听不懂",
+          "explains": "Дать честную фразу 我听不懂.",
+          "visual": {
+            "title": "Скажи честно!",
+            "hanzi": "我听不懂",
+            "pinyin": "wǒ tīng bù dǒng",
+            "meaning": "не понимаю на слух",
+            "choices": [
+              "Кивать",
+              "我听不懂"
+            ],
+            "selected": "我听不懂"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Добавь вежливый тормоз!",
+      "narration": "А чтобы он повторил спокойно, добавь «请慢一点» — «Пожалуйста, помедленнее!» Сразу улыбнётся и перейдёт на простые слова.",
+      "screenCaption": "请慢一点 = Помедленнее!",
+      "cards": [
+        {
+          "hanzi": "请慢一点",
+          "pinyin": "qǐng màn yìdiǎn",
+          "meaning": "пожалуйста, помедленнее",
+          "pinyinSegments": [
+            {
+              "hanzi": "请",
+              "pinyin": "qǐng"
+            },
+            {
+              "hanzi": "慢",
+              "pinyin": "màn"
+            },
+            {
+              "hanzi": "一点",
+              "pinyin": "yìdiǎn"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "请慢一点",
+          "explains": "Показать фразу 请慢一点.",
+          "visual": {
+            "title": "Вежливый тормоз",
+            "hanzi": "请慢一点",
+            "pinyin": "qǐng màn yìdiǎn",
+            "meaning": "пожалуйста, помедленнее",
+            "choices": [
+              "Быстрее",
+              "请慢一点"
+            ],
+            "selected": "请慢一点"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "простые слова",
+          "explains": "Собеседник замедляется и разговор спасён.",
+          "visual": {
+            "title": "Диалог спасён!",
+            "hanzi": "请慢一点",
+            "pinyin": "qǐng màn yìdiǎn",
+            "meaning": "помедленнее, пожалуйста",
+            "choices": [
+              "Паника",
+              "Диалог"
+            ],
+            "selected": "Диалог"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Повтори связку!",
+      "narration": "Попробуй всю связку вслух: «我听不懂，请慢一点！» Две короткие фразы — и ты управляешь темпом любого разговора в Китае!",
+      "screenCaption": "我听不懂，请慢一点！",
+      "cards": [
+        {
+          "hanzi": "我听不懂",
+          "pinyin": "wǒ tīng bù dǒng",
+          "meaning": "я не понимаю на слух"
+        },
+        {
+          "hanzi": "请慢一点",
+          "pinyin": "qǐng màn yìdiǎn",
+          "meaning": "пожалуйста, помедленнее"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "我听不懂",
+          "explains": "Связать 我听不懂 и 请慢一点 вместе.",
+          "visual": {
+            "title": "Спасительная пара",
+            "hanzi": "我听不懂，请慢一点",
+            "pinyin": "wǒ tīng bù dǒng, qǐng màn yìdiǎn",
+            "meaning": "не понимаю, помедленнее",
+            "choices": [
+              "Молчать",
+              "我听不懂，请慢一点"
+            ],
+            "selected": "我听不懂，请慢一点"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "темпом любого",
+          "explains": "Закрепить уверенный контроль темпа.",
+          "visual": {
+            "title": "Ты управляешь темпом!",
+            "hanzi": "请慢一点",
+            "pinyin": "qǐng màn yìdiǎn",
+            "meaning": "пожалуйста, помедленнее",
+            "choices": [
+              "Слишком быстро",
+              "Комфортный темп"
+            ],
+            "selected": "Комфортный темп"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "tingbudong-man-yidian-20270101-ru-hook-v1",
+    "formatId": "scenario",
+    "discoveryFormatId": "micro-drama",
+    "hypothesis": "Микро-драма: старт посреди быстрой речи на улице и мгновенное решение диалога парой 我听不懂 + 请慢一点.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "Когда китаец говорит быстро, новичок теряется и просто молча кивает вместо того, чтобы попросить замедлиться.",
+  "learningOutcome": "Уверенно останавливать слишком быструю речь парой 我听不懂 и 请慢一点.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Разговор на улице в Китае",
+      "learnerGoal": "Попросить собеседника говорить медленнее",
+      "obstacle": "Собеседник говорит слишком быстро"
+    },
+    "selectionReason": "Микро-драма с мгновенным препятствием и разрешением внутри одного урока для micro-drama.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Не кивай"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "dragon"
+    ]
+  }
+}

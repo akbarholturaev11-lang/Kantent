@@ -1,0 +1,110 @@
+{
+  "id": "expert-pinyin-independence",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "Pinyinsiz o‘qish odati",
+  "topic": "Pinyinsiz o‘qish odati",
+  "durationTargetSec": 48,
+  "caption": "Pinyinsiz xitoycha o‘qiy olmaysanmi?",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "31f645b327f4d9b124c86a46a66c28e24534720e6131f80032b5ea67612a355a",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Pinyinsiz xitoycha o‘qiy olmaysanmi?",
+      "narration": "Pinyinsiz xitoycha o‘qiy olmaysanmi?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Pinyinsiz xitoycha",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-1.jpg",
+          "focalSubject": "flashcards and textbook",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Pinyinsiz o‘qish odati"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Pinyinsiz o‘qish odati",
+      "narration": "Ko‘pchilik oylab xitoy tili o‘rganadi, lekin tepadagi yordamchi yozuvni olib tashlasang, oddiy menyu yoki qisqa xabar ham topishmoqqa aylanadi. Sababi ko‘z avtomatik ravishda tanish lotin harflariga sakraydi, iyeroglifning o‘zini esa miya shunchaki e’tiborsiz qoldiradi.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Ko‘pchilik oylab",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-2.jpg",
+          "focalSubject": "paper strip covering part of blank card",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Sababi ko‘z",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-3.jpg",
+          "focalSubject": "single flashcard closeup",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Pinyinsiz o‘qish odati",
+      "narration": "Bu odatni sindirish uchun har kuni kichik tekshiruv kerak. Yangi so‘zning pinyinini yopib, faqat iyeroglifga qarab o‘qishga urinib ko‘r. Avvaliga sekin bo‘ladi va qarab olging keladi, lekin aynan shu lahzada belgi shakli bilan uning tovushi o‘rtasida bog‘lanish hosil bo‘ladi. Har kuni besh-o‘nta so‘zni shunday tekshir — tez orada pinyinsiz matn qo‘rqitmay qo‘yadi.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Bu odatni",
+          "assetPath": "lesson-art/expert-pinyin-independence/shot-4.jpg",
+          "focalSubject": "uncovered card beside notebook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://doi.org/bnf9fr",
+      "title": "Writing strengthens orthography and alphabetic-coding strengthens phonology in learning to read Chinese",
+      "supports": "Pinyin supports phonology; orthographic retrieval is a distinct skill.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Retrieval and distributed practice are supported; exact schedule or dose is a practical suggestion.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-pinyin-independence",
+    "sourceHash": "2886b95863800635c9a5c52ae9a32d1d0c27b4a486f1366ab8f6df28970f8268",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "a38ca779d757acf18a17da7e362f789a44998d8f6ee2aa4c8cdca01bbe1be3f7",
+    "reviewer": "Hafta Rejachisi — Uzbek editorial review",
+    "checkedAt": "2026-12-21",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI Latin Uzbek editorial localization aligned with canonical RU & owner sourceUz; spoken QA on generated take.",
+    "claimScope": "Daily 5-10 words without pinyin is a practical decoding habit, aligned with canonical RU."
+  }
+}

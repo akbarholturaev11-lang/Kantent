@@ -1,0 +1,284 @@
+{
+  "id": "keyi-ma-seat-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Панда дар поезд нишаст — Турна бо чипта омад!",
+  "level": "HSK 1",
+  "topic": "Пурсидани ҷойи холӣ: 这里有人吗？ ва 没有人",
+  "durationTargetSec": 20,
+  "caption": "Охири қисми 1. Панда 这里有人吗？ пурсиду назди тиреза нишаст — аммо Турна чиптаашро нишон медиҳад! Кӣ вагонро хато кард?",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "这里有人吗？ (zhèlǐ yǒu rén ma?) саволи табиии «Ин ҷо касе ҳаст?»; ҷавоби «Касе нест / холӣ» — 没有人 (méiyǒu rén)."
+  ],
+  "examples": [
+    "这里有人吗？ zhèlǐ yǒu rén ma? — Ин ҷо касе ҳаст?",
+    "没有人 méiyǒu rén — Касе нест / холӣ"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Expressing existence with 有 (这里有人吗 / 没有人)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_existence_with_%22you%22",
+      "checkedAt": "2026-12-21",
+      "supports": "这里有人吗？ (zhèlǐ yǒu rén ma?) asks if a seat/place is taken; 没有人 (méiyǒu rén) answers that nobody is there."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Ҷойи холӣ назди тиреза!",
+      "narration": "Панда ба поезд медарояд ва назди тиреза ҷойи холӣ мебинад! Аз Харгӯш мепурсад: «这里有人吗？» — «Ин ҷо касе ҳаст?»",
+      "screenCaption": "这里有人吗？ = Ин ҷо касе ҳаст?",
+      "cards": [
+        {
+          "hanzi": "这里有人吗？",
+          "pinyin": "zhèlǐ yǒu rén ma?",
+          "meaning": "Ин ҷо касе ҳаст?",
+          "pinyinSegments": [
+            {
+              "hanzi": "这里",
+              "pinyin": "zhèlǐ"
+            },
+            {
+              "hanzi": "有",
+              "pinyin": "yǒu"
+            },
+            {
+              "hanzi": "人",
+              "pinyin": "rén"
+            },
+            {
+              "hanzi": "吗",
+              "pinyin": "ma"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "ба поезд медарояд",
+          "explains": "Панда дар поезд ҷойи назди тирезаро мебинад.",
+          "visual": {
+            "title": "Ҷойи назди тиреза",
+            "hanzi": "这里有人吗？",
+            "pinyin": "zhèlǐ yǒu rén ma?",
+            "meaning": "Ин ҷо касе ҳаст?",
+            "choices": [
+              "Назди тиреза",
+              "Назди дар"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "这里有人吗",
+          "explains": "Панда аз Харгӯш 这里有人吗？ мепурсад.",
+          "visual": {
+            "title": "Саволи боадаб",
+            "hanzi": "这里有人吗？",
+            "pinyin": "zhèlǐ yǒu rén ma?",
+            "meaning": "Ин ҷо касе ҳаст?",
+            "choices": [
+              "Хомӯш нишастан",
+              "这里有人吗？"
+            ],
+            "selected": "这里有人吗？"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 6,
+      "headline": "Ҷавоб: 没有人!",
+      "narration": "Харгӯш табассум мекунад: «没有人» — «Касе нест!» Панда сумкаашро мегузорад ва хурсанд назди тиреза мешинад.",
+      "screenCaption": "没有人 = Касе нест",
+      "cards": [
+        {
+          "hanzi": "没有人",
+          "pinyin": "méiyǒu rén",
+          "meaning": "касе нест / холӣ",
+          "pinyinSegments": [
+            {
+              "hanzi": "没有",
+              "pinyin": "méiyǒu"
+            },
+            {
+              "hanzi": "人",
+              "pinyin": "rén"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "没有人",
+          "explains": "Харгӯш 没有人 ҷавоб медиҳад.",
+          "visual": {
+            "title": "Холӣ аст!",
+            "hanzi": "没有人",
+            "pinyin": "méiyǒu rén",
+            "meaning": "касе нест",
+            "choices": [
+              "有人",
+              "没有人"
+            ],
+            "selected": "没有人"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "сумкаашро мегузорад",
+          "explains": "Панда сумкаро гузошта мешинад.",
+          "visual": {
+            "title": "Панда нишаст",
+            "hanzi": "没有人",
+            "pinyin": "méiyǒu rén",
+            "meaning": "ҷой холӣ",
+            "choices": [
+              "Истодан",
+              "Нишастан"
+            ],
+            "selected": "Нишастан"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Аммо Турна бо чипта омад!",
+      "narration": "Поезд ба роҳ мебарояд — ногаҳон Турна бо чипта назди Панда омада ба ҳамин ҷой ишора мекунад! Кадомашон вагонро хато кард?",
+      "screenCaption": "Кӣ вагонро хато кард?",
+      "cards": [
+        {
+          "hanzi": "这里有人吗？",
+          "pinyin": "zhèlǐ yǒu rén ma?",
+          "meaning": "Ин ҷо касе ҳаст?"
+        },
+        {
+          "hanzi": "没有人",
+          "pinyin": "méiyǒu rén",
+          "meaning": "Касе нест"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "Турна бо чипта",
+          "explains": "Турна ба ҷойи Панда ишора мекунад.",
+          "visual": {
+            "title": "Гардиши ғайричашмдошт!",
+            "hanzi": "这里有人吗？",
+            "pinyin": "zhèlǐ yǒu rén ma?",
+            "meaning": "Ҷойи кист?",
+            "choices": [
+              "Холӣ",
+              "Чиптаи Турна"
+            ],
+            "selected": "Чиптаи Турна"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "вагонро хато кард",
+          "explains": "Саволи кушода барои қисми 2.",
+          "visual": {
+            "title": "Кӣ хато кард?",
+            "hanzi": "没有人",
+            "pinyin": "méiyǒu rén",
+            "meaning": "Фардо мефаҳмем!",
+            "choices": [
+              "Панда",
+              "Турна"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "keyi-ma-seat-20270102-tg-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Қиссаи интихоби ҷой дар поезд бо 这里有人吗？ ва 没有人 ва саволи кушода дар анҷом.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "Дар поезд ё кафе навкор намедонад чӣ тавр холӣ будани ҷойро пурсад.",
+  "learningOutcome": "Пурсидани 这里有人吗？ ва фаҳмидани ҷавоби 没有人.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Вагони поезд дар Чин",
+      "learnerGoal": "Ҷойи холии назди тирезаро гирифтан",
+      "obstacle": "Пас аз нишастан мусофири дигар бо чипта меояд"
+    },
+    "selectionReason": "Силсилаи choice-consequence бо гардиши воқеӣ ва саволи кушода.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "ҷойи холӣ мебинад"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "choice-consequence",
+      "premise": "Панда ба поезд даромада 这里有人吗？ мепурсад, 没有人 мешунавад ва мешинад, аммо Турна бо чипта меояд.",
+      "stakes": "Поезд аллакай ҳаракат кард — кадомашон вагонро хато кардааст?",
+      "unresolvedQuestion": "Кадомашон вагонро хато кард?",
+      "payoffPlan": "Панда боадабона 不好意思，这是三号 мегӯяд ва чиптаи №3-ро нишон медиҳад; маълум мешавад, ки вагони Турна №4 будааст.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Панда ба поезд медарояд"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "Харгӯш табассум мекунад"
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "Кадомашон вагонро хато кард?"
+      }
+    },
+    "cast": [
+      "panda",
+      "rabbit",
+      "crane"
+    ]
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "keyi-ma-seat-20270102",
+    "sourceHash": "ad3d145aadd17a77a8231e1f5e370716512043426928e177e407702b6440390e",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  }
+}

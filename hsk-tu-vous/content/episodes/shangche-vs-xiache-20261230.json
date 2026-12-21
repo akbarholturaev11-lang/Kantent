@@ -1,0 +1,343 @@
+{
+  "id": "shangche-vs-xiache-20261230",
+  "date": "2026-12-30",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "上 и 下: одна черта — десятки слов!",
+  "level": "HSK 1",
+  "topic": "Визуальный контраст 上 (вверх / зайти / начать) и 下 (вниз / выйти / закончить)",
+  "durationTargetSec": 22,
+  "caption": "上 смотрит вверх (上车 — сесть в машину, 上课 — начать урок), 下 смотрит вниз (下车 — выйти, 下课 — закончить урок). Угадал «урок закончился» за 2 секунды?",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "learningFacts": [
+    "上 (shàng) обозначает движение вверх, вход или начало действия (上车 — сесть в транспорт, 上课 — начать урок); 下 (xià) обозначает движение вниз, выход или завершение (下车 — выйти из транспорта, 下课 — закончить урок)."
+  ],
+  "examples": [
+    "上车 shàngchē — садиться в транспорт",
+    "下车 xiàchē — выходить из транспорта",
+    "上课 shàngkè — начинать урок",
+    "下课 xiàkè — заканчивать урок"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Direction and action verbs 上 (shàng) and 下 (xià)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_direction_with_%22shang%22_and_%22xia%22",
+      "checkedAt": "2026-12-21",
+      "supports": "上 (shàng) means up/board/begin (上车 board a vehicle, 上课 start/attend class), while 下 (xià) means down/get off/finish (下车 get off, 下课 finish class)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Видишь разницу в знаках?",
+      "narration": "Посмотри на два знака: 上 тянется вверх, а 下 смотрит вниз! Всего одна черта меняет смысл сразу у десятков китайских слов!",
+      "screenCaption": "上 (вверх) vs 下 (вниз)",
+      "cards": [
+        {
+          "hanzi": "上",
+          "pinyin": "shàng",
+          "meaning": "вверх / зайти / начать"
+        },
+        {
+          "hanzi": "下",
+          "pinyin": "xià",
+          "meaning": "вниз / выйти / закончить"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "上",
+          "explains": "Показать знак 上 — движение вверх.",
+          "visual": {
+            "title": "Смотри на форму!",
+            "hanzi": "上",
+            "pinyin": "shàng",
+            "meaning": "вверх",
+            "choices": [
+              "上",
+              "下"
+            ],
+            "selected": "上"
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "下",
+          "explains": "Показать знак 下 — движение вниз.",
+          "visual": {
+            "title": "Смотри на форму!",
+            "hanzi": "下",
+            "pinyin": "xià",
+            "meaning": "вниз",
+            "choices": [
+              "上",
+              "下"
+            ],
+            "selected": "下"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 8,
+      "headline": "Одна логика для входа и старта",
+      "narration": "В транспорте: 上车 — сесть в машину, 下车 — выйти из машины! А в школе 上 открывает занятие: 上课 — урок начался!",
+      "screenCaption": "上车 / 下车 · 上课",
+      "cards": [
+        {
+          "hanzi": "上车",
+          "pinyin": "shàngchē",
+          "meaning": "сесть в машину",
+          "pinyinSegments": [
+            {
+              "hanzi": "上",
+              "pinyin": "shàng"
+            },
+            {
+              "hanzi": "车",
+              "pinyin": "chē"
+            }
+          ]
+        },
+        {
+          "hanzi": "下车",
+          "pinyin": "xiàchē",
+          "meaning": "выйти из машины",
+          "pinyinSegments": [
+            {
+              "hanzi": "下",
+              "pinyin": "xià"
+            },
+            {
+              "hanzi": "车",
+              "pinyin": "chē"
+            }
+          ]
+        },
+        {
+          "hanzi": "上课",
+          "pinyin": "shàngkè",
+          "meaning": "урок начался",
+          "pinyinSegments": [
+            {
+              "hanzi": "上",
+              "pinyin": "shàng"
+            },
+            {
+              "hanzi": "课",
+              "pinyin": "kè"
+            }
+          ]
+        },
+        {
+          "hanzi": "上",
+          "pinyin": "shàng",
+          "meaning": "вверх / начать"
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "上车",
+          "explains": "Пара 上车 / 下车 для транспорта.",
+          "visual": {
+            "title": "В транспорте",
+            "hanzi": "上车",
+            "pinyin": "shàngchē",
+            "meaning": "сесть в машину",
+            "choices": [
+              "上车",
+              "下车"
+            ],
+            "selected": "上车",
+            "pinyinSegments": [
+              {
+                "hanzi": "上",
+                "pinyin": "shàng"
+              },
+              {
+                "hanzi": "车",
+                "pinyin": "chē"
+              }
+            ]
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "上课",
+          "explains": "Знак 上 открывает урок — 上课.",
+          "visual": {
+            "title": "В школе",
+            "hanzi": "上课",
+            "pinyin": "shàngkè",
+            "meaning": "урок начался",
+            "choices": [
+              "上课",
+              "下课"
+            ],
+            "selected": "上课",
+            "pinyinSegments": [
+              {
+                "hanzi": "上",
+                "pinyin": "shàng"
+              },
+              {
+                "hanzi": "课",
+                "pinyin": "kè"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 8,
+      "headline": "Угадай сам за 2 секунды!",
+      "narration": "А теперь угадай сам за две секунды: как сказать «урок закончился» — 上课 или 下课? Точно, 下课! Знак 下 всегда завершает действие!",
+      "screenCaption": "Урок закончился = 下课",
+      "cards": [
+        {
+          "hanzi": "上课",
+          "pinyin": "shàngkè",
+          "meaning": "урок начался",
+          "pinyinSegments": [
+            {
+              "hanzi": "上",
+              "pinyin": "shàng"
+            },
+            {
+              "hanzi": "课",
+              "pinyin": "kè"
+            }
+          ]
+        },
+        {
+          "hanzi": "下课",
+          "pinyin": "xiàkè",
+          "meaning": "урок закончился",
+          "pinyinSegments": [
+            {
+              "hanzi": "下",
+              "pinyin": "xià"
+            },
+            {
+              "hanzi": "课",
+              "pinyin": "kè"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "урок закончился",
+          "explains": "Выбор между 上课 и 下课 без подсказки.",
+          "visual": {
+            "title": "Урок закончился?",
+            "hanzi": "下课",
+            "pinyin": "xiàkè",
+            "meaning": "урок закончился",
+            "choices": [
+              "上课",
+              "下课"
+            ],
+            "pinyinSegments": [
+              {
+                "hanzi": "下",
+                "pinyin": "xià"
+              },
+              {
+                "hanzi": "课",
+                "pinyin": "kè"
+              }
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Точно, 下课",
+          "explains": "Подтверждение ответа 下课.",
+          "visual": {
+            "title": "Точно!",
+            "hanzi": "下课",
+            "pinyin": "xiàkè",
+            "meaning": "урок закончился",
+            "choices": [
+              "上课",
+              "下课"
+            ],
+            "selected": "下课",
+            "pinyinSegments": [
+              {
+                "hanzi": "下",
+                "pinyin": "xià"
+              },
+              {
+                "hanzi": "课",
+                "pinyin": "kè"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "shangche-vs-xiache-20261230-ru-hook-v2",
+    "formatId": "contrast",
+    "discoveryFormatId": "visual-contrast",
+    "hypothesis": "Зрительный контраст формы 上 и 下 связывает направление с 上车/下车 и 上课, оставляя 下课 для настоящего теста без спойлера.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "Новичок заучивает 上车, 下车, 上课, 下课 вразброс и путает вход/выход и начало/конец.",
+  "learningOutcome": "Мгновенно различать пары с 上 и 下 по зрительной логике направления и самостоятельно вывести 下课.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Повседневные действия в транспорте и в школе",
+      "learnerGoal": "Запомнить логику 上/下 и без подсказки вывести 下课",
+      "obstacle": "Слова кажутся отдельными и путаются"
+    },
+    "selectionReason": "Чистый визуальный контраст без спойлера перед тестом для discovery-формата visual-contrast.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "вверх"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "dragon"
+    ]
+  }
+}

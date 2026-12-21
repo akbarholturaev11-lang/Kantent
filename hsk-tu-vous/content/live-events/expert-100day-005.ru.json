@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-005",
+  "language": "ru-RU",
+  "lessonTextHash": "2113db7cd499d169b0ea8c24e848a11c7334c4f7323ac43a168e680e1e49ef57",
+  "cover": {
+    "kicker": "Правда о языковой среде",
+    "title": "В КИТАЕ БЕЗ ЯЗЫКА?",
+    "hanzi": [
+      "环境",
+      "练习"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "scene",
+      "place": "street",
+      "actors": [
+        {
+          "id": "panda",
+          "slot": "left",
+          "mood": "wrong"
+        },
+        {
+          "id": "dragon",
+          "slot": "right",
+          "mood": "talk"
+        }
+      ],
+      "items": [
+        "sign"
+      ],
+      "signs": [
+        "北京",
+        "商店"
+      ],
+      "marks": {
+        "left": "?"
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Можно жить",
+        "mood": "red",
+        "headline": "Можно жить в Китае и не знать китайский!",
+        "highlight": "не знать",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "wrong"
+            },
+            {
+              "id": "dragon",
+              "slot": "right",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "上海",
+            "地铁"
+          ],
+          "marks": {
+            "left": "?"
+          }
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "жить в Китае",
+        "mood": "dark",
+        "headline": "Жить рядом ≠ говорить каждый день",
+        "highlight": "разные",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "icon": "house",
+            "label": "Жить"
+          },
+          "right": {
+            "icon": "speech",
+            "label": "Говорить"
+          },
+          "linked": false
+        },
+        "steps": [
+          {
+            "cue": "общаться",
+            "set": {
+              "linked": true
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "на родном",
+        "mood": "blue",
+        "headline": "Если говоришь только на родном…",
+        "highlight": "родном",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "Только родной язык"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "переводчиком",
+        "mood": "red",
+        "headline": "А в магазине тычешь в переводчик",
+        "highlight": "переводчик",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "title": "Переводчик",
+          "subtitle": "Молча вместо речи"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "вне уроков",
+        "mood": "night",
+        "headline": "Без практики вне уроков среда не работает!",
+        "highlight": "среду",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "shop",
+          "state": "crossed",
+          "label": "Среда не учит сама"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Сегодня выбери",
+        "mood": "green",
+        "headline": "Сегодня: 1 маленькая задача!",
+        "highlight": "маленькую",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "pin",
+          "state": "ok",
+          "label": "День 1 · Цена"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "спросить цену",
+        "mood": "warm",
+        "headline": "Спроси цену в магазине сам!",
+        "highlight": "магазине",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "shop",
+          "state": "ok",
+          "label": "Сколько стоит?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Завтра другую",
+        "mood": "sky",
+        "headline": "Завтра: спроси дорогу!",
+        "highlight": "дорогу",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "shop",
+            "label": "Магазин"
+          },
+          "to": {
+            "icon": "pin",
+            "label": "Метро"
+          },
+          "traveller": "panda"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "не понял ответ",
+        "mood": "blue",
+        "headline": "Не понял — попроси повторить!",
+        "highlight": "повторить",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "请再说一遍！",
+              "sub": "Повторите, пожалуйста!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Китай даёт",
+        "mood": "green",
+        "headline": "Китай даёт среду — практику делаешь ты!",
+        "highlight": "самому",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Живая практика",
+          "value": 100,
+          "run": true,
+          "items": [
+            "Цена",
+            "Дорога"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  }
+}

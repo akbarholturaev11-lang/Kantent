@@ -1,0 +1,284 @@
+{
+  "id": "keyi-ma-seat-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "Panda poyezdda o‘tirdi — Turna chipta bilan keldi!",
+  "level": "HSK 1",
+  "topic": "Bo‘sh joyni so‘rash: 这里有人吗？ va 没有人",
+  "durationTargetSec": 20,
+  "caption": "1-qism tugadi. Panda 这里有人吗？ deb deraza yoniga o‘tirdi — lekin Turna chiptasini ko‘rsatyapti! Qaysi biri vagonni adashtirdi?",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "这里有人吗？ (zhèlǐ yǒu rén ma?) — «Bu yerda odam bormi?» degan tabiiy savol; «Hech kim yo‘q / bo‘sh» javobi esa 没有人 (méiyǒu rén)."
+  ],
+  "examples": [
+    "这里有人吗？ zhèlǐ yǒu rén ma? — Bu yerda odam bormi?",
+    "没有人 méiyǒu rén — Hech kim yo‘q / bo‘sh"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Expressing existence with 有 (这里有人吗 / 没有人)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_existence_with_%22you%22",
+      "checkedAt": "2026-12-21",
+      "supports": "这里有人吗？ (zhèlǐ yǒu rén ma?) asks if a seat/place is taken; 没有人 (méiyǒu rén) answers that nobody is there."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Deraza yonida bo‘sh joy!",
+      "narration": "Panda poyezdga chiqadi va deraza yonida bo‘sh joy ko‘radi! U Quyondan so‘raydi: «这里有人吗？» — «Bu yerda odam bormi?»",
+      "screenCaption": "这里有人吗？ = Bu yerda odam bormi?",
+      "cards": [
+        {
+          "hanzi": "这里有人吗？",
+          "pinyin": "zhèlǐ yǒu rén ma?",
+          "meaning": "Bu yerda odam bormi?",
+          "pinyinSegments": [
+            {
+              "hanzi": "这里",
+              "pinyin": "zhèlǐ"
+            },
+            {
+              "hanzi": "有",
+              "pinyin": "yǒu"
+            },
+            {
+              "hanzi": "人",
+              "pinyin": "rén"
+            },
+            {
+              "hanzi": "吗",
+              "pinyin": "ma"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "poyezdga chiqadi",
+          "explains": "Panda poyezdda deraza yonidagi joyni ko‘radi.",
+          "visual": {
+            "title": "Deraza yoni",
+            "hanzi": "这里有人吗？",
+            "pinyin": "zhèlǐ yǒu rén ma?",
+            "meaning": "Odam bormi?",
+            "choices": [
+              "Deraza yoni",
+              "Eshik yoni"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "这里有人吗",
+          "explains": "Panda Quyondan 这里有人吗？ deb so‘raydi.",
+          "visual": {
+            "title": "Xushmuomala savol",
+            "hanzi": "这里有人吗？",
+            "pinyin": "zhèlǐ yǒu rén ma?",
+            "meaning": "Odam bormi?",
+            "choices": [
+              "Indamay o‘tirish",
+              "这里有人吗？"
+            ],
+            "selected": "这里有人吗？"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 6,
+      "headline": "Javob: 没有人!",
+      "narration": "Quyon jilmayadi: «没有人» — «Hech kim yo‘q!» Panda sumkasini qo‘yadi va xursand bo‘lib deraza yoniga o‘tiradi.",
+      "screenCaption": "没有人 = Hech kim yo‘q",
+      "cards": [
+        {
+          "hanzi": "没有人",
+          "pinyin": "méiyǒu rén",
+          "meaning": "hech kim yo‘q / bo‘sh",
+          "pinyinSegments": [
+            {
+              "hanzi": "没有",
+              "pinyin": "méiyǒu"
+            },
+            {
+              "hanzi": "人",
+              "pinyin": "rén"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "没有人",
+          "explains": "Quyon 没有人 deb javob beradi.",
+          "visual": {
+            "title": "Joy bo‘sh!",
+            "hanzi": "没有人",
+            "pinyin": "méiyǒu rén",
+            "meaning": "hech kim yo‘q",
+            "choices": [
+              "有人",
+              "没有人"
+            ],
+            "selected": "没有人"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "sumkasini qo‘yadi",
+          "explains": "Panda sumkasini qo‘yib o‘tiradi.",
+          "visual": {
+            "title": "Panda o‘tirdi",
+            "hanzi": "没有人",
+            "pinyin": "méiyǒu rén",
+            "meaning": "joy bo‘sh",
+            "choices": [
+              "Tik turish",
+              "O‘tirish"
+            ],
+            "selected": "O‘tirish"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Lekin Turna chipta bilan keldi!",
+      "narration": "Poyezd qo‘zg‘aladi — to‘satdan Turna qo‘lida chipta bilan kelib shu joyni ko‘rsatadi! Qaysi biri vagonni adashtirdi?",
+      "screenCaption": "Qaysi biri adashtirdi?",
+      "cards": [
+        {
+          "hanzi": "这里有人吗？",
+          "pinyin": "zhèlǐ yǒu rén ma?",
+          "meaning": "Bu yerda odam bormi?"
+        },
+        {
+          "hanzi": "没有人",
+          "pinyin": "méiyǒu rén",
+          "meaning": "Hech kim yo‘q"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "Turna qo‘lida chipta",
+          "explains": "Turna Pandaning joyini ko‘rsatadi.",
+          "visual": {
+            "title": "Kutilmagan burilish!",
+            "hanzi": "这里有人吗？",
+            "pinyin": "zhèlǐ yǒu rén ma?",
+            "meaning": "Kimning joyi?",
+            "choices": [
+              "Bo‘sh",
+              "Turna chiptasi"
+            ],
+            "selected": "Turna chiptasi"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "vagonni adashtirdi",
+          "explains": "2-qismga ochiq savol.",
+          "visual": {
+            "title": "Kim adashdi?",
+            "hanzi": "没有人",
+            "pinyin": "méiyǒu rén",
+            "meaning": "Ertaga bilamiz!",
+            "choices": [
+              "Panda",
+              "Turna"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "keyi-ma-seat-20270102-uz-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Poyezdda joy tanlash hikoyasi: 这里有人吗？, 没有人 va kutilmagan chipta burilishi.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "Poyezd yoki kafeda yangi o‘rganuvchi bo‘sh joyni xushmuomala so‘ray olmaydi.",
+  "learningOutcome": "这里有人吗？ deb so‘rash va 没有人 javobini darhol tushunish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Xitoydagi poyezd vagoni",
+      "learnerGoal": "Deraza yonidagi bo‘sh joyga o‘tirish",
+      "obstacle": "O‘tirgach chiptali yo‘lovchi kelib qoladi"
+    },
+    "selectionReason": "choice-consequence serial oilasi: joy tanlash va chipta burilishi.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "bo‘sh joy ko‘radi"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "choice-consequence",
+      "premise": "Panda poyezdda Quyondan 这里有人吗？ deb so‘rab, 没有人 javobini olib o‘tiradi, lekin Turna chipta bilan keladi.",
+      "stakes": "Poyezd qo‘zg‘aldi — qaysi biri vagonni adashtirgan?",
+      "unresolvedQuestion": "Qaysi biri vagonni adashtirdi?",
+      "payoffPlan": "Panda xushmuomala qilib 不好意思，这是三号 deydi va 3-raqamli chiptasini ko‘rsatadi; Turna esa 4-vagondaligini tushunib uzr so‘raydi.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Panda poyezdga chiqadi"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "Quyon jilmayadi"
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "Qaysi biri vagonni adashtirdi?"
+      }
+    },
+    "cast": [
+      "panda",
+      "rabbit",
+      "crane"
+    ]
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "keyi-ma-seat-20270102",
+    "sourceHash": "ad3d145aadd17a77a8231e1f5e370716512043426928e177e407702b6440390e",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  }
+}

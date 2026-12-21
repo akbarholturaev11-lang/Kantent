@@ -1,0 +1,110 @@
+{
+  "id": "expert-handwriting-priority",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "Iyeroglifni soatlab yozish shart emas",
+  "topic": "Iyeroglifni soatlab yozish shart emas",
+  "durationTargetSec": 48,
+  "caption": "Iyerogliflarni soatlab yozishing shart emas!",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "f1df945a81da3be68e1e2527ed3a6a5f940d1ee6b12523521de7ec8e2099064b",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Iyerogliflarni soatlab yozishing shart emas!",
+      "narration": "Iyerogliflarni soatlab yozishing shart emas!",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Iyerogliflarni soatlab",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-1.jpg",
+          "focalSubject": "stack of blank grid notebooks",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Iyeroglifni soatlab yozish shart emas"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Iyeroglifni soatlab yozish shart emas",
+      "narration": "Ko‘p yangi o‘rganuvchilar darrov qalin daftar ochib, yarim soatlab bitta iyeroglifni yigirma-o‘ttiz marta qayta chizib o‘tiradi. Qo‘l charchaydi, vaqt ketadi, lekin bir haftadan keyin real matnda o‘sha belgini baribir tanimaydi. Agar maqsading gapirish va o‘qish bo‘lsa, har bir iyeroglifni yigirma marta yozish o‘rniga uni tanish, o‘qish va gapda ishlatishni mashq qil.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Ko‘p yangi",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-2.jpg",
+          "focalSubject": "repeated blank practice pages",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Agar maqsading",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-3.jpg",
+          "focalSubject": "single flashcard and book",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Iyeroglifni soatlab yozish shart emas",
+      "narration": "Bugun telefonda va kompyuterda baribir pinyin orqali yozamiz, shuning uchun asosiysi — belgini ko‘z bilan darhol tanish va gap ichida qanday eshitilishini bilishdir. Bitta belgi bilan qatorlar to‘ldirish o‘rniga uni uch-to‘rtta qisqa gapda o‘qi va ovoz chiqarib ayt. Qo‘lda yozishni esa maqsadingga qarab, imtihon yoki ish uchun kerak bo‘lsa alohida o‘rgan.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Bugun telefonda",
+          "assetPath": "lesson-art/expert-handwriting-priority/shot-4.jpg",
+          "focalSubject": "microphone beside notebook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://doi.org/bnf9fr",
+      "title": "Writing strengthens orthography and alphabetic-coding strengthens phonology in learning to read Chinese",
+      "supports": "Handwriting and Pinyin strengthen different aspects.",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "url": "https://eric.ed.gov/?id=EJ1062032",
+      "title": "Writing Quality Predicts Chinese Learning",
+      "supports": "Supports semantic benefits of writing and phonological benefits of Pinyin.",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-handwriting-priority",
+    "sourceHash": "4653ac676dd203a615b33db2450fec8cd26956608d86d909502944858996a376",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "0e8723953d185b8ea1e66a5a64063b7aba776276544d586b69e74151160e60bf",
+    "reviewer": "Hafta Rejachisi — Uzbek editorial review",
+    "checkedAt": "2026-12-21",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI Latin Uzbek editorial localization aligned with canonical RU & owner sourceUz; spoken QA on generated take.",
+    "claimScope": "Matches canonical RU handwriting-priority scope; handwriting stays goal-dependent."
+  }
+}

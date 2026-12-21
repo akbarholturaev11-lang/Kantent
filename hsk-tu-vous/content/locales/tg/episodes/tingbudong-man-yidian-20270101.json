@@ -1,0 +1,326 @@
+{
+  "id": "tingbudong-man-yidian-20270101",
+  "date": "2027-01-01",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "tg-TJ",
+  "title": "Хеле тез гап мезанад? 请慢一点 бигӯ!",
+  "level": "HSK 2",
+  "topic": "Ҷуфти наҷотбахш дар суҳбат: 我听不懂 ва 请慢一点",
+  "durationTargetSec": 21,
+  "caption": "Ҳамсуҳбат бо чинӣ хеле тез гап мезанад? Хомӯш намон — 我听不懂 (намефаҳмам) ва 请慢一点 (лутфан, оҳистатар) бигӯ!",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK2"
+  ],
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "learningFacts": [
+    "我听不懂 (wǒ tīng bù dǒng) маънои «шунида намефаҳмам» дорад, 请慢一点 (qǐng màn yìdiǎn) бошад «лутфан, каме оҳистатар»."
+  ],
+  "examples": [
+    "我听不懂 wǒ tīng bù dǒng — ман шунида намефаҳмам",
+    "请慢一点 qǐng màn yìdiǎn — лутфан, каме оҳистатар"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Potential complements (听不懂)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Potential_complement_%22-budong%22_for_not_understanding",
+      "checkedAt": "2026-12-21",
+      "supports": "听不懂 (tīng bù dǒng) expresses inability to understand what is heard."
+    },
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Expressing \"a little more\" with 一点儿 / 一点",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_%22a_little_more%22_with_%22yi_dian%22",
+      "checkedAt": "2026-12-21",
+      "supports": "请慢一点 (qǐng màn yìdiǎn) politely asks someone to speak or go a little slower."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Хеле тез гап мезанад?!",
+      "narration": "Чинӣ дар кӯча бо суръати баланд ҷавоб медиҳад — ту ҳеҷ чизро намефаҳмӣ! Беҳуда хомӯш намон — дарҳол «我听不懂» бигӯ!",
+      "screenCaption": "我听不懂 = шунида намефаҳмам",
+      "cards": [
+        {
+          "hanzi": "我听不懂",
+          "pinyin": "wǒ tīng bù dǒng",
+          "meaning": "шунида намефаҳмам",
+          "pinyinSegments": [
+            {
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "听",
+              "pinyin": "tīng"
+            },
+            {
+              "hanzi": "不懂",
+              "pinyin": "bù dǒng"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "суръати баланд",
+          "explains": "Ҳамсуҳбат дар кӯча хеле тез гап мезанад.",
+          "visual": {
+            "title": "Хеле тез!",
+            "hanzi": "我听不懂",
+            "pinyin": "wǒ tīng bù dǒng",
+            "meaning": "намефаҳмам",
+            "choices": [
+              "Сар ҷунбондан",
+              "我听不懂"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "我听不懂",
+          "explains": "Гуфтани ибораи рости 我听不懂.",
+          "visual": {
+            "title": "Рост бигӯ!",
+            "hanzi": "我听不懂",
+            "pinyin": "wǒ tīng bù dǒng",
+            "meaning": "намефаҳмам",
+            "choices": [
+              "Сар ҷунбондан",
+              "我听不懂"
+            ],
+            "selected": "我听不懂"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Хоҳиши боадабона илова кун!",
+      "narration": "Барои он ки оромтар такрор кунад, «请慢一点» илова кун — «Лутфан, каме оҳистатар!» Ҳамсуҳбат табассум карда содатар мефаҳмонад.",
+      "screenCaption": "请慢一点 = Каме оҳистатар!",
+      "cards": [
+        {
+          "hanzi": "请慢一点",
+          "pinyin": "qǐng màn yìdiǎn",
+          "meaning": "лутфан, каме оҳистатар",
+          "pinyinSegments": [
+            {
+              "hanzi": "请",
+              "pinyin": "qǐng"
+            },
+            {
+              "hanzi": "慢",
+              "pinyin": "màn"
+            },
+            {
+              "hanzi": "一点",
+              "pinyin": "yìdiǎn"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "请慢一点",
+          "explains": "Нишон додани ибораи 请慢一点.",
+          "visual": {
+            "title": "Каме оҳистатар",
+            "hanzi": "请慢一点",
+            "pinyin": "qǐng màn yìdiǎn",
+            "meaning": "лутфан оҳистатар",
+            "choices": [
+              "Тезтар",
+              "请慢一点"
+            ],
+            "selected": "请慢一点"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "содатар мефаҳмонад",
+          "explains": "Ҳамсуҳбат оҳистатар мешавад ва суҳбат идома меёбад.",
+          "visual": {
+            "title": "Суҳбат наҷот ёфт!",
+            "hanzi": "请慢一点",
+            "pinyin": "qǐng màn yìdiǎn",
+            "meaning": "лутфан оҳистатар",
+            "choices": [
+              "Тарс",
+              "Суҳбат"
+            ],
+            "selected": "Суҳбат"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Ҳар дуяшро якҷо бигӯ!",
+      "narration": "Якҷо бо садо санҷ: «我听不懂， 请慢一点！» Ду ибораи кӯтоҳ — ва суръати суҳбат дар дасти туст!",
+      "screenCaption": "我听不懂，请慢一点！",
+      "cards": [
+        {
+          "hanzi": "我听不懂",
+          "pinyin": "wǒ tīng bù dǒng",
+          "meaning": "шунида намефаҳмам",
+          "pinyinSegments": [
+            {
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "听",
+              "pinyin": "tīng"
+            },
+            {
+              "hanzi": "不懂",
+              "pinyin": "bù dǒng"
+            }
+          ]
+        },
+        {
+          "hanzi": "请慢一点",
+          "pinyin": "qǐng màn yìdiǎn",
+          "meaning": "лутфан оҳистатар",
+          "pinyinSegments": [
+            {
+              "hanzi": "请",
+              "pinyin": "qǐng"
+            },
+            {
+              "hanzi": "慢",
+              "pinyin": "màn"
+            },
+            {
+              "hanzi": "一点",
+              "pinyin": "yìdiǎn"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "我听不懂",
+          "explains": "Пайваст кардани 我听不懂 ва 请慢一点.",
+          "visual": {
+            "title": "Ҷуфти наҷотбахш",
+            "hanzi": "我听不懂，请慢一点",
+            "pinyin": "wǒ tīng bù dǒng, qǐng màn yìdiǎn",
+            "pinyinSegments": [
+              {
+                "hanzi": "我",
+                "pinyin": "wǒ"
+              },
+              {
+                "hanzi": "听",
+                "pinyin": "tīng"
+              },
+              {
+                "hanzi": "不懂",
+                "pinyin": "bù dǒng"
+              },
+              {
+                "hanzi": "请",
+                "pinyin": "qǐng"
+              },
+              {
+                "hanzi": "慢",
+                "pinyin": "màn"
+              },
+              {
+                "hanzi": "一点",
+                "pinyin": "yìdiǎn"
+              }
+            ],
+            "meaning": "намефаҳмам, оҳистатар",
+            "choices": [
+              "Хомӯшӣ",
+              "我听不懂，请慢一点"
+            ],
+            "selected": "我听不懂，请慢一点"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "суръати суҳбат",
+          "explains": "Идора кардани суръати муошират.",
+          "visual": {
+            "title": "Суръат дар дасти туст!",
+            "hanzi": "请慢一点",
+            "pinyin": "qǐng màn yìdiǎn",
+            "meaning": "лутфан оҳистатар",
+            "choices": [
+              "Хеле тез",
+              "Суръати қулай"
+            ],
+            "selected": "Суръати қулай"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "tingbudong-man-yidian-20270101-tg-hook-v1",
+    "formatId": "scenario",
+    "discoveryFormatId": "micro-drama",
+    "hypothesis": "Микро-драма дар кӯча бо суръати тези нутқ ва ҳалли фаврӣ тавассути 我听不懂 + 请慢一点.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "Вақте чинӣ тез гап мезанад, навкор беҳуда сар меҷунбонад ба ҷойи хоҳиши оҳистатар гуфтан.",
+  "learningOutcome": "Бо боварӣ истифода бурдани 我听不懂 ва 请慢一点 дар суҳбати воқеӣ.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Суҳбат дар кӯча дар Чин",
+      "learnerGoal": "Аз ҳамсуҳбат оҳистатар гап задан хостан",
+      "obstacle": "Ҳамсуҳбат хеле тез гап мезанад"
+    },
+    "selectionReason": "Микро-драмаи воқеӣ бо ҳалли фаврӣ барои формати micro-drama.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "Беҳуда хомӯш"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "dragon"
+    ]
+  },
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "tingbudong-man-yidian-20270101",
+    "sourceHash": "229a93058052f169448dfce560ff7ecaa23ef8d756a8d24877a4a305ca4143c4",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  }
+}

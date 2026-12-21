@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "dictionary-pinyin-lookup-20261231",
+  "language": "tg-TJ",
+  "lessonTextHash": "971c3b1cdcb03cbb0f52db10a6965ff918b4060e88b9222a04ce65dd9e39c135",
+  "cover": {
+    "kicker": "Луғати HSK AI — дар як сония",
+    "title": "ОҲАНГРО ФАРОМӮШ КАРДӢ?",
+    "hanzi": [
+      "谢谢 xièxie"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/tg/hsk-dictionary-search-20261221.png",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1170,
+        "height": 2532,
+        "sourceWidth": 1170
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "proud"
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Тасаввур",
+        "mood": "blue",
+        "headline": "Дар даст китоб дорӣ…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "谢",
+            "谢",
+            "你",
+            "好"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "калимаи шинос",
+        "mood": "sky",
+        "headline": "Калимаи шинос: 谢谢…",
+        "highlight": "谢谢",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "谢谢",
+          "pinyin": "xièxie?",
+          "meaning": "Оҳангаш чӣ буд?",
+          "accent": "gold",
+          "objects": [
+            "question"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "аз ёдат",
+        "mood": "red",
+        "headline": "Оҳангу тарҷумааш аз ёд рафт!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "谢",
+            "?",
+            "?",
+            "?"
+          ],
+          "state": "confused"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "friction": [
+      {
+        "cue": "Кофтани",
+        "mood": "dark",
+        "headline": "Кофтани луғати коғазӣ…",
+        "highlight": "…",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "crossed",
+          "label": "Луғати коғазӣ"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "дер",
+        "mood": "warm",
+        "headline": "Хеле дер мекашад",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "state": "crossed",
+          "label": "Вақти зиёд"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "тахмин",
+        "mood": "red",
+        "headline": "Тахмини оҳанг маъноро дигар мекунад!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "mā",
+            "label": "модар"
+          },
+          "right": {
+            "hanzi": "mǎ",
+            "label": "асп"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "demo": [
+      {
+        "cue": "Дар луғати",
+        "mood": "sky",
+        "headline": "Луғати HSK AI — 1605 калима",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "ok",
+          "label": "HSK 3.0 · 1605 калима"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "иероглиф",
+        "mood": "blue",
+        "headline": "Бо иероглиф ё тарҷума биҷӯ",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/tg/hsk-dictionary-20261221.png",
+          "crop": {
+            "x": 0,
+            "y": 0,
+            "width": 1170,
+            "height": 1500,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 42,
+            "y": 215,
+            "width": 1086,
+            "height": 145
+          },
+          "marked": true,
+          "pointer": true
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "пинйин",
+        "mood": "night",
+        "headline": "Пинйинро бевосита навис",
+        "highlight": "xiexie",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "typing": {
+            "pinyin": "xiexie",
+            "candidates": [
+              "谢谢",
+              "写写",
+              "斜斜"
+            ],
+            "pick": 0,
+            "text": ""
+          }
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "сатри дақиқро",
+        "mood": "green",
+        "headline": "Дарҳол сатри дақиқро мебинӣ!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/tg/hsk-dictionary-search-20261221.png",
+          "crop": {
+            "x": 0,
+            "y": 0,
+            "width": 1170,
+            "height": 1150,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 36,
+            "y": 455,
+            "width": 1098,
+            "height": 245
+          },
+          "marked": true
+        },
+        "sfx": "chime"
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Калимаҳоро",
+        "mood": "green",
+        "headline": "Санҷиш дар чанд сония",
+        "highlight": "2",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Тарҷумаи дақиқ",
+          "value": 100,
+          "run": true,
+          "items": [
+            "谢谢",
+            "你好"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "бо боварӣ",
+        "mood": "sky",
+        "headline": "Бо боварӣ омӯз!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "check",
+          "state": "ok",
+          "label": "Бо боварӣ ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "Бо боварӣ омӯз — HSK AI",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "谢谢",
+            "HSK"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "events": [
+        {
+          "cue": "Дар комментария",
+          "mood": "dark",
+          "headline": "Дар комментария HSK навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "мефиристам",
+          "mood": "night",
+          "headline": "Ссылкаро дарҳол мефиристам",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "point",
+            "toward": "bottom",
+            "label": "HSK"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

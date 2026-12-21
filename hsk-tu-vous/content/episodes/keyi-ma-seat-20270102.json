@@ -1,0 +1,277 @@
+{
+  "id": "keyi-ma-seat-20270102",
+  "date": "2027-01-02",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Панда сел у окна в поезде — и тут пришёл Журавль!",
+  "level": "HSK 1",
+  "topic": "Спросить про свободное место: 这里有人吗？ и 没有人",
+  "durationTargetSec": 20,
+  "caption": "Конец 1-й части. Панда спросил 这里有人吗？ и сел у окна — но Журавль уже показывает свой билет! Кто перепутал место?",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "learningFacts": [
+    "这里有人吗？ (zhèlǐ yǒu rén ma?) — естественный вопрос «Здесь занято? / Здесь кто-нибудь сидит?»; ответ «Свободно / Никого нет» — 没有人 (méiyǒu rén)."
+  ],
+  "examples": [
+    "这里有人吗？ zhèlǐ yǒu rén ma? — Здесь занято?",
+    "没有人 méiyǒu rén — Никого нет / свободно"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Expressing existence with 有 (这里有人吗 / 没有人)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Expressing_existence_with_%22you%22",
+      "checkedAt": "2026-12-21",
+      "supports": "这里有人吗？ (zhèlǐ yǒu rén ma?) asks if a seat/place is taken; 没有人 (méiyǒu rén) answers that nobody is there."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Свободное место у окна!",
+      "narration": "Панда заходит в поезд и видит свободное место у окна! Он спрашивает Кролика: «这里有人吗？» — «Здесь кто-нибудь сидит?»",
+      "screenCaption": "这里有人吗？ = Здесь занято?",
+      "cards": [
+        {
+          "hanzi": "这里有人吗？",
+          "pinyin": "zhèlǐ yǒu rén ma?",
+          "meaning": "Здесь кто-нибудь сидит?",
+          "pinyinSegments": [
+            {
+              "hanzi": "这里",
+              "pinyin": "zhèlǐ"
+            },
+            {
+              "hanzi": "有",
+              "pinyin": "yǒu"
+            },
+            {
+              "hanzi": "人",
+              "pinyin": "rén"
+            },
+            {
+              "hanzi": "吗",
+              "pinyin": "ma"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "заходит в поезд",
+          "explains": "Панда в поезде выбирает место у окна.",
+          "visual": {
+            "title": "Место у окна",
+            "hanzi": "这里有人吗？",
+            "pinyin": "zhèlǐ yǒu rén ma?",
+            "meaning": "Здесь занято?",
+            "choices": [
+              "У окна",
+              "У двери"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "这里有人吗",
+          "explains": "Панда спрашивает Кролика 这里有人吗？.",
+          "visual": {
+            "title": "Вежливый вопрос",
+            "hanzi": "这里有人吗？",
+            "pinyin": "zhèlǐ yǒu rén ma?",
+            "meaning": "Здесь занято?",
+            "choices": [
+              "Молча сесть",
+              "这里有人吗？"
+            ],
+            "selected": "这里有人吗？"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 6,
+      "headline": "Ответ: 没有人!",
+      "narration": "Кролик улыбается: «没有人» — «Никого нет!» Панда ставит сумку и довольный садится к окну.",
+      "screenCaption": "没有人 = Никого нет",
+      "cards": [
+        {
+          "hanzi": "没有人",
+          "pinyin": "méiyǒu rén",
+          "meaning": "никого нет / свободно",
+          "pinyinSegments": [
+            {
+              "hanzi": "没有",
+              "pinyin": "méiyǒu"
+            },
+            {
+              "hanzi": "人",
+              "pinyin": "rén"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "没有人",
+          "explains": "Кролик отвечает 没有人 — свободно.",
+          "visual": {
+            "title": "Свободно!",
+            "hanzi": "没有人",
+            "pinyin": "méiyǒu rén",
+            "meaning": "никого нет",
+            "choices": [
+              "有人",
+              "没有人"
+            ],
+            "selected": "没有人"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "ставит сумку",
+          "explains": "Панда ставит сумку и садится у окна.",
+          "visual": {
+            "title": "Панда сел",
+            "hanzi": "没有人",
+            "pinyin": "méiyǒu rén",
+            "meaning": "место свободно",
+            "choices": [
+              "Стоять",
+              "Сесть"
+            ],
+            "selected": "Сесть"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Но кто пришёл с билетом?!",
+      "narration": "Поезд трогается — и вдруг к Панде подходит Журавль с билетом в руке и показывает на это место! Кто из них перепутал вагон?",
+      "screenCaption": "Кто перепутал вагон?",
+      "cards": [
+        {
+          "hanzi": "这里有人吗？",
+          "pinyin": "zhèlǐ yǒu rén ma?",
+          "meaning": "Здесь занято?"
+        },
+        {
+          "hanzi": "没有人",
+          "pinyin": "méiyǒu rén",
+          "meaning": "Никого нет"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "подходит Журавль",
+          "explains": "Журавль показывает билет на место Панды.",
+          "visual": {
+            "title": "Неожиданный поворот!",
+            "hanzi": "这里有人吗？",
+            "pinyin": "zhèlǐ yǒu rén ma?",
+            "meaning": "Чьё это место?",
+            "choices": [
+              "Свободно",
+              "Билет Журавля"
+            ],
+            "selected": "Билет Журавля"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "перепутал вагон",
+          "explains": "Открытый вопрос к следующей части.",
+          "visual": {
+            "title": "Кто ошибся?",
+            "hanzi": "没有人",
+            "pinyin": "méiyǒu rén",
+            "meaning": "Узнаем завтра!",
+            "choices": [
+              "Панда",
+              "Журавль"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "keyi-ma-seat-20270102-ru-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "История выбора места в поезде: Панда спрашивает 这里有人吗？, получает 没有人, но появляется Журавль с билетом.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "В поезде или кафе новичок не знает, как вежливо спросить, свободно ли место.",
+  "learningOutcome": "Спрашивать 这里有人吗？ и понимать ответ 没有人.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Вагон поезда в Китае",
+      "learnerGoal": "Занять свободное место у окна",
+      "obstacle": "После посадки появляется пассажир с билетом"
+    },
+    "selectionReason": "Сериал choice-consequence: выбор места у окна и неожиданное последствие с билетом.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "这里有人吗"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "choice-consequence",
+      "premise": "Панда садится в поезд, спрашивает Кролика 这里有人吗？, слышит 没有人 и занимает место у окна, но подходит Журавль с билетом.",
+      "stakes": "Поезд уже тронулся, у Журавля билет на это место — кому придётся уходить?",
+      "unresolvedQuestion": "Кто из них перепутал вагон?",
+      "payoffPlan": "Панда вежливо говорит 不好意思，这是三号 и показывает свой билет №3; выясняется, что у Журавля вагон №4, он извиняется и уходит.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Панда заходит в поезд"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "Кролик улыбается"
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "Кто из них перепутал вагон?"
+      }
+    },
+    "cast": [
+      "panda",
+      "rabbit",
+      "crane"
+    ]
+  }
+}

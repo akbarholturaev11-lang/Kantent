@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "cafe-order-voice-20261229",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Дар кафе бо садо чой фармоиш деҳ: 我要一杯热茶!",
+  "language": "tg",
+  "languageCode": "tg-TJ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "Дар HSK AI ба AI Voice даромада, микрофонро пахш мекуниву фармоишро пешакӣ бо садо машқ мекунӣ.",
+  "situation": {
+    "setting": "Навбат дар хазинаи кафе дар Чин",
+    "learnerGoal": "Бо боварӣ бо садо чойи гарм фармоиш додан",
+    "friction": "Аз қафо навбат аст, бариста интизор мешавад ва бе машқи шифоҳӣ забон мегирад"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Тасаввур кун",
+  "evidence": [
+    {
+      "id": "voice-ru-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Russian AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real ready state («Нажмите микрофон, чтобы начать») and microphone button."
+    },
+    {
+      "id": "voice-tg-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Tajik AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real Tajik ready state («Барои оғоз микрофонро пахш кунед») and microphone button without legacy Telegram wrapper."
+    },
+    {
+      "id": "voice-uz-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Uzbek AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real Uzbek ready state («Mikrofonni bosing — suhbat boshlanadi») and microphone button."
+    }
+  ],
+  "claims": [
+    {
+      "id": "voice-practice",
+      "text": "Дар HSK AI ба AI Voice даромада, микрофонро пахш мекуниву фармоишро пешакӣ бо садо машқ мекунӣ.",
+      "evidenceIds": [
+        "voice-ru-v8-20261221",
+        "voice-tg-v8-20261221",
+        "voice-uz-v8-20261221"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Тасаввур кун: дар хазинаи кафеи чинӣ истодаӣ, аз қафо навбат, бариста интизор аст — ту бошӣ хомӯш мемонӣ!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Хазинаи кафе",
+        "action": "Панда дар пеши хазинаи кафе меистад ва барои фармоиш дудила мешавад.",
+        "continuityKey": "cafe-order-voice",
+        "cueText": "хазинаи кафеи чинӣ",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда дар пеши хазинаи кафе меистад ва барои фармоиш дудила мешавад.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "hesitation",
+      "role": "complication",
+      "narration": "Ибора осон аст: 我要一杯热茶 — «Ба ман як пиёла чойи гарм». Аммо бе машқи бо садо дар хазина калимаҳо гум мешаванд.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Фармоиши чой 我要一杯热茶",
+        "action": "Нишон додани ибораи 我要一杯热茶 ва пиёлаи чойи гарм.",
+        "continuityKey": "cafe-order-voice",
+        "cueText": "пиёла чойи гарм",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Нишон додани ибораи 我要一杯热茶 ва пиёлаи чойи гарм.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "role": "product-demo",
+      "narration": "Дар HSK AI ба AI Voice даромада, микрофонро пахш мекуниву фармоишро пешакӣ бо садо машқ мекунӣ.",
+      "claimIds": [
+        "voice-practice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Экрани воқеии AI Voice",
+        "action": "Экрани аслии тоҷикии AI Voice бо микрофон бидуни ҷавоби сохта.",
+        "continuityKey": "cafe-order-voice",
+        "cueText": "микрофонро пахш",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/tg/voice-v8-food-20261221.png",
+        "screenImage": "promo-captures/tg/voice-v8-food-20261221.png",
+        "uiLanguage": "tg-TJ",
+        "crop": {
+          "x": 0,
+          "y": 920,
+          "width": 1170,
+          "height": 1612,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        },
+        "sourceUiLanguage": "tg-TJ"
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Ҳозир бо садо бигӯ: 我要一杯热茶! Ибораҳои зиндаро дар HSK AI машқ кун.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Машқи бовариноки фармоиш",
+        "action": "Панда бо боварӣ 我要一杯热茶-ро бо садо мегӯяд; дар охир нишони HSK AI.",
+        "continuityKey": "cafe-order-voice",
+        "cueText": "бо садо бигӯ",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда бо боварӣ 我要一杯热茶-ро бо садо мегӯяд; дар охир нишони HSK AI.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "proud",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Ибора барои ҳар кафе дар Чин: 我要一杯热茶 (wǒ yào yì bēi rè chá) — як пиёла чойи гарм. Пешакӣ дар AI Voice-и HSK AI машқ кун.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ"
+  ],
+  "durationTargetSec": 21,
+  "localization": {
+    "language": "tg",
+    "sourcePromoId": "cafe-order-voice-20261229",
+    "sourceHash": "f292db8b6b42bf22ccfc082474caad451d9f735a3156e2db3c5a377048e63b82",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  }
+}

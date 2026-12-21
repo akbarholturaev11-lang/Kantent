@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "dictionary-pinyin-lookup-20261231",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Оҳанги калимаро фаромӯш кардӣ? Дар луғати HSK AI санҷ!",
+  "language": "tg",
+  "languageCode": "tg-TJ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "Дар луғати HSK AI бо иероглиф, пинйин ё тарҷума меҷӯиву сатри дақиқро дарҳол мебинӣ.",
+  "situation": {
+    "setting": "Хондани китоб бо калимаи нави чинӣ",
+    "learnerGoal": "Иероглиф, пинйин ва тарҷумаро зуд санҷидан",
+    "friction": "Калима дар ёд аст, аммо оҳангу тарҷумаи дақиқ зуд ёфт намешавад"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Тасаввур кун",
+  "evidence": [
+    {
+      "id": "verified-dictionary-search-code-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hsk-dictionary-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) localized HSK AI Dictionary home and pinyin search captures (ru/tg/uz hsk-dictionary-20261221.png and hsk-dictionary-search-20261221.png) captured 2026-12-21 from local PWA (hsk-lugat.html, origin/main bd52b837a) with owner permission."
+    }
+  ],
+  "claims": [
+    {
+      "id": "dictionary-search",
+      "text": "Дар луғати HSK AI бо иероглиф, пинйин ё тарҷума меҷӯӣ — ва дарҳол сатри дақиқро мебинӣ.",
+      "evidenceIds": [
+        "verified-dictionary-search-code-20261221"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Тасаввур кун: дар даст китоб дорӣ, калимаи шинос мебарояд — аммо оҳангу тарҷумааш аз ёдат меравад!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Калимаи фаромӯшшуда дар китоб",
+        "action": "Панда ба китоб менигарад ва пинйини дақиқи калимаро ба ёд овардан мехоҳад.",
+        "continuityKey": "dictionary-pinyin-lookup",
+        "cueText": "аз ёдат меравад",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда ба китоб менигарад ва пинйини дақиқи калимаро ба ёд овардан мехоҳад.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "friction",
+      "role": "complication",
+      "narration": "Кофтани луғати коғазӣ дер мекашад, тахмин кардани оҳанг бошад маъноро иваз мекунад.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Ҷустуҷӯи дароз дар луғат",
+        "action": "Муқоисаи ҷустуҷӯи дароз дар китоб бо санҷиши фаврӣ.",
+        "continuityKey": "dictionary-pinyin-lookup",
+        "cueText": "маъноро иваз мекунад",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Муқоисаи ҷустуҷӯи дароз дар китоб бо санҷиши фаврӣ.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "idle",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo",
+      "role": "product-demo",
+      "narration": "Дар луғати HSK AI бо иероглиф, пинйин ё тарҷума меҷӯӣ — ва дарҳол сатри дақиқро мебинӣ.",
+      "claimIds": [
+        "dictionary-search"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Экрани воқеии луғати HSK AI",
+        "action": "Нишон додани экрани воқеии луғати HSK AI бо ҷустуҷӯ ва сатрҳои калима.",
+        "continuityKey": "dictionary-pinyin-lookup",
+        "cueText": "сатри дақиқро",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/tg/hsk-dictionary-20261221.png",
+        "screenImage": "promo-captures/tg/hsk-dictionary-20261221.png",
+        "uiLanguage": "tg-TJ",
+        "sourceUiLanguage": "tg-TJ",
+        "languageNeutralCrop": false,
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1170,
+          "height": 1500,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Калимаҳоро дар чанд сония санҷ ва бо боварӣ омӯз. HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Санҷиши зуди калима",
+        "action": "Панда аз санҷиши зуд хурсанд аст; дар охир нишони HSK AI.",
+        "continuityKey": "dictionary-pinyin-lookup",
+        "cueText": "чанд сония",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда аз санҷиши зуд хурсанд аст; дар охир нишони HSK AI.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "proud",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Калимаҳои чиниро бо иероглиф, пинйин ё тарҷума дар луғати HSK AI зуд пайдо кун.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ"
+  ],
+  "durationTargetSec": 20,
+  "localization": {
+    "language": "tg",
+    "sourcePromoId": "dictionary-pinyin-lookup-20261231",
+    "sourceHash": "2c0e73bfec7bbb12acbee43ae389df2a176aefaa125e04a2e43de66a3944e78b",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  }
+}

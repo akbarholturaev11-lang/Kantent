@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "dictionary-pinyin-lookup-20261231",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Забыл тон слова? Проверь в словаре HSK AI за секунду!",
+  "language": "ru",
+  "languageCode": "ru-RU",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "В словаре HSK AI можно искать слово по иероглифам, пиньиню или переводу и сразу увидеть точную строку.",
+  "situation": {
+    "setting": "Учёба по книге с новым китайским словом",
+    "learnerGoal": "Быстро проверить иероглиф, пиньинь и перевод",
+    "friction": "Помнишь слово на слух, но не можешь быстро найти нужный тон"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Представь",
+  "evidence": [
+    {
+      "id": "verified-dictionary-search-code-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hsk-dictionary-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) localized HSK AI Dictionary home and pinyin search captures (ru/tg/uz hsk-dictionary-20261221.png and hsk-dictionary-search-20261221.png) captured 2026-12-21 from local PWA (hsk-lugat.html, origin/main bd52b837a) with owner permission."
+    }
+  ],
+  "claims": [
+    {
+      "id": "dictionary-search",
+      "text": "В словаре HSK AI ищешь по иероглифам, пиньиню или переводу — и сразу видишь точную строку слова.",
+      "evidenceIds": [
+        "verified-dictionary-search-code-20261221"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Представь: читаешь книгу, встречаешь знакомое слово — а тон и точный перевод вылетели из головы!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Незнакомый тон в книге",
+        "action": "Панда смотрит в книгу и пытается вспомнить точный пиньинь слова.",
+        "continuityKey": "dictionary-pinyin-lookup",
+        "cueText": "вылетели из головы",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда смотрит в книгу и пытается вспомнить точный пиньинь слова.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "friction",
+      "role": "complication",
+      "narration": "Листать бумажный словарь долго, а угадывать тон опасно — смысл сразу меняется.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Долгий поиск в бумажном словаре",
+        "action": "Сравнение долгого поиска в книге с быстрой проверкой.",
+        "continuityKey": "dictionary-pinyin-lookup",
+        "cueText": "угадывать тон опасно",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Сравнение долгого поиска в книге с быстрой проверкой.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "idle",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo",
+      "role": "product-demo",
+      "narration": "В словаре HSK AI ищешь по иероглифам, пиньиню или переводу — и сразу видишь точную строку слова.",
+      "claimIds": [
+        "dictionary-search"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Реальный экран словаря HSK AI",
+        "action": "Показать реальный экран словаря HSK AI с поиском и строками слов.",
+        "continuityKey": "dictionary-pinyin-lookup",
+        "cueText": "точную строку",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/ru/hsk-dictionary-20261221.png",
+        "screenImage": "promo-captures/ru/hsk-dictionary-20261221.png",
+        "uiLanguage": "ru-RU",
+        "sourceUiLanguage": "ru-RU",
+        "languageNeutralCrop": false,
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1170,
+          "height": 1500,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Проверяй слова за пару секунд и учи уверенно. HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Быстрая проверка слова",
+        "action": "Панда рад быстрой проверке слова; в финале официальный бренд HSK AI.",
+        "continuityKey": "dictionary-pinyin-lookup",
+        "cueText": "пару секунд",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда рад быстрой проверке слова; в финале официальный бренд HSK AI.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "proud",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Ищи китайские слова по иероглифам, пиньиню или переводу в словаре HSK AI.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#словарь"
+  ],
+  "durationTargetSec": 20
+}

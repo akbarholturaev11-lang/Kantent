@@ -1,0 +1,97 @@
+{
+  "id": "expert-100day-003",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "15 минут в плотном дне",
+  "topic": "15 минут в плотном дне",
+  "durationTargetSec": 48,
+  "caption": "У него совсем не было времени на учёбу.",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "7568b0ca423e20662736d7c851fecd81f77a8468931cf96b515edac8d65a653e",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "У него совсем не было времени на учёбу.",
+      "narration": "У него совсем не было времени на учёбу.",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "у него совсем",
+          "assetPath": "lesson-art/expert-100day-003/shot-1.jpg",
+          "focalSubject": "busy student schedule",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "15 минут в плотном дне"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "15 минут в плотном дне",
+      "narration": "Представь студента: утром занятия, вечером он возвращается уставшим. Планирует учить китайский целый час, но так и не начинает.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "представь студента утром",
+          "assetPath": "lesson-art/expert-100day-003/shot-2.jpg",
+          "focalSubject": "dorm desk at dusk",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "планирует учить китайский",
+          "assetPath": "lesson-art/expert-100day-003/shot-3.jpg",
+          "focalSubject": "unopened thick textbook",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "15 минут в плотном дне",
+      "narration": "Теперь он меняет расписание: пять минут после завтрака вспоминает вчерашние слова, пять минут в обед слушает аудио, ещё пять вечером делает упражнение. Всего пятнадцать минут. Это не превратит его сразу в знатока языка, но поможет найти место для учёбы в обычном дне.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "теперь он меняет",
+          "assetPath": "lesson-art/expert-100day-003/shot-4.jpg",
+          "focalSubject": "three short 5-minute blocks",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and practice testing; not a guarantee of fluency or a fixed duration.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "fc4d22509fd2631c62275eeda1605123ec7126fb185862b3f9fa4dbc7bd6da6f",
+    "reviewer": "Hafta Rejachisi editorial & source audit",
+    "checkedAt": "2026-12-21",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU editorial check aligned with approved 100-day expert draft; spoken QA on generated take.",
+    "claimScope": "Illustrative student routine; explicitly states 15 minutes does not make someone fluent overnight."
+  }
+}

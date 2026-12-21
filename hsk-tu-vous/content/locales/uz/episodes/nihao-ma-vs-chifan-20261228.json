@@ -1,0 +1,289 @@
+{
+  "id": "nihao-ma-vs-chifan-20261228",
+  "date": "2026-12-28",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "title": "Darslik vs hayot: 你好吗 yoki 吃饭了吗？",
+  "level": "HSK 1",
+  "topic": "Darslikdagi 你好吗？ va jonli salomlashuvlar 吃饭了吗？ hamda 最近怎么样？",
+  "durationTargetSec": 21,
+  "caption": "你好吗？ grammatik to‘g‘ri, lekin Xitoyda do‘stlar ko‘proq 吃饭了吗？ yoki 最近怎么样？ deydi. Ikkala jonli iborani saqlab qo‘y!",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "learningFacts": [
+    "你好吗？ (nǐ hǎo ma?) grammatik to‘g‘ri ibora, lekin yaqin do‘stlar orasida darslikdagidek eshitiladi; hayotda ko‘pincha 吃饭了吗？ yoki 最近怎么样？ deyiladi."
+  ],
+  "examples": [
+    "你好吗？ nǐ hǎo ma? — Yaxshimisiz? (rasmiy/darslik)",
+    "吃饭了吗？ chīfàn le ma? — Ovqatlandingizmi? (samimiy salom)",
+    "最近怎么样？ zuìjìn zěnmeyàng? — Oxirgi paytlarda ishlar qalay?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Asking \"how are you\" and everyday greetings",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Questions_with_%22ma%22",
+      "checkedAt": "2026-12-21",
+      "supports": "你好吗？ (nǐ hǎo ma?) is grammatically correct but often sounds formal/textbook among close friends."
+    },
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Expressing \"how is it\" with zenmeyang",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Asking_how_something_is_with_%22zenmeyang%22",
+      "checkedAt": "2026-12-21",
+      "supports": "最近怎么样？ (zuìjìn zěnmeyàng?) and 吃饭了吗？ (chīfàn le ma?) are natural everyday greetings in Mandarin."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Darslik vs jonli Xitoy!",
+      "narration": "Darslikda «你好吗？» o‘rgatiladi — bu to‘g‘ri, lekin do‘stlar orasida biroz rasmiy! Hayotda xitoyliklar ko‘proq «吃饭了吗？» deb so‘raydi!",
+      "screenCaption": "你好吗？ vs 吃饭了吗？",
+      "cards": [
+        {
+          "hanzi": "你好吗？",
+          "pinyin": "nǐ hǎo ma?",
+          "meaning": "Yaxshimisiz? (darslik)"
+        },
+        {
+          "hanzi": "吃饭了吗？",
+          "pinyin": "chīfàn le ma?",
+          "meaning": "Ovqatlandingmi? (jonli)"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "你好吗",
+          "explains": "Darslikdagi 你好吗？ iborasini ko‘rsatish.",
+          "visual": {
+            "title": "Darslikdan",
+            "hanzi": "你好吗？",
+            "pinyin": "nǐ hǎo ma?",
+            "meaning": "to‘g‘ri, lekin rasmiy",
+            "choices": [
+              "你好吗？",
+              "吃饭了吗？"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "ko‘proq",
+          "explains": "Jonli salomlashuv 吃饭了吗？ ni ko‘rsatish.",
+          "visual": {
+            "title": "Jonli nutq",
+            "hanzi": "吃饭了吗？",
+            "pinyin": "chīfàn le ma?",
+            "meaning": "Ovqatlandingmi?",
+            "choices": [
+              "你好吗？",
+              "吃饭了吗？"
+            ],
+            "selected": "吃饭了吗？"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Ikki jonli salomlashuv",
+      "narration": "«吃饭了吗？» so‘zma-so‘z «Ovqatlandingmi?» degani — bu samimiy e’tibor belgisi. Do‘stga esa «最近怎么样？» de — «Oxirgi paytda qalaysan?»",
+      "screenCaption": "最近怎么样？ = Ishlar qalay?",
+      "cards": [
+        {
+          "hanzi": "吃饭了吗？",
+          "pinyin": "chīfàn le ma?",
+          "meaning": "Ovqatlandingmi?",
+          "pinyinSegments": [
+            {
+              "hanzi": "吃饭",
+              "pinyin": "chīfàn"
+            },
+            {
+              "hanzi": "了",
+              "pinyin": "le"
+            },
+            {
+              "hanzi": "吗",
+              "pinyin": "ma"
+            }
+          ]
+        },
+        {
+          "hanzi": "最近怎么样？",
+          "pinyin": "zuìjìn zěnmeyàng?",
+          "meaning": "Oxirgi paytda qalaysan?",
+          "pinyinSegments": [
+            {
+              "hanzi": "最近",
+              "pinyin": "zuìjìn"
+            },
+            {
+              "hanzi": "怎么样",
+              "pinyin": "zěnmeyàng"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "Ovqatlandingmi",
+          "explains": "吃饭了吗？ ning samimiy ma’nosini tushuntirish.",
+          "visual": {
+            "title": "Samimiy e’tibor",
+            "hanzi": "吃饭了吗？",
+            "pinyin": "chīfàn le ma?",
+            "meaning": "Ovqatlandingmi?",
+            "choices": [
+              "Rasmiy",
+              "Samimiy"
+            ],
+            "selected": "Samimiy"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "最近怎么样",
+          "explains": "Do‘st uchun tabiiy 最近怎么样？ iborasini berish.",
+          "visual": {
+            "title": "Do‘st uchun",
+            "hanzi": "最近怎么样？",
+            "pinyin": "zuìjìn zěnmeyàng?",
+            "meaning": "Ishlar qalay?",
+            "choices": [
+              "你好吗？",
+              "最近怎么样？"
+            ],
+            "selected": "最近怎么样？"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Do‘stga qaysi biri?",
+      "narration": "Bir soniyalik test: yaqin do‘stingni uchratding — qaysi biri jonliroq: «你好吗？» mi yoki «最近怎么样？»? Albatta «最近怎么样？»!",
+      "screenCaption": "Do‘stga: 最近怎么样？",
+      "cards": [
+        {
+          "hanzi": "你好吗？",
+          "pinyin": "nǐ hǎo ma?",
+          "meaning": "rasmiy"
+        },
+        {
+          "hanzi": "最近怎么样？",
+          "pinyin": "zuìjìn zěnmeyàng?",
+          "meaning": "jonli salomlashuv",
+          "pinyinSegments": [
+            {
+              "hanzi": "最近",
+              "pinyin": "zuìjìn"
+            },
+            {
+              "hanzi": "怎么样",
+              "pinyin": "zěnmeyàng"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "yaqin do‘stingni uchratding",
+          "explains": "Do‘st bilan uchrashganda salom tanlash.",
+          "visual": {
+            "title": "Do‘stga nima deysan?",
+            "hanzi": "最近怎么样？",
+            "pinyin": "zuìjìn zěnmeyàng?",
+            "meaning": "do‘stga jonliroq",
+            "choices": [
+              "你好吗？",
+              "最近怎么样？"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Albatta «最近怎么样",
+          "explains": "To‘g‘ri jonli variant 最近怎么样？ ni tasdiqlash.",
+          "visual": {
+            "title": "To‘g‘ri tanlov!",
+            "hanzi": "最近怎么样？",
+            "pinyin": "zuìjìn zěnmeyàng?",
+            "meaning": "Oxirgi paytda qalaysan?",
+            "choices": [
+              "你好吗？",
+              "最近怎么样？"
+            ],
+            "selected": "最近怎么样？"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "nihao-ma-vs-chifan-20261228-uz-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "textbook-vs-reality",
+    "hypothesis": "Darslikdagi 你好吗？ va jonli 吃饭了吗？ / 最近怎么样？ taqqoslashi hamda 1 soniyalik tanlov testi.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "O‘rganuvchi do‘stlarga faqat darslikdagi 你好吗？ deydi va 吃饭了吗？ savoliga hayron bo‘ladi.",
+  "learningOutcome": "吃饭了吗？ ni tushunish va do‘stlar bilan 最近怎么样？ deb tabiiy salomlashish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Xitoylik do‘st bilan uchrashuv",
+      "learnerGoal": "Tabiiy va samimiy salomlashish",
+      "obstacle": "Darslikda faqat rasmiy 你好吗？ beriladi"
+    },
+    "selectionReason": "textbook-vs-reality discovery formati uchun darslik va jonli nutq kontrasti.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "biroz rasmiy"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "dragon",
+      "monkey"
+    ]
+  },
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "nihao-ma-vs-chifan-20261228",
+    "sourceHash": "ccec85fe0532fbe8084790bc91bed381acc6a2f9451044ec2a6e0e919325f3c6",
+    "authoredOn": "2026-12-21",
+    "status": "draft"
+  }
+}

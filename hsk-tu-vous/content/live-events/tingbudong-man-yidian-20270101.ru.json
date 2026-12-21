@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "tingbudong-man-yidian-20270101",
+  "language": "ru-RU",
+  "lessonTextHash": "57e9b3cf150518cfa975c188787841fa152dbb0fcef5a5d6c40a68672a93c252",
+  "cover": {
+    "kicker": "Фраза-спасатель для улицы",
+    "title": "ГОВОРЯТ СЛИШКОМ БЫСТРО?",
+    "hanzi": [
+      "我听不懂",
+      "请慢一点"
+    ],
+    "mood": "red",
+    "stage": {
+      "type": "object",
+      "kind": "ear",
+      "state": "missing"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Китаец",
+        "mood": "warm",
+        "headline": "Китаец отвечает на улице…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "right",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "地铁",
+            "出口"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "往前走左转直走！",
+              "sub": "Очень быстро!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "скоростью",
+        "mood": "red",
+        "headline": "Со скоростью света!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speed",
+          "state": "crossed",
+          "label": "Слишком быстро!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "теряешь",
+        "mood": "dark",
+        "headline": "И ты теряешь нить…",
+        "highlight": "…",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ear",
+          "state": "missing",
+          "label": "Нить потеряна"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Не кивай",
+        "mood": "night",
+        "headline": "Не кивай впустую!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "Хватит молча кивать"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "我听不懂",
+        "mood": "blue",
+        "headline": "Сразу скажи: 我听不懂",
+        "highlight": "我听不懂",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我听不懂",
+          "pinyin": "wǒ tīng bu dǒng",
+          "meaning": "Я не понимаю на слух",
+          "accent": "brand",
+          "objects": [
+            "ear"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "А чтобы",
+        "mood": "warm",
+        "headline": "Попроси повторить спокойно!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speed",
+          "state": "ok",
+          "label": "Помедленнее ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "请慢一点",
+        "mood": "green",
+        "headline": "Добавь: 请慢一点",
+        "highlight": "请慢一点",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "请慢一点",
+          "pinyin": "qǐng màn yìdiǎn",
+          "meaning": "Пожалуйста, помедленнее!",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "speed"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Пожалуйста",
+        "mood": "blue",
+        "headline": "«Пожалуйста, помедленнее!»",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ear",
+          "state": "ok",
+          "label": "Пожалуйста, помедленнее!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "улыбнётся",
+        "mood": "sky",
+        "headline": "Улыбнётся и замедлится!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "left",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "right",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "地铁",
+            "直走"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "请慢一点！",
+              "pinyin": "qǐng màn yìdiǎn"
+            },
+            {
+              "by": "left",
+              "text": "好，直走！",
+              "pinyin": "hǎo, zhízǒu",
+              "sub": "Хорошо, прямо!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "простые",
+            "set": {
+              "count": 2,
+              "marks": {
+                "left": "✓",
+                "right": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Попробуй",
+        "mood": "blue",
+        "headline": "Попробуй связку вслух!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "Повтори вслух",
+          "labelHanzi": "我听不懂",
+          "icon": "ear",
+          "playing": true,
+          "cursor": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "我听不懂，请慢一点",
+        "mood": "green",
+        "headline": "我听不懂，请慢一点！",
+        "highlight": "请慢一点",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "talk",
+              "text": "我听不懂，请慢一点！",
+              "pinyin": "wǒ tīng bu dǒng, qǐng màn yìdiǎn"
+            },
+            {
+              "side": "left",
+              "cast": "dragon",
+              "mood": "celebrate",
+              "text": "没问题！",
+              "pinyin": "méi wèntí!",
+              "sub": "Без проблем!"
+            }
+          ],
+          "count": 2
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Две",
+        "mood": "dark",
+        "headline": "Две короткие фразы",
+        "highlight": "2",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "我听不懂",
+            "label": "не понял"
+          },
+          "right": {
+            "hanzi": "请慢一点",
+            "label": "медленнее"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "управляешь",
+        "mood": "green",
+        "headline": "Темп разговора в твоих руках!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Под контролем",
+          "value": 100,
+          "run": true,
+          "items": [
+            "听不懂",
+            "慢一点"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "dark",
+          "headline": "Напиши HSK в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Ссылка на урок HSK AI"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку сразу",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "听不懂",
+              "慢一点"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

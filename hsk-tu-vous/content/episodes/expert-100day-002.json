@@ -1,0 +1,103 @@
+{
+  "id": "expert-100day-002",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Один курс вместо пяти приложений",
+  "topic": "Один курс вместо пяти приложений",
+  "durationTargetSec": 48,
+  "caption": "Пять приложений в телефоне, а результат где?",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "b69b90225415e3760d82539407483899fd0c547a4483e2b2a85ca433b35b2d8c",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Пять приложений в телефоне, а результат где?",
+      "narration": "Пять приложений в телефоне, а результат где?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "пять приложений в",
+          "assetPath": "lesson-art/expert-100day-002/shot-1.jpg",
+          "focalSubject": "crowded phone screen",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Один курс вместо пяти приложений"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Один курс вместо пяти приложений",
+      "narration": "Открываешь одно приложение, переходишь в другое, ищешь новый учебник. В итоге выбор материалов может занимать больше времени, чем учёба.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "открываешь одно приложение",
+          "assetPath": "lesson-art/expert-100day-002/shot-2.jpg",
+          "focalSubject": "piles of textbooks and phone",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "в итоге выбор",
+          "assetPath": "lesson-art/expert-100day-002/shot-3.jpg",
+          "focalSubject": "timer ticking while switching apps",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Один курс вместо пяти приложений",
+      "narration": "Сегодня выбери один основной курс. Словарь оставь для проверки слов, аудио для тренировки слуха. Остальное временно отложи. Семь дней следуй одному плану, а в конце недели попробуй вспомнить изученное без подсказок. Важно не количество ресурсов, а конкретная задача каждого.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "сегодня выбери один",
+          "assetPath": "lesson-art/expert-100day-002/shot-4.jpg",
+          "focalSubject": "one book, headphones, dictionary",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and practice testing; not a guarantee of fluency or a fixed duration.",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "url": "https://studycli.org/learn-chinese/things-to-know-before-you-learn-mandarin/",
+      "title": "Chinese Language Institute: Things to Know Before You Learn Mandarin",
+      "supports": "Structured study combined with actual interaction and varied practice.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "d3f6b3f1dd086dd8b4001f02d859f1f92829fe94e198e101a24c0c845bc3f33b",
+    "reviewer": "Hafta Rejachisi editorial & source audit",
+    "checkedAt": "2026-12-21",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU editorial check aligned with approved 100-day expert draft; spoken QA on generated take.",
+    "claimScope": "Seven days on one plan is a practical organization habit, not a fixed proven threshold."
+  }
+}

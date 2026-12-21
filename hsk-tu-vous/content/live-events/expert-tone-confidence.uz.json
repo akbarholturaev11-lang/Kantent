@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-tone-confidence",
+  "language": "uz-UZ",
+  "lessonTextHash": "d6985193959b42d3a05181afddb16f3abaefa6eaa0f5082ca8455a27d8201a46",
+  "cover": {
+    "kicker": "Tonlar va jonli nutq",
+    "title": "TONDAN QO‘RQMANG!",
+    "hanzi": [
+      "mā · má",
+      "mǎ · mà"
+    ],
+    "mood": "purple",
+    "stage": {
+      "type": "object",
+      "kind": "music"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Tondan qo‘rqib",
+        "mood": "red",
+        "headline": "Tondan qo‘rqib jim yuribsanmi?",
+        "highlight": "jim",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "Xatodan qo‘rquv"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Tonlarni o‘rgan",
+        "mood": "green",
+        "headline": "Mukammal bo‘lishini kutma — gapir!",
+        "highlight": "boshla",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "Bugundan gapir!",
+          "icon": "speech",
+          "playing": false
+        },
+        "steps": [
+          {
+            "cue": "gapirishni",
+            "set": {
+              "playing": true
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Ko‘pchilik",
+        "mood": "warm",
+        "headline": "2-ton va 3-tondan qo‘rqib…",
+        "highlight": "tonni",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "má · mǎ",
+          "meaning": "2-ton vs 3-ton?",
+          "state": "wrong",
+          "accent": "bad"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "oylab",
+        "mood": "dark",
+        "headline": "Oylab og‘iz ochmay yuradi!",
+        "highlight": "oylab",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "state": "crossed",
+          "label": "Oylab jim yurish"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "jim yurish",
+        "mood": "red",
+        "headline": "Jimlik rivojlanishni to‘xtatadi!",
+        "highlight": "to‘xtatadi",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "no",
+          "state": "crossed",
+          "label": "Jimlik = tormoz"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "Xitoy tilida",
+        "mood": "blue",
+        "headline": "Tonlar albatta ma’noni o‘zgartiradi",
+        "highlight": "muhim",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "mā",
+            "label": "ona"
+          },
+          "right": {
+            "hanzi": "mǎ",
+            "label": "ot"
+          },
+          "linked": false
+        },
+        "steps": [
+          {
+            "cue": "o‘xshash",
+            "set": {
+              "linked": true
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Ammo jonli",
+        "mood": "sky",
+        "headline": "Jonli suhbatda bitta bo‘g‘in emas!",
+        "highlight": "bo‘g‘in",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "ok",
+          "label": "Butun gap + vaziyat"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "seni vaziyat",
+        "mood": "blue",
+        "headline": "Seni vaziyat ichida eshitishadi!",
+        "highlight": "vaziyat",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "staff",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "cup",
+            "menu"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要一杯茶",
+              "sub": "Jonli vaziyat ✓"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Agar seni",
+        "mood": "warm",
+        "headline": "Tushunishmasa — yopilib qolma!",
+        "highlight": "yopilib qolma",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "heart",
+          "state": "ok",
+          "label": "O‘zingga ishon"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "to‘g‘rila",
+        "mood": "blue",
+        "headline": "Ohangni aniqroq qilib qayta ayt!",
+        "highlight": "takrorla",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "music",
+          "label": "Ton ohangini ajrat"
+        },
+        "steps": [
+          {
+            "cue": "aniqroq",
+            "set": {
+              "state": "ok"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Kontekst",
+        "mood": "sky",
+        "headline": "Kontekst yordam beradi, ton ham muhim!",
+        "highlight": "muhim",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ear",
+          "state": "ok",
+          "label": "Kontekst + aniq ton"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "ovoz chiqarib",
+        "mood": "green",
+        "headline": "Tonlar gapirganingda charxlanadi!",
+        "highlight": "gapirganingda",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Talaffuz aniqligi",
+          "value": 100,
+          "run": true,
+          "items": [
+            "mā",
+            "má",
+            "mǎ",
+            "mà"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  }
+}

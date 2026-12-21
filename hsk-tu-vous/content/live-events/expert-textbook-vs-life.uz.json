@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-textbook-vs-life",
+  "language": "uz-UZ",
+  "lessonTextHash": "798d90dbeed053b09bae6d57bf64b0c89d2529e06d66ebc3ce2124123a1c7159",
+  "cover": {
+    "kicker": "Kitob tili va jonli nutq",
+    "title": "KITOBDAN FARQ QILADI!",
+    "hanzi": [
+      "你好",
+      "吃了吗"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "bowl"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Xitoyliklar",
+        "mood": "warm",
+        "headline": "Xitoyliklar har doim kitobdagidek gaplashmaydi!",
+        "highlight": "kitobdagidek",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "你",
+            "好",
+            "吗",
+            "?"
+          ],
+          "state": "confused"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Darslikda",
+        "mood": "blue",
+        "headline": "Darslikda «你好» o‘rganasan",
+        "highlight": "你好",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "label": "Darslikda: 你好"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "salom",
+        "mood": "night",
+        "headline": "你好 — salom!",
+        "highlight": "你好",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "你好",
+          "pinyin": "nǐ hǎo",
+          "meaning": "salom (darslikda)",
+          "objects": [
+            "speech"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "ko‘chaga",
+        "mood": "sky",
+        "headline": "Ko‘chada esa boshqacha nutq!",
+        "highlight": "ko‘chaga",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "loading"
+            },
+            {
+              "id": "dragon",
+              "slot": "right",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "北京",
+            "胡同"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "吃了吗？",
+              "pinyin": "chī le ma?"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "eshitasan",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Tanishlar",
+        "mood": "purple",
+        "headline": "Tanishlar va qo‘shnilar orasida…",
+        "highlight": "Tanishlar",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "house",
+              "label": "Qo‘shni"
+            },
+            {
+              "icon": "work",
+              "label": "Hamkasb"
+            },
+            {
+              "icon": "speech",
+              "label": "Salom"
+            }
+          ],
+          "count": 3
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "吃了吗",
+        "mood": "warm",
+        "headline": "«吃了吗» — ovqatlandingmi?",
+        "highlight": "吃了吗",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "吃了吗",
+          "pinyin": "chī le ma",
+          "meaning": "ovqatlandingmi?",
+          "objects": [
+            "bowl"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "salomlashish",
+            "set": {
+              "state": "correct",
+              "accent": "good"
+            },
+            "sfx": "chime"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "so‘zma-so‘z",
+        "mood": "red",
+        "headline": "So‘zma-so‘z tushunsang — hayron qolasan!",
+        "highlight": "hayron",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bowl",
+          "state": "crossed",
+          "label": "Tushlikka chaqirmayapti!"
+        },
+        "steps": [
+          {
+            "cue": "tushlikka",
+            "set": {
+              "state": "missing"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "shunchaki",
+        "mood": "green",
+        "headline": "Bu iliq salom va e’tibor belgisi!",
+        "highlight": "e’tibor",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "heart",
+          "state": "ok",
+          "label": "Iliq e’tibor"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Boshqa kundalik",
+        "mood": "sky",
+        "headline": "Kundalik vaziyatlarda ham shunday!",
+        "highlight": "kundalik",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "再",
+            "见",
+            "拜",
+            "拜"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "quruq",
+            "set": {
+              "state": "confused"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "拜拜",
+        "mood": "blue",
+        "headline": "Xayrlashuvda: «拜拜» yoki «慢走»",
+        "highlight": "拜拜",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "speech",
+              "label": "拜拜 · xayr"
+            },
+            {
+              "icon": "go",
+              "label": "慢走 · yaxshi bor"
+            }
+          ],
+          "count": 2
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "uzun rasmiy",
+        "mood": "warm",
+        "headline": "Uzun javob o‘rniga qisqa «没事»!",
+        "highlight": "没事",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "没事",
+          "pinyin": "méi shì",
+          "meaning": "hechqisi yo‘q",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "check"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Faqat darslikdagi",
+        "mood": "red",
+        "headline": "Faqat darslikka yopishsang…",
+        "highlight": "darslikdagi",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "crossed",
+          "label": "Faqat kitobiy ibora"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "jonli suhbat",
+        "mood": "dark",
+        "headline": "Jonli suhbat juda tez tuyuladi!",
+        "highlight": "tez",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speed",
+          "state": "crossed",
+          "label": "Juda tez va begona!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "atrofdagi",
+        "mood": "warm",
+        "headline": "Kafeda jonli nutqqa quloq sol!",
+        "highlight": "kafeda",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "staff",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "cup",
+            "menu"
+          ],
+          "says": [
+            {
+              "by": "staff",
+              "text": "没事！",
+              "pinyin": "méi shì"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "yozishmalarda",
+        "mood": "blue",
+        "headline": "Qisqa video va yozishmalarni kuzat!",
+        "highlight": "yozishmalarda",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "dragon",
+              "mood": "talk",
+              "text": "慢走！",
+              "sub": "Yaxshi boring!"
+            },
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "proud",
+              "text": "拜拜！",
+              "sub": "Xayr!"
+            }
+          ],
+          "count": 2
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "quloq sol",
+        "mood": "sky",
+        "headline": "Diqqat bilan quloq sol!",
+        "highlight": "quloq sol",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "Jonli nutqni tingla",
+          "icon": "ear",
+          "playing": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "yozib bor",
+        "mood": "green",
+        "headline": "Real iboralarni kundalik yozib bor!",
+        "highlight": "yozib bor",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ],
+          "char": "词",
+          "written": 1,
+          "marks": {
+            "writer": "✓"
+          }
+        },
+        "sfx": "chime"
+      }
+    ]
+  }
+}

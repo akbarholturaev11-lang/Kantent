@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "shangche-vs-xiache-20261230",
+  "language": "uz-UZ",
+  "lessonTextHash": "ee8a6fc4cb605c3b362d40b8315159565a3d74bba5b13e6ff76e599d3b219604",
+  "cover": {
+    "kicker": "O‘nlab so‘z uchun bitta mantiq",
+    "title": "YUQORI YOKI PAST?",
+    "hanzi": [
+      "上 shàng",
+      "下 xià"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "scene",
+      "place": "taxi",
+      "actors": [
+        {
+          "id": "dragon",
+          "slot": "driver",
+          "mood": "idle"
+        },
+        {
+          "id": "panda",
+          "slot": "passenger",
+          "mood": "talk"
+        }
+      ],
+      "items": [
+        "sign"
+      ],
+      "says": [
+        {
+          "by": "passenger",
+          "text": "上车 / 下车",
+          "pinyin": "shàngchē · xiàchē"
+        }
+      ],
+      "count": 1
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Ikki",
+        "mood": "night",
+        "headline": "Ikki belgiga qara!",
+        "highlight": "Ikki",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "上",
+            "下"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "上",
+        "mood": "blue",
+        "headline": "上 — yuqoriga ↑",
+        "highlight": "上",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "上",
+          "pinyin": "shàng",
+          "meaning": "yuqori / chiqish",
+          "accent": "info",
+          "objects": [
+            "on"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "下",
+        "mood": "warm",
+        "headline": "下 — pastga ↓",
+        "highlight": "下",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "下",
+          "pinyin": "xià",
+          "meaning": "past / tushish",
+          "accent": "gold",
+          "objects": [
+            "under"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Bitta yo‘nalish",
+        "mood": "dark",
+        "headline": "Bitta yo‘nalish → o‘nlab so‘z",
+        "highlight": "→",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "car",
+              "label": "上车"
+            },
+            {
+              "icon": "bus",
+              "label": "下车"
+            },
+            {
+              "icon": "school",
+              "label": "上课"
+            },
+            {
+              "icon": "done",
+              "label": "下…"
+            }
+          ],
+          "count": 2
+        },
+        "steps": [
+          {
+            "cue": "o‘nlab",
+            "set": {
+              "count": 4
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "whoosh"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Transportda",
+        "mood": "sky",
+        "headline": "上车 — taksiga chiqish",
+        "highlight": "上车",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "driver",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "上车！",
+              "pinyin": "shàngchē",
+              "sub": "Taksiga chiqdim!"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "上车",
+            "set": {
+              "count": 1,
+              "marks": {
+                "passenger": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "下车",
+        "mood": "warm",
+        "headline": "下车 — taksidan tushish",
+        "highlight": "下车",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "car",
+            "label": "Taksi"
+          },
+          "to": {
+            "icon": "pin",
+            "label": "Tushish"
+          },
+          "traveller": "panda"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Maktabda",
+        "mood": "blue",
+        "headline": "Maktabda ham shu 上",
+        "highlight": "上",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "school",
+          "label": "上 → Boshlash"
+        },
+        "steps": [
+          {
+            "cue": "boshlaydi",
+            "set": {
+              "state": "ok"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "上课",
+        "mood": "green",
+        "headline": "上课 — dars boshlandi!",
+        "highlight": "上课",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil",
+            "clock"
+          ],
+          "char": "课",
+          "written": 0,
+          "says": [
+            {
+              "by": "writer",
+              "text": "上课！",
+              "pinyin": "shàngkè",
+              "sub": "Dars boshlandi!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "dars boshlandi",
+            "set": {
+              "written": 1,
+              "marks": {
+                "writer": "✓"
+              }
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "ikki soniyada",
+        "mood": "purple",
+        "headline": "2 soniyada o‘zing top!",
+        "highlight": "2",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "2 soniya!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "dars tugadi",
+        "mood": "night",
+        "headline": "Dars tugadi — 上课 yoki 下课?",
+        "highlight": "下课",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "上课",
+            "下课"
+          ],
+          "answer": "下课",
+          "pinyin": "xiàkè",
+          "focus": 0,
+          "cursor": true
+        },
+        "steps": [
+          {
+            "cue": "下课",
+            "set": {
+              "focus": 1
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "To‘g‘ri",
+        "mood": "green",
+        "headline": "To‘g‘ri: 下课!",
+        "highlight": "下课",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "下课",
+          "pinyin": "xiàkè",
+          "meaning": "dars tugadi",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "done"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "belgisi",
+        "mood": "dark",
+        "headline": "下 doim yakunlaydi",
+        "highlight": "下",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "done",
+          "state": "ok",
+          "label": "下 = yakun ↓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "events": [
+        {
+          "cue": "Kommentga",
+          "mood": "dark",
+          "headline": "Kommentga HSK deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "HSK 1 kursini olish"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "tashlab",
+          "mood": "brand",
+          "headline": "Havolani darhol yuboraman",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "上车",
+              "下课"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

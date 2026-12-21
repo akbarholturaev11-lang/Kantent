@@ -1,0 +1,282 @@
+{
+  "id": "nihao-ma-vs-chifan-20261228",
+  "date": "2026-12-28",
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "title": "Учебник vs жизнь: 你好吗 или 吃饭了吗？",
+  "level": "HSK 1",
+  "topic": "Учебное 你好吗？ против живых приветствий 吃饭了吗？ и 最近怎么样？",
+  "durationTargetSec": 21,
+  "caption": "你好吗？ — грамматически верно, но друзья в Китае чаще говорят 吃饭了吗？ или 最近怎么样？ Сохрани оба живых варианта!",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "learningFacts": [
+    "你好吗？ (nǐ hǎo ma?) грамматически правильная фраза, но среди друзей в Китае звучит как из учебника; в живой речи часто спрашивают 吃饭了吗？ (chīfàn le ma?) или 最近怎么样？ (zuìjìn zěnmeyàng?)."
+  ],
+  "examples": [
+    "你好吗？ nǐ hǎo ma? — Как дела? (нейтрально/книжно)",
+    "吃饭了吗？ chīfàn le ma? — Ты уже поел? (тёплое приветствие)",
+    "最近怎么样？ zuìjìn zěnmeyàng? — Как дела в последнее время?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Asking \"how are you\" and everyday greetings",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Questions_with_%22ma%22",
+      "checkedAt": "2026-12-21",
+      "supports": "你好吗？ (nǐ hǎo ma?) is grammatically correct but often sounds formal/textbook among close friends."
+    },
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Expressing \"how is it\" with zenmeyang",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Asking_how_something_is_with_%22zenmeyang%22",
+      "checkedAt": "2026-12-21",
+      "supports": "最近怎么样？ (zuìjìn zěnmeyàng?) and 吃饭了吗？ (chīfàn le ma?) are natural everyday greetings in Mandarin."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Учебник vs живой Китай!",
+      "narration": "В учебнике учат «你好吗？» — это правильно, но среди друзей звучит слишком книжно! В жизни китайцы чаще спросят «吃饭了吗？»!",
+      "screenCaption": "你好吗？ vs 吃饭了吗？",
+      "cards": [
+        {
+          "hanzi": "你好吗？",
+          "pinyin": "nǐ hǎo ma?",
+          "meaning": "Как дела? (учебник)"
+        },
+        {
+          "hanzi": "吃饭了吗？",
+          "pinyin": "chīfàn le ma?",
+          "meaning": "Поел уже? (живое)"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "你好吗",
+          "explains": "Показать учебную фразу 你好吗？.",
+          "visual": {
+            "title": "Из учебника",
+            "hanzi": "你好吗？",
+            "pinyin": "nǐ hǎo ma?",
+            "meaning": "правильно, но книжно",
+            "choices": [
+              "你好吗？",
+              "吃饭了吗？"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "чаще спросят",
+          "explains": "Показать живое приветствие 吃饭了吗？.",
+          "visual": {
+            "title": "Живая речь",
+            "hanzi": "吃饭了吗？",
+            "pinyin": "chīfàn le ma?",
+            "meaning": "Поел уже?",
+            "choices": [
+              "你好吗？",
+              "吃饭了吗？"
+            ],
+            "selected": "吃饭了吗？"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Два живых приветствия",
+      "narration": "«吃饭了吗？» буквально значит «Ты поел?» — так показывают заботу. А другу проще сказать «最近怎么样？» — «Как ты последнее время?»",
+      "screenCaption": "最近怎么样？ = Как дела?",
+      "cards": [
+        {
+          "hanzi": "吃饭了吗？",
+          "pinyin": "chīfàn le ma?",
+          "meaning": "Ты уже поел?",
+          "pinyinSegments": [
+            {
+              "hanzi": "吃饭",
+              "pinyin": "chīfàn"
+            },
+            {
+              "hanzi": "了",
+              "pinyin": "le"
+            },
+            {
+              "hanzi": "吗",
+              "pinyin": "ma"
+            }
+          ]
+        },
+        {
+          "hanzi": "最近怎么样？",
+          "pinyin": "zuìjìn zěnmeyàng?",
+          "meaning": "Как ты последнее время?",
+          "pinyinSegments": [
+            {
+              "hanzi": "最近",
+              "pinyin": "zuìjìn"
+            },
+            {
+              "hanzi": "怎么样",
+              "pinyin": "zěnmeyàng"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "Ты поел",
+          "explains": "Объяснить тёплый смысл 吃饭了吗？.",
+          "visual": {
+            "title": "Забота вместо формальности",
+            "hanzi": "吃饭了吗？",
+            "pinyin": "chīfàn le ma?",
+            "meaning": "Ты поел?",
+            "choices": [
+              "Формально",
+              "С заботой"
+            ],
+            "selected": "С заботой"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "最近怎么样",
+          "explains": "Дать естественный вариант другу 最近怎么样？.",
+          "visual": {
+            "title": "Для друга",
+            "hanzi": "最近怎么样？",
+            "pinyin": "zuìjìn zěnmeyàng?",
+            "meaning": "Как дела?",
+            "choices": [
+              "你好吗？",
+              "最近怎么样？"
+            ],
+            "selected": "最近怎么样？"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Выбери для друга!",
+      "narration": "Проверка за секунду: встретил близкого друга — что звучит живее: «你好吗？» или «最近怎么样？»? Конечно, «最近怎么样？»!",
+      "screenCaption": "Другу: 最近怎么样？",
+      "cards": [
+        {
+          "hanzi": "你好吗？",
+          "pinyin": "nǐ hǎo ma?",
+          "meaning": "формально"
+        },
+        {
+          "hanzi": "最近怎么样？",
+          "pinyin": "zuìjìn zěnmeyàng?",
+          "meaning": "живое приветствие",
+          "pinyinSegments": [
+            {
+              "hanzi": "最近",
+              "pinyin": "zuìjìn"
+            },
+            {
+              "hanzi": "怎么样",
+              "pinyin": "zěnmeyàng"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "встретил близкого друга",
+          "explains": "Поставить выбор приветствия при встрече друга.",
+          "visual": {
+            "title": "Что сказать другу?",
+            "hanzi": "最近怎么样？",
+            "pinyin": "zuìjìn zěnmeyàng?",
+            "meaning": "живее для друга",
+            "choices": [
+              "你好吗？",
+              "最近怎么样？"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Конечно, «最近怎么样",
+          "explains": "Подтвердить живой вариант 最近怎么样？.",
+          "visual": {
+            "title": "Верный выбор!",
+            "hanzi": "最近怎么样？",
+            "pinyin": "zuìjìn zěnmeyàng?",
+            "meaning": "Как ты последнее время?",
+            "choices": [
+              "你好吗？",
+              "最近怎么样？"
+            ],
+            "selected": "最近怎么样？"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "nihao-ma-vs-chifan-20261228-ru-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "textbook-vs-reality",
+    "hypothesis": "Контраст учебника (你好吗？ — верно, но книжно) и живой речи друзей (吃饭了吗？ / 最近怎么样？) с мгновенной проверкой.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-21"
+  },
+  "audienceProblem": "Ученик говорит друзьям только книжное 你好吗？ и не понимает, почему китайцы спрашивают 吃饭了吗？.",
+  "learningOutcome": "Понимать 吃饭了吗？ и естественно здороваться с друзьями фразой 最近怎么样？.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Встреча с китайским другом",
+      "learnerGoal": "Поздороваться живо и естественно",
+      "obstacle": "В учебнике даётся только формальное 你好吗？"
+    },
+    "selectionReason": "Контраст учебника и живого общения друзей для discovery-формата textbook-vs-reality.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "слишком книжно"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "dragon",
+      "monkey"
+    ]
+  }
+}

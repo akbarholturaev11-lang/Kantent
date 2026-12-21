@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-hsk-and-speaking",
+  "language": "ru-RU",
+  "lessonTextHash": "297e79ff05d3e3dc41f6ec0fb5ccff05fb56e4e87d02c7375ddcfedb79582719",
+  "cover": {
+    "kicker": "Тест vs живой разговор",
+    "title": "ЕСТЬ HSK, А РЕЧЬ ГДЕ?",
+    "hanzi": [
+      "HSK",
+      "说 shuō"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "object",
+      "kind": "school"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Есть сертификат",
+        "mood": "blue",
+        "headline": "Есть HSK, а говорить можешь?",
+        "highlight": "говорить",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "school",
+          "label": "Сертификат HSK"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Многие готовятся",
+        "mood": "dark",
+        "headline": "Готовятся только к тестам",
+        "highlight": "тестам",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "choice",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": "B",
+          "focus": 1,
+          "pick": true
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "заучивают",
+        "mood": "night",
+        "headline": "Зубрят грамматику, берут балл",
+        "highlight": "балл",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "语",
+            "法",
+            "题",
+            "分"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "idle"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "в живом разговоре",
+        "mood": "red",
+        "headline": "А в разговоре теряются за 2 мин!",
+        "highlight": "теряются",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "dragon",
+              "slot": "staff",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "menu",
+            "cup"
+          ],
+          "marks": {
+            "customer": "?"
+          }
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "экзамен проверяет",
+        "mood": "warm",
+        "headline": "Экзамен — это узнавание",
+        "highlight": "узнавание",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "eye",
+          "label": "Узнать глазами"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "разговор требует",
+        "mood": "blue",
+        "headline": "А речь — собирать мысли вслух!",
+        "highlight": "вслух",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "Живая речь",
+          "icon": "speech",
+          "playing": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "без вариантов",
+        "mood": "red",
+        "headline": "Без готовых вариантов ответа!",
+        "highlight": "без вариантов",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "no",
+          "state": "crossed",
+          "label": "Нет кнопок A/B/C"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Чтобы не застрять",
+        "mood": "green",
+        "headline": "Соединяй оба навыка вместе!",
+        "highlight": "вместе",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "icon": "book",
+            "label": "Теория"
+          },
+          "right": {
+            "icon": "speech",
+            "label": "Речь"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "После тридцати",
+        "mood": "sky",
+        "headline": "30 минут по учебнику HSK",
+        "highlight": "30",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "notebook",
+            "clock"
+          ],
+          "char": "词",
+          "written": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "удели ещё",
+        "mood": "blue",
+        "headline": "Плюс 10 минут речи вслух!",
+        "highlight": "10",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "ok",
+          "label": "30 мин + 10 мин речи"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "ответь на пару",
+        "mood": "warm",
+        "headline": "Ответь на вопросы своими словами",
+        "highlight": "вопросов",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "left",
+              "cast": "dragon",
+              "mood": "talk",
+              "text": "今天忙吗？",
+              "sub": "Сегодня занят?"
+            },
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "proud",
+              "text": "有点忙！",
+              "sub": "Немного занят!"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "перескажи",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "Проверяй",
+        "mood": "green",
+        "headline": "Проверяй способность говорить сам!",
+        "highlight": "сам",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Тест + живая речь",
+          "value": 100,
+          "run": true,
+          "items": [
+            "HSK",
+            "说"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "brand-ending": [
+      {
+        "cue": "Поэтому я создал",
+        "mood": "blue",
+        "headline": "Учебный материал + живая практика",
+        "highlight": "практику",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "skill",
+          "state": "ok",
+          "label": "Учёба + практика"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "HSK AI: теория и речь вместе!",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "HSK",
+            "说"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  }
+}
