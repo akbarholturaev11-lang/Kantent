@@ -1,8 +1,9 @@
-import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";import {assertExpertSource,assertExpertEditorialReady,assertExpertBriefNarration} from "./expert-source.mjs";import {sourceHash} from "./content-attribution.mjs";import {createHash} from "node:crypto";
+import test from "node:test";import assert from "node:assert/strict";import {readFileSync,existsSync} from "node:fs";import {assertExpertSource,assertExpertEditorialReady,assertExpertBriefNarration} from "./expert-source.mjs";import {sourceHash} from "./content-attribution.mjs";import {createHash} from "node:crypto";import {assertLiveEventTrackReady} from "./live-event-render.mjs";
 const read=f=>JSON.parse(readFileSync(new URL("../content/"+f,import.meta.url),"utf8"));
 test("all ten actual localized editorial drafts preserve original brief identity and shared frames",()=>{
  const {items}=read("calendar.json").expertQueue,briefs=read("expert-videos-20261202.json").items;
- for(const row of items){const b=briefs.find(x=>x.id===row.id);if(b.editorialStatus==="topic-plan")continue;const ru=read("episodes/"+row.id+".json"),tg=read("locales/tg/episodes/"+row.id+".json"),art=read("lesson-art/"+row.id+".json");
+ const originals=items.filter(row=>row.order<=10);assert.equal(originals.length,10);
+ for(const row of originals){const b=briefs.find(x=>x.id===row.id);assert.notEqual(b.editorialStatus,"topic-plan");const ru=read("episodes/"+row.id+".json"),tg=read("locales/tg/episodes/"+row.id+".json"),art=read("lesson-art/"+row.id+".json");
  assertExpertSource(ru,row,b,"ru");assertExpertSource(tg,row,b,"tg",ru);
  assert.equal(ru.scenes[0].narration,b.ru.hook);assert.equal(tg.scenes[0].narration,b.tg.hook);
  for(const [l,e] of [["ru",ru],["tg",tg]])assert.equal(assertExpertBriefNarration(e,b[l]),true);
@@ -10,6 +11,34 @@ test("all ten actual localized editorial drafts preserve original brief identity
  assert.deepEqual(ru.scenes.flatMap(s=>s.expertShots.map(x=>x.assetPath)),tg.scenes.flatMap(s=>s.expertShots.map(x=>x.assetPath)));
  for(const e of [ru,tg]){assert.equal(assertExpertEditorialReady(e),true);assert.throws(()=>assertExpertEditorialReady({...e,title:"tampered"}));assert.equal(e.publishingStatus,"draft");}
  if(b.ru.brandClosing){assert.ok(ru.scenes.at(-1).narration.endsWith(b.ru.brandClosing));assert.ok(tg.scenes.at(-1).narration.endsWith(b.tg.brandClosing));}
+ }
+});
+test("extended Expert editorial sources require exact reviewed narration and current live-event visuals for active locales",async()=>{
+ const {items}=read("calendar.json").expertQueue,briefs=read("expert-videos-20261202.json").items;
+ const tgPolicy=read("weekly-autopilot.json").fourthFormat.prepareLanguages.tg;
+ assert.ok(tgPolicy.active===true||(tgPolicy.active===false&&tgPolicy.status==="paused"&&tgPolicy.reason));
+ for(const row of items.filter(row=>row.order>10)){
+  const b=briefs.find(x=>x.id===row.id);assert.ok(b);if(b.editorialStatus==="topic-plan")continue;
+  const ru=read("episodes/"+row.id+".json");
+  const tgPath="locales/tg/episodes/"+row.id+".json";
+  const tgExists=existsSync(new URL("../content/"+tgPath,import.meta.url));
+  if(!tgPolicy.active)assert.ok(!(row.reservation?.targets??[]).some(t=>t.language==="tg"),row.id+": paused TG must not have a reservation target");
+  if(tgPolicy.active)assert.ok(tgExists,row.id+": active TG needs localized source");
+  const sources=[["ru",ru],...(tgExists?[["tg",read(tgPath)]]:[])];
+  for(const [language,e] of sources){
+   assertExpertSource(e,row,b,language,ru);
+   assert.equal(e.scenes[0].narration,b[language].hook);
+   assert.equal(assertExpertBriefNarration(e,b[language]),true);
+   assert.equal(assertExpertEditorialReady(e),true);
+   assert.throws(()=>assertExpertEditorialReady({...e,title:"tampered"}));
+   assert.equal(e.publishingStatus,"draft");
+   if(b[language].brandClosing)assert.ok(e.scenes.at(-1).narration.endsWith(b[language].brandClosing));
+   // Live-event motion is the current production visual route for extended
+   // Expert sources; the exact narration-bound track is required, not fake legacy art.
+   const track=await assertLiveEventTrackReady(e);
+   assert.ok(track,row.id+": current visual track must not be disabled");
+   assert.ok(track.cover?.title&&Object.keys(track.scenes??{}).length,row.id+": authored cover and visual scenes required");
+  }
  }
 });
 test("editorial review is bound to exact source, never inferred from draft",()=>{

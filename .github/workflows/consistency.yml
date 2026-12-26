@@ -71,6 +71,8 @@ jobs:
           node --check scripts/storytelling-timing.mjs
           node scripts/storytelling-plan.mjs youdianr-vs-yidianr-price-20261111 > /tmp/adaptive-brief.json
           node scripts/storytelling-plan.mjs er-vs-liang-cafe-20261026 > /tmp/adaptive-storytelling.json
+      - name: Validate independent Professional RU daily continuity (read-only)
+        run: node --test scripts/professional-coverage.test.mjs scripts/expert-special-calendar.test.mjs
       - name: Validate active source references and config
         run: npm run check:consistency
       - name: Validate content experiments and the publication ledger
