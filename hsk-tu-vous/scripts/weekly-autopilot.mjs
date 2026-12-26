@@ -1,3 +1,4 @@
+import {professionalCoverage} from "./professional-coverage.mjs";
 /**
  * Weekly autopilot helper (owner rule 2026-11-17; policy content/weekly-autopilot.json,
  * runbook content/WORKFLOW.md#weekly-autopilot). Deterministic parts only; the
@@ -225,6 +226,7 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
     shouldUseWhisperStt({ locale: languagesConfig.languages?.[language]?.languageCode }) ? "whisper" : "gemini",
   ]));
   return { weekStart, weekEnd: dates[6], independentLanguages: true, stt: { ru: whisperAvailable ? "whisper" : "gemini", tg: "gemini", ...sttSummary }, days, ...(discoveryWeek?{discoveryWeek}:{}), ...(expert?{expert}:{} ), ...(fourthFormat?{fourthFormat}:{} ),
+    professionalCoverage:professionalCoverage({config:routeConfig.expertDuplicateDestinations,records:ledger,start:weekStart,now:now.valueOf()}),
     expertDuplicates:expertDuplicateProposals({records:ledger,config:routeConfig.expertDuplicateDestinations,now:now.valueOf()}) };
 }
 
@@ -345,6 +347,8 @@ function printPlan(plan) {
   console.log(fallback.fallbackEnabled && fallback.openRouterKey
     ? "Voice: Gemini first (TG / uncached CTA), OpenRouter fallback on quota (429) is configured."
     : "WARNING: OpenRouter voice fallback is NOT configured (HSK_AI_OPENROUTER_FALLBACK_ENABLED=true + OPENROUTER_API_KEY) — a Gemini quota stop will wait for the reset.");
+  const coverage=plan.professionalCoverage;
+  if(coverage){console.log(`Professional RU 18:00 Shanghai: ${coverage.covered}/${coverage.required} verified bookings`);for(const gap of coverage.gaps)console.log(`WARNING: Professional gap ${gap.date} ${gap.platform}: ${gap.reason}; resolve before buffer expires`);}
   for(const row of plan.expertDuplicates??[])console.log("Expert secondary "+row.platform+" "+row.contentId+" "+row.scheduledFor+" ("+row.delayHours+"h; "+row.stage+")");
   for(const row of plan.expert?.proposals??[])console.log("Expert proposal only (not authorized): "+row.date+" "+(row.contentId??row.stage));
   if(plan.fourthFormat){const f=plan.fourthFormat;console.log(`Fourth format (expert, ${f.approvalMode}): ${f.nextItemId??"none"} | RU ${f.ru.voiceStatus}/${f.ru.reviewStage??"unprepared"} live=${f.ru.liveEventAuthored?"✓":"missing"} cover=${f.ru.coverAuthored?"✓":"missing"} | TJ ${f.tg.paused?"paused":f.tg.voiceStatus}`);}
@@ -369,6 +373,14 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(new Date());
       const plan = weekPlan({ weekStart: opt("--week-start") ?? nextWeekStart(today) });
       if (args.includes("--json")) console.log(JSON.stringify(plan, null, 2)); else printPlan(plan);
+    } else if(command==="professional-coverage"){
+      const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai"}).format(new Date());
+      const start=opt("--start")??new Date(Date.parse(today+"T00:00:00Z")+86400000).toISOString().slice(0,10);
+      const routes=readJson(path.join(ROOT,"content","publication-destinations.json"));
+      const ledger=readJson(path.join(ROOT,"content","feedback","publications.json"));
+      const result=professionalCoverage({config:routes.expertDuplicateDestinations,records:ledger.records,start});
+      console.log(JSON.stringify(result,null,2));
+      if(result.gaps.length)process.exitCode=1;
     } else if (command === "repair-check") {
       const result = checkRepairBranch();
       console.log(JSON.stringify(result,null,2));
@@ -398,6 +410,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       const body = postJson({ date, language, platform });
       fs.writeFileSync(out, JSON.stringify(body, null, 1));
       console.log(`${out}: ${language}/${platform} ${body.scheduledFor}`);
-    } else throw Error("usage: plan [--week-start YYYY-MM-DD] [--json] | repair-check | expert-duplicates | expert-reservation <id> <date> <verified-evidence.json> | shared-approval-intent <date> <language> | post-json <date> <language> <platform> <out.json>");
+    } else throw Error("usage: plan [--week-start YYYY-MM-DD] [--json] | professional-coverage [--start YYYY-MM-DD] | repair-check | expert-duplicates | expert-reservation <id> <date> <verified-evidence.json> | shared-approval-intent <date> <language> | post-json <date> <language> <platform> <out.json>");
   } catch (error) { console.error(`AUTOPILOT: ${error.message}`); process.exitCode = 1; }
 }

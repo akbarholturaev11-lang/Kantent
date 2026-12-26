@@ -273,7 +273,7 @@
       "max": 36
     },
     "scheduleMode": "independent",
-    "preferredShanghaiTime": "16:00",
+    "preferredShanghaiTime": "18:00",
     "reservations": [
       {
         "episodeId": "expert-handwriting-priority",
