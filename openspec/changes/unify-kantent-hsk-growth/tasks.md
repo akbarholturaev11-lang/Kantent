@@ -49,12 +49,14 @@
 - [ ] 3.1 AI ikki mos to‘plamda egasining faol vaqti, savollar soni, kutish, token, ovoz, render, xato va sarfni avtomatik qayd etsin. Yetishmagan qiymatlar noma’lum qolsin.
 - [x] 3.2 Tabiiy tildagi topshiriqdan joriy material, til, versiya, so‘z va sahnani topish. “Bugun degan joyni o‘zgartir” sinovida egadan vaqt yoki fayl nomi talab qilinmasin.
 - [ ] 3.3 Haqiqiy hodisa, uning oldi va keyingi kadrlarini avtomatik ajratish. AI matn, ma’no, vaqt, kesilish va ovozdagi muammoni aniqlasin. Aniq bo‘lmagan tekshiruv o‘tgan deb belgilanmasin.
-- [ ] 3.4 Faqat o‘zgargan sahna, qo‘shni o‘tish, muqova yoki CTA’ni tuzatish. Avvalgi nusxa bilan solishtirish va yakuniy faylni qayta tekshirish. O‘zgarishlar tasdiqlangan nusxani buzmasin.
+- [x] 3.4 Faqat o‘zgargan sahna, qo‘shni o‘tish, muqova yoki CTA’ni tuzatish. Avvalgi nusxa bilan solishtirish va yakuniy faylni qayta tekshirish. O‘zgarishlar tasdiqlangan nusxani buzmasin.
 - [ ] 3.5 Bir xil so‘rov, faqat muqova o‘zgarishi, yangi shrift, vaqt, tasvir va buzilgan kesh misollarida takror ishlovni sanash. Mos ovoz, asosiy video va bir xil MP4 qayta ishlab chiqarilmasin.
 - [ ] 3.6 MCP faqat kerakli sahna, farq va sababni olsin. Holat o‘zgarmasa model chaqirilmasin. Bir xil xatoda pullik takror to‘xtasin.
 - [x] 3.7 Oddiy ruxsatli haftani bitta topshiriq bilan yuborishsiz sinash. Bir til uzilishi, qayta boshlash, egasining pauzasi va ikki marta bir xil topshiriq holatlarini tekshirish.
 
 **Kantent `87f485cc34d4`** · Haqiqiy UZ yozuvida «bugun» 1,20 va 18,94 soniyada uchraydi. `takeaway` aniq bo‘lganda MCP va CLI 568-kadrni tanladi. 487–489 va 567–569 kadrlar ikkita o‘lchamda olindi. Navbatdagi tekshiruv avvalgi xeshli fayllardan foydalandi. Toza muhitda 1 004/1 004. 21 ta nazorat paketida pauza, davom va takror sinovida jo‘natish 0. Faol vaqt, real token, mazmun va tabiiylik to‘liq tasdiqlanmagan.
+
+**Chegaralangan tahrir · `a38a4bdd9ed4`** · `expert-spaced-review/uz` misolida ikki bog‘liq voqea va chiqish o‘tishi alohida chizildi. Asl videodan boshqa kadrlar olindi. Yakuniy H.264, AAC, BT.709 va kadr soni FFprobe orqali, ovoz oqimi xesh orqali tekshirildi. Bu faqat ko‘rik nusxasi.
 
 **Chiqish sharti.** Odatiy ishda texnik savol 0, qo‘lda fayl qidirish 0. Bir xil kirishda takror generatsiya 0. AI faqat natija yoki hal qilinishi zarur to‘siqni qaytaradi.
 
@@ -62,11 +64,13 @@
 
 **Kantent · P1 · [Animatsiya](specs/explanatory-motion/spec.md) · [D4](design.md) · [E6](evidence.md)**
 
-- [ ] 4.1 `explainer-video` dan kerakli harakat, matn kesilishi va to‘qnashuv usullarini tanlash. Litsenziya, manba versiyasi va tashqi so‘rovlarni tekshirish. Joriy Remotion sahnalarida mavjud imkoniyatni avval ishlatish.
-- [ ] 4.2 `expert-spaced-review/uz` ning saqlangan xeshi va so‘z vaqtlarini solishtirish. Alohida ko‘rikda mavjud variant va taqvim hamda tarjimasi yopiladigan karta variantini ayni ovoz bilan tayyorlash.
+- [x] 4.1 `explainer-video` dan kerakli harakat, matn kesilishi va to‘qnashuv usullarini tanlash. Litsenziya, manba versiyasi va tashqi so‘rovlarni tekshirish. Joriy Remotion sahnalarida mavjud imkoniyatni avval ishlatish.
+- [x] 4.2 `expert-spaced-review/uz` ning saqlangan xeshi va so‘z vaqtlarini solishtirish. Alohida ko‘rikda mavjud variant va taqvim hamda tarjimasi yopiladigan karta variantini ayni ovoz bilan tayyorlash.
 - [ ] 4.3 Har muhim so‘zdan oldin, ayni va keyingi kadrni tekshirish. 9:16 matni, xavfsiz maydon, ertaroq ochilgan javob, takror hodisa, til va o‘tishlarni inson ko‘rigi bilan baholash.
 - [ ] 4.4 RU, TJ va UZ uchun faol formatlarda mos namunalar olish. Ovoz yo‘li, miks, cho‘qqi va tabiiylikni telefonda va quloqchinda tekshirish. Ovoz balandligini til bo‘yicha ko‘r-ko‘rona o‘zgartirmaslik.
 - [ ] 4.5 [A sinovi](measurement.md) orqali mustaqil eslash, xato, tahrir va render vaqtini solishtirish. Foyda yetarli bo‘lsa yo‘nalish va pinyinni yopish namunalari, so‘ng ruxsatli mahsulot namoyishini sinash.
+
+**Kantent `a38a4bdd9ed4`** · `explainer-video` ning `e01d8419` nusxasida MIT tekshirildi. Yangi paket, ovoz yoki tashqi xizmat ishlatilmadi. `node scripts/ai-recall.mjs` ayni so‘z va voqealardan 488, 568, 586, 605, 626, 704 va 773-kadrlarni topdi. 1 037 kadrli faylning 325 kadri uchun Remotion ishladi. Audio paketlari aynan teng, ikkala variantning 31 nuqtasida to‘liq va telefon o‘lchamli kadrlar olindi. Qayta chaqiriq tayyor faylni ishlatdi. 1 016/1 016 test. Inson ko‘rigi, qurilmada eshitish va mustaqil eslash sinovisiz asl variant saqlanadi.
 
 **Chiqish sharti.** Yangi ovoz 0, muhim ma’no yoki vaqt xatosi 0. Tushunish bo‘yicha dalil bo‘lmasa asl montaj saqlanadi. Sinov versiyasi avtomatik e’lon qilinmaydi.
 
