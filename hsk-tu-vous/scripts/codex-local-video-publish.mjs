@@ -545,8 +545,9 @@ export async function reconcileLocalPublication(opts,{log=console.log}={}) {
   }
 }
 
+import {assertActive} from "./ai-operations.mjs";
 export async function runLocalPublication(opts,{log=console.log}={}) {
-  assertPublicationRunning(PROJECT_ROOT);
+  assertPublicationRunning(PROJECT_ROOT); assertActive(PROJECT_ROOT,opts.language);
   await assertCurrentMainCode();
   const data = await verifyLocalPackage(opts);
   const requestId = safeRequestId(randomBytes(12).toString("hex"));
@@ -630,7 +631,7 @@ export async function runLocalPublication(opts,{log=console.log}={}) {
     if (sha256(data.videoBytes) !== data.videoSha256)
       throw Error("Local MP4 changed after review; stop before upload.");
 
-    assertPublicationRunning(PROJECT_ROOT);
+    assertPublicationRunning(PROJECT_ROOT); assertActive(PROJECT_ROOT,opts.language);
     const uploaded = await fetch(ticket.uploadUrl, {
       method: "PUT", headers: { "Content-Type": "video/mp4" },
       body: data.videoBytes, signal: AbortSignal.timeout(10 * 60 * 1000),
@@ -656,11 +657,11 @@ export async function runLocalPublication(opts,{log=console.log}={}) {
     const publishInputs = {
       ...inputs, phase: "publish", ticket_run_id: preparedRun.runId,
     };
-    assertPublicationRunning(PROJECT_ROOT);
+    assertPublicationRunning(PROJECT_ROOT); assertActive(PROJECT_ROOT,opts.language);
     // All formats: persist uncertainty BEFORE sending a non-idempotent dispatch.
     postDispatched=true;state.status="post-dispatched-needs-reconciliation";state.publishDispatchedAt=new Date().toISOString();
     await writeLocalState(localStatePath,state);
-    try { assertPublicationRunning(PROJECT_ROOT); }
+    try { assertPublicationRunning(PROJECT_ROOT); assertActive(PROJECT_ROOT,opts.language); }
     catch (error) { if(error instanceof PublicationPaused)postDispatched=false;throw error; }
     gh(["workflow", "run", WORKFLOW, "--repo", REPOSITORY, "--ref", "main", ...dispatchFields(publishInputs)]);
     postDispatched = true;

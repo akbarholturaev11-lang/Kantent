@@ -1,0 +1,124 @@
+# Ijro navbati
+
+[Asosiy reja](proposal.md) · [Qarorlar](design.md) · [Dalillar](evidence.md) · [O‘lchovlar](measurement.md)
+
+**Ijro AI zimmasida.** Egasi bitta topshiriq beradi. AI navbatdagi ochiq bandlarni o‘zi tanlaydi, oldingi dalilni tekshiradi, bajaradi va sinaydi. Vazifalar ro‘yxatini egasi yuritmaydi. AI shu band yoniga repozitoriy, commit, sinov va natijani qayd etadi. Bir bosqichdan keyingisiga o‘tish uchun odatiy tasdiq so‘ralmaydi. Amaldagi maxsus ruxsat talabi saqlanadi.
+
+**Ketma-ketlik.** Avval 1–2, so‘ng 3–4 va 5. 6 va 7 alohida ishlaydi. 8 mahsulotlar natijalaridan foydalanadi. 9 da bulut zarurati baholanadi. Faqat dalili yetarli bandlar yopiladi.
+
+## 1. Holatni qayta tekshirish
+
+**Kantent · P0 · [AI boshqaruvi](specs/ai-control/spec.md) va [nashr talablari](specs/publication-reliability/spec.md) · [E1–E2](evidence.md)**
+
+- [ ] 1.1 Uch loyihaning joriy asosiy commitlari, ochiq PR va rejalarini solishtirish. Eski dalildan so‘ng tuzatilgan ishlarni ajratish. Mahalliy tugallanmagan o‘zgarishlarni saqlash.
+- [ ] 1.2 Mavjud suhbat va MCP orqali maqsad, amal, doira, ruxsat, xarajat chegarasi va to‘xtash shartini ajratish. “Haftani tayyorla”, “Faqat tahlil qil”, “SHOP’ni tekshir”, “UZ’ni to‘xtat” va “Davom et” topshiriqlarini sinash.
+- [ ] 1.3 Ish holatini saqlash, qayta chaqiriqni tanish, eskirgan bajaruvchini to‘xtatish va uzilishdan tiklashni tekshirish. Tashqi matn orqali topshiriqni o‘zgartirishni rad etish.
+- [ ] 1.4 Zernio’dan faqat o‘qish orqali ulanishlar va joriy hafta rejasini yangilash. Tarixiy yozuvlar va haftalik rejani vaqt chegarasi bilan ajratish. Boshqa haftada eski sonlarni majburan qo‘llamaslik.
+- [ ] 1.5 Egaga faqat muammoli akkaunt, ta’sirlangan postlar soni va keyingi amalni ko‘rsatish. Egasi Meta orqali qayta ulangach holatni tekshirish. Ta’sirlangan ulanishlar va reja bo‘yicha yangi natijani qayd qilish.
+- [ ] 1.6 Allaqachon yangilangan TikTok yozuvini qayta yozmaslik. Qolganlarini provayderdagi asl ID bilan tekshirish. Ruxsatli Feedback yo‘lida reyestrni moslashtirish. Noma’lum va xato holatdagi yozuvlarni qayta yubormaslik.
+- [ ] 1.7 Ulanish yo‘q, reja o‘zgargan, so‘rovdan keyin aloqa uzilgan, ikki marta ishga tushgan va allaqachon e’lon qilingan holatlar bilan takrorlanishga qarshi sinov o‘tkazish.
+
+**Chiqish sharti.** Har bir tekshirilgan postning aniq holati yoki ochiq sababi bor. Yangi dublikat 0. Ulanish tiklanmagan joyda yuborish yopiq.
+
+## 2. Tayyorlash va nashr ishonchliligi
+
+**Kantent · P0 · [Nashr](specs/publication-reliability/spec.md) va [ko‘rik](specs/content-review/spec.md) · [E2, E3, E7](evidence.md)**
+
+- [ ] 2.1 27-dekabrda qolgan ikki xatoni joriy kodda qayta tekshirish. `content-schedule.test.mjs` uchun tarixiy misolni yangi matn qoidasidan ajratish. Hozirgi takror so‘zni rad etadigan salbiy testni saqlash.
+- [ ] 2.2 #129 da qo‘shilgan Expert testlari va `professional-coverage` tekshiruvini qayta ishlatish. Ikkala mustaqil akkauntning 7 kunlik qamrovida faqat haqiqiy bo‘shliqni ajratish. Faol tilda yetishmagan fayl xato bo‘lsin, pauzadagi tilda sun’iy nusxa talab qilinmasin.
+- [ ] 2.3 `codex-soundkit-test.test.mjs` da haqiqiy tayyor RU manbasini tekshirish. Rad etishni alohida tayyor bo‘lmagan misolda sinash. Boshlanish, yakun va mos kelmaydigan sahnalar sukuti saqlansin.
+- [ ] 2.4 Rejalashtiruvchi va terminalning alohida muhitlarida Whisper dasturi, model va o‘qish imkonini yangi TTS’dan oldin tekshirish. Model yo‘q va saqlangan ovoz bor holatlarda yangi provayder chaqiruvi 0 bo‘lsin.
+- [ ] 2.5 15 tafovutni `cast`, matn, vaqt va audio xeshiga ajratish. Tarixiy nusxalarni o‘zgarishsiz saqlash. Yangi paket uchun CLI, MCP va sahna hisobida aynan bir manbani ishlatish hamda buzilganini rad etish.
+- [ ] 2.6 `weekly-autopilot.json#fourthFormat`, oxirgi egasi qarori, `AGENTS.md`, `WORKFLOW.md`, `publication-batch` va `expert-publication` ni yo‘l kesimida solishtirish. Aniq vakolatga asoslanib ziddiyatni birgalikda tuzatish. Noaniq joyda egasiga faqat bitta aniq qarorni chiqarish.
+- [ ] 2.7 Expert bandlovini til kesimiga ajratish. Eski bitta sana, aniq reyestr va yangi til sanalarini saqlaydigan o‘tish tartibini sinash. Eski yozuvchi, ikki parallel urinish, akkaunt to‘qnashuvi, vaqt zonasi va pauza sinovlarini qo‘shish.
+- [ ] 2.8 To‘rtta ushlangan UZ Expert uchun yangilangan navbatni yubormasdan hisoblash. Band tarix saqlanishini, yangi reja mosligini, mustaqil Professional RU va bog‘liq takroriy nashr yo‘llari aralashmasligini tekshirish.
+- [ ] 2.9 [E7](evidence.md) dagi barcha Kantent tekshiruvlarini toza muhitda qaytarish. Oldingi xatolarni yashirmaslik, aniq yangi commit CI natijasini qayd etish.
+
+**Chiqish sharti.** Testlar yashirilmagan va yashil, noma’lum huquq bilan yuborish 0, tasdiqlangan media xeshlari o‘zgarmagan. Quyidagi ko‘rik ishlari faqat o‘qish rejimida oldinroq sinab ko‘rilishi mumkin.
+
+## 3. AI orqali montaj va avtomatik nazorat
+
+**Kantent · P1 · [Ko‘rik](specs/content-review/spec.md) va [tejamkorlik](specs/production-efficiency/spec.md) · [D2–D3](design.md)**
+
+- [ ] 3.1 AI ikki mos to‘plamda egasining faol vaqti, savollar soni, kutish, token, ovoz, render, xato va sarfni avtomatik qayd etsin. Yetishmagan qiymatlar noma’lum qolsin.
+- [ ] 3.2 Tabiiy tildagi topshiriqdan joriy material, til, versiya, so‘z va sahnani topish. “Bugun degan joyni o‘zgartir” sinovida egadan vaqt yoki fayl nomi talab qilinmasin.
+- [ ] 3.3 Haqiqiy hodisa, uning oldi va keyingi kadrlarini avtomatik ajratish. AI matn, ma’no, vaqt, kesilish va ovozdagi muammoni aniqlasin. Aniq bo‘lmagan tekshiruv o‘tgan deb belgilanmasin.
+- [ ] 3.4 Faqat o‘zgargan sahna, qo‘shni o‘tish, muqova yoki CTA’ni tuzatish. Avvalgi nusxa bilan solishtirish va yakuniy faylni qayta tekshirish. O‘zgarishlar tasdiqlangan nusxani buzmasin.
+- [ ] 3.5 Bir xil so‘rov, faqat muqova o‘zgarishi, yangi shrift, vaqt, tasvir va buzilgan kesh misollarida takror ishlovni sanash. Mos ovoz, asosiy video va bir xil MP4 qayta ishlab chiqarilmasin.
+- [ ] 3.6 MCP faqat kerakli sahna, farq va sababni olsin. Holat o‘zgarmasa model chaqirilmasin. Bir xil xatoda pullik takror to‘xtasin.
+- [ ] 3.7 Oddiy ruxsatli haftani bitta topshiriq bilan yuborishsiz sinash. Bir til uzilishi, qayta boshlash, egasining pauzasi va ikki marta bir xil topshiriq holatlarini tekshirish.
+
+**Chiqish sharti.** Odatiy ishda texnik savol 0, qo‘lda fayl qidirish 0. Bir xil kirishda takror generatsiya 0. AI faqat natija yoki hal qilinishi zarur to‘siqni qaytaradi.
+
+## 4. Tushuntiruvchi animatsiya va ovoz
+
+**Kantent · P1 · [Animatsiya](specs/explanatory-motion/spec.md) · [D4](design.md) · [E6](evidence.md)**
+
+- [ ] 4.1 `explainer-video` dan kerakli harakat, matn kesilishi va to‘qnashuv usullarini tanlash. Litsenziya, manba versiyasi va tashqi so‘rovlarni tekshirish. Joriy Remotion sahnalarida mavjud imkoniyatni avval ishlatish.
+- [ ] 4.2 `expert-spaced-review/uz` ning saqlangan xeshi va so‘z vaqtlarini solishtirish. Alohida ko‘rikda mavjud variant va taqvim hamda tarjimasi yopiladigan karta variantini ayni ovoz bilan tayyorlash.
+- [ ] 4.3 Har muhim so‘zdan oldin, ayni va keyingi kadrni tekshirish. 9:16 matni, xavfsiz maydon, ertaroq ochilgan javob, takror hodisa, til va o‘tishlarni inson ko‘rigi bilan baholash.
+- [ ] 4.4 RU, TJ va UZ uchun faol formatlarda mos namunalar olish. Ovoz yo‘li, miks, cho‘qqi va tabiiylikni telefonda va quloqchinda tekshirish. Ovoz balandligini til bo‘yicha ko‘r-ko‘rona o‘zgartirmaslik.
+- [ ] 4.5 [A sinovi](measurement.md) orqali mustaqil eslash, xato, tahrir va render vaqtini solishtirish. Foyda yetarli bo‘lsa yo‘nalish va pinyinni yopish namunalari, so‘ng ruxsatli mahsulot namoyishini sinash.
+
+**Chiqish sharti.** Yangi ovoz 0, muhim ma’no yoki vaqt xatosi 0. Tushunish bo‘yicha dalil bo‘lmasa asl montaj saqlanadi. Sinov versiyasi avtomatik e’lon qilinmaydi.
+
+## 5. Bir mavzudan natijagacha
+
+**Kantent + SHOP + HSK AI · P1 · [Bog‘lanish](specs/campaign-attribution/spec.md) · [D6](design.md)**
+
+- [ ] 5.1 Mavjud `contentIdentity`, post ID, material reviziyasi, havola va kampaniya orasidagi munosabatlarni misollar bilan hujjatlashtirish. Versiyalangan kichik, shaxssiz jamlanma sxemasi va rad etiladigan maydonlar ro‘yxatini tuzish.
+- [ ] 5.2 Bitta nazorat kampaniyasida yagona post, umumiy profil, ikki akkauntdagi bir MP4, yo‘qolgan belgi, qarama-qarshi havola va takror hodisani sinash. Har birida kutilgan aniqlik darajasini tasdiqlash.
+- [ ] 5.3 Har yangi davrdagi noma’lum natijalarni faqat autentik reyestr yoki provayder dalili bilan bog‘lash mumkinligini tekshirish. Xom tarix o‘zgarmasin. Yangi va tarixiy qamrov alohida bo‘lsin.
+- [ ] 5.4 Bir mahsulot vaqtincha javob bermagan, jamlanma kechikkan, maxraj nol va maxfiy maydon yuborilgan holatlarni sinash. Keraksiz ma’lumotni jurnalga yozmaslik.
+
+**Chiqish sharti.** Yangi tasdiqlangan nashrlarda manba bog‘lanishi 100%. Dalilsiz savdo yoki foydalanuvchini aniq videoga yozish 0. Har bir mahsulot o‘zida ma’lumot egasi bo‘lib qoladi.
+
+## 6. HSK AI SHOP savdo yo‘li
+
+**SHOP · P1 · [Savdo talablari](specs/commerce-outcomes/spec.md) · [E5](evidence.md)**
+
+- [ ] 6.1 `hsk-ai-shop-discovery` rejasida mavjud marketing, havola, buyurtma va tahlil vazifalarini joriy kod bilan solishtirish. Tegishli vazifa identifikatorlarini shu bandlarga bog‘lash. Tashqi savdo ma’lumoti qayerda uzilishini ko‘rsatish.
+- [ ] 6.2 Har ruxsatli reviziya uchun `publicLinkId` yoki nashr orqali o‘zgarmas bog‘lanishni sinash. Amaldagi URL ro‘yxati saqlansin. Bir materialning bir vaqtning o‘zida chiqqan A va B nusxalarini ajratish.
+- [ ] 6.3 Sinov bazasida tashrif → mahsulot → so‘rov → taklif → to‘lov → tasdiqlangan savdo → yetkazish → qaytarish bo‘yicha real yozuvchi va tasdiqlovchi manbalarni topish. Faqat isbotlangan uzilishlarga hodisa qo‘shish. Egaga tegishli yozish yo‘li ommaga ochilmasin.
+- [ ] 6.4 `analytics/events.ts` va `reports/experiments.ts` hisobini bitta tekshirilgan misollar to‘plamida solishtirish. Mahalliy, agentlik, qaytgan asosiy pul, qisman qaytgan xizmat haqi, kechikish, dublikat, yo‘q xarajat va manfiy marjani tekshirish.
+- [ ] 6.5 AI mavjud SHOP xizmatidan reviziya, so‘rov, savdo, qaytarish, xarajat va marjani olib qisqa xulosa chiqarsin. Mijoz va admin sahifalari o‘zgarmasin. Nashr oldidan qoldiq, narx, media huquqi, kanal va ruxsatlarni qayta tekshirish.
+- [ ] 6.6 [E7](evidence.md) dagi 19 ta sinov qamrovini hamda yangi integratsiya va parallel ish sinovlarini bajarish. Operator ishni olgach eskirgan agent natijasi qayta yuborilmasin. Ruxsatli haqiqiy dalil bo‘lmasa jonli savdo tasdiqlanmagan deb yozish.
+
+**Chiqish sharti.** Nazorat buyurtmasi bir marta va faqat to‘g‘ri reviziyada hisoblangan. Summa, agentlik haqi, qaytarish va xarajat bo‘yicha mustaqil hisob mos. Buyurtmaga yoki pulga yangi huquq berilmagan.
+
+## 7. HSK AI ta’lim yo‘li
+
+**HSK AI · P1 · [Ta’lim talablari](specs/learning-outcomes/spec.md) · [E5](evidence.md)**
+
+- [ ] 7.1 [D6](design.md) dagi sayt, PWA, Android, qaytish va obuna OpenSpec ishlarining qaysi qismi joriy kodda borligini tekshirish. Eski sayt sanog‘i, yangi kampaniya jamlanmasi va haqiqiy foydalanuvchini ajratish.
+- [ ] 7.2 24 qisqa manzilni GET va HEAD bilan, shuningdek takror, yaroqsiz va tashqi manzilga burish urinishlari bilan sinash. Til, profil guruhi, xavfsiz kampaniya va material belgisi saqlansin. Profil almashinuvi alohida chiqarish qarori bo‘lib qolsin.
+- [ ] 7.3 HSK AI ichida yo‘lni PWA, Telegram va Android bo‘yicha sinov hisoblarida tekshirish. Login bekor qilinganida, hisob almashganida yoki ilovaga o‘tishda aloqa yo‘qolganda ishonchsiz natija aniq postga yozilmasin.
+- [ ] 7.4 Mavjud birinchi dars, test, qaytish va Pro hodisalarini manba darajasi bilan jamlash. Trial, chek surati, rad etish, takror tasdiq, yangilash va turli qurilmalar uchun alohida tekshirish.
+- [ ] 7.5 SHOP bilan mavjud ko‘prikdagi yopiq holat, TJ hududi, eskirgan katalog, takror tavsiya cheklovi va faqat SHOP orqali kirishni tekshirish. Ta’lim huquqi va mijoz hisobi mustaqil qolsin.
+- [ ] 7.6 [E7](evidence.md) dagi 96 ta sinov qamrovini, yangi hodisalarni va vaqtinchalik PostgreSQL’da parallel so‘rovlarni tekshirish. Real qurilma, server va haqiqiy to‘lov uchun dalil bo‘lmasa ularni ochiq qoldirish.
+
+**Chiqish sharti.** Bitta mos kirishdan birinchi darsgacha nazorat yo‘li isbotlangan. Takror to‘lov hisoblanmaydi. To‘liq kuzatilmagan davr, noma’lum manba va sinov obunasi o‘z holatida ko‘rinadi.
+
+## 8. O‘sish sinovlari va haftalik qaror
+
+**Kantent + mahsulotlar · P2 · [O‘sish talablari](specs/growth-experiments/spec.md) · [B–E sinovlari](measurement.md)**
+
+- [ ] 8.1 To‘rtta formatning asosiy o‘lchovini joriy sozlamadan olish. Ayniqsa serial obunasi va reklama qamrovining nima sababdan yetishmasligini har tarmoqda tekshirish. Mavjud bo‘lmagan qiymatni nol bilan almashtirmaslik.
+- [ ] 8.2 Mavjud Feedback va support jamlanmasidan bitta tilga tegishli takror savolni tanlash. Ssenariy taklifi bilan bog‘lash. Xom xabarlar, yangi DM va takror javob qo‘shmaslik.
+- [ ] 8.3 Birinchi sinovga bitta akkauntdagi Expert mavzusini tanlash. Keyin dars, serial, reklama va SHOP sinovlarini alohida guruhda o‘tkazish. Har birida bitta o‘zgaruvchi, o‘lchov, muddat va to‘xtash sababini oldindan yozish.
+- [ ] 8.4 Mavjud hafta taqsimotini saqlash. Haqiqiy 24 soat, 7 kun, umumiy jamlanma va Discovery signallarini alohida ko‘rsatish. Kam namuna, turli akkaunt, serial qismi yoki davrda g‘olibni rad etish.
+- [ ] 8.5 Mavjud dushanba hisobotiga uzilishlar, format natijasi, birinchi dars, qaytish, Pro, SHOP marjasi, vaqt, token va keyingi bitta tavsiyani qo‘shish. Majburiy dalil yetishmagan joyda faol variant almashmasin.
+
+**Chiqish sharti.** Egasi qaysi omilni sinash, davom ettirish yoki to‘xtatishni dalili bilan ko‘radi. Noaniq auditoriya va daromad o‘sishi va’da qilinmaydi.
+
+## 9. Fondagi ishlar va yakuniy qabul
+
+**Kantent · P2 · [Tejamkorlik](specs/production-efficiency/spec.md) · [D7](design.md)**
+
+- [ ] 9.1 AI mavjud ishga tushiruvchi va kompyuter o‘chiq paytdagi uzilishlarni tahlil qilsin. Bulutda faqat yengil tekshiruv foyda berishini o‘lchasin. Hisobning amaldagi bepul limiti va boshqa loyihalar sarfini hisobga olsin.
+- [ ] 9.2 Bulut foydali bo‘lsa ruxsatli kichik sinovda faqat o‘zgargan holatni tekshirish. Aks holda mavjud mahalliy jarayonda ortiqcha chaqiruvlar yo‘qligini isbotlash. Tanlangan usulni dalil bilan qayd etish.
+- [ ] 9.3 Aloqa uzilishi, takroriy signal, ruxsatsiz so‘rov va limit tugashini sinash. Asl media va shaxsiy ma’lumotlar chiqmasin. Hisoblash va nashr takrorlanmasin.
+- [ ] 9.4 “Haftani tayyorla”, “Nima foyda berdi?”, “To‘xtat” va “Davom et” bo‘yicha yakuniy sinov. Egadan ortiqcha harakat, bir xil xabar yoki tashqi xizmatga ikkinchi yozish talab qilinmasin.
+- [ ] 9.5 Uch loyiha bo‘yicha commit, test, sifat, egasining vaqti, token va biznes dalillarini AI jamlasin. Egaga uch satrgacha xulosa, ichki dalillarda to‘liq natija qolsin. Zarur dalil kelmaguncha band yopilmasin.
+
+**Chiqish sharti.** Mavjud suhbatning o‘zi yetarli. Mahalliy tiklanish ishlaydi. Bulut faqat foyda, kirish nazorati va budjet tasdiqlanganda yoqiladi.

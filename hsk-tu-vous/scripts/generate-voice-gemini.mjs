@@ -1817,6 +1817,8 @@ if (
     "--resume must name a timestamped folder under this episode's gemini-production directory.",
   );
 }
+import {assertActive} from "./ai-operations.mjs";
+assertActive(PROJECT_ROOT,activeLanguage());
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(EPISODE_ID);
 assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(EPISODE_ID),id:EPISODE_ID,language:activeLanguage(),platform:PLATFORM??null});

@@ -1,10 +1,19 @@
 # WORK_CONTEXT.md — Kantent engineering continuation
 
-**Active handoff updated:** 2026-12-14. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
+**Active handoff updated** 2026-12-27. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
 
 This is the **one persistent task/handoff context file**. Update this file as part of each meaningful agent work session. It records progress and evidence, *not* a second source of production policy. Canonical sources: [root AGENTS](../../../AGENTS.md), [project AGENTS](../../AGENTS.md), [AI_RULES](../../AI_RULES.md), [WORKFLOW](../../content/WORKFLOW.md), [CURRENT_TASKS](CURRENT_TASKS.md), [full V1–V7 audit](KANTENT_FULL_TECHNICAL_AUDIT_V5_2026-11-05.md).
 
 ## Active experience — read first
+
+### EXP-021 — Chat-driven AI operations plan (2026-12-27)
+
+- Symptom: Local publication state can lag the provider. The owner wants one instruction, no additional interface, no repeated decisions and short results. Some prepared UZ Expert copies have no slot. Saved cue sources differ from current cast metadata in 15 of 35 base copies.
+- Cause: A shared Expert date obstructs per-language scheduling. The 15 saved timelines lack the current cast list. Other compared timing fields and audio hashes matched. A historical headline violates the current distinct-text guard. A SoundKit rejection test assumes a now-ready RU draft will fail.
+- Remedy: Follow the [single OpenSpec proposal](../../../openspec/changes/unify-kantent-hsk-growth/proposal.md) and [AI execution queue](../../../openspec/changes/unify-kantent-hsk-growth/tasks.md). Reuse existing MCP tools and scheduled jobs. Verify state before action, preserve media and stop only the affected operation when approval or provider state is unresolved.
+- Evidence: Kantent 8de9e408, Node 22, 990/992 passed. The previous bilingual Expert test failure is resolved in #129. The Professional RU check found 14/14 booked for Dec 28 to Jan 3. See [dated evidence](../../../openspec/changes/unify-kantent-hsk-growth/evidence.md) for scope, remaining failures and unverified outcomes.
+- Prevention: Test independent Professional coverage separately from duplicate dispatch. Recheck the original provider ID before retrying. Compare all cue fields, verify the scheduled Whisper environment and retain current approval boundaries. Retain failing and passing fixtures independently.
+- Status: Implementation in progress. Local Node 22 clean-environment suite passed 999 tests including two former failures. See the OpenSpec tasks for scope and remaining gates. No publication, paid generation or production activation.
 
 ### EXP-020 — website-first static-news handoff (2026-12-10)
 

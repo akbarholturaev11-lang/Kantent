@@ -71,7 +71,7 @@ test('weekly reserve never becomes an 8-day rolling plan between runs',()=>{
   assert.throws(()=>auditPlanningBuffer(c,{today:'2026-11-22'}),/exactly 7/);
 });
 
-test('Nov 21–22 transition serial is truly ready in RU/TG and has drawable distinct action scenes',()=>{
+test('Nov 21–22 historical sequence preserves both parts and fails the current duplicate-headline guard',()=>{
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
   const c=JSON.parse(fs.readFileSync(path.join(root,'content/calendar.json'),'utf8'));
   const dates=['2026-11-21','2026-11-22'];
@@ -84,12 +84,19 @@ test('Nov 21–22 transition serial is truly ready in RU/TG and has drawable dis
   assert.deepEqual(validateScheduledContent(c),[]);
   for(const item of parts){
     const ready=inspectDraftReadiness(root,item);
-    assert.equal(ready.ready,true,JSON.stringify({date:item.date,readiness:ready}));
-    assert.equal(ready.languages.ru?.ready,true);
+    const historicalRepeat=item.date==="2026-11-22";
+    assert.equal(ready.ready,!historicalRepeat,JSON.stringify(ready));
+    assert.equal(ready.languages.ru?.ready,!historicalRepeat);
+    if(historicalRepeat)assert.match(ready.languages.ru.reason,/structure-action-2: headline repeats the spoken word "слева"/);
     assert.equal(ready.languages.tg?.ready,true);
     for(const prefix of ['content/','content/locales/tg/']){
       const episode=JSON.parse(fs.readFileSync(path.join(root,prefix,item.episodeFile),'utf8'));
       assert.equal(episode.scenes.length,4);
+      if(historicalRepeat&&prefix==="content/"){
+        assert.throws(()=>validateActionLesson(episode,{requireVisibleChange:true}),/headline repeats the spoken word "слева"/);
+        // Validate the remaining layout rules in memory, never change the archived script.
+        episode.scenes.flatMap(s=>s.motionBeats).find(b=>b.id==="structure-action-2").visual.title="Место назначения";
+      }
       const validation=validateActionLesson(episode,{requireVisibleChange:true});
       assert.equal(validation.actionCount,8);
       assert.ok(!episode.cta && episode.scenes.every(s=>s.kind!=='cta'));

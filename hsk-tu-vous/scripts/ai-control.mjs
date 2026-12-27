@@ -1,0 +1,70 @@
+import path from "node:path";
+import {fileURLToPath,pathToFileURL} from "node:url";
+import {commandIntent,current,setPause,claim,checkpoint,reconcileWeek} from "./ai-operations.mjs";
+import {readJson} from "./publication-control.mjs";
+import {weekPlan,nextWeekStart} from "./weekly-autopilot.mjs";
+import {dateInTimezone} from "./self-improvement-check.mjs";
+import {analyzeObservations,loadObservations} from "./feedback-analyzer.mjs";
+
+const ROOT=fileURLToPath(new URL("../",import.meta.url));
+const content=(root,name)=>readJson(path.join(root,"content",name+".json"));
+export function nextWeek(root,now){
+  return nextWeekStart(dateInTimezone(now,content(root,"calendar").timezone));
+}
+
+export async function control(root,input,{now=new Date(),plan=weekPlan}={}){
+  const intent=commandIntent(input);
+  if(["pause","resume"].includes(intent.action))return setPause(root,intent);
+  const state=current(root);
+  if(intent.action==="status")return {...intent,paused:state.paused,
+    checked:Object.values(state.jobs).filter(j=>j.status==="done").length,spend:null};
+  if(intent.action==="analytics"){
+    const metrics=analyzeObservations(loadObservations(path.join(root,"content/feedback/observations")),
+      content(root,"hook-lab").policy,{asOf:now});
+    const posts=metrics.posts.filter(p=>intent.language==="all"||p.language===intent.language);
+    return {...intent,observations:metrics.observationCount,posts:posts.length,
+      mapped:posts.filter(p=>p.sourceHash).length,decision:metrics.decision};
+  }
+  if(intent.action!=="week")return {...intent,outcome:null,reason:"verified-product-aggregate-required"};
+  const weekStart=nextWeek(root,now);
+  const week=plan({root,now,weekStart});
+  const slots=[];
+  for(const day of week.days){
+    if(!day.items?.length){slots.push({date:day.date,stage:"source-required"});continue;}
+    for(const item of day.items)for(const [language,info] of Object.entries(item.languages)){
+      if(intent.language!=="all"&&language!==intent.language)continue;
+      const v={...info,targets:info.targets.filter(t=>t.auto)};
+      const lease=await claim(root,{id:[weekStart,item.id],language,input:[day.date,item.sourceReady,v]});
+      let result=lease.result;
+      if(lease.status==="claimed"){
+        await checkpoint(root,lease,"sources");
+        const booked=v.targets.filter(t=>t.zernioPostId).length;
+        const stage=!item.sourceReady?"source-required":!v.targets.length?"no-routes":
+          booked===v.targets.length?"receipt-check":booked?"reconcile-partial":
+          v.targets.every(t=>t.video&&t.coverReady)?"qa-required":"prepare-required";
+        result=await checkpoint(root,lease,"inventory",{stage,booked,total:v.targets.length});
+      }
+      slots.push({date:day.date,id:item.id,language,...(result??{stage:lease.status})});
+    }
+  }
+  const counts={};
+  for(const item of slots)counts[item.stage]=(counts[item.stage]??0)+1;
+  return {...intent,weekStart,counts,professionalGaps:week.professionalCoverage?.gaps?.length,
+    next:slots.filter(x=>!["paused","receipt-check"].includes(x.stage)).slice(0,3),
+    additionalExpert:week.additionalExpert?.filter(x=>intent.language==="all"||x.language===intent.language)
+      .map(({id,language,date,stage})=>({id,language,date,stage}))??[],
+    expertGate:week.fourthFormat?.dispatchGate??null,mode:"inventory",remotePostsChanged:false};
+}
+
+if(import.meta.url===pathToFileURL(process.argv[1]??"").href){
+  const [cmd,arg,start]=process.argv.slice(2);
+  if(cmd==="readback"){
+    const data=readJson(arg);
+    const report=reconcileWeek(content(ROOT,"feedback/publications"),data,start??nextWeek(ROOT,new Date()));
+    const {rows,exceptions,...summary}=report;
+    const count=arr=>arr.reduce((map,r)=>({...map,[r.status]:(map[r.status]??0)+1}),{});
+    console.log(JSON.stringify({...summary,states:count(rows),older:count(exceptions)}));
+  }else if(cmd==="owner"){
+    console.log(JSON.stringify(await control(ROOT,{source:"owner",command:arg})));
+  }else throw Error("Expected owner <command> or readback <snapshot> [week-start]");
+}

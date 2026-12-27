@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import {expertVoiceProfilePath} from "./expert-voice.mjs";
-import {validateExpertReservation} from "./expert-schedule.mjs";
+import {validateExpertReservation,reservationFor,validateLanguageReservations} from "./expert-schedule.mjs";
 import {assertExpertSource,assertExpertEditorialReady} from "./expert-source.mjs";
 import {sourceHash} from "./content-attribution.mjs";
 import {assertUnpostedComparison} from "./publication-ledger.mjs";
@@ -31,6 +31,7 @@ export function validateExpertFoundation(calendar, policy, source) {
     }
   }
   if (source?.schemaVersion !== 1 || !Array.isArray(source.items) || source.items.length < 10 || queue.items.length !== source.items.length) return [...errors, "Expert queue must include the ten original briefs and match every source item; no maximum size"];
+  try{validateLanguageReservations(calendar);}catch(e){errors.push(e.message);}
   const used = new Set((calendar.items ?? []).map(x => x.id)),reservedDates=new Set(),planDays=new Set();
   for (const [i, row] of queue.items.entries()) {
     const brief = source.items[i];
@@ -92,10 +93,15 @@ export function expertPreflight(calendar, policy, source, selector, languages, p
   if (errors.length) throw Error(errors.join("; "));
   if (!calendar.expertQueue) throw Error("Expert queue is not configured");
   if (!Array.isArray(languages) || !languages.length || languages.some(l => !configuredLanguages().includes(l))) throw Error("Invalid expert languages");
-  const rows = calendar.expertQueue.items;
+  const rows = calendar.expertQueue.items.map(row=>{
+    if(languages.length!==1||!calendar.expertQueue.languageReservations?.length)return row;
+    const scoped=reservationFor(calendar,row.id,languages[0]);
+    if(scoped)return {...row,date:scoped.date,reservation:scoped.reservation};
+    return row.status==="reserved"?{...row,date:null,status:"unassigned"}:row;
+  });
   const automatic=selector==="today"||selector==="expert";
   const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai"}).format(now);
-  const protectedIds=new Set(records.filter(r=>r.content?.type==="expert"&&["scheduled","processing","published","pending"].includes(r.status)).map(r=>r.content.id));
+  const protectedIds=new Set(records.filter(r=>r.content?.type==="expert"&&(!r.content.language||languages.includes(r.content.language))&&["scheduled","processing","published","pending"].includes(r.status)).map(r=>r.content.id));
   const eligible=rows.filter(r=>!protectedIds.has(r.id)&&(!r.date||r.date>=today));
   const row=automatic?(eligible.filter(r=>r.status==="reserved").sort((a,b)=>a.date.localeCompare(b.date))[0]??eligible.find(r=>r.status==="queued")):DATE.test(selector)?rows.find(r=>r.date===selector):rows.find(r=>r.id===selector);
   if(row&&records.some(r=>r.content?.type==="expert"&&r.content.id===row.id&&languages.includes(r.content.language)&&["scheduled","processing","published","pending"].includes(r.status)))return {stage:"expert-publication-reconciliation-required",contentId:row.id,date:row.date,publishing:"nothing was published",nextAgentAction:"Read verified existing receipts; no new media or post for a protected language. Use explicit single-language selection only for an unposted locale."};

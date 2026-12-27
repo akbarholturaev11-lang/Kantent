@@ -22,6 +22,7 @@ import {threadsNoCtaPostText,threadsSharedPostText,sharedPrivateMessageProductio
 import { prepareSemanticRender } from "./semantic-review-integration.mjs";
 import { validateProductionDuration } from "./duration-policy.mjs";
 import { compileMotionDesignTimeline } from "./motion-design-plan.mjs";
+import { assertCueTimelineMatches } from "./cue-timeline.mjs";
 import { compileCueTimeline } from "./compile-cue-timeline.mjs";
 import {compileMotionKitCuePlan} from "./motion-kit-cue-plan.mjs";
 import {loadValidCodexMotionTestDecision} from "./codex-motionkit-test.mjs";
@@ -52,6 +53,8 @@ import {
 
 const id = process.argv[2];
 if (!id) throw new Error("Foydalanish: npm run content:render -- <mavzu-ID>");
+import {assertActive} from "./ai-operations.mjs";
+assertActive(PROJECT_ROOT,activeLanguage());
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(id);
 const mediaGuard=()=>assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage()});
@@ -152,6 +155,7 @@ episode.publishingStatus = "pending-owner-review";
 const lab = expert?null:await readCtaLab();
 const seriesEndLine = ctaFreeSeries ? seriesPartEndLine(lab, episode.contentIdentity?.series?.part) : null;
 const { episodes, registrations } = prepareExportEpisodes(episode, lab);
+assertCueTimelineMatches(episode,cueTimeline);
 if (registrations.length) {
   lab.experiments.push(...registrations);
   await writeCtaLab(lab);

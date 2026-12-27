@@ -301,6 +301,9 @@ export function inspectExpertWeeklyReadiness({ root, calendar, autopilot, confir
     contentType: "expert",
     queue: "calendar.json#expertQueue",
     approvalMode: autopilot?.fourthFormat?.approvalMode ?? "preview-required",
+    // Recorded owner intent and executable permission are independent checks.
+    dispatchGate: "exact-expert-package",
+    weeklyPrimaryBatchAllowed: false,
     prepareDuringWeeklyRun: autopilot?.fourthFormat?.prepareDuringWeeklyRun ?? true,
     nextItemId: nextId,
     ru: {

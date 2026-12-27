@@ -94,11 +94,11 @@ test("Uzbek voice profile uses free Fish Audio candidate + fail-closed gate unti
   assert.equal(whisperLanguageCode("uz-UZ"), "uz");
   const existingFile = fileURLToPath(import.meta.url);
   assert.equal(
-    shouldUseWhisperStt({ locale: "uz-UZ", env: { HSK_AI_WHISPER_BIN: existingFile, HSK_AI_WHISPER_MODEL: existingFile } }),
+    shouldUseWhisperStt({ locale: "uz-UZ", env: { HSK_AI_WHISPER_BIN: process.execPath, HSK_AI_WHISPER_MODEL: existingFile } }),
     true,
   );
   assert.equal(
-    shouldUseWhisperStt({ locale: "uz-UZ", env: { HSK_AI_WHISPER_BIN: existingFile, HSK_AI_WHISPER_MODEL: existingFile, HSK_AI_UZ_STT_PROVIDER: "gemini" } }),
+    shouldUseWhisperStt({ locale: "uz-UZ", env: { HSK_AI_WHISPER_BIN: process.execPath, HSK_AI_WHISPER_MODEL: existingFile, HSK_AI_UZ_STT_PROVIDER: "gemini" } }),
     false,
   );
 });
@@ -460,7 +460,7 @@ test("Uzbek audition is one exact localized lesson, never voice approval or a pa
  for(const bad of [{...episode,languageCode:"ru-RU"},{...episode,contentIdentity:{...episode.contentIdentity,type:"expert"}}, {...episode,contentIdentity:{...episode.contentIdentity,id:"other"}}])assert.throws(()=>authorizeUzbekPrimarySample(profile,bad,input),/localized Uzbek lesson/);
  assert.throws(()=>authorizeUzbekPrimarySample(profile,episode,{...input,ownerWording:""}),/actual owner sample authorization/);
  assert.throws(()=>authorizeUzbekPrimarySample(next,episode,input),/actual owner sample authorization/);
- const present=fileURLToPath(import.meta.url), env={HSK_AI_WHISPER_BIN:present,HSK_AI_WHISPER_MODEL:present};
+ const present=fileURLToPath(import.meta.url), env={HSK_AI_WHISPER_BIN:process.execPath,HSK_AI_WHISPER_MODEL:present};
  assert.equal(resolveVoiceTranscriptionTransport({locale:"uz-UZ",apiProvider:"openrouter",env}),"whisper");
  assert.throws(()=>resolveVoiceTranscriptionTransport({locale:"uz-UZ",apiProvider:"openrouter",env:{...env,HSK_AI_UZ_STT_PROVIDER:"gemini"}}),/No paid fallback/);
  assert.throws(()=>resolveVoiceTranscriptionTransport({locale:"uz-UZ",apiProvider:"openrouter",env:{HSK_AI_WHISPER_BIN:"/nonexistent-whisper",HSK_AI_WHISPER_MODEL:present}}),/before TTS/);

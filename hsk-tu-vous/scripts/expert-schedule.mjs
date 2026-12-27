@@ -1,6 +1,7 @@
 /** Read-only Expert proposal. Never mutates calendar, queues or provider posts.
  * Uses existing audience time converter supplied by the caller. Main items always win.
  */
+import {isDeepStrictEqual as equal} from "node:util";
 import {configuredLanguages} from "./language-context.mjs";
 const HOUR=3600000,DAY=/^\d{4}-\d{2}-\d{2}$/;
 const dateOf=ms=>new Date(ms+8*HOUR).toISOString().slice(0,10);
@@ -10,7 +11,7 @@ const SLOT_STEP=30*60000;
 
 function occupiedOnAccount(calendar,records,platform,accountId,exceptId){
  const observed=(records??[]).filter(r=>r.platform===platform&&r.accountId===accountId&&ACTIVE.has(r.status)&&r.content?.id!==exceptId);
- const reservations=(calendar.expertQueue?.items??[]).filter(r=>r.id!==exceptId&&r.status==="reserved")
+ const reservations=expertReservations(calendar).filter(r=>r.id!==exceptId&&r.status==="reserved")
   .flatMap(row=>row.reservation.targets.filter(t=>t.accountKey===platform+"/"+accountId&&t.auto).map(t=>t.scheduledFor));
  return [...observed.map(r=>r.scheduledFor??r.publishedAt),...reservations].map(Date.parse).filter(Number.isFinite);
 }
@@ -42,8 +43,9 @@ export function planExpertSlots({calendar,policy,autopilot,destinations,language
  const byDate=new Map(),out=[],pending=calendar.expertQueue.items.filter(row=>row.status==="queued"&&row.date===null);
  const accounted=new Set();
  const reservedDates=new Set();
- for(const row of calendar.expertQueue.items.filter(r=>r.status==="reserved")){
-  reservedDates.add(row.date);for(const t of row.reservation.targets)reserve(t.accountKey,Date.parse(t.scheduledFor));
+ for(const row of expertReservations(calendar)){
+  if(!row.language||languages.includes(row.language))reservedDates.add(row.date);
+  for(const t of row.reservation.targets)reserve(t.accountKey,Date.parse(t.scheduledFor));
  }
  if(new Set(dates).size!==dates.length)throw Error("Duplicate Expert planning date");
  const targetKey=(platform,spec)=>platform+"/"+spec.verifiedAccountId;
@@ -118,7 +120,8 @@ export function validateExpertReservation(row,calendar){
  return true;
 }
 export function assertExpertReservedTarget(calendar,id,language,platform,accountId,scheduledFor){
- const row=calendar.expertQueue?.items?.find(x=>x.id===id);
+ validateLanguageReservations(calendar);
+ const row=reservationFor(calendar,id,language);
  validateExpertReservation(row,calendar);
  const target=row.reservation.targets.find(t=>t.language===language&&t.platform===platform);
  if(!target||!target.auto||target.accountKey!==platform+"/"+accountId||target.scheduledFor!==scheduledFor)throw Error("Expert dispatch differs from the exact reserved account/time");
@@ -131,7 +134,7 @@ export function reserveExpertSlot(args,{id,date,evidence,ownerWording}){
  const now=args.now??Date.now(),checked=Date.parse(evidence?.checkedAt);
  if(!nonempty(ownerWording)||!nonempty(evidence?.source)||evidence?.complete!==true||!Number.isFinite(checked)||checked>now||now-checked>30*60000||!Array.isArray(evidence.accountKeys)||!Array.isArray(evidence.records))throw Error("Fresh complete provider/account schedule readback and actual owner reservation decision required");
  const calendar=args.calendar;
- if(calendar.expertQueue.items.some(r=>r.id===id&&r.status!=="queued"||r.date===date))throw Error("Expert slot or date already reserved");
+ if(calendar.expertQueue.items.some(r=>r.id===id&&r.status!=="queued"||r.date===date)||expertReservations(calendar).some(r=>r.date===date&&r.reservation.targets.some(t=>args.languages.includes(t.language))))throw Error("Expert slot or date already reserved");
  if([...args.ledger??[],...evidence.records].some(r=>r.content?.id===id&&["scheduled","processing","published"].includes(r.status)))throw Error("Expert has an existing provider post; reconcile, never reserve again");
  if(args.policy?.calendarPriority==="first-booked"){
   const row=calendar.expertQueue.items.find(x=>x.id===id);
@@ -157,4 +160,116 @@ export function reserveExpertSlot(args,{id,date,evidence,ownerWording}){
  Object.assign(row,{date,status:"reserved",reservation:{schemaVersion:1,checkedAt:evidence.checkedAt,source:evidence.source,ownerWording,targets:proposed.targets}});
  validateExpertReservation(row,copy);
  return copy;
+}
+
+// Keep original reservations intact. Additional languages live alongside the
+// queue so an old reader can never mistake a new date for the original one.
+export function expertReservations(calendar){
+ const rows=calendar.expertQueue?.items??[];
+ const extra=calendar.expertQueue?.languageReservations??[];
+ if(!Array.isArray(extra))throw Error("Invalid Expert language reservations");
+ return [...rows.filter(x=>x.status==="reserved"),...extra];
+}
+export function reservationFor(calendar,id,language){
+ const rows=expertReservations(calendar).filter(r=>r.id===id&&r.reservation.targets.some(t=>t.language===language));
+ if(rows.length>1)throw Error("Duplicate language booking");
+ return rows[0];
+}
+export function validateLanguageReservations(calendar){
+ const rows=calendar.expertQueue?.items??[],extra=calendar.expertQueue?.languageReservations??[];
+ const base=rows.filter(x=>x.status==="reserved");
+ const all=expertReservations(calendar);
+ for(const row of extra){
+  const prior=base.find(x=>x.id===row.id);
+  if(!prior||!configuredLanguages().includes(row.language)||row.reservation?.schemaVersion!==2)
+   throw Error("Missing original Expert reservation");
+  validateExpertReservation(row,calendar);
+  if(row.reservation.targets.some(t=>t.language!==row.language||!t.auto))throw Error("Invalid scoped Expert targets");
+  for(const other of all){
+   if(other===row)continue;
+   for(const t of other.reservation.targets){
+    if(t.language===row.language&&(other.id===row.id||other.date===row.date))throw Error("Duplicate Expert language/date");
+    if(row.reservation.targets.some(x=>x.accountKey===t.accountKey&&Math.abs(Date.parse(x.scheduledFor)-Date.parse(t.scheduledFor))<SLOT_STEP))
+     throw Error("Expert account time collision");
+   }
+  }
+ }
+ return true;
+}
+
+export function reserveAdditionalLanguage(args,{language,id,date,evidence,ownerWording}){
+ const {calendar,policy,autopilot,destinations,ledger=[],now=Date.now()}=args;
+ validateLanguageReservations(calendar);
+ if(!configuredLanguages().includes(language)||autopilot?.fourthFormat?.prepareLanguages?.[language]?.active!==true||
+    policy?.calendarPriority!=="first-booked"||!args.languages.includes(language))throw Error("Inactive Expert language");
+ const original=calendar.expertQueue.items.find(r=>r.id===id);
+ if(original?.status!=="reserved"||!DAY.test(date)||!args.dates.includes(date)||dateOf(Date.parse(date))!==date)
+   throw Error("Expected original reservation and valid new date");
+ validateExpertReservation(original,calendar);
+ const checked=Date.parse(evidence?.checkedAt);
+ if(!nonempty(ownerWording)||!nonempty(evidence?.source)||evidence?.complete!==true||
+  !Number.isFinite(checked)||checked>now||now-checked>1800000||!Array.isArray(evidence.records)||!Array.isArray(evidence.accountKeys))
+  throw Error("Fresh complete account evidence required");
+ const entries=expertReservations(calendar);
+ if(ledger.some(r=>r.content?.type==="expert"&&r.content.language===language&&
+  Number.isFinite(Date.parse(r.scheduledFor??r.publishedAt))&&dateOf(Date.parse(r.scheduledFor??r.publishedAt))===date))
+   throw Error("Expert day occupied in publication ledger");
+ if(entries.some(r=>(r.id===id||r.date===date)&&r.reservation.targets.some(t=>t.language===language)))
+   throw Error("Expert language/date already reserved");
+ const records=[...ledger,...evidence.records],targets=[];
+ if(records.some(r=>r.content?.id===id&&(!r.content.language||r.content.language===language)))
+   throw Error("Reconcile existing Expert outcome before reserving");
+ for(const [platform,spec] of Object.entries(destinations[language]?.platforms??{})){
+  if(!spec.ownerAuthorized||!spec.zernioPublishingAuthorized||spec.expertPrimaryPublicationAuthorized===false)continue;
+  const accountId=spec.verifiedAccountId,accountKey=platform+"/"+accountId;
+  if(!evidence.accountKeys.includes(accountKey)||records.some(r=>r.content?.id===id&&r.accountId===accountId&&r.platform===platform))
+    throw Error("Missing or occupied connected account");
+  if(records.some(r=>r.accountId===accountId&&r.platform===platform&&(!ACTIVE.has(r.status)||!Number.isFinite(Date.parse(r.scheduledFor??r.publishedAt)))))throw Error("Account outcome needs reconciliation");
+  const scheduledFor=firstBookedTime({calendar,records,platform,accountId,contentId:id,preferred:date+"T"+policy.preferredShanghaiTime+":00+08:00",now});
+  targets.push({language,platform,account:spec.account,accountKey,auto:true,scheduledFor});
+ }
+ const copy=structuredClone(calendar);
+ (copy.expertQueue.languageReservations??=[]).push({id,language,date,status:"reserved",
+   reservation:{schemaVersion:2,priority:"first-booked",checkedAt:evidence.checkedAt,source:evidence.source,ownerWording,targets}});
+ validateLanguageReservations(copy);
+ return copy;
+}
+
+// A gap is a candidate, never account availability or a confirmed reservation.
+export function languageGaps({calendar,language,dates,autopilot,policy,destinations,ledger=[],now=Date.now()}){
+ validateLanguageReservations(calendar);
+ if(!autopilot.fourthFormat?.prepareLanguages?.[language]?.active)return [];
+ const reserved=expertReservations(calendar);
+ const active=Object.entries(destinations[language]?.platforms??{}).filter(([,d])=>
+  d.ownerAuthorized===true&&d.zernioPublishingAuthorized===true&&d.expertPrimaryPublicationAuthorized!==false);
+ if(!active.length||policy.calendarPriority!=="first-booked")return [];
+ const pending=calendar.expertQueue.items.filter(r=>r.status==="reserved"&&!reservationFor(calendar,r.id,language)&&
+  !ledger.some(x=>x.content?.id===r.id&&(!x.content.language||x.content.language===language)));
+ const slots=[];
+ for(const date of new Set(dates)){
+  if(!pending.length)break;
+  if(!DAY.test(date)||Date.parse(date+"T23:59:59+08:00")<=now+1200000)continue;
+  if(reserved.some(r=>r.date===date&&r.reservation.targets.some(t=>t.language===language)))continue;
+  if(ledger.some(r=>r.content?.type==="expert"&&r.content.language===language&&
+    Number.isFinite(Date.parse(r.scheduledFor??r.publishedAt))&&dateOf(Date.parse(r.scheduledFor??r.publishedAt))===date))continue;
+  const id=pending.shift().id;
+  const targets=active.map(([platform,spec])=>({
+   platform,scheduledFor:firstBookedTime({calendar,records:ledger,platform,accountId:spec.verifiedAccountId,
+    contentId:id,preferred:date+"T"+policy.preferredShanghaiTime+":00+08:00",now}),
+  }));
+  slots.push({id,language,date,targets,stage:"requires-source-media-and-provider-check",publicationAuthorized:false});
+ }
+ return slots;
+}
+
+// Compare against the latest reviewed calendar before accepting any proposal.
+// A stale writer must re-plan, even if its JSON would be valid in isolation.
+export function checkReservationUpdate(before,after){
+ validateLanguageReservations(before);
+ validateLanguageReservations(after);
+ const next=expertReservations(after);
+ for(const row of expertReservations(before)){
+  if(!next.some(r=>equal(r,row)))throw Error("Expert reservation lost or changed; refresh the proposal");
+ }
+ return equal(expertReservations(before),next)?"unchanged":"changed";
 }

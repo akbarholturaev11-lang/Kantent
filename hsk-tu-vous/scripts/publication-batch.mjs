@@ -157,7 +157,9 @@ function ensureSharedApproval(root,t,dir,p){
   assertPublicationRunning(root);
   execFileSync(process.execPath,[path.join(root,"scripts/approve-package.mjs"),t.id,JSON.stringify(intent)],{cwd:root,env:{...process.env,HSK_CONTENT_LANGUAGE:t.language},stdio:"pipe"});
 }
+import {assertActive} from "./ai-operations.mjs";
 export async function dispatch(root,t,{publish=runLocalPublication,reconcilePublish=reconcileLocalPublication}={}){
+  assertActive(root,t.language);
   const allowed=allowedLanguages(root,t.weekly?"weekly-qa-passed":"approved");
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.id??"")||!allowed.includes(t.language))throw Error("Invalid saved target");
   const spec=currentRoute(root,t),{dir,p,identity}=registered(root,t);
