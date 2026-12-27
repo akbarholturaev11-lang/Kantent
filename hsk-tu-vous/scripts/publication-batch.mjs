@@ -9,6 +9,7 @@ import {fileURLToPath} from "node:url";
 import {packageDir,postJson,reviewedCoverIdentity,sharedWeeklyApprovalIntent,nextWeekStart} from "./weekly-autopilot.mjs";
 import {addCalendarDays} from "./content-schedule.mjs";
 import {publicationScheduledFor,validatePublicationTarget} from "./publication-policy.mjs";
+import {assertWeeklyExpert} from "./weekly-expert.mjs";
 import {expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {runLocalPublication,reconcileLocalPublication} from "./codex-local-video-publish.mjs";
 import {atomicJson,readJson,optionalJson,batchFile,isPublicationPaused,assertPublicationRunning,pausePublication,resumePublication,withPublicationLock,PublicationPaused} from "./publication-control.mjs";
@@ -45,9 +46,13 @@ function approvedDetails(intent,target,cover){
   const settings=target.platform==="instagram"?target.instagramSettings:target.platform==="youtube"?target.youtubeSettings:target.platform==="tiktok"?{tiktokSettings:target.tiktokSettings}:{};
   return {content:target.caption,...settings,...cover,...(intent.mode==="scheduled"?{scheduledFor:publicationScheduledFor(intent,target.platform)}:{})};
 }
-function manualTask(root,id,language,file,target,secondary=false){
+function manualTask(root,id,language,file,target,secondary=false,now=Date.now()){
   const a=readJson(file),intent=a.publicationIntent;
   if(a.state!=="approved-for-zernio-publishing"||a.episodeId!==id||!intent||!Number.isFinite(Date.parse(a.approvedAt)))throw Error("No exact saved owner approval");
+  if(a.authority==="weekly-expert"||Object.hasOwn(intent,"weeklyExpert")){
+    if(secondary||a.authority!=="weekly-expert")throw Error("Invalid weekly Expert approval");
+    assertWeeklyExpert(root,id,language,intent,{now,platform:target.platform});
+  }
   const t={id,language,platform:target.platform,accountId:target.accountId,secondary,mode:intent.mode,approvalFile:path.relative(root,file),approvalSha256:hashFile(file)};
   const spec=currentRoute(root,t);
   if(String(target.accountName).replace(/^@/,"").toLowerCase()!==String(spec.account).replace(/^@/,"").toLowerCase())throw Error("Approved account name changed");
@@ -56,9 +61,9 @@ function manualTask(root,id,language,file,target,secondary=false){
   if(!approved||["videoSha256","coverSha256","contentHash"].some(k=>approved[k]!==p[k])||(approved.postSha256&&approved.postSha256!==identity.postSha256))throw Error("Approved media no longer matches review");
   return {...t,identity,post:approvedDetails(intent,target,reviewedCoverIdentity(root,id,language,t.platform))};
 }
-function selectManual(root,id,language,secondary){
+function selectManual(root,id,language,secondary,now){
   const dir=packageDir(root,id,language,"instagram"),tasks=[],errors=[];
-  const add=(file,target)=>{try{tasks.push(manualTask(root,id,language,file,target,secondary));}catch(e){errors.push({target:id+"/"+language+"/"+target.platform,status:"blocked",error:String(e.message).slice(0,300)});}};
+  const add=(file,target)=>{try{tasks.push(manualTask(root,id,language,file,target,secondary,now));}catch(e){errors.push({target:id+"/"+language+"/"+target.platform,status:"blocked",error:String(e.message).slice(0,300)});}};
   if(!secondary){
     const file=path.join(dir,"approval.json"),a=readJson(file);
     if(!Array.isArray(a.publicationIntent?.platforms)||!a.publicationIntent.platforms.length)throw Error("No approved targets");
@@ -120,7 +125,7 @@ export function buildBatch(root,mode,selections,now=new Date()){
     const [id,language,...extra]=input.split(":");
     if(extra.length||!languages.includes(language)||!(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id??"")))throw Error("Invalid selection: "+input);
     try{
-      const part=mode==="weekly-qa-passed"?weeklyTasks(root,id,language,now):selectManual(root,id,language,mode==="secondary");
+      const part=mode==="weekly-qa-passed"?weeklyTasks(root,id,language,now):selectManual(root,id,language,mode==="secondary",now.getTime());
       errors.push(...part.errors);
       for(const t of part.tasks)if(!keys.has(key(t))){keys.add(key(t));tasks.push(t);}
     }catch(e){errors.push({target:input,status:"blocked",error:String(e.message).slice(0,300)});}
@@ -158,7 +163,7 @@ function ensureSharedApproval(root,t,dir,p){
   execFileSync(process.execPath,[path.join(root,"scripts/approve-package.mjs"),t.id,JSON.stringify(intent)],{cwd:root,env:{...process.env,HSK_CONTENT_LANGUAGE:t.language},stdio:"pipe"});
 }
 import {assertActive} from "./ai-operations.mjs";
-export async function dispatch(root,t,{publish=runLocalPublication,reconcilePublish=reconcileLocalPublication}={}){
+export async function dispatch(root,t,{publish=runLocalPublication,reconcilePublish=reconcileLocalPublication,now=Date.now()}={}){
   assertActive(root,t.language);
   const allowed=allowedLanguages(root,t.weekly?"weekly-qa-passed":"approved");
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.id??"")||!allowed.includes(t.language))throw Error("Invalid saved target");
@@ -171,7 +176,7 @@ export async function dispatch(root,t,{publish=runLocalPublication,reconcilePubl
     const approval=path.resolve(root,t.approvalFile??"");
     if(!approval.startsWith(dir+path.sep)||hashFile(approval)!==t.approvalSha256)throw Error("Saved exact approval changed; approve and publish again");
     const a=readJson(approval),target=a.publicationIntent?.platforms?.find(x=>x.platform===t.platform&&x.accountId===t.accountId);
-    if(!target||!same(manualTask(root,t.id,t.language,approval,target,Boolean(t.secondary)),t))throw Error("Saved dispatch differs from the actual approved target");
+    if(!target||!same(manualTask(root,t.id,t.language,approval,target,Boolean(t.secondary),now),t))throw Error("Saved dispatch differs from the actual approved target");
   }
   const ledger=config(root,"feedback/publications.json");
   if(ledger.schemaVersion!==1||!Array.isArray(ledger.records))throw Error("Invalid publication ledger");

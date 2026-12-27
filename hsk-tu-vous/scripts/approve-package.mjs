@@ -17,6 +17,8 @@ import { requirePlatformPackage,noCtaExportIdentity } from "./platform-exports.m
 import { ctaFreeEpisode } from "./cta-endings.mjs";
 import {requireExpertPublicationGate,assertExpertPublicationIntent,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {expertDuplicateDestination,zernioTargetAccount,assertZernioPublishingAuthorized} from "./video-credentials.mjs";
+import {assertWeeklyExpert} from "./weekly-expert.mjs";
+import {inspectPackage} from "./ai-media-audit.mjs";
 import {languageFromCode} from "./language-context.mjs";
 
 const id = process.argv[2];
@@ -64,6 +66,8 @@ const expert=episode.kind==="expert";
 // every platform; they are approved by content version, not a CTA registration.
 const ctaFree=ctaFreeEpisode(episode);
 const language=languageFromCode(episode.languageCode);
+const weeklyExpert=Object.hasOwn(publicationIntent,"weeklyExpert");
+if(weeklyExpert!==(process.argv[4]==="--weekly-expert")||(weeklyExpert&&!expert))throw Error("Use the scheduled weekly Expert route only");
 const duplicateTargets=publicationIntent.platforms.filter(target=>expertDuplicateDestination(language,target.platform,target.accountId));
 const duplicateOnly=duplicateTargets.length>0;
 if(duplicateOnly&&(!expert||duplicateTargets.length!==publicationIntent.platforms.length))
@@ -127,6 +131,12 @@ for(const target of publicationIntent.platforms.filter(t=>t.platform==="threads"
     assertZernioPublishingAuthorized(language,target.platform,route.accountId);
   }
 }
+if(weeklyExpert){
+  assertWeeklyExpert(PROJECT_ROOT,id,language,publicationIntent,{approving:true});
+  const {summary,identity}=await inspectPackage(PROJECT_ROOT,id,language);
+  if(summary.stale.length||!summary.events||identity.videoSha256!==status.platformPackages.instagram.videoSha256)
+    throw Error("Weekly Expert requires current spoken cues and live events");
+}
 if(expert){
   const destinations=(await readJson(path.join(PROJECT_ROOT,"content/publication-destinations.json"))).videoDestinations;
   const calendar=await readJson(path.join(PROJECT_ROOT,"content/calendar.json"));
@@ -164,7 +174,8 @@ const approval = {
   contentHash: status.contentHash,
   publicationIntent,
   platformPackages,
-  note: "Владелец подтвердил показанный Zernio preview. Для фактической публикации нужен отдельный owner-approved вызов Zernio MCP или source-specific GitHub Actions workflow.",
+  ...(weeklyExpert?{authority:"weekly-expert"}:{}),
+  note: weeklyExpert?"Hafta Rejachisi used the weekly Expert authorization after package QA. No individual owner preview was requested.":"Владелец подтвердил показанный Zernio preview. Для фактической публикации нужен отдельный owner-approved вызов Zernio MCP или source-specific GitHub Actions workflow.",
 };
 if(duplicateOnly){
   const archive=path.join(folder,"approvals");
@@ -180,7 +191,10 @@ if(duplicateOnly){
   }
   process.exit(0);
 }
-await writeJson(path.join(folder, "approval.json"), approval);
+if(weeklyExpert){
+  assertWeeklyExpert(PROJECT_ROOT,id,language,publicationIntent,{approving:true});
+  await fs.writeFile(path.join(folder,"approval.json"),JSON.stringify(approval,null,2)+"\n",{flag:"wx",mode:0o600});
+}else await writeJson(path.join(folder, "approval.json"), approval);
 // Archive each selected CTA/video version separately for honest attribution.
 for (const target of publicationIntent.platforms) {
   const exported = platformPackages[target.platform];

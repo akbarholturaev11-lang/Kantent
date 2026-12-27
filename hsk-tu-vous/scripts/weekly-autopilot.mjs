@@ -1,3 +1,5 @@
+import {assertActive} from "./ai-operations.mjs";
+import {assertPublicationRunning} from "./publication-control.mjs";
 import {professionalCoverage} from "./professional-coverage.mjs";
 /**
  * Weekly autopilot helper (owner rule 2026-11-17; policy content/weekly-autopilot.json,
@@ -404,8 +406,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       const policy=read("creative-formats.json").expertPolicy;
       const supported=language?[language]:read("languages.json").defaultProductionLanguages;
       const languages=policy.calendarPriority==="first-booked"?splitExpertLanguages(ROOT,supported).active:supported;
+      if(!languages.length)throw Error("No active Expert language");
+      assertPublicationRunning(ROOT);
+      for(const lang of languages)assertActive(ROOT,lang);
       const reserve=language?reserveAdditionalLanguage:reserveExpertSlot;
-      const proposed=reserve({calendar,policy,autopilot:read("weekly-autopilot.json"),destinations:read("publication-destinations.json").videoDestinations,languages,dates:[date],ledger:tryJson(path.join(ROOT,"content/feedback/publications.json"))?.records??[],schedule:scheduledFor},{language,id,date,evidence,ownerWording:evidence.ownerWording});
+      const proposed=reserve({calendar,policy,autopilot:read("weekly-autopilot.json"),destinations:read("publication-destinations.json").videoDestinations,languages,dates:[date],ledger:read("feedback/publications.json").records,schedule:scheduledFor},{language,id,date,evidence,ownerWording:evidence.ownerWording});
       checkReservationUpdate(read("calendar.json"),proposed);
       console.log(JSON.stringify(proposed,null,2)); // proposed canonical update only; no writes or provider calls
     } else if(command==="shared-approval-intent"){

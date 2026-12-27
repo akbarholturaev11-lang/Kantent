@@ -181,7 +181,7 @@ export function validateLanguageReservations(calendar){
  const all=expertReservations(calendar);
  for(const row of extra){
   const prior=base.find(x=>x.id===row.id);
-  if(!prior||!configuredLanguages().includes(row.language)||row.reservation?.schemaVersion!==2)
+  if(!prior||!configuredLanguages().includes(row.language)||row.reservation?.schemaVersion!==2||!DAY.test(row.date)||!Number.isFinite(Date.parse(row.date))||dateOf(Date.parse(row.date))!==row.date)
    throw Error("Missing original Expert reservation");
   validateExpertReservation(row,calendar);
   if(row.reservation.targets.some(t=>t.language!==row.language||!t.auto))throw Error("Invalid scoped Expert targets");
@@ -211,7 +211,15 @@ export function reserveAdditionalLanguage(args,{language,id,date,evidence,ownerW
   !Number.isFinite(checked)||checked>now||now-checked>1800000||!Array.isArray(evidence.records)||!Array.isArray(evidence.accountKeys))
   throw Error("Fresh complete account evidence required");
  const entries=expertReservations(calendar);
- if(ledger.some(r=>r.content?.type==="expert"&&r.content.language===language&&
+ const prior=entries.find(r=>r.id===id&&r.language===language&&r.date===date);
+ if(prior){
+  const {languageReservations,...base}=calendar.expertQueue;
+  const fresh=reserveAdditionalLanguage({...args,calendar:{...calendar,expertQueue:{...base,languageReservations:languageReservations.filter(r=>r!==prior)}}},
+    {language,id,date,evidence,ownerWording});
+  if(equal(prior,fresh.expertQueue.languageReservations.at(-1)))return structuredClone(calendar);
+  throw Error("Already reserved with different evidence");
+ }
+ if([...ledger,...evidence.records].some(r=>r.content?.type==="expert"&&r.content.language===language&&
   Number.isFinite(Date.parse(r.scheduledFor??r.publishedAt))&&dateOf(Date.parse(r.scheduledFor??r.publishedAt))===date))
    throw Error("Expert day occupied in publication ledger");
  if(entries.some(r=>(r.id===id||r.date===date)&&r.reservation.targets.some(t=>t.language===language)))
@@ -220,7 +228,7 @@ export function reserveAdditionalLanguage(args,{language,id,date,evidence,ownerW
  if(records.some(r=>r.content?.id===id&&(!r.content.language||r.content.language===language)))
    throw Error("Reconcile existing Expert outcome before reserving");
  for(const [platform,spec] of Object.entries(destinations[language]?.platforms??{})){
-  if(!spec.ownerAuthorized||!spec.zernioPublishingAuthorized||spec.expertPrimaryPublicationAuthorized===false)continue;
+  if(spec.ownerAuthorized!==true||spec.zernioPublishingAuthorized!==true||spec.expertPrimaryPublicationAuthorized===false)continue;
   const accountId=spec.verifiedAccountId,accountKey=platform+"/"+accountId;
   if(!evidence.accountKeys.includes(accountKey)||records.some(r=>r.content?.id===id&&r.accountId===accountId&&r.platform===platform))
     throw Error("Missing or occupied connected account");

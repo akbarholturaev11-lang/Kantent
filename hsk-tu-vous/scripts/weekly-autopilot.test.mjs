@@ -177,6 +177,8 @@ test("weekPlan reports Expert policy and readiness without authorizing publicati
  assert.equal(mon.languages.tg.liveEvents.coverAuthored,true);
  assert.equal(plan.fourthFormat.contentType,"expert");
  assert.equal(plan.fourthFormat.approvalMode,"owner-standing-approval-2026-12-19");
+ assert.equal(plan.fourthFormat.dispatchGate,"weekly-expert-checklist");
+ assert.equal(plan.fourthFormat.weeklyPrimaryBatchAllowed,false);
  assert.equal(plan.expert?.publicationAuthorized,false,"standing policy metadata does not authorize an individual post");
  assert.equal(plan.fourthFormat.ru.active,true);
  assert.equal(plan.fourthFormat.ru.liveEventAuthored,true);
