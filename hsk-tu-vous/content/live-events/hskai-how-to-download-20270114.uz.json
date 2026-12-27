@@ -358,6 +358,19 @@
             "AI"
           ]
         },
+        "steps": [
+          {
+            "cue": "bugun",
+            "set": {
+              "tiles": [
+                "HSK",
+                "AI",
+                "✓"
+              ]
+            },
+            "sfx": "pop"
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "celebrate"

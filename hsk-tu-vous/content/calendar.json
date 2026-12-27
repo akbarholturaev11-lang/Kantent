@@ -1220,22 +1220,6 @@
         "totalParts": 2
       },
       "planningNote": "Owner-requested advance week (2026-12-27): choice-consequence RU/TG/UZ serial part 2 (二号门，谢谢 / 三号门), no-cta, characterDrama live-event source."
-    },
-    {
-      "date": "2027-01-12",
-      "id": "hskai-what-is-it-20270112",
-      "contentType": "advertisement",
-      "title": "Что такое HSK AI и какие проблемы он решает?",
-      "promoFile": "promos/hskai-what-is-it-20270112.json",
-      "status": "planned"
-    },
-    {
-      "date": "2027-01-14",
-      "id": "hskai-how-to-download-20270114",
-      "contentType": "advertisement",
-      "title": "Где и как скачать официальное приложение HSK AI?",
-      "promoFile": "promos/hskai-how-to-download-20270114.json",
-      "status": "planned"
     }
   ],
   "planningBuffer": {
