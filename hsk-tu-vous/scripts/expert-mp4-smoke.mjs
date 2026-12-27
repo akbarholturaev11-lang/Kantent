@@ -10,6 +10,7 @@ import {lessonTextHash,liveEventTrackPath,assertLiveEventTrackReady,liveEventRen
 import {prepareExportEpisodes} from "./platform-exports.mjs";
 import {reviewVideoPlatforms} from "./video-credentials.mjs";
 import {languageFromCode} from "./language-context.mjs";
+import {retainDraft,discardDraft} from "./ai-render-cache.mjs";
 import {renderSharedPlatformVideos,verifyPlatformVideo} from "./render-platform-videos.mjs";
 const output=process.argv[2];
 if(!output||!path.isAbsolute(output))throw Error("Usage: expert-mp4-smoke.mjs /absolute/output");
@@ -56,11 +57,28 @@ try{
   const {episodes,registrations}=prepareExportEpisodes(episode,null);
   if(registrations.length||JSON.stringify(Object.keys(episodes))!==JSON.stringify(reviewVideoPlatforms(languageFromCode(locale))))throw Error("Unexpected CTA or export count");
   const folder=path.join(output,locale),outputs=Object.fromEntries(Object.keys(episodes).map(p=>[p,path.join(folder,p+".mp4")]));
-  const result=await renderSharedPlatformVideos({episodes,outputs,workDir:path.join(folder,"work"),cueTimeline,renderOptions:["--concurrency","1"]});
+  const draft={},job={episodes,outputs,workDir:path.join(folder,"work"),cueTimeline,renderOptions:["--concurrency","1"]};
+  const result=await renderSharedPlatformVideos({...job,draft});
   if(result.totalFrames!==120)throw Error("Unexpected Expert frame count");
   const hashes=[];
   for(const file of Object.values(outputs)){await verifyPlatformVideo(file,120);const bytes=await fs.readFile(file);if(bytes.length<8000)throw Error("Missing real MP4");hashes.push(hash(bytes));}
   if(new Set(hashes).size!==1)throw Error("Expert platform video bytes differ");
+  if(!draft.key)throw Error("Missing live-event render fingerprint");
+  const platformPackages=Object.fromEntries(Object.entries(outputs).map(([p,video])=>[p,{video,videoSha256:hashes[0]}]));
+  const statusFile=path.join(folder,"status.json");
+  await fs.writeFile(statusFile,JSON.stringify({stage:"rendered-pending-owner-approval",renderInputSha256:draft.key,platformPackages}),{flag:"wx"});
+  for(const title of [plan.cover.title,phrases[2]]){
+    const saved=await retainDraft(folder,outputs);
+    try{
+      await fs.writeFile(trackPath,JSON.stringify({...plan,cover:{...plan.cover,title}}));
+      await renderSharedPlatformVideos({...job,draft:saved,execute:async args=>{
+        if(args[0]!=="ffprobe")throw Error("Repeated browser render on matching video");
+        return spawnSync("ffprobe",args.slice(1),{encoding:"utf8"}).stdout;
+      }});
+      if(!saved.reused||saved.key!==draft.key)throw Error("No cache hit on identical or cover-only change");
+    }finally{await discardDraft(saved);}
+  }
+  await fs.rm(statusFile);
   console.log(locale+": real synthetic Expert MP4, 120 frames, "+Object.keys(episodes).length+" byte-identical platform exports; no API or publication.");
  }
 }finally{for(const track of tracks)await fs.rm(track,{force:true});await fs.rm(art,{recursive:true,force:true});await fs.rm(tone,{force:true});}

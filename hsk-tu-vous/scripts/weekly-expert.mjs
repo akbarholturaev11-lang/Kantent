@@ -79,7 +79,7 @@ export function assertWeeklyExpert(root,id,language,intent,{now=Date.now(),appro
     throw Error("Wrong weekly Expert run");
   if(approving){
     const dir=packageDir(root,id,language,"instagram"),status=readJson(path.join(dir,"status.json"));
-    const rendered=Date.parse(status.updatedAt);
+    const rendered=Date.parse(status.videoReused?status.renderedAt:status.updatedAt);
     if(status.stage!=="rendered-pending-owner-approval"||!Number.isFinite(rendered)||rendered<start||rendered>review||
        fs.existsSync(path.join(dir,"approval.json")))throw Error("Only new renders from this run can receive weekly approval");
   }

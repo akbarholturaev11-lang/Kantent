@@ -90,7 +90,10 @@ for(const language of ["ru","uz"])test("weekly Expert "+language+" uses the exac
 });
 
 test("weekly Expert rejects external targets, unresolved gates, stale readback, drift and paused lanes",t=>{
-  const {root,intent,route,routes,content,slot,calendar}=setup(t);
+  const {root,dir,status,intent,route,routes,content,slot,calendar}=setup(t);
+  atomicJson(path.join(dir,"status.json"),{...status,videoReused:true,renderedAt:"2026-12-20T06:40:00Z"});
+  assert.throws(()=>assertWeeklyExpert(root,id,"uz",intent,{now,approving:true}),/new renders/);
+  atomicJson(path.join(dir,"status.json"),status);
   const check=x=>assertWeeklyExpert(root,id,"uz",x,{now,approving:true});
   for(const mutate of [
     q=>q.weeklyExpert.task="comment",q=>q.weeklyExpert.startedAt="2026-12-26T06:00:00Z",q=>q.weeklyExpert.gates.pop(),

@@ -1,3 +1,4 @@
+import {retainDraft,discardDraft} from "./ai-render-cache.mjs";
 import {assertExpertMediaUnposted} from "./expert-format.mjs";
 import {assertReviewMediaMutable} from "./publication-ledger.mjs";
 import {activeLanguage, languageFromCode} from "./language-context.mjs";
@@ -161,30 +162,6 @@ if (registrations.length) {
   await writeCtaLab(lab);
 }
 await writeJson(filePath, episode);
-await invalidateReviewArtifacts(id);
-if (semanticTimeline) await writeJson(path.join(folder, "visual-timeline.json"), semanticTimeline);
-if (promoTimeline) await writeJson(path.join(folder,"promo-timeline.json"),promoTimeline);
-if (motionTimeline) await writeJson(path.join(folder, "motion-timeline.json"), motionTimeline);
-await writeJson(path.join(folder, "cue-timeline.json"), cueTimeline);
-if (motionKitPlan) await writeJson(path.join(folder, "motion-kit-cue-plan.json"), motionKitPlan);
-await writeStatus(id, {
-  stage: "rendering",
-  sourceRevision,
-  updatedAt: new Date().toISOString(),
-});
-
-if(!expert)await runSfxPreparation({
-  execute: () => spawnSync(
-    process.execPath,
-    [path.join(PROJECT_ROOT, "scripts", "generate-sfx.mjs")],
-    {cwd:PROJECT_ROOT,encoding:"utf8",stdio:["ignore","pipe","pipe"]},
-  ),
-  onFailure: async (error) => writeStatus(id,{
-    stage:"render-failed",sourceRevision,
-    updatedAt:new Date().toISOString(),error:error.message,
-  }),
-});
-
 const paths = Object.fromEntries(
   Object.keys(episodes).map((platform) => [
     platform,
@@ -192,12 +169,37 @@ const paths = Object.fromEntries(
   ]),
 );
 const platformPackages = {};
+const outputs = Object.fromEntries(Object.entries(paths).map(([platform, files]) => [platform, files.video]));
+const draft = await retainDraft(folder,outputs);
 try {
+  await invalidateReviewArtifacts(id);
+  if (semanticTimeline) await writeJson(path.join(folder, "visual-timeline.json"), semanticTimeline);
+  if (promoTimeline) await writeJson(path.join(folder,"promo-timeline.json"),promoTimeline);
+  if (motionTimeline) await writeJson(path.join(folder, "motion-timeline.json"), motionTimeline);
+  await writeJson(path.join(folder, "cue-timeline.json"), cueTimeline);
+  if (motionKitPlan) await writeJson(path.join(folder, "motion-kit-cue-plan.json"), motionKitPlan);
+  await writeStatus(id, {
+    stage: "rendering",
+    sourceRevision,
+    updatedAt: new Date().toISOString(),
+  });
+
+  if(!expert)await runSfxPreparation({
+    execute: () => spawnSync(
+      process.execPath,
+      [path.join(PROJECT_ROOT, "scripts", "generate-sfx.mjs")],
+      {cwd:PROJECT_ROOT,encoding:"utf8",stdio:["ignore","pipe","pipe"]},
+    ),
+    onFailure: async (error) => writeStatus(id,{
+      stage:"render-failed",sourceRevision,
+      updatedAt:new Date().toISOString(),error:error.message,
+    }),
+  });
+
   await renderSharedPlatformVideos({
     episodes,
-    outputs: Object.fromEntries(
-      Object.entries(paths).map(([platform, files]) => [platform, files.video]),
-    ),
+    outputs,
+    draft,
     workDir: path.join(folder, ".render-work"),
     semanticTimeline,
     cueTimeline,
@@ -261,12 +263,16 @@ try {
     error: error.message,
   });
   throw error;
+} finally {
+  await discardDraft(draft);
 }
 // The legacy root profile video is only an internal review/base for YouTube
 // when the shared rollout is enabled. Never leave it eligible for Instagram.
 if(!expert&&sharedPrivateMessageProductionEnabled(lab,episode))delete platformPackages.instagram;
 await writeStatus(id, {
   stage: "rendered-pending-owner-approval",
+  ...(draft.key?{renderInputSha256:draft.key,videoReused:draft.reused===true,
+    renderedAt:draft.reused?draft.renderedAt:new Date().toISOString()}:{}),
   sourceRevision,
   updatedAt: new Date().toISOString(),
   video: paths.instagram.video,
