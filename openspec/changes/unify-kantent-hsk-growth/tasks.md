@@ -10,13 +10,15 @@
 
 **Kantent · P0 · [AI boshqaruvi](specs/ai-control/spec.md) va [nashr talablari](specs/publication-reliability/spec.md) · [E1–E2](evidence.md)**
 
-- [ ] 1.1 Uch loyihaning joriy asosiy commitlari, ochiq PR va rejalarini solishtirish. Eski dalildan so‘ng tuzatilgan ishlarni ajratish. Mahalliy tugallanmagan o‘zgarishlarni saqlash.
-- [ ] 1.2 Mavjud suhbat va MCP orqali maqsad, amal, doira, ruxsat, xarajat chegarasi va to‘xtash shartini ajratish. “Haftani tayyorla”, “Faqat tahlil qil”, “SHOP’ni tekshir”, “UZ’ni to‘xtat” va “Davom et” topshiriqlarini sinash.
-- [ ] 1.3 Ish holatini saqlash, qayta chaqiriqni tanish, eskirgan bajaruvchini to‘xtatish va uzilishdan tiklashni tekshirish. Tashqi matn orqali topshiriqni o‘zgartirishni rad etish.
-- [ ] 1.4 Zernio’dan faqat o‘qish orqali ulanishlar va joriy hafta rejasini yangilash. Tarixiy yozuvlar va haftalik rejani vaqt chegarasi bilan ajratish. Boshqa haftada eski sonlarni majburan qo‘llamaslik.
+- [x] 1.1 Uch loyihaning joriy asosiy commitlari, ochiq PR va rejalarini solishtirish. Eski dalildan so‘ng tuzatilgan ishlarni ajratish. Mahalliy tugallanmagan o‘zgarishlarni saqlash.
+- [x] 1.2 Mavjud suhbat va MCP orqali maqsad, amal, doira, ruxsat, xarajat chegarasi va to‘xtash shartini ajratish. “Haftani tayyorla”, “Faqat tahlil qil”, “SHOP’ni tekshir”, “UZ’ni to‘xtat” va “Davom et” topshiriqlarini sinash.
+- [x] 1.3 Ish holatini saqlash, qayta chaqiriqni tanish, eskirgan bajaruvchini to‘xtatish va uzilishdan tiklashni tekshirish. Tashqi matn orqali topshiriqni o‘zgartirishni rad etish.
+- [x] 1.4 Zernio’dan faqat o‘qish orqali ulanishlar va joriy hafta rejasini yangilash. Tarixiy yozuvlar va haftalik rejani vaqt chegarasi bilan ajratish. Boshqa haftada eski sonlarni majburan qo‘llamaslik.
 - [ ] 1.5 Egaga faqat muammoli akkaunt, ta’sirlangan postlar soni va keyingi amalni ko‘rsatish. Egasi Meta orqali qayta ulangach holatni tekshirish. Ta’sirlangan ulanishlar va reja bo‘yicha yangi natijani qayd qilish.
-- [ ] 1.6 Allaqachon yangilangan TikTok yozuvini qayta yozmaslik. Qolganlarini provayderdagi asl ID bilan tekshirish. Ruxsatli Feedback yo‘lida reyestrni moslashtirish. Noma’lum va xato holatdagi yozuvlarni qayta yubormaslik.
-- [ ] 1.7 Ulanish yo‘q, reja o‘zgargan, so‘rovdan keyin aloqa uzilgan, ikki marta ishga tushgan va allaqachon e’lon qilingan holatlar bilan takrorlanishga qarshi sinov o‘tkazish.
+- [x] 1.6 Allaqachon yangilangan TikTok yozuvini qayta yozmaslik. Qolganlarini provayderdagi asl ID bilan tekshirish. Ruxsatli Feedback yo‘lida reyestrni moslashtirish. Noma’lum va xato holatdagi yozuvlarni qayta yubormaslik.
+- [x] 1.7 Ulanish yo‘q, reja o‘zgargan, so‘rovdan keyin aloqa uzilgan, ikki marta ishga tushgan va allaqachon e’lon qilingan holatlar bilan takrorlanishga qarshi sinov o‘tkazish.
+
+**Kantent `5aeb1435bdee`** · `ai-control.test`, `publication-batch`, `publication-ledger` va haqiqiy MCP chaqiriqlari o‘tdi. UZ pauza, boshqa tillar, davom, eski ijrochi va takroriy topshiriq sinaldi. Zernio javoblari asl ID bilan faqat o‘qildi. Oldingi xato va kutilayotgan yozuvlar uchun yangi nashr yaratilmadi. 1.5 qayta ulanishdan keyingi tekshiruvni kutmoqda.
 
 **Chiqish sharti.** Har bir tekshirilgan postning aniq holati yoki ochiq sababi bor. Yangi dublikat 0. Ulanish tiklanmagan joyda yuborish yopiq.
 
@@ -24,15 +26,17 @@
 
 **Kantent · P0 · [Nashr](specs/publication-reliability/spec.md) va [ko‘rik](specs/content-review/spec.md) · [E2, E3, E7](evidence.md)**
 
-- [ ] 2.1 27-dekabrda qolgan ikki xatoni joriy kodda qayta tekshirish. `content-schedule.test.mjs` uchun tarixiy misolni yangi matn qoidasidan ajratish. Hozirgi takror so‘zni rad etadigan salbiy testni saqlash.
-- [ ] 2.2 #129 da qo‘shilgan Expert testlari va `professional-coverage` tekshiruvini qayta ishlatish. Ikkala mustaqil akkauntning 7 kunlik qamrovida faqat haqiqiy bo‘shliqni ajratish. Faol tilda yetishmagan fayl xato bo‘lsin, pauzadagi tilda sun’iy nusxa talab qilinmasin.
-- [ ] 2.3 `codex-soundkit-test.test.mjs` da haqiqiy tayyor RU manbasini tekshirish. Rad etishni alohida tayyor bo‘lmagan misolda sinash. Boshlanish, yakun va mos kelmaydigan sahnalar sukuti saqlansin.
+- [x] 2.1 27-dekabrda qolgan ikki xatoni joriy kodda qayta tekshirish. `content-schedule.test.mjs` uchun tarixiy misolni yangi matn qoidasidan ajratish. Hozirgi takror so‘zni rad etadigan salbiy testni saqlash.
+- [x] 2.2 #129 da qo‘shilgan Expert testlari va `professional-coverage` tekshiruvini qayta ishlatish. Ikkala mustaqil akkauntning 7 kunlik qamrovida faqat haqiqiy bo‘shliqni ajratish. Faol tilda yetishmagan fayl xato bo‘lsin, pauzadagi tilda sun’iy nusxa talab qilinmasin.
+- [x] 2.3 `codex-soundkit-test.test.mjs` da haqiqiy tayyor RU manbasini tekshirish. Rad etishni alohida tayyor bo‘lmagan misolda sinash. Boshlanish, yakun va mos kelmaydigan sahnalar sukuti saqlansin.
 - [ ] 2.4 Rejalashtiruvchi va terminalning alohida muhitlarida Whisper dasturi, model va o‘qish imkonini yangi TTS’dan oldin tekshirish. Model yo‘q va saqlangan ovoz bor holatlarda yangi provayder chaqiruvi 0 bo‘lsin.
-- [ ] 2.5 15 tafovutni `cast`, matn, vaqt va audio xeshiga ajratish. Tarixiy nusxalarni o‘zgarishsiz saqlash. Yangi paket uchun CLI, MCP va sahna hisobida aynan bir manbani ishlatish hamda buzilganini rad etish.
+- [x] 2.5 15 tafovutni `cast`, matn, vaqt va audio xeshiga ajratish. Tarixiy nusxalarni o‘zgarishsiz saqlash. Yangi paket uchun CLI, MCP va sahna hisobida aynan bir manbani ishlatish hamda buzilganini rad etish.
 - [ ] 2.6 `weekly-autopilot.json#fourthFormat`, oxirgi egasi qarori, `AGENTS.md`, `WORKFLOW.md`, `publication-batch` va `expert-publication` ni yo‘l kesimida solishtirish. Aniq vakolatga asoslanib ziddiyatni birgalikda tuzatish. Noaniq joyda egasiga faqat bitta aniq qarorni chiqarish.
 - [ ] 2.7 Expert bandlovini til kesimiga ajratish. Eski bitta sana, aniq reyestr va yangi til sanalarini saqlaydigan o‘tish tartibini sinash. Eski yozuvchi, ikki parallel urinish, akkaunt to‘qnashuvi, vaqt zonasi va pauza sinovlarini qo‘shish.
-- [ ] 2.8 To‘rtta ushlangan UZ Expert uchun yangilangan navbatni yubormasdan hisoblash. Band tarix saqlanishini, yangi reja mosligini, mustaqil Professional RU va bog‘liq takroriy nashr yo‘llari aralashmasligini tekshirish.
+- [x] 2.8 To‘rtta ushlangan UZ Expert uchun yangilangan navbatni yubormasdan hisoblash. Band tarix saqlanishini, yangi reja mosligini, mustaqil Professional RU va bog‘liq takroriy nashr yo‘llari aralashmasligini tekshirish.
 - [ ] 2.9 [E7](evidence.md) dagi barcha Kantent tekshiruvlarini toza muhitda qaytarish. Oldingi xatolarni yashirmaslik, aniq yangi commit CI natijasini qayd etish.
+
+**Kantent `5aeb1435bdee`** · Toza Node 22 muhitida 999/999. `lint`, `check:consistency`, `content:experiments -- --check`, tayyor material 7/7 va mustaqil Professional 14/14 o‘tdi. `ai-media-audit` eski 35 paketdan 15 tasida faqat `cast` farqini aniqladi. To‘rtta UZ Expert uchun 29-dekabr – 1-yanvar kunlari faqat taklif. Qo‘shimcha ikki nomzodda media tekshiruvi zarur. Whisper mahalliy va toza muhitda topildi, haqiqiy rejalashtiruvchi hali kuzatilmadi. Expert uchun amaldagi aniq paket ruxsati saqlandi. Bir vaqtdagi ikki taklif eski versiyani yo‘qotsa rad etiladi. Haqiqiy parallel yozish va CI alohida tekshiriladi.
 
 **Chiqish sharti.** Testlar yashirilmagan va yashil, noma’lum huquq bilan yuborish 0, tasdiqlangan media xeshlari o‘zgarmagan. Quyidagi ko‘rik ishlari faqat o‘qish rejimida oldinroq sinab ko‘rilishi mumkin.
 
