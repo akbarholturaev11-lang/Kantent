@@ -11021,14 +11021,14 @@
       "accountId": "6b1a4b7460ecbd4e0e077dff",
       "accountUsername": "hskai.uz",
       "zernioPostId": "6b29788a7db52c49bba9dad4",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7723519810247593249",
+      "status": "published",
       "videoSha256": "fa383c7852263ab6eef96f582ee2a61e3a57989249957787d325261f5a4ecbc4",
       "approvedVideoSha256": "fa383c7852263ab6eef96f582ee2a61e3a57989249957787d325261f5a4ecbc4",
       "approvedAt": "2026-12-21T19:04:15.188Z",
       "verifiedAt": "2026-12-21T19:05:48.335Z",
       "scheduledFor": "2026-12-26T16:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-26T08:01:42.916Z",
       "contentVersionId": "expert-textbook-vs-life-61f34792de8c0c81d918a0ff",
       "endingPolicy": "no-cta",
       "contentHash": "61f34792de8c0c81d918a0ff819589ef16fc1c61da435d4962b591590aeb31af",
@@ -11050,8 +11050,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "aade11b7c076db3a5fc63dfb",
-        "sourceCommit": "2badfbae26324e6507d41d116d243a73d4826e56"
-      }
+        "sourceCommit": "2badfbae26324e6507d41d116d243a73d4826e56",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + accounts_get_account_posts (native ID/URL/account cross-check; TikTok query ignored)",
+          "verifiedAt": "2026-12-27T00:06:07.794Z",
+          "accountId": "6b1a4b7460ecbd4e0e077dff",
+          "zernioPostId": "6b29788a7db52c49bba9dad4"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@hskai.uz/video/7723519810247593249"
     },
     {
       "content": {
