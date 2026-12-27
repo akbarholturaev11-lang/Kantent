@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "qu-jichang-taxi-20270109",
+  "language": "tg-TJ",
+  "lessonTextHash": "3add6d409872de20cee1e806e145eb873857844511193006b35e6e503b199a20",
+  "cover": {
+    "kicker": "Саросемагӣ дар таксии Чин",
+    "title": "ТО ПАРВОЗ 40 ДАҚИҚА!",
+    "hanzi": [
+      "去机场",
+      "几号门？"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "plane"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Панда",
+        "mood": "warm",
+        "headline": "Панда бо чипта ба такси даромад!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "loading"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "去机场！",
+              "sub": "40 дақиқа!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "то парвоз",
+        "mood": "red",
+        "headline": "То парвоз ҳамагӣ 40 дақиқа!",
+        "highlight": "40",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "40 дақ. то парвоз!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "去机场",
+        "mood": "blue",
+        "headline": "Ба ронанда мегӯяд: 去机场!",
+        "highlight": "去机场",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "去机场",
+          "pinyin": "qù jīchǎng",
+          "meaning": "Ба фурудгоҳ!",
+          "accent": "gold",
+          "objects": [
+            "plane",
+            "car"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Ронанда",
+        "mood": "sky",
+        "headline": "Ронанда мепурсад: 几号门？",
+        "highlight": "几号门",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "几号门？",
+              "pinyin": "jǐ hào mén?",
+              "sub": "Даромадгоҳи чандум?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "фавран",
+        "mood": "green",
+        "headline": "去机场 фавран кор мекунад!",
+        "highlight": "去机场",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "plane",
+          "state": "ok",
+          "label": "Ба фурудгоҳ ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "рақами дар",
+        "mood": "night",
+        "headline": "Рақами даромадгоҳ лозим аст!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "door",
+          "label": "1 · 2 · 3?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "swish"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Панда барои",
+        "mood": "sky",
+        "headline": "Барои дидани чипта телефон мегирад…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ticket",
+          "label": "Чипта дар телефон"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "батарея хомӯш",
+        "mood": "red",
+        "headline": "Батарея 1% — телефон хомӯш шуд!",
+        "highlight": "1%",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "state": "off",
+          "label": "1% — хомӯш!"
+        },
+        "cast": {
+          "id": "rabbit",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "Ӯ дар чорроҳа",
+        "mood": "purple",
+        "headline": "Дар чорроҳа чӣ мегӯяд?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "loading"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "button",
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "…?!",
+              "sub": "Кадом дар?!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      }
+    ]
+  },
+  "cta": []
+}

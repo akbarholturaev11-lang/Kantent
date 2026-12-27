@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "xiexie-dictionary-lookup-20270107",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "xièxie-ро медонӣ — иероглифи 谢谢-ро дар як сония ёб!",
+  "language": "tg",
+  "languageCode": "tg-TJ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "Дар HSK AI луғатро мекушоӣ, пинйини xiexie менависӣ — ва дарҳол иероглифи 谢谢-ро бо тарҷумаи дақиқ мебинӣ.",
+  "situation": {
+    "setting": "Мукотиба дар чат бо дӯсти чинӣ",
+    "learnerGoal": "Бо пинйин зуд иероглифро ёфта «раҳмат» навиштан",
+    "friction": "Бо гӯш xièxie-ро медонӣ, аммо иероглифаш аз ёдат баромадааст"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Тасаввур кун",
+  "evidence": [
+    {
+      "id": "dict-ru-search-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Russian HSK 3.0 dictionary search screen captured 2026-12-21 from local PWA (hsk-lugat.html) showing pinyin search 'xiexie' returning 谢谢 xièxie («благодарить, спасибо»)."
+    },
+    {
+      "id": "dict-tg-search-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Tajik HSK 3.0 dictionary search screen captured 2026-12-21 from local PWA (hsk-lugat.html) showing pinyin search 'xiexie' returning 谢谢 xièxie («ташаккур гуфтан, раҳмат»)."
+    },
+    {
+      "id": "dict-uz-search-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Uzbek HSK 3.0 dictionary search screen captured 2026-12-21 from local PWA (hsk-lugat.html) showing pinyin search 'xiexie' returning 谢谢 xièxie («rahmat aytmoq, rahmat»)."
+    }
+  ],
+  "claims": [
+    {
+      "id": "dictionary-pinyin",
+      "text": "Дар HSK AI луғатро мекушоӣ, пинйини xiexie менависӣ — ва дарҳол иероглифи 谢谢-ро бо тарҷумаи дақиқ мебинӣ.",
+      "evidenceIds": [
+        "dict-ru-search-20261221",
+        "dict-tg-search-20261221",
+        "dict-uz-search-20261221"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Тасаввур кун: дӯсти чинӣ ба ту суроға ёфт, мехоҳӣ дар чат «раҳмат» нависӣ — аммо иероглиф аз ёдат баромад!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Чат бо дӯст",
+        "action": "Панда телефон дар даст иероглифро ба ёд оварда наметавонад.",
+        "continuityKey": "xiexie-dict",
+        "cueText": "дар чат «раҳмат»",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда телефон дар даст иероглифро ба ёд оварда наметавонад.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "hesitation",
+      "role": "complication",
+      "narration": "Бо гӯш равшан медонӣ — xièxie, вале бо ҳарфи лотинӣ навиштан нороҳат аст ва аломати дурустро ёфтан душвор мешавад.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Садо бе иероглиф",
+        "action": "Нишон додани садои xièxie ва дудилагӣ дар интихоби аломат.",
+        "continuityKey": "xiexie-dict",
+        "cueText": "аломати дурустро",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Нишон додани садои xièxie ва дудилагӣ дар интихоби аломат.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "loading",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "lookup",
+      "role": "product-demo",
+      "narration": "Дар HSK AI луғатро мекушоӣ, пинйини xiexie менависӣ — ва дарҳол иероглифи 谢谢-ро бо тарҷумаи дақиқ мебинӣ.",
+      "claimIds": [
+        "dictionary-pinyin"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Луғати воқеии HSK AI",
+        "action": "Экрани аслии тоҷикии ҷустуҷӯи xiexie → 谢谢 дар луғати HSK AI.",
+        "continuityKey": "xiexie-dict",
+        "cueText": "дарҳол иероглифи",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/tg/hsk-dictionary-search-20261221.png",
+        "screenImage": "promo-captures/tg/hsk-dictionary-search-20261221.png",
+        "uiLanguage": "tg-TJ",
+        "sourceUiLanguage": "tg-TJ",
+        "crop": {
+          "x": 0,
+          "y": 120,
+          "width": 1170,
+          "height": 1500,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Ҳар калимаро дар як сония санҷ: 谢谢 — «раҳмат». Луғати қулай ҳамеша дар дастат дар HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Ҷавоби дақиқ 谢谢",
+        "action": "Панда бо боварӣ 谢谢 мефиристад; дар охир нишони HSK AI.",
+        "continuityKey": "xiexie-dict",
+        "cueText": "дар як сония",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда бо боварӣ 谢谢 мефиристад; дар охир нишони HSK AI.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "celebrate",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Калимаро бо гӯш медонӣ, вале иероглифашро фаромӯш кардӣ? Дар луғати HSK AI пинйин навису дарҳол 谢谢 (xièxie) — раҳмат-ро санҷ.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ"
+  ],
+  "durationTargetSec": 21,
+  "localization": {
+    "language": "tg",
+    "sourcePromoId": "xiexie-dictionary-lookup-20270107",
+    "sourceHash": "41f58868100559849a86c0e5919d9bf5d173fb5bc6f18358fabb95c938a4396b",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}

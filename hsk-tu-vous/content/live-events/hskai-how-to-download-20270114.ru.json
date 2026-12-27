@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "hskai-how-to-download-20270114",
+  "language": "ru-RU",
+  "lessonTextHash": "d6b0e4ec381914e960dfe89982e3218630838ff021b8523e43c0b6ce400d901d",
+  "cover": {
+    "kicker": "Android · iPhone · Mac · Windows",
+    "title": "КАК СКАЧАТЬ HSK AI?",
+    "hanzi": [
+      "hskai.app"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/ru/hskai-download-android-20261227.png",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1170,
+        "height": 2200,
+        "sourceWidth": 1170
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Представь",
+        "mood": "dark",
+        "headline": "Где скачать официальный HSK AI?",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "question",
+          "glyph": "?",
+          "tone": "gold"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "blue",
+        "headline": "Официальное приложение HSK AI",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "logo": true,
+          "screen": "promo-captures/ru/hskai-home-20261227.png",
+          "cropY": 0,
+          "width": 470
+        },
+        "steps": [
+          {
+            "cue": "официальное",
+            "set": {
+              "logo": false,
+              "cropY": 240
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "телефон",
+        "mood": "sky",
+        "headline": "На телефон и на компьютер!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "phone",
+          "state": "ok",
+          "label": "Android · iOS · Mac · Win"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "android": [
+      {
+        "cue": "официальный сайт",
+        "mood": "warm",
+        "headline": "Открой hskai.app/download",
+        "highlight": "hskai.app",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/hskai-download-android-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 0,
+            "width": 1170,
+            "height": 1180,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 36,
+            "y": 857,
+            "width": 537,
+            "height": 270
+          },
+          "marked": false
+        },
+        "steps": [
+          {
+            "cue": "выбери",
+            "set": {
+              "marked": true
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Андроид",
+        "mood": "blue",
+        "headline": "Android → Скачать APK ↓",
+        "highlight": "APK",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/hskai-download-android-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 1150,
+            "width": 1170,
+            "height": 1020,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 301,
+            "y": 1637,
+            "width": 568,
+            "height": 174
+          },
+          "marked": true,
+          "pointer": true
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "открой",
+        "mood": "sky",
+        "headline": "Открой файл и установи!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/hskai-download-steps-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 420,
+            "width": 1170,
+            "height": 960,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 24,
+            "y": 920,
+            "width": 1122,
+            "height": 320
+          },
+          "marked": true
+        },
+        "sfx": "chime"
+      }
+    ],
+    "iphone": [
+      {
+        "cue": "айфона",
+        "mood": "dark",
+        "headline": "iPhone → Открой HSK AI PWA",
+        "highlight": "PWA",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/hskai-download-ios-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 480,
+            "width": 1170,
+            "height": 1560,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 230,
+            "y": 1410,
+            "width": 710,
+            "height": 180
+          },
+          "marked": true,
+          "pointer": true
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "на экран домой",
+        "mood": "green",
+        "headline": "В Safari → На экран «Домой» ✓",
+        "highlight": "Safari",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/hskai-download-all-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 960,
+            "width": 1170,
+            "height": 550,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 36,
+            "y": 1005,
+            "width": 1098,
+            "height": 430
+          },
+          "marked": true
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "ниже",
+        "mood": "blue",
+        "headline": "Все загрузки на одной странице",
+        "highlight": "Mac",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/hskai-download-all-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 1520,
+            "width": 1170,
+            "height": 1012,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 85,
+            "y": 1975,
+            "width": 1000,
+            "height": 345
+          },
+          "marked": true
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "компьютеров",
+        "mood": "sky",
+        "headline": "Есть версии для Mac и Windows!",
+        "highlight": "Windows",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "laptop",
+          "state": "ok",
+          "label": "macOS · Windows 1.4.2"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Войди",
+        "mood": "sky",
+        "headline": "Войди: Google, Apple, Telegram",
+        "highlight": "Google",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/hskai-download-steps-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 1360,
+            "width": 1170,
+            "height": 580,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 24,
+            "y": 1420,
+            "width": 1122,
+            "height": 420
+          },
+          "marked": true
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "прогресс",
+        "mood": "green",
+        "headline": "Весь твой прогресс сохранится ✓",
+        "highlight": "✓",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Синхронизация",
+          "value": 100,
+          "items": [
+            "iOS",
+            "APK",
+            "PC"
+          ],
+          "run": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "Скачай и начни урок сегодня!",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "HSK",
+            "AI"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "dark",
+          "headline": "Напиши HSK в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Ссылка на HSK AI"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку сразу",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "AI",
+              "HSK"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

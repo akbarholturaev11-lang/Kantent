@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 329,
+  "revision": 336,
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
     "id": "hsk-ai-profile-link-download-v1",
@@ -37056,6 +37056,569 @@
         "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
         "voiceProvider": "openrouter-fish-audio",
         "nonCtaContentHash": "f14fa4e07dda305ccea08bae5aa7c1a9f03457fa4eb3ded3d477e1dc31712a32"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "ma-vs-mama-tones-20270104-ru-unified-cta-v1",
+      "episodeId": "ma-vs-mama-tones-20270104",
+      "date": "2027-01-04",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across RU platforms for 2027-01-04 common-mistake lesson (妈 vs 马 tones).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-27T05:33:44.726Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "eb356ba4cd6f10d0981414bdcf28db890f4ddf07f48139ca60c77aa48016e558",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 20
+          }
+        ]
+      },
+      "placementHash": "c1fb5dd2d233a18a59e2c772d1e1b1c50d343ce84b14077fd306285996b3ab40",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Разница первого и третьего тона: 妈 (mā — мама) против 马 (mǎ — лошадь)",
+        "hookFormatId": "contrast",
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "5f2278b27336101900f207c0d1471216f5d16b303377eddcf96bb55ec46f62e9",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "beef-noodles-voice-20270105-ru-unified-cta-v1",
+      "episodeId": "beef-noodles-voice-20270105",
+      "date": "2027-01-05",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across RU platforms for 2027-01-05 AI Voice V8 beef noodles promo.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-27T05:34:06.247Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "dc45314d1ac56d01ea82ad32907afc622be7dc18e48299004040f00e164b33d1",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "hesitation",
+              "voice",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "daf28eff285c2f2f772aa3cb452df6e78877f9a65b553b69db90999049a9a828",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "В HSK AI открываешь AI Voice, жмёшь микрофон и проговариваешь заказ заранее.",
+        "hookFormatId": null,
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "5677739dcb1d56d2dcca12e9d34a6bf6c008b47e8c50be4fdbe864a01131c35b"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "maidan-bill-cafe-20270106-ru-unified-cta-v1",
+      "episodeId": "maidan-bill-cafe-20270106",
+      "date": "2027-01-06",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across RU platforms for 2027-01-06 real-life-conflict cafe bill lesson (服务员,买单).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-27T05:34:06.611Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "eb356ba4cd6f10d0981414bdcf28db890f4ddf07f48139ca60c77aa48016e558",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 20
+          }
+        ]
+      },
+      "placementHash": "c1fb5dd2d233a18a59e2c772d1e1b1c50d343ce84b14077fd306285996b3ab40",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Как попросить счёт в кафе: 服务员，买单 (fúwùyuán, mǎidān) вместо ошибочного 给我钱",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "b90187362b699ea105292070c33ae0477be4aa164f1906a0f9b6a9a84bb8cb6e",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "xiexie-dictionary-lookup-20270107-ru-unified-cta-v1",
+      "episodeId": "xiexie-dictionary-lookup-20270107",
+      "date": "2027-01-07",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across RU platforms for 2027-01-07 HSK 3.0 dictionary pinyin lookup promo (谢谢).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-27T05:34:06.865Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "1767d55cf8ebadbb7f4fe675f40077e7a8fbac92fcafb581ec0f4a4ad192513e",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "hesitation",
+              "lookup",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "576546d60fe69b0516d41351a41354cc9c02aa7bb8a2f10720ac501c8d435acb",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "В HSK AI открываешь словарь, вводишь пиньинь xiexie — и сразу видишь иероглиф 谢谢 с точным переводом.",
+        "hookFormatId": null,
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "81851197b977d5e6cfb0ff430e11591cb2e47d4d069c7704f9e2e86f32d7ef92"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "diannao-electric-brain-20270108-ru-unified-cta-v1",
+      "episodeId": "diannao-electric-brain-20270108",
+      "date": "2027-01-08",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across RU platforms for 2027-01-08 unexpected-fact lesson (电脑 · 电话 · 电影).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-27T05:34:07.077Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "eb356ba4cd6f10d0981414bdcf28db890f4ddf07f48139ca60c77aa48016e558",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 20
+          }
+        ]
+      },
+      "placementHash": "c1fb5dd2d233a18a59e2c772d1e1b1c50d343ce84b14077fd306285996b3ab40",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Логика корня 电 (электричество): 电脑 (компьютер), 电话 (телефон), 电影 (кино)",
+        "hookFormatId": "question",
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "51635738e3f1a733e5cdb6c8250c1c0254096446dc472020bd6f2c5d92c023da",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "hskai-what-is-it-20270112-ru-unified-cta-v1",
+      "episodeId": "hskai-what-is-it-20270112",
+      "date": "2027-01-12",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Пошаговый разбор трёх проблем новичка и показ реальных экранов курса HSK 1, словаря и AI Voice мотивируют зрителя написать HSK в комментариях за ссылкой.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-27T07:11:52.760Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "eb265e00ac829b7173a186104ceeeadd97fb50bffc9edaa17f8775f232e2d0b7",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "courses",
+              "tools",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "2c1dc0c8cc0a54d9732c2f579eedecbdbd818069c4849511b5da40e1c0e688a7",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "HSK AI объединяет пошаговый курс по учебникам HSK на русском языке, быстрый словарь по пиньиню и голосовой тренажёр AI Voice в одном приложении.",
+        "hookFormatId": null,
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "50fb5e6569223a9f7614d5294ebf528e3435b201699d1cbba509e9a6ff520b9a"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "hskai-how-to-download-20270114-ru-unified-cta-v1",
+      "episodeId": "hskai-how-to-download-20270114",
+      "date": "2027-01-14",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Наглядная пошаговая инструкция по загрузке HSK AI на Android, iPhone и ПК на реальной странице hskai.app/download снимает барьер установки и ведёт к комментарию HSK.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-27T07:11:52.918Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": null,
+      "copyHash": "a247f84b7e07c73ba2dcf264ba74a54ee4e49bfcda1ff35e665474e75cd2ff94",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "android",
+              "iphone",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "85c7d275b1d1b43026e0ce733ae870949a500a199808e7dcf0941b556bf560c0",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "На официальном сайте hskai.app/download можно за три шага установить HSK AI на Андроид, айфон, Мак или Виндоус и войти через Гугл, Эппл или Телеграм.",
+        "hookFormatId": null,
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "995697e7a434cfcdb4f10ee3a7cf738d78dc42bb0a1bb61ab974360ac3f9f162"
       },
       "primaryMetric": "hsk-commenters-per-1000-views",
       "evidenceStatus": "unmeasured"

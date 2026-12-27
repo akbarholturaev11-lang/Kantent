@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "erhao-men-airport-20270110",
+  "language": "tg-TJ",
+  "lessonTextHash": "8d261c30a8b5eb0cc4d4882e2485676f80c2ec41db428588e9dcf2a2ffd4d5e3",
+  "cover": {
+    "kicker": "Анҷоми сафари фурудгоҳ",
+    "title": "3 СОНИЯ ТО ГАРДИШ!",
+    "hanzi": [
+      "二号门，谢谢"
+    ],
+    "mood": "green",
+    "stage": {
+      "type": "object",
+      "kind": "door"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "celebrate"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Такси",
+        "mood": "red",
+        "headline": "Такси ба чорроҳа мерасад!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "wrong"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "左还是右?!",
+              "sub": "Ба чап ё ба рост?!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Экрани телефони",
+        "mood": "dark",
+        "headline": "Телефон хомӯш — 3 сония!",
+        "highlight": "3",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "state": "off",
+          "label": "3 сония!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "се сония",
+        "mood": "purple",
+        "headline": "Ҳамагӣ 3 сония мондааст!",
+        "highlight": "3",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "3… 2… 1!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Панда рақами",
+        "mood": "sky",
+        "headline": "Рақами 2-ро аз чипта ба ёд меорад!",
+        "highlight": "2",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ticket",
+          "state": "ok",
+          "label": "Чипта · №2"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "бо овози баланд",
+        "mood": "green",
+        "headline": "Панда мегӯяд: 二号门，谢谢!",
+        "highlight": "二号门",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "二号门，谢谢",
+          "pinyin": "èr hào mén, xièxie",
+          "meaning": "Даромадгоҳи 2, раҳмат!",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "door",
+            "ticket"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Дар Чин",
+        "mood": "blue",
+        "headline": "Рақам + 号 + 门 = рақами дар",
+        "highlight": "号",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "二号",
+            "label": "№2"
+          },
+          "right": {
+            "hanzi": "门",
+            "label": "门 (дар)"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Ронанда",
+        "mood": "sky",
+        "headline": "Ронанда ба даромадгоҳи 2 мепечад!",
+        "highlight": "2",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "二号门！",
+              "sub": "Даромадгоҳи 2!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "ба парвоз",
+        "mood": "green",
+        "headline": "Панда ба парвоз мерасад!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "plane",
+          "state": "ok",
+          "label": "Ба парвоз расид! ✓"
+        },
+        "cast": {
+          "id": "dragon",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Ту",
+        "mood": "night",
+        "headline": "«Даромадгоҳи 3»: 三号门 ё 二号门?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "三号门",
+              "tone": "good"
+            },
+            {
+              "label": "二号门",
+              "tone": "bad"
+            }
+          ],
+          "active": -1
+        },
+        "steps": [
+          {
+            "cue": "ё",
+            "set": {
+              "active": 0
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "swish"
+      }
+    ]
+  },
+  "cta": []
+}

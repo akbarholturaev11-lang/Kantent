@@ -1149,6 +1149,77 @@
         "totalParts": 2
       },
       "planningNote": "Hafta Rejachisi weekly reserve (2026-12-21): choice-consequence RU/TG/UZ serial part 2 (不好意思，这是三号), no-cta, live-event source."
+    },
+    {
+      "date": "2027-01-04",
+      "id": "ma-vs-mama-tones-20270104",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/ma-vs-mama-tones-20270104.json",
+      "discoveryFormatId": "common-mistake",
+      "planningNote": "Owner-requested advance week (2026-12-27): common-mistake RU/TG/UZ lesson (妈 mā vs 马 mǎ), characterDrama live-event source."
+    },
+    {
+      "date": "2027-01-05",
+      "id": "beef-noodles-voice-20270105",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/beef-noodles-voice-20270105.json",
+      "topic": "AI Voice: заказать лапшу с говядиной голосом (我要一碗牛肉面)",
+      "planningNote": "Owner-requested advance week (2026-12-27): noodle shop friction + verified RU/TG/UZ AI Voice V8 captures + spoken rehearsal."
+    },
+    {
+      "date": "2027-01-06",
+      "id": "maidan-bill-cafe-20270106",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/maidan-bill-cafe-20270106.json",
+      "discoveryFormatId": "real-life-conflict",
+      "planningNote": "Owner-requested advance week (2026-12-27): real-life-conflict RU/TG/UZ lesson (给我钱 mistake vs 服务员，买单), characterDrama live-event source."
+    },
+    {
+      "date": "2027-01-07",
+      "id": "xiexie-dictionary-lookup-20270107",
+      "status": "planned",
+      "contentType": "advertisement",
+      "promoFile": "promos/xiexie-dictionary-lookup-20270107.json",
+      "topic": "Словарь HSK AI: найти иероглиф 谢谢 по пиньиню xiexie за секунду",
+      "planningNote": "Owner-requested advance week (2026-12-27): chat reply friction + verified RU/TG/UZ HSK 3.0 dictionary search captures."
+    },
+    {
+      "date": "2027-01-08",
+      "id": "diannao-electric-brain-20270108",
+      "status": "planned",
+      "contentType": "lesson",
+      "episodeFile": "episodes/diannao-electric-brain-20270108.json",
+      "discoveryFormatId": "unexpected-fact",
+      "planningNote": "Owner-requested advance week (2026-12-27): unexpected-fact RU/TG/UZ lesson (电 root: 电脑, 电话, 电影), characterDrama live-event source."
+    },
+    {
+      "date": "2027-01-09",
+      "id": "qu-jichang-taxi-20270109",
+      "status": "planned",
+      "contentType": "series-part",
+      "episodeFile": "episodes/qu-jichang-taxi-20270109.json",
+      "series": {
+        "id": "airport-gate-taxi-20270109",
+        "part": 1,
+        "totalParts": 2
+      },
+      "planningNote": "Owner-requested advance week (2026-12-27): choice-consequence RU/TG/UZ serial part 1 (去机场 / 几号门？), no-cta, characterDrama live-event source."
+    },
+    {
+      "date": "2027-01-10",
+      "id": "erhao-men-airport-20270110",
+      "status": "planned",
+      "contentType": "series-part",
+      "episodeFile": "episodes/erhao-men-airport-20270110.json",
+      "series": {
+        "id": "airport-gate-taxi-20270109",
+        "part": 2,
+        "totalParts": 2
+      },
+      "planningNote": "Owner-requested advance week (2026-12-27): choice-consequence RU/TG/UZ serial part 2 (二号门，谢谢 / 三号门), no-cta, characterDrama live-event source."
     }
   ],
   "planningBuffer": {
@@ -1443,6 +1514,54 @@
         },
         {
           "date": "2027-01-03",
+          "contentType": "series-part",
+          "action": "unchanged"
+        }
+      ]
+    },
+    {
+      "weekStart": "2027-01-04",
+      "weekEnd": "2027-01-10",
+      "cutoff": "2027-01-03T00:00:00.000Z",
+      "slots": [
+        {
+          "date": "2027-01-04",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "common-mistake",
+          "hookFormat": "contrast"
+        },
+        {
+          "date": "2027-01-05",
+          "contentType": "advertisement",
+          "action": "unchanged"
+        },
+        {
+          "date": "2027-01-06",
+          "contentType": "lesson",
+          "action": "retry",
+          "discoveryFormatId": "real-life-conflict",
+          "hookFormat": "scenario"
+        },
+        {
+          "date": "2027-01-07",
+          "contentType": "advertisement",
+          "action": "unchanged"
+        },
+        {
+          "date": "2027-01-08",
+          "contentType": "lesson",
+          "action": "explore",
+          "discoveryFormatId": "unexpected-fact",
+          "hookFormat": "question"
+        },
+        {
+          "date": "2027-01-09",
+          "contentType": "series-part",
+          "action": "unchanged"
+        },
+        {
+          "date": "2027-01-10",
           "contentType": "series-part",
           "action": "unchanged"
         }

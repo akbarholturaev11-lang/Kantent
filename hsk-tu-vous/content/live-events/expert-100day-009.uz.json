@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-009",
+  "language": "uz-UZ",
+  "lessonTextHash": "7fc0f0a901c84f338339033df4d9858a6146b24c9a77fa3ce8819bebe623d04e",
+  "cover": {
+    "kicker": "Nega siljish yo‘q",
+    "title": "O‘SISH YO‘QMI?",
+    "hanzi": [
+      "O‘qi",
+      "Eshit"
+    ],
+    "mood": "purple",
+    "stage": {
+      "type": "object",
+      "kind": "ear"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "loading"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "O‘qiyotgandeksan",
+        "mood": "dark",
+        "headline": "O‘qiyotgandeksan, lekin siljish yo‘q…",
+        "highlight": "…",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "To‘xtab qolding!",
+          "value": 30,
+          "run": false
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Masalan, o‘qish",
+        "mood": "blue",
+        "headline": "O‘qish oson, eshitish esa qiyin",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "icon": "book",
+            "label": "O‘qish ✓"
+          },
+          "right": {
+            "icon": "ear",
+            "label": "Eshitish ✕"
+          },
+          "linked": false
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Har kuni faqat",
+        "mood": "warm",
+        "headline": "Faqat matn o‘qish — oson, lekin kam",
+        "highlight": "—",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "crossed",
+          "label": "Faqat matn"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "eshitishga kam",
+        "mood": "red",
+        "headline": "Eshitishga vaqt qolmaydi!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ear",
+          "state": "crossed",
+          "label": "Eshitish kam!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Bugun o‘rgangan",
+        "mood": "sky",
+        "headline": "Bitta mavzudan 3 kichik vazifa qil:",
+        "highlight": "3",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "book",
+              "label": "O‘qi"
+            },
+            {
+              "icon": "ear",
+              "label": "Eshit"
+            },
+            {
+              "icon": "speech",
+              "label": "O‘zing ayt"
+            }
+          ],
+          "count": 3
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "kitobga qaramasdan",
+        "mood": "night",
+        "headline": "Kitobga qaramasdan aytib ko‘r!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "说",
+            "!",
+            "✓"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Qaysi birida",
+        "mood": "purple",
+        "headline": "Qaysi birida qiynalding?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "question",
+          "label": "Qiyin joyni top"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Ertaga shu",
+        "mood": "blue",
+        "headline": "Ertaga shu ko‘nikmaga ko‘proq vaqt ajrat",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "state": "ok",
+          "label": "Ertangi fokus"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Faqat yaxshi",
+        "mood": "green",
+        "headline": "Kamchiligingni ham mashq qil!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "skill",
+          "state": "ok",
+          "label": "Haqiqiy o‘sish ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": []
+}

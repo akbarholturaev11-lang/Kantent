@@ -1,0 +1,277 @@
+{
+  "id": "ma-vs-mama-tones-20270104",
+  "date": "2027-01-04",
+  "timezone": "Asia/Shanghai",
+  "title": "Позвал маму — а сказал «лошадь»! 妈 vs 马",
+  "level": "HSK 1",
+  "topic": "Разница первого и третьего тона: 妈 (mā — мама) против 马 (mǎ — лошадь)",
+  "durationTargetSec": 21,
+  "caption": "В китайском один тон меняет слово целиком: 妈 (mā) — мама, а 马 (mǎ) — лошадь! Сохрани, чтобы не перепутать.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "learningFacts": [
+    "妈 (mā, 1-й ровный высокий тон) означает «мама», а 马 (mǎ, 3-й низкий ныряющий тон) означает «лошадь»."
+  ],
+  "examples": [
+    "妈 mā — мама (1-й тон, ровный высокий)",
+    "马 mǎ — лошадь (3-й тон, низкий)"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Pronunciation Wiki — Four tones (mā vs mǎ)",
+      "url": "https://resources.allsetlearning.com/chinese/pronunciation/The_four_tones",
+      "checkedAt": "2026-12-27",
+      "supports": "In Mandarin, tone distinguishes meaning: 妈 (mā, 1st tone = mother) vs 马 (mǎ, 3rd tone = horse)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Позвал маму — а сказал «лошадь»!",
+      "narration": "Панда позвал маму на улице — а все рассмеялись! Вместо 妈 в первом тоне он сказал 马 в третьем — «лошадь»!",
+      "screenCaption": "妈 mā vs 马 mǎ",
+      "cards": [
+        {
+          "hanzi": "妈",
+          "pinyin": "mā",
+          "meaning": "мама (1-й тон)",
+          "pinyinSegments": [
+            {
+              "hanzi": "妈",
+              "pinyin": "mā"
+            }
+          ]
+        },
+        {
+          "hanzi": "马",
+          "pinyin": "mǎ",
+          "meaning": "лошадь (3-й тон)",
+          "pinyinSegments": [
+            {
+              "hanzi": "马",
+              "pinyin": "mǎ"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "позвал маму",
+          "explains": "Панда зовёт маму на улице.",
+          "visual": {
+            "title": "На улице",
+            "hanzi": "妈",
+            "pinyin": "mā",
+            "meaning": "мама",
+            "choices": [
+              "妈",
+              "马"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "лошадь",
+          "explains": "Вместо 妈 прозвучало 马 — лошадь.",
+          "visual": {
+            "title": "Ошибка тона!",
+            "hanzi": "马",
+            "pinyin": "mǎ",
+            "meaning": "лошадь",
+            "choices": [
+              "妈",
+              "马"
+            ],
+            "selected": "马"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Тон меняет смысл целиком",
+      "narration": "В китайском тон меняет смысл слова целиком! Ровный высокий тон 妈 — «мама», а низкий ныряющий тон 马 — «лошадь».",
+      "screenCaption": "妈 = мама · 马 = лошадь",
+      "cards": [
+        {
+          "hanzi": "妈",
+          "pinyin": "mā",
+          "meaning": "мама (ровный высокий)",
+          "pinyinSegments": [
+            {
+              "hanzi": "妈",
+              "pinyin": "mā"
+            }
+          ]
+        },
+        {
+          "hanzi": "马",
+          "pinyin": "mǎ",
+          "meaning": "лошадь (низкий)",
+          "pinyinSegments": [
+            {
+              "hanzi": "马",
+              "pinyin": "mǎ"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "Ровный высокий",
+          "explains": "Показать 1-й ровный тон 妈.",
+          "visual": {
+            "title": "1-й тон",
+            "hanzi": "妈",
+            "pinyin": "mā",
+            "meaning": "мама",
+            "choices": [
+              "妈",
+              "马"
+            ],
+            "selected": "妈"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "низкий ныряющий",
+          "explains": "Показать 3-й низкий тон 马.",
+          "visual": {
+            "title": "3-й тон",
+            "hanzi": "马",
+            "pinyin": "mǎ",
+            "meaning": "лошадь",
+            "choices": [
+              "妈",
+              "马"
+            ],
+            "selected": "马"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Выбери верный тон!",
+      "narration": "Быстрая проверка: встречаешь маму у входа — какое слово скажешь: ровное 妈 или низкое 马? Конечно, ровное 妈!",
+      "screenCaption": "Мама = ровное 妈",
+      "cards": [
+        {
+          "hanzi": "妈",
+          "pinyin": "mā",
+          "meaning": "мама",
+          "pinyinSegments": [
+            {
+              "hanzi": "妈",
+              "pinyin": "mā"
+            }
+          ]
+        },
+        {
+          "hanzi": "马",
+          "pinyin": "mǎ",
+          "meaning": "лошадь",
+          "pinyinSegments": [
+            {
+              "hanzi": "马",
+              "pinyin": "mǎ"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "встречаешь маму",
+          "explains": "Проверка выбора тона при встрече мамы.",
+          "visual": {
+            "title": "Что скажешь?",
+            "hanzi": "妈",
+            "pinyin": "mā",
+            "meaning": "мама",
+            "choices": [
+              "妈",
+              "马"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Конечно, ровное 妈",
+          "explains": "Подтвердить верный 1-й тон 妈.",
+          "visual": {
+            "title": "Верно!",
+            "hanzi": "妈",
+            "pinyin": "mā",
+            "meaning": "мама",
+            "choices": [
+              "妈",
+              "马"
+            ],
+            "selected": "妈"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "ma-vs-mama-tones-20270104-ru-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "common-mistake",
+    "hypothesis": "Контраст частой ошибки тонов (妈 mā vs 马 mǎ) с комической реакцией на улице и мгновенной проверкой.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-27"
+  },
+  "audienceProblem": "Новичок игнорирует тоны и путает базовые слова вроде 妈 (мама) и 马 (лошадь).",
+  "learningOutcome": "Чётко различать 1-й ровный тон 妈 (mā) и 3-й низкий тон 马 (mǎ).",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Оживлённая улица в Китае",
+      "learnerGoal": "Позвать маму правильным тоном",
+      "obstacle": "Вместо 1-го тона прозвучал 3-й тон — «лошадь»"
+    },
+    "selectionReason": "Формат common-mistake: ошибка тона с видимой реакцией прохожих, чёткое исправление и быстрая проверка.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "лошадь"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "monkey",
+      "crane"
+    ]
+  },
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "languageCode": "ru-RU"
+}

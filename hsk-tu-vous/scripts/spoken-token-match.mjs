@@ -276,12 +276,24 @@ const RU_DIGIT_WORDS = {
   6: ["шесть"], 7: ["семь"], 8: ["восемь"], 9: ["девять"], 10: ["десять"], 20: ["двадцать"], 30: ["тридцать"],
   1000: ["тысяча", "тысячу"],
 };
+// Position-aligned Latin brand spellings heard by STT when RU/TG scripts write
+// standard Cyrillic loanwords (e.g. "гугл" -> "Google", "эппл" -> "Apple").
+const CYRILLIC_BRAND_LATIN = {
+  гугл: "google",
+  эппл: "apple",
+  телеграм: "telegram",
+  андроид: "android",
+  айфон: "iphone",
+  сафари: "safari",
+};
 
 export function createSpokenMatcher({ locale, readings = new Map() }) {
   const match = (expected, recognized) => {
     if (expected === recognized) return true;
     if (foldLocaleToken(expected, locale) === foldLocaleToken(recognized, locale)) return true;
     const heard = String(recognized);
+    if ((locale === "ru-RU" || locale === "tg-TJ") &&
+        CYRILLIC_BRAND_LATIN[foldLocaleToken(expected, locale)] === heard.toLocaleLowerCase("und")) return true;
     if (locale === "ru-RU" && /^\d{1,4}$/u.test(heard) && RU_DIGIT_WORDS[Number(heard)]?.includes(foldLocaleToken(expected, locale))) return true;
     // Real OpenRouter TG run 2026-11-23: "баъд" written "бад", "бигӯӣ" written
     // "бигӯй" — the same spoken word (ъ is only a glottal mark, final ӣ/й is a

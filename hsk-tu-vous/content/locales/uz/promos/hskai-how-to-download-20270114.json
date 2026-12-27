@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "id": "hskai-how-to-download-20270114",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "HSK AI ni qayerdan va qanday yuklab olish mumkin?",
+  "language": "uz",
+  "languageCode": "uz-UZ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "HSK AI rasmiy sayti hskai.app/uz/download orqali uch qadamda Android, iPhone, Mac yoki Windows ga o‘rnatib, Google, Apple yoki Telegram bilan kirish mumkin.",
+  "situation": {
+    "setting": "Foydalanuvchi HSK AI ilovasini telefon yoki kompyuterga o‘rnatmoqchi",
+    "learnerGoal": "O‘z qurilmasiga mos rasmiy HSK AI versiyasini tez topish va o‘rnatish",
+    "friction": "Rasmiy ilovani qayerdan yuklab olish va Android hamda iPhone ga qanday o‘rnatish noaniq"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Tasavvur qil",
+  "evidence": [
+    {
+      "id": "dl-android-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-download-android-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/download Russian capture showing Android 1.7.38 (69) APK download card."
+    },
+    {
+      "id": "dl-android-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-download-android-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/tj/download/ Tajik capture showing Android 1.7.38 (69) APK download card."
+    },
+    {
+      "id": "dl-android-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-download-android-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/uz/download/ Uzbek capture showing Android 1.7.38 (69) APK download card."
+    },
+    {
+      "id": "dl-ios-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-download-ios-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/download Russian iOS PWA card (Safari Add to Home Screen)."
+    },
+    {
+      "id": "dl-ios-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-download-ios-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/tj/download/ Tajik iOS PWA card (Safari Add to Home Screen)."
+    },
+    {
+      "id": "dl-ios-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-download-ios-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/uz/download/ Uzbek iOS PWA card (Safari Add to Home Screen)."
+    },
+    {
+      "id": "dl-steps-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-download-steps-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official 3-step install & Google/Apple/Telegram sign-in instructions in Russian."
+    },
+    {
+      "id": "dl-steps-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-download-steps-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official 3-step install & Google/Apple/Telegram sign-in instructions in Tajik."
+    },
+    {
+      "id": "dl-steps-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-download-steps-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official 3-step install & Google/Apple/Telegram sign-in instructions in Uzbek."
+    },
+    {
+      "id": "dl-all-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-download-all-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official all-devices list (iOS PWA, macOS 1.4.2, Windows 1.4.2, Android 1.7.38) in Russian."
+    },
+    {
+      "id": "dl-all-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-download-all-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official all-devices list (iOS PWA, macOS 1.4.2, Windows 1.4.2, Android 1.7.38) in Tajik."
+    },
+    {
+      "id": "dl-all-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-download-all-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official all-devices list (iOS PWA, macOS 1.4.2, Windows 1.4.2, Android 1.7.38) in Uzbek."
+    }
+  ],
+  "claims": [
+    {
+      "id": "official-android-download",
+      "text": "HSK AI rasmiy saytini och va qurilmangni tanla. Android uchun yuklab olishni bosib, faylni och va bir necha soniyada o‘rnat.",
+      "evidenceIds": [
+        "dl-android-ru-20261227",
+        "dl-android-tg-20261227",
+        "dl-android-uz-20261227",
+        "dl-steps-ru-20261227",
+        "dl-steps-tg-20261227",
+        "dl-steps-uz-20261227"
+      ]
+    },
+    {
+      "id": "official-ios-desktop",
+      "text": "Ayfon uchun veb ilovani Safarida ochib, to‘g‘ri brauzerdan bosh ekranga qo‘sh. Shu sahifa pastida kompyuter uchun ham versiyalar bor.",
+      "evidenceIds": [
+        "dl-ios-ru-20261227",
+        "dl-ios-tg-20261227",
+        "dl-ios-uz-20261227",
+        "dl-all-ru-20261227",
+        "dl-all-tg-20261227",
+        "dl-all-uz-20261227"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Tasavvur qil: HSK AI bilan xitoy tilini boshlamoqchisan, lekin rasmiy ilovani telefon yoki kompyuterga qayerdan yuklab olishni bilmaysan.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Rasmiy HSK AI ilovasini topish",
+        "action": "Panda telefon va kompyuter uchun rasmiy HSK AI ilovasini qidirmoqda.",
+        "continuityKey": "hskai-how-to-download",
+        "cueText": "qayerdan yuklab",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Savol belgisi, HSK AI telefoni va kompyuter."
+      }
+    },
+    {
+      "id": "android",
+      "role": "product-demo",
+      "narration": "HSK AI rasmiy saytini och va qurilmangni tanla. Android uchun yuklab olishni bosib, faylni och va bir necha soniyada o‘rnat.",
+      "claimIds": [
+        "official-android-download"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Android uchun rasmiy yuklab olish sahifasi",
+        "action": "O‘zbekcha hskai.app/uz/download sahifasida Android tanlash, APK yuklash va uch qadamni ko‘rsatish.",
+        "continuityKey": "hskai-how-to-download",
+        "cueText": "qurilmangni tanla",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/uz/hskai-download-android-20261227.png",
+        "screenImage": "promo-captures/uz/hskai-download-android-20261227.png",
+        "uiLanguage": "uz-UZ",
+        "sourceUiLanguage": "uz-UZ",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1170,
+          "height": 1960,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "iphone",
+      "role": "product-demo",
+      "narration": "Ayfon uchun veb ilovani Safarida ochib, to‘g‘ri brauzerdan bosh ekranga qo‘sh. Shu sahifa pastida kompyuter uchun ham versiyalar bor.",
+      "claimIds": [
+        "official-ios-desktop"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "iPhone Safari PWA va kompyuter versiyalari",
+        "action": "O‘zbekcha iOS PWA tugmasi, Safari bosh ekranga qo‘shish va barcha qurilmalar ro‘yxatini ko‘rsatish.",
+        "continuityKey": "hskai-how-to-download",
+        "cueText": "Safarida ochib",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/uz/hskai-download-ios-20261227.png",
+        "screenImage": "promo-captures/uz/hskai-download-ios-20261227.png",
+        "uiLanguage": "uz-UZ",
+        "sourceUiLanguage": "uz-UZ",
+        "crop": {
+          "x": 0,
+          "y": 480,
+          "width": 1170,
+          "height": 1560,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Google, Apple yoki Telegram orqali kir — barcha natijang saqlanadi. HSK AI ni o‘rnat va birinchi darsni bugun boshla!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Hisobga kirish va birinchi dars",
+        "action": "Google/Apple/Telegram kirish bosqichi, progress sinxronizatsiyasi va HSK AI brendi.",
+        "continuityKey": "hskai-how-to-download",
+        "cueText": "natijang saqlanadi",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Kirish bosqichi, progress chizig‘i va HSK AI logotipi."
+      }
+    }
+  ],
+  "caption": "HSK AI ni qayerdan va qanday yuklab olish mumkin? Android (APK), iPhone (Safari PWA), macOS va Windows uchun rasmiy sahifa: https://hskai.app/uz/download/",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSKAIyuklabolish"
+  ],
+  "durationTargetSec": 27,
+  "localization": {
+    "language": "uz",
+    "sourcePromoId": "hskai-how-to-download-20270114",
+    "sourceHash": "c765b929a863816bf77f435b62b09fa41900c4715dcdc2ac3070f3a4f2920daa",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}

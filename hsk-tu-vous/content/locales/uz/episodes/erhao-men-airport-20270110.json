@@ -1,0 +1,316 @@
+{
+  "id": "erhao-men-airport-20270110",
+  "date": "2027-01-10",
+  "timezone": "Asia/Shanghai",
+  "title": "Burilishgacha 3 soniya! 二号门，谢谢!",
+  "level": "HSK 1",
+  "topic": "Kirish raqamini aytish: 二号门，谢谢 (ikkinchi kirish, rahmat)",
+  "durationTargetSec": 20,
+  "caption": "2-qism tugadi. Panda o‘z vaqtida 二号门，谢谢 deb reysga ulgurdi! «Uchinchi kirish»ni qanday aytasan?",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "learningFacts": [
+    "二号门 (èr hào mén) — «ikkinchi kirish / eshik»; xitoy tilida 号 raqamdan keyin qo‘yiladi."
+  ],
+  "examples": [
+    "二号门，谢谢 èr hào mén, xièxie — Ikkinchi kirish, rahmat!",
+    "三号门 sān hào mén — Uchinchi kirish"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Numbers and gate/room numbers with 号 (二号门)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Structure_of_numbers",
+      "checkedAt": "2026-12-27",
+      "supports": "号 (hào) after a numeral designates numbered gates, doors, or rooms: 二号门 (èr hào mén = Gate/Entrance #2), 三号门 (sān hào mén = Gate #3)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Burilishgacha 3 soniya qoldi!",
+      "narration": "Taksi aeroport chorrahasiga yaqinlashdi — haydovchi baqiradi: «Chapgami yoki o‘nggami?!» Pandaning telefoni o‘chgan, burilishgacha uch soniya qoldi!",
+      "screenCaption": "Chapgami yoki o‘nggami?!",
+      "cards": [
+        {
+          "hanzi": "二号门",
+          "pinyin": "èr hào mén",
+          "meaning": "ikkinchi kirish",
+          "pinyinSegments": [
+            {
+              "hanzi": "二",
+              "pinyin": "èr"
+            },
+            {
+              "hanzi": "号",
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "mén"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "aeroport chorrahasiga",
+          "explains": "Taksi aeroport chorrahasiga yaqinlashadi.",
+          "visual": {
+            "title": "Chorraha!",
+            "hanzi": "二号门",
+            "pinyin": "èr hào mén",
+            "meaning": "qayerga?",
+            "choices": [
+              "Chapga",
+              "O‘ngga"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "uch soniya",
+          "explains": "Telefon o‘chgan, atigi 3 soniya bor.",
+          "visual": {
+            "title": "3 soniya!",
+            "hanzi": "二号门",
+            "pinyin": "èr hào mén",
+            "meaning": "tez ayt!",
+            "choices": [
+              "1",
+              "2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Qutqaruvchi ibora: 二号门，谢谢!",
+      "narration": "Panda chiptadagi ikki raqamini eslab baland aytadi: 二号门，谢谢 — «Ikkinchi kirish, rahmat!» Xitoyda raqamdan keyin 号 qo‘yiladi.",
+      "screenCaption": "二号门，谢谢 = 2-kirish, rahmat!",
+      "cards": [
+        {
+          "hanzi": "二号门，谢谢",
+          "pinyin": "èr hào mén, xièxie",
+          "meaning": "2-kirish, rahmat!",
+          "pinyinSegments": [
+            {
+              "hanzi": "二",
+              "pinyin": "èr"
+            },
+            {
+              "hanzi": "号",
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "mén"
+            },
+            {
+              "hanzi": "谢谢",
+              "pinyin": "xièxie"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "二号门，谢谢",
+          "explains": "Panda baland ovozda 二号门，谢谢 deydi.",
+          "visual": {
+            "title": "2-kirish!",
+            "hanzi": "二号门，谢谢",
+            "pinyin": "èr hào mén, xièxie",
+            "meaning": "2-kirish, rahmat!",
+            "choices": [
+              "一号门",
+              "二号门"
+            ],
+            "selected": "二号门"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "raqamdan keyin",
+          "explains": "Tartib: raqam + 号 + 门.",
+          "visual": {
+            "title": "Raqam qolipi",
+            "hanzi": "二号门",
+            "pinyin": "èr hào mén",
+            "meaning": "raqam + 号 + 门",
+            "choices": [
+              "二号门",
+              "三号门"
+            ],
+            "selected": "二号门"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Panda reysiga ulgurdi!",
+      "narration": "Haydovchi darhol ikkinchi kirishga buriladi — Panda reysiga ulgurdi! «Uchinchi kirish»ni qanday aytasan: 三号门 yoki 二号门?",
+      "screenCaption": "3-kirish: 三号门 yoki 二号门?",
+      "cards": [
+        {
+          "hanzi": "三号门",
+          "pinyin": "sān hào mén",
+          "meaning": "uchinchi kirish",
+          "pinyinSegments": [
+            {
+              "hanzi": "三",
+              "pinyin": "sān"
+            },
+            {
+              "hanzi": "号",
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "mén"
+            }
+          ]
+        },
+        {
+          "hanzi": "二号门",
+          "pinyin": "èr hào mén",
+          "meaning": "ikkinchi kirish",
+          "pinyinSegments": [
+            {
+              "hanzi": "二",
+              "pinyin": "èr"
+            },
+            {
+              "hanzi": "号",
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "mén"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "reysiga ulgurdi",
+          "explains": "Panda 2-kirishga yetib reysga ulgurdi.",
+          "visual": {
+            "title": "Ulgurdi!",
+            "hanzi": "二号门",
+            "pinyin": "èr hào mén",
+            "meaning": "reysga ulgurdi",
+            "choices": [
+              "Kech qoldi",
+              "Ulgurdi"
+            ],
+            "selected": "Ulgurdi"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Uchinchi kirish",
+          "explains": "Tomoshabinga ochiq savol.",
+          "visual": {
+            "title": "Sening javobing?",
+            "hanzi": "三号门",
+            "pinyin": "sān hào mén",
+            "meaning": "3-kirish?",
+            "choices": [
+              "三号门",
+              "二号门"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "erhao-men-airport-20270110-uz-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Aeroport chorrahasidagi keskin vaziyat 二号门，谢谢 bilan hal bo‘ladi va 三号门 savoli bilan yakunlanadi.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-27"
+  },
+  "audienceProblem": "Yangi o‘rganuvchi Xitoyda eshik, kirish va terminal raqamlarini aytish tartibini adashtiradi.",
+  "learningOutcome": "Istalgan kirish raqamini raqam + 号门 (二号门, 三号门) qolipida aytish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Aeroport kirishi oldidagi chorraha",
+      "learnerGoal": "Kirish raqamini o‘z vaqtida aytib reysga ulgurish",
+      "obstacle": "Burilishgacha 3 soniya qoldi, telefon o‘chgan"
+    },
+    "selectionReason": "choice-consequence serialining 2-qism yechimi: keskin boshlanish va ochiq savol.",
+    "firstPayoff": {
+      "sceneId": "answer",
+      "cueText": "二号门，谢谢"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "choice-consequence",
+      "premise": "Panda taksiga chiqib 去机场 deydi, haydovchi 几号门？ deb so‘raydi, telefon esa 1% da o‘chadi.",
+      "stakes": "Parvozgacha 40 daqiqa qoldi — noto‘g‘ri eshikka burilsa, reysdan kech qoladi.",
+      "unresolvedQuestion": "U chorrahada haydovchiga nima deydi?",
+      "payoffPlan": "2-qismda Panda chiptadagi 2 raqamini eslab 二号门，谢谢 deydi va reysga ulguradi.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Taksi aeroport chorrahasiga"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "二号门，谢谢"
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "Panda reysiga ulgurdi"
+      }
+    },
+    "cast": [
+      "panda",
+      "monkey",
+      "crane",
+      "dragon"
+    ]
+  },
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "languageCode": "uz-UZ",
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "erhao-men-airport-20270110",
+    "sourceHash": "d34d7a1c7c1dcaa4e0cad1018d6297143c3cac742af4fed805dc0128eeefa38b",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}

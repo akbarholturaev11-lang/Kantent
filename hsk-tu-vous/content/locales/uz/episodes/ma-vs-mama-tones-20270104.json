@@ -1,0 +1,284 @@
+{
+  "id": "ma-vs-mama-tones-20270104",
+  "date": "2027-01-04",
+  "timezone": "Asia/Shanghai",
+  "title": "Onasini chaqirdi — «ot» deb yubordi! 妈 vs 马",
+  "level": "HSK 1",
+  "topic": "Birinchi va uchinchi ton farqi: 妈 (mā — ona) va 马 (mǎ — ot)",
+  "durationTargetSec": 21,
+  "caption": "Xitoy tilida bitta ton so‘zni butunlay o‘zgartiradi: 妈 (mā) — ona, 马 (mǎ) — ot! Adashtirmaslik uchun saqlab qo‘y.",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "learningFacts": [
+    "妈 (mā, 1-tekis baland ton) «ona» degani, 马 (mǎ, 3-past ton) esa «ot» degani."
+  ],
+  "examples": [
+    "妈 mā — ona (1-ton, tekis baland)",
+    "马 mǎ — ot (3-ton, past)"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Pronunciation Wiki — Four tones (mā vs mǎ)",
+      "url": "https://resources.allsetlearning.com/chinese/pronunciation/The_four_tones",
+      "checkedAt": "2026-12-27",
+      "supports": "In Mandarin, tone distinguishes meaning: 妈 (mā, 1st tone = mother) vs 马 (mǎ, 3rd tone = horse)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Onasini chaqirdi — «ot» chiqdi!",
+      "narration": "Panda ko‘chada onasini chaqirdi — hamma kulib yubordi! Birinchi tonli 妈 o‘rniga u uchinchi tonda 马 dedi — «ot»!",
+      "screenCaption": "妈 mā vs 马 mǎ",
+      "cards": [
+        {
+          "hanzi": "妈",
+          "pinyin": "mā",
+          "meaning": "ona (1-ton)",
+          "pinyinSegments": [
+            {
+              "hanzi": "妈",
+              "pinyin": "mā"
+            }
+          ]
+        },
+        {
+          "hanzi": "马",
+          "pinyin": "mǎ",
+          "meaning": "ot (3-ton)",
+          "pinyinSegments": [
+            {
+              "hanzi": "马",
+              "pinyin": "mǎ"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "onasini chaqirdi",
+          "explains": "Panda ko‘chada onasini chaqiradi.",
+          "visual": {
+            "title": "Ko‘chada",
+            "hanzi": "妈",
+            "pinyin": "mā",
+            "meaning": "ona",
+            "choices": [
+              "妈",
+              "马"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "ot",
+          "explains": "妈 o‘rniga 马 — ot eshitildi.",
+          "visual": {
+            "title": "Ton xatosi!",
+            "hanzi": "马",
+            "pinyin": "mǎ",
+            "meaning": "ot",
+            "choices": [
+              "妈",
+              "马"
+            ],
+            "selected": "马"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Ton ma’noni butunlay o‘zgartiradi",
+      "narration": "Xitoy tilida ton so‘z ma’nosini butunlay o‘zgartiradi! Tekis baland 妈 — «ona», pastga tushib ko‘tariladigan 马 esa «ot» degani.",
+      "screenCaption": "妈 = ona · 马 = ot",
+      "cards": [
+        {
+          "hanzi": "妈",
+          "pinyin": "mā",
+          "meaning": "ona (tekis baland)",
+          "pinyinSegments": [
+            {
+              "hanzi": "妈",
+              "pinyin": "mā"
+            }
+          ]
+        },
+        {
+          "hanzi": "马",
+          "pinyin": "mǎ",
+          "meaning": "ot (past ton)",
+          "pinyinSegments": [
+            {
+              "hanzi": "马",
+              "pinyin": "mǎ"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "Tekis baland",
+          "explains": "1-tekis baland ton 妈 ni ko‘rsatish.",
+          "visual": {
+            "title": "1-ton",
+            "hanzi": "妈",
+            "pinyin": "mā",
+            "meaning": "ona",
+            "choices": [
+              "妈",
+              "马"
+            ],
+            "selected": "妈"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "pastga tushib",
+          "explains": "3-past ton 马 ni ko‘rsatish.",
+          "visual": {
+            "title": "3-ton",
+            "hanzi": "马",
+            "pinyin": "mǎ",
+            "meaning": "ot",
+            "choices": [
+              "妈",
+              "马"
+            ],
+            "selected": "马"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "To‘g‘ri tonni tanla!",
+      "narration": "Tezkor tekshiruv: eshik oldida onangni kutib olding — qaysini aytasan: tekis 妈 yoki past 马? Albatta, tekis 妈!",
+      "screenCaption": "Ona = tekis 妈",
+      "cards": [
+        {
+          "hanzi": "妈",
+          "pinyin": "mā",
+          "meaning": "ona",
+          "pinyinSegments": [
+            {
+              "hanzi": "妈",
+              "pinyin": "mā"
+            }
+          ]
+        },
+        {
+          "hanzi": "马",
+          "pinyin": "mǎ",
+          "meaning": "ot",
+          "pinyinSegments": [
+            {
+              "hanzi": "马",
+              "pinyin": "mǎ"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "onangni kutib",
+          "explains": "Onani kutib olganda ton tanlash.",
+          "visual": {
+            "title": "Nima deysan?",
+            "hanzi": "妈",
+            "pinyin": "mā",
+            "meaning": "ona",
+            "choices": [
+              "妈",
+              "马"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Albatta, tekis 妈",
+          "explains": "To‘g‘ri 1-ton 妈 ni tasdiqlash.",
+          "visual": {
+            "title": "To‘g‘ri!",
+            "hanzi": "妈",
+            "pinyin": "mā",
+            "meaning": "ona",
+            "choices": [
+              "妈",
+              "马"
+            ],
+            "selected": "妈"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "ma-vs-mama-tones-20270104-uz-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "common-mistake",
+    "hypothesis": "Eng keng tarqalgan ton xatosi (妈 mā va 马 mǎ) kulgili vaziyat va tezkor tekshiruv bilan.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-27"
+  },
+  "audienceProblem": "Yangi boshlovchi tonlarga e’tibor bermaydi va 妈 (ona) bilan 马 (ot) so‘zlarini adashtiradi.",
+  "learningOutcome": "1-tekis ton 妈 (mā) va 3-past ton 马 (mǎ) ni aniq ajratish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Xitoydagi gavjum ko‘cha",
+      "learnerGoal": "Onasini to‘g‘ri tonda chaqirish",
+      "obstacle": "1-ton o‘rniga 3-ton («ot») aytib yuborildi"
+    },
+    "selectionReason": "common-mistake formati: kulgili xato, aniq tuzatish va tezkor mashq.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "ot"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "monkey",
+      "crane"
+    ]
+  },
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "languageCode": "uz-UZ",
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "ma-vs-mama-tones-20270104",
+    "sourceHash": "672c2e517a1d69336518d46f0be4969d9f9c8804b4ccfd15c22110ebba9af75a",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}

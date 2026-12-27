@@ -1,0 +1,284 @@
+{
+  "id": "ma-vs-mama-tones-20270104",
+  "date": "2027-01-04",
+  "timezone": "Asia/Shanghai",
+  "title": "Модарро садо кард — вале «асп» гуфт! 妈 vs 马",
+  "level": "HSK 1",
+  "topic": "Фарқи оҳанги якум ва сеюм: 妈 (mā — модар) бар зидди 马 (mǎ — асп)",
+  "durationTargetSec": 21,
+  "caption": "Дар забони чинӣ як оҳанг маъноро пурра иваз мекунад: 妈 (mā) — модар, 马 (mǎ) — асп! Сабт кун, то омехта накунӣ.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "learningFacts": [
+    "妈 (mā, оҳанги 1-уми ҳамвор) маънои «модар» дорад, аммо 马 (mǎ, оҳанги 3-юми паст) маънои «асп» дорад."
+  ],
+  "examples": [
+    "妈 mā — модар (оҳанги 1-ум, ҳамвор)",
+    "马 mǎ — асп (оҳанги 3-юм, паст)"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Pronunciation Wiki — Four tones (mā vs mǎ)",
+      "url": "https://resources.allsetlearning.com/chinese/pronunciation/The_four_tones",
+      "checkedAt": "2026-12-27",
+      "supports": "In Mandarin, tone distinguishes meaning: 妈 (mā, 1st tone = mother) vs 马 (mǎ, 3rd tone = horse)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Модарро садо кард — «асп» баромад!",
+      "narration": "Панда дар кӯча модарро садо кард — ҳама хандиданд! Ба ҷойи оҳанги якуми 妈 ӯ бо оҳанги сеюм 马 гуфт — «асп»!",
+      "screenCaption": "妈 mā vs 马 mǎ",
+      "cards": [
+        {
+          "hanzi": "妈",
+          "pinyin": "mā",
+          "meaning": "модар (оҳанги 1)",
+          "pinyinSegments": [
+            {
+              "hanzi": "妈",
+              "pinyin": "mā"
+            }
+          ]
+        },
+        {
+          "hanzi": "马",
+          "pinyin": "mǎ",
+          "meaning": "асп (оҳанги 3)",
+          "pinyinSegments": [
+            {
+              "hanzi": "马",
+              "pinyin": "mǎ"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "модарро садо",
+          "explains": "Панда дар кӯча модарро садо мекунад.",
+          "visual": {
+            "title": "Дар кӯча",
+            "hanzi": "妈",
+            "pinyin": "mā",
+            "meaning": "модар",
+            "choices": [
+              "妈",
+              "马"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "асп",
+          "explains": "Ба ҷойи 妈 калимаи 马 — асп садо дод.",
+          "visual": {
+            "title": "Хатои оҳанг!",
+            "hanzi": "马",
+            "pinyin": "mǎ",
+            "meaning": "асп",
+            "choices": [
+              "妈",
+              "马"
+            ],
+            "selected": "马"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Оҳанг маъноро пурра иваз мекунад",
+      "narration": "Дар забони чинӣ оҳанг маънои калимаро пурра иваз мекунад! Оҳанги ҳамвори баланди 妈 — «модар», оҳанги пасти 马 — «асп» аст.",
+      "screenCaption": "妈 = модар · 马 = асп",
+      "cards": [
+        {
+          "hanzi": "妈",
+          "pinyin": "mā",
+          "meaning": "модар (ҳамвор)",
+          "pinyinSegments": [
+            {
+              "hanzi": "妈",
+              "pinyin": "mā"
+            }
+          ]
+        },
+        {
+          "hanzi": "马",
+          "pinyin": "mǎ",
+          "meaning": "асп (паст)",
+          "pinyinSegments": [
+            {
+              "hanzi": "马",
+              "pinyin": "mǎ"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "ҳамвори баланди",
+          "explains": "Нишон додани оҳанги якуми 妈.",
+          "visual": {
+            "title": "Оҳанги 1",
+            "hanzi": "妈",
+            "pinyin": "mā",
+            "meaning": "модар",
+            "choices": [
+              "妈",
+              "马"
+            ],
+            "selected": "妈"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "оҳанги пасти",
+          "explains": "Нишон додани оҳанги сеюми 马.",
+          "visual": {
+            "title": "Оҳанги 3",
+            "hanzi": "马",
+            "pinyin": "mǎ",
+            "meaning": "асп",
+            "choices": [
+              "妈",
+              "马"
+            ],
+            "selected": "马"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Оҳанги дурустро интихоб кун!",
+      "narration": "Санҷиши зуд: модарро дар даромадгоҳ мебинӣ — кадомашро мегӯӣ: ҳамвори 妈 ё пасти 马? Албатта, ҳамвори 妈!",
+      "screenCaption": "Модар = ҳамвори 妈",
+      "cards": [
+        {
+          "hanzi": "妈",
+          "pinyin": "mā",
+          "meaning": "модар",
+          "pinyinSegments": [
+            {
+              "hanzi": "妈",
+              "pinyin": "mā"
+            }
+          ]
+        },
+        {
+          "hanzi": "马",
+          "pinyin": "mǎ",
+          "meaning": "асп",
+          "pinyinSegments": [
+            {
+              "hanzi": "马",
+              "pinyin": "mǎ"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "модарро дар",
+          "explains": "Санҷиши интихоби оҳанг барои модар.",
+          "visual": {
+            "title": "Чӣ мегӯӣ?",
+            "hanzi": "妈",
+            "pinyin": "mā",
+            "meaning": "модар",
+            "choices": [
+              "妈",
+              "马"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Албатта, ҳамвори 妈",
+          "explains": "Тасдиқи оҳанги якуми 妈.",
+          "visual": {
+            "title": "Дуруст!",
+            "hanzi": "妈",
+            "pinyin": "mā",
+            "meaning": "модар",
+            "choices": [
+              "妈",
+              "马"
+            ],
+            "selected": "妈"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "ma-vs-mama-tones-20270104-tg-hook-v1",
+    "formatId": "contrast",
+    "discoveryFormatId": "common-mistake",
+    "hypothesis": "Муқоисаи хатои маъмули оҳангҳо (妈 mā бар зидди 马 mǎ) бо вокуниши хандаовар ва санҷиши зуд.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-27"
+  },
+  "audienceProblem": "Навомӯз ба оҳанг диққат намедиҳад ва калимаҳои 妈 (модар) ва 马 (асп)-ро омехта мекунад.",
+  "learningOutcome": "Фарқ кардани оҳанги якуми ҳамвори 妈 (mā) аз оҳанги сеюми пасти 马 (mǎ).",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Кӯчаи серодам дар Чин",
+      "learnerGoal": "Бо оҳанги дуруст модарро садо кардан",
+      "obstacle": "Ба ҷойи оҳанги 1-ум оҳанги 3-юм («асп») садо дод"
+    },
+    "selectionReason": "Формати common-mistake: хатои оҳанг бо вокуниши одамон, ислоҳи равшан ва санҷиши зуд.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "асп"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "monkey",
+      "crane"
+    ]
+  },
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "languageCode": "tg-TJ",
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "ma-vs-mama-tones-20270104",
+    "sourceHash": "672c2e517a1d69336518d46f0be4969d9f9c8804b4ccfd15c22110ebba9af75a",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}

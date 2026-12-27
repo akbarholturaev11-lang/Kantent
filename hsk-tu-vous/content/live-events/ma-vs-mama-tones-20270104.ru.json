@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "ma-vs-mama-tones-20270104",
+  "language": "ru-RU",
+  "lessonTextHash": "148e84b23fb8e54ecf396bf87265a5bc6d1ce0af7dcd617e3c50d0f5a780d07a",
+  "cover": {
+    "kicker": "Опасная ошибка тона",
+    "title": "МАМА ИЛИ ЛОШАДЬ?",
+    "hanzi": [
+      "妈 mā",
+      "马 mǎ"
+    ],
+    "badIndex": 1,
+    "mood": "red",
+    "stage": {
+      "type": "audio",
+      "label": "mā vs mǎ",
+      "playing": true
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Панда",
+        "mood": "warm",
+        "headline": "Панда позвал маму на улице",
+        "highlight": "妈",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "monkey",
+              "slot": "right",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "街道",
+            "入口"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "mǎ?!",
+              "sub": "Мама?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "рассмеялись",
+        "mood": "purple",
+        "headline": "А все вокруг рассмеялись!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "wrong"
+            },
+            {
+              "id": "monkey",
+              "slot": "right",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "哈哈!"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "马?! 哈哈!",
+              "sub": "Все смеются!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Вместо 妈",
+        "mood": "blue",
+        "headline": "Вместо 妈 (1-й тон)…",
+        "highlight": "妈",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "heart",
+          "state": "ok",
+          "label": "妈 mā · мама"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "马",
+        "mood": "red",
+        "headline": "Сказал 马 — «лошадь»!",
+        "highlight": "马",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "马",
+          "pinyin": "mǎ",
+          "meaning": "лошадь (3-й тон)",
+          "state": "wrong",
+          "strike": true,
+          "accent": "bad",
+          "objects": [
+            "run"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "тон меняет",
+        "mood": "night",
+        "headline": "Тон меняет смысл целиком!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "mā vs mǎ",
+          "icon": "ear",
+          "playing": true
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Ровный высокий",
+        "mood": "green",
+        "headline": "Ровный высокий 妈 — «мама»",
+        "highlight": "妈",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "妈",
+          "pinyin": "mā",
+          "meaning": "мама (1-й тон)",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "heart"
+          ]
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "низкий ныряющий",
+        "mood": "warm",
+        "headline": "Низкий 3-й тон 马 — «лошадь»",
+        "highlight": "马",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "run",
+          "label": "马 mǎ · 3-й тон"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Быстрая проверка",
+        "mood": "purple",
+        "headline": "Быстрая проверка!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "1 сек!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "встречаешь маму",
+        "mood": "sky",
+        "headline": "Встречаешь маму у входа…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "door",
+          "label": "Какой тон?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "какое слово",
+        "mood": "night",
+        "headline": "Ровное 妈 или низкое 马?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "妈 (mā)",
+              "tone": "good"
+            },
+            {
+              "label": "马 (mǎ)",
+              "tone": "bad"
+            }
+          ],
+          "active": -1
+        },
+        "steps": [
+          {
+            "cue": "низкое 马",
+            "set": {
+              "active": 0
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "Конечно",
+        "mood": "green",
+        "headline": "Конечно, ровное 妈!",
+        "highlight": "妈",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "celebrate"
+            },
+            {
+              "id": "crane",
+              "slot": "right",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "妈 ✓"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "妈！",
+              "pinyin": "mā!",
+              "sub": "Мама! ✓"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "dark",
+          "headline": "Напиши HSK в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Ссылка на урок HSK AI"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку сразу",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "妈",
+              "马"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

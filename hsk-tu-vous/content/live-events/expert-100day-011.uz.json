@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-011",
+  "language": "uz-UZ",
+  "lessonTextHash": "b4ad983ccb84580d654769b85e5164c04cf30335ed1442f69e9d61e0cb49a428",
+  "cover": {
+    "kicker": "Mustahkam xotira siri",
+    "title": "FAQAT VIDEO YETARLIMI?",
+    "hanzi": [
+      "Tanish",
+      "Eslash"
+    ],
+    "badIndex": 0,
+    "mood": "dark",
+    "stage": {
+      "type": "object",
+      "kind": "screen"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "loading"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Nega faqat",
+        "mood": "purple",
+        "headline": "Nega faqat video ko‘rish yetarli emas?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "screen",
+          "label": "Faqat tomosha?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "videoda yangi",
+        "mood": "sky",
+        "headline": "Videoda yangi so‘zni eshitasan…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "eye",
+          "state": "ok",
+          "label": "Ekranda tushunarli"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Hammasi tushunarlidek",
+        "mood": "blue",
+        "headline": "Hammasi tushunarlidek tuyuladi",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "think",
+          "label": "Xotira illyuziyasi"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "ekranni yopib",
+        "mood": "red",
+        "headline": "Ekranni yopib mustaqil aytib ko‘r!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "state": "off",
+          "label": "Ekran yopiq!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "Tanish va",
+        "mood": "night",
+        "headline": "Tanish ≠ eslay olish!",
+        "highlight": "≠",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "icon": "eye",
+            "label": "Tanish"
+          },
+          "right": {
+            "icon": "speech",
+            "label": "Eslash"
+          },
+          "linked": false
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "avval javobni",
+        "mood": "blue",
+        "headline": "Avval o‘zing top, keyin tekshir!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "question",
+              "label": "Topish"
+            },
+            {
+              "icon": "check",
+              "label": "Tekshiruv"
+            },
+            {
+              "icon": "clock",
+              "label": "Qaytish"
+            }
+          ],
+          "count": 3
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Xato qilsang",
+        "mood": "warm",
+        "headline": "Xato qilsang — keyinroq yana qayt",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "card",
+          "state": "ok",
+          "label": "Qayta mashq"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "HSK AI darslarida faol mashqlar",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "HSK AI",
+            "练习"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": []
+}

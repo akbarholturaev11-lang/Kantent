@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "hskai-what-is-it-20270112",
+  "language": "ru-RU",
+  "lessonTextHash": "5ead1131227719053f74487eee22d284844ee930e6aea4cac0066d0e3956c570",
+  "cover": {
+    "kicker": "Твой помощник по китайскому",
+    "title": "ЧТО ТАКОЕ HSK AI?",
+    "hanzi": [
+      "你好"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/ru/hskai-home-20261227.png",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1170,
+        "height": 2532,
+        "sourceWidth": 1170
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "proud"
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Представь",
+        "mood": "dark",
+        "headline": "Хочешь выучить китайский?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "question",
+          "glyph": "?",
+          "tone": "gold"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "хаос",
+        "mood": "red",
+        "headline": "Вокруг хаос — с чего начать?",
+        "highlight": "?",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "question",
+            "label": "Ноль"
+          },
+          "to": {
+            "icon": "school",
+            "label": "HSK"
+          },
+          "reverse": true,
+          "traveller": "panda"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "иероглифы",
+        "mood": "night",
+        "headline": "Иероглифы вылетают из головы",
+        "highlight": "?",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "你",
+            "好",
+            "?",
+            "?"
+          ],
+          "state": "confused"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "говорить вслух",
+        "mood": "red",
+        "headline": "А говорить вслух страшно!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "Страшно начать"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "courses": [
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "HSK AI — всё в одном приложении",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "logo": true,
+          "screen": "promo-captures/ru/hskai-home-20261227.png",
+          "cropY": 0,
+          "width": 470
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "пошаговый",
+        "mood": "sky",
+        "headline": "Пошаговый курс с нуля",
+        "highlight": "HSK",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/hskai-home-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 1050,
+            "width": 1170,
+            "height": 1482,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 185,
+            "y": 1520,
+            "width": 800,
+            "height": 340
+          },
+          "marked": true
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "учебникам",
+        "mood": "blue",
+        "headline": "По учебникам HSK на русском",
+        "highlight": "HSK",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "ok",
+          "label": "HSK 1–4 · 3.0"
+        },
+        "steps": [
+          {
+            "cue": "русском",
+            "set": {
+              "label": "На русском · HSK 1–4"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "你好",
+        "mood": "green",
+        "headline": "От первых слов к живым фразам",
+        "highlight": "你好",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "你好",
+          "pinyin": "nǐ hǎo",
+          "meaning": "Привет · Урок 1",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "check"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "tools": [
+      {
+        "cue": "Забыл",
+        "mood": "dark",
+        "headline": "Забыл нужный иероглиф?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "谢",
+            "谢",
+            "✓"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "в словаре",
+        "mood": "green",
+        "headline": "Найди за секунду по пиньиню!",
+        "highlight": "谢谢",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/hsk-dictionary-search-20261221.png",
+          "crop": {
+            "x": 0,
+            "y": 0,
+            "width": 1170,
+            "height": 1180,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 36,
+            "y": 455,
+            "width": 1098,
+            "height": 245
+          },
+          "marked": true
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "в разговоре",
+        "mood": "night",
+        "headline": "Не теряйся в живом разговоре",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/voice-v8-food-20261221.png",
+          "crop": {
+            "x": 0,
+            "y": 1150,
+            "width": 1170,
+            "height": 1382,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 845,
+            "y": 2365,
+            "width": 132,
+            "height": 132
+          },
+          "marked": true,
+          "pointer": true
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "AI Voice",
+        "mood": "blue",
+        "headline": "Тренируй речь в AI Voice!",
+        "highlight": "AI Voice",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "AI Voice · Речь",
+          "icon": "ear",
+          "playing": true,
+          "cursor": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Уроки",
+        "mood": "sky",
+        "headline": "Уроки, практика и AI-голос",
+        "highlight": "AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "school",
+              "label": "HSK 1–4"
+            },
+            {
+              "icon": "book",
+              "label": "Словарь"
+            },
+            {
+              "icon": "ear",
+              "label": "AI Voice"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "практика",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "AI-помощник",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "понятно",
+        "mood": "green",
+        "headline": "Учи китайский понятно и системно",
+        "highlight": "HSK",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "HSK 1 → HSK 4",
+          "value": 100,
+          "items": [
+            "你",
+            "好",
+            "谢"
+          ],
+          "run": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "Без хаоса — с HSK AI!",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "你好",
+            "HSK"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "dark",
+          "headline": "Напиши HSK в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Ссылка на HSK AI"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку сразу",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "你好",
+              "HSK"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-007",
+  "language": "ru-RU",
+  "lessonTextHash": "bf953c8ac36a5ca466d099c7ddfa3d909d31433003be2fbb6acd446e822a3cca",
+  "cover": {
+    "kicker": "Честный план до HSK 4",
+    "title": "СРОК ДО HSK 4?",
+    "hanzi": [
+      "HSK 4"
+    ],
+    "mood": "sky",
+    "stage": {
+      "type": "progress",
+      "label": "HSK 4",
+      "value": 75,
+      "run": true
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "За сколько",
+        "mood": "purple",
+        "headline": "За сколько дойдёшь до HSK 4?",
+        "highlight": "HSK 4",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "HSK 4 · Срок?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Сначала выясни",
+        "mood": "sky",
+        "headline": "Сначала узнай свою точку старта",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "pin",
+          "state": "ok",
+          "label": "Твоя точка старта"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "уровень HSK 3",
+        "mood": "blue",
+        "headline": "HSK 3 и новичок — разные планы!",
+        "highlight": "HSK 3",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": "Новичок",
+          "to": "HSK 3"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Пройди официальный",
+        "mood": "sky",
+        "headline": "Пройди официальный пробный тест",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil",
+            "clock"
+          ],
+          "char": "4",
+          "written": 1
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "версии экзамена",
+        "mood": "night",
+        "headline": "Именно под свою версию экзамена",
+        "highlight": "HSK",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "board",
+          "state": "ok",
+          "label": "Версия экзамена"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Отметь, что сложнее",
+        "mood": "warm",
+        "headline": "Отметь, что сложнее всего:",
+        "highlight": ":",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "ear",
+              "label": "Слух"
+            },
+            {
+              "icon": "book",
+              "label": "Чтение"
+            },
+            {
+              "icon": "pencil",
+              "label": "Письмо"
+            }
+          ],
+          "count": 3
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "распределяй учебное",
+        "mood": "night",
+        "headline": "Распредели время на слабые места",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "day",
+          "state": "ok",
+          "label": "План недели"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Каждый месяц",
+        "mood": "blue",
+        "headline": "Каждый месяц проверяй прогресс",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "check",
+          "state": "ok",
+          "label": "Проверка раз в месяц"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "собственному прогрессу",
+        "mood": "green",
+        "headline": "Оценивай сроки по своему росту!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Твой реальный прогресс",
+          "value": 100,
+          "run": true,
+          "items": [
+            "HSK 3",
+            "HSK 4"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": []
+}

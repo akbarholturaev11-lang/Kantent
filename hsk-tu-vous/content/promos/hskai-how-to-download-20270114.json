@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "id": "hskai-how-to-download-20270114",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Где и как скачать официальное приложение HSK AI?",
+  "language": "ru",
+  "languageCode": "ru-RU",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "На официальном сайте hskai.app/download можно за три шага установить HSK AI на Андроид, айфон, Мак или Виндоус и войти через Гугл, Эппл или Телеграм.",
+  "situation": {
+    "setting": "Пользователь хочет установить HSK AI на телефон или компьютер",
+    "learnerGoal": "Быстро найти официальную версию HSK AI для своего устройства и начать обучение",
+    "friction": "Непонятно, откуда безопасно скачать HSK AI и как установить его на Андроид и айфон"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Представь",
+  "evidence": [
+    {
+      "id": "dl-android-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-download-android-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/download Russian capture showing Android 1.7.38 (69) APK download card."
+    },
+    {
+      "id": "dl-android-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-download-android-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/tj/download/ Tajik capture showing Android 1.7.38 (69) APK download card."
+    },
+    {
+      "id": "dl-android-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-download-android-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/uz/download/ Uzbek capture showing Android 1.7.38 (69) APK download card."
+    },
+    {
+      "id": "dl-ios-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-download-ios-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/download Russian iOS PWA card (Safari Add to Home Screen)."
+    },
+    {
+      "id": "dl-ios-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-download-ios-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/tj/download/ Tajik iOS PWA card (Safari Add to Home Screen)."
+    },
+    {
+      "id": "dl-ios-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-download-ios-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/uz/download/ Uzbek iOS PWA card (Safari Add to Home Screen)."
+    },
+    {
+      "id": "dl-steps-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-download-steps-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official 3-step install & Google/Apple/Telegram sign-in instructions in Russian."
+    },
+    {
+      "id": "dl-steps-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-download-steps-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official 3-step install & Google/Apple/Telegram sign-in instructions in Tajik."
+    },
+    {
+      "id": "dl-steps-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-download-steps-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official 3-step install & Google/Apple/Telegram sign-in instructions in Uzbek."
+    },
+    {
+      "id": "dl-all-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-download-all-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official all-devices list (iOS PWA, macOS 1.4.2, Windows 1.4.2, Android 1.7.38) in Russian."
+    },
+    {
+      "id": "dl-all-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-download-all-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official all-devices list (iOS PWA, macOS 1.4.2, Windows 1.4.2, Android 1.7.38) in Tajik."
+    },
+    {
+      "id": "dl-all-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-download-all-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official all-devices list (iOS PWA, macOS 1.4.2, Windows 1.4.2, Android 1.7.38) in Uzbek."
+    }
+  ],
+  "claims": [
+    {
+      "id": "official-android-download",
+      "text": "Открой официальный сайт HSK AI и выбери своё устройство. Для Андроид нажми скачать файл, открой его и установи за пару секунд.",
+      "evidenceIds": [
+        "dl-android-ru-20261227",
+        "dl-android-tg-20261227",
+        "dl-android-uz-20261227",
+        "dl-steps-ru-20261227",
+        "dl-steps-tg-20261227",
+        "dl-steps-uz-20261227"
+      ]
+    },
+    {
+      "id": "official-ios-desktop",
+      "text": "Для айфона открой веб-версию в Сафари и добавь на экран домой прямо из браузера. А ниже на той же странице есть версии для компьютеров.",
+      "evidenceIds": [
+        "dl-ios-ru-20261227",
+        "dl-ios-tg-20261227",
+        "dl-ios-uz-20261227",
+        "dl-all-ru-20261227",
+        "dl-all-tg-20261227",
+        "dl-all-uz-20261227"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Представь: ты хочешь начать учить китайский с HSK AI, но не знаешь, где взять официальное приложение на телефон или компьютер.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Поиск официального приложения HSK AI",
+        "action": "Панда ищет, откуда скачать HSK AI на телефон и компьютер.",
+        "continuityKey": "hskai-how-to-download",
+        "cueText": "где взять",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Вопрос, телефон с HSK AI и ноутбук для всех устройств."
+      }
+    },
+    {
+      "id": "android",
+      "role": "product-demo",
+      "narration": "Открой официальный сайт HSK AI и выбери своё устройство. Для Андроид нажми скачать файл, открой его и установи за пару секунд.",
+      "claimIds": [
+        "official-android-download"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Официальная страница загрузки HSK AI для Android",
+        "action": "Показать реальный экран hskai.app/download с выбором Android, кнопкой Скачать APK и тремя шагами установки.",
+        "continuityKey": "hskai-how-to-download",
+        "cueText": "выбери своё устройство",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/ru/hskai-download-android-20261227.png",
+        "screenImage": "promo-captures/ru/hskai-download-android-20261227.png",
+        "uiLanguage": "ru-RU",
+        "sourceUiLanguage": "ru-RU",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1170,
+          "height": 1960,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "iphone",
+      "role": "product-demo",
+      "narration": "Для айфона открой веб-версию в Сафари и добавь на экран домой прямо из браузера. А ниже на той же странице есть версии для компьютеров.",
+      "claimIds": [
+        "official-ios-desktop"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Официальная страница загрузки HSK AI для iOS и ПК",
+        "action": "Показать реальный экран iOS PWA в Safari и список версий для macOS, Windows и Android.",
+        "continuityKey": "hskai-how-to-download",
+        "cueText": "в Сафари",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/ru/hskai-download-ios-20261227.png",
+        "screenImage": "promo-captures/ru/hskai-download-ios-20261227.png",
+        "uiLanguage": "ru-RU",
+        "sourceUiLanguage": "ru-RU",
+        "crop": {
+          "x": 0,
+          "y": 480,
+          "width": 1170,
+          "height": 1560,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Войди через Гугл, Эппл или Телеграм — весь прогресс сохранится. Скачай HSK AI и начни первый урок сегодня!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Вход в аккаунт и старт урока",
+        "action": "Показать шаг входа через Google/Apple/Telegram, синхронизацию прогресса и бренд HSK AI.",
+        "continuityKey": "hskai-how-to-download",
+        "cueText": "прогресс сохранится",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Шаг входа, шкала синхронизации прогресса и логотип HSK AI."
+      }
+    }
+  ],
+  "caption": "Где и как скачать HSK AI? Официальная страница загрузки для Android (APK), iPhone (Safari PWA), macOS и Windows: https://hskai.app/download — вход через Google, Apple или Telegram сохраняет весь прогресс.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#скачатьHSKAI"
+  ],
+  "durationTargetSec": 27
+}

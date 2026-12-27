@@ -1,0 +1,110 @@
+{
+  "id": "expert-100day-006",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "Ustozsiz xitoy tilini boshlash mumkinmi",
+  "topic": "Ustozsiz xitoy tilini boshlash mumkinmi",
+  "durationTargetSec": 48,
+  "caption": "Ustozing bo‘lmasa, o‘rganolmaysanmi?",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "adcde1d73693c2180f3d2680b5a36c9beebdcdd1a2179bcc594eb97024da0a65",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Ustozing bo‘lmasa, o‘rganolmaysanmi?",
+      "narration": "Ustozing bo‘lmasa, o‘rganolmaysanmi?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Ustozing bo‘lmasa, o‘rganolmaysanmi",
+          "assetPath": "lesson-art/expert-100day-006/shot-1.jpg",
+          "focalSubject": "Open workbook and headphones at a quiet desk",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Ustozsiz xitoy tilini boshlash mumkinmi"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Ustozsiz xitoy tilini boshlash mumkinmi",
+      "narration": "Ustoz yordam beradi, lekin mustaqil boshlash ham mumkin. Senga uchta narsa kerak: tushunarli kurs, muntazam mashq va xatolaringni tekshirish usuli. Masalan, audioni eshitib takrorla, ovozingni yozib solishtir va tushunmagan joyingni belgilab qo‘y.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Ustoz yordam beradi",
+          "assetPath": "lesson-art/expert-100day-006/shot-2.jpg",
+          "focalSubject": "Open workbook and headphones at a quiet desk",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Masalan, audioni eshitib",
+          "assetPath": "lesson-art/expert-100day-006/shot-3.jpg",
+          "focalSubject": "Microphone and headphones beside phone with obscured screen",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Ustozsiz xitoy tilini boshlash mumkinmi",
+      "narration": "Keyin imkoning bo‘lsa, til biladigan odam bilan suhbatlash va fikr ol. Ustozsiz o‘qish — umuman yordam olmaslik degani emas. Asosiysi, o‘rganishni kimdir boshlab berishini kutma.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Keyin imkoning",
+          "assetPath": "lesson-art/expert-100day-006/shot-4.jpg",
+          "focalSubject": "Two cups and chairs suggesting a language exchange",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://studycli.org/learn-chinese/things-to-know-before-you-learn-mandarin/",
+      "title": "Chinese Language Institute: Things to Know Before You Learn Mandarin",
+      "supports": "Structured study combined with actual interaction and varied practice.",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and practice testing; not a guarantee of fluency or a fixed duration.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-100day-006",
+    "sourceHash": "f85d35a35ec93d7ed810a97c9db52f4fd77a9fd233ef8338a67eb5b46f2b3ca2",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "01b38bccee0654ac55533564181f6be5d8688b99abacc068aef4a8f99c4adeaa",
+    "reviewer": "Hafta Rejachisi — Uzbek editorial review",
+    "checkedAt": "2026-12-27",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI Latin Uzbek editorial localization aligned with canonical RU & owner sourceUz (no-CTA practical conclusion); spoken QA on generated take.",
+    "claimScope": "Structured self-study plus feedback is a practical learning approach; no guarantee of fluency without a teacher."
+  }
+}

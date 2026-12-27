@@ -1,0 +1,110 @@
+{
+  "id": "expert-100day-010",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "Xitoy restoranida buyurtma berish uchun ikki ibora",
+  "topic": "Xitoy restoranida buyurtma berish uchun ikki ibora",
+  "durationTargetSec": 48,
+  "caption": "Ovqat buyurtma qilish ham muammo edi.",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "12050fa7fa0be6ba309ffe00eaa271f233a3319f6ed22b520cdd585b91017e13",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Ovqat buyurtma qilish ham muammo edi.",
+      "narration": "Ovqat buyurtma qilish ham muammo edi.",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Ovqat buyurtma qilish",
+          "assetPath": "lesson-art/expert-100day-010/shot-1.jpg",
+          "focalSubject": "Chinese restaurant table, menu text obscured",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Xitoy restoranida buyurtma berish uchun ikki ibora"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Xitoy restoranida buyurtma berish uchun ikki ibora",
+      "narration": "Tasavvur qil: talaba Xitoyda restoranga kiradi, menyuni ko‘radi va nima deyishni bilmaydi. Keyin u bitta oddiy gapni mashq qiladi: 我要这个 — wǒ yào zhège, men shuni xohlayman. Ofitsiantga taomni ko‘rsatib aytish mumkin.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Tasavvur qil",
+          "assetPath": "lesson-art/expert-100day-010/shot-2.jpg",
+          "focalSubject": "Chinese restaurant table, menu text obscured",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Keyin u bitta",
+          "assetPath": "lesson-art/expert-100day-010/shot-3.jpg",
+          "focalSubject": "Hand points at dish photo in menu without recognizable faces",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Xitoy restoranida buyurtma berish uchun ikki ibora",
+      "narration": "Narxni bilmoqchi bo‘lsa: 这个多少钱？— zhège duōshao qián, bu qancha turadi? Keyingi safar u shu ikki iborani ishlatib ko‘rishi mumkin. Maqsad mukammal gapirish emas, o‘z vazifangni bajarish.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Narxni bilmoqchi",
+          "assetPath": "lesson-art/expert-100day-010/shot-4.jpg",
+          "focalSubject": "Counter with selected meal, no invented receipt or prices",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.youtube.com/watch?v=6f3R7mgdJIU",
+      "title": "Learn Chinese with Pipo: Restaurant conversations",
+      "supports": "Restaurant ordering is a practical beginner language task; the script uses independently composed examples.",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "url": "https://studycli.org/learn-chinese/things-to-know-before-you-learn-mandarin/",
+      "title": "Chinese Language Institute: Things to Know Before You Learn Mandarin",
+      "supports": "Structured study combined with actual interaction and varied practice.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-100day-010",
+    "sourceHash": "3eb3929cd0b0723342cacd98d7406dd224561c70978fccad5b9ae9d450951ca0",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "ae95d20ce07e3434e6c6d58d2db26522f65c6d10a52ba0df62a0c71d95c60045",
+    "reviewer": "Hafta Rejachisi — Uzbek editorial review",
+    "checkedAt": "2026-12-27",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI Latin Uzbek editorial localization aligned with canonical RU & owner sourceUz (no-CTA practical conclusion); spoken QA on generated take.",
+    "claimScope": "Illustrative student example using verified HSK 1 phrases 我要这个 and 这个多少钱？."
+  }
+}

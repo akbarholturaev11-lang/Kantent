@@ -1,0 +1,110 @@
+{
+  "id": "expert-100day-009",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "Faqat oson mavzularni o‘rganish xatosi",
+  "topic": "Faqat oson mavzularni o‘rganish xatosi",
+  "durationTargetSec": 48,
+  "caption": "O‘qiyotgandeksan, lekin oldinga siljimayapsan.",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "7eb6701c2288549380cad04d1fb79e836436faf8868c9aa66befc97c21b78561",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "O‘qiyotgandeksan, lekin oldinga siljimayapsan.",
+      "narration": "O‘qiyotgandeksan, lekin oldinga siljimayapsan.",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "O‘qiyotgandeksan, lekin oldinga",
+          "assetPath": "lesson-art/expert-100day-009/shot-1.jpg",
+          "focalSubject": "Open textbook beside unused headphones",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Faqat oson mavzularni o‘rganish xatosi"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Faqat oson mavzularni o‘rganish xatosi",
+      "narration": "Masalan, o‘qish senga oson, eshitish esa qiyin. Har kuni faqat matn o‘qisang, o‘zingni yaxshi his qilasan, lekin eshitishga kam vaqt qoladi.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Masalan, o‘qish",
+          "assetPath": "lesson-art/expert-100day-009/shot-2.jpg",
+          "focalSubject": "Open textbook beside unused headphones",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Har kuni faqat",
+          "assetPath": "lesson-art/expert-100day-009/shot-3.jpg",
+          "focalSubject": "Reading, listening and speaking objects in three distinct editorial shots",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Faqat oson mavzularni o‘rganish xatosi",
+      "narration": "Bugun o‘rgangan mavzungdan uchta kichik vazifa qil: bir gapni o‘qi, audioda eshit, keyin kitobga qaramasdan ayt. Qaysi birida qiynalding? Ertaga shu ko‘nikmaga biroz ko‘proq vaqt ajrat. Faqat yaxshi chiqadigan mashqni takrorlash o‘rniga, kamchiligingni ham mashq qil.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Bugun o‘rgangan",
+          "assetPath": "lesson-art/expert-100day-009/shot-4.jpg",
+          "focalSubject": "Notebook with one highlighted weak skill, blank writing",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://studycli.org/learn-chinese/things-to-know-before-you-learn-mandarin/",
+      "title": "Chinese Language Institute: Things to Know Before You Learn Mandarin",
+      "supports": "Structured study combined with actual interaction and varied practice.",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and practice testing; not a guarantee of fluency or a fixed duration.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-100day-009",
+    "sourceHash": "c9dce44029847166437ad4460ddbe68f7389ae7ed9faae5d48cff827a7f69952",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "ca329ae207db8a357cca6198275d3db9e0201305994eb36f08da7b7ae3422a84",
+    "reviewer": "Hafta Rejachisi — Uzbek editorial review",
+    "checkedAt": "2026-12-27",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI Latin Uzbek editorial localization aligned with canonical RU & owner sourceUz (no-CTA practical conclusion); spoken QA on generated take.",
+    "claimScope": "Balanced four-skill study suggestion (read, listen, speak); no guaranteed pace claim."
+  }
+}

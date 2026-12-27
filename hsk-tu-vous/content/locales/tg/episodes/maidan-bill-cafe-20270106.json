@@ -1,0 +1,283 @@
+{
+  "id": "maidan-bill-cafe-20270106",
+  "date": "2027-01-06",
+  "timezone": "Asia/Shanghai",
+  "title": "Дар кафе ҳисоб пурсид — пул талаб кард?! 服务员，买单",
+  "level": "HSK 2",
+  "topic": "Чӣ тавр дар кафе ҳисоб пурсидан: 服务员，买单 (fúwùyuán, mǎidān)",
+  "durationTargetSec": 21,
+  "caption": "Дар кафеи чинӣ «给我钱» нагӯ — ин «ба ман пул деҳ» аст! Ҳисобро дуруст пурс: 服务员，买单 (fúwùyuán, mǎidān).",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK2"
+  ],
+  "learningFacts": [
+    "服务员，买单 (fúwùyuán, mǎidān) — роҳи табиӣ ва одобонаи пурсидани ҳисоб дар кафеи чинӣ."
+  ],
+  "examples": [
+    "给我钱 gěi wǒ qián — ба ман пул деҳ! (хато барои ҳисоб)",
+    "买单 mǎidān — ҳисоб / пардохт кардан",
+    "服务员，买单！ fúwùyuán, mǎidān! — Пешхизмат, ҳисобро биёред!"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Ordering and paying in restaurants (服务员，买单)",
+      "url": "https://resources.allsetlearning.com/chinese/vocabulary/Restaurant",
+      "checkedAt": "2026-12-27",
+      "supports": "服务员，买单 (fúwùyuán, mǎidān) is the standard everyday way to ask a waiter for the bill in China."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Аз пешхизмат пул талаб кард?!",
+      "narration": "Панда дар кафе хӯрок хӯрда, ба пешхизмат фарёд зад: 给我钱! Пешхизмат дар ҳайрат монд — Панда пул талаб кард!",
+      "screenCaption": "给我钱 = Ба ман пул деҳ!",
+      "cards": [
+        {
+          "hanzi": "给我钱",
+          "pinyin": "gěi wǒ qián",
+          "meaning": "ба ман пул деҳ (хато!)",
+          "pinyinSegments": [
+            {
+              "hanzi": "给",
+              "pinyin": "gěi"
+            },
+            {
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "钱",
+              "pinyin": "qián"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "给我钱",
+          "explains": "Панда хато 给我钱 мегӯяд.",
+          "visual": {
+            "title": "Вазъи нороҳат!",
+            "hanzi": "给我钱",
+            "pinyin": "gěi wǒ qián",
+            "meaning": "ба ман пул деҳ",
+            "choices": [
+              "给我钱",
+              "买单"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "пул талаб",
+          "explains": "Пешхизмат дар ҳайрат мемонад.",
+          "visual": {
+            "title": "Ин ҳисоб нест!",
+            "hanzi": "给我钱",
+            "pinyin": "gěi wǒ qián",
+            "meaning": "хато",
+            "choices": [
+              "给我钱",
+              "买单"
+            ],
+            "selected": "给我钱"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Ҳисоб бо чинӣ: 服务员，买单!",
+      "narration": "Дар Чин ҳисобро бо як калимаи кӯтоҳ мепурсанд: 买单! Бо одоб пешхизматро садо куну бигӯ: 服务员，买单 — «Пешхизмат, ҳисобро биёред!»",
+      "screenCaption": "服务员，买单 = Ҳисобро биёред!",
+      "cards": [
+        {
+          "hanzi": "买单",
+          "pinyin": "mǎidān",
+          "meaning": "ҳисоб / пардохт",
+          "pinyinSegments": [
+            {
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "hanzi": "单",
+              "pinyin": "dān"
+            }
+          ]
+        },
+        {
+          "hanzi": "服务员，买单",
+          "pinyin": "fúwùyuán, mǎidān",
+          "meaning": "Пешхизмат, ҳисоб!",
+          "pinyinSegments": [
+            {
+              "hanzi": "服务员",
+              "pinyin": "fúwùyuán"
+            },
+            {
+              "hanzi": "买单",
+              "pinyin": "mǎidān"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "买单",
+          "explains": "Фаҳмондани калимаи 买单.",
+          "visual": {
+            "title": "Калимаи ҳисоб",
+            "hanzi": "买单",
+            "pinyin": "mǎidān",
+            "meaning": "ҳисоб",
+            "choices": [
+              "给我钱",
+              "买单"
+            ],
+            "selected": "买单"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "服务员，买单",
+          "explains": "Додани ибораи пурраи 服务员，买单.",
+          "visual": {
+            "title": "Ибораи пурра",
+            "hanzi": "服务员，买单",
+            "pinyin": "fúwùyuán, mǎidān",
+            "meaning": "Пешхизмат, ҳисоб!",
+            "choices": [
+              "给我钱",
+              "服务员，买单"
+            ],
+            "selected": "服务员，买单"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Ҳисобро чӣ хел мепурсӣ?",
+      "narration": "Санҷиш дар кафе: хӯрокро тамом кардию пардохт мекунӣ — чӣ мегӯӣ: 给我钱 ё 服务员，买单? Албатта, 服务员，买单!",
+      "screenCaption": "Ҳисоб = 服务员，买单!",
+      "cards": [
+        {
+          "hanzi": "服务员，买单",
+          "pinyin": "fúwùyuán, mǎidān",
+          "meaning": "Пешхизмат, ҳисоб!",
+          "pinyinSegments": [
+            {
+              "hanzi": "服务员",
+              "pinyin": "fúwùyuán"
+            },
+            {
+              "hanzi": "买单",
+              "pinyin": "mǎidān"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "пардохт мекунӣ",
+          "explains": "Санҷиши интихоби ибораи пардохт.",
+          "visual": {
+            "title": "Интихоб кун",
+            "hanzi": "服务员，买单",
+            "pinyin": "fúwùyuán, mǎidān",
+            "meaning": "Пешхизмат, ҳисоб!",
+            "choices": [
+              "给我钱",
+              "服务员，买单"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Албатта, 服务员，买单",
+          "explains": "Тасдиқи ибораи дуруст.",
+          "visual": {
+            "title": "Дуруст!",
+            "hanzi": "服务员，买单",
+            "pinyin": "fúwùyuán, mǎidān",
+            "meaning": "Пешхизмат, ҳисоб!",
+            "choices": [
+              "给我钱",
+              "服务员，买单"
+            ],
+            "selected": "服务员，买单"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "maidan-bill-cafe-20270106-tg-hook-v1",
+    "formatId": "scenario",
+    "discoveryFormatId": "real-life-conflict",
+    "hypothesis": "Нофаҳмӣ дар кафе аз сабаби 给我钱 бо ибораи дурусти 服务员，买单 ҳал мешавад.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-27"
+  },
+  "audienceProblem": "Дар кафеи чинӣ навомӯз намедонад чӣ тавр пешхизматро садо карда ҳисоб пурсад.",
+  "learningOutcome": "Бо боварӣ дар кафе бо ибораи 服务员，买单 ҳисоб пурсидан.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Кафе дар Чин баъди хӯрок",
+      "learnerGoal": "Пешхизматро садо карда ҳисоб пардохтан",
+      "obstacle": "Ба ҷойи 买单 хато 给我钱 («пул деҳ») гуфт"
+    },
+    "selectionReason": "Формати real-life-conflict: нофаҳмии воқеӣ дар кафе ва ҳалли фаврӣ бо ибораи дуруст.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "пул талаб"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "monkey",
+      "crane"
+    ]
+  },
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "languageCode": "tg-TJ",
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "maidan-bill-cafe-20270106",
+    "sourceHash": "267b4ac40b6dd55a81816b0e9f23dc3e8ea1b8ae149e29d09fa4956f8ab98709",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}

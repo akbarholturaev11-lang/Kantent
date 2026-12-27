@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "beef-noodles-voice-20270105",
+  "language": "uz-UZ",
+  "lessonTextHash": "1d69b9b098c7b26568753617da6cb3ad93163b1c5a9dce29549e27e606b5bdee",
+  "cover": {
+    "kicker": "AI Voice da ovozli mashq",
+    "title": "LAG‘MON BUYUR!",
+    "hanzi": [
+      "我要一碗牛肉面"
+    ],
+    "mood": "dark",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/uz/voice-v8-food-20261221.png",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1170,
+        "height": 2532,
+        "sourceWidth": 1170
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Tasavvur qil",
+        "mood": "warm",
+        "headline": "Xitoydagi lag‘monxonaga kirding",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "register",
+            "menu"
+          ],
+          "menuTitle": "牛肉面 · 菜单",
+          "says": [
+            {
+              "by": "staff",
+              "text": "点什么？",
+              "pinyin": "Diǎn shénme?",
+              "sub": "Nima buyurasiz?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "oshpaz buyurtma",
+        "mood": "dark",
+        "headline": "Oshpaz buyurtma kutyapti…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bowl",
+          "label": "Kutyapti!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "so‘z aytolmaysan",
+        "mood": "red",
+        "headline": "Sen esa bir so‘z aytolmaysan!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "Til aylanmaydi!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "hesitation": [
+      {
+        "cue": "Kerakli ibora",
+        "mood": "sky",
+        "headline": "Kerakli ibora oddiy:",
+        "highlight": ":",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bowl",
+          "state": "ok",
+          "label": "Oddiy buyurtma"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "我要一碗牛肉面",
+        "mood": "blue",
+        "headline": "我要一碗牛肉面",
+        "highlight": "牛肉面",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我要一碗牛肉面",
+          "pinyin": "wǒ yào yì wǎn niúròumiàn",
+          "meaning": "Bir kosa mol go‘shtli lag‘mon",
+          "accent": "gold",
+          "objects": [
+            "bowl",
+            "hot"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "kosa",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "oldindan",
+        "mood": "red",
+        "headline": "Mashqsiz kassada hayajon bosadi!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "cup",
+          "state": "spilled",
+          "label": "Hayajon!"
+        },
+        "steps": [
+          {
+            "cue": "hayajon bosadi",
+            "set": {
+              "label": "Kassada hayajon!"
+            },
+            "sfx": "impact"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "voice": [
+      {
+        "cue": "HSK AI",
+        "mood": "dark",
+        "headline": "HSK AI da AI Voice ni och",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "logo": true,
+          "width": 470
+        },
+        "steps": [
+          {
+            "cue": "AI Voice",
+            "set": {
+              "logo": false,
+              "screen": "promo-captures/uz/voice-v8-food-20261221.png",
+              "cropY": 0
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "mikrofonini",
+        "mood": "night",
+        "headline": "Mikrofonni bos!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/uz/voice-v8-food-20261221.png",
+          "crop": {
+            "x": 0,
+            "y": 1200,
+            "width": 1170,
+            "height": 1332,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 845,
+            "y": 2365,
+            "width": 132,
+            "height": 132
+          },
+          "marked": true,
+          "pointer": true
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "oldindan",
+        "mood": "blue",
+        "headline": "Buyurtmani oldindan mashq qil",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "AI Voice · Mashq",
+          "labelHanzi": "我要一碗牛肉面",
+          "icon": "bowl",
+          "playing": true,
+          "cursor": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Hozir",
+        "mood": "green",
+        "headline": "Hozir ovoz chiqarib takrorla!",
+        "highlight": "牛肉面",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "register",
+            "menu"
+          ],
+          "menuTitle": "牛肉面",
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要一碗牛肉面！",
+              "pinyin": "wǒ yào yì wǎn niúròumiàn!",
+              "sub": "Ishonchli buyurtma ✓"
+            }
+          ],
+          "count": 0
+        },
+        "steps": [
+          {
+            "cue": "我要一碗牛肉面",
+            "set": {
+              "count": 1
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "chime"
+      },
+      {
+        "cue": "Jonli",
+        "mood": "brand",
+        "headline": "Jonli suhbatlar HSK AI da",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "牛肉面",
+            "AI Voice"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "events": [
+        {
+          "cue": "Kommentga",
+          "mood": "dark",
+          "headline": "Kommentga HSK deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "HSK AI dars havolasi"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "tashlab",
+          "mood": "brand",
+          "headline": "Havolani darhol yuboraman",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "牛肉面",
+              "HSK"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "id": "erhao-men-airport-20270110",
+  "date": "2027-01-10",
+  "timezone": "Asia/Shanghai",
+  "title": "Три секунды до поворота! 二号门，谢谢!",
+  "level": "HSK 1",
+  "topic": "Назвать номер входа/выхода: 二号门，谢谢 (вход номер два, спасибо)",
+  "durationTargetSec": 20,
+  "caption": "Конец 2-й части. Панда вовремя вспомнил 二号门，谢谢 и успел на рейс! А как скажешь «Вход номер три»?",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "learningFacts": [
+    "二号门 (èr hào mén) — «вход/ворота номер два»; 号 (hào) ставится сразу после цифры для обозначения номера."
+  ],
+  "examples": [
+    "二号门，谢谢 èr hào mén, xièxie — Вход номер два, спасибо!",
+    "三号门 sān hào mén — Вход номер три"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Numbers and gate/room numbers with 号 (二号门)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Structure_of_numbers",
+      "checkedAt": "2026-12-27",
+      "supports": "号 (hào) after a numeral designates numbered gates, doors, or rooms: 二号门 (èr hào mén = Gate/Entrance #2), 三号门 (sān hào mén = Gate #3)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "До поворота 3 секунды!",
+      "narration": "Такси подлетает к развилке аэропорта — водитель кричит: «Налево или направо?!» Экран телефона у Панды чёрный, до поворота три секунды!",
+      "screenCaption": "Налево или направо?!",
+      "cards": [
+        {
+          "hanzi": "二号门",
+          "pinyin": "èr hào mén",
+          "meaning": "вход номер два",
+          "pinyinSegments": [
+            {
+              "hanzi": "二",
+              "pinyin": "èr"
+            },
+            {
+              "hanzi": "号",
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "mén"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "развилке аэропорта",
+          "explains": "Такси мчится к развилке аэропорта.",
+          "visual": {
+            "title": "Развилка!",
+            "hanzi": "二号门",
+            "pinyin": "èr hào mén",
+            "meaning": "куда свернуть?",
+            "choices": [
+              "Налево",
+              "Направо"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "три секунды",
+          "explains": "Телефон чёрный, времени почти нет.",
+          "visual": {
+            "title": "3 секунды!",
+            "hanzi": "二号门",
+            "pinyin": "èr hào mén",
+            "meaning": "решай сейчас!",
+            "choices": [
+              "1",
+              "2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Спасительная фраза: 二号门，谢谢!",
+      "narration": "Панда вспоминает цифру два на билете и громко говорит: 二号门，谢谢 — «Вход номер два, спасибо!» В Китае 号 ставят сразу после номера.",
+      "screenCaption": "二号门，谢谢 = Вход №2, спасибо!",
+      "cards": [
+        {
+          "hanzi": "二号门，谢谢",
+          "pinyin": "èr hào mén, xièxie",
+          "meaning": "Вход №2, спасибо!",
+          "pinyinSegments": [
+            {
+              "hanzi": "二",
+              "pinyin": "èr"
+            },
+            {
+              "hanzi": "号",
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "mén"
+            },
+            {
+              "hanzi": "谢谢",
+              "pinyin": "xièxie"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "二号门，谢谢",
+          "explains": "Панда громко говорит 二号门，谢谢.",
+          "visual": {
+            "title": "Вход №2!",
+            "hanzi": "二号门，谢谢",
+            "pinyin": "èr hào mén, xièxie",
+            "meaning": "Вход №2, спасибо!",
+            "choices": [
+              "一号门",
+              "二号门"
+            ],
+            "selected": "二号门"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "сразу после номера",
+          "explains": "Показать порядок: цифра + 号 + 门.",
+          "visual": {
+            "title": "Формула номера",
+            "hanzi": "二号门",
+            "pinyin": "èr hào mén",
+            "meaning": "цифра + 号 + 门",
+            "choices": [
+              "二号门",
+              "三号门"
+            ],
+            "selected": "二号门"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Панда успел на рейс!",
+      "narration": "Таксист резко сворачивает ко второму входу — Панда успевает на рейс! А как скажешь «Вход номер три»: 三号门 или 二号门?",
+      "screenCaption": "Вход №3: 三号门 или 二号门?",
+      "cards": [
+        {
+          "hanzi": "三号门",
+          "pinyin": "sān hào mén",
+          "meaning": "вход номер три",
+          "pinyinSegments": [
+            {
+              "hanzi": "三",
+              "pinyin": "sān"
+            },
+            {
+              "hanzi": "号",
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "mén"
+            }
+          ]
+        },
+        {
+          "hanzi": "二号门",
+          "pinyin": "èr hào mén",
+          "meaning": "вход номер два",
+          "pinyinSegments": [
+            {
+              "hanzi": "二",
+              "pinyin": "èr"
+            },
+            {
+              "hanzi": "号",
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "mén"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "успевает на рейс",
+          "explains": "Панда успевает на рейс ко 2-му входу.",
+          "visual": {
+            "title": "Успел!",
+            "hanzi": "二号门",
+            "pinyin": "èr hào mén",
+            "meaning": "успел на рейс",
+            "choices": [
+              "Опоздал",
+              "Успел"
+            ],
+            "selected": "Успел"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Вход номер три",
+          "explains": "Открытый вопрос зрителю про 三号门.",
+          "visual": {
+            "title": "Твой ответ?",
+            "hanzi": "三号门",
+            "pinyin": "sān hào mén",
+            "meaning": "Вход №3?",
+            "choices": [
+              "三号门",
+              "二号门"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "erhao-men-airport-20270110-ru-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Мгновенный конфликт на развилке аэропорта разрешается фразой 二号门，谢谢 с открытым вопросом на 三号门.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-27"
+  },
+  "audienceProblem": "Новичок путает порядок слов для номеров выходов, дверей и терминалов в Китае.",
+  "learningOutcome": "Называть любой номер входа по модели цифра + 号门 (二号门, 三号门).",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Развилка перед входом в аэропорт",
+      "learnerGoal": "Вовремя назвать номер входа и успеть на рейс",
+      "obstacle": "До поворота 3 секунды, телефон разряжен"
+    },
+    "selectionReason": "Развязка 2-й части сериала choice-consequence с мгновенным конфликтным открытием и вопросом зрителю.",
+    "firstPayoff": {
+      "sceneId": "answer",
+      "cueText": "二号门，谢谢"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "choice-consequence",
+      "premise": "Панда влетает в такси с криком 去机场, таксист спрашивает 几号门？, а телефон с билетом гаснет на 1%.",
+      "stakes": "До вылета 40 минут — если свернуть не к тому входу, Панда опоздает на рейс.",
+      "unresolvedQuestion": "Что он скажет водителю на развилке?",
+      "payoffPlan": "Во 2-й части Панда вспоминает цифру 2 на билете и уверенно говорит 二号门，谢谢, успевая на рейс.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Такси подлетает к развилке"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "二号门，谢谢"
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "Панда успевает на рейс"
+      }
+    },
+    "cast": [
+      "panda",
+      "monkey",
+      "crane",
+      "dragon"
+    ]
+  },
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "languageCode": "ru-RU"
+}

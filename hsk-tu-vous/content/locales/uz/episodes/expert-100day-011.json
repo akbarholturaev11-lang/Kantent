@@ -1,0 +1,110 @@
+{
+  "id": "expert-100day-011",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "Nega faqat video ko‘rish yetarli emas",
+  "topic": "Nega faqat video ko‘rish yetarli emas",
+  "durationTargetSec": 48,
+  "caption": "Nega faqat video ko‘rish yetarli emas?",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "26f2475d63d00fb48c4dfec17de809af42b620a3f64ac8dca63e23afbc8e099e",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Nega faqat video ko‘rish yetarli emas?",
+      "narration": "Nega faqat video ko‘rish yetarli emas?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Nega faqat video",
+          "assetPath": "lesson-art/expert-100day-011/shot-1.jpg",
+          "focalSubject": "Phone displaying an obscured study video; learner's hand pauses playback",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Nega faqat video ko‘rish yetarli emas"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Nega faqat video ko‘rish yetarli emas",
+      "narration": "Masalan, videoda yangi so‘zni eshitasan va tarjimasini ko‘rasan. Hammasi tushunarlidek. Lekin ekranni yopib, o‘sha so‘zni mustaqil aytib ko‘rsang-chi? Tanish va eslay olish bir xil emas.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Masalan, videoda",
+          "assetPath": "lesson-art/expert-100day-011/shot-2.jpg",
+          "focalSubject": "Phone displaying an obscured study video; learner's hand pauses playback",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Lekin ekranni yopib",
+          "assetPath": "lesson-art/expert-100day-011/shot-3.jpg",
+          "focalSubject": "Closed notebook with a single blank flashcard, representing recall",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Nega faqat video ko‘rish yetarli emas",
+      "narration": "Shuning uchun darsdan keyin mashq kerak: avval javobni o‘zing top, keyin to‘g‘ri javobni tekshir. Xato qilsang, o‘sha savolga keyinroq yana qayt. HSK AI darslaridagi mashqlarning maqsadi ham shu — faqat tomosha qilish emas, bilimingni sinab ko‘rish.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Shuning uchun darsdan",
+          "assetPath": "lesson-art/expert-100day-011/shot-4.jpg",
+          "focalSubject": "Pencil correcting a practice answer; no generated fake app interface",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://doi.org/10.1177/1529100612453266",
+      "title": "Dunlosky et al. (2013), Improving Students' Learning With Effective Learning Techniques",
+      "supports": "Practice testing and distributed practice support retention; no universal guarantee.",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/main/AGENTS.md",
+      "title": "HSK AI product repository instructions",
+      "supports": "Protects lesson order, grammar data and quiz logic. Does not verify every proposed lesson design or current price.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-100day-011",
+    "sourceHash": "bfcb062d61d99038991ac0b7e8e8541441367d5cf7680ea44dfbb28ecfa601f4",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "b7ef7dade8a6a8dc2f770b6b896a82b4b6aef6456b35e29da4a4d637c4278880",
+    "reviewer": "Hafta Rejachisi — Uzbek editorial review",
+    "checkedAt": "2026-12-27",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI Latin Uzbek editorial localization aligned with canonical RU & owner sourceUz (no-CTA practical conclusion); spoken QA on generated take.",
+    "claimScope": "Retrieval practice (Dunlosky et al., 2013) aligned with actual interactive lesson exercises in HSK AI."
+  }
+}

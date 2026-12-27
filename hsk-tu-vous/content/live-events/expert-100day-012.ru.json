@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-012",
+  "language": "ru-RU",
+  "lessonTextHash": "381828b221439d50322cc0d9119682efb766bdf9b5902b2add53bbd762c2d33d",
+  "cover": {
+    "kicker": "Как выбрать курс без переплаты",
+    "title": "ДОРОГОЙ КУРС ЛУЧШЕ?",
+    "hanzi": [
+      "Цена",
+      "Польза"
+    ],
+    "mood": "dark",
+    "stage": {
+      "type": "object",
+      "kind": "coin"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "dismissive"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Дорогой курс",
+        "mood": "purple",
+        "headline": "Дорогой курс всегда лучше?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "coin",
+          "label": "Цена = качество?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Оценивай курс",
+        "mood": "night",
+        "headline": "Оценивай пользу, а не ценник!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "icon": "coin",
+            "label": "Цена"
+          },
+          "right": {
+            "icon": "skill",
+            "label": "Польза"
+          },
+          "linked": false
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Задай три вопроса",
+        "mood": "blue",
+        "headline": "Задай три главных вопроса:",
+        "highlight": "3",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "pin",
+              "label": "Цель"
+            },
+            {
+              "icon": "speech",
+              "label": "Практика"
+            },
+            {
+              "icon": "check",
+              "label": "Ошибки"
+            }
+          ],
+          "count": 3
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "проверять ошибки",
+        "mood": "purple",
+        "headline": "Как ты будешь проверять ошибки?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "question",
+          "label": "Проверка ошибок"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Если бюджет",
+        "mood": "sky",
+        "headline": "Ограничен бюджет? Учебник + аудио!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "ok",
+          "label": "Открытый старт"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Если нужна структура",
+        "mood": "warm",
+        "headline": "Нужна система — сравни варианты",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "compare",
+          "label": "Сравни условия"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Сначала попробуй",
+        "mood": "blue",
+        "headline": "Сначала пройди пробный урок!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "check",
+          "state": "ok",
+          "label": "Пробный урок ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Высокая цена",
+        "mood": "green",
+        "headline": "Цена сама по себе не даёт результат!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "coin",
+          "state": "crossed",
+          "label": "Решает система ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": []
+}

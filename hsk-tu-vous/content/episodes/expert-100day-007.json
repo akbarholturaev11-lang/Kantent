@@ -1,0 +1,103 @@
+{
+  "id": "expert-100day-007",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "За сколько времени дойти до HSK 4",
+  "topic": "За сколько времени дойти до HSK 4",
+  "durationTargetSec": 48,
+  "caption": "За сколько времени ты дойдёшь до HSK 4?",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "71bc6ca101f93029e934d2686f481f0791bc7ff527f800f60a8f55a2a74e0bb9",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "За сколько времени ты дойдёшь до HSK 4?",
+      "narration": "За сколько времени ты дойдёшь до HSK 4?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "За сколько времени",
+          "assetPath": "lesson-art/expert-100day-007/shot-1.jpg",
+          "focalSubject": "Study desk with official practice test represented by blank sheets",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "За сколько времени дойти до HSK 4"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "За сколько времени дойти до HSK 4",
+      "narration": "Сначала выясни, где находишься сейчас. Если у тебя уровень HSK 3, твой план будет отличаться от плана новичка. Пройди официальный пробный тест, соответствующий версии экзамена, который собираешься сдавать.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Сначала выясни",
+          "assetPath": "lesson-art/expert-100day-007/shot-2.jpg",
+          "focalSubject": "Study desk with official practice test represented by blank sheets",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Пройди официальный",
+          "assetPath": "lesson-art/expert-100day-007/shot-3.jpg",
+          "focalSubject": "Headphones, reading material, pen as three distinct skill objects",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "За сколько времени дойти до HSK 4",
+      "narration": "Отметь, что сложнее: аудирование, чтение или письмо. Затем распределяй учебное время с учётом этих слабых мест. Каждый месяц проверяй результат заново. Так ты оценишь сроки по собственному прогрессу, а не по чужим обещаниям.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Отметь, что сложнее",
+          "assetPath": "lesson-art/expert-100day-007/shot-4.jpg",
+          "focalSubject": "Calendar with month-to-month progress overlay, no fabricated score",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.chinesetest.cn/HSK/4?lang=en",
+      "title": "Official HSK Level 4",
+      "supports": "Current exam information and listening, reading, writing sections; consult the applicable syllabus and test version.",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and practice testing; not a guarantee of fluency or a fixed duration.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "38e6e95df87a2dcf133906385a9f2c5eba8eed01116918e12555124b9d371238",
+    "reviewer": "Hafta Rejachisi editorial & source audit",
+    "checkedAt": "2026-12-27",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU editorial check aligned with canonical 100-day expert draft; spoken QA on generated take.",
+    "claimScope": "Diagnostic official practice test and monthly review; exact months to HSK 4 intentionally unpromised."
+  }
+}

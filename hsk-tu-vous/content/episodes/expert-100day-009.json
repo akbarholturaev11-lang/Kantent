@@ -1,0 +1,103 @@
+{
+  "id": "expert-100day-009",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Ошибка учить только лёгкие темы",
+  "topic": "Ошибка учить только лёгкие темы",
+  "durationTargetSec": 48,
+  "caption": "Вроде учишься, а вперёд не двигаешься.",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "7eb6701c2288549380cad04d1fb79e836436faf8868c9aa66befc97c21b78561",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Вроде учишься, а вперёд не двигаешься.",
+      "narration": "Вроде учишься, а вперёд не двигаешься.",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Вроде учишься",
+          "assetPath": "lesson-art/expert-100day-009/shot-1.jpg",
+          "focalSubject": "Open textbook beside unused headphones",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Ошибка учить только лёгкие темы"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Ошибка учить только лёгкие темы",
+      "narration": "Допустим, читать тебе легко, а понимать на слух сложно. Если каждый день только читать, приятное ощущение от занятия останется, но времени на аудирование будет мало.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Допустим, читать",
+          "assetPath": "lesson-art/expert-100day-009/shot-2.jpg",
+          "focalSubject": "Open textbook beside unused headphones",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Если каждый день",
+          "assetPath": "lesson-art/expert-100day-009/shot-3.jpg",
+          "focalSubject": "Reading, listening and speaking objects in three distinct editorial shots",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Ошибка учить только лёгкие темы",
+      "narration": "Сегодня сделай три задания по одной изученной теме: прочитай фразу, послушай её, затем произнеси без учебника. Что далось сложнее всего? Завтра удели этому навыку немного больше времени. Практикуй не только то, что уже хорошо получается, но и то, что пока даётся трудно.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Сегодня сделай три",
+          "assetPath": "lesson-art/expert-100day-009/shot-4.jpg",
+          "focalSubject": "Notebook with one highlighted weak skill, blank writing",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://studycli.org/learn-chinese/things-to-know-before-you-learn-mandarin/",
+      "title": "Chinese Language Institute: Things to Know Before You Learn Mandarin",
+      "supports": "Structured study combined with actual interaction and varied practice.",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and practice testing; not a guarantee of fluency or a fixed duration.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "8a4c81e14da690416f6445657ff70e957d4a749d270274c47dfdaba8d3ed9dcb",
+    "reviewer": "Hafta Rejachisi editorial & source audit",
+    "checkedAt": "2026-12-27",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU editorial check aligned with canonical 100-day expert draft; spoken QA on generated take.",
+    "claimScope": "Balanced four-skill study suggestion (read, listen, speak); no guaranteed pace claim."
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "xiexie-dictionary-lookup-20270107",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Слышишь xièxie — найди иероглиф 谢谢 за секунду!",
+  "language": "ru",
+  "languageCode": "ru-RU",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "В HSK AI открываешь словарь, вводишь пиньинь xiexie — и сразу видишь иероглиф 谢谢 с точным переводом.",
+  "situation": {
+    "setting": "Переписка в чате с китайским другом",
+    "learnerGoal": "Быстро найти нужный иероглиф по пиньиню и отправить верное «спасибо»",
+    "friction": "На слух помнишь xièxie, а какой именно иероглиф выбрать — вылетело из головы"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Представь",
+  "evidence": [
+    {
+      "id": "dict-ru-search-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Russian HSK 3.0 dictionary search screen captured 2026-12-21 from local PWA (hsk-lugat.html) showing pinyin search 'xiexie' returning 谢谢 xièxie («благодарить, спасибо»)."
+    },
+    {
+      "id": "dict-tg-search-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Tajik HSK 3.0 dictionary search screen captured 2026-12-21 from local PWA (hsk-lugat.html) showing pinyin search 'xiexie' returning 谢谢 xièxie («ташаккур гуфтан, раҳмат»)."
+    },
+    {
+      "id": "dict-uz-search-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Uzbek HSK 3.0 dictionary search screen captured 2026-12-21 from local PWA (hsk-lugat.html) showing pinyin search 'xiexie' returning 谢谢 xièxie («rahmat aytmoq, rahmat»)."
+    }
+  ],
+  "claims": [
+    {
+      "id": "dictionary-pinyin",
+      "text": "В HSK AI открываешь словарь, вводишь пиньинь xiexie — и сразу видишь иероглиф 谢谢 с точным переводом.",
+      "evidenceIds": [
+        "dict-ru-search-20261221",
+        "dict-tg-search-20261221",
+        "dict-uz-search-20261221"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Представь: китайский друг помог тебе с адресом, хочешь написать «спасибо» в чате — а иероглиф вылетел из головы!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Чат с другом",
+        "action": "Панда держит телефон и не может вспомнить иероглиф для ответа.",
+        "continuityKey": "xiexie-dict",
+        "cueText": "написать «спасибо» в чате",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда держит телефон и не может вспомнить иероглиф для ответа.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "hesitation",
+      "role": "complication",
+      "narration": "На слух помнишь чётко — xièxie, но писать латиницей в чате неловко и долго гадать, какой знак верный.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Звук без иероглифа",
+        "action": "Показать звучание xièxie и сомнение при выборе знака.",
+        "continuityKey": "xiexie-dict",
+        "cueText": "какой знак верный",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Показать звучание xièxie и сомнение при выборе знака.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "loading",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "lookup",
+      "role": "product-demo",
+      "narration": "В HSK AI открываешь словарь, вводишь пиньинь xiexie — и сразу видишь иероглиф 谢谢 с точным переводом.",
+      "claimIds": [
+        "dictionary-pinyin"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Реальный словарь HSK AI",
+        "action": "Показать реальный русский экран поиска xiexie → 谢谢 в словаре HSK AI.",
+        "continuityKey": "xiexie-dict",
+        "cueText": "сразу видишь иероглиф",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/ru/hsk-dictionary-search-20261221.png",
+        "screenImage": "promo-captures/ru/hsk-dictionary-search-20261221.png",
+        "uiLanguage": "ru-RU",
+        "sourceUiLanguage": "ru-RU",
+        "crop": {
+          "x": 0,
+          "y": 120,
+          "width": 1170,
+          "height": 1500,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Проверяй любое слово за секунду: 谢谢 — «спасибо». Удобный словарь всегда под рукой в HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Точный ответ 谢谢",
+        "action": "Панда уверенно отправляет 谢谢; финал с брендом HSK AI.",
+        "continuityKey": "xiexie-dict",
+        "cueText": "за секунду",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда уверенно отправляет 谢谢; финал с брендом HSK AI.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "celebrate",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Помнишь слово на слух, но забыл иероглиф? Введи пиньинь в словаре HSK AI и сразу проверь написание и перевод: 谢谢 (xièxie) — спасибо.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык"
+  ],
+  "durationTargetSec": 21
+}

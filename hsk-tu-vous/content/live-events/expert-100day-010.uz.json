@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-010",
+  "language": "uz-UZ",
+  "lessonTextHash": "0ba3e42aeb5c2c3340c8e06eab914c5d5f257eaeb0c78310a491776394951407",
+  "cover": {
+    "kicker": "Xitoy restoranida ikki ibora",
+    "title": "OVQAT BUYURISH MUAMMO?",
+    "hanzi": [
+      "我要这个",
+      "多少钱？"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "bowl"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Ovqat buyurtma",
+        "mood": "red",
+        "headline": "Ovqat buyurtma qilish ham muammo edi…",
+        "highlight": "…",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bowl",
+          "state": "crossed",
+          "label": "Restorandagi qo‘rquv"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Tasavvur qil",
+        "mood": "warm",
+        "headline": "Restoranga kirib menyuga qaraydi",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "loading"
+            }
+          ],
+          "items": [
+            "menu",
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "…?",
+              "sub": "Nima deyish kerak?!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "nima deyishni",
+        "mood": "dark",
+        "headline": "Menyuni ko‘rib dovdirab qoladi…",
+        "highlight": "…",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "Dovdirab qolish"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "我要这个",
+        "mood": "blue",
+        "headline": "Oddiy ibora: 我要这个!",
+        "highlight": "我要这个",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我要这个",
+          "pinyin": "wǒ yào zhège",
+          "meaning": "Men shuni xohlayman",
+          "accent": "gold",
+          "objects": [
+            "bowl"
+          ]
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Ofitsiantga taomni",
+        "mood": "sky",
+        "headline": "Taomni ko‘rsatib aytish kifoya!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "menu",
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要这个！",
+              "sub": "Taomni ko‘rsat"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Narxni bilmoqchi",
+        "mood": "blue",
+        "headline": "Narx so‘rash: 这个多少钱？",
+        "highlight": "多少钱",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "这个多少钱？",
+          "pinyin": "zhège duōshao qián?",
+          "meaning": "Bu qancha turadi?",
+          "accent": "gold",
+          "objects": [
+            "coin"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "bu qancha turadi",
+        "mood": "warm",
+        "headline": "«Bu qancha turadi?» — oddiy va aniq",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "coin",
+          "state": "ok",
+          "label": "Narx so‘rash"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Keyingi safar",
+        "mood": "purple",
+        "headline": "Keyingi safar shu 2 iborani ishlat!",
+        "highlight": "2",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "bowl",
+              "label": "我要这个"
+            },
+            {
+              "icon": "coin",
+              "label": "多少钱？"
+            }
+          ],
+          "count": 2
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Maqsad mukammal",
+        "mood": "green",
+        "headline": "Maqsad — vazifani bajarish!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "check",
+          "state": "ok",
+          "label": "Vazifa bajarildi ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": []
+}

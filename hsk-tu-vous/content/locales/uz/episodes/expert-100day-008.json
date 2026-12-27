@@ -1,0 +1,104 @@
+{
+  "id": "expert-100day-008",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "Nega so‘zni bitta tarjima bilan yodlab bo‘lmaydi",
+  "topic": "Nega so‘zni bitta tarjima bilan yodlab bo‘lmaydi",
+  "durationTargetSec": 48,
+  "caption": "Bitta noto‘g‘ri tarjima seni chalg‘itishi mumkin.",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "a91c0611f44a25e32b9f4c4f1894476b729ccddc9705729b8f3123812b98c6a8",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Bitta noto‘g‘ri tarjima seni chalg‘itishi mumkin.",
+      "narration": "Bitta noto‘g‘ri tarjima seni chalg‘itishi mumkin.",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Bitta noto‘g‘ri tarjima",
+          "assetPath": "lesson-art/expert-100day-008/shot-1.jpg",
+          "focalSubject": "Two contrast images: swimming pool and meeting table",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Nega so‘zni bitta tarjima bilan yodlab bo‘lmaydi"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Nega so‘zni bitta tarjima bilan yodlab bo‘lmaydi",
+      "narration": "Masalan, 会 — huì. 我会游泳 — wǒ huì yóuyǒng, men suzishni bilaman. Lekin 开会 — kāihuì, yig‘ilish o‘tkazmoq yoki yig‘ilishda qatnashmoq. Birinchi gapda 会 qobiliyatni bildiryapti, ikkinchisida esa yig‘ilish ma’nosida.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Masalan",
+          "assetPath": "lesson-art/expert-100day-008/shot-2.jpg",
+          "focalSubject": "Two contrast images: swimming pool and meeting table",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Birinchi gapda",
+          "assetPath": "lesson-art/expert-100day-008/shot-3.jpg",
+          "focalSubject": "Dictionary and blank study notebook with exact Hanzi added by renderer, not generated in image",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Nega so‘zni bitta tarjima bilan yodlab bo‘lmaydi",
+      "narration": "Shuning uchun so‘z tarjimasini tekshirishda faqat bitta ma’noga qaramaymiz: u qaysi gapda, qanday vazifada ishlatilayotganini ham ko‘ramiz. Sen ham yangi so‘zni alohida emas, misol gap bilan o‘rgan.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Shuning uchun so‘z",
+          "assetPath": "lesson-art/expert-100day-008/shot-4.jpg",
+          "focalSubject": "Two phrase examples shown as verified overlay",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E4%BC%9A",
+      "title": "MDBG CC-CEDICT: 会",
+      "supports": "会 huì can indicate a learned skill or a meeting; context determines meaning.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-100day-008",
+    "sourceHash": "15fd6db88b2bc8917bd5cca79a59bf07752c6c797a9aa4f960ee20f8fa967f87",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "f9b41407817c572748a7beea2d4210df893ba353ca4d1e4f3b46b9855cfb8040",
+    "reviewer": "Hafta Rejachisi — Uzbek editorial review",
+    "checkedAt": "2026-12-27",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI Latin Uzbek editorial localization aligned with canonical RU & owner sourceUz (no-CTA practical conclusion); spoken QA on generated take.",
+    "claimScope": "Verified CC-CEDICT senses of 会 (skill in 我会游泳 vs meeting in 开会)."
+  }
+}

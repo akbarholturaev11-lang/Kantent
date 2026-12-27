@@ -1,0 +1,276 @@
+{
+  "id": "maidan-bill-cafe-20270106",
+  "date": "2027-01-06",
+  "timezone": "Asia/Shanghai",
+  "title": "Попросил счёт в кафе — а потребовал денег! 服务员，买单",
+  "level": "HSK 2",
+  "topic": "Как попросить счёт в кафе: 服务员，买单 (fúwùyuán, mǎidān) вместо ошибочного 给我钱",
+  "durationTargetSec": 21,
+  "caption": "В китайском кафе не говори «给我钱» — это «дай мне денег»! Правильно попросить счёт: 服务员，买单 (fúwùyuán, mǎidān).",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK2"
+  ],
+  "learningFacts": [
+    "服务员，买单 (fúwùyuán, mǎidān) — естественный способ позвать официанта и попросить счёт в кафе или ресторане в Китае."
+  ],
+  "examples": [
+    "给我钱 gěi wǒ qián — дай мне денег! (ошибка для счёта)",
+    "买单 mǎidān — счёт, пожалуйста / оплатить счёт",
+    "服务员，买单！ fúwùyuán, mǎidān! — Официант, счёт!"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Ordering and paying in restaurants (服务员，买单)",
+      "url": "https://resources.allsetlearning.com/chinese/vocabulary/Restaurant",
+      "checkedAt": "2026-12-27",
+      "supports": "服务员，买单 (fúwùyuán, mǎidān) is the standard everyday way to ask a waiter for the bill in China."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Потребовал денег у официанта?!",
+      "narration": "Панда поел в кафе, машет официанту и кричит: 给我钱! Официант замер в шоке — Панда только что потребовал денег!",
+      "screenCaption": "给我钱 = Дай мне денег!",
+      "cards": [
+        {
+          "hanzi": "给我钱",
+          "pinyin": "gěi wǒ qián",
+          "meaning": "дай мне денег (ошибка!)",
+          "pinyinSegments": [
+            {
+              "hanzi": "给",
+              "pinyin": "gěi"
+            },
+            {
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "钱",
+              "pinyin": "qián"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "给我钱",
+          "explains": "Панда ошибочно кричит 给我钱 в кафе.",
+          "visual": {
+            "title": "Неловкий момент!",
+            "hanzi": "给我钱",
+            "pinyin": "gěi wǒ qián",
+            "meaning": "дай мне денег",
+            "choices": [
+              "给我钱",
+              "买单"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "потребовал денег",
+          "explains": "Официант в шоке от требования денег.",
+          "visual": {
+            "title": "Это не счёт!",
+            "hanzi": "给我钱",
+            "pinyin": "gěi wǒ qián",
+            "meaning": "ошибка",
+            "choices": [
+              "给我钱",
+              "买单"
+            ],
+            "selected": "给我钱"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Счёт по-китайски: 服务员，买单!",
+      "narration": "В Китае счёт просят одним коротким словом: 买单! Вежливо позови официанта и скажи: 服务员，买单 — «Официант, счёт, пожалуйста!»",
+      "screenCaption": "服务员，买单 = Официант, счёт!",
+      "cards": [
+        {
+          "hanzi": "买单",
+          "pinyin": "mǎidān",
+          "meaning": "счёт / оплатить",
+          "pinyinSegments": [
+            {
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "hanzi": "单",
+              "pinyin": "dān"
+            }
+          ]
+        },
+        {
+          "hanzi": "服务员，买单",
+          "pinyin": "fúwùyuán, mǎidān",
+          "meaning": "Официант, счёт!",
+          "pinyinSegments": [
+            {
+              "hanzi": "服务员",
+              "pinyin": "fúwùyuán"
+            },
+            {
+              "hanzi": "买单",
+              "pinyin": "mǎidān"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "买单",
+          "explains": "Объяснить слово 买单 — счёт.",
+          "visual": {
+            "title": "Слово для счёта",
+            "hanzi": "买单",
+            "pinyin": "mǎidān",
+            "meaning": "счёт",
+            "choices": [
+              "给我钱",
+              "买单"
+            ],
+            "selected": "买单"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "服务员，买单",
+          "explains": "Дать полную фразу 服务员，买单.",
+          "visual": {
+            "title": "Полная фраза",
+            "hanzi": "服务员，买单",
+            "pinyin": "fúwùyuán, mǎidān",
+            "meaning": "Официант, счёт!",
+            "choices": [
+              "给我钱",
+              "服务员，买单"
+            ],
+            "selected": "服务员，买单"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Как попросишь счёт?",
+      "narration": "Проверка на кассе: ты закончил ужин и готов платить — что крикнешь: 给我钱 или 服务员，买单? Конечно, 服务员，买单!",
+      "screenCaption": "Счёт = 服务员，买单!",
+      "cards": [
+        {
+          "hanzi": "服务员，买单",
+          "pinyin": "fúwùyuán, mǎidān",
+          "meaning": "Официант, счёт!",
+          "pinyinSegments": [
+            {
+              "hanzi": "服务员",
+              "pinyin": "fúwùyuán"
+            },
+            {
+              "hanzi": "买单",
+              "pinyin": "mǎidān"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "готов платить",
+          "explains": "Проверка выбора фразы для оплаты.",
+          "visual": {
+            "title": "Выбери фразу",
+            "hanzi": "服务员，买单",
+            "pinyin": "fúwùyuán, mǎidān",
+            "meaning": "Официант, счёт!",
+            "choices": [
+              "给我钱",
+              "服务员，买单"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Конечно, 服务员，买单",
+          "explains": "Подтвердить правильную фразу 服务员，买单.",
+          "visual": {
+            "title": "Верно!",
+            "hanzi": "服务员，买单",
+            "pinyin": "fúwùyuán, mǎidān",
+            "meaning": "Официант, счёт!",
+            "choices": [
+              "给我钱",
+              "服务员，买单"
+            ],
+            "selected": "服务员，买单"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "maidan-bill-cafe-20270106-ru-hook-v1",
+    "formatId": "scenario",
+    "discoveryFormatId": "real-life-conflict",
+    "hypothesis": "Конфликт в кафе из-за ошибочной фразы 给我钱 разрешается живой фразой 服务员，买单.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-27"
+  },
+  "audienceProblem": "В китайском кафе новичок не знает, как позвать официанта и попросить счёт.",
+  "learningOutcome": "Уверенно просить счёт в кафе фразой 服务员，买单 (fúwùyuán, mǎidān).",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Кафе в Китае после ужина",
+      "learnerGoal": "Позвать официанта и оплатить счёт",
+      "obstacle": "Сказал 给我钱 («дай денег») вместо 买单"
+    },
+    "selectionReason": "Формат real-life-conflict: реальное недоразумение в кафе и мгновенное исправление полезной фразой.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "потребовал денег"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "monkey",
+      "crane"
+    ]
+  },
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "languageCode": "ru-RU"
+}

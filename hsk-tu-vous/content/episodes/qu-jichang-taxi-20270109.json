@@ -1,0 +1,270 @@
+{
+  "id": "qu-jichang-taxi-20270109",
+  "date": "2027-01-09",
+  "timezone": "Asia/Shanghai",
+  "title": "Такси в аэропорт — а телефон сел! 去机场 · 几号门？",
+  "level": "HSK 1",
+  "topic": "В такси до аэропорта: 去机场 (в аэропорт) и вопрос водителя 几号门？ (какой вход?)",
+  "durationTargetSec": 20,
+  "caption": "Конец 1-й части. Панда сказал 去机场, но таксист спросил 几号门？ — а телефон с билетом погас! Что он ответит на развилке?",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK1"
+  ],
+  "learningFacts": [
+    "去机场 (qù jīchǎng) — «в аэропорт»; 几号门？ (jǐ hào mén?) — «какой вход / какие ворота?»."
+  ],
+  "examples": [
+    "去机场 qù jīchǎng — в аэропорт",
+    "几号门？ jǐ hào mén? — Какой вход?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Asking 'which' / 'how many' with 几 (去机场 / 几号门)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Asking_%22how_many%22_with_%22ji%22",
+      "checkedAt": "2026-12-27",
+      "supports": "去机场 (qù jīchǎng = go to the airport) and 几号门？ (jǐ hào mén? = which gate/entrance?) are standard HSK 1 travel expressions."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "До вылета 40 минут!",
+      "narration": "Панда влетает в такси с билетом — до вылета сорок минут! Он кричит водителю: 去机场 — «В аэропорт!»",
+      "screenCaption": "去机场 = В аэропорт!",
+      "cards": [
+        {
+          "hanzi": "去机场",
+          "pinyin": "qù jīchǎng",
+          "meaning": "в аэропорт",
+          "pinyinSegments": [
+            {
+              "hanzi": "去",
+              "pinyin": "qù"
+            },
+            {
+              "hanzi": "机场",
+              "pinyin": "jīchǎng"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "влетает в такси",
+          "explains": "Панда спешит в такси с билетом.",
+          "visual": {
+            "title": "Спешка!",
+            "hanzi": "去机场",
+            "pinyin": "qù jīchǎng",
+            "meaning": "в аэропорт",
+            "choices": [
+              "去机场",
+              "去学校"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "去机场",
+          "explains": "Панда называет маршрут 去机场.",
+          "visual": {
+            "title": "Маршрут",
+            "hanzi": "去机场",
+            "pinyin": "qù jīchǎng",
+            "meaning": "в аэропорт",
+            "choices": [
+              "去机场",
+              "去学校"
+            ],
+            "selected": "去机场"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 6,
+      "headline": "Водитель спрашивает: 几号门？",
+      "narration": "Обезьяна-таксист жмёт на газ и оборачивается: 几号门？ — «Какой вход?» Фраза 去机场 работает мгновенно, но нужен номер двери!",
+      "screenCaption": "几号门？ = Какой вход?",
+      "cards": [
+        {
+          "hanzi": "几号门？",
+          "pinyin": "jǐ hào mén?",
+          "meaning": "Какой вход?",
+          "pinyinSegments": [
+            {
+              "hanzi": "几",
+              "pinyin": "jǐ"
+            },
+            {
+              "hanzi": "号",
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "mén"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "几号门",
+          "explains": "Водитель спрашивает 几号门？.",
+          "visual": {
+            "title": "Вопрос таксиста",
+            "hanzi": "几号门？",
+            "pinyin": "jǐ hào mén?",
+            "meaning": "Какой вход?",
+            "choices": [
+              "一号门",
+              "二号门"
+            ]
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "номер двери",
+          "explains": "Для высадки нужен точный номер входа.",
+          "visual": {
+            "title": "Нужен номер!",
+            "hanzi": "几号门？",
+            "pinyin": "jǐ hào mén?",
+            "meaning": "Какой вход?",
+            "choices": [
+              "1",
+              "2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Экран телефона погас!",
+      "narration": "Панда тянется к телефону проверить билет — а батарея садится на одном проценте и экран гаснет! Что он скажет водителю на развилке?",
+      "screenCaption": "Что он скажет на развилке?",
+      "cards": [
+        {
+          "hanzi": "去机场",
+          "pinyin": "qù jīchǎng",
+          "meaning": "в аэропорт"
+        },
+        {
+          "hanzi": "几号门？",
+          "pinyin": "jǐ hào mén?",
+          "meaning": "Какой вход?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "экран гаснет",
+          "explains": "Телефон с билетом разрядился.",
+          "visual": {
+            "title": "1% батареи!",
+            "hanzi": "几号门？",
+            "pinyin": "jǐ hào mén?",
+            "meaning": "телефон сел",
+            "choices": [
+              "Паника",
+              "Вспомнить"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "на развилке",
+          "explains": "Открытый вопрос к следующей части.",
+          "visual": {
+            "title": "Что сказать?",
+            "hanzi": "几号门？",
+            "pinyin": "jǐ hào mén?",
+            "meaning": "узнаем завтра!",
+            "choices": [
+              "一号门",
+              "二号门"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "qu-jichang-taxi-20270109-ru-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Спешка в такси (去机场) с неожиданным вопросом 几号门？ и разряженным телефоном создаёт вовлекающий сериал.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-27"
+  },
+  "audienceProblem": "В китайском такси новичок называет аэропорт, но теряется, когда водитель уточняет номер входа (几号门？).",
+  "learningOutcome": "Говорить 去机场 и понимать вопрос водителя 几号门？.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Такси по дороге в аэропорт в Китае",
+      "learnerGoal": "Успеть на рейс и доехать к нужному входу",
+      "obstacle": "Телефон с билетом разрядился прямо перед вопросом 几号门？"
+    },
+    "selectionReason": "Сериал choice-consequence: срочная поездка в аэропорт и разряженный телефон перед развилкой.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "去机场"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "choice-consequence",
+      "premise": "Панда влетает в такси с криком 去机场, таксист спрашивает 几号门？, а телефон с билетом гаснет на 1%.",
+      "stakes": "До вылета 40 минут — если свернуть не к тому входу, Панда опоздает на рейс.",
+      "unresolvedQuestion": "Что он скажет водителю на развилке?",
+      "payoffPlan": "Во 2-й части Панда вспоминает цифру 2 на билете и уверенно говорит 二号门，谢谢, успевая на рейс.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Панда влетает в такси"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "几号门"
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "Что он скажет водителю на развилке?"
+      }
+    },
+    "cast": [
+      "panda",
+      "monkey",
+      "rabbit"
+    ]
+  },
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+  "languageCode": "ru-RU"
+}

@@ -1,0 +1,316 @@
+{
+  "id": "erhao-men-airport-20270110",
+  "date": "2027-01-10",
+  "timezone": "Asia/Shanghai",
+  "title": "Се сония то гардиш! 二号门，谢谢!",
+  "level": "HSK 1",
+  "topic": "Гуфтани рақами даромадгоҳ: 二号门，谢谢 (даромадгоҳи дуюм, раҳмат)",
+  "durationTargetSec": 20,
+  "caption": "Охири қисми 2. Панда сари вақт 二号门，谢谢 гуфту ба парвоз расид! Ту «Даромадгоҳи сеюм»-ро чӣ мегӯӣ?",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "learningFacts": [
+    "二号门 (èr hào mén) — «даромадгоҳи дуюм»; дар Чин 号 пас аз рақам меояд."
+  ],
+  "examples": [
+    "二号门，谢谢 èr hào mén, xièxie — Даромадгоҳи дуюм, раҳмат!",
+    "三号门 sān hào mén — Даромадгоҳи сеюм"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Numbers and gate/room numbers with 号 (二号门)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Structure_of_numbers",
+      "checkedAt": "2026-12-27",
+      "supports": "号 (hào) after a numeral designates numbered gates, doors, or rooms: 二号门 (èr hào mén = Gate/Entrance #2), 三号门 (sān hào mén = Gate #3)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "То гардиш 3 сония монд!",
+      "narration": "Такси ба чорроҳаи фурудгоҳ наздик мешавад — ронанда мепурсад: «Ба чап ё ба рост?!» Экрани телефони Панда хомӯш, се сония мондааст!",
+      "screenCaption": "Ба чап ё ба рост?!",
+      "cards": [
+        {
+          "hanzi": "二号门",
+          "pinyin": "èr hào mén",
+          "meaning": "даромадгоҳи дуюм",
+          "pinyinSegments": [
+            {
+              "hanzi": "二",
+              "pinyin": "èr"
+            },
+            {
+              "hanzi": "号",
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "mén"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "чорроҳаи фурудгоҳ",
+          "explains": "Такси ба чорроҳаи фурудгоҳ мерасад.",
+          "visual": {
+            "title": "Чорроҳа!",
+            "hanzi": "二号门",
+            "pinyin": "èr hào mén",
+            "meaning": "ба куҷо?",
+            "choices": [
+              "Ба чап",
+              "Ба рост"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "се сония",
+          "explains": "Телефон хомӯш, вақт кам аст.",
+          "visual": {
+            "title": "3 сония!",
+            "hanzi": "二号门",
+            "pinyin": "èr hào mén",
+            "meaning": "зуд бигӯ!",
+            "choices": [
+              "1",
+              "2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Ибораи наҷот: 二号门，谢谢!",
+      "narration": "Панда рақами дуро аз чипта ба ёд меораду бо овози баланд мегӯяд: 二号门，谢谢 — «Даромадгоҳи дуюм, раҳмат!» Дар Чин 号 пас аз рақам меояд.",
+      "screenCaption": "二号门，谢谢 = Даромадгоҳи 2!",
+      "cards": [
+        {
+          "hanzi": "二号门，谢谢",
+          "pinyin": "èr hào mén, xièxie",
+          "meaning": "Даромадгоҳи 2, раҳмат!",
+          "pinyinSegments": [
+            {
+              "hanzi": "二",
+              "pinyin": "èr"
+            },
+            {
+              "hanzi": "号",
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "mén"
+            },
+            {
+              "hanzi": "谢谢",
+              "pinyin": "xièxie"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "二号门，谢谢",
+          "explains": "Панда бо овози баланд 二号门，谢谢 мегӯяд.",
+          "visual": {
+            "title": "Даромадгоҳи 2!",
+            "hanzi": "二号门，谢谢",
+            "pinyin": "èr hào mén, xièxie",
+            "meaning": "Даромадгоҳи 2, раҳмат!",
+            "choices": [
+              "一号门",
+              "二号门"
+            ],
+            "selected": "二号门"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "пас аз рақам",
+          "explains": "Тартиб: рақам + 号 + 门.",
+          "visual": {
+            "title": "Қолаби рақам",
+            "hanzi": "二号门",
+            "pinyin": "èr hào mén",
+            "meaning": "рақам + 号 + 门",
+            "choices": [
+              "二号门",
+              "三号门"
+            ],
+            "selected": "二号门"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Панда ба парвоз расид!",
+      "narration": "Ронанда зуд ба даромадгоҳи дуюм мепечад — Панда ба парвоз мерасад! Ту «Даромадгоҳи сеюм»-ро чӣ мегӯӣ: 三号门 ё 二号门?",
+      "screenCaption": "Даромадгоҳи 3: 三号门 ё 二号门?",
+      "cards": [
+        {
+          "hanzi": "三号门",
+          "pinyin": "sān hào mén",
+          "meaning": "даромадгоҳи сеюм",
+          "pinyinSegments": [
+            {
+              "hanzi": "三",
+              "pinyin": "sān"
+            },
+            {
+              "hanzi": "号",
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "mén"
+            }
+          ]
+        },
+        {
+          "hanzi": "二号门",
+          "pinyin": "èr hào mén",
+          "meaning": "даромадгоҳи дуюм",
+          "pinyinSegments": [
+            {
+              "hanzi": "二",
+              "pinyin": "èr"
+            },
+            {
+              "hanzi": "号",
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "mén"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "ба парвоз мерасад",
+          "explains": "Панда ба парвоз мерасад.",
+          "visual": {
+            "title": "Расид!",
+            "hanzi": "二号门",
+            "pinyin": "èr hào mén",
+            "meaning": "ба парвоз расид",
+            "choices": [
+              "Дер монд",
+              "Расид"
+            ],
+            "selected": "Расид"
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Даромадгоҳи сеюм",
+          "explains": "Саволи кушода барои бинанда.",
+          "visual": {
+            "title": "Ҷавоби ту?",
+            "hanzi": "三号门",
+            "pinyin": "sān hào mén",
+            "meaning": "Даромадгоҳи 3?",
+            "choices": [
+              "三号门",
+              "二号门"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "erhao-men-airport-20270110-tg-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Лаҳзаи гардиш дар чорроҳаи фурудгоҳ бо 二号门，谢谢 ҳал мешавад ва саволи 三号门 мемонад.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-27"
+  },
+  "audienceProblem": "Навомӯз тартиби гуфтани рақами дар ё баромадгоҳро бо чинӣ омехта мекунад.",
+  "learningOutcome": "Гуфтани ҳар рақами даромадгоҳ бо қолаби рақам + 号门 (二号门, 三号门).",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Чорроҳа пеш аз даромадгоҳи фурудгоҳ",
+      "learnerGoal": "Сари вақт рақами даромадгоҳро гуфтан",
+      "obstacle": "То гардиш 3 сония мондааст ва телефон хомӯш аст"
+    },
+    "selectionReason": "Анҷоми қисми 2-и сериали choice-consequence бо оғози шадид ва саволи кушода.",
+    "firstPayoff": {
+      "sceneId": "answer",
+      "cueText": "二号门，谢谢"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "choice-consequence",
+      "premise": "Панда ба такси нишаста 去机场 мегӯяд, ронанда 几号门？ мепурсад ва телефон хомӯш мешавад.",
+      "stakes": "То парвоз 40 дақиқа мондааст — агар дари нодуруст раванд, дер мемонад.",
+      "unresolvedQuestion": "Ӯ дар чорроҳа ба ронанда чӣ мегӯяд?",
+      "payoffPlan": "Дар қисми 2 Панда рақами 2-ро ба ёд оварда 二号门，谢谢 мегӯяд ва ба парвоз мерасад.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Такси ба чорроҳаи"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "二号门，谢谢"
+      },
+      "resolution": {
+        "sceneId": "practice",
+        "cueText": "Панда ба парвоз мерасад"
+      }
+    },
+    "cast": [
+      "panda",
+      "monkey",
+      "crane",
+      "dragon"
+    ]
+  },
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "languageCode": "tg-TJ",
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "erhao-men-airport-20270110",
+    "sourceHash": "d34d7a1c7c1dcaa4e0cad1018d6297143c3cac742af4fed805dc0128eeefa38b",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}
