@@ -1,0 +1,279 @@
+{
+  "id": "diannao-electric-brain-20270108",
+  "date": "2027-01-08",
+  "timezone": "Asia/Shanghai",
+  "title": "Чаро компютер — «мағзи барқӣ» аст? 电脑 · 电话 · 电影",
+  "level": "HSK 1",
+  "topic": "Мантиқи аломати 电 (барқ): 电脑 (компютер), 电话 (телефон), 电影 (кино)",
+  "durationTargetSec": 21,
+  "caption": "Бо як аломати 电 (барқ) се калимаи HSK 1-ро осон мефаҳмӣ: 电脑 (компютер), 电话 (телефон) ва 电影 (кино)!",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK1"
+  ],
+  "learningFacts": [
+    "电 (diàn — барқ) се калимаи машҳури HSK 1 месозад: 电脑 (компютер), 电话 (телефон) ва 电影 (кино)."
+  ],
+  "examples": [
+    "电脑 diànnǎo — компютер (барқ + мағз)",
+    "电话 diànhuà — телефон (барқ + сухан)",
+    "电影 diànyǐng — кино (барқ + соя)"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MDBG CC-CEDICT — 电脑 (diànnǎo), 电话 (diànhuà), 电影 (diànyǐng)",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E7%94%B5%E8%84%91",
+      "checkedAt": "2026-12-27",
+      "supports": "电 (diàn = electricity) combines productively into 电脑 (electric+brain = computer), 电话 (electric+speech = telephone), and 电影 (electric+shadow = movie)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Компютер = «мағзи барқӣ»?!",
+      "narration": "Чаро компютер бо забони чинӣ айнан «мағзи барқӣ» аст? Панда ноутбукро кушоду 电脑 дид — 电 «барқ» плюс 脑 «мағз»!",
+      "screenCaption": "电脑 = 电 + 脑",
+      "cards": [
+        {
+          "hanzi": "电脑",
+          "pinyin": "diànnǎo",
+          "meaning": "компютер (барқ + мағз)",
+          "pinyinSegments": [
+            {
+              "hanzi": "电",
+              "pinyin": "diàn"
+            },
+            {
+              "hanzi": "脑",
+              "pinyin": "nǎo"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "мағзи барқӣ",
+          "explains": "Факти аҷиб дар бораи 电脑.",
+          "visual": {
+            "title": "Асрори калима",
+            "hanzi": "电脑",
+            "pinyin": "diànnǎo",
+            "meaning": "компютер",
+            "choices": [
+              "电",
+              "脑"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "плюс 脑",
+          "explains": "Ҷудо кардани 电脑 ба 电 ва 脑.",
+          "visual": {
+            "title": "电 + 脑",
+            "hanzi": "电脑",
+            "pinyin": "diànnǎo",
+            "meaning": "мағзи барқӣ",
+            "choices": [
+              "电",
+              "脑"
+            ],
+            "selected": "电"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Як аломати 电 — се калима!",
+      "narration": "Бо донистани як иероглифи 电 се калимаро мефаҳмӣ: 电脑 — «компютер», 电话 — «телефон» («сухан») ва 电影 — «кино» («соя»)!",
+      "screenCaption": "电脑 · 电话 · 电影",
+      "cards": [
+        {
+          "hanzi": "电话",
+          "pinyin": "diànhuà",
+          "meaning": "телефон (барқ + сухан)",
+          "pinyinSegments": [
+            {
+              "hanzi": "电",
+              "pinyin": "diàn"
+            },
+            {
+              "hanzi": "话",
+              "pinyin": "huà"
+            }
+          ]
+        },
+        {
+          "hanzi": "电影",
+          "pinyin": "diànyǐng",
+          "meaning": "кино (барқ + соя)",
+          "pinyinSegments": [
+            {
+              "hanzi": "电",
+              "pinyin": "diàn"
+            },
+            {
+              "hanzi": "影",
+              "pinyin": "yǐng"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "电话",
+          "explains": "Нишон додани 电话 — телефон.",
+          "visual": {
+            "title": "电 + 话 = телефон",
+            "hanzi": "电话",
+            "pinyin": "diànhuà",
+            "meaning": "телефон",
+            "choices": [
+              "电脑",
+              "电话"
+            ],
+            "selected": "电话"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "电影",
+          "explains": "Нишон додани 电影 — кино.",
+          "visual": {
+            "title": "电 + 影 = кино",
+            "hanzi": "电影",
+            "pinyin": "diànyǐng",
+            "meaning": "кино",
+            "choices": [
+              "电话",
+              "电影"
+            ],
+            "selected": "电影"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "电话 чӣ маъно дорад?",
+      "narration": "Санҷиши зуд: 电话 чӣ маъно дорад — «телефон» ё «кино»? Барқ плюс сухан — албатта, 电话, «телефон»!",
+      "screenCaption": "电话 = телефон!",
+      "cards": [
+        {
+          "hanzi": "电话",
+          "pinyin": "diànhuà",
+          "meaning": "телефон",
+          "pinyinSegments": [
+            {
+              "hanzi": "电",
+              "pinyin": "diàn"
+            },
+            {
+              "hanzi": "话",
+              "pinyin": "huà"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "电话 чӣ маъно",
+          "explains": "Санҷиши маънои 电话.",
+          "visual": {
+            "title": "Маъноро ёб!",
+            "hanzi": "电话",
+            "pinyin": "diànhuà",
+            "meaning": "?",
+            "choices": [
+              "телефон",
+              "кино"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "албатта, 电话",
+          "explains": "Тасдиқи 电话 = телефон.",
+          "visual": {
+            "title": "Дуруст!",
+            "hanzi": "电话",
+            "pinyin": "diànhuà",
+            "meaning": "телефон",
+            "choices": [
+              "телефон",
+              "кино"
+            ],
+            "selected": "телефон"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "diannao-electric-brain-20270108-tg-hook-v1",
+    "formatId": "question",
+    "discoveryFormatId": "unexpected-fact",
+    "hypothesis": "Факти аҷиби «мағзи барқӣ» (电脑) се калимаи HSK 1-ро бо решаи 电 бе азёдкунии душвор меомӯзонад.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-27"
+  },
+  "audienceProblem": "Навомӯз калимаҳоро ҷудо-ҷудо аз ёд мекунад ва мантиқи соддаи онҳоро намебинад.",
+  "learningOutcome": "Осон фаҳмидани 电脑, 电话 ва 电影 тавассути решаи 电.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Мизи кории Панда бо ноутбук",
+      "learnerGoal": "Аз рӯйи мантиқ омӯхтани се калимаи HSK 1",
+      "obstacle": "Иероглифҳо ба ҳам беробита менамоянд"
+    },
+    "selectionReason": "Формати unexpected-fact: мантиқи аҷиби 电脑 се калимаи 电-ро мекушояд.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "плюс 脑"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "crane",
+      "dragon"
+    ]
+  },
+  "voiceProvider": "gemini-api",
+  "voiceProfileId": "tg-gemini-kore-v1",
+  "languageCode": "tg-TJ",
+  "localization": {
+    "language": "tg",
+    "sourceEpisodeId": "diannao-electric-brain-20270108",
+    "sourceHash": "b0ff1bc567f3a294f9c8e7674140b6510160e75caa930fb3e2878e61a98cb69a",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-012",
+  "language": "uz-UZ",
+  "lessonTextHash": "b132d7bc8cd53baca6be7ecd33484d531dbab2e36c518ba03c75645dca40f61d",
+  "cover": {
+    "kicker": "Kursni to‘g‘ri tanlash",
+    "title": "QIMMAT KURS YAXSHIMI?",
+    "hanzi": [
+      "Narx",
+      "Foyda"
+    ],
+    "mood": "dark",
+    "stage": {
+      "type": "object",
+      "kind": "coin"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "dismissive"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Qimmat kurs",
+        "mood": "purple",
+        "headline": "Qimmat kurs har doim yaxshimi?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "coin",
+          "label": "Narx = sifat?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Kurs narxiga",
+        "mood": "night",
+        "headline": "Narxga emas, foydasiga qara!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "icon": "coin",
+            "label": "Narx"
+          },
+          "right": {
+            "icon": "skill",
+            "label": "Foyda"
+          },
+          "linked": false
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Uchta savol",
+        "mood": "blue",
+        "headline": "O‘zingga uchta savol ber:",
+        "highlight": "3",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "pin",
+              "label": "Maqsad"
+            },
+            {
+              "icon": "speech",
+              "label": "Mashq"
+            },
+            {
+              "icon": "check",
+              "label": "Tekshiruv"
+            }
+          ],
+          "count": 3
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "xatolarimni",
+        "mood": "purple",
+        "headline": "Xatolaringni qanday tekshirasan?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "question",
+          "label": "Xato tekshiruvi"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Agar hozir",
+        "mood": "sky",
+        "headline": "Budjet kammi? Ochiq darslik + audio!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "ok",
+          "label": "Ochiq start"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Agar tartib",
+        "mood": "warm",
+        "headline": "Tartib kerak bo‘lsa — solishtir",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "compare",
+          "label": "Variantlarni solishtir"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Avval namunaviy",
+        "mood": "blue",
+        "headline": "Avval namunaviy darsni sinab ko‘r!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "check",
+          "state": "ok",
+          "label": "Namunaviy dars ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Qimmat narxning",
+        "mood": "green",
+        "headline": "Qimmat narx natijani kafolatlamaydi!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "coin",
+          "state": "crossed",
+          "label": "Tizim hal qiladi ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": []
+}

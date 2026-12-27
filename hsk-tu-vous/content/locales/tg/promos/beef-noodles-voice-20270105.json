@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "beef-noodles-voice-20270105",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Дар Чин бо садо лағмон фармоиш деҳ: 我要一碗牛肉面!",
+  "language": "tg",
+  "languageCode": "tg-TJ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "Дар HSK AI ба AI Voice даромада, микрофонро пахш мекуниву фармоишро пешакӣ бо садо машқ мекунӣ.",
+  "situation": {
+    "setting": "Ошхонаи лағмон дар Чин назди пештахта",
+    "learnerGoal": "Бо боварӣ як коса лағмон бо гӯшт фармоиш додан",
+    "friction": "Ошпаз интизори фармоиш аст ва бе машқи шифоҳӣ забон мегирад"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Тасаввур кун",
+  "evidence": [
+    {
+      "id": "voice-ru-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Russian AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real ready state («Нажмите микрофон, чтобы начать») and microphone button."
+    },
+    {
+      "id": "voice-tg-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Tajik AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real Tajik ready state («Барои оғоз микрофонро пахш кунед») and microphone button."
+    },
+    {
+      "id": "voice-uz-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Uzbek AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real Uzbek ready state («Mikrofonni bosing — suhbat boshlanadi») and microphone button."
+    }
+  ],
+  "claims": [
+    {
+      "id": "voice-practice",
+      "text": "Дар HSK AI ба AI Voice даромада, микрофонро пахш мекуниву фармоишро пешакӣ бо садо машқ мекунӣ.",
+      "evidenceIds": [
+        "voice-ru-v8-20261221",
+        "voice-tg-v8-20261221",
+        "voice-uz-v8-20261221"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Тасаввур кун: ба ошхонаи лағмони чинӣ медароӣ, ошпаз интизори фармоиш аст — ту бошӣ калима намеёбӣ!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Ошхонаи лағмон",
+        "action": "Панда дар назди ошпаз дудила меистад.",
+        "continuityKey": "beef-noodles-voice",
+        "cueText": "ошхонаи лағмони",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда дар назди ошпаз дудила меистад.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "hesitation",
+      "role": "complication",
+      "narration": "Ибораи лозимӣ осон аст: 我要一碗牛肉面 — «Ба ман як коса лағмон бо гӯшт». Аммо бе машқи бо садо назди пештахта забон мегирад.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Косаи лағмон 我要一碗牛肉面",
+        "action": "Нишон додани 我要一碗牛肉面 ва косаи лағмон.",
+        "continuityKey": "beef-noodles-voice",
+        "cueText": "коса лағмон",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Нишон додани 我要一碗牛肉面 ва косаи лағмон.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "role": "product-demo",
+      "narration": "Дар HSK AI ба AI Voice даромада, микрофонро пахш мекуниву фармоишро пешакӣ бо садо машқ мекунӣ.",
+      "claimIds": [
+        "voice-practice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Экрани воқеии AI Voice",
+        "action": "Экрани аслии тоҷикии AI Voice V8 бо микрофон.",
+        "continuityKey": "beef-noodles-voice",
+        "cueText": "микрофонро пахш",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/tg/voice-v8-food-20261221.png",
+        "screenImage": "promo-captures/tg/voice-v8-food-20261221.png",
+        "uiLanguage": "tg-TJ",
+        "sourceUiLanguage": "tg-TJ",
+        "crop": {
+          "x": 0,
+          "y": 920,
+          "width": 1170,
+          "height": 1612,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Ҳозир бо садо такрор кун: 我要一碗牛肉面! Суҳбатҳои зиндаро дар HSK AI машқ кун.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Машқи боваринок",
+        "action": "Панда бо боварӣ 我要一碗牛肉面-ро мегӯяд; дар охир нишони HSK AI.",
+        "continuityKey": "beef-noodles-voice",
+        "cueText": "бо садо такрор",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда бо боварӣ 我要一碗牛肉面-ро мегӯяд; дар охир нишони HSK AI.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "proud",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Ибора барои ошхонаи Чин: 我要一碗牛肉面 (wǒ yào yì wǎn niúròumiàn) — як коса лағмон бо гӯшт. Пешакӣ дар AI Voice-и HSK AI машқ кун.",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ"
+  ],
+  "durationTargetSec": 21,
+  "localization": {
+    "language": "tg",
+    "sourcePromoId": "beef-noodles-voice-20270105",
+    "sourceHash": "ec3a0cdef0f7e82cac4d14dadb65481ff24cd22d18aa254c6e9d7644ee7ac458",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}

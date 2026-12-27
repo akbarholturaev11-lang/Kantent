@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-006",
+  "language": "ru-RU",
+  "lessonTextHash": "fb8be63a17fee109f74845d5bcedb0247aa38a065c78fe1d924ad2a570f91d48",
+  "cover": {
+    "kicker": "Миф об изучении без учителя",
+    "title": "БЕЗ УЧИТЕЛЯ НЕЛЬЗЯ?",
+    "hanzi": [
+      "Курс",
+      "Аудио"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "audio",
+      "label": "Self-Study",
+      "playing": true
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Без учителя",
+        "mood": "purple",
+        "headline": "Без учителя не получится выучить?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "school",
+          "label": "Учитель обязателен?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Учитель помогает",
+        "mood": "sky",
+        "headline": "Начать самостоятельно тоже можно!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "ok",
+          "label": "Самостоятельный старт"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Нужны три вещи",
+        "mood": "blue",
+        "headline": "Нужны всего три опоры:",
+        "highlight": "3",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "book",
+              "label": "Курс"
+            },
+            {
+              "icon": "clock",
+              "label": "Практика"
+            },
+            {
+              "icon": "check",
+              "label": "Проверка"
+            }
+          ],
+          "count": 3
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "способ проверять",
+        "mood": "purple",
+        "headline": "И способ проверять свои ошибки!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "check",
+          "state": "ok",
+          "label": "Проверка ошибок"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "послушай аудио",
+        "mood": "night",
+        "headline": "Послушай аудио и повтори вслух",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "Аудио · Повтор",
+          "icon": "ear",
+          "playing": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "запиши свой голос",
+        "mood": "warm",
+        "headline": "Запиши голос и сравни с образцом",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "icon": "ear",
+            "label": "Образец"
+          },
+          "right": {
+            "icon": "speech",
+            "label": "Твой голос"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Отметь то",
+        "mood": "sky",
+        "headline": "Отметь всё, что не понял",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ],
+          "char": "?",
+          "written": 1
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "поговори с человеком",
+        "mood": "warm",
+        "headline": "Поговори и попроси обратную связь",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "state": "ringing",
+          "label": "Обратная связь"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "celebrate"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Учиться без",
+        "mood": "blue",
+        "headline": "Самостоятельно ≠ в одиночку",
+        "highlight": "≠",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "heart",
+          "state": "ok",
+          "label": "Помощь + система"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Главное",
+        "mood": "green",
+        "headline": "Не жди — начни учиться сам!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "skill",
+          "state": "ok",
+          "label": "Твой первый шаг ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": []
+}

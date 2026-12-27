@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-011",
+  "language": "ru-RU",
+  "lessonTextHash": "bfad21377d00d92c8905f93f058cc3590df15be7bcbcc346913950de5f4eac65",
+  "cover": {
+    "kicker": "Секрет крепкой памяти",
+    "title": "ВИДЕО БЕЗ ПРАКТИКИ?",
+    "hanzi": [
+      "Узнать",
+      "Вспомнить"
+    ],
+    "badIndex": 0,
+    "mood": "dark",
+    "stage": {
+      "type": "object",
+      "kind": "screen"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "loading"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Почему недостаточно",
+        "mood": "purple",
+        "headline": "Почему мало просто смотреть видео?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "screen",
+          "label": "Только просмотр?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "в ролике",
+        "mood": "sky",
+        "headline": "В ролике вроде бы всё понятно…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "eye",
+          "state": "ok",
+          "label": "Понятно с экрана"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "всё понимаешь",
+        "mood": "blue",
+        "headline": "Кажется, что слово уже выучил",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "think",
+          "label": "Иллюзия памяти"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "закрой экран",
+        "mood": "red",
+        "headline": "Закрой экран и скажи сам!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "state": "off",
+          "label": "Экран закрыт!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "Узнать знакомое",
+        "mood": "night",
+        "headline": "Узнать ≠ вспомнить без подсказки",
+        "highlight": "≠",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "icon": "eye",
+            "label": "Узнать"
+          },
+          "right": {
+            "icon": "speech",
+            "label": "Вспомнить"
+          },
+          "linked": false
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "сначала ответь",
+        "mood": "blue",
+        "headline": "Сначала ответь сам — потом проверь!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "question",
+              "label": "Ответ"
+            },
+            {
+              "icon": "check",
+              "label": "Проверка"
+            },
+            {
+              "icon": "clock",
+              "label": "Повтор"
+            }
+          ],
+          "count": 3
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Если ошибся",
+        "mood": "warm",
+        "headline": "Ошибся? Вернись к вопросу позже",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "card",
+          "state": "ok",
+          "label": "Повтор ошибки"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "Активная проверка в уроках HSK AI",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "HSK AI",
+            "练习"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": []
+}

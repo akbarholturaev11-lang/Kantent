@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "ma-vs-mama-tones-20270104",
+  "language": "tg-TJ",
+  "lessonTextHash": "16e5f656c3672107c992299034d8380bb5e46e8d79ca6ab235e69786e45abda1",
+  "cover": {
+    "kicker": "Хатои хатарноки оҳанг",
+    "title": "МОДАР Ё АСП?",
+    "hanzi": [
+      "妈 mā",
+      "马 mǎ"
+    ],
+    "badIndex": 1,
+    "mood": "red",
+    "stage": {
+      "type": "audio",
+      "label": "mā vs mǎ",
+      "playing": true
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Панда",
+        "mood": "warm",
+        "headline": "Панда дар кӯча модарро садо кард",
+        "highlight": "妈",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "monkey",
+              "slot": "right",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "街道",
+            "入口"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "mǎ?!",
+              "sub": "Модар?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "хандиданд",
+        "mood": "purple",
+        "headline": "Аммо ҳама хандиданд!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "wrong"
+            },
+            {
+              "id": "monkey",
+              "slot": "right",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "哈哈!"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "马?! 哈哈!",
+              "sub": "Ҳама механданд!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Ба ҷойи",
+        "mood": "blue",
+        "headline": "Ба ҷойи 妈 (оҳанги 1)…",
+        "highlight": "妈",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "heart",
+          "state": "ok",
+          "label": "妈 mā · модар"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "马",
+        "mood": "red",
+        "headline": "Бо оҳанги 3 马 гуфт — «асп»!",
+        "highlight": "马",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "马",
+          "pinyin": "mǎ",
+          "meaning": "асп (оҳанги 3)",
+          "state": "wrong",
+          "strike": true,
+          "accent": "bad",
+          "objects": [
+            "run"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "оҳанг маънои",
+        "mood": "night",
+        "headline": "Оҳанг маъноро пурра иваз мекунад!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "mā vs mǎ",
+          "icon": "ear",
+          "playing": true
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Оҳанги ҳамвори",
+        "mood": "green",
+        "headline": "Ҳамвори баланди 妈 — «модар»",
+        "highlight": "妈",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "妈",
+          "pinyin": "mā",
+          "meaning": "модар (оҳанги 1)",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "heart"
+          ]
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "оҳанги пасти",
+        "mood": "warm",
+        "headline": "Оҳанги пасти 马 — «асп»",
+        "highlight": "马",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "run",
+          "label": "马 mǎ · оҳанги 3"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Санҷиши зуд",
+        "mood": "purple",
+        "headline": "Санҷиши зуд!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "1 сония!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "модарро дар",
+        "mood": "sky",
+        "headline": "Модарро дар даромадгоҳ мебинӣ…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "door",
+          "label": "Кадом оҳанг?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "кадомашро",
+        "mood": "night",
+        "headline": "Ҳамвори 妈 ё пасти 马?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "妈 (mā)",
+              "tone": "good"
+            },
+            {
+              "label": "马 (mǎ)",
+              "tone": "bad"
+            }
+          ],
+          "active": -1
+        },
+        "steps": [
+          {
+            "cue": "пасти 马",
+            "set": {
+              "active": 0
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "Албатта",
+        "mood": "green",
+        "headline": "Албатта, ҳамвори 妈!",
+        "highlight": "妈",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "celebrate"
+            },
+            {
+              "id": "crane",
+              "slot": "right",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "妈 ✓"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "妈！",
+              "pinyin": "mā!",
+              "sub": "Модар! ✓"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "events": [
+        {
+          "cue": "Дар комментария",
+          "mood": "dark",
+          "headline": "Дар комментария HSK навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Ссылкаи дарси HSK AI"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "мефиристам",
+          "mood": "brand",
+          "headline": "Ссылкаро дарҳол мефиристам",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "妈",
+              "马"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

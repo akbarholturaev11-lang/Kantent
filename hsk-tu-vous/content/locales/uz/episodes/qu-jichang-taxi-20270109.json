@@ -1,0 +1,277 @@
+{
+  "id": "qu-jichang-taxi-20270109",
+  "date": "2027-01-09",
+  "timezone": "Asia/Shanghai",
+  "title": "Aeroportga taksi — telefon o‘chib qoldi! 去机场 · 几号门？",
+  "level": "HSK 1",
+  "topic": "Aeroportga taksida: 去机场 (aeroportga) va haydovchi savoli 几号门？ (nechanchi kirish?)",
+  "durationTargetSec": 20,
+  "caption": "1-qism tugadi. Panda 去机场 dedi, lekin haydovchi 几号门？ deb so‘radi — chiptali telefon esa o‘chib qoldi! Chorrahada nima deydi?",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "learningFacts": [
+    "去机场 (qù jīchǎng) — «aeroportga»; 几号门？ (jǐ hào mén?) — «nechanchi kirish / eshik?»."
+  ],
+  "examples": [
+    "去机场 qù jīchǎng — aeroportga",
+    "几号门？ jǐ hào mén? — Nechanchi kirish?"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Asking 'which' / 'how many' with 几 (去机场 / 几号门)",
+      "url": "https://resources.allsetlearning.com/chinese/grammar/Asking_%22how_many%22_with_%22ji%22",
+      "checkedAt": "2026-12-27",
+      "supports": "去机场 (qù jīchǎng = go to the airport) and 几号门？ (jǐ hào mén? = which gate/entrance?) are standard HSK 1 travel expressions."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Parvozgacha 40 daqiqa qoldi!",
+      "narration": "Panda chipta bilan taksiga otilib kirdi — parvozgacha qirq daqiqa qoldi! U haydovchiga aytdi: 去机场 — «Aeroportga!»",
+      "screenCaption": "去机场 = Aeroportga!",
+      "cards": [
+        {
+          "hanzi": "去机场",
+          "pinyin": "qù jīchǎng",
+          "meaning": "aeroportga",
+          "pinyinSegments": [
+            {
+              "hanzi": "去",
+              "pinyin": "qù"
+            },
+            {
+              "hanzi": "机场",
+              "pinyin": "jīchǎng"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "taksiga otilib",
+          "explains": "Panda shoshilib taksiga chiqadi.",
+          "visual": {
+            "title": "Shoshilinch!",
+            "hanzi": "去机场",
+            "pinyin": "qù jīchǎng",
+            "meaning": "aeroportga",
+            "choices": [
+              "去机场",
+              "去学校"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "去机场",
+          "explains": "Panda manzilni 去机场 deb aytadi.",
+          "visual": {
+            "title": "Manzil",
+            "hanzi": "去机场",
+            "pinyin": "qù jīchǎng",
+            "meaning": "aeroportga",
+            "choices": [
+              "去机场",
+              "去学校"
+            ],
+            "selected": "去机场"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 6,
+      "headline": "Haydovchi so‘raydi: 几号门？",
+      "narration": "Haydovchi gazni bosib so‘raydi: 几号门？ — «Nechanchi kirish?» 去机场 iborasi darhol ishlaydi, lekin eshik raqami kerak!",
+      "screenCaption": "几号门？ = Nechanchi kirish?",
+      "cards": [
+        {
+          "hanzi": "几号门？",
+          "pinyin": "jǐ hào mén?",
+          "meaning": "Nechanchi kirish?",
+          "pinyinSegments": [
+            {
+              "hanzi": "几",
+              "pinyin": "jǐ"
+            },
+            {
+              "hanzi": "号",
+              "pinyin": "hào"
+            },
+            {
+              "hanzi": "门",
+              "pinyin": "mén"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "几号门",
+          "explains": "Haydovchi 几号门？ deb so‘raydi.",
+          "visual": {
+            "title": "Haydovchi savoli",
+            "hanzi": "几号门？",
+            "pinyin": "jǐ hào mén?",
+            "meaning": "Nechanchi kirish?",
+            "choices": [
+              "一号门",
+              "二号门"
+            ]
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "eshik raqami",
+          "explains": "Aniq kirish raqami kerak.",
+          "visual": {
+            "title": "Raqam kerak!",
+            "hanzi": "几号门？",
+            "pinyin": "jǐ hào mén?",
+            "meaning": "Nechanchi kirish?",
+            "choices": [
+              "1",
+              "2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Telefon ekrani o‘chib qoldi!",
+      "narration": "Panda chiptani ko‘rish uchun telefonini oladi — quvvati tugab ekran o‘chib qoladi! U chorrahada haydovchiga nima deydi?",
+      "screenCaption": "Chorrahada nima deydi?",
+      "cards": [
+        {
+          "hanzi": "去机场",
+          "pinyin": "qù jīchǎng",
+          "meaning": "aeroportga"
+        },
+        {
+          "hanzi": "几号门？",
+          "pinyin": "jǐ hào mén?",
+          "meaning": "Nechanchi kirish?"
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "ekran o‘chib",
+          "explains": "Chiptali telefonning quvvati tugaydi.",
+          "visual": {
+            "title": "1% quvvat!",
+            "hanzi": "几号门？",
+            "pinyin": "jǐ hào mén?",
+            "meaning": "telefon o‘chdi",
+            "choices": [
+              "Vahima",
+              "Eslash"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "nima deydi",
+          "explains": "2-qismga ochiq savol.",
+          "visual": {
+            "title": "Nima deydi?",
+            "hanzi": "几号门？",
+            "pinyin": "jǐ hào mén?",
+            "meaning": "ertaga bilamiz!",
+            "choices": [
+              "一号门",
+              "二号门"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "qu-jichang-taxi-20270109-uz-hook-v1",
+    "formatId": "scenario",
+    "hypothesis": "Taksidagi shoshilinch holat (去机场), 几号门？ savoli va o‘chgan telefon qiziqarli serial yaratadi.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-27"
+  },
+  "audienceProblem": "Xitoy taksisida yangi o‘rganuvchi aeroportni aytadi, lekin kirish raqami so‘ralganda (几号门？) dovdirab qoladi.",
+  "learningOutcome": "去机场 deyish va 几号门？ savolini tushunish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "micro-series",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Xitoyda aeroport yo‘lidagi taksi",
+      "learnerGoal": "Reysga ulgurish va kerakli kirishga yetish",
+      "obstacle": "几号门？ savolidan oldin chiptali telefon o‘chib qoldi"
+    },
+    "selectionReason": "choice-consequence seriali: aeroportga shoshilish va chorraha oldida o‘chgan telefon.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "去机场"
+    },
+    "reHooks": [],
+    "serialArc": {
+      "familyId": "choice-consequence",
+      "premise": "Panda taksiga chiqib 去机场 deydi, haydovchi 几号门？ deb so‘raydi, telefon esa 1% da o‘chadi.",
+      "stakes": "Parvozgacha 40 daqiqa qoldi — noto‘g‘ri eshikka burilsa, reysdan kech qoladi.",
+      "unresolvedQuestion": "U chorrahada haydovchiga nima deydi?",
+      "payoffPlan": "2-qismda Panda chiptadagi 2 raqamini eslab 二号门，谢谢 deydi va reysga ulguradi.",
+      "opening": {
+        "sceneId": "hook",
+        "cueText": "Panda chipta bilan"
+      },
+      "progress": {
+        "sceneId": "answer",
+        "cueText": "几号门"
+      },
+      "cliffhanger": {
+        "sceneId": "practice",
+        "cueText": "U chorrahada haydovchiga nima deydi?"
+      }
+    },
+    "cast": [
+      "panda",
+      "monkey",
+      "rabbit"
+    ]
+  },
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "languageCode": "uz-UZ",
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "qu-jichang-taxi-20270109",
+    "sourceHash": "5c4331e31054792f27146bffabcb2eb4a69e757af3024ed7d4e04c799e65ce6c",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "beef-noodles-voice-20270105",
+  "language": "tg-TJ",
+  "lessonTextHash": "93c16290f26fb1cf95075431883bf29366922fc3ae5306f7b379de3bb1f5cfc5",
+  "cover": {
+    "kicker": "Машқи фармоиш дар AI Voice",
+    "title": "ЛАҒМОНРО БО САДО ФАРМО!",
+    "hanzi": [
+      "我要一碗牛肉面"
+    ],
+    "mood": "dark",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/tg/voice-v8-food-20261221.png",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1170,
+        "height": 2532,
+        "sourceWidth": 1170
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Тасаввур кун",
+        "mood": "warm",
+        "headline": "Ба ошхонаи лағмон медароӣ",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "register",
+            "menu"
+          ],
+          "menuTitle": "牛肉面 · 菜单",
+          "says": [
+            {
+              "by": "staff",
+              "text": "点什么？",
+              "pinyin": "Diǎn shénme?",
+              "sub": "Чӣ фармоиш?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "ошпаз интизори",
+        "mood": "dark",
+        "headline": "Ошпаз интизори фармоиш аст…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bowl",
+          "label": "Интизор аст!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "калима намеёбӣ",
+        "mood": "red",
+        "headline": "Ту бошӣ калима намеёбӣ!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "Забон гирифт!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "hesitation": [
+      {
+        "cue": "Ибораи лозимӣ",
+        "mood": "sky",
+        "headline": "Ибораи лозимӣ осон аст:",
+        "highlight": ":",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bowl",
+          "state": "ok",
+          "label": "Фармоиши осон"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "我要一碗牛肉面",
+        "mood": "blue",
+        "headline": "我要一碗牛肉面",
+        "highlight": "牛肉面",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我要一碗牛肉面",
+          "pinyin": "wǒ yào yì wǎn niúròumiàn",
+          "meaning": "Як коса лағмон бо гӯшт",
+          "accent": "gold",
+          "objects": [
+            "bowl",
+            "hot"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "забон мегирад",
+        "mood": "red",
+        "headline": "Бе машқ назди пештахта забон мегирад",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "cup",
+          "state": "spilled",
+          "label": "Ҳаяҷон!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "voice": [
+      {
+        "cue": "HSK AI",
+        "mood": "dark",
+        "headline": "Дар HSK AI ба AI Voice даро",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "logo": true,
+          "width": 470
+        },
+        "steps": [
+          {
+            "cue": "AI Voice",
+            "set": {
+              "logo": false,
+              "screen": "promo-captures/tg/voice-v8-food-20261221.png",
+              "cropY": 0
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "микрофонро",
+        "mood": "night",
+        "headline": "Микрофонро пахш кун!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/tg/voice-v8-food-20261221.png",
+          "crop": {
+            "x": 0,
+            "y": 1200,
+            "width": 1170,
+            "height": 1332,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 845,
+            "y": 2365,
+            "width": 132,
+            "height": 132
+          },
+          "marked": true,
+          "pointer": true
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "фармоишро",
+        "mood": "blue",
+        "headline": "Фармоишро пешакӣ бо садо машқ кун",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "AI Voice · Машқ",
+          "labelHanzi": "我要一碗牛肉面",
+          "icon": "bowl",
+          "playing": true,
+          "cursor": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Ҳозир",
+        "mood": "green",
+        "headline": "Ҳозир бо садо такрор кун!",
+        "highlight": "牛肉面",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "register",
+            "menu"
+          ],
+          "menuTitle": "牛肉面",
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要一碗牛肉面！",
+              "pinyin": "wǒ yào yì wǎn niúròumiàn!",
+              "sub": "Фармоиши боваринок ✓"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "Суҳбатҳои зинда дар HSK AI",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "牛肉面",
+            "AI Voice"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "events": [
+        {
+          "cue": "Дар комментария",
+          "mood": "dark",
+          "headline": "Дар комментария HSK навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Ссылкаи дарси HSK AI"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "мефиристам",
+          "mood": "brand",
+          "headline": "Ссылкаро дарҳол мефиристам",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "牛肉面",
+              "HSK"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

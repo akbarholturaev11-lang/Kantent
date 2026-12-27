@@ -1,0 +1,103 @@
+{
+  "id": "expert-100day-006",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Можно ли начать китайский без учителя",
+  "topic": "Можно ли начать китайский без учителя",
+  "durationTargetSec": 48,
+  "caption": "Без учителя не получится выучить язык?",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "adcde1d73693c2180f3d2680b5a36c9beebdcdd1a2179bcc594eb97024da0a65",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Без учителя не получится выучить язык?",
+      "narration": "Без учителя не получится выучить язык?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Без учителя не получится",
+          "assetPath": "lesson-art/expert-100day-006/shot-1.jpg",
+          "focalSubject": "Open workbook and headphones at a quiet desk",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Можно ли начать китайский без учителя"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Можно ли начать китайский без учителя",
+      "narration": "Учитель помогает, но начать самостоятельно тоже можно. Нужны три вещи: понятный курс, регулярная практика и способ проверять ошибки. Например, послушай аудио, повтори, запиши свой голос и сравни с образцом.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Учитель помогает",
+          "assetPath": "lesson-art/expert-100day-006/shot-2.jpg",
+          "focalSubject": "Open workbook and headphones at a quiet desk",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Например, послушай аудио",
+          "assetPath": "lesson-art/expert-100day-006/shot-3.jpg",
+          "focalSubject": "Microphone and headphones beside phone with obscured screen",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Можно ли начать китайский без учителя",
+      "narration": "Отметь то, чего не понял. Когда есть возможность, поговори с человеком, знающим язык, и попроси обратную связь. Учиться без преподавателя не значит отказываться от любой помощи. Главное — не ждать, пока кто-то начнёт учиться за тебя.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Отметь то",
+          "assetPath": "lesson-art/expert-100day-006/shot-4.jpg",
+          "focalSubject": "Two cups and chairs suggesting a language exchange",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://studycli.org/learn-chinese/things-to-know-before-you-learn-mandarin/",
+      "title": "Chinese Language Institute: Things to Know Before You Learn Mandarin",
+      "supports": "Structured study combined with actual interaction and varied practice.",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and practice testing; not a guarantee of fluency or a fixed duration.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "1d0e5107c2dccc2d499176e87ee6defa0dc0fdabb114b00008827573cbf68138",
+    "reviewer": "Hafta Rejachisi editorial & source audit",
+    "checkedAt": "2026-12-27",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU editorial check aligned with canonical 100-day expert draft; spoken QA on generated take.",
+    "claimScope": "Structured self-study plus feedback is a practical learning approach; no guarantee of fluency without a teacher."
+  }
+}

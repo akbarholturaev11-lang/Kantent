@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-010",
+  "language": "ru-RU",
+  "lessonTextHash": "29c46e74e49006d38acd04bc88761066c692cf90be8698a5d7226427f89bf508",
+  "cover": {
+    "kicker": "Две спасительные фразы в Китае",
+    "title": "НЕ СМОГ ЗАКАЗАТЬ ЕДУ?",
+    "hanzi": [
+      "我要这个",
+      "多少钱？"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "bowl"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Даже заказать",
+        "mood": "red",
+        "headline": "Даже заказать еду было проблемой…",
+        "highlight": "…",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bowl",
+          "state": "crossed",
+          "label": "Страх в кафе"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Представь студента",
+        "mood": "warm",
+        "headline": "Заходит в ресторан и молчит у меню",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "loading"
+            }
+          ],
+          "items": [
+            "menu",
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "…?",
+              "sub": "Что сказать?!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "не знает",
+        "mood": "dark",
+        "headline": "Видит меню и теряется…",
+        "highlight": "…",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "Теряется у меню"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "我要这个",
+        "mood": "blue",
+        "headline": "Простая фраза: 我要这个!",
+        "highlight": "我要这个",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我要这个",
+          "pinyin": "wǒ yào zhège",
+          "meaning": "Я хочу вот это",
+          "accent": "gold",
+          "objects": [
+            "bowl"
+          ]
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Можно указать",
+        "mood": "sky",
+        "headline": "Просто укажи на выбранное блюдо!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "menu",
+            "cup"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要这个！",
+              "sub": "Укажи на блюдо"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Чтобы узнать цену",
+        "mood": "blue",
+        "headline": "Узнать цену: 这个多少钱？",
+        "highlight": "多少钱",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "这个多少钱？",
+          "pinyin": "zhège duōshao qián?",
+          "meaning": "Сколько это стоит?",
+          "accent": "gold",
+          "objects": [
+            "coin"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "сколько это стоит",
+        "mood": "warm",
+        "headline": "«Сколько это стоит?» — просто и ясно",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "coin",
+          "state": "ok",
+          "label": "Узнать цену"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "В следующий раз",
+        "mood": "purple",
+        "headline": "Попробуй эти 2 фразы в жизни!",
+        "highlight": "2",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "bowl",
+              "label": "我要这个"
+            },
+            {
+              "icon": "coin",
+              "label": "多少钱？"
+            }
+          ],
+          "count": 2
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Цель не идеальная",
+        "mood": "green",
+        "headline": "Цель — выполнить задачу, не идеал!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "check",
+          "state": "ok",
+          "label": "Задача выполнена ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": []
+}

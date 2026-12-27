@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-008",
+  "language": "ru-RU",
+  "lessonTextHash": "afb3c4d48ba3d5c6395b0376865ebdd8a1f29e179dc61cee8875d51371395549",
+  "cover": {
+    "kicker": "Ловушка одного перевода",
+    "title": "ДВА СМЫСЛА 会!",
+    "hanzi": [
+      "我会游泳",
+      "开会"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "link",
+      "left": {
+        "hanzi": "会",
+        "label": "Умение"
+      },
+      "right": {
+        "hanzi": "会",
+        "label": "Собрание"
+      },
+      "linked": true
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "loading"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Один неверный",
+        "mood": "red",
+        "headline": "Один неверный перевод может запутать",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "会",
+            "?",
+            "?",
+            "?"
+          ],
+          "state": "confused"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Например",
+        "mood": "purple",
+        "headline": "Возьмём иероглиф 会 (huì)",
+        "highlight": "会",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "question",
+          "label": "会 (huì) = ?"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "我会游泳",
+        "mood": "sky",
+        "headline": "我会游泳 — я умею плавать!",
+        "highlight": "游泳",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我会游泳",
+          "pinyin": "wǒ huì yóuyǒng",
+          "meaning": "я умею плавать",
+          "accent": "good",
+          "objects": [
+            "swim"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "плавать",
+        "mood": "blue",
+        "headline": "Здесь 会 означает умение!",
+        "highlight": "会",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "swim",
+          "state": "ok",
+          "label": "Умение плавать"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "开会",
+        "mood": "warm",
+        "headline": "А 开会 — проводить собрание!",
+        "highlight": "开会",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "开会",
+          "pinyin": "kāihuì",
+          "meaning": "проводить собрание",
+          "accent": "gold",
+          "objects": [
+            "work"
+          ]
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "собрание",
+        "mood": "dark",
+        "headline": "Здесь речь о деловой встрече!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "work",
+          "state": "ok",
+          "label": "Собрание"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "В первом примере",
+        "mood": "night",
+        "headline": "Одно слово 会 — два разных смысла!",
+        "highlight": "会",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "icon": "swim",
+            "label": "Умение"
+          },
+          "right": {
+            "icon": "work",
+            "label": "Собрание"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Поэтому при проверке",
+        "mood": "warm",
+        "headline": "Смотри не только перевод, но и фразу!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ],
+          "char": "会",
+          "written": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "предложение",
+        "mood": "sky",
+        "headline": "Контекст в предложении решает всё",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "eye",
+          "state": "ok",
+          "label": "Смотри на фразу"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Изучай новое",
+        "mood": "green",
+        "headline": "Учи слово вместе с примером!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "ok",
+          "label": "Слово + пример ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": []
+}

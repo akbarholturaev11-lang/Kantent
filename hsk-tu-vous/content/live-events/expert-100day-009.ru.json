@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-009",
+  "language": "ru-RU",
+  "lessonTextHash": "f7f05ea9408d7eaa74a179fbbdcad4f25a706e1a72e9f9febe3c0c652751c542",
+  "cover": {
+    "kicker": "Почему нет прогресса",
+    "title": "УЧИШЬСЯ, А РОСТА НЕТ?",
+    "hanzi": [
+      "Прочитай",
+      "Послушай"
+    ],
+    "mood": "purple",
+    "stage": {
+      "type": "object",
+      "kind": "ear"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "loading"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Вроде учишься",
+        "mood": "dark",
+        "headline": "Учишься, а вперёд не двигаешься…",
+        "highlight": "…",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Застой!",
+          "value": 30,
+          "run": false
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Допустим, читать",
+        "mood": "blue",
+        "headline": "Читать легко, а на слух — сложно",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "icon": "book",
+            "label": "Чтение ✓"
+          },
+          "right": {
+            "icon": "ear",
+            "label": "Слух ✕"
+          },
+          "linked": false
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Если каждый день",
+        "mood": "warm",
+        "headline": "Только чтение — приятно, но мало толку",
+        "highlight": "—",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "crossed",
+          "label": "Только чтение"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "dismissive"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "времени на аудирование",
+        "mood": "red",
+        "headline": "Времени на аудирование не остаётся!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ear",
+          "state": "crossed",
+          "label": "Мало слуха!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Сегодня сделай",
+        "mood": "sky",
+        "headline": "Сделай 3 шага по одной теме:",
+        "highlight": "3",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "book",
+              "label": "Прочитай"
+            },
+            {
+              "icon": "ear",
+              "label": "Послушай"
+            },
+            {
+              "icon": "speech",
+              "label": "Скажи сам"
+            }
+          ],
+          "count": 3
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "без учебника",
+        "mood": "night",
+        "headline": "Произнеси фразу без учебника!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "说",
+            "!",
+            "✓"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Что далось",
+        "mood": "purple",
+        "headline": "Что далось сложнее всего?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "question",
+          "label": "Найди слабое место"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Завтра удели",
+        "mood": "blue",
+        "headline": "Завтра дай этому навыку больше времени",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "state": "ok",
+          "label": "Фокус на завтра"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Практикуй не только",
+        "mood": "green",
+        "headline": "Тренируй то, что пока трудно!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "skill",
+          "state": "ok",
+          "label": "Настоящий рост ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": []
+}

@@ -1,0 +1,97 @@
+{
+  "id": "expert-100day-008",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Почему нельзя учить слово одним переводом",
+  "topic": "Почему нельзя учить слово одним переводом",
+  "durationTargetSec": 48,
+  "caption": "Один неверный перевод может тебя запутать.",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "a91c0611f44a25e32b9f4c4f1894476b729ccddc9705729b8f3123812b98c6a8",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Один неверный перевод может тебя запутать.",
+      "narration": "Один неверный перевод может тебя запутать.",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Один неверный перевод",
+          "assetPath": "lesson-art/expert-100day-008/shot-1.jpg",
+          "focalSubject": "Two contrast images: swimming pool and meeting table",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Почему нельзя учить слово одним переводом"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Почему нельзя учить слово одним переводом",
+      "narration": "Например, 会, huì. 我会游泳, wǒ huì yóuyǒng — я умею плавать. А 开会, kāihuì — проводить собрание или участвовать в нём. В первом примере речь об умении, во втором — о собрании.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Например",
+          "assetPath": "lesson-art/expert-100day-008/shot-2.jpg",
+          "focalSubject": "Two contrast images: swimming pool and meeting table",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "В первом примере",
+          "assetPath": "lesson-art/expert-100day-008/shot-3.jpg",
+          "focalSubject": "Dictionary and blank study notebook with exact Hanzi added by renderer, not generated in image",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Почему нельзя учить слово одним переводом",
+      "narration": "Поэтому при проверке перевода важно смотреть не только на одно значение слова, но и на предложение, в котором оно употреблено. Изучай новое слово вместе с примером, а не как отдельный перевод.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Поэтому при проверке",
+          "assetPath": "lesson-art/expert-100day-008/shot-4.jpg",
+          "focalSubject": "Two phrase examples shown as verified overlay",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.mdbg.net/chinese/dictionary?wdqb=%E4%BC%9A",
+      "title": "MDBG CC-CEDICT: 会",
+      "supports": "会 huì can indicate a learned skill or a meeting; context determines meaning.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "06937797cc317f863fd21aabf96605dc81a457fdb77f130b68508da68cde8b00",
+    "reviewer": "Hafta Rejachisi editorial & source audit",
+    "checkedAt": "2026-12-27",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU editorial check aligned with canonical 100-day expert draft; spoken QA on generated take.",
+    "claimScope": "Verified CC-CEDICT senses of 会 (skill in 我会游泳 vs meeting in 开会)."
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "qu-jichang-taxi-20270109",
+  "language": "uz-UZ",
+  "lessonTextHash": "17c0db392a3e4ae2a5525e5d9d7a69d40d45313617cf1cef448b2376e10d19b4",
+  "cover": {
+    "kicker": "Xitoy taksisida shoshilinch",
+    "title": "PARVOZGACHA 40 DAQIQA!",
+    "hanzi": [
+      "去机场",
+      "几号门？"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "plane"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Panda",
+        "mood": "warm",
+        "headline": "Panda chipta bilan taksiga otilib kirdi!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "loading"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "去机场！",
+              "sub": "40 daqiqa!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "parvozgacha",
+        "mood": "red",
+        "headline": "Parvozgacha atigi 40 daqiqa!",
+        "highlight": "40",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "40 daqiqa qoldi!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "去机场",
+        "mood": "blue",
+        "headline": "Haydovchiga aytdi: 去机场!",
+        "highlight": "去机场",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "去机场",
+          "pinyin": "qù jīchǎng",
+          "meaning": "Aeroportga!",
+          "accent": "gold",
+          "objects": [
+            "plane",
+            "car"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Haydovchi",
+        "mood": "sky",
+        "headline": "Haydovchi so‘raydi: 几号门？",
+        "highlight": "几号门",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "几号门？",
+              "pinyin": "jǐ hào mén?",
+              "sub": "Nechanchi kirish?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "darhol",
+        "mood": "green",
+        "headline": "去机场 darhol ishlaydi!",
+        "highlight": "去机场",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "plane",
+          "state": "ok",
+          "label": "Aeroportga ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "eshik raqami",
+        "mood": "night",
+        "headline": "Aniq eshik raqami kerak!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "door",
+          "label": "1 · 2 · 3?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "swish"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Panda chiptani",
+        "mood": "sky",
+        "headline": "Chiptani ko‘rish uchun telefon oladi…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ticket",
+          "label": "Chipta telefonda"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "ekran o‘chib",
+        "mood": "red",
+        "headline": "Quvvat 1% — ekran o‘chib qoldi!",
+        "highlight": "1%",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "state": "off",
+          "label": "1% — o‘chdi!"
+        },
+        "cast": {
+          "id": "rabbit",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "U chorrahada",
+        "mood": "purple",
+        "headline": "Chorrahada haydovchiga nima deydi?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "loading"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "button",
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "…?!",
+              "sub": "Qaysi eshik?!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      }
+    ]
+  },
+  "cta": []
+}

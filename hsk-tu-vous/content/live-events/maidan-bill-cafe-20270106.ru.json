@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "maidan-bill-cafe-20270106",
+  "language": "ru-RU",
+  "lessonTextHash": "35f4e68a4825e5156331036f208f0c126b7e1e535692f0395e8422291f54bdec",
+  "cover": {
+    "kicker": "Счёт в кафе без конфуза",
+    "title": "КАК ПОПРОСИТЬ СЧЁТ?",
+    "hanzi": [
+      "给我钱",
+      "买单"
+    ],
+    "badIndex": 0,
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "coin"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Панда",
+        "mood": "warm",
+        "headline": "Панда поел в кафе и машет…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "talk"
+            },
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "cup",
+            "register"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "给我钱！",
+              "pinyin": "gěi wǒ qián!",
+              "sub": "Дай мне денег?!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "машет официанту",
+        "mood": "purple",
+        "headline": "Кричит официанту: 给我钱!",
+        "highlight": "给我钱",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "给我钱?!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Официант замер",
+        "mood": "red",
+        "headline": "Официант замер в шоке!",
+        "highlight": "给我钱",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "给我钱",
+          "pinyin": "gěi wǒ qián",
+          "meaning": "Дай мне денег! (ошибка)",
+          "state": "wrong",
+          "strike": true,
+          "accent": "bad",
+          "objects": [
+            "coin"
+          ]
+        },
+        "cast": {
+          "id": "monkey",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "В Китае счёт",
+        "mood": "blue",
+        "headline": "Счёт просят одним словом: 买单!",
+        "highlight": "买单",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "买单",
+          "pinyin": "mǎidān",
+          "meaning": "счёт / оплатить",
+          "accent": "gold",
+          "objects": [
+            "coin",
+            "check"
+          ]
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Вежливо позови",
+        "mood": "sky",
+        "headline": "Скажи: 服务员，买单!",
+        "highlight": "服务员",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "proud"
+            },
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "cup",
+            "register"
+          ],
+          "says": [
+            {
+              "by": "customer",
+              "text": "服务员，买单！",
+              "pinyin": "fúwùyuán, mǎidān!",
+              "sub": "Официант, счёт!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Официант, счёт",
+        "mood": "green",
+        "headline": "服务员，买单 — вежливо и точно!",
+        "highlight": "买单",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "服务员，买单",
+          "pinyin": "fúwùyuán, mǎidān",
+          "meaning": "Официант, счёт, пожалуйста!",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "coin"
+          ]
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Проверка",
+        "mood": "purple",
+        "headline": "Закончил ужин и готов платить…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "loading"
+            },
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "cup",
+            "register"
+          ],
+          "count": 0
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "готов платить",
+        "mood": "sky",
+        "headline": "Готов оплатить счёт!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "coin",
+          "state": "ok",
+          "label": "Оплата счёта"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "что крикнешь",
+        "mood": "night",
+        "headline": "给我钱 или 服务员，买单?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "给我钱",
+              "tone": "bad"
+            },
+            {
+              "label": "服务员，买单",
+              "tone": "good"
+            }
+          ],
+          "active": -1
+        },
+        "steps": [
+          {
+            "cue": "или",
+            "set": {
+              "active": 1
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "Конечно",
+        "mood": "green",
+        "headline": "Конечно: 服务员，买单!",
+        "highlight": "买单",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "chat",
+          "messages": [
+            {
+              "side": "right",
+              "cast": "panda",
+              "mood": "celebrate",
+              "text": "服务员，买单！",
+              "pinyin": "fúwùyuán, mǎidān!"
+            },
+            {
+              "side": "left",
+              "cast": "monkey",
+              "mood": "celebrate",
+              "text": "好的！",
+              "sub": "Официант, счёт! ✓"
+            }
+          ],
+          "count": 2
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "dark",
+          "headline": "Напиши HSK в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Ссылка на урок HSK AI"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку сразу",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "买单",
+              "服务员"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

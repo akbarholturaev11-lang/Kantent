@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "diannao-electric-brain-20270108",
+  "language": "ru-RU",
+  "lessonTextHash": "96fab4212b58a9c110a95866f0387e6e0f733b576563a316bcb4fe46df7d88bb",
+  "cover": {
+    "kicker": "Логика иероглифов HSK 1",
+    "title": "ЭЛЕКТРИЧЕСКИЙ МОЗГ?!",
+    "hanzi": [
+      "电脑",
+      "电话"
+    ],
+    "mood": "purple",
+    "stage": {
+      "type": "object",
+      "kind": "laptop"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "loading"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Почему",
+        "mood": "purple",
+        "headline": "Компьютер = «электрический мозг»?!",
+        "highlight": "?!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "laptop",
+          "label": "Ноутбук = ?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Панда открыл",
+        "mood": "sky",
+        "headline": "Панда открыл ноутбук…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "loading"
+            }
+          ],
+          "items": [
+            "notebook",
+            "clock"
+          ],
+          "char": "电",
+          "written": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "电脑",
+        "mood": "blue",
+        "headline": "电 (ток) + 脑 (мозг) = 电脑!",
+        "highlight": "电脑",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "电",
+            "label": "电 · ток"
+          },
+          "right": {
+            "hanzi": "脑",
+            "label": "脑 · мозг"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Зная один",
+        "mood": "sky",
+        "headline": "Один знак 电 — сразу 3 слова!",
+        "highlight": "电",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "laptop",
+          "state": "ok",
+          "label": "电脑 · компьютер"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "电话",
+        "mood": "blue",
+        "headline": "电话 = электричество + речь",
+        "highlight": "电话",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "label": "电话 · телефон"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "电影",
+        "mood": "warm",
+        "headline": "电影 = электричество + тень",
+        "highlight": "电影",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "电影",
+          "pinyin": "diànyǐng",
+          "meaning": "кино",
+          "accent": "gold",
+          "objects": [
+            "screen",
+            "eye"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Быстрая проверка",
+        "mood": "purple",
+        "headline": "Проверка за секунду!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "1 сек!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "что значит",
+        "mood": "night",
+        "headline": "Что значит 电话?",
+        "highlight": "电话",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "телефон",
+              "tone": "good"
+            },
+            {
+              "label": "кино",
+              "tone": "bad"
+            }
+          ],
+          "active": -1
+        },
+        "steps": [
+          {
+            "cue": "или",
+            "set": {
+              "active": 0
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "Электричество",
+        "mood": "green",
+        "headline": "Ток + речь = 电话 (телефон)!",
+        "highlight": "电话",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "phone",
+          "state": "ok",
+          "label": "电话 · телефон ✓"
+        },
+        "cast": {
+          "id": "dragon",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "dark",
+          "headline": "Напиши HSK в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Ссылка на урок HSK AI"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку сразу",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "电脑",
+              "电话"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

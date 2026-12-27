@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "ma-vs-mama-tones-20270104",
+  "language": "uz-UZ",
+  "lessonTextHash": "7c23cef353cd8ba91d612cc0fc41316167b797040b98e726e8ed17efae4867f5",
+  "cover": {
+    "kicker": "Xavfli ton xatosi",
+    "title": "ONA YOKI OT?",
+    "hanzi": [
+      "妈 mā",
+      "马 mǎ"
+    ],
+    "badIndex": 1,
+    "mood": "red",
+    "stage": {
+      "type": "audio",
+      "label": "mā vs mǎ",
+      "playing": true
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Panda",
+        "mood": "warm",
+        "headline": "Panda ko‘chada onasini chaqirdi",
+        "highlight": "妈",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "talk"
+            },
+            {
+              "id": "monkey",
+              "slot": "right",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "街道",
+            "入口"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "mǎ?!",
+              "sub": "Ona?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "kulib",
+        "mood": "purple",
+        "headline": "Hamma kulib yubordi!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "wrong"
+            },
+            {
+              "id": "monkey",
+              "slot": "right",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "哈哈!"
+          ],
+          "says": [
+            {
+              "by": "right",
+              "text": "马?! 哈哈!",
+              "sub": "Hamma kuldi!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Birinchi tonli",
+        "mood": "blue",
+        "headline": "1-tonli 妈 o‘rniga…",
+        "highlight": "妈",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "heart",
+          "state": "ok",
+          "label": "妈 mā · ona"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "马",
+        "mood": "red",
+        "headline": "3-tonda 马 dedi — «ot»!",
+        "highlight": "马",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "马",
+          "pinyin": "mǎ",
+          "meaning": "ot (3-ton)",
+          "state": "wrong",
+          "strike": true,
+          "accent": "bad",
+          "objects": [
+            "run"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "ton so‘z",
+        "mood": "night",
+        "headline": "Ton ma’noni butunlay o‘zgartiradi!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "mā vs mǎ",
+          "icon": "ear",
+          "playing": true
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Tekis baland",
+        "mood": "green",
+        "headline": "Tekis baland 妈 — «ona»",
+        "highlight": "妈",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "妈",
+          "pinyin": "mā",
+          "meaning": "ona (1-ton)",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "heart"
+          ]
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "pastga tushib",
+        "mood": "warm",
+        "headline": "Past 3-ton 马 — «ot»",
+        "highlight": "马",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "run",
+          "label": "马 mǎ · 3-ton"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Tezkor tekshiruv",
+        "mood": "purple",
+        "headline": "Tezkor tekshiruv!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "1 soniya!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "onangni",
+        "mood": "sky",
+        "headline": "Eshik oldida onangni kutib olding…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "door",
+          "label": "Qaysi ton?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "qaysini",
+        "mood": "night",
+        "headline": "Tekis 妈 yoki past 马?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "妈 (mā)",
+              "tone": "good"
+            },
+            {
+              "label": "马 (mǎ)",
+              "tone": "bad"
+            }
+          ],
+          "active": -1
+        },
+        "steps": [
+          {
+            "cue": "past 马",
+            "set": {
+              "active": 0
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "Albatta",
+        "mood": "green",
+        "headline": "Albatta, tekis 妈!",
+        "highlight": "妈",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "street",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "left",
+              "mood": "celebrate"
+            },
+            {
+              "id": "crane",
+              "slot": "right",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "signs": [
+            "妈 ✓"
+          ],
+          "says": [
+            {
+              "by": "left",
+              "text": "妈！",
+              "pinyin": "mā!",
+              "sub": "Ona! ✓"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "events": [
+        {
+          "cue": "Kommentga",
+          "mood": "dark",
+          "headline": "Kommentga HSK deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "HSK AI dars havolasi"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "tashlab",
+          "mood": "brand",
+          "headline": "Havolani darhol yuboraman",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "妈",
+              "马"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

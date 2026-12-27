@@ -520,7 +520,7 @@
     {
       "id": "expert-100day-006",
       "order": 16,
-      "editorialStatus": "topic-plan",
+      "editorialStatus": "reviewed",
       "sourceUz": {
         "day": 6,
         "topic": "Устозсиз тил ўрганиб бўлмайди деган миф",
@@ -575,12 +575,24 @@
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
         }
+      },
+      "ru": {
+        "hook": "Без учителя не получится выучить язык?",
+        "body": "Учитель помогает, но начать самостоятельно тоже можно. Нужны три вещи: понятный курс, регулярная практика и способ проверять ошибки. Например, послушай аудио, повтори, запиши свой голос и сравни с образцом. Отметь то, чего не понял. Когда есть возможность, поговори с человеком, знающим язык, и попроси обратную связь. Учиться без преподавателя не значит отказываться от любой помощи. Главное — не ждать, пока кто-то начнёт учиться за тебя."
+      },
+      "tg": {
+        "hook": "Бе омӯзгор забонро омӯхта наметавонӣ?",
+        "body": "Омӯзгор ёрӣ медиҳад, аммо мустақилона оғоз кардан ҳам мумкин аст. Се чиз лозим: курси фаҳмо, машқи мунтазам ва роҳи санҷидани хатоҳо. Масалан, аудиоро гӯш кун, такрор кун, овозатро сабт карда бо намуна муқоиса намо. Ҷойи нофаҳморо қайд кун. Вақте имкон дорӣ, бо шахси забондон суҳбат кун ва фикрашро пурс. Бе омӯзгор омӯхтан маънои рад кардани ҳама гуна ёриро надорад. Муҳимаш ин аст, ки оғози омӯзишро ба дигарон вобаста накунӣ."
+      },
+      "uz": {
+        "hook": "Ustozing bo‘lmasa, o‘rganolmaysanmi?",
+        "body": "Ustoz yordam beradi, lekin mustaqil boshlash ham mumkin. Senga uchta narsa kerak: tushunarli kurs, muntazam mashq va xatolaringni tekshirish usuli. Masalan, audioni eshitib takrorla, ovozingni yozib solishtir va tushunmagan joyingni belgilab qo‘y. Keyin imkoning bo‘lsa, til biladigan odam bilan suhbatlash va fikr ol. Ustozsiz o‘qish — umuman yordam olmaslik degani emas. Asosiysi, o‘rganishni kimdir boshlab berishini kutma."
       }
     },
     {
       "id": "expert-100day-007",
       "order": 17,
-      "editorialStatus": "topic-plan",
+      "editorialStatus": "reviewed",
       "sourceUz": {
         "day": 7,
         "topic": "HSK 4 учун қанча вақт керак?",
@@ -635,12 +647,24 @@
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
         }
+      },
+      "ru": {
+        "hook": "За сколько времени ты дойдёшь до HSK 4?",
+        "body": "Сначала выясни, где находишься сейчас. Если у тебя уровень HSK 3, твой план будет отличаться от плана новичка. Пройди официальный пробный тест, соответствующий версии экзамена, который собираешься сдавать. Отметь, что сложнее: аудирование, чтение или письмо. Затем распределяй учебное время с учётом этих слабых мест. Каждый месяц проверяй результат заново. Так ты оценишь сроки по собственному прогрессу, а не по чужим обещаниям."
+      },
+      "tg": {
+        "hook": "Дар чанд вақт ба HSK 4 мерасӣ?",
+        "body": "Аввал муайян кун, ки ҳоло дар кадом сатҳ ҳастӣ. Агар сатҳи HSK 3 дошта бошӣ, нақшаат аз нақшаи шахси навомӯз фарқ мекунад. Санҷиши расмии намунавии мувофиқ ба нусхаи имтиҳонеро, ки супоридан мехоҳӣ, иҷро кун. Қайд кун, ки кадомаш душвортар аст: шунидан, хондан ё навиштан. Сипас вақти омӯзишро бо назардошти ҳамин камбудиҳо тақсим кун. Ҳар моҳ натиҷаро аз нав бисанҷ. Ҳамин тавр, муҳлатро аз рӯи пешрафти худат арзёбӣ мекунӣ, на аз рӯи ваъдаи дигарон."
+      },
+      "uz": {
+        "hook": "HSK 4 ga qancha vaqtda yetasan?",
+        "body": "Avval hozir qayerdaligingni aniqla. Agar HSK 3 darajasida bo‘lsang, noldan boshlayotgan odam bilan bir xil reja kerak emas. Topshirmoqchi bo‘lgan imtihoning versiyasiga mos rasmiy namunaviy testni ishla. Eshitish, o‘qish va yozuvdan qaysi biri qiyinligini belgilab ol. Keyin haftalik vaqtingni shu kamchiliklarga qarab taqsimla. Har oy natijangni qayta tekshir. Shunda muddatni taxmin emas, o‘z progressing asosida baholaysan."
       }
     },
     {
       "id": "expert-100day-008",
       "order": 18,
-      "editorialStatus": "topic-plan",
+      "editorialStatus": "reviewed",
       "sourceUz": {
         "day": 8,
         "topic": "Хитойча сўзларнинг тўғри таржимасини текшириш жараёни",
@@ -689,12 +713,24 @@
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
         }
+      },
+      "ru": {
+        "hook": "Один неверный перевод может тебя запутать.",
+        "body": "Например, 会, huì. 我会游泳, wǒ huì yóuyǒng — я умею плавать. А 开会, kāihuì — проводить собрание или участвовать в нём. В первом примере речь об умении, во втором — о собрании. Поэтому при проверке перевода важно смотреть не только на одно значение слова, но и на предложение, в котором оно употреблено. Изучай новое слово вместе с примером, а не как отдельный перевод."
+      },
+      "tg": {
+        "hook": "Як тарҷумаи нодуруст метавонад туро сардаргум кунад.",
+        "body": "Масалан, 会, huì. 我会游泳, wǒ huì yóuyǒng — ман шино карда метавонам. Аммо 开会, kāihuì — маҷлис гузаронидан ё дар маҷлис иштирок кардан. Дар мисоли аввал сухан дар бораи маҳорат меравад, дар дуюм дар бораи маҷлис. Барои ҳамин ҳангоми санҷиши тарҷума на танҳо як маънои калима, балки ҷумлаеро ҳам мебинем, ки калима дар он истифода шудааст. Калимаи навро бо ҷумлаи намунавӣ омӯз, на танҳо бо тарҷумаи ҷудогона."
+      },
+      "uz": {
+        "hook": "Bitta noto‘g‘ri tarjima seni chalg‘itishi mumkin.",
+        "body": "Masalan, 会 — huì. 我会游泳 — wǒ huì yóuyǒng, men suzishni bilaman. Lekin 开会 — kāihuì, yig‘ilish o‘tkazmoq yoki yig‘ilishda qatnashmoq. Birinchi gapda 会 qobiliyatni bildiryapti, ikkinchisida esa yig‘ilish ma’nosida. Shuning uchun so‘z tarjimasini tekshirishda faqat bitta ma’noga qaramaymiz: u qaysi gapda, qanday vazifada ishlatilayotganini ham ko‘ramiz. Sen ham yangi so‘zni alohida emas, misol gap bilan o‘rgan."
       }
     },
     {
       "id": "expert-100day-009",
       "order": 19,
-      "editorialStatus": "topic-plan",
+      "editorialStatus": "reviewed",
       "sourceUz": {
         "day": 9,
         "topic": "Фақат осон мавзуларни ўрганиш хатоси",
@@ -749,12 +785,24 @@
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
         }
+      },
+      "ru": {
+        "hook": "Вроде учишься, а вперёд не двигаешься.",
+        "body": "Допустим, читать тебе легко, а понимать на слух сложно. Если каждый день только читать, приятное ощущение от занятия останется, но времени на аудирование будет мало. Сегодня сделай три задания по одной изученной теме: прочитай фразу, послушай её, затем произнеси без учебника. Что далось сложнее всего? Завтра удели этому навыку немного больше времени. Практикуй не только то, что уже хорошо получается, но и то, что пока даётся трудно."
+      },
+      "tg": {
+        "hook": "Гӯё меомӯзӣ, аммо ба пеш намеравӣ.",
+        "body": "Фарз кун, хондан бароят осон аст, вале фаҳмидани нутқ бо гӯш душвор. Агар ҳар рӯз танҳо хонӣ, аз дарс қаноатманд мешавӣ, аммо барои машқи шунидан вақти кам мемонад. Имрӯз аз як мавзӯи омӯхтаат се машқи хурд кун: ҷумларо хон, онро гӯш кун ва баъд бе китоб бигӯ. Кадомаш душвортар буд? Пагоҳ ба ҳамон малака каме бештар вақт ҷудо кун. На танҳо он чизеро, ки хуб аз уҳдааш мебароӣ, балки ҷои сустатро ҳам машқ кун."
+      },
+      "uz": {
+        "hook": "O‘qiyotgandeksan, lekin oldinga siljimayapsan.",
+        "body": "Masalan, o‘qish senga oson, eshitish esa qiyin. Har kuni faqat matn o‘qisang, o‘zingni yaxshi his qilasan, lekin eshitishga kam vaqt qoladi. Bugun o‘rgangan mavzungdan uchta kichik vazifa qil: bir gapni o‘qi, audioda eshit, keyin kitobga qaramasdan ayt. Qaysi birida qiynalding? Ertaga shu ko‘nikmaga biroz ko‘proq vaqt ajrat. Faqat yaxshi chiqadigan mashqni takrorlash o‘rniga, kamchiligingni ham mashq qil."
       }
     },
     {
       "id": "expert-100day-010",
       "order": 20,
-      "editorialStatus": "topic-plan",
+      "editorialStatus": "reviewed",
       "sourceUz": {
         "day": 10,
         "topic": "Ресторанда буюртма беришда қийналган талаба",
@@ -809,12 +857,24 @@
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
         }
+      },
+      "ru": {
+        "hook": "Даже заказать еду было проблемой.",
+        "body": "Представь студента: он заходит в ресторан в Китае, видит меню и не знает, что сказать. Затем он тренирует простую фразу: 我要这个, wǒ yào zhège — я хочу вот это. Можно указать официанту на выбранное блюдо. Чтобы узнать цену: 这个多少钱？ Zhège duōshao qián — сколько это стоит? В следующий раз студент может попробовать использовать эти две фразы. Цель не идеальная речь, а выполнение конкретной задачи."
+      },
+      "tg": {
+        "hook": "Ҳатто фармоиш додани хӯрок мушкил буд.",
+        "body": "Тасаввур кун: донишҷӯ ба тарабхонае дар Чин медарояд, менюро мебинад ва намедонад чӣ бигӯяд. Баъд як ҷумлаи одиро машқ мекунад: 我要这个, wǒ yào zhège — ман ҳаминро мехоҳам. Метавонад таоми интихобкардаашро ба пешхизмат нишон диҳад. Барои пурсидани нарх: 这个多少钱？ Zhège duōshao qián — ин чанд пул аст? Дафъаи дигар донишҷӯ метавонад ин ду ибораро истифода барад. Мақсад нутқи комил не, балки иҷрои вазифаи мушаххас аст."
+      },
+      "uz": {
+        "hook": "Ovqat buyurtma qilish ham muammo edi.",
+        "body": "Tasavvur qil: talaba Xitoyda restoranga kiradi, menyuni ko‘radi va nima deyishni bilmaydi. Keyin u bitta oddiy gapni mashq qiladi: 我要这个 — wǒ yào zhège, men shuni xohlayman. Ofitsiantga taomni ko‘rsatib aytish mumkin. Narxni bilmoqchi bo‘lsa: 这个多少钱？— zhège duōshao qián, bu qancha turadi? Keyingi safar u shu ikki iborani ishlatib ko‘rishi mumkin. Maqsad mukammal gapirish emas, o‘z vazifangni bajarish."
       }
     },
     {
       "id": "expert-100day-011",
       "order": 21,
-      "editorialStatus": "topic-plan",
+      "editorialStatus": "reviewed",
       "sourceUz": {
         "day": 11,
         "topic": "Нега HSK AI дарсларида интерактив машқлар бор?",
@@ -869,12 +929,24 @@
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
         }
+      },
+      "ru": {
+        "hook": "Почему недостаточно просто смотреть видео?",
+        "body": "Представь: в ролике ты слышишь новое слово, видишь перевод и вроде бы всё понимаешь. А теперь закрой экран и попробуй произнести это слово самостоятельно. Узнать знакомое слово и вспомнить его без подсказки — разные задачи. Поэтому после объяснения нужна практика: сначала ответь сам, потом проверь ответ. Если ошибся, вернись к вопросу позже. Именно для такой активной проверки знаний нужны упражнения в уроках HSK AI."
+      },
+      "tg": {
+        "hook": "Чаро танҳо тамошои видео кофӣ нест?",
+        "body": "Тасаввур кун: дар видео калимаи навро мешунавӣ, тарҷумаашро мебинӣ ва гӯё ҳамаашро мефаҳмӣ. Акнун экранро пӯшон ва кӯшиш кун калимаро мустақилона бигӯӣ. Шинохтани калима ва бе ёрӣ ба ёд овардани он ду вазифаи гуногунанд. Барои ҳамин баъди шарҳ машқ лозим аст: аввал худат ҷавоб деҳ, баъд ҷавобро бисанҷ. Агар хато кардӣ, баъдтар ба савол баргард. Машқҳои дарсҳои HSK AI барои ҳамин санҷиши фаъоли дониш лозиманд."
+      },
+      "uz": {
+        "hook": "Nega faqat video ko‘rish yetarli emas?",
+        "body": "Masalan, videoda yangi so‘zni eshitasan va tarjimasini ko‘rasan. Hammasi tushunarlidek. Lekin ekranni yopib, o‘sha so‘zni mustaqil aytib ko‘rsang-chi? Tanish va eslay olish bir xil emas. Shuning uchun darsdan keyin mashq kerak: avval javobni o‘zing top, keyin to‘g‘ri javobni tekshir. Xato qilsang, o‘sha savolga keyinroq yana qayt. HSK AI darslaridagi mashqlarning maqsadi ham shu — faqat tomosha qilish emas, bilimingni sinab ko‘rish."
       }
     },
     {
       "id": "expert-100day-012",
       "order": 22,
-      "editorialStatus": "topic-plan",
+      "editorialStatus": "reviewed",
       "sourceUz": {
         "day": 12,
         "topic": "Хитой тилини ўрганиш учун албатта қиммат курс керакми?",
@@ -929,6 +1001,18 @@
           "duration": "45–55 seconds is a pacing preference only; actual spoken length unmeasured",
           "productionEnding": "RU/TJ narration ends with practical conclusion under existing no-CTA rule; Uzbek archive retains the exact requested final phrase."
         }
+      },
+      "ru": {
+        "hook": "Дорогой курс всегда лучше?",
+        "body": "Оценивай курс не по цене, а по тому, что он тебе даёт. Задай три вопроса: подходят ли уроки моей цели, есть ли самостоятельная практика и как я буду проверять ошибки? Если бюджет ограничен, начни с открытого учебника и аудио. Если нужна структура, проверка или помощь преподавателя, сравни платные варианты. Сначала попробуй доступный пробный урок, а затем принимай решение. Высокая цена сама по себе не гарантирует хорошего результата."
+      },
+      "tg": {
+        "hook": "Курси гарон ҳамеша беҳтар аст?",
+        "body": "Курсро на аз рӯи нарх, балки аз рӯи фоидааш барои худат арзёбӣ кун. Се савол деҳ: дарсҳо ба мақсадам мувофиқанд, машқи мустақилона ҳаст ва хатоҳоямро чӣ гуна месанҷам? Агар буҷетат маҳдуд бошад, аз китоби дастраси ройгон ва аудио оғоз кун. Агар тартиб, санҷиш ё ёрии омӯзгор лозим бошад, вариантҳои пулакиро муқоиса намо. Аввал дарси намунавии дастрасро санҷ, баъд қарор гир. Нархи баланд худ аз худ натиҷаи хубро кафолат намедиҳад."
+      },
+      "uz": {
+        "hook": "Qimmat kurs har doim yaxshimi?",
+        "body": "Kurs narxiga qarab emas, senga nima berayotganiga qarab baholanadi. Uchta savol ber: darslar maqsadimga mosmi, mustaqil mashq bormi, xatolarimni qanday tekshiraman? Agar hozir budjeting kam bo‘lsa, ochiq darslik va audiodan boshlashing mumkin. Agar tartib, tekshiruv yoki ustoz yordami kerak bo‘lsa, pullik variantlarni solishtir. Avval namunaviy darsni sina, keyin qaror qil. Qimmat narxning o‘zi yaxshi natijani kafolatlamaydi."
       }
     },
     {

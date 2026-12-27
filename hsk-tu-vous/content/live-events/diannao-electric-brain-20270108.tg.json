@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "diannao-electric-brain-20270108",
+  "language": "tg-TJ",
+  "lessonTextHash": "8215435a451a7f160050f6d0bab83cf5d15f5437a0cf529935d2f7b5a1abf907",
+  "cover": {
+    "kicker": "Мантиқи иероглифҳои HSK 1",
+    "title": "МАҒЗИ БАРҚӢ?!",
+    "hanzi": [
+      "电脑",
+      "电话"
+    ],
+    "mood": "purple",
+    "stage": {
+      "type": "object",
+      "kind": "laptop"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "loading"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Чаро",
+        "mood": "purple",
+        "headline": "Компютер = «мағзи барқӣ»?!",
+        "highlight": "?!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "laptop",
+          "label": "Ноутбук = ?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Панда ноутбукро",
+        "mood": "sky",
+        "headline": "Панда ноутбукро кушод…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "loading"
+            }
+          ],
+          "items": [
+            "notebook",
+            "clock"
+          ],
+          "char": "电",
+          "written": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "电脑",
+        "mood": "blue",
+        "headline": "电 (барқ) + 脑 (мағз) = 电脑!",
+        "highlight": "电脑",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "电",
+            "label": "电 · барқ"
+          },
+          "right": {
+            "hanzi": "脑",
+            "label": "脑 · мағз"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Бо донистани",
+        "mood": "sky",
+        "headline": "Як аломати 电 — 3 калима!",
+        "highlight": "电",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "laptop",
+          "state": "ok",
+          "label": "电脑 · компютер"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "电话",
+        "mood": "blue",
+        "headline": "电话 = барқ + сухан",
+        "highlight": "电话",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "label": "电话 · телефон"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "电影",
+        "mood": "warm",
+        "headline": "电影 = барқ + соя",
+        "highlight": "电影",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "电影",
+          "pinyin": "diànyǐng",
+          "meaning": "кино",
+          "accent": "gold",
+          "objects": [
+            "screen",
+            "eye"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Санҷиши зуд",
+        "mood": "purple",
+        "headline": "Санҷиши зуд!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "1 сония!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "电话 чӣ",
+        "mood": "night",
+        "headline": "电话 чӣ маъно дорад?",
+        "highlight": "电话",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "телефон",
+              "tone": "good"
+            },
+            {
+              "label": "кино",
+              "tone": "bad"
+            }
+          ],
+          "active": -1
+        },
+        "steps": [
+          {
+            "cue": "ё",
+            "set": {
+              "active": 0
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "swish"
+      },
+      {
+        "cue": "Барқ плюс",
+        "mood": "green",
+        "headline": "Барқ + сухан = 电话 (телефон)!",
+        "highlight": "电话",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "phone",
+          "state": "ok",
+          "label": "电话 · телефон ✓"
+        },
+        "cast": {
+          "id": "dragon",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "events": [
+        {
+          "cue": "Дар комментария",
+          "mood": "dark",
+          "headline": "Дар комментария HSK навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Ссылкаи дарси HSK AI"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "мефиристам",
+          "mood": "brand",
+          "headline": "Ссылкаро дарҳол мефиристам",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "电脑",
+              "电话"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

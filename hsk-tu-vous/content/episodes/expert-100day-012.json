@@ -1,0 +1,103 @@
+{
+  "id": "expert-100day-012",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Дорогой курс всегда лучше?",
+  "topic": "Дорогой курс всегда лучше?",
+  "durationTargetSec": 48,
+  "caption": "Дорогой курс всегда лучше?",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "2a2bee8ecb670dbb2ac2e059e700ed64f10549e9e2b5f229d375910a7adeb8c2",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Дорогой курс всегда лучше?",
+      "narration": "Дорогой курс всегда лучше?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Дорогой курс",
+          "assetPath": "lesson-art/expert-100day-012/shot-1.jpg",
+          "focalSubject": "Two study choices represented by open textbook and paid course brochure with no readable prices",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Дорогой курс всегда лучше?"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Дорогой курс всегда лучше?",
+      "narration": "Оценивай курс не по цене, а по тому, что он тебе даёт. Задай три вопроса: подходят ли уроки моей цели, есть ли самостоятельная практика и как я буду проверять ошибки? Если бюджет ограничен, начни с открытого учебника и аудио.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Оценивай курс",
+          "assetPath": "lesson-art/expert-100day-012/shot-2.jpg",
+          "focalSubject": "Two study choices represented by open textbook and paid course brochure with no readable prices",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Если бюджет ограничен",
+          "assetPath": "lesson-art/expert-100day-012/shot-3.jpg",
+          "focalSubject": "Three physical study objects representing goals practice and feedback",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Дорогой курс всегда лучше?",
+      "narration": "Если нужна структура, проверка или помощь преподавателя, сравни платные варианты. Сначала попробуй доступный пробный урок, а затем принимай решение. Высокая цена сама по себе не гарантирует хорошего результата.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Если нужна структура",
+          "assetPath": "lesson-art/expert-100day-012/shot-4.jpg",
+          "focalSubject": "Learner's hand examining a sample lesson before selecting",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://openbooks.lib.msu.edu/chs101/",
+      "title": "Michigan State University: Elementary Chinese I",
+      "supports": "An actual openly accessible beginner Chinese textbook; an expensive course is not the only available option.",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "url": "https://doi.org/10.1177/1529100612453266",
+      "title": "Dunlosky et al. (2013), Improving Students' Learning With Effective Learning Techniques",
+      "supports": "Practice testing and distributed practice support retention; no universal guarantee.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "2c65862ef20305984fd3d1cb455c1059b0c7c0f2ab91a89313feadea1058dbb7",
+    "reviewer": "Hafta Rejachisi editorial & source audit",
+    "checkedAt": "2026-12-27",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU editorial check aligned with canonical 100-day expert draft; spoken QA on generated take.",
+    "claimScope": "Practical course evaluation criteria; no price or fluency guarantee."
+  }
+}

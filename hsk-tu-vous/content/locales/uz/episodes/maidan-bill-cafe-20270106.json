@@ -1,0 +1,283 @@
+{
+  "id": "maidan-bill-cafe-20270106",
+  "date": "2027-01-06",
+  "timezone": "Asia/Shanghai",
+  "title": "Kafeda hisob so‘radi — pul talab qildi?! 服务员，买单",
+  "level": "HSK 2",
+  "topic": "Kafeda hisob so‘rash: 服务员，买单 (fúwùyuán, mǎidān)",
+  "durationTargetSec": 21,
+  "caption": "Xitoy kafesida «给我钱» dema — bu «menga pul ber» degani! Hisob so‘rashning to‘g‘ri yo‘li: 服务员，买单 (fúwùyuán, mǎidān).",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK2"
+  ],
+  "learningFacts": [
+    "服务员，买单 (fúwùyuán, mǎidān) — Xitoydagi kafe va restoranlarda ofitsiantdan hisob so‘rashning tabiiy iborasi."
+  ],
+  "examples": [
+    "给我钱 gěi wǒ qián — menga pul ber! (hisob uchun xato)",
+    "买单 mǎidān — hisob / to‘lash",
+    "服务员，买单！ fúwùyuán, mǎidān! — Ofitsiant, hisobni bering!"
+  ],
+  "learningFactSources": [
+    {
+      "title": "AllSet Learning Chinese Grammar Wiki — Ordering and paying in restaurants (服务员，买单)",
+      "url": "https://resources.allsetlearning.com/chinese/vocabulary/Restaurant",
+      "checkedAt": "2026-12-27",
+      "supports": "服务员，买单 (fúwùyuán, mǎidān) is the standard everyday way to ask a waiter for the bill in China."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Ofitsiantdan pul talab qildi?!",
+      "narration": "Panda kafeda ovqatlanib, ofitsiantga qo‘l siltab baqirdi: 给我钱! Ofitsiant qotib qoldi — Panda pul talab qilib yubordi!",
+      "screenCaption": "给我钱 = Menga pul ber!",
+      "cards": [
+        {
+          "hanzi": "给我钱",
+          "pinyin": "gěi wǒ qián",
+          "meaning": "menga pul ber (xato!)",
+          "pinyinSegments": [
+            {
+              "hanzi": "给",
+              "pinyin": "gěi"
+            },
+            {
+              "hanzi": "我",
+              "pinyin": "wǒ"
+            },
+            {
+              "hanzi": "钱",
+              "pinyin": "qián"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "给我钱",
+          "explains": "Panda kafeda xato 给我钱 deb baqiradi.",
+          "visual": {
+            "title": "Noqulay holat!",
+            "hanzi": "给我钱",
+            "pinyin": "gěi wǒ qián",
+            "meaning": "menga pul ber",
+            "choices": [
+              "给我钱",
+              "买单"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "pul talab",
+          "explains": "Ofitsiant hayron qotib qoladi.",
+          "visual": {
+            "title": "Bu hisob emas!",
+            "hanzi": "给我钱",
+            "pinyin": "gěi wǒ qián",
+            "meaning": "xato",
+            "choices": [
+              "给我钱",
+              "买单"
+            ],
+            "selected": "给我钱"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Xitoycha hisob: 服务员，买单!",
+      "narration": "Xitoyda hisobni bitta qisqa so‘z bilan so‘rashadi: 买单! Muloyim qilib ofitsiantni chaqir va ayt: 服务员，买单 — «Ofitsiant, hisobni bering!»",
+      "screenCaption": "服务员，买单 = Hisobni bering!",
+      "cards": [
+        {
+          "hanzi": "买单",
+          "pinyin": "mǎidān",
+          "meaning": "hisob / to‘lash",
+          "pinyinSegments": [
+            {
+              "hanzi": "买",
+              "pinyin": "mǎi"
+            },
+            {
+              "hanzi": "单",
+              "pinyin": "dān"
+            }
+          ]
+        },
+        {
+          "hanzi": "服务员，买单",
+          "pinyin": "fúwùyuán, mǎidān",
+          "meaning": "Ofitsiant, hisob!",
+          "pinyinSegments": [
+            {
+              "hanzi": "服务员",
+              "pinyin": "fúwùyuán"
+            },
+            {
+              "hanzi": "买单",
+              "pinyin": "mǎidān"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "买单",
+          "explains": "买单 so‘zini tushuntirish.",
+          "visual": {
+            "title": "Hisob so‘zi",
+            "hanzi": "买单",
+            "pinyin": "mǎidān",
+            "meaning": "hisob",
+            "choices": [
+              "给我钱",
+              "买单"
+            ],
+            "selected": "买单"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "服务员，买单",
+          "explains": "To‘liq 服务员，买单 iborasini berish.",
+          "visual": {
+            "title": "To‘liq ibora",
+            "hanzi": "服务员，买单",
+            "pinyin": "fúwùyuán, mǎidān",
+            "meaning": "Ofitsiant, hisob!",
+            "choices": [
+              "给我钱",
+              "服务员，买单"
+            ],
+            "selected": "服务员，买单"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "Hisobni qanday so‘raysan?",
+      "narration": "Kafeda tekshiruv: ovqatlanib bo‘lding va to‘lamoqchisan — nima deysan: 给我钱 yoki 服务员，买单? Albatta, 服务员，买单!",
+      "screenCaption": "Hisob = 服务员，买单!",
+      "cards": [
+        {
+          "hanzi": "服务员，买单",
+          "pinyin": "fúwùyuán, mǎidān",
+          "meaning": "Ofitsiant, hisob!",
+          "pinyinSegments": [
+            {
+              "hanzi": "服务员",
+              "pinyin": "fúwùyuán"
+            },
+            {
+              "hanzi": "买单",
+              "pinyin": "mǎidān"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "to‘lamoqchisan",
+          "explains": "To‘lov iborasini tanlash tekshiruvi.",
+          "visual": {
+            "title": "Iborani tanla",
+            "hanzi": "服务员，买单",
+            "pinyin": "fúwùyuán, mǎidān",
+            "meaning": "Ofitsiant, hisob!",
+            "choices": [
+              "给我钱",
+              "服务员，买单"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "Albatta, 服务员，买单",
+          "explains": "To‘g‘ri iborani tasdiqlash.",
+          "visual": {
+            "title": "To‘g‘ri!",
+            "hanzi": "服务员，买单",
+            "pinyin": "fúwùyuán, mǎidān",
+            "meaning": "Ofitsiant, hisob!",
+            "choices": [
+              "给我钱",
+              "服务员，买单"
+            ],
+            "selected": "服务员，买单"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "maidan-bill-cafe-20270106-uz-hook-v1",
+    "formatId": "scenario",
+    "discoveryFormatId": "real-life-conflict",
+    "hypothesis": "Kafedagi 给我钱 xatosi real hayotiy to‘qnashuv orqali 服务员，买单 bilan yechiladi.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-27"
+  },
+  "audienceProblem": "Xitoy kafesida yangi o‘rganuvchi ofitsiantdan hisobni qanday so‘rashni bilmaydi.",
+  "learningOutcome": "Kafeda ishonch bilan 服务员，买单 deb hisob so‘rash.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Xitoydagi kafe",
+      "learnerGoal": "Ofitsiantni chaqirib hisob to‘lash",
+      "obstacle": "买单 o‘rniga 给我钱 («pul ber») deb yubordi"
+    },
+    "selectionReason": "real-life-conflict formati: kafedagi tushunmovchilik va foydali ibora bilan tez yechim.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "pul talab"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "monkey",
+      "crane"
+    ]
+  },
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "languageCode": "uz-UZ",
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "maidan-bill-cafe-20270106",
+    "sourceHash": "267b4ac40b6dd55a81816b0e9f23dc3e8ea1b8ae149e29d09fa4956f8ab98709",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}

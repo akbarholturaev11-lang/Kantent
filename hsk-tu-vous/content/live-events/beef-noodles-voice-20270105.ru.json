@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "beef-noodles-voice-20270105",
+  "language": "ru-RU",
+  "lessonTextHash": "9343760669c3f0f2257d34afd55de2e982b4d73cd36f0bac6c6cde0dc6a0ed1c",
+  "cover": {
+    "kicker": "Репетиция заказа в AI Voice",
+    "title": "ЗАКАЖИ ЛАПШУ ГОЛОСОМ!",
+    "hanzi": [
+      "我要一碗牛肉面"
+    ],
+    "mood": "dark",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/ru/voice-v8-food-20261221.png",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1170,
+        "height": 2532,
+        "sourceWidth": 1170
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Представь",
+        "mood": "warm",
+        "headline": "Заходишь в китайскую лапшичную",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "register",
+            "menu"
+          ],
+          "menuTitle": "牛肉面 · 菜单",
+          "says": [
+            {
+              "by": "staff",
+              "text": "点什么？",
+              "pinyin": "Diǎn shénme?",
+              "sub": "Что закажете?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "повар ждёт",
+        "mood": "dark",
+        "headline": "Повар ждёт твой заказ…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bowl",
+          "label": "Ждёт заказ!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "ни слова",
+        "mood": "red",
+        "headline": "А ты не можешь сказать ни слова!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "Слова пропали!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "hesitation": [
+      {
+        "cue": "Нужная фраза",
+        "mood": "sky",
+        "headline": "Нужная фраза простая:",
+        "highlight": ":",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "bowl",
+          "state": "ok",
+          "label": "Простой заказ"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "我要一碗牛肉面",
+        "mood": "blue",
+        "headline": "我要一碗牛肉面",
+        "highlight": "牛肉面",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我要一碗牛肉面",
+          "pinyin": "wǒ yào yì wǎn niúròumiàn",
+          "meaning": "Миску лапши с говядиной",
+          "accent": "gold",
+          "objects": [
+            "bowl",
+            "hot"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "голос дрожит",
+        "mood": "red",
+        "headline": "Без практики на кассе голос дрожит",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "cup",
+          "state": "spilled",
+          "label": "Волнение!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "voice": [
+      {
+        "cue": "HSK AI",
+        "mood": "dark",
+        "headline": "Открой AI Voice в HSK AI",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "logo": true,
+          "width": 470
+        },
+        "steps": [
+          {
+            "cue": "AI Voice",
+            "set": {
+              "logo": false,
+              "screen": "promo-captures/ru/voice-v8-food-20261221.png",
+              "cropY": 0
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "микрофон",
+        "mood": "night",
+        "headline": "Жми микрофон!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/ru/voice-v8-food-20261221.png",
+          "crop": {
+            "x": 0,
+            "y": 1200,
+            "width": 1170,
+            "height": 1332,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 845,
+            "y": 2365,
+            "width": 132,
+            "height": 132
+          },
+          "marked": true,
+          "pointer": true
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "проговариваешь",
+        "mood": "blue",
+        "headline": "Проговори заказ заранее",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "AI Voice · Репетиция",
+          "labelHanzi": "我要一碗牛肉面",
+          "icon": "bowl",
+          "playing": true,
+          "cursor": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Повтори",
+        "mood": "green",
+        "headline": "Повтори прямо сейчас вслух!",
+        "highlight": "牛肉面",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "cafe",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "staff",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "customer",
+              "mood": "proud"
+            }
+          ],
+          "items": [
+            "register",
+            "menu"
+          ],
+          "menuTitle": "牛肉面",
+          "says": [
+            {
+              "by": "customer",
+              "text": "我要一碗牛肉面！",
+              "pinyin": "wǒ yào yì wǎn niúròumiàn!",
+              "sub": "Уверенный заказ ✓"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "Живые диалоги в HSK AI",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "牛肉面",
+            "AI Voice"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Напиши «HSK» в комментариях — отправлю ссылку.",
+      "events": [
+        {
+          "cue": "Напиши",
+          "mood": "dark",
+          "headline": "Напиши HSK в комментариях",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Ссылка на урок HSK AI"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "отправлю",
+          "mood": "brand",
+          "headline": "Отправлю ссылку сразу",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "牛肉面",
+              "HSK"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

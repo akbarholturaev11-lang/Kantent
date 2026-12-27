@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "qu-jichang-taxi-20270109",
+  "language": "ru-RU",
+  "lessonTextHash": "b3b2c5367524cae281daec248e1f0132f2d514306d46d78e647aa0eb424eb347",
+  "cover": {
+    "kicker": "Спешка в китайском такси",
+    "title": "ДО ВЫЛЕТА 40 МИНУТ!",
+    "hanzi": [
+      "去机场",
+      "几号门？"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "object",
+      "kind": "plane"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "wrong"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Панда",
+        "mood": "warm",
+        "headline": "Панда влетает в такси с билетом!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "idle"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "loading"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "去机场！",
+              "sub": "40 минут!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "до вылета",
+        "mood": "red",
+        "headline": "До вылета всего 40 минут!",
+        "highlight": "40",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "40 мин до рейса!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "去机场",
+        "mood": "blue",
+        "headline": "Кричит водителю: 去机场!",
+        "highlight": "去机场",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "去机场",
+          "pinyin": "qù jīchǎng",
+          "meaning": "В аэропорт!",
+          "accent": "gold",
+          "objects": [
+            "plane",
+            "car"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Обезьяна-таксист",
+        "mood": "sky",
+        "headline": "Таксист спрашивает: 几号门？",
+        "highlight": "几号门",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "talk"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "idle"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "几号门？",
+              "pinyin": "jǐ hào mén?",
+              "sub": "Какой вход?"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "работает",
+        "mood": "green",
+        "headline": "去机场 работает мгновенно!",
+        "highlight": "去机场",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "plane",
+          "state": "ok",
+          "label": "В аэропорт ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "нужен номер",
+        "mood": "night",
+        "headline": "Нужен точный номер двери!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "door",
+          "label": "1 · 2 · 3?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "swish"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Панда тянется",
+        "mood": "sky",
+        "headline": "Тянется проверить билет…",
+        "highlight": "…",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ticket",
+          "label": "Билет в телефоне"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "экран гаснет",
+        "mood": "red",
+        "headline": "Батарея 1% — экран гаснет!",
+        "highlight": "1%",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "state": "off",
+          "label": "1% — погас!"
+        },
+        "cast": {
+          "id": "rabbit",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "Что он скажет",
+        "mood": "purple",
+        "headline": "Что скажет Панда на развилке?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "loading"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "button",
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "passenger",
+              "text": "…?!",
+              "sub": "Какой вход?!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "pop"
+      }
+    ]
+  },
+  "cta": []
+}

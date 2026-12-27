@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "id": "beef-noodles-voice-20270105",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Xitoyda ovoz bilan lag‘mon buyur: 我要一碗牛肉面!",
+  "language": "uz",
+  "languageCode": "uz-UZ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "HSK AI dagi AI Voice mikrofonini bosib, buyurtmani oldindan ovoz chiqarib mashq qilasan.",
+  "situation": {
+    "setting": "Xitoydagi lag‘monxona kassasi",
+    "learnerGoal": "Bir kosa mol go‘shtli lag‘monni ishonch bilan buyurtma qilish",
+    "friction": "Oshpaz buyurtma kutmoqda, oldindan mashq qilmaganing uchun hayajon bosadi"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Tasavvur qil",
+  "evidence": [
+    {
+      "id": "voice-ru-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Russian AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real ready state («Нажмите микрофон, чтобы начать») and microphone button."
+    },
+    {
+      "id": "voice-tg-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Tajik AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real Tajik ready state («Барои оғоз микрофонро пахш кунед») and microphone button."
+    },
+    {
+      "id": "voice-uz-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Uzbek AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real Uzbek ready state («Mikrofonni bosing — suhbat boshlanadi») and microphone button."
+    }
+  ],
+  "claims": [
+    {
+      "id": "voice-practice",
+      "text": "HSK AI dagi AI Voice mikrofonini bosib, buyurtmani oldindan ovoz chiqarib mashq qilasan.",
+      "evidenceIds": [
+        "voice-ru-v8-20261221",
+        "voice-tg-v8-20261221",
+        "voice-uz-v8-20261221"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Tasavvur qil: Xitoydagi lag‘monxonaga kirding, oshpaz buyurtma kutyapti — sen esa bir og‘iz so‘z aytolmaysan!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Lag‘monxona kassasi",
+        "action": "Panda oshpaz oldida buyurtma aytishga ikkilanib turibdi.",
+        "continuityKey": "beef-noodles-voice",
+        "cueText": "lag‘monxonaga kirding",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Panda oshpaz oldida buyurtma aytishga ikkilanib turibdi.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "hesitation",
+      "role": "complication",
+      "narration": "Kerakli ibora oddiy: 我要一碗牛肉面 — «Menga bir kosa mol go‘shtli lag‘mon». Lekin oldindan ovoz chiqarib mashq qilmasang, kassada hayajon bosadi.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Bir kosa lag‘mon 我要一碗牛肉面",
+        "action": "我要一碗牛肉面 iborasi va bir kosa lag‘monni ko‘rsatish.",
+        "continuityKey": "beef-noodles-voice",
+        "cueText": "bir kosa",
+        "backgroundToken": "foreground",
+        "drawingBrief": "我要一碗牛肉面 iborasi va bir kosa lag‘monni ko‘rsatish.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "role": "product-demo",
+      "narration": "HSK AI dagi AI Voice mikrofonini bosib, buyurtmani oldindan ovoz chiqarib mashq qilasan.",
+      "claimIds": [
+        "voice-practice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Haqiqiy AI Voice ekrani",
+        "action": "O‘zgartirilmagan o‘zbekcha AI Voice V8 ekrani.",
+        "continuityKey": "beef-noodles-voice",
+        "cueText": "mikrofonini bosib",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/uz/voice-v8-food-20261221.png",
+        "screenImage": "promo-captures/uz/voice-v8-food-20261221.png",
+        "uiLanguage": "uz-UZ",
+        "sourceUiLanguage": "uz-UZ",
+        "crop": {
+          "x": 0,
+          "y": 920,
+          "width": 1170,
+          "height": 1612,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Hozir ovoz chiqarib takrorla: 我要一碗牛肉面! Jonli suhbatlarni HSK AI da mashq qil.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Ovozli mashq",
+        "action": "Panda ishonch bilan 我要一碗牛肉面 ni takrorlaydi; yakunda HSK AI brendi.",
+        "continuityKey": "beef-noodles-voice",
+        "cueText": "ovoz chiqarib takrorla",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Panda ishonch bilan 我要一碗牛肉面 ni takrorlaydi; yakunda HSK AI brendi.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "proud",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Xitoydagi har qanday lag‘monxona uchun ibora: 我要一碗牛肉面 (wǒ yào yì wǎn niúròumiàn) — bir kosa mol go‘shtli lag‘mon. Oldindan HSK AI dagi AI Voice da mashq qil.",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili"
+  ],
+  "durationTargetSec": 21,
+  "localization": {
+    "language": "uz",
+    "sourcePromoId": "beef-noodles-voice-20270105",
+    "sourceHash": "ec3a0cdef0f7e82cac4d14dadb65481ff24cd22d18aa254c6e9d7644ee7ac458",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "id": "diannao-electric-brain-20270108",
+  "date": "2027-01-08",
+  "timezone": "Asia/Shanghai",
+  "title": "Nega kompyuter — «elektr miya»?! 电脑 · 电话 · 电影",
+  "level": "HSK 1",
+  "topic": "电 (elektr) ildizining mantiqi: 电脑 (kompyuter), 电话 (telefon), 电影 (kino)",
+  "durationTargetSec": 21,
+  "caption": "Bitta 电 (elektr) belgisi birdaniga 3 ta HSK 1 so‘zini ochadi: 电脑 (kompyuter), 电话 (telefon) va 电影 (kino)!",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK1"
+  ],
+  "learningFacts": [
+    "电 (diàn — elektr) mantiqiy HSK 1 so‘zlarini yasaydi: 电脑 (kompyuter), 电话 (telefon) va 电影 (kino)."
+  ],
+  "examples": [
+    "电脑 diànnǎo — kompyuter (elektr + miya)",
+    "电话 diànhuà — telefon (elektr + nutq)",
+    "电影 diànyǐng — kino (elektr + soya)"
+  ],
+  "learningFactSources": [
+    {
+      "title": "MDBG CC-CEDICT — 电脑 (diànnǎo), 电话 (diànhuà), 电影 (diànyǐng)",
+      "url": "https://www.mdbg.net/chinese/dictionary?page=worddict&wdrst=0&wdqb=%E7%94%B5%E8%84%91",
+      "checkedAt": "2026-12-27",
+      "supports": "电 (diàn = electricity) combines productively into 电脑 (electric+brain = computer), 电话 (electric+speech = telephone), and 电影 (electric+shadow = movie)."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "durationSec": 6,
+      "headline": "Kompyuter = «elektr miya»?!",
+      "narration": "Nega kompyuter xitoy tilida aynan «elektr miya» deyiladi? Panda noutbukni ochib 电脑 ni ko‘rdi — 电 «elektr» va 脑 «miya»!",
+      "screenCaption": "电脑 = 电 + 脑",
+      "cards": [
+        {
+          "hanzi": "电脑",
+          "pinyin": "diànnǎo",
+          "meaning": "kompyuter (elektr + miya)",
+          "pinyinSegments": [
+            {
+              "hanzi": "电",
+              "pinyin": "diàn"
+            },
+            {
+              "hanzi": "脑",
+              "pinyin": "nǎo"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "hook-1",
+          "kind": "choice",
+          "cueText": "elektr miya",
+          "explains": "电脑 haqidagi kutilmagan fakt.",
+          "visual": {
+            "title": "So‘z siri",
+            "hanzi": "电脑",
+            "pinyin": "diànnǎo",
+            "meaning": "kompyuter",
+            "choices": [
+              "电",
+              "脑"
+            ]
+          }
+        },
+        {
+          "id": "hook-2",
+          "kind": "choice",
+          "cueText": "va 脑",
+          "explains": "电脑 ni 电 va 脑 ga ajratish.",
+          "visual": {
+            "title": "电 + 脑",
+            "hanzi": "电脑",
+            "pinyin": "diànnǎo",
+            "meaning": "elektr miya",
+            "choices": [
+              "电",
+              "脑"
+            ],
+            "selected": "电"
+          }
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "kind": "answer",
+      "durationSec": 7,
+      "headline": "Bitta 电 — birdaniga uch so‘z!",
+      "narration": "Bitta 电 ieroglifini bilib, uchta so‘zni tushunasan: 电脑 — «kompyuter», 电话 — «telefon» («nutq») va 电影 — «kino» («soya»)!",
+      "screenCaption": "电脑 · 电话 · 电影",
+      "cards": [
+        {
+          "hanzi": "电话",
+          "pinyin": "diànhuà",
+          "meaning": "telefon (elektr + nutq)",
+          "pinyinSegments": [
+            {
+              "hanzi": "电",
+              "pinyin": "diàn"
+            },
+            {
+              "hanzi": "话",
+              "pinyin": "huà"
+            }
+          ]
+        },
+        {
+          "hanzi": "电影",
+          "pinyin": "diànyǐng",
+          "meaning": "kino (elektr + soya)",
+          "pinyinSegments": [
+            {
+              "hanzi": "电",
+              "pinyin": "diàn"
+            },
+            {
+              "hanzi": "影",
+              "pinyin": "yǐng"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "pill",
+      "motionBeats": [
+        {
+          "id": "answer-1",
+          "kind": "choice",
+          "cueText": "电话",
+          "explains": "电话 — telefonni ko‘rsatish.",
+          "visual": {
+            "title": "电 + 话 = telefon",
+            "hanzi": "电话",
+            "pinyin": "diànhuà",
+            "meaning": "telefon",
+            "choices": [
+              "电脑",
+              "电话"
+            ],
+            "selected": "电话"
+          }
+        },
+        {
+          "id": "answer-2",
+          "kind": "choice",
+          "cueText": "电影",
+          "explains": "电影 — kinoni ko‘rsatish.",
+          "visual": {
+            "title": "电 + 影 = kino",
+            "hanzi": "电影",
+            "pinyin": "diànyǐng",
+            "meaning": "kino",
+            "choices": [
+              "电话",
+              "电影"
+            ],
+            "selected": "电影"
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "durationSec": 7,
+      "headline": "电话 nima degani?",
+      "narration": "Tezkor tekshiruv: 电话 nima degani — «telefon» yoki «kino»? Elektr va nutq — albatta, 电话, «telefon»!",
+      "screenCaption": "电话 = telefon!",
+      "cards": [
+        {
+          "hanzi": "电话",
+          "pinyin": "diànhuà",
+          "meaning": "telefon",
+          "pinyinSegments": [
+            {
+              "hanzi": "电",
+              "pinyin": "diàn"
+            },
+            {
+              "hanzi": "话",
+              "pinyin": "huà"
+            }
+          ]
+        }
+      ],
+      "captionStyleId": "highlight",
+      "motionBeats": [
+        {
+          "id": "practice-1",
+          "kind": "choice",
+          "cueText": "电话 nima degani",
+          "explains": "电话 ma’nosini tekshirish.",
+          "visual": {
+            "title": "Ma’nosini top!",
+            "hanzi": "电话",
+            "pinyin": "diànhuà",
+            "meaning": "?",
+            "choices": [
+              "telefon",
+              "kino"
+            ]
+          }
+        },
+        {
+          "id": "practice-2",
+          "kind": "choice",
+          "cueText": "albatta, 电话",
+          "explains": "电话 = telefonni tasdiqlash.",
+          "visual": {
+            "title": "To‘g‘ri!",
+            "hanzi": "电话",
+            "pinyin": "diànhuà",
+            "meaning": "telefon",
+            "choices": [
+              "telefon",
+              "kino"
+            ],
+            "selected": "telefon"
+          }
+        }
+      ]
+    }
+  ],
+  "captions": [],
+  "captionSource": "pending-gemini-generation",
+  "publishingStatus": "pending-owner-review",
+  "hookExperiment": {
+    "id": "diannao-electric-brain-20270108-uz-hook-v1",
+    "formatId": "question",
+    "discoveryFormatId": "unexpected-fact",
+    "hypothesis": "«Elektr miya» (电脑) haqidagi kutilmagan fakt 电 ildizli 3 ta HSK 1 so‘zini oson eslab qolishga yordam beradi.",
+    "primaryMetric": "three-second-hold-rate",
+    "fallbackMetric": "average-watch-ratio",
+    "registeredAt": "2026-12-27"
+  },
+  "audienceProblem": "Yangi o‘rganuvchi so‘zlarni yodlab qiynaladi va oddiy yasalish mantiqini ko‘rmaydi.",
+  "learningOutcome": "Umumiy 电 belgisi orqali 电脑, 电话 va 电影 so‘zlarini oson tushunish.",
+  "motionDesign": true,
+  "motionDesignStyle": "explain-actions-v1",
+  "creativeFormatId": "problem-fix",
+  "storytelling": {
+    "schemaVersion": 1,
+    "pattern": "direct",
+    "situation": {
+      "setting": "Pandaning noutbukli ish stoli",
+      "learnerGoal": "Uchta asosiy HSK 1 so‘zini mantiq bilan eslab qolish",
+      "obstacle": "Ierogliflar bir-biriga bog‘liqsiz tuyuladi"
+    },
+    "selectionReason": "unexpected-fact formati: 电脑 mantiqi 电 oilasidagi so‘zlarni ochib beradi.",
+    "firstPayoff": {
+      "sceneId": "hook",
+      "cueText": "va 脑"
+    },
+    "reHooks": [],
+    "cast": [
+      "panda",
+      "crane",
+      "dragon"
+    ]
+  },
+  "voiceProvider": "openrouter-fish-audio",
+  "voiceProfileId": "uz-openrouter-fish-anvarjon-v1",
+  "languageCode": "uz-UZ",
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "diannao-electric-brain-20270108",
+    "sourceHash": "b0ff1bc567f3a294f9c8e7674140b6510160e75caa930fb3e2878e61a98cb69a",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}

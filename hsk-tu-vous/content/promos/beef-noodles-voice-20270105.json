@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "id": "beef-noodles-voice-20270105",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Закажи лапшу в Китае голосом: 我要一碗牛肉面!",
+  "language": "ru",
+  "languageCode": "ru-RU",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "В HSK AI открываешь AI Voice, жмёшь микрофон и проговариваешь заказ заранее.",
+  "situation": {
+    "setting": "Лапшичная в Китае перед кассой",
+    "learnerGoal": "Уверенно заказать миску лапши с говядиной голосом",
+    "friction": "Повар ждёт заказ, а без репетиции вслух голос дрожит и слова вылетают"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Представь",
+  "evidence": [
+    {
+      "id": "voice-ru-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Russian AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real ready state («Нажмите микрофон, чтобы начать») and microphone button."
+    },
+    {
+      "id": "voice-tg-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Tajik AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real Tajik ready state («Барои оғоз микрофонро пахш кунед») and microphone button."
+    },
+    {
+      "id": "voice-uz-v8-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina (1170x2532) Uzbek AI Voice V8 screen captured 2026-12-21 from local HSK AI PWA (iphone-pwa-voice.html?topic=food, origin/main bd52b837a) with owner permission. Shows real Uzbek ready state («Mikrofonni bosing — suhbat boshlanadi») and microphone button."
+    }
+  ],
+  "claims": [
+    {
+      "id": "voice-practice",
+      "text": "В HSK AI открываешь AI Voice, жмёшь микрофон и проговариваешь заказ заранее.",
+      "evidenceIds": [
+        "voice-ru-v8-20261221",
+        "voice-tg-v8-20261221",
+        "voice-uz-v8-20261221"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Представь: заходишь в китайскую лапшичную, повар ждёт заказ — а ты не можешь выдавить ни слова!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Стойка лапшичной",
+        "action": "Панда замирает перед поваром в китайской лапшичной.",
+        "continuityKey": "beef-noodles-voice",
+        "cueText": "китайскую лапшичную",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда замирает перед поваром в китайской лапшичной.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "wrong",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "hesitation",
+      "role": "complication",
+      "narration": "Нужная фраза простая: 我要一碗牛肉面 — «Мне миску лапши с говядиной». Но без практики вслух на кассе голос дрожит.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Миска лапши 我要一碗牛肉面",
+        "action": "Показать фразу 我要一碗牛肉面 и миску горячей лапши.",
+        "continuityKey": "beef-noodles-voice",
+        "cueText": "миску лапши",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Показать фразу 我要一碗牛肉面 и миску горячей лапши.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "talk",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "role": "product-demo",
+      "narration": "В HSK AI открываешь AI Voice, жмёшь микрофон и проговариваешь заказ заранее.",
+      "claimIds": [
+        "voice-practice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Реальный экран AI Voice",
+        "action": "Показать реальный русский экран AI Voice V8 с микрофоном.",
+        "continuityKey": "beef-noodles-voice",
+        "cueText": "жмёшь микрофон",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/ru/voice-v8-food-20261221.png",
+        "screenImage": "promo-captures/ru/voice-v8-food-20261221.png",
+        "uiLanguage": "ru-RU",
+        "sourceUiLanguage": "ru-RU",
+        "crop": {
+          "x": 0,
+          "y": 920,
+          "width": 1170,
+          "height": 1612,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Повтори прямо сейчас вслух: 我要一碗牛肉面! Репетируй живые диалоги в HSK AI.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Уверенное произношение",
+        "action": "Панда уверенно произносит 我要一碗牛肉面; финал с брендом HSK AI.",
+        "continuityKey": "beef-noodles-voice",
+        "cueText": "прямо сейчас вслух",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда уверенно произносит 我要一碗牛肉面; финал с брендом HSK AI.",
+        "cast": [
+          {
+            "id": "panda",
+            "mood": "proud",
+            "x": 0.72,
+            "y": 0.74,
+            "h": 0.28
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "Фраза для любой лапшичной в Китае: 我要一碗牛肉面 (wǒ yào yì wǎn niúròumiàn) — миску лапши с говядиной. Репетируй заказ заранее в AI Voice в HSK AI.",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык"
+  ],
+  "durationTargetSec": 21
+}

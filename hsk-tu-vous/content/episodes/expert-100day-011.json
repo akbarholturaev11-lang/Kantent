@@ -1,0 +1,103 @@
+{
+  "id": "expert-100day-011",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Почему недостаточно просто смотреть видео",
+  "topic": "Почему недостаточно просто смотреть видео",
+  "durationTargetSec": 48,
+  "caption": "Почему недостаточно просто смотреть видео?",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "26f2475d63d00fb48c4dfec17de809af42b620a3f64ac8dca63e23afbc8e099e",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Почему недостаточно просто смотреть видео?",
+      "narration": "Почему недостаточно просто смотреть видео?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Почему недостаточно",
+          "assetPath": "lesson-art/expert-100day-011/shot-1.jpg",
+          "focalSubject": "Phone displaying an obscured study video; learner's hand pauses playback",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Почему недостаточно просто смотреть видео"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Почему недостаточно просто смотреть видео",
+      "narration": "Представь: в ролике ты слышишь новое слово, видишь перевод и вроде бы всё понимаешь. А теперь закрой экран и попробуй произнести это слово самостоятельно. Узнать знакомое слово и вспомнить его без подсказки — разные задачи.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Представь: в ролике",
+          "assetPath": "lesson-art/expert-100day-011/shot-2.jpg",
+          "focalSubject": "Phone displaying an obscured study video; learner's hand pauses playback",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "А теперь закрой",
+          "assetPath": "lesson-art/expert-100day-011/shot-3.jpg",
+          "focalSubject": "Closed notebook with a single blank flashcard, representing recall",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Почему недостаточно просто смотреть видео",
+      "narration": "Поэтому после объяснения нужна практика: сначала ответь сам, потом проверь ответ. Если ошибся, вернись к вопросу позже. Именно для такой активной проверки знаний нужны упражнения в уроках HSK AI.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Поэтому после объяснения",
+          "assetPath": "lesson-art/expert-100day-011/shot-4.jpg",
+          "focalSubject": "Pencil correcting a practice answer; no generated fake app interface",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://doi.org/10.1177/1529100612453266",
+      "title": "Dunlosky et al. (2013), Improving Students' Learning With Effective Learning Techniques",
+      "supports": "Practice testing and distributed practice support retention; no universal guarantee.",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "url": "https://github.com/akbarholturaev11-lang/HSK-AI-Bot/blob/main/AGENTS.md",
+      "title": "HSK AI product repository instructions",
+      "supports": "Protects lesson order, grammar data and quiz logic. Does not verify every proposed lesson design or current price.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "e37a4c855c781d53091a8c4f5de38ebddd109f79c74f0e734a81a76fa5a2bf35",
+    "reviewer": "Hafta Rejachisi editorial & source audit",
+    "checkedAt": "2026-12-27",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU editorial check aligned with canonical 100-day expert draft; spoken QA on generated take.",
+    "claimScope": "Retrieval practice (Dunlosky et al., 2013) aligned with actual interactive lesson exercises in HSK AI."
+  }
+}

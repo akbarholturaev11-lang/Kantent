@@ -1,0 +1,110 @@
+{
+  "id": "expert-100day-007",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "uz-UZ",
+  "kind": "expert",
+  "title": "HSK 4 ga qancha vaqtda yetish mumkin",
+  "topic": "HSK 4 ga qancha vaqtda yetish mumkin",
+  "durationTargetSec": 48,
+  "caption": "HSK 4 ga qancha vaqtda yetasan?",
+  "hashtags": [
+    "#xitoytili",
+    "#HSK"
+  ],
+  "briefHash": "71bc6ca101f93029e934d2686f481f0791bc7ff527f800f60a8f55a2a74e0bb9",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "HSK 4 ga qancha vaqtda yetasan?",
+      "narration": "HSK 4 ga qancha vaqtda yetasan?",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "HSK 4 ga",
+          "assetPath": "lesson-art/expert-100day-007/shot-1.jpg",
+          "focalSubject": "Study desk with official practice test represented by blank sheets",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "HSK 4 ga qancha vaqtda yetish mumkin"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "HSK 4 ga qancha vaqtda yetish mumkin",
+      "narration": "Avval hozir qayerdaligingni aniqla. Agar HSK 3 darajasida bo‘lsang, noldan boshlayotgan odam bilan bir xil reja kerak emas. Topshirmoqchi bo‘lgan imtihoning versiyasiga mos rasmiy namunaviy testni ishla.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Avval hozir",
+          "assetPath": "lesson-art/expert-100day-007/shot-2.jpg",
+          "focalSubject": "Study desk with official practice test represented by blank sheets",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Topshirmoqchi bo‘lgan",
+          "assetPath": "lesson-art/expert-100day-007/shot-3.jpg",
+          "focalSubject": "Headphones, reading material, pen as three distinct skill objects",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "HSK 4 ga qancha vaqtda yetish mumkin",
+      "narration": "Eshitish, o‘qish va yozuvdan qaysi biri qiyinligini belgilab ol. Keyin haftalik vaqtingni shu kamchiliklarga qarab taqsimla. Har oy natijangni qayta tekshir. Shunda muddatni taxmin emas, o‘z progressing asosida baholaysan.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Eshitish, o‘qish",
+          "assetPath": "lesson-art/expert-100day-007/shot-4.jpg",
+          "focalSubject": "Calendar with month-to-month progress overlay, no fabricated score",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.chinesetest.cn/HSK/4?lang=en",
+      "title": "Official HSK Level 4",
+      "supports": "Current exam information and listening, reading, writing sections; consult the applicable syllabus and test version.",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full",
+      "title": "A Meta-Analysis of Ten Learning Techniques",
+      "supports": "Distributed practice and practice testing; not a guarantee of fluency or a fixed duration.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "localization": {
+    "language": "uz",
+    "sourceEpisodeId": "expert-100day-007",
+    "sourceHash": "f503b5ffdc92ab7c1d87d61d510c4713f2f221e1b0988089089c7a180fdf41e8",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  },
+  "editorialReview": {
+    "sourceHash": "d90e8c0171c8f2abe82f337e1e7be2036c6b220a84085cc00c9397ae9bb96c89",
+    "reviewer": "Hafta Rejachisi — Uzbek editorial review",
+    "checkedAt": "2026-12-27",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI Latin Uzbek editorial localization aligned with canonical RU & owner sourceUz (no-CTA practical conclusion); spoken QA on generated take.",
+    "claimScope": "Diagnostic official practice test and monthly review; exact months to HSK 4 intentionally unpromised."
+  }
+}

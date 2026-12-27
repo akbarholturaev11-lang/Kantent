@@ -1,0 +1,103 @@
+{
+  "id": "expert-100day-010",
+  "date": null,
+  "timezone": "Asia/Shanghai",
+  "languageCode": "ru-RU",
+  "kind": "expert",
+  "title": "Две фразы для заказа еды в Китае",
+  "topic": "Две фразы для заказа еды в Китае",
+  "durationTargetSec": 48,
+  "caption": "Даже заказать еду было проблемой.",
+  "hashtags": [
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "briefHash": "12050fa7fa0be6ba309ffe00eaa271f233a3319f6ed22b520cdd585b91017e13",
+  "editorialStatus": "reviewed",
+  "motionDesignStyle": "expert-editorial-v1",
+  "scenes": [
+    {
+      "id": "hook",
+      "kind": "hook",
+      "headline": "Даже заказать еду было проблемой.",
+      "narration": "Даже заказать еду было проблемой.",
+      "durationSec": 4,
+      "captionStyleId": "headline",
+      "expertShots": [
+        {
+          "id": "shot-1",
+          "cueText": "Даже заказать еду",
+          "assetPath": "lesson-art/expert-100day-010/shot-1.jpg",
+          "focalSubject": "Chinese restaurant table, menu text obscured",
+          "action": "Show the relevant editorial visual at this spoken cue",
+          "headline": "Две фразы для заказа еды в Китае"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "kind": "solution",
+      "headline": "Две фразы для заказа еды в Китае",
+      "narration": "Представь студента: он заходит в ресторан в Китае, видит меню и не знает, что сказать. Затем он тренирует простую фразу: 我要这个, wǒ yào zhège — я хочу вот это. Можно указать официанту на выбранное блюдо.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-2",
+          "cueText": "Представь студента",
+          "assetPath": "lesson-art/expert-100day-010/shot-2.jpg",
+          "focalSubject": "Chinese restaurant table, menu text obscured",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        },
+        {
+          "id": "shot-3",
+          "cueText": "Затем он тренирует",
+          "assetPath": "lesson-art/expert-100day-010/shot-3.jpg",
+          "focalSubject": "Hand points at dish photo in menu without recognizable faces",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    },
+    {
+      "id": "takeaway",
+      "kind": "takeaway",
+      "headline": "Две фразы для заказа еды в Китае",
+      "narration": "Чтобы узнать цену: 这个多少钱？ Zhège duōshao qián — сколько это стоит? В следующий раз студент может попробовать использовать эти две фразы. Цель не идеальная речь, а выполнение конкретной задачи.",
+      "durationSec": 22,
+      "captionStyleId": "pill",
+      "expertShots": [
+        {
+          "id": "shot-4",
+          "cueText": "Чтобы узнать цену",
+          "assetPath": "lesson-art/expert-100day-010/shot-4.jpg",
+          "focalSubject": "Counter with selected meal, no invented receipt or prices",
+          "action": "Show the relevant editorial visual at this spoken cue"
+        }
+      ]
+    }
+  ],
+  "publishingStatus": "draft",
+  "learningFactSources": [
+    {
+      "url": "https://www.youtube.com/watch?v=6f3R7mgdJIU",
+      "title": "Learn Chinese with Pipo: Restaurant conversations",
+      "supports": "Restaurant ordering is a practical beginner language task; the script uses independently composed examples.",
+      "checkedAt": "2026-12-04"
+    },
+    {
+      "url": "https://studycli.org/learn-chinese/things-to-know-before-you-learn-mandarin/",
+      "title": "Chinese Language Institute: Things to Know Before You Learn Mandarin",
+      "supports": "Structured study combined with actual interaction and varied practice.",
+      "checkedAt": "2026-12-04"
+    }
+  ],
+  "editorialReview": {
+    "sourceHash": "dd1bde3f838319d3740f087d8eedb9526e947d6f4be5e8aefff14ced507119a8",
+    "reviewer": "Hafta Rejachisi editorial & source audit",
+    "checkedAt": "2026-12-27",
+    "languageChecked": true,
+    "claimsChecked": true,
+    "languageReviewMethod": "AI RU editorial check aligned with canonical 100-day expert draft; spoken QA on generated take.",
+    "claimScope": "Illustrative student example using verified HSK 1 phrases 我要这个 and 这个多少钱？."
+  }
+}

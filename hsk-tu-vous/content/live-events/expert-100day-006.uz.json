@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-006",
+  "language": "uz-UZ",
+  "lessonTextHash": "e9e33f8d6dd597e5650442524863c578193e6e0f5ffa58e2c562ffd56ad26aae",
+  "cover": {
+    "kicker": "Ustozsiz o‘rganish mifi",
+    "title": "USTOZSIZ BO‘LMAYDIMI?",
+    "hanzi": [
+      "Kurs",
+      "Audio"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "audio",
+      "label": "Self-Study",
+      "playing": true
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Ustozing",
+        "mood": "purple",
+        "headline": "Ustozing bo‘lmasa, o‘rganolmaysanmi?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "school",
+          "label": "Ustoz shartmi?"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Ustoz yordam",
+        "mood": "sky",
+        "headline": "Mustaqil boshlash ham mumkin!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "ok",
+          "label": "Mustaqil start"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Senga uchta",
+        "mood": "blue",
+        "headline": "Senga uchta tayanch kerak:",
+        "highlight": "3",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "book",
+              "label": "Kurs"
+            },
+            {
+              "icon": "clock",
+              "label": "Mashq"
+            },
+            {
+              "icon": "check",
+              "label": "Tekshiruv"
+            }
+          ],
+          "count": 3
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "xatolaringni tekshirish",
+        "mood": "purple",
+        "headline": "Va xatolaringni tekshirish usuli!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "check",
+          "state": "ok",
+          "label": "Xato tekshiruvi"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "audioni eshitib",
+        "mood": "night",
+        "headline": "Audioni eshitib ovoz chiqarib takrorla",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "Audio · Takror",
+          "icon": "ear",
+          "playing": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "ovozingni yozib",
+        "mood": "warm",
+        "headline": "Ovozingni yozib solishtir",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "icon": "ear",
+            "label": "Namuna"
+          },
+          "right": {
+            "icon": "speech",
+            "label": "Ovozing"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "tushunmagan joyingni",
+        "mood": "sky",
+        "headline": "Tushunmagan joyingni belgilab qo‘y",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ],
+          "char": "?",
+          "written": 1
+        },
+        "sfx": "pop"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Keyin imkoning",
+        "mood": "warm",
+        "headline": "Til biladigan odam bilan suhbatlash",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "state": "ringing",
+          "label": "Jonli fikr"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "celebrate"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Ustozsiz o‘qish",
+        "mood": "blue",
+        "headline": "Mustaqil o‘qish ≠ yordamsiz qolish",
+        "highlight": "≠",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "heart",
+          "state": "ok",
+          "label": "Yordam + tizim"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Asosiysi",
+        "mood": "green",
+        "headline": "Kutma — bugun o‘zing boshla!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "skill",
+          "state": "ok",
+          "label": "Birinchi qadam ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": []
+}

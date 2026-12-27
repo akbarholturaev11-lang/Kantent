@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "expert-100day-008",
+  "language": "uz-UZ",
+  "lessonTextHash": "fe2386c5ca095206fe5043bc8534076c66506afdc4f7e1cb868707ba19d14d4b",
+  "cover": {
+    "kicker": "Bitta tarjima tuzog‘i",
+    "title": "BIR SO‘Z — IKKI MA’NO!",
+    "hanzi": [
+      "我会游泳",
+      "开会"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "link",
+      "left": {
+        "hanzi": "会",
+        "label": "Qobiliyat"
+      },
+      "right": {
+        "hanzi": "会",
+        "label": "Yig‘ilish"
+      },
+      "linked": true
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "loading"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Bitta noto‘g‘ri",
+        "mood": "red",
+        "headline": "Bitta noto‘g‘ri tarjima chalg‘itishi mumkin",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "会",
+            "?",
+            "?",
+            "?"
+          ],
+          "state": "confused"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "solution": [
+      {
+        "cue": "Masalan",
+        "mood": "purple",
+        "headline": "会 (huì) so‘zini olaylik",
+        "highlight": "会",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "question",
+          "label": "会 (huì) = ?"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "我会游泳",
+        "mood": "sky",
+        "headline": "我会游泳 — men suzishni bilaman!",
+        "highlight": "游泳",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "我会游泳",
+          "pinyin": "wǒ huì yóuyǒng",
+          "meaning": "men suzishni bilaman",
+          "accent": "good",
+          "objects": [
+            "swim"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "suzishni",
+        "mood": "blue",
+        "headline": "Bu yerda 会 qobiliyatni bildiradi!",
+        "highlight": "会",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "swim",
+          "state": "ok",
+          "label": "Suzish qobiliyati"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "开会",
+        "mood": "warm",
+        "headline": "开会 — yig‘ilish o‘tkazmoq!",
+        "highlight": "开会",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "开会",
+          "pinyin": "kāihuì",
+          "meaning": "yig‘ilish o‘tkazmoq",
+          "accent": "gold",
+          "objects": [
+            "work"
+          ]
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "yig‘ilish",
+        "mood": "dark",
+        "headline": "Bu yerda esa yig‘ilish ma’nosi!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "work",
+          "state": "ok",
+          "label": "Yig‘ilish"
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "Birinchi gapda",
+        "mood": "night",
+        "headline": "Bitta 会 — ikki xil ma’no!",
+        "highlight": "会",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "icon": "swim",
+            "label": "Qobiliyat"
+          },
+          "right": {
+            "icon": "work",
+            "label": "Yig‘ilish"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "whoosh"
+      }
+    ],
+    "takeaway": [
+      {
+        "cue": "Shuning uchun",
+        "mood": "warm",
+        "headline": "So‘zni gap ichida tekshir!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "desk",
+          "actors": [
+            {
+              "id": "panda",
+              "slot": "writer",
+              "mood": "talk"
+            }
+          ],
+          "items": [
+            "notebook",
+            "pencil"
+          ],
+          "char": "会",
+          "written": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "qaysi gapda",
+        "mood": "sky",
+        "headline": "Gapdagi vazifasi hamma narsani hal qiladi",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "eye",
+          "state": "ok",
+          "label": "Gapga qara"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "Sen ham yangi",
+        "mood": "green",
+        "headline": "Yangi so‘zni misol gap bilan o‘rgan!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "ok",
+          "label": "So‘z + misol ✓"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": []
+}
