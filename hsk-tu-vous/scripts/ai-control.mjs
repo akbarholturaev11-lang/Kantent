@@ -1,4 +1,5 @@
 import path from "node:path";
+import {productResult} from "./ai-outcomes.mjs";
 import {usage} from "./ai-usage.mjs";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {commandIntent,current,setPause,claim,checkpoint,reconcileWeek} from "./ai-operations.mjs";
@@ -24,9 +25,10 @@ export async function control(root,input,{now=new Date(),plan=weekPlan}={}){
       content(root,"hook-lab").policy,{asOf:now});
     const posts=metrics.posts.filter(p=>intent.language==="all"||p.language===intent.language);
     return {...intent,observations:metrics.observationCount,posts:posts.length,
-      mapped:posts.filter(p=>p.sourceHash).length,decision:metrics.decision};
+      mapped:posts.filter(p=>p.sourceHash).length,decision:metrics.decision,
+      products:["shop","hsk-ai"].map(p=>productResult(root,p,now))};
   }
-  if(intent.action!=="week")return {...intent,outcome:null,reason:"verified-product-aggregate-required"};
+  if(intent.action!=="week")return {...intent,...productResult(root,intent.project,now)};
   const weekStart=nextWeek(root,now);
   const week=plan({root,now,weekStart});
   const slots=[];
