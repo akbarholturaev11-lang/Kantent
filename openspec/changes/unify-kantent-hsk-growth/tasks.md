@@ -34,9 +34,11 @@
 - [ ] 2.6 `weekly-autopilot.json#fourthFormat`, oxirgi egasi qarori, `AGENTS.md`, `WORKFLOW.md`, `publication-batch` va `expert-publication` ni yo‘l kesimida solishtirish. Aniq vakolatga asoslanib ziddiyatni birgalikda tuzatish. Noaniq joyda egasiga faqat bitta aniq qarorni chiqarish.
 - [ ] 2.7 Expert bandlovini til kesimiga ajratish. Eski bitta sana, aniq reyestr va yangi til sanalarini saqlaydigan o‘tish tartibini sinash. Eski yozuvchi, ikki parallel urinish, akkaunt to‘qnashuvi, vaqt zonasi va pauza sinovlarini qo‘shish.
 - [x] 2.8 To‘rtta ushlangan UZ Expert uchun yangilangan navbatni yubormasdan hisoblash. Band tarix saqlanishini, yangi reja mosligini, mustaqil Professional RU va bog‘liq takroriy nashr yo‘llari aralashmasligini tekshirish.
-- [ ] 2.9 [E7](evidence.md) dagi barcha Kantent tekshiruvlarini toza muhitda qaytarish. Oldingi xatolarni yashirmaslik, aniq yangi commit CI natijasini qayd etish.
+- [x] 2.9 [E7](evidence.md) dagi barcha Kantent tekshiruvlarini toza muhitda qaytarish. Oldingi xatolarni yashirmaslik, aniq yangi commit CI natijasini qayd etish.
 
 **Kantent `5aeb1435bdee`** · Toza Node 22 muhitida 999/999. `lint`, `check:consistency`, `content:experiments -- --check`, tayyor material 7/7 va mustaqil Professional 14/14 o‘tdi. `ai-media-audit` eski 35 paketdan 15 tasida faqat `cast` farqini aniqladi. To‘rtta UZ Expert uchun 29-dekabr – 1-yanvar kunlari faqat taklif. Qo‘shimcha ikki nomzodda media tekshiruvi zarur. Whisper mahalliy va toza muhitda topildi, haqiqiy rejalashtiruvchi hali kuzatilmadi. Expert uchun amaldagi aniq paket ruxsati saqlandi. Bir vaqtdagi ikki taklif eski versiyani yo‘qotsa rad etiladi. Haqiqiy parallel yozish va CI alohida tekshiriladi.
+
+**CI · `4e795b248464`** · [PR #130](https://github.com/akbarholturaev11-lang/Kantent/pull/130) da 5 ta tekshiruv o‘tdi. Pullik ovozli ko‘rik alohida shart bilan ishlaydi va ishga tushmadi. `c90d62cb` qo‘shilgach 1 014/1 014 lokal test, lint va izchillik tekshiruvi o‘tdi.
 
 **Chiqish sharti.** Testlar yashirilmagan va yashil, noma’lum huquq bilan yuborish 0, tasdiqlangan media xeshlari o‘zgarmagan. Quyidagi ko‘rik ishlari faqat o‘qish rejimida oldinroq sinab ko‘rilishi mumkin.
 
@@ -45,12 +47,14 @@
 **Kantent · P1 · [Ko‘rik](specs/content-review/spec.md) va [tejamkorlik](specs/production-efficiency/spec.md) · [D2–D3](design.md)**
 
 - [ ] 3.1 AI ikki mos to‘plamda egasining faol vaqti, savollar soni, kutish, token, ovoz, render, xato va sarfni avtomatik qayd etsin. Yetishmagan qiymatlar noma’lum qolsin.
-- [ ] 3.2 Tabiiy tildagi topshiriqdan joriy material, til, versiya, so‘z va sahnani topish. “Bugun degan joyni o‘zgartir” sinovida egadan vaqt yoki fayl nomi talab qilinmasin.
+- [x] 3.2 Tabiiy tildagi topshiriqdan joriy material, til, versiya, so‘z va sahnani topish. “Bugun degan joyni o‘zgartir” sinovida egadan vaqt yoki fayl nomi talab qilinmasin.
 - [ ] 3.3 Haqiqiy hodisa, uning oldi va keyingi kadrlarini avtomatik ajratish. AI matn, ma’no, vaqt, kesilish va ovozdagi muammoni aniqlasin. Aniq bo‘lmagan tekshiruv o‘tgan deb belgilanmasin.
 - [ ] 3.4 Faqat o‘zgargan sahna, qo‘shni o‘tish, muqova yoki CTA’ni tuzatish. Avvalgi nusxa bilan solishtirish va yakuniy faylni qayta tekshirish. O‘zgarishlar tasdiqlangan nusxani buzmasin.
 - [ ] 3.5 Bir xil so‘rov, faqat muqova o‘zgarishi, yangi shrift, vaqt, tasvir va buzilgan kesh misollarida takror ishlovni sanash. Mos ovoz, asosiy video va bir xil MP4 qayta ishlab chiqarilmasin.
 - [ ] 3.6 MCP faqat kerakli sahna, farq va sababni olsin. Holat o‘zgarmasa model chaqirilmasin. Bir xil xatoda pullik takror to‘xtasin.
-- [ ] 3.7 Oddiy ruxsatli haftani bitta topshiriq bilan yuborishsiz sinash. Bir til uzilishi, qayta boshlash, egasining pauzasi va ikki marta bir xil topshiriq holatlarini tekshirish.
+- [x] 3.7 Oddiy ruxsatli haftani bitta topshiriq bilan yuborishsiz sinash. Bir til uzilishi, qayta boshlash, egasining pauzasi va ikki marta bir xil topshiriq holatlarini tekshirish.
+
+**Kantent `87f485cc34d4`** · Haqiqiy UZ yozuvida «bugun» 1,20 va 18,94 soniyada uchraydi. `takeaway` aniq bo‘lganda MCP va CLI 568-kadrni tanladi. 487–489 va 567–569 kadrlar ikkita o‘lchamda olindi. Navbatdagi tekshiruv avvalgi xeshli fayllardan foydalandi. Toza muhitda 1 004/1 004. 21 ta nazorat paketida pauza, davom va takror sinovida jo‘natish 0. Faol vaqt, real token, mazmun va tabiiylik to‘liq tasdiqlanmagan.
 
 **Chiqish sharti.** Odatiy ishda texnik savol 0, qo‘lda fayl qidirish 0. Bir xil kirishda takror generatsiya 0. AI faqat natija yoki hal qilinishi zarur to‘siqni qaytaradi.
 
