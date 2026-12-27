@@ -69,7 +69,7 @@ export async function inspectPackage(root,id,language,platform="instagram"){
   const plan=await assertLiveEventTrackReady(episode);
   const live=plan?compileLiveEvents({episode,cueTimeline:cue,plan,fps:cue.fps,policy:LIVE_POLICY,lessonTextHash:lessonTextHash(episode)}):null;
   const events=live?.scenes.flatMap(scene=>scene.events)??[];
-  return {episode,identity,saved,events,video,audio,summary:{id,language,platform,words:saved.wordCues.length,
+  return {episode,identity,saved,events,live,video,audio,summary:{id,language,platform,words:saved.wordCues.length,
     events:events.length,stale,publicationAuthorized:false}};
 }
 

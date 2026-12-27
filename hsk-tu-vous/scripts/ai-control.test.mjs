@@ -66,3 +66,30 @@ test("readback uses Shanghai week, exact provider identity and no resend on ambi
   const done=check([{...p,status:"published",targets:[{...p.targets[0],status:"published"}]}]);
   assert.equal(done.rows[0].status,"published");assert.equal(done.atRisk,0);
 });
+
+import {measured,usage} from "./ai-usage.mjs";
+test("meter observes attempts without collecting private logs or inventing money or time",async t=>{
+ const root=fixture(t),op={operation:"render-episode.mjs",id:"anonymous",language:"uz"};
+ assert.equal(usage(root),null);
+ await measured(root,op,async()=>({reuse:true}));
+ await assert.rejects(measured(root,op,async()=>{throw Error("private detail");}));
+ const metrics=usage(root);
+ assert.equal(metrics.jobs,2);assert.equal(metrics.renderRuns,2);assert.equal(metrics.reused,1);
+ assert.equal(metrics.errors,1);assert.equal(metrics.ownerMs,null);assert.equal(metrics.spend,null);
+ assert.equal(usage(root,"ru"),null);
+ assert.doesNotMatch(fs.readFileSync(path.join(root,"review/.ai-control/usage.jsonl"),"utf8"),/private detail|anonymous/);
+});
+test("week restart completes available packages once with no provider calls",async t=>{
+ const root=fixture(t),now=new Date("2026-12-27T12:00:00Z");
+ const languages=Object.fromEntries(["ru","tg","uz"].map(l=>[l,{targets:[{auto:true,video:true,coverReady:true}]}]));
+ const plan=()=>({days:Array.from({length:7},(_,i)=>({date:String(i),items:[{id:"e"+i,sourceReady:true,languages}]}))});
+ const run=()=>control(root,owner("Haftani tayyorla"),{plan,now});
+ await control(root,owner("UZ’ni to‘xtat"));
+ assert.deepEqual((await run()).counts,{"qa-required":14,paused:7});
+ await control(root,owner("Davom et"));
+ const week=await run();
+ assert.equal(week.counts["qa-required"],21);
+ assert.equal(week.remotePostsChanged,false);
+ assert.deepEqual(await run(),week);
+ assert.equal(current(root).generation,21);
+});

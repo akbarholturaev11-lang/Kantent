@@ -1,4 +1,5 @@
 import path from "node:path";
+import {usage} from "./ai-usage.mjs";
 import {fileURLToPath,pathToFileURL} from "node:url";
 import {commandIntent,current,setPause,claim,checkpoint,reconcileWeek} from "./ai-operations.mjs";
 import {readJson} from "./publication-control.mjs";
@@ -17,7 +18,7 @@ export async function control(root,input,{now=new Date(),plan=weekPlan}={}){
   if(["pause","resume"].includes(intent.action))return setPause(root,intent);
   const state=current(root);
   if(intent.action==="status")return {...intent,paused:state.paused,
-    checked:Object.values(state.jobs).filter(j=>j.status==="done").length,spend:null};
+    usage:usage(root,intent.language,now),checked:Object.values(state.jobs).filter(j=>j.status==="done").length,spend:null};
   if(intent.action==="analytics"){
     const metrics=analyzeObservations(loadObservations(path.join(root,"content/feedback/observations")),
       content(root,"hook-lab").policy,{asOf:now});

@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/server";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import {control} from "./ai-control.mjs";
+import {measured} from "./ai-usage.mjs";
+import {inspectScene} from "./ai-scene.mjs";
 import {inspectPackage} from "./ai-media-audit.mjs";
 import {assertActive} from "./ai-operations.mjs";
 import { recommendSkills } from "./skill-router.mjs";
@@ -132,6 +134,13 @@ export const createServer = () => {
       return withLanguage(language, () => handler(data, ...rest));
     });
   };
+
+  registerTool("inspect_spoken_scene", {
+    title: "Locate words in a verified export",
+    description: "Use the current job's content ID and language. Find an exact spoken phrase and inspect the linked event, adjacent frames and loudness. Narrow repeated words by scene from context. Never approve or publish.",
+    inputSchema: z.object({id:z.string().min(1).max(120),language:z.enum(["ru","uz","tg"]),
+      query:z.string().min(1).max(180),scene:z.string().max(96).optional(),revision:z.string().regex(/^[a-f0-9]{64}$/).optional()}).strict(),
+  },async input=>withToolErrors(()=>measured(PROJECT_ROOT,{...input,operation:"scene"},()=>inspectScene(PROJECT_ROOT,input))));
 
   registerTool("inspect_export", {
     title: "Check a saved video and its timing",
@@ -402,7 +411,7 @@ export const createServer = () => {
   function runScript(scriptName, episodeId, ...scriptArgs) {
     assertActive(PROJECT_ROOT,activeLanguage());
     const scriptPath = path.join(PROJECT_ROOT, "scripts", scriptName);
-    return new Promise((resolve, reject) => {
+    return measured(PROJECT_ROOT,{operation:scriptName,id:episodeId,language:activeLanguage()},()=>new Promise((resolve, reject) => {
       const child = spawn(
         process.execPath,
         [scriptPath, episodeId, ...scriptArgs],
@@ -434,7 +443,7 @@ export const createServer = () => {
             ),
           );
       });
-    });
+    }));
   }
 
   async function ensureRunCopy(date) {
