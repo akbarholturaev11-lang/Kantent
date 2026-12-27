@@ -93,9 +93,11 @@ export async function verifyAccount(token,target,version="v1") {
   const {data}=await jsonRequest(API_ROOT+"/accounts?platform="+encodeURIComponent(target.platform),{token});
   const accounts=data?.accounts;
   if(!Array.isArray(accounts))throw Error("Zernio did not return a valid social account list.");
-  const entry=accounts.find(a=>(a._id??a.id)===target.accountId && a.platform===target.platform);
-  if(!entry || (entry.isActive!==true && !["connected","active"].includes(entry.status??entry.platformStatus)) ||
-      ["disconnected","needs_reconnection","error"].includes(entry.status??entry.platformStatus)) {
+  const matches=accounts.filter(a=>(a._id??a.id)===target.accountId && a.platform===target.platform);
+  const entry=matches[0];
+  const states=[entry?.status,entry?.platformStatus].filter(v=>v!=null);
+  if(matches.length!==1 || entry.isActive===false || entry.needsReconnection===true || entry.needsReconnect===true ||
+      states.some(s=>!["connected","active"].includes(s)) || (entry.isActive!==true && !states.length)) {
     throw Error("Zernio credential does not have an active connection to the exact approved language/platform account.");
   }
   if(normalizeUsername(entry.username)!==normalizeUsername(target.expectedUsername))

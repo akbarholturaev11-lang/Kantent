@@ -8,7 +8,8 @@ const file=root=>path.join(dir(root),"state.json");
 export const digest=value=>createHash("sha256").update(JSON.stringify(value)).digest("hex");
 export function current(root) {
   const state=optionalJson(file(root))??{version:1,paused:[],jobs:{},generation:0};
-  if(state.version!==1||!Array.isArray(state.paused)||!state.jobs||!Number.isSafeInteger(state.generation))
+  if(state.version!==1||!Array.isArray(state.paused)||state.paused.some(l=>!languages.includes(l))||
+    !state.jobs||Array.isArray(state.jobs)||typeof state.jobs!=="object"||!Number.isSafeInteger(state.generation))
     throw Error("AI control state invalid");
   return state;
 }
@@ -21,8 +22,8 @@ export function assertActive(root,lang) {
 }
 async function update(root,fn){
   return withPublicationLock(dir(root),async()=>{
-    const state=current(root),result=fn(state);
-    atomicJson(file(root),state);
+    const state=current(root),before=digest(state),result=fn(state);
+    if(before!==digest(state))atomicJson(file(root),state);
     return result;
   },{recover:true});
 }
@@ -93,8 +94,11 @@ export async function checkpoint(root,lease,step,result=null,now=Date.now()){
 const day=ms=>new Date(ms+8*3600000).toISOString().slice(0,10);
 export function reconcileWeek(registry,snapshot,start){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||!Number.isFinite(Date.parse(snapshot.asOf)))throw Error("Invalid readback");
+  if(!Number.isFinite(Date.parse(start))||day(Date.parse(start))!==start||
+      !Array.isArray(snapshot.accounts)||!Array.isArray(snapshot.posts))throw Error("Invalid weekly snapshot");
   const end=day(Date.parse(start)+7*86400000);
-  const alerts=snapshot.accounts.filter(a=>a.needsReconnect||a.status==="error").map(a=>({
+  const alerts=snapshot.accounts.filter(a=>a.needsReconnect===true||a.needsReconnection===true||a.isActive===false||
+    [a.status,a.platformStatus].some(s=>["error","disconnected","inactive","needs_reconnection"].includes(s))).map(a=>({
     id:a.id,platform:a.platform,username:a.username,count:0}));
   const rows=[],exceptions=[];
   for(const r of registry.records){
@@ -108,7 +112,7 @@ export function reconcileWeek(registry,snapshot,start){
     const status=!exact?"unknown":p.status==="published"&&target[0].status==="published"?"published":
       p.status==="scheduled"&&target[0].status==="pending"?"scheduled":p.status==="failed"?"failed":"unresolved";
     const row={id:r.zernioPostId,day:day(at),platform:r.platform,language:r.content.language,status,
-      reconnect:Boolean(issue),mayResend:false};
+      reconnect:Boolean(issue)&&status!=="published",mayResend:false};
     if(day(at)>=start){
       if(issue&&status!=="published")issue.count++;
       rows.push(row);

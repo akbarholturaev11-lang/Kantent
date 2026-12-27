@@ -1,4 +1,5 @@
 import path from "node:path";
+import {checkpointReadback} from "./ai-background.mjs";
 import {productResult} from "./ai-outcomes.mjs";
 import {weeklyEvidence} from "./ai-weekly.mjs";
 import {usage} from "./ai-usage.mjs";
@@ -57,14 +58,19 @@ export async function control(root,input,{now=new Date(),plan=weekPlan}={}){
   for(const item of slots)counts[item.stage]=(counts[item.stage]??0)+1;
   return {...intent,weekStart,counts,professionalGaps:week.professionalCoverage?.gaps?.length,
     next:slots.filter(x=>!["paused","receipt-check"].includes(x.stage)).slice(0,3),
-    additionalExpert:week.additionalExpert?.filter(x=>intent.language==="all"||x.language===intent.language)
+    additionalExpert:week.additionalExpert?.filter(x=>!state.paused.includes(x.language)&&(intent.language==="all"||x.language===intent.language))
       .map(({id,language,date,stage})=>({id,language,date,stage}))??[],
     expertGate:week.fourthFormat?.dispatchGate??null,mode:"inventory",remotePostsChanged:false};
 }
 
 if(import.meta.url===pathToFileURL(process.argv[1]??"").href){
   const [cmd,arg,start]=process.argv.slice(2);
-  if(cmd==="readback"){
+  if(cmd==="feedback-check"){
+    const result=await checkpointReadback(ROOT,{source:"local-feedback",snapshot:readJson(arg),
+      registry:content(ROOT,"feedback/publications"),start:start??nextWeek(ROOT,new Date())});
+    if(result.notify)console.log(JSON.stringify(result));
+    else if(result.status!=="unchanged"&&result.status!=="checked")process.exitCode=2;
+  }else if(cmd==="readback"){
     const data=readJson(arg);
     const report=reconcileWeek(content(ROOT,"feedback/publications"),data,start??nextWeek(ROOT,new Date()));
     const {rows,exceptions,...summary}=report;

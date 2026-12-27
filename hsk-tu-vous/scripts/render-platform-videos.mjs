@@ -12,6 +12,7 @@ import { reviewPromoPlan } from "./promo-plan.mjs";
 import { assertUnpostedComparison } from "./publication-ledger.mjs";
 import { validateContentIdentity } from "./content-attribution.mjs";
 import { validateStorytellingWordTiming } from "./storytelling-timing.mjs";
+import {assertActive} from "./ai-operations.mjs";
 import { activeLanguage, configuredLanguageCodes, languageFromCode, withLanguage, requireLanguage } from "./language-context.mjs";
 import { APPROVED_PUBLICATION_PLATFORMS } from "./publication-policy.mjs";
 import {usesSeparateCtaVoice} from "./platform-cta.mjs";
@@ -181,8 +182,9 @@ export async function renderSharedPlatformVideos({
   const browser = process.env.HSK_REMOTION_BROWSER_EXECUTABLE
     ? ["--browser-executable", process.env.HSK_REMOTION_BROWSER_EXECUTABLE]
     : [];
-  const render = (platform, output, options) =>
-    execute([
+  const render = (platform, output, options) => {
+    assertActive(PROJECT_ROOT,activeLanguage());
+    return execute([
       "render",
       "src/index.ts",
       "HSKAI-Episode",
@@ -193,6 +195,7 @@ export async function renderSharedPlatformVideos({
       ...browser,
       ...renderOptions,
     ]);
+  };
   const videoOptions = [
     "--codec",
     "h264",

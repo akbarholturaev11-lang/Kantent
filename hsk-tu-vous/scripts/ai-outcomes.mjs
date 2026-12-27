@@ -1,4 +1,5 @@
 /** Product-owned aggregates. Raw events stay in their own repositories. */
+import {validatePublicationMapping} from "./content-attribution.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -82,7 +83,7 @@ export function productResult(root,product,now){
     // Never use an arbitrary file as proof of the link to a specific post.
     if(result.level==="post"){
       const registry=JSON.parse(fs.readFileSync(path.join(root,"content","feedback","publications.json"),"utf8"));
-      const matches=registry.records.filter(r=>r.status==="published"&&r.content?.sourceHash&&r.platformPostId&&
+      const matches=registry.records.filter(r=>validatePublicationMapping(r).length===0&&r.status==="published"&&r.content?.sourceHash&&r.platformPostId&&
         r.campaignRef===result.campaign&&r.sourceRef===result.source&&r.publishedAt&&r.publishedAt<result.until);
       if(matches.length!==1)return unavailable("post-binding-unverified");
     }

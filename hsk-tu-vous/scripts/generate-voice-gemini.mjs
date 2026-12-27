@@ -36,6 +36,7 @@ import {assertExpertMediaUnposted} from "./expert-format.mjs";
 import { languageEnvironment, languageFromCode, languageSettings } from "./language-context.mjs";
 import {assertSeparateCtaReview} from "./platform-cta.mjs";
 import {assertReviewMediaMutable} from "./publication-ledger.mjs";
+import {assertActive} from "./ai-operations.mjs";
 import {activeLanguage} from "./language-context.mjs";
 import {
   assertReusableVoiceMetadata,
@@ -158,6 +159,7 @@ async function loadVoiceEnvironment(profile) {
 
 async function requestJson(url, options, label, { maxAttempts = 4, onAttempt } = {}) {
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    assertActive(PROJECT_ROOT,activeLanguage());
     onAttempt?.();
     let response;
     try {
@@ -808,6 +810,7 @@ function openRouterKeyFor(config) {
 }
 
 function synthesizeWithOpenRouter(config, text) {
+  assertActive(PROJECT_ROOT,activeLanguage());
   const speed = voiceProfile.locale === "uz-UZ" && FISH_AUDIO_FREE_TTS_MODELS.has(config.ttsModel)
     ? 1.12
     : undefined;
@@ -1120,6 +1123,7 @@ async function transcribeSavedAudio(filePath, languageCodes, displayName, { stag
   // 0.5 s "比" span threw here and its ±0.7 s context clip was never requested.
   const openRouter = async () => {
     try {
+      assertActive(PROJECT_ROOT,activeLanguage());
       return (await transcribeOpenRouter({
         apiKey: openRouterKeyFor(config), model: config.transcribeModel, audioPath: filePath,
         language: openRouterHint,
@@ -1817,7 +1821,6 @@ if (
     "--resume must name a timestamped folder under this episode's gemini-production directory.",
   );
 }
-import {assertActive} from "./ai-operations.mjs";
 assertActive(PROJECT_ROOT,activeLanguage());
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(EPISODE_ID);
@@ -2517,6 +2520,7 @@ try {
     }
     const windowedStt = config.transcriptionTransport !== "whisper" && sttWindows.length > 1;
     async function transcribeWindows(attempt) {
+      assertActive(PROJECT_ROOT,activeLanguage());
       const windowDir = path.join(outputDir, "stt-windows");
       await fs.mkdir(windowDir, { recursive: true });
       const annotations = [];
@@ -2660,6 +2664,7 @@ try {
           if (windowedStt) return transcribeWindows(attempt);
           // A malformed/empty 200 retries this STT request only. The saved
           // TTS WAV/MP3 remain the immutable input to every attempt.
+          assertActive(PROJECT_ROOT,activeLanguage());
           const openRouterStt = () => transcribeOpenRouter({
             apiKey: openRouterKeyFor(config),
             model: config.transcribeModel,

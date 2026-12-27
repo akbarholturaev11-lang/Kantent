@@ -64,7 +64,11 @@ test("readback uses Shanghai week, exact provider identity and no resend on ambi
     assert.equal(check(rows).rows[0].status,"unknown");assert.equal(check(rows).rows[0].mayResend,false);
   }
   const done=check([{...p,status:"published",targets:[{...p.targets[0],status:"published"}]}]);
-  assert.equal(done.rows[0].status,"published");assert.equal(done.atRisk,0);
+  assert.equal(done.rows[0].status,"published");assert.equal(done.atRisk,0);assert.equal(done.rows[0].reconnect,false);
+  for(const flag of [{isActive:false},{needsReconnection:true},{platformStatus:"inactive"}]){
+    const accounts=[{id:"a",platform:r.platform,status:"connected",...flag}];
+    assert.equal(reconcileWeek(registry,{accounts,posts:[p],asOf:"2026-12-27T15:00:00Z"},"2026-12-28").atRisk,1);
+  }
 });
 
 import {measured,usage} from "./ai-usage.mjs";
