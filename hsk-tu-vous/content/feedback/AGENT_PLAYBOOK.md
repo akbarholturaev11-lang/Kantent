@@ -94,3 +94,7 @@ After Support activation, the existing daily Feedback run reads the exact authen
 
 ### Knowledge correction handoff
 Feedback reports may identify a topic requiring clarification but are never proof of a false knowledge fact. Send a proposal for owner review and existing KB Sync only, with aggregate source/count/window. Follow the [Support S6c procedure](https://github.com/akbarholturaev11-lang/HSK-AI-Support/blob/feat/social-inbox-d1/docs/SOCIAL_INBOX_EXECUTOR.md#s6c-owner-approved-knowledge-correction-2026-12-10); no direct R2 knowledge edits, automatic KB task trigger, or raw conversation data. Owner approval must bind the actual verified source and precise fact diff, not merely a topic.
+
+### Monday summary in the existing Feedback run
+
+Run `npm run --silent content:feedback -- --weekly` for the three-line summary. Use `--weekly --json` for route coverage, candidate, window evidence and measured local usage. Missing product data, unauthenticated Support evidence and unavailable provider metrics stay unknown. Keep product results and operator costs private. The public report contains only the already authorized social evidence. Do not start a second schedule, contact a user or change a variant from this output.

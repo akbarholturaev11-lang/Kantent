@@ -78,10 +78,12 @@
 
 **Kantent + SHOP + HSK AI · P1 · [Bog‘lanish](specs/campaign-attribution/spec.md) · [D6](design.md)**
 
-- [ ] 5.1 Mavjud `contentIdentity`, post ID, material reviziyasi, havola va kampaniya orasidagi munosabatlarni misollar bilan hujjatlashtirish. Versiyalangan kichik, shaxssiz jamlanma sxemasi va rad etiladigan maydonlar ro‘yxatini tuzish.
-- [ ] 5.2 Bitta nazorat kampaniyasida yagona post, umumiy profil, ikki akkauntdagi bir MP4, yo‘qolgan belgi, qarama-qarshi havola va takror hodisani sinash. Har birida kutilgan aniqlik darajasini tasdiqlash.
+- [x] 5.1 Mavjud `contentIdentity`, post ID, material reviziyasi, havola va kampaniya orasidagi munosabatlarni misollar bilan hujjatlashtirish. Versiyalangan kichik, shaxssiz jamlanma sxemasi va rad etiladigan maydonlar ro‘yxatini tuzish.
+- [x] 5.2 Bitta nazorat kampaniyasida yagona post, umumiy profil, ikki akkauntdagi bir MP4, yo‘qolgan belgi, qarama-qarshi havola va takror hodisani sinash. Har birida kutilgan aniqlik darajasini tasdiqlash.
 - [ ] 5.3 Har yangi davrdagi noma’lum natijalarni faqat autentik reyestr yoki provayder dalili bilan bog‘lash mumkinligini tekshirish. Xom tarix o‘zgarmasin. Yangi va tarixiy qamrov alohida bo‘lsin.
-- [ ] 5.4 Bir mahsulot vaqtincha javob bermagan, jamlanma kechikkan, maxraj nol va maxfiy maydon yuborilgan holatlarni sinash. Keraksiz ma’lumotni jurnalga yozmaslik.
+- [x] 5.4 Bir mahsulot vaqtincha javob bermagan, jamlanma kechikkan, maxraj nol va maxfiy maydon yuborilgan holatlarni sinash. Keraksiz ma’lumotni jurnalga yozmaslik.
+
+**Kantent `2b8995ccfc9c`** · `ai-outcomes.test` yagona nashr, umumiy profil, takroriy belgi, ikki akkaunt, ziddiyatli manba, shaxsiy maydon, kechikish, manfiy marja va nolsiz hisobni tekshirdi. 1 019/1 019. `review/.ai-control/outcomes/{shop,hsk-ai}.json` faqat mahalliy, vakolatli mahsulot eksportlari uchun. API javobi yoki chat matni avtomatik ishonchli manba bo‘lmaydi. 5.3 da tarixiy yozuvlar o‘zgarmagan. Yangi davrning to‘liq dalili ochiq.
 
 **Chiqish sharti.** Yangi tasdiqlangan nashrlarda manba bog‘lanishi 100%. Dalilsiz savdo yoki foydalanuvchini aniq videoga yozish 0. Har bir mahsulot o‘zida ma’lumot egasi bo‘lib qoladi.
 
@@ -102,12 +104,14 @@
 
 **HSK AI · P1 · [Ta’lim talablari](specs/learning-outcomes/spec.md) · [E5](evidence.md)**
 
-- [ ] 7.1 [D6](design.md) dagi sayt, PWA, Android, qaytish va obuna OpenSpec ishlarining qaysi qismi joriy kodda borligini tekshirish. Eski sayt sanog‘i, yangi kampaniya jamlanmasi va haqiqiy foydalanuvchini ajratish.
-- [ ] 7.2 24 qisqa manzilni GET va HEAD bilan, shuningdek takror, yaroqsiz va tashqi manzilga burish urinishlari bilan sinash. Til, profil guruhi, xavfsiz kampaniya va material belgisi saqlansin. Profil almashinuvi alohida chiqarish qarori bo‘lib qolsin.
+- [x] 7.1 [D6](design.md) dagi sayt, PWA, Android, qaytish va obuna OpenSpec ishlarining qaysi qismi joriy kodda borligini tekshirish. Eski sayt sanog‘i, yangi kampaniya jamlanmasi va haqiqiy foydalanuvchini ajratish.
+- [x] 7.2 24 qisqa manzilni GET va HEAD bilan, shuningdek takror, yaroqsiz va tashqi manzilga burish urinishlari bilan sinash. Til, profil guruhi, xavfsiz kampaniya va material belgisi saqlansin. Profil almashinuvi alohida chiqarish qarori bo‘lib qolsin.
 - [ ] 7.3 HSK AI ichida yo‘lni PWA, Telegram va Android bo‘yicha sinov hisoblarida tekshirish. Login bekor qilinganida, hisob almashganida yoki ilovaga o‘tishda aloqa yo‘qolganda ishonchsiz natija aniq postga yozilmasin.
-- [ ] 7.4 Mavjud birinchi dars, test, qaytish va Pro hodisalarini manba darajasi bilan jamlash. Trial, chek surati, rad etish, takror tasdiq, yangilash va turli qurilmalar uchun alohida tekshirish.
-- [ ] 7.5 SHOP bilan mavjud ko‘prikdagi yopiq holat, TJ hududi, eskirgan katalog, takror tavsiya cheklovi va faqat SHOP orqali kirishni tekshirish. Ta’lim huquqi va mijoz hisobi mustaqil qolsin.
-- [ ] 7.6 [E7](evidence.md) dagi 96 ta sinov qamrovini, yangi hodisalarni va vaqtinchalik PostgreSQL’da parallel so‘rovlarni tekshirish. Real qurilma, server va haqiqiy to‘lov uchun dalil bo‘lmasa ularni ochiq qoldirish.
+- [x] 7.4 Mavjud birinchi dars, test, qaytish va Pro hodisalarini manba darajasi bilan jamlash. Trial, chek surati, rad etish, takror tasdiq, yangilash va turli qurilmalar uchun alohida tekshirish.
+- [x] 7.5 SHOP bilan mavjud ko‘prikdagi yopiq holat, TJ hududi, eskirgan katalog, takror tavsiya cheklovi va faqat SHOP orqali kirishni tekshirish. Ta’lim huquqi va mijoz hisobi mustaqil qolsin.
+- [x] 7.6 [E7](evidence.md) dagi 96 ta sinov qamrovini, yangi hodisalarni va vaqtinchalik PostgreSQL’da parallel so‘rovlarni tekshirish. Real qurilma, server va haqiqiy to‘lov uchun dalil bo‘lmasa ularni ochiq qoldirish.
+
+**HSK AI `cbbb38d8837d` · `5143af045a6e` asosida** · 96 ta dastlabki, 86 ta xarid va ilova almashinuvi, 4 ta kampaniya, 5 ta Android va SHOP shartnomasi testi o‘tdi. 191/191. SQLite va vaqtinchalik PostgreSQL 15 ishlatildi. 24 ta havola, GET va HEAD, takror va tashqi yo‘naltirish sinovlari o‘tdi. Analytics Impact — ichki o‘quv va to‘lov manbalaridan foydalanadigan faqat o‘qish hisobi. Qamrov reyestri 127 ko‘rsatkich va 24 oqimni tekshirdi. Tasdiqlangan kirishsiz aniq postga natija yozilmaydi. 7.3 da haqiqiy kirishni kampaniya bilan bog‘lovchi manba, qurilma, server va jonli xarid tasdiqlanmagan.
 
 **Chiqish sharti.** Bitta mos kirishdan birinchi darsgacha nazorat yo‘li isbotlangan. Takror to‘lov hisoblanmaydi. To‘liq kuzatilmagan davr, noma’lum manba va sinov obunasi o‘z holatida ko‘rinadi.
 

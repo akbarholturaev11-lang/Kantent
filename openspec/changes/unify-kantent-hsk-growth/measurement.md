@@ -62,3 +62,11 @@ Birinchi ikki mos haftalik to‘plamda har til va format uchun alohida boshlang�
 **AI boshqaruvi uchun qabul mezoni.** Oddiy ruxsatli topshiriqqa egadan bitta xabar, ortiqcha texnik savol 0, fayl tanlash 0. Bir xil holatga takror bildirish 0. Ruxsatli ishlarning egasiz yakunlanish ulushi, egasi kutgan vaqt va majburiy tasdiqlar alohida o‘lchanadi. Tizim o‘z ishini kuzatish uchun egaga vaqt hisobi yuritishni yuklamaydi.
 
 Haftalik AI xulosasi uch satrgacha. Muhim natija, Pro va SHOP bo‘yicha dalil, zarur bo‘lsa bitta qaror. O‘zgarishsiz fon tekshiruvi jim tugaydi. Tafsilot va dalil faqat so‘ralganda olinadi.
+
+## Mahsulot eksporti v1
+
+`scripts/ai-outcomes.mjs` dagi qat’iy ro‘yxat bilan aynan bir xil maydonlar qabul qilinadi. Har mahsulot o‘zida hisoblab yangi jamlanmani chiqaradi. Lokal faylning sxemaga mosligi haqiqiy savdo dalili bermaydi. Kirish yo‘li faqat vakolatli mahsulot eksporti uchun ajratiladi.
+
+- `version=1`, `product`, `revision`, `from`, `until`, `asOf`, `campaign`, `source`, `level`, `counts`, `complete`. Vaqtlar UTC millisoniyali ISO. Daraja `post`, `profile`, `campaign` yoki `unknown`. Tasdiqsiz belgi bo‘lsa ikkala kod ham `null`. Yosh chegarasi 24 soat.
+- `shop` uchun `requests, convertedRequests, sales, refunds, revenueMinor, returnedMinor, costMinor`. `hsk-ai` uchun `learners, firstLesson, testCompleted, d7Eligible, d7, firstPro, renewals`. Noma’lum qiymat `null`.
+- Ortiqcha maydon, shaxs, kontakt, URL, xom hodisa, kalit, akkaunt yoki buyurtma ID, to‘lov isboti, ichki xesh qabul qilinmaydi. Bitta davrning kechikkan natijasi alohida reviziya. Dublikat eksportlar jamlanmaydi.
