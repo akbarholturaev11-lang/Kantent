@@ -73,8 +73,9 @@ const Caption: React.FC<{event: CompiledLiveEvent; f: number; top: number}> = ({
 };
 
 /** Event layer: enter (blur or whip), hold, and exit while the next one enters. */
-const EventLayer: React.FC<{event: CompiledLiveEvent; next: CompiledLiveEvent | null; f: number; envelope: number[]; hasCast: boolean}> =
-  ({event, next, f, envelope, hasCast}) => {
+type StagePreview = (event: CompiledLiveEvent, frame: number) => React.ReactNode;
+const EventLayer: React.FC<{preview?: StagePreview; event: CompiledLiveEvent; next: CompiledLiveEvent | null; f: number; envelope: number[]; hasCast: boolean}> =
+  ({event, next, f, envelope, hasCast, preview}) => {
   const local = f - event.from;
   const enterT = spring(local, LIVE.entry.naturalHz, LIVE.entry.dampingRatio);
   const exitAge = next ? f - next.from : -1;
@@ -93,6 +94,8 @@ const EventLayer: React.FC<{event: CompiledLiveEvent; next: CompiledLiveEvent | 
       filter: local < LIVE.whip.frames ? `blur(${(1 - local / LIVE.whip.frames) * LIVE.whip.blurPx}px)` : undefined, opacity: clamp01(local / 3)}
       : {scale: String(lerp(LIVE.entry.scaleFrom, 1, enterT)), filter: t < 1 ? `blur(${(1 - t) * LIVE.entry.blurPx * .6}px)` : undefined, opacity: clamp01(local / 4)};
   }
+  const variant = preview?.(event, f);
+  if (variant) return <AbsoluteFill style={style}>{variant}</AbsoluteFill>;
   const {props, changed} = stageStateAt(event, f);
   const when = (pred: (p: Record<string, unknown>) => boolean) => {
     const merged: Record<string, unknown> = {...event.stage};
@@ -172,7 +175,7 @@ const Mark: React.FC<{mood: string}> = ({mood}) => {
   </div>;
 };
 
-export const LiveEventTrack: React.FC<{plan: CompiledLiveEvents; envelope: number[]}> = ({plan, envelope}) => {
+export const LiveEventTrack: React.FC<{plan: CompiledLiveEvents; envelope: number[]; preview?: StagePreview}> = ({plan, envelope, preview}) => {
   const f = useCurrentFrame();
   const events = plan.scenes.flatMap((scene) => scene.events);
   let index = 0;
@@ -185,8 +188,8 @@ export const LiveEventTrack: React.FC<{plan: CompiledLiveEvents; envelope: numbe
     {previous && moodT < 1 && <Backdrop mood={previous.mood} f={f}/>}
     <AbsoluteFill style={{opacity: moodT}}><Backdrop mood={current.mood} f={f}/></AbsoluteFill>
     <Mark mood={current.mood}/>
-    {exiting && <EventLayer event={exiting} next={current} f={f} envelope={envelope} hasCast={castFor(exiting)}/>}
-    <EventLayer event={current} next={null} f={f} envelope={envelope} hasCast={castFor(current)}/>
+    {exiting && <EventLayer preview={preview} event={exiting} next={current} f={f} envelope={envelope} hasCast={castFor(exiting)}/>}
+    <EventLayer preview={preview} event={current} next={null} f={f} envelope={envelope} hasCast={castFor(current)}/>
     <CastLayer events={events} f={f}/>
   </AbsoluteFill>;
 };
