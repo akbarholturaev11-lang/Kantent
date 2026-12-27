@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "erhao-men-airport-20270110",
+  "language": "ru-RU",
+  "lessonTextHash": "68f592b5c0180d4b461c31ff5fa0f15b4f0642e2df977a22c1f33e7a60136b7f",
+  "cover": {
+    "kicker": "Развязка перед вылетом",
+    "title": "3 СЕКУНДЫ ДО ПОВОРОТА!",
+    "hanzi": [
+      "二号门，谢谢"
+    ],
+    "mood": "green",
+    "stage": {
+      "type": "object",
+      "kind": "door"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "celebrate"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Такси",
+        "mood": "red",
+        "headline": "Такси подлетает к развилке!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "wrong"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "左还是右?!",
+              "sub": "Налево или направо?!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Экран телефона",
+        "mood": "dark",
+        "headline": "Телефон чёрный — 3 секунды!",
+        "highlight": "3",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "state": "off",
+          "label": "3 секунды!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "три секунды",
+        "mood": "purple",
+        "headline": "Осталось ровно 3 секунды!",
+        "highlight": "3",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "3… 2… 1!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Панда вспоминает",
+        "mood": "sky",
+        "headline": "Вспоминает цифру 2 на билете!",
+        "highlight": "2",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ticket",
+          "state": "ok",
+          "label": "Билет · №2"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "громко говорит",
+        "mood": "green",
+        "headline": "Панда кричит: 二号门，谢谢!",
+        "highlight": "二号门",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "二号门，谢谢",
+          "pinyin": "èr hào mén, xièxie",
+          "meaning": "Вход номер два, спасибо!",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "door",
+            "ticket"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "В Китае",
+        "mood": "blue",
+        "headline": "Цифра + 号 + 门 = номер входа",
+        "highlight": "号",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "二号",
+            "label": "№2"
+          },
+          "right": {
+            "hanzi": "门",
+            "label": "门 (вход)"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Таксист",
+        "mood": "sky",
+        "headline": "Таксист сворачивает ко 2-му входу!",
+        "highlight": "2",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "二号门！",
+              "sub": "Вход №2!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "успевает",
+        "mood": "green",
+        "headline": "Панда успевает на рейс!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "plane",
+          "state": "ok",
+          "label": "Успел на рейс! ✓"
+        },
+        "cast": {
+          "id": "dragon",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Вход номер три",
+        "mood": "night",
+        "headline": "А «Вход №3»: 三号门 или 二号门?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "三号门",
+              "tone": "good"
+            },
+            {
+              "label": "二号门",
+              "tone": "bad"
+            }
+          ],
+          "active": -1
+        },
+        "steps": [
+          {
+            "cue": "или",
+            "set": {
+              "active": 0
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "swish"
+      }
+    ]
+  },
+  "cta": []
+}

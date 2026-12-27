@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "erhao-men-airport-20270110",
+  "language": "uz-UZ",
+  "lessonTextHash": "f3e23c5a9e09413b5fe97022e9cb04d488b721f7d239c5f88a80ec09bea1fe3b",
+  "cover": {
+    "kicker": "Parvoz oldidan yechim",
+    "title": "BURILISHGACHA 3 SONIYA!",
+    "hanzi": [
+      "二号门，谢谢"
+    ],
+    "mood": "green",
+    "stage": {
+      "type": "object",
+      "kind": "door"
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "celebrate"
+    }
+  },
+  "scenes": {
+    "hook": [
+      {
+        "cue": "Taksi",
+        "mood": "red",
+        "headline": "Taksi chorrahaga yaqinlashdi!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "wrong"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "wrong"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "左还是右?!",
+              "sub": "Chapgami yo o‘nggami?!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Pandaning telefoni",
+        "mood": "dark",
+        "headline": "Telefon o‘chgan — 3 soniya!",
+        "highlight": "3",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "state": "off",
+          "label": "3 soniya!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "impact"
+      },
+      {
+        "cue": "uch soniya",
+        "mood": "purple",
+        "headline": "Atigi 3 soniya qoldi!",
+        "highlight": "3",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "clock",
+          "label": "3… 2… 1!"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "answer": [
+      {
+        "cue": "Panda chiptadagi",
+        "mood": "sky",
+        "headline": "Chiptadagi 2 raqamini eslaydi!",
+        "highlight": "2",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "ticket",
+          "state": "ok",
+          "label": "Chipta · №2"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "baland aytadi",
+        "mood": "green",
+        "headline": "Panda aytadi: 二号门，谢谢!",
+        "highlight": "二号门",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "二号门，谢谢",
+          "pinyin": "èr hào mén, xièxie",
+          "meaning": "Ikkinchi kirish, rahmat!",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "door",
+            "ticket"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Xitoyda",
+        "mood": "blue",
+        "headline": "Raqam + 号 + 门 = kirish raqami",
+        "highlight": "号",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "link",
+          "left": {
+            "hanzi": "二号",
+            "label": "№2"
+          },
+          "right": {
+            "hanzi": "门",
+            "label": "门 (kirish)"
+          },
+          "linked": true
+        },
+        "cast": {
+          "id": "crane",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "practice": [
+      {
+        "cue": "Haydovchi",
+        "mood": "sky",
+        "headline": "Haydovchi 2-kirishga buriladi!",
+        "highlight": "2",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "scene",
+          "place": "taxi",
+          "actors": [
+            {
+              "id": "monkey",
+              "slot": "driver",
+              "mood": "celebrate"
+            },
+            {
+              "id": "panda",
+              "slot": "passenger",
+              "mood": "celebrate"
+            }
+          ],
+          "items": [
+            "sign"
+          ],
+          "says": [
+            {
+              "by": "driver",
+              "text": "二号门！",
+              "sub": "2-kirish!"
+            }
+          ],
+          "count": 1
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "reysiga",
+        "mood": "green",
+        "headline": "Panda reysiga ulgurdi!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "plane",
+          "state": "ok",
+          "label": "Reysga ulgurdi! ✓"
+        },
+        "cast": {
+          "id": "dragon",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "qanday aytasan",
+        "mood": "night",
+        "headline": "«3-kirish»: 三号门 yoki 二号门?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "三号门",
+              "tone": "good"
+            },
+            {
+              "label": "二号门",
+              "tone": "bad"
+            }
+          ],
+          "active": -1
+        },
+        "steps": [
+          {
+            "cue": "yoki",
+            "set": {
+              "active": 0
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "swish"
+      }
+    ]
+  },
+  "cta": []
+}
