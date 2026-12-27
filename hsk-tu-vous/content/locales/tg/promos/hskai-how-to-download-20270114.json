@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "id": "hskai-how-to-download-20270114",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "HSK AI-ро аз куҷо ва чӣ тавр боргирӣ кунем?",
+  "language": "tg",
+  "languageCode": "tg-TJ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "Дар сайти расмии hskai.app/tj/download/ дар се қадам HSK AI-ро ба Андроид, айфон ва компютер насб карда, бо Гугл, Эппл ё Телеграм ворид мешавӣ.",
+  "situation": {
+    "setting": "Истифодабаранда мехоҳад HSK AI-ро ба телефон ё компютер насб кунад",
+    "learnerGoal": "Версияи расмии HSK AI-ро барои дастгоҳи худ зуд ёфта насб кардан",
+    "friction": "Намедонад барномаи расмиро аз куҷо гирад ва ба Андроид ё айфон чӣ хел насб кунад"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Тасаввур кун",
+  "evidence": [
+    {
+      "id": "dl-android-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-download-android-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/download Russian capture showing Android 1.7.38 (69) APK download card."
+    },
+    {
+      "id": "dl-android-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-download-android-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/tj/download/ Tajik capture showing Android 1.7.38 (69) APK download card."
+    },
+    {
+      "id": "dl-android-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-download-android-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/uz/download/ Uzbek capture showing Android 1.7.38 (69) APK download card."
+    },
+    {
+      "id": "dl-ios-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-download-ios-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/download Russian iOS PWA card (Safari Add to Home Screen)."
+    },
+    {
+      "id": "dl-ios-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-download-ios-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/tj/download/ Tajik iOS PWA card (Safari Add to Home Screen)."
+    },
+    {
+      "id": "dl-ios-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-download-ios-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official hskai.app/uz/download/ Uzbek iOS PWA card (Safari Add to Home Screen)."
+    },
+    {
+      "id": "dl-steps-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-download-steps-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official 3-step install & Google/Apple/Telegram sign-in instructions in Russian."
+    },
+    {
+      "id": "dl-steps-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-download-steps-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official 3-step install & Google/Apple/Telegram sign-in instructions in Tajik."
+    },
+    {
+      "id": "dl-steps-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-download-steps-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official 3-step install & Google/Apple/Telegram sign-in instructions in Uzbek."
+    },
+    {
+      "id": "dl-all-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-download-all-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official all-devices list (iOS PWA, macOS 1.4.2, Windows 1.4.2, Android 1.7.38) in Russian."
+    },
+    {
+      "id": "dl-all-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-download-all-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official all-devices list (iOS PWA, macOS 1.4.2, Windows 1.4.2, Android 1.7.38) in Tajik."
+    },
+    {
+      "id": "dl-all-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-download-all-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina official all-devices list (iOS PWA, macOS 1.4.2, Windows 1.4.2, Android 1.7.38) in Uzbek."
+    }
+  ],
+  "claims": [
+    {
+      "id": "official-android-download",
+      "text": "Сайти расмии HSK AI-ро кушо ва дастгоҳи худро интихоб кун. Барои Андроид боргириро пахш карда, файлро кушо ва дар чанд сония насб кун.",
+      "evidenceIds": [
+        "dl-android-ru-20261227",
+        "dl-android-tg-20261227",
+        "dl-android-uz-20261227",
+        "dl-steps-ru-20261227",
+        "dl-steps-tg-20261227",
+        "dl-steps-uz-20261227"
+      ]
+    },
+    {
+      "id": "official-ios-desktop",
+      "text": "Барои айфон версияи вебро дар Сафари кушо ва ба экрани асосӣ илова кун. Дар поёни ҳамин саҳифа версияҳо барои компютер низ ҳастанд.",
+      "evidenceIds": [
+        "dl-ios-ru-20261227",
+        "dl-ios-tg-20261227",
+        "dl-ios-uz-20261227",
+        "dl-all-ru-20261227",
+        "dl-all-tg-20261227",
+        "dl-all-uz-20261227"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Тасаввур кун: мехоҳӣ бо HSK AI забони чиниро оғоз кунӣ, аммо намедонӣ барномаи расмиро ба телефон ё компютер аз куҷо боргирӣ кунӣ.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Ҷустуҷӯи барномаи расмии HSK AI",
+        "action": "Панда роҳи боргирии HSK AI-ро ба телефон ва компютер меҷӯяд.",
+        "continuityKey": "hskai-how-to-download",
+        "cueText": "аз куҷо боргирӣ",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Савол, телефон бо HSK AI ва компютер."
+      }
+    },
+    {
+      "id": "android",
+      "role": "product-demo",
+      "narration": "Сайти расмии HSK AI-ро кушо ва дастгоҳи худро интихоб кун. Барои Андроид боргириро пахш карда, файлро кушо ва дар чанд сония насб кун.",
+      "claimIds": [
+        "official-android-download"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Саҳифаи расмии боргирии HSK AI барои Android",
+        "action": "Нишон додани экрани тоҷикии hskai.app/tj/download бо интихоби Android, боргирии APK ва се қадами насб.",
+        "continuityKey": "hskai-how-to-download",
+        "cueText": "дастгоҳи худро интихоб",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/tg/hskai-download-android-20261227.png",
+        "screenImage": "promo-captures/tg/hskai-download-android-20261227.png",
+        "uiLanguage": "tg-TJ",
+        "sourceUiLanguage": "tg-TJ",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1170,
+          "height": 1960,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "iphone",
+      "role": "product-demo",
+      "narration": "Барои айфон версияи вебро дар Сафари кушо ва ба экрани асосӣ илова кун. Дар поёни ҳамин саҳифа версияҳо барои компютер низ ҳастанд.",
+      "claimIds": [
+        "official-ios-desktop"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Саҳифаи расмии боргирии HSK AI барои iOS ва компютер",
+        "action": "Нишон додани экрани iOS PWA дар Safari ва рӯйхати версияҳои macOS, Windows ва Android.",
+        "continuityKey": "hskai-how-to-download",
+        "cueText": "дар Сафари",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/tg/hskai-download-ios-20261227.png",
+        "screenImage": "promo-captures/tg/hskai-download-ios-20261227.png",
+        "uiLanguage": "tg-TJ",
+        "sourceUiLanguage": "tg-TJ",
+        "crop": {
+          "x": 0,
+          "y": 480,
+          "width": 1170,
+          "height": 1560,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Бо Гугл, Эппл ё Телеграм ворид шав — тамоми пешрафтат нигоҳ дошта мешавад. HSK AI-ро насб кун ва дарси аввалро имрӯз оғоз кун!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Воридшавӣ ва оғози дарс",
+        "action": "Қадами воридшавӣ бо Google/Apple/Telegram, нигоҳдории пешрафт ва логотипи HSK AI.",
+        "continuityKey": "hskai-how-to-download",
+        "cueText": "пешрафтат нигоҳ",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Қадами воридшавӣ, хати пешрафт ва нишони HSK AI."
+      }
+    }
+  ],
+  "caption": "HSK AI-ро аз куҷо ва чӣ тавр боргирӣ кунем? Саҳифаи расмӣ барои Android (APK), iPhone (Safari PWA), macOS ва Windows: https://hskai.app/tj/download/",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#боргирииHSKAI"
+  ],
+  "durationTargetSec": 27,
+  "localization": {
+    "language": "tg",
+    "sourcePromoId": "hskai-how-to-download-20270114",
+    "sourceHash": "c765b929a863816bf77f435b62b09fa41900c4715dcdc2ac3070f3a4f2920daa",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}

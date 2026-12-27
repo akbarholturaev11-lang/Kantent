@@ -143,6 +143,15 @@
             "hot"
           ]
         },
+        "steps": [
+          {
+            "cue": "миску",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "talk"
@@ -150,7 +159,7 @@
         "sfx": "chime"
       },
       {
-        "cue": "голос дрожит",
+        "cue": "без практики",
         "mood": "red",
         "headline": "Без практики на кассе голос дрожит",
         "highlight": "!",
@@ -285,12 +294,21 @@
               "sub": "Уверенный заказ ✓"
             }
           ],
-          "count": 1
+          "count": 0
         },
+        "steps": [
+          {
+            "cue": "我要一碗牛肉面",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          }
+        ],
         "sfx": "chime"
       },
       {
-        "cue": "HSK AI",
+        "cue": "Репетируй",
         "mood": "brand",
         "headline": "Живые диалоги в HSK AI",
         "highlight": "HSK AI",

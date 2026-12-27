@@ -116,6 +116,15 @@
           "state": "ok",
           "label": "妈 mā · модар"
         },
+        "steps": [
+          {
+            "cue": "妈",
+            "set": {
+              "emerge": true
+            },
+            "sfx": "pop"
+          }
+        ],
         "cast": {
           "id": "crane",
           "mood": "talk"
@@ -150,7 +159,7 @@
     ],
     "answer": [
       {
-        "cue": "оҳанг маънои",
+        "cue": "Дар забони",
         "mood": "night",
         "headline": "Оҳанг маъноро пурра иваз мекунад!",
         "highlight": "!",
@@ -162,6 +171,15 @@
           "icon": "ear",
           "playing": true
         },
+        "steps": [
+          {
+            "cue": "маънои",
+            "set": {
+              "cursor": true
+            },
+            "sfx": "pop"
+          }
+        ],
         "cast": {
           "id": "crane",
           "mood": "talk"

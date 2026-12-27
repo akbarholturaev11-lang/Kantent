@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 217,
+  "revision": 219,
   "languageCode": "tg-TJ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -21998,6 +21998,158 @@
         "nonCtaContentHash": "cd7fe64c5c68f4cd6740c5c46a0e27af02b66e92ffed9a3c865263ca20755d69",
         "motionDesign": true,
         "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "hskai-what-is-it-20270112-tg-unified-cta-v1",
+      "episodeId": "hskai-what-is-it-20270112",
+      "date": "2027-01-12",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Шарҳи се мушкили навомӯз ва нишон додани экранҳои воқеии HSK AI бо дарс, луғат ва AI Voice бинандаро ба навиштани HSK дар комментария бармеангезад.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-27T07:11:52.838Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "668c0def584b586953b3e8c1692902c7a3f0b172103c5864b250fbd809c4238b",
+      "copySnapshot": {
+        "cta": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+            "headline": "HSK → ДАР КОММЕНТАРИЯ",
+            "screenCaption": "Дар комментария «HSK» навис",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментария",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылкаро",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Tajik CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментария» and the HSK AI app-download cue on «ссылкаро». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "courses",
+              "tools",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "2c1dc0c8cc0a54d9732c2f579eedecbdbd818069c4849511b5da40e1c0e688a7",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "HSK AI дарси қадам ба қадам аз рӯи китобҳои HSK ба забони тоҷикӣ, луғати зуд бо пинйин ва машқи овозии AI Voice-ро дар як барнома ҷамъ мекунад.",
+        "hookFormatId": null,
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "8cb0d34ec607e655df9ef63670c1f4830a4b642f7492c8e946804a1e401e28b7"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "hskai-how-to-download-20270114-tg-unified-cta-v1",
+      "episodeId": "hskai-how-to-download-20270114",
+      "date": "2027-01-14",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Роҳнамои амалии боргирии HSK AI барои Android, iPhone ва компютер дар саҳифаи расмии hskai.app/tj/download шубҳаи насбро бартараф карда, бинандаро ба HSK дар комментария мебарад.",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-27T07:11:52.978Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": null,
+      "copyHash": "7706e6746df451aa1a1a786655a3c1708d475b88dfec3a1d0058bd177a76e8c2",
+      "copySnapshot": {
+        "cta": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+            "headline": "HSK → ДАР КОММЕНТАРИЯ",
+            "screenCaption": "Дар комментария «HSK» навис",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментария",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылкаро",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Tajik CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментария» and the HSK AI app-download cue on «ссылкаро». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 4,
+            "precedingSceneIds": [
+              "opening",
+              "android",
+              "iphone",
+              "resolve"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 16
+          }
+        ]
+      },
+      "placementHash": "85c7d275b1d1b43026e0ce733ae870949a500a199808e7dcf0941b556bf560c0",
+      "contextSnapshot": {
+        "level": null,
+        "topic": "Дар сайти расмии hskai.app/tj/download/ дар се қадам HSK AI-ро ба Андроид, айфон ва компютер насб карда, бо Гугл, Эппл ё Телеграм ворид мешавӣ.",
+        "hookFormatId": null,
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "87e8ca37a6186441f81f9643b72a6d7dc75c5ca60913a70f4b0cb74a9a4d4b59"
       },
       "primaryMetric": "hsk-commenters-per-1000-views",
       "evidenceStatus": "unmeasured"

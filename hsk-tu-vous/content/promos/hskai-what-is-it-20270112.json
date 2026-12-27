@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "id": "hskai-what-is-it-20270112",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "Что такое HSK AI и какие проблемы он решает?",
+  "language": "ru",
+  "languageCode": "ru-RU",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "HSK AI объединяет пошаговый курс по учебникам HSK на русском языке, быстрый словарь по пиньиню и голосовой тренажёр AI Voice в одном приложении.",
+  "situation": {
+    "setting": "Самостоятельное изучение китайского языка дома",
+    "learnerGoal": "Понятно и системно учить китайский с нуля, запоминать иероглифы и не бояться говорить вслух",
+    "friction": "Разрозненные уроки создают хаос, иероглифы быстро забываются, а говорить вслух без практики страшно"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Представь",
+  "evidence": [
+    {
+      "id": "home-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-home-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina (1170x2532) official hskai.app/ru/ capture showing step-by-step HSK textbook lessons in Russian and HSK 1 lesson 1 (你好)."
+    },
+    {
+      "id": "home-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-home-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina (1170x2532) official hskai.app/tj/ capture showing step-by-step HSK textbook lessons in Tajik and HSK 1 lesson 1 (你好)."
+    },
+    {
+      "id": "home-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-home-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina (1170x2532) official hskai.app/uz/ capture showing step-by-step HSK textbook lessons in Uzbek and HSK 1 lesson 1 (你好)."
+    },
+    {
+      "id": "dict-ru-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Russian HSK 3.0 dictionary pinyin search result (xiexie -> 谢谢 xièxie)."
+    },
+    {
+      "id": "dict-tg-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Tajik HSK 3.0 dictionary pinyin search result (xiexie -> 谢谢 xièxie)."
+    },
+    {
+      "id": "dict-uz-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Uzbek HSK 3.0 dictionary pinyin search result (xiexie -> 谢谢 xièxie)."
+    },
+    {
+      "id": "voice-ru-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Russian AI Voice V8 microphone speaking practice screen."
+    },
+    {
+      "id": "voice-tg-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Tajik AI Voice V8 microphone speaking practice screen."
+    },
+    {
+      "id": "voice-uz-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Uzbek AI Voice V8 microphone speaking practice screen."
+    }
+  ],
+  "claims": [
+    {
+      "id": "structured-hsk",
+      "text": "HSK AI решает эти задачи в одном приложении: здесь пошаговый курс по учебникам HSK с нуля на русском языке — от первых слов вроде 你好 до уверенных фраз.",
+      "evidenceIds": [
+        "home-ru-20261227",
+        "home-tg-20261227",
+        "home-uz-20261227"
+      ]
+    },
+    {
+      "id": "dictionary-and-voice",
+      "text": "Забыл иероглиф — находишь его за секунду в словаре по пиньиню. А чтобы не теряться в разговоре, тренируешь живую речь в AI Voice с микрофоном.",
+      "evidenceIds": [
+        "dict-ru-20261221",
+        "dict-tg-20261221",
+        "dict-uz-20261221",
+        "voice-ru-20261221",
+        "voice-tg-20261221",
+        "voice-uz-20261221"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Представь: хочешь выучить китайский, но вокруг хаос — непонятно, с чего начать, иероглифы вылетают из головы, а говорить вслух страшно.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Три проблемы новичка",
+        "action": "Панда сталкивается с хаосом в обучении, забытыми иероглифами и страхом говорить вслух.",
+        "continuityKey": "hskai-what-is-it",
+        "cueText": "вокруг хаос",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда перед развилкой без плана, перепутанными иероглифами и перечёркнутой речью."
+      }
+    },
+    {
+      "id": "courses",
+      "role": "product-demo",
+      "narration": "HSK AI решает эти задачи в одном приложении: здесь пошаговый курс по учебникам HSK с нуля на русском языке — от первых слов вроде 你好 до уверенных фраз.",
+      "claimIds": [
+        "structured-hsk"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Официальный экран HSK AI с курсом HSK 1",
+        "action": "Показать реальный русский экран hskai.app с пошаговой картой уроков HSK 1 и первым уроком 你好.",
+        "continuityKey": "hskai-what-is-it",
+        "cueText": "пошаговый курс",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/ru/hskai-home-20261227.png",
+        "screenImage": "promo-captures/ru/hskai-home-20261227.png",
+        "uiLanguage": "ru-RU",
+        "sourceUiLanguage": "ru-RU",
+        "crop": {
+          "x": 0,
+          "y": 980,
+          "width": 1170,
+          "height": 1552,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "tools",
+      "role": "product-demo",
+      "narration": "Забыл иероглиф — находишь его за секунду в словаре по пиньиню. А чтобы не теряться в разговоре, тренируешь живую речь в AI Voice с микрофоном.",
+      "claimIds": [
+        "dictionary-and-voice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Реальный словарь HSK 3.0 и AI Voice",
+        "action": "Показать реальный русский экран словаря с поиском по пиньиню и экран AI Voice с микрофоном.",
+        "continuityKey": "hskai-what-is-it",
+        "cueText": "в словаре по пиньиню",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/ru/hsk-dictionary-search-20261221.png",
+        "screenImage": "promo-captures/ru/hsk-dictionary-search-20261221.png",
+        "uiLanguage": "ru-RU",
+        "sourceUiLanguage": "ru-RU",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1170,
+          "height": 1200,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Уроки, практика и голосовой AI-помощник — всё в одном месте. Учи китайский понятно и без хаоса с HSK AI!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Система обучения HSK AI",
+        "action": "Три опоры обучения собираются вместе и ведут к прогрессу HSK AI.",
+        "continuityKey": "hskai-what-is-it",
+        "cueText": "всё в одном месте",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Иконки уроков, практики и голоса, шкала прогресса и бренд HSK AI."
+      }
+    }
+  ],
+  "caption": "Что такое HSK AI? Пошаговые уроки по учебникам HSK на твоём языке, быстрый словарь по пиньиню и голосовой тренажёр AI Voice в одном приложении. Подробнее: https://hskai.app/download",
+  "hashtags": [
+    "#HSKAI",
+    "#китайскийязык",
+    "#HSK"
+  ],
+  "durationTargetSec": 28
+}

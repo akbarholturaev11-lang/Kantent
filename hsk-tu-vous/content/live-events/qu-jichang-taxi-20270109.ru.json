@@ -135,8 +135,17 @@
               "sub": "Какой вход?"
             }
           ],
-          "count": 1
+          "count": 0
         },
+        "steps": [
+          {
+            "cue": "几号门",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          }
+        ],
         "sfx": "pop"
       },
       {
@@ -197,7 +206,7 @@
         "sfx": "pop"
       },
       {
-        "cue": "экран гаснет",
+        "cue": "батарея",
         "mood": "red",
         "headline": "Батарея 1% — экран гаснет!",
         "highlight": "1%",
@@ -208,6 +217,15 @@
           "state": "off",
           "label": "1% — погас!"
         },
+        "steps": [
+          {
+            "cue": "экран гаснет",
+            "set": {
+              "state": "missing-x"
+            },
+            "sfx": "impact"
+          }
+        ],
         "cast": {
           "id": "rabbit",
           "mood": "wrong"

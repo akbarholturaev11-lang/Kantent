@@ -52,8 +52,17 @@
               "text": "xiexie... ?"
             }
           ],
-          "count": 2
+          "count": 1
         },
+        "steps": [
+          {
+            "cue": "хочешь",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          }
+        ],
         "sfx": "pop"
       },
       {
@@ -245,6 +254,15 @@
             "heart"
           ]
         },
+        "steps": [
+          {
+            "cue": "谢谢",
+            "set": {
+              "accent": "gold"
+            },
+            "sfx": "pop"
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "proud"

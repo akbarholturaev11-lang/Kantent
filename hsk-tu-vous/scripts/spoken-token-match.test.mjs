@@ -261,4 +261,8 @@ test("Uzbek Whisper alignment handles c->ch orthography, merged Hanzi phrases, a
   assert.equal(res.aligned[5].startMs, 900);
   assert.equal(res.aligned[5].endMs, 1500);
   assert.equal(res.aligned[7].sharedBy, 3);
+  assert.equal(tg("Гугл", "Google"), true);
+  assert.equal(tg("Эппл", "Apple"), true);
+  assert.equal(tg("Телеграм", "Telegram"), true);
+  assert.equal(tg("Гугл", "Apple"), false);
 });

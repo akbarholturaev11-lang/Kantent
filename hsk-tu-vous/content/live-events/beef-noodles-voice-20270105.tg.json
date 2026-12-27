@@ -61,10 +61,24 @@
               "text": "点什么？",
               "pinyin": "Diǎn shénme?",
               "sub": "Чӣ фармоиш?"
+            },
+            {
+              "by": "customer",
+              "text": "…?",
+              "sub": "Чӣ гӯям?"
             }
           ],
           "count": 1
         },
+        "steps": [
+          {
+            "cue": "лағмони",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          }
+        ],
         "sfx": "swish"
       },
       {
@@ -143,6 +157,15 @@
             "hot"
           ]
         },
+        "steps": [
+          {
+            "cue": "коса",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "talk"
@@ -150,9 +173,9 @@
         "sfx": "chime"
       },
       {
-        "cue": "забон мегирад",
+        "cue": "Аммо бе",
         "mood": "red",
-        "headline": "Бе машқ назди пештахта забон мегирад",
+        "headline": "Бе машқи бо садо забон мегирад!",
         "highlight": "!",
         "highlightTone": "bad",
         "caption": false,
@@ -162,6 +185,15 @@
           "state": "spilled",
           "label": "Ҳаяҷон!"
         },
+        "steps": [
+          {
+            "cue": "пештахта",
+            "set": {
+              "label": "Забон мегирад!"
+            },
+            "sfx": "impact"
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "wrong"
@@ -285,9 +317,42 @@
               "sub": "Фармоиши боваринок ✓"
             }
           ],
-          "count": 1
+          "count": 0
         },
+        "steps": [
+          {
+            "cue": "我要一碗牛肉面",
+            "set": {
+              "count": 1
+            },
+            "sfx": "chime"
+          }
+        ],
         "sfx": "chime"
+      },
+      {
+        "cue": "Суҳбатҳои",
+        "mood": "sky",
+        "headline": "Суҳбатҳои зинда бо AI Voice",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/tg/voice-v8-food-20261221.png",
+          "crop": {
+            "x": 0,
+            "y": 0,
+            "width": 1170,
+            "height": 2532,
+            "sourceWidth": 1170
+          }
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
       },
       {
         "cue": "HSK AI",

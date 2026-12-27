@@ -52,8 +52,17 @@
               "text": "xiexie... ?"
             }
           ],
-          "count": 2
+          "count": 1
         },
+        "steps": [
+          {
+            "cue": "chatda",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          }
+        ],
         "sfx": "pop"
       },
       {
@@ -121,6 +130,29 @@
           "count": 1
         },
         "sfx": "pop"
+      },
+      {
+        "cue": "qaysi",
+        "mood": "red",
+        "headline": "Qaysi belgi to‘g‘riligini topish qiyin!",
+        "highlight": "?",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "谢",
+            "写",
+            "斜",
+            "?"
+          ],
+          "state": "confused"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
       }
     ],
     "lookup": [

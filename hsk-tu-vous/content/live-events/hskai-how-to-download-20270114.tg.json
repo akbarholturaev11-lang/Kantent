@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "hskai-how-to-download-20270114",
+  "language": "tg-TJ",
+  "lessonTextHash": "5e8507d8b3e86fef7cd90719cb56ea831332c1b60c5f31f3ff952e236f983c2f",
+  "cover": {
+    "kicker": "Android · iPhone · Mac · Windows",
+    "title": "HSK AI-РО ЧӢ ХЕЛ ГИРЕМ?",
+    "hanzi": [
+      "hskai.app"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/tg/hskai-download-android-20261227.png",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1170,
+        "height": 2200,
+        "sourceWidth": 1170
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Тасаввур кун",
+        "mood": "dark",
+        "headline": "HSK AI-ро аз куҷо боргирӣ кунем?",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "question",
+          "glyph": "?",
+          "tone": "gold"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "blue",
+        "headline": "Барномаи расмии HSK AI",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "logo": true,
+          "screen": "promo-captures/tg/hskai-home-20261227.png",
+          "cropY": 0,
+          "width": 470
+        },
+        "steps": [
+          {
+            "cue": "аммо",
+            "set": {
+              "logo": false,
+              "cropY": 240
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "телефон",
+        "mood": "sky",
+        "headline": "Барои телефон ва компютер!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "phone",
+          "state": "ok",
+          "label": "Android · iOS · Mac · Win"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "android": [
+      {
+        "cue": "Сайти расмии",
+        "mood": "warm",
+        "headline": "hskai.app/tj/download-ро кушо",
+        "highlight": "hskai.app",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/tg/hskai-download-android-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 0,
+            "width": 1170,
+            "height": 1180,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 36,
+            "y": 857,
+            "width": 537,
+            "height": 270
+          },
+          "marked": false
+        },
+        "steps": [
+          {
+            "cue": "дастгоҳи",
+            "set": {
+              "marked": true
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Андроид",
+        "mood": "blue",
+        "headline": "Android → APK-ро боргирӣ кун ↓",
+        "highlight": "APK",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/tg/hskai-download-android-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 1150,
+            "width": 1170,
+            "height": 1020,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 181,
+            "y": 1637,
+            "width": 808,
+            "height": 174
+          },
+          "marked": true,
+          "pointer": true
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "файлро кушо",
+        "mood": "sky",
+        "headline": "Файлро кушо ва насб кун!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/tg/hskai-download-steps-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 420,
+            "width": 1170,
+            "height": 960,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 24,
+            "y": 920,
+            "width": 1122,
+            "height": 320
+          },
+          "marked": true
+        },
+        "sfx": "chime"
+      }
+    ],
+    "iphone": [
+      {
+        "cue": "Барои",
+        "mood": "dark",
+        "headline": "iPhone → Кушодани HSK AI PWA",
+        "highlight": "PWA",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/tg/hskai-download-ios-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 480,
+            "width": 1170,
+            "height": 1560,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 230,
+            "y": 1410,
+            "width": 710,
+            "height": 180
+          },
+          "marked": false,
+          "pointer": true
+        },
+        "steps": [
+          {
+            "cue": "Сафари",
+            "set": {
+              "marked": true
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "click"
+      },
+      {
+        "cue": "экрани асосӣ",
+        "mood": "green",
+        "headline": "Дар Safari → Ба экрани асосӣ ✓",
+        "highlight": "Safari",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/tg/hskai-download-all-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 960,
+            "width": 1170,
+            "height": 550,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 36,
+            "y": 1005,
+            "width": 1098,
+            "height": 430
+          },
+          "marked": true
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "поёни",
+        "mood": "blue",
+        "headline": "Ҳамаи боргириҳо дар як саҳифа",
+        "highlight": "Mac",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/tg/hskai-download-all-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 1520,
+            "width": 1170,
+            "height": 1012,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 85,
+            "y": 1975,
+            "width": 1000,
+            "height": 345
+          },
+          "marked": true
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "компютер",
+        "mood": "sky",
+        "headline": "Барои Mac ва Windows низ ҳаст!",
+        "highlight": "Windows",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "laptop",
+          "state": "ok",
+          "label": "macOS · Windows 1.4.2"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Гугл",
+        "mood": "sky",
+        "headline": "Ворид шав: Google, Apple, Telegram",
+        "highlight": "Google",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/tg/hskai-download-steps-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 1360,
+            "width": 1170,
+            "height": 580,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 24,
+            "y": 1420,
+            "width": 1122,
+            "height": 420
+          },
+          "marked": false
+        },
+        "steps": [
+          {
+            "cue": "ворид шав",
+            "set": {
+              "marked": true
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "пешрафтат",
+        "mood": "green",
+        "headline": "Тамоми пешрафтат мемонад ✓",
+        "highlight": "✓",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Нигоҳдорӣ",
+          "value": 100,
+          "items": [
+            "iOS",
+            "APK",
+            "PC"
+          ],
+          "run": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "HSK",
+        "mood": "brand",
+        "headline": "Насб кун ва имрӯз оғоз кун!",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "HSK",
+            "AI"
+          ]
+        },
+        "steps": [
+          {
+            "cue": "дарси",
+            "set": {
+              "tiles": [
+                "HSK",
+                "AI",
+                "✓"
+              ]
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+      "events": [
+        {
+          "cue": "Дар комментария",
+          "mood": "dark",
+          "headline": "Дар комментария HSK навис",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "Ссылкаи HSK AI"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "мефиристам",
+          "mood": "brand",
+          "headline": "Ссылкаро дарҳол мефиристам",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "AI",
+              "HSK"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

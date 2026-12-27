@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "id": "hskai-what-is-it-20270112",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "HSK AI nima va qanday muammolarni hal qiladi?",
+  "language": "uz",
+  "languageCode": "uz-UZ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "HSK AI o‘zbek tilida HSK darsliklari asosida bosqichma-bosqich kurs, pinyinli tezkor lug‘at va AI Voice nutq mashqini bitta ilovada birlashtiradi.",
+  "situation": {
+    "setting": "Xitoy tilini uyda mustaqil o‘rganish",
+    "learnerGoal": "Noldan tartibli o‘rganish, ierogliflarni eslab qolish va ovoz chiqarib gapirishdan qo‘rqmaslik",
+    "friction": "Tartibsiz darslar chalg‘itadi, ierogliflar tez esdan chiqadi va amaliyotsiz gapirish qiyin"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Tasavvur qil",
+  "evidence": [
+    {
+      "id": "home-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-home-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina (1170x2532) official hskai.app/ru/ capture showing step-by-step HSK textbook lessons in Russian and HSK 1 lesson 1 (你好)."
+    },
+    {
+      "id": "home-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-home-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina (1170x2532) official hskai.app/tj/ capture showing step-by-step HSK textbook lessons in Tajik and HSK 1 lesson 1 (你好)."
+    },
+    {
+      "id": "home-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-home-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina (1170x2532) official hskai.app/uz/ capture showing step-by-step HSK textbook lessons in Uzbek and HSK 1 lesson 1 (你好)."
+    },
+    {
+      "id": "dict-ru-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Russian HSK 3.0 dictionary pinyin search result (xiexie -> 谢谢 xièxie)."
+    },
+    {
+      "id": "dict-tg-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Tajik HSK 3.0 dictionary pinyin search result (xiexie -> 谢谢 xièxie)."
+    },
+    {
+      "id": "dict-uz-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Uzbek HSK 3.0 dictionary pinyin search result (xiexie -> 谢谢 xièxie)."
+    },
+    {
+      "id": "voice-ru-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Russian AI Voice V8 microphone speaking practice screen."
+    },
+    {
+      "id": "voice-tg-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Tajik AI Voice V8 microphone speaking practice screen."
+    },
+    {
+      "id": "voice-uz-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Uzbek AI Voice V8 microphone speaking practice screen."
+    }
+  ],
+  "claims": [
+    {
+      "id": "structured-hsk",
+      "text": "HSK AI bu muammolarni bitta ilovada hal qiladi: o‘zbek tilida HSK darsliklari asosida noldan bosqichma-bosqich kurs — birinchi 你好 so‘zidan ishonchli iboralargacha.",
+      "evidenceIds": [
+        "home-ru-20261227",
+        "home-tg-20261227",
+        "home-uz-20261227"
+      ]
+    },
+    {
+      "id": "dictionary-and-voice",
+      "text": "Ieroglifni unutsang — lug‘atdan pinyin orqali bir soniyada topasan. Suhbatda hayajonlanmaslik uchun esa AI Voice mikrofonida jonli nutqni mashq qilasan.",
+      "evidenceIds": [
+        "dict-ru-20261221",
+        "dict-tg-20261221",
+        "dict-uz-20261221",
+        "voice-ru-20261221",
+        "voice-tg-20261221",
+        "voice-uz-20261221"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Tasavvur qil: xitoy tilini o‘rganmoqchisan, lekin tartib yo‘q — nimadan boshlash noaniq, ierogliflar esdan chiqadi va ovoz chiqarib gapirish qo‘rqinchli.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Yangi o‘rganuvchining 3 muammosi",
+        "action": "Panda tartibsizlik, unutilgan ierogliflar va ovoz chiqarib gapirish qo‘rquvi bilan duch keladi.",
+        "continuityKey": "hskai-what-is-it",
+        "cueText": "tartib yo‘q",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Noaniq yo‘l, chalg‘igan ierogliflar va to‘silgan nutq belgisi."
+      }
+    },
+    {
+      "id": "courses",
+      "role": "product-demo",
+      "narration": "HSK AI bu muammolarni bitta ilovada hal qiladi: o‘zbek tilida HSK darsliklari asosida noldan bosqichma-bosqich kurs — birinchi 你好 so‘zidan ishonchli iboralargacha.",
+      "claimIds": [
+        "structured-hsk"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Haqiqiy o‘zbekcha HSK AI kursi ekrani",
+        "action": "hskai.app/uz sahifasidagi haqiqiy HSK 1 bosqichma-bosqich dars xaritasi va 1-dars · 你好 ekranini ko‘rsatish.",
+        "continuityKey": "hskai-what-is-it",
+        "cueText": "bosqichma-bosqich kurs",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/uz/hskai-home-20261227.png",
+        "screenImage": "promo-captures/uz/hskai-home-20261227.png",
+        "uiLanguage": "uz-UZ",
+        "sourceUiLanguage": "uz-UZ",
+        "crop": {
+          "x": 0,
+          "y": 980,
+          "width": 1170,
+          "height": 1552,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "tools",
+      "role": "product-demo",
+      "narration": "Ieroglifni unutsang — lug‘atdan pinyin orqali bir soniyada topasan. Suhbatda hayajonlanmaslik uchun esa AI Voice mikrofonida jonli nutqni mashq qilasan.",
+      "claimIds": [
+        "dictionary-and-voice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Haqiqiy o‘zbekcha lug‘at va AI Voice",
+        "action": "O‘zbekcha HSK 3.0 lug‘at qidiruvi va AI Voice mikrofoni ekranini ko‘rsatish.",
+        "continuityKey": "hskai-what-is-it",
+        "cueText": "lug‘atdan pinyin",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/uz/hsk-dictionary-search-20261221.png",
+        "screenImage": "promo-captures/uz/hsk-dictionary-search-20261221.png",
+        "uiLanguage": "uz-UZ",
+        "sourceUiLanguage": "uz-UZ",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1170,
+          "height": 1200,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Darslar, mashqlar va ovozli AI yordamchi — hammasi bitta joyda. Xitoy tilini tushunarli va tartibli tarzda HSK AI bilan o‘rgan!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "HSK AI yagona tizimi",
+        "action": "Dars, mashq va ovozli yordamchi birlashib progress va HSK AI brendiga olib chiqadi.",
+        "continuityKey": "hskai-what-is-it",
+        "cueText": "hammasi bitta joyda",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Uch asosiy imkoniyat belgisi, progress chizig‘i va HSK AI logotipi."
+      }
+    }
+  ],
+  "caption": "HSK AI nima? O‘zbek tilida HSK darsliklari asosida bosqichma-bosqich darslar, pinyinli tezkor lug‘at va AI Voice jonli nutq mashqi bitta ilovada. Yuklab olish: https://hskai.app/uz/download/",
+  "hashtags": [
+    "#HSKAI",
+    "#xitoytili",
+    "#HSK"
+  ],
+  "durationTargetSec": 28,
+  "localization": {
+    "language": "uz",
+    "sourcePromoId": "hskai-what-is-it-20270112",
+    "sourceHash": "6f8f38061e78b9a2fe10be97c9e2408ac6160f86dc076c7e8e12ced4bf469444",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}

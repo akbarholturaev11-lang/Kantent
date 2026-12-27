@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "hskai-what-is-it-20270112",
+  "language": "uz-UZ",
+  "lessonTextHash": "1f058c7c87518da8e58bebeb60e63831126e6b8e4e22bfd0e345d413c7215f0b",
+  "cover": {
+    "kicker": "Xitoy tili bo‘yicha yordamchi",
+    "title": "HSK AI NIMA O‘ZI?",
+    "hanzi": [
+      "你好"
+    ],
+    "mood": "warm",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/uz/hskai-home-20261227.png",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1170,
+        "height": 2532,
+        "sourceWidth": 1170
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "proud"
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Tasavvur qil",
+        "mood": "dark",
+        "headline": "Xitoy tilini o‘rganmoqchisan?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "question",
+          "glyph": "?",
+          "tone": "gold"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "tartib yo‘q",
+        "mood": "red",
+        "headline": "Nimadan boshlash noaniqmi?",
+        "highlight": "?",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "route",
+          "from": {
+            "icon": "question",
+            "label": "Nol"
+          },
+          "to": {
+            "icon": "school",
+            "label": "HSK"
+          },
+          "reverse": true,
+          "traveller": "panda"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "ierogliflar",
+        "mood": "night",
+        "headline": "Ierogliflar esdan chiqyapti",
+        "highlight": "?",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "你",
+            "好",
+            "?",
+            "?"
+          ],
+          "state": "confused"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "ovoz chiqarib",
+        "mood": "red",
+        "headline": "Ovoz chiqarib gapirish qo‘rqinchli!",
+        "highlight": "!",
+        "highlightTone": "bad",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "speech",
+          "state": "crossed",
+          "label": "Gapirish qiyin"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "wrong"
+        },
+        "sfx": "impact"
+      }
+    ],
+    "courses": [
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "HSK AI — hammasi bitta ilovada",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "logo": true,
+          "screen": "promo-captures/uz/hskai-home-20261227.png",
+          "cropY": 0,
+          "width": 470
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "o‘zbek tilida",
+        "mood": "sky",
+        "headline": "Noldan o‘zbek tilida o‘rgan",
+        "highlight": "HSK",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/uz/hskai-home-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 1050,
+            "width": 1170,
+            "height": 1482,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 185,
+            "y": 1520,
+            "width": 800,
+            "height": 340
+          },
+          "marked": true
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "darsliklari",
+        "mood": "blue",
+        "headline": "HSK darsliklari asosida kurs",
+        "highlight": "HSK",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "book",
+          "state": "ok",
+          "label": "HSK 1–4 · 3.0"
+        },
+        "steps": [
+          {
+            "cue": "bosqichma-bosqich",
+            "set": {
+              "label": "Noldan bosqichma-bosqich"
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "你好",
+        "mood": "green",
+        "headline": "Birinchi so‘zdan ishonchli nutqgacha",
+        "highlight": "你好",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "hanzi",
+          "text": "你好",
+          "pinyin": "nǐ hǎo",
+          "meaning": "Salom · 1-dars",
+          "state": "correct",
+          "accent": "good",
+          "objects": [
+            "check"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ],
+    "tools": [
+      {
+        "cue": "unutsang",
+        "mood": "dark",
+        "headline": "Ieroglif esingdan chiqdimi?",
+        "highlight": "?",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "book",
+          "chars": [
+            "谢",
+            "谢",
+            "✓"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "lug‘atdan",
+        "mood": "green",
+        "headline": "Pinyin bilan 1 soniyada top!",
+        "highlight": "谢谢",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/uz/hsk-dictionary-search-20261221.png",
+          "crop": {
+            "x": 0,
+            "y": 0,
+            "width": 1170,
+            "height": 1180,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 36,
+            "y": 455,
+            "width": 1098,
+            "height": 245
+          },
+          "marked": true
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Suhbatda",
+        "mood": "night",
+        "headline": "Suhbatda hayajonlanmaslik uchun",
+        "highlight": "AI Voice",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/uz/voice-v8-food-20261221.png",
+          "crop": {
+            "x": 0,
+            "y": 1150,
+            "width": 1170,
+            "height": 1382,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 845,
+            "y": 2365,
+            "width": 132,
+            "height": 132
+          },
+          "marked": true,
+          "pointer": true
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "AI Voice",
+        "mood": "blue",
+        "headline": "AI Voice da jonli nutq mashqi!",
+        "highlight": "AI Voice",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "audio",
+          "label": "AI Voice · Mashq",
+          "icon": "ear",
+          "playing": true,
+          "cursor": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Darslar",
+        "mood": "sky",
+        "headline": "Dars, mashq va AI yordamchi",
+        "highlight": "AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "icons",
+          "items": [
+            {
+              "icon": "school",
+              "label": "HSK 1–4"
+            },
+            {
+              "icon": "book",
+              "label": "Lug‘at"
+            },
+            {
+              "icon": "ear",
+              "label": "AI Voice"
+            }
+          ],
+          "count": 1
+        },
+        "steps": [
+          {
+            "cue": "mashqlar",
+            "set": {
+              "count": 2
+            },
+            "sfx": "pop"
+          },
+          {
+            "cue": "yordamchi",
+            "set": {
+              "count": 3
+            },
+            "sfx": "chime"
+          }
+        ],
+        "sfx": "pop"
+      },
+      {
+        "cue": "tushunarli",
+        "mood": "green",
+        "headline": "Tartibli va tushunarli tizim",
+        "highlight": "HSK",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "HSK 1 → HSK 4",
+          "value": 100,
+          "items": [
+            "你",
+            "好",
+            "谢"
+          ],
+          "run": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "HSK AI bilan o‘rgan!",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "你好",
+            "HSK"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "events": [
+        {
+          "cue": "Kommentga",
+          "mood": "dark",
+          "headline": "Kommentga HSK deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "HSK AI havolasi"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "tashlab",
+          "mood": "brand",
+          "headline": "Havolani darhol yuboraman",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "你好",
+              "HSK"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

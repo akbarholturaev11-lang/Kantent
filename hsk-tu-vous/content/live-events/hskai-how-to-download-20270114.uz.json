@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "episodeId": "hskai-how-to-download-20270114",
+  "language": "uz-UZ",
+  "lessonTextHash": "589d22a647995e714d9812cf00e4e73df85b87ae9105197d16d78e40d1582bee",
+  "cover": {
+    "kicker": "Android · iPhone · Mac · Windows",
+    "title": "HSK AI QANDAY YUKLANADI?",
+    "hanzi": [
+      "hskai.app"
+    ],
+    "mood": "blue",
+    "stage": {
+      "type": "screen",
+      "image": "promo-captures/uz/hskai-download-android-20261227.png",
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "width": 1170,
+        "height": 2200,
+        "sourceWidth": 1170
+      }
+    },
+    "cast": {
+      "id": "panda",
+      "mood": "talk"
+    }
+  },
+  "scenes": {
+    "opening": [
+      {
+        "cue": "Tasavvur qil",
+        "mood": "dark",
+        "headline": "HSK AI ni qayerdan yuklaymiz?",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "question",
+          "glyph": "?",
+          "tone": "gold"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "loading"
+        },
+        "sfx": "swish"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "blue",
+        "headline": "Rasmiy HSK AI ilovasi",
+        "highlight": "HSK AI",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "phone",
+          "logo": true,
+          "screen": "promo-captures/uz/hskai-home-20261227.png",
+          "cropY": 0,
+          "width": 470
+        },
+        "steps": [
+          {
+            "cue": "rasmiy",
+            "set": {
+              "logo": false,
+              "cropY": 240
+            },
+            "sfx": "pop"
+          }
+        ],
+        "cast": {
+          "id": "panda",
+          "mood": "talk"
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "telefon",
+        "mood": "sky",
+        "headline": "Telefon va kompyuter uchun!",
+        "highlight": "!",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "phone",
+          "state": "ok",
+          "label": "Android · iOS · Mac · Win"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "android": [
+      {
+        "cue": "HSK AI",
+        "mood": "warm",
+        "headline": "hskai.app/uz/download ni och",
+        "highlight": "hskai.app",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/uz/hskai-download-android-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 0,
+            "width": 1170,
+            "height": 1180,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 36,
+            "y": 857,
+            "width": 537,
+            "height": 270
+          },
+          "marked": false
+        },
+        "steps": [
+          {
+            "cue": "qurilmangni",
+            "set": {
+              "marked": true
+            },
+            "sfx": "click"
+          }
+        ],
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "Android",
+        "mood": "blue",
+        "headline": "Android → APK yuklab olish ↓",
+        "highlight": "APK",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/uz/hskai-download-android-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 1150,
+            "width": 1170,
+            "height": 1020,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 261,
+            "y": 1637,
+            "width": 648,
+            "height": 174
+          },
+          "marked": true,
+          "pointer": true
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "faylni och",
+        "mood": "sky",
+        "headline": "Faylni och va soniyada o‘rnat!",
+        "highlight": "!",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/uz/hskai-download-steps-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 420,
+            "width": 1170,
+            "height": 960,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 24,
+            "y": 920,
+            "width": 1122,
+            "height": 320
+          },
+          "marked": true
+        },
+        "sfx": "chime"
+      }
+    ],
+    "iphone": [
+      {
+        "cue": "Ayfon",
+        "mood": "dark",
+        "headline": "iPhone → HSK AI PWA’ni ochish",
+        "highlight": "PWA",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/uz/hskai-download-ios-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 480,
+            "width": 1170,
+            "height": 1560,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 230,
+            "y": 1410,
+            "width": 710,
+            "height": 180
+          },
+          "marked": true,
+          "pointer": true
+        },
+        "sfx": "click"
+      },
+      {
+        "cue": "bosh ekranga",
+        "mood": "green",
+        "headline": "Safari → Bosh ekranga qo‘sh ✓",
+        "highlight": "Safari",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/uz/hskai-download-all-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 960,
+            "width": 1170,
+            "height": 550,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 36,
+            "y": 1005,
+            "width": 1098,
+            "height": 430
+          },
+          "marked": true
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "Shu sahifa",
+        "mood": "blue",
+        "headline": "Barcha yuklamalar bitta sahifada",
+        "highlight": "Mac",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/uz/hskai-download-all-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 1520,
+            "width": 1170,
+            "height": 1012,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 85,
+            "y": 1975,
+            "width": 1000,
+            "height": 345
+          },
+          "marked": true
+        },
+        "sfx": "whoosh"
+      },
+      {
+        "cue": "kompyuter",
+        "mood": "sky",
+        "headline": "Mac va Windows uchun ham bor!",
+        "highlight": "Windows",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "object",
+          "kind": "laptop",
+          "state": "ok",
+          "label": "macOS · Windows 1.4.2"
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "pop"
+      }
+    ],
+    "resolve": [
+      {
+        "cue": "Google",
+        "mood": "sky",
+        "headline": "Kirish: Google, Apple, Telegram",
+        "highlight": "Google",
+        "highlightTone": "gold",
+        "caption": false,
+        "stage": {
+          "type": "screen",
+          "image": "promo-captures/uz/hskai-download-steps-20261227.png",
+          "crop": {
+            "x": 0,
+            "y": 1360,
+            "width": 1170,
+            "height": 580,
+            "sourceWidth": 1170
+          },
+          "ring": {
+            "x": 24,
+            "y": 1420,
+            "width": 1122,
+            "height": 420
+          },
+          "marked": true
+        },
+        "sfx": "pop"
+      },
+      {
+        "cue": "natijang",
+        "mood": "green",
+        "headline": "Barcha natijang saqlanadi ✓",
+        "highlight": "✓",
+        "highlightTone": "good",
+        "caption": false,
+        "stage": {
+          "type": "progress",
+          "label": "Sinxronizatsiya",
+          "value": 100,
+          "items": [
+            "iOS",
+            "APK",
+            "PC"
+          ],
+          "run": true
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "proud"
+        },
+        "sfx": "chime"
+      },
+      {
+        "cue": "HSK AI",
+        "mood": "brand",
+        "headline": "O‘rnat va darsni bugun boshla!",
+        "highlight": "HSK AI",
+        "highlightTone": "brand",
+        "caption": false,
+        "stage": {
+          "type": "logo",
+          "tiles": [
+            "HSK",
+            "AI"
+          ]
+        },
+        "cast": {
+          "id": "panda",
+          "mood": "celebrate"
+        },
+        "sfx": "chime"
+      }
+    ]
+  },
+  "cta": [
+    {
+      "copy": "Kommentga «HSK» deb yoz — havolani tashlab beraman.",
+      "events": [
+        {
+          "cue": "Kommentga",
+          "mood": "dark",
+          "headline": "Kommentga HSK deb yoz",
+          "highlight": "HSK",
+          "highlightTone": "gold",
+          "caption": false,
+          "stage": {
+            "type": "chat",
+            "messages": [
+              {
+                "side": "right",
+                "cast": "panda",
+                "mood": "talk",
+                "text": "HSK",
+                "sub": "HSK AI havolasi"
+              }
+            ],
+            "count": 1
+          },
+          "sfx": "click"
+        },
+        {
+          "cue": "tashlab",
+          "mood": "brand",
+          "headline": "Havolani darhol yuboraman",
+          "highlight": "HSK",
+          "highlightTone": "brand",
+          "caption": false,
+          "stage": {
+            "type": "logo",
+            "tiles": [
+              "AI",
+              "HSK"
+            ]
+          },
+          "cast": {
+            "id": "panda",
+            "mood": "celebrate"
+          },
+          "sfx": "chime"
+        }
+      ]
+    }
+  ]
+}

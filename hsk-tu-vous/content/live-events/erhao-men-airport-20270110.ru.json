@@ -53,8 +53,17 @@
               "sub": "Налево или направо?!"
             }
           ],
-          "count": 1
+          "count": 0
         },
+        "steps": [
+          {
+            "cue": "водитель",
+            "set": {
+              "count": 1
+            },
+            "sfx": "pop"
+          }
+        ],
         "sfx": "whoosh"
       },
       {
@@ -133,6 +142,15 @@
             "ticket"
           ]
         },
+        "steps": [
+          {
+            "cue": "Вход",
+            "set": {
+              "accent": "gold"
+            },
+            "sfx": "pop"
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "proud"

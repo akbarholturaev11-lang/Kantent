@@ -143,6 +143,15 @@
             "hot"
           ]
         },
+        "steps": [
+          {
+            "cue": "kosa",
+            "set": {
+              "state": "correct"
+            },
+            "sfx": "pop"
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "talk"
@@ -150,9 +159,9 @@
         "sfx": "chime"
       },
       {
-        "cue": "hayajon bosadi",
+        "cue": "oldindan",
         "mood": "red",
-        "headline": "Mashqsiz kassada hayajon bosadi",
+        "headline": "Mashqsiz kassada hayajon bosadi!",
         "highlight": "!",
         "highlightTone": "bad",
         "caption": false,
@@ -162,6 +171,15 @@
           "state": "spilled",
           "label": "Hayajon!"
         },
+        "steps": [
+          {
+            "cue": "hayajon bosadi",
+            "set": {
+              "label": "Kassada hayajon!"
+            },
+            "sfx": "impact"
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "wrong"
@@ -285,12 +303,21 @@
               "sub": "Ishonchli buyurtma ✓"
             }
           ],
-          "count": 1
+          "count": 0
         },
+        "steps": [
+          {
+            "cue": "我要一碗牛肉面",
+            "set": {
+              "count": 1
+            },
+            "sfx": "chime"
+          }
+        ],
         "sfx": "chime"
       },
       {
-        "cue": "HSK AI",
+        "cue": "Jonli",
         "mood": "brand",
         "headline": "Jonli suhbatlar HSK AI da",
         "highlight": "HSK AI",

@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "id": "hskai-what-is-it-20270112",
+  "kind": "advertisement",
+  "status": "draft",
+  "title": "HSK AI чӣ аст ва кадом мушкилотро ҳал мекунад?",
+  "language": "tg",
+  "languageCode": "tg-TJ",
+  "styleId": "minimal-story-v1",
+  "formatId": "life-friction-demo",
+  "benefit": "HSK AI дарси қадам ба қадам аз рӯи китобҳои HSK ба забони тоҷикӣ, луғати зуд бо пинйин ва машқи овозии AI Voice-ро дар як барнома ҷамъ мекунад.",
+  "situation": {
+    "setting": "Омӯзиши мустақилонаи забони чинӣ дар хона",
+    "learnerGoal": "Бо тартиб аз сифр забони чиниро омӯхтан, иероглифҳоро ёд гирифтан ва бе тарс гап задан",
+    "friction": "Бетартибӣ дар дарсҳо, зуд фаромӯш шудани иероглифҳо ва тарс аз гуфтугӯи зинда"
+  },
+  "storyType": "illustrative",
+  "storyDisclosure": "Тасаввур кун",
+  "evidence": [
+    {
+      "id": "home-ru-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hskai-home-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina (1170x2532) official hskai.app/ru/ capture showing step-by-step HSK textbook lessons in Russian and HSK 1 lesson 1 (你好)."
+    },
+    {
+      "id": "home-tg-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hskai-home-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina (1170x2532) official hskai.app/tj/ capture showing step-by-step HSK textbook lessons in Tajik and HSK 1 lesson 1 (你好)."
+    },
+    {
+      "id": "home-uz-20261227",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hskai-home-20261227.png",
+      "checkedAt": "2026-12-27",
+      "supports": "Genuine 3x Retina (1170x2532) official hskai.app/uz/ capture showing step-by-step HSK textbook lessons in Uzbek and HSK 1 lesson 1 (你好)."
+    },
+    {
+      "id": "dict-ru-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Russian HSK 3.0 dictionary pinyin search result (xiexie -> 谢谢 xièxie)."
+    },
+    {
+      "id": "dict-tg-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Tajik HSK 3.0 dictionary pinyin search result (xiexie -> 谢谢 xièxie)."
+    },
+    {
+      "id": "dict-uz-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/hsk-dictionary-search-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Uzbek HSK 3.0 dictionary pinyin search result (xiexie -> 谢谢 xièxie)."
+    },
+    {
+      "id": "voice-ru-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/ru/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Russian AI Voice V8 microphone speaking practice screen."
+    },
+    {
+      "id": "voice-tg-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/tg/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Tajik AI Voice V8 microphone speaking practice screen."
+    },
+    {
+      "id": "voice-uz-20261221",
+      "kind": "product-source",
+      "sourcePath": "public/promo-captures/uz/voice-v8-food-20261221.png",
+      "checkedAt": "2026-12-21",
+      "supports": "Genuine 3x Retina Uzbek AI Voice V8 microphone speaking practice screen."
+    }
+  ],
+  "claims": [
+    {
+      "id": "structured-hsk",
+      "text": "HSK AI ин мушкилотро дар як барнома ҳал мекунад: дарси қадам ба қадам аз рӯи китобҳои HSK ба забони тоҷикӣ — аз калимаи аввали 你好 то ибораҳои боваринок.",
+      "evidenceIds": [
+        "home-ru-20261227",
+        "home-tg-20261227",
+        "home-uz-20261227"
+      ]
+    },
+    {
+      "id": "dictionary-and-voice",
+      "text": "Иероглифро фаромӯш кардӣ — бо пинйин дар як сония аз луғат меёбӣ. Барои бе ҳаяҷон гап задан бошад, бо микрофони AI Voice суҳбати зинда машқ мекунӣ.",
+      "evidenceIds": [
+        "dict-ru-20261221",
+        "dict-tg-20261221",
+        "dict-uz-20261221",
+        "voice-ru-20261221",
+        "voice-tg-20261221",
+        "voice-uz-20261221"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "role": "situation",
+      "narration": "Тасаввур кун: забони чинӣ омӯхтан мехоҳӣ, аммо бетартибӣ аст — аз куҷо сар кардан номаълум, иероглифҳо аз ёд мераванд ва бо садо гуфтан метарсӣ.",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Се мушкили навомӯз",
+        "action": "Панда бо бетартибии омӯзиш, иероглифҳои фаромӯшшуда ва тарси сухан рӯ ба рӯ мешавад.",
+        "continuityKey": "hskai-what-is-it",
+        "cueText": "аммо бетартибӣ",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Панда дар назди роҳи норавшан, китоби печида ва сухани хатзада."
+      }
+    },
+    {
+      "id": "courses",
+      "role": "product-demo",
+      "narration": "HSK AI ин мушкилотро дар як барнома ҳал мекунад: дарси қадам ба қадам аз рӯи китобҳои HSK ба забони тоҷикӣ — аз калимаи аввали 你好 то ибораҳои боваринок.",
+      "claimIds": [
+        "structured-hsk"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Экрани расмии тоҷикии HSK AI",
+        "action": "Нишон додани экрани воқеии тоҷикии hskai.app/tj бо харитаи дарсҳои HSK 1 ва Дарси 1 · 你好.",
+        "continuityKey": "hskai-what-is-it",
+        "cueText": "қадам ба қадам",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/tg/hskai-home-20261227.png",
+        "screenImage": "promo-captures/tg/hskai-home-20261227.png",
+        "uiLanguage": "tg-TJ",
+        "sourceUiLanguage": "tg-TJ",
+        "crop": {
+          "x": 0,
+          "y": 980,
+          "width": 1170,
+          "height": 1552,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "tools",
+      "role": "product-demo",
+      "narration": "Иероглифро фаромӯш кардӣ — бо пинйин дар як сония аз луғат меёбӣ. Барои бе ҳаяҷон гап задан бошад, бо микрофони AI Voice суҳбати зинда машқ мекунӣ.",
+      "claimIds": [
+        "dictionary-and-voice"
+      ],
+      "visual": {
+        "type": "product-capture",
+        "focalSubject": "Луғати тоҷикии HSK 3.0 ва AI Voice",
+        "action": "Нишон додани экрани воқеии луғат ва экрани AI Voice бо микрофон.",
+        "continuityKey": "hskai-what-is-it",
+        "cueText": "аз луғат меёбӣ",
+        "backgroundToken": "foreground",
+        "provenance": "genuine-product-capture",
+        "assetPath": "public/promo-captures/tg/hsk-dictionary-search-20261221.png",
+        "screenImage": "promo-captures/tg/hsk-dictionary-search-20261221.png",
+        "uiLanguage": "tg-TJ",
+        "sourceUiLanguage": "tg-TJ",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1170,
+          "height": 1200,
+          "sourceWidth": 1170,
+          "sourceHeight": 2532
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "role": "resolution",
+      "narration": "Дарсҳо, машқ ва ёрдамчии овозии AI — ҳама дар як ҷо. Забони чиниро фаҳмо ва бе бетартибӣ бо HSK AI омӯз!",
+      "visual": {
+        "type": "illustration",
+        "focalSubject": "Низоми омӯзиши HSK AI",
+        "action": "Се бахши асосии омӯзиш ҷамъ шуда пешрафт ва нишони HSK AI-ро нишон медиҳанд.",
+        "continuityKey": "hskai-what-is-it",
+        "cueText": "ҳама дар як ҷо",
+        "backgroundToken": "foreground",
+        "drawingBrief": "Нишонаҳои дарс, машқ ва овоз, хати пешрафт ва логотипи HSK AI."
+      }
+    }
+  ],
+  "caption": "HSK AI чӣ аст? Дарсҳои қадам ба қадам аз рӯи китобҳои HSK ба тоҷикӣ, луғати зуд бо пинйин ва машқи суҳбати AI Voice дар як барнома. Боргирӣ: https://hskai.app/tj/download/",
+  "hashtags": [
+    "#HSKAI",
+    "#забоничинӣ",
+    "#HSK"
+  ],
+  "durationTargetSec": 28,
+  "localization": {
+    "language": "tg",
+    "sourcePromoId": "hskai-what-is-it-20270112",
+    "sourceHash": "6f8f38061e78b9a2fe10be97c9e2408ac6160f86dc076c7e8e12ced4bf469444",
+    "authoredOn": "2026-12-27",
+    "status": "draft"
+  }
+}
