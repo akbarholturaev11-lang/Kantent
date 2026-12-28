@@ -162,3 +162,34 @@ export async function servePublicationMedia(request,env){
   return new Response(range?body:checkedByteStream(body,{sha256:row.media_sha,bytes:row.media_bytes}),{status:range?206:200,headers});
  }catch{return response()}
 }
+
+// New connected-provider result: caller selects an actual post ID, but only
+// authentic provider GET containing the exact previously issued media URL
+// can establish a new initial receipt. Provider-rehosted URL without exact
+// source evidence is a reconciliation HOLD, never an inferred media match.
+export async function loadConnectedPublicationHandoff(env,{identity,folder,approvalRef,destinationRef,language,target,approval,exported,videoRef,postId}){
+ if(!H(identity?.jobDigest)||identity.ownerId!=='kantent_owner'||identity.scope!=='kantent.manage'||!account(postId)||target.accountId===undefined||
+ !H(videoRef.sha256)||exported.videoSha256!==videoRef.sha256||destinationRef.sha256!==env.KANTENT_ZERNIO_DESTINATIONS_SHA256||
+ env.KANTENT_PUBLICATION_MEDIA_ENABLED!=='1')fail();
+ const targetDigest=await hash({target,scheduledFor:publicationScheduledFor(approval.publicationIntent,target.platform)??null,mode:approval.publicationIntent.mode});
+ const rows=await p(env.JOBS,`SELECT token_sha,approval_path,approval_sha,created_ms FROM kantent_publication_media_capabilities
+ WHERE owner=? AND epoch=? AND source_revision=? AND destination_sha=? AND language=? AND platform=? AND account_id=? AND role='video' AND media_path=? AND media_sha=? AND media_bytes=? AND target_digest=?`,
+ identity.ownerId,identity.epoch,identity.sourceRevision,destinationRef.sha256,language,target.platform,target.accountId,videoRef.path,videoRef.sha256,videoRef.bytes,targetDigest).all();
+ const m=(await currentManifest(env,identity.ownerId,identity.sourceRevision)).value,valid=new Set();
+ for(const r of rows.results??[]){
+  // Main approval or canonical per-platform archived approval is allowed
+  // only if fully identical to the current selected approved target/asset.
+  if(!r.approval_path.startsWith(folder+'/')||find(m,r.approval_path)?.sha256!==r.approval_sha||r.created_ms<Date.parse(approval.approvedAt))continue;
+  const candidate=await snapshotJson(env,m,find(m,r.approval_path)),match=candidate.publicationIntent?.platforms?.find(t=>t.platform===target.platform&&t.accountId===target.accountId);
+  if(candidate.episodeId===approval.episodeId&&candidate.approvedAt===approval.approvedAt&&candidate.platformPackages?.[target.platform]?.videoSha256===videoRef.sha256&&JSON.stringify(match)===JSON.stringify(target)&&H(r.token_sha))valid.add(r.token_sha);
+ }
+ if(!valid.size)fail();
+ const version=env.ZERNIO_API_VERSION??'v1';if(!['v1','v2'].includes(version))fail();
+ return{version,verifySourceMedia:async post=>{
+  const videos=post?.mediaItems?.filter(m=>m.type==='video');
+  if(!Array.isArray(videos)||videos.length!==1||post.mediaItems.length!==1||typeof videos[0].url!=='string')return false;
+  let url;try{url=new URL(videos[0].url)}catch{return false}
+  if(url.origin!==ORIGIN||!url.pathname.startsWith(PREFIX)||url.search||url.hash||!T(url.pathname.slice(PREFIX.length)))return false;
+  return valid.has(await shaToken(url.pathname.slice(PREFIX.length)));
+ }};
+}

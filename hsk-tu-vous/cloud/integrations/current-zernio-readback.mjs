@@ -53,7 +53,7 @@ function refReader(manifest,loadBlob,guard){
   }
  };
 }
-export async function readCurrentPublicationCandidate({job,manifest,fence,loadBlob,guard,destinationsSha256}){
+export async function readCurrentPublicationCandidate({job,manifest,fence,loadBlob,guard,destinationsSha256,loadConnectedHandoff}){
  const identity=await currentZernioIdentity({job,manifest,fence});
  const assertGuard=async()=>{if(typeof guard!=='function'||await guard(identity)!==true)fail()};
  await assertGuard();
@@ -62,7 +62,8 @@ export async function readCurrentPublicationCandidate({job,manifest,fence,loadBl
  const cal=await refs.json('content/calendar.json'),items=cal?.items?.filter(x=>x?.date===job.args.date);
  if(!Array.isArray(items)||items.length!==1||!ID(items[0].id))fail();
  const id=items[0].id,folder=refs.has('content/promos/'+id+'.json')?'review/promos/'+id+'/'+lang:'review/'+id+(lang==='ru'?'':'/'+lang);
- const [status,episode,approval,prior]=await Promise.all(['status','episode','approval','publications'].map(n=>refs.json(folder+'/'+n+'.json')));
+ const [status,episode,approval]=await Promise.all(['status','episode','approval'].map(n=>refs.json(folder+'/'+n+'.json')));
+ const prior=refs.has(folder+'/publications.json')?await refs.json(folder+'/publications.json'):{schemaVersion:1,episodeId:id,records:[]};
  if(episode.id!==id||episode.languageCode!==({ru:'ru-RU',tg:'tg-TJ',uz:'uz-UZ'})[lang]||approval.episodeId!==id||
   prior.schemaVersion!==1||prior.episodeId!==id||!Array.isArray(prior.records)||!prior.records.every(x=>Array.isArray(x.platforms))||
   !H(status.contentHash)||status.contentHash!==approval.contentHash||approval.state!=='approved-for-zernio-publishing'||
@@ -86,12 +87,23 @@ export async function readCurrentPublicationCandidate({job,manifest,fence,loadBl
   const legacy=s.platform==='instagram'?folder:folder+'/'+s.platform,shared=exported.sharedMediaOwner==='instagram';
   if(exported.sharedMediaOwner!==undefined&&!shared)fail();
   const media=shared?folder+'/instagram':legacy,postDir=shared?folder+'/'+s.platform:legacy;
-  refs.require(media+'/video.mp4',exported.videoSha256);
+  const videoRef=refs.require(media+'/video.mp4',exported.videoSha256);
   refs.require(media+'/captions.srt',exported.captionsSha256);
   const postRef=refs.require(postDir+'/post.md',exported.postSha256);
   if(exported.coverSha256!==undefined)refs.require(media+'/cover.jpg',exported.coverSha256);
   // Match actual prior verified result associated with this exact approval/media.
   const matches=prior.records.flatMap(r=>r.platforms.map(row=>({r,row}))).filter(({row})=>row.platform===s.platform&&row.accountId===s.accountId);
+  if(!matches.length){
+   // A new connected connector creation is not trusted because the caller
+   // presents an ID. Only an actually issued private media capability plus
+   // a real provider GET of that exact source URL can establish this result.
+   if(!s.postId||typeof loadConnectedHandoff!=='function')fail();
+   const h=await loadConnectedHandoff({identity,folder,approvalRef:refs.require(folder+'/approval.json'),destinationRef:mapRef,language:lang,target,approval,exported,videoRef,postId:s.postId});
+   if(!h||!['v1','v2'].includes(h.version)||typeof h.verifySourceMedia!=='function')fail();
+   expected.push({language:lang,version:h.version,target,approved:{mode:intent.mode,approvedAt:approval.approvedAt,scheduledFor:intent.scheduledFor},exported,
+    issued:{provenance:'verified-connected-media-handoff',postId:s.postId,platform:s.platform,accountId:s.accountId,videoSha256:exported.videoSha256,contentHash:exported.contentHash,approvalConfirmed:true,approvedCaptionSha256:await hashText(target.caption),verifySourceMedia:h.verifySourceMedia}});
+   continue;
+  }
   if(matches.length!==1)fail();
   const {r,row}=matches[0],postId=row.zernioPostId??row.postId,version=versions[row.resultVerifiedBy];
   if(r.contentHash!==approval.contentHash||row.contentHash!==exported.contentHash||row.videoSha256!==exported.videoSha256||
@@ -106,8 +118,8 @@ export async function readCurrentPublicationCandidate({job,manifest,fence,loadBl
  await assertGuard();
  return {identity,id,folder,lang,destinations,expected};
 }
-export async function prepareCurrentZernioReadback({job,manifest,fence,loadBlob,guard,destinationsSha256,env,fetcher=fetch,clock=Date.now}){
- const c=await readCurrentPublicationCandidate({job,manifest,fence,loadBlob,guard,destinationsSha256});
+export async function prepareCurrentZernioReadback({job,manifest,fence,loadBlob,guard,destinationsSha256,env,fetcher=fetch,clock=Date.now,loadConnectedHandoff}){
+ const c=await readCurrentPublicationCandidate({job,manifest,fence,loadBlob,guard,destinationsSha256,loadConnectedHandoff});
  const results=[];
  for(const expected of c.expected){
   const result=await verifyZernioPublicationReadback({authority:c.identity,guard,loadExpected:async()=>expected,clock,fetcher,

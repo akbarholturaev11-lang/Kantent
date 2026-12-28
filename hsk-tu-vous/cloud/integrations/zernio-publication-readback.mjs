@@ -31,7 +31,8 @@ export async function verifyZernioPublicationReadback({authority,loadExpected,re
     issued.videoSha256!==exported.videoSha256||!sha(issued.approvedCaptionSha256)||typeof target.caption!=='string'||issued.approvedCaptionSha256!==await hash(target.caption))fail();
   // Id is admitted only from an actual prior issued/provider record tied by
   // the loader to this approved snapshot, not a proposed MCP result.
-  if(!['provider-create-journal','verified-prior-receipt'].includes(issued.provenance))fail();
+  if(!['provider-create-journal','verified-prior-receipt','verified-connected-media-handoff'].includes(issued.provenance))fail();
+  if(issued.provenance==='verified-connected-media-handoff'&&typeof issued.verifySourceMedia!=='function')fail();
   if(issued.contentHash!==undefined&&issued.contentHash!==exported.contentHash)fail();
   const route=await resolveCredential({language,platform:target.platform,accountId:target.accountId});
   if(!route||route.accountId!==target.accountId||normalize(route.expectedUsername)!==normalize(target.accountName)||typeof route.secret!=='string'||!route.secret.trim())fail();
@@ -51,6 +52,7 @@ export async function verifyZernioPublicationReadback({authority,loadExpected,re
      (status==='published'&&(!time(publishedAt)||Date.parse(publishedAt)<Date.parse(approved.approvedAt)||Date.parse(publishedAt)>now)))fail();
   if(leg.platformPostId!=null&&(typeof leg.platformPostId!=='string'||leg.platformPostId.length<6||leg.platformPostId.length>100))fail();
   if(typeof post.content==='string'&&single&&await hash(post.content)!==issued.approvedCaptionSha256)fail();
+  if(issued.provenance==='verified-connected-media-handoff'&&(!single||typeof post.content!=='string'||await hash(post.content)!==issued.approvedCaptionSha256||await issued.verifySourceMedia(post,leg)!==true))fail();
   await assertGuard();
   return{platform:target.platform,accountId:target.accountId,accountName:target.accountName,postId:issued.postId,
     ...(leg.platformPostId?{platformPostId:leg.platformPostId}:{}),status,...(status==='published'?{publishedAt}:{}),
