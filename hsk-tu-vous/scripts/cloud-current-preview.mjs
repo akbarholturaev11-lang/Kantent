@@ -4,6 +4,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {PROJECT_ROOT,getEpisode,readStatus,readJson,reviewDir,requireCurrentCta,requireApprovedVoiceProfile,validateEpisode,narrationHash} from './lib.mjs';
 import {withLanguage,languageFromCode} from './language-context.mjs';
@@ -34,12 +35,13 @@ async function safeFile(p,root=PROJECT_ROOT){
  const abs=await fs.realpath(p),base=await fs.realpath(root);
  if(!abs.startsWith(base+path.sep)||abs!==path.resolve(p)||!(await fs.lstat(abs)).isFile())fail('preview-file-boundary');return abs;
 }
-export async function prepareCurrentPreview({id,language,releaseDigest,snapshotDigest,jobDigest,gitProof}){
+export async function prepareCurrentPreview({id,language,releaseDigest,snapshotDigest,jobDigest,releaseCommit,gitProof}){
  if(typeof id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)||!['ru','tg','uz'].includes(language)||![releaseDigest,snapshotDigest,jobDigest].every(H))fail('preview-identity');
  return withLanguage(language,async()=>{
   // This is a working-copy preview only: no already published/approved or
   // canonical package overwrite. Existing source proof may be attached by a
   // trusted verifier but absent proof is explicitly NOT Git-main freshness.
+  if(gitProof&&(gitProof.expected?.releaseDigest!==releaseDigest||gitProof.expected?.snapshotDigest!==snapshotDigest||!releaseCommit||gitProof.expected?.releaseCommit!==releaseCommit))fail('preview-git-proof-job-mismatch');
   const sourceProof=gitProof?requireVerifiedCloudPreviewSource(gitProof):null;
   assertActive(PROJECT_ROOT,language);assertNotPreviouslyPublished(id);
   const folder=reviewDir(id);assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:folder,id,language});
@@ -75,6 +77,10 @@ export async function prepareCurrentPreview({id,language,releaseDigest,snapshotD
   await renderSharedPlatformVideos({episodes:{instagram:variant},outputs:{instagram:video},workDir,semanticTimeline,cueTimeline,renderOptions:['--concurrency=2']});
   const frames=variant.endingPolicy==='no-cta'||expert?variant.scenes.reduce((sum,s)=>sum+s.durationFrames,0):sharedRenderRanges(variant).totalFrames;
   await verifyPlatformVideo(video,frames);
+  // ffprobe metadata alone cannot detect corrupt frame/audio content. Decode
+  // both streams end-to-end; no partial technical PASS or silent fallback.
+  const decoded=spawnSync('ffmpeg',['-v','error','-xerror','-i',video,'-map','0:v:0','-map','0:a:0','-f','null','-'],{encoding:'utf8',timeout:60000,maxBuffer:1024*1024});
+  if(decoded.error||decoded.status!==0||decoded.stderr?.trim())fail('preview-full-decode');
   const mix=checkMix(video,policy.proMotion.sound.maxTruePeakDbtp);
   if(!mix?.ok)fail('preview-audio-quality');
   if(await hashFile(audio)!==beforeVoice||await hashFile(file)!==beforeEpisode)fail('preview-protected-source-changed');
@@ -84,7 +90,7 @@ export async function prepareCurrentPreview({id,language,releaseDigest,snapshotD
    previewSha256:await hashFile(video),previewBytes:st.size,frames,durationSec:frames/30,
    variant:!expert&&sharedPrivateMessageProductionEnabled(lab,episode)?'internal-shared-base-not-final-instagram':'canonical-instagram-base',
    integratedLufs:mix.integratedLufs,truePeakDbtp:mix.truePeakDbtp,wallMs:Date.now()-started,
-   technicalVerdict:'PASS',visualVerdict:'HOLD',publicationAuthorized:false};
+   fullDecode:true,technicalVerdict:'PASS',visualVerdict:'HOLD',publicationAuthorized:false};
   const qaPath=path.join(resultDir,'qa.json');await fs.writeFile(qaPath,JSON.stringify(qa),{flag:'wx',mode:0o600});
   return {previewPath:video,qaPath,qa};
  });

@@ -103,7 +103,7 @@ export function requireVerifiedCloudPreviewSource({expected,verifyGitHubSource,n
   if(typeof verifyGitHubSource!=='function'||expected?.mode!=='private-preview'||!SHA.test(expected.releaseCommit??'')||
      !HEX.test(expected.releaseDigest??'')||!HEX.test(expected.snapshotDigest??''))throw Error('Cloud source verification requires a private release and snapshot.');
   const p=verifyGitHubSource(expected);
-  if(!p||p.kind!=='github-main-source-readback'||p.releaseCommit!==expected.releaseCommit||p.releaseDigest!==expected.releaseDigest||
+  if(!p||p.kind!=='github-main-source-readback'||p.releaseCommit!==expected.releaseCommit||p.releaseDigest!==expected.releaseDigest||p.snapshotDigest!==expected.snapshotDigest||
      p.remoteBranchSha!==expected.releaseCommit||!SHA.test(p.remoteMainSha??'')||p.mainAncestorVerified!==true||
      typeof p.branch!=='string'||!/^[a-z0-9][a-z0-9/_-]*$/i.test(p.branch)||p.branch.includes('..')||
      !Number.isSafeInteger(p.checkedAtMs)||p.checkedAtMs>now||now-p.checkedAtMs>300000)throw Error('Cloud GitHub source attestation is stale or does not match the exact release.');
