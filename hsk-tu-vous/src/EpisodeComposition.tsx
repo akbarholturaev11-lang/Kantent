@@ -40,6 +40,7 @@ import { NarrativeVisual, type VisualFocus } from "./NarrativeVisual";
 import { LiveEventTrack } from "./live-event/LiveEventTrack";
 import type { CompiledLiveEvents } from "../scripts/live-event-plan.mjs";
 import { liveEventActive } from "../scripts/live-event-plan.mjs";
+import { StudioSound, StudioTrack, type StudioPlan } from "./studio/StudioTrack";
 
 type LessonCard = {
   hanzi: string;
@@ -97,6 +98,8 @@ type EpisodeProps = {
   motionVersion?: 1 | 2 | 3;
   /** Compiled, cue-bound live event track (scripts/live-event-plan.mjs#compileLiveEvents). */
   liveEvents?: CompiledLiveEvents;
+  /** Staged story (scripts/studio/production.mjs), only when visual-system.json#studioStage is on. */
+  studioStage?: StudioPlan & { id: string; audioSha256: string };
   /** Per-frame narration loudness 0..1 measured from the imported voice (waveform events). */
   voiceEnvelope?: number[];
   cueTimeline?: CueTimeline;
@@ -1419,7 +1422,7 @@ const LessonSlide: React.FC<{
 
 const ProFinish: React.FC = () => <FilmFinish frame={useCurrentFrame()}/>;
 
-const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPlan, soundKitRenderPlan, motionVersion = 1, liveEvents, voiceEnvelope, captionSections: variantCaptionSections, semanticTimeline: legacySemanticTimeline }) => {
+const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPlan, soundKitRenderPlan, motionVersion = 1, liveEvents, studioStage, voiceEnvelope, captionSections: variantCaptionSections, semanticTimeline: legacySemanticTimeline }) => {
   const { durationInFrames } = useVideoConfig();
   if (motionVersion !== 1 && motionVersion !== 2 && motionVersion !== 3) throw Error("Unsupported professional motion version");
   const live = motionVersion === 3;
@@ -1432,6 +1435,10 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
       liveEvents.voiceTextHash !== cueTimeline.voiceTextHash ||
       (liveEvents.audioSha256 && liveEvents.audioSha256 !== (cueTimeline as {audioSha256?: string}).audioSha256)))
     throw Error("Live-event motion needs its compiled track bound to this episode's exact voice and cue timeline");
+  // A CTA-free variant opens at full length and is cut afterwards, so its own scenes set the length.
+  if (studioStage && (!live || studioStage.id !== episode.id || studioStage.frames !== episode.scenes.reduce((sum, scene) => sum + sceneFrames(scene), 0) ||
+      studioStage.audioSha256 !== (cueTimeline as {audioSha256?: string} | undefined)?.audioSha256))
+    throw Error("The staged story is not bound to this episode's exact voice and length");
   const proVersion: 1 | 2 = motionVersion === 2 ? 2 : 1;
   if (motionVersion === 2) assertProMotionV2Review(episode, cueTimeline, PRO, visualSystem.expertPresentation);
   else if (cueTimeline) assertCueTimelineMatches(episode, cueTimeline, FPS);
@@ -1500,17 +1507,18 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
 
   return (
     <AbsoluteFill>
-      {live && liveEvents && (
+      {studioStage && <><StudioTrack plan={studioStage} /><StudioSound plan={studioStage} /></>}
+      {live && liveEvents && !studioStage && (
         <Sequence durationInFrames={liveTrackFrames}>
           <LiveEventTrack plan={liveEvents} envelope={voiceEnvelope ?? []} />
         </Sequence>
       )}
-      {live && liveEvents?.sfx.map((effect) => (
+      {live && !studioStage && liveEvents?.sfx.map((effect) => (
         <Sequence key={"live-sfx-" + effect.frame + "-" + effect.id} from={effect.frame} durationInFrames={effect.durationFrames}>
           <Audio src={staticFile(effect.file)} volume={() => effect.volume}/>
         </Sequence>
       ))}
-      {timeline.filter(({ scene }) => !live || (scene.kind === "cta" && !liveCta)).map(({ scene, index, from, durationFrames }) => (
+      {timeline.filter(({ scene }) => !live || (scene.kind === "cta" && !liveCta && !studioStage)).map(({ scene, index, from, durationFrames }) => (
         <Sequence
           key={scene.id}
           from={from}

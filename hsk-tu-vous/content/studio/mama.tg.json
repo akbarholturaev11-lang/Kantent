@@ -1,0 +1,187 @@
+{
+  "direction": "hsk-ai",
+  "language": "tg",
+  "id": "ma-vs-mama-tones-20270104",
+  "canonicalSource": "213dcb781c2f973220048a82f26814680cb9607b111759e451c91257716f6336",
+  "scriptHash": "3602d4cc7e278d59eb5d0fad7358d12b08707abeade22b23f1386e54ace440d4",
+  "set": "stage",
+  "location": "street",
+  "cast": ["rabbit", "crane", "panda"],
+  "props": {
+    "m1": { "kind": "tone", "text": "妈", "sub": "модар", "contour": 1 },
+    "m3": { "kind": "tone", "text": "马", "sub": "асп", "contour": 3 },
+    "horse": { "kind": "horse" },
+    "hsk": { "kind": "card", "text": "HSK" },
+    "app": { "kind": "phone", "text": "HSK AI" }
+  },
+  "ideas": {
+    "mistake": {
+      "cause": "Панда модарашро дар кӯча мебинад",
+      "action": "Ба ҷои оҳанги якум оҳанги сеюмро мегӯяд",
+      "effect": "Ҳама аспро тасаввур карда механданд"
+    },
+    "why": {
+      "cause": "Ҳиҷо як аст, вале оҳанг дигар",
+      "action": "Турна ду кортро муқоиса мекунад",
+      "effect": "Аз хати оҳанг маъно маълум мешавад"
+    },
+    "check": {
+      "cause": "Модар назди даромадгоҳ истодааст",
+      "action": "Панда оҳанги дурустро интихоб мекунад",
+      "effect": "Модарро дуруст садо мекунад"
+    },
+    "close": {
+      "cause": "Ба тамошобин ссылка лозим аст",
+      "action": "Панда калимаро нишон медиҳад",
+      "effect": "Дар телефон HSK AI пайдо мешавад",
+      "cta": true
+    }
+  },
+  "shots": [
+    {
+      "cue": "Панда дар",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "rabbit": "wait", "crane": "wait", "panda": "enter" }
+    },
+    {
+      "cue": "модарро садо",
+      "angle": "close:panda",
+      "idea": "mistake",
+      "does": { "rabbit": "listen", "crane": "listen", "panda": "call" },
+      "voice": "panda",
+      "say": ["马！", "Mǎ!"]
+    },
+    {
+      "cue": "ҳама",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "rabbit": "laugh", "crane": "laugh", "panda": "freeze" },
+      "props": { "horse": "table:right" }
+    },
+    {
+      "cue": "Ба ҷойи",
+      "angle": "wide",
+      "idea": "why",
+      "does": { "rabbit": "rest", "crane": "point-up", "panda": "think" },
+      "props": { "horse": "none", "m1": "front" }
+    },
+    {
+      "cue": "ӯ бо",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "rabbit": "listen", "crane": "listen", "panda": "stuck" },
+      "props": { "m1": "none", "m3": "front" }
+    },
+    {
+      "cue": "асп",
+      "occurrence": 1,
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "rabbit": "laugh", "crane": "yes", "panda": "shrug" },
+      "props": { "m3": "none", "horse": "table:mid" }
+    },
+    {
+      "cue": "Дар забони",
+      "angle": "wide",
+      "idea": "why",
+      "does": { "rabbit": "listen", "crane": "point-up", "panda": "listen" },
+      "props": { "horse": "none", "m1": "front:left", "m3": "front:right" }
+    },
+    {
+      "cue": "пурра",
+      "angle": "wide",
+      "idea": "why",
+      "does": { "rabbit": "yes", "crane": "point-up", "panda": "understand" }
+    },
+    {
+      "cue": "Оҳанги ҳамвори",
+      "angle": "wide",
+      "idea": "why",
+      "does": { "rabbit": "listen", "crane": "listen", "panda": "point-up" },
+      "props": { "m1": "front", "m3": "none" }
+    },
+    {
+      "cue": "оҳанги пасти",
+      "angle": "wide",
+      "idea": "why",
+      "does": { "rabbit": "listen", "crane": "bow", "panda": "bow" },
+      "props": { "m1": "none", "m3": "front" }
+    },
+    {
+      "cue": "асп",
+      "occurrence": 2,
+      "angle": "wide",
+      "idea": "why",
+      "does": { "rabbit": "laugh", "crane": "yes", "panda": "shrug" },
+      "props": { "m3": "none", "horse": "table:left" }
+    },
+    {
+      "cue": "Санҷиши",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "rabbit": "wait", "crane": "listen", "panda": "wait" },
+      "props": { "horse": "none" }
+    },
+    {
+      "cue": "модарро дар",
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "rabbit": "wait", "crane": "wait", "panda": "call" }
+    },
+    {
+      "cue": "кадомашро",
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "rabbit": "wait", "crane": "wait", "panda": "think" },
+      "voice": "panda",
+      "think": "?"
+    },
+    {
+      "cue": "ҳамвори",
+      "occurrence": 2,
+      "angle": "wide",
+      "idea": "check",
+      "does": { "rabbit": "point-up", "crane": "listen", "panda": "listen" },
+      "props": { "m1": "front:left" }
+    },
+    {
+      "cue": "ё пасти",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "rabbit": "listen", "crane": "point-up", "panda": "listen" },
+      "props": { "m3": "front:right" }
+    },
+    {
+      "cue": "Албатта",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "rabbit": "cheer", "crane": "yes", "panda": "understand" },
+      "props": { "m1": "front", "m3": "none" }
+    },
+    {
+      "cue": "妈",
+      "occurrence": 4,
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "rabbit": "listen", "crane": "listen", "panda": "call" },
+      "voice": "panda",
+      "props": { "m1": "none" },
+      "say": ["妈！", "Mā!"]
+    },
+    {
+      "cue": "Дар комментария",
+      "angle": "close:panda",
+      "idea": "close",
+      "does": { "rabbit": "yes", "crane": "yes", "panda": "show" },
+      "props": { "hsk": "panda" }
+    },
+    {
+      "cue": "ссылкаро",
+      "angle": "prop:app",
+      "idea": "close",
+      "does": { "rabbit": "cheer", "crane": "yes", "panda": "show" },
+      "props": { "hsk": "none", "app": "panda" }
+    }
+  ]
+}

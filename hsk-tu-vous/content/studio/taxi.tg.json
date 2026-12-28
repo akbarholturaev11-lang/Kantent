@@ -1,0 +1,169 @@
+{
+  "direction": "hsk-ai",
+  "language": "tg",
+  "id": "qu-jichang-taxi-20270109",
+  "canonicalSource": "1a561311772938a3d15741ffd236193a7d941b7c61e7b72484cf7e59469f16a9",
+  "scriptHash": "6a613f12057900c017039c2431bffefface284f566e83bb6c857be0b2e05c14b",
+  "set": "stage",
+  "location": "taxi",
+  "cast": ["panda", "rabbit"],
+  "props": {
+    "pass": { "kind": "pass", "text": "CZ" },
+    "timer": { "kind": "timer", "text": "40" },
+    "phone": { "kind": "phone", "text": "1%" },
+    "dead": { "kind": "phone", "off": true }
+  },
+  "ideas": {
+    "rush": {
+      "cause": "То парвоз чил дақиқа мондааст",
+      "action": "Панда ба такси медарояду суроғаро мегӯяд",
+      "effect": "Ронанда розӣ шуда, ба роҳ мебарояд"
+    },
+    "gate": {
+      "cause": "Ронанда рақами даромадгоҳро намедонад",
+      "action": "Ба Панда нигоҳ карда мепурсад",
+      "effect": "Панда китф дарҳам мекашад"
+    },
+    "phone": {
+      "cause": "Рақам дар чиптаи телефон аст",
+      "action": "Панда телефонро ба даст мегирад",
+      "effect": "Батарея тамом шуда, экран хомӯш мешавад"
+    },
+    "open": {
+      "cause": "Чорроҳа наздик аст",
+      "action": "Ронанда ҷавоб мепояд",
+      "effect": "Савол барои қисми дигар мемонад"
+    }
+  },
+  "shots": [
+    {
+      "cue": "Панда бо",
+      "angle": "wide",
+      "idea": "rush",
+      "does": { "panda": "enter", "rabbit": "wait" },
+      "props": { "pass": "panda" }
+    },
+    {
+      "cue": "то парвоз",
+      "angle": "close:panda",
+      "idea": "rush",
+      "does": { "panda": "stuck", "rabbit": "rest" }
+    },
+    {
+      "cue": "чил",
+      "angle": "wide",
+      "idea": "rush",
+      "does": { "panda": "freeze", "rabbit": "listen" },
+      "props": { "timer": "front" }
+    },
+    {
+      "cue": "Ӯ ба",
+      "angle": "close:panda",
+      "idea": "rush",
+      "does": { "panda": "call", "rabbit": "listen" },
+      "props": { "timer": "none" }
+    },
+    {
+      "cue": "去机场",
+      "occurrence": 1,
+      "angle": "wide",
+      "idea": "rush",
+      "does": { "panda": "say", "rabbit": "listen" },
+      "voice": "panda",
+      "say": ["去机场！", "Qù jīchǎng!"]
+    },
+    {
+      "cue": "Ба фурудгоҳ",
+      "angle": "close:rabbit",
+      "idea": "rush",
+      "does": { "panda": "point", "rabbit": "yes" }
+    },
+    {
+      "cue": "Ронанда газро",
+      "angle": "wide",
+      "idea": "gate",
+      "does": { "panda": "freeze", "rabbit": "race" }
+    },
+    {
+      "cue": "мепурсад",
+      "angle": "close:rabbit",
+      "idea": "gate",
+      "does": { "panda": "wait", "rabbit": "drive" }
+    },
+    {
+      "cue": "几号门",
+      "angle": "close:rabbit",
+      "idea": "gate",
+      "does": { "panda": "wait", "rabbit": "ask" },
+      "voice": "rabbit",
+      "say": ["几号门？", "Jǐ hào mén?"]
+    },
+    {
+      "cue": "Даромадгоҳи",
+      "angle": "wide",
+      "idea": "gate",
+      "does": { "panda": "shrug", "rabbit": "ask" }
+    },
+    {
+      "cue": "Ибораи",
+      "angle": "close:panda",
+      "idea": "gate",
+      "does": { "panda": "understand", "rabbit": "drive" }
+    },
+    {
+      "cue": "фавран",
+      "angle": "wide",
+      "idea": "gate",
+      "does": { "panda": "cheer", "rabbit": "race" }
+    },
+    {
+      "cue": "вале рақами",
+      "angle": "close:rabbit",
+      "idea": "gate",
+      "does": { "panda": "wait", "rabbit": "shrug" },
+      "voice": "rabbit",
+      "think": "№ ?"
+    },
+    {
+      "cue": "Панда барои",
+      "angle": "close:panda",
+      "idea": "phone",
+      "does": { "panda": "read", "rabbit": "drive" }
+    },
+    {
+      "cue": "телефонро",
+      "angle": "wide",
+      "idea": "phone",
+      "does": { "panda": "hold", "rabbit": "drive" },
+      "props": { "pass": "none", "phone": "panda:both" }
+    },
+    {
+      "cue": "аммо",
+      "angle": "prop:phone",
+      "idea": "phone",
+      "does": { "panda": "hold", "rabbit": "drive" }
+    },
+    {
+      "cue": "хомӯш",
+      "angle": "prop:dead",
+      "idea": "phone",
+      "does": { "panda": "hold", "rabbit": "drive" },
+      "props": { "phone": "none", "dead": "panda:both" }
+    },
+    {
+      "cue": "Ӯ дар",
+      "angle": "wide",
+      "idea": "open",
+      "does": { "panda": "stuck", "rabbit": "ask" },
+      "props": { "dead": "panda" }
+    },
+    {
+      "cue": "ба ронанда чӣ",
+      "angle": "close:panda",
+      "idea": "open",
+      "does": { "panda": "stuck", "rabbit": "wait" },
+      "voice": "panda",
+      "think": "?"
+    }
+  ]
+}

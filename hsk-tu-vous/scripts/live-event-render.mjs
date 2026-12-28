@@ -164,7 +164,7 @@ export async function assertLiveEventTrackReady(episode, options = {}) {
  * style is not active for its date. Throws (stage live-events-required) when
  * the track is missing or stale; never falls back to the old look.
  */
-export async function liveEventRenderProps({episode, cueTimeline, frames, motionKitPlan = null, root = PROJECT_ROOT, policy = LIVE_POLICY, force = false, envelope = null}) {
+export async function liveEventRenderProps({episode, cueTimeline, frames, motionKitPlan = null, root = PROJECT_ROOT, policy = LIVE_POLICY, force = false, envelope = null, staged = true}) {
   if (!force && !liveEventActive(episode, policy)) return {};
   if (!cueTimeline) throw Error("Live-event motion needs the exact imported cue timeline");
   if (motionKitPlan) throw Error("A MotionKit TEST plan cannot be combined with live-event motion");
@@ -172,7 +172,12 @@ export async function liveEventRenderProps({episode, cueTimeline, frames, motion
   // `force` is for private comparisons and stills of saved props; every production render passes the scene gate.
   if (!force) await assertLiveEventScenes(episode, plan, {root, policy});
   const liveEvents = compileLiveEvents({episode, cueTimeline, plan, fps: FPS, policy, lessonTextHash: lessonTextHash(episode)});
-  return {motionVersion: 3, liveEvents, voiceEnvelope: envelope ?? voiceEnvelope(path.join(root, "public", episode.audioSrc), frames)};
+  // Owner-switched look (visual-system.json#studioStage). Loaded only when it is on.
+  let studioStage = null;
+  // `staged: false` is for the tools that write the story itself.
+  if (staged && !force && visualSystem.studioStage?.enabled === true && path.resolve(root) === path.resolve(PROJECT_ROOT))
+    studioStage = (await import("./studio/production.mjs")).studioStagePlan(episode, frames, {policy: visualSystem.studioStage});
+  return {motionVersion: 3, liveEvents, ...(studioStage && {studioStage}), voiceEnvelope: envelope ?? voiceEnvelope(path.join(root, "public", episode.audioSrc), frames)};
 }
 
 /** The Codex brief for authoring an episode's event track (pure; tested). */

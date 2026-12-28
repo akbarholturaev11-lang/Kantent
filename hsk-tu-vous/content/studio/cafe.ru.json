@@ -1,0 +1,223 @@
+{
+  "direction": "hsk-ai",
+  "language": "ru",
+  "id": "maidan-bill-cafe-20270106",
+  "set": "stage",
+  "location": "cafe",
+  "cast": ["panda", "monkey"],
+  "props": {
+    "cup": { "kind": "cup" },
+    "teapot": { "kind": "teapot" },
+    "bill": { "kind": "bill", "text": "СЧЁТ" },
+    "coins": { "kind": "coins" },
+    "hsk": { "kind": "card", "text": "HSK" },
+    "phone": { "kind": "phone", "text": "HSK AI" }
+  },
+  "canonicalSource": "8cb11ceb8becac9b1651dc4b09ba331cec445bb6fa4af4de0ac7b43db158f191",
+  "scriptHash": "ae9dbd774f34cfe82ead8dcede9e159843885443f57b6150857bc70d503306a3",
+  "ideas": {
+    "mistake": {
+      "cause": "Панда поел и хочет расплатиться",
+      "action": "Машет официанту и требует: «Дай мне денег!»",
+      "effect": "Официант пугается и отступает с чайником"
+    },
+    "phrase": {
+      "cause": "Нужная просьба короткая, но Панда её не знает",
+      "action": "Учится звать официанта и просить счёт",
+      "effect": "Официант кивает и приносит счёт"
+    },
+    "check": {
+      "cause": "Ужин закончен, снова пора платить",
+      "action": "Панда выбирает между двумя фразами",
+      "effect": "Верная фраза приносит счёт, оба довольны"
+    },
+    "close": {
+      "cause": "Зрителю нужна ссылка",
+      "action": "Панда показывает слово для комментария",
+      "effect": "На телефоне открывается HSK AI",
+      "cta": true
+    }
+  },
+  "shots": [
+    {
+      "cue": "Панда поел",
+      "angle": "close:panda",
+      "idea": "mistake",
+      "does": { "panda": "drink", "monkey": "away" },
+      "props": { "cup": "panda" }
+    },
+    {
+      "cue": "машет",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "panda": "call", "monkey": "enter" },
+      "props": { "cup": "table:left", "teapot": "monkey" }
+    },
+    {
+      "cue": "给我钱",
+      "occurrence": 1,
+      "angle": "close:panda",
+      "idea": "mistake",
+      "voice": "panda",
+      "does": { "panda": "demand", "monkey": "listen" },
+      "say": ["给我钱！", "Gěi wǒ qián!"]
+    },
+    {
+      "cue": "Официант замер",
+      "angle": "close:monkey",
+      "idea": "mistake",
+      "does": { "monkey": "freeze", "panda": "demand" }
+    },
+    {
+      "cue": "Панда только",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "panda": "stuck", "monkey": "freeze" }
+    },
+    {
+      "cue": "потребовал",
+      "angle": "close:monkey",
+      "idea": "mistake",
+      "voice": "monkey",
+      "does": { "monkey": "no", "panda": "stuck" },
+      "props": { "coins": "table:mid" },
+      "say": ["«Дай мне денег»?!"]
+    },
+    {
+      "cue": "В Китае",
+      "angle": "wide",
+      "idea": "phrase",
+      "does": { "panda": "think", "monkey": "wait" },
+      "props": { "coins": "none", "teapot": "table:right" }
+    },
+    {
+      "cue": "одним коротким",
+      "angle": "close:panda",
+      "idea": "phrase",
+      "voice": "panda",
+      "does": { "panda": "think", "monkey": "wait" },
+      "think": "счёт…"
+    },
+    {
+      "cue": "买单",
+      "occurrence": 1,
+      "angle": "close:panda",
+      "idea": "phrase",
+      "voice": "panda",
+      "does": { "panda": "say", "monkey": "listen" },
+      "say": ["买单！", "Mǎidān!"]
+    },
+    {
+      "cue": "Вежливо",
+      "angle": "wide",
+      "idea": "phrase",
+      "does": { "panda": "bow", "monkey": "rest" }
+    },
+    {
+      "cue": "официанта",
+      "angle": "close:panda",
+      "idea": "phrase",
+      "does": { "panda": "call", "monkey": "listen" }
+    },
+    {
+      "cue": "服务员",
+      "occurrence": 1,
+      "angle": "wide",
+      "idea": "phrase",
+      "voice": "panda",
+      "does": { "panda": "say", "monkey": "listen" },
+      "say": ["服务员，买单！", "Fúwùyuán, mǎidān!"]
+    },
+    {
+      "cue": "Официант счёт",
+      "angle": "close:monkey",
+      "idea": "phrase",
+      "does": { "monkey": "yes", "panda": "wait" },
+      "props": { "bill": "monkey" }
+    },
+    {
+      "cue": "пожалуйста",
+      "angle": "prop:bill",
+      "idea": "phrase",
+      "does": { "monkey": "serve", "panda": "take" },
+      "props": { "bill": "table:mid" }
+    },
+    {
+      "cue": "Проверка",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "wait", "monkey": "leave" },
+      "props": { "bill": "none", "teapot": "none" }
+    },
+    {
+      "cue": "ты закончил",
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "panda": "drink", "monkey": "away" },
+      "props": { "cup": "panda" }
+    },
+    {
+      "cue": "готов платить",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "call", "monkey": "enter" },
+      "props": { "cup": "table:left" }
+    },
+    {
+      "cue": "что крикнешь",
+      "angle": "close:panda",
+      "idea": "check",
+      "voice": "panda",
+      "does": { "panda": "think", "monkey": "wait" },
+      "think": "?"
+    },
+    {
+      "cue": "给我钱",
+      "occurrence": 2,
+      "angle": "close:monkey",
+      "idea": "check",
+      "voice": "monkey",
+      "does": { "monkey": "no", "panda": "shrug" },
+      "say": ["给我钱？", "Gěi wǒ qián?"]
+    },
+    {
+      "cue": "服务员",
+      "occurrence": 2,
+      "angle": "close:panda",
+      "idea": "check",
+      "voice": "panda",
+      "does": { "panda": "ask", "monkey": "listen" },
+      "say": ["服务员，买单？", "Fúwùyuán, mǎidān?"]
+    },
+    {
+      "cue": "Конечно",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "understand", "monkey": "yes" }
+    },
+    {
+      "cue": "服务员",
+      "occurrence": 3,
+      "angle": "wide",
+      "idea": "check",
+      "voice": "panda",
+      "does": { "panda": "say", "monkey": "serve" },
+      "props": { "bill": "table:mid" },
+      "say": ["服务员，买单！", "Fúwùyuán, mǎidān!"]
+    },
+    {
+      "cue": "Напиши",
+      "angle": "close:panda",
+      "idea": "close",
+      "does": { "panda": "show", "monkey": "yes" },
+      "props": { "bill": "none", "hsk": "panda" }
+    },
+    {
+      "cue": "отправлю",
+      "angle": "prop:phone",
+      "idea": "close",
+      "does": { "panda": "show", "monkey": "laugh" },
+      "props": { "hsk": "none", "phone": "panda" }
+    }
+  ]
+}

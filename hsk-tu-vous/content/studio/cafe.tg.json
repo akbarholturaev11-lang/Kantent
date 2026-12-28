@@ -1,0 +1,224 @@
+{
+  "direction": "hsk-ai",
+  "language": "tg",
+  "id": "maidan-bill-cafe-20270106",
+  "canonicalSource": "2e396a283b72b8090e069dc517e6d76c0f937944767f28b9a3ad9d2d02f5b127",
+  "scriptHash": "56dbaa0857a1c4dee5e3171f03cd38025bed9623caac3c22f2a79f0bcb0941c9",
+  "set": "stage",
+  "location": "cafe",
+  "cast": ["panda", "rabbit"],
+  "marks": { "panda": 765, "rabbit": 292 },
+  "props": {
+    "cup": { "kind": "cup" },
+    "teapot": { "kind": "teapot" },
+    "bill": { "kind": "bill", "text": "ҲИСОБ" },
+    "coins": { "kind": "coins" },
+    "hsk": { "kind": "card", "text": "HSK" },
+    "phone": { "kind": "phone", "text": "HSK AI" }
+  },
+  "ideas": {
+    "mistake": {
+      "cause": "Панда чойро тамом карду мехоҳад пардохт кунад",
+      "action": "Пешхизматро садо карда, иштибоҳан пул талаб мекунад",
+      "effect": "Харгӯш бо чойник дар даст шах мешавад"
+    },
+    "phrase": {
+      "cause": "Барои ҳисоб як калима кифоя аст",
+      "action": "Панда боодоб садо карда, ҳисобро мепурсад",
+      "effect": "Харгӯш сар ҷунбонда, ҳисобро меорад"
+    },
+    "check": {
+      "cause": "Боз вақти пардохт расид",
+      "action": "Панда аз ду ибора дурусташро интихоб мекунад",
+      "effect": "Ҳисоб меояд ва ҳарду табассум мекунанд"
+    },
+    "close": {
+      "cause": "Ба тамошобин ссылка лозим аст",
+      "action": "Панда калимаро барои шарҳ нишон медиҳад",
+      "effect": "Дар телефон HSK AI пайдо мешавад",
+      "cta": true
+    }
+  },
+  "shots": [
+    {
+      "cue": "Панда дар",
+      "angle": "close:panda",
+      "idea": "mistake",
+      "does": { "panda": "drink", "rabbit": "away" },
+      "props": { "cup": "panda" }
+    },
+    {
+      "cue": "ба пешхизмат",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "panda": "call", "rabbit": "enter" },
+      "props": { "cup": "table:right", "teapot": "rabbit" }
+    },
+    {
+      "cue": "给我钱",
+      "occurrence": 1,
+      "angle": "close:panda",
+      "idea": "mistake",
+      "does": { "panda": "demand", "rabbit": "listen" },
+      "voice": "panda",
+      "say": ["给我钱！", "Gěi wǒ qián!"]
+    },
+    {
+      "cue": "Пешхизмат дар",
+      "angle": "close:rabbit",
+      "idea": "mistake",
+      "does": { "panda": "demand", "rabbit": "freeze" }
+    },
+    {
+      "cue": "Панда пул",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "panda": "stuck", "rabbit": "no" },
+      "voice": "rabbit",
+      "props": { "coins": "table:mid" },
+      "say": ["Пул?!"]
+    },
+    {
+      "cue": "Дар Чин",
+      "angle": "wide",
+      "idea": "phrase",
+      "does": { "panda": "shrug", "rabbit": "wait" },
+      "props": { "coins": "none", "teapot": "table:left" }
+    },
+    {
+      "cue": "бо як",
+      "angle": "close:panda",
+      "idea": "phrase",
+      "does": { "panda": "think", "rabbit": "wait" },
+      "voice": "panda",
+      "think": "ҳисоб…"
+    },
+    {
+      "cue": "мепурсанд",
+      "angle": "wide",
+      "idea": "phrase",
+      "does": { "panda": "understand", "rabbit": "listen" }
+    },
+    {
+      "cue": "买单",
+      "occurrence": 1,
+      "angle": "close:panda",
+      "idea": "phrase",
+      "does": { "panda": "say", "rabbit": "listen" },
+      "voice": "panda",
+      "say": ["买单！", "Mǎidān!"]
+    },
+    {
+      "cue": "Бо одоб",
+      "angle": "wide",
+      "idea": "phrase",
+      "does": { "panda": "bow", "rabbit": "rest" }
+    },
+    {
+      "cue": "садо куну",
+      "angle": "close:panda",
+      "idea": "phrase",
+      "does": { "panda": "call", "rabbit": "listen" }
+    },
+    {
+      "cue": "服务员",
+      "occurrence": 1,
+      "angle": "wide",
+      "idea": "phrase",
+      "does": { "panda": "say", "rabbit": "listen" },
+      "voice": "panda",
+      "say": ["服务员，买单！", "Fúwùyuán, mǎidān!"]
+    },
+    {
+      "cue": "Пешхизмат ҳисобро",
+      "angle": "close:rabbit",
+      "idea": "phrase",
+      "does": { "panda": "wait", "rabbit": "yes" },
+      "props": { "bill": "rabbit", "teapot": "none" }
+    },
+    {
+      "cue": "биёред",
+      "angle": "prop:bill",
+      "idea": "phrase",
+      "does": { "panda": "take", "rabbit": "serve" },
+      "props": { "bill": "table:mid" }
+    },
+    {
+      "cue": "Санҷиш",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "wait", "rabbit": "leave" },
+      "props": { "bill": "none" }
+    },
+    {
+      "cue": "хӯрокро",
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "panda": "drink", "rabbit": "away" },
+      "props": { "cup": "panda" }
+    },
+    {
+      "cue": "пардохт",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "call", "rabbit": "enter" },
+      "props": { "cup": "table:right" }
+    },
+    {
+      "cue": "чӣ мегӯӣ",
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "panda": "think", "rabbit": "wait" },
+      "voice": "panda",
+      "think": "?"
+    },
+    {
+      "cue": "给我钱",
+      "occurrence": 2,
+      "angle": "close:rabbit",
+      "idea": "check",
+      "does": { "panda": "shrug", "rabbit": "no" },
+      "voice": "rabbit",
+      "say": ["给我钱？", "Gěi wǒ qián?"]
+    },
+    {
+      "cue": "服务员",
+      "occurrence": 2,
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "panda": "ask", "rabbit": "listen" },
+      "voice": "panda",
+      "say": ["服务员，买单？", "Fúwùyuán, mǎidān?"]
+    },
+    {
+      "cue": "Албатта",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "understand", "rabbit": "yes" }
+    },
+    {
+      "cue": "服务员",
+      "occurrence": 3,
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "say", "rabbit": "serve" },
+      "voice": "panda",
+      "props": { "bill": "table:mid" },
+      "say": ["服务员，买单！", "Fúwùyuán, mǎidān!"]
+    },
+    {
+      "cue": "Дар комментария",
+      "angle": "close:panda",
+      "idea": "close",
+      "does": { "panda": "show", "rabbit": "yes" },
+      "props": { "bill": "none", "hsk": "panda" }
+    },
+    {
+      "cue": "ссылкаро",
+      "angle": "prop:phone",
+      "idea": "close",
+      "does": { "panda": "show", "rabbit": "laugh" },
+      "props": { "hsk": "none", "phone": "panda" }
+    }
+  ]
+}

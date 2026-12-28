@@ -1,0 +1,172 @@
+{
+  "direction": "hsk-ai",
+  "language": "ru",
+  "id": "erhao-men-airport-20270110",
+  "canonicalSource": "ff2ae07d3807480fb3328845801e8127e4a4628f2bfce369f3542d3de00f061a",
+  "scriptHash": "ed002f5f22b1a2675696ea43f218b5cd2e35f546f79247f670715dddbd840649",
+  "set": "stage",
+  "location": "taxi",
+  "cast": ["panda", "monkey"],
+  "props": {
+    "dead": { "kind": "phone", "off": true },
+    "pass": { "kind": "pass", "text": "2" },
+    "timer": { "kind": "timer", "text": "3 сек" },
+    "g2": { "kind": "tile", "text": "二号门", "sub": "вход 2" },
+    "g3": { "kind": "tile", "text": "三号门", "sub": "вход 3" },
+    "hao": { "kind": "tile", "text": "号", "sub": "номер" },
+    "two": { "kind": "tile", "text": "二号", "sub": "№ 2" }
+  },
+  "ideas": {
+    "fork": {
+      "cause": "Такси у развилки, телефон Панды погас",
+      "action": "Водитель торопит: налево или направо",
+      "effect": "Остаётся три секунды"
+    },
+    "answer": {
+      "cause": "На билете была цифра два",
+      "action": "Панда вспоминает её и громко отвечает",
+      "effect": "Водитель понимает, какой вход нужен"
+    },
+    "rule": {
+      "cause": "Порядок слов другой",
+      "action": "Водитель показывает 号 после цифры",
+      "effect": "Панда видит готовую форму 二号"
+    },
+    "end": {
+      "cause": "Вход найден",
+      "action": "Такси резко сворачивает",
+      "effect": "Панда успевает на рейс"
+    },
+    "open": {
+      "cause": "В следующий раз вход другой",
+      "action": "Панда выбирает между двумя ответами",
+      "effect": "Ответ остаётся зрителю"
+    }
+  },
+  "shots": [
+    {
+      "cue": "Такси подлетает",
+      "angle": "wide",
+      "idea": "fork",
+      "does": { "panda": "wait", "monkey": "race" }
+    },
+    {
+      "cue": "водитель",
+      "angle": "close:monkey",
+      "idea": "fork",
+      "does": { "panda": "listen", "monkey": "demand" }
+    },
+    {
+      "cue": "Налево",
+      "angle": "close:monkey",
+      "idea": "fork",
+      "does": { "panda": "freeze", "monkey": "ask" },
+      "voice": "monkey",
+      "say": ["Налево? Направо?"]
+    },
+    {
+      "cue": "Экран",
+      "angle": "close:panda",
+      "idea": "fork",
+      "does": { "panda": "hold", "monkey": "wait" },
+      "props": { "dead": "panda:both" }
+    },
+    {
+      "cue": "до поворота",
+      "angle": "wide",
+      "idea": "fork",
+      "does": { "panda": "freeze", "monkey": "race" },
+      "props": { "dead": "none", "timer": "front" }
+    },
+    {
+      "cue": "Панда вспоминает",
+      "angle": "close:panda",
+      "idea": "answer",
+      "does": { "panda": "think", "monkey": "drive" },
+      "voice": "panda",
+      "props": { "timer": "none" },
+      "think": "2"
+    },
+    {
+      "cue": "два",
+      "occurrence": 1,
+      "angle": "wide",
+      "idea": "answer",
+      "does": { "panda": "show", "monkey": "drive" },
+      "props": { "pass": "panda" }
+    },
+    {
+      "cue": "и громко",
+      "angle": "close:panda",
+      "idea": "answer",
+      "does": { "panda": "call", "monkey": "listen" }
+    },
+    {
+      "cue": "二号门",
+      "occurrence": 1,
+      "angle": "close:panda",
+      "idea": "answer",
+      "does": { "panda": "say", "monkey": "listen" },
+      "voice": "panda",
+      "say": ["二号门，谢谢！", "Èr hào mén, xièxie!"]
+    },
+    {
+      "cue": "Вход",
+      "occurrence": 1,
+      "angle": "wide",
+      "idea": "answer",
+      "does": { "panda": "point", "monkey": "yes" },
+      "props": { "g2": "front" }
+    },
+    {
+      "cue": "В Китае",
+      "angle": "wide",
+      "idea": "rule",
+      "does": { "panda": "listen", "monkey": "point-up" },
+      "props": { "g2": "none", "hao": "front" }
+    },
+    {
+      "cue": "сразу",
+      "angle": "wide",
+      "idea": "rule",
+      "does": { "panda": "understand", "monkey": "yes" },
+      "props": { "hao": "none", "two": "front" }
+    },
+    {
+      "cue": "Таксист",
+      "angle": "wide",
+      "idea": "end",
+      "does": { "panda": "freeze", "monkey": "race" },
+      "props": { "two": "none" }
+    },
+    {
+      "cue": "Панда успевает",
+      "angle": "wide",
+      "idea": "end",
+      "does": { "panda": "cheer", "monkey": "yes" }
+    },
+    {
+      "cue": "А как",
+      "angle": "close:panda",
+      "idea": "open",
+      "does": { "panda": "think", "monkey": "wait" },
+      "voice": "panda",
+      "think": "3 ?"
+    },
+    {
+      "cue": "三号门",
+      "angle": "wide",
+      "idea": "open",
+      "does": { "panda": "listen", "monkey": "point-up" },
+      "props": { "g3": "front:left" }
+    },
+    {
+      "cue": "или",
+      "occurrence": 2,
+      "angle": "wide",
+      "idea": "open",
+      "does": { "panda": "shrug", "monkey": "ask" },
+      "props": { "g2": "front:right" }
+    }
+  ]
+}

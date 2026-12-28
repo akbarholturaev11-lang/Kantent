@@ -1,0 +1,219 @@
+{
+  "direction": "hsk-ai",
+  "language": "uz",
+  "id": "maidan-bill-cafe-20270106",
+  "canonicalSource": "ce48e0940248e1a1be0245627ff2ed46b9c34cd8fd1d431128b40e705034a5ab",
+  "scriptHash": "8ec5fe393f1cd76a8279cced13438942b918332fd84bd31c0eddfc367d5db521",
+  "set": "stage",
+  "location": "cafe",
+  "cast": ["panda", "crane"],
+  "props": {
+    "bowl": { "kind": "bowl" },
+    "menu": {
+      "kind": "menu",
+      "lines": ["面条", "米饭", "茶", "包子", "汤", "水"]
+    },
+    "bill": { "kind": "bill", "text": "HISOB" },
+    "coins": { "kind": "coins" },
+    "hsk": { "kind": "card", "text": "HSK" },
+    "phone": { "kind": "phone", "text": "HSK AI" }
+  },
+  "ideas": {
+    "mistake": {
+      "cause": "Panda lag‘monni yeb bo‘lib, to‘lamoqchi",
+      "action": "Ofitsiantga qo‘l siltab, bilmay pul talab qiladi",
+      "effect": "Turna menyusi bilan qotib qoladi"
+    },
+    "phrase": {
+      "cause": "Hisob so‘rash uchun bitta so‘z yetadi",
+      "action": "Panda ta’zim qilib chaqiradi va hisobni so‘raydi",
+      "effect": "Turna bosh irg‘ab hisobni olib keladi"
+    },
+    "check": {
+      "cause": "Yana to‘lash payti keldi",
+      "action": "Panda ikki iboradan to‘g‘risini tanlaydi",
+      "effect": "Hisob stolga qo‘yiladi, ikkisi ham xursand"
+    },
+    "close": {
+      "cause": "Tomoshabinga havola kerak",
+      "action": "Panda kommentga yoziladigan so‘zni ko‘rsatadi",
+      "effect": "Telefonda HSK AI ochiladi",
+      "cta": true
+    }
+  },
+  "shots": [
+    {
+      "cue": "Panda kafeda",
+      "angle": "close:panda",
+      "idea": "mistake",
+      "does": { "panda": "eat", "crane": "away" },
+      "props": { "bowl": "table:left" }
+    },
+    {
+      "cue": "ofitsiantga qo‘l",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "panda": "call", "crane": "enter" },
+      "props": { "menu": "crane" }
+    },
+    {
+      "cue": "给我钱",
+      "occurrence": 1,
+      "angle": "close:panda",
+      "idea": "mistake",
+      "does": { "panda": "demand", "crane": "listen" },
+      "voice": "panda",
+      "say": ["给我钱！", "Gěi wǒ qián!"]
+    },
+    {
+      "cue": "Ofitsiant qotib",
+      "angle": "close:crane",
+      "idea": "mistake",
+      "does": { "panda": "demand", "crane": "freeze" },
+      "props": { "menu": "table:right" }
+    },
+    {
+      "cue": "Panda pul",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "panda": "stuck", "crane": "no" },
+      "voice": "crane",
+      "props": { "coins": "table:mid" },
+      "say": ["Pul?!"]
+    },
+    {
+      "cue": "Xitoyda",
+      "angle": "wide",
+      "idea": "phrase",
+      "does": { "panda": "shrug", "crane": "wait" },
+      "props": { "coins": "none", "menu": "none" }
+    },
+    {
+      "cue": "bitta qisqa",
+      "angle": "close:panda",
+      "idea": "phrase",
+      "does": { "panda": "think", "crane": "wait" },
+      "voice": "panda",
+      "think": "hisob…"
+    },
+    {
+      "cue": "买单",
+      "occurrence": 1,
+      "angle": "close:panda",
+      "idea": "phrase",
+      "does": { "panda": "say", "crane": "listen" },
+      "voice": "panda",
+      "say": ["买单！", "Mǎidān!"]
+    },
+    {
+      "cue": "Muloyim",
+      "angle": "wide",
+      "idea": "phrase",
+      "does": { "panda": "bow", "crane": "rest" }
+    },
+    {
+      "cue": "chaqir",
+      "angle": "close:panda",
+      "idea": "phrase",
+      "does": { "panda": "call", "crane": "listen" }
+    },
+    {
+      "cue": "服务员",
+      "occurrence": 1,
+      "angle": "wide",
+      "idea": "phrase",
+      "does": { "panda": "say", "crane": "listen" },
+      "voice": "panda",
+      "say": ["服务员，买单！", "Fúwùyuán, mǎidān!"]
+    },
+    {
+      "cue": "Ofitsiant hisobni",
+      "angle": "close:crane",
+      "idea": "phrase",
+      "does": { "panda": "wait", "crane": "yes" },
+      "props": { "bill": "crane" }
+    },
+    {
+      "cue": "bering",
+      "angle": "prop:bill",
+      "idea": "phrase",
+      "does": { "panda": "take", "crane": "serve" },
+      "props": { "bill": "table:mid" }
+    },
+    {
+      "cue": "Kafeda tekshiruv",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "wait", "crane": "leave" },
+      "props": { "bill": "none" }
+    },
+    {
+      "cue": "ovqatlanib bo‘lding",
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "panda": "eat", "crane": "away" }
+    },
+    {
+      "cue": "to‘lamoqchisan",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "call", "crane": "enter" }
+    },
+    {
+      "cue": "nima deysan",
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "panda": "think", "crane": "wait" },
+      "voice": "panda",
+      "think": "?"
+    },
+    {
+      "cue": "给我钱",
+      "occurrence": 2,
+      "angle": "close:crane",
+      "idea": "check",
+      "does": { "panda": "shrug", "crane": "no" },
+      "voice": "crane",
+      "say": ["给我钱？", "Gěi wǒ qián?"]
+    },
+    {
+      "cue": "服务员",
+      "occurrence": 2,
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "panda": "ask", "crane": "listen" },
+      "voice": "panda",
+      "say": ["服务员，买单？", "Fúwùyuán, mǎidān?"]
+    },
+    {
+      "cue": "Albatta",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "understand", "crane": "yes" }
+    },
+    {
+      "cue": "服务员",
+      "occurrence": 3,
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "say", "crane": "serve" },
+      "voice": "panda",
+      "props": { "bill": "table:mid" },
+      "say": ["服务员，买单！", "Fúwùyuán, mǎidān!"]
+    },
+    {
+      "cue": "Kommentga",
+      "angle": "close:panda",
+      "idea": "close",
+      "does": { "panda": "show", "crane": "yes" },
+      "props": { "bill": "none", "bowl": "none", "hsk": "panda" }
+    },
+    {
+      "cue": "havolani",
+      "angle": "prop:phone",
+      "idea": "close",
+      "does": { "panda": "show", "crane": "laugh" },
+      "props": { "hsk": "none", "phone": "panda" }
+    }
+  ]
+}

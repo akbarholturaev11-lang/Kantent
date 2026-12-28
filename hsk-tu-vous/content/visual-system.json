@@ -502,6 +502,7 @@
     "entryFrames": 8,
     "brandAsset": "branding/hsk-ai-logo-1024.png"
   },
+  "studioStage": {"$comment": "Cartoon look from content/studio stories (scripts/studio/production.mjs). Owner 2026-12-29 approved the review films («Ha, doimiy qil»). requiredTypes stop with studio-story-required without a finished story. Expert and advertisement items use their story as soon as it exists and keep the live-event look until then. Earlier dates are booked or published and keep their look. SHOP uses its own route.", "enabled": true, "status": "owner-approved", "ownerApproval": "2026-12-29", "effectiveFromDate": "2027-01-04", "languages": ["ru", "tg", "uz"], "requiredTypes": ["lesson", "series-part"]},
   "liveEventMotion": {
     "styleId": "live-event-v1",
     "enabled": true,

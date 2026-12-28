@@ -307,6 +307,8 @@ After a successful exact-word import, the voice pipeline saves the ending WAV, i
 
 ## 4. Render and validate
 
+From `visual-system.json#studioStage.effectiveFromDate`, lessons and serial parts need a staged story in each language between the verified voice and this step. `studio-story-required` means author work, not a retry: follow [studio/README.md](studio/README.md#production-format-owner-approved-2026-12-29). One language waiting for its story never blocks another.
+
 For new lessons, use the approved presentation and authored per-scene `motionBeats` from the planning stage. Voice and render preflights reject an incomplete or legacy presentation under the active policy; the renderer compiles `motion-timeline.json` from exact Gemini cues and checks the configured maximum unchanged visual hold before replacing exports. When both `visual.illustration` and `visual.graphic` are authored, the graphic is gate data only: verify that no primitive shape is painted on the art and that the beat's glass meaning badge (`EDITING_SPEC.md#illustrated-glass-lesson-format`, owner 2026-11-29) begins on its imported cue. Inspect pre-cue, cue, mid-move and settled frames; numeric targets must start at zero and stop on the authored value. Decorative movement alone does not satisfy a contextual scene request. Changed visual context requires a fresh CTA registration and final review.
 
 1. Run the existing Remotion renderer on the dated working copy after Gemini voice and captions are imported. It automatically renders the shared lesson once, each approved CTA ending, and one continuous voice/sound mix. Both final MP4s reuse identical encoded lesson frames; the join does not split the speech audio.

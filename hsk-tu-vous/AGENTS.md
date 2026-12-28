@@ -18,6 +18,8 @@ Before work, read `AI_RULES.md` (global guardrails), `PROJECT_MEMORY.md` (archit
 | **HSK AI News — ChatGPT scheduled, every 3 days** | its schedule | source-verified static photo news to the seven authorized feeds (`content/telegram-agent.json`) | video, Reels, Stories |
 | **GitHub Actions** | push/PR, or an owner dispatch | consistency and test CI; `video-review.yml` review renders; the Zernio publish workflows only on an owner dispatch with exact hashes | publishing on their own |
 
+**Producing agents — cartoon story (owner 2026-12-29).** From `visual-system.json#studioStage.effectiveFromDate` every lesson and serial part is drawn from its own staged story in each language. After the voice is verified, author it with `npm run content:story` and stop on `studio-story-required` until its checks pass. Procedure: [content/studio/README.md](content/studio/README.md#production-format-owner-approved-2026-12-29).
+
 **Producing agents — live-event scene gate.** Use the computed scenario checks and fix what the scene brief lists before voice or render. See `content/EDITING_SPEC.md#live-event-motion` item 12.
 
 Handoffs: Calendar Reserve → Codex (complete sources); Codex → owner (one preview bundle); owner → Codex or Actions (exact approval); Feedback → Calendar Reserve (hypotheses and test IDs); any agent → `docs/audits/CURRENT_TASKS.md` (open defects). Every agent first reads the latest `main`.\n\n**Codex video-start check — MotionKit TEST ONLY:** Read the experimental motion section at the beginning of `content/WORKFLOW.md` before every video job. The **Codex agent itself** makes the semantic component choice; the code only provides deterministic candidate lists. No new AI API/keys are connected. This is a TEST-only pilot introduced by PR #70; even after merging code, the optional effects are off by default pending real-voice visual QA and exact owner approval. Never mistake a TEST brief for default rendering, owner approval or publication.\n
@@ -30,6 +32,7 @@ Handoffs: Calendar Reserve → Codex (complete sources); Codex → owner (one pr
 
 | Information | Canonical source |
 |---|---|
+| Cartoon format: switch and dates; staged stories, verbs, places, props and author commands | `content/visual-system.json#studioStage`; [content/studio/README.md](content/studio/README.md), `scripts/studio/performance.mjs` |
 | Active global behavior and safety rules | `AI_RULES.md` |
 | Production procedure and error handling | `content/WORKFLOW.md` |
 | Default production languages, locale codes and per-language content roots | `content/languages.json` |

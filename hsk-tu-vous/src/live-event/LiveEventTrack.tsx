@@ -175,7 +175,7 @@ const Mark: React.FC<{mood: string}> = ({mood}) => {
   </div>;
 };
 
-export const LiveEventTrack: React.FC<{plan: CompiledLiveEvents; envelope: number[]; preview?: StagePreview}> = ({plan, envelope, preview}) => {
+export const LiveEventTrack: React.FC<{plan: CompiledLiveEvents; envelope: number[]; preview?: StagePreview; fullBleed?:boolean}> = ({plan, envelope, preview, fullBleed}) => {
   const f = useCurrentFrame();
   const events = plan.scenes.flatMap((scene) => scene.events);
   let index = 0;
@@ -187,9 +187,10 @@ export const LiveEventTrack: React.FC<{plan: CompiledLiveEvents; envelope: numbe
   return <AbsoluteFill style={{overflow: "hidden"}}>
     {previous && moodT < 1 && <Backdrop mood={previous.mood} f={f}/>}
     <AbsoluteFill style={{opacity: moodT}}><Backdrop mood={current.mood} f={f}/></AbsoluteFill>
-    <Mark mood={current.mood}/>
+    {!fullBleed && <Mark mood={current.mood}/>}
     {exiting && <EventLayer preview={preview} event={exiting} next={current} f={f} envelope={envelope} hasCast={castFor(exiting)}/>}
     <EventLayer preview={preview} event={current} next={null} f={f} envelope={envelope} hasCast={castFor(current)}/>
+    {fullBleed && <Mark mood="night"/>}
     <CastLayer events={events} f={f}/>
   </AbsoluteFill>;
 };

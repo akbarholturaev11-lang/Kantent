@@ -1,0 +1,179 @@
+{
+  "direction": "hsk-ai",
+  "language": "uz",
+  "id": "ma-vs-mama-tones-20270104",
+  "canonicalSource": "0f900f66553f408dc6b3b856954764b88e19ffbb4ea04ce45c06a8635c961dbf",
+  "scriptHash": "233cf2aec7aff8ee183afa8c6c9ed306c80c1879565fdb44abc5d2bb2b2dd25c",
+  "set": "stage",
+  "location": "street",
+  "cast": ["panda", "crane"],
+  "props": {
+    "m1": { "kind": "tone", "text": "妈", "sub": "ona", "contour": 1 },
+    "m3": { "kind": "tone", "text": "马", "sub": "ot", "contour": 3 },
+    "horse": { "kind": "horse" },
+    "hsk": { "kind": "card", "text": "HSK" },
+    "app": { "kind": "phone", "text": "HSK AI" }
+  },
+  "ideas": {
+    "mistake": {
+      "cause": "Panda ko‘chada onasini ko‘rdi",
+      "action": "Birinchi ton o‘rniga uchinchi tonda chaqirdi",
+      "effect": "Yonidagi Turna otni ko‘rib kuldi"
+    },
+    "why": {
+      "cause": "Bo‘g‘in bir xil, ohang boshqa",
+      "action": "Panda ikki kartani solishtiradi",
+      "effect": "Ohang chizig‘i ma’noni almashtiradi"
+    },
+    "check": {
+      "cause": "Onasi eshik oldida kutmoqda",
+      "action": "Panda to‘g‘ri ohangni tanlaydi",
+      "effect": "Bu safar onasini to‘g‘ri chaqiradi"
+    },
+    "close": {
+      "cause": "Tomoshabinga havola kerak",
+      "action": "Panda kommentga yoziladigan so‘zni ko‘rsatadi",
+      "effect": "Telefonda HSK AI ochiladi",
+      "cta": true
+    }
+  },
+  "shots": [
+    {
+      "cue": "Panda ko‘chada",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "panda": "enter", "crane": "wait" }
+    },
+    {
+      "cue": "onasini",
+      "angle": "close:panda",
+      "idea": "mistake",
+      "does": { "panda": "call", "crane": "listen" },
+      "voice": "panda",
+      "say": ["马！", "Mǎ!"]
+    },
+    {
+      "cue": "hamma",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "panda": "freeze", "crane": "laugh" },
+      "props": { "horse": "table:mid" }
+    },
+    {
+      "cue": "Birinchi",
+      "angle": "wide",
+      "idea": "why",
+      "does": { "panda": "think", "crane": "point-up" },
+      "props": { "horse": "none", "m1": "front" }
+    },
+    {
+      "cue": "uchinchi",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "panda": "stuck", "crane": "listen" },
+      "props": { "m1": "none", "m3": "front" }
+    },
+    {
+      "cue": "ot",
+      "occurrence": 1,
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "panda": "shrug", "crane": "laugh" },
+      "props": { "m3": "none", "horse": "table:mid" }
+    },
+    {
+      "cue": "Xitoy",
+      "angle": "wide",
+      "idea": "why",
+      "does": { "panda": "listen", "crane": "point-up" },
+      "props": { "horse": "none", "m1": "front:left", "m3": "front:right" }
+    },
+    {
+      "cue": "o‘zgartiradi",
+      "angle": "wide",
+      "idea": "why",
+      "does": { "panda": "understand", "crane": "yes" }
+    },
+    {
+      "cue": "Tekis",
+      "occurrence": 1,
+      "angle": "wide",
+      "idea": "why",
+      "does": { "panda": "point-up", "crane": "listen" },
+      "props": { "m1": "front", "m3": "none" }
+    },
+    {
+      "cue": "pastga",
+      "angle": "wide",
+      "idea": "why",
+      "does": { "panda": "bow", "crane": "listen" },
+      "props": { "m1": "none", "m3": "front" }
+    },
+    {
+      "cue": "esa",
+      "angle": "wide",
+      "idea": "why",
+      "does": { "panda": "shrug", "crane": "laugh" },
+      "props": { "m3": "none", "horse": "table:right" }
+    },
+    {
+      "cue": "Tezkor",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "wait", "crane": "wait" },
+      "props": { "horse": "none" }
+    },
+    {
+      "cue": "eshik",
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "panda": "call", "crane": "wait" }
+    },
+    {
+      "cue": "qaysini",
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "panda": "think", "crane": "wait" },
+      "voice": "panda",
+      "think": "?"
+    },
+    {
+      "cue": "tekis",
+      "occurrence": 2,
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "listen", "crane": "point-up" },
+      "props": { "m1": "front:left" }
+    },
+    {
+      "cue": "yoki",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "listen", "crane": "point-up" },
+      "props": { "m3": "front:right" }
+    },
+    {
+      "cue": "Albatta",
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "panda": "call", "crane": "yes" },
+      "voice": "panda",
+      "props": { "m1": "none", "m3": "none" },
+      "say": ["妈！", "Mā!"]
+    },
+    {
+      "cue": "Kommentga",
+      "angle": "close:panda",
+      "idea": "close",
+      "does": { "panda": "show", "crane": "yes" },
+      "props": { "hsk": "panda" }
+    },
+    {
+      "cue": "havolani",
+      "angle": "prop:app",
+      "idea": "close",
+      "does": { "panda": "show", "crane": "laugh" },
+      "props": { "hsk": "none", "app": "panda" }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "direction":"hsk-ai","language":"uz","set":"train","id":"buhaoyisi-sanhao-seat-20270103",
+  "cast":["panda","crane"],"props":["carriage","seat","satchel","ticket","plaque"],
+  "canonicalSource":"2c76e18b07cfc3895bf817fc51129af8c757fa67c9f1d49be54a14db4eeeec7f",
+  "scriptHash":"974275c3aa884ce6699ff4928ab10dbe296f092c27ce56a6c717ee344166663f",
+  "shots":[
+    ["Turna vagonda","wide","challenge","Turna xuddi oldingi holatda. Panda chiptaga qaraydi."],
+    ["chiptasini Pandaning","reverse","wave","Turna chipta orqasini ko‘rsatib silkitadi, Panda ko‘zi bilan kuzatadi."],
+    ["Panda xotirjam","speaker","reach","Panda tinchlanib egiladi va sumka cho‘ntagiga qo‘l uzatadi."],
+    ["chiptasini chiqarib","insert","draw","Panda chiptani cho‘ntakdan tortadi. Barmog‘i chetini tutib turadi."],
+    ["deydi","speaker","lift","Panda chiptasini ko‘tarib, Turnaga muloyim qaraydi.","","",1],
+    ["不好意思","speaker","sorry","Panda boshini egadi.","不好意思！","Bù hǎoyìsi!",1],
+    ["Kechirasiz","wide","courtesy","Turnaning panjasi tushadi, Panda gapini davom ettiradi."],
+    ["Panda lavhani","wide","point","Panda o‘ng panjasini yuqoriga uzatadi. Turna ham qaraydi."],
+    ["这是三号","speaker","three","Panda lavhani ko‘rsatib gapiradi.","这是三号。","Zhè shì sān hào."],
+    ["Bu uchinchi","insert","sign","Uchinchi vagon belgisi. Chiptadagi raqam hali ko‘rinmaydi."],
+    ["Xitoyda","speaker","explain","Kichik ta’zim bilan muloyim murojaatni qaytarish.","不好意思","Bù hǎoyìsi"],
+    ["bunday","wide","soften","Turna tinchlanib, o‘z chiptasini buradi."],
+    ["Turna chiptasiga","reverse","check","Turna boshini egadi. Chiptani birinchi marta o‘zi o‘qiydi."],
+    ["unda","insert","four","Chipta oldi o‘giriladi. Faqat to‘rtinchi so‘zida 04 ko‘rinadi."],
+    ["U kulib","reverse","laugh","Turna xatosini tushunadi, ko‘zini yumib kuladi."],
+    ["不好意思","reverse","apology","Endi o‘sha iborani Turna aytadi, qanotini ko‘ksiga olib ta’zim qiladi.","不好意思！","Bù hǎoyìsi!",3],
+    ["va ketadi","wide","leave","Turna burilib yo‘lak bo‘ylab chiqadi. Panda kuzatadi."],
+    ["Deraza yonidagi","speaker","home","Panda yengil jilmayadi, sumkasi yonida. Deraza ortida tog‘lar uzoqlashadi."]
+  ]
+}

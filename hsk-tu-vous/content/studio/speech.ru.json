@@ -1,0 +1,251 @@
+{
+  "direction": "professional",
+  "language": "ru",
+  "id": "expert-active-vocabulary",
+  "production": false,
+  "set": "stage",
+  "location": "cafe",
+  "cast": ["panda", "crane"],
+  "props": {
+    "menu": {
+      "kind": "menu",
+      "lines": ["чай", "чашка", "вода", "лапша", "счёт", "ещё"]
+    },
+    "book": { "kind": "book" },
+    "cup": { "kind": "cup" },
+    "glass": { "kind": "glass" },
+    "timer": { "kind": "timer", "text": "5 мин" },
+    "tea": { "kind": "card", "text": "чай" },
+    "more": { "kind": "card", "text": "ещё" },
+    "water": { "kind": "card", "text": "вода" }
+  },
+  "canonicalSource": "8929aad9375ee6ba842241cae804c0d59296f6845a525c41184169623aabc0fa",
+  "scriptHash": "ea2a30c26c357e5579bdca84b5d44d0f69d70cd6f0e4d62f3cb921476dde5c61",
+  "ideas": {
+    "problem": {
+      "cause": "Панда знает слова из меню",
+      "action": "Пробует заказать без меню и замолкает",
+      "effect": "Бариста ждёт, заказа нет"
+    },
+    "passive": {
+      "cause": "Слова только узнаются при чтении",
+      "action": "Панда раскладывает их на столе и не может собрать фразу",
+      "effect": "Видно, где кончается узнавание и начинается речь"
+    },
+    "exercise": {
+      "cause": "Есть пять минут на проверку",
+      "action": "Выбирает слова, закрывает книгу и составляет фразу сам",
+      "effect": "Запинка показывает нужное слово"
+    },
+    "result": {
+      "cause": "Слово проверено вслух",
+      "action": "Панда заказывает без подсказки",
+      "effect": "Бариста понимает и приносит стакан"
+    }
+  },
+  "shots": [
+    {
+      "cue": "Знаешь",
+      "angle": "close:panda",
+      "idea": "problem",
+      "does": { "panda": "read", "crane": "wait" },
+      "props": { "menu": "panda:both" }
+    },
+    {
+      "cue": "говорить можешь",
+      "angle": "wide",
+      "idea": "problem",
+      "voice": "panda",
+      "does": { "panda": "stuck", "crane": "listen" },
+      "props": { "menu": "none" },
+      "say": ["Мне…"]
+    },
+    {
+      "cue": "Когда читаешь",
+      "angle": "prop:menu",
+      "idea": "problem",
+      "does": { "panda": "read", "crane": "wait" },
+      "props": { "menu": "panda:both" }
+    },
+    {
+      "cue": "понимаешь многое",
+      "angle": "close:panda",
+      "idea": "problem",
+      "does": { "panda": "understand", "crane": "rest" },
+      "props": { "menu": "table:left" }
+    },
+    {
+      "cue": "но в момент",
+      "angle": "wide",
+      "idea": "problem",
+      "voice": "crane",
+      "does": { "panda": "listen", "crane": "ask" },
+      "props": { "menu": "none" },
+      "say": ["Что закажете?"]
+    },
+    {
+      "cue": "в голове",
+      "angle": "close:panda",
+      "idea": "problem",
+      "voice": "panda",
+      "does": { "panda": "stuck", "crane": "wait" },
+      "say": ["Это… ну… это…"]
+    },
+    {
+      "cue": "двадцать",
+      "angle": "wide",
+      "idea": "problem",
+      "does": { "panda": "shrug", "crane": "wait" }
+    },
+    {
+      "cue": "Это разница",
+      "angle": "close:panda",
+      "idea": "passive",
+      "does": { "panda": "think", "crane": "rest" },
+      "think": "узнаю ≠ говорю",
+      "voice": "panda"
+    },
+    {
+      "cue": "пассивным",
+      "angle": "wide",
+      "idea": "passive",
+      "does": { "panda": "reach", "crane": "rest" },
+      "props": { "tea": "table:left" }
+    },
+    {
+      "cue": "запасом",
+      "angle": "wide",
+      "idea": "passive",
+      "does": { "panda": "reach", "crane": "rest" },
+      "props": { "more": "table:mid" }
+    },
+    {
+      "cue": "слова лежат",
+      "angle": "pair",
+      "idea": "passive",
+      "does": { "panda": "hold", "crane": "rest" },
+      "props": { "water": "table:right" }
+    },
+    {
+      "cue": "но ты",
+      "angle": "close:panda",
+      "idea": "passive",
+      "voice": "panda",
+      "does": { "panda": "stuck", "crane": "wait" },
+      "say": ["Чай… ещё…"]
+    },
+    {
+      "cue": "собирать их",
+      "angle": "wide",
+      "idea": "passive",
+      "does": { "panda": "shrug", "crane": "wait" }
+    },
+    {
+      "cue": "Проверить",
+      "angle": "close:panda",
+      "idea": "exercise",
+      "does": { "panda": "understand", "crane": "rest" },
+      "props": { "tea": "none", "more": "none", "water": "none" }
+    },
+    {
+      "cue": "за пять",
+      "angle": "wide",
+      "idea": "exercise",
+      "does": { "panda": "show", "crane": "rest" },
+      "props": { "timer": "front" }
+    },
+    {
+      "cue": "Выбери",
+      "angle": "wide",
+      "idea": "exercise",
+      "does": { "panda": "read", "crane": "rest" },
+      "props": { "timer": "none", "book": "panda:both" }
+    },
+    {
+      "cue": "которые давно",
+      "angle": "close:panda",
+      "idea": "exercise",
+      "does": { "panda": "read", "crane": "rest" },
+      "props": { "tea": "table:right" }
+    },
+    {
+      "cue": "редко",
+      "angle": "wide",
+      "idea": "exercise",
+      "does": { "panda": "stuck", "crane": "rest" },
+      "props": { "book": "table:mid" }
+    },
+    {
+      "cue": "Без учебника",
+      "angle": "close:panda",
+      "idea": "exercise",
+      "shut": "book",
+      "does": { "panda": "shut", "crane": "rest" },
+      "props": { "book": "panda:both" }
+    },
+    {
+      "cue": "составь",
+      "angle": "wide",
+      "idea": "exercise",
+      "voice": "panda",
+      "does": { "panda": "think", "crane": "rest" },
+      "props": { "book": "none" },
+      "think": "чай + ещё"
+    },
+    {
+      "cue": "из своей",
+      "angle": "close:panda",
+      "idea": "exercise",
+      "does": { "panda": "hold", "crane": "rest" },
+      "props": { "tea": "none", "cup": "panda:both" }
+    },
+    {
+      "cue": "произнеси",
+      "angle": "wide",
+      "idea": "exercise",
+      "voice": "panda",
+      "does": { "panda": "say", "crane": "listen" },
+      "props": { "cup": "table:left" },
+      "say": ["Можно ещё чая?"]
+    },
+    {
+      "cue": "Где запнёшься",
+      "angle": "close:panda",
+      "idea": "exercise",
+      "voice": "panda",
+      "does": { "panda": "stuck", "crane": "wait" },
+      "say": ["И стакан…"]
+    },
+    {
+      "cue": "точка роста",
+      "angle": "prop:water",
+      "idea": "exercise",
+      "does": { "panda": "reach", "crane": "wait" },
+      "props": { "water": "table:mid" }
+    },
+    {
+      "cue": "Так ты узнаешь",
+      "angle": "wide",
+      "idea": "result",
+      "voice": "panda",
+      "does": { "panda": "say", "crane": "listen" },
+      "props": { "water": "none" },
+      "say": ["И стакан воды!"]
+    },
+    {
+      "cue": "слова",
+      "occurrence": 2,
+      "angle": "close:crane",
+      "idea": "result",
+      "does": { "panda": "wait", "crane": "yes" },
+      "props": { "glass": "crane" }
+    },
+    {
+      "cue": "умеешь использовать",
+      "angle": "wide",
+      "idea": "result",
+      "does": { "panda": "cheer", "crane": "serve" },
+      "props": { "glass": "table:mid" }
+    }
+  ]
+}
