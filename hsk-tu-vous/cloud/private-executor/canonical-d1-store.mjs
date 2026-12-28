@@ -1,3 +1,4 @@
+import {WEEKLY_EXPERT_APPROVAL,weeklyExpertApprovalJob} from './weekly-expert-contract.mjs';
 import {PLAN,batchPlanJobWeb,checkedPlan} from './current-preparation-plan-contract.mjs';
 import {currentPreviewJobWeb} from './current-preview-worker.mjs';
 import {checkedByteStream,verifyStream} from './verified-stream.mjs';
@@ -56,6 +57,15 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
    const expected=await currentPreviewJobWeb({manifest:await snapshot(j.snapshotDigest),epoch:actor.epoch,id:j.id,language:j.language});
    if(expected.digest!==j.digest||expected.sharedAssetsManifestSha256!==j.sharedAssetsManifestSha256)fail('preview-action-digest');
    return {name:'current-preview-v1',requestId:null,actionDigest:null,evidenceDigest:null};
+  }
+  if(j.name===WEEKLY_EXPERT_APPROVAL){
+   if(scope!=='kantent.manage'||j.exactApproval!==undefined||!object(j.args))fail('weekly-expert-scope');
+   const expected=await weeklyExpertApprovalJob({manifest:await snapshot(j.snapshotDigest),epoch:actor.epoch,...j.args});
+   if(JSON.stringify(expected)!==JSON.stringify(j))fail('weekly-expert-action');
+   const standing=await p(`SELECT * FROM kantent_weekly_expert_job_authorizations WHERE owner=? AND job_digest=? AND epoch=? AND source_revision=? AND source_snapshot=?
+    AND grant_id=? AND grant_client=? AND grant_resource=? AND expires_ms>${NOW} AND ${guard}`,actor.ownerId,j.digest,actor.epoch,sourceRevision,j.snapshotDigest,actor.grantId,actor.clientId,actor.resource,...scoped(actor,scope)).first();
+   if(!standing)fail('weekly-expert-standing-not-verified');
+   return {name:j.name,requestId:null,actionDigest:null,evidenceDigest:null,standing};
   }
   if(j.name==='ai_control'){await verifyControlJob(j,await snapshot(j.snapshotDigest),scope);return {name:j.name,requestId:null,actionDigest:null,evidenceDigest:null};}
   const cap=CAPABILITIES.find(c=>c.canonical&&c.name===j.name);if(!cap||!object(j.args)||scope!==(cap.effect==='write'?'kantent.manage':'kantent.read'))fail('job-capability');
@@ -183,7 +193,8 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
   },
   async commit(j,f,prepared){job(j);if(j.tag===PLAN)fail('plan-read-only');const b=await binding(j);if(scope!=='kantent.manage'||!Number.isSafeInteger(f)||f<1||prepared?.state!=='prepared')fail('commit-denied');
    const q=prepared.receipt,s=await verifiedSnapshotWeb(prepared.next);
-   if(q?.exactApproval!==undefined)fail('untrusted-exact-receipt');
+   if(q?.exactApproval!==undefined||q?.weeklyStanding!==undefined)fail('untrusted-exact-receipt');
+   if(j.name!==WEEKLY_EXPERT_APPROVAL&&prepared.standingReceipt!==undefined)fail('unexpected-weekly-expert-receipt');
    if(!q||q.ownerId!==actor.ownerId||q.epoch!==actor.epoch||q.jobDigest!==j.digest||q.snapshotDigest!==j.snapshotDigest||q.sourceRevision!==sourceRevision||q.nextDigest!==s.digest||s.value.ownerId!==actor.ownerId||s.value.sourceRevision!==sourceRevision||!Array.isArray(q.delta)||q.delta.length>1000)fail('commit-receipt');
    const previous=await snapshot(j.snapshotDigest),overlay=new Map(previous.entries.map(x=>[x.path,x]));
    if(j.name==='ai_control'){if(q.controlCycle!==j.controlCycle)fail('control-receipt-cycle');controlResultContract(prepared.value,j);controlDeltaContract(previous,q.delta);}
@@ -191,8 +202,27 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
     if(existing&&!existing.deleted&&existing.sha256!==old)fail('delta-stale');overlay.set(entry.path,entry);
     if(!entry.deleted)await verifyStoredBlob(entry.sha256,entry.bytes);}
    if((await verifiedSnapshotWeb({...previous,entries:[...overlay.values()]})).digest!==s.digest)fail('delta-manifest-mismatch');
+   let weeklyStanding;
+   if(j.name===WEEKLY_EXPERT_APPROVAL){
+    const w=prepared.standingReceipt,root='review/'+j.args.id+(j.args.language==='ru'?'':'/'+j.args.language),approvalPath=root+'/approval.json';
+    const delta=q.delta.find(x=>x.path===approvalPath&&!x.deleted);
+    if(!w||w.ownerId!==actor.ownerId||w.epoch!==actor.epoch||w.jobDigest!==j.digest||w.snapshotDigest!==j.snapshotDigest||w.sourceRevision!==sourceRevision||w.scope!==scope||w.fence!==f||
+      w.approvalPath!==approvalPath||w.approvalSha256!==delta?.sha256||!H(w.weeklyBinding)||!H(w.evidenceDigest)||w.schedulerReceiptSha256!==b.standing.scheduler_receipt_sha||delta.previous!==null)fail('weekly-expert-receipt');
+    const approval=JSON.parse(dec.decode(await get('blobs',delta.sha256,delta.bytes))),qa=approval.publicationIntent?.weeklyExpert;
+    if(approval.authority!=='weekly-expert'||approval.state!=='approved-for-zernio-publishing'||approval.episodeId!==j.args.id||approval.publicationIntent?.mode!=='scheduled'||
+      qa?.task!=='hsk-hafta-rejachisi'||qa.binding!==w.weeklyBinding||Date.parse(qa.startedAt)!==b.standing.started_ms||!Array.isArray(qa.gates)||qa.gates.some(g=>g.passed!==true))fail('weekly-expert-approval-file');
+    const paths=new Set([approvalPath,root+'/episode.json',root+'/status.json',...approval.publicationIntent.platforms.map(t=>{
+     const v=approval.platformPackages?.[t.platform]?.contentVersionId;if(typeof v!=='string'||!/^expert-[a-z0-9-]+$/.test(v))fail('weekly-expert-archive-identity');return root+'/approvals/'+v+'-'+t.platform+'.json';})]);
+    if(q.delta.some(d=>d.deleted||!paths.has(d.path))||!paths.has(w.approvalPath))fail('weekly-expert-private-effects');
+    await p(`INSERT INTO kantent_weekly_expert_job_candidates(owner,job_digest,fence,approval_path,approval_sha,weekly_binding,evidence_digest)
+     SELECT ?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM kantent_canonical_jobs WHERE owner=? AND digest=? AND state='running' AND fence=? AND ${guard})
+     ON CONFLICT(owner,job_digest,fence) DO NOTHING`,actor.ownerId,j.digest,f,w.approvalPath,w.approvalSha256,w.weeklyBinding,w.evidenceDigest,actor.ownerId,j.digest,f,...scoped(actor,scope)).run();
+    const candidate=await p('SELECT * FROM kantent_weekly_expert_job_candidates WHERE owner=? AND job_digest=? AND fence=?',actor.ownerId,j.digest,f).first();
+    if(candidate?.approval_sha!==w.approvalSha256||candidate?.weekly_binding!==w.weeklyBinding||candidate?.evidence_digest!==w.evidenceDigest)fail('weekly-expert-candidate');
+    weeklyStanding={approvalSha256:w.approvalSha256,weeklyBinding:w.weeklyBinding,schedulerReceiptSha256:w.schedulerReceiptSha256,evidenceDigest:w.evidenceDigest};
+   }
    await put('snapshots',s.digest,enc.encode(JSON.stringify(s.value)));
-   const result={state:'committed',value:prepared.value,receipt:b.requestId?{...q,exactApproval:{requestId:b.requestId,actionDigest:b.actionDigest,evidenceDigest:b.evidenceDigest}}:q},raw=enc.encode(JSON.stringify(result)),rh=await hashBytes(raw);await put('receipts',rh,raw);
+   const result={state:'committed',value:prepared.value,receipt:weeklyStanding?{...q,weeklyStanding}:b.requestId?{...q,exactApproval:{requestId:b.requestId,actionDigest:b.actionDigest,evidenceDigest:b.evidenceDigest}}:q},raw=enc.encode(JSON.stringify(result)),rh=await hashBytes(raw);await put('receipts',rh,raw);
    const row=await p(`UPDATE kantent_canonical_jobs SET state='committed',next_digest=?,result_sha=?,lease_until_ms=0
     WHERE owner=? AND digest=? AND epoch=? AND previous_digest=? AND source_revision=? AND scope=? AND initiating_grant=? AND initiating_client=? AND initiating_resource=? AND fence=? AND state='running'
     AND tool_name=? AND approval_request_id IS ? AND approval_action_digest IS ? AND approval_evidence_digest IS ?

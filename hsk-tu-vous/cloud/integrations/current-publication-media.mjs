@@ -71,7 +71,7 @@ function reviewFolder(file,id,lang){
  const candidate='review/'+id+(lang==='ru'?'':'/'+lang),promo='review/promos/'+id+'/'+lang;
  return [candidate,promo].find(x=>file===x+'/approval.json'||file.startsWith(x+'/approvals/')&&/^[a-zA-Z0-9_-]+\.json$/.test(file.slice(x.length+'/approvals/'.length)))??null;
 }
-async function approvalCandidate(env,actor,args){
+async function approvalCandidate(env,actor,args,{weeklyClock=Date.now,skipWeeklyFreshness=false}={}){
  const auth=await authorityRow(env,actor,args.approvalJobDigest);
  const store=createCanonicalD1Store({db:env.JOBS,bucket:env.ARTIFACTS,actor,scope:'kantent.manage',sourceRevision:env.KANTENT_CURRENT_RELEASE_SHA256});
  const result=await store.statusByDigest(args.approvalJobDigest),head=await store.current();
@@ -110,14 +110,43 @@ async function approvalCandidate(env,actor,args){
  if(local){const old=await snapshotJson(env,m,local);if(old.schemaVersion!==1||!Array.isArray(old.records))fail();
   if(old.records.flatMap(r=>r.platforms??[]).some(r=>r.platform===args.platform&&r.accountId===args.accountId&&(r.postId||r.zernioPostId)))fail()}
  const global=find(m,'content/feedback/publications.json');
- if(global){const old=await snapshotJson(env,m,global);if(!Array.isArray(old.records))fail();
-  if(old.records.some(r=>r.content?.id===chosen.approval.episodeId&&r.platform===args.platform&&r.accountId===args.accountId&&r.zernioPostId))fail()}
+ let records=[];
+ if(global){const old=await snapshotJson(env,m,global);if(!Array.isArray(old.records))fail();records=old.records;
+  if(records.some(r=>r.content?.id===chosen.approval.episodeId&&r.platform===args.platform&&r.accountId===args.accountId&&(r.zernioPostId||r.postId)))fail()}
+ if(auth.kind==='weekly-expert'){
+  if(!global||route.expertDuplicate||spec.weeklyStandingApproval===false||spec.expertPrimaryPublicationAuthorized===false||!['ru','uz'].includes(args.language))fail();
+  const q=chosen.approval.publicationIntent.weeklyExpert,now=weeklyClock(),start=Date.parse(q?.startedAt);
+  const localDay=x=>new Date(x+8*3600000).toISOString().slice(0,10);
+  // Original standing route is the current Sunday run for the next Monday-
+  // Sunday; never treat a past standing approval as a new posting window.
+  if(!Number.isFinite(start)||new Date(start+8*3600000).getUTCDay()!==0||localDay(start)!==localDay(now)||q.weekStart!==localDay(start+86400000))fail();
+  const policy=await snapshotJson(env,m,find(m,'content/weekly-autopilot.json')),fourth=policy.fourthFormat;
+  if(policy.enabled!==true||policy.run?.taskName!=='hsk-hafta-rejachisi'||!policy.run.languages?.includes(args.language)||policy.approval?.standingOwnerApproval!==true||
+   fourth?.standingOwnerApproval!==true||fourth.approvalMode!=='owner-standing-approval-2026-12-19'||fourth.prepareDuringWeeklyRun!==true||!fourth.primaryLanguages?.includes(args.language)||fourth.prepareLanguages?.[args.language]?.active!==true||
+   !Array.isArray(q.gates)||JSON.stringify(q.gates)!==JSON.stringify(policy.approval.requiredGates.map(name=>({name,passed:true}))))fail();
+  const calendar=await snapshotJson(env,m,find(m,'content/calendar.json')),row=calendar.expertQueue?.items?.find(x=>x.id===chosen.approval.episodeId&&x.status==='reserved');
+  const slot=row?.reservation?.targets?.find(t=>t.auto===true&&t.language===args.language&&t.platform===args.platform&&t.accountKey===args.platform+'/'+args.accountId);
+  if(!slot||Date.parse(slot.scheduledFor)!==chosen.scheduledMs||row.date<q.weekStart||row.date>localDay(start+7*86400000))fail();
+  if(records.some(r=>r.accountId===args.accountId&&r.platform===args.platform&&r.content?.id!==chosen.approval.episodeId&&['scheduled','processing','pending','published'].includes(r.status)&&
+   Math.abs(Date.parse(r.scheduledFor??r.publishedAt)-chosen.scheduledMs)<1800000))fail();
+  const proof=q.accounts?.find(a=>a.platform===args.platform&&a.accountId===args.accountId&&a.scheduledFor===chosen.scheduledFor),at=Date.parse(proof?.checkedAt);
+  const targetDigest=await hash({target:chosen.target,scheduledFor:chosen.scheduledFor??null,mode:chosen.approval.publicationIntent.mode});
+  if(!skipWeeklyFreshness){
+   const fresh=proof?.connected===true&&proof.slotFree===true&&proof.settingsVerified===true&&Number.isFinite(at)&&at>=start&&at<=now&&now-at<=1800000;
+   if(!fresh){
+    const r=await p(env.JOBS,`SELECT checked_ms FROM kantent_weekly_expert_account_refreshes WHERE owner=? AND job_digest=? AND platform=? AND account_id=? AND approval_sha=? AND weekly_binding=? AND target_digest=?
+      AND checked_ms>? AND checked_ms<=? AND checked_ms>=? ORDER BY checked_ms DESC LIMIT 1`,actor.ownerId,args.approvalJobDigest,args.platform,args.accountId,chosen.approvalRef.sha256,q.binding,targetDigest,at,now,now-1800000).first();
+    if(!r)fail();
+   }
+  }
+  chosen.weekly={binding:q.binding,start,at,targetDigest};
+ }
  return{...chosen,head,authority:auth.kind};
 }
-export async function issuePublicationMedia({env,owner,deadline,args}){
+export async function issuePublicationMedia({env,owner,deadline,args,weeklyClock=Date.now}){
  if(!publicationMediaEnabled(env)||!args||Object.keys(args).sort().join(',')!=='accountId,approvalJobDigest,language,platform,role'||!H(args.approvalJobDigest)||!account(args.accountId)||
  !['ru','tg','uz'].includes(args.language)||!['instagram','facebook','tiktok','youtube','threads'].includes(args.platform)||!['video','cover'].includes(args.role))fail();
- const actor=actorFrom(owner,deadline),chosen=await approvalCandidate(env,actor,args),l=await locate(env,actor.ownerId,chosen.media.sha256,chosen.media.bytes),object=await env.ARTIFACTS.get(key(actor.ownerId,l.kind,chosen.media.sha256),{onlyIf:{etagMatches:l.head.etag}});
+ const actor=actorFrom(owner,deadline),chosen=await approvalCandidate(env,actor,args,{weeklyClock}),l=await locate(env,actor.ownerId,chosen.media.sha256,chosen.media.bytes),object=await env.ARTIFACTS.get(key(actor.ownerId,l.kind,chosen.media.sha256),{onlyIf:{etagMatches:l.head.etag}});
  const stream=object?.body;if(!stream||object.size!==chosen.media.bytes)fail();await verifyStream(stream,{sha256:chosen.media.sha256,bytes:chosen.media.bytes});
  const after=await currentManifest(env,actor.ownerId,env.KANTENT_CURRENT_RELEASE_SHA256);
  if(find(after.value,chosen.approvalRef.path)?.sha256!==chosen.approvalRef.sha256||find(after.value,chosen.media.path)?.sha256!==chosen.media.sha256||find(after.value,chosen.mapRef.path)?.sha256!==chosen.mapRef.sha256)fail();
@@ -192,4 +221,23 @@ export async function loadConnectedPublicationHandoff(env,{identity,folder,appro
   if(url.origin!==ORIGIN||!url.pathname.startsWith(PREFIX)||url.search||url.hash||!T(url.pathname.slice(PREFIX.length)))return false;
   return valid.has(await shaToken(url.pathname.slice(PREFIX.length)));
  }};
+}
+
+// Trusted scheduled-agent service callback only. Original account readback
+// refresh extends the *same* binding in the *same* Sunday run, not approval or
+// a second post. No public invocation or caller-typed connected/slot flags.
+export async function refreshWeeklyPublicationAccount({env,owner,deadline,args,verifyProviderAccountSlot,clock=Date.now}){
+ if(!publicationMediaEnabled(env)||typeof verifyProviderAccountSlot!=='function')fail();
+ const actor=actorFrom(owner,deadline),chosen=await approvalCandidate(env,actor,args,{weeklyClock:clock,skipWeeklyFreshness:true});
+ if(chosen.authority!=='weekly-expert'||!chosen.weekly)fail();
+ const q={ownerId:actor.ownerId,epoch:actor.epoch,approvalJobDigest:args.approvalJobDigest,approvalSha256:chosen.approvalRef.sha256,weeklyBinding:chosen.weekly.binding,targetDigest:chosen.weekly.targetDigest,
+  platform:args.platform,accountId:args.accountId,scheduledFor:chosen.scheduledFor,target:chosen.target};
+ const proof=await verifyProviderAccountSlot(q),at=Date.parse(proof?.checkedAt),now=clock();
+ if(proof?.verified!==true||proof.connected!==true||proof.slotFree!==true||proof.settingsVerified!==true||!H(proof.receiptDigest)||
+ !Number.isFinite(at)||at<=chosen.weekly.at||at>now||now-at>1800000||Object.entries(q).some(([k,v])=>JSON.stringify(proof[k])!==JSON.stringify(v)))fail();
+ const current=await approvalCandidate(env,actor,args,{weeklyClock:clock,skipWeeklyFreshness:true});
+ if(current.approvalRef.sha256!==q.approvalSha256||current.weekly?.binding!==q.weeklyBinding||current.weekly?.targetDigest!==q.targetDigest)fail();
+ const row=await p(env.JOBS,`INSERT INTO kantent_weekly_expert_account_refreshes(owner,job_digest,platform,account_id,approval_sha,weekly_binding,target_digest,checked_ms,provider_receipt_sha)
+ SELECT ?,?,?,?,?,?,?,?,? WHERE ${authSQL} RETURNING provider_receipt_sha`,actor.ownerId,args.approvalJobDigest,args.platform,args.accountId,q.approvalSha256,q.weeklyBinding,q.targetDigest,at,proof.receiptDigest,...authArgs(actor)).first();
+ if(!row)fail();return{state:'verified-current-weekly-account-refresh',checkedAt:proof.checkedAt,receiptDigest:proof.receiptDigest};
 }
