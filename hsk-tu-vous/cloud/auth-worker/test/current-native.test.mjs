@@ -53,6 +53,11 @@ test('actual workerd D1/R2 current native transport + fixed stdio snapshot resto
  assert.equal((await c.status(owner,after.jobDigest,'kantent.read')).value.episode.title,'Native current source durable fixture');
  const persisted=await store.current();assert.equal(persisted.digest,result.receipt.nextDigest);
  const replay=await store.statusByDigest(write.jobDigest);assert.deepEqual(replay.receipt,result.receipt);
+ const readGrant='fixture-read-grant';await db.prepare('INSERT INTO kantent_owner_grants(id,owner,client_id,redirect_uri,resource,scope_json,created_ms,expires_ms,redeemed_ms) VALUES(?,?,?,?,?,?,?,?,?)').bind(readGrant,ownerId,'fixture-read-client','https://fixture.example.test/callback',resource,'["kantent.read"]',Date.now(),expiry,Date.now()).run();
+ const readOwner={...owner,oauth:{...owner.oauth,grantId:readGrant,clientId:'fixture-read-client',scopes:['kantent.read']}};
+ assert.equal((await c.status(readOwner,write.jobDigest,'kantent.read')).reason,'manage_required_for_draft_receipt');
+ const lateOwner={...owner,oauth:{...owner.oauth,deadlineMs:Date.now()-1}};
+ assert.equal((await c.enqueue(lateOwner,{name:'get_video_status',args:input})).reason,'private_current_snapshot_not_bootstrapped');
  const objectList=await bucket.list({prefix:'canonical/private/v1/'+ownerId+'/'});assert.ok(objectList.objects.length>=5);
  await db.prepare('UPDATE kantent_owner SET consent_epoch=2 WHERE id=?').bind(ownerId).run();
  assert.equal(await c.status(owner,write.jobDigest,'kantent.read'),null);

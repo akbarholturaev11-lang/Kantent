@@ -29,9 +29,9 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
  async function snapshot(h){const m=JSON.parse(dec.decode(await get('snapshots',h))),v=await verifiedSnapshotWeb(m);
   if(v.digest!==h||v.value.ownerId!==actor.ownerId||v.value.sourceRevision!==sourceRevision)fail('wrong-snapshot');return v.value;}
  function job(j){if(j?.ownerId!==actor.ownerId||j.epoch!==actor.epoch||!H(j.digest)||!H(j.snapshotDigest))fail('job-identity')}
- const auth=()=>p('SELECT 1 ok WHERE '+guard,...scoped(actor,scope)).first();
+ const auth=(required=scope)=>actor.scopes.includes(required)?p('SELECT 1 ok WHERE '+guard,...scoped(actor,required)).first():null;
  async function readReceipt(row,j){const r=JSON.parse(dec.decode(await get('receipts',row.result_sha)));
-  if(r?.state!=='committed'||r.receipt?.jobDigest!==j.digest||r.receipt?.ownerId!==actor.ownerId||r.receipt?.epoch!==actor.epoch||r.receipt?.snapshotDigest!==j.snapshotDigest||r.receipt?.nextDigest!==row.next_digest||!await auth())fail('receipt-mismatch');return r}
+  if(r?.state!=='committed'||r.receipt?.jobDigest!==j.digest||r.receipt?.ownerId!==actor.ownerId||r.receipt?.epoch!==actor.epoch||r.receipt?.snapshotDigest!==j.snapshotDigest||r.receipt?.nextDigest!==row.next_digest||!await auth(row.scope))fail('receipt-mismatch');return r}
  return{
   async current(){const h=await p(`SELECT h.* FROM kantent_canonical_heads h WHERE h.owner=? AND h.source_revision=? AND ${guard}`,actor.ownerId,sourceRevision,...scoped(actor,scope)).first();return h?{digest:h.snapshot_digest,manifest:await snapshot(h.snapshot_digest)}:null},
   // Only a separately verified migration/bootstrap calls seed. Never generic MCP.
@@ -43,20 +43,23 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
    const out=await p(`INSERT INTO kantent_canonical_heads(owner,source_revision,snapshot_digest) SELECT ?,?,? WHERE ${guard} ON CONFLICT(owner) DO NOTHING`,actor.ownerId,sourceRevision,s.digest,...scoped(actor,'kantent.manage')).run();
    if(out.meta.changes!==1)fail('seed-conflict');return s.digest},
   async claim(j){job(j);await p(`UPDATE kantent_canonical_jobs SET state='released',lease_until_ms=0 WHERE owner=? AND state='running' AND lease_until_ms<=${NOW} AND ${guard}`,actor.ownerId,...scoped(actor,scope)).run();const old=await p(`SELECT * FROM kantent_canonical_jobs WHERE owner=? AND digest=? AND epoch=? AND previous_digest=? AND source_revision=? AND ${guard}`,actor.ownerId,j.digest,actor.epoch,j.snapshotDigest,sourceRevision,...scoped(actor,scope)).first();
-   if(old?.state==='committed')return{state:'replay',result:await readReceipt(old,j)};
-   const row=await p(`INSERT INTO kantent_canonical_jobs(owner,digest,source_revision,previous_digest,epoch,fence,attempts,state,lease_until_ms)
-    SELECT ?,?,?,?,?,1,1,'running',${NOW}+? WHERE ${guard}
+   if(old?.state==='committed'){if(old.scope!==scope)fail('job-scope');return{state:'replay',result:await readReceipt(old,j)}};
+   const row=await p(`INSERT INTO kantent_canonical_jobs(owner,digest,source_revision,previous_digest,epoch,scope,initiating_grant,initiating_client,initiating_resource,fence,attempts,state,lease_until_ms)
+    SELECT ?,?,?,?,?,?,?,?,?,1,1,'running',${NOW}+? WHERE ${guard}
     AND EXISTS(SELECT 1 FROM kantent_canonical_heads h WHERE h.owner=? AND h.snapshot_digest=? AND h.source_revision=?)
     ON CONFLICT(owner,digest) DO UPDATE SET fence=kantent_canonical_jobs.fence+1,attempts=kantent_canonical_jobs.attempts+1,state='running',lease_until_ms=excluded.lease_until_ms
     WHERE kantent_canonical_jobs.state<>'committed' AND kantent_canonical_jobs.epoch=excluded.epoch
     AND kantent_canonical_jobs.previous_digest=excluded.previous_digest AND kantent_canonical_jobs.source_revision=excluded.source_revision
+    AND kantent_canonical_jobs.scope=excluded.scope AND kantent_canonical_jobs.initiating_grant=excluded.initiating_grant
+    AND kantent_canonical_jobs.initiating_client=excluded.initiating_client AND kantent_canonical_jobs.initiating_resource=excluded.initiating_resource
     AND kantent_canonical_jobs.lease_until_ms<=${NOW} AND kantent_canonical_jobs.attempts<3 RETURNING fence`,
-    actor.ownerId,j.digest,sourceRevision,j.snapshotDigest,actor.epoch,leaseMs,...scoped(actor,scope),actor.ownerId,j.snapshotDigest,sourceRevision).first();
+    actor.ownerId,j.digest,sourceRevision,j.snapshotDigest,actor.epoch,scope,actor.grantId,actor.clientId,actor.resource,leaseMs,...scoped(actor,scope),actor.ownerId,j.snapshotDigest,sourceRevision).first();
    return row?{state:'claimed',fence:row.fence,manifest:await snapshot(j.snapshotDigest)}:{state:'blocked',reason:'stale-or-active-private-snapshot'}},
   async statusByDigest(digest){if(!H(digest))fail('job-digest');const row=await p(`SELECT * FROM kantent_canonical_jobs WHERE owner=? AND digest=? AND epoch=? AND source_revision=? AND ${guard}`,actor.ownerId,digest,actor.epoch,sourceRevision,...scoped(actor,scope)).first();if(!row)return null;
+   if(!await auth(row.scope))return{state:'blocked',reason:'manage_required_for_draft_receipt'};
    if(row.state==='committed')return readReceipt(row,{digest,snapshotDigest:row.previous_digest});
    return{state:row.state,jobDigest:digest,snapshotDigest:row.previous_digest};},
-  async status(j){job(j);const row=await p(`SELECT * FROM kantent_canonical_jobs WHERE owner=? AND digest=? AND epoch=? AND source_revision=? AND previous_digest=? AND ${guard}`,actor.ownerId,j.digest,actor.epoch,sourceRevision,j.snapshotDigest,...scoped(actor,scope)).first();if(!row)return null;return row.state==='committed'?await readReceipt(row,j):{state:row.state,jobDigest:j.digest,snapshotDigest:j.snapshotDigest,fence:row.fence};},
+  async status(j){job(j);const row=await p(`SELECT * FROM kantent_canonical_jobs WHERE owner=? AND digest=? AND epoch=? AND source_revision=? AND previous_digest=? AND ${guard}`,actor.ownerId,j.digest,actor.epoch,sourceRevision,j.snapshotDigest,...scoped(actor,scope)).first();if(!row||row.scope!==scope||row.initiating_grant!==actor.grantId||row.initiating_client!==actor.clientId||row.initiating_resource!==actor.resource)return null;return row.state==='committed'?await readReceipt(row,j):{state:row.state,jobDigest:j.digest,snapshotDigest:j.snapshotDigest,fence:row.fence};},
   async readBlob(owner,h,n){if(owner!==actor.ownerId||!await auth())fail('blob-read-denied');return get('blobs',h,n)},
   async putBlob({ownerId,sha256,bytes}){if(scope!=='kantent.manage'||ownerId!==actor.ownerId||!await auth())fail('blob-write-denied');if(await hashBytes(bytes)!==sha256)fail('blob-input');
    const existing=await p(`SELECT 1 ok FROM kantent_canonical_archive_objects a JOIN kantent_canonical_imports i ON i.owner=a.owner AND i.plan_digest=a.plan_digest WHERE a.owner=? AND a.sha=? AND a.bytes=? AND i.state IN ('verified','seeded') AND ${guard}`,actor.ownerId,sha256,bytes.length,...scoped(actor,scope)).first();
@@ -65,9 +68,9 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
    const q={version:1,ownerId:actor.ownerId,epoch:actor.epoch,jobDigest:j.digest,snapshotDigest:j.snapshotDigest,sourceRevision,nextDigest:j.snapshotDigest,delta:[]};
    const result={state:'committed',value:out.value,receipt:q},raw=enc.encode(JSON.stringify(result)),rh=await hashBytes(raw);await put('receipts',rh,raw);
    const row=await p(`UPDATE kantent_canonical_jobs SET state='committed',next_digest=?,result_sha=?,lease_until_ms=0
-    WHERE owner=? AND digest=? AND epoch=? AND previous_digest=? AND source_revision=? AND fence=? AND state='running' AND lease_until_ms>${NOW} AND ${guard}
+    WHERE owner=? AND digest=? AND epoch=? AND previous_digest=? AND source_revision=? AND scope=? AND initiating_grant=? AND initiating_client=? AND initiating_resource=? AND fence=? AND state='running' AND lease_until_ms>${NOW} AND ${guard}
     AND EXISTS(SELECT 1 FROM kantent_canonical_heads h WHERE h.owner=? AND h.snapshot_digest=? AND h.source_revision=?) RETURNING result_sha`,
-    j.snapshotDigest,rh,actor.ownerId,j.digest,actor.epoch,j.snapshotDigest,sourceRevision,f,...scoped(actor,scope),actor.ownerId,j.snapshotDigest,sourceRevision).first();
+    j.snapshotDigest,rh,actor.ownerId,j.digest,actor.epoch,j.snapshotDigest,sourceRevision,scope,actor.grantId,actor.clientId,actor.resource,f,...scoped(actor,scope),actor.ownerId,j.snapshotDigest,sourceRevision).first();
    if(!row||row.result_sha!==rh||!await auth())fail('stale-read');return result;
   },
   async commit(j,f,prepared){job(j);if(scope!=='kantent.manage'||!Number.isSafeInteger(f)||f<1||prepared?.state!=='prepared')fail('commit-denied');
@@ -81,11 +84,11 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
    await put('snapshots',s.digest,enc.encode(JSON.stringify(s.value)));
    const result={state:'committed',value:prepared.value,receipt:q},raw=enc.encode(JSON.stringify(result)),rh=await hashBytes(raw);await put('receipts',rh,raw);
    const row=await p(`UPDATE kantent_canonical_jobs SET state='committed',next_digest=?,result_sha=?,lease_until_ms=0
-    WHERE owner=? AND digest=? AND epoch=? AND previous_digest=? AND source_revision=? AND fence=? AND state='running'
+    WHERE owner=? AND digest=? AND epoch=? AND previous_digest=? AND source_revision=? AND scope=? AND initiating_grant=? AND initiating_client=? AND initiating_resource=? AND fence=? AND state='running'
     AND lease_until_ms>${NOW} AND ${guard}
     AND EXISTS(SELECT 1 FROM kantent_canonical_heads h WHERE h.owner=? AND h.snapshot_digest=? AND h.source_revision=?) RETURNING result_sha`,
-    s.digest,rh,actor.ownerId,j.digest,actor.epoch,j.snapshotDigest,sourceRevision,f,...scoped(actor,'kantent.manage'),actor.ownerId,j.snapshotDigest,sourceRevision).first();
+    s.digest,rh,actor.ownerId,j.digest,actor.epoch,j.snapshotDigest,sourceRevision,'kantent.manage',actor.grantId,actor.clientId,actor.resource,f,...scoped(actor,'kantent.manage'),actor.ownerId,j.snapshotDigest,sourceRevision).first();
    if(!row||row.result_sha!==rh||!await auth())fail('stale-commit');return result;},
-  async release(j,f){job(j);if(!Number.isSafeInteger(f)||f<1)fail('release-fence');await p(`UPDATE kantent_canonical_jobs SET state='released',lease_until_ms=0 WHERE owner=? AND digest=? AND epoch=? AND previous_digest=? AND source_revision=? AND fence=? AND state='running' AND ${guard}`,actor.ownerId,j.digest,actor.epoch,j.snapshotDigest,sourceRevision,f,...scoped(actor,scope)).run()}
+  async release(j,f){job(j);if(!Number.isSafeInteger(f)||f<1)fail('release-fence');await p(`UPDATE kantent_canonical_jobs SET state='released',lease_until_ms=0 WHERE owner=? AND digest=? AND epoch=? AND previous_digest=? AND source_revision=? AND scope=? AND initiating_grant=? AND initiating_client=? AND initiating_resource=? AND fence=? AND state='running' AND ${guard}`,actor.ownerId,j.digest,actor.epoch,j.snapshotDigest,sourceRevision,scope,actor.grantId,actor.clientId,actor.resource,f,...scoped(actor,scope)).run()}
  };
 }

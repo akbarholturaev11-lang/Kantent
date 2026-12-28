@@ -2,7 +2,7 @@
 // one active lane, no public HTTP endpoint or container credentials.
 import {CAPABILITIES,lifecycleDigest} from '../../scripts/cloud-lifecycle-registry.mjs';
 import {createCanonicalD1Store} from './canonical-d1-store.mjs';
-import {hashBytes} from './canonical-snapshot-contract.mjs';
+import {dataPath,hashBytes,verifiedSnapshotWeb} from './canonical-snapshot-contract.mjs';
 const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 const reads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment']);
 const writes=new Set(['update_production_plan','register_cta_experiment']);
@@ -17,27 +17,30 @@ const hdr=x=>({'X-Job-Digest':x.job.digest,'X-Epoch':String(x.job.epoch),'X-Fenc
 function same(r,x){return r.jobDigest===x.job.digest&&r.epoch===x.job.epoch&&r.fence===x.fence}
 async function json(r,max=16*1024*1024){const n=Number(r.headers.get('content-length'));if(Number.isFinite(n)&&n>max)throw Error('large_response');const reader=r.body?.getReader();if(!reader)throw Error('empty_response');let bytes=0;const chunks=[];for(;;){const p=await reader.read();if(p.done)break;bytes+=p.value.length;if(bytes>max){await reader.cancel();throw Error('large_response')}chunks.push(p.value)}
  const buf=new Uint8Array(bytes);let i=0;for(const p of chunks){buf.set(p,i);i+=p.length}return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(buf))}
+async function exactBytes(response,size){const reader=response.body?.getReader();if(!reader)throw Error('private_output_empty');const out=new Uint8Array(size);let cursor=0;try{for(;;){const q=await reader.read();if(q.done)break;if(cursor+q.value.byteLength>size)throw Error('private_output_oversize');out.set(q.value,cursor);cursor+=q.value.byteLength}if(cursor!==size)throw Error('private_output_short');return out}catch(e){await reader.cancel().catch(()=>{});throw e}}
 export class PrivateCurrentController{
  constructor(ctx,env){this.ctx=ctx;this.env=env}
  store(a,scope){return createCanonicalD1Store({db:this.env.JOBS,bucket:this.env.ARTIFACTS,actor:a,scope,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,leaseMs:180000})}
  async active(){return this.ctx.storage.get('currentCanonicalTask')}
  async enqueue(owner,request){
   if(!currentEnabled(this.env))throw Error('current_unavailable');const scope=currentScope(request.name);if(!scope)throw Error('current_policy_unavailable');
-  const deadline=Date.now()+175000,a=actor(owner,deadline),store=this.store(a,scope),h=await store.current();
+  const deadline=Math.min(Date.now()+175000,owner.oauth.expiresMs),admission=actor(owner,owner.oauth.deadlineMs),store=this.store(admission,scope),h=await store.current();
   if(!h)return{state:'blocked',reason:'private_current_snapshot_not_bootstrapped'};
   if(scope==='kantent.manage'&&request.expectedSourceDigest!==h.digest)return{state:'blocked',reason:'source_snapshot_changed',sourceDigest:h.digest};
-  const toolDigest=await lifecycleDigest({name:request.name,ownerId:a.ownerId,payload:request.args});
-  const digest=await hashBytes(enc.encode(JSON.stringify({toolDigest,snapshotDigest:h.digest,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,epoch:a.epoch})));
-  const job={ownerId:a.ownerId,epoch:a.epoch,name:request.name,args:request.args,snapshotDigest:h.digest,digest};
+  const toolDigest=await lifecycleDigest({name:request.name,ownerId:admission.ownerId,payload:request.args});
+  const digest=await hashBytes(enc.encode(JSON.stringify({toolDigest,snapshotDigest:h.digest,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,epoch:admission.epoch})));
+  const job={ownerId:admission.ownerId,epoch:admission.epoch,name:request.name,args:request.args,snapshotDigest:h.digest,digest};
   const busy=await this.active();if(busy)return busy.job.digest===digest?{state:'running',jobDigest:digest,sourceDigest:h.digest}:{state:'blocked',reason:'current_lane_busy'};
-  const ref=await this.env.JOBS.prepare("SELECT 1 n FROM cloud_reference_preview_jobs WHERE owner=? AND status IN ('queued','verifying','staged','rendering')").bind(a.ownerId).first();
+  const ref=await this.env.JOBS.prepare("SELECT 1 n FROM cloud_reference_preview_jobs WHERE owner=? AND status IN ('queued','verifying','staged','rendering')").bind(admission.ownerId).first();
   if(ref)return{state:'blocked',reason:'reference_lane_busy'};
   // Alarm before claim ensures interrupted admission cannot permanently hold an in-memory slot.
   await this.ctx.storage.setAlarm(Date.now()+100);
   const claim=await store.claim(job);
   if(claim.state==='replay')return claim.result;
   if(claim.state!=='claimed')return claim;
-  const task={job,actor:a,scope,fence:claim.fence,phase:'start',cursor:0,deadline};
+  // Admission was atomically checked against original OAuth request deadline.
+  // Accepted async work may continue only under same grant/epoch/token until fixed job deadline.
+  const task={job,actor:{...admission,deadlineMs:deadline},scope,fence:claim.fence,phase:'start',cursor:0,deadline};
   await this.ctx.storage.put('currentCanonicalTask',task);
   return{state:'queued',jobDigest:digest,sourceDigest:h.digest};
  }
@@ -94,10 +97,17 @@ export class PrivateCurrentController{
    const r=await fetcher('result',{headers:hdr(task)});if(!r.ok)throw Error('private_result');const out=await json(r);
    if(task.scope==='kantent.read'){await store.finishRead(task.job,task.fence,out)}
    else{
-    if(out.state!=='prepared'||!Array.isArray(out.receipt?.delta)||out.receipt.delta.length>1000)throw Error('private_delta');
+    const next=await verifiedSnapshotWeb(out.next),q=out.receipt;
+    if(out.state!=='prepared'||!q||q.ownerId!==task.actor.ownerId||q.epoch!==task.job.epoch||q.jobDigest!==task.job.digest||q.snapshotDigest!==task.job.snapshotDigest||
+      q.sourceRevision!==this.env.KANTENT_CURRENT_RELEASE_SHA256||q.nextDigest!==next.digest||next.value.ownerId!==task.actor.ownerId||next.value.sourceRevision!==q.sourceRevision||
+      !Array.isArray(q.delta)||q.delta.length>1000||new Set(q.delta.map(e=>e.path)).size!==q.delta.length||
+      q.delta.some(e=>!dataPath(e.path)||!e.deleted&&(!H(e.sha256)||!Number.isSafeInteger(e.bytes)||e.bytes<0||e.bytes>16*1024*1024))||
+      q.delta.filter(e=>!e.deleted).length>32||q.delta.reduce((n,e)=>n+(e.deleted?0:e.bytes),0)>32*1024*1024)throw Error('private_delta');
+    const overlay=new Map(snapshot.manifest.entries.map(e=>[e.path,e]));for(const row of q.delta){const {previous,...entry}=row;overlay.set(entry.path,entry)}
+    if((await verifiedSnapshotWeb({...snapshot.manifest,entries:[...overlay.values()]})).digest!==next.digest)throw Error('private_delta_manifest');
     for(const e of out.receipt.delta){if(e.deleted)continue;const response=await fetcher('output?sha256='+e.sha256,{headers:hdr(task)});
      if(!response.ok||response.headers.get('x-artifact-sha256')!==e.sha256||Number(response.headers.get('content-length'))!==e.bytes||e.bytes>16*1024*1024)throw Error('private_output');
-     const b=new Uint8Array(await response.arrayBuffer());await store.putBlob({ownerId:task.actor.ownerId,sha256:e.sha256,bytes:b});}
+     const b=await exactBytes(response,e.bytes);if(await hashBytes(b)!==e.sha256)throw Error('private_output_hash');await store.putBlob({ownerId:task.actor.ownerId,sha256:e.sha256,bytes:b});}
     await store.commit(task.job,task.fence,out);
    }
    await this.cleanup(task,store);
