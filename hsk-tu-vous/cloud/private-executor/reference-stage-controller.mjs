@@ -60,7 +60,7 @@ export class PrivateReferenceController {
  const request=this.enabled();
  // Persist wake before D1 enqueue: an interruption between writes cannot strand a queued job.
  await this.ctx.storage.setAlarm(Date.now()+100);const row=await this.store.enqueue(owner,request);
- return publicStage(row);
+ return row.status==='verified'?await this.status(owner,row.digest):publicStage(row);
  }
  async status(owner,digest){this.enabled();const row=await this.store.readOwner(owner,digest);if(row?.status==='verified'){const p=JSON.parse(row.receipt_json);for(const name of ['preview','qa']){const ref=p[name];await readVerifiedObject(this.env.ARTIFACTS,'reference-stage/v1/'+row.epoch+'/'+row.digest+'/'+row.fence+'/'+name,ref.bytes,ref.sha256,name==='preview'?MAX_VIDEO:MAX_QA)}if(!await this.store.readOwner(owner,digest))throw Error('stage_denied')}return publicStage(row)}
  async stop(){if(this.ctx.container?.running)await this.ctx.container.destroy()}

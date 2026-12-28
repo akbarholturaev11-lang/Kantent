@@ -12,11 +12,14 @@ import { diagnosticRoute, diagnosticWindow, recordDcrDiagnostic } from './dcr-di
 
 import {registerLifecyclePilot,lifecycleScopes,lifecycleEnabled} from './lifecycle-integration.mjs';
 import {handlePreviewRunner} from './preview-runner-http.mjs';
+import {referenceStageEnabled,registerReferencePreview} from './reference-preview-mcp.mjs';
+export {KantentPrivatePreview} from '../../private-executor/reference-stage-do.mjs';
 
 // Deliberately one canonical origin, distinct from Shop; no caller-selected issuer.
 const ORIGIN='https://kantent-cloud.hsk-ai-shop.workers.dev';
 const RESOURCE=ORIGIN+'/mcp', OWNER='kantent_owner', READ='kantent.read', PREPARE='kantent.prepare';
 const MAX_BODY=16384, MAX_MS=5000;
+const supportedScopes=env=>[...new Set([...lifecycleScopes(env),...(referenceStageEnabled(env)?['kantent.manage']:[])])];
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const fail=(status=403)=>json({error:'request_denied'},status);
 const nowSql="CAST(unixepoch('subsec')*1000 AS INTEGER)";
@@ -75,7 +78,8 @@ function server(env,ctx,deadline){
  mcp.registerTool('health.get',{description:'Read-only Kantent status',inputSchema:z.strictObject({})},guarded(READ,async()=>({ok:true,executionEnabled:false})));
  mcp.registerTool('jobs.get',{description:'Read a review intent',inputSchema:z.strictObject({digest:hash})},guarded(READ,async({digest})=>{const row=await guardedJobRead(env.JOBS,{owner:OWNER,resource:RESOURCE,grant:p.grant,client:a.clientId,expiry:a.expiresAt*1000,deadline,scope:READ},digest);if(!row)throw Error('not_found');return publicRow(row)}));
  if(a.scope.includes(PREPARE))mcp.registerTool('jobs.prepare',{description:'Record review-only intent, no execution or publication',inputSchema:z.strictObject({request:requestSchema})},guarded(PREPARE,async({request})=>prepare(env,p,a,request,deadline)));
- registerLifecyclePilot(mcp,env,ctx,deadline);
+ registerLifecyclePilot(mcp,env,ctx,deadline,{privateStage:referenceStageEnabled(env),canonicalReads:true});
+ registerReferencePreview(mcp,env,ctx,deadline);
  registerCanonicalReads(mcp,fn=>guarded(READ,fn));
  return mcp;
 }
@@ -124,7 +128,7 @@ async function verifyOwner(env,c,response,deadline){const o=await owner(env);if(
  if(!live(deadline))return false;await pruneChallenges(env,deadline);
  const result=await env.JOBS.batch([env.JOBS.prepare(`INSERT INTO kantent_owner_challenges(id,kind,expires_ms) SELECT ?,?,? WHERE ?>${nowSql} AND ?>${nowSql} AND EXISTS(SELECT 1 FROM kantent_owner WHERE id=? AND counter=? AND active=1 AND (? IS NULL OR consent_epoch=?)) ON CONFLICT(id) DO NOTHING`).bind(c.id,c.kind,c.expires_ms,c.expires_ms,deadline,OWNER,o.counter,epoch,epoch),env.JOBS.prepare(`UPDATE kantent_owner SET counter=? WHERE id=? AND counter=? AND changes()=1 AND ?>${nowSql}`).bind(v.authenticationInfo.newCounter,OWNER,o.counter,deadline)]);
  return result[0].meta.changes===1&&result[1].meta.changes===1&&await limited(env,'owner-mfa:'+OWNER,30,deadline)}
-function clientAllowed(r,env){return !!redirectKind(r.redirectUri)&&r.resource===RESOURCE&&r.codeChallengeMethod==='S256'&&typeof r.codeChallenge==='string'&&/^[A-Za-z0-9_-]{43}$/.test(r.codeChallenge)&&validState(r.state)&&r.scope.length>0&&new Set(r.scope).size===r.scope.length&&r.scope.includes(READ)&&r.scope.every(s=>lifecycleScopes(env).includes(s))}
+function clientAllowed(r,env){return !!redirectKind(r.redirectUri)&&r.resource===RESOURCE&&r.codeChallengeMethod==='S256'&&typeof r.codeChallenge==='string'&&/^[A-Za-z0-9_-]{43}$/.test(r.codeChallenge)&&validState(r.state)&&r.scope.length>0&&new Set(r.scope).size===r.scope.length&&r.scope.includes(READ)&&r.scope.every(s=>supportedScopes(env).includes(s))}
 const pruneGrants=(env,now,deadline)=>env.JOBS.prepare(`DELETE FROM kantent_owner_grants WHERE owner=? AND (CASE WHEN revoked_ms IS NOT NULL THEN revoked_ms ELSE expires_ms END)<? AND ?>${nowSql}`).bind(OWNER,now-7*86400000,deadline).run();
 const defaultHandler={async fetch(req,env){
  const deadline=deadlineOf(req);if(!live(deadline))return fail(408);
@@ -172,10 +176,10 @@ const providerFor=(env,deadline,mark=()=>{})=>new OAuthProvider({
   if(!await registrationOpen(env,deadline)){mark('window_closed_at_callback');return {code:'invalid_client_metadata',description:'Registration closed',status:403}}
   if(!await limited(env,'dcr:global',20,deadline,1440,true)){mark('rate_or_window_rejected');return {code:'temporarily_unavailable',description:'Registration temporarily unavailable',status:429}}mark('callback_admitted');
  },
- accessTokenTTL:900,refreshTokenTTL:90*86400,scopesSupported:lifecycleScopes(env),requiredScopes:[READ],
+ accessTokenTTL:900,refreshTokenTTL:90*86400,scopesSupported:supportedScopes(env),requiredScopes:[READ],
  resourceMetadata:{resource:RESOURCE,authorization_servers:[ORIGIN]},allowTokenExchangeGrant:false,clientIdMetadataDocumentEnabled:false,
  tokenExchangeCallback:async(o)=>{
-  if(!live(deadline)||o.userId!==OWNER||o.subjectClientId!==o.clientId||o.resource!==RESOURCE||!o.requestedScope.includes(READ)||!o.requestedScope.every(s=>lifecycleScopes(o.env).includes(s)))throw new OAuthError('invalid_grant',{description:'Grant denied'});
+  if(!live(deadline)||o.userId!==OWNER||o.subjectClientId!==o.clientId||o.resource!==RESOURCE||!o.requestedScope.includes(READ)||!o.requestedScope.every(s=>supportedScopes(o.env).includes(s)))throw new OAuthError('invalid_grant',{description:'Grant denied'});
   for(const scope of o.requestedScope)if(!await oauthGrant(o.env,o.props,o.clientId,scope))throw new OAuthError('invalid_grant',{description:'Grant denied'});
   const r=await oauthGrant(o.env,o.props,o.clientId,READ);
   if(!r)throw new OAuthError('invalid_grant',{description:'Grant denied'});

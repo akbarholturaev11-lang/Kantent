@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {pipeline} from 'node:stream/promises';
-import {REFERENCE_NAMES,decodeVerifiedReference} from './reference-manifest.mjs';
+import {REFERENCE_NAMES,HISTORICAL_ARCHIVE,decodeVerifiedReference} from './reference-manifest.mjs';
 import {fileDigest,verifyBuild} from './build-proof.mjs';
 const H=x=>typeof x==='string'&&x.length===64&&/^[a-f0-9]+$/.test(x);
 const httpError=(status,code)=>Object.assign(Error(code),{status});
@@ -28,7 +28,23 @@ async function checkOutput(file,dir,limit) {
  return {file:absolute,...await fileDigest(absolute)};
 }
 
-export function createPreviewServer({approvedManifestSha,loadBuild=verifyBuild,render,scratch=tmpdir(),timeoutMs=300000}){
+const metricKeys=Object.freeze(['frames','referenceFrames','width','height','fps','durationSeconds','ssim','psnrDb','audioCorrelation','lufs','lra','peakDb','renderSeconds','ctaJoinFrame']);
+export async function verifiedOutputs({s,b,variant,result}) {
+ const preview=await checkOutput(result.previewPath,s.outputDir,16*1024*1024),rawQa=await checkOutput(result.qaPath,s.outputDir,256*1024);
+ if(preview.file===rawQa.file)throw Error('outputs');
+ const raw=await fs.readFile(rawQa.file);
+ if(raw.length!==rawQa.bytes||createHash('sha256').update(raw).digest('hex')!==rawQa.sha256)throw Error('qa_changed');
+ const q=JSON.parse(raw.toString('utf8'));
+ if(!q||q.schemaVersion!==1||q.operation!=='historical-reference-render'||q.variant!==variant||q.technicalVerdict!=='PASS'||q.visualVerdict!=='HOLD'||q.previewSha256!==preview.sha256||q.sourceRevision!==s.manifest.sourceRevision||q.archiveRevision!==HISTORICAL_ARCHIVE||Object.keys(q.inputSha256??{}).length!==s.manifest.files.length||s.manifest.files.some(f=>q.inputSha256[f.name]!==f.sha256))throw Error('qa_shape');
+ // Canonical receipt is reconstructed from trusted inputs and enumerated measurements.
+ // Never forward the raw driver report: logs, unreviewed strings and paths stay in scratch.
+ const metrics=Object.fromEntries(metricKeys.filter(k=>typeof q.metrics?.[k]==='number'&&Number.isFinite(q.metrics[k])).map(k=>[k,q.metrics[k]]));
+ const safe={schemaVersion:1,operation:'historical-reference-render',variant,technicalVerdict:'PASS',visualVerdict:'HOLD',sourceRevision:s.manifest.sourceRevision,archiveRevision:HISTORICAL_ARCHIVE,runtimeDigest:b.runtimeDigest,assetsManifestSha256:b.assetsManifestSha256,inputSha256:Object.fromEntries(s.manifest.files.map(f=>[f.name,f.sha256])),previewSha256:preview.sha256,driverReportSha256:rawQa.sha256,metrics};
+ const data=Buffer.from(JSON.stringify(safe)),qa={data,bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')};
+ return {preview,qa};
+}
+
+export function createPreviewServer({approvedManifestSha,loadBuild=verifyBuild,render,captureOutputs=verifiedOutputs,scratch=tmpdir(),timeoutMs=300000}){
  if(!H(approvedManifestSha)||typeof render!=='function'||!Number.isSafeInteger(timeoutMs)||timeoutMs<1||timeoutMs>600000)throw Error('private_config');
  let buildPromise,state=null,locked=false;
  const build=()=>{if(!buildPromise)buildPromise=Promise.resolve().then(()=>loadBuild());return buildPromise};
@@ -74,9 +90,8 @@ export function createPreviewServer({approvedManifestSha,loadBuild=verifyBuild,r
   try{
    const result=await render({projectRoot:b.projectRoot,inputDir:s.inputDir,outputDir:s.outputDir,variant,signal:ctrl.signal});
    if(ctrl.signal.aborted)throw Error('deadline');
-   const preview=await checkOutput(result.previewPath,s.outputDir,16*1024*1024),qa=await checkOutput(result.qaPath,s.outputDir,256*1024);
-   if(preview.file===qa.file)throw Error('outputs');
-   const summary=JSON.parse(await fs.readFile(qa.file,'utf8'));if(!summary||summary.schemaVersion!==1||summary.operation!=='historical-reference-render'||summary.variant!==variant||summary.technicalVerdict!=='PASS'||summary.visualVerdict!=='HOLD'||summary.previewSha256!==preview.sha256)throw Error('qa_shape');
+   const {preview,qa}=await captureOutputs({s,b,variant,result});
+   if(ctrl.signal.aborted||s.phase!=='running')throw Error('deadline');
    s.outputs={preview,qa};s.result={preview:{sha256:preview.sha256,bytes:preview.bytes},qa:{sha256:qa.sha256,bytes:qa.bytes}};s.phase='complete';
   }catch{s.phase='failed';s.result={reason:ctrl.signal.aborted?'render_deadline':'render_failed'}}finally{clearTimeout(timer)}
  }
@@ -90,7 +105,7 @@ export function createPreviewServer({approvedManifestSha,loadBuild=verifyBuild,r
    const c=context(req);
    if(route==='/v1/preview/output'&&req.method==='GET'){
     const s=await stateFor(c,false),n=u.searchParams.get('name');if(s.phase!=='complete'||!['preview','qa'].includes(n))fail(409,'not_ready');
-    const item=s.outputs[n];res.writeHead(200,{'content-type':n==='preview'?'video/mp4':'application/json','cache-control':'no-store','content-length':item.bytes,'x-artifact-sha256':item.sha256});await pipeline(createReadStream(item.file),res);return;
+    const item=s.outputs[n];res.writeHead(200,{'content-type':n==='preview'?'video/mp4':'application/json','cache-control':'no-store','content-length':item.bytes,'x-artifact-sha256':item.sha256});if(item.data){res.end(item.data);return}await pipeline(createReadStream(item.file),res);return;
    }
    if(locked)fail(409,'busy');locked=true;
    try{
