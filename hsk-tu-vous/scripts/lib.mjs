@@ -300,7 +300,7 @@ export async function getPlannedEpisode(date) {
   try { source = activeLanguage() === "ru" ? canonical : await readJson(filePath); }
   catch (error) {
     if (error.code !== "ENOENT") throw error;
-    throw new Error(`LOCALIZATION_REQUIRED: ${activeLanguage()} translation is missing: ${filePath}. Author the complete translated lesson; never reuse Russian text or audio.`);
+    throw new Error(`LOCALIZATION_REQUIRED: ${activeLanguage()} translation is missing: ${filePath}. Author the complete independent localized lesson; never reuse Russian text or audio.`);
   }
   assertLocalizedLessonSource(source, canonical);
   const sourceLesson = normalizeEpisode(source);

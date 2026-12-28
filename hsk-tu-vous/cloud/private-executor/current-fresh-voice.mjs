@@ -93,7 +93,7 @@ export async function launchCurrentFreshVoice({workspace,job,manifest,releaseCom
  await sourceProof({mode:'generation'});
  const lib=await mod(workspace,'scripts/lib.mjs'),lang=await mod(workspace,'scripts/language-context.mjs'),publication=await mod(workspace,'scripts/publication-ledger.mjs'),published=await mod(workspace,'scripts/published-evidence.mjs'),active=await mod(workspace,'scripts/ai-operations.mjs'),stt=await mod(workspace,'scripts/whisper-stt.mjs');
  const entries=new Map(snap.value.entries.map(e=>[e.path,e]));
- const env={PATH:'/usr/local/bin:/usr/bin:/bin',HOME:workspace,TMPDIR:workspace,LANG:'C.UTF-8',LC_ALL:'C.UTF-8',TZ:'Asia/Shanghai',HSK_CONTENT_LANGUAGE:args.language,HSK_AI_VOICE_API_PROVIDER:transport};
+ const env={PATH:process.platform==='darwin'?'/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin':'/usr/local/bin:/usr/bin:/bin',HOME:workspace,TMPDIR:workspace,LANG:'C.UTF-8',LC_ALL:'C.UTF-8',TZ:'Asia/Shanghai',HSK_CONTENT_LANGUAGE:args.language,HSK_AI_VOICE_API_PROVIDER:transport};
  for(const k of ['HSK_AI_WHISPER_BIN','HSK_AI_WHISPER_MODEL'])if(typeof runtime[k]==='string'&&path.isAbsolute(runtime[k]))env[k]=runtime[k];
  const info=await lang.withLanguage(args.language,async()=>{
   const {item}=await lib.getPlannedEpisode(args.date),id=item.id,review=path.relative(workspace,lib.reviewDir(id));

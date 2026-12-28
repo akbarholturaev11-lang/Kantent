@@ -80,16 +80,19 @@ test("actual PCM correlation and CTA join; technical PASS never claims visual ap
   assert.throws(()=>compareDecodedAudio(Buffer.alloc(480000),Buffer.alloc(480000)),/silent/);
 });
 
+// The private Linux image still verifies its pinned executables. On macOS use
+// the same tools installed locally for the opt-in synthetic fixtures only.
+const fixtureTool=binary=>process.platform==="darwin"?path.basename(binary):binary;
 test("real FFmpeg small synthetic engineering signal yields complete comparison logs (no provider or protected media)",{skip:process.env.KANTENT_REFERENCE_FFMPEG_SMOKE!=="1"},async()=>{
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),"kantent-qa-synthetic-"));
-  const run=args=>execFileSync("/usr/bin/ffmpeg",args,{cwd:dir,encoding:"utf8",maxBuffer:2*1024*1024});
+  const run=args=>execFileSync(fixtureTool("/usr/bin/ffmpeg"),args,{cwd:dir,encoding:"utf8",maxBuffer:2*1024*1024});
   try{
     // Low-resolution 878-frame synthetic test pattern + isolated pure test tone.
     run(["-nostdin","-v","error","-f","lavfi","-i","testsrc2=size=32x32:rate=30","-f","lavfi","-i","sine=frequency=397:sample_rate=48000","-frames:v","878","-t","29.2666667","-c:v","libx264","-pix_fmt","yuv420p","-c:a","aac","-ac","2","test.mp4"]);
     // spawnSync returns stderr, where comparison summary is reported.
     const {spawnSync}=await import("node:child_process");
     const filter=name=>{
-      const r=spawnSync("/usr/bin/ffmpeg",["-nostdin","-hide_banner","-v","info","-i","test.mp4","-i","test.mp4","-lavfi",name+"=stats_file="+name+".txt","-an","-f","null","-"],{cwd:dir,encoding:"utf8",maxBuffer:2*1024*1024});
+      const r=spawnSync(fixtureTool("/usr/bin/ffmpeg"),["-nostdin","-hide_banner","-v","info","-i","test.mp4","-i","test.mp4","-lavfi",name+"=stats_file="+name+".txt","-an","-f","null","-"],{cwd:dir,encoding:"utf8",maxBuffer:2*1024*1024});
       assert.equal(r.status,0);return r.stderr;
     };
     const ss=filter("ssim"),ps=filter("psnr");
@@ -101,7 +104,7 @@ test("full technical QA real 878-frame 1080x1920 synthetic clip, exact audio and
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),"kantent-qa-full-synthetic-"));
   const {spawnSync}=await import("node:child_process");
   const run=async(binary,args,{cwd,maxBytes})=>{
-    const r=spawnSync(binary,args,{cwd,maxBuffer:maxBytes,stdio:["ignore","pipe","pipe"]});
+    const r=spawnSync(fixtureTool(binary),args,{cwd,maxBuffer:maxBytes,stdio:["ignore","pipe","pipe"]});
     assert.equal(r.status,0,"synthetic technical subprocess failed");
     return {stdout:r.stdout,stderr:r.stderr.toString("utf8")};
   };

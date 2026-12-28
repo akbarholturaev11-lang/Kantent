@@ -10,7 +10,7 @@ export function ownerReviewItem(role,label,f){
 export async function exactTechnicalReview(workspace,bind,files){
  const ref=files.video;const p=path.join(workspace,ref.path);
  if(!p.startsWith(workspace+path.sep)||await fs.realpath(p)!==p||(await fs.stat(p)).size!==ref.bytes)throw Error('review-video-path');
- const opts={timeout:90000,maxBuffer:512*1024,env:{PATH:'/usr/local/bin:/usr/bin:/bin',LANG:'C',HOME:workspace},windowsHide:true};
+ const opts={timeout:90000,maxBuffer:512*1024,env:{PATH:process.platform==='darwin'?'/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin':'/usr/local/bin:/usr/bin:/bin',LANG:'C',HOME:workspace},windowsHide:true};
  const args=['-v','error','-protocol_whitelist','file,pipe'];
  const {stdout}=await run('ffprobe',[...args,'-show_entries','stream=codec_type,codec_name,width,height:format=duration,format_name','-of','json',p],opts);
  const report=JSON.parse(stdout),video=report.streams?.filter(x=>x.codec_type==='video'),audio=report.streams?.filter(x=>x.codec_type==='audio');

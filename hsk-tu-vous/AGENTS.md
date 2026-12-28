@@ -30,6 +30,7 @@ Handoffs: Calendar Reserve → Codex (complete sources); Codex → owner (one pr
 
 | Information | Canonical source |
 |---|---|
+| Independent language scripts, story direction and SHOP review | [content/studio/README.md](content/studio/README.md), [SHOP formats](content/shop/formats-24.json) and [channel plan](content/shop/channel-pacing.json) |
 | Active global behavior and safety rules | `AI_RULES.md` |
 | Production procedure and error handling | `content/WORKFLOW.md` |
 | Default production languages, locale codes and per-language content roots | `content/languages.json` |
@@ -42,7 +43,7 @@ Handoffs: Calendar Reserve → Codex (complete sources); Codex → owner (one pr
 
 | Raw external Zernio performance observations and optimizer audit notes | `content/feedback/` (not the canonical Hook/CTA Labs) |
 | Shared CTA-free lesson source; approved/published legacy snapshots kept immutable | `content/episodes/*.json` |
-| Translated CTA-free lesson scripts and source-version binding | `episodes/*.json` under each localized content root in `content/languages.json`; `content/EPISODE_SCHEMA.md` |
+| Independently authored CTA-free lesson scripts and source-version binding | `episodes/*.json` under each localized content root in `content/languages.json`; `content/EPISODE_SCHEMA.md` |
 | Approved voice/provider/settings for each language | `voice-profile.json` in that language's configured content root |
 | Language-specific CTA wording and active corrections | `cta-lab.json` in that language's configured content root, explained by `content/CTA_LAB.md` |
 | Language-specific hook rules, hypotheses and readbacks | `hook-lab.json` in that language's configured content root, explained by `content/HOOK_LAB.md` |
@@ -106,11 +107,11 @@ Under the HSK AI team, Growth owns the Sunday Calendar Reserve (`6b229d478a5c819
 
 ## Central CTA assembly for future lessons
 
-Author shared and translated future lesson sources with teaching scenes only: **no** top-level `cta`, `ctaExperiment` or embedded CTA scene. The language's canonical CTA copy plus visual template are in its configured `cta-lab.json`; `scripts/episode-cta-assembly.mjs` adds them when that language's working episode is materialized. Each working copy then keeps its own immutable-version CTA snapshot for verified voice, cue timing, QA and publication. Legacy sources and registered CTA experiments are historical, not alternate CTA sources. Do not auto-acknowledge a changed owner rule or reuse a stale registration: a new CTA version must be validated/registered before TTS/render.
+Author independent local lesson sources with teaching scenes only: **no** top-level `cta`, `ctaExperiment` or embedded CTA scene. The language's canonical CTA copy plus visual template are in its configured `cta-lab.json`; `scripts/episode-cta-assembly.mjs` adds them when that language's working episode is materialized. Each working copy then keeps its own immutable-version CTA snapshot for verified voice, cue timing, QA and publication. Legacy sources and registered CTA experiments are historical, not alternate CTA sources. Do not auto-acknowledge a changed owner rule or reuse a stale registration: a new CTA version must be validated/registered before TTS/render.
 
 ## Language-scoped production
 
-Resolve the production language set and content roots from `content/languages.json`. Ordinary explicit dated preparation covers the selected calendar item in every configured default language. The default today command covers all four formats in the current week as specified by `content/WORKFLOW.md`; explicit dates, slots and languages narrow the request. Ordinary standalone ad requests use the same configured default language set under `content/PROMO_WORKFLOW.md`; translated promo drafts live in each content root's `promos/` directory and bind to the shared source. Per-language reads, edits, labs, voice approval and publication approval must select the intended language explicitly when it is not the legacy default. Keep translations bound to the current shared source with `localization.sourceHash`; preserve the Chinese teaching point and regenerate narration/timing separately. Report missing/stale translations, pending voice decisions and partial outputs accurately; never substitute another language or reuse its review approval. Historical observations and publication records without a language marker belong to the original series, not to a translated series.
+Resolve the production language set and content roots from `content/languages.json`. Ordinary explicit dated preparation covers the selected calendar item in every configured default language. The default today command covers all four formats in the current week as specified by `content/WORKFLOW.md`; explicit dates, slots and languages narrow the request. Ordinary standalone ad requests use the same configured default language set under `content/PROMO_WORKFLOW.md`; independent promo drafts live in each content root's `promos/` directory and bind to the shared source. Per-language reads, edits, labs, voice approval and publication approval must select the intended language explicitly when it is not the legacy default. Follow [independent writing](content/studio/README.md). Keep locale drafts bound to the current shared source with `localization.sourceHash`; preserve the Chinese teaching point and regenerate narration/timing separately. Report missing/stale local scripts, pending voice decisions and partial outputs accurately; never substitute another language or reuse its review approval. Historical observations and publication records without a language marker belong to the original series, not to a localized series.
 
 ## Zernio feedback learning
 

@@ -4,7 +4,7 @@ The calendar is the index. Each calendar item points to one CTA-free planned JSO
 
 ## Language and source identity
 
-`content/languages.json` owns locale codes and content roots. The shared calendar points to the canonical lesson. Localized records keep the same `id` and `date`, use their own `languageCode`/`voiceProfileId`, and include `localization: {language, sourceEpisodeId, sourceHash, authoredOn, status}`. `sourceHash` is SHA-256 of `JSON.stringify` on the raw canonical lesson, calculated by `lessonSourceHash`; stale/missing bindings stop production. Do not copy imported audio, word timestamps, approval or publication records into a translation. Author translated motion cue words for its own narration; they are resolved against that language's real word timestamps.
+`content/languages.json` owns locale codes and content roots. The shared calendar points to the canonical lesson. Localized records keep the same `id` and `date`, use their own `languageCode`/`voiceProfileId`, and include `localization: {language, sourceEpisodeId, sourceHash, authoredOn, status}`. `sourceHash` is SHA-256 of `JSON.stringify` on the raw canonical lesson, calculated by `lessonSourceHash`; stale/missing bindings stop production. Do not copy imported audio, word timestamps, approval or publication records into another language. Follow [independent writing](studio/README.md). Author local motion cue words for its own narration; they are resolved against that language's real word timestamps.
 
 CTA and Hook labs are selected from the same configured content root. The legacy schema key `offer.canonicalRussian` is retained for compatibility but stores that lab's language-specific canonical copy. The localized CTA source hash binds the shared offer, direction, platform templates and rule history; measured experiment/readback histories remain separate. Existing untagged source/publication history belongs to the original series.
 
@@ -105,7 +105,7 @@ The exact language/account pairs are owned by `content/publication-destinations.
 
 Publication previews store a `publicationIntent` with `mode`, calendar `timezone` and selected `platforms`. A scheduled target may carry its own offset-qualified `scheduledFor` for an account-specific time; the top-level `scheduledFor` remains the fallback for historical shared-time previews. Every selected target must resolve to a future timestamp. Publish-now previews cannot contain either schedule field. Returned Zernio times are checked against the selected target's approved instant.
 
-Each language writes its own review root: the original at `review/<id>/`, and the translated series at `review/<id>/tg/`. Within that root:
+Each language writes its own review root: the original at `review/<id>/`, and the localized series at `review/<id>/tg/`. Within that root:
 
 - `episode.json` — mutable working copy of the canonical scenario.
 - `tts-input.txt`, `gemini-production/<timestamp>/` — exact narration, API WAV/MP3, word-level VTT, transcript diagnostics and generation metadata. The importer copies the approved MP3 into `public/generated/`.

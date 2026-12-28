@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "ownerDecisionDate": "2026-12-28",
+  "languages": ["tg", "ru"],
+  "productionTarget": {
+    "packSizeCore": 12,
+    "packSizeFull": 24,
+    "dailySafeDistributionCap": 10,
+    "expandedDailyCapWhenMultiChannel": 24
+  },
+  "approval": {
+    "firstPilotPreviewRequired": true,
+    "autoPublishAfterPilotApproval": true,
+    "shopRuleRef": "HSK-AI-SHOP PLAN.md#S12.02a",
+    "requireJitRecheckBeforePublish": true
+  },
+  "storage": {
+    "autoPurgeAfterVerifiedPublish": false,
+    "purgeGraceHours": 0,
+    "pinnedFormats": ["F23"],
+    "sharedMcpTool": null
+  },
+  "channels": {
+    "instagram": {
+      "enabled": true,
+      "handle": "@hskai.shop",
+      "zernioServer": "zernio-accounts_zernio-shop",
+      "verifiedAccountId": "6b1ae4eeacff7e6ba1208662",
+      "requiresFacebookLoginForAudio": true,
+      "trialReels": {
+        "enabled": true,
+        "graduationStrategy": "SS_PERFORMANCE",
+        "dailyCap": 5,
+        "minSpacingMinutes": 120,
+        "minFollowersHint": 200,
+        "fallbackRegularDailyCap": 3
+      },
+      "stories": {
+        "enabled": true,
+        "dailyCap": 2,
+        "allowedFormats": ["F20", "F22", "F24"]
+      },
+      "priceDelivery": "comment-keyword-or-caption"
+    },
+    "telegram": {
+      "enabled": true,
+      "handle": "@hskaishop",
+      "zernioServer": "zernio-accounts_zernio-shop",
+      "verifiedAccountId": "6b1ae5eccba7f5ef827f89ac",
+      "dailyCap": 3,
+      "minSpacingMinutes": 180,
+      "allowedFormats": ["F13", "F16", "F19", "F20", "F24"],
+      "priceDelivery": "caption-live-jit"
+    },
+    "tiktok": {
+      "enabled": false,
+      "handle": null,
+      "dailyCap": 4,
+      "minSpacingMinutes": 150,
+      "antiSpamRules": {
+        "requireUniqueVideoSha256": true,
+        "requireDistinctFormatPerDay": true,
+        "minDurationVarianceSec": 2
+      },
+      "priceDelivery": "comment-keyword-or-caption",
+      "note": "Pending owner-verified Shop TikTok account under S12.01b."
+    },
+    "youtube": {
+      "enabled": false,
+      "handle": null,
+      "dailyCap": 3,
+      "minSpacingMinutes": 180,
+      "priceDelivery": "caption-live-jit",
+      "note": "Pending owner-verified Shop YouTube account under S12.01b."
+    },
+    "hskAiAppLimitWindow": {
+      "enabled": false,
+      "ruleRef": "S12.04g",
+      "allowedFormats": ["F23"],
+      "retention": "pinned",
+      "maxFileBytes": 20971520,
+      "durationSecRange": [5, 120],
+      "faststartRequired": true,
+      "note": "Hosted in HSK AI SHOP R2 after owner approval; served via signed Ed25519 snapshot."
+    }
+  }
+}

@@ -1,3 +1,6 @@
+import {evidence} from "./studio/learning.mjs";
+import {optionalJson} from "./publication-control.mjs";
+import path from "node:path";
 import {productResult} from "./ai-outcomes.mjs";
 import {usage} from "./ai-usage.mjs";
 import {proposeWeeklyContent} from "./social-inbox-feedback.mjs";
@@ -60,7 +63,9 @@ export function weeklyEvidence(root,analysis,policy,now,language="all",support=n
     missing?missing.platform+" "+missing.language+" · "+missing.metric+" uchun "+missing.missing+"/"+missing.total+" qiymat yetishmaydi. Avval shu manbani tekshirish.":
       "Qaror uchun teng "+policy.primaryDecisionWindow+" guruhlarni tekshirish.",
   ];
-  return {lines,windows,byRoute,products,usage:usage(root,language,now),next,idea,
+  const receipts=optionalJson(path.join(root,"content/feedback/publications.json"))?.records??[];
+  const editorial=evidence(posts,receipts,products);
+  return {lines,windows,byRoute,products,editorial,usage:usage(root,language,now),next,idea,
     supportStatus:support?"validated":"unavailable",discovery:{enabled:policy.discoveryPilot?.enabled===true,
       mode:policy.discoveryPilot?.mode??null,countsAsFixedWindow:false},
     candidate:candidateForExpert(posts,policy),decision:"no-automatic-winner",calendarChanged:false};

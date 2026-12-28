@@ -9,11 +9,12 @@ const fields = ['views','reach','likes','comments','saves','shares','avgWatchMs'
 const windows = new Set(['lifetime','24h','72h','7d']);
 const iso = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(v) && !Number.isNaN(Date.parse(v));
 
-export function validateObservation(o) {
+export function validateObservation(o, options={}) {
   if (!o || typeof o !== 'object' || Array.isArray(o)) return ['observation must be object'];
   const errors=[];
-  if(!['instagram','tiktok','youtube','facebook','threads'].includes(o.platform)) errors.push('invalid platform');
-  if(typeof o.platformPostId!=='string' || !/^[a-zA-Z0-9_-]{6,100}$/.test(o.platformPostId)) errors.push('invalid platformPostId');
+  const shopTelegram=options.shop===true&&o.platform==='telegram';
+  if(!shopTelegram&&!['instagram','tiktok','youtube','facebook','threads'].includes(o.platform)) errors.push('invalid platform');
+  if(typeof o.platformPostId!=='string' || !(shopTelegram?/^[1-9][0-9]{0,19}$/:/^[a-zA-Z0-9_-]{6,100}$/).test(o.platformPostId)) errors.push('invalid platformPostId');
   if(typeof o.accountUsername!=='string' || !o.accountUsername.trim()) errors.push('missing accountUsername');
   if(!iso(o.publishedAt)||!iso(o.observedAt)) errors.push('invalid timestamps');
   if(iso(o.publishedAt)&&iso(o.observedAt)&&Date.parse(o.publishedAt)>Date.parse(o.observedAt)) errors.push('observation precedes publication');
@@ -67,6 +68,11 @@ export function validateObservation(o) {
     if(!absent && ['views','reach','likes','comments','saves','shares'].includes(name) && v!==null && !Number.isInteger(v)) errors.push('count not integer: '+name);
   }
   if(o.metrics?.skipRatePercent!=null && o.metrics.skipRatePercent>100) errors.push('skipRatePercent out of bounds');
+  for (const field of ['retentionPercent','completionPercent','clicks']){
+    const v=o.metrics?.[field];
+    if(v!=null&&(!Number.isFinite(v)||v<0||(field==='clicks'?!Number.isSafeInteger(v):v>100)))
+      errors.push('invalid metric '+field);
+  }
   // Optional, only when the provider reports follows from this post.
   if(o.metrics?.follows!==undefined && o.metrics.follows!==null && !(Number.isInteger(o.metrics.follows)&&o.metrics.follows>=0)) errors.push('invalid metric follows');
   if(o.metrics?.durationSeconds===0) errors.push('durationSeconds cannot be zero');
@@ -105,6 +111,8 @@ export function deriveMetrics(o){
   const contentType=o.content?.type??'legacy-unverified';
   const goal=goalFor(contentType);
   return {
+    accountId:o.accountId??null,windowEnd:o.source?.windowEvidence?.endAt??null,effectStyle:o.effectStyle??null,
+    retentionPercent:o.metrics.retentionPercent??null,completionPercent:o.metrics.completionPercent??null,clicks:o.metrics.clicks??null,
     platform:o.platform,accountUsername:o.accountUsername,postId:o.platformPostId,episodeId:o.episodeId,
     contentId:o.content?.id??o.episodeId??null,contentType,
     goal:goal?.goal??null,goalPrimaryMetric:goal?.primaryMetric??null,

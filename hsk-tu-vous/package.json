@@ -40,6 +40,8 @@
     "content:semantic-plan": "node scripts/preview-semantic-shots.mjs",
     "content:make": "node scripts/make-episode.mjs",
     "content:approve": "node scripts/approve-package.mjs",
+    "content:studio": "node scripts/studio/cli.mjs",
+    "content:shop:pilot": "node scripts/shop-factory/render-shop-pilot.mjs",
     "content:publish": "node scripts/publication-batch.mjs",
     "mcp": "node scripts/mcp-server.mjs",
     "check:consistency": "node scripts/check-consistency.mjs",
