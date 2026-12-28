@@ -113,7 +113,7 @@ export function expertPreflight(calendar, policy, source, selector, languages, p
     productionEnabled:policy.productionEnabled,publicationEnabled:policy.publicationEnabled,publishing:"nothing was published"};
 }
 
-export async function readExpertPreflight(projectRoot, selector, languages) {
+export async function readExpertPreflight(projectRoot, selector, languages,{now=new Date()}={}) {
   const read = async file => JSON.parse(await fs.readFile(path.join(projectRoot,"content",file),"utf8"));
   const calendar = await read("calendar.json");
   const formats = await read("creative-formats.json");
@@ -121,7 +121,7 @@ export async function readExpertPreflight(projectRoot, selector, languages) {
   const config=await read("languages.json");
   const profiles=Object.fromEntries(await Promise.all(languages.map(async l=>[l,JSON.parse(await fs.readFile(expertVoiceProfilePath({voiceProfilePath:path.join(projectRoot,config.languages[l].contentRoot,"voice-profile.json")}),"utf8"))])));
   const records=await readExpertPublicationRecords(projectRoot);
-  return expertPreflight(calendar, formats.expertPolicy, await read(calendar.expertQueue.sourceFile), selector, languages, profiles,{records});
+  return expertPreflight(calendar, formats.expertPolicy, await read(calendar.expertQueue.sourceFile), selector, languages, profiles,{records,now});
 }
 export const isExpertRequest = value => value === "expert" || ID.test(value ?? "");
 
