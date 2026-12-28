@@ -32,3 +32,19 @@ CREATE TRIGGER kantent_reference_vs_native_insert BEFORE INSERT ON cloud_referen
  WHEN NEW.status='queued' AND EXISTS(SELECT 1 FROM kantent_canonical_jobs j WHERE j.owner=NEW.owner AND j.state='running' AND j.lease_until_ms>CAST(unixepoch('subsec')*1000 AS INTEGER))
  BEGIN SELECT RAISE(ABORT,'current_lane_active'); END;
 CREATE UNIQUE INDEX kantent_one_native_job ON kantent_canonical_jobs(owner) WHERE state='running';
+
+-- Existing approved immutable archive bytes can back a current snapshot without
+-- copying the whole archive into duplicate storage. Import is operator-only.
+CREATE TABLE kantent_canonical_imports(
+ owner TEXT NOT NULL REFERENCES kantent_owner(id), plan_digest TEXT NOT NULL CHECK(length(plan_digest)=64),
+ archive_digest TEXT NOT NULL CHECK(length(archive_digest)=64), snapshot_digest TEXT NOT NULL CHECK(length(snapshot_digest)=64),
+ source_revision TEXT NOT NULL CHECK(length(source_revision)=64), epoch INTEGER NOT NULL,
+ cursor INTEGER NOT NULL DEFAULT 0, objects INTEGER NOT NULL CHECK(objects>=0),
+ state TEXT NOT NULL CHECK(state IN('verifying','verified','seeded')),
+ PRIMARY KEY(owner,plan_digest), CHECK(cursor BETWEEN 0 AND objects)
+) STRICT;
+CREATE TABLE kantent_canonical_archive_objects(
+ owner TEXT NOT NULL, plan_digest TEXT NOT NULL, sha TEXT NOT NULL CHECK(length(sha)=64), bytes INTEGER NOT NULL CHECK(bytes>=0),
+ PRIMARY KEY(owner,plan_digest,sha), FOREIGN KEY(owner,plan_digest) REFERENCES kantent_canonical_imports(owner,plan_digest)
+) STRICT;
+CREATE INDEX kantent_archive_lookup ON kantent_canonical_archive_objects(owner,sha,bytes);

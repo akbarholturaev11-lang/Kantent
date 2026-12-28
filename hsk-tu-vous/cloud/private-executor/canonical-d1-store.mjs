@@ -17,7 +17,12 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
  const p=(sql,...args)=>db.prepare(sql).bind(...args);
  const root='canonical/private/v1/'+actor.ownerId+'/';
  function key(kind,h){if(!['snapshots','blobs','receipts'].includes(kind)||!H(h))fail('immutable-key');return root+kind+'/'+h}
- async function get(kind,h,n){const o=await bucket.get(key(kind,h));if(!o||o.size>MAX||n!==undefined&&o.size!==n)fail('missing-immutable-object');
+ async function get(kind,h,n){let o=await bucket.get(key(kind,h));
+  if(!o&&kind==='blobs'){
+   const archived=await p(`SELECT a.bytes FROM kantent_canonical_archive_objects a JOIN kantent_canonical_imports i ON i.owner=a.owner AND i.plan_digest=a.plan_digest WHERE a.owner=? AND a.sha=? AND i.state IN ('verified','seeded') AND ${guard} LIMIT 1`,actor.ownerId,h,...scoped(actor,scope)).first();
+   if(archived&&(n===undefined||n===archived.bytes))o=await bucket.get('archive/v1/objects/'+h.slice(0,2)+'/'+h);
+  }
+  if(!o||o.size>MAX||n!==undefined&&o.size!==n)fail('missing-immutable-object');
   const b=new Uint8Array(await o.arrayBuffer());if(await hashBytes(b)!==h)fail('immutable-object-mismatch');return b;}
  async function put(kind,h,b){if(!(b instanceof Uint8Array)||b.length>MAX||await hashBytes(b)!==h)fail('immutable-object-input');
   await bucket.put(key(kind,h),b,{onlyIf:{etagDoesNotMatch:'*'}});await get(kind,h,b.length)}
@@ -30,9 +35,10 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
  return{
   async current(){const h=await p(`SELECT h.* FROM kantent_canonical_heads h WHERE h.owner=? AND h.source_revision=? AND ${guard}`,actor.ownerId,sourceRevision,...scoped(actor,scope)).first();return h?{digest:h.snapshot_digest,manifest:await snapshot(h.snapshot_digest)}:null},
   // Only a separately verified migration/bootstrap calls seed. Never generic MCP.
-  async seed(m){if(scope!=='kantent.manage'||!await auth())fail('seed-denied');const s=await verifiedSnapshotWeb(m);
+  async seed(m,{archivePlanDigest}={}){if(scope!=='kantent.manage'||!await auth())fail('seed-denied');const s=await verifiedSnapshotWeb(m);
    if(s.value.ownerId!==actor.ownerId||s.value.sourceRevision!==sourceRevision)fail('seed-source');
-   for(const e of s.value.entries)if(!e.deleted)await get('blobs',e.sha256,e.bytes);
+   if(archivePlanDigest){if(!H(archivePlanDigest)||!await p(`SELECT 1 ok FROM kantent_canonical_imports i WHERE i.owner=? AND i.plan_digest=? AND i.snapshot_digest=? AND i.source_revision=? AND i.epoch=? AND i.state='verified' AND i.cursor=i.objects AND ${guard}`,actor.ownerId,archivePlanDigest,s.digest,sourceRevision,actor.epoch,...scoped(actor,'kantent.manage')).first())fail('seed-import-proof');}
+   else for(const e of s.value.entries)if(!e.deleted)await get('blobs',e.sha256,e.bytes);
    await put('snapshots',s.digest,enc.encode(JSON.stringify(s.value)));
    const out=await p(`INSERT INTO kantent_canonical_heads(owner,source_revision,snapshot_digest) SELECT ?,?,? WHERE ${guard} ON CONFLICT(owner) DO NOTHING`,actor.ownerId,sourceRevision,s.digest,...scoped(actor,'kantent.manage')).run();
    if(out.meta.changes!==1)fail('seed-conflict');return s.digest},
@@ -52,7 +58,9 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
    return{state:row.state,jobDigest:digest,snapshotDigest:row.previous_digest};},
   async status(j){job(j);const row=await p(`SELECT * FROM kantent_canonical_jobs WHERE owner=? AND digest=? AND epoch=? AND source_revision=? AND previous_digest=? AND ${guard}`,actor.ownerId,j.digest,actor.epoch,sourceRevision,j.snapshotDigest,...scoped(actor,scope)).first();if(!row)return null;return row.state==='committed'?await readReceipt(row,j):{state:row.state,jobDigest:j.digest,snapshotDigest:j.snapshotDigest,fence:row.fence};},
   async readBlob(owner,h,n){if(owner!==actor.ownerId||!await auth())fail('blob-read-denied');return get('blobs',h,n)},
-  async putBlob({ownerId,sha256,bytes}){if(scope!=='kantent.manage'||ownerId!==actor.ownerId||!await auth())fail('blob-write-denied');await put('blobs',sha256,bytes);return{ownerId,sha256,bytes:bytes.length}},
+  async putBlob({ownerId,sha256,bytes}){if(scope!=='kantent.manage'||ownerId!==actor.ownerId||!await auth())fail('blob-write-denied');if(await hashBytes(bytes)!==sha256)fail('blob-input');
+   const existing=await p(`SELECT 1 ok FROM kantent_canonical_archive_objects a JOIN kantent_canonical_imports i ON i.owner=a.owner AND i.plan_digest=a.plan_digest WHERE a.owner=? AND a.sha=? AND a.bytes=? AND i.state IN ('verified','seeded') AND ${guard}`,actor.ownerId,sha256,bytes.length,...scoped(actor,scope)).first();
+   if(existing)await get('blobs',sha256,bytes.length);else await put('blobs',sha256,bytes);return{ownerId,sha256,bytes:bytes.length}},
   async finishRead(j,f,out){job(j);if(!Number.isSafeInteger(f)||f<1||out?.state!=='verified'||out.jobDigest!==j.digest||out.sourceDigest!==j.snapshotDigest)fail('read-receipt');
    const q={version:1,ownerId:actor.ownerId,epoch:actor.epoch,jobDigest:j.digest,snapshotDigest:j.snapshotDigest,sourceRevision,nextDigest:j.snapshotDigest,delta:[]};
    const result={state:'committed',value:out.value,receipt:q},raw=enc.encode(JSON.stringify(result)),rh=await hashBytes(raw);await put('receipts',rh,raw);

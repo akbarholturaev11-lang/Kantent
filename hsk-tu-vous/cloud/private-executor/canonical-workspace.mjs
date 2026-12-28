@@ -57,7 +57,7 @@ async function inventory(root){
    else entries.set(key,await digestFile(p));
   }
  }
- await walk('content');await walk('review');await walk('public/generated');
+ await walk('content');await walk('review');await walk('public');
  return entries;
 }
 async function stage({workspace,sourceRoot,manifest,loadBlob}){
