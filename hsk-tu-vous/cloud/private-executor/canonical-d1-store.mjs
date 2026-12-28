@@ -1,4 +1,4 @@
-import {checkedByteStream} from './verified-stream.mjs';
+import {checkedByteStream,verifyStream} from './verified-stream.mjs';
 // Private D1/R2 owner snapshot store. No public endpoint or credential export.
 import {verifiedSnapshotWeb,hashBytes} from './canonical-snapshot-contract.mjs';
 import {normalizeReadArtifact,readArtifacts,validateReadArtifactBytes} from './canonical-media-contract.mjs';
@@ -41,6 +41,23 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
  async function snapshotArtifact(h,e){const s=await snapshot(h),ref=s.entries.find(x=>x.path===e.path&&!x.deleted);if(!ref||ref.sha256!==e.sha256||ref.bytes!==e.bytes)fail('artifact-not-in-receipt-snapshot');return validateReadArtifactBytes(e,await get('blobs',e.sha256,e.bytes))}
  async function readReceipt(row,j){const r=JSON.parse(dec.decode(await get('receipts',row.result_sha)));
   if(r?.state!=='committed'||r.receipt?.jobDigest!==j.digest||r.receipt?.ownerId!==actor.ownerId||r.receipt?.epoch!==actor.epoch||r.receipt?.snapshotDigest!==j.snapshotDigest||r.receipt?.nextDigest!==row.next_digest||!await auth(row.scope))fail('receipt-mismatch');return r}
+ async function verifyStoredBlob(h,size){const o=await locate('blobs',h,size);await verifyStream(o.body??new ReadableStream({start(c){c.close()}}),{bytes:size,sha256:h});}
+ async function allocateJobBlob(j,f,ownerId,sha256,size,write){
+   const active=()=>p(`SELECT 1 ok FROM kantent_canonical_jobs WHERE owner=? AND digest=? AND epoch=? AND scope=? AND initiating_grant=? AND initiating_client=? AND initiating_resource=? AND fence=? AND state='running' AND lease_until_ms>${NOW} AND ${guard}`,
+      actor.ownerId,j.digest,actor.epoch,scope,actor.grantId,actor.clientId,actor.resource,f,...scoped(actor,scope)).first();
+   if(!await active())fail('job-blob-stale');
+   const canonical=await bucket.head(key('blobs',sha256));
+   const archive=await p(`SELECT 1 ok FROM kantent_canonical_archive_objects a JOIN kantent_canonical_imports i ON i.owner=a.owner AND i.plan_digest=a.plan_digest WHERE a.owner=? AND a.sha=? AND a.bytes=? AND i.state IN ('verified','seeded') AND ${guard}`,actor.ownerId,sha256,size,...scoped(actor,scope)).first();
+   if(!canonical&&!archive){
+    await p(`INSERT INTO kantent_canonical_allocations(owner,digest,fence,sha,bytes)
+       SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM kantent_canonical_jobs j WHERE j.owner=? AND j.digest=? AND j.epoch=? AND j.scope=? AND j.initiating_grant=? AND j.initiating_client=? AND j.initiating_resource=? AND j.fence=? AND j.state='running' AND j.lease_until_ms>${NOW}) AND ${guard}
+       AND ((SELECT COALESCE(SUM(a.bytes),0) FROM kantent_canonical_allocations a JOIN kantent_canonical_jobs q ON q.owner=a.owner AND q.digest=a.digest WHERE a.owner=? AND q.state<>'committed')+?)<=?
+       ON CONFLICT(owner,digest,fence,sha) DO NOTHING`,actor.ownerId,j.digest,f,sha256,size,actor.ownerId,j.digest,actor.epoch,scope,actor.grantId,actor.clientId,actor.resource,f,...scoped(actor,scope),actor.ownerId,size,orphanLimitBytes).run();
+    const allocated=await p('SELECT 1 ok FROM kantent_canonical_allocations WHERE owner=? AND digest=? AND fence=? AND sha=? AND bytes=?',actor.ownerId,j.digest,f,sha256,size).first();
+    if(!allocated||!await active())fail('job-blob-budget-or-stale');await write(active);
+   }else await verifyStoredBlob(sha256,size);
+   if(!await active())fail('job-blob-stale');return{ownerId,sha256,bytes:size};
+ }
  return{
   async current(){const h=await p(`SELECT h.* FROM kantent_canonical_heads h WHERE h.owner=? AND h.source_revision=? AND ${guard}`,actor.ownerId,sourceRevision,...scoped(actor,scope)).first();return h?{digest:h.snapshot_digest,manifest:await snapshot(h.snapshot_digest)}:null},
   // Only a separately verified migration/bootstrap calls seed. Never generic MCP.
@@ -76,20 +93,21 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
   // Duplicate prior objects cost no additional copy; no automatic deletion.
   async putJobBlob(j,f,{ownerId,sha256,bytes}){
    job(j);if(scope!=='kantent.manage'||ownerId!==actor.ownerId||!Number.isSafeInteger(f)||f<1||!(bytes instanceof Uint8Array)||bytes.length>MAX||await hashBytes(bytes)!==sha256)fail('job-blob-input');
-   const active=()=>p(`SELECT 1 ok FROM kantent_canonical_jobs WHERE owner=? AND digest=? AND epoch=? AND scope=? AND initiating_grant=? AND initiating_client=? AND initiating_resource=? AND fence=? AND state='running' AND lease_until_ms>${NOW} AND ${guard}`,
-      actor.ownerId,j.digest,actor.epoch,scope,actor.grantId,actor.clientId,actor.resource,f,...scoped(actor,scope)).first();
-   if(!await active())fail('job-blob-stale');
-   const canonical=await bucket.head(key('blobs',sha256));
-   const archive=await p(`SELECT 1 ok FROM kantent_canonical_archive_objects a JOIN kantent_canonical_imports i ON i.owner=a.owner AND i.plan_digest=a.plan_digest WHERE a.owner=? AND a.sha=? AND a.bytes=? AND i.state IN ('verified','seeded') AND ${guard}`,actor.ownerId,sha256,bytes.length,...scoped(actor,scope)).first();
-   if(!canonical&&!archive){
-    await p(`INSERT INTO kantent_canonical_allocations(owner,digest,fence,sha,bytes)
-       SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM kantent_canonical_jobs j WHERE j.owner=? AND j.digest=? AND j.epoch=? AND j.scope=? AND j.initiating_grant=? AND j.initiating_client=? AND j.initiating_resource=? AND j.fence=? AND j.state='running' AND j.lease_until_ms>${NOW}) AND ${guard}
-       AND ((SELECT COALESCE(SUM(a.bytes),0) FROM kantent_canonical_allocations a JOIN kantent_canonical_jobs q ON q.owner=a.owner AND q.digest=a.digest WHERE a.owner=? AND q.state<>'committed')+?)<=?
-       ON CONFLICT(owner,digest,fence,sha) DO NOTHING`,actor.ownerId,j.digest,f,sha256,bytes.length,actor.ownerId,j.digest,actor.epoch,scope,actor.grantId,actor.clientId,actor.resource,f,...scoped(actor,scope),actor.ownerId,bytes.length,orphanLimitBytes).run();
-    const allocated=await p('SELECT 1 ok FROM kantent_canonical_allocations WHERE owner=? AND digest=? AND fence=? AND sha=? AND bytes=?',actor.ownerId,j.digest,f,sha256,bytes.length).first();
-    if(!allocated||!await active())fail('job-blob-budget-or-stale');await put('blobs',sha256,bytes);
-   }else await get('blobs',sha256,bytes.length);
-   if(!await active())fail('job-blob-stale');return{ownerId,sha256,bytes:bytes.length};
+   return allocateJobBlob(j,f,ownerId,sha256,bytes.length,()=>put('blobs',sha256,bytes));
+  },
+  async putJobStream(j,f,{ownerId,sha256,bytes,stream}){
+   job(j);if(scope!=='kantent.manage'||ownerId!==actor.ownerId||!Number.isSafeInteger(f)||f<1||!Number.isSafeInteger(bytes)||bytes<0||bytes>512*1024*1024||!H(sha256)||!stream)fail('job-stream-input');
+   // Buffer only small legacy metadata. Large legitimate MP4 delta is an
+   // all-or-nothing verified multipart object, never a partial published key.
+   const verified=checkedByteStream(stream,{bytes,sha256});
+   if(bytes<=MAX){const a=new Uint8Array(await new Response(verified).arrayBuffer());return this.putJobBlob(j,f,{ownerId,sha256,bytes:a})}
+   return allocateJobBlob(j,f,ownerId,sha256,bytes,async(active)=>{
+    const up=await bucket.createMultipartUpload(key('blobs',sha256));let finished=false;const parts=[];const reader=verified.getReader();let current=new Uint8Array(8*1024*1024),cursor=0,partNo=1;
+    async function emit(){if(!cursor)return;if(!await active())fail('job-blob-stale');parts.push(await up.uploadPart(partNo++,current.subarray(0,cursor)));cursor=0;current=new Uint8Array(8*1024*1024);}
+    try{for(;;){const p=await reader.read();if(p.done)break;let i=0;while(i<p.value.length){const n=Math.min(current.length-cursor,p.value.length-i);current.set(p.value.subarray(i,i+n),cursor);cursor+=n;i+=n;if(cursor===current.length)await emit()}}
+     await emit();if(!await active())fail('job-blob-stale');await up.complete(parts);finished=true;await verifyStoredBlob(sha256,bytes);
+    }finally{reader.releaseLock();if(!finished)await up.abort().catch(()=>{})}
+   });
   },
   async putBlob({ownerId,sha256,bytes}){if(scope!=='kantent.manage'||ownerId!==actor.ownerId||!await auth())fail('blob-write-denied');if(await hashBytes(bytes)!==sha256)fail('blob-input');
    const existing=await p(`SELECT 1 ok FROM kantent_canonical_archive_objects a JOIN kantent_canonical_imports i ON i.owner=a.owner AND i.plan_digest=a.plan_digest WHERE a.owner=? AND a.sha=? AND a.bytes=? AND i.state IN ('verified','seeded') AND ${guard}`,actor.ownerId,sha256,bytes.length,...scoped(actor,scope)).first();
@@ -122,7 +140,7 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
    const previous=await snapshot(j.snapshotDigest),overlay=new Map(previous.entries.map(x=>[x.path,x]));
    for(const d of q.delta){const {previous:old,...entry}=d,existing=overlay.get(entry.path);
     if(existing&&!existing.deleted&&existing.sha256!==old)fail('delta-stale');overlay.set(entry.path,entry);
-    if(!entry.deleted)await get('blobs',entry.sha256,entry.bytes);}
+    if(!entry.deleted)await verifyStoredBlob(entry.sha256,entry.bytes);}
    if((await verifiedSnapshotWeb({...previous,entries:[...overlay.values()]})).digest!==s.digest)fail('delta-manifest-mismatch');
    await put('snapshots',s.digest,enc.encode(JSON.stringify(s.value)));
    const result={state:'committed',value:prepared.value,receipt:q},raw=enc.encode(JSON.stringify(result)),rh=await hashBytes(raw);await put('receipts',rh,raw);

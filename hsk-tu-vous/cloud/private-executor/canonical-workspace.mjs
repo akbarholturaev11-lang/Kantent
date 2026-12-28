@@ -1,3 +1,6 @@
+import {preparationScope} from './canonical-preparation-scope.mjs';
+import {isPrivatePreparation} from '../../scripts/cloud-preparation-names.mjs';
+import {requireVerifiedCloudPreviewSource} from '../../scripts/git-freshness.mjs';
 import {writeVerifiedFile} from './verified-file.mjs';
 // Current-source canonical runner. Not an HTTP handler: trusted private service only.
 // Keep exact local MCP schema/handlers; no script names or filesystem paths from tool arguments.
@@ -16,7 +19,7 @@ import {isOwnerPolicy,ownerPolicyLedger,validateOwnerPolicyArgs,verifyOwnerPolic
 const HASH=/^[a-f0-9]{64}$/;
 const ID=/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$/;
 const allowedReads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment',...MEDIA_READS]);
-const draftWrites=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction']);
+const draftWrites=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction','render_video_package','prepare_expert_video','prepare_video_for_date','prepare_today_video']);
 const MAX_BYTES=512*1024*1024;
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
 const sha=x=>createHash('sha256').update(x).digest('hex');
@@ -61,7 +64,7 @@ async function inventory(root){
    else entries.set(key,await digestFile(p));
   }
  }
- await walk('content');await walk('review');await walk('public');
+ await walk('content');await walk('review');await walk('public');await walk('.cta-voice-cache');
  return entries;
 }
 export async function materializeCurrentWorkspace({workspace,sourceRoot,manifest,loadBlob}){
@@ -102,6 +105,21 @@ async function draftScope(workspace,job){
  return p=>p.startsWith(review+'/')||p.startsWith(generated+'/')||job.name==='register_cta_experiment'&&p===lab;
 }
 
+async function decodePreparationVideos(workspace,before,after,deadlineMs){
+ const videos=[];
+ for(const [p,b] of after){
+  if(!/^review\/.+\/video\.mp4$/.test(p)||p.split('/').some(x=>x.startsWith('.'))||before.get(p)?.sha256===b.sha256)continue;
+  if(Date.now()>=deadlineMs)fail('private-preparation-decode-deadline');
+  const file=path.join(workspace,p);
+  await new Promise((resolve,reject)=>{
+   const child=spawn('ffmpeg',['-nostdin','-v','error','-xerror','-i',file,'-map','0:v:0','-map','0:a:0','-f','null','-'],{cwd:workspace,env:privateCurrentChildEnv(workspace,{}),stdio:['ignore','ignore','ignore']});
+   const timer=setTimeout(()=>child.kill('SIGKILL'),Math.max(1,deadlineMs-Date.now()));
+   child.on('error',()=>{clearTimeout(timer);reject(Error('native-media-decode'))});child.on('close',code=>{clearTimeout(timer);code===0?resolve():reject(Error('native-media-decode'))});
+  });
+  videos.push({path:p,sha256:b.sha256,bytes:b.bytes,fullDecode:true});
+ }
+ return videos;
+}
 function cleanOutput(value,workspace,depth=0){
  if(depth>30)fail('projection-depth');
  if(value===null||typeof value==='boolean'||typeof value==='number')return value;
@@ -135,9 +153,9 @@ export function privateCurrentChildEnv(workspace,runtime,delegatedJobDigest){
  if(delegatedJobDigest!==undefined){if(!hex(delegatedJobDigest))fail('owner_policy_provenance');env.KANTENT_DELEGATED_POLICY_JOB_DIGEST=delegatedJobDigest;}
  return env;
 }
-async function stdioCall({workspace,name,args,runtime,delegatedJobDigest,timeoutMs=45000}){
+async function stdioCall({workspace,name,args,runtime,delegatedJobDigest,privatePreparationContext,timeoutMs=45000}){
  // A single task/process prevents concurrent language or review-draft mutation.
- const child=spawn(process.execPath,['scripts/mcp-server.mjs'],{cwd:workspace,env:privateCurrentChildEnv(workspace,runtime,delegatedJobDigest),stdio:['pipe','pipe','pipe']});
+ const child=spawn(process.execPath,(privatePreparationContext?['scripts/cloud-private-preparation-entry.mjs','mcp-server.mjs']:['scripts/mcp-server.mjs']),{cwd:workspace,env:{...privateCurrentChildEnv(workspace,runtime,delegatedJobDigest),...(privatePreparationContext?{KANTENT_PRIVATE_PREPARATION_CONTEXT:JSON.stringify(privatePreparationContext)}:{})},stdio:['pipe','pipe','pipe']});
  let buffer='',settled=false;const pending=new Map();let sequence=0;
  function rejectAll(){for(const p of pending.values())p.reject(Error('canonical-stdio-failed'));pending.clear()}
  child.stderr.resume();child.on('error',rejectAll);child.on('exit',rejectAll);child.stdin.on('error',rejectAll);
@@ -179,7 +197,7 @@ async function assertProof(authorize,query,scope){
 }
 // Called ONLY by a private authenticated supervisor with a server-loaded job and immutable snapshot.
 // loadBlob & authorize are trusted adapters; this is not a public API and never accepts owner identity from tool args.
-export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevision,authorize,loadBlob,runtime={},scratch=os.tmpdir(),storeBlob}){
+export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevision,authorize,loadBlob,runtime={},scratch=os.tmpdir(),storeBlob,storeStream,releaseCommit,gitSourceProof,deadlineMs}){
  const snap=verifiedSnapshot(manifest);
  if(!plain(job)||job.ownerId!==manifest.ownerId||!id(job.ownerId)||job.snapshotDigest!==snap.digest||sourceRevision!==manifest.sourceRevision||
    !hex(sourceRevision)||!Number.isSafeInteger(job.epoch)||job.epoch<0||!plain(job.args))fail('job-source-mismatch');
@@ -191,6 +209,14 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
  if(job.digest!==jobDigest)fail('job-digest-mismatch');
  const scope=cap.effect==='write'?'kantent.manage':'kantent.read',query={ownerId:job.ownerId,jobDigest,snapshotDigest:snap.digest,sourceRevision,epoch:job.epoch};
  await assertProof(authorize,query,scope);
+ const prep=isPrivatePreparation(job.name);
+ let context;
+ if(prep){
+  if(!gitSourceProof||gitSourceProof.releaseCommit!==releaseCommit||!Number.isSafeInteger(deadlineMs)||deadlineMs<=Date.now())fail('private-preparation-source-required');
+  const expected={mode:'private-preview',releaseCommit,releaseDigest:sourceRevision,snapshotDigest:snap.digest};
+  requireVerifiedCloudPreviewSource({expected,verifyGitHubSource:()=>gitSourceProof});
+  context={kind:'trusted-private-preparation-v1',toolName:job.name,expected,proof:gitSourceProof};
+ }
  const workspace=await fs.mkdtemp(path.join(scratch,'kantent-current-'));
  try{
   await materializeCurrentWorkspace({workspace,sourceRoot,manifest:snap.value,loadBlob});
@@ -198,12 +224,13 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
   const ledger=policy?ownerPolicyLedger(job.name,job.args):null;
   if(policy&&!snap.value.entries.some(e=>e.path===ledger&&!e.deleted))fail('owner_policy_snapshot_unseeded');
   const policyBefore=policy?JSON.parse(await fs.readFile(path.join(workspace,ledger),'utf8')):null;
-  const canChange=cap.effect==='write'?(policy?p=>p===ledger:await draftScope(workspace,job)):null;
+  const canChange=cap.effect==='write'?(policy?p=>p===ledger:prep?await preparationScope(workspace,job):await draftScope(workspace,job)):null;
   const media=await prepareMediaRead(workspace,snap.value,job);
   if(media?.blocked){await assertProof(authorize,query,scope);return{state:'verified',value:media.blocked,sourceDigest:snap.digest,jobDigest};}
   const before=await inventory(workspace);
-  const value=await stdioCall({workspace,name:job.name,args:job.args,runtime,delegatedJobDigest:policy?jobDigest:undefined});
+  const value=await stdioCall({workspace,name:job.name,args:job.args,runtime,delegatedJobDigest:policy?jobDigest:undefined,privatePreparationContext:context,...(prep?{timeoutMs:Math.max(1,deadlineMs-Date.now()-1000)}:{})});
   const after=await inventory(workspace),delta=[];
+  const nativeMedia=prep?await decodePreparationVideos(workspace,before,after,deadlineMs):null;
   if(policy){
    const appended=verifyOwnerPolicyLedger({name:job.name,args:job.args,jobDigest,before:policyBefore,after:JSON.parse(await fs.readFile(path.join(workspace,ledger),'utf8'))});
    if(value?.correction?.id!==appended.id)fail('owner_policy_receipt');
@@ -221,11 +248,12 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
    if(cap.effect==='read')fail('unexpected-read-write');
    // Canonical edits create/replace per-episode review metadata and invalidate
    // disposable derived outputs; preserve old immutable objects and history.
-   if(!dataPath(p)||!canChange(p)||policy&&!b)fail('unexpected-draft-effect');
-   if(b&&typeof storeBlob!=='function')fail('private-receipt-store-required');
-   if(b){const bytes=await fs.readFile(path.join(workspace,p));
-    if(sha(bytes)!==b.sha256||bytes.length!==b.bytes)fail('delta-mismatch');
-    const receipt=await storeBlob({ownerId:job.ownerId,sha256:b.sha256,bytes});
+   if(!dataPath(p)||!canChange(p,a,b)||policy&&!b)fail('unexpected-draft-effect');
+   if(b&&typeof storeBlob!=='function'&&!(prep&&typeof storeStream==='function'))fail('private-receipt-store-required');
+   if(b){
+    let receipt;
+    if(prep&&typeof storeStream==='function')receipt=await storeStream({ownerId:job.ownerId,sha256:b.sha256,bytes:b.bytes,stream:createReadStream(path.join(workspace,p))});
+    else {const bytes=await fs.readFile(path.join(workspace,p));if(sha(bytes)!==b.sha256||bytes.length!==b.bytes)fail('delta-mismatch');receipt=await storeBlob({ownerId:job.ownerId,sha256:b.sha256,bytes});}
     if(!plain(receipt)||receipt.ownerId!==job.ownerId||receipt.sha256!==b.sha256||receipt.bytes!==b.bytes)fail('private-blob-receipt-invalid');
    }
    delta.push({path:p,previous:a?.sha256??null,...(b??{deleted:true})});
@@ -242,7 +270,7 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
   // Not committed yet: the authoritative store must atomically CAS the owner
   // epoch and exact previous digest, then record this immutable job receipt.
   // Replaying the same job must return that durable receipt, not run again.
-  return {state:'prepared',value,receipt:{version:1,...query,nextDigest:next.digest,delta:delta.sort(compare)},next:next.value};
+  return {state:'prepared',value:prep?{...value,privatePreparation:{sourceAttested:true,verifiedNewVideos:nativeMedia,visualVerdict:'HOLD',publicationAuthorized:false}}:value,receipt:{version:1,...query,nextDigest:next.digest,delta:delta.sort(compare)},next:next.value};
  }finally{await fs.rm(workspace,{recursive:true,force:true})}
 }
 export async function canonicalJob({name,args,manifest,epoch}){

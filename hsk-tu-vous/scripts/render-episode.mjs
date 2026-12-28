@@ -5,6 +5,7 @@ import {activeLanguage, languageFromCode} from "./language-context.mjs";
 import {compilePromoTimeline} from './promo-production.mjs';
 import { assertNotPreviouslyPublished } from "./published-evidence.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
+import {privatePreparationRenderOptions} from "./cloud-private-preparation.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -204,6 +205,7 @@ try {
     semanticTimeline,
     cueTimeline,
     motionKitPlan,
+    renderOptions:privatePreparationRenderOptions(),
   });
   mediaGuard();
   const cover = await renderVideoCover({ episode, video: paths.instagram.video, output: paths.instagram.cover });

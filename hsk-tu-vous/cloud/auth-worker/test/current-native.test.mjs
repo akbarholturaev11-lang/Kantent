@@ -35,7 +35,7 @@ test('actual workerd D1/R2 current native transport + fixed stdio snapshot resto
  assert.equal(d,(await verifiedSnapshotWeb(initial)).digest);
  const local=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-current-native-'));t.after(()=>fs.rm(local,{recursive:true,force:true}));
  const data=new Map();let handler;
- const container={running:false,start(){this.running=true;handler=createCurrentHandler({root:local,release:async()=>({sourceRevision:revision,root,runtime:{}})});},async destroy(){this.running=false;handler=null},async setInactivityTimeout(){},
+ const container={running:false,start(){this.running=true;handler=createCurrentHandler({root:local,release:async()=>({sourceRevision:revision,releaseCommit:"a".repeat(40),root,runtime:{}})});},async destroy(){this.running=false;handler=null},async setInactivityTimeout(){},
   getTcpPort(port){assert.equal(port,8080);return{fetch:(url,init)=>handler(new Request(url,{...init,...(init?.body instanceof ReadableStream?{duplex:'half'}:{})}))}}};
  let failPromote=false;
  const storage={async get(k){return data.get(k)},async put(k,v){if(failPromote&&k==='currentCanonicalTask'&&v.phase==='start'){failPromote=false;throw Error('simulated-controller-restart')};data.set(k,structuredClone(v))},async delete(k){data.delete(k)},async setAlarm(){},async transaction(fn){return fn(this)}};
@@ -77,6 +77,23 @@ test('actual workerd D1/R2 current native transport + fixed stdio snapshot resto
  assert.equal((await store.current()).digest,persisted.digest);
  const readPart=await currentPreviewPart({store,ownerId,digest:pj.digest,role:'preview',index:19});assert.equal(readPart.bytes.length,71);assert.equal(readPart.whole.sha256,previewSha);
 
+ // Actual multipart >16MiB D1/R2 source delta: no fake media render.
+ const mediaEntry={path:'review/nihao-ma-vs-chifan-20261228/synthetic-streaming-test.mp4',sha256:previewSha,bytes:preview.length};
+ const baseHead=await store.current(),nextJob={ownerId,epoch:1,name:'render_video_package',args:{date:input.date},snapshotDigest:baseHead.digest,digest:'b'.repeat(64)};
+ const mediaClaim=await store.claim(nextJob);assert.equal(mediaClaim.state,'claimed');
+ const mediaSaved=await store.putJobStream(nextJob,mediaClaim.fence,{ownerId,sha256:previewSha,bytes:preview.length,stream:new Response(preview).body});assert.equal(mediaSaved.bytes,preview.length);
+ const nextManifest={...baseHead.manifest,entries:[...baseHead.manifest.entries,mediaEntry]};
+ const nh=await verifiedSnapshotWeb(nextManifest),prepared={state:'prepared',value:{fixture:'synthetic-media-delta-only'},next:nh.value,receipt:{version:1,ownerId,epoch:1,sourceRevision:revision,jobDigest:nextJob.digest,snapshotDigest:baseHead.digest,nextDigest:nh.digest,delta:[{...mediaEntry,previous:null}]}};
+ const dc=await store.commit(nextJob,mediaClaim.fence,prepared);assert.equal(dc.state,'committed');assert.equal((await store.current()).digest,nh.digest);
+ const originalHash=await hashBytes(new Uint8Array(await new Response(await store.openBlob(ownerId,previewSha,preview.length)).arrayBuffer()));assert.equal(originalHash,previewSha);
+ // Native date preparation reaches original MCP with synthetic trusted source
+ // proof and existing fixture content; no provider or media is fabricated.
+ const cp=new PrivateCurrentController(ctx,env,{attestGitSource:async({job})=>({kind:'github-main-source-readback',releaseCommit:'a'.repeat(40),releaseDigest:revision,snapshotDigest:job.snapshotDigest,remoteMainSha:'a'.repeat(40),remoteBranchSha:'a'.repeat(40),branch:'main',mainAncestorVerified:true,checkedAtMs:Date.now()})});
+ c=cp;
+ const prep=await c.enqueue(owner,{name:'prepare_video_for_date',args:{date:input.date,language:'ru'},expectedSourceDigest:nh.digest});assert.equal(prep.state,'queued');await drain();
+ const rr=await c.status(owner,prep.jobDigest,'kantent.manage');
+ assert.equal(rr.state,'committed');assert.ok(['partial','blocked','ready-for-review'].includes(rr.value.stage));assert.notEqual(rr.value.variants.ru.stage,'ready-for-review');
+ assert.equal(rr.value.variants.ru.publishing==='nothing was published'||rr.value.variants.ru.stage==='blocked',true);
  const replay=await store.statusByDigest(write.jobDigest);assert.deepEqual(replay.receipt,result.receipt);
  const readGrant='fixture-read-grant';await db.prepare('INSERT INTO kantent_owner_grants(id,owner,client_id,redirect_uri,resource,scope_json,created_ms,expires_ms,redeemed_ms) VALUES(?,?,?,?,?,?,?,?,?)').bind(readGrant,ownerId,'fixture-read-client','https://fixture.example.test/callback',resource,'["kantent.read"]',Date.now(),expiry,Date.now()).run();
  const readOwner={...owner,oauth:{...owner.oauth,grantId:readGrant,clientId:'fixture-read-client',scopes:['kantent.read']}};
@@ -116,6 +133,9 @@ test('actual D1/R2 operator archive bootstrap: pinned source/locale, resumable v
  await add('primary',primary,'review/fixture/status.json','ru-RU','{"stage":"planned"}');
  const large=new Uint8Array(19*1024*1024+41).fill(41);await add('primary',primary,'public/generated/fixture/voice.wav','ru-RU',large);
  await add('primary',primary,'review/unselected/old.mp4','ru-RU','not actual media');
+ const cached=['voice.wav','words.json','captions.vtt','receipt.json'].map(x=>'.cta-voice-cache/'+'f'.repeat(64)+'/'+x);
+ for(const cp of cached)await add('primary',primary,cp,'unspecified','synthetic cache artifact: '+cp);
+ await add('primary',primary,'.cta-voice-cache/'+'e'.repeat(64)+'/invalid.bin','unspecified','not an allowed cache entry');
  await add('uzbek',alternate,'content/calendar.json','unspecified','{"fixture":"foreign-tree"}');
  const raw=enc.encode(JSON.stringify({version:1,sourceManifestSha256:'c'.repeat(64),trees:[{id:'primary',sourceRevision:primary},{id:'uzbek',sourceRevision:alternate}],files:rows}));
  const archiveSha=await hashBytes(raw);await bucket.put('archive/v1/snapshots/'+archiveSha+'/manifest.json',raw);
@@ -123,13 +143,13 @@ test('actual D1/R2 operator archive bootstrap: pinned source/locale, resumable v
  const sharedAssetsManifestSha256=await hashBytes(enc.encode(JSON.stringify(shared)));
  const config={archiveSha,selection:{tree:'primary',sourceRevision:primary,locales:['ru-RU'],episodeIds:['fixture'],sharedAssetsManifestSha256}};
  const imp=createArchiveImporter({db,bucket,actor,sourceRevision:revision});
- assert.equal((await imp.begin(config)).selectedPaths,6);
+ assert.equal((await imp.begin(config)).selectedPaths,10);
  const plan=await planArchiveImport({bucket,ownerId,archiveSha,releaseRevision:revision,selection:config.selection});
- assert.deepEqual(plan.manifest.entries.map(x=>x.path),['content/calendar.json',...shared.map(e=>e.path),'public/generated/fixture/voice.wav','review/fixture/status.json'].sort());
+ assert.deepEqual(plan.manifest.entries.map(x=>x.path),['content/calendar.json',...shared.map(e=>e.path),...cached,'public/generated/fixture/voice.wav','review/fixture/status.json'].sort());
  await assert.rejects(()=>imp.finish(config),/archive-not-verified/);
  const first=await imp.verifyBatch(config,{maxObjects:1});assert.equal(first.cursor,1);
  const recovered=createArchiveImporter({db,bucket,actor,sourceRevision:revision});
- let done;for(let n=0;n<10;n++){done=await recovered.verifyBatch(config,{maxObjects:1});if(done.state==='verified')break}assert.equal(done.state,'verified');
+ let done;for(let n=0;n<20;n++){done=await recovered.verifyBatch(config,{maxObjects:1});if(done.state==='verified')break}assert.equal(done.state,'verified');
  // Operator calls once; the same DO alarm resumes existing verification and seeds.
  const state=new Map();const ctx={storage:{get:async k=>state.get(k),put:async(k,v)=>{state.set(k,structuredClone(v))},delete:async k=>state.delete(k),setAlarm:async()=>{}}};
  const env={KANTENT_CURRENT_STAGE:'1',KANTENT_CURRENT_RELEASE_SHA256:revision,KANTENT_CURRENT_IMPORT_SHA256:archiveSha,KANTENT_CURRENT_IMPORT_TREE:'primary',KANTENT_CURRENT_IMPORT_SOURCE_REVISION:primary,KANTENT_CURRENT_IMPORT_LOCALES_JSON:'["ru-RU"]',KANTENT_CURRENT_IMPORT_EPISODE_IDS_JSON:'["fixture"]',KANTENT_CURRENT_IMPORT_SHARED_ASSETS_SHA256:sharedAssetsManifestSha256,JOBS:db,ARTIFACTS:bucket};
@@ -144,7 +164,7 @@ test('actual D1/R2 operator archive bootstrap: pinned source/locale, resumable v
  // fixed canonical stdio and incrementally materialized scratch file. Fixture
  // bytes are deliberately synthetic and never interpreted as approved audio.
  const scopedRoot=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-current-large-'));t.after(()=>fs.rm(scopedRoot,{recursive:true,force:true}));
- const handler=createCurrentHandler({root:scopedRoot,release:async()=>({sourceRevision:revision,root,runtime:{}})});
+ const handler=createCurrentHandler({root:scopedRoot,release:async()=>({sourceRevision:revision,releaseCommit:"a".repeat(40),root,runtime:{}})});
  const job=await canonicalJob({name:'recommend_skills',args:{task:'HSK lesson video'},manifest:head.manifest,epoch:1});
  const headers={'X-Job-Digest':job.digest,'X-Epoch':'1','X-Fence':'1'},base='http://private/v1/current/';
  const init=await handler(new Request(base+'init',{method:'POST',headers,body:JSON.stringify({job,manifest:head.manifest,scope:'kantent.read',deadlineMs:Date.now()+60000})}));assert.equal(init.status,200);
