@@ -1,0 +1,56 @@
+name: Cloud Linux synthetic portability
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/cloud-linux-synthetic-preflight.yml'
+      - 'hsk-tu-vous/scripts/fixtures/cloud-linux-smoke.tsx'
+      - 'hsk-tu-vous/package-lock.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloud-linux-synthetic-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: hsk-tu-vous
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install public pinned JS dependencies and Linux render tools
+        run: |
+          npm ci --no-audit --no-fund
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk time
+      - name: Render only synthetic fixture
+        run: |
+          set -euo pipefail
+          chrome="$(command -v google-chrome || command -v google-chrome-stable)"
+          test -x "$chrome"
+          node --version
+          npm --version
+          node -p "require('remotion/package.json').version"
+          "$chrome" --version
+          ffmpeg -version | head -n 1
+          fc-match 'Noto Sans CJK SC:lang=zh'
+          sha256sum package-lock.json scripts/fixtures/cloud-linux-smoke.tsx
+          /usr/bin/time -f 'elapsed_sec=%e peak_rss_kib=%M' ./node_modules/.bin/remotion render scripts/fixtures/cloud-linux-smoke.tsx CloudLinuxSynthetic /tmp/kantent-cloud-linux-smoke.mp4 --codec=h264 --muted --concurrency=2 --browser-executable="$chrome"
+      - name: Validate exact media geometry, frames and decodability
+        run: |
+          set -euo pipefail
+          ffprobe -v error -count_frames -show_entries stream=codec_name,codec_type,width,height,r_frame_rate,nb_read_frames -of json /tmp/kantent-cloud-linux-smoke.mp4 | tee /tmp/kantent-cloud-linux-smoke.json
+          node -e 'const assert=require("node:assert/strict");const v=require("/tmp/kantent-cloud-linux-smoke.json").streams;assert.equal(v.length,1);assert.equal(v[0].codec_type,"video");assert.equal(v[0].codec_name,"h264");assert.equal(v[0].width,1080);assert.equal(v[0].height,1920);assert.equal(v[0].r_frame_rate,"30/1");assert.equal(v[0].nb_read_frames,"30")'
+          ffmpeg -v error -xerror -i /tmp/kantent-cloud-linux-smoke.mp4 -f null -
+          ffmpeg -v error -i /tmp/kantent-cloud-linux-smoke.mp4 -f framemd5 /tmp/kantent-cloud-linux-smoke.md5
+          unique_frames="$(grep -v '^#' /tmp/kantent-cloud-linux-smoke.md5 | awk -F, '{print $NF}' | sort -u | wc -l)"
+          test "$unique_frames" -gt 1
+          echo "Unique decoded frames: $unique_frames"
+          echo 'Synthetic Linux renderer runtime only; real quality parity, Whisper/model pin and production provider work not tested.'
