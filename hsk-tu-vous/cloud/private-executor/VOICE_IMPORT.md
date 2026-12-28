@@ -58,3 +58,37 @@ existing public planned source copied to isolated temp; no actual owner media.
 The 2026-12-28 source was initially selected but its real canonical provider
 receipt guard correctly refused mutation, so fixture used another unposted
 source. No production changes, real owner data/approval/provider calls.
+
+## Exact voice/model/sample decisions (source-only candidate adapter)
+
+current-voice-approval.mjs implements the trusted candidate and native execution
+interfaces for all five existing owner-exact voice operations. It independently
+re-hashes exact owner-snapshot profile, sample audio/captions/metadata and
+prepared episode references, invokes original policy functions, and constructs
+an evidence digest bound to action digest, release, snapshot, owner/epoch and
+independent provider capability/presentation receipts where applicable.
+The stage adapter supplies the existing owner exact approval service
+loadVerifiedCandidate callback; its returned kind matches the existing gate map.
+Human display lists exact model/provider/voice/locale and action, proposed words
+for owner confirmation, exact sample hashes if applicable. No credential or
+general file path is exposed. Candidate creation never performs actual TTS,
+publication or owner approval.
+
+Native execution calls original same canonical stdio handler only after a
+separate verified exact Passkey proof query, rechecks that proof before the
+authoritative commit, and restricts draft effects to the exact primary/Expert
+profile. Native handler receives the same args the owner confirmed, not an
+agent-generated proof claim. Actual D1 CAS must atomically join and consume the
+one-use exact proof on unchanged source and original grant; this driver alone
+does not do so and no public route is enabled here. Existing native primary or
+Expert sample already approved does not become a new sample automatically.
+Provider capability receipt and audition presentation receipt must be actual
+trusted, exact owner/snapshot/config/media readbacks. Synthetic tests prove the
+adapter and canonical handlers, not actual provider support or owner listening.
+
+Four test cases exercise five original native handlers over isolated copied
+source and synthetic samples: Expert choice, sample model decision, designated
+Expert authorization, Expert preserved sample approval, and primary preserved
+sample approval. Missing or mismatched owner proof, missing independent provider
+receipt, and missing audition presentation receipt fail closed. Actual hosted
+owner confirmation and atomic proof consumption remain required.
