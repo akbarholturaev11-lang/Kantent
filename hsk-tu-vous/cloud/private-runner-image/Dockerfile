@@ -52,9 +52,10 @@ RUN cd /opt/kantent/hyperframes/0.8.107 && npm ci --ignore-scripts --no-audit --
  && npm cache clean --force
 COPY scripts/ ./scripts/
 COPY src/ ./src/
-COPY content/languages.json content/skill-catalog.json content/visual-system.json content/semantic-visual-system.json content/semantic-shot-intents.json ./content/
+COPY content/languages.json content/skill-catalog.json content/visual-system.json content/semantic-visual-system.json content/semantic-shot-intents.json content/creative-formats.json content/live-event-scenes.json content/meaning-visuals.json content/visual-variety.json content/sound-design.json content/sound-library.json ./content/
+COPY content/characters/hsk-ai-characters.json ./content/characters/
 COPY .agents/skills/ ./.agents/skills/
-COPY cloud/private-runner-image/smoke.mjs cloud/private-runner-image/synthetic-remotion.tsx cloud/private-runner-image/smoke-media.sh cloud/private-runner-image/synthetic-publication-destinations.json ./cloud/private-runner-image/
+COPY cloud/private-runner-image/smoke.mjs cloud/private-runner-image/synthetic-remotion.tsx cloud/private-runner-image/smoke-media.sh cloud/private-runner-image/synthetic-publication-destinations.json cloud/private-runner-image/current-release.mjs ./cloud/private-runner-image/
 # The public image includes code plus two non-secret static config files only.
 # The mutable content, generated media, review state and publication data are restored
 # by the private owner-controlled job protocol in a separate per-job workspace.
@@ -68,6 +69,7 @@ RUN cp cloud/private-runner-image/synthetic-publication-destinations.json conten
 USER node
 RUN --network=none node cloud/private-runner-image/smoke.mjs --require-runtime
 RUN --network=none sh cloud/private-runner-image/smoke-media.sh
+RUN --network=none node cloud/private-runner-image/current-release.mjs --probe-dependencies
 ENTRYPOINT ["node","/app/hsk-tu-vous/cloud/private-runner-image/smoke.mjs","--require-runtime"]
 
 FROM smoke AS private-runtime
@@ -75,6 +77,7 @@ USER root
 RUN rm content/publication-destinations.json cloud/private-runner-image/synthetic-publication-destinations.json
 COPY cloud/private-executor/ ./cloud/private-executor/
 RUN test -f cloud/private-executor/serve.mjs && node --check cloud/private-executor/serve.mjs
+RUN --network=none node cloud/private-runner-image/current-release.mjs --build-current
 USER node
 EXPOSE 8080
 ENTRYPOINT ["node","/app/hsk-tu-vous/cloud/private-executor/serve.mjs"]
@@ -85,7 +88,7 @@ FROM private-runtime AS historical
 USER root
 COPY cloud/private-runner-image/reference-input/approved-files.json /opt/kantent/reference-input/approved-files.json
 COPY cloud/private-runner-image/reference-input/hsk-tu-vous/ /opt/kantent/reference/hsk-tu-vous/
-COPY cloud/private-runner-image/build-reference-manifest.mjs /opt/kantent/build-reference-manifest.mjs
+COPY cloud/private-runner-image/build-reference-manifest.mjs cloud/private-runner-image/reference-stage-policy.mjs /opt/kantent/
 RUN node /opt/kantent/build-reference-manifest.mjs verify-assets \
  && cd /opt/kantent/reference/hsk-tu-vous && npm ci --include=dev --ignore-scripts --no-audit --no-fund \
  && npm cache clean --force \
@@ -93,4 +96,5 @@ RUN node /opt/kantent/build-reference-manifest.mjs verify-assets \
  && chmod -R go-w /opt/kantent/reference
 WORKDIR /app/hsk-tu-vous
 USER node
+
 

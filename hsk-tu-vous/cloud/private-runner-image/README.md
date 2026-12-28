@@ -19,7 +19,16 @@ The smoke stage has an empty synthetic publication map solely to initialize the 
 ```json
 {"version":1,"sourceRevision":"7a594c92e4e16d5ad056b58297da35a607328e49","archiveRevision":"ec6afce3cc5255449b31fd53db58bdc82e830613","files":[{"path":"package.json","bytes":123,"sha256":"<actual 64 hex SHA>"}]}
 ```
+To stage from an already authorized local archive checkout, first independently verify the exact selected archive Git tree entries (do not infer approval by scanning or downloading all assets). Use a JSON object with the same exact source/archive revisions and file entries `{path,bytes,gitBlobSha1}` from that verified tree. Then invoke the fixed offline helper:
+```sh
+node hsk-tu-vous/cloud/private-runner-image/stage-reference-input.mjs approved-git-tree.json /absolute/existing/authorized/archive/hsk-tu-vous
+```
+It neither fetches assets nor recursively copies the checkout; it hashes only the approved regular files, checks actual Git blob SHA1/size, stages to a new ignored directory, and produces the SHA256 manifest. Existing stages are never overwritten. The independently approved Git tree list is still the trust input, not a claim that every matching repo file was approved. No music/private sample; only explicitly approved existing SFX WAV within `public/sfx/`.
+ 
 No example manifest is accepted as proof: every staged regular file and hash must match approved inputs, no symlinks or extra files, canonical source/lock present. Historical lock differs by exact fonts; build its own node_modules (shared immutable browser and model). Build-time generated `/opt/kantent/reference/assets.json` and `release.json` bind all approved files and actual runtime fingerprints, including private supervisor and driver. They are verified by the supervisor. No fake digest; no raw authorization or production source content in manifest.
 
+The real release targets also build `/opt/kantent/current/release.json` after the fixed private supervisor and exact static policy code are present. It binds actual source file hashes, the pinned runtime files and deterministic installed dependency tree hashes (internal symlinks checked, escape links denied). `verifyCurrentRelease()` from `/app/hsk-tu-vous/cloud/private-runner-image/current-release.mjs` recomputes the exact descriptor and returns the raw SHA256 `sourceRevision`, fixed root and three checked runtime environment paths. This is distinct from historical proof and does not authorize or embed mutable owner content; native execution must restore a separately verified snapshot of calendar, draft, voice/CTA/publication state and media. 
+
 Cloudflare configuration belongs to the authenticated Worker integration lane, not an enabled Wrangler configuration here: use the fixed image `hsk-tu-vous/cloud/private-runner-image/Dockerfile` with context `hsk-tu-vous` and correct target/image digest, internal port 8080, standard-3 (2 vCPU / 8 GiB / 16 GB), one maximum instance, scale to zero on idle; the Worker must enforce one active job, authenticated service binding, bounded input/output and job/wall-time/retry limits. Before activation, verify complete image size and measured peak disk/RSS, direct binding health and no unauthorized network access. **Not** a hard monetary cap. Owner-approved activation and actual real media parity remain separate gates. 
+
 

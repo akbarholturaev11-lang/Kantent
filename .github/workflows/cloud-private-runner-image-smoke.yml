@@ -44,6 +44,13 @@ jobs:
             /hsk-tu-vous/content/visual-system.json
             /hsk-tu-vous/content/semantic-visual-system.json
             /hsk-tu-vous/content/semantic-shot-intents.json
+            /hsk-tu-vous/content/creative-formats.json
+            /hsk-tu-vous/content/live-event-scenes.json
+            /hsk-tu-vous/content/meaning-visuals.json
+            /hsk-tu-vous/content/visual-variety.json
+            /hsk-tu-vous/content/sound-design.json
+            /hsk-tu-vous/content/sound-library.json
+            /hsk-tu-vous/content/characters/hsk-ai-characters.json
             /hsk-tu-vous/.agents/skills/**/*.md
             /hsk-tu-vous/.agents/skills/**/*.mjs
             /hsk-tu-vous/.agents/skills/**/*.js
@@ -65,6 +72,7 @@ jobs:
           node --check hsk-tu-vous/cloud/private-runner-image/smoke.mjs
           node --check hsk-tu-vous/cloud/private-runner-image/build-reference-manifest.mjs
           sh -n hsk-tu-vous/cloud/private-runner-image/smoke-media.sh
+          node --test hsk-tu-vous/cloud/private-runner-image/stage-reference-input.test.mjs hsk-tu-vous/cloud/private-runner-image/current-release.test.mjs
       - name: Build and test synthetic image only (no registry push or paid runner)
         env:
           DOCKER_BUILDKIT: '1'

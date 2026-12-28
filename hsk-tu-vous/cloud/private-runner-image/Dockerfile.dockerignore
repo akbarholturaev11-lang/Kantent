@@ -29,6 +29,14 @@
 !content/visual-system.json
 !content/semantic-visual-system.json
 !content/semantic-shot-intents.json
+!content/creative-formats.json
+!content/live-event-scenes.json
+!content/meaning-visuals.json
+!content/visual-variety.json
+!content/sound-design.json
+!content/sound-library.json
+!content/characters/
+!content/characters/hsk-ai-characters.json
 !.agents/
 !.agents/skills/
 !.agents/skills/**/
@@ -53,6 +61,8 @@
 !cloud/private-runner-image/synthetic-publication-destinations.json
 !cloud/private-runner-image/synthetic-remotion.tsx
 !cloud/private-runner-image/build-reference-manifest.mjs
+!cloud/private-runner-image/reference-stage-policy.mjs
+!cloud/private-runner-image/current-release.mjs
 !cloud/private-runner-image/hyperframes-0.8.107/
 !cloud/private-runner-image/hyperframes-0.8.107/package.json
 !cloud/private-runner-image/hyperframes-0.8.107/package-lock.json
@@ -89,4 +99,5 @@
 **/*.pem
 **/*.key
 **/*.p12
+
 
