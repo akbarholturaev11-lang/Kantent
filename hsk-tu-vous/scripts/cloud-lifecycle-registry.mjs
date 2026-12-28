@@ -56,16 +56,18 @@ const isObject = x => x!==null && typeof x==='object' && !Array.isArray(x) &&
   (Object.getPrototypeOf(x)===Object.prototype || Object.getPrototypeOf(x)===null);
 const id=/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$/;
 const hex=/^[a-f0-9]{64}$/;
-const forbiddenKey=/^(?:__proto__|prototype|constructor|authorization|cookie|set-cookie|password|secret|accessToken|refreshToken|apiKey|privateKey|credential|credentials|learnerId|userId|email|phoneNumber|rawMessages)$/i;
+const forbiddenKey=k=>['__proto__','prototype','constructor'].includes(k)||/^(?:authorization|cookie|setcookie|password|secret|token|accesstoken|refreshtoken|sessiontoken|apikey|apitoken|privatekey|credential|credentials|learnerid|userid|email|phone|phonenumber|address|rawmessages|rawconversation|privatemessage|customerid|customername)$/.test(k.toLowerCase().replace(/[_-]/g,''));
+const suspiciousValue=/(?:-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----|\bBearer\s+[A-Za-z0-9._~-]{24,}\b|\b(?:sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b)/;
 const matches=(v,re)=>typeof v==='string' && re.exec(v)?.[0]===v;
 function stable(v, depth=0) {
   if(depth>16)throw Error('input-depth');
-  if(v===null || typeof v==='boolean'|| typeof v==='string')return JSON.stringify(v);
+  if(typeof v==='string'){if(suspiciousValue.test(v))throw Error('disallowed-value');return JSON.stringify(v);}
+  if(v===null || typeof v==='boolean')return JSON.stringify(v);
   if(typeof v==='number' && Number.isFinite(v))return JSON.stringify(v);
   if(Array.isArray(v))return '['+v.map(x=>stable(x,depth+1)).join(',')+']';
   if(!isObject(v))throw Error('invalid-json');
   const keys=Object.keys(v).sort();
-  if(keys.some(k=>forbiddenKey.test(k)))throw Error('disallowed-field');
+  if(keys.some(forbiddenKey))throw Error('disallowed-field');
   return '{'+keys.map(k=>JSON.stringify(k)+':'+stable(v[k],depth+1)).join(',')+'}';
 }
 function deepFreeze(value){if(value&&typeof value==='object'){for(const x of Object.values(value))deepFreeze(x);Object.freeze(value);}return value;}
@@ -102,10 +104,10 @@ export async function lifecycleDigest({name,ownerId,payload}) {
   return Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
 }
 export async function dispatchLifecycle(request,{actor,adapters={},verifyGate}={}){
-  const name=isObject(request)&&typeof request.capability==='string'?request.capability:null;
+  const name=isObject(request)&&matches(request.capability,/^[a-z][a-z0-9_]{0,95}$/)?request.capability:null;
   const cap=byName.get(name);
   if(!actorValid(actor))return response('rejected',name,'owner-transport-required');
-  if(!cap)return response('rejected',name,'unknown-capability');
+  if(!cap)return response('rejected',null,'unknown-capability');
   if(!actor.scopes.includes(cap.scope))return response('rejected',name,'scope-denied');
   if(!isObject(request)||!Object.keys(request).every(k=>['capability','payload','authorizationRef'].includes(k))||
     !isObject(request.payload)||Object.hasOwn(request.payload,'ownerId')||
