@@ -16,7 +16,7 @@ export class KantentPrivatePreview extends DurableObject {
  async enqueueCurrentPreview(owner,args){if(await this.bootstrap.active())return{state:'blocked',reason:'private_current_import_active'};if(await this.batch.active())return{state:'blocked',reason:'preparation_batch_active'};return this.current.enqueuePreview(owner,args)}
  async currentPreviewPart(owner,digest,role,index){return this.current.previewPart(owner,digest,role,index)}
  async bootstrapCurrent(owner){if(await this.batch.active()||await this.current.active())return{state:'blocked',reason:'current_lane_busy'};return this.bootstrap.enqueue(owner)}
- async statusCurrent(owner,digest,scope){return await this.batch.status(owner,digest)??this.current.status(owner,digest,scope)}
+ async statusCurrent(owner,digest,scope){return await this.batch.status(owner,digest)??this.current.status(owner,digest,scope,{allowResume:!await this.batch.active()&&!await this.bootstrap.active()})}
  async artifactCurrent(owner,digest,h){return this.current.artifact(owner,digest,h)}
  async status(owner,digest){return this.controller.status(owner,digest)}
  async alarm(){if(await this.bootstrap.active())await this.bootstrap.tick();else if(await this.current.active())await this.current.tick();else if(await this.batch.active())await this.batch.tick();else await this.controller.tick()}

@@ -13,6 +13,8 @@ import {nextSmallPack,loadSmallPack} from './current-small-pack.mjs';
 import {PLAN,batchPlanJobWeb,checkedPlan} from './current-preparation-plan-contract.mjs';
 import {PRIVATE_PREPARATION_NAMES,isPrivatePreparation} from '../../scripts/cloud-preparation-names.mjs';
 import {CAPABILITIES,lifecycleDigest} from '../../scripts/cloud-lifecycle-registry.mjs';
+import {stageOwnerExactApproval,verifiedOwnerExactApproval} from '../auth-worker/src/owner-exact-approval.mjs';
+import {reviewRows} from '../auth-worker/src/owner-review-media.mjs';
 import {createCanonicalD1Store} from './canonical-d1-store.mjs';
 import {MEDIA_READS,readArtifacts} from './canonical-media-contract.mjs';
 import {dataPath,hashBytes,verifiedSnapshotWeb} from './canonical-snapshot-contract.mjs';
@@ -22,7 +24,18 @@ import {controlPolicy} from './canonical-control-policy.mjs';
 import {controlJobWeb,controlCycleAt,controlCycleDeadline,controlResultContract,controlDeltaContract} from './canonical-control-job.mjs';
 const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 const reads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment',...MEDIA_READS]);
-const writes=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction','record_zernio_publication',...CURRENT_ANALYTICS_NAMES,...PRIVATE_PREPARATION_NAMES,...CURRENT_VOICE_NAMES]);
+const exactNames=new Set(CAPABILITIES.filter(c=>c.canonical&&c.gate==='owner-exact-approval').map(c=>c.name));
+const exactVoiceSyntax=new Set(['approve_voice_profile','approve_voice_model_for_sample','approve_expert_voice_sample']);
+function normalizedExactArgs(name,args){
+ if(!args||typeof args!=='object'||Array.isArray(args)||!Object.keys(args).every(k=>!['exactApproval','ownerProof','requestId','evidenceDigest','ownerConfirmed'].includes(k)))throw Error('exact_owner_args');
+ if(exactVoiceSyntax.has(name)){if(args.confirmation!==undefined&&args.confirmation!=='Tasdiqlayman')throw Error('exact_owner_args');return {...args,confirmation:'Tasdiqlayman'};}
+ if(args.confirmation!==undefined)throw Error('exact_owner_args');return args;
+}
+const exactPendingKey=(d,a)=>'currentExactProposal:'+d+':'+a.grantId;
+const sameActor=(a,b)=>a.ownerId===b.ownerId&&a.epoch===b.epoch&&a.grantId===b.grantId&&a.clientId===b.clientId&&a.resource===b.resource;
+const ownerContext=a=>({verifiedOwner:true,ownerId:a.ownerId,epoch:a.epoch,oauth:{grantId:a.grantId,clientId:a.clientId,resource:a.resource,expiresMs:a.tokenExpiryMs,deadlineMs:a.deadlineMs,scopes:a.scopes}});
+const exactFence=()=>{const x=crypto.getRandomValues(new Uint32Array(1))[0];return x+1};
+const writes=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction','record_zernio_publication',...CURRENT_ANALYTICS_NAMES,...PRIVATE_PREPARATION_NAMES,...CURRENT_VOICE_NAMES,...exactNames]);
 export const currentNames=[...reads,...writes,'ai_control'];
 export const currentInventory=()=>CAPABILITIES.filter(x=>x.canonical).map(x=>({name:x.name,effect:x.name==='ai_control'?'dynamic':x.effect,stage:x.stage,state:reads.has(x.name)||writes.has(x.name)||x.name==='ai_control'?'requires-private-current-snapshot':'blocked',...(x.name==='ai_control'?{readScope:'kantent.read',manageScope:'kantent.manage',args:'command-only; original owner grammar, no direct quote assertion'}:{})}));
 export function currentScope(name,args){if(name==='ai_control'){try{return controlPolicy(args).scope}catch{return null}}return reads.has(name)?'kantent.read':writes.has(name)||name==='current-preview-v1'||name===STANDALONE||name===PLAN?'kantent.manage':null}
@@ -46,14 +59,18 @@ export class PrivateCurrentController{
  store(a,scope){return createCanonicalD1Store({db:this.env.JOBS,bucket:this.env.ARTIFACTS,actor:a,scope,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,leaseMs:600000,orphanLimitBytes:Number(this.env.KANTENT_CURRENT_ORPHAN_LIMIT_BYTES??256*1024*1024)})}
  async active(){return this.ctx.storage.get('currentCanonicalTask')}
  async enqueue(owner,request){
-  if(!currentEnabled(this.env))throw Error('current_unavailable');const scope=currentScope(request.name,request.args);if(!scope)throw Error('current_policy_unavailable');
+  if(!currentEnabled(this.env))throw Error('current_unavailable');const exact=exactNames.has(request.name);if(exact)request={...request,args:normalizedExactArgs(request.name,request.args)};const scope=currentScope(request.name,request.args);if(!scope)throw Error('current_policy_unavailable');
   if(isOwnerPolicy(request.name))validateOwnerPolicyArgs(request.name,request.args);
   if(isCurrentVoice(request.name))validateCurrentVoiceArgs(request.name,request.args);
   if(isCurrentAnalytics(request.name))validateCurrentAnalyticsArgs(request.name,request.args);
   if(request.name==='record_zernio_publication'){validateCurrentZernioArgs(request.args);if(!H(this.env.KANTENT_ZERNIO_DESTINATIONS_SHA256))return{state:'blocked',reason:'verified_zernio_destination_map_not_configured'};}
   const admission=actor(owner,owner.oauth.deadlineMs),store=this.store(admission,scope),h=await store.current();
   if(!h)return{state:'blocked',reason:'private_current_snapshot_not_bootstrapped'};
-  if(scope==='kantent.manage'&&request.expectedSourceDigest!==h.digest)return{state:'blocked',reason:'source_snapshot_changed',sourceDigest:h.digest};
+  if(scope==='kantent.manage'&&request.expectedSourceDigest!==h.digest){
+   if(exact&&H(request.expectedSourceDigest)){const action=await lifecycleDigest({name:request.name,ownerId:admission.ownerId,payload:request.args}),oldDigest=await hashBytes(enc.encode(JSON.stringify({toolDigest:action,snapshotDigest:request.expectedSourceDigest,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,epoch:admission.epoch}))),prior=await store.statusByDigest(oldDigest);
+    if(prior?.state==='committed')return prior;}
+   return{state:'blocked',reason:'source_snapshot_changed',sourceDigest:h.digest};
+  }
   if(isCurrentAnalytics(request.name)&&request.args.observationSource==='provider')return{state:'blocked',reason:'verified_provider_analytics_unavailable'};
   const isPreview=request.name==='current-preview-v1',standalone=request.name===STANDALONE,prep=isPrivatePreparation(request.name),plan=request.name===PLAN;
   if((prep||request.name==='import_voice_artifacts')&&typeof this.attestGitSource!=='function')return{state:'blocked',reason:'private_preparation_source_attestation_unavailable'};
@@ -70,15 +87,24 @@ export class PrivateCurrentController{
   digest=await hashBytes(enc.encode(JSON.stringify({toolDigest,snapshotDigest:h.digest,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,epoch:admission.epoch})));
   job={ownerId:admission.ownerId,epoch:admission.epoch,name:request.name,args:request.args,snapshotDigest:h.digest,digest};
   }
-  const busy=await this.active();if(busy)return busy.job.digest===digest||control&&busy.job.name==='ai_control'&&busy.job.args.command===job.args.command&&busy.job.ownerId===job.ownerId&&busy.job.epoch===job.epoch&&busy.job.snapshotDigest===job.snapshotDigest&&busy.actor.grantId===admission.grantId&&busy.scope===scope?{state:'running',jobDigest:busy.job.digest,sourceDigest:h.digest}:{state:'blocked',reason:'current_lane_busy'};
+  if(exact){
+   const pending=await this.ctx.storage.get(exactPendingKey(digest,admission));
+   if(pending&&sameActor(pending.actor,admission)){
+    if(pending.state==='blocked'&&Date.now()<pending.expiresMs)return {state:'blocked',jobDigest:digest,sourceDigest:h.digest,reason:pending.reason};
+    if(pending.ticket&&Date.now()<pending.ticket.expiresMs)return this.resumeExact(owner,pending);
+   }
+   const committed=await store.statusByDigest(digest);if(committed?.state==='committed')return committed;
+  }
+  const busy=await this.active();if(busy)return busy.job.digest===digest&&(!exact||sameActor(busy.actor,admission))||control&&busy.job.name==='ai_control'&&busy.job.args.command===job.args.command&&busy.job.ownerId===job.ownerId&&busy.job.epoch===job.epoch&&busy.job.snapshotDigest===job.snapshotDigest&&busy.actor.grantId===admission.grantId&&busy.scope===scope?{state:'running',jobDigest:busy.job.digest,sourceDigest:h.digest}:{state:'blocked',reason:'current_lane_busy'};
   const ref=await this.env.JOBS.prepare("SELECT 1 n FROM cloud_reference_preview_jobs WHERE owner=? AND status IN ('queued','verifying','staged','rendering')").bind(admission.ownerId).first();
   if(ref)return{state:'blocked',reason:'reference_lane_busy'};
   // Alarm before claim ensures interrupted admission cannot permanently hold an in-memory slot.
   await this.ctx.storage.setAlarm(Date.now()+1000);
-  const task={job,admission,actor:{...admission,deadlineMs:deadline},scope,phase:'claiming',cursor:0,deadline};
-  const reserved=await this.ctx.storage.transaction(async tx=>{if(await tx.get('currentCanonicalTask'))return false;await tx.put('currentCanonicalTask',task);return true});
+  const task={job,admission,actor:{...admission,deadlineMs:deadline},scope,phase:exact?'start':'claiming',cursor:0,deadline,...(exact?{exactMode:'candidate',fence:exactFence()}: {})};
+  const reserved=await this.ctx.storage.transaction(async tx=>{if(Date.now()>=task.admission.deadlineMs||await tx.get('currentCanonicalTask'))return false;await tx.put('currentCanonicalTask',task);return true});
   if(!reserved)return{state:'blocked',reason:'current_lane_busy'};
   await this.ctx.storage.setAlarm(Date.now()+1000);
+  if(exact)return{state:'queued',jobDigest:digest,sourceDigest:h.digest};
   const claim=await store.claim(job);
   if(claim.state==='replay'){await this.ctx.storage.delete('currentCanonicalTask');return claim.result}
   if(claim.state!=='claimed'){await this.ctx.storage.delete('currentCanonicalTask');return claim}
@@ -87,17 +113,43 @@ export class PrivateCurrentController{
   await this.ctx.storage.put('currentCanonicalTask',task);
   return{state:'queued',jobDigest:digest,sourceDigest:h.digest};
  }
+ async resumeExact(owner,pending){
+  const admission=actor(owner,owner.oauth.deadlineMs),job={...pending.job,exactApproval:{requestId:pending.ticket.requestId,evidenceDigest:pending.evidenceDigest}};
+  if(!sameActor(pending.actor,admission)||!admission.scopes.includes('kantent.manage')||Date.now()>=pending.ticket.expiresMs)return{state:'blocked',reason:'exact_proposal_expired',jobDigest:job.digest};
+  const store=this.store(admission,'kantent.manage'),known=await store.statusByDigest(job.digest);if(known?.state==='committed')return known;
+  const snapshot=await store.current();if(snapshot?.digest!==job.snapshotDigest)return{state:'blocked',reason:'source_snapshot_changed',jobDigest:job.digest,sourceDigest:snapshot?.digest};
+  const proof=await verifiedOwnerExactApproval({env:this.env,owner,requestId:pending.ticket.requestId,capability:job.name,args:job.args,snapshotDigest:job.snapshotDigest,evidenceDigest:pending.evidenceDigest});
+  if(!proof)return{...pending.ticket,jobDigest:job.digest,sourceDigest:job.snapshotDigest};
+  const busy=await this.active();if(busy)return busy.job.digest===job.digest&&sameActor(busy.actor,admission)?{state:'running',jobDigest:job.digest,sourceDigest:job.snapshotDigest}:{state:'blocked',reason:'current_lane_busy',jobDigest:job.digest};
+  const ref=await this.env.JOBS.prepare("SELECT 1 n FROM cloud_reference_preview_jobs WHERE owner=? AND status IN ('queued','verifying','staged','rendering')").bind(admission.ownerId).first();if(ref)return{state:'blocked',reason:'reference_lane_busy',jobDigest:job.digest};
+  const deadline=Math.min(admission.tokenExpiryMs,pending.ticket.expiresMs,Date.now()+540000),task={job,admission,actor:{...admission,deadlineMs:deadline},scope:'kantent.manage',phase:'claiming',cursor:0,deadline,exactMode:'execution',exactEffects:pending.allowedEffects,exactExecution:{requestId:pending.ticket.requestId,evidenceDigest:pending.evidenceDigest,actionDigest:await lifecycleDigest({name:job.name,ownerId:job.ownerId,payload:job.args}),requestDigest:proof.request_digest,confirmedMs:proof.confirmed_ms}};
+  await this.ctx.storage.setAlarm(Date.now()+1000);
+  const reserved=await this.ctx.storage.transaction(async tx=>{if(Date.now()>=task.admission.deadlineMs||await tx.get('currentCanonicalTask'))return false;await tx.put('currentCanonicalTask',task);return true});
+  if(!reserved)return{state:'blocked',reason:'current_lane_busy',jobDigest:job.digest};
+  await this.ctx.storage.setAlarm(Date.now()+1000);
+  const claim=await store.claim(job);
+  if(claim.state!=='claimed'){await this.ctx.storage.delete('currentCanonicalTask');return claim.state==='replay'?claim.result:claim}
+  task.fence=claim.fence;task.phase='start';await this.ctx.storage.put('currentCanonicalTask',task);
+  return{state:'queued',jobDigest:job.digest,sourceDigest:job.snapshotDigest};
+ }
  async enqueueStandalone(owner,args){return this.enqueue(owner,{name:STANDALONE,args:{project:args.project},expectedSourceDigest:args.expectedSourceDigest})}
  async enqueuePreview(owner,args){return this.enqueue(owner,{name:'current-preview-v1',args:{id:args.id,language:args.language},expectedSourceDigest:args.expectedSourceDigest})}
  async previewPart(owner,digest,role,index){if(!currentEnabled(this.env)||!H(digest))throw Error('current_unavailable');const a=actor(owner,owner.oauth.deadlineMs);return currentPreviewPart({store:this.store(a,'kantent.manage'),ownerId:a.ownerId,digest,role,index})}
- async status(owner,digest,scope){
+ async status(owner,digest,scope,{allowResume=true}={}){
   if(!currentEnabled(this.env)||!H(digest))throw Error('current_unavailable');const a=actor(owner,owner.oauth.deadlineMs);
-  return this.store(a,scope).statusByDigest(digest);
+  const existing=await this.store(a,scope).statusByDigest(digest);if(existing?.state==='committed')return existing;
+  const active=await this.active();if(active?.job.digest===digest&&sameActor(active.actor,a)&&a.scopes.includes('kantent.manage')&&active.exactMode)return {state:'running',jobDigest:digest,sourceDigest:active.job.snapshotDigest};
+  const pending=await this.ctx.storage.get(exactPendingKey(digest,a));
+  if(pending&&sameActor(pending.actor,a)&&a.scopes.includes('kantent.manage')){
+   if(pending.ticket)return allowResume?this.resumeExact(owner,pending):{state:'blocked',reason:'current_lane_busy',jobDigest:digest};
+   if(pending.state==='blocked')return{state:'blocked',reason:pending.reason,jobDigest:digest,sourceDigest:pending.job.snapshotDigest};
+  }
+  return existing;
  }
  async artifact(owner,digest,h){if(!currentEnabled(this.env)||!H(digest)||!H(h))throw Error('current_unavailable');const a=actor(owner,owner.oauth.deadlineMs);return this.store(a,'kantent.read').readArtifact(digest,h)}
  async stop(){if(this.ctx.container?.running)await this.ctx.container.destroy()}
  async cleanup(task,store){
-  if(Number.isSafeInteger(task.fence))try{await store.release(task.job,task.fence)}catch{}
+  if(task.exactMode!=='candidate'&&Number.isSafeInteger(task.fence))try{await store.release(task.job,task.fence)}catch{}
   try{if(task.phase!=='claiming')await this.stop()}finally{await this.ctx.storage.delete('currentCanonicalTask')}
  }
  async tick(){
@@ -110,7 +162,7 @@ export class PrivateCurrentController{
   await ctx.storage.setAlarm(Date.now()+(task.job.tag==='current-preview-v1'&&task.phase==='run'?3000:1000));
   try{
    if(!currentEnabled(this.env)||Date.now()>=task.deadline)throw Error('current_deadline');
-   let status=await store.status(task.job);
+   let status=task.exactMode==='candidate'?{state:'running',fence:task.fence}:await store.status(task.job);
    if(task.phase==='claiming'){
     if(status?.state==='committed'){await this.cleanup(task,store);return}
     if(status?.state!=='running'){
@@ -138,7 +190,7 @@ export class PrivateCurrentController{
    if(task.phase==='init'){
     let health;try{const r=await fetcher('health');if(!r.ok)return;health=await json(r,4096)}catch{return}
     if(health.ready!==true||health.sourceRevision!==this.env.KANTENT_CURRENT_RELEASE_SHA256)throw Error('current_release_mismatch');
-    const r=await fetcher('init',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},body:JSON.stringify({job:task.job,scope:task.scope,manifest:snapshot.manifest,workingSet:task.workingSet,deadlineMs:task.deadline,...(task.job.name==='ai_control'?{controlActor:task.actor}:task.job.tag===STANDALONE?{standaloneActor:task.actor}:{})})});
+    const r=await fetcher('init',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},body:JSON.stringify({job:task.job,scope:task.scope,manifest:snapshot.manifest,workingSet:task.workingSet,deadlineMs:task.deadline,...(task.exactMode?{ownerExactActor:task.actor,ownerExactMode:task.exactMode}:task.job.name==='ai_control'?{controlActor:task.actor}:task.job.tag===STANDALONE?{standaloneActor:task.actor}:{})})});
     if(!r.ok||!same(await json(r,4096),task))throw Error('private_init');
     task.phase='stage';await ctx.storage.put('currentCanonicalTask',task);return;
    }
@@ -185,7 +237,7 @@ export class PrivateCurrentController{
      guard,destinationsSha256:this.env.KANTENT_ZERNIO_DESTINATIONS_SHA256,env:this.env,fetcher:this.zernioFetch,loadConnectedHandoff:q=>loadConnectedPublicationHandoff(this.env,q)});
     await ctx.storage.put('currentCanonicalTask',task);
    }
-   const result=await fetcher('run',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},...(task.job.name==='record_zernio_publication'?{body:JSON.stringify({zernioReadback:task.zernioReadback})}:isCurrentVoice(task.job.name)?{body:JSON.stringify({gitSourceProof:task.gitSourceProof??null,voiceRuntime:{enabled:task.voiceRuntime?.enabled===true,...(task.voiceRuntime?.enabled===true?{cacheProof:task.voiceRuntime.cacheProof,transport:task.voiceRuntime.transport??"openrouter"}:{})}})}:task.job.tag==='current-preview-v1'||isPrivatePreparation(task.job.name)?{body:JSON.stringify({gitSourceProof:task.gitSourceProof??null})}:{})});
+   const result=await fetcher('run',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},...(task.exactMode?{body:JSON.stringify(task.exactMode==='candidate'?{ownerExactCandidate:true}:{ownerExactExecution:task.exactExecution})}:task.job.name==='record_zernio_publication'?{body:JSON.stringify({zernioReadback:task.zernioReadback})}:isCurrentVoice(task.job.name)?{body:JSON.stringify({gitSourceProof:task.gitSourceProof??null,voiceRuntime:{enabled:task.voiceRuntime?.enabled===true,...(task.voiceRuntime?.enabled===true?{cacheProof:task.voiceRuntime.cacheProof,transport:task.voiceRuntime.transport??"openrouter"}:{})}})}:task.job.tag==='current-preview-v1'||isPrivatePreparation(task.job.name)?{body:JSON.stringify({gitSourceProof:task.gitSourceProof??null})}:{})});
    if(![200,202].includes(result.status))throw Error('private_run');const state=await json(result,4096);if(!same(state,task))throw Error('private_fence');
    if(state.state==='running'){
     if(task.job.name==='generate_voice'&&task.voiceRuntime?.enabled===true){
@@ -208,6 +260,22 @@ export class PrivateCurrentController{
     return;
    }if(state.state!=='complete')throw Error('private_result');
    const r=await fetcher('result',{headers:hdr(task)});if(!r.ok)throw Error('private_result');const out=await json(r);
+   if(task.exactMode==='candidate'){
+    if(out.jobDigest!==task.job.digest||out.sourceDigest!==task.job.snapshotDigest)throw Error('exact_candidate_identity');
+    if(out.state==='owner-review-blocked'){
+     const reason=typeof out.reason==='string'&&/^[a-z0-9_-]{1,100}$/.test(out.reason)?out.reason:'exact_candidate_unavailable';
+     await ctx.storage.put(exactPendingKey(task.job.digest,task.actor),{state:'blocked',job:task.job,actor:task.actor,reason,expiresMs:Math.min(task.actor.tokenExpiryMs,Date.now()+60000)});
+    }else{
+     if(out.state!=='owner-review-candidate'||!out.candidate)throw Error('exact_candidate_unavailable');
+     const candidate=out.candidate;
+     if(candidate.capability!==task.job.name||candidate.publicationAuthorized!==false||!Array.isArray(candidate.allowedEffects)||!candidate.allowedEffects.length||candidate.allowedEffects.length>32||new Set(candidate.allowedEffects).size!==candidate.allowedEffects.length||candidate.allowedEffects.some(p=>!dataPath(p)))throw Error('exact_candidate_effects');
+     for(const item of reviewRows(candidate.presentation)){if(!snapshot.manifest.entries.some(e=>!e.deleted&&e.path===item.path&&e.sha256===item.sha256&&e.bytes===item.bytes))throw Error('exact_presentation_not_in_snapshot');}
+     const fresh=await store.current();if(fresh?.digest!==task.job.snapshotDigest)throw Error('exact_candidate_stale');
+     const ticket=await stageOwnerExactApproval({env:this.env,owner:ownerContext(task.actor),capability:task.job.name,args:task.job.args,snapshotDigest:task.job.snapshotDigest,loadVerifiedCandidate:async()=>candidate});
+     await ctx.storage.put(exactPendingKey(task.job.digest,task.actor),{state:'owner-confirmation-required',job:task.job,actor:task.actor,ticket,evidenceDigest:candidate.evidenceDigest,allowedEffects:candidate.allowedEffects});
+    }
+    await this.cleanup(task,store);return;
+   }
    if(task.job.tag===PLAN){
     if(out.state!=='verified'||out.sourceDigest!==task.job.snapshotDigest||out.jobDigest!==task.job.digest)throw Error('private_plan_receipt');
     checkedPlan(out.value,task.job);await store.finishRead(task.job,task.fence,out);
@@ -232,6 +300,7 @@ export class PrivateCurrentController{
       !Array.isArray(q.delta)||q.delta.length>1000||new Set(q.delta.map(e=>e.path)).size!==q.delta.length||
       q.delta.some(e=>!dataPath(e.path)||!e.deleted&&(!H(e.sha256)||!Number.isSafeInteger(e.bytes)||e.bytes<0||e.bytes>maxObject))||
       q.delta.filter(e=>!e.deleted).length >(streamed?1000:32)||q.delta.reduce((n,e)=>n+(e.deleted?0:e.bytes),0)>maxDelta)throw Error('private_delta');
+    if(task.exactMode==='execution'&&(!Array.isArray(task.exactEffects)||!q.delta.length||q.delta.some(e=>e.deleted||!task.exactEffects.includes(e.path))))throw Error('exact_native_effect_scope');
     if(isCurrentAnalytics(task.job.name))analyticsDeltaContract({job:task.job,manifest:snapshot.manifest,out});
     if(task.job.name==='record_zernio_publication'){
      const folder=task.zernioReadback?.folder,allowed=new Set([...['status','episode','publications'].map(x=>folder+'/'+x+'.json'),'content/feedback/publications.json']);
@@ -246,11 +315,17 @@ export class PrivateCurrentController{
      if(streamed)await store.putJobStream(task.job,task.fence,{ownerId:task.actor.ownerId,sha256:e.sha256,bytes:e.bytes,stream:response.body});
      else{const b=await exactBytes(response,e.bytes);if(await hashBytes(b)!==e.sha256)throw Error('private_output_hash');await store.putJobBlob(task.job,task.fence,{ownerId:task.actor.ownerId,sha256:e.sha256,bytes:b});}}
     await store.commit(task.job,task.fence,out);
+    if(task.exactMode==='execution')await ctx.storage.delete(exactPendingKey(task.job.digest,task.actor));
    }
    await this.cleanup(task,store);
   }catch{
    // A killed container/transport is recoverable once its previous fence is released;
    // never retry a committed result, never extend the original grant/job deadline.
+   if(task.exactMode==='candidate'){
+    if(Date.now()+10000<task.deadline&&!task.candidateRetried){await this.stop().catch(()=>{});task.candidateRetried=true;task.phase='start';task.cursor=0;task.fence=exactFence();await ctx.storage.put('currentCanonicalTask',task);return}
+    await ctx.storage.put(exactPendingKey(task.job.digest,task.actor),{state:'blocked',job:task.job,actor:task.actor,reason:'exact_candidate_unavailable',expiresMs:Math.min(task.actor.tokenExpiryMs,Date.now()+60000)});
+    await this.cleanup(task,store);return;
+   }
    if(task.phase==='claiming'){await this.cleanup(task,store);return}
    const known=await store.status(task.job).catch(()=>null);
    if(known?.state!=='committed'&&Date.now()+10000<task.deadline){

@@ -146,6 +146,7 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
     actor.ownerId,j.digest,sourceRevision,j.snapshotDigest,actor.epoch,scope,actor.grantId,actor.clientId,actor.resource,b.name,b.requestId,b.actionDigest,b.evidenceDigest,leaseMs,...scoped(actor,scope),actor.ownerId,j.snapshotDigest,sourceRevision,...(b.requestId?proofArgs(j,b):[])).first();
    return row?{state:'claimed',fence:row.fence,manifest:await snapshot(j.snapshotDigest)}:{state:'blocked',reason:'stale-or-active-private-snapshot'}},
   async statusByDigest(digest){if(!H(digest))fail('job-digest');const row=await p(`SELECT * FROM kantent_canonical_jobs WHERE owner=? AND digest=? AND epoch=? AND source_revision=? AND ${guard}`,actor.ownerId,digest,actor.epoch,sourceRevision,...scoped(actor,scope)).first();if(!row)return null;
+   if(row.approval_request_id&&(row.initiating_grant!==actor.grantId||row.initiating_client!==actor.clientId||row.initiating_resource!==actor.resource))return null;
    if(!await auth(row.scope))return{state:'blocked',reason:'manage_required_for_draft_receipt'};
    if(row.state==='committed')return currentControlReceipt(row,await readReceipt(row,{digest,snapshotDigest:row.previous_digest}));
    return{state:row.state,jobDigest:digest,snapshotDigest:row.previous_digest};},

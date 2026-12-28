@@ -1,5 +1,5 @@
-// Owner confirmation infrastructure only. No MCP tool may create a proposal
-// from client claims or use a proof until the existing native gate is connected.
+// Owner confirmation infrastructure. Only a trusted private native candidate
+// may create a proposal; no client assertion can create or consume proof.
 import {reviewRows,reviewEnvelope,allDeliveredSql} from './owner-review-media.mjs';
 import {CAPABILITIES,lifecycleDigest} from '../../../scripts/cloud-lifecycle-registry.mjs';
 import {hashBytes} from '../../private-executor/canonical-snapshot-contract.mjs';
@@ -49,12 +49,16 @@ export async function stageOwnerExactApproval({env,owner,capability,args,snapsho
  c.snapshotDigest!==snapshotDigest||c.sourceRevision!==env.KANTENT_CURRENT_RELEASE_SHA256||!H(c.evidenceDigest))throw Error('exact_candidate_unverified');
  const items=reviewRows(c.presentation);
  if(capability.endsWith('video_package')&&(c.technicalVerdict!=='PASS'||(c.visualVerdict!=='PASS'&&!(c.visualVerdict==='AWAITING_OWNER_REVIEW'&&items.some(f=>f.role==='video')&&items.some(f=>f.role==='captions')))||c.publicationAuthorized!==false))throw Error('exact_package_not_ready');
- const display=safeDisplay(c.display),requestId=nonce(),expiresMs=Math.min(a.expiresMs,Date.now()+900000);
+ const display=safeDisplay(c.display);let requestId=nonce(),expiresMs=Math.min(a.expiresMs,Date.now()+900000);
  const proposal={version:1,capability,actionDigest,evidenceDigest:c.evidenceDigest,snapshotDigest,sourceRevision:c.sourceRevision,display,...(items.length?{items}:{})};
  const requestDigest=await hashBytes(enc.encode(JSON.stringify(proposal)));
+ // After interruption between D1 insert and DO persistence, return the same
+ // still-active exact ticket, never mint another equivalent proposal.
+ const prior=await env.JOBS.prepare(`SELECT request_id,expires_ms FROM ${proofTable} WHERE owner=? AND epoch=? AND grant_id=? AND grant_client=? AND grant_resource=? AND release_digest=? AND snapshot_digest=? AND capability=? AND action_digest=? AND evidence_digest=? AND request_digest=? AND consumed_job_digest IS NULL AND consumed_ms IS NULL AND expires_ms>${now} AND ?>${now} AND ?>${now} AND ${guarded} ORDER BY expires_ms DESC LIMIT 1`).bind(OWNER,owner.epoch,a.grantId,a.clientId,resource,c.sourceRevision,snapshotDigest,capability,actionDigest,c.evidenceDigest,requestDigest,a.deadlineMs,a.expiresMs).first();
+ if(prior){requestId=prior.request_id;expiresMs=prior.expires_ms;}else{
  const row=await env.JOBS.prepare(`INSERT INTO ${proofTable}(request_id,owner,epoch,grant_id,grant_client,grant_resource,release_digest,snapshot_digest,capability,action_digest,evidence_digest,request_digest,display_json,expires_ms)
  SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,? WHERE ?>${now} AND ?>${now} AND ${ownerGuard}`).bind(requestId,OWNER,owner.epoch,a.grantId,a.clientId,resource,c.sourceRevision,snapshotDigest,capability,actionDigest,c.evidenceDigest,requestDigest,JSON.stringify(items.length?{version:1,display,items}:display),expiresMs,a.deadlineMs,expiresMs,OWNER,owner.epoch,a.grantId,a.clientId,resource,OWNER,c.sourceRevision,snapshotDigest).run();
- if(row.meta.changes!==1)throw Error('exact_approval_denied');
+ if(row.meta.changes!==1)throw Error('exact_approval_denied');}
  // URL fragment avoids logging a private ticket in the HTTP request URL.
  const url=origin+'/owner/exact-approval#'+requestId;
  return{state:'owner-confirmation-required',requestId,requestDigest,url,expiresMs,elicitation:{mode:'url',elicitationId:requestId,message:'Review the exact candidate and confirm once with your existing Kantent Passkey. This records proof only.',url}};
