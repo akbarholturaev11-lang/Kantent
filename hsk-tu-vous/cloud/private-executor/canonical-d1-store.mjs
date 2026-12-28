@@ -1,3 +1,4 @@
+import {PLAN,batchPlanJobWeb,checkedPlan} from './current-preparation-plan-contract.mjs';
 import {currentPreviewJobWeb} from './current-preview-worker.mjs';
 import {checkedByteStream,verifyStream} from './verified-stream.mjs';
 // Private D1/R2 owner snapshot store. No public endpoint or credential export.
@@ -43,6 +44,12 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
  async function binding(j){
   // The pre-existing private preview is a typed internal job, not a canonical
   // tool name. Bind it to the actual stored snapshot and recompute its digest.
+  if(j.tag===PLAN){
+   if(scope!=='kantent.manage'||j.name!==PLAN||j.args!==undefined||j.exactApproval!==undefined||j.sourceRevision!==sourceRevision)fail('plan-job-capability');
+   const expected=await batchPlanJobWeb({manifest:await snapshot(j.snapshotDigest),epoch:actor.epoch,request:j.request,selectionAtMs:j.selectionAtMs});
+   if(JSON.stringify(expected)!==JSON.stringify(j))fail('plan-action-digest');
+   return{name:PLAN,requestId:null,actionDigest:null,evidenceDigest:null};
+  }
   if(j.tag==='current-preview-v1'){
    if(scope!=='kantent.manage'||j.name!==undefined||j.args!==undefined||j.exactApproval!==undefined||j.sourceRevision!==sourceRevision)fail('preview-job-capability');
    const expected=await currentPreviewJobWeb({manifest:await snapshot(j.snapshotDigest),epoch:actor.epoch,id:j.id,language:j.language});
@@ -129,11 +136,11 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
   // storage against aggregate incomplete-job budget before any R2 write.
   // Duplicate prior objects cost no additional copy; no automatic deletion.
   async putJobBlob(j,f,{ownerId,sha256,bytes}){
-   job(j);if(scope!=='kantent.manage'||ownerId!==actor.ownerId||!Number.isSafeInteger(f)||f<1||!(bytes instanceof Uint8Array)||bytes.length>MAX||await hashBytes(bytes)!==sha256)fail('job-blob-input');
+   job(j);if(j.tag===PLAN)fail('plan-read-only');if(scope!=='kantent.manage'||ownerId!==actor.ownerId||!Number.isSafeInteger(f)||f<1||!(bytes instanceof Uint8Array)||bytes.length>MAX||await hashBytes(bytes)!==sha256)fail('job-blob-input');
    return allocateJobBlob(j,f,ownerId,sha256,bytes.length,()=>put('blobs',sha256,bytes));
   },
   async putJobStream(j,f,{ownerId,sha256,bytes,stream}){
-   job(j);if(scope!=='kantent.manage'||ownerId!==actor.ownerId||!Number.isSafeInteger(f)||f<1||!Number.isSafeInteger(bytes)||bytes<0||bytes>512*1024*1024||!H(sha256)||!stream)fail('job-stream-input');
+   job(j);if(j.tag===PLAN)fail('plan-read-only');if(scope!=='kantent.manage'||ownerId!==actor.ownerId||!Number.isSafeInteger(f)||f<1||!Number.isSafeInteger(bytes)||bytes<0||bytes>512*1024*1024||!H(sha256)||!stream)fail('job-stream-input');
    // Buffer only small legacy metadata. Large legitimate MP4 delta is an
    // all-or-nothing verified multipart object, never a partial published key.
    const verified=checkedByteStream(stream,{bytes,sha256});
@@ -159,7 +166,7 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
    const refs=readArtifacts(r.receipt.mediaTool,r.receipt.artifacts??[]),e=refs.find(x=>x.sha256===h);
    if(!e)fail('artifact-not-in-receipt');const bytes=e.origin==='snapshot'?await snapshotArtifact(r.receipt.snapshotDigest,e):await getReadArtifact(digest,e);
    if(!await auth())fail('artifact-read-denied');return{artifact:e,bytes};},
-  async finishRead(j,f,out){job(j);if(!Number.isSafeInteger(f)||f<1||out?.state!=='verified'||out.jobDigest!==j.digest||out.sourceDigest!==j.snapshotDigest)fail('read-receipt');
+  async finishRead(j,f,out){job(j);if(j.tag===PLAN){await binding(j);checkedPlan(out?.value,j);}if(!Number.isSafeInteger(f)||f<1||out?.state!=='verified'||out.jobDigest!==j.digest||out.sourceDigest!==j.snapshotDigest)fail('read-receipt');
    const refs=readArtifacts(j.name,out.artifacts??[]);
    if(refs.length){if(scope!=='kantent.read')fail('artifact-receipt-scope');
     for(const e of refs)if(e.origin==='snapshot')await snapshotArtifact(j.snapshotDigest,e);else{if(!await activeRead(j,f))fail('stale-read-artifact');await getReadArtifact(j.digest,e);}}
@@ -171,7 +178,7 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
     j.snapshotDigest,rh,actor.ownerId,j.digest,actor.epoch,j.snapshotDigest,sourceRevision,scope,actor.grantId,actor.clientId,actor.resource,f,...scoped(actor,scope),actor.ownerId,j.snapshotDigest,sourceRevision).first();
    if(!row||row.result_sha!==rh||!await auth())fail('stale-read');return result;
   },
-  async commit(j,f,prepared){job(j);const b=await binding(j);if(scope!=='kantent.manage'||!Number.isSafeInteger(f)||f<1||prepared?.state!=='prepared')fail('commit-denied');
+  async commit(j,f,prepared){job(j);if(j.tag===PLAN)fail('plan-read-only');const b=await binding(j);if(scope!=='kantent.manage'||!Number.isSafeInteger(f)||f<1||prepared?.state!=='prepared')fail('commit-denied');
    const q=prepared.receipt,s=await verifiedSnapshotWeb(prepared.next);
    if(q?.exactApproval!==undefined)fail('untrusted-exact-receipt');
    if(!q||q.ownerId!==actor.ownerId||q.epoch!==actor.epoch||q.jobDigest!==j.digest||q.snapshotDigest!==j.snapshotDigest||q.sourceRevision!==sourceRevision||q.nextDigest!==s.digest||s.value.ownerId!==actor.ownerId||s.value.sourceRevision!==sourceRevision||!Array.isArray(q.delta)||q.delta.length>1000)fail('commit-receipt');
