@@ -6,6 +6,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
+import {once} from 'node:events';
 import {PROJECT_ROOT,getEpisode,readStatus,readJson,reviewDir,requireCurrentCta,requireApprovedVoiceProfile,validateEpisode,narrationHash} from './lib.mjs';
 import {withLanguage,languageFromCode} from './language-context.mjs';
 import {assertActive} from './ai-operations.mjs';
@@ -98,7 +99,7 @@ export async function prepareCurrentPreview({id,language,releaseDigest,snapshotD
   const video=path.join(resultDir,'preview.mp4'),workDir=path.join(resultDir,'work');
   const beforeVoice=sha(voiceBytes),beforeEpisode=sha(original);
   const started=Date.now();
-  await renderSharedPlatformVideos({episodes:{instagram:variant},outputs:{instagram:video},workDir,semanticTimeline,cueTimeline,renderOptions:['--concurrency=2']});
+  await renderSharedPlatformVideos({episodes:{instagram:variant},outputs:{instagram:video},workDir,semanticTimeline,cueTimeline,renderOptions:['--concurrency=2','--bundle-cache=false']});
   const frames=variant.endingPolicy==='no-cta'||expert?variant.scenes.reduce((sum,s)=>sum+s.durationFrames,0):sharedRenderRanges(variant).totalFrames;
   await verifyPlatformVideo(video,frames);
   // ffprobe metadata alone cannot detect corrupt frame/audio content. Decode
@@ -121,6 +122,9 @@ export async function prepareCurrentPreview({id,language,releaseDigest,snapshotD
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
  const [id,language,releaseDigest,snapshotDigest,jobDigest,sharedAssetsManifestSha256]=process.argv.slice(2);
- const r=await prepareCurrentPreview({id,language,releaseDigest,snapshotDigest,jobDigest,sharedAssetsManifestSha256});
+ let gitProof,releaseCommit;
+ // Optional trusted proof only over parent-private IPC, never caller JSON/CLI args.
+ if(process.channel&&process.send){const waiting=once(process,'message');process.send({ready:'private-git-proof'});const [message]=await waiting;releaseCommit=message.releaseCommit;gitProof={expected:{mode:'private-preview',releaseCommit,releaseDigest,snapshotDigest},verifyGitHubSource:()=>message.gitSourceProof};process.disconnect();}
+ const r=await prepareCurrentPreview({id,language,releaseDigest,snapshotDigest,jobDigest,sharedAssetsManifestSha256,releaseCommit,gitProof});
  process.stdout.write(JSON.stringify(r.qa)+'\n');
 }

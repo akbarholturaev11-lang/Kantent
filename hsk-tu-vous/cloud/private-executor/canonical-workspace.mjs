@@ -1,3 +1,4 @@
+import {writeVerifiedFile} from './verified-file.mjs';
 // Current-source canonical runner. Not an HTTP handler: trusted private service only.
 // Keep exact local MCP schema/handlers; no script names or filesystem paths from tool arguments.
 import fs from 'node:fs/promises';
@@ -78,9 +79,7 @@ export async function materializeCurrentWorkspace({workspace,sourceRoot,manifest
  for(const f of manifest.entries){
   const p=path.join(workspace,f.path);
   if(f.deleted){await fs.unlink(p).catch(e=>{if(e.code!=='ENOENT')throw e});continue}
-  const bytes=await loadBlob(manifest.ownerId,f.sha256,f.bytes);
-  if(!(bytes instanceof Uint8Array)||bytes.length!==f.bytes||sha(bytes)!==f.sha256)fail('snapshot-bytes-mismatch');
-  await fs.mkdir(path.dirname(p),{recursive:true,mode:0o700});await fs.writeFile(p,bytes,{mode:0o600});
+  await writeVerifiedFile({file:p,source:await loadBlob(manifest.ownerId,f.sha256,f.bytes),bytes:f.bytes,sha256:f.sha256,replace:true});
  }
  await fs.mkdir(path.join(workspace,'review'),{recursive:true,mode:0o700});
 }
