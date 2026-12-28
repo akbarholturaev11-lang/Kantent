@@ -61,6 +61,7 @@ async function inventory(root){
  return entries;
 }
 export async function materializeCurrentWorkspace({workspace,sourceRoot,manifest,loadBlob}){
+ manifest=verifiedSnapshot(manifest).value; // reject pinned policy overlay before loading bytes
  for(const name of ['scripts','content','src','public'])await copyTrusted(sourceRoot,workspace,name);
  // Fixed release-owned renderer config files (no caller-provided paths).
  for(const n of ['package.json','package-lock.json','tsconfig.json','remotion.config.ts']){

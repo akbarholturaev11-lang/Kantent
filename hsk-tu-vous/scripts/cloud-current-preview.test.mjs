@@ -21,6 +21,6 @@ test('current preview request validates fixed episode/locale and rejects missing
  await assert.rejects(()=>runCurrentPreviewTask({job,manifest,release:{sourceRevision:releaseDigest,root:'/unused'},fence:1,deadlineMs:Date.now()+10000,authorize:async q=>({...q,verified:true,scopes:['kantent.read'],sourceVersionVerified:true}),loadBlob:()=>{},storeArtifact:()=>{}}),/preview-owner-proof/);
 });
 test('real canonical preview preflight refuses missing imported voice/review package; no placeholder success',async()=>{
- await assert.rejects(()=>prepareCurrentPreview({id:'synthetic-current-preview-not-imported',language:'ru',releaseDigest,snapshotDigest,jobDigest,releaseCommit,gitProof:{expected:{releaseDigest,snapshotDigest:'f'.repeat(64),releaseCommit}}}),/preview-git-proof-job-mismatch/);
- await assert.rejects(()=>prepareCurrentPreview({id:'synthetic-current-preview-not-imported',language:'ru',releaseDigest,snapshotDigest,jobDigest}),/preview-imported-voice-required|publication|source|review/i);
+ await assert.rejects(()=>prepareCurrentPreview({id:'synthetic-current-preview-not-imported',language:'ru',releaseDigest,snapshotDigest,jobDigest,sharedAssetsManifestSha256:'b'.repeat(64),releaseCommit,gitProof:{expected:{releaseDigest,snapshotDigest:'f'.repeat(64),releaseCommit}}}),/preview-git-proof-job-mismatch/);
+ await assert.rejects(()=>prepareCurrentPreview({id:'synthetic-current-preview-not-imported',language:'ru',releaseDigest,snapshotDigest,jobDigest,sharedAssetsManifestSha256:'b'.repeat(64)}),/preview-imported-voice-required|publication|source|review/i);
 });

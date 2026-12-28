@@ -12,7 +12,9 @@ const fail=x=>{throw Error(x)};
 export function currentPreviewJob({manifest,epoch,id,language}){
  const s=verifiedSnapshot(manifest);
  if(!Number.isSafeInteger(epoch)||epoch<0||typeof id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)||!['ru','tg','uz'].includes(language))fail('preview-job-input');
- const request={tag:'current-preview-v1',ownerId:s.value.ownerId,epoch,id,language,sourceRevision:s.value.sourceRevision,snapshotDigest:s.digest};
+ const shared=s.value.entries.filter(x=>!x.deleted&&/^public\/(?:branding|cta|sfx)\//.test(x.path));
+ const sharedAssetsManifestSha256=sha(JSON.stringify(shared));
+ const request={tag:'current-preview-v1',ownerId:s.value.ownerId,epoch,id,language,sourceRevision:s.value.sourceRevision,snapshotDigest:s.digest,sharedAssetsManifestSha256};
  return {...request,digest:sha(JSON.stringify(request))};
 }
 async function checkAuth(authorize,job,fence,deadlineMs){
@@ -24,7 +26,7 @@ async function digestFile(p){const h=createHash('sha256');let bytes=0;for await(
 async function fixedRender({workspace,job,runtime,timeoutMs}){
  // The pinned driver imports existing canonical render/voice/CTA functions.
  // No arbitrary command, user-provided output path, provider key or shell.
- const child=spawn(process.execPath,['scripts/cloud-current-preview.mjs',job.id,job.language,job.sourceRevision,job.snapshotDigest,job.digest],
+ const child=spawn(process.execPath,['scripts/cloud-current-preview.mjs',job.id,job.language,job.sourceRevision,job.snapshotDigest,job.digest,job.sharedAssetsManifestSha256],
   {cwd:workspace,env:privateCurrentChildEnv(workspace,runtime),stdio:['ignore','ignore','ignore'],detached:process.platform==='linux'});
  const stop=()=>{try{if(process.platform==='linux'&&child.pid)process.kill(-child.pid,'SIGKILL');else child.kill('SIGKILL')}catch{}};
  let timedOut=false;
@@ -50,7 +52,7 @@ export async function runCurrentPreviewTask({job,manifest,release,authorize,load
   const qaStat=await fs.stat(qaPath);if(qaStat.size>256*1024)fail('preview-qa-too-large');
   const qa=JSON.parse(await fs.readFile(qaPath,'utf8')),preview=await digestFile(video),qaRef=await digestFile(qaPath);
   if(!preview.bytes||preview.bytes>128*1024*1024||qa.schemaVersion!==1||qa.operation!=='current-private-preview'||qa.releaseDigest!==job.sourceRevision||
-   qa.snapshotDigest!==job.snapshotDigest||qa.jobDigest!==job.digest||qa.id!==job.id||qa.language!==job.language||qa.previewSha256!==preview.sha256||
+   qa.snapshotDigest!==job.snapshotDigest||qa.sharedAssetsManifestSha256!==job.sharedAssetsManifestSha256||qa.jobDigest!==job.digest||qa.id!==job.id||qa.language!==job.language||qa.previewSha256!==preview.sha256||
    qa.previewBytes!==preview.bytes||qa.fullDecode!==true||qa.technicalVerdict!=='PASS'||qa.visualVerdict!=='HOLD'||qa.publicationAuthorized!==false)fail('preview-receipt-invalid');
   await checkAuth(authorize,job,fence,deadlineMs);
   for(const [role,file,h] of [['preview',video,preview],['qa',qaPath,qaRef]]){

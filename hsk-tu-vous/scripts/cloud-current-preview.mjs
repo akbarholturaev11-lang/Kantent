@@ -35,8 +35,31 @@ async function safeFile(p,root=PROJECT_ROOT){
  const abs=await fs.realpath(p),base=await fs.realpath(root);
  if(!abs.startsWith(base+path.sep)||abs!==path.resolve(p)||!(await fs.lstat(abs)).isFile())fail('preview-file-boundary');return abs;
 }
-export async function prepareCurrentPreview({id,language,releaseDigest,snapshotDigest,jobDigest,releaseCommit,gitProof}){
- if(typeof id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)||!['ru','tg','uz'].includes(language)||![releaseDigest,snapshotDigest,jobDigest].every(H))fail('preview-identity');
+// Exact immutable owner archive shared asset set, not substituted image art.
+export async function verifyCurrentSharedAssets(expected){
+ const entries=[];
+ async function walk(rel){
+  const full=path.join(PROJECT_ROOT,rel);
+  const files=await fs.readdir(full,{withFileTypes:true}).catch(e=>{if(e.code==='ENOENT')return[];throw e});
+  for(const f of files){const p=rel+'/'+f.name;
+   if(f.isSymbolicLink())fail('preview-shared-asset-link');
+   if(f.isDirectory())await walk(p);else if(f.isFile()&&f.name!=='.gitkeep'){const file=await safeFile(path.join(PROJECT_ROOT,p)),bytes=await fs.stat(file);entries.push({path:p,bytes:bytes.size,sha256:await hashFile(file)})}
+   else if(!f.isFile())fail('preview-shared-asset-type');
+  }
+ }
+ for(const n of ['public/branding','public/cta','public/sfx'])await walk(n);
+ entries.sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
+ if(!H(expected)||sha(JSON.stringify(entries))!==expected||!entries.some(e=>e.path==='public/branding/hsk-ai-logo-1024.png')||
+   !entries.some(e=>e.path==='public/sfx/live/manifest.json'))fail('preview-shared-assets-mismatch');
+ const manifest=JSON.parse(await fs.readFile(await safeFile(path.join(PROJECT_ROOT,'public/sfx/live/manifest.json')),'utf8'));
+ if(!manifest.files||typeof manifest.files!=='object'||Array.isArray(manifest.files))fail('preview-sfx-manifest');
+ for(const [name,h] of Object.entries(manifest.files)){
+  if(!/^[a-zA-Z0-9_.-]+$/.test(name)||name.includes('..')||!H(h)||!entries.some(e=>e.path==='public/sfx/live/'+name&&e.sha256===h))fail('preview-sfx-asset-missing');
+ }
+ return {sha256:expected,files:entries.length};
+}
+export async function prepareCurrentPreview({id,language,releaseDigest,snapshotDigest,jobDigest,sharedAssetsManifestSha256,releaseCommit,gitProof}){
+ if(typeof id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)||!['ru','tg','uz'].includes(language)||![releaseDigest,snapshotDigest,jobDigest,sharedAssetsManifestSha256].every(H))fail('preview-identity');
  return withLanguage(language,async()=>{
   // This is a working-copy preview only: no already published/approved or
   // canonical package overwrite. Existing source proof may be attached by a
@@ -47,6 +70,7 @@ export async function prepareCurrentPreview({id,language,releaseDigest,snapshotD
   const folder=reviewDir(id);assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:folder,id,language});
   const status=await readStatus(id);
   if(!['voice-and-captions-imported','render-failed','rendered-pending-owner-approval','rendering'].includes(status.stage))fail('preview-imported-voice-required');
+  await verifyCurrentSharedAssets(sharedAssetsManifestSha256);
   const file=await safeFile(path.join(folder,'episode.json')),original=await fs.readFile(file);
   const {episode}=await getEpisode(id,{seed:false,requireEditorialReview:true});
   if(sha(await fs.readFile(file))!==sha(original))fail('preview-working-copy-changed');
@@ -86,7 +110,7 @@ export async function prepareCurrentPreview({id,language,releaseDigest,snapshotD
   if(await hashFile(audio)!==beforeVoice||await hashFile(file)!==beforeEpisode)fail('preview-protected-source-changed');
   const st=await fs.stat(video);
   const qa={schemaVersion:1,operation:'current-private-preview',id,language,releaseDigest,snapshotDigest,jobDigest,
-   sourceProof,gitFreshness:sourceProof?'attested-private-preview':'not-attested',sourceEpisodeSha256:beforeEpisode,voiceSha256:beforeVoice,cueSha256:sha(JSON.stringify(cueTimeline)),
+   sharedAssetsManifestSha256,sourceProof,gitFreshness:sourceProof?'attested-private-preview':'not-attested',sourceEpisodeSha256:beforeEpisode,voiceSha256:beforeVoice,cueSha256:sha(JSON.stringify(cueTimeline)),
    previewSha256:await hashFile(video),previewBytes:st.size,frames,durationSec:frames/30,
    variant:!expert&&sharedPrivateMessageProductionEnabled(lab,episode)?'internal-shared-base-not-final-instagram':'canonical-instagram-base',
    integratedLufs:mix.integratedLufs,truePeakDbtp:mix.truePeakDbtp,wallMs:Date.now()-started,
@@ -96,7 +120,7 @@ export async function prepareCurrentPreview({id,language,releaseDigest,snapshotD
  });
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
- const [id,language,releaseDigest,snapshotDigest,jobDigest]=process.argv.slice(2);
- const r=await prepareCurrentPreview({id,language,releaseDigest,snapshotDigest,jobDigest});
+ const [id,language,releaseDigest,snapshotDigest,jobDigest,sharedAssetsManifestSha256]=process.argv.slice(2);
+ const r=await prepareCurrentPreview({id,language,releaseDigest,snapshotDigest,jobDigest,sharedAssetsManifestSha256});
  process.stdout.write(JSON.stringify(r.qa)+'\n');
 }
