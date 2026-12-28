@@ -36,6 +36,14 @@ jobs:
         with:
           node-version: '24.24.0'
           package-manager-cache: false
+      - name: Install system FFmpeg for real synthetic media verification
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install --no-install-recommends -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
       - name: Install locked current-source MCP dependencies (public fixture only)
         working-directory: hsk-tu-vous
         run: npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
