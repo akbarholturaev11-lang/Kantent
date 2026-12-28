@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {once} from 'node:events';
 import {createHash} from 'node:crypto';
-import {createPreviewServer} from './serve.mjs';
+import {createPreviewServer,verifiedOutputs} from './serve.mjs';
 import {decodeVerifiedReference,normalizeReference,REFERENCE_NAMES,REFERENCE_SOURCE,HISTORICAL_ARCHIVE} from './reference-manifest.mjs';
 import {verifyBuild} from './build-proof.mjs';
 const h=x=>createHash('sha256').update(x).digest('hex');
@@ -43,7 +43,7 @@ test('private internal transport streams, seals inputs, polls idempotently and v
  const render=async({inputDir,outputDir,signal})=>{
   invocations++;assert.equal(signal.aborted,false);
   for(const [n,b] of bytes)assert.deepEqual(await fs.readFile(path.join(inputDir,n)),b);
-  await new Promise(r=>setTimeout(r,35));const previewPath=path.join(outputDir,'output.mp4'),qaPath=path.join(outputDir,'qa.json');await fs.writeFile(previewPath,'synthetic preview; not a real render');await fs.writeFile(qaPath,JSON.stringify({schemaVersion:1,operation:'historical-reference-render',variant:'historical-off',technicalVerdict:'PASS',visualVerdict:'HOLD',previewSha256:h('synthetic preview; not a real render'),scope:'synthetic transport only',sourceRevision:REFERENCE_SOURCE,archiveRevision:HISTORICAL_ARCHIVE,inputSha256:Object.fromEntries([...bytes].map(([name,b])=>[name,h(b)]))}));return{previewPath,qaPath};
+  await new Promise(r=>setTimeout(r,35));const previewPath=path.join(outputDir,'output.mp4'),qaPath=path.join(outputDir,'qa.json');await fs.writeFile(previewPath,'synthetic preview; not a real render');await fs.writeFile(qaPath,JSON.stringify({schemaVersion:1,operation:'historical-reference-render',variant:'historical-off',technicalVerdict:'PASS',visualVerdict:'HOLD',previewSha256:h('synthetic preview; not a real render'),scope:'synthetic transport only',unusedUserText:'private unprojected payload',metrics:{frames:2,untrusted:'hidden string'},sourceRevision:REFERENCE_SOURCE,archiveRevision:HISTORICAL_ARCHIVE,inputSha256:Object.fromEntries([...bytes].map(([name,b])=>[name,h(b)]))}));return{previewPath,qaPath};
  };
  const server=createPreviewServer({scratch,approvedManifestSha:manifestSha,loadBuild:async()=>build,render});
  server.listen(0,'127.0.0.1');await once(server,'listening');t.after(async()=>{server.closeAllConnections();await new Promise(r=>server.close(r))});
@@ -62,6 +62,19 @@ test('private internal transport streams, seals inputs, polls idempotently and v
  const start2=await start();assert.ok([200,202].includes(start2.status));
  for(let i=0;i<100;i++){const cur=await start();if(cur.status===200)break;await new Promise(r=>setTimeout(r,10))}
  const rec=await (await start()).json();assert.equal(invocations,1);assert.equal(rec.state,'complete');
- for(const name of ['preview','qa']){const r=await fetch(base+'/v1/preview/output?name='+name,{headers});assert.equal(r.status,200);const b=Buffer.from(await r.arrayBuffer());assert.equal(h(b),rec[name].sha256);assert.equal(b.length,rec[name].bytes);assert.equal(r.headers.get('x-artifact-sha256'),h(b));}
+ for(const name of ['preview','qa']){const r=await fetch(base+'/v1/preview/output?name='+name,{headers});assert.equal(r.status,200);const b=Buffer.from(await r.arrayBuffer());assert.equal(h(b),rec[name].sha256);assert.equal(b.length,rec[name].bytes);assert.equal(r.headers.get('x-artifact-sha256'),h(b));if(name==='qa'){const value=JSON.parse(b);assert.equal(value.unusedUserText,undefined);assert.equal(value.scope,undefined);assert.deepEqual(value.metrics,{frames:2});assert.ok(!String(b).includes('hidden string'));}}
  assert.equal((await put('voice.mp3',bytes.get('voice.mp3'))).status,409);
+});
+
+test('a deadline during asynchronous evidence readback is terminal and serves no output',async t=>{
+ const {bytes,raw,manifestSha}=sample(),scratch=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-deadline-test-'));t.after(()=>fs.rm(scratch,{recursive:true,force:true}));
+ const d=h('job-b'),headers={'x-job-digest':d,'x-manifest-sha256':manifestSha,'x-epoch':'1','x-fence':'1'};
+ let captured=false;
+ const server=createPreviewServer({scratch,approvedManifestSha:manifestSha,timeoutMs:25,loadBuild:async()=>({ready:true,projectRoot:scratch,sourceRevision:REFERENCE_SOURCE,runtimeDigest:h('runtime'),assetsManifestSha256:h('assets')}),render:async()=>({}),captureOutputs:async()=>{captured=true;await new Promise(r=>setTimeout(r,65));return{preview:{sha256:h('v'),bytes:1},qa:{sha256:h('q'),bytes:1}}}});
+ server.listen(0,'127.0.0.1');await once(server,'listening');t.after(async()=>{server.closeAllConnections();await new Promise(r=>server.close(r))});const url='http://127.0.0.1:'+server.address().port;
+ for(const [name,body] of [['manifest.json',raw],...bytes])assert.equal((await fetch(url+'/v1/preview/input?name='+name,{method:'PUT',headers,body})).status,204);
+ const start=()=>fetch(url+'/v1/preview',{method:'POST',headers,body:JSON.stringify({variant:'historical-off'})});
+ assert.equal((await start()).status,202);await new Promise(r=>setTimeout(r,95));assert.ok(captured);
+ const st=await start();assert.equal(st.status,422);assert.equal((await st.json()).reason,'render_deadline');
+ assert.equal((await fetch(url+'/v1/preview/output?name=qa',{headers})).status,409);
 });
