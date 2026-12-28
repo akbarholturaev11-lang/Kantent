@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Miniflare} from 'miniflare';
-import {ReferenceStageStore,stageRequest,digestBytes,publicStage} from '../../private-executor/reference-stage-store.mjs';
-import {readVerifiedObject,saveOutput} from '../../private-executor/reference-stage-controller.mjs';
+import {ReferenceStageStore,stageRequest,digestBytes,publicStage,SOURCE} from '../../private-executor/reference-stage-store.mjs';
+import {readVerifiedObject,saveOutput,PrivateReferenceController} from '../../private-executor/reference-stage-controller.mjs';
 const enc=new TextEncoder(),ownerId='kantent_owner',resource='https://kantent-cloud.hsk-ai-shop.workers.dev/mcp';
 const cfg={KANTENT_PRIVATE_PREVIEW_STAGE:'1',KANTENT_PRIVATE_REFERENCE_KEY:'parity/synthetic-test/'+'a'.repeat(64)+'/manifest.json',
  KANTENT_PRIVATE_REFERENCE_MANIFEST_SHA256:'b'.repeat(64),KANTENT_PRIVATE_PREVIEW_RUNTIME_DIGEST:'c'.repeat(64),KANTENT_PRIVATE_PREVIEW_ASSETS_SHA256:'d'.repeat(64)};
@@ -63,4 +63,49 @@ test('actual grant revocation closes private stage and bounded attempts',async t
  await assert.rejects(store.transition(row,'verifying',1),/stage_stale/);
  assert.equal((await store.retry(row)).status,'failed');
  assert.equal(await store.active(),null);
+});
+
+test('full actual controller orchestration with actual local D1/R2 and synthetic private Container protocol, restart and receipt',async t=>{
+ const {db,bucket}=await init(t),prefix='parity/synthetic-test/'+'a'.repeat(64)+'/',episode='synthetic-reference';
+ const contents=Object.fromEntries(['authored.json','production-episode.json','cue-timeline.json','captions.srt','voice.mp3','video.mp4'].map(name=>[name,enc.encode('synthetic fixture '+name)]));
+ const names=Object.keys(contents),files=[];
+ for(const [i,name] of names.entries()){
+  const body=contents[name],sha256=await digestBytes(body),bytes=body.length;
+  const relativePath=i===0?'content/episodes/'+episode+'.json':i===4?'public/generated/'+episode+'/instagram/voice.mp3':'review/'+episode+'/instagram/'+name;
+  const d={name,relativePath,sha256,bytes};
+  if(i<4){d.key=prefix+name;await bucket.put(d.key,body)}
+  else {const key=prefix+(i===4?'voice':'video')+'.parts/0000-'+sha256;d.parts=[{index:0,key,bytes,sha256}];await bucket.put(key,body)}files.push(d);
+ }
+ const manifest={schemaVersion:1,state:'complete-private-reference-pack',sourceRevision:SOURCE,sourceTreeClean:true,verifiedEveryPart:true,verifiedWholeMedia:true,
+ approvalManifestSha256:'e'.repeat(64),canonicalContentHash:'a'.repeat(64),authoredCanonicalHash:'f'.repeat(64),logicalFiles:6,files,totalSourceBytes:files.reduce((n,f)=>n+f.bytes,0),storageObjectsBeforeManifest:6};
+ const raw=enc.encode(JSON.stringify(manifest)),manifestSha=await digestBytes(raw),key=prefix+'manifest.json';await bucket.put(key,raw);
+ const env={...cfg,KANTENT_PRIVATE_REFERENCE_KEY:key,KANTENT_PRIVATE_REFERENCE_MANIFEST_SHA256:manifestSha,JOBS:db,ARTIFACTS:bucket};
+ const outBodies={preview:enc.encode('synthetic preview bytes'),qa:enc.encode('{"synthetic":true}')};
+ const refs={};for(const [n,body] of Object.entries(outBodies))refs[n]={sha256:await digestBytes(body),bytes:body.length};
+ let uploads=new Map(),starts=0,polls=0,alarms=0,fenceSeen=0;
+ const container={running:false,start(opts){assert.equal(opts.enableInternet,false);assert.equal(opts.env.KANTENT_REFERENCE_MANIFEST_SHA256,manifestSha);starts++;this.running=true;uploads=new Map();polls=0;fenceSeen=0;},async destroy(){this.running=false},async setInactivityTimeout(ms){assert.equal(ms,120000)},
+ getTcpPort(port){assert.equal(port,8080);return{fetch:async(url,opts)=>{
+ const u=new URL(url);assert.equal(u.origin,'http://container');
+ if(u.pathname==='/healthz')return Response.json({ready:true,sourceRevision:SOURCE,runtimeDigest:cfg.KANTENT_PRIVATE_PREVIEW_RUNTIME_DIGEST,assetsManifestSha256:cfg.KANTENT_PRIVATE_PREVIEW_ASSETS_SHA256});
+ const h=opts.headers;assert.equal(h['X-Manifest-SHA256'],manifestSha);assert.equal(h['X-Epoch'],'0');
+ const fence=Number(h['X-Fence']);if(fenceSeen)assert.equal(fence,fenceSeen);else fenceSeen=fence;
+ if(u.pathname==='/v1/preview/input'){
+  const name=u.searchParams.get('name');assert.deepEqual(opts.body,name==='manifest.json'?raw:contents[name]);uploads.set(name,opts.body);return new Response(null,{status:204});
+ }
+ if(u.pathname==='/v1/preview'){
+  assert.equal(uploads.size,7);assert.deepEqual(JSON.parse(opts.body),{variant:'historical-off'});
+  const result={state:polls++?'complete':'running',jobDigest:h['X-Job-Digest'],epoch:0,fence};
+  return Response.json(result.state==='complete'?{...result,...refs}:result,{status:result.state==='complete'?200:202});
+ }
+ if(u.pathname==='/v1/preview/output'){const name=u.searchParams.get('name'),ref=refs[name];return new Response(outBodies[name],{headers:{'content-length':String(ref.bytes),'x-artifact-sha256':ref.sha256}})}
+ assert.fail('unexpected container route')
+ }}}};
+ const controller=new PrivateReferenceController({container,storage:{async setAlarm(){alarms++}}},env);
+ const o=ctx(),q=await controller.enqueue(o);assert.equal(q.state,'queued');assert.ok(alarms>0);
+ await controller.tick();await controller.tick();await controller.tick();assert.equal(uploads.size,2);
+ container.running=false;await controller.tick(); // loss after partial input, same durable job retries with fresh fence.
+ for(let i=0;i<15;i++){await controller.tick();const status=await controller.status(o,q.digest);if(status.state==='verified')break}
+ const result=await controller.status(o,q.digest);assert.equal(result.state,'verified');assert.equal(result.attempts,2);assert.equal(starts,2);assert.equal(container.running,false);
+ assert.equal(result.receipt.preview.sha256,refs.preview.sha256);assert.equal(result.receipt.quality,'not-verified');assert.equal((await bucket.list({prefix:'reference-stage/v1/'})).objects.length,2);
+ console.log(JSON.stringify({syntheticContainerProtocol:true,actualD1:true,actualR2:true,restarts:starts-1,logicalFiles:7,privateOutputs:2,quality:'not-verified'}));
 });
