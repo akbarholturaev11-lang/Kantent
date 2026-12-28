@@ -2,13 +2,14 @@
 // immutable snapshot digest/CAS never changes. Unknown dependencies use full.
 import {STANDALONE,standaloneProjectOf,standalonePath,standaloneSpec} from './standalone-project-contract.mjs';
 import {hashBytes,verifiedSnapshotWeb,ctaCachePath} from './canonical-snapshot-contract.mjs';
+import {isCurrentVoice,validateCurrentVoiceArgs} from './current-voice-operation-contract.mjs';
 const enc=new TextEncoder(),H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),slug=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x);
 const metadata=/\.(?:json|jsonl|md|txt|srt|vtt)$/i;
 const shared=/^public\/(?:branding|cta|sfx|lesson-art|promo-art|promo-captures)\//;
 const staticOnly=new Set(['recommend_skills','check_voice_environment']);
 const metaOnly=new Set(['current-preparation-plan-v1','list_planned_dates','get_voice_profile','get_content_experiments','get_platform_cta_status','get_hook_learning_status','record_cta_correction','record_hook_correction','get_weekly_content_plan','preview_semantic_shots']);
 const metaArt=new Set([]); // Unknown cross-project promo evidence deliberately falls back to full.
-const dateTargets=new Set(['get_production_plan','get_video_status','update_production_plan','register_cta_experiment','render_video_package','prepare_video_for_date','get_cta_learning_status','record_zernio_publication']);
+const dateTargets=new Set(['get_production_plan','get_video_status','update_production_plan','register_cta_experiment','render_video_package','prepare_video_for_date','get_cta_learning_status','record_zernio_publication','import_voice_artifacts','generate_voice']);
 const idTargets=new Set(['inspect_spoken_scene','inspect_export','prepare_expert_video','current-preview-v1']);
 const fail=()=>{throw Error('current_working_set')};
 const kind=job=>job.tag===STANDALONE||job.tag==='current-preview-v1'?job.tag:job.name;
@@ -75,7 +76,20 @@ export async function deriveWorkingSet({manifest,job,readMeta}){
   const rows=Array.isArray(c?.items)?c.items.filter(r=>r?.date===a.date):[];
   if(rows.length===1&&slug(rows[0].id)){mode='target';targets=[rows[0].id]}
  }
- if(mode==='target'){const extras=await references(snap,targets,readMeta);if(extras===null)return descriptor(snap,job,'full',[]);return descriptor(snap,job,mode,targets,extras);}
+ if(mode==='target'){
+  const extras=await references(snap,targets,readMeta);if(extras===null)return descriptor(snap,job,'full',[]);
+  if(isCurrentVoice(name)){
+   try{validateCurrentVoiceArgs(name,a)}catch{return descriptor(snap,job,'full',[])}
+   if(name==='import_voice_artifacts'){
+    for(const p of [a.audioPath,a.captionsPath]){
+     if(!snap.entries.some(e=>e.path===p&&!e.deleted))return descriptor(snap,job,'full',[]);
+     if(!extras.includes(p))extras.push(p);
+    }
+    extras.sort();
+   }
+  }
+  return descriptor(snap,job,mode,targets,extras);
+ }
  return descriptor(snap,job,mode,targets);
 }
 export async function verifyWorkingSet({manifest,job,workingSet}){

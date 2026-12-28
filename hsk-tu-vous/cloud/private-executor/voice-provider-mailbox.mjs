@@ -16,7 +16,7 @@ const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),SHA=x=>createHash('sha2
 async function hashFile(p){const h=createHash('sha256');let bytes=0;for await(const b of createReadStream(p)){bytes+=b.length;h.update(b)}return{sha256:h.digest('hex'),bytes}}
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function verifyCanonicalPrivateVoicePlan({context,episode,profile,cacheProof,plan,priorTakeProof}){
- if(!context||episode?.id!==context.take.episodeId||episode.languageCode!==context.take.locale||canonicalVoiceProfileDigest(profile)!==context.take.profileDigest||
+ if(!context||episode?.id!==context.take.episodeId||episode.languageCode!==context.take.locale||canonicalVoiceProfileDigest(profile,context.take.transport)!==context.take.profileDigest||
   SHA(episode.scenes.map(s=>s.narration.trim()).join('\n\n')+'\n')!==context.take.narrationHash||
   cacheProof?.verified!==true||!H(cacheProof.cacheManifestDigest)||cacheProof.syncComplete!==true||
   priorTakeProof?.verified!==true||!H(priorTakeProof.evidenceDigest)||!['first-take','verified-resume'].includes(priorTakeProof.state))fail('private-voice-canonical-plan-evidence');
@@ -30,7 +30,7 @@ export function verifyCanonicalPrivateVoicePlan({context,episode,profile,cachePr
  // reused, NOT authorized as another provider request.
  const allowedTtsTextHashes=expected.slice(0,mode==='continuous-pilot'?expected.length:expected.length-1).map(c=>c.textSha256);
  const value={mode,narrationHash:context.take.narrationHash,chunks:expected,cacheManifestDigest:cacheProof.cacheManifestDigest,
-  priorTakeEvidenceDigest:priorTakeProof.evidenceDigest,allowedTtsTextHashes,model:openRouterModel(profile.ttsModel),voice:profile.voiceName,speed:profile.locale==='uz-UZ'&&FISH_AUDIO_FREE_TTS_MODELS.has(profile.ttsModel)?1.12:1};
+  priorTakeEvidenceDigest:priorTakeProof.evidenceDigest,allowedTtsTextHashes,model:context.take.transport==='gemini-direct'?profile.ttsModel:openRouterModel(profile.ttsModel),voice:profile.voiceName,speed:profile.locale==='uz-UZ'&&FISH_AUDIO_FREE_TTS_MODELS.has(profile.ttsModel)?1.12:1,...(context.take.transport==='gemini-direct'?{styleSha256:SHA(profile.spokenStyle??'')}: {})};
  return{accepted:true,planDigest:SHA(JSON.stringify(value)),...value};
 }
 export function createPrivateVoiceMailbox({workspace,context,child,verifySourceProof,verifyCanonicalPlan}){
@@ -55,19 +55,33 @@ export function createPrivateVoiceMailbox({workspace,context,child,verifySourceP
    }
    if(m.action!=='provider-step'||!plan||pending)fail('voice-mailbox-step');
    const {step,request}=m.value??{},def=VOICE_METHODS[request?.method];
-   if(!def||!eq(makeCanonicalVoiceStep({takeDigest:context.take.takeDigest,request}),step))fail('voice-mailbox-step-binding');
+   if(!def||!request.method.startsWith(context.take.transport+'-')||!eq(makeCanonicalVoiceStep({takeDigest:context.take.takeDigest,request}),step))fail('voice-mailbox-step-binding');
    const file=await requestFile(step),stat=await fs.stat(file);
    if(stat.size!==request.bytes||stat.size>def.requestMax)fail('voice-mailbox-request-size');
    const raw=await fs.readFile(file),parsed=parseCanonicalVoiceRequest(request.method,raw);
    if(!eq(parsed,request))fail('voice-mailbox-request-mismatch');
-   if(def.kind==='tts'&&(!plan.allowedTtsTextHashes.includes(request.textSha256)||plan.model!==request.model||plan.voice!==request.voice||plan.speed!==request.speed))fail('voice-mailbox-canonical-chunk');
-   if(def.kind==='stt'&&context.take.locale!=='tg-TJ')fail('voice-mailbox-remote-stt-policy');
-   pending={m,step,request,file};
+   if(def.kind==='tts'&&(!plan.allowedTtsTextHashes.includes(request.textSha256)||plan.model!==request.model||plan.voice!==request.voice||plan.speed!==request.speed||plan.styleSha256!==request.styleSha256))fail('voice-mailbox-canonical-chunk');
+   let clipProof;
+   if(def.kind==='stt'){
+    if(context.take.locale!=='tg-TJ')fail('voice-mailbox-remote-stt-policy');
+    const ap=m.value?.clip?.audioPath,pp=m.value?.clip?.parentWav,base=typeof pp==='string'?path.posix.dirname(pp):'';
+    const id=context.take.episodeId;
+    const roots=['review/'+id+'/tg/gemini-production/','review/promos/'+id+'/tg/gemini-production/'];
+    if(typeof ap!=='string'||typeof pp!=='string'||!roots.some(r=>base.startsWith(r)&&/^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z$/.test(base.slice(r.length)))||
+     pp!==base+'/voice.wav'||!ap.startsWith(base+'/')||[ap,pp].some(x=>x.split('/').some(y=>!y||y==='.'||y==='..'))||!/[.](?:wav|mp3)$/.test(ap))fail('voice-mailbox-clip-path');
+    const exact=async p=>{const f=path.join(workspace,p);if(await fs.realpath(f)!==f||!(await fs.lstat(f)).isFile())fail('voice-mailbox-clip-path');return hashFile(f)};
+    const parent=await exact(pp),audio=await exact(ap),metaPath=path.join(workspace,base,'metadata.json');
+    if(await fs.realpath(metaPath)!==metaPath||!(await fs.lstat(metaPath)).isFile())fail('voice-mailbox-clip-path');
+    const metadata=JSON.parse(await fs.readFile(metaPath,'utf8'));
+    if(metadata.episodeId!==id||metadata.wavSha256!==parent.sha256||metadata.production!==true||audio.sha256!==request.audioSha256||audio.bytes!==request.audioBytes)fail('voice-mailbox-clip-hash');
+    clipProof={verified:true,parentTakeSha256:parent.sha256,audioSha256:audio.sha256,audioBytes:audio.bytes,language:request.language,bodySha256:request.bodySha256};
+   }
+   pending={m,step,request,file,clipProof};
   }catch{reply(m,null,true)}finally{locked=false}
  }
  child.on('message',m=>{void message(m)});
  return{
-  next(){if(!active()||!pending)return null;return{jobDigest:context.jobDigest,fence:context.fence,take:context.take,step:pending.step,request:pending.request,planDigest:plan.planDigest}},
+  next(){if(!active()||!pending)return null;return{jobDigest:context.jobDigest,fence:context.fence,take:context.take,step:pending.step,request:pending.request,planDigest:plan.planDigest,canonicalPlan:plan,...(pending.clipProof?{clipProof:pending.clipProof}:{})}},
   async openRequest(stepDigest){
    if(!active()||pending?.step.stepDigest!==stepDigest)fail('voice-mailbox-step-missing');
    const h=await hashFile(pending.file);if(h.sha256!==pending.request.bodySha256||h.bytes!==pending.request.bytes)fail('voice-mailbox-body-integrity');

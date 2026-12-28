@@ -13,6 +13,12 @@ on:
       - 'hsk-tu-vous/cloud/private-executor/current-voice-*.mjs'
       - 'hsk-tu-vous/cloud/private-executor/current-weekly-expert-approval*.mjs'
       - 'hsk-tu-vous/cloud/private-executor/verified-stream*.mjs'
+      - 'hsk-tu-vous/cloud/private-executor/openrouter-live-free-route*.mjs'
+      - 'hsk-tu-vous/cloud/private-executor/direct-gemini-voice-provider*.mjs'
+      - 'hsk-tu-vous/cloud/private-executor/voice-provider-*.mjs'
+      - 'hsk-tu-vous/cloud/private-executor/owner-review-files*.mjs'
+      - 'hsk-tu-vous/cloud/private-executor/current-working-set*.mjs'
+      - 'hsk-tu-vous/cloud/private-executor/current-small-pack*.mjs'
 permissions:
   contents: read
 concurrency:
@@ -53,4 +59,4 @@ jobs:
 
       - name: Verify private service aggregate readers and original product contract
         working-directory: hsk-tu-vous
-        run: node --test cloud/integrations/*.test.mjs scripts/ai-outcomes.test.mjs scripts/ai-product-readback.test.mjs cloud/private-executor/current-voice-*.test.mjs cloud/private-executor/verified-stream.test.mjs cloud/private-executor/current-final-approval.test.mjs cloud/private-executor/full-archive-import.test.mjs cloud/private-executor/current-final-expert-approval.test.mjs cloud/private-executor/current-weekly-expert-approval.test.mjs cloud/private-executor/current-preparation-plan.test.mjs cloud/private-executor/current-fresh-voice.test.mjs cloud/private-executor/voice-provider-mailbox.test.mjs
+        run: node --test cloud/integrations/*.test.mjs scripts/ai-outcomes.test.mjs scripts/ai-product-readback.test.mjs cloud/private-executor/current-voice-*.test.mjs cloud/private-executor/verified-stream.test.mjs cloud/private-executor/current-final-approval.test.mjs cloud/private-executor/full-archive-import.test.mjs cloud/private-executor/current-final-expert-approval.test.mjs cloud/private-executor/current-weekly-expert-approval.test.mjs cloud/private-executor/current-preparation-plan.test.mjs cloud/private-executor/current-fresh-voice.test.mjs cloud/private-executor/voice-provider-mailbox.test.mjs cloud/private-executor/openrouter-live-free-route.test.mjs cloud/private-executor/direct-gemini-voice-provider.test.mjs cloud/private-executor/owner-review-files.test.mjs cloud/private-executor/current-working-set.test.mjs
