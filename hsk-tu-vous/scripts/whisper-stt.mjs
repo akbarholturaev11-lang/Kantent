@@ -10,7 +10,7 @@
  *   switches scripts; Tajik remains on `gemini-3.5-transcribe`.
  */
 import fs from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { accessSync,constants,statSync,existsSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -53,7 +53,12 @@ export function resolveWhisperConfig(env = process.env) {
 
 export function isWhisperSttAvailable(env = process.env) {
   const { bin, model } = resolveWhisperConfig(env);
-  return Boolean(bin && model);
+  try {
+    if(!bin||!model||!statSync(bin).isFile()||!statSync(model).isFile()||statSync(model).size===0)return false;
+    accessSync(bin,constants.X_OK);
+    accessSync(model,constants.R_OK);
+    return true;
+  }catch{return false;}
 }
 
 /**

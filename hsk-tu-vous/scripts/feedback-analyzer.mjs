@@ -1,4 +1,5 @@
 import {validateContentIdentity,applyPublicationMappings} from './content-attribution.mjs';
+import {weeklyEvidence} from "./ai-weekly.mjs";
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -215,9 +216,14 @@ export function loadObservations(dir=path.join(root,'content/feedback/observatio
   return applyPublicationMappings(results,registry.records);
 }
 export function runCli(args=process.argv.slice(2)){
-  if(args.some(x=>x!=='--json')) throw Error('Unknown command option; only --json supported');
+  if(args.some(x=>!['--json','--weekly'].includes(x))) throw Error('Unknown command option; use --json or --weekly');
   const policy=JSON.parse(fs.readFileSync(path.join(root,'content/hook-lab.json'),'utf8')).policy;
   const result=analyzeObservations(loadObservations(),policy);
+  if(args.includes('--weekly')){
+    const report=weeklyEvidence(root,result,policy,new Date());
+    console.log(args.includes('--json')?JSON.stringify(report,null,2):report.lines.join("\n"));
+    return 0;
+  }
   if(args.includes('--json')) console.log(JSON.stringify(result,null,2));
   else {
     console.log('Zernio: last '+result.analysisWindow.publishedLookbackDays+' days; '+result.recentPostWindows+' recent post/windows; '+result.historicalPostWindowsExcluded+' historical windows excluded');

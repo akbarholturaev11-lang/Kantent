@@ -1,3 +1,5 @@
+import {assertActive} from "./ai-operations.mjs";
+import {assertPublicationRunning} from "./publication-control.mjs";
 import {professionalCoverage} from "./professional-coverage.mjs";
 /**
  * Weekly autopilot helper (owner rule 2026-11-17; policy content/weekly-autopilot.json,
@@ -21,7 +23,7 @@ import { addCalendarDays, calendarWeekday, contentTypeOf } from "./content-sched
 import { inspectDraftReadiness } from "./self-improvement-check.mjs";
 import { assignmentFor, readExperimentsIfPresent } from "./experiments.mjs";
 import { readDiscoveryWeek } from "./viral-plan.mjs";
-import {planExpertSlots,reserveExpertSlot,firstBookedTime} from "./expert-schedule.mjs";
+import {checkReservationUpdate,planExpertSlots,reserveExpertSlot,reserveAdditionalLanguage,firstBookedTime,languageGaps} from "./expert-schedule.mjs";
 import {assertExpertDuplicateSchedule} from "./expert-publication.mjs";
 import {inspectExpertWeeklyReadiness,splitExpertLanguages} from "./today-formats.mjs";
 import {seriesPartWithoutCta} from "./cta-endings.mjs";
@@ -221,11 +223,15 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
   const activeExpertLanguages=splitExpertLanguages(root,languages).active;
   const expert=calendar.expertQueue&&activeExpertLanguages.length?planExpertSlots({calendar,policy:readJson(path.join(root,"content","creative-formats.json")).expertPolicy,autopilot,destinations,languages:activeExpertLanguages,dates,ledger,schedule:scheduledFor,now:now.valueOf()}):null;
   const fourthFormat=calendar.expertQueue?inspectExpertWeeklyReadiness({root,calendar,autopilot}):null;
+  const additionalExpert=calendar.expertQueue?activeExpertLanguages.flatMap(language=>languageGaps({
+    calendar,language,dates,autopilot,policy:readJson(path.join(root,"content","creative-formats.json")).expertPolicy,
+    destinations,ledger,now:now.valueOf(),
+  })):[];
   const sttSummary = Object.fromEntries(languages.map((language) => [
     language,
     shouldUseWhisperStt({ locale: languagesConfig.languages?.[language]?.languageCode }) ? "whisper" : "gemini",
   ]));
-  return { weekStart, weekEnd: dates[6], independentLanguages: true, stt: { ru: whisperAvailable ? "whisper" : "gemini", tg: "gemini", ...sttSummary }, days, ...(discoveryWeek?{discoveryWeek}:{}), ...(expert?{expert}:{} ), ...(fourthFormat?{fourthFormat}:{} ),
+  return { weekStart, additionalExpert, weekEnd: dates[6], independentLanguages: true, stt: { ru: whisperAvailable ? "whisper" : "gemini", tg: "gemini", ...sttSummary }, days, ...(discoveryWeek?{discoveryWeek}:{}), ...(expert?{expert}:{} ), ...(fourthFormat?{fourthFormat}:{} ),
     professionalCoverage:professionalCoverage({config:routeConfig.expertDuplicateDestinations,records:ledger,start:weekStart,now:now.valueOf()}),
     expertDuplicates:expertDuplicateProposals({records:ledger,config:routeConfig.expertDuplicateDestinations,now:now.valueOf()}) };
 }
@@ -392,15 +398,20 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       const ledger=readJson(path.join(ROOT,"content","feedback","publications.json"));
       console.log(JSON.stringify({publicationAuthorized:false,proposals:expertDuplicateProposals({records:ledger.records,config:routes.expertDuplicateDestinations})},null,2));
     } else if(command==="expert-reservation"){
-      const [id,date,evidenceFile]=args;
-      if(!id||!date||!evidenceFile)throw Error("expert-reservation <id> <date> <verified-evidence.json>");
+      const [id,date,evidenceFile,language]=args;
+      if(!id||!date||!evidenceFile)throw Error("expert-reservation <id> <date> <verified-evidence.json> [additional-language]");
       const read=file=>readJson(path.join(ROOT,"content",file));
       const evidence=readJson(path.resolve(evidenceFile));
       const calendar=read("calendar.json");
       const policy=read("creative-formats.json").expertPolicy;
-      const supported=read("languages.json").defaultProductionLanguages;
+      const supported=language?[language]:read("languages.json").defaultProductionLanguages;
       const languages=policy.calendarPriority==="first-booked"?splitExpertLanguages(ROOT,supported).active:supported;
-      const proposed=reserveExpertSlot({calendar,policy,autopilot:read("weekly-autopilot.json"),destinations:read("publication-destinations.json").videoDestinations,languages,dates:[date],ledger:tryJson(path.join(ROOT,"content/feedback/publications.json"))?.records??[],schedule:scheduledFor},{id,date,evidence,ownerWording:evidence.ownerWording});
+      if(!languages.length)throw Error("No active Expert language");
+      assertPublicationRunning(ROOT);
+      for(const lang of languages)assertActive(ROOT,lang);
+      const reserve=language?reserveAdditionalLanguage:reserveExpertSlot;
+      const proposed=reserve({calendar,policy,autopilot:read("weekly-autopilot.json"),destinations:read("publication-destinations.json").videoDestinations,languages,dates:[date],ledger:read("feedback/publications.json").records,schedule:scheduledFor},{language,id,date,evidence,ownerWording:evidence.ownerWording});
+      checkReservationUpdate(read("calendar.json"),proposed);
       console.log(JSON.stringify(proposed,null,2)); // proposed canonical update only; no writes or provider calls
     } else if(command==="shared-approval-intent"){
       const [date,language]=args;
@@ -410,6 +421,6 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       const body = postJson({ date, language, platform });
       fs.writeFileSync(out, JSON.stringify(body, null, 1));
       console.log(`${out}: ${language}/${platform} ${body.scheduledFor}`);
-    } else throw Error("usage: plan [--week-start YYYY-MM-DD] [--json] | professional-coverage [--start YYYY-MM-DD] | repair-check | expert-duplicates | expert-reservation <id> <date> <verified-evidence.json> | shared-approval-intent <date> <language> | post-json <date> <language> <platform> <out.json>");
+    } else throw Error("usage: plan [--week-start YYYY-MM-DD] [--json] | professional-coverage [--start YYYY-MM-DD] | repair-check | expert-duplicates | expert-reservation <id> <date> <verified-evidence.json> [additional-language] | shared-approval-intent <date> <language> | post-json <date> <language> <platform> <out.json>");
   } catch (error) { console.error(`AUTOPILOT: ${error.message}`); process.exitCode = 1; }
 }

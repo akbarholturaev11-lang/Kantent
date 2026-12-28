@@ -192,5 +192,9 @@ test("real RU/TJ Expert editorial sources yield a separate SoundKit brief; openi
   assert.equal(b.scenes.at(-1).candidates.length,1);
   assert.equal(validateCodexSoundKitDecision(silentDecision(b),b),true);
  }
- await assert.rejects(buildCodexSoundKitTestBrief("expert-100day-001",{language:"ru"}));
+ const extended=await buildCodexSoundKitTestBrief("expert-100day-001",{language:"ru"});
+ assert.equal(extended.contentType,"expert");
+ assert.equal(extended.scenes[0].candidates.length,1);
+ assert.equal(validateCodexSoundKitDecision(silentDecision(extended),extended),true);
+ await assert.rejects(buildCodexSoundKitTestBrief("expert-missing-source-for-test",{language:"ru"}),/not found|not registered|Unknown|missing|calendar|YYYY-MM-DD/i);
 });

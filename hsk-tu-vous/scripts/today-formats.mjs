@@ -284,7 +284,7 @@ export function resolveTodayAllFormats(
 /**
  * Inspect Hafta Rejachisi 4th-format (`expert`) readiness: RU runs with approved
  * Fish Audio (`openrouter-fish-audio`) and live-events + minimalist cover in
- * preview-required mode, while TJ remains paused when `unselected`.
+ * the configured weekly scope, while TJ remains paused when `unselected`.
  */
 export function inspectExpertWeeklyReadiness({ root, calendar, autopilot, confirmedPublishedEpisodeIds = new Set() }) {
   const next = resolveExpertQueueSlot({ calendar, confirmedPublishedEpisodeIds });
@@ -301,6 +301,9 @@ export function inspectExpertWeeklyReadiness({ root, calendar, autopilot, confir
     contentType: "expert",
     queue: "calendar.json#expertQueue",
     approvalMode: autopilot?.fourthFormat?.approvalMode ?? "preview-required",
+    // Recorded owner intent and executable permission are independent checks.
+    dispatchGate: autopilot?.fourthFormat?.standingOwnerApproval===true?"weekly-expert-checklist":"exact-expert-package",
+    weeklyPrimaryBatchAllowed: false,
     prepareDuringWeeklyRun: autopilot?.fourthFormat?.prepareDuringWeeklyRun ?? true,
     nextItemId: nextId,
     ru: {

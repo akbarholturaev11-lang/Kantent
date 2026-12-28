@@ -36,6 +36,8 @@ import {assertExpertMediaUnposted} from "./expert-format.mjs";
 import { languageEnvironment, languageFromCode, languageSettings } from "./language-context.mjs";
 import {assertSeparateCtaReview} from "./platform-cta.mjs";
 import {assertReviewMediaMutable} from "./publication-ledger.mjs";
+import {recordProviderUsage} from "./ai-usage.mjs";
+import {assertActive} from "./ai-operations.mjs";
 import {activeLanguage} from "./language-context.mjs";
 import {
   assertReusableVoiceMetadata,
@@ -158,6 +160,7 @@ async function loadVoiceEnvironment(profile) {
 
 async function requestJson(url, options, label, { maxAttempts = 4, onAttempt } = {}) {
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    assertActive(PROJECT_ROOT,activeLanguage());
     onAttempt?.();
     let response;
     try {
@@ -183,6 +186,9 @@ async function requestJson(url, options, label, { maxAttempts = 4, onAttempt } =
         throw new Error(`${label}: Gemini returned a non-JSON response.`);
       }
     }
+    if(label==="Gemini speech generation"||label==="Gemini word transcription")
+      recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:label==="Gemini speech generation"?"tts":"stt",
+        provider:"gemini-direct",status:response.status,usage:data.usageMetadata??data.usage});
     if (response.ok) return { data, headers: response.headers };
 
     const detail = data?.error?.message;
@@ -808,6 +814,7 @@ function openRouterKeyFor(config) {
 }
 
 function synthesizeWithOpenRouter(config, text) {
+  assertActive(PROJECT_ROOT,activeLanguage());
   const speed = voiceProfile.locale === "uz-UZ" && FISH_AUDIO_FREE_TTS_MODELS.has(config.ttsModel)
     ? 1.12
     : undefined;
@@ -821,6 +828,7 @@ function synthesizeWithOpenRouter(config, text) {
     channels: config.channels,
     speed,
     onAttempt: () => { config.ttsRequestCount += 1; },
+    onUsage: report=>recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:"tts",provider:"openrouter",...report}),
   });
 }
 
@@ -1120,9 +1128,11 @@ async function transcribeSavedAudio(filePath, languageCodes, displayName, { stag
   // 0.5 s "比" span threw here and its ±0.7 s context clip was never requested.
   const openRouter = async () => {
     try {
+      assertActive(PROJECT_ROOT,activeLanguage());
       return (await transcribeOpenRouter({
         apiKey: openRouterKeyFor(config), model: config.transcribeModel, audioPath: filePath,
         language: openRouterHint,
+        onUsage: report=>recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:"stt",provider:"openrouter",...report}),
       })).wordAnnotations;
     } catch (error) {
       if (error instanceof TranscriptionResponseError && error.emptyResult === true) return [];
@@ -1817,6 +1827,7 @@ if (
     "--resume must name a timestamped folder under this episode's gemini-production directory.",
   );
 }
+assertActive(PROJECT_ROOT,activeLanguage());
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(EPISODE_ID);
 assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(EPISODE_ID),id:EPISODE_ID,language:activeLanguage(),platform:PLATFORM??null});
@@ -2515,6 +2526,7 @@ try {
     }
     const windowedStt = config.transcriptionTransport !== "whisper" && sttWindows.length > 1;
     async function transcribeWindows(attempt) {
+      assertActive(PROJECT_ROOT,activeLanguage());
       const windowDir = path.join(outputDir, "stt-windows");
       await fs.mkdir(windowDir, { recursive: true });
       const annotations = [];
@@ -2658,11 +2670,13 @@ try {
           if (windowedStt) return transcribeWindows(attempt);
           // A malformed/empty 200 retries this STT request only. The saved
           // TTS WAV/MP3 remain the immutable input to every attempt.
+          assertActive(PROJECT_ROOT,activeLanguage());
           const openRouterStt = () => transcribeOpenRouter({
             apiKey: openRouterKeyFor(config),
             model: config.transcribeModel,
             audioPath: transcriptionAudioPath,
             language: openRouterLanguage(transcriptionLanguages[0]),
+            onUsage: report=>recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:"stt",provider:"openrouter",...report}),
           });
           if (config.transcriptionTransport === "openrouter") return openRouterStt();
           // Direct quota/5xx: same saved audio via the opt-in backup; speech is

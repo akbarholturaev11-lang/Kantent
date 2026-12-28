@@ -1,3 +1,4 @@
+import {retainDraft,discardDraft} from "./ai-render-cache.mjs";
 import {assertExpertMediaUnposted} from "./expert-format.mjs";
 import {assertReviewMediaMutable} from "./publication-ledger.mjs";
 import {activeLanguage, languageFromCode} from "./language-context.mjs";
@@ -22,6 +23,7 @@ import {threadsNoCtaPostText,threadsSharedPostText,sharedPrivateMessageProductio
 import { prepareSemanticRender } from "./semantic-review-integration.mjs";
 import { validateProductionDuration } from "./duration-policy.mjs";
 import { compileMotionDesignTimeline } from "./motion-design-plan.mjs";
+import { assertCueTimelineMatches } from "./cue-timeline.mjs";
 import { compileCueTimeline } from "./compile-cue-timeline.mjs";
 import {compileMotionKitCuePlan} from "./motion-kit-cue-plan.mjs";
 import {loadValidCodexMotionTestDecision} from "./codex-motionkit-test.mjs";
@@ -52,6 +54,8 @@ import {
 
 const id = process.argv[2];
 if (!id) throw new Error("Foydalanish: npm run content:render -- <mavzu-ID>");
+import {assertActive} from "./ai-operations.mjs";
+assertActive(PROJECT_ROOT,activeLanguage());
 const sourceRevision = requireFreshGitMain();
 assertNotPreviouslyPublished(id);
 const mediaGuard=()=>assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage()});
@@ -152,35 +156,12 @@ episode.publishingStatus = "pending-owner-review";
 const lab = expert?null:await readCtaLab();
 const seriesEndLine = ctaFreeSeries ? seriesPartEndLine(lab, episode.contentIdentity?.series?.part) : null;
 const { episodes, registrations } = prepareExportEpisodes(episode, lab);
+assertCueTimelineMatches(episode,cueTimeline);
 if (registrations.length) {
   lab.experiments.push(...registrations);
   await writeCtaLab(lab);
 }
 await writeJson(filePath, episode);
-await invalidateReviewArtifacts(id);
-if (semanticTimeline) await writeJson(path.join(folder, "visual-timeline.json"), semanticTimeline);
-if (promoTimeline) await writeJson(path.join(folder,"promo-timeline.json"),promoTimeline);
-if (motionTimeline) await writeJson(path.join(folder, "motion-timeline.json"), motionTimeline);
-await writeJson(path.join(folder, "cue-timeline.json"), cueTimeline);
-if (motionKitPlan) await writeJson(path.join(folder, "motion-kit-cue-plan.json"), motionKitPlan);
-await writeStatus(id, {
-  stage: "rendering",
-  sourceRevision,
-  updatedAt: new Date().toISOString(),
-});
-
-if(!expert)await runSfxPreparation({
-  execute: () => spawnSync(
-    process.execPath,
-    [path.join(PROJECT_ROOT, "scripts", "generate-sfx.mjs")],
-    {cwd:PROJECT_ROOT,encoding:"utf8",stdio:["ignore","pipe","pipe"]},
-  ),
-  onFailure: async (error) => writeStatus(id,{
-    stage:"render-failed",sourceRevision,
-    updatedAt:new Date().toISOString(),error:error.message,
-  }),
-});
-
 const paths = Object.fromEntries(
   Object.keys(episodes).map((platform) => [
     platform,
@@ -188,12 +169,37 @@ const paths = Object.fromEntries(
   ]),
 );
 const platformPackages = {};
+const outputs = Object.fromEntries(Object.entries(paths).map(([platform, files]) => [platform, files.video]));
+const draft = await retainDraft(folder,outputs);
 try {
+  await invalidateReviewArtifacts(id);
+  if (semanticTimeline) await writeJson(path.join(folder, "visual-timeline.json"), semanticTimeline);
+  if (promoTimeline) await writeJson(path.join(folder,"promo-timeline.json"),promoTimeline);
+  if (motionTimeline) await writeJson(path.join(folder, "motion-timeline.json"), motionTimeline);
+  await writeJson(path.join(folder, "cue-timeline.json"), cueTimeline);
+  if (motionKitPlan) await writeJson(path.join(folder, "motion-kit-cue-plan.json"), motionKitPlan);
+  await writeStatus(id, {
+    stage: "rendering",
+    sourceRevision,
+    updatedAt: new Date().toISOString(),
+  });
+
+  if(!expert)await runSfxPreparation({
+    execute: () => spawnSync(
+      process.execPath,
+      [path.join(PROJECT_ROOT, "scripts", "generate-sfx.mjs")],
+      {cwd:PROJECT_ROOT,encoding:"utf8",stdio:["ignore","pipe","pipe"]},
+    ),
+    onFailure: async (error) => writeStatus(id,{
+      stage:"render-failed",sourceRevision,
+      updatedAt:new Date().toISOString(),error:error.message,
+    }),
+  });
+
   await renderSharedPlatformVideos({
     episodes,
-    outputs: Object.fromEntries(
-      Object.entries(paths).map(([platform, files]) => [platform, files.video]),
-    ),
+    outputs,
+    draft,
     workDir: path.join(folder, ".render-work"),
     semanticTimeline,
     cueTimeline,
@@ -257,12 +263,16 @@ try {
     error: error.message,
   });
   throw error;
+} finally {
+  await discardDraft(draft);
 }
 // The legacy root profile video is only an internal review/base for YouTube
 // when the shared rollout is enabled. Never leave it eligible for Instagram.
 if(!expert&&sharedPrivateMessageProductionEnabled(lab,episode))delete platformPackages.instagram;
 await writeStatus(id, {
   stage: "rendered-pending-owner-approval",
+  ...(draft.key?{renderInputSha256:draft.key,videoReused:draft.reused===true,
+    renderedAt:draft.reused?draft.renderedAt:new Date().toISOString()}:{}),
   sourceRevision,
   updatedAt: new Date().toISOString(),
   video: paths.instagram.video,

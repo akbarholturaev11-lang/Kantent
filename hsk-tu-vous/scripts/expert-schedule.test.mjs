@@ -65,3 +65,38 @@ test("the first confirmed slot wins on the same account regardless of format",()
  assert.throws(()=>assertExpertReservedTarget(standalone,id,"ru",platform,accountId,date+"T16:30:00+08:00"));
  assert.equal(calendar.expertQueue.items.find(x=>x.id===id).status,"queued");
 });
+
+import {reserveAdditionalLanguage,languageGaps,validateLanguageReservations,checkReservationUpdate} from "./expert-schedule.mjs";
+test("additional UZ slot keeps historical RU date and account-bound approvals",async()=>{
+ const now=Date.parse("2026-12-27T04:00Z"),id="expert-spaced-review",date="2099-01-02";
+ const args={calendar:liveCalendar,policy,autopilot,destinations,languages:["uz"],dates:[date],now,ledger:[]};
+ const accountKeys=Object.entries(destinations.uz.platforms).filter(([,s])=>s.ownerAuthorized).map(([p,s])=>p+"/"+s.verifiedAccountId);
+ const evidence={checkedAt:new Date(now).toISOString(),complete:true,source:"synthetic",records:[],accountKeys};
+ const input={id,date,language:"uz",ownerWording:"test only",evidence};
+ const attempt=spec=>Promise.resolve().then(()=>reserveAdditionalLanguage(args,spec));
+ const [copy,replayCopy,second]=await Promise.all([attempt(input),attempt(input),attempt({...input,id:"expert-tone-confidence"})]);
+ assert.deepEqual(copy,replayCopy);
+ assert.deepEqual(copy.expertQueue.items,liveCalendar.expertQueue.items);
+ assert.equal(checkReservationUpdate(liveCalendar,copy),"changed");
+ assert.equal(checkReservationUpdate(copy,structuredClone(copy)),"unchanged");
+ assert.throws(()=>checkReservationUpdate(copy,second),/lost/);
+ assert.throws(()=>checkReservationUpdate(copy,liveCalendar),/lost/);
+ assert.throws(()=>reserveAdditionalLanguage({...args,ledger:[{content:{id:"other",type:"expert",language:"uz"},scheduledFor:"2099-01-01T16:00:00Z"}]},input),/occupied/);
+ const old=copy.expertQueue.items.find(x=>x.id===id).reservation.targets[0];
+ assertExpertReservedTarget(copy,id,"ru",old.platform,old.accountKey.split("/")[1],old.scheduledFor);
+ const extra=copy.expertQueue.languageReservations[0],t=extra.reservation.targets[0];
+ assertExpertReservedTarget(copy,id,"uz",t.platform,t.accountKey.split("/")[1],t.scheduledFor);
+ assert.throws(()=>assertExpertReservedTarget(copy,id,"uz",t.platform,t.accountKey.split("/")[1],old.scheduledFor));
+ assert.deepEqual(reserveAdditionalLanguage({...args,calendar:copy},input),copy);
+ assert.throws(()=>reserveAdditionalLanguage({...args,calendar:copy},{...input,ownerWording:"another request"}),/different evidence/);
+ assert.throws(()=>reserveAdditionalLanguage(args,{...input,evidence:{...evidence,records:[{content:{id:"else",type:"expert",language:"uz"},scheduledFor:"2099-01-01T16:00:00Z"}]}}),/occupied/);
+ assert.throws(()=>reserveAdditionalLanguage({...args,calendar:copy},{...input,id:"expert-tone-confidence"}),/already reserved/);
+ assert.throws(()=>reserveAdditionalLanguage(args,{...input,language:"tg"}),/Inactive/);
+ assert.throws(()=>reserveAdditionalLanguage(args,{...input,evidence:{...evidence,accountKeys:[]}}));
+ assert.throws(()=>reserveAdditionalLanguage({...args,ledger:[{content:{id,language:"uz"},status:"pending"}]},input));
+ const replay=JSON.parse(JSON.stringify(copy));
+ assert.equal(validateLanguageReservations(replay),true);
+ replay.expertQueue.languageReservations.push(structuredClone(extra));
+ assert.throws(()=>validateLanguageReservations(replay),/Duplicate/);
+ assert.deepEqual(languageGaps({...args,language:"tg"}),[]);
+});

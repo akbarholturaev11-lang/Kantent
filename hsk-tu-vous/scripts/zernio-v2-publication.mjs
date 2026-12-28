@@ -18,6 +18,7 @@ export function uploadKey(context,filename,size){
 }
 export function normalizeV2Account(data,target){
  if(data?.id!==target.accountId||data.platform!==target.platform||data.status!=="connected"||data.platformStatus!=="active"||
+ data.isActive===false||data.needsReconnection===true||data.needsReconnect===true||
  typeof data.username!=="string"||data.username.trim().replace(/^@+/,"").toLowerCase()!==String(target.expectedUsername??"").trim().replace(/^@+/,"").toLowerCase())throw Error("V2 account not verified for exact approved target");
  return {accountId:data.id,username:data.username};
 }

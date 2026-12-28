@@ -12,6 +12,8 @@ import { reviewPromoPlan } from "./promo-plan.mjs";
 import { assertUnpostedComparison } from "./publication-ledger.mjs";
 import { validateContentIdentity } from "./content-attribution.mjs";
 import { validateStorytellingWordTiming } from "./storytelling-timing.mjs";
+import {renderInputHash,reuseDraft} from "./ai-render-cache.mjs";
+import {assertActive} from "./ai-operations.mjs";
 import { activeLanguage, configuredLanguageCodes, languageFromCode, withLanguage, requireLanguage } from "./language-context.mjs";
 import { APPROVED_PUBLICATION_PLATFORMS } from "./publication-policy.mjs";
 import {usesSeparateCtaVoice} from "./platform-cta.mjs";
@@ -126,6 +128,7 @@ export async function renderSharedPlatformVideos({
   motionKitPlan = null,
   execute = run,
   log = console.log,
+  draft = null,
 }) {
   if (motionKitPlan && !cueTimeline)
     throw Error("MotionKit review must use the exact imported cue timeline");
@@ -181,8 +184,32 @@ export async function renderSharedPlatformVideos({
   const browser = process.env.HSK_REMOTION_BROWSER_EXECUTABLE
     ? ["--browser-executable", process.env.HSK_REMOTION_BROWSER_EXECUTABLE]
     : [];
-  const render = (platform, output, options) =>
-    execute([
+  // Check after real cue/live validation, before launching a browser. Legacy
+  // render calls without a draft keep their original behavior.
+  const inputHash=async()=>{
+    try{
+      const inputs=await Promise.all(Object.values(props).map(file=>readJson(file)));
+      return await renderInputHash(PROJECT_ROOT,inputs,[browser,renderOptions,ranges]);
+    }catch{return null;}
+  };
+  const key=draft?await inputHash():null;
+  const finish=async()=>{
+    if(key){
+      if(await inputHash()!==key)throw Error("Render inputs changed while preparing this video");
+      draft.key=key;
+    }
+    await fs.rm(workDir,{recursive:true,force:true});
+    return ranges;
+  };
+  assertActive(PROJECT_ROOT,activeLanguage());
+  if(key&&await reuseDraft(draft,key,outputs,(file,platform)=>
+    verifyPlatformVideo(file,episodes[platform].threadsNoVideoCta===true?ranges.ctaStart:ranges.totalFrames,execute))){
+    log("Reusing verified platform videos. Cover and publication review remain separate.");
+    return finish();
+  }
+  const render = (platform, output, options) => {
+    assertActive(PROJECT_ROOT,activeLanguage());
+    return execute([
       "render",
       "src/index.ts",
       "HSKAI-Episode",
@@ -193,6 +220,7 @@ export async function renderSharedPlatformVideos({
       ...browser,
       ...renderOptions,
     ]);
+  };
   const videoOptions = [
     "--codec",
     "h264",
@@ -213,8 +241,7 @@ export async function renderSharedPlatformVideos({
       await fs.mkdir(path.dirname(outputs[platform]),{recursive:true});
       await fs.copyFile(master,outputs[platform]);
     }
-    await fs.rm(workDir,{recursive:true,force:true});
-    return ranges;
+    return finish();
   }
   const body = path.join(workDir, "shared-lesson.mp4");
   const audio = path.join(workDir, "shared-audio.aac");
@@ -293,8 +320,7 @@ export async function renderSharedPlatformVideos({
     ]);
     await verifyPlatformVideo(outputs[platform], ranges.totalFrames, execute);
   }
-  await fs.rm(workDir, { recursive: true, force: true });
-  return ranges;
+  return finish();
 }
 
 

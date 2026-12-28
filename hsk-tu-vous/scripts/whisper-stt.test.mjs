@@ -41,11 +41,13 @@ test("shouldUseWhisperStt prioritizes RU when installed and keeps TG on Gemini b
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "hsk-whisper-cfg-"));
   const bin = path.join(dir, "whisper-cli");
   const model = path.join(dir, "ggml-large-v3-turbo-q5_0.bin");
-  await fs.writeFile(bin, "");
+  await fs.writeFile(bin, "#!/bin/sh\nexit 0\n",{mode:0o700});
   await fs.writeFile(model, "");
   try {
     const env = { HSK_AI_WHISPER_BIN: bin, HSK_AI_WHISPER_MODEL: model, PATH: "" };
     assert.deepEqual(resolveWhisperConfig(env), { bin, model });
+    assert.equal(shouldUseWhisperStt({locale:"uz-UZ",env}),false);
+    await fs.writeFile(model,"mock model");
     assert.equal(shouldUseWhisperStt({ locale: "ru-RU", env }), true);
     assert.equal(shouldUseWhisperStt({ locale: "ru-RU", env: { ...env, HSK_AI_RU_STT_PROVIDER: "gemini" } }), false);
     assert.equal(shouldUseWhisperStt({ locale: "tg-TJ", env }), false);

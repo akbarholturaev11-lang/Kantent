@@ -20,6 +20,7 @@ import {requirePlatformPackage,assertSharedPrivateMessageDispatchApproval} from 
 import {reviewDir as canonicalReviewDir} from "./lib.mjs";
 import { LEDGER_PATH, syncPublicationLedger,summarizeLocalPublications } from "./publication-ledger.mjs";
 import {publicationVersionFields,assertSamePublicationVersion,requireExpertPublicationGate,assertExpertDispatchApproval,expertIntentHash,assertExpertSecondarySchedule,expertDuplicateApprovalFilename} from "./expert-publication.mjs";
+import {assertWeeklyExpert} from "./weekly-expert.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
 import {assertPublicationRunning,withPublicationLock,PublicationPaused} from "./publication-control.mjs";
 import {
@@ -257,9 +258,15 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
     const saved=JSON.parse(await fs.readFile(path.join(reviewDir,"approvals",platformStatus.ctaExperimentId+".json"),"utf8"));
     assertSharedPrivateMessageDispatchApproval({episodeId:episode.id,storedApproval:saved,current:platformStatus,approval});
   }
+  let weeklyExpertIntent;
   if(expert){
     const approvalFile=account.expertDuplicate?path.join(reviewDir,"approvals",expertDuplicateApprovalFilename(version.contentVersionId,platform,account.accountId)):path.join(reviewDir,"approval.json");
     const storedApproval=JSON.parse(await fs.readFile(approvalFile,"utf8"));
+    if(!reconcileRequestId&&(storedApproval.authority==="weekly-expert"||Object.hasOwn(storedApproval.publicationIntent??{},"weeklyExpert"))){
+      if(account.expertDuplicate||storedApproval.authority!=="weekly-expert")throw Error("Invalid weekly Expert route");
+      weeklyExpertIntent=storedApproval.publicationIntent;
+      assertWeeklyExpert(PROJECT_ROOT,episode.id,language,weeklyExpertIntent,{platform});
+    }
     const captions=await fs.readFile(pathInsideReview(platformStatus.captions,reviewDir,"platform captions"));
     if(sha256(captions)!==platformStatus.captionsSha256||postSha256!==platformStatus.postSha256)throw Error("Expert captions or post preview altered");
     assertExpertDispatchApproval({episode,status,storedApproval,platform,current:platformStatus,approval});
@@ -278,7 +285,7 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
   }).trim();
   if (!/^[a-f0-9]{40}$/.test(localSourceCommit)) throw Error("Cannot identify the local source commit.");
   return {
-    reviewDir, episode, status, platformStatus, platformEpisode,
+    reviewDir, episode, status, platformStatus, platformEpisode, weeklyExpertIntent,
     episodeId: episode.id, language, platform, accountId: account.accountId,
     expectedUsername: account.expectedUsername,
     videoBytes, postBytes, postPreviewBase64, postSha256, coverBytes, coverSha256: approval.coverSha256,
@@ -308,6 +315,12 @@ async function assertCurrentMainCode() {
     "hsk-tu-vous/scripts/publication-control.mjs",
     "hsk-tu-vous/scripts/publication-batch.mjs",
     "hsk-tu-vous/scripts/weekly-autopilot.mjs",
+    "hsk-tu-vous/scripts/weekly-expert.mjs",
+    "hsk-tu-vous/scripts/ai-operations.mjs",
+    "hsk-tu-vous/content/calendar.json",
+    "hsk-tu-vous/content/creative-formats.json",
+    "hsk-tu-vous/content/expert-voice-profile.json",
+    "hsk-tu-vous/content/locales/uz/expert-voice-profile.json",
     "hsk-tu-vous/scripts/approve-package.mjs",
     "hsk-tu-vous/content/publication-destinations.json",
     "hsk-tu-vous/content/weekly-autopilot.json",
@@ -545,8 +558,9 @@ export async function reconcileLocalPublication(opts,{log=console.log}={}) {
   }
 }
 
+import {assertActive} from "./ai-operations.mjs";
 export async function runLocalPublication(opts,{log=console.log}={}) {
-  assertPublicationRunning(PROJECT_ROOT);
+  assertPublicationRunning(PROJECT_ROOT); assertActive(PROJECT_ROOT,opts.language);
   await assertCurrentMainCode();
   const data = await verifyLocalPackage(opts);
   const requestId = safeRequestId(randomBytes(12).toString("hex"));
@@ -630,7 +644,7 @@ export async function runLocalPublication(opts,{log=console.log}={}) {
     if (sha256(data.videoBytes) !== data.videoSha256)
       throw Error("Local MP4 changed after review; stop before upload.");
 
-    assertPublicationRunning(PROJECT_ROOT);
+    assertPublicationRunning(PROJECT_ROOT); assertActive(PROJECT_ROOT,opts.language);
     const uploaded = await fetch(ticket.uploadUrl, {
       method: "PUT", headers: { "Content-Type": "video/mp4" },
       body: data.videoBytes, signal: AbortSignal.timeout(10 * 60 * 1000),
@@ -656,11 +670,12 @@ export async function runLocalPublication(opts,{log=console.log}={}) {
     const publishInputs = {
       ...inputs, phase: "publish", ticket_run_id: preparedRun.runId,
     };
-    assertPublicationRunning(PROJECT_ROOT);
+    assertPublicationRunning(PROJECT_ROOT); assertActive(PROJECT_ROOT,opts.language);
+    if(data.weeklyExpertIntent)assertWeeklyExpert(PROJECT_ROOT,data.episodeId,data.language,data.weeklyExpertIntent,{platform:data.platform});
     // All formats: persist uncertainty BEFORE sending a non-idempotent dispatch.
     postDispatched=true;state.status="post-dispatched-needs-reconciliation";state.publishDispatchedAt=new Date().toISOString();
     await writeLocalState(localStatePath,state);
-    try { assertPublicationRunning(PROJECT_ROOT); }
+    try { assertPublicationRunning(PROJECT_ROOT); assertActive(PROJECT_ROOT,opts.language); }
     catch (error) { if(error instanceof PublicationPaused)postDispatched=false;throw error; }
     gh(["workflow", "run", WORKFLOW, "--repo", REPOSITORY, "--ref", "main", ...dispatchFields(publishInputs)]);
     postDispatched = true;

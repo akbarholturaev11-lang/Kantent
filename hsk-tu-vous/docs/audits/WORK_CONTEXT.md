@@ -1,10 +1,20 @@
 # WORK_CONTEXT.md — Kantent engineering continuation
 
-**Active handoff updated:** 2026-12-14. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
+**Active handoff updated** 2026-12-28. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
 
 This is the **one persistent task/handoff context file**. Update this file as part of each meaningful agent work session. It records progress and evidence, *not* a second source of production policy. Canonical sources: [root AGENTS](../../../AGENTS.md), [project AGENTS](../../AGENTS.md), [AI_RULES](../../AI_RULES.md), [WORKFLOW](../../content/WORKFLOW.md), [CURRENT_TASKS](CURRENT_TASKS.md), [full V1–V7 audit](KANTENT_FULL_TECHNICAL_AUDIT_V5_2026-11-05.md).
 
 ## Active experience — read first
+
+### EXP-021 — Chat-driven AI operations plan (2026-12-27)
+
+- Symptom: Local publication state can lag the provider. The owner wants one instruction, no additional interface, no repeated decisions and short results. Some prepared UZ Expert copies have no slot. Saved cue sources differ from current cast metadata in 15 of 35 base copies.
+- Cause: A shared Expert date obstructs per-language scheduling. The 15 saved timelines lack the current cast list. Other compared timing fields and audio hashes matched. A historical headline violates the current distinct-text guard. A SoundKit rejection test assumes a now-ready RU draft will fail.
+- Remedy: Follow the [single OpenSpec proposal](../../../openspec/changes/unify-kantent-hsk-growth/proposal.md) and [AI execution queue](../../../openspec/changes/unify-kantent-hsk-growth/tasks.md). Reuse existing MCP tools and scheduled jobs. Verify state before action, preserve media and stop only the affected operation when approval or provider state is unresolved.
+- Evidence: Kantent 8de9e408, Node 22, 990/992 passed. The previous bilingual Expert test failure is resolved in #129. The Professional RU check found 14/14 booked for Dec 28 to Jan 3. See [dated evidence](../../../openspec/changes/unify-kantent-hsk-growth/evidence.md) for the initial scope. At 5663f54f the clean Node 22 suite passed 1,033 tests. Synthetic RU, TJ and UZ MP4 checks verified six repeat requests without rerendering. All 35 saved video and audio pairs retained their hashes.
+- Prevention: Test independent Professional coverage separately from duplicate dispatch. Recheck the original provider ID before retrying. Compare all cue fields, verify the scheduled Whisper environment and retain current approval boundaries. Retain failing and passing fixtures independently.
+- Delivery: [Kantent #130](https://github.com/akbarholturaev11-lang/Kantent/pull/130) head 9c01279c passed seven CI checks; its paid Gemini job was skipped. [SHOP #29](https://github.com/akbarholturaev11-lang/HSK-AI-SHOP/pull/29) head 8cc0a1653be7 passed 834 backend, 32 shared, 300 frontend and two scenario tests locally. [HSK AI #543](https://github.com/akbarholturaev11-lang/HSK-AI-Bot/pull/543) head 14bb0cf1ee48 adds the already-tested campaign reader to PostgreSQL CI. Product PR checks are still running at this handoff. All three PRs are drafts, with merge and production activation pending separate authorization. The shared lesson is on the PR branch; delivery to main is still pending.
+- Status: Implementation in progress in PR #130. The owner confirmed the separate weekly Expert scope on 2026-12-27. The dispatcher requires the scheduled agent’s completed checklist, current reservation, exact package and fresh account checks. Manual and secondary approvals stay separate. The OpenSpec tasks record 46 completed items and eight remaining acceptance items. Current main Feedback evidence from e1d778c0 is integrated. Terminal, clean environment, MCP and a disposable launchd process verified the local Whisper runtime. The Support aggregate is authenticated and window-checked. SHOP now has private campaign and source readers plus atomic source visit facts. Device listening, participant recall, actual acquisition bindings and causal business evidence remain open. No publication, paid generation or production activation.
 
 ### EXP-020 — website-first static-news handoff (2026-12-10)
 

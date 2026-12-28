@@ -5,7 +5,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 import {createHash} from "node:crypto";
-import {executeApprovedPublication,verifyTikTokCoverConnection} from "./zernio-approved-publish.mjs";
+import {executeApprovedPublication,verifyTikTokCoverConnection,verifyAccount} from "./zernio-approved-publish.mjs";
 
 const ROOT="akbarholturaev11-lang/Kantent";
 const ID="6a411e989d9472faae10a430";
@@ -143,5 +143,22 @@ test("TikTok custom cover requires the live Business API flavor, not the account
    globalThis.fetch=async()=>response({account:{...account,...changes}});
    await assert.rejects(verifyTikTokCoverConnection("test",target),/Business-app/);
   }
+ }finally{globalThis.fetch=before;}
+});
+
+test("connection flags fail closed even with a stale connected status",async()=>{
+ const before=globalThis.fetch;
+ const target={platform:"instagram",accountId:ID,expectedUsername:"test"};
+ const ok={id:ID,platform:"instagram",username:"test",isActive:true,status:"connected",platformStatus:"active"};
+ try{
+  for(const changes of [{isActive:false},{needsReconnection:true},{needsReconnect:true},{platformStatus:"disconnected"},{status:"error"}]){
+   const bad={...ok,...changes};
+   for(const v of ["v1","v2"]){
+    globalThis.fetch=async()=>response(v==="v1"?{accounts:[bad]}:bad);
+    await assert.rejects(verifyAccount("synthetic",target,v),/active connection|not verified/);
+   }
+  }
+  globalThis.fetch=async()=>response({accounts:[ok,ok]});
+  await assert.rejects(verifyAccount("synthetic",target),/active connection/);
  }finally{globalThis.fetch=before;}
 });
