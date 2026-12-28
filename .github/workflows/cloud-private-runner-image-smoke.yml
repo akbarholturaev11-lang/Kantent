@@ -75,6 +75,7 @@ jobs:
           test ! -e hsk-tu-vous/public/generated
           node --check hsk-tu-vous/cloud/private-runner-image/smoke.mjs
           node --check hsk-tu-vous/cloud/private-runner-image/build-reference-manifest.mjs
+          PYTHONDONTWRITEBYTECODE=1 python3 hsk-tu-vous/cloud/private-runner-image/test-prepare-private-image.py
           sh -n hsk-tu-vous/cloud/private-runner-image/smoke-media.sh
           node --test hsk-tu-vous/cloud/private-runner-image/stage-reference-input.test.mjs hsk-tu-vous/cloud/private-runner-image/current-release.test.mjs
       - name: Build and test synthetic image only (no registry push or paid runner)

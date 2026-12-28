@@ -87,17 +87,23 @@ export async function planVerifiedArchive({m,ownerId,archiveSha,archiveKeyId,rel
  ...(full?{shadowedCount:shadowed.length,shadowedDigest:await hashBytes(enc.encode(JSON.stringify(shadowed)))}:{})};
  return {planDigest:await hashBytes(enc.encode(JSON.stringify(plan))),plan,manifest:snapshot.value,objects,omitted};
 }
-export function createArchiveImporter({db,bucket,actor,sourceRevision}){
+export function createArchiveImporter({db,bucket,actor,sourceRevision,memo}){
  if(actor?.verified!==true||!actor.scopes?.includes('kantent.manage')||!H(sourceRevision))fail('archive-owner');
  const p=(sql,...args)=>db.prepare(sql).bind(...args),auth=()=>p('SELECT 1 ok WHERE '+guard,...scoped(actor)).first();
  async function load(config){
   if(!await auth())fail('archive-owner-expired');
-  return planArchiveImport({bucket,ownerId:actor.ownerId,archiveSha:config.archiveSha,archiveKeyId:config.archiveKeyId,releaseRevision:sourceRevision,selection:config.selection,authorizationEpoch:actor.epoch});
+  const pin=JSON.stringify([actor.ownerId,actor.epoch,sourceRevision,config.archiveSha,config.archiveKeyId??null,config.selection]);
+  if(memo?.pin===pin)return memo.plan;
+  const plan=await planArchiveImport({bucket,ownerId:actor.ownerId,archiveSha:config.archiveSha,archiveKeyId:config.archiveKeyId,releaseRevision:sourceRevision,selection:config.selection,authorizationEpoch:actor.epoch});
+  // Process-local, single immutable map only. A cold Durable Object recomputes it.
+  // Authorization above and every authoritative D1 write are independent of this cache.
+  if(memo){memo.pin=pin;memo.plan=plan;}
+  return plan;
  }
  const row=(digest)=>p(`SELECT i.* FROM kantent_canonical_imports i WHERE i.owner=? AND i.plan_digest=? AND i.epoch=? AND ${guard}`,actor.ownerId,digest,actor.epoch,...scoped(actor)).first();
  return{
   async begin(config){const q=await load(config);
-   // Recompute exact approved plan on every continuation; DB stores only stable
+   // Recompute exact approved plan on cold continuation; DB stores only stable
    // immutable manifest and snapshot identity, no external path or secret.
    await p(`INSERT INTO kantent_canonical_imports(owner,plan_digest,archive_digest,snapshot_digest,source_revision,epoch,objects,state)
       SELECT ?,?,?,?,?,?,?,'verifying' WHERE ${guard} ON CONFLICT(owner,plan_digest) DO NOTHING`,
@@ -111,23 +117,42 @@ export function createArchiveImporter({db,bucket,actor,sourceRevision}){
    const q=await load(config);let i=await row(q.planDigest);
    if(!i||i.snapshot_digest!==q.plan.snapshotDigest||i.objects!==q.objects.length)fail('archive-plan-missing');
    if(i.state!=='verifying')return{state:i.state,cursor:i.cursor,objects:i.objects,planDigest:q.planDigest};
-   for(let n=0;i.cursor<i.objects&&n<maxObjects;n++){
-    const object=q.objects[i.cursor];
-    const archived=await bucket.get('archive/v1/objects/'+object.sha256.slice(0,2)+'/'+object.sha256);if(!archived||archived.size!==object.bytes)fail('archive-object-missing');
-    await verifyStream(archived.body??new ReadableStream({start(c){c.close()}}),{bytes:object.bytes,sha256:object.sha256});
-    // Insert and cursor advance both guarded in D1 transaction. Duplicate
-    // bytes on retry reuse the same membership, never write archive copies.
-    const a=await db.batch([
-      p(`INSERT INTO kantent_canonical_archive_objects(owner,plan_digest,sha,bytes)
-        SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM kantent_canonical_imports i WHERE i.owner=? AND i.plan_digest=? AND i.cursor=? AND i.state='verifying') AND ${guard}
-        ON CONFLICT(owner,plan_digest,sha) DO NOTHING`,actor.ownerId,q.planDigest,object.sha256,object.bytes,actor.ownerId,q.planDigest,i.cursor,...scoped(actor)),
-      p(`UPDATE kantent_canonical_imports SET cursor=cursor+1,state=CASE WHEN cursor+1=objects THEN 'verified' ELSE 'verifying' END
-        WHERE owner=? AND plan_digest=? AND epoch=? AND cursor=? AND state='verifying' AND ${guard}
-        AND EXISTS(SELECT 1 FROM kantent_canonical_archive_objects a WHERE a.owner=? AND a.plan_digest=? AND a.sha=? AND a.bytes=?)`,
-        actor.ownerId,q.planDigest,actor.epoch,i.cursor,...scoped(actor),actor.ownerId,q.planDigest,object.sha256,object.bytes)
-    ]);
-    if(a[1].meta.changes!==1)fail('archive-import-stale');i=await row(q.planDigest);
+   // Hash actual existing R2 streams. Four at a time, never collect media bytes in memory.
+   // A rejected/missing member leaves the entire batch cursor unchanged; retries are immutable.
+   const batch=[];let size=0;
+   for(const obj of q.objects.slice(i.cursor,i.cursor+maxObjects)){
+    if(batch.length&&size+obj.bytes>64*1024*1024)break;
+    batch.push(obj);size+=obj.bytes;
    }
+   if(!batch.length)fail('archive-empty-batch');
+   let idx=0;
+   const verify=async()=>{while(idx<batch.length){const object=batch[idx++];
+    const archived=await bucket.get('archive/v1/objects/'+object.sha256.slice(0,2)+'/'+object.sha256);
+    if(!archived||archived.size!==object.bytes)fail('archive-object-missing');
+    await verifyStream(archived.body??new ReadableStream({start(c){c.close()}}),{bytes:object.bytes,sha256:object.sha256});
+   }};
+   // Wait for siblings to settle even if one corrupt object fails.
+   const verified=await Promise.allSettled(Array.from({length:Math.min(4,batch.length)},verify));
+   const failure=verified.find(r=>r.status==='rejected');if(failure)throw failure.reason;
+   const compact=JSON.stringify(batch.map(({sha256,bytes})=>[sha256,bytes]));
+   const next=i.cursor+batch.length;
+   // SQLite batch is atomic. Cursor+grant checked at both writes. Every verified object must
+   // be indexed with its exact size before the durable cursor becomes visible to the next alarm.
+   const result=await db.batch([
+    p(`INSERT INTO kantent_canonical_archive_objects(owner,plan_digest,sha,bytes)
+       SELECT ?,?,json_extract(input.value,'$[0]'),json_extract(input.value,'$[1]') FROM json_each(?) input
+       WHERE EXISTS(SELECT 1 FROM kantent_canonical_imports i WHERE i.owner=? AND i.plan_digest=? AND i.cursor=? AND i.state='verifying')
+       AND ${guard} ON CONFLICT(owner,plan_digest,sha) DO NOTHING`,
+       actor.ownerId,q.planDigest,compact,actor.ownerId,q.planDigest,i.cursor,...scoped(actor)),
+    p(`UPDATE kantent_canonical_imports SET cursor=?,state=CASE WHEN ?=objects THEN 'verified' ELSE 'verifying' END
+       WHERE owner=? AND plan_digest=? AND epoch=? AND cursor=? AND state='verifying' AND ${guard}
+       AND NOT EXISTS(SELECT 1 FROM json_each(?) input WHERE NOT EXISTS(
+        SELECT 1 FROM kantent_canonical_archive_objects a WHERE a.owner=? AND a.plan_digest=?
+        AND a.sha=json_extract(input.value,'$[0]') AND a.bytes=json_extract(input.value,'$[1]')))`,
+       next,next,actor.ownerId,q.planDigest,actor.epoch,i.cursor,...scoped(actor),compact,actor.ownerId,q.planDigest)
+   ]);
+   if(result[1].meta.changes!==1)fail('archive-import-stale');
+   i=await row(q.planDigest);if(!i)fail('archive-owner-expired');
    return{state:i.state,cursor:i.cursor,objects:i.objects,planDigest:q.planDigest}
   },
   async finish(config){const q=await load(config),i=await row(q.planDigest);

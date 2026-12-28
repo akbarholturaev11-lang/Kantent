@@ -21,9 +21,9 @@ const actor=(owner,deadline)=>{
 };
 const visible=x=>({state:x.state,cursor:x.cursor,objects:x.objects,selectedPaths:x.selectedPaths,snapshotDigest:x.snapshotDigest,archiveRetained:true});
 export class CurrentBootstrapController{
- constructor(ctx,env){this.ctx=ctx;this.env=env}
+ constructor(ctx,env){this.ctx=ctx;this.env=env;this.archiveMemo={}}
  async active(){return this.ctx.storage.get(KEY)}
- importer(a){return createArchiveImporter({db:this.env.JOBS,bucket:this.env.ARTIFACTS,actor:a,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256})}
+ importer(a){return createArchiveImporter({db:this.env.JOBS,bucket:this.env.ARTIFACTS,actor:a,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,memo:this.archiveMemo})}
  store(a){return createCanonicalD1Store({db:this.env.JOBS,bucket:this.env.ARTIFACTS,actor:a,scope:'kantent.manage',sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256})}
  async enqueue(owner){
   if(!bootstrapEnabled(this.env))throw Error('import_unavailable');

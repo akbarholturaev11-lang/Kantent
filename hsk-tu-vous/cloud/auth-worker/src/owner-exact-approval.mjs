@@ -1,5 +1,6 @@
 // Owner confirmation infrastructure only. No MCP tool may create a proposal
 // from client claims or use a proof until the existing native gate is connected.
+import {reviewRows,reviewEnvelope,allDeliveredSql} from './owner-review-media.mjs';
 import {CAPABILITIES,lifecycleDigest} from '../../../scripts/cloud-lifecycle-registry.mjs';
 import {hashBytes} from '../../private-executor/canonical-snapshot-contract.mjs';
 const origin='https://kantent-cloud.hsk-ai-shop.workers.dev',resource=origin+'/mcp',OWNER='kantent_owner';
@@ -46,12 +47,13 @@ export async function stageOwnerExactApproval({env,owner,capability,args,snapsho
  const c=await loadVerifiedCandidate({ownerId:OWNER,epoch:owner.epoch,capability,actionDigest,snapshotDigest,sourceRevision:env.KANTENT_CURRENT_RELEASE_SHA256});
  if(!plain(c)||c.kind!==gateNames.get(capability)||c.ownerId!==OWNER||c.epoch!==owner.epoch||c.actionDigest!==actionDigest||
  c.snapshotDigest!==snapshotDigest||c.sourceRevision!==env.KANTENT_CURRENT_RELEASE_SHA256||!H(c.evidenceDigest))throw Error('exact_candidate_unverified');
- if(capability.endsWith('video_package')&&(c.technicalVerdict!=='PASS'||c.visualVerdict!=='PASS'||c.publicationAuthorized!==false))throw Error('exact_package_not_ready');
+ const items=reviewRows(c.presentation);
+ if(capability.endsWith('video_package')&&(c.technicalVerdict!=='PASS'||(c.visualVerdict!=='PASS'&&!(c.visualVerdict==='AWAITING_OWNER_REVIEW'&&items.some(f=>f.role==='video')&&items.some(f=>f.role==='captions')))||c.publicationAuthorized!==false))throw Error('exact_package_not_ready');
  const display=safeDisplay(c.display),requestId=nonce(),expiresMs=Math.min(a.expiresMs,Date.now()+900000);
- const proposal={version:1,capability,actionDigest,evidenceDigest:c.evidenceDigest,snapshotDigest,sourceRevision:c.sourceRevision,display};
+ const proposal={version:1,capability,actionDigest,evidenceDigest:c.evidenceDigest,snapshotDigest,sourceRevision:c.sourceRevision,display,...(items.length?{items}:{})};
  const requestDigest=await hashBytes(enc.encode(JSON.stringify(proposal)));
  const row=await env.JOBS.prepare(`INSERT INTO ${proofTable}(request_id,owner,epoch,grant_id,grant_client,grant_resource,release_digest,snapshot_digest,capability,action_digest,evidence_digest,request_digest,display_json,expires_ms)
- SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,? WHERE ?>${now} AND ?>${now} AND ${ownerGuard}`).bind(requestId,OWNER,owner.epoch,a.grantId,a.clientId,resource,c.sourceRevision,snapshotDigest,capability,actionDigest,c.evidenceDigest,requestDigest,JSON.stringify(display),expiresMs,a.deadlineMs,expiresMs,OWNER,owner.epoch,a.grantId,a.clientId,resource,OWNER,c.sourceRevision,snapshotDigest).run();
+ SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,? WHERE ?>${now} AND ?>${now} AND ${ownerGuard}`).bind(requestId,OWNER,owner.epoch,a.grantId,a.clientId,resource,c.sourceRevision,snapshotDigest,capability,actionDigest,c.evidenceDigest,requestDigest,JSON.stringify(items.length?{version:1,display,items}:display),expiresMs,a.deadlineMs,expiresMs,OWNER,owner.epoch,a.grantId,a.clientId,resource,OWNER,c.sourceRevision,snapshotDigest).run();
  if(row.meta.changes!==1)throw Error('exact_approval_denied');
  // URL fragment avoids logging a private ticket in the HTTP request URL.
  const url=origin+'/owner/exact-approval#'+requestId;
@@ -59,14 +61,16 @@ export async function stageOwnerExactApproval({env,owner,capability,args,snapsho
 }
 export async function pendingOwnerExactApproval(env,requestId,deadline){
  if(!enabled(env)||!T(requestId))return null;
- return await env.JOBS.prepare(`SELECT request_id,epoch,capability,action_digest,evidence_digest,snapshot_digest,release_digest,request_digest,display_json,expires_ms FROM ${proofTable}
+ return await env.JOBS.prepare(`SELECT request_id,owner,grant_id,grant_client,grant_resource,epoch,capability,action_digest,evidence_digest,snapshot_digest,release_digest,request_digest,display_json,expires_ms FROM ${proofTable}
  WHERE request_id=? AND owner=? AND release_digest=? AND confirmed_ms IS NULL AND expires_ms>${now} AND ?>${now} AND ${guarded}`).bind(requestId,OWNER,env.KANTENT_CURRENT_RELEASE_SHA256,deadline).first();
 }
 // Called only AFTER existing WebAuthn assertion/one-use challenge verification.
 export async function confirmOwnerExactApproval(env,{requestId,requestDigest,epoch,challengeId},deadline){
  if(!enabled(env)||!T(requestId)||!H(requestDigest)||!Number.isSafeInteger(epoch)||!T(challengeId))return null;
+ const pending=await pendingOwnerExactApproval(env,requestId,deadline);if(!pending)return null;
+ const check=reviewEnvelope(pending.display_json).items.length?' AND '+allDeliveredSql:'';
  return await env.JOBS.prepare(`UPDATE ${proofTable} SET confirmed_ms=${now},confirmed_challenge_id=? WHERE request_id=? AND request_digest=? AND epoch=? AND owner=? AND release_digest=?
- AND confirmed_ms IS NULL AND expires_ms>${now} AND ?>${now} AND EXISTS(SELECT 1 FROM kantent_owner_challenges WHERE id=? AND kind='consent' AND expires_ms>${now}) AND ${guarded} RETURNING request_digest,confirmed_ms`).bind(challengeId,requestId,requestDigest,epoch,OWNER,env.KANTENT_CURRENT_RELEASE_SHA256,deadline,challengeId).first();
+ AND confirmed_ms IS NULL AND expires_ms>${now} AND ?>${now} AND EXISTS(SELECT 1 FROM kantent_owner_challenges WHERE id=? AND kind='consent' AND expires_ms>${now}) AND ${guarded}${check} RETURNING request_digest,confirmed_ms`).bind(challengeId,requestId,requestDigest,epoch,OWNER,env.KANTENT_CURRENT_RELEASE_SHA256,deadline,challengeId).first();
 }
 // Query-only proof for the future authoritative original approval commit. The
 // real native approval still must join this exact row in its D1 CAS; merely
