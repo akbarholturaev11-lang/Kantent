@@ -1,0 +1,32 @@
+name: Kantent canonical private snapshot source
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/kantent-canonical-private-source.yml'
+      - 'hsk-tu-vous/cloud/private-executor/canonical-*.mjs'
+      - 'hsk-tu-vous/scripts/mcp-server.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: kantent-canonical-private-source-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  canonical-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Checkout exact PR source (public source fixtures only)
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Use Node 24
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Install exact existing dependencies
+        working-directory: hsk-tu-vous
+        run: npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+      - name: Existing MCP through private snapshot, SQLite restart and CAS
+        run: node --test hsk-tu-vous/cloud/private-executor/canonical-workspace.test.mjs
