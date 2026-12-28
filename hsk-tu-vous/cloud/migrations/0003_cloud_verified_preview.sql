@@ -19,6 +19,15 @@ CREATE TABLE cloud_verified_preview_jobs (
  CHECK(status<>'preview-bytes-verified' OR json_array_length(checkpoints_json)=3)
 ) WITHOUT ROWID, STRICT;
 
+CREATE TRIGGER cloud_verified_preview_initial_state
+BEFORE INSERT ON cloud_verified_preview_jobs
+WHEN NEW.status<>'queued' OR NEW.runner_id IS NOT NULL OR NEW.fence<>0 OR NEW.attempts<>0 OR NEW.lease_until_ms<>0
+ OR json_array_length(NEW.checkpoints_json)<>0
+ OR NOT EXISTS(SELECT 1 FROM kantent_owner WHERE id=NEW.owner AND active=1 AND consent_epoch=NEW.epoch)
+BEGIN
+ SELECT RAISE(ABORT,'verified_initial_state_invalid');
+END;
+
 CREATE TRIGGER cloud_verified_preview_identity_immutable
 BEFORE UPDATE OF owner,epoch,digest,request_json ON cloud_verified_preview_jobs
 WHEN NEW.owner<>OLD.owner OR NEW.epoch<>OLD.epoch OR NEW.digest<>OLD.digest OR NEW.request_json<>OLD.request_json
@@ -43,7 +52,7 @@ BEGIN
  OR json_extract(NEW.checkpoints_json,'$[#-1].manifestSha256') GLOB '*[^a-f0-9]*'
  OR json_extract(NEW.checkpoints_json,'$[#-1].stage') IS NOT CASE json_array_length(NEW.checkpoints_json)
  WHEN 1 THEN 'source-verified' WHEN 2 THEN 'checkpoint-verified' WHEN 3 THEN 'preview-verified' END
- OR OLD.status<>'running' OR OLD.lease_until_ms<=OLD.observed_ms
+ OR OLD.status<>'running' OR OLD.lease_until_ms<=max(OLD.observed_ms,(CAST(strftime('%s','now') AS INTEGER)*1000+CAST(substr(strftime('%f','now'),4,3) AS INTEGER)))
  OR NOT EXISTS(SELECT 1 FROM kantent_owner WHERE id=OLD.owner AND active=1 AND consent_epoch=OLD.epoch)
  THEN RAISE(ABORT,'verified_checkpoint_immutable') END;
 END;
