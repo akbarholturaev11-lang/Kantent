@@ -26,25 +26,12 @@ function webAuthn(options,kind,counter=0){
  return{id:b64(cred),rawId:b64(cred),type:'public-key',clientExtensionResults:{},response:{clientDataJSON:b64(client),authenticatorData:b64(authData),signature:b64(sign('sha256',Buffer.concat([authData,hash(client)]),pair.privateKey)),userHandle:null}};
 }
 async function testBundle(){
- // Only this in-memory local bundle is instrumented. Actual worker.mjs is
- // unchanged. Exact marker assertions force re-review if auth source changes.
- const plugin={name:'local-lifecycle-integration',setup(build){
-  build.onLoad({filter:/\/src\/worker\.mjs$/},async args=>{
-   let s=await readFile(args.path,'utf8');
-   assert.equal(s.split('SCOPES=[READ,PREPARE]').length,2);
-   assert.equal(s.split(' return mcp;').length,2);
-   s="import {registerLifecyclePilot} from './lifecycle-integration.mjs';\n"+s;
-   s=s.replace('SCOPES=[READ,PREPARE]','SCOPES=[READ,PREPARE,\'kantent.manage\']').replace(' return mcp;',
-    ' registerLifecyclePilot(mcp,env,ctx,deadline,{fixtureRequest:'+JSON.stringify(job)+'}); return mcp;');
-   return{contents:s,loader:'js',resolveDir:args.path.slice(0,args.path.lastIndexOf('/'))};
-  });
- }};
- return (await build({entryPoints:['test/lifecycle-auth.fixture.mjs'],bundle:true,write:false,format:'esm',platform:'browser',
- conditions:['workerd','worker','browser'],external:['cloudflare:*','node:*'],plugins:[plugin]})).outputFiles[0].text;
+ return (await build({entryPoints:['src/worker.mjs'],bundle:true,write:false,format:'esm',platform:'browser',
+ conditions:['workerd','worker','browser'],external:['cloudflare:*','node:*']})).outputFiles[0].text;
 }
 const bindings={KANTENT_ENABLED:'1',KANTENT_ISSUER:origin,KANTENT_SETUP:'1',KANTENT_BOOTSTRAP_SHA256:b64(hash(secret)),
  KANTENT_CHALLENGE_KEY:challengeKey,KANTENT_CLIENTS_JSON:JSON.stringify([{redirect:callback}]),KANTENT_LIFECYCLE_PILOT:'1',
- TEST_RUNNER_KEYS:JSON.stringify(Object.fromEntries(Object.entries(keys).map(([n,k])=>[n,k.toString('hex')])))};
+ KANTENT_PREVIEW_RUNNER_KEYS_JSON:JSON.stringify(Object.fromEntries(Object.entries(keys).map(([n,k])=>[n,k.toString('hex')])))};
 test('actual OAuth/Passkey MCP inventory and scoped synthetic V2 D1/R2 runner resume, quota, replay and revoke',async t=>{
  const mf=new Miniflare({workers:[{config:{name:'kantent-lifecycle-local',compatibilityDate:'2026-12-17',compatibilityFlags:['nodejs_compat'],
  manifest:{mainModule:'worker.mjs',modulesRoot:process.cwd(),modules:{'worker.mjs':{type:'esm',contents:await testBundle()}}},
@@ -84,7 +71,7 @@ test('actual OAuth/Passkey MCP inventory and scoped synthetic V2 D1/R2 runner re
  const good=async(...args)=>{const r=await invoke(...args);assert.equal(r.error,false,JSON.stringify(r));return r.value};
  const legacyTokens=await grant('kantent.read kantent.prepare'),legacy=await connect(legacyTokens.access_token);
  const legacyNames=(await legacy.listTools()).tools.map(x=>x.name);
- assert.ok(!legacyNames.includes('preview.prepare'));assert.ok(legacyNames.includes('jobs.prepare'));
+ assert.ok(!legacyNames.some(x=>x.startsWith('preview.')));assert.ok(legacyNames.includes('jobs.prepare'));
  const inventory=await good(legacy,'lifecycle.capabilities');
  assert.equal(inventory.canonicalCount,38);assert.equal(inventory.capabilities.length,38);assert.ok(inventory.capabilities.every(x=>x.availability==='unavailable'));
  assert.equal(inventory.pilot.availability,'manage-consent-required');
@@ -103,14 +90,18 @@ test('actual OAuth/Passkey MCP inventory and scoped synthetic V2 D1/R2 runner re
   const signature=createHmac('sha256',keys[runnerId]).update(JSON.stringify(claims)).digest('hex');
   return{claims,signature,input};
  }
- const service=async body=>post('/__local_fixture_runner',body);
+ const service=async body=>request('/internal/preview-runner',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
  const callRunner=async(...args)=>jsonOk(await service(await signed(...args)));
- const badRunner=async(pattern,body)=>{const r=await service(body);assert.equal(r.status,400);assert.match((await r.json()).error,pattern)};
- const claimBody=await signed('claim','runner-a',{leaseMs:300000}),first=await jsonOk(await service(claimBody));
+ const badRunner=async(_pattern,body,status=400)=>{const r=await service(body);assert.equal(r.status,status);assert.deepEqual(await r.json(),{error:'request_denied'})};
+ const claimBody=await signed('claim','runner-a',{leaseMs:300000});
+ await badRunner(/denied/,{...claimBody,signature:'0'.repeat(64)});
+ assert.equal((await post('/internal/preview-runner',claimBody)).status,403);
+ await badRunner(/denied/,{...claimBody,claims:{...claimBody.claims,digest:'d'.repeat(64)}});
+ const first=await jsonOk(await service(claimBody));
  await badRunner(/replayed/ ,claimBody);
  assert.equal(first.attempts,1);const f=first.fence;
  const tooLarge='x'.repeat(17000);
- await badRunner(/artifact_budget_exceeded/,await signed('put','runner-a',{text:tooLarge,sha256:hex(tooLarge)},f));
+ await badRunner(/artifact_budget_exceeded/,await signed('put','runner-a',{text:tooLarge,sha256:hex(tooLarge)},f),413);
  assert.equal((await bucket.list()).objects.length,0);
  const sourceRefs=[];
  for(const [name,text] of Object.entries(contents)){const a=await callRunner('put','runner-a',{text,sha256:hex(text)},f);sourceRefs.push({name,...a});}
@@ -127,6 +118,7 @@ test('actual OAuth/Passkey MCP inventory and scoped synthetic V2 D1/R2 runner re
  const preview=await callRunner('put','runner-b',{text:'synthetic preview bytes',sha256:hex('synthetic preview bytes')},f2);
  const qa=await callRunner('put','runner-b',{text:'not a semantic QA result',sha256:hex('not a semantic QA result')},f2);
  await callRunner('checkpoint','runner-b',{stage:'preview-verified',artifacts:[{name:'preview',...preview},{name:'qa',...qa}]},f2);
+ const deniedLegacy=await legacy.callTool({name:'preview.get',arguments:{digest}}).catch(e=>e);assert.ok(deniedLegacy.isError||deniedLegacy instanceof Error);
  const result=await good(client,'preview.get',{digest});assert.equal(result.state,'preview-bytes-verified');assert.equal(result.quality,'not-verified');assert.equal(result.checkpoints.length,3);
  assert.equal((await db.prepare('SELECT count(*) n FROM cloud_preview_object_budget').first()).n,11);
  // Direct local adapter test: grant/token expired/revoked AFTER an internal
