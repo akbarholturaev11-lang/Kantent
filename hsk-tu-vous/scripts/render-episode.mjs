@@ -81,6 +81,8 @@ await assertLessonArtReviewed(episode);
 if(!expert)await assertMeaningVisualsCovered(episode);
 // Live-event motion: from its approved date the event track replaces both gates above.
 await assertLiveEventTrackReady(episode);
+// Owner 2026-12-29: from its date the cartoon look needs this episode's staged story.
+(await import("./studio/production.mjs")).studioStoryPreflight(episode);
 const ctaValidation = expert?null:await requireCurrentCta(episode);
 const voiceProfile = await requireApprovedVoiceProfile(id,{allowPendingSample:!expert});
 if (episode.voiceProvider !== voiceProfile.provider)

@@ -1,0 +1,171 @@
+{
+  "direction": "hsk-ai",
+  "language": "tg",
+  "id": "erhao-men-airport-20270110",
+  "canonicalSource": "e7b2e7a980d1e2d9a157d136a42437014499bc15e278c5a2a659e686b065780d",
+  "scriptHash": "a6262d6982c91b82846dcccffa90e52c195a7db436854f989d41c33ab8886a8d",
+  "set": "stage",
+  "location": "taxi",
+  "cast": ["panda", "rabbit"],
+  "props": {
+    "dead": { "kind": "phone", "off": true },
+    "pass": { "kind": "pass", "text": "2" },
+    "timer": { "kind": "timer", "text": "3 сон" },
+    "g2": { "kind": "tile", "text": "二号门", "sub": "даромадгоҳи 2" },
+    "g3": { "kind": "tile", "text": "三号门", "sub": "даромадгоҳи 3" },
+    "hao": { "kind": "tile", "text": "号", "sub": "рақам" },
+    "two": { "kind": "tile", "text": "二号", "sub": "№ 2" }
+  },
+  "ideas": {
+    "fork": {
+      "cause": "Такси ба чорроҳа расид, телефон хомӯш аст",
+      "action": "Харгӯш мепурсад, ки ба кадом тараф",
+      "effect": "Барои ҷавоб се сония мондааст"
+    },
+    "answer": {
+      "cause": "Дар чипта рақами ду буд",
+      "action": "Панда онро ба ёд оварда, бо овози баланд мегӯяд",
+      "effect": "Ронанда роҳро мефаҳмад"
+    },
+    "rule": {
+      "cause": "Тартиби калимаҳо дигар аст",
+      "action": "Харгӯш 号-ро пас аз рақам нишон медиҳад",
+      "effect": "Панда шакли тайёри 二号-ро мебинад"
+    },
+    "end": {
+      "cause": "Даромадгоҳ маълум шуд",
+      "action": "Ронанда зуд мепечад",
+      "effect": "Панда ба парвоз мерасад"
+    },
+    "open": {
+      "cause": "Дафъаи дигар даромадгоҳ дигар аст",
+      "action": "Панда аз ду ҷавоб интихоб мекунад",
+      "effect": "Ҷавоб ба тамошобин мемонад"
+    }
+  },
+  "shots": [
+    {
+      "cue": "Такси ба",
+      "angle": "wide",
+      "idea": "fork",
+      "does": { "panda": "wait", "rabbit": "drive" }
+    },
+    {
+      "cue": "ронанда",
+      "angle": "close:rabbit",
+      "idea": "fork",
+      "does": { "panda": "wait", "rabbit": "listen" },
+      "occurrence": 1
+    },
+    {
+      "cue": "Ба чап",
+      "angle": "close:rabbit",
+      "idea": "fork",
+      "does": { "panda": "stuck", "rabbit": "ask" },
+      "voice": "rabbit",
+      "say": ["Ба чап? Ба рост?"]
+    },
+    {
+      "cue": "Экрани",
+      "angle": "close:panda",
+      "idea": "fork",
+      "does": { "panda": "hold", "rabbit": "drive" },
+      "props": { "dead": "panda:both" }
+    },
+    {
+      "cue": "се сония",
+      "angle": "wide",
+      "idea": "fork",
+      "does": { "panda": "freeze", "rabbit": "race" },
+      "props": { "dead": "none", "timer": "front" }
+    },
+    {
+      "cue": "Панда рақами",
+      "angle": "close:panda",
+      "idea": "answer",
+      "does": { "panda": "think", "rabbit": "drive" },
+      "voice": "panda",
+      "props": { "timer": "none" },
+      "think": "2"
+    },
+    {
+      "cue": "ба ёд",
+      "angle": "wide",
+      "idea": "answer",
+      "does": { "panda": "show", "rabbit": "drive" },
+      "props": { "pass": "panda" }
+    },
+    {
+      "cue": "бо овози",
+      "angle": "close:panda",
+      "idea": "answer",
+      "does": { "panda": "call", "rabbit": "listen" }
+    },
+    {
+      "cue": "二号门",
+      "occurrence": 1,
+      "angle": "close:panda",
+      "idea": "answer",
+      "does": { "panda": "say", "rabbit": "listen" },
+      "voice": "panda",
+      "say": ["二号门，谢谢！", "Èr hào mén, xièxie!"]
+    },
+    {
+      "cue": "Даромадгоҳи дуюм",
+      "occurrence": 1,
+      "angle": "wide",
+      "idea": "answer",
+      "does": { "panda": "point", "rabbit": "yes" },
+      "props": { "g2": "front" }
+    },
+    {
+      "cue": "Дар Чин",
+      "angle": "wide",
+      "idea": "rule",
+      "does": { "panda": "listen", "rabbit": "point-up" },
+      "props": { "g2": "none", "hao": "front" }
+    },
+    {
+      "cue": "аз рақам",
+      "angle": "wide",
+      "idea": "rule",
+      "does": { "panda": "understand", "rabbit": "yes" },
+      "props": { "hao": "none", "two": "front" }
+    },
+    {
+      "cue": "Ронанда зуд",
+      "angle": "wide",
+      "idea": "end",
+      "does": { "panda": "freeze", "rabbit": "race" },
+      "props": { "two": "none" }
+    },
+    {
+      "cue": "Панда ба",
+      "angle": "wide",
+      "idea": "end",
+      "does": { "panda": "cheer", "rabbit": "yes" }
+    },
+    {
+      "cue": "Ту",
+      "angle": "close:panda",
+      "idea": "open",
+      "does": { "panda": "think", "rabbit": "wait" },
+      "voice": "panda",
+      "think": "3 ?"
+    },
+    {
+      "cue": "三号门",
+      "angle": "wide",
+      "idea": "open",
+      "does": { "panda": "listen", "rabbit": "point-up" },
+      "props": { "g3": "front:left" }
+    },
+    {
+      "cue": "ё 二号门",
+      "angle": "wide",
+      "idea": "open",
+      "does": { "panda": "shrug", "rabbit": "ask" },
+      "props": { "g2": "front:right" }
+    }
+  ]
+}

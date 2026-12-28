@@ -1,0 +1,914 @@
+import { Img, staticFile } from "remotion";
+import { FONT, HANZI_FONT } from "../../live-event/theme";
+import { Bag, Ticket } from "../train/Props";
+import type { PropSpec } from "../Stage";
+
+const ink = "#3a2230",
+  paper = "#fff8e4",
+  teal = "#1c7476",
+  red = "#cf4a34",
+  gold = "#ffc65c";
+const hanzi = (t = "") => (/[㐀-鿿]/u.test(t) ? HANZI_FONT : FONT);
+
+function Lines({
+  rows,
+  x,
+  y,
+  gap,
+  size,
+}: {
+  rows: string[];
+  x: number;
+  y: number;
+  gap: number;
+  size: number;
+}) {
+  return (
+    <>
+      {rows.map((row, i) => (
+        <text
+          key={i}
+          x={x}
+          y={y + i * gap}
+          fontSize={size}
+          fontWeight="760"
+          fontFamily={hanzi(row)}
+          fill={ink}
+        >
+          {row}
+        </text>
+      ))}
+    </>
+  );
+}
+/** Origin is where the paw holds the object or where it stands on the table. */
+export function PropArt({
+  spec,
+  f,
+  age,
+  image,
+  open = 1,
+  held = false,
+}: {
+  spec: PropSpec;
+  f: number;
+  age: number;
+  image: string | null;
+  open?: number;
+  held?: boolean;
+}) {
+  const { kind, text = "", lines = [] } = spec;
+  const outline = {
+    stroke: ink,
+    strokeWidth: 6,
+    strokeLinejoin: "round" as const,
+  };
+  switch (kind) {
+    case "menu":
+    case "book": {
+      const cover = kind === "menu" ? red : teal;
+      if (open < 0.45)
+        return (
+          <g transform="translate(0 -4) rotate(-4)">
+            <rect
+              x="-73"
+              y="-186"
+              width="152"
+              height="194"
+              rx="9"
+              fill={paper}
+              {...outline}
+            />
+            <rect
+              x="-80"
+              y="-194"
+              width="152"
+              height="194"
+              rx="10"
+              fill={cover}
+              {...outline}
+            />
+            <path d="M-58 -190V-5" stroke={ink} strokeWidth="5" opacity=".45" />
+            <rect x="-36" y="-158" width="84" height="58" rx="8" fill={paper} />
+            <text
+              x="6"
+              y="-117"
+              textAnchor="middle"
+              fontSize="38"
+              fontFamily={HANZI_FONT}
+              fontWeight="800"
+              fill={ink}
+            >
+              汉语
+            </text>
+          </g>
+        );
+      return (
+        <g transform="translate(0 -4)">
+          <path
+            d={`M0 6L${-146 * open} -14V-196L0 -172L${146 * open} -196V-14Z`}
+            fill={cover}
+            {...outline}
+          />
+          <path
+            d={`M0 -8L${-132 * open} -27V-182L0 -160L${132 * open} -182V-27Z`}
+            fill={paper}
+          />
+          <path d="M0 -160V-6" stroke="#d9c79d" strokeWidth="5" />
+          {open > 0.6 && (
+            <g opacity={(open - 0.6) * 2.5}>
+              <Lines
+                rows={lines.slice(0, 3)}
+                x={-118}
+                y={-141}
+                gap={36}
+                size={31}
+              />
+              <Lines
+                rows={lines.slice(3, 6)}
+                x={20}
+                y={-141}
+                gap={36}
+                size={31}
+              />
+              {!lines.length &&
+                [-118, 22].map((x) => (
+                  <path
+                    key={x}
+                    d={`M${x} -134h92M${x} -104h74M${x} -74h88`}
+                    stroke="#b59d74"
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                  />
+                ))}
+            </g>
+          )}
+        </g>
+      );
+    }
+    case "cup":
+      return (
+        <g>
+          <ellipse cy="2" rx="62" ry="13" fill="#2a1420" opacity=".34" />
+          <path
+            d="M44 -66q44 -4 40 24q-5 25 -50 20"
+            fill="none"
+            stroke={ink}
+            strokeWidth="20"
+          />
+          <path
+            d="M44 -66q44 -4 40 24q-5 25 -50 20"
+            fill="none"
+            stroke={paper}
+            strokeWidth="10"
+          />
+          <path
+            d="M-54 -84H54Q54 0 0 0Q-54 0 -54 -84Z"
+            fill={paper}
+            {...outline}
+          />
+          <path
+            d="M-51 -52Q0 -36 51 -52"
+            stroke={teal}
+            strokeWidth="9"
+            fill="none"
+          />
+          <ellipse cy="-84" rx="54" ry="13" fill="#a4562f" {...outline} />
+          {(held ? [] : [-15, 13]).map((x, i) => (
+            <path
+              key={x}
+              d={`M${x} -106q${13 * Math.sin(f / 7 + i)} -18 0 -36t4 -30`}
+              fill="none"
+              stroke="#fff"
+              strokeWidth="7"
+              strokeLinecap="round"
+              opacity=".6"
+            />
+          ))}
+        </g>
+      );
+    case "teapot":
+      return (
+        <g transform="translate(0 -4)">
+          <path
+            d="M70 -72Q124 -76 128 -128"
+            stroke={ink}
+            strokeWidth="32"
+            fill="none"
+            strokeLinecap="round"
+          />
+          <path
+            d="M70 -72Q124 -76 128 -128"
+            stroke="#c65a35"
+            strokeWidth="20"
+            fill="none"
+            strokeLinecap="round"
+          />
+          <path
+            d="M-74 -100Q-140 -104 -128 -56Q-120 -24 -72 -34"
+            fill="none"
+            stroke={ink}
+            strokeWidth="21"
+          />
+          <path
+            d="M-74 -100Q-140 -104 -128 -56Q-120 -24 -72 -34"
+            fill="none"
+            stroke="#c65a35"
+            strokeWidth="10"
+          />
+          <ellipse cy="-64" rx="90" ry="66" fill="#d96a3f" {...outline} />
+          <path
+            d="M-62 -93Q-30 -120 24 -117"
+            stroke="#ffb27c"
+            strokeWidth="11"
+            fill="none"
+            strokeLinecap="round"
+          />
+          <ellipse cy="-123" rx="42" ry="13" fill="#b84c2e" {...outline} />
+          <circle cy="-143" r="12" fill={gold} {...outline} />
+        </g>
+      );
+    case "glass":
+      return (
+        <g>
+          <path
+            d="M-46 -128H46L35 0H-35Z"
+            fill="#e8fbff"
+            fillOpacity=".78"
+            {...outline}
+            strokeWidth={5}
+          />
+          <path d="M-41 -88H41L33 -6H-33Z" fill="#7fd0ee" opacity=".86" />
+          <path
+            d="M-27 -110L-20 -22"
+            stroke="#fff"
+            strokeWidth="8"
+            strokeLinecap="round"
+            opacity=".8"
+          />
+        </g>
+      );
+    case "bill":
+      return (
+        <g transform="translate(0 -4) rotate(-3)">
+          <path
+            d="M-74 0V-206L-56 -194L-37 -206L-18 -194L0 -206L18 -194L37 -206L56 -194L74 -206V0L56 -11L37 0L18 -11L0 0L-18 -11L-37 0L-56 -11Z"
+            fill={paper}
+            {...outline}
+          />
+          <text
+            y="-146"
+            textAnchor="middle"
+            fontSize={text.length > 5 ? 29 : 37}
+            fontWeight="850"
+            fontFamily={hanzi(text)}
+            fill={red}
+          >
+            {text}
+          </text>
+          <path
+            d="M-50 -120H50M-50 -96H20M-50 -72H42"
+            stroke="#b59d74"
+            strokeWidth="7"
+            strokeLinecap="round"
+          />
+          <path
+            d="M-50 -41H50"
+            stroke={ink}
+            strokeWidth="8"
+            strokeLinecap="round"
+          />
+        </g>
+      );
+    case "coins":
+      return (
+        <g>
+          {[0, 1, 2].map((i) => (
+            <g
+              key={i}
+              transform={`translate(${(i - 1) * 47} ${-34 - (i === 1 ? 44 : 0) - 26 * Math.abs(Math.sin(f / 5 + i)) * Math.max(0, 1 - age / 26)})`}
+            >
+              <circle r="38" fill={gold} {...outline} />
+              <circle r="27" fill="none" stroke="#c47f26" strokeWidth="4" />
+              <text
+                y="15"
+                textAnchor="middle"
+                fontSize="42"
+                fontWeight="850"
+                fill="#8a4d12"
+              >
+                ¥
+              </text>
+            </g>
+          ))}
+        </g>
+      );
+    case "card": {
+      const w = Math.max(150, text.length * 27 + 56);
+      return (
+        <g transform="translate(0 -72)">
+          <rect
+            x={-w / 2 + 5}
+            y="-41"
+            width={w}
+            height="98"
+            rx="20"
+            fill="#1d1020"
+            opacity=".25"
+          />
+          <rect
+            x={-w / 2}
+            y="-50"
+            width={w}
+            height="98"
+            rx="20"
+            fill={paper}
+            {...outline}
+          />
+          <rect
+            x={-w / 2 + 9}
+            y="-41"
+            width="13"
+            height="80"
+            rx="6"
+            fill={gold}
+          />
+          <text
+            x="6"
+            y="16"
+            textAnchor="middle"
+            fontSize="46"
+            fontWeight="820"
+            fontFamily={hanzi(text)}
+            fill={ink}
+          >
+            {text}
+          </text>
+        </g>
+      );
+    }
+    case "phone":
+      if (spec.capture)
+        return (
+          <g>
+            <rect
+              x="-79"
+              y="-322"
+              width="158"
+              height="322"
+              rx="25"
+              fill="#20263a"
+              {...outline}
+              strokeWidth={4}
+            />
+            <clipPath id="screen">
+              <rect x="-70" y="-313" width="140" height="304" rx="17" />
+            </clipPath>
+            <image
+              href={staticFile(spec.capture)}
+              x="-70"
+              y="-313"
+              width="140"
+              height="304"
+              preserveAspectRatio="xMidYMin slice"
+              clipPath="url(#screen)"
+            />
+          </g>
+        );
+      return (
+        <g transform="translate(0 4) rotate(4)">
+          <rect
+            x="-66"
+            y="-232"
+            width="132"
+            height="232"
+            rx="25"
+            fill="#22283b"
+            {...outline}
+          />
+          <rect
+            x="-54"
+            y="-218"
+            width="108"
+            height="202"
+            rx="14"
+            fill={spec.off ? "#0d1019" : "#d9f1ef"}
+          />
+          {spec.off ? (
+            <g
+              transform="translate(0 -118)"
+              opacity={0.6 + 0.4 * Math.sin(f * 0.4)}
+            >
+              <rect
+                x="-31"
+                y="-16"
+                width="57"
+                height="32"
+                rx="7"
+                fill="none"
+                stroke="#ff6a55"
+                strokeWidth="6"
+              />
+              <rect x="29" y="-7" width="7" height="14" rx="3" fill="#ff6a55" />
+              <rect
+                x="-24"
+                y="-9"
+                width="9"
+                height="18"
+                rx="2"
+                fill="#ff6a55"
+              />
+            </g>
+          ) : (
+            <text
+              y="-102"
+              textAnchor="middle"
+              fontSize={text.length > 3 ? 29 : 50}
+              fontWeight="850"
+              fontFamily={hanzi(text)}
+              fill={/%/.test(text) ? red : ink}
+            >
+              {text}
+            </text>
+          )}
+        </g>
+      );
+    case "pass":
+      return (
+        <g transform="translate(0 -6) rotate(-7)">
+          <rect
+            x="-128"
+            y="-136"
+            width="256"
+            height="138"
+            rx="17"
+            fill={paper}
+            {...outline}
+          />
+          <path
+            d="M-125 -98V-119Q-125 -133 -111 -133H111Q125 -133 125 -119V-98Z"
+            fill="#2c6f9e"
+          />
+          <path
+            d="M58 -98V0"
+            stroke="#b59d74"
+            strokeWidth="5"
+            strokeDasharray="9 8"
+          />
+          <path
+            d="M-98 -44L-22 -66L-44 -91H-31L6 -73L33 -80Q47 -81 46 -71Q43 -64 32 -61L8 -54L-5 -22H-17L-19 -48L-88 -31Z"
+            fill="#2c6f9e"
+          />
+          <text
+            x="91"
+            y="-36"
+            textAnchor="middle"
+            fontSize="33"
+            fontWeight="850"
+            fontFamily={FONT}
+            fill={ink}
+          >
+            {text}
+          </text>
+        </g>
+      );
+    case "timer": {
+      const turn = (age / 30) * 6;
+      return (
+        <g transform="translate(0 -112)">
+          <path
+            d="M-62 -88L-96 -118M62 -88L96 -118"
+            stroke={ink}
+            strokeWidth="25"
+            strokeLinecap="round"
+          />
+          <circle r="108" fill={red} {...outline} strokeWidth={8} />
+          <circle r="84" fill={paper} stroke={ink} strokeWidth="5" />
+          {Array.from({ length: 12 }, (_, i) => (
+            <path
+              key={i}
+              transform={`rotate(${i * 30})`}
+              d={`M0 -76V${i % 3 ? -68 : -60}`}
+              stroke={ink}
+              strokeWidth="6"
+              strokeLinecap="round"
+            />
+          ))}
+          <path d="M0 0V-84A84 84 0 0 1 42 -72.7Z" fill={gold} opacity=".9" />
+          <text
+            y="54"
+            textAnchor="middle"
+            fontSize="34"
+            fontWeight="850"
+            fontFamily={FONT}
+            fill={ink}
+          >
+            {text}
+          </text>
+          <path
+            d="M0 0V-58"
+            transform={`rotate(${turn})`}
+            stroke={ink}
+            strokeWidth="9"
+            strokeLinecap="round"
+          />
+          <circle r="9" fill={ink} />
+        </g>
+      );
+    }
+    case "pencil":
+      return (
+        <g transform="rotate(24)">
+          <path
+            d="M-14 -34V-168H14V-34L0 0Z"
+            fill={gold}
+            {...outline}
+            strokeWidth={5}
+          />
+          <path d="M-13 -34H13L0 0Z" fill="#fbe0b6" />
+          <path d="M-5 -13H5L0 0Z" fill={ink} />
+          <rect
+            x="-15"
+            y="-190"
+            width="30"
+            height="24"
+            rx="6"
+            fill={red}
+            {...outline}
+            strokeWidth={5}
+          />
+        </g>
+      );
+    case "notebook":
+      return (
+        <g>
+          <path d="M-206 14L-168 -98H168L206 14Z" fill={paper} {...outline} />
+          <path
+            d="M-60 -98L-74 14M60 -98L74 14M-186 -44H186"
+            stroke="#78b2c4"
+            strokeWidth="4"
+          />
+          <path d="M0 -98V14" stroke="#d6c69d" strokeWidth="7" />
+          {lines[0] && (
+            <text
+              x="0"
+              y="-16"
+              textAnchor="middle"
+              fontSize="52"
+              fontFamily={HANZI_FONT}
+              fontWeight="700"
+              fill={ink}
+            >
+              {lines[0]}
+            </text>
+          )}
+        </g>
+      );
+    case "tile": {
+      const wide = Math.max(
+        168,
+        [...text].length * 82 + 56,
+        [...(spec.sub ?? "")].length * 19 + 44,
+      );
+      return (
+        <g transform="translate(0 -4)">
+          <rect
+            x={-wide / 2 + 5}
+            y="-172"
+            width={wide}
+            height="176"
+            rx="26"
+            fill="#1d1020"
+            opacity=".28"
+          />
+          <rect
+            x={-wide / 2}
+            y="-180"
+            width={wide}
+            height="176"
+            rx="26"
+            fill={paper}
+            {...outline}
+          />
+          <text
+            y={spec.sub ? -79 : -62}
+            textAnchor="middle"
+            fontSize="80"
+            fontWeight="820"
+            fontFamily={HANZI_FONT}
+            fill={ink}
+          >
+            {text}
+          </text>
+          {spec.sub && (
+            <text
+              y="-29"
+              textAnchor="middle"
+              fontSize="33"
+              fontWeight="780"
+              fontFamily={FONT}
+              fill={red}
+            >
+              {spec.sub}
+            </text>
+          )}
+        </g>
+      );
+    }
+    case "tone": {
+      const line = {
+        1: "M-62 -48H62",
+        2: "M-62 -30L62 -66",
+        3: "M-62 -52Q-14 -14 4 -18Q24 -22 62 -68",
+        4: "M-62 -68L62 -28",
+      }[spec.contour ?? 1];
+      const drawn = Math.min(1, Math.max(0, (age - 6) / 22));
+      return (
+        <g transform="translate(0 -4)">
+          <rect
+            x="-95"
+            y="-232"
+            width="200"
+            height="240"
+            rx="28"
+            fill="#1d1020"
+            opacity=".28"
+          />
+          <rect
+            x="-100"
+            y="-240"
+            width="200"
+            height="240"
+            rx="28"
+            fill={paper}
+            {...outline}
+          />
+          <text
+            y="-132"
+            textAnchor="middle"
+            fontSize="92"
+            fontWeight="820"
+            fontFamily={HANZI_FONT}
+            fill={ink}
+          >
+            {text}
+          </text>
+          {spec.sub && (
+            <text
+              y="-90"
+              textAnchor="middle"
+              fontSize="33"
+              fontWeight="780"
+              fontFamily={FONT}
+              fill={red}
+            >
+              {spec.sub}
+            </text>
+          )}
+          <path
+            d={line}
+            fill="none"
+            stroke="#e8d9b4"
+            strokeWidth="13"
+            strokeLinecap="round"
+          />
+          <path
+            d={line}
+            pathLength={1}
+            strokeDasharray="1"
+            strokeDashoffset={1 - drawn}
+            fill="none"
+            stroke={spec.contour === 1 ? teal : red}
+            strokeWidth="13"
+            strokeLinecap="round"
+          />
+        </g>
+      );
+    }
+    case "laptop":
+      return (
+        <g>
+          <ellipse cy="4" rx="150" ry="13" fill="#2a1420" opacity=".34" />
+          <path
+            d="M-116 -172Q-116 -186 -102 -186H102Q116 -186 116 -172V-26H-116Z"
+            fill="#3b4560"
+            {...outline}
+          />
+          <rect
+            x="-101"
+            y="-171"
+            width="202"
+            height="133"
+            rx="7"
+            fill="#d9f1ef"
+          />
+          <rect x="-101" y="-171" width="202" height="21" rx="7" fill={teal} />
+          <path
+            d="M-82 -128H-6M-82 -104H34M-82 -80H12"
+            stroke="#7fb3b2"
+            strokeWidth="9"
+            strokeLinecap="round"
+          />
+          <circle
+            cx="62"
+            cy="-100"
+            r="24"
+            fill={gold}
+            opacity={0.75 + 0.25 * Math.sin(f * 0.14)}
+          />
+          <path
+            d="M-142 -26H142L156 -4Q157 4 146 4H-146Q-157 4 -156 -4Z"
+            fill="#6b7694"
+            {...outline}
+          />
+        </g>
+      );
+    case "film": {
+      const clap = -17 * Math.max(0, 1 - Math.min(1, age / 9));
+      return (
+        <g>
+          <ellipse cy="2" rx="96" ry="11" fill="#2a1420" opacity=".34" />
+          <rect
+            x="-94"
+            y="-118"
+            width="188"
+            height="118"
+            rx="11"
+            fill="#2b3146"
+            {...outline}
+          />
+          <path
+            d="M-66 -72H66M-66 -44H18"
+            stroke="#aeb7d0"
+            strokeWidth="8"
+            strokeLinecap="round"
+          />
+          <g transform={`rotate(${clap} -94 -122)`}>
+            <rect
+              x="-96"
+              y="-158"
+              width="192"
+              height="37"
+              rx="8"
+              fill={paper}
+              {...outline}
+            />
+            <path
+              d="M-72 -155L-92 -125M-32 -155L-56 -124M8 -155L-16 -124M48 -155L24 -124M86 -153L64 -124"
+              stroke={ink}
+              strokeWidth="17"
+            />
+          </g>
+          <path d="M34 -56L64 -39L34 -22Z" fill={gold} />
+        </g>
+      );
+    }
+    case "bolt":
+      return (
+        <g transform={`scale(${1 + 0.035 * Math.sin(f * 0.3)})`}>
+          <path
+            d="M22 -214L-74 -96H-14L-38 0L74 -132H8L52 -214Z"
+            fill={gold}
+            {...outline}
+          />
+          <path
+            d="M14 -196L-40 -120"
+            stroke="#fff3c6"
+            strokeWidth="10"
+            strokeLinecap="round"
+          />
+        </g>
+      );
+    case "brain":
+      return (
+        <g transform="translate(0 -6)">
+          <path
+            d="M-6 -176Q-44 -198 -72 -168Q-112 -164 -108 -122Q-132 -92 -104 -62Q-104 -24 -62 -20Q-34 4 -6 -18Z"
+            fill="#f29aa6"
+            {...outline}
+          />
+          <path
+            d="M6 -176Q44 -198 72 -168Q112 -164 108 -122Q132 -92 104 -62Q104 -24 62 -20Q34 4 6 -18Z"
+            fill="#f7b0b8"
+            {...outline}
+          />
+          <path
+            d="M-34 -150Q-62 -140 -52 -114M-88 -108Q-60 -104 -62 -78M-34 -52Q-58 -62 -78 -48M36 -150Q62 -138 50 -112M88 -106Q60 -102 64 -76M34 -52Q56 -64 78 -48"
+            stroke="#b9576b"
+            strokeWidth="8"
+            fill="none"
+            strokeLinecap="round"
+          />
+        </g>
+      );
+    case "horse": {
+      const nod = 4 * Math.sin(f * 0.16),
+        tail = 9 * Math.sin(f * 0.21);
+      return (
+        <g>
+          <ellipse
+            cx="14"
+            cy="2"
+            rx="128"
+            ry="14"
+            fill="#2a1420"
+            opacity=".34"
+          />
+          <g transform={`rotate(${tail} 112 -148)`}>
+            <path
+              d="M108 -152Q158 -146 146 -62Q128 -84 118 -112Z"
+              fill="#4b5373"
+              {...outline}
+            />
+          </g>
+          {[-52, -18, 58, 92].map((x, i) => (
+            <path
+              key={x}
+              d={`M${x} -92V-10`}
+              stroke={i % 2 ? "#efe6d8" : "#cfc3b2"}
+              strokeWidth="25"
+              strokeLinecap="round"
+            />
+          ))}
+          {[-52, -18, 58, 92].map((x) => (
+            <path
+              key={x}
+              d={`M${x - 13} -7H${x + 13}`}
+              stroke={ink}
+              strokeWidth="13"
+              strokeLinecap="round"
+            />
+          ))}
+          <path
+            d="M-78 -132Q-70 -184 14 -178Q118 -186 120 -128Q118 -78 20 -78Q-70 -78 -78 -132Z"
+            fill="#efe6d8"
+            {...outline}
+          />
+          <g transform={`rotate(${nod} -48 -150)`}>
+            <path
+              d="M-30 -122Q-46 -170 -58 -196Q-66 -232 -100 -244L-104 -268L-84 -254Q-34 -256 -14 -190L18 -152Z"
+              fill="#efe6d8"
+              {...outline}
+            />
+            <path
+              d="M-84 -256Q-18 -266 6 -190L22 -158L-6 -164Q-26 -224 -72 -236Z"
+              fill="#4b5373"
+              {...outline}
+            />
+            <path
+              d="M-62 -236Q-108 -250 -142 -206Q-154 -182 -132 -172Q-104 -166 -88 -184Q-62 -190 -56 -204Z"
+              fill="#dccdb9"
+              {...outline}
+            />
+            <circle cx="-88" cy="-218" r="8" fill={ink} />
+            <circle cx="-133" cy="-190" r="5" fill={ink} />
+            <path
+              d="M-128 -178Q-114 -172 -104 -180"
+              stroke={ink}
+              strokeWidth="5"
+              fill="none"
+              strokeLinecap="round"
+            />
+          </g>
+        </g>
+      );
+    }
+    case "bowl":
+      return (
+        <g>
+          <path
+            d="M-88 -76H88Q80 0 0 0Q-80 0 -88 -76Z"
+            fill={red}
+            {...outline}
+          />
+          <ellipse cy="-76" rx="88" ry="21" fill="#f2cd86" {...outline} />
+          <path
+            d="M-54 -78q14 -12 27 0t27 0t27 0t27 0"
+            stroke="#c98a3c"
+            strokeWidth="6"
+            fill="none"
+          />
+        </g>
+      );
+    case "bag":
+      return <Bag at={[0, -160]} />;
+    case "ticket":
+      return <Ticket at={[0, 0]} front no={text} angle={-8} />;
+    case "product":
+      return image ? (
+        <foreignObject x="-215" y="-430" width="430" height="430">
+          <Img
+            src={staticFile(image)}
+            style={{
+              width: 430,
+              height: 430,
+              borderRadius: 30,
+              border: "7px solid " + paper,
+            }}
+          />
+        </foreignObject>
+      ) : null;
+    default:
+      return null;
+  }
+}

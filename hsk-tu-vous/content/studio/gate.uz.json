@@ -1,0 +1,173 @@
+{
+  "direction": "hsk-ai",
+  "language": "uz",
+  "id": "erhao-men-airport-20270110",
+  "canonicalSource": "9f1dc4365458e1607471e144185d27c117b58e105703a67141f7327206fc4978",
+  "scriptHash": "2c97a5eeb1d0ebda5d782cb634d649f4d8aa0c61364f1fe68737448b290c707d",
+  "set": "stage",
+  "location": "taxi",
+  "cast": ["panda", "monkey"],
+  "props": {
+    "dead": { "kind": "phone", "off": true },
+    "pass": { "kind": "pass", "text": "2" },
+    "timer": { "kind": "timer", "text": "3 son" },
+    "g2": { "kind": "tile", "text": "二号门", "sub": "2-kirish" },
+    "g3": { "kind": "tile", "text": "三号门", "sub": "3-kirish" },
+    "hao": { "kind": "tile", "text": "号", "sub": "raqam" },
+    "two": { "kind": "tile", "text": "二号", "sub": "№ 2" }
+  },
+  "ideas": {
+    "fork": {
+      "cause": "Taksi chorrahada, Pandaning telefoni o‘chgan",
+      "action": "Haydovchi chapmi yoki o‘ngmi deb shoshiradi",
+      "effect": "Javobga uch soniya qoladi"
+    },
+    "answer": {
+      "cause": "Chiptada ikki raqami bor edi",
+      "action": "Panda uni eslab, baland aytadi",
+      "effect": "Haydovchi qaysi kirishni tushunadi"
+    },
+    "rule": {
+      "cause": "So‘z tartibi boshqacha",
+      "action": "Haydovchi 号 raqamdan keyin turishini ko‘rsatadi",
+      "effect": "Panda tayyor 二号 shaklini ko‘radi"
+    },
+    "end": {
+      "cause": "Kirish topildi",
+      "action": "Taksi keskin buriladi",
+      "effect": "Panda reysiga ulguradi"
+    },
+    "open": {
+      "cause": "Keyingi safar kirish boshqa",
+      "action": "Panda ikki javobdan birini tanlaydi",
+      "effect": "Javob tomoshabinga qoladi"
+    }
+  },
+  "shots": [
+    {
+      "cue": "Taksi",
+      "angle": "wide",
+      "idea": "fork",
+      "does": { "panda": "wait", "monkey": "race" }
+    },
+    {
+      "cue": "haydovchi",
+      "occurrence": 1,
+      "angle": "close:monkey",
+      "idea": "fork",
+      "does": { "panda": "freeze", "monkey": "demand" }
+    },
+    {
+      "cue": "Chapgami",
+      "angle": "close:monkey",
+      "idea": "fork",
+      "does": { "panda": "stuck", "monkey": "ask" },
+      "voice": "monkey",
+      "say": ["Chapgami? O‘nggami?"]
+    },
+    {
+      "cue": "Pandaning",
+      "angle": "close:panda",
+      "idea": "fork",
+      "does": { "panda": "hold", "monkey": "wait" },
+      "props": { "dead": "panda:both" }
+    },
+    {
+      "cue": "burilishgacha",
+      "angle": "wide",
+      "idea": "fork",
+      "does": { "panda": "freeze", "monkey": "race" },
+      "props": { "dead": "none", "timer": "front" }
+    },
+    {
+      "cue": "Panda chiptadagi",
+      "angle": "close:panda",
+      "idea": "answer",
+      "does": { "panda": "think", "monkey": "drive" },
+      "voice": "panda",
+      "props": { "timer": "none" },
+      "think": "2"
+    },
+    {
+      "cue": "raqamini",
+      "angle": "wide",
+      "idea": "answer",
+      "does": { "panda": "show", "monkey": "drive" },
+      "props": { "pass": "panda" }
+    },
+    {
+      "cue": "baland",
+      "angle": "close:panda",
+      "idea": "answer",
+      "does": { "panda": "call", "monkey": "listen" }
+    },
+    {
+      "cue": "二号门",
+      "occurrence": 1,
+      "angle": "close:panda",
+      "idea": "answer",
+      "does": { "panda": "say", "monkey": "listen" },
+      "voice": "panda",
+      "say": ["二号门，谢谢！", "Èr hào mén, xièxie!"]
+    },
+    {
+      "cue": "Ikkinchi",
+      "occurrence": 1,
+      "angle": "wide",
+      "idea": "answer",
+      "does": { "panda": "point", "monkey": "yes" },
+      "props": { "g2": "front" }
+    },
+    {
+      "cue": "Xitoyda",
+      "angle": "wide",
+      "idea": "rule",
+      "does": { "panda": "listen", "monkey": "point-up" },
+      "props": { "g2": "none", "hao": "front" }
+    },
+    {
+      "cue": "号",
+      "angle": "wide",
+      "idea": "rule",
+      "does": { "panda": "understand", "monkey": "yes" },
+      "props": { "hao": "none", "two": "front" }
+    },
+    {
+      "cue": "Haydovchi",
+      "occurrence": 2,
+      "angle": "wide",
+      "idea": "end",
+      "does": { "panda": "freeze", "monkey": "race" },
+      "props": { "two": "none" }
+    },
+    {
+      "cue": "Panda reysiga",
+      "angle": "wide",
+      "idea": "end",
+      "does": { "panda": "cheer", "monkey": "yes" }
+    },
+    {
+      "cue": "Uchinchi",
+      "angle": "close:panda",
+      "idea": "open",
+      "does": { "panda": "think", "monkey": "wait" },
+      "voice": "panda",
+      "think": "3 ?"
+    },
+    {
+      "cue": "三号门",
+      "angle": "wide",
+      "idea": "open",
+      "does": { "panda": "listen", "monkey": "point-up" },
+      "props": { "g3": "front:left" }
+    },
+    {
+      "cue": "yoki",
+      "occurrence": 2,
+      "angle": "wide",
+      "idea": "open",
+      "does": { "panda": "shrug", "monkey": "ask" },
+      "props": { "g2": "front:right" }
+    }
+  ]
+}

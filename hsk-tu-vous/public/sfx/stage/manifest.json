@@ -1,0 +1,15 @@
+{
+  "$comment": "Original effects from scripts/build-stage-sfx.mjs (no third-party audio). Rebuild: node scripts/build-stage-sfx.mjs",
+  "files": {
+    "step-a.wav": "d3aa49641b43d67c1edcfb30355dfa86a72fd055d349cc4ff70fdec94e90b600",
+    "step-b.wav": "9c6e0f8c5a3978d0b85c365e20d142fc9c035eef8eb8bd2bfd5178d7ce976b37",
+    "paper-draw.wav": "f16b9b71152c864cf7b6654a447f5619c20e24e28e2680aeddf3bddfae788002",
+    "paper-wave.wav": "0f39c589ca87330af6a9e04e3db2dc9645a3c27b2fb5694dd8b96c4fa1bb06c9",
+    "bag.wav": "dee22e052312e44cfb69078634756509589736d8fa2157039427d3ebfaaf437e",
+    "door.wav": "fc910755f586d7a349f8d1c39978edf7d1d5584a431229c18d385b792599159d",
+    "cushion.wav": "93b0f36fd018a88ca87dfdc661ccbe1ff27e8fe0d32ba4af46c85eab0166ab34",
+    "engine.wav": "ffd881e0e08158dff442ff2ce903486874e796b9b3af9dbdfe3fbb1bde0fb54c",
+    "room.wav": "21f2023aa55a5a36d6a8d259de1958cb1170cd9ca2ff420138ab28e3cf7d9951",
+    "rolling.wav": "76849c7f94ce4b2073248fcddca5240fccb464f5fb3724558b42c1803ce4759e"
+  }
+}

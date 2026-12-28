@@ -1,0 +1,166 @@
+{
+  "direction": "hsk-ai",
+  "language": "uz",
+  "id": "qu-jichang-taxi-20270109",
+  "canonicalSource": "ef9b732215a6579fc81da36895ba6c1922a605e68a2c197189a042788dc1e8ba",
+  "scriptHash": "0eddd551d1a202c5e1f72b3479b65db2e6424c848c9832e1d5200229981fb3d0",
+  "set": "stage",
+  "location": "taxi",
+  "cast": ["panda", "monkey"],
+  "props": {
+    "pass": { "kind": "pass", "text": "CZ" },
+    "timer": { "kind": "timer", "text": "40" },
+    "phone": { "kind": "phone", "text": "1%" },
+    "dead": { "kind": "phone", "off": true }
+  },
+  "ideas": {
+    "rush": {
+      "cause": "Parvozga qirq daqiqa qoldi",
+      "action": "Panda taksiga otilib kirib, manzilni aytadi",
+      "effect": "Haydovchi gazni bosadi"
+    },
+    "gate": {
+      "cause": "Haydovchi qaysi kirish kerakligini bilmaydi",
+      "action": "Panda tomonga o‘girilib raqamni so‘raydi",
+      "effect": "Panda yelka qisadi: raqam kerak"
+    },
+    "phone": {
+      "cause": "Raqam telefondagi chiptada yozilgan",
+      "action": "Panda telefonini ochadi",
+      "effect": "Quvvat tugab, ekran o‘chadi"
+    },
+    "open": {
+      "cause": "Chorraha yaqin, javob yo‘q",
+      "action": "Haydovchi Pandaga qarab turibdi",
+      "effect": "Savol keyingi qismga ochiq qoladi"
+    }
+  },
+  "shots": [
+    {
+      "cue": "Panda chipta",
+      "angle": "wide",
+      "idea": "rush",
+      "does": { "panda": "enter", "monkey": "wait" },
+      "props": { "pass": "panda" }
+    },
+    {
+      "cue": "parvozgacha",
+      "angle": "close:panda",
+      "idea": "rush",
+      "does": { "panda": "freeze", "monkey": "rest" }
+    },
+    {
+      "cue": "qirq",
+      "angle": "wide",
+      "idea": "rush",
+      "does": { "panda": "stuck", "monkey": "listen" },
+      "props": { "timer": "front" }
+    },
+    {
+      "cue": "haydovchiga aytdi",
+      "angle": "close:panda",
+      "idea": "rush",
+      "does": { "panda": "call", "monkey": "listen" },
+      "props": { "timer": "none" }
+    },
+    {
+      "cue": "去机场",
+      "occurrence": 1,
+      "angle": "close:panda",
+      "idea": "rush",
+      "does": { "panda": "say", "monkey": "listen" },
+      "voice": "panda",
+      "say": ["去机场！", "Qù jīchǎng!"]
+    },
+    {
+      "cue": "Aeroportga",
+      "angle": "wide",
+      "idea": "rush",
+      "does": { "panda": "point", "monkey": "yes" }
+    },
+    {
+      "cue": "Haydovchi gazni",
+      "angle": "close:monkey",
+      "idea": "gate",
+      "does": { "panda": "freeze", "monkey": "race" }
+    },
+    {
+      "cue": "几号门",
+      "angle": "close:monkey",
+      "idea": "gate",
+      "does": { "panda": "wait", "monkey": "ask" },
+      "voice": "monkey",
+      "say": ["几号门？", "Jǐ hào mén?"]
+    },
+    {
+      "cue": "Nechanchi",
+      "angle": "wide",
+      "idea": "gate",
+      "does": { "panda": "shrug", "monkey": "ask" }
+    },
+    {
+      "cue": "去机场",
+      "occurrence": 2,
+      "angle": "close:panda",
+      "idea": "gate",
+      "does": { "panda": "understand", "monkey": "drive" },
+      "voice": "panda",
+      "say": ["去机场", "Qù jīchǎng"]
+    },
+    {
+      "cue": "darhol",
+      "angle": "wide",
+      "idea": "gate",
+      "does": { "panda": "yes", "monkey": "race" }
+    },
+    {
+      "cue": "lekin eshik",
+      "angle": "close:monkey",
+      "idea": "gate",
+      "does": { "panda": "wait", "monkey": "shrug" },
+      "voice": "monkey",
+      "think": "№ ?"
+    },
+    {
+      "cue": "Panda chiptani",
+      "angle": "close:panda",
+      "idea": "phone",
+      "does": { "panda": "read", "monkey": "drive" }
+    },
+    {
+      "cue": "telefonini",
+      "angle": "wide",
+      "idea": "phone",
+      "does": { "panda": "hold", "monkey": "drive" },
+      "props": { "pass": "none", "phone": "panda:both" }
+    },
+    {
+      "cue": "quvvati",
+      "angle": "prop:phone",
+      "idea": "phone",
+      "does": { "panda": "hold", "monkey": "drive" }
+    },
+    {
+      "cue": "ekran",
+      "angle": "prop:dead",
+      "idea": "phone",
+      "does": { "panda": "hold", "monkey": "drive" },
+      "props": { "phone": "none", "dead": "panda:both" }
+    },
+    {
+      "cue": "U chorrahada",
+      "angle": "wide",
+      "idea": "open",
+      "does": { "panda": "stuck", "monkey": "ask" },
+      "props": { "dead": "panda" }
+    },
+    {
+      "cue": "nima deydi",
+      "angle": "close:panda",
+      "idea": "open",
+      "does": { "panda": "stuck", "monkey": "wait" },
+      "voice": "panda",
+      "think": "?"
+    }
+  ]
+}

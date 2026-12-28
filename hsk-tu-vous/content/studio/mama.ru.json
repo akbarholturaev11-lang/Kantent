@@ -1,0 +1,175 @@
+{
+  "direction": "hsk-ai",
+  "language": "ru",
+  "id": "ma-vs-mama-tones-20270104",
+  "canonicalSource": "672c2e517a1d69336518d46f0be4969d9f9c8804b4ccfd15c22110ebba9af75a",
+  "scriptHash": "2551326e23ab91638db9c1c93b8daa1af72dbd0b9ef7768c94cf901b4f6d0652",
+  "set": "stage",
+  "location": "street",
+  "cast": ["panda", "monkey", "rabbit"],
+  "props": {
+    "m1": { "kind": "tone", "text": "妈", "sub": "мама", "contour": 1 },
+    "m3": { "kind": "tone", "text": "马", "sub": "лошадь", "contour": 3 },
+    "horse": { "kind": "horse" },
+    "hsk": { "kind": "card", "text": "HSK" },
+    "app": { "kind": "phone", "text": "HSK AI" }
+  },
+  "ideas": {
+    "mistake": {
+      "cause": "Панда видит маму на улице",
+      "action": "Кричит третьим тоном вместо первого",
+      "effect": "Прохожие видят лошадь и смеются"
+    },
+    "why": {
+      "cause": "Слог один, а тон другой",
+      "action": "Панда сравнивает две карточки",
+      "effect": "Видно, что от линии тона зависит смысл"
+    },
+    "check": {
+      "cause": "Мама снова у входа",
+      "action": "Панда выбирает между двумя тонами",
+      "effect": "Зовёт ровным тоном, и друзья рады"
+    },
+    "close": {
+      "cause": "Зрителю нужна ссылка",
+      "action": "Панда показывает слово для комментария",
+      "effect": "На телефоне открывается HSK AI",
+      "cta": true
+    }
+  },
+  "shots": [
+    {
+      "cue": "Панда позвал",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "panda": "call", "monkey": "wait", "rabbit": "wait" },
+      "voice": "panda",
+      "say": ["马！", "Mǎ!"]
+    },
+    {
+      "cue": "а все",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "panda": "freeze", "monkey": "laugh", "rabbit": "laugh" },
+      "props": { "horse": "table:left" }
+    },
+    {
+      "cue": "Вместо",
+      "angle": "wide",
+      "idea": "why",
+      "does": { "panda": "think", "monkey": "rest", "rabbit": "rest" },
+      "props": { "horse": "none", "m1": "front" }
+    },
+    {
+      "cue": "он сказал",
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "panda": "stuck", "monkey": "listen", "rabbit": "listen" },
+      "props": { "m1": "none", "m3": "front" }
+    },
+    {
+      "cue": "лошадь",
+      "occurrence": 1,
+      "angle": "wide",
+      "idea": "mistake",
+      "does": { "panda": "shrug", "monkey": "laugh", "rabbit": "laugh" },
+      "props": { "m3": "none", "horse": "table:mid" }
+    },
+    {
+      "cue": "В китайском",
+      "angle": "wide",
+      "idea": "why",
+      "does": { "panda": "listen", "monkey": "point-up", "rabbit": "listen" },
+      "props": { "horse": "none", "m1": "front:left", "m3": "front:right" }
+    },
+    {
+      "cue": "Ровный",
+      "angle": "wide",
+      "idea": "why",
+      "does": { "panda": "point-up", "monkey": "listen", "rabbit": "yes" },
+      "props": { "m1": "front", "m3": "none" }
+    },
+    {
+      "cue": "а низкий",
+      "angle": "wide",
+      "idea": "why",
+      "does": { "panda": "bow", "monkey": "listen", "rabbit": "listen" },
+      "props": { "m1": "none", "m3": "front" }
+    },
+    {
+      "cue": "лошадь",
+      "occurrence": 2,
+      "angle": "wide",
+      "idea": "why",
+      "does": { "panda": "shrug", "monkey": "laugh", "rabbit": "yes" },
+      "props": { "m3": "none", "horse": "table:right" }
+    },
+    {
+      "cue": "Быстрая",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "wait", "monkey": "listen", "rabbit": "listen" },
+      "props": { "horse": "none" }
+    },
+    {
+      "cue": "встречаешь",
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "panda": "call", "monkey": "wait", "rabbit": "wait" }
+    },
+    {
+      "cue": "какое",
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "panda": "think", "monkey": "wait", "rabbit": "wait" },
+      "voice": "panda",
+      "think": "?"
+    },
+    {
+      "cue": "ровное",
+      "occurrence": 1,
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "listen", "monkey": "point-up", "rabbit": "listen" },
+      "props": { "m1": "front:left" }
+    },
+    {
+      "cue": "или низкое",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "listen", "monkey": "listen", "rabbit": "point-up" },
+      "props": { "m3": "front:right" }
+    },
+    {
+      "cue": "Конечно",
+      "angle": "wide",
+      "idea": "check",
+      "does": { "panda": "understand", "monkey": "yes", "rabbit": "cheer" },
+      "props": { "m1": "front", "m3": "none" }
+    },
+    {
+      "cue": "妈",
+      "occurrence": 4,
+      "angle": "close:panda",
+      "idea": "check",
+      "does": { "panda": "call", "monkey": "listen", "rabbit": "listen" },
+      "voice": "panda",
+      "props": { "m1": "none" },
+      "say": ["妈！", "Mā!"]
+    },
+    {
+      "cue": "Напиши",
+      "angle": "close:panda",
+      "idea": "close",
+      "does": { "panda": "show", "monkey": "yes", "rabbit": "yes" },
+      "props": { "hsk": "panda" }
+    },
+    {
+      "cue": "отправлю",
+      "angle": "prop:app",
+      "idea": "close",
+      "does": { "panda": "show", "monkey": "laugh", "rabbit": "yes" },
+      "props": { "hsk": "none", "app": "panda" }
+    }
+  ]
+}

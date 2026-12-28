@@ -1,0 +1,23 @@
+{
+  "direction":"hsk-ai","language":"uz","set":"train","id":"keyi-ma-seat-20270102",
+  "cast":["panda","rabbit","crane"],"props":["carriage","seat","satchel","ticket","plaque"],
+  "canonicalSource":"c9be920567e1769eb1fb73b008b2eca7f4f7b3fece4dd832ddd3205750b5aa8c",
+  "scriptHash":"ba14831feb5b20cef06297f7060efe15f4d85c4e471cdc4a4f943bf53c44e181",
+  "shots":[
+    ["Panda poyezdga","wide","board","Panda platformadan zinaga chiqadi. Sumka og‘irlik bilan orqaga tebranadi."],
+    ["deraza yonida","wide","seat","Deraza ostida bitta joy bo‘sh. Quyon yonida o‘tiribdi."],
+    ["Quyondan","wide","approach","Panda sekinlashib, bo‘sh o‘rindiqni kafti bilan ko‘rsatadi."],
+    ["这里有人吗","speaker","ask","Nigoh Quyonda. Savolni yuzidan ham bilish mumkin.","这里有人吗？","Zhèli yǒu rén ma?"],
+    ["Bu yerda","wide","wait","Panda javobni kutadi. Quyon unga o‘giriladi."],
+    ["Quyon jilmayadi","reverse","smile","Quyonning quloqlari ko‘tariladi. Ko‘zlari kuladi."],
+    ["没有人","reverse","reply","Quyon bosh chayqab joyga imo qiladi.","没有人。","Méi yǒu rén."],
+    ["Hech kim","wide","invite","Quyon panjasi bilan o‘rindiqni ko‘rsatadi, Panda yengil nafas oladi."],
+    ["Panda sumkasini","insert","drop","Sumka polga tekkach panja tutqichdan bo‘shaydi."],
+    ["xursand","wide","turn","Panda yoniga bir qadam tashlab, o‘rindiqqa buriladi."],
+    ["o‘tiradi","speaker","sit","Panda o‘tirganda yostiq cho‘kadi. Panda tashqariga qaraydi."],
+    ["Poyezd qo‘zg‘aladi","wide","depart","Poyezd siljiydi. Derazadan ustunlar o‘ta boshlaydi."],
+    ["to‘satdan","wide","arrive","Chipta tutgan Turna yo‘lakdan kiradi."],
+    ["shu joyni","reverse","claim","Turna o‘rindiqqa ishora qiladi. Panda dovdirab qoladi."],
+    ["Qaysi biri","wide","doubt","Ko‘zlar chiptadan joyga, keyin bir-biriga ko‘chadi. Raqam yopiq."]
+  ]
+}
