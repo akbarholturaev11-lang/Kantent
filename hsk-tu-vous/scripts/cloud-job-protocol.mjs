@@ -68,13 +68,26 @@ const clone = x => structuredClone(x);
  * derived by the future auth adapter, not accepted within the request.
  * Calls mutate synchronously after digest calculation (mock atomic boundary).
  * A real store needs unique(owner,digest), transactional CAS on fence/status/
- * lease expiry, authenticated service identity, time bounds, and real R2 checks.
+ * lease expiry/heartbeat, authenticated service identity, authoritative monotonic
+ * time, and real R2 checks. A worker must reconcile any ambiguous provider side
+ * effect before reclaim; this mock performs no side effects.
  */
 export class MockCloudJobStore {
   #rows = new Map();
   #clock;
+  #lastNow = 0;
   constructor({ clock = Date.now } = {}) { this.#clock = clock; }
-  #now() { return safeInteger(this.#clock()); }
+  #now() {
+    const now = safeInteger(this.#clock());
+    if (now < this.#lastNow) fail('clock_regression');
+    this.#lastNow = now;
+    return now;
+  }
+  #deadline(now, leaseMs) {
+    if (!Number.isSafeInteger(leaseMs) || leaseMs < 1 || leaseMs > MAX_LEASE_MS ||
+        !Number.isSafeInteger(now + leaseMs)) fail('invalid_lease');
+    return now + leaseMs;
+  }
   #key(owner, digest) { return match(owner, OWNER) + ':' + match(digest, HASH); }
   #row(owner, digest) {
     const row = this.#rows.get(this.#key(owner, digest));
@@ -99,14 +112,24 @@ export class MockCloudJobStore {
   get(owner, digest) { return clone(this.#row(owner, digest)); }
   claim(owner, digest, leaseMs) {
     const row = this.#row(owner, digest), now = this.#now();
-    if (!Number.isSafeInteger(leaseMs) || leaseMs < 1 || leaseMs > MAX_LEASE_MS ||
-        !Number.isSafeInteger(now + leaseMs)) fail('invalid_lease');
+    const deadline = this.#deadline(now, leaseMs);
     if (row.status !== 'queued' && !(row.status === 'running' && row.leaseUntil <= now))
       fail('not_claimable');
     if (row.attempts >= MAX_ATTEMPTS) {
       row.status = 'blocked'; row.leaseUntil = 0; row.fence++; return clone(row);
     }
-    row.status = 'running'; row.fence++; row.attempts++; row.leaseUntil = now + leaseMs;
+    row.status = 'running'; row.fence++; row.attempts++; row.leaseUntil = deadline;
+    return clone(row);
+  }
+  // Heartbeat: a healthy render remains leased across many bounded periods.
+  // A stale worker can never revive a lease, even if no replacement has claimed.
+  // The caller is a trusted runner context; the future adapter must check its
+  // service identity and apply this update as an atomic conditional write.
+  renew(owner, digest, fence, leaseMs) {
+    const row = this.#row(owner, digest), now = this.#now();
+    this.#active(row, fence, now);
+    const deadline = this.#deadline(now, leaseMs);
+    row.leaseUntil = Math.max(row.leaseUntil, deadline);
     return clone(row);
   }
   // A simulated receipt is metadata only, never proof of an actual R2 object.
@@ -139,6 +162,9 @@ export class MockCloudJobStore {
     const row = this.#row(owner, digest);
     if (row.status === 'queued') return clone(row);
     if (row.status !== 'paused') fail('invalid_transition');
+    // Pause/resume does not reset the total claim budget. A subsequent fresh
+    // claim counts once; heartbeats do not. Blocked requires a reviewed next
+    // action instead of implicit repeated compute.
     row.status = row.attempts < MAX_ATTEMPTS ? 'queued' : 'blocked';
     return clone(row);
   }

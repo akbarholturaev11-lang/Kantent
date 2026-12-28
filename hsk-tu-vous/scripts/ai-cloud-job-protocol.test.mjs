@@ -154,3 +154,54 @@ test('malformed simulated receipt refused', async () => {
     {...receipt('source-verified'), manifestSha256: 'fake'}), /invalid_value/);
   assert.equal(store.get('ownerA', id).checkpoints.length, 0);
 });
+
+test('healthy 110-minute simulated render renews bounded lease without extra attempts', async () => {
+  const {store, id, setNow} = await setup();
+  const minute = 60 * 1000;
+  const row = store.claim('ownerA', id, 15 * minute);
+  store.checkpoint('ownerA', id, row.fence, receipt('source-verified'));
+  for (let min = 10; min <= 110; min += 10) {
+    setNow(100 + min * minute);
+    const renewal = store.renew('ownerA', id, row.fence, 15 * minute);
+    assert.equal(renewal.fence, row.fence);
+    assert.equal(renewal.attempts, 1);
+    assert.equal(renewal.leaseUntil, 100 + (min + 15) * minute);
+    assert.throws(() => store.claim('ownerA', id, minute), /not_claimable/);
+  }
+  store.checkpoint('ownerA', id, row.fence, receipt('checkpoint-verified'));
+  assert.equal(store.checkpoint('ownerA', id, row.fence, receipt('preview-verified')).status, 'review-ready');
+  assert.throws(() => store.renew('ownerA', id, row.fence, minute), /stale_lease/);
+});
+test('expired and replaced workers cannot renew even without replacement', async () => {
+  const {store, id, setNow} = await setup();
+  const first = store.claim('ownerA', id, 10);
+  setNow(110);
+  assert.throws(() => store.renew('ownerA', id, first.fence, 10), /stale_lease/);
+  const second = store.claim('ownerA', id, 10);
+  assert.throws(() => store.renew('ownerA', id, first.fence, 10), /stale_lease/);
+  assert.equal(store.renew('ownerA', id, second.fence, 10).attempts, 2);
+});
+test('paused/cancelled and cross-owner renewals fail; bounds and no shortening', async () => {
+  const {store, id, setNow} = await setup();
+  const row = store.claim('ownerA', id, 100);
+  setNow(110);
+  assert.equal(store.renew('ownerA', id, row.fence, 1).leaseUntil, row.leaseUntil);
+  for (const bad of [0, -1, 900001, Infinity, 1.5])
+    assert.throws(() => store.renew('ownerA', id, row.fence, bad), /invalid_lease/);
+  assert.throws(() => store.renew('ownerB', id, row.fence, 100), /not_found/);
+  store.pause('ownerA', id);
+  assert.throws(() => store.renew('ownerA', id, row.fence, 100), /stale_lease/);
+  store.resume('ownerA', id);
+  const next = store.claim('ownerA', id, 100);
+  assert.equal(next.attempts, 2);
+  store.cancel('ownerA', id);
+  assert.throws(() => store.renew('ownerA', id, next.fence, 100), /stale_lease/);
+});
+test('clock regression cannot revive stale lease', async () => {
+  const {store, id, setNow} = await setup();
+  const row = store.claim('ownerA', id, 10);
+  setNow(110);
+  assert.throws(() => store.renew('ownerA', id, row.fence, 10), /stale_lease/);
+  setNow(109);
+  assert.throws(() => store.renew('ownerA', id, row.fence, 10), /clock_regression/);
+});
