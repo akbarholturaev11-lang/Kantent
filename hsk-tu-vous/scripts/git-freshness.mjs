@@ -95,6 +95,23 @@ export function verifyFetchedMain({ run, cwd = projectRoot, readFile = fs.readFi
     branchSafety:'remote-main-and-current-branch-are-ancestors', ...sourceTree};
 }
 
-export function requireFreshGitMain({ run = spawnSync, cwd = projectRoot, readFile = fs.readFileSync } = {}) {
+// The existing local production check remains the default. A separately
+// authenticated private cloud PREVIEW may inject a trusted GitHub readback.
+// Never accept a JSON "verified" flag from an MCP caller as this callback.
+export function requireVerifiedCloudPreviewSource({expected,verifyGitHubSource,now=Date.now()}={}){
+  const HEX=/^[a-f0-9]{64}$/;
+  if(typeof verifyGitHubSource!=='function'||expected?.mode!=='private-preview'||!SHA.test(expected.releaseCommit??'')||
+     !HEX.test(expected.releaseDigest??'')||!HEX.test(expected.snapshotDigest??''))throw Error('Cloud source verification requires a private release and snapshot.');
+  const p=verifyGitHubSource(expected);
+  if(!p||p.kind!=='github-main-source-readback'||p.releaseCommit!==expected.releaseCommit||p.releaseDigest!==expected.releaseDigest||
+     p.remoteBranchSha!==expected.releaseCommit||!SHA.test(p.remoteMainSha??'')||p.mainAncestorVerified!==true||
+     typeof p.branch!=='string'||!/^[a-z0-9][a-z0-9/_-]*$/i.test(p.branch)||p.branch.includes('..')||
+     !Number.isSafeInteger(p.checkedAtMs)||p.checkedAtMs>now||now-p.checkedAtMs>300000)throw Error('Cloud GitHub source attestation is stale or does not match the exact release.');
+  return{localHeadSha:p.releaseCommit,remoteMainSha:p.remoteMainSha,remoteBranchSha:p.remoteBranchSha,currentBranch:p.branch,
+    verifiedAt:new Date(p.checkedAtMs).toISOString(),branchSafety:'cloud-private-preview-source-attested',
+    sourceTreeClean:false,dirtySourceSha256:expected.snapshotDigest,releaseDigest:expected.releaseDigest,publicationAuthorized:false};
+}
+export function requireFreshGitMain({ run = spawnSync, cwd = projectRoot, readFile = fs.readFileSync, cloudPreview } = {}) {
+  if(cloudPreview!==undefined)return requireVerifiedCloudPreviewSource(cloudPreview);
   return verifyFetchedMain({run,cwd,readFile});
 }
