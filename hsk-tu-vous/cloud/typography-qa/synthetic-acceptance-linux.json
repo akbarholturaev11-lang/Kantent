@@ -1,0 +1,1093 @@
+{
+  "variants": [
+    {
+      "id": "fixture0",
+      "name": "Baseline Linux fallback",
+      "route": {
+        "size": 78,
+        "safeWidth": 816,
+        "lines": 2,
+        "tokenRows": [
+          {
+            "text": "Способ",
+            "x": 37.11,
+            "y": 0,
+            "width": 274.02,
+            "height": 84.23,
+            "glyphWidth": 274.02,
+            "font": "\"SF Pro Display\", system-ui, -apple-system, \"Segoe UI\", Inter, \"Noto Sans\", Arial, sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "или",
+            "x": 331.39,
+            "y": 0,
+            "width": 156.78,
+            "height": 84.23,
+            "glyphWidth": 156.78,
+            "font": "\"SF Pro Display\", system-ui, -apple-system, \"Segoe UI\", Inter, \"Noto Sans\", Arial, sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "дорога",
+            "x": 508.44,
+            "y": 0,
+            "width": 270.44,
+            "height": 84.23,
+            "glyphWidth": 270.44,
+            "font": "\"SF Pro Display\", system-ui, -apple-system, \"Segoe UI\", Inter, \"Noto Sans\", Arial, sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "—",
+            "x": 269.36,
+            "y": 95.14,
+            "width": 76.06,
+            "height": 84.23,
+            "glyphWidth": 76.06,
+            "font": "\"SF Pro Display\", system-ui, -apple-system, \"Segoe UI\", Inter, \"Noto Sans\", Arial, sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "怎么",
+            "x": 365.69,
+            "y": 95.14,
+            "width": 180.95,
+            "height": 84.23,
+            "glyphWidth": 156.02,
+            "font": "\"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans CJK SC\", \"Noto Sans SC\", sans-serif",
+            "cssWeight": "700"
+          }
+        ],
+        "orphanDash": true,
+        "overflow": false
+      },
+      "answer": {
+        "size": 78,
+        "safeWidth": 816,
+        "lines": 1,
+        "tokenRows": [
+          {
+            "text": "什么",
+            "x": 55.48,
+            "y": 0,
+            "width": 156.02,
+            "height": 84.23,
+            "glyphWidth": 156.02,
+            "font": "\"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans CJK SC\", \"Noto Sans SC\", sans-serif",
+            "cssWeight": "700"
+          },
+          {
+            "text": "—",
+            "x": 231.77,
+            "y": 0,
+            "width": 76.06,
+            "height": 84.23,
+            "glyphWidth": 76.06,
+            "font": "\"SF Pro Display\", system-ui, -apple-system, \"Segoe UI\", Inter, \"Noto Sans\", Arial, sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "это",
+            "x": 328.09,
+            "y": 0,
+            "width": 123.95,
+            "height": 84.23,
+            "glyphWidth": 123.95,
+            "font": "\"SF Pro Display\", system-ui, -apple-system, \"Segoe UI\", Inter, \"Noto Sans\", Arial, sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "«что?»",
+            "x": 472.31,
+            "y": 0,
+            "width": 288.2,
+            "height": 84.23,
+            "glyphWidth": 263.27,
+            "font": "\"SF Pro Display\", system-ui, -apple-system, \"Segoe UI\", Inter, \"Noto Sans\", Arial, sans-serif",
+            "cssWeight": "800"
+          }
+        ],
+        "orphanDash": false,
+        "overflow": false
+      },
+      "hanziPinyin": {
+        "safeWidth": 816,
+        "hanziAdvanceBoundsWidth": 810.49,
+        "hanziInkWidth": 743.77,
+        "hanziInkCenterError": -13.12,
+        "pinyinGlyphWidth": 467.16,
+        "pinyinHeight": 75,
+        "pinyinCssWeight": "600",
+        "pinyinCssSize": "55.1822px",
+        "pinyinCenterError": 0,
+        "hanziCenterError": 17.25,
+        "meaningCenterError": -0.01,
+        "glyphs": [
+          {
+            "char": "这",
+            "x": 104,
+            "y": 689.61,
+            "width": 172.44,
+            "height": 250,
+            "center": 190.22,
+            "cssWeight": "700",
+            "cssFontSize": "172.444px",
+            "advanceWidth": 172.44,
+            "inkLeft": 107,
+            "inkRight": 272
+          },
+          {
+            "char": "是",
+            "x": 276.44,
+            "y": 689.61,
+            "width": 172.44,
+            "height": 250,
+            "center": 362.66,
+            "cssWeight": "700",
+            "cssFontSize": "172.444px",
+            "advanceWidth": 172.44,
+            "inkLeft": 279.44,
+            "inkRight": 444.44
+          },
+          {
+            "char": "什",
+            "x": 448.88,
+            "y": 689.61,
+            "width": 172.44,
+            "height": 250,
+            "center": 535.09,
+            "cssWeight": "700",
+            "cssFontSize": "172.444px",
+            "advanceWidth": 172.44,
+            "inkLeft": 452.88,
+            "inkRight": 614.88
+          },
+          {
+            "char": "么",
+            "x": 621.33,
+            "y": 689.61,
+            "width": 172.44,
+            "height": 250,
+            "center": 707.55,
+            "cssWeight": "700",
+            "cssFontSize": "172.444px",
+            "advanceWidth": 172.44,
+            "inkLeft": 628.33,
+            "inkRight": 788.33
+          },
+          {
+            "char": "？",
+            "x": 793.77,
+            "y": 700.61,
+            "width": 120.72,
+            "height": 175,
+            "center": 854.13,
+            "cssWeight": "700",
+            "cssFontSize": "120.711px",
+            "advanceWidth": 120.7,
+            "inkLeft": 796.77,
+            "inkRight": 850.77
+          }
+        ],
+        "advanceWithinSafeBounds": false,
+        "inkWithinSafeBounds": true
+      },
+      "loadedInter": true,
+      "loadedNoto": true,
+      "actualFonts": {
+        "latin": [
+          {
+            "familyName": "Noto Sans",
+            "postScriptName": "NotoSans-Bold",
+            "isCustomFont": false,
+            "glyphCount": 6
+          }
+        ],
+        "hanzi": [
+          {
+            "familyName": "Noto Sans CJK SC",
+            "postScriptName": "NotoSansCJKsc-Bold",
+            "isCustomFont": false,
+            "glyphCount": 1
+          }
+        ],
+        "pinyin": [
+          {
+            "familyName": "Noto Sans",
+            "postScriptName": "NotoSans-Bold",
+            "isCustomFont": false,
+            "glyphCount": 15
+          }
+        ]
+      },
+      "actualHanziFonts": [
+        [
+          {
+            "familyName": "Noto Sans CJK SC",
+            "postScriptName": "NotoSansCJKsc-Bold",
+            "isCustomFont": false,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans CJK SC",
+            "postScriptName": "NotoSansCJKsc-Bold",
+            "isCustomFont": false,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans CJK SC",
+            "postScriptName": "NotoSansCJKsc-Bold",
+            "isCustomFont": false,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans CJK SC",
+            "postScriptName": "NotoSansCJKsc-Bold",
+            "isCustomFont": false,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans CJK SC",
+            "postScriptName": "NotoSansCJKsc-Bold",
+            "isCustomFont": false,
+            "glyphCount": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "fixture1",
+      "name": "Pinned OFL fonts",
+      "route": {
+        "size": 78,
+        "safeWidth": 816,
+        "lines": 2,
+        "tokenRows": [
+          {
+            "text": "Способ",
+            "x": 41.34,
+            "y": 0,
+            "width": 285.31,
+            "height": 84.23,
+            "glyphWidth": 285.31,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "или",
+            "x": 346.92,
+            "y": 0,
+            "width": 142.16,
+            "height": 84.23,
+            "glyphWidth": 142.16,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "дорога",
+            "x": 509.34,
+            "y": 0,
+            "width": 265.31,
+            "height": 84.23,
+            "glyphWidth": 265.31,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "—",
+            "x": 269.36,
+            "y": 95.14,
+            "width": 76.06,
+            "height": 84.23,
+            "glyphWidth": 76.06,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "怎么",
+            "x": 365.69,
+            "y": 95.14,
+            "width": 180.94,
+            "height": 84.23,
+            "glyphWidth": 156,
+            "font": "\"Noto Sans SC Variable\", \"Inter Variable\", sans-serif",
+            "cssWeight": "700"
+          }
+        ],
+        "orphanDash": true,
+        "overflow": false
+      },
+      "answer": {
+        "size": 78,
+        "safeWidth": 816,
+        "lines": 1,
+        "tokenRows": [
+          {
+            "text": "什么",
+            "x": 46.86,
+            "y": 0,
+            "width": 156,
+            "height": 84.23,
+            "glyphWidth": 156,
+            "font": "\"Noto Sans SC Variable\", \"Inter Variable\", sans-serif",
+            "cssWeight": "700"
+          },
+          {
+            "text": "—",
+            "x": 223.13,
+            "y": 0,
+            "width": 76.06,
+            "height": 84.23,
+            "glyphWidth": 76.06,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "это",
+            "x": 319.45,
+            "y": 0,
+            "width": 128.16,
+            "height": 84.23,
+            "glyphWidth": 128.16,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "«что?»",
+            "x": 467.88,
+            "y": 0,
+            "width": 301.25,
+            "height": 84.23,
+            "glyphWidth": 276.31,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          }
+        ],
+        "orphanDash": false,
+        "overflow": false
+      },
+      "hanziPinyin": {
+        "safeWidth": 816,
+        "hanziAdvanceBoundsWidth": 810.55,
+        "hanziInkWidth": 743.55,
+        "hanziInkCenterError": -13.01,
+        "pinyinGlyphWidth": 464.56,
+        "pinyinHeight": 66,
+        "pinyinCssWeight": "600",
+        "pinyinCssSize": "55.1822px",
+        "pinyinCenterError": 0,
+        "hanziCenterError": 17.49,
+        "meaningCenterError": 0,
+        "glyphs": [
+          {
+            "char": "这",
+            "x": 1200.22,
+            "y": 689.61,
+            "width": 172,
+            "height": 250,
+            "center": 1286.22,
+            "cssWeight": "700",
+            "cssFontSize": "172.444px",
+            "advanceWidth": 172,
+            "inkLeft": 1203.22,
+            "inkRight": 1368.22
+          },
+          {
+            "char": "是",
+            "x": 1372.66,
+            "y": 689.61,
+            "width": 172,
+            "height": 250,
+            "center": 1458.66,
+            "cssWeight": "700",
+            "cssFontSize": "172.444px",
+            "advanceWidth": 172,
+            "inkLeft": 1375.66,
+            "inkRight": 1540.66
+          },
+          {
+            "char": "什",
+            "x": 1545.09,
+            "y": 689.61,
+            "width": 172,
+            "height": 250,
+            "center": 1631.09,
+            "cssWeight": "700",
+            "cssFontSize": "172.444px",
+            "advanceWidth": 172,
+            "inkLeft": 1549.09,
+            "inkRight": 1711.09
+          },
+          {
+            "char": "么",
+            "x": 1717.55,
+            "y": 689.61,
+            "width": 172,
+            "height": 250,
+            "center": 1803.55,
+            "cssWeight": "700",
+            "cssFontSize": "172.444px",
+            "advanceWidth": 172,
+            "inkLeft": 1724.55,
+            "inkRight": 1884.55
+          },
+          {
+            "char": "？",
+            "x": 1889.77,
+            "y": 700.61,
+            "width": 121,
+            "height": 175,
+            "center": 1950.27,
+            "cssWeight": "700",
+            "cssFontSize": "120.711px",
+            "advanceWidth": 121,
+            "inkLeft": 1892.77,
+            "inkRight": 1946.77
+          }
+        ],
+        "advanceWithinSafeBounds": false,
+        "inkWithinSafeBounds": true
+      },
+      "loadedInter": true,
+      "loadedNoto": true,
+      "actualFonts": {
+        "latin": [
+          {
+            "familyName": "Inter",
+            "postScriptName": "Inter-Regular",
+            "isCustomFont": true,
+            "glyphCount": 6
+          }
+        ],
+        "hanzi": [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        "pinyin": [
+          {
+            "familyName": "Inter",
+            "postScriptName": "Inter-Regular",
+            "isCustomFont": true,
+            "glyphCount": 15
+          }
+        ]
+      },
+      "actualHanziFonts": [
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "fixture2",
+      "name": "Pinned with orphan dash guard",
+      "route": {
+        "size": 76.33,
+        "safeWidth": 816,
+        "lines": 2,
+        "tokenRows": [
+          {
+            "text": "Способ",
+            "x": 2.48,
+            "y": 0,
+            "width": 279.56,
+            "height": 82.42,
+            "glyphWidth": 279.56,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "или",
+            "x": 301.89,
+            "y": 0,
+            "width": 137.28,
+            "height": 82.42,
+            "glyphWidth": 137.28,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "дорога",
+            "x": 459.02,
+            "y": 0,
+            "width": 260.56,
+            "height": 82.42,
+            "glyphWidth": 260.56,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "—",
+            "x": 739.42,
+            "y": 0,
+            "width": 74.09,
+            "height": 82.42,
+            "glyphWidth": 74.09,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "怎么",
+            "x": 319.8,
+            "y": 93.09,
+            "width": 176.41,
+            "height": 82.42,
+            "glyphWidth": 152,
+            "font": "\"Noto Sans SC Variable\", \"Inter Variable\", sans-serif",
+            "cssWeight": "700"
+          }
+        ],
+        "orphanDash": false,
+        "overflow": false
+      },
+      "answer": {
+        "size": 78,
+        "safeWidth": 816,
+        "lines": 1,
+        "tokenRows": [
+          {
+            "text": "什么",
+            "x": 46.86,
+            "y": 0,
+            "width": 156,
+            "height": 84.23,
+            "glyphWidth": 156,
+            "font": "\"Noto Sans SC Variable\", \"Inter Variable\", sans-serif",
+            "cssWeight": "700"
+          },
+          {
+            "text": "—",
+            "x": 223.13,
+            "y": 0,
+            "width": 76.06,
+            "height": 84.23,
+            "glyphWidth": 76.06,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "это",
+            "x": 319.45,
+            "y": 0,
+            "width": 128.16,
+            "height": 84.23,
+            "glyphWidth": 128.16,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "«что?»",
+            "x": 467.88,
+            "y": 0,
+            "width": 301.25,
+            "height": 84.23,
+            "glyphWidth": 276.31,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          }
+        ],
+        "orphanDash": false,
+        "overflow": false
+      },
+      "hanziPinyin": {
+        "safeWidth": 816,
+        "hanziAdvanceBoundsWidth": 810.55,
+        "hanziInkWidth": 743.55,
+        "hanziInkCenterError": -13.01,
+        "pinyinGlyphWidth": 464.56,
+        "pinyinHeight": 66,
+        "pinyinCssWeight": "600",
+        "pinyinCssSize": "55.1822px",
+        "pinyinCenterError": 0,
+        "hanziCenterError": 17.49,
+        "meaningCenterError": 0,
+        "glyphs": [
+          {
+            "char": "这",
+            "x": 2296.22,
+            "y": 685.75,
+            "width": 172,
+            "height": 250,
+            "center": 2382.22,
+            "cssWeight": "700",
+            "cssFontSize": "172.444px",
+            "advanceWidth": 172,
+            "inkLeft": 2299.22,
+            "inkRight": 2464.22
+          },
+          {
+            "char": "是",
+            "x": 2468.66,
+            "y": 685.75,
+            "width": 172,
+            "height": 250,
+            "center": 2554.66,
+            "cssWeight": "700",
+            "cssFontSize": "172.444px",
+            "advanceWidth": 172,
+            "inkLeft": 2471.66,
+            "inkRight": 2636.66
+          },
+          {
+            "char": "什",
+            "x": 2641.09,
+            "y": 685.75,
+            "width": 172,
+            "height": 250,
+            "center": 2727.09,
+            "cssWeight": "700",
+            "cssFontSize": "172.444px",
+            "advanceWidth": 172,
+            "inkLeft": 2645.09,
+            "inkRight": 2807.09
+          },
+          {
+            "char": "么",
+            "x": 2813.55,
+            "y": 685.75,
+            "width": 172,
+            "height": 250,
+            "center": 2899.55,
+            "cssWeight": "700",
+            "cssFontSize": "172.444px",
+            "advanceWidth": 172,
+            "inkLeft": 2820.55,
+            "inkRight": 2980.55
+          },
+          {
+            "char": "？",
+            "x": 2985.77,
+            "y": 696.75,
+            "width": 121,
+            "height": 175,
+            "center": 3046.27,
+            "cssWeight": "700",
+            "cssFontSize": "120.711px",
+            "advanceWidth": 121,
+            "inkLeft": 2988.77,
+            "inkRight": 3042.77
+          }
+        ],
+        "advanceWithinSafeBounds": false,
+        "inkWithinSafeBounds": true
+      },
+      "loadedInter": true,
+      "loadedNoto": true,
+      "actualFonts": {
+        "latin": [
+          {
+            "familyName": "Inter",
+            "postScriptName": "Inter-Regular",
+            "isCustomFont": true,
+            "glyphCount": 6
+          }
+        ],
+        "hanzi": [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        "pinyin": [
+          {
+            "familyName": "Inter",
+            "postScriptName": "Inter-Regular",
+            "isCustomFont": true,
+            "glyphCount": 15
+          }
+        ]
+      },
+      "actualHanziFonts": [
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ]
+      ]
+    },
+    {
+      "id": "fixture3",
+      "name": "Optional full-width reserve (diagnostic)",
+      "route": {
+        "size": 76.33,
+        "safeWidth": 816,
+        "lines": 2,
+        "tokenRows": [
+          {
+            "text": "Способ",
+            "x": 2.48,
+            "y": 0,
+            "width": 279.56,
+            "height": 82.42,
+            "glyphWidth": 279.56,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "или",
+            "x": 301.89,
+            "y": 0,
+            "width": 137.28,
+            "height": 82.42,
+            "glyphWidth": 137.28,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "дорога",
+            "x": 459.02,
+            "y": 0,
+            "width": 260.56,
+            "height": 82.42,
+            "glyphWidth": 260.56,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "—",
+            "x": 739.42,
+            "y": 0,
+            "width": 74.09,
+            "height": 82.42,
+            "glyphWidth": 74.09,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "怎么",
+            "x": 319.8,
+            "y": 93.09,
+            "width": 176.41,
+            "height": 82.42,
+            "glyphWidth": 152,
+            "font": "\"Noto Sans SC Variable\", \"Inter Variable\", sans-serif",
+            "cssWeight": "700"
+          }
+        ],
+        "orphanDash": false,
+        "overflow": false
+      },
+      "answer": {
+        "size": 78,
+        "safeWidth": 816,
+        "lines": 1,
+        "tokenRows": [
+          {
+            "text": "什么",
+            "x": 46.86,
+            "y": 0,
+            "width": 156,
+            "height": 84.23,
+            "glyphWidth": 156,
+            "font": "\"Noto Sans SC Variable\", \"Inter Variable\", sans-serif",
+            "cssWeight": "700"
+          },
+          {
+            "text": "—",
+            "x": 223.13,
+            "y": 0,
+            "width": 76.06,
+            "height": 84.23,
+            "glyphWidth": 76.06,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "это",
+            "x": 319.45,
+            "y": 0,
+            "width": 128.16,
+            "height": 84.23,
+            "glyphWidth": 128.16,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          },
+          {
+            "text": "«что?»",
+            "x": 467.88,
+            "y": 0,
+            "width": 301.25,
+            "height": 84.23,
+            "glyphWidth": 276.31,
+            "font": "\"Inter Variable\", \"Noto Sans SC Variable\", sans-serif",
+            "cssWeight": "800"
+          }
+        ],
+        "orphanDash": false,
+        "overflow": false
+      },
+      "hanziPinyin": {
+        "safeWidth": 816,
+        "hanziAdvanceBoundsWidth": 776.37,
+        "hanziInkWidth": 712.37,
+        "hanziInkCenterError": -28.76,
+        "pinyinGlyphWidth": 441.86,
+        "pinyinHeight": 64,
+        "pinyinCssWeight": "600",
+        "pinyinCssSize": "52.834px",
+        "pinyinCenterError": -0.01,
+        "hanziCenterError": 0.24,
+        "meaningCenterError": 0,
+        "glyphs": [
+          {
+            "char": "这",
+            "x": 3392.05,
+            "y": 686.75,
+            "width": 165,
+            "height": 240,
+            "center": 3474.55,
+            "cssWeight": "700",
+            "cssFontSize": "165.106px",
+            "advanceWidth": 165,
+            "inkLeft": 3395.05,
+            "inkRight": 3553.05
+          },
+          {
+            "char": "是",
+            "x": 3557.14,
+            "y": 686.75,
+            "width": 165,
+            "height": 240,
+            "center": 3639.64,
+            "cssWeight": "700",
+            "cssFontSize": "165.106px",
+            "advanceWidth": 165,
+            "inkLeft": 3560.14,
+            "inkRight": 3718.14
+          },
+          {
+            "char": "什",
+            "x": 3722.25,
+            "y": 686.75,
+            "width": 165,
+            "height": 240,
+            "center": 3804.75,
+            "cssWeight": "700",
+            "cssFontSize": "165.106px",
+            "advanceWidth": 165,
+            "inkLeft": 3726.25,
+            "inkRight": 3881.25
+          },
+          {
+            "char": "么",
+            "x": 3887.36,
+            "y": 686.75,
+            "width": 165,
+            "height": 240,
+            "center": 3969.86,
+            "cssWeight": "700",
+            "cssFontSize": "165.106px",
+            "advanceWidth": 165,
+            "inkLeft": 3894.36,
+            "inkRight": 4047.36
+          },
+          {
+            "char": "？",
+            "x": 4052.42,
+            "y": 698.75,
+            "width": 116,
+            "height": 167,
+            "center": 4110.42,
+            "cssWeight": "700",
+            "cssFontSize": "115.574px",
+            "advanceWidth": 116,
+            "inkLeft": 4055.42,
+            "inkRight": 4107.42
+          }
+        ],
+        "advanceWithinSafeBounds": true,
+        "inkWithinSafeBounds": true
+      },
+      "loadedInter": true,
+      "loadedNoto": true,
+      "actualFonts": {
+        "latin": [
+          {
+            "familyName": "Inter",
+            "postScriptName": "Inter-Regular",
+            "isCustomFont": true,
+            "glyphCount": 6
+          }
+        ],
+        "hanzi": [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        "pinyin": [
+          {
+            "familyName": "Inter",
+            "postScriptName": "Inter-Regular",
+            "isCustomFont": true,
+            "glyphCount": 15
+          }
+        ]
+      },
+      "actualHanziFonts": [
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ],
+        [
+          {
+            "familyName": "Noto Sans SC Thin",
+            "postScriptName": "NotoSansSC-Thin",
+            "isCustomFont": true,
+            "glyphCount": 1
+          }
+        ]
+      ]
+    }
+  ],
+  "guard": {
+    "changed": true,
+    "factor": 0.9786905795005304
+  },
+  "optionalGuard": {
+    "changed": true,
+    "factor": 0.9786905795005304
+  },
+  "environment": {
+    "platform": "linux",
+    "arch": "x64",
+    "node": "v24.24.0",
+    "browserVersion": "Chromium 149.0.7790.0",
+    "browserSha256": "47e823e3a14b431ffa8dc88f97db6a854cd92e04800c01fc765c16a18d393d72",
+    "fontLockSha256": "59973eaa45967ecfc856c19479857b763afa678d5e14b0a4154444eb2c093080",
+    "fixtureSha256": "17b747a3ae973bfe9d7a13131b817a1021a86b279a2f2cb99e34c2cec9f7ed3a",
+    "fonts": {
+      "inter": {
+        "version": "6.0.1",
+        "integrity": "sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw==",
+        "license": "OFL-1.1",
+        "licenseSha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+      },
+      "noto-sans-sc": {
+        "version": "6.0.0",
+        "integrity": "sha512-7ukq47X81+lp2uwxGYx6dETci1sVB0NifOSPudREu93I00wl4BWDehfxy9s3PKLniLbu/xQefFqWTbbMC8mZrg==",
+        "license": "OFL-1.1",
+        "licenseSha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+      }
+    }
+  },
+  "verdict": "Synthetic candidate line-layout and glyph-coverage PASS; not actual original-video parity",
+  "syntheticScreenshotSha256": "b05e7f7e052ad5cf3ce7fd0ae7932c25b47b6f9e243a761da4dd90939eab6629"
+}
