@@ -35,7 +35,7 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
   try{const result=s.job.tag==='current-preview-v1'?await runCurrentPreviewTask({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,fence:s.fence,deadlineMs:s.until,gitSourceProof:s.gitSourceProof,
     authorize:async q=>({...q,verified:true,scopes:['kantent.manage'],sourceVersionVerified:true}),
     loadBlob:async(_o,h)=>createReadStream(path.join(s.input,h)),
-    storeArtifact:async({ownerId,jobDigest,fence,role,sha256,bytes,stream})=>{await writeVerifiedFile({file:path.join(s.output,sha256),source:stream,bytes,sha256,replace:true});return{ownerId,jobDigest,fence,role,sha256,bytes}}}):await prepareCanonicalTask({job:s.job,manifest:s.manifest,sourceRoot:b.root,sourceRevision:b.sourceRevision,runtime:b.runtime,scratch:s.dir,releaseCommit:b.releaseCommit,gitSourceProof:s.gitSourceProof,deadlineMs:s.until,
+    storeArtifact:async({ownerId,jobDigest,fence,role,sha256,bytes,stream})=>{await writeVerifiedFile({file:path.join(s.output,sha256),source:stream,bytes,sha256,replace:true});return{ownerId,jobDigest,fence,role,sha256,bytes}}}):await prepareCanonicalTask({job:s.job,manifest:s.manifest,sourceRoot:b.root,sourceRevision:b.sourceRevision,runtime:b.runtime,scratch:s.dir,releaseCommit:b.releaseCommit,gitSourceProof:s.gitSourceProof,deadlineMs:s.until,zernioReadback:s.zernioReadback,fence:s.fence,
     storeStream:async({ownerId,sha256,bytes,stream})=>{await writeVerifiedFile({file:path.join(s.output,sha256),source:stream,bytes,sha256,replace:true});return{ownerId,sha256,bytes};},
     // Authority was verified by private DO. No OAuth credential/grant is passed
     // through this service. D1 rechecks the actual grant and epoch at receipt.
@@ -85,6 +85,11 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
     if(slot.state==='staging'){
      if(slot.manifest.entries.some(e=>!e.deleted&&!slot.uploaded.has(e.sha256)))return reply({error:'input_missing'},409);
      if(slot.job.tag==='current-preview-v1'||isPrivatePreparation(slot.job.name)){const input=JSON.parse((await bounded(req,8192)).toString('utf8'));if(!input||Object.keys(input).length!==1||!Object.hasOwn(input,'gitSourceProof'))throw Error('preview-attestation-envelope');slot.gitSourceProof=input.gitSourceProof??null;}
+     if(slot.job.name==='record_zernio_publication'){
+      const input=JSON.parse((await bounded(req,16384)).toString('utf8'));
+      if(!input||Object.keys(input).length!==1||!Object.hasOwn(input,'zernioReadback')||input.zernioReadback?.identity?.fence!==slot.fence)throw Error('private-zernio-envelope');
+      slot.zernioReadback=input.zernioReadback;
+     }
      slot.state='running';void run(slot,await proof());
     }
     return reply(status(),slot.state==='running'?202:slot.state==='failed'?422:200);
