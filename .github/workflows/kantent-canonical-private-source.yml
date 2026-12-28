@@ -34,7 +34,7 @@ jobs:
         working-directory: hsk-tu-vous
         run: npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
       - name: Existing MCP through private snapshot, SQLite restart and CAS
-        run: node --test hsk-tu-vous/cloud/private-executor/canonical-workspace.test.mjs hsk-tu-vous/scripts/git-freshness.test.mjs hsk-tu-vous/scripts/cloud-current-preview.test.mjs
+        run: node --test hsk-tu-vous/cloud/private-executor/canonical-workspace.test.mjs hsk-tu-vous/cloud/private-executor/canonical-media-qa.test.mjs hsk-tu-vous/scripts/git-freshness.test.mjs hsk-tu-vous/scripts/cloud-current-preview.test.mjs
 
       - name: Verify private service aggregate readers and original product contract
         working-directory: hsk-tu-vous
