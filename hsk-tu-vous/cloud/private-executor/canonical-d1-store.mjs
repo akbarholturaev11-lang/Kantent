@@ -1,0 +1,83 @@
+// Private D1/R2 owner snapshot store. No public endpoint or credential export.
+import {verifiedSnapshotWeb,hashBytes} from './canonical-snapshot-contract.mjs';
+const NOW="CAST(unixepoch('subsec')*1000 AS INTEGER)",H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),ID=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,96}$/.test(x);
+const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
+const RESOURCE='https://kantent-cloud.hsk-ai-shop.workers.dev/mcp';
+const MAX=16*1024*1024; // bounded source-operation object; large media uses separate streaming route
+const guard=`EXISTS(SELECT 1 FROM kantent_owner o JOIN kantent_owner_grants g ON g.owner=o.id
+ WHERE o.id=? AND o.active=1 AND o.consent_epoch=? AND g.id=? AND g.client_id=? AND g.resource=?
+ AND g.revoked_ms IS NULL AND g.redeemed_ms IS NOT NULL AND g.expires_ms>${NOW}
+ AND ?>${NOW} AND ?>${NOW} AND EXISTS(SELECT 1 FROM json_each(g.scope_json) WHERE value=?))`;
+const scoped=(a,scope)=>[a.ownerId,a.epoch,a.grantId,a.clientId,a.resource,a.tokenExpiryMs,a.deadlineMs,scope];
+const fail=x=>{throw Error(x)};
+export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,leaseMs=180000}){
+ if(!actor||actor.verified!==true||!ID(actor.ownerId)||!Number.isSafeInteger(actor.epoch)||actor.epoch<0||!ID(actor.grantId)||typeof actor.clientId!=='string'||actor.resource!==RESOURCE||
+ !Number.isSafeInteger(actor.tokenExpiryMs)||!Number.isSafeInteger(actor.deadlineMs)||!Array.isArray(actor.scopes)||
+ !['kantent.read','kantent.manage'].includes(scope)||!actor.scopes.includes(scope)||!H(sourceRevision)||!Number.isSafeInteger(leaseMs)||leaseMs<1000||leaseMs>600000)fail('store-context');
+ const p=(sql,...args)=>db.prepare(sql).bind(...args);
+ const root='canonical/private/v1/'+actor.ownerId+'/';
+ function key(kind,h){if(!['snapshots','blobs','receipts'].includes(kind)||!H(h))fail('immutable-key');return root+kind+'/'+h}
+ async function get(kind,h,n){const o=await bucket.get(key(kind,h));if(!o||o.size>MAX||n!==undefined&&o.size!==n)fail('missing-immutable-object');
+  const b=new Uint8Array(await o.arrayBuffer());if(await hashBytes(b)!==h)fail('immutable-object-mismatch');return b;}
+ async function put(kind,h,b){if(!(b instanceof Uint8Array)||b.length>MAX||await hashBytes(b)!==h)fail('immutable-object-input');
+  await bucket.put(key(kind,h),b,{onlyIf:{etagDoesNotMatch:'*'}});await get(kind,h,b.length)}
+ async function snapshot(h){const m=JSON.parse(dec.decode(await get('snapshots',h))),v=await verifiedSnapshotWeb(m);
+  if(v.digest!==h||v.value.ownerId!==actor.ownerId||v.value.sourceRevision!==sourceRevision)fail('wrong-snapshot');return v.value;}
+ function job(j){if(j?.ownerId!==actor.ownerId||j.epoch!==actor.epoch||!H(j.digest)||!H(j.snapshotDigest))fail('job-identity')}
+ const auth=()=>p('SELECT 1 ok WHERE '+guard,...scoped(actor,scope)).first();
+ async function readReceipt(row,j){const r=JSON.parse(dec.decode(await get('receipts',row.result_sha)));
+  if(r?.state!=='committed'||r.receipt?.jobDigest!==j.digest||r.receipt?.ownerId!==actor.ownerId||r.receipt?.epoch!==actor.epoch||r.receipt?.snapshotDigest!==j.snapshotDigest||r.receipt?.nextDigest!==row.next_digest||!await auth())fail('receipt-mismatch');return r}
+ return{
+  async current(){const h=await p(`SELECT h.* FROM kantent_canonical_heads h WHERE h.owner=? AND h.source_revision=? AND ${guard}`,actor.ownerId,sourceRevision,...scoped(actor,scope)).first();return h?{digest:h.snapshot_digest,manifest:await snapshot(h.snapshot_digest)}:null},
+  // Only a separately verified migration/bootstrap calls seed. Never generic MCP.
+  async seed(m){if(scope!=='kantent.manage'||!await auth())fail('seed-denied');const s=await verifiedSnapshotWeb(m);
+   if(s.value.ownerId!==actor.ownerId||s.value.sourceRevision!==sourceRevision)fail('seed-source');
+   for(const e of s.value.entries)if(!e.deleted)await get('blobs',e.sha256,e.bytes);
+   await put('snapshots',s.digest,enc.encode(JSON.stringify(s.value)));
+   const out=await p(`INSERT INTO kantent_canonical_heads(owner,source_revision,snapshot_digest) SELECT ?,?,? WHERE ${guard} ON CONFLICT(owner) DO NOTHING`,actor.ownerId,sourceRevision,s.digest,...scoped(actor,'kantent.manage')).run();
+   if(out.meta.changes!==1)fail('seed-conflict');return s.digest},
+  async claim(j){job(j);await p(`UPDATE kantent_canonical_jobs SET state='released',lease_until_ms=0 WHERE owner=? AND state='running' AND lease_until_ms<=${NOW} AND ${guard}`,actor.ownerId,...scoped(actor,scope)).run();const old=await p(`SELECT * FROM kantent_canonical_jobs WHERE owner=? AND digest=? AND epoch=? AND previous_digest=? AND source_revision=? AND ${guard}`,actor.ownerId,j.digest,actor.epoch,j.snapshotDigest,sourceRevision,...scoped(actor,scope)).first();
+   if(old?.state==='committed')return{state:'replay',result:await readReceipt(old,j)};
+   const row=await p(`INSERT INTO kantent_canonical_jobs(owner,digest,source_revision,previous_digest,epoch,fence,attempts,state,lease_until_ms)
+    SELECT ?,?,?,?,?,1,1,'running',${NOW}+? WHERE ${guard}
+    AND EXISTS(SELECT 1 FROM kantent_canonical_heads h WHERE h.owner=? AND h.snapshot_digest=? AND h.source_revision=?)
+    ON CONFLICT(owner,digest) DO UPDATE SET fence=kantent_canonical_jobs.fence+1,attempts=kantent_canonical_jobs.attempts+1,state='running',lease_until_ms=excluded.lease_until_ms
+    WHERE kantent_canonical_jobs.state<>'committed' AND kantent_canonical_jobs.epoch=excluded.epoch
+    AND kantent_canonical_jobs.previous_digest=excluded.previous_digest AND kantent_canonical_jobs.source_revision=excluded.source_revision
+    AND kantent_canonical_jobs.lease_until_ms<=${NOW} AND kantent_canonical_jobs.attempts<3 RETURNING fence`,
+    actor.ownerId,j.digest,sourceRevision,j.snapshotDigest,actor.epoch,leaseMs,...scoped(actor,scope),actor.ownerId,j.snapshotDigest,sourceRevision).first();
+   return row?{state:'claimed',fence:row.fence,manifest:await snapshot(j.snapshotDigest)}:{state:'blocked',reason:'stale-or-active-private-snapshot'}},
+  async statusByDigest(digest){if(!H(digest))fail('job-digest');const row=await p(`SELECT * FROM kantent_canonical_jobs WHERE owner=? AND digest=? AND epoch=? AND source_revision=? AND ${guard}`,actor.ownerId,digest,actor.epoch,sourceRevision,...scoped(actor,scope)).first();if(!row)return null;
+   if(row.state==='committed')return readReceipt(row,{digest,snapshotDigest:row.previous_digest});
+   return{state:row.state,jobDigest:digest,snapshotDigest:row.previous_digest};},
+  async status(j){job(j);const row=await p(`SELECT * FROM kantent_canonical_jobs WHERE owner=? AND digest=? AND epoch=? AND source_revision=? AND previous_digest=? AND ${guard}`,actor.ownerId,j.digest,actor.epoch,sourceRevision,j.snapshotDigest,...scoped(actor,scope)).first();if(!row)return null;return row.state==='committed'?await readReceipt(row,j):{state:row.state,jobDigest:j.digest,snapshotDigest:j.snapshotDigest,fence:row.fence};},
+  async readBlob(owner,h,n){if(owner!==actor.ownerId||!await auth())fail('blob-read-denied');return get('blobs',h,n)},
+  async putBlob({ownerId,sha256,bytes}){if(scope!=='kantent.manage'||ownerId!==actor.ownerId||!await auth())fail('blob-write-denied');await put('blobs',sha256,bytes);return{ownerId,sha256,bytes:bytes.length}},
+  async finishRead(j,f,out){job(j);if(!Number.isSafeInteger(f)||f<1||out?.state!=='verified'||out.jobDigest!==j.digest||out.sourceDigest!==j.snapshotDigest)fail('read-receipt');
+   const q={version:1,ownerId:actor.ownerId,epoch:actor.epoch,jobDigest:j.digest,snapshotDigest:j.snapshotDigest,sourceRevision,nextDigest:j.snapshotDigest,delta:[]};
+   const result={state:'committed',value:out.value,receipt:q},raw=enc.encode(JSON.stringify(result)),rh=await hashBytes(raw);await put('receipts',rh,raw);
+   const row=await p(`UPDATE kantent_canonical_jobs SET state='committed',next_digest=?,result_sha=?,lease_until_ms=0
+    WHERE owner=? AND digest=? AND epoch=? AND previous_digest=? AND source_revision=? AND fence=? AND state='running' AND lease_until_ms>${NOW} AND ${guard}
+    AND EXISTS(SELECT 1 FROM kantent_canonical_heads h WHERE h.owner=? AND h.snapshot_digest=? AND h.source_revision=?) RETURNING result_sha`,
+    j.snapshotDigest,rh,actor.ownerId,j.digest,actor.epoch,j.snapshotDigest,sourceRevision,f,...scoped(actor,scope),actor.ownerId,j.snapshotDigest,sourceRevision).first();
+   if(!row||row.result_sha!==rh||!await auth())fail('stale-read');return result;
+  },
+  async commit(j,f,prepared){job(j);if(scope!=='kantent.manage'||!Number.isSafeInteger(f)||f<1||prepared?.state!=='prepared')fail('commit-denied');
+   const q=prepared.receipt,s=await verifiedSnapshotWeb(prepared.next);
+   if(!q||q.ownerId!==actor.ownerId||q.epoch!==actor.epoch||q.jobDigest!==j.digest||q.snapshotDigest!==j.snapshotDigest||q.sourceRevision!==sourceRevision||q.nextDigest!==s.digest||s.value.ownerId!==actor.ownerId||s.value.sourceRevision!==sourceRevision||!Array.isArray(q.delta)||q.delta.length>1000)fail('commit-receipt');
+   const previous=await snapshot(j.snapshotDigest),overlay=new Map(previous.entries.map(x=>[x.path,x]));
+   for(const d of q.delta){const {previous:old,...entry}=d,existing=overlay.get(entry.path);
+    if(existing&&!existing.deleted&&existing.sha256!==old)fail('delta-stale');overlay.set(entry.path,entry);
+    if(!entry.deleted)await get('blobs',entry.sha256,entry.bytes);}
+   if((await verifiedSnapshotWeb({...previous,entries:[...overlay.values()]})).digest!==s.digest)fail('delta-manifest-mismatch');
+   await put('snapshots',s.digest,enc.encode(JSON.stringify(s.value)));
+   const result={state:'committed',value:prepared.value,receipt:q},raw=enc.encode(JSON.stringify(result)),rh=await hashBytes(raw);await put('receipts',rh,raw);
+   const row=await p(`UPDATE kantent_canonical_jobs SET state='committed',next_digest=?,result_sha=?,lease_until_ms=0
+    WHERE owner=? AND digest=? AND epoch=? AND previous_digest=? AND source_revision=? AND fence=? AND state='running'
+    AND lease_until_ms>${NOW} AND ${guard}
+    AND EXISTS(SELECT 1 FROM kantent_canonical_heads h WHERE h.owner=? AND h.snapshot_digest=? AND h.source_revision=?) RETURNING result_sha`,
+    s.digest,rh,actor.ownerId,j.digest,actor.epoch,j.snapshotDigest,sourceRevision,f,...scoped(actor,'kantent.manage'),actor.ownerId,j.snapshotDigest,sourceRevision).first();
+   if(!row||row.result_sha!==rh||!await auth())fail('stale-commit');return result;},
+  async release(j,f){job(j);if(!Number.isSafeInteger(f)||f<1)fail('release-fence');await p(`UPDATE kantent_canonical_jobs SET state='released',lease_until_ms=0 WHERE owner=? AND digest=? AND epoch=? AND previous_digest=? AND source_revision=? AND fence=? AND state='running' AND ${guard}`,actor.ownerId,j.digest,actor.epoch,j.snapshotDigest,sourceRevision,f,...scoped(actor,scope)).run()}
+ };
+}

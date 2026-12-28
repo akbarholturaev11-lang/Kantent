@@ -1,6 +1,7 @@
 // Test-only actual Workerd Durable Object RPC + alarm with a synthetic private
 // Container port. This does not instantiate a Docker/Cloudflare Container.
 import {DurableObject} from 'cloudflare:workers';
+import {PrivateCurrentController} from '../../private-executor/current-controller.mjs';
 import {PrivateReferenceController} from '../../private-executor/reference-stage-controller.mjs';
 import {decodeVerifiedReference,sha256Hex} from '../../private-executor/reference-manifest.mjs';
 export {default} from '../src/worker.mjs';
@@ -29,9 +30,12 @@ export class SyntheticStageDO extends DurableObject {
     if(u.pathname==='/v1/preview/output'){const name=u.searchParams.get('name'),ref=(await refs())[name];return new Response(outputs[name],{headers:{'content-length':String(ref.bytes),'x-artifact-sha256':ref.sha256}})}
     throw Error('fixture route');
    }}}};
+  this.current=new PrivateCurrentController({container:fake,storage:ctx.storage},env);
   this.controller=new PrivateReferenceController({container:fake,storage:{setAlarm:()=>ctx.storage.setAlarm(Date.now()+30)}},env);
  }
  async enqueue(owner){return this.controller.enqueue(owner)}
  async status(owner,digest){return this.controller.status(owner,digest)}
+ async enqueueCurrent(owner,args){return this.current.enqueue(owner,args)}
+ async statusCurrent(owner,digest,scope){return this.current.status(owner,digest,scope)}
  async alarm(){await this.controller.tick()}
 }

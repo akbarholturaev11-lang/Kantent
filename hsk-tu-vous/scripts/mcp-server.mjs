@@ -1740,6 +1740,9 @@ export const createServer = () => {
             );
           } catch (error) {
             if (error?.code !== "ENOENT") throw error;
+            // Non-lesson calendar entries (e.g. Expert or promotional items) can have
+            // no episodeFile. An absent review copy does not make them a hook experiment.
+            if (typeof item.episodeFile !== "string") continue;
             try { episode = await readJson(path.join(languageSettings().contentRoot, item.episodeFile)); }
             catch (sourceError) { if (sourceError.code === "ENOENT") continue; throw sourceError; }
           }

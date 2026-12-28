@@ -12,6 +12,7 @@ import { diagnosticRoute, diagnosticWindow, recordDcrDiagnostic } from './dcr-di
 
 import {registerLifecyclePilot,lifecycleScopes,lifecycleEnabled} from './lifecycle-integration.mjs';
 import {handlePreviewRunner} from './preview-runner-http.mjs';
+import {currentEnabled,registerCurrentCanonicalTools} from './current-canonical-mcp.mjs';
 import {referenceStageEnabled,registerReferencePreview} from './reference-preview-mcp.mjs';
 export {KantentPrivatePreview} from '../../private-executor/reference-stage-do.mjs';
 
@@ -19,7 +20,7 @@ export {KantentPrivatePreview} from '../../private-executor/reference-stage-do.m
 const ORIGIN='https://kantent-cloud.hsk-ai-shop.workers.dev';
 const RESOURCE=ORIGIN+'/mcp', OWNER='kantent_owner', READ='kantent.read', PREPARE='kantent.prepare';
 const MAX_BODY=16384, MAX_MS=5000;
-const supportedScopes=env=>[...new Set([...lifecycleScopes(env),...(referenceStageEnabled(env)?['kantent.manage']:[])])];
+const supportedScopes=env=>[...new Set([...lifecycleScopes(env),...(referenceStageEnabled(env)||currentEnabled(env)?['kantent.manage']:[])])];
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const fail=(status=403)=>json({error:'request_denied'},status);
 const nowSql="CAST(unixepoch('subsec')*1000 AS INTEGER)";
@@ -80,6 +81,7 @@ function server(env,ctx,deadline){
  if(a.scope.includes(PREPARE))mcp.registerTool('jobs.prepare',{description:'Record review-only intent, no execution or publication',inputSchema:z.strictObject({request:requestSchema})},guarded(PREPARE,async({request})=>prepare(env,p,a,request,deadline)));
  registerLifecyclePilot(mcp,env,ctx,deadline,{privateStage:referenceStageEnabled(env),canonicalReads:true});
  registerReferencePreview(mcp,env,ctx,deadline);
+ registerCurrentCanonicalTools(mcp,env,ctx,deadline);
  registerCanonicalReads(mcp,fn=>guarded(READ,fn));
  return mcp;
 }

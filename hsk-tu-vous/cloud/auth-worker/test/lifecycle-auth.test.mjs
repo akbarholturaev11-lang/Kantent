@@ -144,7 +144,7 @@ test('actual Worker OAuth manage opt-in with private stage binding only, no synt
   if(i<4){f.key=prefix+name;objects.push([f.key,body]);}else{const key=prefix+(i===4?'voice':'video')+'.parts/0000-'+sha256;f.parts=[{index:0,key,bytes,sha256}];objects.push([key,body]);}files.push(f);
  }
  const m={schemaVersion:1,state:'complete-private-reference-pack',sourceRevision:'7a594c92e4e16d5ad056b58297da35a607328e49',sourceTreeClean:true,verifiedEveryPart:true,verifiedWholeMedia:true,approvalManifestSha256:'e'.repeat(64),canonicalContentHash:'a'.repeat(64),authoredCanonicalHash:'f'.repeat(64),logicalFiles:6,files,totalSourceBytes:files.reduce((n,f)=>n+f.bytes,0),storageObjectsBeforeManifest:6};
- const raw=enc.encode(JSON.stringify(m)),key=prefix+'manifest.json',stageBindings={...bindings,KANTENT_PRIVATE_PREVIEW_STAGE:'1',KANTENT_PRIVATE_REFERENCE_KEY:key,KANTENT_PRIVATE_REFERENCE_MANIFEST_SHA256:hex(raw),KANTENT_PRIVATE_PREVIEW_RUNTIME_DIGEST:'c'.repeat(64),KANTENT_PRIVATE_PREVIEW_ASSETS_SHA256:'d'.repeat(64)};
+ const raw=enc.encode(JSON.stringify(m)),key=prefix+'manifest.json',stageBindings={...bindings,KANTENT_CURRENT_STAGE:'1',KANTENT_CURRENT_RELEASE_SHA256:'f'.repeat(64),KANTENT_PRIVATE_PREVIEW_STAGE:'1',KANTENT_PRIVATE_REFERENCE_KEY:key,KANTENT_PRIVATE_REFERENCE_MANIFEST_SHA256:hex(raw),KANTENT_PRIVATE_PREVIEW_RUNTIME_DIGEST:'c'.repeat(64),KANTENT_PRIVATE_PREVIEW_ASSETS_SHA256:'d'.repeat(64)};
  delete stageBindings.KANTENT_LIFECYCLE_PILOT;delete stageBindings.KANTENT_PREVIEW_RUNNER_KEYS_JSON;
  const source=(await build({entryPoints:['test/reference-stage-worker.fixture.mjs'],bundle:true,write:false,format:'esm',platform:'browser',conditions:['workerd','worker','browser'],external:['cloudflare:*','node:*']})).outputFiles[0].text;
  const name='kantent-reference-stage-local';
@@ -155,7 +155,7 @@ test('actual Worker OAuth manage opt-in with private stage binding only, no synt
  PRIVATE_PREVIEW_STAGE:{type:'durable-object',worker:name,exportName:'SyntheticStageDO'},KANTENT_RATE:{type:'rate-limit',namespace:'1',simple:{limit:120,period:60}},
  ...Object.fromEntries(Object.entries(stageBindings).map(([k,v])=>[k,{type:'text',value:v}]))}}}]});
  t.after(()=>mf.dispose());const db=await mf.getD1Database('JOBS'),bucket=await mf.getR2Bucket('ARTIFACTS');
- for(const f of ['0001_cloud_jobs.sql','0002_cloud_owner_auth.sql','0005_cloud_reference_preview.sql']){
+ for(const f of ['0001_cloud_jobs.sql','0002_cloud_owner_auth.sql','0005_cloud_reference_preview.sql','0006_cloud_canonical_snapshots.sql']){
   const sql=(await readFile('../migrations/'+f,'utf8')).replace(/^--.*$/gm,'');for(const stmt of sql.split(/;\s*(?=CREATE |ALTER |$)/g).filter(s=>s.trim()))await db.prepare(stmt).run();}
  for(const [k,v] of [...objects,[key,raw]])await bucket.put(k,v);
  const request=(p,options={})=>mf.dispatchFetch(origin+p,{...options,headers:{'cf-connecting-ip':'198.51.100.21',...options.headers}});
@@ -179,6 +179,9 @@ test('actual Worker OAuth manage opt-in with private stage binding only, no synt
  const {client,grantId}=await clientFor('kantent.read kantent.manage');
  assert.ok((await client.listTools()).tools.some(x=>x.name==='reference.preview.prepare'));
  assert.ok(!(await client.listTools()).tools.some(x=>x.name==='preview.prepare'));
+ const current=await value(legacy,'current.capabilities');assert.equal(current.capabilities.length,38);assert.equal(current.capabilities.filter(x=>x.state==='requires-private-current-snapshot').length,15);
+ const noCurrent=await value(legacy,'current.execute',{name:'get_production_plan',args:{date:'2026-12-28'},expectedSourceDigest:undefined});assert.equal(noCurrent.reason,'private_current_snapshot_not_bootstrapped');
+ const forbidden=await legacy.callTool({name:'current.execute',arguments:{name:'update_production_plan',args:{date:'2026-12-28',title:'not-authorized'}}});assert.equal(forbidden.isError,true);
  const queue=await value(client,'reference.preview.prepare');assert.equal(queue.state,'queued');
  const again=await value(client,'reference.preview.prepare');assert.equal(again.digest,queue.digest);
  let row;for(let i=0;i<120;i++){row=await db.prepare('SELECT status, grant_id FROM cloud_reference_preview_jobs WHERE digest=?').bind(queue.digest).first();if(row.status==='verified')break;if(row.status==='failed')assert.fail('reference stage failed');await new Promise(r=>setTimeout(r,100))}

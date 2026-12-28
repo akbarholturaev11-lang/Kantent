@@ -36,6 +36,9 @@ jobs:
         with:
           node-version: '24.24.0'
           package-manager-cache: false
+      - name: Install locked current-source MCP dependencies (public fixture only)
+        working-directory: hsk-tu-vous
+        run: npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
       - name: Install locked local test dependencies
         run: npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
       - name: Verify synthetic auth, passkey and MCP in workerd

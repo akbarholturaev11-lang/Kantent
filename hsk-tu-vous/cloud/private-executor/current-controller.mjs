@@ -1,0 +1,116 @@
+// Current-source private job controller. One singleton shared with reference,
+// one active lane, no public HTTP endpoint or container credentials.
+import {CAPABILITIES,lifecycleDigest} from '../../scripts/cloud-lifecycle-registry.mjs';
+import {createCanonicalD1Store} from './canonical-d1-store.mjs';
+import {hashBytes} from './canonical-snapshot-contract.mjs';
+const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+const reads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment']);
+const writes=new Set(['update_production_plan','register_cta_experiment']);
+export const currentNames=[...reads,...writes];
+export const currentInventory=()=>CAPABILITIES.filter(x=>x.canonical).map(x=>({name:x.name,effect:x.effect,stage:x.stage,state:reads.has(x.name)||writes.has(x.name)?'requires-private-current-snapshot':'blocked'}));
+export function currentScope(name){return reads.has(name)?'kantent.read':writes.has(name)?'kantent.manage':null}
+export const currentEnabled=env=>env.KANTENT_CURRENT_STAGE==='1'&&H(env.KANTENT_CURRENT_RELEASE_SHA256)&&!!env.PRIVATE_PREVIEW_STAGE&&!!env.JOBS&&!!env.ARTIFACTS;
+const enc=new TextEncoder();
+function actor(owner,deadline){const o=owner?.oauth;if(owner?.verifiedOwner!==true||!o||!Number.isSafeInteger(o.expiresMs))throw Error('verified_owner_required');
+ return{verified:true,ownerId:owner.ownerId,epoch:owner.epoch,grantId:o.grantId,clientId:o.clientId,resource:o.resource,tokenExpiryMs:o.expiresMs,deadlineMs:Math.min(o.expiresMs,deadline),scopes:o.scopes}}
+const hdr=x=>({'X-Job-Digest':x.job.digest,'X-Epoch':String(x.job.epoch),'X-Fence':String(x.fence)});
+function same(r,x){return r.jobDigest===x.job.digest&&r.epoch===x.job.epoch&&r.fence===x.fence}
+async function json(r,max=16*1024*1024){const n=Number(r.headers.get('content-length'));if(Number.isFinite(n)&&n>max)throw Error('large_response');const reader=r.body?.getReader();if(!reader)throw Error('empty_response');let bytes=0;const chunks=[];for(;;){const p=await reader.read();if(p.done)break;bytes+=p.value.length;if(bytes>max){await reader.cancel();throw Error('large_response')}chunks.push(p.value)}
+ const buf=new Uint8Array(bytes);let i=0;for(const p of chunks){buf.set(p,i);i+=p.length}return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(buf))}
+export class PrivateCurrentController{
+ constructor(ctx,env){this.ctx=ctx;this.env=env}
+ store(a,scope){return createCanonicalD1Store({db:this.env.JOBS,bucket:this.env.ARTIFACTS,actor:a,scope,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,leaseMs:180000})}
+ async active(){return this.ctx.storage.get('currentCanonicalTask')}
+ async enqueue(owner,request){
+  if(!currentEnabled(this.env))throw Error('current_unavailable');const scope=currentScope(request.name);if(!scope)throw Error('current_policy_unavailable');
+  const deadline=Date.now()+175000,a=actor(owner,deadline),store=this.store(a,scope),h=await store.current();
+  if(!h)return{state:'blocked',reason:'private_current_snapshot_not_bootstrapped'};
+  if(scope==='kantent.manage'&&request.expectedSourceDigest!==h.digest)return{state:'blocked',reason:'source_snapshot_changed',sourceDigest:h.digest};
+  const toolDigest=await lifecycleDigest({name:request.name,ownerId:a.ownerId,payload:request.args});
+  const digest=await hashBytes(enc.encode(JSON.stringify({toolDigest,snapshotDigest:h.digest,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,epoch:a.epoch})));
+  const job={ownerId:a.ownerId,epoch:a.epoch,name:request.name,args:request.args,snapshotDigest:h.digest,digest};
+  const busy=await this.active();if(busy)return busy.job.digest===digest?{state:'running',jobDigest:digest,sourceDigest:h.digest}:{state:'blocked',reason:'current_lane_busy'};
+  const ref=await this.env.JOBS.prepare("SELECT 1 n FROM cloud_reference_preview_jobs WHERE owner=? AND status IN ('queued','verifying','staged','rendering')").bind(a.ownerId).first();
+  if(ref)return{state:'blocked',reason:'reference_lane_busy'};
+  // Alarm before claim ensures interrupted admission cannot permanently hold an in-memory slot.
+  await this.ctx.storage.setAlarm(Date.now()+100);
+  const claim=await store.claim(job);
+  if(claim.state==='replay')return claim.result;
+  if(claim.state!=='claimed')return claim;
+  const task={job,actor:a,scope,fence:claim.fence,phase:'start',cursor:0,deadline};
+  await this.ctx.storage.put('currentCanonicalTask',task);
+  return{state:'queued',jobDigest:digest,sourceDigest:h.digest};
+ }
+ async status(owner,digest,scope){
+  if(!currentEnabled(this.env)||!H(digest))throw Error('current_unavailable');const a=actor(owner,owner.oauth.deadlineMs);
+  return this.store(a,scope).statusByDigest(digest);
+ }
+ async stop(){if(this.ctx.container?.running)await this.ctx.container.destroy()}
+ async cleanup(task,store){
+  try{await store.release(task.job,task.fence)}catch{}
+  try{await this.stop()}finally{await this.ctx.storage.delete('currentCanonicalTask')}
+ }
+ async tick(){
+  if(this.running){await this.ctx.storage.setAlarm(Date.now()+1000);return}
+  this.running=true;try{await this.#tick()}finally{this.running=false}
+ }
+ async #tick(){
+  const task=await this.active();if(!task)return;
+  const ctx=this.ctx,container=ctx.container,store=this.store(task.actor,task.scope);
+  await ctx.storage.setAlarm(Date.now()+1000);
+  try{
+   if(!currentEnabled(this.env)||Date.now()>=task.deadline)throw Error('current_deadline');
+   const status=await store.status(task.job);
+   if(status?.state==='committed'){await this.cleanup(task,store);return}
+   if(status?.state!=='running'||status.fence!==task.fence)throw Error('stale_task');
+   const snapshot=await store.current();if(!snapshot||snapshot.digest!==task.job.snapshotDigest)throw Error('stale_source');
+   if(task.phase==='start'){
+    await this.stop();container.start({enableInternet:false,env:{...(this.env.KANTENT_REFERENCE_MANIFEST_SHA256?{KANTENT_REFERENCE_MANIFEST_SHA256:this.env.KANTENT_REFERENCE_MANIFEST_SHA256}:{})}});
+    await container.setInactivityTimeout(120000);task.phase='init';await ctx.storage.put('currentCanonicalTask',task);return;
+   }
+   if(!container.running)throw Error('container_restart');
+   const fetcher=(url,options={})=>container.getTcpPort(8080).fetch('http://container/v1/current/'+url,{...options,signal:AbortSignal.timeout(12000)});
+   if(task.phase==='init'){
+    let health;try{const r=await fetcher('health');if(!r.ok)return;health=await json(r,4096)}catch{return}
+    if(health.ready!==true||health.sourceRevision!==this.env.KANTENT_CURRENT_RELEASE_SHA256)throw Error('current_release_mismatch');
+    const r=await fetcher('init',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},body:JSON.stringify({job:task.job,scope:task.scope,manifest:snapshot.manifest})});
+    if(!r.ok||!same(await json(r,4096),task))throw Error('private_init');
+    task.phase='stage';await ctx.storage.put('currentCanonicalTask',task);return;
+   }
+   if(task.phase==='stage'){
+    const refs=[...new Map(snapshot.manifest.entries.filter(e=>!e.deleted).map(e=>[e.sha256,e])).values()];
+    // Batch bounded by time and count; persist progress after each successful upload.
+    const now=Date.now();
+    for(let n=0;task.cursor<refs.length&&n<24&&Date.now()-now<3500;n++){
+     const e=refs[task.cursor],bytes=await store.readBlob(task.actor.ownerId,e.sha256,e.bytes);
+     const r=await fetcher('blob?sha256='+e.sha256,{method:'PUT',headers:hdr(task),body:bytes});if(r.status!==204)throw Error('private_stage_input');
+     task.cursor++;await ctx.storage.put('currentCanonicalTask',task);
+    }
+    if(task.cursor<refs.length)return;task.phase='run';await ctx.storage.put('currentCanonicalTask',task);
+   }
+   const result=await fetcher('run',{method:'POST',headers:hdr(task)});
+   if(![200,202].includes(result.status))throw Error('private_run');const state=await json(result,4096);if(!same(state,task))throw Error('private_fence');
+   if(state.state==='running')return;if(state.state!=='complete')throw Error('private_result');
+   const r=await fetcher('result',{headers:hdr(task)});if(!r.ok)throw Error('private_result');const out=await json(r);
+   if(task.scope==='kantent.read'){await store.finishRead(task.job,task.fence,out)}
+   else{
+    if(out.state!=='prepared'||!Array.isArray(out.receipt?.delta)||out.receipt.delta.length>1000)throw Error('private_delta');
+    for(const e of out.receipt.delta){if(e.deleted)continue;const response=await fetcher('output?sha256='+e.sha256,{headers:hdr(task)});
+     if(!response.ok||response.headers.get('x-artifact-sha256')!==e.sha256||Number(response.headers.get('content-length'))!==e.bytes||e.bytes>16*1024*1024)throw Error('private_output');
+     const b=new Uint8Array(await response.arrayBuffer());await store.putBlob({ownerId:task.actor.ownerId,sha256:e.sha256,bytes:b});}
+    await store.commit(task.job,task.fence,out);
+   }
+   await this.cleanup(task,store);
+  }catch{
+   // A killed container/transport is recoverable once its previous fence is released;
+   // never retry a committed result, never extend the original grant/job deadline.
+   const known=await store.status(task.job).catch(()=>null);
+   if(known?.state!=='committed'&&Date.now()+10000<task.deadline){
+    await store.release(task.job,task.fence).catch(()=>{});await this.stop().catch(()=>{});
+    const retry=await store.claim(task.job).catch(()=>null);
+    if(retry?.state==='claimed'){task.fence=retry.fence;task.phase='start';task.cursor=0;await ctx.storage.put('currentCanonicalTask',task);return}
+   }
+   await this.cleanup(task,store)
+  }
+ }
+}
