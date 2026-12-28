@@ -8,6 +8,7 @@ import { encodeCBOR } from '@levischuck/tiny-cbor';
 import { guardedJobRead, guardedJobInsert, guardedConsentGrantInsert, redeemAuthorizationGrant } from '../src/auth-guards.mjs';
 import { ownerJs, consentQuery } from '../src/owner-page.mjs';
 import { redirectKind, validPublicRegistration } from '../src/redirect-policy.mjs';
+import { recordDcrDiagnostic } from '../src/dcr-diagnostics.mjs';
 import { bundle } from './build.mjs';
 const origin='https://kantent-cloud.hsk-ai-shop.workers.dev', resource=origin+'/mcp';
 const callback='https://client.example.test/callback', b64=x=>Buffer.from(x).toString('base64url'), hash=x=>createHash('sha256').update(x).digest();
@@ -24,8 +25,8 @@ function webAuthn(options,kind,counter=0){
  const att=encodeCBOR(new Map([['fmt','none'],['attStmt',new Map()],['authData',authData]]));return {id:b64(cred),rawId:b64(cred),type:'public-key',clientExtensionResults:{},response:{clientDataJSON:b64(client),attestationObject:b64(att)}};
  }const authData=Buffer.concat([rp,Buffer.from([0x05]),count]);return {id:b64(cred),rawId:b64(cred),type:'public-key',clientExtensionResults:{},response:{clientDataJSON:b64(client),authenticatorData:b64(authData),signature:b64(sign('sha256',Buffer.concat([authData,hash(client)]),pair.privateKey)),userHandle:null}}
 }
-const settings={modules:true,scriptPath:'test/worker.bundle.mjs',compatibilityDate:'2026-12-17',compatibilityFlags:['nodejs_compat'],d1Databases:{JOBS:'jobs'},kvNamespaces:{OAUTH_KV:'auth'},ratelimits:{KANTENT_RATE:{namespace_id:'1',simple:{limit:120,period:60}}},bindings:{KANTENT_ENABLED:'1',KANTENT_ISSUER:origin,KANTENT_SETUP:'1',KANTENT_BOOTSTRAP_SHA256:b64(hash(secret)),KANTENT_CHALLENGE_KEY:challengeKey}};
-async function makeMF(enabled='1',setup='1'){const bindings={...settings.bindings,KANTENT_ENABLED:enabled,KANTENT_SETUP:setup};if(setup==='0')delete bindings.KANTENT_BOOTSTRAP_SHA256;return new Miniflare({workers:[{config:{name:'kantent-local',compatibilityDate:'2026-12-17',compatibilityFlags:['nodejs_compat'],manifest:{mainModule:'worker.mjs',modulesRoot:process.cwd(),modules:{'worker.mjs':{type:'esm',contents:await readFile('test/worker.bundle.mjs','utf8')}}},env:{JOBS:{type:'d1',id:'jobs'},OAUTH_KV:{type:'kv',id:'auth'},KANTENT_RATE:{type:'rate-limit',namespace:'1',simple:{limit:120,period:60}},...Object.fromEntries(Object.entries(bindings).map(([k,v])=>[k,{type:'text',value:v}]))}}}]})}
+const settings={modules:true,scriptPath:'test/worker.bundle.mjs',compatibilityDate:'2026-12-17',compatibilityFlags:['nodejs_compat'],d1Databases:{JOBS:'jobs'},kvNamespaces:{OAUTH_KV:'auth'},ratelimits:{KANTENT_RATE:{namespace_id:'1',simple:{limit:240,period:60}}},bindings:{KANTENT_ENABLED:'1',KANTENT_ISSUER:origin,KANTENT_SETUP:'1',KANTENT_BOOTSTRAP_SHA256:b64(hash(secret)),KANTENT_CHALLENGE_KEY:challengeKey}};
+async function makeMF(enabled='1',setup='1'){const bindings={...settings.bindings,KANTENT_ENABLED:enabled,KANTENT_SETUP:setup};if(setup==='0')delete bindings.KANTENT_BOOTSTRAP_SHA256;return new Miniflare({workers:[{config:{name:'kantent-local',compatibilityDate:'2026-12-17',compatibilityFlags:['nodejs_compat'],manifest:{mainModule:'worker.mjs',modulesRoot:process.cwd(),modules:{'worker.mjs':{type:'esm',contents:await readFile('test/worker.bundle.mjs','utf8')}}},env:{JOBS:{type:'d1',id:'jobs'},OAUTH_KV:{type:'kv',id:'auth'},KANTENT_RATE:{type:'rate-limit',namespace:'1',simple:{limit:240,period:60}},...Object.fromEntries(Object.entries(bindings).map(([k,v])=>[k,{type:'text',value:v}]))}}}]})}
 async function initialize(mf){const d=await mf.getD1Database('JOBS');for(const f of ['../migrations/0001_cloud_jobs.sql','../migrations/0002_cloud_owner_auth.sql']){
  const sql=await readFile(f,'utf8');for(const stmt of sql.split(/;\s*(?=CREATE |$)/g).filter(s=>s.trim()))await d.prepare(stmt).run();}return d}
 const request=(mf,path,options={})=>mf.dispatchFetch(origin+path,{...options,headers:{'cf-connecting-ip':'198.51.100.10',...options.headers}});
@@ -53,8 +54,30 @@ const er=await Promise.all([post(mf,'/owner/enroll/finish',enrollBody,'Bearer '+
  const noProof=await (await post(mf,'/owner/registration/options',{action:'open'})).json();
  assert.equal((await post(mf,'/owner/registration/finish',{id:noProof.id,response:{}})).status,400);
  assert.equal((await register(callback)).status,403);
+ const countDiag=async reason=>(await db.prepare('SELECT COALESCE(SUM(count),0) n FROM kantent_auth_rate WHERE subject=?').bind('diag:dcr:'+reason).first()).n;
+ const waitDiag=async reason=>{for(let i=0;i<30;i++){if(await countDiag(reason))return;await new Promise(r=>setTimeout(r,30))}assert.fail('Missing redacted diagnostic '+reason)};
+ assert.equal(await countDiag('window_closed'),0); // manually closed, diagnostics not active
  const opened=await authWindow('open');assert.equal(opened.status,200);
  const until=(await opened.json()).registrationUntilMs;assert.ok(until>Date.now()&&until<=Date.now()+600000);
+ // Official hosted Claude callback, public DCR only. Synthetic local provider;
+ // the returned local authorization is never followed to the real Claude URL.
+ const claudeCallback='https://claude.ai/api/mcp/auth_callback';
+ const claudeMeta={redirect_uris:[claudeCallback],client_name:'Synthetic MCP client',application_type:'web',token_endpoint_auth_method:'none',grant_types:['authorization_code','refresh_token'],response_types:['code'],scope:'kantent.read'};
+ const rawRegister=(payload,headers={})=>request(mf,'/oauth/register',{method:'POST',headers:{'content-type':'application/json',...headers},body:typeof payload==='string'?payload:JSON.stringify(payload)});
+ assert.equal((await rawRegister(claudeMeta,{origin:'https://claude.ai'})).status,403);
+ assert.equal((await request(mf,'/oauth/register',{method:'OPTIONS',headers:{origin:'https://claude.ai','access-control-request-method':'POST'}})).status,403);
+ assert.equal((await request(mf,'/.well-known/oauth-authorization-server',{headers:{origin:'https://claude.ai'}})).status,403);
+ assert.equal((await request(mf,'/mcp',{method:'POST',headers:{origin:'https://claude.ai'},body:'{}'})).status,403);
+ const missing={...claudeMeta};delete missing.token_endpoint_auth_method;assert.equal((await rawRegister(missing)).status,400);
+ assert.equal((await rawRegister({...claudeMeta,token_endpoint_auth_method:'client_secret_post'})).status,400);
+ assert.equal((await rawRegister('not-json',{'content-type':'text/plain'})).status,400);
+ assert.equal((await rawRegister('{not-json')).status,400);
+ const hostedClaude=await rawRegister(claudeMeta);assert.equal(hostedClaude.status,201,await hostedClaude.clone().text());const claudeClientId=(await hostedClaude.json()).client_id;
+ for(const reason of ['register_origin_rejected','preflight_origin_rejected','discovery_origin_rejected','mcp_origin_rejected','auth_method_missing','auth_method_secret_post','body_type_rejected','provider_rejected_before_callback','registered'])await waitDiag(reason);
+ const catalog=await request(mf,'/.well-known/oauth-authorization-server');assert.equal(catalog.status,200);assert.deepEqual((await catalog.json()).token_endpoint_auth_methods_supported,['none']);
+ // Cap diagnostic counters and refuse unknown arbitrary labels.
+ await Promise.all(Array.from({length:45},()=>recordDcrDiagnostic(db,'body_read_failed')));const capRead=await db.prepare("SELECT MAX(count) max_count,SUM(count) sum_count FROM kantent_auth_rate WHERE subject='diag:dcr:body_read_failed'").first();assert.ok(capRead.max_count<=40&&capRead.sum_count>=40&&capRead.sum_count<=45);
+ await recordDcrDiagnostic(db,'untrusted-request-text');assert.equal(await countDiag('untrusted-request-text'),0);
  for(const bad of ['http://external.example.test/callback','http://localhost.evil.example.test/callback','https://name:pass@client.example.test/callback','https://client.example.test/callback#fragment','https://%63lient.example.test/callback','http://0x7f000001:1234/callback','https://client.example.test/*','private-app:/callback'])assert.equal((await register(bad)).status,400,bad);
  assert.equal((await register([], 'web')).status,400);assert.equal((await register([callback,callback],'web')).status,400);assert.equal((await register(Array.from({length:5},(_,i)=>callback+'/'+i),'web')).status,400);
  assert.equal((await register('http://127.0.0.1:4444/callback/loop?channel=qa','web')).status,400);
@@ -98,6 +121,7 @@ const er=await Promise.all([post(mf,'/owner/enroll/finish',enrollBody,'Bearer '+
  const opt=await post(mf,'/owner/revoke/options',{grantId:tokens.grantId});assert.equal(opt.status,200);const re=await opt.json();assert.equal((await post(mf,'/owner/revoke/finish',{id:re.id,response:webAuthn(re.options,'consent',++ownerCounter)})).status,200);
  assert.equal((await request(mf,'/mcp',{headers:{authorization:'Bearer '+tokens.access_token}})).status,401);assert.equal((await refresh()).status,400);assert.equal(await guardedJobRead(db,cap,row.digest),null);await client.close();
  const readOnly=await obtain('kantent.read','15m');assert.equal(readOnly.refresh_token,undefined);const c2=new Client({name:'read-only-test',version:'1.0.0'});await c2.connect(new StreamableHTTPClientTransport(new URL(resource),{requestInit:{headers:{authorization:'Bearer '+readOnly.access_token,'cf-connecting-ip':'198.51.100.12',host:new URL(origin).hostname}},fetch:(input,init)=>mf.dispatchFetch(input instanceof Request?input.url:input,init)}));assert.deepEqual((await c2.listTools()).tools.map(x=>x.name).sort(),['health.get','jobs.get']);const unknown=await c2.callTool({name:'jobs.prepare',arguments:{request:job}}).catch(e=>e);assert.ok(unknown.isError||unknown instanceof Error);await db.prepare('UPDATE kantent_owner_grants SET expires_ms=0 WHERE id=?').bind(readOnly.grantId).run();assert.equal((await request(mf,'/mcp',{headers:{authorization:'Bearer '+readOnly.access_token}})).status,401);await c2.close();
+ const claudeGrant=await obtain('kantent.read','15m',false,false,{id:claudeClientId,uri:claudeCallback});assert.ok(claudeGrant.access_token);assert.equal(claudeGrant.refresh_token,undefined);
  const nativeDefault=await obtain(undefined,'15m',false,false,{id:nativeId,uri:loopActual,wrongUri:loopRegistered});assert.equal(nativeDefault.scope,'kantent.read');assert.equal(nativeDefault.refresh_token,undefined);assert.ok(nativeDefault.access_token);
  const ipv6=await obtain('kantent.read','15m',false,false,{id:nativeId,uri:ipv6Actual,wrongUri:ipv6Registered});assert.ok(ipv6.access_token);
  const localhost=await obtain('kantent.read','15m',false,false,{id:nativeId,uri:localActual,wrongUri:localRegistered});assert.ok(localhost.access_token);
@@ -117,8 +141,8 @@ const er=await Promise.all([post(mf,'/owner/enroll/finish',enrollBody,'Bearer '+
  const admissions=await Promise.all([redeemAuthorizationGrant(db,reservation),redeemAuthorizationGrant(db,reservation)]);
  assert.deepEqual(admissions.map(a=>a.meta.changes).sort(),[0,1]);
  assert.equal((await authWindow('open')).status,200);
- await db.prepare("UPDATE kantent_auth_rate SET count=20 WHERE subject LIKE 'dcr:%'").run();assert.equal((await register('https://new-unseen-host.example.test/different')).status,429);
- await db.prepare("UPDATE kantent_owner SET dcr_until_ms=? WHERE id='kantent_owner'").bind(Date.now()-1).run();assert.equal((await register(callback)).status,403);
+ await db.prepare("UPDATE kantent_auth_rate SET count=20 WHERE subject LIKE 'dcr:%'").run();assert.equal((await register('https://new-unseen-host.example.test/different')).status,429);await waitDiag('rate_or_window_rejected');
+ await db.prepare("UPDATE kantent_owner SET dcr_until_ms=? WHERE id='kantent_owner'").bind(Date.now()-1).run();assert.equal((await register(callback)).status,403);await waitDiag('window_closed');
  assert.equal((await authWindow('open')).status,200);
  const pending=await (await request(mf,authPath('kantent.read'),{headers:{accept:'application/json'}})).json();
  const oldEpoch=pending.consent.epoch;
@@ -131,10 +155,11 @@ const er=await Promise.all([post(mf,'/owner/enroll/finish',enrollBody,'Bearer '+
  assert.equal((await post(mf,'/owner/consent/finish',{id:pending.id,response:webAuthn(pending.options,'consent',++ownerCounter)})).status,403);
  assert.equal((await register(callback)).status,403);
  assert.equal((await request(mf,'/mcp',{headers:{authorization:'Bearer '+simultaneous.access_token}})).status,401);
+ const diag=await db.prepare("SELECT subject,window,count FROM kantent_auth_rate WHERE subject LIKE 'diag:dcr:%'").all();assert.ok(diag.results.length>0);assert.ok(diag.results.every(r=>/^diag:dcr:[a-z_]+$/.test(r.subject)&&Number.isSafeInteger(r.window)&&r.count<=40));
  const p2=await post(mf,'/owner/connections/options',{});assert.equal(p2.status,200);const x2=await p2.json();assert.equal((await post(mf,'/owner/connections/finish',{id:x2.id,response:webAuthn(x2.options,'consent',++ownerCounter)})).status,200);
 
 });
-test('setup off permits OAuth discovery without bootstrap secret',async(t)=>{const mf=await makeMF('1','0');t.after(()=>mf.dispose());const denied=await request(mf,'/mcp');assert.equal(denied.status,401);assert.equal((await request(mf,'/owner/enroll')).status,404);const as=await request(mf,'/.well-known/oauth-authorization-server');assert.equal(as.status,200);const meta=await as.json();assert.equal(meta.issuer,origin);assert.equal(meta.authorization_endpoint,origin+'/authorize');assert.equal(meta.token_endpoint,origin+'/oauth/token');assert.equal(meta.registration_endpoint,origin+'/oauth/register');assert.deepEqual(meta.code_challenge_methods_supported,['S256']);assert.equal((await request(mf,'/.well-known/oauth-authorization-server',{method:'HEAD'})).status,200);const rs=await request(mf,'/.well-known/oauth-protected-resource/mcp');assert.equal(rs.status,200);assert.deepEqual((await rs.json()).authorization_servers,[origin]);assert.equal((await request(mf,'/.well-known/oauth-protected-resource/mcp',{method:'HEAD'})).status,200)});
+test('setup off permits OAuth discovery without bootstrap secret',async(t)=>{const mf=await makeMF('1','0');t.after(()=>mf.dispose());const denied=await request(mf,'/mcp');assert.equal(denied.status,401);assert.equal((await request(mf,'/owner/enroll')).status,404);const as=await request(mf,'/.well-known/oauth-authorization-server');assert.equal(as.status,200);const meta=await as.json();assert.equal(meta.issuer,origin);assert.equal(meta.authorization_endpoint,origin+'/authorize');assert.equal(meta.token_endpoint,origin+'/oauth/token');assert.equal(meta.registration_endpoint,origin+'/oauth/register');assert.deepEqual(meta.code_challenge_methods_supported,['S256']);assert.deepEqual(meta.token_endpoint_auth_methods_supported,['none']);assert.equal((await request(mf,'/.well-known/oauth-authorization-server',{method:'HEAD'})).status,200);const rs=await request(mf,'/.well-known/oauth-protected-resource/mcp');assert.equal(rs.status,200);assert.deepEqual((await rs.json()).authorization_servers,[origin]);assert.equal((await request(mf,'/.well-known/oauth-protected-resource/mcp',{method:'HEAD'})).status,200)});
 test('slow body exceeds real Worker read deadline before any OAuth write',async(t)=>{const mf=await makeMF();t.after(()=>mf.dispose());const db=await initialize(mf);let timer,tailSent=false;const body=new ReadableStream({start(controller){controller.enqueue(new TextEncoder().encode('grant_type=authorization_code&'));timer=setTimeout(()=>{tailSent=true;try{controller.enqueue(new TextEncoder().encode('code=hostile'));controller.close()}catch{}},6500)},cancel(){clearTimeout(timer)}});t.after(()=>clearTimeout(timer));const response=await request(mf,'/oauth/token',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body,duplex:'half'});assert.equal(response.status,400);assert.equal(tailSent,false);assert.equal((await db.prepare('SELECT count(*) n FROM kantent_owner_grants').first()).n,0);});
 test('hard off refuses every endpoint',async(t)=>{const mf=await makeMF('0');t.after(()=>mf.dispose());assert.equal((await request(mf,'/mcp')).status,503);assert.equal((await request(mf,'/owner/enroll')).status,503)});
 

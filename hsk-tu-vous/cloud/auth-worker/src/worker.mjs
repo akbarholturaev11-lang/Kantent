@@ -6,7 +6,8 @@ import { generateRegistrationOptions, verifyRegistrationResponse, generateAuthen
 import { validateJobRequest, canonicalJobDigest } from '../../../scripts/cloud-job-protocol.mjs';
 import { guardedJobRead, guardedJobInsert, guardedConsentGrantInsert, revokeAllGrants, redeemAuthorizationGrant } from './auth-guards.mjs';
 import { ownerJs,page } from './owner-page.mjs';
-import { redirectKind, validPublicRegistration } from './redirect-policy.mjs';
+import { redirectKind, publicRegistrationRejection } from './redirect-policy.mjs';
+import { diagnosticRoute, diagnosticWindow, recordDcrDiagnostic } from './dcr-diagnostics.mjs';
 
 // Deliberately one canonical origin, distinct from Shop; no caller-selected issuer.
 const ORIGIN='https://kantent-cloud.hsk-ai-shop.workers.dev';
@@ -157,13 +158,13 @@ const defaultHandler={async fetch(req,env){
  if(!live(deadline))return fail(408);return json({revoked:true});}
  return fail(404);
 }};
-const providerFor=(env,deadline)=>new OAuthProvider({
+const providerFor=(env,deadline,mark=()=>{})=>new OAuthProvider({
  apiRoute:RESOURCE,apiHandler,defaultHandler,authorizeEndpoint:ORIGIN+'/authorize',tokenEndpoint:ORIGIN+'/oauth/token',
  clientRegistrationEndpoint:ORIGIN+'/oauth/register',clientRegistrationTTL:90*86400,
  clientRegistrationCallback:async({clientMetadata:m})=>{
-  if(!validPublicRegistration(m))return {code:'invalid_client_metadata',description:'Registration refused'};
-  if(!await registrationOpen(env,deadline))return {code:'invalid_client_metadata',description:'Registration closed',status:403};
-  if(!await limited(env,'dcr:global',20,deadline,1440,true))return {code:'temporarily_unavailable',description:'Registration temporarily unavailable',status:429};
+  const rejection=publicRegistrationRejection(m);if(rejection){mark(rejection);return {code:'invalid_client_metadata',description:'Registration refused'}}
+  if(!await registrationOpen(env,deadline)){mark('window_closed_at_callback');return {code:'invalid_client_metadata',description:'Registration closed',status:403}}
+  if(!await limited(env,'dcr:global',20,deadline,1440,true)){mark('rate_or_window_rejected');return {code:'temporarily_unavailable',description:'Registration temporarily unavailable',status:429}}mark('callback_admitted');
  },
  accessTokenTTL:900,refreshTokenTTL:90*86400,scopesSupported:SCOPES,requiredScopes:[READ],
  resourceMetadata:{resource:RESOURCE,authorization_servers:[ORIGIN]},allowTokenExchangeGrant:false,clientIdMetadataDocumentEnabled:false,
@@ -185,10 +186,53 @@ const providerFor=(env,deadline)=>new OAuthProvider({
  }
 });
 export default {async fetch(request,env,ctx){
- try{const deadline=Date.now()+10000;if(!validConfig(env))return fail(503);const url=new URL(request.url);if(url.origin!==ORIGIN||url.search.length>8192||request.url.length>10000)return fail();const origin=request.headers.get('origin');if(origin&&origin!==ORIGIN)return fail();
- // Edge per-source limiter is separate from verified owner budget; no anonymous global lockout.
- const ip=request.headers.get('cf-connecting-ip');if(!ip)return fail(503);const lane=url.pathname==='/mcp'?'mcp':url.pathname==='/oauth/register'?'dcr':'auth';const limitedResult=await env.KANTENT_RATE.limit({key:await sha(lane+':'+ip)});if(!limitedResult.success)return fail(429);
- if(url.pathname==='/oauth/register'&&request.method==='POST'&&!await registrationOpen(env,deadline))return fail();
- const boundedRequest=await bounded(request);if(url.pathname==='/oauth/token'&&request.method==='POST'){const form=new URLSearchParams(await boundedRequest.clone().text());if(!boundedRequest.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')||!uniqueParams(form)||(form.get('grant_type')==='authorization_code'&&!redirectKind(form.get('redirect_uri'))))return fail(400)}if(Date.now()>=deadline)return fail(408);const headers=new Headers(boundedRequest.headers);headers.set('x-kantent-deadline-ms',String(deadline));return await providerFor(env,deadline).fetch(new Request(boundedRequest,{headers}),env,ctx);
- }catch{return fail(400)}
+ let reason=null,record=false,laneKind=null;
+ const mark=r=>{reason=r};
+ try{
+  const deadline=Date.now()+10000;if(!validConfig(env))return fail(503);
+  const url=new URL(request.url);if(url.origin!==ORIGIN||url.search.length>8192||request.url.length>10000)return fail();
+  const origin=request.headers.get('origin'),foreign=!!origin&&origin!==ORIGIN;
+  laneKind=diagnosticRoute(url,request.method,foreign);
+  // Owner and resource origin policy is unchanged. For specifically audited
+  // rejected requests, run only the normal edge limit first; still deny them.
+  if(foreign&&!laneKind)return fail();
+  const ip=request.headers.get('cf-connecting-ip');if(!ip)return fail(503);
+  const lane=url.pathname==='/mcp'?'mcp':url.pathname==='/oauth/register'?'dcr':'auth';
+  const limitedResult=await env.KANTENT_RATE.limit({key:await sha(lane+':'+ip)});if(!limitedResult.success)return fail(429);
+  // A registration already needs the authoritative D1 window read. Do not
+  // block discovery/preflight/resource denials on diagnostic IO.
+  const window=laneKind==='register'&&!foreign?await diagnosticWindow(env.JOBS,deadline).catch(()=>null):null;
+  record=laneKind==='register'&&!foreign?window?.diagnostic_open===1:!!laneKind;
+  if(foreign){mark(laneKind+'_origin_rejected');return fail()}
+  if(laneKind==='register'&&!window?.registration_open){mark('window_closed');return fail()}
+  let boundedRequest;
+  try{boundedRequest=await bounded(request)}catch(e){
+   if(laneKind==='register')mark(e.message==='body_timeout'?'body_timeout':e.message==='body_too_large'?'body_too_large':'body_read_failed');throw e;
+  }
+  if(laneKind==='register'&&boundedRequest.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')mark('body_type_rejected');
+  if(url.pathname==='/oauth/token'&&request.method==='POST'){
+   const form=new URLSearchParams(await boundedRequest.clone().text());
+   if(!boundedRequest.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')||!uniqueParams(form)||(form.get('grant_type')==='authorization_code'&&!redirectKind(form.get('redirect_uri'))))return fail(400);
+  }
+  if(Date.now()>=deadline){mark('deadline');return fail(408)}
+  const headers=new Headers(boundedRequest.headers);headers.set('x-kantent-deadline-ms',String(deadline));
+  const response=await providerFor(env,deadline,mark).fetch(new Request(boundedRequest,{headers}),env,ctx);
+  if(laneKind==='register'){
+   if(response.status===201)mark('registered');else if(reason==='callback_admitted')mark('provider_rejected_after_callback');else if(!reason)mark('provider_rejected_before_callback');
+  }else if(laneKind==='preflight')mark(response.ok?'preflight_ok':'preflight_rejected');
+  else if(laneKind==='discovery')mark(response.ok?'discovery_ok':'discovery_rejected');
+  // OAuthProvider 1.5.0 exposes all library-supported auth methods by
+  // default. This application only registers public clients; advertise the
+  // actual supported method, so hosts do not select a prohibited secret mode.
+  if(url.pathname==='/.well-known/oauth-authorization-server'&&request.method==='GET'&&response.ok){
+   const metadata=await response.json();const truthfulHeaders=new Headers(response.headers);truthfulHeaders.delete('Content-Length');
+   return new Response(JSON.stringify({...metadata,token_endpoint_auth_methods_supported:['none']}),{status:response.status,headers:truthfulHeaders});
+  }
+  return response;
+ }catch{if(!reason||reason==='callback_admitted')mark('worker_error');return fail(400)}
+ finally{
+  // No request delay or raw telemetry; a diagnostic failure never changes the
+  // OAuth decision. At most one capped minute bucket per admitted edge request.
+  if(record&&reason)ctx.waitUntil(recordDcrDiagnostic(env.JOBS,reason).catch(()=>{}));
+ }
 }};

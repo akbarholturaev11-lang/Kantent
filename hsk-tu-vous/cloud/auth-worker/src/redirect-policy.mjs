@@ -13,13 +13,22 @@ export function redirectKind(raw){
  if(u.protocol==='http:'&&(u.hostname==='127.0.0.1'||u.hostname==='[::1]'||u.hostname==='localhost'))return 'loopback';
  return null;
 }
-export function validPublicRegistration(m){
- if(!m||m.token_endpoint_auth_method!=='none'||m.jwks_uri||m.jwks||m.software_statement||
-  !Array.isArray(m.redirect_uris)||m.redirect_uris.length<1||m.redirect_uris.length>4||new Set(m.redirect_uris).size!==m.redirect_uris.length)return false;
- if(m.application_type!==undefined&&!['native','web'].includes(m.application_type))return false;
+// Fixed redacted reason enum; never return or log the raw submitted metadata.
+export function publicRegistrationRejection(m){
+ if(!m||typeof m!=='object')return 'metadata_missing';
+ if(m.token_endpoint_auth_method===undefined)return 'auth_method_missing';
+ if(m.token_endpoint_auth_method!=='none'){
+  if(m.token_endpoint_auth_method==='client_secret_basic')return 'auth_method_secret_basic';
+  if(m.token_endpoint_auth_method==='client_secret_post')return 'auth_method_secret_post';
+  if(m.token_endpoint_auth_method==='private_key_jwt')return 'auth_method_private_key';
+  return 'auth_method_other';
+ }
+ if(m.jwks_uri||m.jwks||m.software_statement)return 'external_client_metadata';
+ if(!Array.isArray(m.redirect_uris)||m.redirect_uris.length<1||m.redirect_uris.length>4||new Set(m.redirect_uris).size!==m.redirect_uris.length)return 'redirect_count_or_duplicate';
+ if(m.application_type!==undefined&&!['native','web'].includes(m.application_type))return 'application_type_invalid';
  const kinds=m.redirect_uris.map(redirectKind);
- // Legacy clients may omit application_type; a declared web client may not
- // claim a cleartext callback. Literal loopback is preferred; exact localhost
- // is a compatibility exception, never a suffix or hostname pattern.
- return kinds.every(Boolean)&&(!kinds.includes('loopback')||m.application_type!=='web');
+ if(!kinds.every(Boolean))return 'redirect_unsafe';
+ if(kinds.includes('loopback')&&m.application_type==='web')return 'web_http_loopback';
+ return null;
 }
+export function validPublicRegistration(m){return publicRegistrationRejection(m)===null}
