@@ -1,6 +1,8 @@
 import {prepareCurrentZernioReadback,validateCurrentZernioArgs} from '../integrations/current-zernio-readback.mjs';
 // Current-source private job controller. One singleton shared with reference,
 // one active lane, no public HTTP endpoint or container credentials.
+import {deriveWorkingSet,verifyWorkingSet} from './current-working-set.mjs';
+import {nextSmallPack,loadSmallPack} from './current-small-pack.mjs';
 import {PLAN,batchPlanJobWeb,checkedPlan} from './current-preparation-plan-contract.mjs';
 import {PRIVATE_PREPARATION_NAMES,isPrivatePreparation} from '../../scripts/cloud-preparation-names.mjs';
 import {CAPABILITIES,lifecycleDigest} from '../../scripts/cloud-lifecycle-registry.mjs';
@@ -110,6 +112,11 @@ export class PrivateCurrentController{
    if(status?.state==='committed'){await this.cleanup(task,store);return}
    if(status?.state!=='running'||status.fence!==task.fence)throw Error('stale_task');
    const snapshot=await store.current();if(!snapshot||snapshot.digest!==task.job.snapshotDigest)throw Error('stale_source');
+   if(!task.workingSet){
+    task.workingSet=await deriveWorkingSet({manifest:snapshot.manifest,job:task.job,readMeta:e=>store.readBlob(task.actor.ownerId,e.sha256,e.bytes)});
+    if(task.phase!=='start'){task.phase='start';task.cursor=0;}
+    await ctx.storage.put('currentCanonicalTask',task);
+   }
    if(task.phase==='start'){
     await this.stop();container.start({enableInternet:false,env:{...(this.env.KANTENT_PRIVATE_REFERENCE_MANIFEST_SHA256?{KANTENT_REFERENCE_MANIFEST_SHA256:this.env.KANTENT_PRIVATE_REFERENCE_MANIFEST_SHA256}:{})}});
     await container.setInactivityTimeout(120000);task.phase='init';await ctx.storage.put('currentCanonicalTask',task);return;
@@ -119,18 +126,26 @@ export class PrivateCurrentController{
    if(task.phase==='init'){
     let health;try{const r=await fetcher('health');if(!r.ok)return;health=await json(r,4096)}catch{return}
     if(health.ready!==true||health.sourceRevision!==this.env.KANTENT_CURRENT_RELEASE_SHA256)throw Error('current_release_mismatch');
-    const r=await fetcher('init',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},body:JSON.stringify({job:task.job,scope:task.scope,manifest:snapshot.manifest,deadlineMs:task.deadline,...(task.job.name==='ai_control'?{controlActor:task.actor}:{})})});
+    const r=await fetcher('init',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},body:JSON.stringify({job:task.job,scope:task.scope,manifest:snapshot.manifest,workingSet:task.workingSet,deadlineMs:task.deadline,...(task.job.name==='ai_control'?{controlActor:task.actor}:{})})});
     if(!r.ok||!same(await json(r,4096),task))throw Error('private_init');
     task.phase='stage';await ctx.storage.put('currentCanonicalTask',task);return;
    }
    if(task.phase==='stage'){
-    const refs=[...new Map(snapshot.manifest.entries.filter(e=>!e.deleted).map(e=>[e.sha256,e])).values()];
+    const working=await verifyWorkingSet({manifest:snapshot.manifest,job:task.job,workingSet:task.workingSet});
+    const refs=[...new Map(working.filter(e=>!e.deleted).map(e=>[e.sha256,e])).values()];
     // Batch bounded by time and count; persist progress after each successful upload.
-    const now=Date.now();
-    for(let n=0;task.cursor<refs.length&&n<24&&Date.now()-now<3500;n++){
+    const now=Date.now();let processed=0;
+    for(let n=0;task.cursor<refs.length&&n<24&&processed<128&&Date.now()-now<3500;n++){
+     const group=nextSmallPack(refs,task.cursor).slice(0,128-processed);
+     if(group.length>1){
+      const pack=await loadSmallPack(group,e=>store.readBlob(task.actor.ownerId,e.sha256,e.bytes));
+      const r=await fetcher('blobs',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},body:JSON.stringify(pack)});
+      if(r.status!==204)throw Error('private_stage_pack');
+      task.cursor+=group.length;processed+=group.length;await ctx.storage.put('currentCanonicalTask',task);continue;
+     }
      const e=refs[task.cursor],bytes=await store.openBlob(task.actor.ownerId,e.sha256,e.bytes);
      const r=await fetcher('blob?sha256='+e.sha256,{method:'PUT',headers:{...hdr(task),'content-length':String(e.bytes)},body:bytes,signal:AbortSignal.timeout(Math.min(120000,Math.max(12000,Math.ceil(e.bytes/1048576)*1500)))});if(r.status!==204)throw Error('private_stage_input');
-     task.cursor++;await ctx.storage.put('currentCanonicalTask',task);
+     task.cursor++;processed++;await ctx.storage.put('currentCanonicalTask',task);
     }
     if(task.cursor<refs.length)return;task.phase='run';await ctx.storage.put('currentCanonicalTask',task);
    }
