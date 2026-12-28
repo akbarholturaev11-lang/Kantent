@@ -2,6 +2,7 @@
 // no direct container credential. Everything is bound to the approved manifest.
 import {SOURCE,digestBytes,stageRequest,ReferenceStageStore,publicStage} from './reference-stage-store.mjs';
 import {decodeVerifiedReference} from './reference-manifest.mjs';
+import {createPrivateRunnerTransport,privateRunnerAvailable} from './runner-transport.mjs';
 const HEX=/^[a-f0-9]{64}$/,MAX_VIDEO=16*1024*1024,MAX_QA=256*1024;
 const exact=(x,expected)=>typeof x==='object'&&x!==null&&Object.keys(x).length===expected.length&&expected.every(k=>Object.hasOwn(x,k));
 async function boundedBytes(stream,size,max){
@@ -29,6 +30,7 @@ async function wholeFile(bucket,f){
  for(const p of f.parts){const b=await readVerifiedObject(bucket,p.key,p.bytes,p.sha256);out.set(b,offset);offset+=b.byteLength;}
  if(offset!==f.bytes||await digestBytes(out)!==f.sha256)throw Error('private_whole_hash');return out;
 }
+const transportId=row=>({jobDigest:row.digest,epoch:row.epoch,fence:row.fence,deadlineMs:Math.min(row.deadline_ms,row.attempt_started_ms+240000)});
 const headers=row=>({'X-Job-Digest':row.digest,'X-Epoch':String(row.epoch),'X-Fence':String(row.fence),'X-Manifest-SHA256':JSON.parse(row.request_json).manifestSha256});
 const same=(x,row)=>x.jobDigest===row.digest&&x.epoch===row.epoch&&x.fence===row.fence;
 async function boundedJson(res,max=4096){
@@ -54,8 +56,8 @@ export async function saveOutput(bucket,fetcher,row,name,ref,authorize){
  if(!await authorize())throw Error('output_stale');return ref;
 }
 export class PrivateReferenceController {
- constructor(ctx,env){this.ctx=ctx;this.env=env;this.store=new ReferenceStageStore(env.JOBS);}
- enabled(){const req=stageRequest(this.env);if(!this.env.ARTIFACTS||!this.ctx.container)throw Error('stage_unavailable');return req}
+ constructor(ctx,env,{runnerFetch=fetch}={}){this.ctx=ctx;this.env=env;this.store=new ReferenceStageStore(env.JOBS);this.transport=createPrivateRunnerTransport(ctx,env,{fetcher:runnerFetch});}
+ enabled(){const req=stageRequest(this.env);if(!this.env.ARTIFACTS||!privateRunnerAvailable(this.ctx,this.env))throw Error('stage_unavailable');return req}
  async enqueue(owner){
  const request=this.enabled();
  // Persist wake before D1 enqueue: an interruption between writes cannot strand a queued job.
@@ -63,13 +65,13 @@ export class PrivateReferenceController {
  return row.status==='verified'?await this.status(owner,row.digest):publicStage(row);
  }
  async status(owner,digest){this.enabled();const row=await this.store.readOwner(owner,digest);if(row?.status==='verified'){const p=JSON.parse(row.receipt_json);for(const name of ['preview','qa']){const ref=p[name];await readVerifiedObject(this.env.ARTIFACTS,'reference-stage/v1/'+row.epoch+'/'+row.digest+'/'+row.fence+'/'+name,ref.bytes,ref.sha256,name==='preview'?MAX_VIDEO:MAX_QA)}if(!await this.store.readOwner(owner,digest))throw Error('stage_denied')}return publicStage(row)}
- async stop(){if(this.ctx.container?.running)await this.ctx.container.destroy()}
+ async stop(){await this.transport.stop()}
  async tick(){
  if(this.inFlight){await this.ctx.storage.setAlarm(Date.now()+8000);return}this.inFlight=true;
  try{return await this.#tick()}finally{this.inFlight=false}
  }
  async #tick(){
- const env=this.env,ctx=this.ctx,container=ctx.container;let row=await this.store.active();
+ const env=this.env,ctx=this.ctx;let row=await this.store.active();
  if(!row){await this.stop();return}
  // At least one watchdog alarm exists before beginning I/O; bounded by D1 deadline/attempts.
  await ctx.storage.setAlarm(Date.now()+8000);
@@ -78,10 +80,10 @@ export class PrivateReferenceController {
  if(JSON.stringify(request)!==JSON.stringify(recorded)||!await this.store.authorized(row)){await this.store.terminate(row);await this.stop();return}
  if(row.status!=='queued'&&row.attempt_started_ms+240000<=row.actual_now_ms)throw Error('attempt_deadline');
  if(row.status==='queued'||row.lease_until_ms<=row.actual_now_ms){await this.stop();const claim=await this.store.claim(row);if(!claim){await this.store.retry(row);return}row=claim;
- container.start({enableInternet:false,env:{KANTENT_REFERENCE_MANIFEST_SHA256:request.manifestSha256}});await container.setInactivityTimeout(120000);return}
- if(!container.running)throw Error('container_restart');
+ await this.transport.start(transportId(row),{enableInternet:false,env:{KANTENT_REFERENCE_MANIFEST_SHA256:request.manifestSha256}});return}
+ if(!await this.transport.running(transportId(row)))throw Error('container_restart');
  const renewed=await this.store.renew(row);if(!renewed)throw Error('stage_stale');row=renewed;
- const fetcher=(url,opts={})=>container.getTcpPort(8080).fetch(url,{...opts,signal:AbortSignal.timeout(12000)});
+ const fetcher=(url,opts={})=>this.transport.fetch(transportId(row),url,{...opts,signal:AbortSignal.timeout(12000)});
  let health;
  try{const h=await fetcher('http://container/healthz');if(!h.ok)throw Error('starting');health=await boundedJson(h)}
  catch(e){if(row.status==='verifying'&&row.cursor===0)return;throw e}
