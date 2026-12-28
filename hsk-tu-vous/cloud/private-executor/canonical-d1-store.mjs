@@ -1,4 +1,6 @@
 import {PLAN,batchPlanJobWeb,checkedPlan} from './current-preparation-plan-contract.mjs';
+import {STANDALONE} from './standalone-project-contract.mjs';
+import {standaloneJobWeb} from './standalone-preview-job.mjs';
 import {currentPreviewJobWeb} from './current-preview-worker.mjs';
 import {checkedByteStream,verifyStream} from './verified-stream.mjs';
 // Private D1/R2 owner snapshot store. No public endpoint or credential export.
@@ -50,6 +52,12 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
    const expected=await batchPlanJobWeb({manifest:await snapshot(j.snapshotDigest),epoch:actor.epoch,request:j.request,selectionAtMs:j.selectionAtMs});
    if(JSON.stringify(expected)!==JSON.stringify(j))fail('plan-action-digest');
    return{name:PLAN,requestId:null,actionDigest:null,evidenceDigest:null};
+  }
+  if(j.tag===STANDALONE){
+   if(scope!=='kantent.manage'||j.name!==undefined||j.args!==undefined||j.exactApproval!==undefined||j.sourceRevision!==sourceRevision)fail('standalone-job-capability');
+   const expected=await standaloneJobWeb({manifest:await snapshot(j.snapshotDigest),epoch:actor.epoch,project:j.project});
+   if(JSON.stringify(expected)!==JSON.stringify(j))fail('standalone-action-digest');
+   return{name:STANDALONE,requestId:null,actionDigest:null,evidenceDigest:null};
   }
   if(j.tag==='current-preview-v1'){
    if(scope!=='kantent.manage'||j.name!==undefined||j.args!==undefined||j.exactApproval!==undefined||j.sourceRevision!==sourceRevision)fail('preview-job-capability');
@@ -181,7 +189,7 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
     j.snapshotDigest,rh,actor.ownerId,j.digest,actor.epoch,j.snapshotDigest,sourceRevision,scope,actor.grantId,actor.clientId,actor.resource,f,...scoped(actor,scope),j.name==='ai_control'?out.value.freshnessUntilMs:Number.MAX_SAFE_INTEGER,actor.ownerId,j.snapshotDigest,sourceRevision).first();
    if(!row||row.result_sha!==rh||!await auth())fail('stale-read');return result;
   },
-  async commit(j,f,prepared){job(j);if(j.tag===PLAN)fail('plan-read-only');const b=await binding(j);if(scope!=='kantent.manage'||!Number.isSafeInteger(f)||f<1||prepared?.state!=='prepared')fail('commit-denied');
+  async commit(j,f,prepared){job(j);if(j.tag===STANDALONE)fail('standalone-preview-only');if(j.tag===PLAN)fail('plan-read-only');const b=await binding(j);if(scope!=='kantent.manage'||!Number.isSafeInteger(f)||f<1||prepared?.state!=='prepared')fail('commit-denied');
    const q=prepared.receipt,s=await verifiedSnapshotWeb(prepared.next);
    if(q?.exactApproval!==undefined)fail('untrusted-exact-receipt');
    if(!q||q.ownerId!==actor.ownerId||q.epoch!==actor.epoch||q.jobDigest!==j.digest||q.snapshotDigest!==j.snapshotDigest||q.sourceRevision!==sourceRevision||q.nextDigest!==s.digest||s.value.ownerId!==actor.ownerId||s.value.sourceRevision!==sourceRevision||!Array.isArray(q.delta)||q.delta.length>1000)fail('commit-receipt');

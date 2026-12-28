@@ -1,5 +1,6 @@
 // Source-job projection is a transport optimization only. Full authoritative
 // immutable snapshot digest/CAS never changes. Unknown dependencies use full.
+import {STANDALONE,standaloneProjectOf,standalonePath,standaloneSpec} from './standalone-project-contract.mjs';
 import {hashBytes,verifiedSnapshotWeb,ctaCachePath} from './canonical-snapshot-contract.mjs';
 const enc=new TextEncoder(),H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),slug=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x);
 const metadata=/\.(?:json|jsonl|md|txt|srt|vtt)$/i;
@@ -10,11 +11,12 @@ const metaArt=new Set([]); // Unknown cross-project promo evidence deliberately 
 const dateTargets=new Set(['get_production_plan','get_video_status','update_production_plan','register_cta_experiment','render_video_package','prepare_video_for_date','get_cta_learning_status','record_zernio_publication']);
 const idTargets=new Set(['inspect_spoken_scene','inspect_export','prepare_expert_video','current-preview-v1']);
 const fail=()=>{throw Error('current_working_set')};
-const kind=job=>job.tag==='current-preview-v1'?job.tag:job.name;
+const kind=job=>job.tag===STANDALONE||job.tag==='current-preview-v1'?job.tag:job.name;
 function metadataPath(p){return p==='review/.publication-paused'||p.startsWith('content/')||metadata.test(p)&&(p.startsWith('review/')||p.startsWith('public/')||ctaCachePath(p));}
 function selected(entries,mode,targets,extras=[]){
- if(!['full','static','metadata','metadata-art','target'].includes(mode)||!Array.isArray(targets)||targets.length>4||targets.some(x=>!slug(x))||new Set(targets).size!==targets.length||mode==='target'!==Boolean(targets.length)||!Array.isArray(extras)||new Set(extras).size!==extras.length||mode!=='target'&&extras.length||extras.some(p=>typeof p!=='string'))fail();
+ if(!['full','static','metadata','metadata-art','target','standalone'].includes(mode)||!Array.isArray(targets)||targets.length>4||targets.some(x=>!slug(x))||new Set(targets).size!==targets.length||(['target','standalone'].includes(mode))!==Boolean(targets.length)||!Array.isArray(extras)||new Set(extras).size!==extras.length||mode!=='target'&&extras.length||extras.some(p=>typeof p!=='string'))fail();
  const extraSet=new Set(extras),available=new Set(entries.map(e=>e.path));if([...extraSet].some(p=>!available.has(p)))fail();
+ if(mode==='standalone'){if(targets.length!==1||!standaloneSpec(targets[0]))fail();return entries.filter(e=>standalonePath(e.path)&&standaloneProjectOf(e.path)===targets[0]);}
  return entries.filter(x=>extraSet.has(x.path)||mode==='full'||mode!=='static'&&(metadataPath(x.path)||(mode==='metadata-art'||mode==='target')&&shared.test(x.path)||mode==='target'&&(ctaCachePath(x.path)||targets.some(id=>x.path.split('/').includes(id)))));
 }
 async function descriptor(manifest,job,mode,targets,extras=[]){
@@ -59,7 +61,8 @@ async function references(snap,targets,readMeta){
 export async function deriveWorkingSet({manifest,job,readMeta}){
  const name=kind(job),a=job.args??{},snap=(await verifiedSnapshotWeb(manifest)).value;
  let mode='full',targets=[];
- if(staticOnly.has(name))mode='static';
+ if(name===STANDALONE){if(!standaloneSpec(job.project))fail();mode='standalone';targets=[job.project];}
+ else if(staticOnly.has(name))mode='static';
  else if(metaOnly.has(name)||name==='get_cta_learning_status'&&!a.date)mode='metadata';
  else if(metaArt.has(name))mode='metadata-art';
  else if(idTargets.has(name)){
