@@ -1,0 +1,60 @@
+name: Cloud Linux synthetic Whisper portability
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/cloud-linux-whisper-synthetic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloud-linux-whisper-synthetic-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  synthetic-whisper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WHISPER_SOURCE_COMMIT: 306c88f4d1286aec1bf96e544632897886af5501
+      MODEL_REVISION: 0b364b566045a405be7225ee1e415a073e04da77
+      MODEL_SHA256: 394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2
+      MODEL_NAME: ggml-large-v3-turbo-q5_0.bin
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install public CPU build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends cmake build-essential ffmpeg espeak-ng time
+      - name: Build same upstream Whisper release for Linux CPU
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kantent-whisper-preflight
+          git clone --depth 1 --branch v1.9.2 https://github.com/ggml-org/whisper.cpp.git /tmp/kantent-whisper-preflight/whisper
+          cd /tmp/kantent-whisper-preflight/whisper
+          test "$(git rev-parse HEAD)" = "$WHISPER_SOURCE_COMMIT"
+          git log -1 --format='%H %s'
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON -DGGML_NATIVE=OFF
+          /usr/bin/time -f 'build_elapsed_sec=%e peak_rss_kib=%M' cmake --build build --config Release --target whisper-cli -j 2
+          test -x build/bin/whisper-cli
+          sha256sum build/bin/whisper-cli
+          cmake --version
+      - name: Fetch only exact official approved public free model and verify digest
+        run: |
+          set -euo pipefail
+          cd /tmp/kantent-whisper-preflight
+          curl --fail --location --silent --show-error --max-time 240 --output "$MODEL_NAME" "https://huggingface.co/ggerganov/whisper.cpp/resolve/$MODEL_REVISION/$MODEL_NAME"
+          printf '%s  %s\n' "$MODEL_SHA256" "$MODEL_NAME" | sha256sum --check --strict
+          test "$(stat -c '%s' "$MODEL_NAME")" -eq 574041195
+          stat -c 'model_bytes=%s' "$MODEL_NAME"
+      - name: Decode synthetic offline speech only, pinned model and production-matching flags
+        run: |
+          set -euo pipefail
+          cd /tmp/kantent-whisper-preflight
+          espeak-ng -v ru -s 140 -w synthetic-original.wav 'Проверка. Сегодня хороший день.'
+          ffmpeg -v error -i synthetic-original.wav -ar 16000 -ac 1 -c:a pcm_s16le synthetic.wav
+          ffprobe -v error -show_entries stream=codec_name,sample_rate,channels -of json synthetic.wav
+          echo 'whisper-cli -ng -nfa -dtw large.v3.turbo -sns -m [verified-model] -f synthetic.wav -l ru -ml 1 -sow -ojf -of synthetic -t 2'
+          /usr/bin/time -f 'inference_elapsed_sec=%e peak_rss_kib=%M' ./whisper/build/bin/whisper-cli -ng -nfa -dtw large.v3.turbo -sns -m "$MODEL_NAME" -f synthetic.wav -l ru -ml 1 -sow -ojf -of synthetic -t 2
+          node -e 'const assert=require("node:assert/strict");const fs=require("node:fs");const r=JSON.parse(fs.readFileSync("synthetic.json","utf8"));assert.ok(Array.isArray(r.transcription));assert.ok(r.transcription.some(s=>typeof s.text==="string"&&s.text.trim().length>0));assert.ok(r.transcription.some(s=>Array.isArray(s.tokens)&&s.tokens.length));console.log("Decoded synthetic segments:",r.transcription.length)'
+          echo 'Synthetic CPU/model decode only. No real voice or language quality parity, paid fallback, provider access, publish, or artifact upload.'
