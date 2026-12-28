@@ -37,17 +37,21 @@ receipt; one output key per fence/name bounds orphan allocation at most
 3*(16MiB+256KiB) per staged job. Byte verification does not mean semantic/visual QA.
 Actual receipts read again from R2 before returning the private summary.
  
-Staging-only currently unwired:
+Actual Worker source wiring disabled-by-default (not deployed):
 - `KANTENT_PRIVATE_PREVIEW_STAGE=1`, `KANTENT_PRIVATE_REFERENCE_KEY` (private pinned key),
   `KANTENT_PRIVATE_REFERENCE_MANIFEST_SHA256`, `KANTENT_PRIVATE_PREVIEW_RUNTIME_DIGEST`,
   `KANTENT_PRIVATE_PREVIEW_ASSETS_SHA256`; private JOBS and ARTIFACTS and PRIVATE_PREVIEW_STAGE.
-- Export the DO class only in isolated staging Worker, register
-  `registerReferencePreview` after verified owner OAuth and one coherent opt-in
-  `kantent.manage` scope (not synthetic HMAC secret dependence).
+- The same canonical owner Worker now exports the actual DO class and registers
+  `registerReferencePreview` when private stage config is valid. One coherent
+  `kantent.manage` opt-in works without synthetic HMAC flag/secret; legacy grants
+  never receive private receipts. No separate public origin or second login.
+  `auth-worker/wrangler.private-stage.example.jsonc` remains entirely disabled,
+  placeholder bindings, no routes, one standard-3 instance and digest-pinned image.
+  Preserve current live OAuth host and bindings when separately approved to deploy.
 - Apply migration0005 to staging, not live production. Validate image, runtime and
   assets hashes, no Internet, actual private service binding and render result.
   Container billing activation/deployment must wait for owner-authorized readiness.
-- Current tests use actual local D1 and R2 and synthetic internal responses; they
+- Current tests exercise actual Worker OAuth/Passkey, real local Workerd DO RPC/alarm, D1 and R2 and synthetic internal Container responses; they
   DO NOT start a real Cloudflare Container, render private original or prove quality.
  
 Relevant current public API docs: https://developers.cloudflare.com/containers/api/durable-object-container/ and https://developers.cloudflare.com/durable-objects/api/alarms/.

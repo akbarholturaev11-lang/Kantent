@@ -37,19 +37,20 @@ export async function verifiedLifecycleOwner(env,ctx,deadline,scope){
   scopes:a.scope.includes(MANAGE)?['kantent.preview.read','kantent.preview.write']:[],
   oauth:{grantId:p.grant,clientId:a.clientId,resource:RESOURCE,scopes:[...a.scope],expiresMs:a.expiresAt*1000,deadlineMs:deadline}};
 }
-export function registerLifecyclePilot(mcp,env,ctx,deadline){
+export function registerLifecyclePilot(mcp,env,ctx,deadline,{privateStage=false,canonicalReads=false}={}){
  // Hard off unless explicitly enabled. This source-only fixture adapter may
  // not be activated as a general production lifecycle implementation.
- if(!lifecycleEnabled(env))return;
- const store=guardedPreviewStore(env);
+ const synthetic=lifecycleEnabled(env);if(!synthetic&&!privateStage)return;
  const guarded=(scope,fn)=>async args=>{try{const owner=await verifiedLifecycleOwner(env,ctx,deadline,scope);const value=await fn(args,owner);
    await verifiedLifecycleOwner(env,ctx,deadline,scope);return content(value)}catch{return{isError:true,...content({error:'request_denied'})}}};
  mcp.registerTool('lifecycle.capabilities',{description:'Inventory canonical Kantent capabilities; unavailable means not wired',inputSchema:z.strictObject({})},
   guarded(READ,async(_args,owner)=>({canonicalCount:CAPABILITIES.filter(c=>c.canonical).length,executionEnabled:false,
    ownerManageGranted:owner.oauth.scopes.includes(MANAGE),capabilities:CAPABILITIES.filter(c=>c.canonical).map(c=>({
-    name:c.name,stage:c.stage,effect:c.effect,route:c.route,availability:'unavailable',reason:'canonical-adapter-not-wired'})),
-   pilot:{name:'prepare_synthetic_preview',availability:owner.oauth.scopes.includes(MANAGE)?'queue-only-synthetic-fixture':'manage-consent-required',hostedRunnerVerified:false}})));
- if(!ctx.auth?.scope?.includes(MANAGE))return;
+    name:c.name,stage:c.stage,effect:c.effect,route:c.route,availability:canonicalReads&&c.name==='recommend_skills'?'available-read-only':'unavailable',reason:canonicalReads&&c.name==='recommend_skills'?'canonical-shared-edge-implementation':'canonical-adapter-not-wired'})),
+   pilot:{name:'prepare_synthetic_preview',availability:!synthetic?'unavailable':owner.oauth.scopes.includes(MANAGE)?'queue-only-synthetic-fixture':'manage-consent-required',hostedRunnerVerified:false},
+   referencePilot:{name:'reference.preview.prepare',availability:!privateStage?'unavailable':owner.oauth.scopes.includes(MANAGE)?'queue-only-reference-rehearsal':'manage-consent-required',hostedRunnerVerified:false}})));
+ if(!synthetic||!ctx.auth?.scope?.includes(MANAGE))return;
+ const store=guardedPreviewStore(env);
  mcp.registerTool('preview.get',{description:'Read V2 synthetic preview byte receipt; no quality or publication claim',inputSchema:z.strictObject({digest:hash})},
   guarded(MANAGE,async({digest},owner)=>{const row=await store.get(owner,digest);return row.status==='preview-bytes-verified'?await store.verifiedResult(owner,digest):
    {digest:row.digest,state:row.status,quality:'not-verified',attempts:row.attempts}}));
