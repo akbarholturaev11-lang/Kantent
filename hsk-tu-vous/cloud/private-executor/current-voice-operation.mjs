@@ -8,7 +8,7 @@ import {validateCurrentVoiceArgs,voiceScopeFromCalendar,voiceEffectAllowed} from
 const fail=x=>{throw Error(x)},SHA=x=>createHash('sha256').update(x).digest('hex');
 const USAGE=['review/.ai-control/provider-usage.jsonl','review/.ai-control/usage.jsonl'];
 async function readUsage(workspace,p){const f=path.join(workspace,p),st=await fs.lstat(f).catch(e=>{if(e.code==='ENOENT')return null;throw e});if(!st)return Buffer.alloc(0);if(!st.isFile()||st.isSymbolicLink()||st.size>32*1024*1024)fail('voice-usage-proof-size');return fs.readFile(f)}
-async function verifyUsage(workspace,prior,scope){
+async function verifyUsage(workspace,prior,scope,transport){
  let contradiction=false;
  for(const p of USAGE){const before=prior.get(p),after=await readUsage(workspace,p);if(after.equals(before))continue;
   if(after.length<before.length||!after.subarray(0,before.length).equals(before)||after.at(-1)!==10)fail('voice-usage-append-proof');
@@ -16,7 +16,7 @@ async function verifyUsage(workspace,prior,scope){
   for(const line of lines){const r=JSON.parse(line);
    if(p.includes('provider-usage')){
     const fields=['at','job','language','stage','provider','status','durationMs','inputTokens','outputTokens','cachedTokens','costCredits'];
-    if(Object.keys(r).sort().join(',')!==fields.sort().join(',')||r.job!==SHA(JSON.stringify([scope.id,scope.lang]))||r.language!==scope.lang||r.provider!=='openrouter'||!['tts','stt'].includes(r.stage)||!Number.isFinite(Date.parse(r.at))||
+    if(Object.keys(r).sort().join(',')!==fields.sort().join(',')||r.job!==SHA(JSON.stringify([scope.id,scope.lang]))||r.language!==scope.lang||r.provider!==(transport??'openrouter')||!['tts','stt'].includes(r.stage)||!Number.isFinite(Date.parse(r.at))||
      !(r.status===null||Number.isSafeInteger(r.status))||['durationMs','inputTokens','outputTokens','cachedTokens','costCredits'].some(k=>r[k]!==null&&(!Number.isFinite(r[k])||r[k]<0)))fail('voice-provider-usage-proof');
     if(r.costCredits>0)contradiction=true;
    }else fail('voice-unexpected-operation-usage');
@@ -61,7 +61,7 @@ export async function executeCurrentVoiceOperation({workspace,job,manifest,sourc
  const beforeUsage=new Map();for(const p of USAGE)beforeUsage.set(p,await readUsage(workspace,p));
  let active;
  try{
-  active=await launchCurrentFreshVoice({workspace,job,manifest,releaseCommit,authorize,verifyGitHubSource:verification,runtime,fence,deadlineMs,enabled:true,
+  active=await launchCurrentFreshVoice({workspace,job,manifest,releaseCommit,authorize,verifyGitHubSource:verification,runtime,fence,deadlineMs,enabled:true,transport:voiceRuntime.transport??"openrouter",
    verifyCacheCompleteness:async q=>{const p=voiceRuntime.cacheProof;if(!p||Object.entries(q).some(([k,v])=>p[k]!==v))fail('fresh-voice-cache-proof');return p},
    verifyLocalWhisperRuntime});
  }catch(e){return block(typeof e?.message==='string'&&/^(?:fresh-voice|voice-old-take|voice-cache|voice-plan|voice-import-source|private-voice)[a-z0-9-]+$/.test(e.message)?e.message:'fresh-voice-preflight-unverified')}
@@ -69,7 +69,7 @@ export async function executeCurrentVoiceOperation({workspace,job,manifest,sourc
   await onFreshVoice(active);
   const r=await active.completion;
   if(!r.allowedScope||r.episodeId!==scope.id||r.language!==scope.lang)fail('fresh-voice-no-authorized-checkpoint');
-  const contradiction=await verifyUsage(workspace,beforeUsage,scope);await verifyNewCtaCache(workspace,manifest);
+  const contradiction=await verifyUsage(workspace,beforeUsage,scope,voiceRuntime.transport);await verifyNewCtaCache(workspace,manifest);
   const v={state:contradiction?'voice-held-preserve-checkpoint':r.state,...(contradiction?{reason:'provider-cost-proof-contradiction'}:{}),episodeId:scope.id,language:scope.lang,takeDigest:r.takeDigest,voiceTextHash:r.voiceTextHash??null,audioSha256:r.audioSha256??null,
    sampleProfile:r.allowedScope.sampleProfile??null,publicationAuthorized:false};
   return{value:v,canChange:(p,a,b)=>voiceEffectAllowed({job,scope,value:v,p,before:a,after:b})};

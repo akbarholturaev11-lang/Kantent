@@ -42,52 +42,49 @@ export async function currentVoiceScopeWeb({job,snapshot,store}){
 // existing provider account/pricing readback. No API pricing claim is inferred
 // from a :free model name or from an MCP payload. No such receipt is installed
 // by this source. Short TTL requires actual independent refresh before dispatch.
-async function pinnedRouteReceipt(env){
- const sha=env.KANTENT_CURRENT_VOICE_ROUTE_RECEIPT_SHA256,key=env.OPENROUTER_API_KEY;
+async function pinnedRouteReceipt(env,transport='openrouter'){
+ const direct=transport==='gemini-direct';
+ if(direct&&env.KANTENT_CURRENT_GEMINI_DIRECT_ENABLED!=='1')return null;
+ const sha=direct?env.KANTENT_CURRENT_GEMINI_ROUTE_RECEIPT_SHA256:env.KANTENT_CURRENT_VOICE_ROUTE_RECEIPT_SHA256,key=direct?env.GEMINI_API_KEY:env.OPENROUTER_API_KEY;
  if(env.KANTENT_CURRENT_VOICE_PROVIDER_STAGE!=='1'||!H(sha)||typeof key!=='string'||!key.trim())return null;
  const r=await boundedR2(env.ARTIFACTS,'authority/voice-provider-route/'+sha+'.json',sha,128*1024),now=Date.now();
- if(r?.kind!=='verified-existing-openrouter-zero-incremental-cost-v1'||r.proofSource!=='existing-provider-account-readback'||r.existingAuthorized!==true||!H(r.accountDigest)||r.credentialFingerprint!==await hash(key)||!H(r.providerReadbackSha256)||!Number.isSafeInteger(r.checkedAtMs)||r.checkedAtMs>now||now-r.checkedAtMs>300000||
+ if(r?.kind!==(direct?'verified-existing-gemini-direct-authority-v1':'verified-existing-openrouter-zero-incremental-cost-v1')||r.proofSource!=='existing-provider-account-readback'||r.existingAuthorized!==true||!H(r.accountDigest)||r.credentialFingerprint!==await hash(key)||!H(r.providerReadbackSha256)||!Number.isSafeInteger(r.checkedAtMs)||r.checkedAtMs>now||now-r.checkedAtMs>300000||
   !Number.isSafeInteger(r.expiresMs)||r.expiresMs<=now||r.expiresMs>r.checkedAtMs+300000||!Array.isArray(r.routes)||!r.routes.length||r.routes.length>16)return null;
  const readback=await boundedR2(env.ARTIFACTS,'authority/voice-provider-readback/'+r.providerReadbackSha256+'.json',r.providerReadbackSha256,512*1024);
  if(!readback||readback.kind!=='existing-provider-account-readback-v1'||readback.accountDigest!==r.accountDigest||readback.credentialFingerprint!==r.credentialFingerprint||readback.checkedAtMs!==r.checkedAtMs)return null;
  return{...r,receiptSha256:sha};
 }
-// Operator-pinned evidence may cover an explicitly authorised legacy route;
-// RU/UZ Fish uses actual official metadata on demand without manual repinning.
-async function routeReceipt(env,readFetcher){
- let pinned;try{pinned=await pinnedRouteReceipt(env)}catch{}
- return pinned||readOpenRouterFreeVoiceRoute(env,readFetcher);
-}
+async function routeReceipt(env,transport,readFetcher){let pinned;try{pinned=await pinnedRouteReceipt(env,transport)}catch{};return pinned||(transport==='openrouter'?readOpenRouterFreeVoiceRoute(env,readFetcher):null)}
 const modelSlug=p=>p.ttsModel.startsWith('fish-audio/')?p.ttsModel:'google/'+p.ttsModel;
-const routeFor=(r,method,model,locale)=>r.routes.find(x=>x.method===method&&x.model===model&&x.locale===locale&&x.maximumAdditionalCostMicros===0&&H(x.routeEvidenceDigest));
+const routeFor=(r,method,model,locale)=>r.routes.find(x=>x.method===method&&x.model===model&&x.locale===locale&&Number.isSafeInteger(x.maximumAdditionalCostMicros)&&x.maximumAdditionalCostMicros>=0&&(x.maximumAdditionalCostMicros===0||H(r.existingBudgetDigest)&&Number.isSafeInteger(r.existingBudgetMicros)&&r.existingBudgetMicros>=x.maximumAdditionalCostMicros)&&H(x.routeEvidenceDigest));
 export function createCurrentVoiceWorkerProvider(env,{fetcher=fetch,readFetcher=fetch}={}){
  return{
   async prepare({task,snapshot,store}){
    if(task.job.name!=='generate_voice')return held;
    try{
-    const receipt=await routeReceipt(env,readFetcher);if(!receipt)return held;
     const scope=await currentVoiceScopeWeb({job:task.job,snapshot,store}),profile=await exactSnapshotJson(snapshot,store,scope.profile);
-    const locale={ru:'ru-RU',tg:'tg-TJ',uz:'uz-UZ'}[scope.lang],model=modelSlug(profile);
-    if(profile.locale!==locale||(profile.transport??'openrouter')!=='openrouter'||!['approved','pending-owner-approval'].includes(profile.status)||profile.modelDecisionRequired===true||
-     profile.status==='pending-owner-approval'&&profile.sampleEpisodeId!==scope.id||!routeFor(receipt,'openrouter-tts-v1',model,locale))return held;
+    const locale={ru:'ru-RU',tg:'tg-TJ',uz:'uz-UZ'}[scope.lang],transport=profile.transport??env.KANTENT_CURRENT_VOICE_DEFAULT_TRANSPORT??'openrouter',model=transport==='gemini-direct'?profile.ttsModel:modelSlug(profile);
+    if(!['openrouter','gemini-direct'].includes(transport)||transport==='gemini-direct'&&locale!=='tg-TJ')return held;const receipt=await routeReceipt(env,transport,readFetcher);if(!receipt)return held;
+    if(profile.locale!==locale||!['approved','pending-owner-approval'].includes(profile.status)||profile.modelDecisionRequired===true||
+     profile.status==='pending-owner-approval'&&profile.sampleEpisodeId!==scope.id||!routeFor(receipt,transport+'-tts-v1',model,locale))return held;
     // A Tajik fresh take must ALSO have an actual zero-cost STT route and
     // canonical parent/derived-clip proof implementation, never buy a TTS
     // whose required remote word timestamps cannot be obtained.
-    if(locale==='tg-TJ'&&!routeFor(receipt,'openrouter-stt-v1','google/gemini-3.5-transcribe',locale))return held;
+    if(locale==='tg-TJ'&&!routeFor(receipt,transport+'-stt-v1',transport==='gemini-direct'?'gemini-3.5-transcribe':'google/gemini-3.5-transcribe',locale))return held;
     const cacheProof=await currentVoiceCacheProof({env,task,snapshot,store});
-    return{enabled:true,cacheProof,scope,profile:{digest:canonicalVoiceProfileDigest(profile),status:profile.status,sampleEpisodeId:profile.sampleEpisodeId??null,locale,model,voice:profile.voiceName,speed:locale==='uz-UZ'&&profile.ttsModel.startsWith('fish-audio/')?1.12:1},accountDigest:receipt.accountDigest,routeReceiptSha256:receipt.receiptSha256};
+    return{enabled:true,transport,cacheProof,scope,profile:{digest:canonicalVoiceProfileDigest(profile,transport),...(transport==='gemini-direct'?{styleSha256:await hash(profile.spokenStyle??'')}: {}),status:profile.status,sampleEpisodeId:profile.sampleEpisodeId??null,locale,model,voice:profile.voiceName,speed:locale==='uz-UZ'&&profile.ttsModel.startsWith('fish-audio/')?1.12:1},accountDigest:receipt.accountDigest,routeReceiptSha256:receipt.receiptSha256};
    }catch{return held}
   },
   async dispatch({task,snapshot,store,pending,raw}){
    const v=task.voiceRuntime;if(v?.enabled!==true)return{state:'blocked'};
-   const receipt=await routeReceipt(env,readFetcher);
+   const receipt=await routeReceipt(env,v.transport,readFetcher);
    if(!receipt||receipt.accountDigest!==v.accountDigest||receipt.receiptSha256!==v.routeReceiptSha256)fail('voice-route-proof-stale');
    if(pending.jobDigest!==task.job.digest||pending.fence!==task.fence)fail('voice-step-fence');
    const request=parseCanonicalVoiceRequest(pending.request.method,raw),take=canonicalVoiceTake(pending.take),step=makeCanonicalVoiceStep({takeDigest:take.takeDigest,request});
-   if(JSON.stringify(request)!==JSON.stringify(pending.request)||JSON.stringify(step)!==JSON.stringify(pending.step)||take.takeDigest!==pending.take.takeDigest||take.ownerId!==task.actor.ownerId||take.episodeId!==v.scope.id||take.locale!==v.profile.locale||take.profileDigest!==v.profile.digest)fail('voice-step-source');
+   if(JSON.stringify(request)!==JSON.stringify(pending.request)||JSON.stringify(step)!==JSON.stringify(pending.step)||take.takeDigest!==pending.take.takeDigest||take.ownerId!==task.actor.ownerId||take.episodeId!==v.scope.id||take.locale!==v.profile.locale||take.profileDigest!==v.profile.digest||take.transport!==v.transport)fail('voice-step-source');
    const p=pending.canonicalPlan;
-   if(!p||p.planDigest!==pending.planDigest||p.narrationHash!==take.narrationHash||p.cacheManifestDigest!==v.cacheProof.cacheManifestDigest||!H(p.priorTakeEvidenceDigest)||p.model!==v.profile.model||p.voice!==v.profile.voice||p.speed!==v.profile.speed)fail('voice-step-plan');
-   const planValue={mode:p.mode,narrationHash:p.narrationHash,chunks:p.chunks,cacheManifestDigest:p.cacheManifestDigest,priorTakeEvidenceDigest:p.priorTakeEvidenceDigest,allowedTtsTextHashes:p.allowedTtsTextHashes,model:p.model,voice:p.voice,speed:p.speed};
+   if(!p||p.planDigest!==pending.planDigest||p.narrationHash!==take.narrationHash||p.cacheManifestDigest!==v.cacheProof.cacheManifestDigest||!H(p.priorTakeEvidenceDigest)||p.model!==v.profile.model||p.voice!==v.profile.voice||p.speed!==v.profile.speed||p.styleSha256!==v.profile.styleSha256)fail('voice-step-plan');
+   const planValue={mode:p.mode,narrationHash:p.narrationHash,chunks:p.chunks,cacheManifestDigest:p.cacheManifestDigest,priorTakeEvidenceDigest:p.priorTakeEvidenceDigest,allowedTtsTextHashes:p.allowedTtsTextHashes,model:p.model,voice:p.voice,speed:p.speed,...(p.styleSha256?{styleSha256:p.styleSha256}:{})};
    if(await hash(planValue)!==p.planDigest)fail('voice-step-plan-digest');
    const route=routeFor(receipt,request.method,request.model,take.locale);if(!route)fail('voice-step-route');
    const q={ownerId:task.actor.ownerId,epoch:task.actor.epoch,jobDigest:task.job.digest,snapshotDigest:task.job.snapshotDigest,sourceRevision:snapshot.manifest.sourceRevision,fence:task.fence,grantId:task.actor.grantId,clientId:task.actor.clientId,resource:task.actor.resource,takeDigest:take.takeDigest,stepDigest:step.stepDigest,method:request.method,bodySha256:request.bodySha256,profileDigest:take.profileDigest,narrationHash:take.narrationHash,episodeId:take.episodeId,locale:take.locale,model:request.model};
@@ -95,7 +92,7 @@ export function createCurrentVoiceWorkerProvider(env,{fetcher=fetch,readFetcher=
    let stage;
    if(VOICE_METHODS[request.method].kind==='tts'){
     const chunk=p.chunks?.find(c=>c.textSha256===request.textSha256);
-    if(!chunk||!p.allowedTtsTextHashes?.includes(request.textSha256)||request.voice!==v.profile.voice||request.speed!==v.profile.speed||request.model!==v.profile.model)fail('voice-step-canonical-chunk');
+    if(!chunk||!p.allowedTtsTextHashes?.includes(request.textSha256)||request.voice!==v.profile.voice||request.speed!==v.profile.speed||request.model!==v.profile.model||request.styleSha256!==v.profile.styleSha256)fail('voice-step-canonical-chunk');
     const w=pending.whisperProof;
     const localWhisperVerified=['ru-RU','uz-UZ'].includes(take.locale)?w?.verified===true&&w.actualModelLoadVerified===true&&w.locale===take.locale&&w.releaseDigest===snapshot.manifest.sourceRevision&&H(w.binSha256)&&H(w.modelSha256):false;
     stage={voice:request.voice,textSha256:request.textSha256,speed:request.speed,canonicalChunkDigest:await hash(chunk),firstTakeOrVerifiedResume:true,localWhisperVerified};
@@ -106,9 +103,9 @@ export function createCurrentVoiceWorkerProvider(env,{fetcher=fetch,readFetcher=
     if(take.locale!=='tg-TJ'||clip?.verified!==true||clip.audioSha256!==request.audioSha256||clip.audioBytes!==request.audioBytes||clip.language!==request.language||!H(clip.parentTakeSha256)||clip.bodySha256!==request.bodySha256)fail('voice-stt-clip-proof');
     stage={parentTakeSha256:clip.parentTakeSha256,audioSha256:request.audioSha256,audioBytes:request.audioBytes,language:request.language,canonicalDerivedClipVerified:true};
    }
-   const proof={...q,...stage,verified:true,planDigest:p.planDigest,existingProviderAccountDigest:receipt.accountDigest,routeVerificationDigest:route.routeEvidenceDigest,maxAdditionalCostMicros:0,existingAuthorizedRoute:true,cacheCompleteVerified:true,profileApprovedOrDesignatedSample:true,checkedAtMs:receipt.checkedAtMs,expiresMs:Math.min(receipt.expiresMs,task.deadline)};
+   const proof={...q,...stage,verified:true,planDigest:p.planDigest,existingProviderAccountDigest:receipt.accountDigest,routeVerificationDigest:route.routeEvidenceDigest,maxAdditionalCostMicros:route.maximumAdditionalCostMicros,existingBudgetDigest:receipt.existingBudgetDigest,existingBudgetMicros:receipt.existingBudgetMicros,existingAuthorizedRoute:true,cacheCompleteVerified:true,profileApprovedOrDesignatedSample:true,checkedAtMs:receipt.checkedAtMs,expiresMs:Math.min(receipt.expiresMs,task.deadline)};
    return runVoiceProviderStep({enabled:true,job:task.job,fence:task.fence,actor:task.actor,sourceRevision:snapshot.manifest.sourceRevision,take,method:request.method,raw,journal,bucket:env.ARTIFACTS,authorizeStep:async()=>proof,
-    secretForExistingAccount:async x=>({verified:x.accountDigest===receipt.accountDigest,accountDigest:receipt.accountDigest,secret:env.OPENROUTER_API_KEY}),providerFetch:fetcher});
+    secretForExistingAccount:async x=>({verified:x.accountDigest===receipt.accountDigest,accountDigest:receipt.accountDigest,secret:v.transport==='gemini-direct'?env.GEMINI_API_KEY:env.OPENROUTER_API_KEY}),providerFetch:fetcher});
   }
  };
 }

@@ -91,8 +91,8 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
      if(slot.job.tag==='current-preview-v1'||isPrivatePreparation(slot.job.name)){const input=JSON.parse((await bounded(req,8192)).toString('utf8'));if(!input||Object.keys(input).length!==1||!Object.hasOwn(input,'gitSourceProof'))throw Error('preview-attestation-envelope');slot.gitSourceProof=input.gitSourceProof??null;}
      if(isCurrentVoice(slot.job.name)){
       const input=JSON.parse((await bounded(req,16384)).toString('utf8'));
-      if(!input||Object.keys(input).sort().join(',')!=='gitSourceProof,voiceRuntime'||!input.voiceRuntime||typeof input.voiceRuntime.enabled!=='boolean'||Object.keys(input.voiceRuntime).some(k=>!['enabled','cacheProof'].includes(k)))throw Error('private-voice-envelope');
-      if(input.voiceRuntime.enabled===true&&(!input.gitSourceProof||input.voiceRuntime.cacheProof?.ownerId!==slot.job.ownerId||input.voiceRuntime.cacheProof?.sourceRevision!==slot.manifest.sourceRevision||input.voiceRuntime.cacheProof?.syncComplete!==true||!H(input.voiceRuntime.cacheProof?.cacheManifestDigest)))throw Error('private-voice-runtime-proof');
+      if(!input||Object.keys(input).sort().join(',')!=='gitSourceProof,voiceRuntime'||!input.voiceRuntime||typeof input.voiceRuntime.enabled!=='boolean'||Object.keys(input.voiceRuntime).some(k=>!['enabled','cacheProof','transport'].includes(k)))throw Error('private-voice-envelope');
+      if(input.voiceRuntime.enabled===true&&(!["openrouter","gemini-direct"].includes(input.voiceRuntime.transport??"openrouter")||!input.gitSourceProof||input.voiceRuntime.cacheProof?.ownerId!==slot.job.ownerId||input.voiceRuntime.cacheProof?.sourceRevision!==slot.manifest.sourceRevision||input.voiceRuntime.cacheProof?.syncComplete!==true||!H(input.voiceRuntime.cacheProof?.cacheManifestDigest)))throw Error('private-voice-runtime-proof');
       slot.gitSourceProof=input.gitSourceProof??null;slot.voiceRuntime=input.voiceRuntime;
      }
      if(slot.job.name==='record_zernio_publication'){

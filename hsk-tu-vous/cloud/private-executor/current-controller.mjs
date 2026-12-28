@@ -158,7 +158,7 @@ export class PrivateCurrentController{
      guard,destinationsSha256:this.env.KANTENT_ZERNIO_DESTINATIONS_SHA256,env:this.env,fetcher:this.zernioFetch});
     await ctx.storage.put('currentCanonicalTask',task);
    }
-   const result=await fetcher('run',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},...(task.job.name==='record_zernio_publication'?{body:JSON.stringify({zernioReadback:task.zernioReadback})}:isCurrentVoice(task.job.name)?{body:JSON.stringify({gitSourceProof:task.gitSourceProof??null,voiceRuntime:{enabled:task.voiceRuntime?.enabled===true,...(task.voiceRuntime?.enabled===true?{cacheProof:task.voiceRuntime.cacheProof}:{})}})}:task.job.tag==='current-preview-v1'||isPrivatePreparation(task.job.name)?{body:JSON.stringify({gitSourceProof:task.gitSourceProof??null})}:{})});
+   const result=await fetcher('run',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},...(task.job.name==='record_zernio_publication'?{body:JSON.stringify({zernioReadback:task.zernioReadback})}:isCurrentVoice(task.job.name)?{body:JSON.stringify({gitSourceProof:task.gitSourceProof??null,voiceRuntime:{enabled:task.voiceRuntime?.enabled===true,...(task.voiceRuntime?.enabled===true?{cacheProof:task.voiceRuntime.cacheProof,transport:task.voiceRuntime.transport??"openrouter"}:{})}})}:task.job.tag==='current-preview-v1'||isPrivatePreparation(task.job.name)?{body:JSON.stringify({gitSourceProof:task.gitSourceProof??null})}:{})});
    if(![200,202].includes(result.status))throw Error('private_run');const state=await json(result,4096);if(!same(state,task))throw Error('private_fence');
    if(state.state==='running'){
     if(task.job.name==='generate_voice'&&task.voiceRuntime?.enabled===true){
