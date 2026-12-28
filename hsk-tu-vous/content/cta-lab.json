@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 336,
+  "revision": 338,
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
     "id": "hsk-ai-profile-link-download-v1",
@@ -37619,6 +37619,168 @@
         "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
         "voiceProvider": "openrouter-fish-audio",
         "nonCtaContentHash": "995697e7a434cfcdb4f10ee3a7cf738d78dc42bb0a1bb61ab974360ac3f9f162"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "maidan-bill-cafe-20270106-ru-unified-cta-v2",
+      "episodeId": "maidan-bill-cafe-20270106",
+      "date": "2027-01-06",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across RU platforms for 2027-01-06 real-life-conflict cafe bill lesson (服务员,买单).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-28T05:40:16.007Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": "maidan-bill-cafe-20270106-ru-unified-cta-v1",
+      "copyHash": "eb356ba4cd6f10d0981414bdcf28db890f4ddf07f48139ca60c77aa48016e558",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 20
+          }
+        ]
+      },
+      "placementHash": "c1fb5dd2d233a18a59e2c772d1e1b1c50d343ce84b14077fd306285996b3ab40",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Как попросить счёт в кафе: 服务员，买单 (fúwùyuán, mǎidān) вместо ошибочного 给我钱",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "3c7c35bdd096e978e72dbc4ca7f8d1cdacf9fc39941ffca37816f9b1a6d87cba",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "diannao-electric-brain-20270108-ru-unified-cta-v2",
+      "episodeId": "diannao-electric-brain-20270108",
+      "date": "2027-01-08",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v25",
+      "offerId": "hsk-ai-ru-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across RU platforms for 2027-01-08 unexpected-fact lesson (电脑 · 电话 · 电影).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-28T05:40:16.728Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006",
+        "cta-correction-0017",
+        "cta-correction-0018",
+        "cta-correction-0022",
+        "cta-correction-0023",
+        "cta-correction-0024",
+        "cta-correction-0025"
+      ],
+      "supersedes": "diannao-electric-brain-20270108-ru-unified-cta-v1",
+      "copyHash": "eb356ba4cd6f10d0981414bdcf28db890f4ddf07f48139ca60c77aa48016e558",
+      "copySnapshot": {
+        "cta": "Напиши «HSK» в комментариях — отправлю ссылку.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Напиши «HSK» в комментариях — отправлю ссылку.",
+            "headline": "HSK → В КОММЕНТАРИИ",
+            "screenCaption": "Напиши «HSK» в комментариях",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментариях",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылку",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментариях» and the HSK AI app-download cue on «ссылку». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 20
+          }
+        ]
+      },
+      "placementHash": "c1fb5dd2d233a18a59e2c772d1e1b1c50d343ce84b14077fd306285996b3ab40",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Логика корня 电 (электричество): 电脑 (компьютер), 电话 (телефон), 电影 (кино)",
+        "hookFormatId": "question",
+        "voiceProfileId": "ru-openrouter-fish-energetic-narrator-v1",
+        "voiceProvider": "openrouter-fish-audio",
+        "nonCtaContentHash": "f47b53085cac4ede85248ea1173d52d91ca9cf07c890e19ca5e15ccdf5ea696a",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
       },
       "primaryMetric": "hsk-commenters-per-1000-views",
       "evidenceStatus": "unmeasured"
