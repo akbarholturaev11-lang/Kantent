@@ -8,6 +8,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {createHash} from 'node:crypto';
+import {verifyWorkingSet,validateDerivedWorkingSet} from './current-working-set.mjs';
+import {decodeSmallPack} from './current-small-pack.mjs';
 import {PLAN,batchPlanJobWeb} from './current-preparation-plan-contract.mjs';
 import {runPreparationPlan} from './current-preparation-plan.mjs';
 import {isPrivatePreparation} from '../../scripts/cloud-preparation-names.mjs';
@@ -34,10 +36,10 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
  const same=(s,c)=>s?.job.digest===c.digest&&s.job.epoch===c.epoch&&s.fence===c.fence;
  const status=()=>({state:slot.state,jobDigest:slot.job.digest,epoch:slot.job.epoch,fence:slot.fence});
  async function run(s,b){
-  try{const result=s.job.tag===PLAN?await runPreparationPlan({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,loadBlob:async(_o,h)=>createReadStream(path.join(s.input,h))}):s.job.tag==='current-preview-v1'?await runCurrentPreviewTask({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,fence:s.fence,deadlineMs:s.until,gitSourceProof:s.gitSourceProof,
+  try{const result=s.job.tag===PLAN?await runPreparationPlan({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,workingPaths:s.workingPaths,loadBlob:async(_o,h)=>createReadStream(path.join(s.input,h))}):s.job.tag==='current-preview-v1'?await runCurrentPreviewTask({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,workingPaths:s.workingPaths,fence:s.fence,deadlineMs:s.until,gitSourceProof:s.gitSourceProof,
     authorize:async q=>({...q,verified:true,scopes:['kantent.manage'],sourceVersionVerified:true}),
     loadBlob:async(_o,h)=>createReadStream(path.join(s.input,h)),
-    storeArtifact:async({ownerId,jobDigest,fence,role,sha256,bytes,stream})=>{await writeVerifiedFile({file:path.join(s.output,sha256),source:stream,bytes,sha256,replace:true});return{ownerId,jobDigest,fence,role,sha256,bytes}}}):await prepareCanonicalTask({job:s.job,manifest:s.manifest,sourceRoot:b.root,sourceRevision:b.sourceRevision,runtime:b.runtime,scratch:s.dir,releaseCommit:b.releaseCommit,gitSourceProof:s.gitSourceProof,deadlineMs:s.until,
+    storeArtifact:async({ownerId,jobDigest,fence,role,sha256,bytes,stream})=>{await writeVerifiedFile({file:path.join(s.output,sha256),source:stream,bytes,sha256,replace:true});return{ownerId,jobDigest,fence,role,sha256,bytes}}}):await prepareCanonicalTask({job:s.job,manifest:s.manifest,sourceRoot:b.root,sourceRevision:b.sourceRevision,runtime:b.runtime,scratch:s.dir,workingPaths:s.workingPaths,releaseCommit:b.releaseCommit,gitSourceProof:s.gitSourceProof,deadlineMs:s.until,
     storeStream:async({ownerId,sha256,bytes,stream})=>{await writeVerifiedFile({file:path.join(s.output,sha256),source:stream,bytes,sha256,replace:true});return{ownerId,sha256,bytes};},
     // Authority was verified by private DO. No OAuth credential/grant is passed
     // through this service. D1 rechecks the actual grant and epoch at receipt.
@@ -68,24 +70,36 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
      const capability=cap.get(job.name),scope=plan||preview||capability?.effect==='write'?'kantent.manage':'kantent.read';
      if((!plan&&!preview&&capability?.state!=='implemented-private-snapshot')||body.scope!==scope||m.value.sourceRevision!==b.sourceRevision||!Number.isSafeInteger(body.deadlineMs)||body.deadlineMs<=clock()||body.deadlineMs>clock()+600000||
        JSON.stringify(expected)!==JSON.stringify(job)||job.digest!==c.digest||job.epoch!==c.epoch)throw Error('job-binding');
-     if(slot){if(!same(slot,c))return reply({error:'fresh_container_required'},409);return reply(status())}
+     const entries=await verifyWorkingSet({manifest:m.value,job,workingSet:body.workingSet});
+     if(slot){if(!same(slot,c)||JSON.stringify(slot.workingSet)!==JSON.stringify(body.workingSet))return reply({error:'fresh_container_required'},409);return reply(status())}
      const dir=await fs.mkdtemp(path.join(root,'canonical-service-')),input=path.join(dir,'inputs'),output=path.join(dir,'outputs');
      await fs.mkdir(input,{mode:0o700});await fs.mkdir(output,{mode:0o700});
-     slot={job,manifest:m.value,scope,fence:c.fence,dir,input,output,until:body.deadlineMs,state:'staging',uploaded:new Set()};return reply(status());
+     slot={job,manifest:m.value,workingSet:body.workingSet,entries,workingPaths:entries.map(e=>e.path),scope,fence:c.fence,dir,input,output,until:body.deadlineMs,state:'staging',uploaded:new Set()};return reply(status());
     }finally{locked=false}
    }
    if(!same(slot,c)||clock()>slot.until)return reply({error:'stale_attempt'},409);
    if(u.pathname==='/v1/current/blob'&&req.method==='PUT'){
     if(slot.state!=='staging'||locked)return reply({error:'sealed_or_busy'},409);locked=true;
-    try{const h=u.searchParams.get('sha256'),ref=slot.manifest.entries.find(e=>!e.deleted&&e.sha256===h);
+    try{const h=u.searchParams.get('sha256'),ref=slot.entries.find(e=>!e.deleted&&e.sha256===h);
      if(!ref||!H(h)||ref.bytes>512*1024*1024)throw Error('input-ref');
      await writeVerifiedFile({file:path.join(slot.input,h),source:req.body??new ReadableStream({start(c){c.close()}}),bytes:ref.bytes,sha256:h,replace:true});slot.uploaded.add(h);return new Response(null,{status:204});
+    }finally{locked=false}
+   }
+   if(u.pathname==='/v1/current/blobs'&&req.method==='POST'){
+    if(slot.state!=='staging'||locked)return reply({error:'sealed_or_busy'},409);locked=true;
+    try{const pack=decodeSmallPack(JSON.parse((await bounded(req,2*1024*1024)).toString('utf8')),slot.entries);
+     for(const e of pack){await writeVerifiedFile({file:path.join(slot.input,e.sha256),source:e.data,bytes:e.bytes,sha256:e.sha256,replace:true});slot.uploaded.add(e.sha256);}
+     return new Response(null,{status:204});
     }finally{locked=false}
    }
    if(u.pathname==='/v1/current/run'&&req.method==='POST'){
     if(locked)return reply({error:'busy'},409);
     if(slot.state==='staging'){
-     if(slot.manifest.entries.some(e=>!e.deleted&&!slot.uploaded.has(e.sha256)))return reply({error:'input_missing'},409);
+     if(slot.entries.some(e=>!e.deleted&&!slot.uploaded.has(e.sha256)))return reply({error:'input_missing'},409);
+     // Re-derive independently from actual staged calendar/metadata bytes.
+     // A transport projection cannot hide a necessary target or replace it
+     // with unverified absence. Unknown operations conservatively use full.
+     await validateDerivedWorkingSet({manifest:slot.manifest,job:slot.job,workingSet:slot.workingSet,readMeta:async e=>new Uint8Array(await fs.readFile(path.join(slot.input,e.sha256)))});
      if(slot.job.tag==='current-preview-v1'||isPrivatePreparation(slot.job.name)){const input=JSON.parse((await bounded(req,8192)).toString('utf8'));if(!input||Object.keys(input).length!==1||!Object.hasOwn(input,'gitSourceProof'))throw Error('preview-attestation-envelope');slot.gitSourceProof=input.gitSourceProof??null;}
      slot.state='running';void run(slot,await proof());
     }

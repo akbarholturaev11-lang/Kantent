@@ -6,6 +6,7 @@ import os from 'node:os';
 import {Miniflare} from 'miniflare';
 import {fileURLToPath} from 'node:url';
 import {createCanonicalD1Store} from '../../private-executor/canonical-d1-store.mjs';
+import {deriveWorkingSet,verifyWorkingSet} from '../../private-executor/current-working-set.mjs';
 import {CurrentPreparationBatch} from '../../private-executor/current-preparation-batch.mjs';
 import {PrivateCurrentController} from '../../private-executor/current-controller.mjs';
 import {currentPreviewJobWeb,saveCurrentPreview,currentPreviewPart} from '../../private-executor/current-preview-worker.mjs';
@@ -160,15 +161,19 @@ test('actual D1/R2 operator archive bootstrap: pinned source/locale, resumable v
   const bytes=text instanceof Uint8Array?text:enc.encode(text),sha256=await hashBytes(bytes);await bucket.put('archive/v1/objects/'+sha256.slice(0,2)+'/'+sha256,bytes);
   rows.push({tree,sourceRevision,path:'hsk-tu-vous/'+p,locale,tier:'A',bytes:bytes.length,sha256});
  }
- await add('primary',primary,'content/calendar.json','unspecified','{"fixture":"primary"}');
+ const actualCalendar=JSON.parse(await fs.readFile(path.join(root,'content/calendar.json'),'utf8'));const target=actualCalendar.items.find(x=>x.date==='2026-12-28').id;
+ const primaryCalendar=JSON.stringify({...actualCalendar,fixture:'primary'});
+ await add('primary',primary,'content/calendar.json','unspecified',primaryCalendar);
  await add('primary',primary,'content/visual-system.json','unspecified','{"fixture":"old-policy-must-not-overlay"}');
  await add('primary',primary,'public/branding/hsk-ai-logo-1024.png','unspecified','synthetic logo fixture');
  await add('primary',primary,'public/sfx/live/manifest.json','unspecified','{"files":{}}');
  await add('primary',primary,'public/cta/fixture.mp3','ru-RU','synthetic CTA fixture, not actual audio');
  await add('primary',primary,'content/locales/tg/voice-profile.json','tg-TJ','{"fixture":"exclude-foreign-locale"}');
- await add('primary',primary,'review/fixture/status.json','ru-RU','{"stage":"planned"}');
- const large=new Uint8Array(19*1024*1024+41).fill(41);await add('primary',primary,'public/generated/fixture/voice.wav','ru-RU',large);
+ await add('primary',primary,'review/'+target+'/status.json','ru-RU','{"stage":"planned"}');
+ const large=new Uint8Array(19*1024*1024+41).fill(41);await add('primary',primary,'public/generated/'+target+'/voice.wav','ru-RU',large);
  await add('primary',primary,'review/unselected/old.mp4','ru-RU','not actual media');
+ const metaPaths=Array.from({length:64},(_,i)=>'review/fixture-other-'+i+'/status.json');
+ for(const p of metaPaths)await add('primary',primary,p,'ru-RU',JSON.stringify({stage:'planned',fixture:p}));
  const cached=['voice.wav','words.json','captions.vtt','receipt.json'].map(x=>'.cta-voice-cache/'+'f'.repeat(64)+'/'+x);
  for(const cp of cached)await add('primary',primary,cp,'unspecified','synthetic cache artifact: '+cp);
  await add('primary',primary,'.cta-voice-cache/'+'e'.repeat(64)+'/invalid.bin','unspecified','not an allowed cache entry');
@@ -177,39 +182,49 @@ test('actual D1/R2 operator archive bootstrap: pinned source/locale, resumable v
  const archiveSha=await hashBytes(raw);await bucket.put('archive/v1/snapshots/'+archiveSha+'/manifest.json',raw);
  const shared=rows.filter(x=>x.tree==='primary'&&/^hsk-tu-vous\/public\/(?:branding|sfx|cta)\//.test(x.path)).map(x=>({path:x.path.slice('hsk-tu-vous/'.length),bytes:x.bytes,sha256:x.sha256})).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
  const sharedAssetsManifestSha256=await hashBytes(enc.encode(JSON.stringify(shared)));
- const config={archiveSha,selection:{tree:'primary',sourceRevision:primary,locales:['ru-RU'],episodeIds:['fixture'],sharedAssetsManifestSha256}};
+ const config={archiveSha,selection:{tree:'primary',sourceRevision:primary,locales:['ru-RU'],episodeIds:[target],sharedAssetsManifestSha256}};
  const imp=createArchiveImporter({db,bucket,actor,sourceRevision:revision});
- assert.equal((await imp.begin(config)).selectedPaths,10);
+ assert.equal((await imp.begin(config)).selectedPaths,74);
  const plan=await planArchiveImport({bucket,ownerId,archiveSha,releaseRevision:revision,selection:config.selection});
- assert.deepEqual(plan.manifest.entries.map(x=>x.path),['content/calendar.json',...shared.map(e=>e.path),...cached,'public/generated/fixture/voice.wav','review/fixture/status.json'].sort());
+ assert.deepEqual(plan.manifest.entries.map(x=>x.path),['content/calendar.json',...shared.map(e=>e.path),...cached,...metaPaths,'public/generated/'+target+'/voice.wav','review/'+target+'/status.json'].sort());
  await assert.rejects(()=>imp.finish(config),/archive-not-verified/);
  const first=await imp.verifyBatch(config,{maxObjects:1});assert.equal(first.cursor,1);
  const recovered=createArchiveImporter({db,bucket,actor,sourceRevision:revision});
- let done;for(let n=0;n<20;n++){done=await recovered.verifyBatch(config,{maxObjects:1});if(done.state==='verified')break}assert.equal(done.state,'verified');
+ let done;for(let n=0;n<20;n++){done=await recovered.verifyBatch(config,{maxObjects:8});if(done.state==='verified')break}assert.equal(done.state,'verified');
  // Operator calls once; the same DO alarm resumes existing verification and seeds.
  const state=new Map();const ctx={storage:{get:async k=>state.get(k),put:async(k,v)=>{state.set(k,structuredClone(v))},delete:async k=>state.delete(k),setAlarm:async()=>{}}};
- const env={KANTENT_CURRENT_STAGE:'1',KANTENT_CURRENT_RELEASE_SHA256:revision,KANTENT_CURRENT_IMPORT_SHA256:archiveSha,KANTENT_CURRENT_IMPORT_TREE:'primary',KANTENT_CURRENT_IMPORT_SOURCE_REVISION:primary,KANTENT_CURRENT_IMPORT_LOCALES_JSON:'["ru-RU"]',KANTENT_CURRENT_IMPORT_EPISODE_IDS_JSON:'["fixture"]',KANTENT_CURRENT_IMPORT_SHARED_ASSETS_SHA256:sharedAssetsManifestSha256,JOBS:db,ARTIFACTS:bucket};
+ const env={KANTENT_CURRENT_STAGE:'1',KANTENT_CURRENT_RELEASE_SHA256:revision,KANTENT_CURRENT_IMPORT_SHA256:archiveSha,KANTENT_CURRENT_IMPORT_TREE:'primary',KANTENT_CURRENT_IMPORT_SOURCE_REVISION:primary,KANTENT_CURRENT_IMPORT_LOCALES_JSON:'["ru-RU"]',KANTENT_CURRENT_IMPORT_EPISODE_IDS_JSON:JSON.stringify([target]),KANTENT_CURRENT_IMPORT_SHARED_ASSETS_SHA256:sharedAssetsManifestSha256,JOBS:db,ARTIFACTS:bucket};
  const owner={verifiedOwner:true,ownerId,epoch:1,oauth:{grantId:'fixture-grant',clientId:'fixture-client',resource,expiresMs:expiry,deadlineMs:expiry,scopes:actor.scopes}};
  const boot=new CurrentBootstrapController(ctx,env);assert.equal((await boot.enqueue(owner)).state,'verified');await boot.tick();assert.equal(await boot.active(),undefined);
  const finish=await recovered.finish(config);assert.equal(finish.state,'seeded');assert.equal((await boot.enqueue(owner)).state,'current-ready');
  const store=createCanonicalD1Store({db,bucket,actor,scope:'kantent.manage',sourceRevision:revision});
  const head=await store.current();assert.equal(head.digest,finish.snapshotDigest);
- const e=head.manifest.entries.find(e=>e.path==='content/calendar.json');assert.equal(new TextDecoder().decode(await store.readBlob(ownerId,e.sha256,e.bytes)),'{"fixture":"primary"}');
+ const e=head.manifest.entries.find(e=>e.path==='content/calendar.json');assert.equal(new TextDecoder().decode(await store.readBlob(ownerId,e.sha256,e.bytes)),primaryCalendar);
  assert.equal((await bucket.list({prefix:'canonical/private/v1/'+ownerId+'/blobs/'})).objects.length,0);
- // Actual large immutable archive R2 input through the real private service,
- // fixed canonical stdio and incrementally materialized scratch file. Fixture
- // bytes are deliberately synthetic and never interpreted as approved audio.
+ // Cold actual private DO source restore with batched small metadata plus
+ // large >19MiB verified archive stream. A DO restart after the first pack
+ // must preserve exact cursor and must not resend already-staged blobs.
  const scopedRoot=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-current-large-'));t.after(()=>fs.rm(scopedRoot,{recursive:true,force:true}));
- const handler=createCurrentHandler({root:scopedRoot,release:async()=>({sourceRevision:revision,releaseCommit:"a".repeat(40),root,runtime:{}})});
- const job=await canonicalJob({name:'recommend_skills',args:{task:'HSK lesson video'},manifest:head.manifest,epoch:1});
- const headers={'X-Job-Digest':job.digest,'X-Epoch':'1','X-Fence':'1'},base='http://private/v1/current/';
- const init=await handler(new Request(base+'init',{method:'POST',headers,body:JSON.stringify({job,manifest:head.manifest,scope:'kantent.read',deadlineMs:Date.now()+60000})}));assert.equal(init.status,200);
- for(const ref of head.manifest.entries){
-  const streamed=await store.openBlob(ownerId,ref.sha256,ref.bytes);
-  const r=await handler(new Request(base+'blob?sha256='+ref.sha256,{method:'PUT',headers:{...headers,'content-length':String(ref.bytes)},body:streamed,duplex:'half'}));assert.equal(r.status,204);
+ const durable=new Map(),calls=[];let handler,delayOnce=true;
+ const container={running:false,start(){this.running=true;handler=createCurrentHandler({root:scopedRoot,release:async()=>({sourceRevision:revision,releaseCommit:'a'.repeat(40),root,runtime:{}})});},async destroy(){this.running=false;handler=null},async setInactivityTimeout(){},
+  getTcpPort(){return{fetch:async(url,init)=>{const u=new URL(url);if(u.pathname.endsWith('/blobs')){const p=JSON.parse(init.body);calls.push({type:'pack',hashes:p.items.map(x=>x.sha256)});if(delayOnce){delayOnce=false;const bad=structuredClone(p);const old=bad.items[0].data;bad.items[0].data=(old[0]==='A'?'B':'A')+old.slice(1);
+       const denied=await handler(new Request(url,{...init,body:JSON.stringify(bad)}));assert.equal(denied.status,422);
+       await new Promise(r=>setTimeout(r,3550));}}else if(u.pathname.endsWith('/blob'))calls.push({type:'stream',hashes:[u.searchParams.get('sha256')]});return handler(new Request(url,{...init,...(init?.body instanceof ReadableStream?{duplex:'half'}:{})}));}}}};
+ const nativeCtx={container,storage:{async get(k){return durable.get(k)},async put(k,v){durable.set(k,structuredClone(v))},async delete(k){durable.delete(k)},async setAlarm(){},async transaction(fn){return fn(this)}}};
+ const nativeEnv={KANTENT_CURRENT_STAGE:'1',KANTENT_CURRENT_RELEASE_SHA256:revision,JOBS:db,ARTIFACTS:bucket,PRIVATE_PREVIEW_STAGE:{}};
+ let ctl=new PrivateCurrentController(nativeCtx,nativeEnv);
+ const req={name:'get_production_plan',args:{date:'2026-12-28',language:'ru'}};
+ const queued=await ctl.enqueue(owner,req);assert.equal(queued.state,'queued');
+ let resumed=false;for(let i=0;i<200;i++){const task=await ctl.active();if(!task)break;
+  if(!resumed&&task.phase==='stage'&&task.cursor>0){ctl=new PrivateCurrentController(nativeCtx,nativeEnv);resumed=true}
+  await ctl.tick();await new Promise(r=>setTimeout(r,30));
  }
- let result;for(let n=0;n<120;n++){const r=await handler(new Request(base+'run',{method:'POST',headers}));result=await r.json();if(result.state==='complete'||result.state==='failed')break;await new Promise(r=>setTimeout(r,50));}
- assert.equal(result.state,'complete');const verified=await (await handler(new Request(base+'result',{headers}))).json();assert.equal(verified.state,'verified');assert.equal(verified.value.engine,'remotion');
+ assert.equal(resumed,true);const verified=await ctl.status(owner,queued.jobDigest,'kantent.read');assert.equal(verified.state,'committed');assert.equal(verified.value.calendarItem.id,target);assert.equal(verified.receipt.nextDigest,head.digest);
+ const uploaded=calls.flatMap(x=>x.hashes);assert.equal(new Set(uploaded).size,uploaded.length);assert.ok(calls.some(x=>x.type==='pack'));
+ const largeHash=await hashBytes(large);assert.ok(calls.some(x=>x.type==='stream'&&x.hashes.includes(largeHash)));
+ const beforeCalls=calls.length,staticJob=await ctl.enqueue(owner,{name:'recommend_skills',args:{task:'HSK lesson video'}});
+ assert.equal(staticJob.state,'queued');for(let i=0;i<150&&await ctl.active();i++){await ctl.tick();await new Promise(r=>setTimeout(r,30))}
+ assert.equal((await ctl.status(owner,staticJob.jobDigest,'kantent.read')).value.engine,'remotion');assert.equal(calls.length,beforeCalls);
 
  await assert.rejects(()=>planArchiveImport({bucket,ownerId,archiveSha,releaseRevision:revision,selection:{...config.selection,sourceRevision:alternate}}),/archive-manifest/);
  await assert.rejects(()=>planArchiveImport({bucket,ownerId,archiveSha,releaseRevision:revision,selection:{...config.selection,sharedAssetsManifestSha256:'0'.repeat(64)}}),/archive-shared-assets-proof/);

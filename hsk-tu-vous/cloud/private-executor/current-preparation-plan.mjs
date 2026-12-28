@@ -5,12 +5,12 @@ import os from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {materializeCurrentWorkspace,verifiedSnapshot} from './canonical-workspace.mjs';
 import {batchPlanJobWeb,checkedPlan,PLAN} from './current-preparation-plan-contract.mjs';
-export async function runPreparationPlan({job,manifest,release,scratch=os.tmpdir(),loadBlob}){
+export async function runPreparationPlan({job,manifest,release,scratch=os.tmpdir(),loadBlob,workingPaths}){
  const expected=await batchPlanJobWeb({manifest,epoch:job.epoch,request:job.request,selectionAtMs:job.selectionAtMs});
  if(JSON.stringify(expected)!==JSON.stringify(job)||release?.sourceRevision!==job.sourceRevision||verifiedSnapshot(manifest).digest!==job.snapshotDigest)throw Error('preparation_plan_source');
  const workspace=await fs.mkdtemp(path.join(scratch,'kantent-preparation-plan-'));
  try{
-  await materializeCurrentWorkspace({workspace,sourceRoot:release.root,manifest,loadBlob});
+  await materializeCurrentWorkspace({workspace,sourceRoot:release.root,manifest,loadBlob,workingPaths});
   const read=async p=>JSON.parse(await fs.readFile(path.join(workspace,p),'utf8'));
   const load=n=>import(pathToFileURL(path.join(workspace,'scripts',n)).href);
   const [{requestedLanguages},{confirmedPublishedInAllLanguages},{resolveTodayVideo},{resolveTodayAllFormats,splitExpertLanguages},{readExpertPreflight}]=await Promise.all(
