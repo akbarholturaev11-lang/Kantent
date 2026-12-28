@@ -12,7 +12,7 @@ export async function callCanonical(workspace,name,args){
  try{await rpc('initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'synthetic-zernio-readback',version:'1'}});child.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');const r=await rpc('tools/call',{name,arguments:args});if(r.isError)throw Error(r.content[0].text);return r.structuredContent??JSON.parse(r.content[0].text)}finally{clearTimeout(timer);child.stdin.end();child.kill('SIGKILL');lines.close()}
 }
 export async function zernioFixture(t){
- const w=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-zernio-readback-'));t.after(()=>fs.rm(w,{recursive:true,force:true}));
+ const w=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'kantent-zernio-readback-')));t.after(()=>fs.rm(w,{recursive:true,force:true}));
  for(const d of ['scripts','content','src'])await fs.cp(path.join(source,d),path.join(w,d),{recursive:true});
  await fs.symlink(await fs.realpath(path.join(source,'node_modules')),path.join(w,'node_modules'),'dir');
  const mod=n=>import(pathToFileURL(path.join(w,'scripts',n+'.mjs')).href),lib=await mod('lib'),cta=await mod('cta-lab'),dest=await mod('video-credentials');

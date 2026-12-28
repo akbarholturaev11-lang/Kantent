@@ -16,7 +16,7 @@ const proof=async q=>({...q,verified:true,sourceVersionVerified:true,scopes:['ka
 const gitProof=async q=>({kind:'github-main-source-readback',releaseCommit:q.releaseCommit,releaseDigest:q.releaseDigest,snapshotDigest:q.snapshotDigest,remoteBranchSha:q.releaseCommit,remoteMainSha:q.releaseCommit,branch:'main',checkedAtMs:Date.now(),mainAncestorVerified:true});
 const vttTime=ms=>new Date(ms).toISOString().slice(11,23);
 async function fixture(t,{badCaptions=false,protectedStage=false,wavSrt=false}={}){
- const workspace=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-current-voice-import-'));t.after(()=>fs.rm(workspace,{recursive:true,force:true}));
+ const workspace=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'kantent-current-voice-import-'));t.after(()=>fs.rm(workspace,{recursive:true,force:true}));
  for(const dir of ['scripts','content','src'])await fs.cp(path.join(source,dir),path.join(workspace,dir),{recursive:true});
  await fs.symlink(await fs.realpath(path.join(source,'node_modules')),path.join(workspace,'node_modules'),'dir');
  const lib=await import(pathToFileURL(path.join(workspace,'scripts/lib.mjs')).href),{item,episode}=await lib.getRunEpisodeByDate(date),id=item.id,review='review/'+id,folder=review+'/voice-imports/synthetic-fixture';

@@ -226,7 +226,7 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
   requireVerifiedCloudPreviewSource({expected,verifyGitHubSource:()=>gitSourceProof});
   context={kind:'trusted-private-preparation-v1',toolName:job.name,expected,proof:gitSourceProof};
  }
- const workspace=await fs.mkdtemp(path.join(scratch,'kantent-current-'));
+ const workspace=await fs.realpath(await fs.mkdtemp(path.join(scratch,'kantent-current-')));
  try{
   await materializeCurrentWorkspace({workspace,sourceRoot,manifest:snap.value,loadBlob,workingPaths});
   const policy=isOwnerPolicy(job.name),zernio=job.name==='record_zernio_publication',voice=isCurrentVoice(job.name),analytics=isCurrentAnalytics(job.name);

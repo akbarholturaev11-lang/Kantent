@@ -9,13 +9,13 @@ Belgi faqat shu banddagi qabul dalili saqlanganda qo‘yiladi. Qavs ichida avval
 - [x] 1.2 (1.1) Birlashtirilgan kodda mahalliy testlar, bo‘sh keshdan uchta MP4, bitta kadrni almashtirish va qaytarish hamda haqiqiy postdan keyingi kirish taklifigacha dalil saqlash. O‘tmagan tekshiruvni yashirmaslik.
 
 ## 2. Mustaqil til va sahnalar
-- [ ] 2.1 (1.2) HSK AI funksiyasi, marketing maqsadi, SHOP mahsuloti va Expert dalilini manba versiyasiga bog‘lash. Narx, qoldiq, aksiya yoki funksiya o‘zgargan sinovda faqat tegishli reja yangilansin. Eskirgan va asossiz da’vo o‘tmasin.
+- [x] 2.1 (1.2) HSK AI funksiyasi, marketing maqsadi, SHOP mahsuloti va Expert dalilini manba versiyasiga bog‘lash. Narx, qoldiq, aksiya yoki funksiya o‘zgargan sinovda faqat tegishli reja yangilansin. Eskirgan va asossiz da’vo o‘tmasin.
 - [ ] 2.2 (2.1) Har faol til va yo‘nalishda mustaqil kirish, voqea, misol, yakun va harakatni yozishdan kalendar taklifigacha ulash. Muallif tekshiruvi mahalliy ibora, CTA va umumiy faktni tasdiqlasin. Yopiq ovoz holati alohida ko‘rinsin.
 - [ ] 2.3 (2.2) Yangi ssenariylarga sahna tanlashni ulash. Har asosiy fikr uchun sabab, harakat, oqibat, rakurs, o‘zgarmas personaj va buyum, tilga mos yozuv hamda o‘lchangan so‘z bo‘lsin. Tayyor andoza mos kelmasa, sahna muallifga qaytsin.
 - [ ] 2.4 (2.3) Faol format va tillar bo‘yicha to‘liq namuna jadvalini yopish. So‘zdan oldin, boshida va keyin kadr, telefon va quloqchinda nutq, xitoycha talaffuz, subtitr, real mahsulot va davomiylik tekshirilsin. Eslash sinovi va egasining ko‘rigi alohida qayd etilsin.
 
 ## 3. Server ijrosi
-- [ ] 3.1 (1.1) Oxirgi start xatosini tekshirish. Saqlangan so‘rov, Railway HTTP va ishga tushish jurnali, amaldagi versiya, to‘xtash dalili va xarajat qoldig‘ini solishtirish. Sabab yoki yetishmayotgan dalilni yozish. Noaniq holatda yangi ish yuborilmasin.
+- [x] 3.1 (1.1) Oxirgi start xatosini tekshirish. Saqlangan so‘rov, Railway HTTP va ishga tushish jurnali, amaldagi versiya, to‘xtash dalili va xarajat qoldig‘ini solishtirish. Sabab yoki yetishmayotgan dalilni yozish. Noaniq holatda yangi ish yuborilmasin.
 - [ ] 3.2 (1.2, 3.1) Cloudflare, D1, R2, Railway va tasdiqlangan xarajat chegaralarini tekshirish. Aniq kod uchun yopiq to‘plam va ruxsatli olti faylni alohida tekshirish. Yangi commit uchun CI va Linux tasvir tekshiruvlari o‘tsin. Kirish, vakolatni bekor qilish va soxta so‘rovni rad etish sinalsin. Amaldagi servisga mos versiya tasdiqlansin.
 - [ ] 3.3 (3.2) Ruxsat doirasida bitta tarixiy ovozni qayta yaratmasdan Linux va Mac natijasini solishtirish. Kadr soni, vaqt, shrift, xitoycha belgi, subtitr, audio, davomiylik, sarf va mustaqil ko‘rik dalilini saqlash.
 - [ ] 3.4 (2.3) Mahalliy MCP ishiga studiya bosqichlari, tasdiqlangan manba, haqiqiy ekran tasviri, ovoz, Whisper, montaj, tekshiruv va fayl qaydlarini ulash. Har amaliyot uchun ishlaydi, yopiq yoki ruxsat kutilmoqda holati ko‘rinsin. Begona fayl va eskirgan ijrochi rad etilsin.

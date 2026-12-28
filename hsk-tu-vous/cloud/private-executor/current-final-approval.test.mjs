@@ -11,7 +11,7 @@ async function callCanonical({workspace,name,args}){
 }
 
 test('actual canonical final package dry-run hashes exact media, never approves until independent exact proof',async t=>{
- const w=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-final-owner-test-'));t.after(()=>fs.rm(w,{recursive:true,force:true}));
+ const w=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'kantent-final-owner-test-'));t.after(()=>fs.rm(w,{recursive:true,force:true}));
  for(const d of ['scripts','content','src'])await fs.cp(path.join(source,d),path.join(w,d),{recursive:true});
  await fs.symlink(await fs.realpath(path.join(source,'node_modules')),path.join(w,'node_modules'),'dir');
  const mod=async s=>import(pathToFileURL(path.join(w,'scripts',s+'.mjs')).href),lib=await mod('lib'),cta=await mod('cta-lab'),dest=await mod('video-credentials');

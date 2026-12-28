@@ -19,7 +19,10 @@ const metricNames = [
   "learners",
   "firstLesson",
   "firstPro",
+  "orders",
   "purchases",
+  "refunds",
+  "returnedMinor",
   "commentsPer1000Views",
   "followsPer1000Views",
 ];
@@ -30,6 +33,10 @@ export function evidence(
   { shopReadback = false } = {},
 ) {
   const rows = [];
+  const productOutcomeKey = (a) =>
+    `${a.product}|${a.campaign}|${a.source}|${Date.parse(a.from)}|${Date.parse(a.until)}`;
+  const outcomeUseCount = new Map();
+  const resolvedPairs = [];
   for (const p of posts) {
     const matches = records.filter(
       (r) =>
@@ -49,18 +56,7 @@ export function evidence(
     );
     if (matches.length !== 1) continue;
     const [receipt] = matches;
-    const metrics = Object.fromEntries(
-      metricNames.map((k) => [k, p[k] ?? null]),
-    );
-    for (const k of [
-      "registrations",
-      "learners",
-      "firstLesson",
-      "firstPro",
-      "purchases",
-    ])
-      metrics[k] = null;
-    const product = products.find(
+    const productMatches = products.filter(
       (a) =>
         a.product === (p.contentType === "shop" ? "shop" : "hsk-ai") &&
         a.level === "post" &&
@@ -72,10 +68,44 @@ export function evidence(
         Date.parse(a.from) === Date.parse(p.publishedAt) &&
         Date.parse(a.until) === Date.parse(p.windowEnd),
     );
-    if (product?.product === "shop") metrics.purchases = product.outcome.sales;
-    if (product?.product === "hsk-ai")
+    const matchedProduct = productMatches.length === 1 ? productMatches[0] : null;
+    const matchedKey = matchedProduct ? productOutcomeKey(matchedProduct) : null;
+    if (matchedKey) {
+      outcomeUseCount.set(matchedKey, (outcomeUseCount.get(matchedKey) ?? 0) + 1);
+    }
+    resolvedPairs.push({ p, receipt, matchedProduct, matchedKey });
+  }
+  for (const { p, receipt, matchedProduct, matchedKey } of resolvedPairs) {
+    const metrics = Object.fromEntries(
+      metricNames.map((k) => [k, p[k] ?? null]),
+    );
+    for (const k of [
+      "registrations",
+      "learners",
+      "firstLesson",
+      "firstPro",
+      "orders",
+      "purchases",
+      "refunds",
+      "returnedMinor",
+    ])
+      metrics[k] = null;
+    // Strict 1-to-1 uniqueness: never double-count the same product outcome across two posts.
+    const uniqueProduct =
+      matchedProduct && matchedKey && outcomeUseCount.get(matchedKey) === 1
+        ? matchedProduct
+        : null;
+    if (uniqueProduct?.product === "shop") {
+      metrics.orders = uniqueProduct.outcome.requests ?? null;
+      metrics.purchases = uniqueProduct.outcome.sales ?? null;
+      metrics.refunds = uniqueProduct.outcome.refunds ?? null;
+      metrics.returnedMinor = uniqueProduct.outcome.returnedMinor ?? null;
+    }
+    if (uniqueProduct?.product === "hsk-ai") {
+      metrics.registrations = uniqueProduct.outcome.registrations ?? uniqueProduct.outcome.learners ?? null;
       for (const k of ["learners", "firstLesson", "firstPro"])
-        metrics[k] = product.outcome[k] ?? null;
+        metrics[k] = uniqueProduct.outcome[k] ?? null;
+    }
     const {
       hookFormat,
       hookText,

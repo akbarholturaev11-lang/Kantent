@@ -19,7 +19,7 @@ const cacheProof={verified:true,cacheManifestDigest:H('synthetic complete cache'
 const plan={mode:'continuous-pilot',narrationHash:take.narrationHash,chunks:createContinuousTtsChunks(episode).map(c=>({sceneIds:c.sceneIds,textSha256:H(canonicalSpokenTtsText(c.text,profile.locale,true))}))};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 test('actual forked child IPC invokes original canonical TTS parser using local synthetic receipt; no real provider or key',async t=>{
- const workspace=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-private-voice-ipc-'));t.after(()=>fs.rm(workspace,{recursive:true,force:true}));
+ const workspace=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'kantent-private-voice-ipc-'));t.after(()=>fs.rm(workspace,{recursive:true,force:true}));
  const fixture=path.join(workspace,'fixture.mjs'),context=ctx();
  // Exact original provider helper with a synthetic response verified by the
  // private mailbox. Child has no actual provider credentials or fetch route.

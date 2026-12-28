@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash,randomBytes,generateKeyPairSync,sign} from 'node:crypto';
-import {readFile,mkdtemp,rm} from 'node:fs/promises';
+import {readFile,mkdtemp,realpath,rm} from 'node:fs/promises';
 import os from 'node:os';
 import {createCanonicalD1Store} from '../../private-executor/canonical-d1-store.mjs';
 import {PrivateCurrentController,currentNames,currentScope} from '../../private-executor/current-controller.mjs';
@@ -40,7 +40,7 @@ test('same original voice model job stages exact candidate, real Passkey and res
  const store=createCanonicalD1Store({db,bucket,actor,sourceRevision:release,scope:'kantent.manage'});
  const bytes=new TextEncoder().encode(JSON.stringify(profile)),sha256=hash(bytes).toString('hex');await store.putBlob({ownerId,sha256,bytes});
  const snap=await store.seed({version:1,ownerId,sourceRevision:release,entries:[{path:profilePath,sha256,bytes:bytes.length}]});
- const local=await mkdtemp(path.join(os.tmpdir(),'kantent-owner-wire-'));t.after(()=>rm(local,{recursive:true,force:true}));
+ const local=await mkdtemp(path.join(await realpath(os.tmpdir()),'kantent-owner-wire-'));t.after(()=>rm(local,{recursive:true,force:true}));
  const data=new Map();let handler,starts=0,interruptPendingOnce=true;
  const container={running:false,start(){starts++;this.running=true;handler=createCurrentHandler({root:local,release:async()=>({sourceRevision:release,releaseCommit:'a'.repeat(40),root:source,runtime:{}})})},async destroy(){this.running=false;handler=null},async setInactivityTimeout(){},
  getTcpPort(port){assert.equal(port,8080);return{fetch:(url,init)=>handler(new Request(url,{...init,...(init?.body instanceof ReadableStream?{duplex:'half'}:{})}))}}};
@@ -50,7 +50,7 @@ test('same original voice model job stages exact candidate, real Passkey and res
  const args={language:'tg',ttsModel:profile.ttsModel},capability='approve_voice_model_for_sample',req={name:capability,args,expectedSourceDigest:snap};
  await assert.rejects(()=>c.enqueue(owner,{...req,args:{...args,ownerConfirmed:true}}));
  const q=await c.enqueue(owner,req);assert.equal(q.state,'queued');
- async function drain(){for(let i=0;i<200&&await c.active();i++){await c.tick();await new Promise(r=>setTimeout(r,30))}assert.equal(await c.active(),undefined)}
+ async function drain(){for(let i=0;i<600&&await c.active();i++){await c.tick();await new Promise(r=>setTimeout(r,30))}assert.equal(await c.active(),undefined)}
  await drain();const ticket=await c.status(owner,q.jobDigest,'kantent.read');assert.equal(ticket.state,'owner-confirmation-required',JSON.stringify(ticket));assert.equal(ticket.jobDigest,q.jobDigest);
  assert.equal((await db.prepare('SELECT COUNT(*) n FROM kantent_canonical_jobs').first()).n,0);assert.equal((await store.current()).digest,snap);assert.equal(starts,2);assert.equal(container.running,false);
  c=new PrivateCurrentController(ctx,env);

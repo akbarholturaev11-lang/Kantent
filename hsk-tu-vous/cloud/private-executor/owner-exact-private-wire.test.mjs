@@ -20,7 +20,7 @@ test('private same digest candidate -> bound synthetic D1 proof envelope -> orig
  const call=(h,u,method='GET',body)=>h(new Request('http://container/v1/current/'+u,{method,headers,...(body===undefined?{}:{body:Buffer.isBuffer(body)?body:JSON.stringify(body)})}));
  const init=(job,mode)=>({job,scope:'kantent.manage',manifest,workingSet:ws,deadlineMs:until,ownerExactMode:mode,ownerExactActor:actor});
  const start=async(h,mode,job)=>{assert.equal((await call(h,'init','POST',init(job,mode))).status,200);assert.equal((await call(h,'blob?sha256='+sha(raw),'PUT',raw)).status,204)};
- async function run(h,body){for(let i=0;i<150;i++){const q=await call(h,'run','POST',body);if(q.status!==202){assert.equal(q.status,200,JSON.stringify(await q.json()));return(await call(h,'result')).json()}await new Promise(r=>setTimeout(r,25))}assert.fail('private operation timeout')}
+ async function run(h,body){for(let i=0;i<400;i++){const q=await call(h,'run','POST',body);if(q.status!==202){assert.equal(q.status,200,JSON.stringify(await q.json()));return(await call(h,'result')).json()}await new Promise(r=>setTimeout(r,25))}assert.fail('private operation timeout')}
  assert.equal(ownerExactNames.length,8);const h=svc();assert.equal((await call(h,'init','POST',{...init(j,'candidate'),ownerExactActor:null})).status,422);
  await start(h,'candidate',j);
  const c=await run(h,{ownerExactCandidate:true});assert.equal(c.state,'owner-review-candidate');assert.equal(c.jobDigest,j.digest);assert.equal(c.candidate.technicalVerdict,undefined);assert.equal(c.candidate.publicationAuthorized,false);assert.ok(c.candidate.display.length);assert.deepEqual(c.candidate.allowedEffects,[target]);

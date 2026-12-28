@@ -76,3 +76,48 @@ To‘liq dekodlash, asl ovoz xeshi, subtitr vaqti, 56 kadrning ikki rakursi teks
 [Liquid Glass](https://github.com/bilalgursen/liquid-glass) reyestrining 42 fayli mahalliy `review/studio/glass-check/` ga olindi. MIT litsenziyali prujina harakati replikaga ulandi. Personajlar loyiha manbasidan olingan. Og‘iz ochilishi asl ovoz kuchiga moslangan. Kamera yoki so‘z harakatini tasdiqlash uchun egasining ko‘rigi qolgan.
 
 Asosiy 1 113 ta test, lint, TypeScript va sozlamalar tekshiruvi o‘tdi. 6 ta tilga xos qoralama va SHOP uchun 48 ta kirish varianti yangilandi. Kalendar taklifida avvalgi post bo‘yicha faqat RU Expert Instagram o‘zgardi. Videolarga avvalgi ovozlar ishlatildi. Yangi ssenariylar qoralama holida. Server holati bu bosqichda qayta sinovdan o‘tkazilmadi. Pulli xizmat va nashr bo‘lmadi.
+
+## 2026-12-29 · Server, integratsiya, nashr va analitika · `feat/kantent-studio-infra-20261229`
+
+Baza commit `cc40bc28` dan alohida worktree (`/Users/kaijimima1234/Projects/Kantent-studio-infra-20261229`) va `feat/kantent-studio-infra-20261229` tarmog‘ida bajarildi. Ijodiy guruh ishchi nusxasi (`Kantent-studio-20261228`), ijodiy fayllar (`content/studio/`, `content/shop/`, `src/studio/`, `director.mjs`, `renderer.mjs`, `creative-formats.json`, Hook/CTA/ovoz profillari), tasdiqlangan ovozlar, asl mahsulot rasmlari va tarixiy nashr kvitansiyalari o‘zgartirilmadi. Qo‘shimcha sarf: **0 USD** (yangi Railway start/deploy, TTS/rasm so‘rovi, Zernio post yoki SHOP buyurtmasi bo‘lmadi).
+
+### Haqiqiy server va provayder faqat-o‘qish dalillari
+
+| Manba | Tekshirilgan vaqt (UTC) | Haqiqiy dalil | Xulosa |
+|---|---|---|---|
+| Railway `kantent-private-runner` (`89314792-...`) · deploy `c249e22d-...` | 2026-12-28 16:08–16:12 | `SLEEPING`, `sfo`, 2 vCPU / 8 GB, 1 nusxa, `sleepApplication=true`, Dockerfile V3, 2 env var; 13:49:22Z da `7ff2a341` (`prep-evidence-final.json`) dan yuklangan (`cc40bc28` dan eski). `build_logs` RailQL so‘rovida 0 qator (saqlanmagan). VM 13:51:36Z da uyg‘onib 14:06Z gacha ochiq turgan; 13:54:04Z–13:59:15Z oralig‘ida 0 HTTP log, 0 TCP 8080 oqim, 0 DNS va bo‘sh CPU (`0.00001–0.000033`). Saqlangan `render-once-state.json` (`fence=1798466311893` = 13:58:31.893Z, `at=start`, `reason=URLError`, `renderRequested=false`, `exactStop=true`, 66,44 s) da mijoz (`Python-urllib/3.14`, `ProxyHandler({})`, `timeout=40`) Railway chetiga yetmay uzilgan; `finally` 13:59:15.749Z da `stop 204` (14 ms upstream) va 13:59:38.282Z da `status 200 running:false` (11 ms upstream) olgan (mijoz tomonda 22,53 s ulanish pauzasi). | **3.1 sababi isbotlandi:** yangi render boshlanmagan, mijoz-chet ulanish uzilishi `URLError` ni yashirgan. |
+| Railway hisob-kitobi (`ffb17e21-...`) | 2026-12-28 16:10 | Hobby (`2026-12-02..2027-01-02`): amaldagi `$7.52` (`$5.00` kirish chegarasidan `+$2.52`), prognoz `$8.80`, bepul kredit **`$0.00`**, sarf limiti **`none`**. `kantent-private-runner` ulushi 34,47 s CPU / ~$0.0037 RAM. | Bepul kredit `$0.00` va limit `none` bo‘lgani uchun yangi jonli start/deploy bepul emas va yuborilmadi. |
+| Kantent Cloud & Cloudflare MCP | 2026-12-28 16:12 | `https://kantent-cloud.hsk-ai-shop.workers.dev/.well-known/oauth-authorization-server` → HTTP 200, `scopes_supported: ["kantent.read","kantent.prepare"]` (`kantent.manage` yo‘q ⇒ `KANTENT_CURRENT_STAGE=0`, `KANTENT_PRIVATE_PREVIEW_STAGE=0`). Cloudflare MCP (`52007440...`) Workers/D1/R2 endpointlarida 403/401 (o‘qish ruxsati yetishmaydi). | 3.2 da Cloudflare o‘qish ruxsatlari va Railway budjet limiti ochiq. |
+| Yopiq to‘plam va 6-fayl pariteti (faqat o‘qish) | 2026-12-28 16:13 | `prepare-railway-context.py --verify-only` (`/private/tmp/kantent-railway-source-7UMSPq/verified-upload-final`, 137 fayl, `receiptSha256: 3b0aa3f7...`) PASS; `/private/tmp/kantent-railway-deploy-0Q3Uy5/reference-manifest.json` 6/6 SHA-256 PASS. Docker daemon o‘chiq (`DOCKER_RUNNING=false`). | 3.3 jonli Linux solishtiruvi ochiq. |
+| Zernio 8 server / 16 akkaunt | 2026-12-28 16:14–16:16 | **14/16 ulangan** (shu jumladan SHOP IG `@hskai.shop` `6b1ae4ee...` 15:07Z da qayta ulangan va TG `@hskaishop`), **2/16 uzilgan (`needsReconnection=true`)**: RU Facebook `HSK AI` (`6b145428...`, checkpoint) — **12 ta band post** (`2026-12-29..2027-01-03`) xavf ostida; TJ Facebook `Akbarholturaev` (`6ae161de...`, parol/token) — **6 ta band post** (`2026-12-29..2027-01-03`) xavf ostida. Jami 108 band post (90 sog‘lom, 18 xavf ostida, 0 SHOP). | 4.1 da ikki FB sahifasini qayta ulash shoshilinch; sog‘lom 14 yo‘l ta’sirlanmaydi. |
+| Domen, yo‘naltirish va katalog | 2026-12-28 16:15–16:16 | HSK AI 24/24 qisqa havola (`hskai.app/{insta,tiktok,yt,fb,threads,tg}{"",/tj,/uz}` + `/pro`) → **302**; `hskai.app/`, `/download`, `/ru\|uz\|tj/news/` → **200**; `shop.hskai.app/`, `/api/v1/health`, `/p/erichkrause-large-square-notebooks-10` → **200**; `laklak.tj/ru/products/78901` → **403** (tashqi himoya). SHOP MCP: `prd_Z0VM7T8nvJS7GmyEc8qPBg` (`PUBLISHED`, rev 3), `ofr_E_BYknGr-LkdLeB8nO_cvA` (`3000` TJS minor, `in_stock`, qty `49`, `expires_at: 2026-12-31T07:13:07Z`, rev 3), `med_eA-SNIKMfz1X5CCtyHau4Q` (`APPROVED`, `VERIFIED_SUPPLIER_LICENSE`). Qo‘shni `main` commitlar: `HSK-AI-Bot` `e1cd1578`, `HSK-AI-SHOP` `5244c090`. | 2.1 bog‘lash dalili real SHOP rev 3 va haqiqiy lokal skrinshot bilan tasdiqlandi; 4.1 da ilova kirishi va SHOP sinov buyurtmasi ochiq. |
+
+### Kod va mahalliy/sintetik tekshiruv natijalari
+
+Qo‘shilgan texnik modullar:
+- **3.1:** `cloud/private-executor/runner-diagnostics.mjs` + `runner-transport.mjs` (chegaralangan `KANTENT_RAILWAY_CONTROL_TIMEOUT_MS`, sir-redaksiyalangan faza tasnifi, ikkinchi start yubormasdan noaniq startni yarashish).
+- **2.1:** `scripts/studio/freshness.mjs` (HSK AI/SHOP/Expert manba versiyasiga bog‘lash; SHOP’da `videoFactRevision` vs `offerCopyRevision` ajratilgan — narx o‘zgarishi narxsiz videoni buzmaydi, faqat post matni/tasdig‘ini yangilaydi; qoldiq tugashi, muddati o‘tgan aksiya, media huquqi bekor qilinishi, o‘chirilgan funksiya yoki Expert CTA’si yopiladi).
+- **3.4–3.5:** `scripts/studio/mcp-bridge.mjs` + `scripts/ai-control.mjs` (38 canonical MCP vosita ro‘yxatini o‘zgartirmay `ai_control status` ga studiya bosqichlari holatini ulash, begona fayl va eskirgan lease/fence rad etish) hamda `cloud/auth-worker/test/railway-recovery-fencing.test.mjs` (Workerd D1/R2 + real Railway HTTP wrapper: dublikat so‘rov, `current_lane_busy`, o‘rtada uzilish, sovuq tiklanish, eskirgan fence rad etish va bitta yakuniy commit).
+- **4.1–4.3:** `scripts/studio/route-health.mjs`, `scripts/studio/prepublish-guard.mjs`, `scripts/studio/scheduler-cutover.mjs` (route izolyatsiyasi, nashrdan oldingi qayta tekshiruv, muddat o‘tishi/uzilish/qisman muvaffaqiyat/noaniq post reconciliation dry-run, yagona rejalashtiruvchi `writerEpoch` cutover va orqaga qaytish).
+- **4.4–4.5:** `scripts/studio/learning.mjs` (1:1 post-natija noyobligi — bir natija ikki postga yozilmaydi; `orders`, `refunds`, `returnedMinor` ajratildi) + `scripts/studio/experiments-loop.mjs` (bitta o‘zgarishli cheklangan sinov, teng kuzatuv oynasi qarori, uch loyiha qisqa hisoboti).
+- **macOS test barqarorligi:** 9 ta mavjud bulut testi, `current-zernio-fixture.mjs`, `canonical-workspace.mjs` va `ai-cloud-local-preview-runner.test.mjs` da `os.tmpdir()` uchun `fs.realpath` va ikki polling chegarasi tuzatilib, barcha testlar standart macOS muhitida nol xato bilan o‘tadigan qilindi (xavfsizlik tekshiruvlari yumshatilmadi).
+
+| Tekshiruv (mahalliy / sintetik) | O‘tdi | Xato | O‘tkazib yuborildi |
+|---|---:|---:|---:|
+| Asosiy Node va studiya (`scripts/*.test.mjs scripts/studio/*.test.mjs`) | 1123 | 0 | 1 |
+| SHOP zavodi (`scripts/shop-factory/*.test.mjs`) | 5 | 0 | 0 |
+| Ijrochi, integratsiya va server tasviri (`cloud/private-executor`, `integrations`, `private-runner-image`) | 92 | 0 | 2 |
+| Auth Worker va Workerd (`cloud/auth-worker npm test`) | 56 | 0 | 1 |
+| Python Railway & private-image tayyorlash (`test-prepare-*.py`) | 10 | 0 | 0 |
+| `npm run check:consistency`, `npm run lint` (`eslint src && tsc`), `openspec validate --all --strict` | Barchasi o‘tdi (3/3 OpenSpec) | 0 | 0 |
+
+### Qolgan ochiq bandlar (jonli / tashqi qabul talab qiladi)
+
+- `2.1` va `3.1` → `[x]` (dalil bilan yopildi).
+- `3.2` — Cloudflare MCP o‘qish ruxsatlari, Railway budjet chegarasi, yangi commit CI va deploy pariteti.
+- `3.3` — Docker/Linux muhitida tasdiqlangan tarixiy ovoz bilan Linux vs Mac solishtiruvi.
+- `3.4` — 2.3 dagi ijodiy yakuniy paketlar tayyor bo‘lgach real bog‘lash va qabul.
+- `3.5` — Mac o‘chiq holda haqiqiy vakolatli mijoz + masofaviy serverda uzilishdan tiklanish sinovi.
+- `4.1` — Uzilgan RU/TJ Facebook sahifalarini qayta ulash (18 band post) + HSK AI kirish va SHOP sinov buyurtmasi tekshiruvi.
+- `4.2–4.3` — 2.4 yakuniy paketlari va egasining alohida ruxsatidan so‘ng jonli nashr/migratsiya va birinchi hafta kuzatuvi.
+- `4.4–4.5` — Tasniflangan Support qaytishi + amaldagi ruxsatli yo‘lda 7 kunlik teng oyna bilan jonli Expert sinovi va natijalarni qayta o‘qish.

@@ -22,7 +22,7 @@ async function callCanonical({workspace,name,args}){
  try{await rpc('initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'synthetic-owner-native',version:'1'}});child.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');const r=await rpc('tools/call',{name,arguments:args});if(r.isError)throw Error(r.content[0].text);return r.structuredContent??JSON.parse(r.content[0].text)}finally{clearTimeout(timer);child.stdin.end();child.kill('SIGKILL');lines.close()}
 }
 async function fixture(t){
- const workspace=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-owner-native-'));t.after(()=>fs.rm(workspace,{recursive:true,force:true}));
+ const workspace=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'kantent-owner-native-'));t.after(()=>fs.rm(workspace,{recursive:true,force:true}));
  for(const dir of ['scripts','content','src'])await fs.cp(path.join(root,dir),path.join(workspace,dir),{recursive:true});
  await fs.symlink(await fs.realpath(path.join(root,'node_modules')),path.join(workspace,'node_modules'),'dir');
  const put=async(p,o)=>fs.writeFile(path.join(workspace,p),JSON.stringify(o)),read=async p=>JSON.parse(await fs.readFile(path.join(workspace,p),'utf8'));
@@ -34,7 +34,7 @@ async function fixture(t){
  return{workspace,put,read,input};
 }
 test('cold import without any owner content, exact registry parity of eight actions',async t=>{
- const temp=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-owner-native-cold-'));t.after(()=>fs.rm(temp,{recursive:true,force:true}));
+ const temp=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'kantent-owner-native-cold-'));t.after(()=>fs.rm(temp,{recursive:true,force:true}));
  for(const f of ['cloud/private-executor/current-owner-native-actions.mjs','cloud/private-executor/current-voice-approval.mjs','cloud/private-executor/current-final-approval.mjs','cloud/private-executor/owner-review-files.mjs','cloud/private-executor/current-final-usage.mjs','cloud/private-executor/canonical-snapshot-contract.mjs','cloud/private-executor/standalone-project-contract.mjs','scripts/current-static-source.mjs','scripts/cloud-lifecycle-registry.mjs','scripts/owner-analytics-contract.mjs']){
   const to=path.join(temp,f);await fs.mkdir(path.dirname(to),{recursive:true});await fs.copyFile(path.join(root,f),to);
  }

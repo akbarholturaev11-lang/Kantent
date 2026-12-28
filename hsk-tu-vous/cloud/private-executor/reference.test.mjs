@@ -29,7 +29,7 @@ test('exact raw and parts verified; wrong content/path/order cannot be restored'
  }
 });
 test('build readiness reads actual assets and binaries, not environment self-reporting',async t=>{
- const dir=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-proof-test-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}));const project=path.join(dir,'hsk-tu-vous');
+ const dir=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'kantent-proof-test-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}));const project=path.join(dir,'hsk-tu-vous');
  const required=['scripts/render-platform-videos.mjs','src/index.ts','content/visual-system.json','public/branding/hsk-ai-logo-1024.png','public/sfx/live/manifest.json'];
  for(const n of required){const p=path.join(project,n);await fs.mkdir(path.dirname(p),{recursive:true});await fs.writeFile(p,'synthetic-'+n)}
  const entries=required.map(n=>({path:n,bytes:Buffer.byteLength('synthetic-'+n),sha256:h('synthetic-'+n)}));
@@ -38,7 +38,7 @@ test('build readiness reads actual assets and binaries, not environment self-rep
  assert.equal((await verifyBuild({bundle:dir,imageRoot:dir})).runtimeDigest,h(release));await fs.writeFile(path.join(project,required[0]),'different');await assert.rejects(()=>verifyBuild({bundle:dir,imageRoot:dir}));
 });
 test('private internal transport streams, seals inputs, polls idempotently and verifies output receipt',async t=>{
- const {bytes,raw,manifestSha}=sample();const scratch=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-edge-test-'));t.after(()=>fs.rm(scratch,{recursive:true,force:true}));
+ const {bytes,raw,manifestSha}=sample();const scratch=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'kantent-edge-test-'));t.after(()=>fs.rm(scratch,{recursive:true,force:true}));
  let invocations=0;const build={ready:true,projectRoot:scratch,sourceRevision:REFERENCE_SOURCE,runtimeDigest:h('runtime'),assetsManifestSha256:h('assets')};
  const render=async({inputDir,outputDir,signal})=>{
   invocations++;assert.equal(signal.aborted,false);
@@ -67,7 +67,7 @@ test('private internal transport streams, seals inputs, polls idempotently and v
 });
 
 test('a deadline during asynchronous evidence readback is terminal and serves no output',async t=>{
- const {bytes,raw,manifestSha}=sample(),scratch=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-deadline-test-'));t.after(()=>fs.rm(scratch,{recursive:true,force:true}));
+ const {bytes,raw,manifestSha}=sample(),scratch=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'kantent-deadline-test-'));t.after(()=>fs.rm(scratch,{recursive:true,force:true}));
  const d=h('job-b'),headers={'x-job-digest':d,'x-manifest-sha256':manifestSha,'x-epoch':'1','x-fence':'1'};
  let captured=false;
  const server=createPreviewServer({scratch,approvedManifestSha:manifestSha,timeoutMs:25,loadBuild:async()=>({ready:true,projectRoot:scratch,sourceRevision:REFERENCE_SOURCE,runtimeDigest:h('runtime'),assetsManifestSha256:h('assets')}),render:async()=>({}),captureOutputs:async()=>{captured=true;await new Promise(r=>setTimeout(r,65));return{preview:{sha256:h('v'),bytes:1},qa:{sha256:h('q'),bytes:1}}}});

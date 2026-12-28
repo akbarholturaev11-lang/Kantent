@@ -2,7 +2,7 @@
 
 [Navbat va qabul shartlari](tasks.md) · [Oxirgi sinov](evidence.md) · [Server va oldingi ishlar](design.md) · [Maqsad](proposal.md) · [Ijodiy xarita](creative-scope.md) · [Boshqa agentga topshiriq](handoff.md)
 
-**Serverdagi birinchi ish 3.1.** Avvalgi urinish ishga tushirish vaqtida uzilgan. Render yuborilmagan. Yangi startdan oldin o‘sha urinishning holati, xizmatga joylangan kod va qolgan limitni tasdiqlang. Amaldagi egani yoki to‘lov chegarasini aniqlab bo‘lmasa, faqat shu masofaviy amalni kutishga qoldiring.
+**Serverdagi holat (3.1 va 2.1 bajarildi).** 2026-12-28 13:58:31Z dagi `URLError` Mac’dan to‘g‘ridan-to‘g‘ri (`ProxyHandler({})`) Railway chetiga yetmay uzilgani (0 HTTP/TCP/CPU, `renderRequested=false`, 13:59Z da toza `stop 204` + `status 200`) va Railway Hobby hisobida `$0.00` bepul kredit qolgani (`$7.52/$5.00`, limit `none`) tasdiqlandi. Yangi masofaviy start yuborilmadi. Keyingi jonli qadamlar: 3.2 da Cloudflare o‘qish ruxsatlari + Railway budjet chegarasi + yangi commit CI/deploy, 4.1 da ikki uzilgan Facebook sahifasini (`HSK AI` RU, `Akbarholturaev` TJ — 18 band post xavf ostida) qayta ulash va sinov hisoblarida ilova/SHOP kirishini tekshirish.
 
 | Mustaqil ish | Yo‘l | Qachon qo‘shiladi |
 |---|---|---|

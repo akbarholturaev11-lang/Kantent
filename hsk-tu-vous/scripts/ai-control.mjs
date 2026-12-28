@@ -11,6 +11,7 @@ import {readJson} from "./publication-control.mjs";
 import {weekPlan,nextWeekStart} from "./weekly-autopilot.mjs";
 import {dateInTimezone} from "./self-improvement-check.mjs";
 import {analyzeObservations,loadObservations} from "./feedback-analyzer.mjs";
+import {inspectStudioCapabilities} from "./studio/mcp-bridge.mjs";
 
 const ROOT=fileURLToPath(new URL("../",import.meta.url));
 const content=(root,name)=>readJson(path.join(root,"content",name+".json"));
@@ -39,7 +40,8 @@ async function executeControl(root,intent,{now=new Date(),plan=weekPlan}={}){
   if(["pause","resume"].includes(intent.action))return setPause(root,intent);
   const state=current(root);
   if(intent.action==="status")return {...intent,paused:state.paused,
-    usage:usage(root,intent.language,now),checked:Object.values(state.jobs).filter(j=>j.status==="done").length,spend:null};
+    usage:usage(root,intent.language,now),checked:Object.values(state.jobs).filter(j=>j.status==="done").length,spend:null,
+    studio:inspectStudioCapabilities(root,{now}).stages};
   if(intent.action==="analytics"){
     const metrics=analyzeObservations(loadObservations(path.join(root,"content/feedback/observations")),
       content(root,"hook-lab").policy,{asOf:now});

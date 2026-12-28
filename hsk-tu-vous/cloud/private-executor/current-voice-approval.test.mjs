@@ -23,7 +23,7 @@ async function callCanonical({workspace,name,args}){
  try{await rpc('initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'synthetic-owner-voice',version:'1'}});child.stdin.write(JSON.stringify({jsonrpc:'2.0',method:'notifications/initialized'})+'\n');const r=await rpc('tools/call',{name,arguments:args});if(r.isError)throw Error(r.content[0].text);return r.structuredContent??JSON.parse(r.content[0].text)}finally{clearTimeout(timer);child.stdin.end();child.kill('SIGKILL');lines.close()}
 }
 async function fixture(t){
- const workspace=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-voice-approval-'));t.after(()=>fs.rm(workspace,{recursive:true,force:true}));
+ const workspace=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'kantent-voice-approval-'));t.after(()=>fs.rm(workspace,{recursive:true,force:true}));
  for(const dir of ['scripts','content','src'])await fs.cp(path.join(source,dir),path.join(workspace,dir),{recursive:true});
  await fs.symlink(await fs.realpath(path.join(source,'node_modules')),path.join(workspace,'node_modules'),'dir');
  const touched=new Set(),put=async(p,data)=>{const f=path.join(workspace,p);await fs.mkdir(path.dirname(f),{recursive:true});await fs.writeFile(f,Buffer.isBuffer(data)?data:typeof data==='string'?data:JSON.stringify(data));touched.add(p)};

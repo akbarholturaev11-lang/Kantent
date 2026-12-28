@@ -13,7 +13,7 @@ const actor={transportVerified:true,ownerId:'fixture-owner',scopes:['kantent.pre
 const auth={actor,verifyGate:async x=>({allowed:x.gate==='fixture-only',ownerId:x.ownerId,digest:x.digest,capability:x.capability,evidenceId:'synthetic-test-gate'})};
 const probe=async()=>({available:true,evidenceId:'fixture-control-probe'});
 async function setup(t,render,probeRuntime=probe){
-  const root=await fs.mkdtemp(path.join(os.tmpdir(),'local-fixture-'));
+  const root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'local-fixture-')));
   t.after(()=>fs.rm(root,{recursive:true,force:true}));
   const cfg={fixtureOnly:true,root,repoRoot,sourceCommit,sourceTree,render,probeRuntime};
   return{root,cfg,runner:await openLocalFixtureRunner(cfg)};
