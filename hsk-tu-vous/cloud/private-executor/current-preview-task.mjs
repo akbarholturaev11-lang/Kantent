@@ -36,7 +36,7 @@ async function fixedRender({workspace,job,runtime,timeoutMs,gitSourceProof,relea
  try{await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',code=>code===0&&!timedOut?resolve():reject(Error('current-preview-render-blocked')))})}
  finally{clearTimeout(timer);stop()}
 }
-export async function runCurrentPreviewTask({job,manifest,release,authorize,loadBlob,storeArtifact,fence,deadlineMs,gitSourceProof,scratch=os.tmpdir(),timeoutMs=240000}){
+export async function runCurrentPreviewTask({job,manifest,release,authorize,loadBlob,storeArtifact,fence,deadlineMs,gitSourceProof,scratch=os.tmpdir(),timeoutMs=240000,workingPaths}){
  const expected=currentPreviewJob({manifest,epoch:job?.epoch,id:job?.id,language:job?.language});
  if(JSON.stringify(expected)!==JSON.stringify(job)||release?.sourceRevision!==expected.sourceRevision||
    typeof release.root!=='string'||!path.isAbsolute(release.root)||typeof storeArtifact!=='function'||typeof loadBlob!=='function'||
@@ -44,7 +44,7 @@ export async function runCurrentPreviewTask({job,manifest,release,authorize,load
  await checkAuth(authorize,job,fence,deadlineMs);
  const workspace=await fs.mkdtemp(path.join(scratch,'kantent-current-preview-'));
  try{
-  await materializeCurrentWorkspace({workspace,sourceRoot:release.root,manifest:verifiedSnapshot(manifest).value,loadBlob});
+  await materializeCurrentWorkspace({workspace,sourceRoot:release.root,manifest:verifiedSnapshot(manifest).value,loadBlob,workingPaths});
   await checkAuth(authorize,job,fence,deadlineMs);
   const remaining=Math.min(timeoutMs,deadlineMs-Date.now());if(remaining<1000)fail('preview-deadline');
   if(gitSourceProof){if(typeof release.releaseCommit!=='string'||gitSourceProof.releaseCommit!==release.releaseCommit)fail('preview-attestation-release-commit');requireVerifiedCloudPreviewSource({expected:{mode:'private-preview',releaseCommit:release.releaseCommit,releaseDigest:job.sourceRevision,snapshotDigest:job.snapshotDigest},verifyGitHubSource:()=>gitSourceProof});}

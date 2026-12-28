@@ -67,7 +67,7 @@ async function inventory(root){
  await walk('content');await walk('review');await walk('public');await walk('.cta-voice-cache');
  return entries;
 }
-export async function materializeCurrentWorkspace({workspace,sourceRoot,manifest,loadBlob}){
+export async function materializeCurrentWorkspace({workspace,sourceRoot,manifest,loadBlob,workingPaths}){
  manifest=verifiedSnapshot(manifest).value; // reject pinned policy overlay before loading bytes
  for(const name of ['scripts','content','src','public'])await copyTrusted(sourceRoot,workspace,name);
  // Fixed release-owned renderer config files (no caller-provided paths).
@@ -79,7 +79,9 @@ export async function materializeCurrentWorkspace({workspace,sourceRoot,manifest
  // review source, user home, provider credential inheritance or mutable code.
  const modules=await fs.realpath(path.join(sourceRoot,'node_modules'));
  await fs.symlink(modules,path.join(workspace,'node_modules'),'dir');
- for(const f of manifest.entries){
+ const working=workingPaths===undefined?null:new Set(workingPaths);const entries=working===null?manifest.entries:manifest.entries.filter(e=>working.has(e.path));
+ if(workingPaths!==undefined&&(!Array.isArray(workingPaths)||new Set(workingPaths).size!==workingPaths.length||entries.length!==workingPaths.length))fail('working-set-membership');
+ for(const f of entries){
   const p=path.join(workspace,f.path);
   if(f.deleted){await fs.unlink(p).catch(e=>{if(e.code!=='ENOENT')throw e});continue}
   await writeVerifiedFile({file:p,source:await loadBlob(manifest.ownerId,f.sha256,f.bytes),bytes:f.bytes,sha256:f.sha256,replace:true});
@@ -197,7 +199,7 @@ async function assertProof(authorize,query,scope){
 }
 // Called ONLY by a private authenticated supervisor with a server-loaded job and immutable snapshot.
 // loadBlob & authorize are trusted adapters; this is not a public API and never accepts owner identity from tool args.
-export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevision,authorize,loadBlob,runtime={},scratch=os.tmpdir(),storeBlob,storeStream,releaseCommit,gitSourceProof,deadlineMs}){
+export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevision,authorize,loadBlob,runtime={},scratch=os.tmpdir(),storeBlob,storeStream,releaseCommit,gitSourceProof,deadlineMs,workingPaths}){
  const snap=verifiedSnapshot(manifest);
  if(!plain(job)||job.ownerId!==manifest.ownerId||!id(job.ownerId)||job.snapshotDigest!==snap.digest||sourceRevision!==manifest.sourceRevision||
    !hex(sourceRevision)||!Number.isSafeInteger(job.epoch)||job.epoch<0||!plain(job.args))fail('job-source-mismatch');
@@ -219,7 +221,7 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
  }
  const workspace=await fs.mkdtemp(path.join(scratch,'kantent-current-'));
  try{
-  await materializeCurrentWorkspace({workspace,sourceRoot,manifest:snap.value,loadBlob});
+  await materializeCurrentWorkspace({workspace,sourceRoot,manifest:snap.value,loadBlob,workingPaths});
   const policy=isOwnerPolicy(job.name);
   const ledger=policy?ownerPolicyLedger(job.name,job.args):null;
   if(policy&&!snap.value.entries.some(e=>e.path===ledger&&!e.deleted))fail('owner_policy_snapshot_unseeded');

@@ -7,6 +7,8 @@ const hex=x=>typeof x==='string'&&HASH.test(x),id=x=>typeof x==='string'&&ID.tes
 const fail=code=>{throw Error(code)};
 const compare=(a,b)=>a.path<b.path?-1:a.path>b.path?1:0;
 const MAX_BYTES=512*1024*1024;
+// Metadata references, not one Worker allocation. Blob transfer remains streamed.
+const MAX_CATALOG_BYTES=8*1024*1024*1024;
 export const ctaCachePath=x=>typeof x==='string'&&/^\.cta-voice-cache\/[a-f0-9]{64}\/(?:voice\.wav|words\.json|captions\.vtt|receipt\.json)$/.test(x);
 export const dataPath=x=>ctaCachePath(x)||typeof x==='string'&&x.length<=450&&!isPinnedCurrentSourceFile(x)&&/^(?:content|review|public\/(?:generated|lesson-art|promo-art|promo-captures|cta|branding|sfx))\//.test(x)&&
   x.split('/').every(p=>/^[a-zA-Z0-9._-]+$/.test(p)&&p!=='.'&&p!=='..'&&!/^\.(?:git|env)(?:\.|$)/i.test(p))&&
@@ -21,7 +23,7 @@ export function normalizedSnapshot(manifest){
   seen.add(e.path);
   if(e.deleted===true&&Object.keys(e).sort().join(',')==='deleted,path')return{path:e.path,deleted:true};
   if(Object.keys(e).sort().join(',')!=='bytes,path,sha256'||!hex(e.sha256)||!Number.isSafeInteger(e.bytes)||e.bytes<0||e.bytes>MAX_BYTES)fail('snapshot-entry');
-  total+=e.bytes;if(total>MAX_BYTES)fail('workspace-quota');return{path:e.path,bytes:e.bytes,sha256:e.sha256};
+  total+=e.bytes;if(total>MAX_CATALOG_BYTES)fail('workspace-quota');return{path:e.path,bytes:e.bytes,sha256:e.sha256};
  });
  const value={version:1,ownerId:manifest.ownerId,sourceRevision:manifest.sourceRevision,entries:entries.sort(compare)};
  return value;

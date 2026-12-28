@@ -32,7 +32,7 @@ test('actual canonical final package dry-run hashes exact media, never approves 
  const prove=async b=>({...b,receiptDigest:sha('fixture-only'),technicalVerdict:'PASS',visualVerdict:'PASS',fullDecode:true,exactMediaPresented:true});
  // This callback is a test double, never an actual owner presentation.
  await assert.rejects(()=>loadFinalPackageCandidate({...input,verifyPresentedQA:async b=>({...await prove(b),visualVerdict:'HOLD'})}),/final-independent-qa-required/);
- const c=await loadFinalPackageCandidate({...input,verifyPresentedQA:prove});assert.equal(c.kind,'final-platform-package-v1');assert.equal(c.publicationAuthorized,false);assert.equal(c.allowedEffects.length,4);
+ const c=await loadFinalPackageCandidate({...input,verifyPresentedQA:prove});assert.equal(c.kind,'final-platform-package-v1');assert.equal(c.publicationAuthorized,false);assert.equal(c.allowedEffects.length,5);
  await assert.rejects(()=>fs.access(path.join(folder,'approval.json')),e=>e.code==='ENOENT');assert.equal(JSON.parse(await fs.readFile(path.join(folder,'status.json'),'utf8')).stage,'rendered-pending-owner-approval');
  const originalSub=await fs.readFile(path.join(folder,'captions.srt'));await fs.appendFile(path.join(folder,'captions.srt'),'changed');await assert.rejects(()=>loadFinalPackageCandidate({...input,verifyPresentedQA:prove}),/final-archive-receipt/);
  await fs.writeFile(path.join(folder,'captions.srt'),originalSub);
