@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {registerEditorialGuidance} from './current-editorial-guidance.mjs';
 import {verifiedLifecycleOwner} from './lifecycle-integration.mjs';
 import {bootstrapEnabled} from '../../private-executor/current-bootstrap.mjs';
 import {currentEnabled,currentScope,currentNames,currentInventory} from '../../private-executor/current-controller.mjs';
@@ -6,6 +7,7 @@ export {currentEnabled};
 const base64=bytes=>{let raw='';for(let i=0;i<bytes.length;i+=0x8000)raw+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(raw)};
 export function registerCurrentCanonicalTools(mcp,env,ctx,deadline){
  if(!currentEnabled(env)||!ctx.auth?.scope?.includes('kantent.read'))return;
+ registerEditorialGuidance(mcp,env,ctx,deadline);
  const stub=()=>env.PRIVATE_PREVIEW_STAGE.getByName('kantent_owner');
  const result=v=>({content:[{type:'text',text:JSON.stringify(v)}]});
  const invoke=(scope,fn)=>async args=>{try{
