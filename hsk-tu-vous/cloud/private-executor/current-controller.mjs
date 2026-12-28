@@ -1,3 +1,4 @@
+import {CURRENT_ANALYTICS_NAMES,isCurrentAnalytics,validateCurrentAnalyticsArgs,analyticsBlockedReceipt,analyticsDeltaContract} from './current-analytics-contract.mjs';
 import {loadConnectedPublicationHandoff} from '../integrations/current-publication-media.mjs';
 import {CURRENT_VOICE_NAMES,isCurrentVoice,validateCurrentVoiceArgs,verifyVoiceOperationDelta} from "./current-voice-operation-contract.mjs";
 import {createCurrentVoiceWorkerProvider,currentVoiceScopeWeb} from "./current-voice-provider-worker.mjs";
@@ -21,7 +22,7 @@ import {controlPolicy} from './canonical-control-policy.mjs';
 import {controlJobWeb,controlCycleAt,controlCycleDeadline,controlResultContract,controlDeltaContract} from './canonical-control-job.mjs';
 const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 const reads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment',...MEDIA_READS]);
-const writes=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction','record_zernio_publication',...PRIVATE_PREPARATION_NAMES,...CURRENT_VOICE_NAMES]);
+const writes=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction','record_zernio_publication',...CURRENT_ANALYTICS_NAMES,...PRIVATE_PREPARATION_NAMES,...CURRENT_VOICE_NAMES]);
 export const currentNames=[...reads,...writes,'ai_control'];
 export const currentInventory=()=>CAPABILITIES.filter(x=>x.canonical).map(x=>({name:x.name,effect:x.name==='ai_control'?'dynamic':x.effect,stage:x.stage,state:reads.has(x.name)||writes.has(x.name)||x.name==='ai_control'?'requires-private-current-snapshot':'blocked',...(x.name==='ai_control'?{readScope:'kantent.read',manageScope:'kantent.manage',args:'command-only; original owner grammar, no direct quote assertion'}:{})}));
 export function currentScope(name,args){if(name==='ai_control'){try{return controlPolicy(args).scope}catch{return null}}return reads.has(name)?'kantent.read':writes.has(name)||name==='current-preview-v1'||name===STANDALONE||name===PLAN?'kantent.manage':null}
@@ -48,10 +49,12 @@ export class PrivateCurrentController{
   if(!currentEnabled(this.env))throw Error('current_unavailable');const scope=currentScope(request.name,request.args);if(!scope)throw Error('current_policy_unavailable');
   if(isOwnerPolicy(request.name))validateOwnerPolicyArgs(request.name,request.args);
   if(isCurrentVoice(request.name))validateCurrentVoiceArgs(request.name,request.args);
+  if(isCurrentAnalytics(request.name))validateCurrentAnalyticsArgs(request.name,request.args);
   if(request.name==='record_zernio_publication'){validateCurrentZernioArgs(request.args);if(!H(this.env.KANTENT_ZERNIO_DESTINATIONS_SHA256))return{state:'blocked',reason:'verified_zernio_destination_map_not_configured'};}
   const admission=actor(owner,owner.oauth.deadlineMs),store=this.store(admission,scope),h=await store.current();
   if(!h)return{state:'blocked',reason:'private_current_snapshot_not_bootstrapped'};
   if(scope==='kantent.manage'&&request.expectedSourceDigest!==h.digest)return{state:'blocked',reason:'source_snapshot_changed',sourceDigest:h.digest};
+  if(isCurrentAnalytics(request.name)&&request.args.observationSource==='provider')return{state:'blocked',reason:'verified_provider_analytics_unavailable'};
   const isPreview=request.name==='current-preview-v1',standalone=request.name===STANDALONE,prep=isPrivatePreparation(request.name),plan=request.name===PLAN;
   if((prep||request.name==='import_voice_artifacts')&&typeof this.attestGitSource!=='function')return{state:'blocked',reason:'private_preparation_source_attestation_unavailable'};
   const workBytes=h.manifest.entries.reduce((n,e)=>n+(e.deleted?0:e.bytes),0);
@@ -210,6 +213,8 @@ export class PrivateCurrentController{
     checkedPlan(out.value,task.job);await store.finishRead(task.job,task.fence,out);
    }else if(task.job.tag==='current-preview-v1'||task.job.tag===STANDALONE){
     await saveCurrentPreview({job:task.job,fence:task.fence,result:out,store,fetchOutput:(_role,ref)=>fetcher('output?sha256='+ref.sha256,{headers:hdr(task),signal:AbortSignal.timeout(Math.max(1000,Math.min(240000,task.deadline-Date.now())))})});
+   }else if(isCurrentAnalytics(task.job.name)&&out.state==='verified'){
+    analyticsBlockedReceipt(task.job,out);await store.finishRead(task.job,task.fence,out);
    }else if(task.scope==='kantent.read'){
     if(out.state!=='verified'||out.jobDigest!==task.job.digest||out.sourceDigest!==task.job.snapshotDigest)throw Error('private_read_receipt');
     if(task.job.name==='ai_control')controlResultContract(out.value,task.job);
@@ -227,6 +232,7 @@ export class PrivateCurrentController{
       !Array.isArray(q.delta)||q.delta.length>1000||new Set(q.delta.map(e=>e.path)).size!==q.delta.length||
       q.delta.some(e=>!dataPath(e.path)||!e.deleted&&(!H(e.sha256)||!Number.isSafeInteger(e.bytes)||e.bytes<0||e.bytes>maxObject))||
       q.delta.filter(e=>!e.deleted).length >(streamed?1000:32)||q.delta.reduce((n,e)=>n+(e.deleted?0:e.bytes),0)>maxDelta)throw Error('private_delta');
+    if(isCurrentAnalytics(task.job.name))analyticsDeltaContract({job:task.job,manifest:snapshot.manifest,out});
     if(task.job.name==='record_zernio_publication'){
      const folder=task.zernioReadback?.folder,allowed=new Set([...['status','episode','publications'].map(x=>folder+'/'+x+'.json'),'content/feedback/publications.json']);
      if(!folder||q.delta.some(e=>e.deleted||!allowed.has(e.path))||out.value?.publicationDispatched!==false||out.value?.providerEvidence!=='worker-verified-existing-GET')throw Error('private_zernio_effect');

@@ -7,7 +7,7 @@ const enc=new TextEncoder(),H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),s
 const metadata=/\.(?:json|jsonl|md|txt|srt|vtt)$/i;
 const shared=/^public\/(?:branding|cta|sfx|lesson-art|promo-art|promo-captures)\//;
 const staticOnly=new Set(['recommend_skills','check_voice_environment']);
-const metaOnly=new Set(['current-preparation-plan-v1','list_planned_dates','get_voice_profile','get_content_experiments','get_platform_cta_status','get_hook_learning_status','record_cta_correction','record_hook_correction','get_weekly_content_plan','preview_semantic_shots']);
+const metaOnly=new Set(['current-preparation-plan-v1','list_planned_dates','get_voice_profile','get_content_experiments','get_platform_cta_status','get_hook_learning_status','record_cta_correction','record_hook_correction','record_cta_analytics','record_hook_analytics','get_weekly_content_plan','preview_semantic_shots']);
 const metaArt=new Set([]); // Unknown cross-project promo evidence deliberately falls back to full.
 const dateTargets=new Set(['get_production_plan','get_video_status','update_production_plan','register_cta_experiment','render_video_package','prepare_video_for_date','get_cta_learning_status','record_zernio_publication','import_voice_artifacts','generate_voice']);
 const idTargets=new Set(['inspect_spoken_scene','inspect_export','prepare_expert_video','current-preview-v1']);
