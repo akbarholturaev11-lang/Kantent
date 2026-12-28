@@ -27,7 +27,7 @@ function selectedRecord(r,selection){
  const realLang=pathLang?({ru:'ru-RU',tg:'tg-TJ',uz:'uz-UZ'}[pathLang]):null;
  if(realLang&&r.locale!=='unspecified'&&r.locale!==realLang)fail('archive-locale-conflict');
  if(realLang&&!selection.locales.includes(realLang)||r.locale!=='unspecified'&&!selection.locales.includes(r.locale))return null;
- if(shared)return p;
+ if(shared||p.startsWith('.cta-voice-cache/'))return p;
  if(p.startsWith('content/')&&/\.(?:json|jsonl|md|txt)$/i.test(p)&&!p.startsWith('content/archive/'))return p;
  const chosen=selection.episodeIds.some(id=>p.split('/').includes(id));
  // Core owner status, approval, publication and working-copy metadata survives

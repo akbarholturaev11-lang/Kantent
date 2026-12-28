@@ -1,3 +1,4 @@
+import {isPrivatePreparation} from './cloud-preparation-names.mjs';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -111,7 +112,15 @@ export function requireVerifiedCloudPreviewSource({expected,verifyGitHubSource,n
     verifiedAt:new Date(p.checkedAtMs).toISOString(),branchSafety:'cloud-private-preview-source-attested',
     sourceTreeClean:false,dirtySourceSha256:expected.snapshotDigest,releaseDigest:expected.releaseDigest,publicationAuthorized:false};
 }
+let privatePreparationProof;
+export function installPrivatePreparationProof(context){
+ if(privatePreparationProof||context?.kind!=='trusted-private-preparation-v1'||!isPrivatePreparation(context.toolName))throw Error('Private preparation context invalid');
+ requireVerifiedCloudPreviewSource({expected:context.expected,verifyGitHubSource:()=>context.proof});
+ privatePreparationProof=Object.freeze(context);
+}
+export function getPrivatePreparationProof(){return privatePreparationProof;}
 export function requireFreshGitMain({ run = spawnSync, cwd = projectRoot, readFile = fs.readFileSync, cloudPreview } = {}) {
   if(cloudPreview!==undefined)return requireVerifiedCloudPreviewSource(cloudPreview);
+  if(privatePreparationProof)return requireVerifiedCloudPreviewSource({expected:privatePreparationProof.expected,verifyGitHubSource:()=>privatePreparationProof.proof});
   return verifyFetchedMain({run,cwd,readFile});
 }
