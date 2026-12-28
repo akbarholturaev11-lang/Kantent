@@ -2,6 +2,7 @@
 // credential handling. Context is INTERNAL, derived from verified owner/service
 // auth by a future transport, never accepted directly from an MCP payload.
 import {validateJobRequest} from './cloud-job-protocol.mjs';
+import {servicePayloadDigest} from './cloud-preview-service-auth.mjs';
 const TABLE='cloud_verified_preview_jobs';
 const NOW="(CAST(strftime('%s','now') AS INTEGER)*1000+CAST(substr(strftime('%f','now'),4,3) AS INTEGER))";
 const KEY='owner=? AND epoch=? AND digest=?';
@@ -21,15 +22,28 @@ function exact(v,keys) {
 }
 function match(v,re){if(typeof v!=='string'||re.exec(v)?.[0]!==v)throw Error('invalid_value');return v;}
 function integer(v,min=0,max=Number.MAX_SAFE_INTEGER){if(!Number.isSafeInteger(v)||v<min||v>max)throw Error('invalid_integer');return v;}
-function owner(ctx,scope){
+const AUTH_SCOPE={read:'kantent.read',write:'kantent.manage'};
+const RESOURCE='https://kantent-cloud.hsk-ai-shop.workers.dev/mcp';
+function owner(ctx,scope,guarded=false){
   if(!ctx||ctx.verifiedOwner!==true||ctx.ownerId!=='kantent_owner'||!Array.isArray(ctx.scopes)||!ctx.scopes.includes(scope))throw Error('owner_scope_required');
-  return{o:ctx.ownerId,e:integer(ctx.epoch)};
+  const x={o:ctx.ownerId,e:integer(ctx.epoch)};
+  if(!guarded)return x;
+  const a=ctx.oauth,required=scope.endsWith('.read')?AUTH_SCOPE.read:AUTH_SCOPE.write;
+  if(!a||a.resource!==RESOURCE||!Array.isArray(a.scopes)||!a.scopes.includes(required))throw Error('oauth_scope_required');
+  return{...x,g:match(a.grantId,ID),c:match(a.clientId,ID),resource:RESOURCE,expiry:integer(a.expiresMs,1),deadline:integer(a.deadlineMs,1),scope:required};
 }
-function runner(ctx,needFence=true){
+const grantPredicate=`EXISTS(SELECT 1 FROM kantent_owner_grants g JOIN kantent_owner o ON o.id=g.owner WHERE g.id=? AND g.owner=? AND g.client_id=? AND g.resource=? AND o.active=1 AND o.consent_epoch=? AND g.revoked_ms IS NULL AND g.redeemed_ms IS NOT NULL AND g.expires_ms>${NOW} AND ?>${NOW} AND ?>${NOW} AND EXISTS(SELECT 1 FROM json_each(g.scope_json) WHERE value=?))`;
+const grantArgs=x=>x?.g?[x.g,x.o,x.c,x.resource,x.e,x.expiry,x.deadline,x.scope]:x?.serviceExpiry!==undefined?[x.serviceExpiry]:[];
+const extraGuard=x=>x?.g?' AND '+grantPredicate:x?.serviceExpiry!==undefined?' AND ?>'+NOW:'';
+
+function runner(ctx,needFence=true,guarded=false,operation){
   if(!ctx||ctx.verifiedService!==true||ctx.ownerId!=='kantent_owner')throw Error('runner_identity_required');
-  return{o:ctx.ownerId,e:integer(ctx.epoch),d:match(ctx.digest,SHA),r:match(ctx.runnerId,ID),
-    ...(needFence?{f:integer(ctx.fence,1)}:{})};
+  const x={o:ctx.ownerId,e:integer(ctx.epoch),d:match(ctx.digest,SHA),r:match(ctx.runnerId,ID),...(needFence?{f:integer(ctx.fence,1)}:{})};
+  if(!guarded)return x;
+  if(ctx.serviceOperation!==operation)throw Error('runner_operation_mismatch');
+  return{...x,serviceExpiry:integer(ctx.serviceExpiresMs,1),servicePayloadSha:match(ctx.servicePayloadSha256,SHA)};
 }
+async function assertRunnerPayload(x,payload){if(x.serviceExpiry!==undefined&&x.servicePayloadSha!==await servicePayloadDigest(payload))throw Error('runner_payload_mismatch');}
 async function sha(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');}
 export async function verifiedPreviewDigest(req){return sha(json({version:2,request:validateJobRequest(req)}));}
 const expectedNames={
@@ -57,27 +71,30 @@ function decode(row){
     checkpoints:JSON.parse(row.checkpoints_json)};
 }
 export class VerifiedPreviewStore {
-  #db;#bucket;
-  constructor({db,bucket,verifiedPreviewOnly=false}={}){
+  #db;#bucket;#guarded;#caps;
+  constructor({db,bucket,verifiedPreviewOnly=false,requireOAuthGrant=false,limits={}}={}){
     if(verifiedPreviewOnly!==true||typeof db?.prepare!=='function'||typeof db?.batch!=='function'||
        typeof bucket?.put!=='function'||typeof bucket?.get!=='function')throw Error('verified_preview_bindings_required');
-    this.#db=db;this.#bucket=bucket;
+    this.#db=db;this.#bucket=bucket;this.#guarded=requireOAuthGrant===true;
+    this.#caps={jobBytes:integer(limits.jobBytes??64*1024*1024,1,64*1024*1024),ownerBytes:integer(limits.ownerBytes??256*1024*1024,1,256*1024*1024),jobObjects:integer(limits.jobObjects??128,1,128),ownerObjects:integer(limits.ownerObjects??512,1,512)};
   }
+  get #current(){return CURRENT+(this.#guarded?` AND EXISTS(SELECT 1 FROM kantent_owner_grants g WHERE g.id=${TABLE}.grant_id AND g.owner=${TABLE}.owner AND g.client_id=${TABLE}.grant_client AND g.resource=${TABLE}.grant_resource AND g.revoked_ms IS NULL AND g.redeemed_ms IS NOT NULL AND g.expires_ms>${NOW} AND EXISTS(SELECT 1 FROM json_each(g.scope_json) WHERE value=${TABLE}.grant_scope))`:'');}
+
   #stmt(sql,...args){return this.#db.prepare(sql).bind(...args);}
   async #batch(stmts){
     const out=await this.#db.batch(stmts);
     if(!Array.isArray(out)||out.length!==stmts.length||out.some(x=>x.success===false||!Array.isArray(x.results)))throw Error('store_failure');
     return out.map(x=>x.results);
   }
-  #select(o,e,d){return this.#stmt('SELECT *, '+NOW+' AS actual_now_ms FROM '+TABLE+' WHERE '+KEY+' AND '+CURRENT,o,e,d);}
-  #advance(o,e,d){return this.#stmt('UPDATE '+TABLE+' SET observed_ms=max(observed_ms,'+NOW+') WHERE '+KEY+' AND '+CURRENT,o,e,d);}
-  async #get(o,e,d){return decode((await this.#batch([this.#select(o,e,d)]))[0][0]);}
+  #select(o,e,d,x){return this.#stmt('SELECT *, '+NOW+' AS actual_now_ms FROM '+TABLE+' WHERE '+KEY+' AND '+this.#current+extraGuard(x),o,e,d,...grantArgs(x));}
+  #advance(o,e,d,x){return this.#stmt('UPDATE '+TABLE+' SET observed_ms=max(observed_ms,'+NOW+') WHERE '+KEY+' AND '+this.#current+extraGuard(x),o,e,d,...grantArgs(x));}
+  async #get(o,e,d,x){return decode((await this.#batch([this.#select(o,e,d,x)]))[0][0]);}
   async #change(x,sql,...args){
-    const {o,e,d}=x;const out=await this.#batch([this.#advance(o,e,d),this.#stmt(sql,...args),this.#select(o,e,d)]);
+    const {o,e,d}=x;const out=await this.#batch([this.#advance(o,e,d,x),this.#stmt(sql,...args),this.#select(o,e,d,x)]);
     return{changed:out[1].length===1,row:decode(out[2][0]),observed:Math.max(out[2][0].observed_ms,out[2][0].actual_now_ms)};
   }
   async #active(x){
-    const out=await this.#batch([this.#advance(x.o,x.e,x.d),this.#select(x.o,x.e,x.d)]);
+    const out=await this.#batch([this.#advance(x.o,x.e,x.d,x),this.#select(x.o,x.e,x.d,x)]);
     const raw=out[1][0],row=decode(raw);
     if(row.status!=='running'||row.runnerId!==x.r||row.fence!==x.f||row.leaseUntil<=Math.max(raw.observed_ms,raw.actual_now_ms))throw Error('stale_runner_lease');
     return row;
@@ -91,10 +108,26 @@ export class VerifiedPreviewStore {
     if(body.byteLength!==bytes||await sha(body)!==hash)throw Error('artifact_hash_mismatch');
     return body;
   }
+  async #reserve(x,ref){
+    if(!this.#guarded)return;
+    const {o,e,d,r,f}=x,bytes=integer(ref.bytes,1,MAX_BYTES),h=match(ref.sha256,SHA),caps=this.#caps;
+    const out=await this.#batch([this.#advance(o,e,d,x),
+      this.#stmt(`INSERT INTO cloud_preview_object_budget(owner,epoch,digest,sha256,bytes,created_ms)
+       SELECT ?,?,?,?,?,${NOW} WHERE EXISTS(SELECT 1 FROM ${TABLE} WHERE ${KEY} AND ${this.#current} AND ${ACTIVE}${extraGuard(x)})
+       AND (SELECT coalesce(sum(bytes),0) FROM cloud_preview_object_budget WHERE owner=? AND digest=?)+?<=?
+       AND (SELECT count(*) FROM cloud_preview_object_budget WHERE owner=? AND digest=?)<?
+       AND (SELECT coalesce(sum(bytes),0) FROM cloud_preview_object_budget WHERE owner=?)+?<=?
+       AND (SELECT count(*) FROM cloud_preview_object_budget WHERE owner=?)<?
+       ON CONFLICT(owner,digest,sha256) DO NOTHING`,o,e,d,h,bytes,o,e,d,r,f,...grantArgs(x),o,d,bytes,caps.jobBytes,o,d,caps.jobObjects,o,bytes,caps.ownerBytes,o,caps.ownerObjects),
+      this.#stmt('SELECT bytes,epoch FROM cloud_preview_object_budget WHERE owner=? AND digest=? AND sha256=?',o,d,h)]);
+    if(out[2][0]?.bytes!==bytes||out[2][0]?.epoch!==e)throw Error('artifact_budget_exceeded');
+    await this.#active(x);
+  }
   async #put(x,body,expectedHash){
     if(!(body instanceof Uint8Array))throw Error('artifact_bytes_required');
     integer(body.byteLength,1,MAX_BYTES);const bytes=new Uint8Array(body);
     const hash=match(expectedHash,SHA);if(await sha(bytes)!==hash)throw Error('artifact_hash_mismatch');
+    await this.#reserve(x,{sha256:hash,bytes:bytes.byteLength});
     // Atomic create-only R2 write. Null means existing object; verify readback
     // rather than overwriting. Native checksum plus independent byte hash.
     await this.#bucket.put(this.#key(x,hash),bytes,{onlyIf:new Headers({'If-None-Match':'*'}),sha256:hash,
@@ -102,30 +135,29 @@ export class VerifiedPreviewStore {
     const ref={sha256:hash,bytes:bytes.byteLength};await this.#read(x,ref);return ref;
   }
   async prepare(ctx,request){
-    const {o,e}=owner(ctx,'kantent.preview.write'),canonical=validateJobRequest(request),d=await verifiedPreviewDigest(canonical);
-    const out=await this.#batch([
-      this.#stmt('INSERT INTO '+TABLE+'(owner,epoch,digest,request_json,observed_ms) SELECT ?,?,?,?,'+NOW+' WHERE EXISTS(SELECT 1 FROM kantent_owner WHERE id=? AND active=1 AND consent_epoch=?) ON CONFLICT(owner,digest) DO NOTHING',o,e,d,JSON.stringify(canonical),o,e),
-      this.#select(o,e,d)
-    ]);
+    const x=owner(ctx,'kantent.preview.write',this.#guarded),{o,e}=x,canonical=validateJobRequest(request),d=await verifiedPreviewDigest(canonical);
+    const insert=this.#guarded?this.#stmt('INSERT INTO '+TABLE+'(owner,epoch,digest,request_json,observed_ms,grant_id,grant_client,grant_resource,grant_scope) SELECT ?,?,?,?,'+NOW+',?,?,?,? WHERE '+grantPredicate+' ON CONFLICT(owner,digest) DO NOTHING',o,e,d,JSON.stringify(canonical),x.g,x.c,x.resource,x.scope,...grantArgs(x)):
+      this.#stmt('INSERT INTO '+TABLE+'(owner,epoch,digest,request_json,observed_ms) SELECT ?,?,?,?,'+NOW+' WHERE EXISTS(SELECT 1 FROM kantent_owner WHERE id=? AND active=1 AND consent_epoch=?) ON CONFLICT(owner,digest) DO NOTHING',o,e,d,JSON.stringify(canonical),o,e);
+    const out=await this.#batch([insert,this.#select(o,e,d,x)]);
     return decode(out[1][0]);
   }
-  async get(ctx,digest){const {o,e}=owner(ctx,'kantent.preview.read');return this.#get(o,e,match(digest,SHA));}
+  async get(ctx,digest){const x=owner(ctx,'kantent.preview.read',this.#guarded);return this.#get(x.o,x.e,match(digest,SHA),x);}
   async claim(ctx,leaseMs=300000){
-    const x=runner(ctx,false);integer(leaseMs,1,900000);
+    const x=runner(ctx,false,this.#guarded,'claim');integer(leaseMs,1,900000);await assertRunnerPayload(x,{leaseMs});
     const {changed,row}=await this.#change(x,`UPDATE ${TABLE} SET status=CASE WHEN attempts>=3 THEN 'blocked' ELSE 'running' END,
       runner_id=CASE WHEN attempts>=3 THEN NULL ELSE ? END,fence=fence+1,attempts=CASE WHEN attempts>=3 THEN attempts ELSE attempts+1 END,
-      observed_ms=max(observed_ms,${NOW}),lease_until_ms=CASE WHEN attempts>=3 THEN 0 ELSE max(observed_ms,${NOW})+? END WHERE ${KEY} AND ${CURRENT}
-      AND (status='queued' OR (status='running' AND lease_until_ms<=max(observed_ms,${NOW}))) RETURNING digest`,x.r,leaseMs,x.o,x.e,x.d);
+      observed_ms=max(observed_ms,${NOW}),lease_until_ms=CASE WHEN attempts>=3 THEN 0 ELSE max(observed_ms,${NOW})+? END WHERE ${KEY} AND ${this.#current}
+      AND (status='queued' OR (status='running' AND lease_until_ms<=max(observed_ms,${NOW})))${extraGuard(x)} RETURNING digest`,x.r,leaseMs,x.o,x.e,x.d,...grantArgs(x));
     if(!changed)throw Error('not_claimable');return row;
   }
   async renew(ctx,leaseMs=300000){
-    const x=runner(ctx);integer(leaseMs,1,900000);
-    const {changed,row}=await this.#change(x,`UPDATE ${TABLE} SET observed_ms=max(observed_ms,${NOW}),lease_until_ms=max(lease_until_ms,max(observed_ms,${NOW})+?) WHERE ${KEY} AND ${CURRENT} AND ${ACTIVE} RETURNING digest`,leaseMs,x.o,x.e,x.d,x.r,x.f);
+    const x=runner(ctx,true,this.#guarded,'renew');integer(leaseMs,1,900000);await assertRunnerPayload(x,{leaseMs});
+    const {changed,row}=await this.#change(x,`UPDATE ${TABLE} SET observed_ms=max(observed_ms,${NOW}),lease_until_ms=max(lease_until_ms,max(observed_ms,${NOW})+?) WHERE ${KEY} AND ${this.#current} AND ${ACTIVE}${extraGuard(x)} RETURNING digest`,leaseMs,x.o,x.e,x.d,x.r,x.f,...grantArgs(x));
     if(!changed)throw Error('stale_runner_lease');return row;
   }
   async putArtifact(ctx,input){
     const {body,sha256}=exact(input,['body','sha256']);
-    const x=runner(ctx);await this.#active(x);
+    const x=runner(ctx,true,this.#guarded,'put');if(!(body instanceof Uint8Array))throw Error('artifact_bytes_required');await assertRunnerPayload(x,{sha256,bytes:body.byteLength});await this.#active(x);
     const ref=await this.#put(x,body,sha256);
     // An epoch/fence change while R2 is writing can leave an orphan object,
     // but its receipt can never attach to the newer epoch/lease.
@@ -146,8 +178,8 @@ export class VerifiedPreviewStore {
     return {...m,artifacts};
   }
   async checkpoint(ctx,input){
-    const x=runner(ctx),row=await this.#active(x);
-    const v=exact(input,['stage','artifacts']),index=STAGES.indexOf(v.stage);
+    const x=runner(ctx,true,this.#guarded,'checkpoint');
+    const v=exact(input,['stage','artifacts']);await assertRunnerPayload(x,v);const row=await this.#active(x),index=STAGES.indexOf(v.stage);
     if(index<0||index>row.checkpoints.length)throw Error('stage_out_of_order');
     const artifacts=refs(v.stage,v.artifacts,row.request);
     // Never advance from stale, missing or altered earlier proof.
@@ -167,8 +199,8 @@ export class VerifiedPreviewStore {
     const {changed,row:next,observed}=await this.#change(x,`UPDATE ${TABLE} SET observed_ms=max(observed_ms,${NOW}),checkpoints_json=json_insert(checkpoints_json,'$[#]',json(?)),
       status=CASE WHEN ?=1 THEN 'preview-bytes-verified' ELSE status END,runner_id=CASE WHEN ?=1 THEN NULL ELSE runner_id END,
       lease_until_ms=CASE WHEN ?=1 THEN 0 ELSE lease_until_ms END,fence=CASE WHEN ?=1 THEN fence+1 ELSE fence END
-      WHERE ${KEY} AND ${CURRENT} AND ${ACTIVE} AND json_array_length(checkpoints_json)=? RETURNING digest`,
-      JSON.stringify(receipt),Number(last),Number(last),Number(last),Number(last),x.o,x.e,x.d,x.r,x.f,index);
+      WHERE ${KEY} AND ${this.#current} AND ${ACTIVE} AND json_array_length(checkpoints_json)=?${extraGuard(x)} RETURNING digest`,
+      JSON.stringify(receipt),Number(last),Number(last),Number(last),Number(last),x.o,x.e,x.d,x.r,x.f,index,...grantArgs(x));
     if(changed)return next;
     const old=next.checkpoints[index];
     if(old?.manifestSha256===manifestSha256&&next.status==='running'&&next.runnerId===x.r&&next.fence===x.f&&next.leaseUntil>observed)return next;
@@ -177,26 +209,26 @@ export class VerifiedPreviewStore {
     throw Error('stale_or_out_of_order');
   }
   async #ownerTransition(ctx,digest,mode){
-    const x={...owner(ctx,'kantent.preview.write'),d:match(digest,SHA)};
+    const x={...owner(ctx,'kantent.preview.write',this.#guarded),d:match(digest,SHA)};
     const updates={
       pause:"status='paused',runner_id=NULL,lease_until_ms=0,fence=fence+1",
       resume:"status=CASE WHEN attempts>=3 THEN 'blocked' ELSE 'queued' END",
       cancel:"status='cancelled',runner_id=NULL,lease_until_ms=0,fence=fence+1"};
     const where={pause:"status IN ('queued','running')",resume:"status='paused'",cancel:"status IN ('queued','running','paused','blocked')"};
     const accepted={pause:['paused'],resume:['queued','blocked'],cancel:['cancelled']};
-    const {changed,row}=await this.#change(x,`UPDATE ${TABLE} SET observed_ms=max(observed_ms,${NOW}),${updates[mode]} WHERE ${KEY} AND ${CURRENT} AND ${where[mode]} RETURNING digest`,x.o,x.e,x.d);
+    const {changed,row}=await this.#change(x,`UPDATE ${TABLE} SET observed_ms=max(observed_ms,${NOW}),${updates[mode]} WHERE ${KEY} AND ${this.#current} AND ${where[mode]}${extraGuard(x)} RETURNING digest`,x.o,x.e,x.d,...grantArgs(x));
     if(!changed&&!accepted[mode].includes(row.status))throw Error('invalid_transition');return row;
   }
   pause(ctx,d){return this.#ownerTransition(ctx,d,'pause');}
   resume(ctx,d){return this.#ownerTransition(ctx,d,'resume');}
   cancel(ctx,d){return this.#ownerTransition(ctx,d,'cancel');}
   async verifiedResult(ctx,digest){
-    const x={...owner(ctx,'kantent.preview.read'),d:match(digest,SHA)},row=await this.#get(x.o,x.e,x.d);
+    const x={...owner(ctx,'kantent.preview.read',this.#guarded),d:match(digest,SHA)},row=await this.#get(x.o,x.e,x.d,x);
     if(row.status!=='preview-bytes-verified'||row.checkpoints.length!==3)throw Error('preview_not_verified');
     const stages=[];
     for(let i=0;i<3;i++){const m=await this.#manifest(x,row,i);stages.push({stage:m.stage,artifacts:m.artifacts,manifestSha256:row.checkpoints[i].manifestSha256});}
     // Recheck owner epoch after R2 IO. No raw bytes, object keys or credentials.
-    const current=await this.#get(x.o,x.e,x.d);if(current.status!==row.status)throw Error('preview_not_verified');
+    const current=await this.#get(x.o,x.e,x.d,x);if(current.status!==row.status)throw Error('preview_not_verified');
     return{version:2,state:'preview-bytes-verified',quality:'not-verified',ownerId:x.o,epoch:x.e,digest:x.d,checkpoints:stages};
   }
 }
