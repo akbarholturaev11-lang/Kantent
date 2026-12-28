@@ -4,6 +4,7 @@
 // source, owner and runtime proof are supplied. Tests never contact provider.
 import {createHash} from 'node:crypto';
 import {VOICE_METHODS,parseCanonicalVoiceRequest,makeCanonicalVoiceStep,verifyVoiceStepAuthority,validProviderResponseContentType} from '../../scripts/voice-provider-contract.mjs';
+import {executeDirectGeminiVoiceStep} from './direct-gemini-voice-provider.mjs';
 const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),SHA=x=>createHash('sha256').update(x).digest('hex'),enc=new TextEncoder(),fail=x=>{throw Error(x)};
 const PART=1024*1024;
 const base=a=>'canonical/private/v1/'+a.ownerId+'/voice-provider/'+a.takeDigest+'/'+a.stepDigest+'/';
@@ -87,7 +88,7 @@ export async function runVoiceProviderStep({enabled=false,job,fence,actor,source
  try{
   const remaining=Math.min(actor.deadlineMs,actor.tokenExpiryMs,authority.expiresMs)-Date.now();
   if(remaining<=0)fail('voice-provider-deadline');
-  const response=await providerFetch(VOICE_METHODS[method].url,{method:'POST',headers:{Authorization:'Bearer '+credential.secret,'Content-Type':'application/json'},body:raw,redirect:'error',signal:AbortSignal.timeout(Math.min(120000,remaining))});
+  const response=method.startsWith('gemini-direct-')?await executeDirectGeminiVoiceStep({method,raw,secret:credential.secret,providerFetch,deadlineMs:Date.now()+remaining,stillAuthorized:()=>journal.stillAuthorized(authority,request)}):await providerFetch(VOICE_METHODS[method].url,{method:'POST',headers:{Authorization:'Bearer '+credential.secret,'Content-Type':'application/json'},body:raw,redirect:'error',signal:AbortSignal.timeout(Math.min(120000,remaining))});
   if(response.status!==200){
    await response.body?.cancel().catch(()=>{});
    const state=[400,401,403,404,422].includes(response.status)?'refused':'uncertain';await journal.mark(authority,request,state);

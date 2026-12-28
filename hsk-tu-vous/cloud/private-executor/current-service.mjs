@@ -1,3 +1,5 @@
+import {isCurrentVoice} from "./current-voice-operation-contract.mjs";
+import {createPrivateWhisperRuntimeVerifier} from "./voice-whisper-runtime-proof.mjs";
 import {createReadStream} from 'node:fs';
 import {Readable} from 'node:stream';
 import {writeVerifiedFile} from './verified-file.mjs';
@@ -61,7 +63,7 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
   try{const result=s.job.name==='ai_control'?await runControl(s,b):s.job.tag===PLAN?await runPreparationPlan({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,workingPaths:s.workingPaths,loadBlob:async(_o,h)=>createReadStream(path.join(s.input,h))}):s.job.tag==='current-preview-v1'?await runCurrentPreviewTask({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,workingPaths:s.workingPaths,fence:s.fence,deadlineMs:s.until,gitSourceProof:s.gitSourceProof,
     authorize:async q=>({...q,verified:true,scopes:['kantent.manage'],sourceVersionVerified:true}),
     loadBlob:async(_o,h)=>createReadStream(path.join(s.input,h)),
-    storeArtifact:async({ownerId,jobDigest,fence,role,sha256,bytes,stream})=>{await writeVerifiedFile({file:path.join(s.output,sha256),source:stream,bytes,sha256,replace:true});return{ownerId,jobDigest,fence,role,sha256,bytes}}}):await prepareCanonicalTask({job:s.job,manifest:s.manifest,sourceRoot:b.root,sourceRevision:b.sourceRevision,runtime:b.runtime,scratch:s.dir,workingPaths:s.workingPaths,releaseCommit:b.releaseCommit,gitSourceProof:s.gitSourceProof,deadlineMs:s.until,zernioReadback:s.zernioReadback,fence:s.fence,
+    storeArtifact:async({ownerId,jobDigest,fence,role,sha256,bytes,stream})=>{await writeVerifiedFile({file:path.join(s.output,sha256),source:stream,bytes,sha256,replace:true});return{ownerId,jobDigest,fence,role,sha256,bytes}}}):await prepareCanonicalTask({job:s.job,manifest:s.manifest,sourceRoot:b.root,sourceRevision:b.sourceRevision,runtime:b.runtime,scratch:s.dir,workingPaths:s.workingPaths,releaseCommit:b.releaseCommit,gitSourceProof:s.gitSourceProof,deadlineMs:s.until,zernioReadback:s.zernioReadback,fence:s.fence,voiceRuntime:s.voiceRuntime,onFreshVoice:active=>{s.freshVoice=active;},verifyLocalWhisperRuntime:createPrivateWhisperRuntimeVerifier({release:b,workspace:s.dir,deadlineMs:s.until}),
     storeStream:async({ownerId,sha256,bytes,stream})=>{await writeVerifiedFile({file:path.join(s.output,sha256),source:stream,bytes,sha256,replace:true});return{ownerId,sha256,bytes};},
     // Authority was verified by private DO. No OAuth credential/grant is passed
     // through this service. D1 rechecks the actual grant and epoch at receipt.
@@ -130,6 +132,12 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
      // with unverified absence. Unknown operations conservatively use full.
      await validateDerivedWorkingSet({manifest:slot.manifest,job:slot.job,workingSet:slot.workingSet,readMeta:async e=>new Uint8Array(await fs.readFile(path.join(slot.input,e.sha256)))});
      if(slot.job.tag==='current-preview-v1'||isPrivatePreparation(slot.job.name)){const input=JSON.parse((await bounded(req,8192)).toString('utf8'));if(!input||Object.keys(input).length!==1||!Object.hasOwn(input,'gitSourceProof'))throw Error('preview-attestation-envelope');slot.gitSourceProof=input.gitSourceProof??null;}
+     if(isCurrentVoice(slot.job.name)){
+      const input=JSON.parse((await bounded(req,16384)).toString('utf8'));
+      if(!input||Object.keys(input).sort().join(',')!=='gitSourceProof,voiceRuntime'||!input.voiceRuntime||typeof input.voiceRuntime.enabled!=='boolean'||Object.keys(input.voiceRuntime).some(k=>!['enabled','cacheProof','transport'].includes(k)))throw Error('private-voice-envelope');
+      if(input.voiceRuntime.enabled===true&&(!["openrouter","gemini-direct"].includes(input.voiceRuntime.transport??"openrouter")||!input.gitSourceProof||input.voiceRuntime.cacheProof?.ownerId!==slot.job.ownerId||input.voiceRuntime.cacheProof?.sourceRevision!==slot.manifest.sourceRevision||input.voiceRuntime.cacheProof?.syncComplete!==true||!H(input.voiceRuntime.cacheProof?.cacheManifestDigest)))throw Error('private-voice-runtime-proof');
+      slot.gitSourceProof=input.gitSourceProof??null;slot.voiceRuntime=input.voiceRuntime;
+     }
      if(slot.job.name==='record_zernio_publication'){
       const input=JSON.parse((await bounded(req,16384)).toString('utf8'));
       if(!input||Object.keys(input).length!==1||!Object.hasOwn(input,'zernioReadback')||input.zernioReadback?.identity?.fence!==slot.fence)throw Error('private-zernio-envelope');
@@ -138,6 +146,22 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
      slot.state='running';void run(slot,await proof());
     }
     return reply(status(),slot.state==='running'?202:slot.state==='failed'?422:200);
+   }
+   if(u.pathname==='/v1/current/provider-step'&&req.method==='GET'&&slot.state==='running'&&slot.job.name==='generate_voice'&&slot.voiceRuntime?.enabled===true){
+    const pending=slot.freshVoice?.mailbox.next();return reply(pending?{state:'pending',...pending,whisperProof:slot.freshVoice.info.whisperProof??null}:{state:'none'});
+   }
+   if(u.pathname==='/v1/current/provider-request'&&req.method==='GET'&&slot.state==='running'&&slot.job.name==='generate_voice'&&slot.voiceRuntime?.enabled===true){
+    const h=u.searchParams.get('stepDigest');if(!H(h)||!slot.freshVoice)throw Error('private-provider-step');
+    const ref=await slot.freshVoice.mailbox.openRequest(h);return new Response(ref.stream,{headers:{'content-length':String(ref.bytes),'x-artifact-sha256':ref.sha256,'cache-control':'no-store'}});
+   }
+   if(u.pathname==='/v1/current/provider-receipt'&&req.method==='POST'&&slot.state==='running'&&slot.job.name==='generate_voice'&&slot.voiceRuntime?.enabled===true){
+    const h=u.searchParams.get('stepDigest');if(!H(h)||!slot.freshVoice)throw Error('private-provider-step');
+    const receipt={stepDigest:h,receiptSha256:req.headers.get('x-receipt-sha256'),responseSha256:req.headers.get('x-artifact-sha256'),responseBytes:Number(req.headers.get('content-length')),contentType:req.headers.get('content-type'),stream:req.body};
+    return reply(await slot.freshVoice.mailbox.deliver(receipt));
+   }
+   if(u.pathname==='/v1/current/provider-refuse'&&req.method==='POST'&&slot.state==='running'&&slot.job.name==='generate_voice'&&slot.voiceRuntime?.enabled===true){
+    const h=u.searchParams.get('stepDigest');if(!H(h)||!slot.freshVoice)throw Error('private-provider-step');
+    return reply({refused:slot.freshVoice.mailbox.refuse(h)});
    }
    if(u.pathname==='/v1/current/result'&&req.method==='GET'&&slot.state==='complete')return reply(slot.result);
    if(u.pathname==='/v1/current/output'&&req.method==='GET'&&slot.state==='complete'){

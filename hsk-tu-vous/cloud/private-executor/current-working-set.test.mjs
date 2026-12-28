@@ -13,6 +13,8 @@ test('5198-path synthetic 2.3GB catalog: exact static, global metadata, target, 
  await text('review/target/status.json',{stage:'voice-and-captions-imported'});
  await ref('review/target/video.mp4',19*1024*1024+71);
  await ref('public/generated/reused/voice.wav',19*1024*1024+41);
+ await ref('review/imported-source/audio.mp3',123456);
+ await ref('review/imported-source/captions.srt',1234);
  await ref('public/lesson-art/other-frame.png',1000);
  await ref('public/branding/logo.png',1024);
  await ref('public/sfx/live/effect.wav',2048);
@@ -36,6 +38,13 @@ test('5198-path synthetic 2.3GB catalog: exact static, global metadata, target, 
  // private runner derives original dependencies independently before execution.
  const forged=await derive({...target,name:'recommend_skills'});assert.equal((await verifyWorkingSet({manifest,job:target,workingSet:forged})).length,0);
  await assert.rejects(()=>validateDerivedWorkingSet({manifest,job:target,workingSet:forged,readMeta:e=>bytes.get(e.sha256)}),/current_working_set/);
+ const voice=job('generate_voice',{date:'2026-12-28',language:'ru'}),voiceSet=await derive(voice);
+ assert.equal(voiceSet.mode,'target');assert.ok(voiceSet.extras.includes('public/generated/reused/voice.wav'));
+ const imported=job('import_voice_artifacts',{date:'2026-12-28',language:'ru',audioPath:'review/imported-source/audio.mp3',captionsPath:'review/imported-source/captions.srt'});
+ const importedSet=await derive(imported),voicePaths=await validateDerivedWorkingSet({manifest,job:imported,workingSet:importedSet,readMeta:e=>bytes.get(e.sha256)});
+ assert.equal(importedSet.mode,'target');assert.ok(voicePaths.some(x=>x.path===imported.args.audioPath));assert.ok(voicePaths.some(x=>x.path===imported.args.captionsPath));
+ assert.ok(!voicePaths.some(x=>x.path==='review/other-5197/video.mp4'));
+ const absent=await derive({...imported,args:{...imported.args,audioPath:'review/missing/audio.mp3'}});assert.equal(absent.mode,'full');
  const fallback=await derive(job('record_zernio_publication'));assert.equal(fallback.mode,'full');assert.equal(fallback.paths,5198);
  const ambiguous=await derive(job('prepare_video_for_date',{date:'1900-01-01'}));assert.equal(ambiguous.mode,'full');
 });

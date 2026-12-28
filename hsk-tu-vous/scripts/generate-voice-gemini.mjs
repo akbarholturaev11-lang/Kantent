@@ -120,12 +120,12 @@ async function loadVoiceEnvironment(profile) {
   if(PRIVATE_VOICE){
     PRIVATE_VOICE.assertProfile(profile,EPISODE_ID,profile.locale);
     const apiProvider=profile.transport??resolveVoiceApi(process.env);
-    if(apiProvider!=="openrouter")throw Error("The exact existing direct Gemini route requires a separate verified private broker; no provider substitution.");
+    if(apiProvider!==PRIVATE_VOICE.context.take.transport||!["openrouter","gemini-direct"].includes(apiProvider))throw Error("Private voice exact transport mismatch.");
     assertExpertTransport(profile,apiProvider);
     const transcriptionTransport=resolveVoiceTranscriptionTransport({locale:profile.locale,apiProvider});
     if(["ru-RU","uz-UZ"].includes(profile.locale)&&transcriptionTransport!=="whisper")throw Error("Private RU/UZ voice requires verified local Whisper before any TTS; no remote fallback.");
-    if(profile.locale==="tg-TJ"&&transcriptionTransport!=="openrouter")throw Error("Private Tajik voice preserves the existing verified Gemini word-timestamp route via OpenRouter; no silent Whisper substitute.");
-    return {provider:profile.provider,apiProvider,apiKey:PRIVATE_VOICE.apiKey,credentialState:null,openRouterBackupKey:null,ttsTransport:apiProvider,transcriptionTransport,
+    if(profile.locale==="tg-TJ"&&transcriptionTransport!==apiProvider)throw Error("Private Tajik voice preserves the existing verified Gemini word-timestamp route via OpenRouter; no silent Whisper substitute.");
+    return {provider:profile.provider,apiProvider,apiKey:PRIVATE_VOICE.apiKey,credentialState:apiProvider==="gemini-direct"?{slots:[{name:"private",secret:PRIVATE_VOICE.apiKey}],index:0}:null,openRouterBackupKey:null,ttsTransport:apiProvider,transcriptionTransport,
       fallbackEvents:[],completedTtsChunks:0,ttsRequestCount:0,ttsModel:profile.ttsModel,voice:profile.voiceName,transcribeModel:profile.transcriptionModel,style:profile.spokenStyle||"",mp3BitrateKbps:profile.mp3BitrateKbps,sampleRateHz:profile.sampleRateHz,channels:profile.channels};
   }
   const provider = resolveVoiceApi(process.env);
@@ -180,7 +180,7 @@ async function requestJson(url, options, label, { maxAttempts = 4, onAttempt } =
     onAttempt?.();
     let response;
     try {
-      response = await fetch(url, {
+      response = await (PRIVATE_VOICE?PRIVATE_VOICE.fetch:fetch)(url, {
         ...options,
         signal: options.signal ?? AbortSignal.timeout(120_000),
       });
@@ -1036,6 +1036,11 @@ function timedBlocks(annotations, durationMs) {
 
 /** Direct Gemini word transcription of one saved audio file with explicit hints. */
 async function transcribeDirectAudio(filePath, languageCodes, displayName, config) {
+  if(PRIVATE_VOICE){
+    const data=await PRIVATE_VOICE.transcribeGemini({model:config.transcribeModel,audioPath:filePath,parentWav:wavPath,languageCodes});
+    recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:"stt",provider:"gemini-direct",status:200,usage:data.usageMetadata??data.usage});
+    return getWordAnnotations(data).map(w=>({text:w.text,startOffset:w.start_offset,endOffset:w.end_offset}));
+  }
   const uploaded = await withGeminiKeyFailover(config.credentialState, (apiKey) =>
     uploadForTranscription(apiKey, filePath, displayName));
   config.apiKey = config.credentialState.slots[config.credentialState.index].secret;
@@ -1125,7 +1130,7 @@ async function transcribeSavedAudio(filePath, languageCodes, displayName, { stag
       assertActive(PROJECT_ROOT,activeLanguage());
       return (await transcribeOpenRouter({
         apiKey: openRouterKeyFor(config), model: config.transcribeModel, audioPath: filePath,
-        ...(PRIVATE_VOICE?{fetchImpl:PRIVATE_VOICE.fetch}:{}),
+        ...(PRIVATE_VOICE?{fetchImpl:(url,options)=>PRIVATE_VOICE.fetch(url,options,{audioPath:filePath,parentWav:wavPath})}:{}),
         language: openRouterHint,
         onUsage: report=>recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:"stt",provider:"openrouter",...report}),
       })).wordAnnotations;
@@ -2554,6 +2559,14 @@ try {
     if (!chunkAlignment?.captions && !retryRecoveryOnly) {
       // Direct Gemini STT on the saved audio (upload, transcribe, always delete).
       async function transcribeDirect(attempt) {
+          if(PRIVATE_VOICE){
+            const data=await PRIVATE_VOICE.transcribeGemini({model:config.transcribeModel,audioPath:transcriptionAudioPath,parentWav:wavPath,languageCodes:transcriptionLanguages});
+            recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:"stt",provider:"gemini-direct",status:200,usage:data.usageMetadata??data.usage});
+            transcription={transcript:data.output_text??(data.steps??[]).filter(s=>s.type==="model_output").flatMap(s=>s.content??[]).filter(b=>b.type==="text").map(b=>b.text??"").join(""),wordAnnotations:getWordAnnotations(data).map(w=>({text:w.text,startOffset:w.start_offset,endOffset:w.end_offset}))};
+            metadata.transcriptionUploadCleanupResults.push({chunk:index+1,attempt,deleted:data.kantent_private_upload_deleted===true});
+            metadata.transcriptionUploadDeleted=metadata.transcriptionUploadCleanupResults.every(r=>r.deleted===true);
+            await persistMetadata();return transcription;
+          }
           // Keep resumable upload atomic per key; rejected credentials may start a NEW upload.
           const uploadedFile = await withGeminiKeyFailover(
             config.credentialState,
@@ -2671,7 +2684,7 @@ try {
           assertActive(PROJECT_ROOT,activeLanguage());
           const openRouterStt = () => transcribeOpenRouter({
             apiKey: openRouterKeyFor(config),
-            ...(PRIVATE_VOICE?{fetchImpl:PRIVATE_VOICE.fetch}:{}),
+            ...(PRIVATE_VOICE?{fetchImpl:(url,options)=>PRIVATE_VOICE.fetch(url,options,{audioPath:transcriptionAudioPath,parentWav:wavPath})}:{}),
             model: config.transcribeModel,
             audioPath: transcriptionAudioPath,
             language: openRouterLanguage(transcriptionLanguages[0]),

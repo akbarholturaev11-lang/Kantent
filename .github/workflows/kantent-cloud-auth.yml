@@ -6,8 +6,7 @@ on:
       - '.github/workflows/kantent-cloud-auth.yml'
       - 'hsk-tu-vous/cloud/auth-worker/**'
       - 'hsk-tu-vous/cloud/private-executor/**'
-      - 'hsk-tu-vous/cloud/migrations/0001_cloud_jobs.sql'
-      - 'hsk-tu-vous/cloud/migrations/0002_cloud_owner_auth.sql'
+      - 'hsk-tu-vous/cloud/migrations/*.sql'
       - 'hsk-tu-vous/scripts/cloud-job-protocol.mjs'
       - 'hsk-tu-vous/scripts/cloud-job-store.mjs'
 

@@ -181,7 +181,7 @@ test('actual Worker OAuth manage opt-in with private stage binding only, no synt
  assert.ok((await client.listTools()).tools.some(x=>x.name==='current.preview'));assert.ok((await client.listTools()).tools.some(x=>x.name==='current.preview.part'));
  assert.ok(!(await client.listTools()).tools.some(x=>x.name==='preview.prepare'));
  assert.ok(!(await legacy.listTools()).tools.some(x=>x.name.startsWith('current.preview')));
- const current=await value(legacy,'current.capabilities');assert.equal(current.capabilities.length,38);assert.equal(current.capabilities.filter(x=>x.state==='requires-private-current-snapshot').length,26);
+ const current=await value(legacy,'current.capabilities');assert.equal(current.capabilities.length,38);assert.equal(current.capabilities.filter(x=>x.state==='requires-private-current-snapshot').length,28);
  const noCurrent=await value(legacy,'current.execute',{name:'get_production_plan',args:{date:'2026-12-28'},expectedSourceDigest:undefined});assert.equal(noCurrent.reason,'private_current_snapshot_not_bootstrapped');
  const forbidden=await legacy.callTool({name:'current.execute',arguments:{name:'update_production_plan',args:{date:'2026-12-28',title:'not-authorized'}}});assert.equal(forbidden.isError,true);
  assert.equal(current.capabilities.find(x=>x.name==='ai_control').effect,'dynamic');

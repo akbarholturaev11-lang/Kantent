@@ -36,9 +36,9 @@ export function createVoiceProviderJournal({db,actor,job,fence,sourceRevision}){
   async stillAuthorized(a,request){bind(a,request);return!!await p('SELECT 1 ok WHERE '+guard,...active(a)).first()},
   async reserve(a,request){
    bind(a,request);
-   const row=await p(`INSERT INTO kantent_voice_provider_steps(owner,take_digest,step_digest,method,body_sha,request_bytes,profile_digest,narration_hash,provider_account_digest,route_verification_digest,plan_digest,reserved_job,reserved_fence,epoch,originating_grant,originating_client,originating_resource,state,reserved_ms)
-    SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'dispatching',${NOW} WHERE ${guard} ON CONFLICT(owner,take_digest,step_digest) DO NOTHING RETURNING state`,
-    job.ownerId,a.takeDigest,a.stepDigest,a.method,a.bodySha256,request.bytes,a.profileDigest,a.narrationHash,a.existingProviderAccountDigest,a.routeVerificationDigest,a.planDigest,job.digest,fence,job.epoch,actor.grantId,actor.clientId,actor.resource,...active(a)).first();
+   const row=await p(`INSERT INTO kantent_voice_provider_steps(owner,take_digest,step_digest,method,body_sha,request_bytes,profile_digest,narration_hash,provider_account_digest,route_verification_digest,plan_digest,budget_digest,max_charge_micros,reserved_job,reserved_fence,epoch,originating_grant,originating_client,originating_resource,state,reserved_ms)
+    SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'dispatching',${NOW} WHERE ${guard} AND (?=0 OR ?+COALESCE((SELECT SUM(max_charge_micros) FROM kantent_voice_provider_steps WHERE owner=? AND provider_account_digest=? AND budget_digest=?),0)<=?) ON CONFLICT(owner,take_digest,step_digest) DO NOTHING RETURNING state`,
+    job.ownerId,a.takeDigest,a.stepDigest,a.method,a.bodySha256,request.bytes,a.profileDigest,a.narrationHash,a.existingProviderAccountDigest,a.routeVerificationDigest,a.planDigest,a.existingBudgetDigest??null,a.maxAdditionalCostMicros??0,job.digest,fence,job.epoch,actor.grantId,actor.clientId,actor.resource,...active(a),a.maxAdditionalCostMicros??0,a.maxAdditionalCostMicros??0,job.ownerId,a.existingProviderAccountDigest,a.existingBudgetDigest??null,a.existingBudgetMicros??0).first();
    if(row?.state==='dispatching')return{state:'reserved'};
    const old=await get(a);
    if(!old)return{state:'blocked',reason:'voice-provider-owner-stale'};
