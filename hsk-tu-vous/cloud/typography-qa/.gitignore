@@ -1,0 +1,8 @@
+node_modules/
+chrome-headless-shell-linux64/
+chrome-profile/
+synthetic-metrics.json
+synthetic-typography.png
+*.zip
+local-*.log
+synthetic-negative.json
