@@ -28,7 +28,7 @@ export class SyntheticStageDO extends DurableObject {
       const result={state:polls++?'complete':'running',jobDigest,epoch,fence};return Response.json(result.state==='complete'?{...result,...await refs()}:result,{status:result.state==='complete'?200:202});}
     if(u.pathname==='/v1/preview/output'){const name=u.searchParams.get('name'),ref=(await refs())[name];return new Response(outputs[name],{headers:{'content-length':String(ref.bytes),'x-artifact-sha256':ref.sha256}})}
     throw Error('fixture route');
-   }}};
+   }}}};
   this.controller=new PrivateReferenceController({container:fake,storage:{setAlarm:()=>ctx.storage.setAlarm(Date.now()+30)}},env);
  }
  async enqueue(owner){return this.controller.enqueue(owner)}
