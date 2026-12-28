@@ -8,11 +8,12 @@ import {spawn} from 'node:child_process';
 import {createReadStream} from 'node:fs';
 import {CAPABILITIES,canonicalMcpNames,lifecycleDigest} from '../../scripts/cloud-lifecycle-registry.mjs';
 import {normalizedSnapshot,dataPath} from './canonical-snapshot-contract.mjs';
+import {isOwnerPolicy,ownerPolicyLedger,validateOwnerPolicyArgs,verifyOwnerPolicyLedger} from '../../scripts/owner-policy-contract.mjs';
 
 const HASH=/^[a-f0-9]{64}$/;
 const ID=/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$/;
 const allowedReads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment']);
-const draftWrites=new Set(['update_production_plan','register_cta_experiment']);
+const draftWrites=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction']);
 const MAX_BYTES=512*1024*1024;
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
 const sha=x=>createHash('sha256').update(x).digest('hex');
@@ -118,17 +119,18 @@ function cleanOutput(value,workspace,depth=0){
  }
  return o;
 }
-function childEnv(workspace,runtime){
+function childEnv(workspace,runtime,delegatedJobDigest){
  // No provider keys/authorization, PATH supplied by trusted package only.
  const env={PATH:'/usr/local/bin:/usr/bin:/bin',HOME:workspace,TMPDIR:workspace,LANG:'C.UTF-8',LC_ALL:'C.UTF-8',TZ:'Asia/Shanghai'};
  // Runtime path values come only from pinned internal release config, never MCP.
  for(const k of ['HSK_AI_WHISPER_BIN','HSK_AI_WHISPER_MODEL','HSK_REMOTION_BROWSER_EXECUTABLE'])
   if(typeof runtime?.[k]==='string'&&path.isAbsolute(runtime[k]))env[k]=runtime[k];
+ if(delegatedJobDigest!==undefined){if(!hex(delegatedJobDigest))fail('owner_policy_provenance');env.KANTENT_DELEGATED_POLICY_JOB_DIGEST=delegatedJobDigest;}
  return env;
 }
-async function stdioCall({workspace,name,args,runtime,timeoutMs=45000}){
+async function stdioCall({workspace,name,args,runtime,delegatedJobDigest,timeoutMs=45000}){
  // A single task/process prevents concurrent language or review-draft mutation.
- const child=spawn(process.execPath,['scripts/mcp-server.mjs'],{cwd:workspace,env:childEnv(workspace,runtime),stdio:['pipe','pipe','pipe']});
+ const child=spawn(process.execPath,['scripts/mcp-server.mjs'],{cwd:workspace,env:childEnv(workspace,runtime,delegatedJobDigest),stdio:['pipe','pipe','pipe']});
  let buffer='',settled=false;const pending=new Map();let sequence=0;
  function rejectAll(){for(const p of pending.values())p.reject(Error('canonical-stdio-failed'));pending.clear()}
  child.stderr.resume();child.on('error',rejectAll);child.on('exit',rejectAll);child.stdin.on('error',rejectAll);
@@ -176,6 +178,7 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
    !hex(sourceRevision)||!Number.isSafeInteger(job.epoch)||job.epoch<0||!plain(job.args))fail('job-source-mismatch');
  const cap=CAPABILITIES.find(x=>x.name===job.name&&x.canonical);
  if(!cap||!allowedReads.has(job.name)&&!draftWrites.has(job.name))return{state:'blocked',reason:'canonical-policy-or-runtime-not-wired'};
+ if(isOwnerPolicy(job.name))validateOwnerPolicyArgs(job.name,job.args);
  const toolDigest=await lifecycleDigest({name:job.name,ownerId:job.ownerId,payload:job.args});
  const jobDigest=sha(JSON.stringify({toolDigest,snapshotDigest:snap.digest,sourceRevision,epoch:job.epoch}));
  if(job.digest!==jobDigest)fail('job-digest-mismatch');
@@ -184,16 +187,24 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
  const workspace=await fs.mkdtemp(path.join(scratch,'kantent-current-'));
  try{
   await stage({workspace,sourceRoot,manifest:snap.value,loadBlob});
-  const canChange=cap.effect==='write'?await draftScope(workspace,job):null;
+  const policy=isOwnerPolicy(job.name);
+  const ledger=policy?ownerPolicyLedger(job.name,job.args):null;
+  if(policy&&!snap.value.entries.some(e=>e.path===ledger&&!e.deleted))fail('owner_policy_snapshot_unseeded');
+  const policyBefore=policy?JSON.parse(await fs.readFile(path.join(workspace,ledger),'utf8')):null;
+  const canChange=cap.effect==='write'?(policy?p=>p===ledger:await draftScope(workspace,job)):null;
   const before=await inventory(workspace);
-  const value=await stdioCall({workspace,name:job.name,args:job.args,runtime});
+  const value=await stdioCall({workspace,name:job.name,args:job.args,runtime,delegatedJobDigest:policy?jobDigest:undefined});
   const after=await inventory(workspace),delta=[];
+  if(policy){
+   const appended=verifyOwnerPolicyLedger({name:job.name,args:job.args,jobDigest,before:policyBefore,after:JSON.parse(await fs.readFile(path.join(workspace,ledger),'utf8'))});
+   if(value?.correction?.id!==appended.id)fail('owner_policy_receipt');
+  }
   for(const p of new Set([...before.keys(),...after.keys()])){
    const a=before.get(p),b=after.get(p);if(a?.sha256===b?.sha256&&a?.bytes===b?.bytes)continue;
    if(cap.effect==='read')fail('unexpected-read-write');
    // Canonical edits create/replace per-episode review metadata and invalidate
    // disposable derived outputs; preserve old immutable objects and history.
-   if(!dataPath(p)||!canChange(p))fail('unexpected-draft-effect');
+   if(!dataPath(p)||!canChange(p)||policy&&!b)fail('unexpected-draft-effect');
    if(b&&typeof storeBlob!=='function')fail('private-receipt-store-required');
    if(b){const bytes=await fs.readFile(path.join(workspace,p));
     if(sha(bytes)!==b.sha256||bytes.length!==b.bytes)fail('delta-mismatch');
@@ -202,6 +213,7 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
    }
    delta.push({path:p,previous:a?.sha256??null,...(b??{deleted:true})});
   }
+  if(policy&&(delta.length!==1||delta[0].path!==ledger))fail('owner_policy_ledger');
   if(cap.effect==='read'){await assertProof(authorize,query,scope);return{state:'verified',value,sourceDigest:snap.digest,jobDigest};}
   const overlay=new Map(snap.value.entries.map(x=>[x.path,x]));for(const d of delta){const {previous,...entry}=d;overlay.set(entry.path,entry);}
   const next=verifiedSnapshot({...snap.value,entries:[...overlay.values()]});

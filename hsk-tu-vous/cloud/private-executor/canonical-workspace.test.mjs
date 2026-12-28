@@ -14,7 +14,7 @@ const proof=async q=>({...q,verified:true,scopes:['kantent.read','kantent.manage
 const args={date:'2026-12-28',language:'ru'};
 test('all 38 real canonical names mapped, no synthetic success for protected operations',()=>{
  const all=canonicalAvailability();assert.equal(all.length,38);assert.equal(new Set(all.map(x=>x.name)).size,38);
- assert.equal(all.filter(x=>x.state==='implemented-private-snapshot').length,15);
+ assert.equal(all.filter(x=>x.state==='implemented-private-snapshot').length,17);
  for(const n of ['generate_voice','render_video_package','approve_video_package','record_zernio_publication','ai_control'])assert.equal(all.find(x=>x.name===n).state,'blocked');
 });
 test('invalid snapshot paths, mixed owner and stale proof rejected before execution',async()=>{
