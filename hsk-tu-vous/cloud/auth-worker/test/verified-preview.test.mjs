@@ -21,7 +21,7 @@ async function init(t){
     env:{JOBS:{type:'d1',id:'verified-preview-local'},ARTIFACTS:{type:'r2',id:'verified-preview-local'}}}}]});
   t.after(()=>mf.dispose());const db=await mf.getD1Database('JOBS'),bucket=await mf.getR2Bucket('ARTIFACTS');
   for(const f of ['../migrations/0001_cloud_jobs.sql','../migrations/0002_cloud_owner_auth.sql','../migrations/0003_cloud_verified_preview.sql']){
-    const sql=await readFile(f,'utf8');
+    const sql=(await readFile(f,'utf8')).replace(/^--.*$/gm,'');
     for(const stmt of sql.split(/;\s*(?=CREATE |$)/g).filter(s=>s.trim()))await db.prepare(stmt).run();
   }
   await db.prepare("INSERT INTO kantent_owner(id,credential_id,public_key,counter) VALUES('kantent_owner','test-credential','test-key',0)").run();
