@@ -1,0 +1,18 @@
+// Static code only: data is assigned through textContent, not interpolated HTML.
+export const ownerJs=`
+const $=id=>document.getElementById(id);
+const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const encode=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/=/g,'').replace(/\\+/g,'-').replace(/\\//g,'_');
+const send=async(path,body,secret)=>{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',...(secret?{Authorization:'Bearer '+secret}:{})},body:JSON.stringify(body)});if(!r.ok)throw Error('Request refused');return r.json()};
+function options(o){o.challenge=decode(o.challenge);if(o.user)o.user.id=decode(o.user.id);if(o.allowCredentials)o.allowCredentials=o.allowCredentials.map(c=>({...c,id:decode(c.id)}));return o}
+function response(c){const r=c.response;return {id:c.id,rawId:encode(c.rawId),type:c.type,clientExtensionResults:c.getClientExtensionResults(),response:{clientDataJSON:encode(r.clientDataJSON),...(r.attestationObject?{attestationObject:encode(r.attestationObject)}:{authenticatorData:encode(r.authenticatorData),signature:encode(r.signature),userHandle:r.userHandle?encode(r.userHandle):null})}}}
+async function run(){try{$('go').disabled=true;const mode=$('mode').textContent;let result,secret;
+if(mode==='enroll'){secret=$('secret').value;$('secret').value='';result=await send('/owner/enroll/options',{},secret)}
+else if(mode==='consent'){const r=await fetch('/authorize'+location.search+'&kantent_term='+encodeURIComponent($('term').value),{headers:{Accept:'application/json'}});if(!r.ok)throw Error('Authorization refused');result=await r.json();$('status').textContent='Client: '+result.consent.clientId+' | Callback: '+result.consent.redirectUri+' | Scope: '+result.consent.scopes.join(', ');if(!confirm('Approve Kantent permissions?\\nClient: '+result.consent.clientId+'\\nCallback: '+result.consent.redirectUri+'\\nScopes: '+result.consent.scopes.join(', ')+'\\nTerm: '+result.consent.term))return}
+else {result=await send('/owner/revoke/options',{grantId:$('grant').value});if(!confirm('Revoke this Kantent connection?'))return}
+const credential=mode==='enroll'?await navigator.credentials.create({publicKey:options(result.options)}):await navigator.credentials.get({publicKey:options(result.options)});
+const x=await send('/owner/'+mode+'/finish',{id:result.id,response:response(credential)},secret);if(x.redirect){location.assign(x.redirect);return}$('status').textContent=JSON.stringify(x);
+}catch{$('status').textContent='Request failed or cancelled'}finally{$('go').disabled=false}}
+$('go').addEventListener('click',run);
+`;
+export const page=mode=>new Response('<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kantent owner</title><h1>Kantent owner</h1><p id=mode>'+mode+'</p>'+(mode==='enroll'?'<label>One-time setup key <input id=secret type=password autocomplete=off></label>':mode==='revoke'?'<label>Grant ID (or all) <input id=grant value=all></label>':'<p>Confirm the client, callback and exact permissions before Passkey approval.</p><label>Term <select id=term><option value=15m>15 minutes</option><option value=90d>90 days</option></select></label>')+'<button id=go>Continue with Passkey</button><p id=status></p><script src="/owner.js" defer></script>',{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Content-Security-Policy':"default-src 'none'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff"}});
