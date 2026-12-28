@@ -9,6 +9,7 @@ import { generateRegistrationOptions, verifyRegistrationResponse, generateAuthen
 import { validateJobRequest, canonicalJobDigest } from '../../../scripts/cloud-job-protocol.mjs';
 import { guardedJobRead, guardedJobInsert, guardedConsentGrantInsert, revokeAllGrants, redeemAuthorizationGrant } from './auth-guards.mjs';
 import { ownerJs,page } from './owner-page.mjs';
+import {reviewEnvelope,reviewPublic,exactReviewBytes,deliveryComplete} from './owner-review-media.mjs';
 import {pendingOwnerExactApproval,confirmOwnerExactApproval} from './owner-exact-approval.mjs';
 import { redirectKind, publicRegistrationRejection } from './redirect-policy.mjs';
 import { diagnosticRoute, diagnosticWindow, recordDcrDiagnostic } from './dcr-diagnostics.mjs';
@@ -147,13 +148,20 @@ const defaultHandler={async fetch(req,env){
  // The ticket is created only by a fixed backend adapter for an independently
  // verified exact candidate. No tool/client can create or confirm it by boolean.
  if(req.method==='GET'&&path==='/owner/exact-approval'&&env.KANTENT_CURRENT_STAGE==='1')return page('exact-approval');
+ if((path==='/owner/exact-approval/presentation'||path==='/owner/exact-approval/media')&&req.method==='POST'){
+  if(req.headers.get('Origin')!==ORIGIN||req.headers.get('Content-Type')?.split(';')[0]!=='application/json')return fail(403);
+  const b=await req.json(),media=path.endsWith('/media');if(!b||Object.keys(b).sort().join(',')!==(media?'requestId,slot':'requestId'))return fail();
+  const p=await pendingOwnerExactApproval(env,b.requestId,deadline);if(!p)return fail(404);
+  if(media)return exactReviewBytes(env,p,b.slot,deadline,pendingOwnerExactApproval);
+  const e=reviewEnvelope(p.display_json);return json({requestDigest:p.request_digest,capability:p.capability,display:e.display,items:reviewPublic(e)});
+ }
  if(path==='/owner/exact-approval/options'&&req.method==='POST'){
   const input=await req.json();if(!input||Object.keys(input).join(',')!=='requestId')return fail();
-  const pending=await pendingOwnerExactApproval(env,input.requestId,deadline);if(!pending)return fail(404);
+  const pending=await pendingOwnerExactApproval(env,input.requestId,deadline);if(!pending)return fail(404);if(!await deliveryComplete(env,pending))return fail(409);
   const out=await ownerAuthOptions(env,'exact-approval',{requestId:pending.request_id,requestDigest:pending.request_digest,epoch:pending.epoch},deadline);
   if(!out.ok)return out;const options=await out.json();
   if(options.consent?.epoch!==pending.epoch)return fail();
-  return json({...options,proposal:{capability:pending.capability,actionDigest:pending.action_digest,evidenceDigest:pending.evidence_digest,snapshotDigest:pending.snapshot_digest,sourceRevision:pending.release_digest,requestDigest:pending.request_digest,display:JSON.parse(pending.display_json)}});
+  return json({...options,proposal:{capability:pending.capability,actionDigest:pending.action_digest,evidenceDigest:pending.evidence_digest,snapshotDigest:pending.snapshot_digest,sourceRevision:pending.release_digest,requestDigest:pending.request_digest,display:reviewEnvelope(pending.display_json).display}});
  }
  if(path==='/owner/exact-approval/finish'&&req.method==='POST'){
   const {id,response}=await req.json(),c=await getChallenge(env,id,'exact-approval',deadline);if(!c)return fail();

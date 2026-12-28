@@ -1,6 +1,7 @@
 // Exact owner voice decisions. Stage from verified immutable candidate bytes,
 // never agent words alone. Execute only after trusted native Passkey proof.
 // Authoritative D1 commit must atomically consume that proof.
+import {ownerReviewItem,OWNER_REVIEW_CHANNEL} from './owner-review-files.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -37,7 +38,7 @@ function validateArgs(cap,a){
  if(cap.startsWith('approve_')&&a.confirmation!=='Tasdiqlayman')fail('voice-candidate-confirmation-shape');
  if(['record_expert_voice_choice','authorize_expert_voice_sample','approve_expert_voice_sample'].includes(cap)&&!text(a.ownerWording))fail('voice-candidate-wording');
 }
-export async function loadCurrentVoiceCandidate({workspace,manifest,ownerId,epoch,capability,args,actionDigest,snapshotDigest,sourceRevision,verifyProviderEvidence,verifyAuditionPresentation}){
+export async function loadCurrentVoiceCandidate({workspace,manifest,ownerId,epoch,capability,args,actionDigest,snapshotDigest,sourceRevision,verifyProviderEvidence,verifyAuditionPresentation,ownerReviewChannel}){
  validateArgs(capability,args);const snap=await verifiedSnapshotWeb(manifest);
  if(ownerId!==snap.value.ownerId||snapshotDigest!==snap.digest||sourceRevision!==snap.value.sourceRevision||!Number.isSafeInteger(epoch)||epoch<0||actionDigest!==await lifecycleDigest({name:capability,ownerId,payload:args}))fail('voice-candidate-binding');
  const lang=args.language,root=lang==='ru'?'content':'content/locales/'+lang,primaryPath=root+'/voice-profile.json',expertPath=root+'/expert-voice-profile.json';
@@ -45,6 +46,7 @@ export async function loadCurrentVoiceCandidate({workspace,manifest,ownerId,epoc
  const isExpert=['record_expert_voice_choice','authorize_expert_voice_sample','approve_expert_voice_sample'].includes(capability),profile=isExpert?await rd.json(expertPath):primary;
  const policy=isExpert?(await rd.json('content/creative-formats.json')).expertPolicy:null;
  const target=isExpert?expertPath:primaryPath,display=['Exact voice action: '+capability,...configDisplay(profile)];
+ const presentation=[];
  const evidence={profilePath:target,providerReceipt:null,auditionReceipt:null};
  const verifyAudition=async(sample)=>{
   const a=await rd.exact(sample.sampleAudio),c=await rd.exact(sample.sampleCaptions),meta=await rd.exact(sample.metadataPath);
@@ -53,11 +55,12 @@ export async function loadCurrentVoiceCandidate({workspace,manifest,ownerId,epoc
   if(n!==4||!(header.toString('ascii',0,3)==='ID3'||header[0]===255&&(header[1]&224)===224))fail('voice-audition-audio-format');
   const {parseWordCaptions}=await mod(workspace,'scripts/word-caption-parser.mjs');
   if(!parseWordCaptions(await fs.readFile(c.file,'utf8')).length)fail('voice-audition-captions-format');
-  if(a.sha256!==sample.audioSha256||c.sha256!==sample.captionsSha256||typeof verifyAuditionPresentation!=='function')fail('voice-audition-presentation-required');
+  if(a.sha256!==sample.audioSha256||c.sha256!==sample.captionsSha256||(typeof verifyAuditionPresentation!=='function'&&ownerReviewChannel!==OWNER_REVIEW_CHANNEL))fail('voice-audition-presentation-required');
   const ask={ownerId,epoch,capability,snapshotDigest,sourceRevision,audioSha256:a.sha256,captionsSha256:c.sha256,metadataSha256:meta.sha256};
-  const p=await verifyAuditionPresentation(ask);
+  const p=typeof verifyAuditionPresentation==='function'?await verifyAuditionPresentation(ask):{...ask,verified:true,receiptDigest:SHA(JSON.stringify({kind:'owner-audition-material-v1',ask}))};
+  presentation.push(ownerReviewItem('audio',lang,a),ownerReviewItem('captions',lang,c));
   if(p?.verified!==true||!H(p.receiptDigest)||Object.entries(ask).some(([k,v])=>p[k]!==v))fail('voice-audition-presentation-unverified');
-  evidence.auditionReceipt=p.receiptDigest;display.push('Exact listened sample audio SHA-256: '+a.sha256,'Exact captions SHA-256: '+c.sha256,'Confirm only if you listened to this exact preserved sample. This does not publish content.');
+  evidence.auditionReceipt=p.receiptDigest;display.push('Exact sample audio SHA-256: '+a.sha256,'Exact captions SHA-256: '+c.sha256,'Confirm only if you listened to this exact preserved sample. This does not publish content.');
  };
  await language.withLanguage(lang,async()=>{
   if(capability==='record_expert_voice_choice'){
@@ -101,7 +104,7 @@ export async function loadCurrentVoiceCandidate({workspace,manifest,ownerId,epoc
  });
  for(const ref of [...rd.refs.values()])await rd.exact(ref.path);
  const evidenceDigest=SHA(JSON.stringify({version:1,capability,actionDigest,snapshotDigest,sourceRevision,refs:[...rd.refs.values()].sort((a,b)=>a.path.localeCompare(b.path)),evidence}));
- return{kind:kinds[capability],ownerId,epoch,capability,actionDigest,snapshotDigest,sourceRevision,evidenceDigest,display,allowedEffects:[target],publicationAuthorized:false};
+ return{kind:kinds[capability],ownerId,epoch,capability,actionDigest,snapshotDigest,sourceRevision,evidenceDigest,display,presentation,allowedEffects:[target],publicationAuthorized:false};
 }
 // Caller passes no proof via action args. It must be separately verified by
 // the authoritative owner-exact approval service for this same candidate.

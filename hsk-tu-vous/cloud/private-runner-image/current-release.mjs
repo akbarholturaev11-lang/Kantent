@@ -15,7 +15,7 @@ const runtime=Object.freeze({
 });
 const fixedCurrentContent=CURRENT_STATIC_SOURCE_FILES.map(p=>p.slice('content/'.length)).sort();
 const fixedRootFiles=["package.json","package-lock.json","remotion.config.ts","tsconfig.json"];
-const sourceDirs=["scripts","src",".agents/skills","content","cloud/private-executor","cloud/private-runner-image"];
+const sourceDirs=["scripts","src",".agents/skills","content","cloud/private-executor","cloud/integrations","cloud/private-runner-image"];
 const dependencyRoots=[ROOT+"/node_modules","/opt/kantent/hyperframes/0.8.107/node_modules","/opt/kantent/hyperframes/0.8.148/node_modules","/usr/share/fonts/opentype/noto"];
 const runtimePaths=[runtime.node,runtime.chromium,runtime.ffmpeg,runtime.ffprobe,runtime.whisperBin,runtime.whisperModel,...Object.values(runtime.hyperframes),
  "/opt/kantent/hyperframes/0.8.107/package.json","/opt/kantent/hyperframes/0.8.107/package-lock.json",
@@ -98,7 +98,7 @@ export async function verifyCurrentRelease(){
  const st=await fs.lstat(RELEASE);assert.ok(st.isFile()&&!st.isSymbolicLink()&&st.size<=8*1024**2,"invalid current release file");
  const raw=await fs.readFile(RELEASE),actual=await actualRelease();
  const sourceRevision=verifiedDescriptorDigest(raw,actual);
- return {sourceRevision,releaseCommit:actual.releaseCommit,root:ROOT,runtime:{
+ return {sourceRevision,releaseCommit:actual.releaseCommit,root:ROOT,standaloneRuntime:{node:runtime.node,chromium:runtime.chromium,ffmpeg:runtime.ffmpeg,ffprobe:runtime.ffprobe,engines:Object.fromEntries(Object.entries(runtime.hyperframes).map(([version,cli])=>[version,{cli,gsap:'/opt/kantent/hyperframes/'+version+'/node_modules/gsap/dist/gsap.min.js'}]))},runtime:{
   HSK_AI_WHISPER_BIN:runtime.whisperBin,HSK_AI_WHISPER_MODEL:runtime.whisperModel,HSK_REMOTION_BROWSER_EXECUTABLE:runtime.chromium
  }};
 }

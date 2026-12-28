@@ -1,3 +1,4 @@
+import {executeCurrentZernioReadback,validateCurrentZernioArgs} from '../integrations/current-zernio-readback.mjs';
 import {preparationScope} from './canonical-preparation-scope.mjs';
 import {isPrivatePreparation} from '../../scripts/cloud-preparation-names.mjs';
 import {requireVerifiedCloudPreviewSource} from '../../scripts/git-freshness.mjs';
@@ -19,7 +20,7 @@ import {isOwnerPolicy,ownerPolicyLedger,validateOwnerPolicyArgs,verifyOwnerPolic
 const HASH=/^[a-f0-9]{64}$/;
 const ID=/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$/;
 const allowedReads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment',...MEDIA_READS]);
-const draftWrites=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction','render_video_package','prepare_expert_video','prepare_video_for_date','prepare_today_video']);
+const draftWrites=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction','record_zernio_publication','render_video_package','prepare_expert_video','prepare_video_for_date','prepare_today_video']);
 const MAX_BYTES=512*1024*1024;
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
 const sha=x=>createHash('sha256').update(x).digest('hex');
@@ -67,7 +68,7 @@ async function inventory(root){
  await walk('content');await walk('review');await walk('public');await walk('.cta-voice-cache');
  return entries;
 }
-export async function materializeCurrentWorkspace({workspace,sourceRoot,manifest,loadBlob}){
+export async function materializeCurrentWorkspace({workspace,sourceRoot,manifest,loadBlob,workingPaths}){
  manifest=verifiedSnapshot(manifest).value; // reject pinned policy overlay before loading bytes
  for(const name of ['scripts','content','src','public'])await copyTrusted(sourceRoot,workspace,name);
  // Fixed release-owned renderer config files (no caller-provided paths).
@@ -79,7 +80,9 @@ export async function materializeCurrentWorkspace({workspace,sourceRoot,manifest
  // review source, user home, provider credential inheritance or mutable code.
  const modules=await fs.realpath(path.join(sourceRoot,'node_modules'));
  await fs.symlink(modules,path.join(workspace,'node_modules'),'dir');
- for(const f of manifest.entries){
+ const working=workingPaths===undefined?null:new Set(workingPaths);const entries=working===null?manifest.entries:manifest.entries.filter(e=>working.has(e.path));
+ if(workingPaths!==undefined&&(!Array.isArray(workingPaths)||new Set(workingPaths).size!==workingPaths.length||entries.length!==workingPaths.length))fail('working-set-membership');
+ for(const f of entries){
   const p=path.join(workspace,f.path);
   if(f.deleted){await fs.unlink(p).catch(e=>{if(e.code!=='ENOENT')throw e});continue}
   await writeVerifiedFile({file:p,source:await loadBlob(manifest.ownerId,f.sha256,f.bytes),bytes:f.bytes,sha256:f.sha256,replace:true});
@@ -153,9 +156,9 @@ export function privateCurrentChildEnv(workspace,runtime,delegatedJobDigest){
  if(delegatedJobDigest!==undefined){if(!hex(delegatedJobDigest))fail('owner_policy_provenance');env.KANTENT_DELEGATED_POLICY_JOB_DIGEST=delegatedJobDigest;}
  return env;
 }
-async function stdioCall({workspace,name,args,runtime,delegatedJobDigest,privatePreparationContext,timeoutMs=45000}){
+async function stdioCall({workspace,name,args,runtime,delegatedJobDigest,privatePreparationContext,language,timeoutMs=45000}){
  // A single task/process prevents concurrent language or review-draft mutation.
- const child=spawn(process.execPath,(privatePreparationContext?['scripts/cloud-private-preparation-entry.mjs','mcp-server.mjs']:['scripts/mcp-server.mjs']),{cwd:workspace,env:{...privateCurrentChildEnv(workspace,runtime,delegatedJobDigest),...(privatePreparationContext?{KANTENT_PRIVATE_PREPARATION_CONTEXT:JSON.stringify(privatePreparationContext)}:{})},stdio:['pipe','pipe','pipe']});
+ const child=spawn(process.execPath,(privatePreparationContext?['scripts/cloud-private-preparation-entry.mjs','mcp-server.mjs']:['scripts/mcp-server.mjs']),{cwd:workspace,env:{...privateCurrentChildEnv(workspace,runtime,delegatedJobDigest),...(privatePreparationContext?{KANTENT_PRIVATE_PREPARATION_CONTEXT:JSON.stringify(privatePreparationContext)}:{}),...(['ru','tg','uz'].includes(language)?{HSK_CONTENT_LANGUAGE:language}:{})},stdio:['pipe','pipe','pipe']});
  let buffer='',settled=false;const pending=new Map();let sequence=0;
  function rejectAll(){for(const p of pending.values())p.reject(Error('canonical-stdio-failed'));pending.clear()}
  child.stderr.resume();child.on('error',rejectAll);child.on('exit',rejectAll);child.stdin.on('error',rejectAll);
@@ -197,7 +200,7 @@ async function assertProof(authorize,query,scope){
 }
 // Called ONLY by a private authenticated supervisor with a server-loaded job and immutable snapshot.
 // loadBlob & authorize are trusted adapters; this is not a public API and never accepts owner identity from tool args.
-export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevision,authorize,loadBlob,runtime={},scratch=os.tmpdir(),storeBlob,storeStream,releaseCommit,gitSourceProof,deadlineMs}){
+export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevision,authorize,loadBlob,runtime={},scratch=os.tmpdir(),storeBlob,storeStream,releaseCommit,gitSourceProof,deadlineMs,zernioReadback,fence,workingPaths}){
  const snap=verifiedSnapshot(manifest);
  if(!plain(job)||job.ownerId!==manifest.ownerId||!id(job.ownerId)||job.snapshotDigest!==snap.digest||sourceRevision!==manifest.sourceRevision||
    !hex(sourceRevision)||!Number.isSafeInteger(job.epoch)||job.epoch<0||!plain(job.args))fail('job-source-mismatch');
@@ -219,16 +222,28 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
  }
  const workspace=await fs.mkdtemp(path.join(scratch,'kantent-current-'));
  try{
-  await materializeCurrentWorkspace({workspace,sourceRoot,manifest:snap.value,loadBlob});
-  const policy=isOwnerPolicy(job.name);
+  await materializeCurrentWorkspace({workspace,sourceRoot,manifest:snap.value,loadBlob,workingPaths});
+  const policy=isOwnerPolicy(job.name),zernio=job.name==='record_zernio_publication';
+  if(zernio)validateCurrentZernioArgs(job.args);
   const ledger=policy?ownerPolicyLedger(job.name,job.args):null;
   if(policy&&!snap.value.entries.some(e=>e.path===ledger&&!e.deleted))fail('owner_policy_snapshot_unseeded');
   const policyBefore=policy?JSON.parse(await fs.readFile(path.join(workspace,ledger),'utf8')):null;
-  const canChange=cap.effect==='write'?(policy?p=>p===ledger:prep?await preparationScope(workspace,job):await draftScope(workspace,job)):null;
+  let canChange=cap.effect==='write'?(zernio?null:policy?p=>p===ledger:prep?await preparationScope(workspace,job):await draftScope(workspace,job)):null;
   const media=await prepareMediaRead(workspace,snap.value,job);
   if(media?.blocked){await assertProof(authorize,query,scope);return{state:'verified',value:media.blocked,sourceDigest:snap.digest,jobDigest};}
   const before=await inventory(workspace);
-  const value=await stdioCall({workspace,name:job.name,args:job.args,runtime,delegatedJobDigest:policy?jobDigest:undefined,privatePreparationContext:context,...(prep?{timeoutMs:Math.max(1,deadlineMs-Date.now()-1000)}:{})});
+  let value;
+  if(zernio){
+   if(!Number.isSafeInteger(fence)||fence<1||!Number.isSafeInteger(deadlineMs)||deadlineMs<=Date.now())fail('private-zernio-context');
+   const guard=async identity=>{
+    if(identity.scope!==scope||identity.ownerId!==query.ownerId||identity.jobDigest!==query.jobDigest||identity.epoch!==query.epoch||identity.fence!==fence||
+      identity.snapshotDigest!==query.snapshotDigest||identity.sourceRevision!==query.sourceRevision||Date.now()>=deadlineMs)return false;
+    await assertProof(authorize,query,scope);return true;
+   };
+   const out=await executeCurrentZernioReadback({job,manifest:snap.value,fence,envelope:zernioReadback,guard,
+    callCanonical:(name,args)=>stdioCall({workspace,name,args,runtime,language:job.args.language??'ru',timeoutMs:Math.max(1,Math.min(45000,deadlineMs-Date.now()-1000))})});
+   value=out.value;const allowed=new Set(out.allowedEffects);canChange=(p,_a,b)=>!!b&&allowed.has(p);
+  }else value=await stdioCall({workspace,name:job.name,args:job.args,runtime,delegatedJobDigest:policy?jobDigest:undefined,privatePreparationContext:context,...(prep?{timeoutMs:Math.max(1,deadlineMs-Date.now()-1000)}:{})});
   const after=await inventory(workspace),delta=[];
   const nativeMedia=prep?await decodePreparationVideos(workspace,before,after,deadlineMs):null;
   if(policy){
