@@ -191,8 +191,8 @@ async function stdioCall({workspace,name,args,runtime,delegatedJobDigest,private
 }
 export function canonicalAvailability(){
  return CAPABILITIES.filter(x=>x.canonical).map(x=>({name:x.name,stage:x.stage,effect:x.effect,
-  state:allowedReads.has(x.name)||draftWrites.has(x.name)?'implemented-private-snapshot':'blocked',
-  reason:allowedReads.has(x.name)||draftWrites.has(x.name)?'requires-verified-live-source-and-owner':x.route==='runner'?'private-media-runtime-and-policy-not-wired':x.gate==='owner-exact-approval'?'owner-exact-evidence-not-wired':x.gate?.startsWith('verified')?'verified-provider-readback-not-wired':'trusted-owner-command-policy-not-wired'}));
+  state:allowedReads.has(x.name)||draftWrites.has(x.name)?'implemented-private-snapshot':x.gate==='owner-exact-approval'||x.name==='ai_control'?'implemented-private-dispatch':'blocked',
+  reason:allowedReads.has(x.name)||draftWrites.has(x.name)?'requires-verified-live-source-and-owner':x.gate==='owner-exact-approval'?'requires-exact-candidate-and-owner-proof':x.name==='ai_control'?'requires-scoped-owner-command':'no-private-adapter'}));
 }
 async function assertProof(authorize,query,scope){
  if(typeof authorize!=='function')fail('owner-proof-required');

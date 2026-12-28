@@ -16,7 +16,8 @@ test('all 38 real canonical names mapped, no synthetic success for protected ope
  const all=canonicalAvailability();assert.equal(all.find(x=>x.name==='record_zernio_publication').state,'implemented-private-snapshot');assert.equal(all.length,38);assert.equal(new Set(all.map(x=>x.name)).size,38);
  assert.equal(all.filter(x=>x.state==='implemented-private-snapshot').length,29);
  for(const n of ['generate_voice','import_voice_artifacts','record_cta_analytics','record_hook_analytics'])assert.equal(all.find(x=>x.name===n).state,'implemented-private-snapshot');
- for(const n of ['approve_video_package','ai_control'])assert.equal(all.find(x=>x.name===n).state,'blocked');
+ assert.equal(all.filter(x=>x.state==='implemented-private-dispatch').length,9);assert.equal(all.filter(x=>x.state==='blocked').length,0);
+ for(const n of ['approve_video_package','ai_control'])assert.equal(all.find(x=>x.name===n).state,'implemented-private-dispatch');
 });
 test('invalid snapshot paths, mixed owner and stale proof rejected before execution',async()=>{
  const m=fresh();for(const p of ['scripts/mcp-server.mjs','content/../scripts/a.json','review/.env.json','review/x/../../.env.txt','/tmp/a.json','review/x.mjs','content/visual-system.json','content/languages.json','content/creative-formats.json']){

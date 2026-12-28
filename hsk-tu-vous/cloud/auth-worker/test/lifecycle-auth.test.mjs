@@ -181,7 +181,7 @@ test('actual Worker OAuth manage opt-in with private stage binding only, no synt
  assert.ok((await client.listTools()).tools.some(x=>x.name==='current.preview'));assert.ok((await client.listTools()).tools.some(x=>x.name==='current.preview.part'));
  assert.ok(!(await client.listTools()).tools.some(x=>x.name==='preview.prepare'));
  assert.ok(!(await legacy.listTools()).tools.some(x=>x.name.startsWith('current.preview')));
- const current=await value(legacy,'current.capabilities');assert.equal(current.capabilities.length,38);assert.equal(current.capabilities.filter(x=>x.state==='requires-private-current-snapshot').length,30);
+ const current=await value(legacy,'current.capabilities');assert.equal(current.capabilities.length,38);assert.equal(current.capabilities.filter(x=>x.state==='requires-private-current-snapshot').length,38);
  const legacyNames=(await legacy.listTools()).tools.map(t=>t.name),managedNames=(await client.listTools()).tools.map(t=>t.name);
  assert.equal(managedNames.filter(n=>n==='recommend_skills').length,1);assert(legacyNames.includes('get_production_plan'));assert(!legacyNames.includes('update_production_plan'));assert(managedNames.includes('update_production_plan'));
  for(const x of current.capabilities.filter(x=>x.state==='requires-private-current-snapshot'))assert(managedNames.includes(x.name),x.name);
