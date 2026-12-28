@@ -5,7 +5,6 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {ownerAnalyticsLedger} from '../../scripts/owner-analytics-contract.mjs';
-import {prepareOwnerAnalytics} from '../../scripts/owner-analytics-actions.mjs';
 import {validateCurrentAnalyticsArgs} from './current-analytics-contract.mjs';
 const slug=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x);
 const sha=x=>createHash('sha256').update(x).digest('hex');
@@ -49,7 +48,11 @@ export async function executeCurrentAnalytics({workspace,job,manifest,sourceRevi
    ...(!cta?{item:rows[0],episode:await exact(folder+'/episode.json'),status:await exact(folder+'/status.json')}:{})};
  }catch{return{blocked:'analytics_snapshot_evidence_unavailable'}}
  await guard();
- try{prepared=await prepareOwnerAnalytics({job,sourceRevision,ledger,context});}
+ // Import the original domain only in the restored job workspace. Its legacy
+ // receipt reader resolves publication-destinations.json beside its own source;
+ // no private destination map belongs in the base image at module load.
+ try{const {prepareOwnerAnalytics}=await load('owner-analytics-actions.mjs');
+  prepared=await prepareOwnerAnalytics({job,sourceRevision,ledger,context});}
  catch{return{blocked:'analytics_observation_not_recordable'}}
  if(prepared.ledgerPath!==ledgerPath)failed();
  await guard();
