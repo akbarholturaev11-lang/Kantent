@@ -79,7 +79,18 @@ test('actual D1/R2 native private control read, pause/resume CAS, week reuse and
    // After native run has been admitted, revoke the actual initiating grant
    // before the subsequent D1 receipt commit/poll.
    const r=await handler(new Request(url,{...init,...(init?.body instanceof ReadableStream?{duplex:'half'}:{})}));
-   if(revocationGrant&&url.endsWith('/run')){const g=revocationGrant;revocationGrant=null;await db.prepare('UPDATE kantent_owner_grants SET revoked_ms=? WHERE id=?').bind(Date.now(),g).run()}
+   if(revocationGrant&&url.endsWith('/run')){
+    const g=revocationGrant;revocationGrant=null;
+    await db.prepare('UPDATE kantent_owner_grants SET revoked_ms=? WHERE id=?').bind(Date.now(),g).run();
+    // Real container.destroy() stops its process. This in-process fixture cannot
+    // kill a shared Node process: join only its already-started local attempt
+    // after revocation, before cleanup. No DO or D1 commit is performed here.
+    const until=Date.now()+30000;let status=r.status;
+    while(status===202&&Date.now()<until){
+     await sleep(25);status=(await handler(new Request(url,{method:'POST',headers:init.headers}))).status;
+    }
+    assert.notEqual(status,202,'revoked fixture attempt still writing local scratch');
+   }
    return r;
   }}}
  };

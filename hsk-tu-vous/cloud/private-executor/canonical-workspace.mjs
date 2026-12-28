@@ -1,3 +1,5 @@
+import {CURRENT_ANALYTICS_NAMES,isCurrentAnalytics,validateCurrentAnalyticsArgs} from './current-analytics-contract.mjs';
+import {executeCurrentAnalytics} from './current-analytics.mjs';
 import {CURRENT_VOICE_NAMES,isCurrentVoice,validateCurrentVoiceArgs} from "./current-voice-operation-contract.mjs";
 import {executeCurrentVoiceOperation} from "./current-voice-operation.mjs";
 import {executeCurrentZernioReadback,validateCurrentZernioArgs} from '../integrations/current-zernio-readback.mjs';
@@ -22,7 +24,7 @@ import {isOwnerPolicy,ownerPolicyLedger,validateOwnerPolicyArgs,verifyOwnerPolic
 const HASH=/^[a-f0-9]{64}$/;
 const ID=/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$/;
 const allowedReads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment',...MEDIA_READS]);
-const draftWrites=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction','record_zernio_publication','render_video_package','prepare_expert_video','prepare_video_for_date','prepare_today_video',...CURRENT_VOICE_NAMES]);
+const draftWrites=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction','record_zernio_publication',...CURRENT_ANALYTICS_NAMES,'render_video_package','prepare_expert_video','prepare_video_for_date','prepare_today_video',...CURRENT_VOICE_NAMES]);
 const MAX_BYTES=512*1024*1024;
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
 const sha=x=>createHash('sha256').update(x).digest('hex');
@@ -210,6 +212,7 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
  if(!cap||!allowedReads.has(job.name)&&!draftWrites.has(job.name))return{state:'blocked',reason:'canonical-policy-or-runtime-not-wired'};
  if(isOwnerPolicy(job.name))validateOwnerPolicyArgs(job.name,job.args);
  if(isCurrentVoice(job.name))validateCurrentVoiceArgs(job.name,job.args);
+ if(isCurrentAnalytics(job.name))validateCurrentAnalyticsArgs(job.name,job.args);
  const toolDigest=await lifecycleDigest({name:job.name,ownerId:job.ownerId,payload:job.args});
  const jobDigest=sha(JSON.stringify({toolDigest,snapshotDigest:snap.digest,sourceRevision,epoch:job.epoch}));
  if(job.digest!==jobDigest)fail('job-digest-mismatch');
@@ -226,17 +229,22 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
  const workspace=await fs.mkdtemp(path.join(scratch,'kantent-current-'));
  try{
   await materializeCurrentWorkspace({workspace,sourceRoot,manifest:snap.value,loadBlob,workingPaths});
-  const policy=isOwnerPolicy(job.name),zernio=job.name==='record_zernio_publication',voice=isCurrentVoice(job.name);
+  const policy=isOwnerPolicy(job.name),zernio=job.name==='record_zernio_publication',voice=isCurrentVoice(job.name),analytics=isCurrentAnalytics(job.name);
   if(zernio)validateCurrentZernioArgs(job.args);
   const ledger=policy?ownerPolicyLedger(job.name,job.args):null;
   if(policy&&!snap.value.entries.some(e=>e.path===ledger&&!e.deleted))fail('owner_policy_snapshot_unseeded');
   const policyBefore=policy?JSON.parse(await fs.readFile(path.join(workspace,ledger),'utf8')):null;
-  let canChange=cap.effect==='write'?(zernio||voice?null:policy?p=>p===ledger:prep?await preparationScope(workspace,job):await draftScope(workspace,job)):null;
+  let canChange=cap.effect==='write'?(zernio||voice||analytics?null:policy?p=>p===ledger:prep?await preparationScope(workspace,job):await draftScope(workspace,job)):null;
   const media=await prepareMediaRead(workspace,snap.value,job);
   if(media?.blocked){await assertProof(authorize,query,scope);return{state:'verified',value:media.blocked,sourceDigest:snap.digest,jobDigest};}
   const before=await inventory(workspace);
   let value;
-  if(voice){
+  if(analytics){
+   const guard=async()=>{if(!Number.isSafeInteger(deadlineMs)||deadlineMs<=Date.now())fail('private_analytics_deadline');await assertProof(authorize,query,scope);};
+   const r=await executeCurrentAnalytics({workspace,job,manifest:snap.value,sourceRevision,guard});
+   if(r.blocked){await guard();return{state:'verified',value:{state:'blocked',reason:r.blocked},sourceDigest:snap.digest,jobDigest};}
+   value=cleanOutput(r.value,workspace);canChange=(p,a,b)=>p===r.ledgerPath&&!!a&&!!b;
+  }else if(voice){
    const out=await executeCurrentVoiceOperation({workspace,job,manifest:snap.value,sourceRevision,releaseCommit,gitSourceProof,authorize,runtime,fence,deadlineMs,voiceRuntime,onFreshVoice,verifyLocalWhisperRuntime,
     callCanonical:({workspace,name,args})=>stdioCall({workspace,name,args,runtime,language:job.args.language,timeoutMs:Math.max(1,Math.min(45000,deadlineMs-Date.now()-1000))})});
    value=cleanOutput(out.value,workspace);canChange=out.canChange;
@@ -281,6 +289,7 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
    delta.push({path:p,previous:a?.sha256??null,...(b??{deleted:true})});
   }
   if(policy&&(delta.length!==1||delta[0].path!==ledger))fail('owner_policy_ledger');
+  if(analytics&&delta.length!==1)fail('owner_analytics_ledger');
   if(cap.effect==='read'){
    const artifacts=job.name==='get_expert_voice_sample'?await expertReadArtifacts(workspace,media,value):[];
    await assertProof(authorize,query,scope);
