@@ -1,6 +1,6 @@
 # Kantent studiyasi bo‘yicha davom etish nuqtasi
 
-[Navbat va qabul shartlari](tasks.md) · [Oxirgi sinov](evidence.md) · [Server va oldingi ishlar](design.md) · [Maqsad](proposal.md)
+[Navbat va qabul shartlari](tasks.md) · [Oxirgi sinov](evidence.md) · [Server va oldingi ishlar](design.md) · [Maqsad](proposal.md) · [Ijodiy xarita](creative-scope.md) · [Boshqa agentga topshiriq](handoff.md)
 
 **Serverdagi birinchi ish 3.1.** Avvalgi urinish ishga tushirish vaqtida uzilgan. Render yuborilmagan. Yangi startdan oldin o‘sha urinishning holati, xizmatga joylangan kod va qolgan limitni tasdiqlang. Amaldagi egani yoki to‘lov chegarasini aniqlab bo‘lmasa, faqat shu masofaviy amalni kutishga qoldiring.
 

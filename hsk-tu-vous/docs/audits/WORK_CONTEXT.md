@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-023 — Full-screen studio and separate technical handoff (2026-12-29)
+
+- Symptom: Narrated action occupied a small inset. SHOP exploration proposed the same additional line across unrelated formats.
+- Cause: The preview used a fixed rounded stage, the original character had a single transform and the SHOP candidate was selected by language alone.
+- Remedy: Use full-screen scenery in the studio, pose the original vector joints, bind speech motion to the measured take and resolve notebook alternatives by locale and format. Preserve the existing delivery ledger and source audio.
+- Evidence: [Updated rehearsal and checks](../../../openspec/changes/complete-kantent-studio/evidence.md) and [creative scope](../../../openspec/changes/complete-kantent-studio/creative-scope.md).
+- Prevention: Check raised and resting limb positions separately. Test each camera and locale independently. Keep the licensed spring on the frame clock.
+- Status: Use [technical handoff](../../../openspec/changes/complete-kantent-studio/handoff.md). Three new cuts remain private. Mobile and remote acceptance are pending.
+
 ### EXP-022 — Independent stories and server continuation (2026-12-28)
 
 - Symptom: Identical camera stills passed the initial technical review. Captions could cross a cut. The isolated macOS voice tests failed before STT.

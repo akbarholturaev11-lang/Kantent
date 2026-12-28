@@ -1,6 +1,6 @@
 # Qolgan ish va qabul navbati
 
-[Qayerdan davom etish](README.md) · [Server va oldingi rejalar](design.md) · [Dalillar](evidence.md)
+[Qayerdan davom etish](README.md) · [Server va oldingi rejalar](design.md) · [Dalillar](evidence.md) · [Ijodiy xarita](creative-scope.md) · [Boshqa agentga topshiriq](handoff.md)
 
 Belgi faqat shu banddagi qabul dalili saqlanganda qo‘yiladi. Qavs ichida avval tugashi kerak bo‘lgan bandlar berilgan. Boshqa yo‘nalishdagi to‘siq mustaqil ishni to‘xtatmaydi.
 

@@ -61,3 +61,18 @@ Vaqt faqat mahalliy renderga tegishli. Sinovlar qisman bir vaqtda bajarilgan. Ta
 Barcha 56 bo‘lak bo‘sh keshdan tayyorlandi. 112 tayanch suratda har bir juftlikning xeshi farqli. 1080×1920, 30 fps fayllarning barchasi to‘liq dekodlandi. Video va ovoz xeshlari avvalgi tanlangan montajga mos. Ovoz bilan bir vaqtdagi korrelyatsiya 0,99988 dan yuqori. SRT matni va vaqti tekshirildi. Kadrlar jadvalida kafedagi tushunmovchilik, katak ichiga yozish va buyurtma paytida so‘zni eslay olmaslik ketma-ketligi ko‘rildi.
 
 SHOP F07 maqsadi 22–34 s, amalda 18,30 s. Ovoz cho‘zilmadi. Telefon va quloqchinda tabiiy nutq, barcha tillarda mustaqil ko‘rik va egasining nashr tasdig‘i ochiq. Xususiy fayllar shu ishchi nusxada `hsk-tu-vous/review/studio/delivery/` ichida saqlangan. To‘liq xeshlar `technical.json` da, ssenariy `next-script.md` da. Git ichiga asl media qo‘shilmagan.
+## 2026-12-29 · To‘liq ekranli sinov · a35c8b32
+
+[Ijodiy xarita](creative-scope.md) va [texnik topshiriq](handoff.md) ishni bir-biriga aralashmay davom ettirish uchun ajratildi. OpenSpec’dagi ijro bandlari o‘z joyida. Asl ovoz va birinchi ko‘rik fayllari saqlandi. Ikkinchi ko‘rik materiallari mahalliy `hsk-tu-vous/review/studio/fullscreen/` ichida.
+
+| Video | Soniyalar | Render vaqti | MP4 SHA-256 boshi |
+|---|---:|---:|---|
+| HSK AI | 26,07 | 132,61 s | `d8f54f3b56957612` |
+| SHOP | 18,30 | 84,38 s | `637ccf6963c8b7e5` |
+| PROFESSIONAL FORMAT | 29,17 | 94,05 s | `de1390d1dd7a8f51` |
+
+To‘liq dekodlash, asl ovoz xeshi, subtitr vaqti, 56 kadrning ikki rakursi tekshirildi. 171 ta namunada sarlavha, replika va subtitrning brauzerdagi chegaralari xavfsiz maydon ichida qoldi. Bu hisobga mobil ilova ustidagi real ko‘rik kirmaydi. Kadrlar jadvali ko‘rildi. Avval Panda panjasi ko‘tarilgan holatda boshqa tayanch chizig‘i ishlatilgani uchun Expert sinovi to‘xtadi. To‘g‘ri tayanch tanlandi va qayta sinov o‘tdi.
+
+[Liquid Glass](https://github.com/bilalgursen/liquid-glass) reyestrining 42 fayli mahalliy `review/studio/glass-check/` ga olindi. MIT litsenziyali prujina harakati replikaga ulandi. Personajlar loyiha manbasidan olingan. Og‘iz ochilishi asl ovoz kuchiga moslangan. Kamera yoki so‘z harakatini tasdiqlash uchun egasining ko‘rigi qolgan.
+
+Asosiy 1 113 ta test, lint, TypeScript va sozlamalar tekshiruvi o‘tdi. 6 ta tilga xos qoralama va SHOP uchun 48 ta kirish varianti yangilandi. Kalendar taklifida avvalgi post bo‘yicha faqat RU Expert Instagram o‘zgardi. Videolarga avvalgi ovozlar ishlatildi. Yangi ssenariylar qoralama holida. Server holati bu bosqichda qayta sinovdan o‘tkazilmadi. Pulli xizmat va nashr bo‘lmadi.
