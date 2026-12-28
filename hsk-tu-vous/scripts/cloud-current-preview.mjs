@@ -42,7 +42,7 @@ export async function prepareCurrentPreview({id,language,releaseDigest,snapshotD
   // canonical package overwrite. Existing source proof may be attached by a
   // trusted verifier but absent proof is explicitly NOT Git-main freshness.
   if(gitProof&&(gitProof.expected?.releaseDigest!==releaseDigest||gitProof.expected?.snapshotDigest!==snapshotDigest||!releaseCommit||gitProof.expected?.releaseCommit!==releaseCommit))fail('preview-git-proof-job-mismatch');
-  const sourceProof=gitProof?requireVerifiedCloudPreviewSource(gitProof):null;
+  const sourceProof=gitProof?requireVerifiedCloudPreviewSource({...gitProof,now:Date.now()}):null;
   assertActive(PROJECT_ROOT,language);assertNotPreviouslyPublished(id);
   const folder=reviewDir(id);assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:folder,id,language});
   const status=await readStatus(id);

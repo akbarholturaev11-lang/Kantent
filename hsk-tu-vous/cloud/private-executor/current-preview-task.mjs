@@ -18,7 +18,7 @@ export function currentPreviewJob({manifest,epoch,id,language}){
 async function checkAuth(authorize,job,fence,deadlineMs){
  if(typeof authorize!=='function'||!Number.isSafeInteger(fence)||fence<1||!Number.isSafeInteger(deadlineMs)||deadlineMs<=Date.now()||deadlineMs>Date.now()+600000)fail('preview-owner-proof');
  const p=await authorize({ownerId:job.ownerId,epoch:job.epoch,sourceRevision:job.sourceRevision,snapshotDigest:job.snapshotDigest,jobDigest:job.digest,fence,deadlineMs});
- if(p?.verified!==true||p.ownerId!==job.ownerId||p.epoch!==job.epoch||p.sourceRevision!==job.sourceRevision||p.snapshotDigest!==job.snapshotDigest||p.jobDigest!==job.digest||p.fence!==fence||p.deadlineMs!==deadlineMs||!p.scopes?.includes('kantent.manage')||p.sourceVersionVerified!==true)fail('preview-owner-proof');
+ if(p?.verified!==true||p.ownerId!==job.ownerId||p.epoch!==job.epoch||p.sourceRevision!==job.sourceRevision||p.snapshotDigest!==job.snapshotDigest||p.jobDigest!==job.digest||p.fence!==fence||p.deadlineMs!==deadlineMs||!Array.isArray(p.scopes)||!p.scopes.includes('kantent.manage')||p.sourceVersionVerified!==true)fail('preview-owner-proof');
 }
 async function digestFile(p){const h=createHash('sha256');let bytes=0;for await(const b of createReadStream(p)){bytes+=b.length;h.update(b)}return{bytes,sha256:h.digest('hex')}}
 async function fixedRender({workspace,job,runtime,timeoutMs}){
@@ -41,7 +41,9 @@ export async function runCurrentPreviewTask({job,manifest,release,authorize,load
  const workspace=await fs.mkdtemp(path.join(scratch,'kantent-current-preview-'));
  try{
   await materializeCurrentWorkspace({workspace,sourceRoot:release.root,manifest:verifiedSnapshot(manifest).value,loadBlob});
-  await fixedRender({workspace,job,runtime:release.runtime,timeoutMs:Math.min(timeoutMs,deadlineMs-Date.now())});
+  await checkAuth(authorize,job,fence,deadlineMs);
+  const remaining=Math.min(timeoutMs,deadlineMs-Date.now());if(remaining<1000)fail('preview-deadline');
+  await fixedRender({workspace,job,runtime:release.runtime,timeoutMs:remaining});
   const dir=path.join(workspace,'review','.cloud-current-preview',job.digest);
   const video=path.join(dir,'preview.mp4'),qaPath=path.join(dir,'qa.json');
   for(const p of [video,qaPath])if(await fs.realpath(p)!==p||!(await fs.lstat(p)).isFile())fail('preview-output-boundary');

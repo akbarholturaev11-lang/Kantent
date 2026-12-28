@@ -6,10 +6,10 @@ import {currentPreviewJob,runCurrentPreviewTask} from '../cloud/private-executor
 const now=Date.now(),releaseCommit='a'.repeat(40),releaseDigest='b'.repeat(64),snapshotDigest='c'.repeat(64),jobDigest='d'.repeat(64);
 test('cloud-only Git readback injection binds exact release and remains private preview provenance',()=>{
  const expected={mode:'private-preview',releaseCommit,releaseDigest,snapshotDigest};
- const p={kind:'github-main-source-readback',releaseCommit,releaseDigest,snapshotDigest,remoteMainSha:'e'.repeat(40),remoteBranchSha:releaseCommit,mainAncestorVerified:true,branch:'main',checkedAtMs:now};
+ const p={kind:'github-main-source-readback',releaseCommit,releaseDigest,snapshotDigest,remoteMainSha:'e'.repeat(40),remoteBranchSha:releaseCommit,mainAncestorVerified:true,branch:'preview-source',checkedAtMs:now};
  const result=requireFreshGitMain({cloudPreview:{expected,verifyGitHubSource:()=>p,now}});
  assert.equal(result.localHeadSha,releaseCommit);assert.equal(result.branchSafety,'cloud-private-preview-source-attested');assert.equal(result.publicationAuthorized,false);
- for(const x of [{...p,releaseCommit:'f'.repeat(40)},{...p,checkedAtMs:now-300001},{...p,snapshotDigest:'f'.repeat(64)},{...p,mainAncestorVerified:false},{...p,remoteBranchSha:'f'.repeat(40)}])
+ for(const x of [{...p,releaseCommit:'f'.repeat(40)},{...p,checkedAtMs:now-300001},{...p,snapshotDigest:'f'.repeat(64)},{...p,mainAncestorVerified:false},{...p,remoteBranchSha:'f'.repeat(40)},{...p,branch:'main'}])
    assert.throws(()=>requireVerifiedCloudPreviewSource({expected,verifyGitHubSource:()=>x,now}));
  assert.throws(()=>requireVerifiedCloudPreviewSource({expected,verifyGitHubSource:p,now}));
 });
