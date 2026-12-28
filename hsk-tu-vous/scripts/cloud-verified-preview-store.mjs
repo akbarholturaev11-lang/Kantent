@@ -6,7 +6,7 @@ const TABLE='cloud_verified_preview_jobs';
 const NOW="(CAST(strftime('%s','now') AS INTEGER)*1000+CAST(substr(strftime('%f','now'),4,3) AS INTEGER))";
 const KEY='owner=? AND epoch=? AND digest=?';
 const CURRENT='EXISTS(SELECT 1 FROM kantent_owner WHERE id='+TABLE+'.owner AND active=1 AND consent_epoch='+TABLE+'.epoch)';
-const ACTIVE="status='running' AND runner_id=? AND fence=? AND lease_until_ms>observed_ms";
+const ACTIVE="status='running' AND runner_id=? AND fence=? AND lease_until_ms>max(observed_ms,"+NOW+")";
 const STAGES=['source-verified','checkpoint-verified','preview-verified'];
 const SHA=/^[a-f0-9]{64}$/;
 const ID=/^[a-zA-Z0-9_-]{1,96}$/;
@@ -69,17 +69,17 @@ export class VerifiedPreviewStore {
     if(!Array.isArray(out)||out.length!==stmts.length||out.some(x=>x.success===false||!Array.isArray(x.results)))throw Error('store_failure');
     return out.map(x=>x.results);
   }
-  #select(o,e,d){return this.#stmt('SELECT * FROM '+TABLE+' WHERE '+KEY+' AND '+CURRENT,o,e,d);}
+  #select(o,e,d){return this.#stmt('SELECT *, '+NOW+' AS actual_now_ms FROM '+TABLE+' WHERE '+KEY+' AND '+CURRENT,o,e,d);}
   #advance(o,e,d){return this.#stmt('UPDATE '+TABLE+' SET observed_ms=max(observed_ms,'+NOW+') WHERE '+KEY+' AND '+CURRENT,o,e,d);}
   async #get(o,e,d){return decode((await this.#batch([this.#select(o,e,d)]))[0][0]);}
   async #change(x,sql,...args){
     const {o,e,d}=x;const out=await this.#batch([this.#advance(o,e,d),this.#stmt(sql,...args),this.#select(o,e,d)]);
-    return{changed:out[1].length===1,row:decode(out[2][0]),observed:out[2][0].observed_ms};
+    return{changed:out[1].length===1,row:decode(out[2][0]),observed:Math.max(out[2][0].observed_ms,out[2][0].actual_now_ms)};
   }
   async #active(x){
     const out=await this.#batch([this.#advance(x.o,x.e,x.d),this.#select(x.o,x.e,x.d)]);
     const raw=out[1][0],row=decode(raw);
-    if(row.status!=='running'||row.runnerId!==x.r||row.fence!==x.f||row.leaseUntil<=raw.observed_ms)throw Error('stale_runner_lease');
+    if(row.status!=='running'||row.runnerId!==x.r||row.fence!==x.f||row.leaseUntil<=Math.max(raw.observed_ms,raw.actual_now_ms))throw Error('stale_runner_lease');
     return row;
   }
   #key(x,h){return 'verified-preview/v2/'+x.o+'/'+x.e+'/'+x.d+'/objects/'+match(h,SHA);}
@@ -114,13 +114,13 @@ export class VerifiedPreviewStore {
     const x=runner(ctx,false);integer(leaseMs,1,900000);
     const {changed,row}=await this.#change(x,`UPDATE ${TABLE} SET status=CASE WHEN attempts>=3 THEN 'blocked' ELSE 'running' END,
       runner_id=CASE WHEN attempts>=3 THEN NULL ELSE ? END,fence=fence+1,attempts=CASE WHEN attempts>=3 THEN attempts ELSE attempts+1 END,
-      lease_until_ms=CASE WHEN attempts>=3 THEN 0 ELSE observed_ms+? END WHERE ${KEY} AND ${CURRENT}
-      AND (status='queued' OR (status='running' AND lease_until_ms<=observed_ms)) RETURNING digest`,x.r,leaseMs,x.o,x.e,x.d);
+      observed_ms=max(observed_ms,${NOW}),lease_until_ms=CASE WHEN attempts>=3 THEN 0 ELSE max(observed_ms,${NOW})+? END WHERE ${KEY} AND ${CURRENT}
+      AND (status='queued' OR (status='running' AND lease_until_ms<=max(observed_ms,${NOW}))) RETURNING digest`,x.r,leaseMs,x.o,x.e,x.d);
     if(!changed)throw Error('not_claimable');return row;
   }
   async renew(ctx,leaseMs=300000){
     const x=runner(ctx);integer(leaseMs,1,900000);
-    const {changed,row}=await this.#change(x,`UPDATE ${TABLE} SET lease_until_ms=max(lease_until_ms,observed_ms+?) WHERE ${KEY} AND ${CURRENT} AND ${ACTIVE} RETURNING digest`,leaseMs,x.o,x.e,x.d,x.r,x.f);
+    const {changed,row}=await this.#change(x,`UPDATE ${TABLE} SET observed_ms=max(observed_ms,${NOW}),lease_until_ms=max(lease_until_ms,max(observed_ms,${NOW})+?) WHERE ${KEY} AND ${CURRENT} AND ${ACTIVE} RETURNING digest`,leaseMs,x.o,x.e,x.d,x.r,x.f);
     if(!changed)throw Error('stale_runner_lease');return row;
   }
   async putArtifact(ctx,input){
@@ -164,7 +164,7 @@ export class VerifiedPreviewStore {
     await this.#put(x,body,manifestSha256);
     const receipt={proof:manifest.proof,stage:v.stage,epoch:x.e,fence:x.f,runnerId:x.r,manifestSha256,manifestBytes:body.byteLength};
     const last=index===2;
-    const {changed,row:next,observed}=await this.#change(x,`UPDATE ${TABLE} SET checkpoints_json=json_insert(checkpoints_json,'$[#]',json(?)),
+    const {changed,row:next,observed}=await this.#change(x,`UPDATE ${TABLE} SET observed_ms=max(observed_ms,${NOW}),checkpoints_json=json_insert(checkpoints_json,'$[#]',json(?)),
       status=CASE WHEN ?=1 THEN 'preview-bytes-verified' ELSE status END,runner_id=CASE WHEN ?=1 THEN NULL ELSE runner_id END,
       lease_until_ms=CASE WHEN ?=1 THEN 0 ELSE lease_until_ms END,fence=CASE WHEN ?=1 THEN fence+1 ELSE fence END
       WHERE ${KEY} AND ${CURRENT} AND ${ACTIVE} AND json_array_length(checkpoints_json)=? RETURNING digest`,
@@ -184,7 +184,7 @@ export class VerifiedPreviewStore {
       cancel:"status='cancelled',runner_id=NULL,lease_until_ms=0,fence=fence+1"};
     const where={pause:"status IN ('queued','running')",resume:"status='paused'",cancel:"status IN ('queued','running','paused','blocked')"};
     const accepted={pause:['paused'],resume:['queued','blocked'],cancel:['cancelled']};
-    const {changed,row}=await this.#change(x,`UPDATE ${TABLE} SET ${updates[mode]} WHERE ${KEY} AND ${CURRENT} AND ${where[mode]} RETURNING digest`,x.o,x.e,x.d);
+    const {changed,row}=await this.#change(x,`UPDATE ${TABLE} SET observed_ms=max(observed_ms,${NOW}),${updates[mode]} WHERE ${KEY} AND ${CURRENT} AND ${where[mode]} RETURNING digest`,x.o,x.e,x.d);
     if(!changed&&!accepted[mode].includes(row.status))throw Error('invalid_transition');return row;
   }
   pause(ctx,d){return this.#ownerTransition(ctx,d,'pause');}
