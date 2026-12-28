@@ -1,3 +1,4 @@
+import {checkedByteStream} from './verified-stream.mjs';
 // Private D1/R2 owner snapshot store. No public endpoint or credential export.
 import {verifiedSnapshotWeb,hashBytes} from './canonical-snapshot-contract.mjs';
 import {normalizeReadArtifact,readArtifacts,validateReadArtifactBytes} from './canonical-media-contract.mjs';
@@ -19,13 +20,14 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
  const root='canonical/private/v1/'+actor.ownerId+'/';
  function key(kind,h){if(!['snapshots','blobs','receipts'].includes(kind)||!H(h))fail('immutable-key');return root+kind+'/'+h}
  function artifactKey(digest,h){if(!H(digest)||!H(h))fail('immutable-qa-key');return root+'read-artifacts/'+digest+'/'+h}
- async function get(kind,h,n){let o=await bucket.get(key(kind,h));
+ async function locate(kind,h,n,max=512*1024*1024){let o=await bucket.get(key(kind,h));
   if(!o&&kind==='blobs'){
    const archived=await p(`SELECT a.bytes FROM kantent_canonical_archive_objects a JOIN kantent_canonical_imports i ON i.owner=a.owner AND i.plan_digest=a.plan_digest WHERE a.owner=? AND a.sha=? AND i.state IN ('verified','seeded') AND ${guard} LIMIT 1`,actor.ownerId,h,...scoped(actor,scope)).first();
    if(archived&&(n===undefined||n===archived.bytes))o=await bucket.get('archive/v1/objects/'+h.slice(0,2)+'/'+h);
   }
-  if(!o||o.size>MAX||n!==undefined&&o.size!==n)fail('missing-immutable-object');
-  const b=new Uint8Array(await o.arrayBuffer());if(await hashBytes(b)!==h)fail('immutable-object-mismatch');return b;}
+  if(!o||o.size>max||n!==undefined&&o.size!==n)fail('missing-immutable-object');
+  return o;}
+ async function get(kind,h,n){const o=await locate(kind,h,n,MAX);const b=new Uint8Array(await o.arrayBuffer());if(await hashBytes(b)!==h)fail('immutable-object-mismatch');return b;}
  async function put(kind,h,b){if(!(b instanceof Uint8Array)||b.length>MAX||await hashBytes(b)!==h)fail('immutable-object-input');
   await bucket.put(key(kind,h),b,{onlyIf:{etagDoesNotMatch:'*'}});await get(kind,h,b.length)}
  async function snapshot(h){const m=JSON.parse(dec.decode(await get('snapshots',h))),v=await verifiedSnapshotWeb(m);
@@ -67,6 +69,7 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
    if(row.state==='committed')return readReceipt(row,{digest,snapshotDigest:row.previous_digest});
    return{state:row.state,jobDigest:digest,snapshotDigest:row.previous_digest};},
   async status(j){job(j);const row=await p(`SELECT * FROM kantent_canonical_jobs WHERE owner=? AND digest=? AND epoch=? AND source_revision=? AND previous_digest=? AND ${guard}`,actor.ownerId,j.digest,actor.epoch,sourceRevision,j.snapshotDigest,...scoped(actor,scope)).first();if(!row||row.scope!==scope||row.initiating_grant!==actor.grantId||row.initiating_client!==actor.clientId||row.initiating_resource!==actor.resource)return null;return row.state==='committed'?await readReceipt(row,j):{state:row.state,jobDigest:j.digest,snapshotDigest:j.snapshotDigest,fence:row.fence};},
+  async openBlob(owner,h,n){if(owner!==actor.ownerId||!await auth()||!Number.isSafeInteger(n)||n<0||n>512*1024*1024)fail('blob-stream-denied');const o=await locate('blobs',h,n);return checkedByteStream(o.body??new ReadableStream({start(c){c.close()}}),{bytes:n,sha256:h});},
   async readBlob(owner,h,n){if(owner!==actor.ownerId||!await auth())fail('blob-read-denied');return get('blobs',h,n)},
   // Actual controller uses this job/fence scoped writer. Reserve immutable
   // storage against aggregate incomplete-job budget before any R2 write.

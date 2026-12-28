@@ -48,7 +48,7 @@ test('actual Workerd D1/R2 + original MCP stdio: exact delegated CTA/hook ledger
  const local=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-policy-native-'));t.after(()=>fs.rm(local,{recursive:true,force:true}));
  const data=new Map();let handler;
  const container={running:false,start(){this.running=true;handler=createCurrentHandler({root:local,release:async()=>({sourceRevision:revision,root,runtime:{}})});},async destroy(){this.running=false;handler=null},async setInactivityTimeout(){},
-  getTcpPort(port){assert.equal(port,8080);return{fetch:(url,init)=>handler(new Request(url,init))}}};
+  getTcpPort(port){assert.equal(port,8080);return{fetch:(url,init)=>handler(new Request(url,{...init,...(init?.body?{duplex:'half'}:{})}))}}};
  const ctx={container,storage:{async get(k){return data.get(k)},async put(k,v){data.set(k,structuredClone(v))},async delete(k){data.delete(k)},async setAlarm(){},async transaction(fn){return fn(this)}}};
  const env={KANTENT_CURRENT_STAGE:'1',KANTENT_CURRENT_RELEASE_SHA256:revision,JOBS:db,ARTIFACTS:bucket,PRIVATE_PREVIEW_STAGE:{}};
  let c=new PrivateCurrentController(ctx,env);

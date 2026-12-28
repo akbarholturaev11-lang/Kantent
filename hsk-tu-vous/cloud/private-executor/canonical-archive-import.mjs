@@ -1,3 +1,4 @@
+import {verifyStream} from './verified-stream.mjs';
 // Operator-only private archive bootstrap. This module registers no MCP route.
 // Select one exact tree/revision; never flatten alternate branch paths or copy
 // archive bytes into duplicate R2 objects. Membership proves verified archive.
@@ -50,7 +51,7 @@ export async function planArchiveImport({bucket,ownerId,archiveSha,releaseRevisi
   if(r.tree!==selection.tree)continue;
   if(r.sourceRevision!==selection.sourceRevision||r.tier!=='A'||typeof r.path!=='string'||!H(r.sha256)||!Number.isSafeInteger(r.bytes)||r.bytes<0||!['unspecified',...localeSet].includes(r.locale)||r.gitBlobSha1!==undefined&&!G(r.gitBlobSha1))fail('archive-row');
   const p=selectedRecord(r,selection);if(!p){omitted++;continue}
-  if(seen.has(p)||r.bytes>MAX)fail('archive-selected-path');seen.add(p);entries.push({path:p,bytes:r.bytes,sha256:r.sha256});
+  if(seen.has(p)||r.bytes>512*1024*1024)fail('archive-selected-path');seen.add(p);entries.push({path:p,bytes:r.bytes,sha256:r.sha256});
  }
  const shared=entries.filter(e=>/^public\/(?:branding|cta|sfx)\//.test(e.path)).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
  if(await hashBytes(enc.encode(JSON.stringify(shared)))!==selection.sharedAssetsManifestSha256||!shared.some(e=>e.path==='public/branding/hsk-ai-logo-1024.png')||!shared.some(e=>e.path==='public/sfx/live/manifest.json'))fail('archive-shared-assets-proof');
@@ -88,7 +89,8 @@ export function createArchiveImporter({db,bucket,actor,sourceRevision}){
    if(i.state!=='verifying')return{state:i.state,cursor:i.cursor,objects:i.objects,planDigest:q.planDigest};
    for(let n=0;i.cursor<i.objects&&n<maxObjects;n++){
     const object=q.objects[i.cursor];
-    await exactObject(bucket,'archive/v1/objects/'+object.sha256.slice(0,2)+'/'+object.sha256,object.sha256,object.bytes);
+    const archived=await bucket.get('archive/v1/objects/'+object.sha256.slice(0,2)+'/'+object.sha256);if(!archived||archived.size!==object.bytes)fail('archive-object-missing');
+    await verifyStream(archived.body??new ReadableStream({start(c){c.close()}}),{bytes:object.bytes,sha256:object.sha256});
     // Insert and cursor advance both guarded in D1 transaction. Duplicate
     // bytes on retry reuse the same membership, never write archive copies.
     const a=await db.batch([

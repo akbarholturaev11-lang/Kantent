@@ -6,6 +6,7 @@ import os from 'node:os';
 import {spawn} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createReadStream} from 'node:fs';
+import {requireVerifiedCloudPreviewSource} from '../../scripts/git-freshness.mjs';
 import {verifiedSnapshot,materializeCurrentWorkspace,privateCurrentChildEnv} from './canonical-workspace.mjs';
 const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),sha=x=>createHash('sha256').update(x).digest('hex');
 const fail=x=>{throw Error(x)};
@@ -23,18 +24,19 @@ async function checkAuth(authorize,job,fence,deadlineMs){
  if(p?.verified!==true||p.ownerId!==job.ownerId||p.epoch!==job.epoch||p.sourceRevision!==job.sourceRevision||p.snapshotDigest!==job.snapshotDigest||p.jobDigest!==job.digest||p.fence!==fence||p.deadlineMs!==deadlineMs||!Array.isArray(p.scopes)||!p.scopes.includes('kantent.manage')||p.sourceVersionVerified!==true)fail('preview-owner-proof');
 }
 async function digestFile(p){const h=createHash('sha256');let bytes=0;for await(const b of createReadStream(p)){bytes+=b.length;h.update(b)}return{bytes,sha256:h.digest('hex')}}
-async function fixedRender({workspace,job,runtime,timeoutMs}){
+async function fixedRender({workspace,job,runtime,timeoutMs,gitSourceProof,releaseCommit}){
  // The pinned driver imports existing canonical render/voice/CTA functions.
  // No arbitrary command, user-provided output path, provider key or shell.
  const child=spawn(process.execPath,['scripts/cloud-current-preview.mjs',job.id,job.language,job.sourceRevision,job.snapshotDigest,job.digest,job.sharedAssetsManifestSha256],
-  {cwd:workspace,env:privateCurrentChildEnv(workspace,runtime),stdio:['ignore','ignore','ignore'],detached:process.platform==='linux'});
+  {cwd:workspace,env:privateCurrentChildEnv(workspace,runtime),stdio:gitSourceProof?['ignore','ignore','ignore','ipc']:['ignore','ignore','ignore'],detached:process.platform==='linux'});
  const stop=()=>{try{if(process.platform==='linux'&&child.pid)process.kill(-child.pid,'SIGKILL');else child.kill('SIGKILL')}catch{}};
  let timedOut=false;
+ if(gitSourceProof)child.once('message',m=>{if(m?.ready==='private-git-proof'&&child.connected)child.send({gitSourceProof,releaseCommit});else stop()});
  const timer=setTimeout(()=>{timedOut=true;stop()},timeoutMs);
  try{await new Promise((resolve,reject)=>{child.once('error',reject);child.once('close',code=>code===0&&!timedOut?resolve():reject(Error('current-preview-render-blocked')))})}
  finally{clearTimeout(timer);stop()}
 }
-export async function runCurrentPreviewTask({job,manifest,release,authorize,loadBlob,storeArtifact,fence,deadlineMs,scratch=os.tmpdir(),timeoutMs=240000}){
+export async function runCurrentPreviewTask({job,manifest,release,authorize,loadBlob,storeArtifact,fence,deadlineMs,gitSourceProof,scratch=os.tmpdir(),timeoutMs=240000}){
  const expected=currentPreviewJob({manifest,epoch:job?.epoch,id:job?.id,language:job?.language});
  if(JSON.stringify(expected)!==JSON.stringify(job)||release?.sourceRevision!==expected.sourceRevision||
    typeof release.root!=='string'||!path.isAbsolute(release.root)||typeof storeArtifact!=='function'||typeof loadBlob!=='function'||
@@ -45,7 +47,8 @@ export async function runCurrentPreviewTask({job,manifest,release,authorize,load
   await materializeCurrentWorkspace({workspace,sourceRoot:release.root,manifest:verifiedSnapshot(manifest).value,loadBlob});
   await checkAuth(authorize,job,fence,deadlineMs);
   const remaining=Math.min(timeoutMs,deadlineMs-Date.now());if(remaining<1000)fail('preview-deadline');
-  await fixedRender({workspace,job,runtime:release.runtime,timeoutMs:remaining});
+  if(gitSourceProof){if(typeof release.releaseCommit!=='string'||gitSourceProof.releaseCommit!==release.releaseCommit)fail('preview-attestation-release-commit');requireVerifiedCloudPreviewSource({expected:{mode:'private-preview',releaseCommit:release.releaseCommit,releaseDigest:job.sourceRevision,snapshotDigest:job.snapshotDigest},verifyGitHubSource:()=>gitSourceProof});}
+  await fixedRender({workspace,job,runtime:release.runtime,timeoutMs:remaining,gitSourceProof,releaseCommit:release.releaseCommit});
   const dir=path.join(workspace,'review','.cloud-current-preview',job.digest);
   const video=path.join(dir,'preview.mp4'),qaPath=path.join(dir,'qa.json');
   for(const p of [video,qaPath])if(await fs.realpath(p)!==p||!(await fs.lstat(p)).isFile())fail('preview-output-boundary');
