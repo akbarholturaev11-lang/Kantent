@@ -12,6 +12,7 @@ import { hasCurrentImportedVoice } from "./voice-import-state.mjs";
 import { lessonArtPreflight } from "./review-lesson-art.mjs";
 import { meaningVisualPreflight } from "./meaning-visual-preflight.mjs";
 import { liveEventPreflight } from "./live-event-render.mjs";
+import { scenarioPreflight } from "./studio/scenario.mjs";
 import { keepVerifiedCtas } from "./cta-voice-library.mjs";
 import {prepareCodexMotionKitTestBrief} from "./codex-motionkit-test.mjs";
 import {prepareCodexSoundKitTestBrief} from "./codex-soundkit-test.mjs";
@@ -202,6 +203,14 @@ const result = await prepareLanguagePackages(languages, async (language) => {
   if (!live.ready) {
     const error = new Error(`${live.stage}: ${live.missing.join("; ")}. ${live.nextAgentAction}`);
     error.stage = live.stage;
+    throw error;
+  }
+  // The cartoon is rehearsed on an estimated voice, so a scene that cannot be
+  // played stops before a voice take is spent (content/studio/README.md).
+  const scenario = scenarioPreflight(episode, language);
+  if (!hasImportedVoice && !scenario.ready) {
+    const error = new Error(`${scenario.stage}: ${scenario.missing.join("; ")}. ${scenario.nextAgentAction}`);
+    error.stage = scenario.stage;
     throw error;
   }
   if (!hasImportedVoice) runStage("generate-voice-gemini.mjs");

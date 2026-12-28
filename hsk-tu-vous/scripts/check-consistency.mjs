@@ -9,6 +9,8 @@ import { validatePlatformCtaConfig } from "./platform-cta.mjs";
 import { readLanguages, lessonSourceHash, ctaSourceHash } from "./language-context.mjs";
 import { validateSeriesCalendar, readSerialArcErrors } from "./series-plan.mjs";
 import { auditPlanningBuffer, inspectDraftReadiness, dateInTimezone } from "./self-improvement-check.mjs";
+import { readScenarioPolicy, validateScenarioWeeks } from "./studio/scenario.mjs";
+import { readTimelines } from "./studio/timelines.mjs";
 import { readPromoRules, reviewPromoPlan, reviewPromoVariants } from "./promo-plan.mjs";
 import {contentTypeOf,validateScheduledContent} from "./content-schedule.mjs";
 import { EXPERIMENTS_FILE, validateExperiments } from "./experiments.mjs";
@@ -175,6 +177,11 @@ export function validateConsistency(root = projectRoot) {
       applyPublicationMappings([],registry.records);
     } catch(error){errors.push('content/feedback/publications.json: '+error.message);}
   }
+  try {
+    const scenario = readScenarioPolicy(root);
+    if (scenario) validateScenarioWeeks(readJson(root, scenario.weeks, errors), scenario);
+    readTimelines(root);
+  } catch(error) { errors.push("content/studio scenario learning: " + error.message); }
   const calendar = readJson(root, "content/calendar.json", errors);
   if (calendar?.expertQueue) {
     const formats = readJson(root, "content/creative-formats.json", errors);

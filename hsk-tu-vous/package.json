@@ -43,6 +43,7 @@
     "content:publish": "node scripts/publication-batch.mjs",
     "mcp": "node scripts/mcp-server.mjs",
     "content:story": "node scripts/studio/story.mjs",
+    "content:scenario": "node scripts/scenario.mjs",
     "check:consistency": "node scripts/check-consistency.mjs",
     "content:buffer": "node scripts/self-improvement-check.mjs",
     "content:feedback": "node scripts/feedback-analyzer.mjs",

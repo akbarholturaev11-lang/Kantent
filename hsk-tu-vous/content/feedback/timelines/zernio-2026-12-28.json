@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "Zernio",
+    "endpoint": "analytics_get_post_timeline",
+    "collectedAt": "2026-12-28T19:50:32.000Z"
+  },
+  "posts": [
+    {
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "platformPostId": "17992260648088162",
+      "zernioPostId": "6afbc4294a8ecfab59d2fdd2",
+      "publishedAt": "2026-11-17T13:03:46.850Z",
+      "days": [
+        {
+          "date": "2026-11-19",
+          "views": 340,
+          "likes": 8,
+          "comments": 4,
+          "saves": 6,
+          "shares": 0
+        },
+        {
+          "date": "2026-11-20",
+          "views": 347,
+          "likes": 8,
+          "comments": 4,
+          "saves": 6,
+          "shares": 0
+        },
+        {
+          "date": "2026-11-21",
+          "views": 363,
+          "likes": 9,
+          "comments": 4,
+          "saves": 6,
+          "shares": 0
+        }
+      ]
+    },
+    {
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "platformPostId": "MAiXTVtGlbg",
+      "zernioPostId": "6afbc4ae86f07caca87ae669",
+      "publishedAt": "2026-11-17T13:00:00.000Z",
+      "days": [
+        {
+          "date": "2026-11-19",
+          "views": 136,
+          "likes": 2,
+          "comments": 0
+        },
+        {
+          "date": "2026-11-20",
+          "views": 136,
+          "likes": 2,
+          "comments": 0
+        },
+        {
+          "date": "2026-11-21",
+          "views": 136,
+          "likes": 2,
+          "comments": 0
+        }
+      ]
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "platformPostId": "18081360110734201",
+      "zernioPostId": "6afc246cd73ed4914daf08f2",
+      "publishedAt": "2026-11-18T13:04:50.000Z",
+      "days": [
+        {
+          "date": "2026-11-20",
+          "views": 410,
+          "likes": 12,
+          "comments": 0,
+          "saves": 9,
+          "shares": 1
+        },
+        {
+          "date": "2026-11-21",
+          "views": 439,
+          "likes": 15,
+          "comments": 0,
+          "saves": 10,
+          "shares": 1
+        },
+        {
+          "date": "2026-11-22",
+          "views": 477,
+          "likes": 16,
+          "comments": 0,
+          "saves": 10,
+          "shares": 1
+        }
+      ]
+    },
+    {
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "platformPostId": "lbplNF-gkEU",
+      "zernioPostId": "6afc24fe17fc71d17cf0fdb4",
+      "publishedAt": "2026-11-18T13:00:09.000Z",
+      "days": [
+        {
+          "date": "2026-11-20",
+          "views": 48,
+          "likes": 0,
+          "comments": 0
+        },
+        {
+          "date": "2026-11-21",
+          "views": 48,
+          "likes": 0,
+          "comments": 0
+        },
+        {
+          "date": "2026-11-22",
+          "views": 48,
+          "likes": 0,
+          "comments": 0
+        }
+      ]
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "platformPostId": "17923654119523867",
+      "zernioPostId": "6b040045a75d451889def446",
+      "publishedAt": "2026-11-25T13:02:17.000Z",
+      "days": [
+        {
+          "date": "2026-11-27",
+          "views": 780,
+          "likes": 21,
+          "comments": 1,
+          "saves": 9,
+          "shares": 4
+        },
+        {
+          "date": "2026-11-28",
+          "views": 790,
+          "likes": 21,
+          "comments": 1,
+          "saves": 9,
+          "shares": 4
+        },
+        {
+          "date": "2026-11-29",
+          "views": 806,
+          "likes": 21,
+          "comments": 1,
+          "saves": 9,
+          "shares": 4
+        }
+      ]
+    },
+    {
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "platformPostId": "sV_BJlPSI30",
+      "zernioPostId": "6b0400c10579980b78379745",
+      "publishedAt": "2026-11-25T13:00:23.000Z",
+      "days": [
+        {
+          "date": "2026-11-27",
+          "views": 286,
+          "likes": 3,
+          "comments": 0
+        },
+        {
+          "date": "2026-11-28",
+          "views": 286,
+          "likes": 3,
+          "comments": 0
+        },
+        {
+          "date": "2026-11-29",
+          "views": 286,
+          "likes": 3,
+          "comments": 0
+        }
+      ]
+    },
+    {
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "platformPostId": "2zYn1Bmoy-g",
+      "zernioPostId": "6b16ff06258646301bea15d6",
+      "publishedAt": "2026-12-12T13:00:00.000Z",
+      "days": [
+        {
+          "date": "2026-12-14",
+          "views": 1193,
+          "likes": 22,
+          "comments": 0
+        },
+        {
+          "date": "2026-12-15",
+          "views": 1208,
+          "likes": 22,
+          "comments": 0
+        },
+        {
+          "date": "2026-12-16",
+          "views": 1224,
+          "likes": 22,
+          "comments": 0
+        }
+      ]
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "platformPostId": "17918116503481317",
+      "zernioPostId": "6b17ed9a61c8d09c3f080f25",
+      "publishedAt": "2026-12-11T13:02:42.881Z",
+      "days": [
+        {
+          "date": "2026-12-13",
+          "views": 337,
+          "likes": 6,
+          "comments": 6,
+          "saves": 3,
+          "shares": 1
+        },
+        {
+          "date": "2026-12-15",
+          "views": 436,
+          "likes": 9,
+          "comments": 6,
+          "saves": 6,
+          "shares": 1
+        }
+      ]
+    }
+  ]
+}

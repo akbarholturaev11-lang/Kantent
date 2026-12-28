@@ -14,8 +14,11 @@ const plain = (t) =>
     .toLowerCase()
     .replace(/[ʻʼ’'`]/gu, "‘")
     .replace(/[^\p{L}\p{N}‘]/gu, "");
-const starts = (word, stems) => stems.some((s) => word.startsWith(plain(s)));
-function matches(words, table, language) {
+const starts = (word, stems) =>
+  stems.some((s) =>
+    s.startsWith("=") ? word === plain(s) : word.startsWith(plain(s)),
+  );
+export function matches(words, table, language) {
   return Object.entries(table)
     .map(([id, by]) => ({
       id,
@@ -79,8 +82,8 @@ export function draftStory({
   const kinds = matches(words, lexicon.props, language).slice(0, 5);
   const props = Object.fromEntries(kinds.map((k) => [k, { kind: k }]));
   const seen = {};
-  let subject = "panda",
-    shown = new Set();
+  let next = "panda";
+  const shown = new Set();
   const shots = clauses(words, {
     minFrames: policy.minEventFrames,
     maxHoldMs: policy.maxEventHoldMs - 100,
@@ -115,10 +118,13 @@ export function draftStory({
             target.every((t, j) => plain(words[k + j]?.text ?? "") === t),
           ).length;
       }
-      const lead = matches(group, lexicon.cast, language).find((c) =>
-        cast.includes(c),
-      );
-      if (lead) subject = lead;
+      // Whoever is named first in the clause does what it says, and the last
+      // one named speaks next.
+      const names = group
+        .flatMap((w) => matches([w], lexicon.cast, language))
+        .filter((c) => cast.includes(c));
+      const subject = names[0] ?? next;
+      next = names.at(-1) ?? next;
       const partner = cast.find((c) => c !== subject);
       const does = Object.fromEntries(cast.map((c) => [c, "listen"]));
       const chinese = group

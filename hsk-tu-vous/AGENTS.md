@@ -18,7 +18,7 @@ Before work, read `AI_RULES.md` (global guardrails), `PROJECT_MEMORY.md` (archit
 | **HSK AI News — ChatGPT scheduled, every 3 days** | its schedule | source-verified static photo news to the seven authorized feeds (`content/telegram-agent.json`) | video, Reels, Stories |
 | **GitHub Actions** | push/PR, or an owner dispatch | consistency and test CI; `video-review.yml` review renders; the Zernio publish workflows only on an owner dispatch with exact hashes | publishing on their own |
 
-**Producing agents — cartoon story (owner 2026-12-29).** From `visual-system.json#studioStage.effectiveFromDate` every lesson and serial part is drawn from its own staged story in each language. After the voice is verified, author it with `npm run content:story` and stop on `studio-story-required` until its checks pass. Procedure: [content/studio/README.md](content/studio/README.md#production-format-owner-approved-2026-12-29).
+**Producing agents — cartoon story (owner 2026-12-29).** From `visual-system.json#studioStage.effectiveFromDate` every lesson and serial part is drawn from its own staged story in each language. Write each script from `npm run content:scenario -- brief <date> <language>`. From 2027-01-11 the script and story pass `content:scenario -- check` before a voice is generated (`studio-scenario-required`). After the voice is verified, bind the story with `npm run content:story` and stop on `studio-story-required` until its checks pass. Procedure: [content/studio/README.md](content/studio/README.md#production-format-owner-approved-2026-12-29).
 
 **Producing agents — live-event scene gate.** Use the computed scenario checks and fix what the scene brief lists before voice or render. See `content/EDITING_SPEC.md#live-event-motion` item 12.
 
