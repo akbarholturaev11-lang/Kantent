@@ -59,7 +59,7 @@ for (const target of publicationIntent.platforms) {
 const scheduleErrors = validatePublicationSchedule(publicationIntent);
 if (scheduleErrors.length) throw new Error(scheduleErrors.join("; "));
 
-const { episode } = await getEpisode(id, { seed: false, requireEditorialReview:expertId });
+const { episode } = await getEpisode(id, { seed: false, requireEditorialReview:expertId, readOnly:process.argv[4]==='--private-final-preview' });
 if(episode.ctaReviewOnly===true)throw Error("Isolated Instagram CTA candidate cannot be approved for publication.");
 const expert=episode.kind==="expert";
 // Expert and (owner 2026-12-07) dated serial parts have one CTA-free video for
@@ -165,6 +165,15 @@ if (renderSource.sourceTreeClean === false)
   console.warn("Approving media rendered from " + renderSource.dirtyPathCount +
     " uncommitted project file(s) on top of " + String(renderSource.localHeadSha).slice(0, 12) +
     "; recorded in approval.json. Commit them to make this video reproducible from Git.");
+// Read-only native preview uses the same complete original validation above.
+// No approval.json, mutation, Zernio request, render or provider token.
+if(process.argv[4]==='--private-final-preview'){
+  const {finalPlatformPreview}=await import('./final-platform-preview.mjs');
+  const preview=await finalPlatformPreview({root:PROJECT_ROOT,id,language,folder,duplicateOnly,ctaFree,status,episode,platformPackages,intent:publicationIntent,
+   approvalFileName:(t,p)=>duplicateOnly?expertDuplicateApprovalFilename(p.contentVersionId,t.platform,t.accountId):safeId(ctaFree?p.contentVersionId+'-'+t.platform:p.ctaExperimentId)+'.json'});
+  process.stdout.write(JSON.stringify(preview)+'\n');
+  process.exitCode=0;
+}else{
 const approval = {
   episodeId: id,
   renderSourceRevision,
@@ -218,3 +227,5 @@ await writeJson(path.join(folder, "episode.json"), episode);
 console.log(
   "Zernio publication preview tasdig‘i yozildi. Bu buyruqning o‘zi post joylamaydi.",
 );
+
+}
