@@ -182,6 +182,12 @@ test('actual Worker OAuth manage opt-in with private stage binding only, no synt
  assert.ok(!(await client.listTools()).tools.some(x=>x.name==='preview.prepare'));
  assert.ok(!(await legacy.listTools()).tools.some(x=>x.name.startsWith('current.preview')));
  const current=await value(legacy,'current.capabilities');assert.equal(current.capabilities.length,38);assert.equal(current.capabilities.filter(x=>x.state==='requires-private-current-snapshot').length,26);
+ const legacyNames=(await legacy.listTools()).tools.map(t=>t.name),managedNames=(await client.listTools()).tools.map(t=>t.name);
+ assert.equal(managedNames.filter(n=>n==='recommend_skills').length,1);assert(legacyNames.includes('get_production_plan'));assert(!legacyNames.includes('update_production_plan'));assert(managedNames.includes('update_production_plan'));
+ for(const x of current.capabilities.filter(x=>x.state==='requires-private-current-snapshot'))assert(managedNames.includes(x.name),x.name);
+ assert.equal((await value(legacy,'get_production_plan',{date:'2026-12-28'})).reason,'private_current_snapshot_not_bootstrapped');
+ assert.equal((await value(legacy,'ai_control',{command:'Holat'})).reason,'private_current_snapshot_not_bootstrapped');
+ assert.equal((await legacy.callTool({name:'ai_control',arguments:{command:'UZ ishlarini to‘xtat'}})).isError,true);
  const noCurrent=await value(legacy,'current.execute',{name:'get_production_plan',args:{date:'2026-12-28'},expectedSourceDigest:undefined});assert.equal(noCurrent.reason,'private_current_snapshot_not_bootstrapped');
  const forbidden=await legacy.callTool({name:'current.execute',arguments:{name:'update_production_plan',args:{date:'2026-12-28',title:'not-authorized'}}});assert.equal(forbidden.isError,true);
  assert.equal(current.capabilities.find(x=>x.name==='ai_control').effect,'dynamic');
