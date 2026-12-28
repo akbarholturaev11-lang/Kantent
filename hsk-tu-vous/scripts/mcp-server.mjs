@@ -12,6 +12,7 @@ import {inspectScene} from "./ai-scene.mjs";
 import {inspectPackage} from "./ai-media-audit.mjs";
 import {assertActive} from "./ai-operations.mjs";
 import { recommendSkills } from "./skill-router.mjs";
+import {skillInputShape} from "./skill-router-core.mjs";
 import { MOTION_KINDS } from "./motion-design-plan.mjs";
 import { graphicSceneSchema } from "./graphic-scene-schema.mjs";
 import { reviewPromoPlan, reviewPromoVariants } from "./promo-plan.mjs";
@@ -466,10 +467,7 @@ export const createServer = () => {
       title: "Recommend task-appropriate video and Instagram editorial skills",
       description:
         "Call before a video creation/edit/render task or explicit Instagram hook, post-caption or competitor-research task. Uses content/SKILLS.md to choose scoped skills and preserve the Remotion/HyperFrames boundary. Returns recommendations only; never runs, installs, publishes or changes a canonical CTA.",
-      inputSchema: z.object({
-        task: z.string().min(3).max(2000),
-        existingEngine: z.enum(["unknown", "remotion", "hyperframes"]).optional(),
-      }),
+      inputSchema: z.object(skillInputShape(z)),
     },
     async ({ task, existingEngine }) =>
       withToolErrors(async () => recommendSkills(task, { existingEngine })),

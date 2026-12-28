@@ -1,3 +1,4 @@
+import {registerCanonicalReads} from './canonical-reads.mjs';
 import { OAuthProvider, OAuthError, GrantType, insufficientScope } from '@cloudflare/workers-oauth-provider';
 import { McpServer } from '@modelcontextprotocol/server';
 import { createMcpHandler } from 'agents/mcp/server';
@@ -75,6 +76,7 @@ function server(env,ctx,deadline){
  mcp.registerTool('jobs.get',{description:'Read a review intent',inputSchema:z.strictObject({digest:hash})},guarded(READ,async({digest})=>{const row=await guardedJobRead(env.JOBS,{owner:OWNER,resource:RESOURCE,grant:p.grant,client:a.clientId,expiry:a.expiresAt*1000,deadline,scope:READ},digest);if(!row)throw Error('not_found');return publicRow(row)}));
  if(a.scope.includes(PREPARE))mcp.registerTool('jobs.prepare',{description:'Record review-only intent, no execution or publication',inputSchema:z.strictObject({request:requestSchema})},guarded(PREPARE,async({request})=>prepare(env,p,a,request,deadline)));
  registerLifecyclePilot(mcp,env,ctx,deadline);
+ registerCanonicalReads(mcp,fn=>guarded(READ,fn));
  return mcp;
 }
 const apiHandler={async fetch(req,env,ctx){
