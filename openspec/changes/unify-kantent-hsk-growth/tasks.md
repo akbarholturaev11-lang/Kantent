@@ -6,6 +6,8 @@
 
 **Ketma-ketlik.** Avval 1–2, so‘ng 3–4 va 5. 6 va 7 alohida ishlaydi. 8 mahsulotlar natijalaridan foydalanadi. 9 da bulut zarurati baholanadi. Faqat dalili yetarli bandlar yopiladi.
 
+**28-dekabr holati.** Qolgan 17 banddan 9 tasi yopildi: jami 46/54. [Kantent #130](https://github.com/akbarholturaev11-lang/Kantent/pull/130), [SHOP #29](https://github.com/akbarholturaev11-lang/HSK-AI-SHOP/pull/29) va [HSK AI #543](https://github.com/akbarholturaev11-lang/HSK-AI-Bot/pull/543) alohida draft PR. SHOP `8cc0a1653be7` da backend 834, shared 32, frontend 300 va ssenariy 2 test o‘tdi. HSK AI `14bb0cf1ee48` da tekshirilgan kampaniya testi amaldagi PostgreSQL CI ro‘yxatiga qo‘shildi. Kantent `9c01279c` da 7 ta CI o‘tdi, pullik Gemini ko‘rigi ishga tushmadi. Akkauntni qayta ulash, inson ko‘rigi, haqiqiy client kirishi, aniq savol, muddatli tajriba va sababiy biznes dalili bilan bog‘liq 8 band ochiq. Merge, deploy yoki yangi nashr amalga oshirilmadi.
+
 ## 1. Holatni qayta tekshirish
 
 **Kantent · P0 · [AI boshqaruvi](specs/ai-control/spec.md) va [nashr talablari](specs/publication-reliability/spec.md) · [E1–E2](evidence.md)**
