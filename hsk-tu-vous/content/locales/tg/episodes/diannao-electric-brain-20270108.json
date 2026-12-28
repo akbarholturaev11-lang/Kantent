@@ -51,6 +51,16 @@
               "pinyin": "nǎo"
             }
           ]
+        },
+        {
+          "hanzi": "电",
+          "pinyin": "diàn",
+          "meaning": "барқ"
+        },
+        {
+          "hanzi": "脑",
+          "pinyin": "nǎo",
+          "meaning": "мағз"
         }
       ],
       "captionStyleId": "highlight",
@@ -98,6 +108,16 @@
       "narration": "Бо донистани як иероглифи 电 се калимаро мефаҳмӣ: 电脑 — «компютер», 电话 — «телефон» («сухан») ва 电影 — «кино» («соя»)!",
       "screenCaption": "电脑 · 电话 · 电影",
       "cards": [
+        {
+          "hanzi": "电",
+          "pinyin": "diàn",
+          "meaning": "барқ"
+        },
+        {
+          "hanzi": "电脑",
+          "pinyin": "diànnǎo",
+          "meaning": "компютер"
+        },
         {
           "hanzi": "电话",
           "pinyin": "diànhuà",
@@ -272,7 +292,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "diannao-electric-brain-20270108",
-    "sourceHash": "b0ff1bc567f3a294f9c8e7674140b6510160e75caa930fb3e2878e61a98cb69a",
+    "sourceHash": "f3550dfa7bba8a92713c41a4c9d5c42df3cf57ad3976c656e7d70723a1365e7a",
     "authoredOn": "2026-12-27",
     "status": "draft"
   }

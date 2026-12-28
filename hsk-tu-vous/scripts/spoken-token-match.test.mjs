@@ -265,4 +265,58 @@ test("Uzbek Whisper alignment handles c->ch orthography, merged Hanzi phrases, a
   assert.equal(tg("Эппл", "Apple"), true);
   assert.equal(tg("Телеграм", "Telegram"), true);
   assert.equal(tg("Гугл", "Apple"), false);
+  // Real 2026-12-27 takes: Uzbek final -uv lenition (tekshiruv -> tek + shiru)
+  // and Mandarin homorganic u+wu vowel hiatus (服务员 fúwùyuán -> Fu+yuan / 服+员).
+  assert.equal(uz("tekshiruv", "tekshiru"), true);
+  assert.equal(uz("tekshiruv", "kitob"), false);
+});
+
+test("Mandarin homorganic u+wu hiatus (服务 fúwù -> Fu/服) aligns without accepting unrelated words", async () => {
+  const { selectExactBlocks } = await import("./gemini-word-recovery.mjs");
+  const readings = buildHanziReadings([
+    { hanzi: "服务员", pinyin: "fúwùyuán" },
+    { hanzi: "买单", pinyin: "mǎidān" },
+  ]);
+  const uz = createSpokenMatcher({ locale: "uz-UZ", readings });
+  const tg = createSpokenMatcher({ locale: "tg-TJ", readings });
+  const expected = [{ text: "服" }, { text: "务" }, { text: "员" }, { text: "买" }, { text: "单" }];
+  // UZ Whisper: Fu + yuan + maydan
+  const uzBlocks = [
+    { text: "Fu", tokens: ["Fu"], startMs: 13220, endMs: 13400 },
+    { text: "yuan", tokens: ["yuan"], startMs: 13460, endMs: 13800 },
+    { text: "买", tokens: ["买"], startMs: 13840, endMs: 14100 },
+    { text: "单", tokens: ["单"], startMs: 14100, endMs: 14520 },
+  ];
+  const uzMatched = selectExactBlocks(expected, uzBlocks, uz);
+  assert.equal(uzMatched.reduce((s, m) => s + (m.to - m.from), 0), 5);
+  // TG Gemini: 服 + 员 + 买 + 单
+  const tgAligned = alignSpokenTokens(
+    expected,
+    [
+      { text: "服", startMs: 27442, endMs: 27742 },
+      { text: "员", startMs: 27742, endMs: 28042 },
+      { text: "买", startMs: 28342, endMs: 28542 },
+      { text: "单", startMs: 28542, endMs: 28842 },
+    ],
+    tg,
+  );
+  assert.equal(tgAligned.failedAt, undefined);
+  assert.equal(tgAligned.aligned.length, 5);
+  assert.equal(tgAligned.aligned[0].sharedBy, 2);
+  // Exact 1:1 still wins when 务 IS heard separately
+  const exactAligned = alignSpokenTokens(
+    expected,
+    [
+      { text: "服", startMs: 100, endMs: 200 },
+      { text: "务", startMs: 200, endMs: 300 },
+      { text: "员", startMs: 300, endMs: 400 },
+      { text: "买", startMs: 400, endMs: 500 },
+      { text: "单", startMs: 500, endMs: 600 },
+    ],
+    tg,
+  );
+  assert.equal(exactAligned.aligned[0].sharedBy, undefined);
+  // Unrelated tokens or non-wu second character must still fail closed
+  assert.notEqual(alignSpokenTokens([{ text: "买" }, { text: "单" }], [{ text: "mai", startMs: 0, endMs: 300 }], uz).failedAt, undefined);
+  assert.notEqual(alignSpokenTokens([{ text: "服" }, { text: "务" }], [{ text: "ma", startMs: 0, endMs: 300 }], uz).failedAt, undefined);
 });

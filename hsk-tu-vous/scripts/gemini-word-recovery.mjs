@@ -146,8 +146,12 @@ export function selectExactBlocks(expected, blocks, match = (wanted, heard) => w
                 const opts = [...match.readings.get(ch)].flatMap((s) => [...pinyinCyrillicCandidates(s)]);
                 cyrCombos = cyrCombos.flatMap((p) => opts.map((o) => p + o));
               }
+              const coalescedWu = !isGloss && hanziSpan.length === 2 &&
+                [...match.readings.get(hanziSpan[0])].some((s) => s.endsWith("u")) &&
+                match.readings.get(hanziSpan[1]).has("wu") &&
+                match(hanziSpan[0], heard);
               const singleHit = (hanziSpan.length === 1 && match(hanziSpan[0], heard)) ||
-                (isGloss && match(last, heard)) || cyrCombos.includes(phoneticFold(heard));
+                (isGloss && match(last, heard)) || cyrCombos.includes(phoneticFold(heard)) || coalescedWu;
               if (singleHit) set(i + 1, j + expectedCount, score + expectedCount - 0.002, { i, j, matched: true, count: 1, sequenceWidth: expectedCount });
             }
             if (isGloss && hanziSpan.length === 2 && i + 1 <= m && (blocks[i].tokens ?? []).length === 2 &&

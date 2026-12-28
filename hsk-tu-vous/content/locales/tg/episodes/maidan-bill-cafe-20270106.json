@@ -138,7 +138,7 @@
         {
           "id": "answer-1",
           "kind": "choice",
-          "cueText": "买单",
+          "cueText": "калимаи кӯтоҳ мепурсанд: 买单",
           "explains": "Фаҳмондани калимаи 买单.",
           "visual": {
             "title": "Калимаи ҳисоб",
@@ -276,7 +276,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "maidan-bill-cafe-20270106",
-    "sourceHash": "267b4ac40b6dd55a81816b0e9f23dc3e8ea1b8ae149e29d09fa4956f8ab98709",
+    "sourceHash": "f516bcebb0b03ad957e3c1d0f5bac6585ec0d88037eab2d7b0003d663b9ad1e5",
     "authoredOn": "2026-12-27",
     "status": "draft"
   }

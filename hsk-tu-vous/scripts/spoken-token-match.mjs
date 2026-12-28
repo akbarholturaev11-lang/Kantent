@@ -70,7 +70,7 @@ function uzbekVoicedSkeleton(word) {
     .replace(/(?<=[ao])u(?=[ao])/gu, "v")
     .replace(/^bolm/u, "bom")
     .replace(/nl/gu, "l")
-    .replace(/([ou])v(?=[bcdfghjklmnpqrstvwxz])/gu, "$1")
+    .replace(/([ou])v(?=[bcdfghjklmnpqrstvwxz]|$)/gu, "$1")
     .replace(/m(?=[kgq])/gu, "n")
     .replace(/zs/gu, "s");
   return (folded.length >= 4 ? folded.replace(/z$/u, "s") : folded)
@@ -430,6 +430,24 @@ export function alignSpokenTokens(expected, recognized, match, { maxMergeParts =
         }
       }
       if (glossMatched) continue;
+    }
+    // Mandarin homorganic vowel hiatus (e.g. 服务 fú+wù -> "Fu"/"服"):
+    // before taking a greedy 1:1 match on the first Hanzi, check if the next
+    // expected Hanzi has verified reading "wu" and the next recognized token
+    // does NOT already match it. Exact 1:1 always wins when "wu" is heard.
+    if (match.readings && index + 1 < expected.length && cursor < recognized.length) {
+      const nextWanted = expected[index + 1].text;
+      if (/^\p{Script=Han}$/u.test(wanted) && /^\p{Script=Han}$/u.test(nextWanted) &&
+          match.readings.has(wanted) && match.readings.get(nextWanted)?.has("wu") &&
+          [...match.readings.get(wanted)].some((s) => s.endsWith("u")) &&
+          match(wanted, recognized[cursor].text) &&
+          !(cursor + 1 < recognized.length && match(nextWanted, recognized[cursor + 1].text))) {
+        const shared = { ...recognized[cursor], sharedBy: 2 };
+        aligned.push(shared, shared);
+        cursor += 1;
+        index += 1;
+        continue;
+      }
     }
     if (cursor < recognized.length && match(wanted, recognized[cursor].text)) {
       aligned.push(recognized[cursor]);

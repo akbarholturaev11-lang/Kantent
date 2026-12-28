@@ -138,7 +138,7 @@
         {
           "id": "answer-1",
           "kind": "choice",
-          "cueText": "买单",
+          "cueText": "коротким словом: 买单",
           "explains": "Объяснить слово 买单 — счёт.",
           "visual": {
             "title": "Слово для счёта",
