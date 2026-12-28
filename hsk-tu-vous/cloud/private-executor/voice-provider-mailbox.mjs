@@ -61,13 +61,27 @@ export function createPrivateVoiceMailbox({workspace,context,child,verifySourceP
    const raw=await fs.readFile(file),parsed=parseCanonicalVoiceRequest(request.method,raw);
    if(!eq(parsed,request))fail('voice-mailbox-request-mismatch');
    if(def.kind==='tts'&&(!plan.allowedTtsTextHashes.includes(request.textSha256)||plan.model!==request.model||plan.voice!==request.voice||plan.speed!==request.speed))fail('voice-mailbox-canonical-chunk');
-   if(def.kind==='stt'&&context.take.locale!=='tg-TJ')fail('voice-mailbox-remote-stt-policy');
-   pending={m,step,request,file};
+   let clipProof;
+   if(def.kind==='stt'){
+    if(context.take.locale!=='tg-TJ')fail('voice-mailbox-remote-stt-policy');
+    const ap=m.value?.clip?.audioPath,pp=m.value?.clip?.parentWav,base=typeof pp==='string'?path.posix.dirname(pp):'';
+    const id=context.take.episodeId;
+    const roots=['review/'+id+'/tg/gemini-production/','review/promos/'+id+'/tg/gemini-production/'];
+    if(typeof ap!=='string'||typeof pp!=='string'||!roots.some(r=>base.startsWith(r)&&/^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z$/.test(base.slice(r.length)))||
+     pp!==base+'/voice.wav'||!ap.startsWith(base+'/')||[ap,pp].some(x=>x.split('/').some(y=>!y||y==='.'||y==='..'))||!/[.](?:wav|mp3)$/.test(ap))fail('voice-mailbox-clip-path');
+    const exact=async p=>{const f=path.join(workspace,p);if(await fs.realpath(f)!==f||!(await fs.lstat(f)).isFile())fail('voice-mailbox-clip-path');return hashFile(f)};
+    const parent=await exact(pp),audio=await exact(ap),metaPath=path.join(workspace,base,'metadata.json');
+    if(await fs.realpath(metaPath)!==metaPath||!(await fs.lstat(metaPath)).isFile())fail('voice-mailbox-clip-path');
+    const metadata=JSON.parse(await fs.readFile(metaPath,'utf8'));
+    if(metadata.episodeId!==id||metadata.wavSha256!==parent.sha256||metadata.production!==true||audio.sha256!==request.audioSha256||audio.bytes!==request.audioBytes)fail('voice-mailbox-clip-hash');
+    clipProof={verified:true,parentTakeSha256:parent.sha256,audioSha256:audio.sha256,audioBytes:audio.bytes,language:request.language,bodySha256:request.bodySha256};
+   }
+   pending={m,step,request,file,clipProof};
   }catch{reply(m,null,true)}finally{locked=false}
  }
  child.on('message',m=>{void message(m)});
  return{
-  next(){if(!active()||!pending)return null;return{jobDigest:context.jobDigest,fence:context.fence,take:context.take,step:pending.step,request:pending.request,planDigest:plan.planDigest}},
+  next(){if(!active()||!pending)return null;return{jobDigest:context.jobDigest,fence:context.fence,take:context.take,step:pending.step,request:pending.request,planDigest:plan.planDigest,canonicalPlan:plan,...(pending.clipProof?{clipProof:pending.clipProof}:{})}},
   async openRequest(stepDigest){
    if(!active()||pending?.step.stepDigest!==stepDigest)fail('voice-mailbox-step-missing');
    const h=await hashFile(pending.file);if(h.sha256!==pending.request.bodySha256||h.bytes!==pending.request.bytes)fail('voice-mailbox-body-integrity');

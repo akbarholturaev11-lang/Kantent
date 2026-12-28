@@ -1125,7 +1125,7 @@ async function transcribeSavedAudio(filePath, languageCodes, displayName, { stag
       assertActive(PROJECT_ROOT,activeLanguage());
       return (await transcribeOpenRouter({
         apiKey: openRouterKeyFor(config), model: config.transcribeModel, audioPath: filePath,
-        ...(PRIVATE_VOICE?{fetchImpl:PRIVATE_VOICE.fetch}:{}),
+        ...(PRIVATE_VOICE?{fetchImpl:(url,options)=>PRIVATE_VOICE.fetch(url,options,{audioPath:filePath,parentWav:wavPath})}:{}),
         language: openRouterHint,
         onUsage: report=>recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:"stt",provider:"openrouter",...report}),
       })).wordAnnotations;
@@ -2671,7 +2671,7 @@ try {
           assertActive(PROJECT_ROOT,activeLanguage());
           const openRouterStt = () => transcribeOpenRouter({
             apiKey: openRouterKeyFor(config),
-            ...(PRIVATE_VOICE?{fetchImpl:PRIVATE_VOICE.fetch}:{}),
+            ...(PRIVATE_VOICE?{fetchImpl:(url,options)=>PRIVATE_VOICE.fetch(url,options,{audioPath:transcriptionAudioPath,parentWav:wavPath})}:{}),
             model: config.transcribeModel,
             audioPath: transcriptionAudioPath,
             language: openRouterLanguage(transcriptionLanguages[0]),

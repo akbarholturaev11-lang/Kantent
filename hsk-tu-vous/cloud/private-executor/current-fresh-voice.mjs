@@ -103,21 +103,23 @@ export async function launchCurrentFreshVoice({workspace,job,manifest,releaseCom
   const profile=await lib.requireApprovedVoiceProfile(id),profilePath=path.relative(workspace,lang.languageSettings().voiceProfilePath),profileRef=entries.get(profilePath);
   if(!profileRef||profileRef.deleted||!dataPath(profilePath))fail('fresh-voice-profile-material');const verified=await digestFile(path.join(workspace,profilePath));if(verified.sha256!==profileRef.sha256||verified.bytes!==profileRef.bytes)fail('fresh-voice-profile-hash');
   if((profile.transport??'openrouter')!=='openrouter')fail('fresh-voice-existing-direct-route-blocked');
+  let whisperProof=null;
   if(['ru-RU','uz-UZ'].includes(profile.locale)){
    if(!stt.isWhisperSttAvailable(env)||typeof verifyLocalWhisperRuntime!=='function')fail('fresh-voice-local-whisper-required');
    const w=await verifyLocalWhisperRuntime({locale:profile.locale,releaseDigest:snap.value.sourceRevision});
-   if(w?.verified!==true||w.locale!==profile.locale||w.releaseDigest!==snap.value.sourceRevision||!H(w.binSha256)||!H(w.modelSha256)||w.actualModelLoadVerified!==true)fail('fresh-voice-local-whisper-unverified');
+   if(w?.verified!==true||w.locale!==profile.locale||w.releaseDigest!==snap.value.sourceRevision||!H(w.binSha256)||!H(w.modelSha256)||w.actualModelLoadVerified!==true)fail('fresh-voice-local-whisper-unverified');whisperProof=w;
   }
   // Original dated handler materializes its working copy; source and plan are
   // exact, and all output remains in private scratch until authoritative CAS.
-  const {episode}=await lib.getRunEpisodeByDate(args.date);
+  const existing=entries.get(review+'/episode.json');
+  const {episode}=existing&&!existing.deleted?await lib.getEpisode(id,{seed:false}):await lib.getPlannedEpisode(args.date);
   if(episode.voiceProvider!==profile.provider)fail('fresh-voice-profile-mismatch');
   const imported=await mod(workspace,'scripts/voice-import-state.mjs');
   if(await imported.hasCurrentImportedVoice(episode,profile,{projectRoot:workspace}))fail('fresh-voice-existing-import-use-reuse-lane');
   const take=canonicalVoiceTake({ownerId:job.ownerId,episodeId:id,locale:profile.locale,profileDigest:canonicalVoiceProfileDigest(profile),narrationHash:lib.narrationHash(episode),transport:'openrouter'});
   const evidence=await deriveFreshVoiceEvidence({workspace,manifest:snap.value,episode,profile,review,verifyCacheCompleteness});
   if(episode.audioSrc&&episode.audioSha256&&!evidence.resumeFolder)fail('voice-old-take-needs-reconciliation-do-not-buy');
-  return{id,review,profile,profilePath,episode,take,evidence};
+  return{id,review,profile,profilePath,episode,take,evidence,whisperProof};
  });
  const context={jobDigest:job.digest,snapshotDigest:snap.digest,releaseDigest:snap.value.sourceRevision,releaseCommit,fence,deadlineMs,take:info.take};
  await auth();
@@ -142,5 +144,5 @@ export async function launchCurrentFreshVoice({workspace,job,manifest,releaseCom
   };
   child.once('error',()=>{void finish(1)});child.once('exit',code=>{void finish(code)});
  });
- return{context,mailbox,completion,stop,info:{episodeId:info.id,cacheProof:info.evidence.cacheProof,priorTakeProof:info.evidence.priorTakeProof}};
+ return{context,mailbox,completion,stop,info:{episodeId:info.id,cacheProof:info.evidence.cacheProof,priorTakeProof:info.evidence.priorTakeProof,whisperProof:info.whisperProof}};
 }

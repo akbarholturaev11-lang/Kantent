@@ -1,3 +1,5 @@
+import {CURRENT_VOICE_NAMES,isCurrentVoice,validateCurrentVoiceArgs} from "./current-voice-operation-contract.mjs";
+import {executeCurrentVoiceOperation} from "./current-voice-operation.mjs";
 import {executeCurrentZernioReadback,validateCurrentZernioArgs} from '../integrations/current-zernio-readback.mjs';
 import {preparationScope} from './canonical-preparation-scope.mjs';
 import {isPrivatePreparation} from '../../scripts/cloud-preparation-names.mjs';
@@ -20,7 +22,7 @@ import {isOwnerPolicy,ownerPolicyLedger,validateOwnerPolicyArgs,verifyOwnerPolic
 const HASH=/^[a-f0-9]{64}$/;
 const ID=/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$/;
 const allowedReads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment',...MEDIA_READS]);
-const draftWrites=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction','record_zernio_publication','render_video_package','prepare_expert_video','prepare_video_for_date','prepare_today_video']);
+const draftWrites=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction','record_zernio_publication','render_video_package','prepare_expert_video','prepare_video_for_date','prepare_today_video',...CURRENT_VOICE_NAMES]);
 const MAX_BYTES=512*1024*1024;
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
 const sha=x=>createHash('sha256').update(x).digest('hex');
@@ -198,13 +200,14 @@ async function assertProof(authorize,query,scope){
 }
 // Called ONLY by a private authenticated supervisor with a server-loaded job and immutable snapshot.
 // loadBlob & authorize are trusted adapters; this is not a public API and never accepts owner identity from tool args.
-export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevision,authorize,loadBlob,runtime={},scratch=os.tmpdir(),storeBlob,storeStream,releaseCommit,gitSourceProof,deadlineMs,zernioReadback,fence}){
+export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevision,authorize,loadBlob,runtime={},scratch=os.tmpdir(),storeBlob,storeStream,releaseCommit,gitSourceProof,deadlineMs,zernioReadback,fence,voiceRuntime,onFreshVoice,verifyLocalWhisperRuntime}){
  const snap=verifiedSnapshot(manifest);
  if(!plain(job)||job.ownerId!==manifest.ownerId||!id(job.ownerId)||job.snapshotDigest!==snap.digest||sourceRevision!==manifest.sourceRevision||
    !hex(sourceRevision)||!Number.isSafeInteger(job.epoch)||job.epoch<0||!plain(job.args))fail('job-source-mismatch');
  const cap=CAPABILITIES.find(x=>x.name===job.name&&x.canonical);
  if(!cap||!allowedReads.has(job.name)&&!draftWrites.has(job.name))return{state:'blocked',reason:'canonical-policy-or-runtime-not-wired'};
  if(isOwnerPolicy(job.name))validateOwnerPolicyArgs(job.name,job.args);
+ if(isCurrentVoice(job.name))validateCurrentVoiceArgs(job.name,job.args);
  const toolDigest=await lifecycleDigest({name:job.name,ownerId:job.ownerId,payload:job.args});
  const jobDigest=sha(JSON.stringify({toolDigest,snapshotDigest:snap.digest,sourceRevision,epoch:job.epoch}));
  if(job.digest!==jobDigest)fail('job-digest-mismatch');
@@ -221,17 +224,21 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
  const workspace=await fs.mkdtemp(path.join(scratch,'kantent-current-'));
  try{
   await materializeCurrentWorkspace({workspace,sourceRoot,manifest:snap.value,loadBlob});
-  const policy=isOwnerPolicy(job.name),zernio=job.name==='record_zernio_publication';
+  const policy=isOwnerPolicy(job.name),zernio=job.name==='record_zernio_publication',voice=isCurrentVoice(job.name);
   if(zernio)validateCurrentZernioArgs(job.args);
   const ledger=policy?ownerPolicyLedger(job.name,job.args):null;
   if(policy&&!snap.value.entries.some(e=>e.path===ledger&&!e.deleted))fail('owner_policy_snapshot_unseeded');
   const policyBefore=policy?JSON.parse(await fs.readFile(path.join(workspace,ledger),'utf8')):null;
-  let canChange=cap.effect==='write'?(zernio?null:policy?p=>p===ledger:prep?await preparationScope(workspace,job):await draftScope(workspace,job)):null;
+  let canChange=cap.effect==='write'?(zernio||voice?null:policy?p=>p===ledger:prep?await preparationScope(workspace,job):await draftScope(workspace,job)):null;
   const media=await prepareMediaRead(workspace,snap.value,job);
   if(media?.blocked){await assertProof(authorize,query,scope);return{state:'verified',value:media.blocked,sourceDigest:snap.digest,jobDigest};}
   const before=await inventory(workspace);
   let value;
-  if(zernio){
+  if(voice){
+   const out=await executeCurrentVoiceOperation({workspace,job,manifest:snap.value,sourceRevision,releaseCommit,gitSourceProof,authorize,runtime,fence,deadlineMs,voiceRuntime,onFreshVoice,verifyLocalWhisperRuntime,
+    callCanonical:({workspace,name,args})=>stdioCall({workspace,name,args,runtime,language:job.args.language,timeoutMs:Math.max(1,Math.min(45000,deadlineMs-Date.now()-1000))})});
+   value=cleanOutput(out.value,workspace);canChange=out.canChange;
+  }else if(zernio){
    if(!Number.isSafeInteger(fence)||fence<1||!Number.isSafeInteger(deadlineMs)||deadlineMs<=Date.now())fail('private-zernio-context');
    const guard=async identity=>{
     if(identity.scope!==scope||identity.ownerId!==query.ownerId||identity.jobDigest!==query.jobDigest||identity.epoch!==query.epoch||identity.fence!==fence||
@@ -262,10 +269,10 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
    // Canonical edits create/replace per-episode review metadata and invalidate
    // disposable derived outputs; preserve old immutable objects and history.
    if(!dataPath(p)||!canChange(p,a,b)||policy&&!b)fail('unexpected-draft-effect');
-   if(b&&typeof storeBlob!=='function'&&!(prep&&typeof storeStream==='function'))fail('private-receipt-store-required');
+   if(b&&typeof storeBlob!=='function'&&!((prep||voice)&&typeof storeStream==='function'))fail('private-receipt-store-required');
    if(b){
     let receipt;
-    if(prep&&typeof storeStream==='function')receipt=await storeStream({ownerId:job.ownerId,sha256:b.sha256,bytes:b.bytes,stream:createReadStream(path.join(workspace,p))});
+    if((prep||voice)&&typeof storeStream==='function')receipt=await storeStream({ownerId:job.ownerId,sha256:b.sha256,bytes:b.bytes,stream:createReadStream(path.join(workspace,p))});
     else {const bytes=await fs.readFile(path.join(workspace,p));if(sha(bytes)!==b.sha256||bytes.length!==b.bytes)fail('delta-mismatch');receipt=await storeBlob({ownerId:job.ownerId,sha256:b.sha256,bytes});}
     if(!plain(receipt)||receipt.ownerId!==job.ownerId||receipt.sha256!==b.sha256||receipt.bytes!==b.bytes)fail('private-blob-receipt-invalid');
    }

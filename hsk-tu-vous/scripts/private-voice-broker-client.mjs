@@ -48,14 +48,23 @@ export function privateVoiceBrokerClient({workspace,env=process.env,ipc=process}
      !['continuous-pilot','continuous-with-cached-cta'].includes(plan.mode))fail('private-voice-plan');
    const r=await ask('canonical-plan',plan);if(r?.accepted!==true||!H(r.planDigest))fail('private-voice-plan-unverified');return r.planDigest;
   },
-  async fetch(url,options){
+  async fetch(url,options,clipPaths){
    const {request,raw}=canonicalVoiceRequestFromFetch(url,options),step=makeCanonicalVoiceStep({takeDigest:context.take.takeDigest,request});
    await fs.mkdir(folder,{mode:0o700,recursive:true});if(await fs.realpath(folder)!==folder)fail('private-voice-ipc-directory');
    const file=path.join(folder,step.stepDigest+'.request');
    await fs.writeFile(file,raw,{flag:'wx',mode:0o600}).catch(e=>{if(e.code!=='EEXIST')throw e});
    if(await fs.realpath(file)!==file)fail('private-voice-ipc-file');
    const d=await hashFile(file);if(d.sha256!==request.bodySha256||d.bytes!==request.bytes)fail('private-voice-ipc-request-mismatch');
-   const r=await ask('provider-step',{step,request});
+   let clip;
+   if(request.method==='openrouter-stt-v1'){
+    if(context.take.locale!=='tg-TJ'||!clipPaths?.audioPath||!clipPaths?.parentWav)fail('private-voice-stt-clip-required');
+    const ap=path.relative(workspace,clipPaths.audioPath),pp=path.relative(workspace,clipPaths.parentWav),parent=path.posix.dirname(pp);
+    if(!pp.startsWith('review/')||!pp.endsWith('/voice.wav')||!ap.startsWith(parent+'/')||[ap,pp].some(p=>p.includes('..')||path.isAbsolute(p)))fail('private-voice-stt-clip-path');
+    // Parent independently re-hashes these fixed internal paths from the
+    // original canonical saved take; they never become MCP or Worker paths.
+    clip={audioPath:ap,parentWav:pp};
+   }
+   const r=await ask('provider-step',{step,request,...(clip?{clip}:{})});
    if(r?.stepDigest!==step.stepDigest||!H(r.receiptSha256)||!H(r.responseSha256)||!Number.isSafeInteger(r.responseBytes)||r.responseBytes<1||r.responseBytes>VOICE_METHODS[request.method].responseMax||!validProviderResponseContentType(request.method,r.contentType))fail('private-voice-ipc-receipt');
    const result=path.join(folder,step.stepDigest+'.response');if(await fs.realpath(result)!==result)fail('private-voice-ipc-response-file');
    const h=await hashFile(result);if(h.sha256!==r.responseSha256||h.bytes!==r.responseBytes)fail('private-voice-ipc-response-integrity');
