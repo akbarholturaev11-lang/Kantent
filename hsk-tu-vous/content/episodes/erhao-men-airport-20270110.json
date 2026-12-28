@@ -71,6 +71,20 @@
             "choices": [
               "Налево",
               "Направо"
+            ],
+            "pinyinSegments": [
+              {
+                "hanzi": "二",
+                "pinyin": "èr"
+              },
+              {
+                "hanzi": "号",
+                "pinyin": "hào"
+              },
+              {
+                "hanzi": "门",
+                "pinyin": "mén"
+              }
             ]
           }
         },
@@ -87,6 +101,20 @@
             "choices": [
               "1",
               "2"
+            ],
+            "pinyinSegments": [
+              {
+                "hanzi": "二",
+                "pinyin": "èr"
+              },
+              {
+                "hanzi": "号",
+                "pinyin": "hào"
+              },
+              {
+                "hanzi": "门",
+                "pinyin": "mén"
+              }
             ]
           }
         }
@@ -140,7 +168,29 @@
               "一号门",
               "二号门"
             ],
-            "selected": "二号门"
+            "selected": "二号门",
+            "pinyinSegments": [
+              {
+                "hanzi": "二",
+                "pinyin": "èr"
+              },
+              {
+                "hanzi": "号",
+                "pinyin": "hào"
+              },
+              {
+                "hanzi": "门",
+                "pinyin": "mén"
+              },
+              {
+                "hanzi": "谢",
+                "pinyin": "xiè"
+              },
+              {
+                "hanzi": "谢",
+                "pinyin": "xie"
+              }
+            ]
           }
         },
         {
@@ -157,7 +207,21 @@
               "二号门",
               "三号门"
             ],
-            "selected": "二号门"
+            "selected": "二号门",
+            "pinyinSegments": [
+              {
+                "hanzi": "二",
+                "pinyin": "èr"
+              },
+              {
+                "hanzi": "号",
+                "pinyin": "hào"
+              },
+              {
+                "hanzi": "门",
+                "pinyin": "mén"
+              }
+            ]
           }
         }
       ]
@@ -225,7 +289,21 @@
               "Опоздал",
               "Успел"
             ],
-            "selected": "Успел"
+            "selected": "Успел",
+            "pinyinSegments": [
+              {
+                "hanzi": "二",
+                "pinyin": "èr"
+              },
+              {
+                "hanzi": "号",
+                "pinyin": "hào"
+              },
+              {
+                "hanzi": "门",
+                "pinyin": "mén"
+              }
+            ]
           }
         },
         {
@@ -241,6 +319,20 @@
             "choices": [
               "三号门",
               "二号门"
+            ],
+            "pinyinSegments": [
+              {
+                "hanzi": "三",
+                "pinyin": "sān"
+              },
+              {
+                "hanzi": "号",
+                "pinyin": "hào"
+              },
+              {
+                "hanzi": "门",
+                "pinyin": "mén"
+              }
             ]
           }
         }

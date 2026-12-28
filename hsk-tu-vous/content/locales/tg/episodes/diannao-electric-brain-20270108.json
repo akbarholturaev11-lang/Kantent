@@ -78,6 +78,16 @@
             "choices": [
               "电",
               "脑"
+            ],
+            "pinyinSegments": [
+              {
+                "hanzi": "电",
+                "pinyin": "diàn"
+              },
+              {
+                "hanzi": "脑",
+                "pinyin": "nǎo"
+              }
             ]
           }
         },
@@ -95,7 +105,17 @@
               "电",
               "脑"
             ],
-            "selected": "电"
+            "selected": "电",
+            "pinyinSegments": [
+              {
+                "hanzi": "电",
+                "pinyin": "diàn"
+              },
+              {
+                "hanzi": "脑",
+                "pinyin": "nǎo"
+              }
+            ]
           }
         }
       ]
@@ -165,7 +185,17 @@
               "电脑",
               "电话"
             ],
-            "selected": "电话"
+            "selected": "电话",
+            "pinyinSegments": [
+              {
+                "hanzi": "电",
+                "pinyin": "diàn"
+              },
+              {
+                "hanzi": "话",
+                "pinyin": "huà"
+              }
+            ]
           }
         },
         {
@@ -182,7 +212,17 @@
               "电话",
               "电影"
             ],
-            "selected": "电影"
+            "selected": "电影",
+            "pinyinSegments": [
+              {
+                "hanzi": "电",
+                "pinyin": "diàn"
+              },
+              {
+                "hanzi": "影",
+                "pinyin": "yǐng"
+              }
+            ]
           }
         }
       ]
@@ -226,6 +266,16 @@
             "choices": [
               "телефон",
               "кино"
+            ],
+            "pinyinSegments": [
+              {
+                "hanzi": "电",
+                "pinyin": "diàn"
+              },
+              {
+                "hanzi": "话",
+                "pinyin": "huà"
+              }
             ]
           }
         },
@@ -243,7 +293,17 @@
               "телефон",
               "кино"
             ],
-            "selected": "телефон"
+            "selected": "телефон",
+            "pinyinSegments": [
+              {
+                "hanzi": "电",
+                "pinyin": "diàn"
+              },
+              {
+                "hanzi": "话",
+                "pinyin": "huà"
+              }
+            ]
           }
         }
       ]
@@ -292,7 +352,7 @@
   "localization": {
     "language": "tg",
     "sourceEpisodeId": "diannao-electric-brain-20270108",
-    "sourceHash": "f3550dfa7bba8a92713c41a4c9d5c42df3cf57ad3976c656e7d70723a1365e7a",
+    "sourceHash": "b5a059445731c71be6bab94ebeb98e0e507d9ef9e07ad23214c40f94395233a7",
     "authoredOn": "2026-12-27",
     "status": "draft"
   }

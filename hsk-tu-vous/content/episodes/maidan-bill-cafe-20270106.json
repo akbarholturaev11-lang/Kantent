@@ -72,6 +72,20 @@
             "choices": [
               "给我钱",
               "买单"
+            ],
+            "pinyinSegments": [
+              {
+                "hanzi": "给",
+                "pinyin": "gěi"
+              },
+              {
+                "hanzi": "我",
+                "pinyin": "wǒ"
+              },
+              {
+                "hanzi": "钱",
+                "pinyin": "qián"
+              }
             ]
           }
         },
@@ -89,7 +103,21 @@
               "给我钱",
               "买单"
             ],
-            "selected": "给我钱"
+            "selected": "给我钱",
+            "pinyinSegments": [
+              {
+                "hanzi": "给",
+                "pinyin": "gěi"
+              },
+              {
+                "hanzi": "我",
+                "pinyin": "wǒ"
+              },
+              {
+                "hanzi": "钱",
+                "pinyin": "qián"
+              }
+            ]
           }
         }
       ]
@@ -149,7 +177,17 @@
               "给我钱",
               "买单"
             ],
-            "selected": "买单"
+            "selected": "买单",
+            "pinyinSegments": [
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "单",
+                "pinyin": "dān"
+              }
+            ]
           }
         },
         {
@@ -166,7 +204,29 @@
               "给我钱",
               "服务员，买单"
             ],
-            "selected": "服务员，买单"
+            "selected": "服务员，买单",
+            "pinyinSegments": [
+              {
+                "hanzi": "服",
+                "pinyin": "fú"
+              },
+              {
+                "hanzi": "务",
+                "pinyin": "wù"
+              },
+              {
+                "hanzi": "员",
+                "pinyin": "yuán"
+              },
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "单",
+                "pinyin": "dān"
+              }
+            ]
           }
         }
       ]
@@ -210,6 +270,28 @@
             "choices": [
               "给我钱",
               "服务员，买单"
+            ],
+            "pinyinSegments": [
+              {
+                "hanzi": "服",
+                "pinyin": "fú"
+              },
+              {
+                "hanzi": "务",
+                "pinyin": "wù"
+              },
+              {
+                "hanzi": "员",
+                "pinyin": "yuán"
+              },
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "单",
+                "pinyin": "dān"
+              }
             ]
           }
         },
@@ -227,7 +309,29 @@
               "给我钱",
               "服务员，买单"
             ],
-            "selected": "服务员，买单"
+            "selected": "服务员，买单",
+            "pinyinSegments": [
+              {
+                "hanzi": "服",
+                "pinyin": "fú"
+              },
+              {
+                "hanzi": "务",
+                "pinyin": "wù"
+              },
+              {
+                "hanzi": "员",
+                "pinyin": "yuán"
+              },
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "单",
+                "pinyin": "dān"
+              }
+            ]
           }
         }
       ]

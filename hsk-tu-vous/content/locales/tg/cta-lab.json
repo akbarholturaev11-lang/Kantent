@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": 221,
+  "revision": 223,
   "languageCode": "tg-TJ",
   "baselineFormatId": "benefit-profile-link-download",
   "offer": {
@@ -22302,6 +22302,160 @@
         "voiceProfileId": "tg-gemini-kore-v1",
         "voiceProvider": "gemini-api",
         "nonCtaContentHash": "3db4f1fff2465c905295d59876ec72d948f1b3cf2039892932fadc4c29a46922",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "maidan-bill-cafe-20270106-tg-unified-cta-v3",
+      "episodeId": "maidan-bill-cafe-20270106",
+      "date": "2027-01-06",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across TG platforms for 2027-01-06 real-life-conflict cafe bill lesson (服务员,买单).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-28T05:55:21.557Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "maidan-bill-cafe-20270106-tg-unified-cta-v2",
+      "copyHash": "f9b4f57bd7d46e5ff8d1aa3946decb8d57a123cd25fc0b7e7f7f1855c963850f",
+      "copySnapshot": {
+        "cta": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+            "headline": "HSK → ДАР КОММЕНТАРИЯ",
+            "screenCaption": "Дар комментария «HSK» навис",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментария",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылкаро",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Tajik CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментария» and the HSK AI app-download cue on «ссылкаро». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 20
+          }
+        ]
+      },
+      "placementHash": "c1fb5dd2d233a18a59e2c772d1e1b1c50d343ce84b14077fd306285996b3ab40",
+      "contextSnapshot": {
+        "level": "HSK 2",
+        "topic": "Чӣ тавр дар кафе ҳисоб пурсидан: 服务员，买单 (fúwùyuán, mǎidān)",
+        "hookFormatId": "scenario",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "1078305425ae5c302ac1bd06a202e04799f1356d3f50be18ea32eaa880ab9c68",
+        "motionDesign": true,
+        "motionDesignStyle": "explain-actions-v1"
+      },
+      "primaryMetric": "hsk-commenters-per-1000-views",
+      "evidenceStatus": "unmeasured"
+    },
+    {
+      "id": "diannao-electric-brain-20270108-tg-unified-cta-v3",
+      "episodeId": "diannao-electric-brain-20270108",
+      "date": "2027-01-08",
+      "formatId": "unified-comment-hsk-v1",
+      "ruleVersion": "cta-policy-v6",
+      "offerId": "hsk-ai-tg-unified-comment-hsk-v1",
+      "keyword": "HSK",
+      "hypothesis": "Unified HSK comment CTA across TG platforms for 2027-01-08 unexpected-fact lesson (电脑 · 电话 · 电影).",
+      "changedVariable": "baseline",
+      "comparisonGroupId": "hsk-unified-comment-hsk-v1",
+      "registeredAt": "2026-12-28T05:55:21.724Z",
+      "acknowledgedCorrectionIds": [
+        "cta-correction-0001",
+        "cta-correction-0003",
+        "cta-correction-0004",
+        "cta-correction-0005",
+        "cta-correction-0006"
+      ],
+      "supersedes": "diannao-electric-brain-20270108-tg-unified-cta-v2",
+      "copyHash": "f9b4f57bd7d46e5ff8d1aa3946decb8d57a123cd25fc0b7e7f7f1855c963850f",
+      "copySnapshot": {
+        "cta": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+        "scenes": [
+          {
+            "id": "cta",
+            "narration": "Дар комментария «HSK» навис — ссылкаро мефиристам.",
+            "headline": "HSK → ДАР КОММЕНТАРИЯ",
+            "screenCaption": "Дар комментария «HSK» навис",
+            "captionStyleId": "pill",
+            "visualBeats": [
+              {
+                "hero": "HSK",
+                "actionIcon": "comment",
+                "syncCueText": "комментария",
+                "motion": "reveal",
+                "transitionStyle": "type-reveal"
+              },
+              {
+                "hero": "HSK AI",
+                "actionIcon": "app-download",
+                "syncCueText": "ссылкаро",
+                "motion": "slide",
+                "transitionStyle": "slide-match"
+              }
+            ],
+            "editPlan": "One unified spoken Tajik CTA for Instagram, YouTube, TikTok and Facebook: show the neutral HSK comment cue on «комментария» and the HSK AI app-download cue on «ссылкаро». No platform logos, fake UI or completed download claims."
+          }
+        ],
+        "placement": [
+          {
+            "sceneId": "cta",
+            "sceneIndex": 3,
+            "precedingSceneIds": [
+              "hook",
+              "answer",
+              "practice"
+            ],
+            "durationSec": 5,
+            "plannedStartSec": 20
+          }
+        ]
+      },
+      "placementHash": "c1fb5dd2d233a18a59e2c772d1e1b1c50d343ce84b14077fd306285996b3ab40",
+      "contextSnapshot": {
+        "level": "HSK 1",
+        "topic": "Мантиқи аломати 电 (барқ): 电脑 (компютер), 电话 (телефон), 电影 (кино)",
+        "hookFormatId": "question",
+        "voiceProfileId": "tg-gemini-kore-v1",
+        "voiceProvider": "gemini-api",
+        "nonCtaContentHash": "560d967bb2d275cfc564d3fd5cba563cbd8085ff329eed2efc54970af15af5e1",
         "motionDesign": true,
         "motionDesignStyle": "explain-actions-v1"
       },

@@ -132,7 +132,7 @@ export function selectExactBlocks(expected, blocks, match = (wanted, heard) => w
             const span = expected.slice(j, j + expectedCount).map((x) => x.text);
             const last = span[expectedCount - 1];
             const isGloss = expectedCount >= 2 && /^[a-zÀ-ɏ]+$/iu.test(last) && last !== tonelessPinyin(last);
-            const hanziSpan = isGloss ? span.slice(0, -1) : (expectedCount === 2 ? span : null);
+            const hanziSpan = isGloss ? span.slice(0, -1) : span;
             if (!hanziSpan || !hanziSpan.every((t) => /^\p{Script=Han}$/u.test(t) && match.readings.has(t))) continue;
             if (isGloss) {
               let combos = [""];

@@ -319,4 +319,14 @@ test("Mandarin homorganic u+wu hiatus (服务 fúwù -> Fu/服) aligns without a
   // Unrelated tokens or non-wu second character must still fail closed
   assert.notEqual(alignSpokenTokens([{ text: "买" }, { text: "单" }], [{ text: "mai", startMs: 0, endMs: 300 }], uz).failedAt, undefined);
   assert.notEqual(alignSpokenTokens([{ text: "服" }, { text: "务" }], [{ text: "ma", startMs: 0, endMs: 300 }], uz).failedAt, undefined);
+  // Real 2026-12-28 TG takes: -ao heard as -ау and -ian heard as -ен/-эн (电脑 -> дэннау, 几号门 -> Ҷиҳаумен).
+  const r2 = buildHanziReadings([{ hanzi: "电脑", pinyin: "diànnǎo" }, { hanzi: "几号门", pinyin: "jǐ hào mén" }]);
+  const tg2 = createSpokenMatcher({ locale: "tg-TJ", readings: r2 });
+  assert.equal(tg2("电", "дэн"), true);
+  assert.equal(tg2("脑", "нау"), true);
+  assert.equal(tg2("脑", "ма"), false);
+  const jhm = selectExactBlocks([{ text: "几" }, { text: "号" }, { text: "门" }], [{ text: "Ҷиҳаумен", tokens: ["Ҷиҳаумен"], startMs: 10700, endMs: 11800 }], tg2);
+  assert.equal(jhm.reduce((s, m) => s + (m.to - m.from), 0), 3);
+  const dn = selectExactBlocks([{ text: "电" }, { text: "脑" }], [{ text: "дэннау", tokens: ["дэннау"], startMs: 6500, endMs: 7400 }], tg2);
+  assert.equal(dn.reduce((s, m) => s + (m.to - m.from), 0), 2);
 });

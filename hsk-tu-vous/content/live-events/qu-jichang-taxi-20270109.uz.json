@@ -137,6 +137,14 @@
           ],
           "count": 1
         },
+        "steps": [
+          {
+            "cue": "Nechanchi",
+            "set": {
+              "count": 2
+            }
+          }
+        ],
         "sfx": "pop"
       },
       {

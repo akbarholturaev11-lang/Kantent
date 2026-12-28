@@ -72,6 +72,20 @@
             "choices": [
               "给我钱",
               "买单"
+            ],
+            "pinyinSegments": [
+              {
+                "hanzi": "给",
+                "pinyin": "gěi"
+              },
+              {
+                "hanzi": "我",
+                "pinyin": "wǒ"
+              },
+              {
+                "hanzi": "钱",
+                "pinyin": "qián"
+              }
             ]
           }
         },
@@ -89,7 +103,21 @@
               "给我钱",
               "买单"
             ],
-            "selected": "给我钱"
+            "selected": "给我钱",
+            "pinyinSegments": [
+              {
+                "hanzi": "给",
+                "pinyin": "gěi"
+              },
+              {
+                "hanzi": "我",
+                "pinyin": "wǒ"
+              },
+              {
+                "hanzi": "钱",
+                "pinyin": "qián"
+              }
+            ]
           }
         }
       ]
@@ -149,7 +177,17 @@
               "给我钱",
               "买单"
             ],
-            "selected": "买单"
+            "selected": "买单",
+            "pinyinSegments": [
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "单",
+                "pinyin": "dān"
+              }
+            ]
           }
         },
         {
@@ -166,7 +204,29 @@
               "给我钱",
               "服务员，买单"
             ],
-            "selected": "服务员，买单"
+            "selected": "服务员，买单",
+            "pinyinSegments": [
+              {
+                "hanzi": "服",
+                "pinyin": "fú"
+              },
+              {
+                "hanzi": "务",
+                "pinyin": "wù"
+              },
+              {
+                "hanzi": "员",
+                "pinyin": "yuán"
+              },
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "单",
+                "pinyin": "dān"
+              }
+            ]
           }
         }
       ]
@@ -210,6 +270,28 @@
             "choices": [
               "给我钱",
               "服务员，买单"
+            ],
+            "pinyinSegments": [
+              {
+                "hanzi": "服",
+                "pinyin": "fú"
+              },
+              {
+                "hanzi": "务",
+                "pinyin": "wù"
+              },
+              {
+                "hanzi": "员",
+                "pinyin": "yuán"
+              },
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "单",
+                "pinyin": "dān"
+              }
             ]
           }
         },
@@ -227,7 +309,29 @@
               "给我钱",
               "服务员，买单"
             ],
-            "selected": "服务员，买单"
+            "selected": "服务员，买单",
+            "pinyinSegments": [
+              {
+                "hanzi": "服",
+                "pinyin": "fú"
+              },
+              {
+                "hanzi": "务",
+                "pinyin": "wù"
+              },
+              {
+                "hanzi": "员",
+                "pinyin": "yuán"
+              },
+              {
+                "hanzi": "买",
+                "pinyin": "mǎi"
+              },
+              {
+                "hanzi": "单",
+                "pinyin": "dān"
+              }
+            ]
           }
         }
       ]
@@ -276,7 +380,7 @@
   "localization": {
     "language": "uz",
     "sourceEpisodeId": "maidan-bill-cafe-20270106",
-    "sourceHash": "f516bcebb0b03ad957e3c1d0f5bac6585ec0d88037eab2d7b0003d663b9ad1e5",
+    "sourceHash": "8cb11ceb8becac9b1651dc4b09ba331cec445bb6fa4af4de0ac7b43db158f191",
     "authoredOn": "2026-12-27",
     "status": "draft"
   }
