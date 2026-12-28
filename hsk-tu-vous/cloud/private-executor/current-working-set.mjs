@@ -7,11 +7,11 @@ const shared=/^public\/(?:branding|cta|sfx|lesson-art|promo-art|promo-captures)\
 const staticOnly=new Set(['recommend_skills','check_voice_environment']);
 const metaOnly=new Set(['current-preparation-plan-v1','list_planned_dates','get_voice_profile','get_content_experiments','get_platform_cta_status','get_hook_learning_status','record_cta_correction','record_hook_correction','get_weekly_content_plan','preview_semantic_shots']);
 const metaArt=new Set([]); // Unknown cross-project promo evidence deliberately falls back to full.
-const dateTargets=new Set(['get_production_plan','get_video_status','update_production_plan','register_cta_experiment','render_video_package','prepare_video_for_date','get_cta_learning_status']);
+const dateTargets=new Set(['get_production_plan','get_video_status','update_production_plan','register_cta_experiment','render_video_package','prepare_video_for_date','get_cta_learning_status','record_zernio_publication']);
 const idTargets=new Set(['inspect_spoken_scene','inspect_export','prepare_expert_video','current-preview-v1']);
 const fail=()=>{throw Error('current_working_set')};
 const kind=job=>job.tag==='current-preview-v1'?job.tag:job.name;
-function metadataPath(p){return p.startsWith('content/')||metadata.test(p)&&(p.startsWith('review/')||p.startsWith('public/')||ctaCachePath(p));}
+function metadataPath(p){return p==='review/.publication-paused'||p.startsWith('content/')||metadata.test(p)&&(p.startsWith('review/')||p.startsWith('public/')||ctaCachePath(p));}
 function selected(entries,mode,targets,extras=[]){
  if(!['full','static','metadata','metadata-art','target'].includes(mode)||!Array.isArray(targets)||targets.length>4||targets.some(x=>!slug(x))||new Set(targets).size!==targets.length||mode==='target'!==Boolean(targets.length)||!Array.isArray(extras)||new Set(extras).size!==extras.length||mode!=='target'&&extras.length||extras.some(p=>typeof p!=='string'))fail();
  const extraSet=new Set(extras),available=new Set(entries.map(e=>e.path));if([...extraSet].some(p=>!available.has(p)))fail();

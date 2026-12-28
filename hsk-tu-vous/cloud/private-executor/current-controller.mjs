@@ -1,3 +1,4 @@
+import {loadConnectedPublicationHandoff} from '../integrations/current-publication-media.mjs';
 import {prepareCurrentZernioReadback,validateCurrentZernioArgs} from '../integrations/current-zernio-readback.mjs';
 // Current-source private job controller. One singleton shared with reference,
 // one active lane, no public HTTP endpoint or container credentials.
@@ -161,7 +162,7 @@ export class PrivateCurrentController{
      return active?.state==='running'&&active.fence===task.fence&&current?.digest===task.job.snapshotDigest;
     };
     task.zernioReadback=await prepareCurrentZernioReadback({job:task.job,manifest:snapshot.manifest,fence:task.fence,loadBlob:(owner,h,n)=>store.readBlob(owner,h,n),
-     guard,destinationsSha256:this.env.KANTENT_ZERNIO_DESTINATIONS_SHA256,env:this.env,fetcher:this.zernioFetch});
+     guard,destinationsSha256:this.env.KANTENT_ZERNIO_DESTINATIONS_SHA256,env:this.env,fetcher:this.zernioFetch,loadConnectedHandoff:q=>loadConnectedPublicationHandoff(this.env,q)});
     await ctx.storage.put('currentCanonicalTask',task);
    }
    const result=await fetcher('run',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},...(task.job.name==='record_zernio_publication'?{body:JSON.stringify({zernioReadback:task.zernioReadback})}:task.job.tag==='current-preview-v1'||isPrivatePreparation(task.job.name)?{body:JSON.stringify({gitSourceProof:task.gitSourceProof??null})}:{})});

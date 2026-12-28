@@ -46,5 +46,5 @@ export async function zernioFixture(t){
  const job={name,args,ownerId,epoch,snapshotDigest,digest},calls=[],guard=async a=>a.scope==='kantent.manage'&&a.ownerId===ownerId&&a.epoch===epoch&&a.fence===1&&a.jobDigest===digest&&a.snapshotDigest===snapshotDigest&&a.sourceRevision===sourceRevision;
  const options={job,manifest,fence:1,loadBlob:async(o,h,n)=>{assert.equal(o,ownerId);const b=blobs.get(h);assert.equal(b.length,n);return b},guard,destinationsSha256:entries.find(x=>x.path==='content/publication-destinations.json').sha256,env:{ZERNIO_RU_API_KEY:'fixture-no-real-secret'},
  fetcher:async(url,init)=>{calls.push([url,init.method]);assert.equal(init.method,'GET');assert.equal(init.redirect,'manual');assert.equal(url,'https://zernio.com/api/v1/posts/'+postId);return Response.json({post:{_id:postId,status:'published',scheduledFor,publishedAt,content:caption,platforms:[{platform:target.platform,accountId:target.accountId,status:'published',platformPostId:'native-fixture'}]}})}};
- return {w,folder,approval,options,calls,publishedAt,guard,id,old};
+ return {w,folder,approval,baseApproval:result.approval,options,calls,publishedAt,guard,id,old};
 }

@@ -11,6 +11,7 @@ on:
       - 'hsk-tu-vous/scripts/git-freshness.mjs'
       - 'hsk-tu-vous/cloud/private-executor/current-preview-task.mjs'
       - 'hsk-tu-vous/cloud/private-executor/current-voice-*.mjs'
+      - 'hsk-tu-vous/cloud/private-executor/current-weekly-expert-approval*.mjs'
       - 'hsk-tu-vous/cloud/private-executor/verified-stream*.mjs'
 permissions:
   contents: read
@@ -52,4 +53,4 @@ jobs:
 
       - name: Verify private service aggregate readers and original product contract
         working-directory: hsk-tu-vous
-        run: node --test cloud/integrations/*.test.mjs scripts/ai-outcomes.test.mjs scripts/ai-product-readback.test.mjs cloud/private-executor/current-voice-*.test.mjs cloud/private-executor/verified-stream.test.mjs cloud/private-executor/current-final-approval.test.mjs cloud/private-executor/full-archive-import.test.mjs cloud/private-executor/current-final-expert-approval.test.mjs cloud/private-executor/current-preparation-plan.test.mjs cloud/private-executor/current-fresh-voice.test.mjs cloud/private-executor/voice-provider-mailbox.test.mjs
+        run: node --test cloud/integrations/*.test.mjs scripts/ai-outcomes.test.mjs scripts/ai-product-readback.test.mjs cloud/private-executor/current-voice-*.test.mjs cloud/private-executor/verified-stream.test.mjs cloud/private-executor/current-final-approval.test.mjs cloud/private-executor/full-archive-import.test.mjs cloud/private-executor/current-final-expert-approval.test.mjs cloud/private-executor/current-weekly-expert-approval.test.mjs cloud/private-executor/current-preparation-plan.test.mjs cloud/private-executor/current-fresh-voice.test.mjs cloud/private-executor/voice-provider-mailbox.test.mjs
