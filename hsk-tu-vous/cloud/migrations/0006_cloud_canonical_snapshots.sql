@@ -6,7 +6,8 @@ CREATE TABLE kantent_canonical_heads(
 CREATE TABLE kantent_canonical_jobs(
  owner TEXT NOT NULL REFERENCES kantent_owner(id), digest TEXT NOT NULL CHECK(length(digest)=64),
  source_revision TEXT NOT NULL CHECK(length(source_revision)=64), previous_digest TEXT NOT NULL CHECK(length(previous_digest)=64),
- epoch INTEGER NOT NULL CHECK(epoch>=0), fence INTEGER NOT NULL CHECK(fence>=1), attempts INTEGER NOT NULL CHECK(attempts BETWEEN 1 AND 3),
+ epoch INTEGER NOT NULL CHECK(epoch>=0), scope TEXT NOT NULL CHECK(scope IN('kantent.read','kantent.manage')), initiating_grant TEXT NOT NULL, initiating_client TEXT NOT NULL, initiating_resource TEXT NOT NULL,
+ fence INTEGER NOT NULL CHECK(fence>=1), attempts INTEGER NOT NULL CHECK(attempts BETWEEN 1 AND 3),
  state TEXT NOT NULL CHECK(state IN('running','released','committed')), lease_until_ms INTEGER NOT NULL,
  next_digest TEXT, result_sha TEXT, PRIMARY KEY(owner,digest)
 ) STRICT;
@@ -48,3 +49,10 @@ CREATE TABLE kantent_canonical_archive_objects(
  PRIMARY KEY(owner,plan_digest,sha), FOREIGN KEY(owner,plan_digest) REFERENCES kantent_canonical_imports(owner,plan_digest)
 ) STRICT;
 CREATE INDEX kantent_archive_lookup ON kantent_canonical_archive_objects(owner,sha,bytes);
+
+CREATE TABLE kantent_canonical_allocations(
+ owner TEXT NOT NULL, digest TEXT NOT NULL, fence INTEGER NOT NULL,
+ sha TEXT NOT NULL CHECK(length(sha)=64), bytes INTEGER NOT NULL CHECK(bytes>=0),
+ PRIMARY KEY(owner,digest,fence,sha),
+ FOREIGN KEY(owner,digest) REFERENCES kantent_canonical_jobs(owner,digest)
+) STRICT;
