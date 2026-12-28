@@ -1,0 +1,25 @@
+# Private Kantent executor image (source-only)
+ 
+The outer Worker/DO owns authentication, D1 leases/epochs/fences, bounded accounting and verified R2 receipts. This image is **not** a public MCP or shell endpoint. The fixed `cloud/private-executor/serve.mjs` is supplied by the authenticated private transport lane, listens internally on 8080, and may launch only the trusted canonical producer; image packaging does not expose the raw stdio server to remote callers. No credentials, generated content or owner review state are baked in. No deployment, paid toggle, secret, provider access, publish or production mutation is authorized by this package.
+
+## Runtime pins
+- Linux amd64, official Node 22.24.0 trixie-slim manifest SHA. Current JS runtime exact repo lock: Remotion/renderer 4.0.529, MCP server 2.1.0, Zod 4.5.4.
+- Remotion browser install at build only; Chrome Headless Shell 149.0.7790.0 binary exact SHA256 47e823e3a14b431ffa8dc88f97db6a854cd92e04800c01fc765c16a18d393d72 (historical Linux parity). The known FFmpeg 7.1.6 line is enforced, Noto Sans CJK SC present; apt dependency patch versions are not claimed byte-reproducible, so final image digest and measured runtime fingerprints still matter.
+- Whisper.cpp CPU v1.9.2 source commit 306c88f4d1286aec1bf96e544632897886af5501; official large-v3-turbo-q5_0 model revision 0b364b566045a405be7225ee1e415a073e04da77 size 574041195 and exact SHA256. Local STT only. No paid fallback.
+- Standalone HyperFrames 0.8.107 and 0.8.148 (existing manifests), independent npm locks. Invoke only the version the trusted composition manifest selects at `/opt/kantent/hyperframes/<exact version>/node_modules/.bin/hyperframes`, explicitly local; never run unpinned npx, cloud render, publish, skills downloads, or telemetry from a job.
+ 
+From repository root:
+```sh
+docker build --platform linux/amd64 --target smoke -f hsk-tu-vous/cloud/private-runner-image/Dockerfile hsk-tu-vous
+```
+The smoke build disables network during tests, performs an actual silent 30-frame Remotion encode/decode, exact local Whisper synthetic speech token decode, both standalone HyperFrames version checks, and uses the genuine stdio entrypoint to validate all 38 exact tool names with initialize/tools/list, then only `recommend_skills` and `check_voice_environment`; no provider calls or mutations. The actual renderer/model parity is separately proven only by approved historical reference acceptance. This smoke is not a successful paid Container deployment.
+ 
+## Integration / historical proof
+The smoke stage has an empty synthetic publication map solely to initialize the canonical registry; release targets remove it and restore the exact authorized destinations only at job scope. The Dockerfile's final/default target is `historical` for the first locked acceptance; it must fail without the approved staged reference. Build target `private-runtime` is intentionally unavailable until the private supervisor files exist on the stacked integration branch. Use the historical target only with privately staged build context `cloud/private-runner-image/reference-input` (git ignored). It must contain exactly the independently approved archived source/assets, not the six-file acceptance input (which is transported privately on demand), any generated voice, review outputs, unrelated media, or secrets. The approved manifest is:
+```json
+{"version":1,"sourceRevision":"7a594c92e4e16d5ad056b58297da35a607328e49","archiveRevision":"ec6afce3cc5255449b31fd53db58bdc82e830613","files":[{"path":"package.json","bytes":123,"sha256":"<actual 64 hex SHA>"}]}
+```
+No example manifest is accepted as proof: every staged regular file and hash must match approved inputs, no symlinks or extra files, canonical source/lock present. Historical lock differs by exact fonts; build its own node_modules (shared immutable browser and model). Build-time generated `/opt/kantent/reference/assets.json` and `release.json` bind all approved files and actual runtime fingerprints, including private supervisor and driver. They are verified by the supervisor. No fake digest; no raw authorization or production source content in manifest.
+
+Cloudflare configuration belongs to the authenticated Worker integration lane, not an enabled Wrangler configuration here: use the fixed image `hsk-tu-vous/cloud/private-runner-image/Dockerfile` with context `hsk-tu-vous` and correct target/image digest, internal port 8080, standard-3 (2 vCPU / 8 GiB / 16 GB), one maximum instance, scale to zero on idle; the Worker must enforce one active job, authenticated service binding, bounded input/output and job/wall-time/retry limits. Before activation, verify complete image size and measured peak disk/RSS, direct binding health and no unauthorized network access. **Not** a hard monetary cap. Owner-approved activation and actual real media parity remain separate gates. 
+
