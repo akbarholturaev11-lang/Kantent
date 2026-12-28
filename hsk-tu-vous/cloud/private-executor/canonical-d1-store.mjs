@@ -1,5 +1,6 @@
 // Private D1/R2 owner snapshot store. No public endpoint or credential export.
 import {verifiedSnapshotWeb,hashBytes} from './canonical-snapshot-contract.mjs';
+import {normalizeReadArtifact,readArtifacts,validateReadArtifactBytes} from './canonical-media-contract.mjs';
 const NOW="CAST(unixepoch('subsec')*1000 AS INTEGER)",H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),ID=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,96}$/.test(x);
 const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
 const RESOURCE='https://kantent-cloud.hsk-ai-shop.workers.dev/mcp';
@@ -17,6 +18,7 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
  const p=(sql,...args)=>db.prepare(sql).bind(...args);
  const root='canonical/private/v1/'+actor.ownerId+'/';
  function key(kind,h){if(!['snapshots','blobs','receipts'].includes(kind)||!H(h))fail('immutable-key');return root+kind+'/'+h}
+ function artifactKey(digest,h){if(!H(digest)||!H(h))fail('immutable-qa-key');return root+'read-artifacts/'+digest+'/'+h}
  async function get(kind,h,n){let o=await bucket.get(key(kind,h));
   if(!o&&kind==='blobs'){
    const archived=await p(`SELECT a.bytes FROM kantent_canonical_archive_objects a JOIN kantent_canonical_imports i ON i.owner=a.owner AND i.plan_digest=a.plan_digest WHERE a.owner=? AND a.sha=? AND i.state IN ('verified','seeded') AND ${guard} LIMIT 1`,actor.ownerId,h,...scoped(actor,scope)).first();
@@ -30,6 +32,11 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
   if(v.digest!==h||v.value.ownerId!==actor.ownerId||v.value.sourceRevision!==sourceRevision)fail('wrong-snapshot');return v.value;}
  function job(j){if(j?.ownerId!==actor.ownerId||j.epoch!==actor.epoch||!H(j.digest)||!H(j.snapshotDigest))fail('job-identity')}
  const auth=(required=scope)=>actor.scopes.includes(required)?p('SELECT 1 ok WHERE '+guard,...scoped(actor,required)).first():null;
+ async function activeRead(j,f){job(j);if(scope!=='kantent.read'||j.name!=='inspect_spoken_scene'||!Number.isSafeInteger(f)||f<1)fail('artifact-write-denied');
+  return p(`SELECT 1 ok FROM kantent_canonical_jobs task WHERE task.owner=? AND task.digest=? AND task.epoch=? AND task.previous_digest=? AND task.source_revision=? AND task.scope=? AND task.initiating_grant=? AND task.initiating_client=? AND task.initiating_resource=? AND task.fence=? AND task.state='running' AND task.lease_until_ms>${NOW} AND ${guard}
+   AND EXISTS(SELECT 1 FROM kantent_canonical_heads h WHERE h.owner=? AND h.snapshot_digest=? AND h.source_revision=?)`,actor.ownerId,j.digest,actor.epoch,j.snapshotDigest,sourceRevision,'kantent.read',actor.grantId,actor.clientId,actor.resource,f,...scoped(actor,'kantent.read'),actor.ownerId,j.snapshotDigest,sourceRevision).first();}
+ async function getReadArtifact(digest,e){const o=await bucket.get(artifactKey(digest,e.sha256));if(!o||o.size!==e.bytes||o.size>4*1024*1024)fail('missing-private-qa-artifact');const b=new Uint8Array(await o.arrayBuffer());if(await hashBytes(b)!==e.sha256)fail('private-qa-artifact-mismatch');return validateReadArtifactBytes(e,b)}
+ async function snapshotArtifact(h,e){const s=await snapshot(h),ref=s.entries.find(x=>x.path===e.path&&!x.deleted);if(!ref||ref.sha256!==e.sha256||ref.bytes!==e.bytes)fail('artifact-not-in-receipt-snapshot');return validateReadArtifactBytes(e,await get('blobs',e.sha256,e.bytes))}
  async function readReceipt(row,j){const r=JSON.parse(dec.decode(await get('receipts',row.result_sha)));
   if(r?.state!=='committed'||r.receipt?.jobDigest!==j.digest||r.receipt?.ownerId!==actor.ownerId||r.receipt?.epoch!==actor.epoch||r.receipt?.snapshotDigest!==j.snapshotDigest||r.receipt?.nextDigest!==row.next_digest||!await auth(row.scope))fail('receipt-mismatch');return r}
  return{
@@ -84,8 +91,21 @@ export function createCanonicalD1Store({db,bucket,actor,scope,sourceRevision,lea
   async putBlob({ownerId,sha256,bytes}){if(scope!=='kantent.manage'||ownerId!==actor.ownerId||!await auth())fail('blob-write-denied');if(await hashBytes(bytes)!==sha256)fail('blob-input');
    const existing=await p(`SELECT 1 ok FROM kantent_canonical_archive_objects a JOIN kantent_canonical_imports i ON i.owner=a.owner AND i.plan_digest=a.plan_digest WHERE a.owner=? AND a.sha=? AND a.bytes=? AND i.state IN ('verified','seeded') AND ${guard}`,actor.ownerId,sha256,bytes.length,...scoped(actor,scope)).first();
    if(existing)await get('blobs',sha256,bytes.length);else await put('blobs',sha256,bytes);return{ownerId,sha256,bytes:bytes.length}},
+  async putReadArtifact(j,f,entry,bytes){const e=normalizeReadArtifact(j?.name,entry);
+   if(e.origin!=='derived'||!(bytes instanceof Uint8Array)||bytes.length!==e.bytes||await hashBytes(bytes)!==e.sha256||!await activeRead(j,f))fail('artifact-write-denied');
+   validateReadArtifactBytes(e,bytes);await bucket.put(artifactKey(j.digest,e.sha256),bytes,{onlyIf:{etagDoesNotMatch:'*'}});await getReadArtifact(j.digest,e);
+   if(!await activeRead(j,f))fail('stale-read-artifact');return{sha256:e.sha256,bytes:e.bytes}},
+  async readArtifact(digest,h){if(scope!=='kantent.read'||!H(digest)||!H(h))fail('artifact-read-denied');
+   const row=await p(`SELECT * FROM kantent_canonical_jobs WHERE owner=? AND digest=? AND epoch=? AND source_revision=? AND state='committed' AND ${guard}`,actor.ownerId,digest,actor.epoch,sourceRevision,...scoped(actor,'kantent.read')).first();
+   if(!row)fail('artifact-receipt-missing');const r=await readReceipt(row,{digest,snapshotDigest:row.previous_digest});
+   const refs=readArtifacts(r.receipt.mediaTool,r.receipt.artifacts??[]),e=refs.find(x=>x.sha256===h);
+   if(!e)fail('artifact-not-in-receipt');const bytes=e.origin==='snapshot'?await snapshotArtifact(r.receipt.snapshotDigest,e):await getReadArtifact(digest,e);
+   if(!await auth())fail('artifact-read-denied');return{artifact:e,bytes};},
   async finishRead(j,f,out){job(j);if(!Number.isSafeInteger(f)||f<1||out?.state!=='verified'||out.jobDigest!==j.digest||out.sourceDigest!==j.snapshotDigest)fail('read-receipt');
-   const q={version:1,ownerId:actor.ownerId,epoch:actor.epoch,jobDigest:j.digest,snapshotDigest:j.snapshotDigest,sourceRevision,nextDigest:j.snapshotDigest,delta:[]};
+   const refs=readArtifacts(j.name,out.artifacts??[]);
+   if(refs.length){if(scope!=='kantent.read')fail('artifact-receipt-scope');
+    for(const e of refs)if(e.origin==='snapshot')await snapshotArtifact(j.snapshotDigest,e);else{if(!await activeRead(j,f))fail('stale-read-artifact');await getReadArtifact(j.digest,e);}}
+   const q={version:1,ownerId:actor.ownerId,epoch:actor.epoch,jobDigest:j.digest,snapshotDigest:j.snapshotDigest,sourceRevision,nextDigest:j.snapshotDigest,delta:[],...(refs.length?{mediaTool:j.name,artifacts:refs}:{})};
    const result={state:'committed',value:out.value,receipt:q},raw=enc.encode(JSON.stringify(result)),rh=await hashBytes(raw);await put('receipts',rh,raw);
    const row=await p(`UPDATE kantent_canonical_jobs SET state='committed',next_digest=?,result_sha=?,lease_until_ms=0
     WHERE owner=? AND digest=? AND epoch=? AND previous_digest=? AND source_revision=? AND scope=? AND initiating_grant=? AND initiating_client=? AND initiating_resource=? AND fence=? AND state='running' AND lease_until_ms>${NOW} AND ${guard}

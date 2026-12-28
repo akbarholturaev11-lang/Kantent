@@ -81,7 +81,7 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
    }
    if(u.pathname==='/v1/current/result'&&req.method==='GET'&&slot.state==='complete')return reply(slot.result);
    if(u.pathname==='/v1/current/output'&&req.method==='GET'&&slot.state==='complete'){
-    const h=u.searchParams.get('sha256'),ref=slot.result?.receipt?.delta?.find(e=>!e.deleted&&e.sha256===h);
+    const h=u.searchParams.get('sha256'),ref=slot.scope==='kantent.read'?slot.result?.artifacts?.find(e=>e.origin==='derived'&&e.sha256===h):slot.result?.receipt?.delta?.find(e=>!e.deleted&&e.sha256===h);
     if(!H(h)||!ref)throw Error('output-ref');const b=await fs.readFile(path.join(slot.output,h));
     if(b.length!==ref.bytes||sha(b)!==h)throw Error('output-mismatch');return new Response(b,{headers:{'content-length':String(b.length),'x-artifact-sha256':h,'cache-control':'no-store'}});
    }
