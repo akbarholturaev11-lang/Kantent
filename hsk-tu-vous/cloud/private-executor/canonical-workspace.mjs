@@ -60,9 +60,14 @@ async function inventory(root){
  await walk('content');await walk('review');await walk('public');
  return entries;
 }
-async function stage({workspace,sourceRoot,manifest,loadBlob}){
- manifest=verifiedSnapshot(manifest).value; // defensive before any file/byte restoration
+export async function materializeCurrentWorkspace({workspace,sourceRoot,manifest,loadBlob}){
+ manifest=verifiedSnapshot(manifest).value; // reject pinned policy overlay before loading bytes
  for(const name of ['scripts','content','src','public'])await copyTrusted(sourceRoot,workspace,name);
+ // Fixed release-owned renderer config files (no caller-provided paths).
+ for(const n of ['package.json','package-lock.json','tsconfig.json','remotion.config.ts']){
+  const src=path.join(sourceRoot,n);const stat=await fs.lstat(src).catch(e=>{if(e.code==='ENOENT')return null;throw e});if(!stat)continue;
+  if(!stat.isFile()||stat.isSymbolicLink())fail('release-file');await fs.copyFile(src,path.join(workspace,n));
+ }
  // Source tree is image-owned; not the author's real checkout. No .git/.env,
  // review source, user home, provider credential inheritance or mutable code.
  const modules=await fs.realpath(path.join(sourceRoot,'node_modules'));
@@ -119,7 +124,7 @@ function cleanOutput(value,workspace,depth=0){
  }
  return o;
 }
-function childEnv(workspace,runtime){
+export function privateCurrentChildEnv(workspace,runtime){
  // No provider keys/authorization, PATH supplied by trusted package only.
  const env={PATH:'/usr/local/bin:/usr/bin:/bin',HOME:workspace,TMPDIR:workspace,LANG:'C.UTF-8',LC_ALL:'C.UTF-8',TZ:'Asia/Shanghai'};
  // Runtime path values come only from pinned internal release config, never MCP.
@@ -129,7 +134,7 @@ function childEnv(workspace,runtime){
 }
 async function stdioCall({workspace,name,args,runtime,timeoutMs=45000}){
  // A single task/process prevents concurrent language or review-draft mutation.
- const child=spawn(process.execPath,['scripts/mcp-server.mjs'],{cwd:workspace,env:childEnv(workspace,runtime),stdio:['pipe','pipe','pipe']});
+ const child=spawn(process.execPath,['scripts/mcp-server.mjs'],{cwd:workspace,env:privateCurrentChildEnv(workspace,runtime),stdio:['pipe','pipe','pipe']});
  let buffer='',settled=false;const pending=new Map();let sequence=0;
  function rejectAll(){for(const p of pending.values())p.reject(Error('canonical-stdio-failed'));pending.clear()}
  child.stderr.resume();child.on('error',rejectAll);child.on('exit',rejectAll);child.stdin.on('error',rejectAll);
@@ -184,7 +189,7 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
  await assertProof(authorize,query,scope);
  const workspace=await fs.mkdtemp(path.join(scratch,'kantent-current-'));
  try{
-  await stage({workspace,sourceRoot,manifest:snap.value,loadBlob});
+  await materializeCurrentWorkspace({workspace,sourceRoot,manifest:snap.value,loadBlob});
   const canChange=cap.effect==='write'?await draftScope(workspace,job):null;
   const before=await inventory(workspace);
   const value=await stdioCall({workspace,name:job.name,args:job.args,runtime});

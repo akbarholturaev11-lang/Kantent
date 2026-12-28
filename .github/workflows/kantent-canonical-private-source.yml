@@ -5,6 +5,9 @@ on:
       - '.github/workflows/kantent-canonical-private-source.yml'
       - 'hsk-tu-vous/cloud/private-executor/canonical-*.mjs'
       - 'hsk-tu-vous/scripts/mcp-server.mjs'
+      - 'hsk-tu-vous/scripts/cloud-current-preview*'
+      - 'hsk-tu-vous/scripts/git-freshness.mjs'
+      - 'hsk-tu-vous/cloud/private-executor/current-preview-task.mjs'
 permissions:
   contents: read
 concurrency:
@@ -29,4 +32,4 @@ jobs:
         working-directory: hsk-tu-vous
         run: npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
       - name: Existing MCP through private snapshot, SQLite restart and CAS
-        run: node --test hsk-tu-vous/cloud/private-executor/canonical-workspace.test.mjs
+        run: node --test hsk-tu-vous/cloud/private-executor/canonical-workspace.test.mjs hsk-tu-vous/scripts/git-freshness.test.mjs hsk-tu-vous/scripts/cloud-current-preview.test.mjs
