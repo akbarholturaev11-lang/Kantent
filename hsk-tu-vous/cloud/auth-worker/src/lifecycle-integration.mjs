@@ -1,5 +1,4 @@
-// Standalone disabled lifecycle registration. Future Worker wiring only after
-// reconciled auth stack review. Existing live review scopes are not widened.
+// Disabled-by-default actual Worker integration; synthetic fixture only.
 import {z} from 'zod';
 import {CAPABILITIES,dispatchLifecycle} from '../../../scripts/cloud-lifecycle-registry.mjs';
 import {canonicalJobDigest} from '../../../scripts/cloud-job-protocol.mjs';
@@ -12,6 +11,17 @@ const requestSchema=z.strictObject({version:z.literal(1),operation:z.literal('pr
  episodeId:z.string().regex(/^[a-z0-9][a-z0-9-]{0,119}$/),locale:z.enum(['ru','tg','uz']),sourceCommit:git,sourceTree:git,
  pipelineVersion:hash,inputs:z.strictObject({sourceSha256:hash,voiceSha256:hash,profileSha256:hash,cueSha256:hash,assetsSha256:hash}),approvalScope:z.literal('review-only')});
 export const lifecycleManageScope=MANAGE;
+export const fixtureRequest=Object.freeze({version:1,operation:'prepare-review',project:'kantent',episodeId:'synthetic-lifecycle-test',locale:'ru',sourceCommit:'a'.repeat(40),sourceTree:'b'.repeat(40),pipelineVersion:'c'.repeat(64),approvalScope:'review-only',inputs:Object.freeze({sourceSha256:'39631bb5e5dc9326b23f8c00bf43440a84ce711315c6b799de554c56aa04d133',voiceSha256:'8e9cf983e45d4e9016c726edb8e80e7792eb013759c5cebd2b35fd514ad321fd',profileSha256:'fa1300adea006eb9da2e5f051c0509ac70dda01fdcecbdc537c05c774216ed8e',cueSha256:'ea1aba9bd6c63d30770d86cb4ed2c4a1b55874ca0c2dbd59ae1bcd9aa9d4eb04',assetsSha256:'4f154a27f06b07f24ccdf9b69d768b95372441ae35517bb3d3ba2aa6ca7d2725'})});
+export function runnerKeys(env) {
+ try {const s=env.KANTENT_PREVIEW_RUNNER_KEYS_JSON;if(typeof s!=='string'||s.length>4096)return null;
+ const keys=JSON.parse(s);if(!keys||Object.getPrototypeOf(keys)!==Object.prototype)return null;
+ const entries=Object.entries(keys);if(entries.length<1||entries.length>8||entries.some(([id,k])=>!/^[a-zA-Z0-9_-]{1,96}$/.test(id)||typeof k!=='string'||!/^[a-f0-9]{64}$/.test(k)))return null;
+ if(new Set(entries.map(([,k])=>k)).size!==entries.length)return null;return keys;
+ }catch{return null}
+}
+export const lifecycleEnabled=env=>env.KANTENT_LIFECYCLE_PILOT==='1'&&!!env.JOBS&&!!env.ARTIFACTS&&!!runnerKeys(env);
+export const lifecycleScopes=env=>lifecycleEnabled(env)?[READ,'kantent.prepare',MANAGE]:[READ,'kantent.prepare'];
+export function guardedPreviewStore(env){if(!lifecycleEnabled(env))throw Error('lifecycle_unavailable');return new VerifiedPreviewStore({db:env.JOBS,bucket:env.ARTIFACTS,verifiedPreviewOnly:true,requireOAuthGrant:true});}
 const content=x=>({content:[{type:'text',text:JSON.stringify(x)}]});
 export async function verifiedLifecycleOwner(env,ctx,deadline,scope){
  const p=ctx?.props,a=ctx?.auth;
@@ -24,14 +34,14 @@ export async function verifiedLifecycleOwner(env,ctx,deadline,scope){
   AND EXISTS(SELECT 1 FROM json_each(g.scope_json) WHERE value=?)`).bind(p.grant,OWNER,RESOURCE,a.clientId,a.expiresAt*1000,deadline,scope).first();
  if(!row||Date.now()>=deadline)throw Error('grant_denied');
  return{verifiedOwner:true,ownerId:OWNER,epoch:row.consent_epoch,
-  scopes:a.scope.includes(MANAGE)?['kantent.preview.read','kantent.preview.write']:['kantent.preview.read'],
+  scopes:a.scope.includes(MANAGE)?['kantent.preview.read','kantent.preview.write']:[],
   oauth:{grantId:p.grant,clientId:a.clientId,resource:RESOURCE,scopes:[...a.scope],expiresMs:a.expiresAt*1000,deadlineMs:deadline}};
 }
-export function registerLifecyclePilot(mcp,env,ctx,deadline,{fixtureRequest}={}){
+export function registerLifecyclePilot(mcp,env,ctx,deadline){
  // Hard off unless explicitly enabled. This source-only fixture adapter may
  // not be activated as a general production lifecycle implementation.
- if(env.KANTENT_LIFECYCLE_PILOT!=='1'||!env.JOBS||!env.ARTIFACTS||!fixtureRequest)return;
- const store=new VerifiedPreviewStore({db:env.JOBS,bucket:env.ARTIFACTS,verifiedPreviewOnly:true,requireOAuthGrant:true});
+ if(!lifecycleEnabled(env))return;
+ const store=guardedPreviewStore(env);
  const guarded=(scope,fn)=>async args=>{try{const owner=await verifiedLifecycleOwner(env,ctx,deadline,scope);const value=await fn(args,owner);
    await verifiedLifecycleOwner(env,ctx,deadline,scope);return content(value)}catch{return{isError:true,...content({error:'request_denied'})}}};
  mcp.registerTool('lifecycle.capabilities',{description:'Inventory canonical Kantent capabilities; unavailable means not wired',inputSchema:z.strictObject({})},
@@ -39,10 +49,10 @@ export function registerLifecyclePilot(mcp,env,ctx,deadline,{fixtureRequest}={})
    ownerManageGranted:owner.oauth.scopes.includes(MANAGE),capabilities:CAPABILITIES.filter(c=>c.canonical).map(c=>({
     name:c.name,stage:c.stage,effect:c.effect,route:c.route,availability:'unavailable',reason:'canonical-adapter-not-wired'})),
    pilot:{name:'prepare_synthetic_preview',availability:owner.oauth.scopes.includes(MANAGE)?'queue-only-synthetic-fixture':'manage-consent-required',hostedRunnerVerified:false}})));
- mcp.registerTool('preview.get',{description:'Read V2 synthetic preview byte receipt; no quality or publication claim',inputSchema:z.strictObject({digest:hash})},
-  guarded(READ,async({digest},owner)=>{const row=await store.get(owner,digest);return row.status==='preview-bytes-verified'?await store.verifiedResult(owner,digest):
-   {digest:row.digest,state:row.status,quality:'not-verified',attempts:row.attempts}}));
  if(!ctx.auth?.scope?.includes(MANAGE))return;
+ mcp.registerTool('preview.get',{description:'Read V2 synthetic preview byte receipt; no quality or publication claim',inputSchema:z.strictObject({digest:hash})},
+  guarded(MANAGE,async({digest},owner)=>{const row=await store.get(owner,digest);return row.status==='preview-bytes-verified'?await store.verifiedResult(owner,digest):
+   {digest:row.digest,state:row.status,quality:'not-verified',attempts:row.attempts}}));
  const makeAdapter=owner=>({
   validate:async payload=>Object.keys(payload).length===1&&await canonicalJobDigest(payload.jobRequest)===await canonicalJobDigest(fixtureRequest),
   probe:async()=>{const row=await env.JOBS.prepare("SELECT name FROM sqlite_master WHERE name='cloud_verified_preview_jobs'").first();

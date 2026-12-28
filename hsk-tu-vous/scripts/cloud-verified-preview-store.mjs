@@ -22,7 +22,7 @@ function exact(v,keys) {
 }
 function match(v,re){if(typeof v!=='string'||re.exec(v)?.[0]!==v)throw Error('invalid_value');return v;}
 function integer(v,min=0,max=Number.MAX_SAFE_INTEGER){if(!Number.isSafeInteger(v)||v<min||v>max)throw Error('invalid_integer');return v;}
-const AUTH_SCOPE={read:'kantent.read',write:'kantent.manage'};
+const AUTH_SCOPE={read:'kantent.manage',write:'kantent.manage'};
 const RESOURCE='https://kantent-cloud.hsk-ai-shop.workers.dev/mcp';
 function owner(ctx,scope,guarded=false){
   if(!ctx||ctx.verifiedOwner!==true||ctx.ownerId!=='kantent_owner'||!Array.isArray(ctx.scopes)||!ctx.scopes.includes(scope))throw Error('owner_scope_required');

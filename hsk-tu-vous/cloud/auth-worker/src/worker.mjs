@@ -6,11 +6,16 @@ import { generateRegistrationOptions, verifyRegistrationResponse, generateAuthen
 import { validateJobRequest, canonicalJobDigest } from '../../../scripts/cloud-job-protocol.mjs';
 import { guardedJobRead, guardedJobInsert, guardedConsentGrantInsert, revokeAllGrants, redeemAuthorizationGrant } from './auth-guards.mjs';
 import { ownerJs,page } from './owner-page.mjs';
+import { redirectKind, publicRegistrationRejection } from './redirect-policy.mjs';
+import { diagnosticRoute, diagnosticWindow, recordDcrDiagnostic } from './dcr-diagnostics.mjs';
+
+import {registerLifecyclePilot,lifecycleScopes,lifecycleEnabled} from './lifecycle-integration.mjs';
+import {handlePreviewRunner} from './preview-runner-http.mjs';
 
 // Deliberately one canonical origin, distinct from Shop; no caller-selected issuer.
 const ORIGIN='https://kantent-cloud.hsk-ai-shop.workers.dev';
 const RESOURCE=ORIGIN+'/mcp', OWNER='kantent_owner', READ='kantent.read', PREPARE='kantent.prepare';
-const SCOPES=[READ,PREPARE], MAX_BODY=16384, MAX_MS=5000;
+const MAX_BODY=16384, MAX_MS=5000;
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const fail=(status=403)=>json({error:'request_denied'},status);
 const nowSql="CAST(unixepoch('subsec')*1000 AS INTEGER)";
@@ -69,6 +74,7 @@ function server(env,ctx,deadline){
  mcp.registerTool('health.get',{description:'Read-only Kantent status',inputSchema:z.strictObject({})},guarded(READ,async()=>({ok:true,executionEnabled:false})));
  mcp.registerTool('jobs.get',{description:'Read a review intent',inputSchema:z.strictObject({digest:hash})},guarded(READ,async({digest})=>{const row=await guardedJobRead(env.JOBS,{owner:OWNER,resource:RESOURCE,grant:p.grant,client:a.clientId,expiry:a.expiresAt*1000,deadline,scope:READ},digest);if(!row)throw Error('not_found');return publicRow(row)}));
  if(a.scope.includes(PREPARE))mcp.registerTool('jobs.prepare',{description:'Record review-only intent, no execution or publication',inputSchema:z.strictObject({request:requestSchema})},guarded(PREPARE,async({request})=>prepare(env,p,a,request,deadline)));
+ registerLifecyclePilot(mcp,env,ctx,deadline);
  return mcp;
 }
 const apiHandler={async fetch(req,env,ctx){
@@ -116,9 +122,7 @@ async function verifyOwner(env,c,response,deadline){const o=await owner(env);if(
  if(!live(deadline))return false;await pruneChallenges(env,deadline);
  const result=await env.JOBS.batch([env.JOBS.prepare(`INSERT INTO kantent_owner_challenges(id,kind,expires_ms) SELECT ?,?,? WHERE ?>${nowSql} AND ?>${nowSql} AND EXISTS(SELECT 1 FROM kantent_owner WHERE id=? AND counter=? AND active=1 AND (? IS NULL OR consent_epoch=?)) ON CONFLICT(id) DO NOTHING`).bind(c.id,c.kind,c.expires_ms,c.expires_ms,deadline,OWNER,o.counter,epoch,epoch),env.JOBS.prepare(`UPDATE kantent_owner SET counter=? WHERE id=? AND counter=? AND changes()=1 AND ?>${nowSql}`).bind(v.authenticationInfo.newCounter,OWNER,o.counter,deadline)]);
  return result[0].meta.changes===1&&result[1].meta.changes===1&&await limited(env,'owner-mfa:'+OWNER,30,deadline)}
-function clients(env){const c=JSON.parse(env.KANTENT_CLIENTS_JSON||'[]');return Array.isArray(c)&&c.length<=8?c:[]}
-const allowedRedirects=env=>clients(env).map(c=>c.redirect).filter(s=>typeof s==='string'&&s.startsWith('https://'));
-function clientAllowed(env,r){return allowedRedirects(env).includes(r.redirectUri)&&r.resource===RESOURCE&&r.codeChallengeMethod==='S256'&&typeof r.codeChallenge==='string'&&/^[A-Za-z0-9_-]{43}$/.test(r.codeChallenge)&&validState(r.state)&&r.scope.length>0&&new Set(r.scope).size===r.scope.length&&r.scope.includes(READ)&&r.scope.every(s=>SCOPES.includes(s))}
+function clientAllowed(r,env){return !!redirectKind(r.redirectUri)&&r.resource===RESOURCE&&r.codeChallengeMethod==='S256'&&typeof r.codeChallenge==='string'&&/^[A-Za-z0-9_-]{43}$/.test(r.codeChallenge)&&validState(r.state)&&r.scope.length>0&&new Set(r.scope).size===r.scope.length&&r.scope.includes(READ)&&r.scope.every(s=>lifecycleScopes(env).includes(s))}
 const pruneGrants=(env,now,deadline)=>env.JOBS.prepare(`DELETE FROM kantent_owner_grants WHERE owner=? AND (CASE WHEN revoked_ms IS NOT NULL THEN revoked_ms ELSE expires_ms END)<? AND ?>${nowSql}`).bind(OWNER,now-7*86400000,deadline).run();
 const defaultHandler={async fetch(req,env){
  const deadline=deadlineOf(req);if(!live(deadline))return fail(408);
@@ -130,10 +134,10 @@ const defaultHandler={async fetch(req,env){
  if(path==='/owner/enroll/options'&&req.method==='POST'||path==='/owner/enroll/finish'&&req.method==='POST')return enrollment(req,env);
  // Client registration restricted in advance; only owner bootstrapped exact redirect entries.
  if(path==='/authorize'&&req.method==='GET'){
- const params=new URL(req.url).searchParams;if(!uniqueParams(params)||!validState(params.get('state'))||!allowedRedirects(env).includes(params.get('redirect_uri')))return fail();
- const r=await env.OAUTH_PROVIDER.parseAuthRequest(req);if(!clientAllowed(env,r))return fail();if(!req.headers.get('accept')?.includes('application/json'))return page('consent');const term=params.get('kantent_term');if(!['15m','90d'].includes(term))return fail();return ownerAuthOptions(env,'consent',{request:r,clientId:r.clientId,redirectUri:r.redirectUri,scopes:r.scope,term},deadline);}
+ const params=new URL(req.url).searchParams;if(!uniqueParams(params)||!validState(params.get('state'))||!redirectKind(params.get('redirect_uri')))return fail();
+ const parsed=await env.OAUTH_PROVIDER.parseAuthRequest(req);const r={...parsed,scope:parsed.scope.length?parsed.scope:[READ]};if(!clientAllowed(r,env))return fail();if(!req.headers.get('accept')?.includes('application/json'))return page('consent');const term=params.get('kantent_term');if(!['15m','90d'].includes(term))return fail();const client=await env.OAUTH_PROVIDER.lookupClient(r.clientId);if(!client)return fail();const clientLabel=typeof client.clientName==='string'?client.clientName.replace(/[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g,' ').slice(0,120):'';return ownerAuthOptions(env,'consent',{request:r,clientId:r.clientId,clientLabel,redirectUri:r.redirectUri,scopes:r.scope,term},deadline);}
  if(path==='/owner/consent/finish'&&req.method==='POST'){
- const {id,response}=await req.json(), c=await getChallenge(env,id,'consent',deadline);if(!c)return fail();const {request:r,term}=c.context;if(!['15m','90d'].includes(term))return fail();if(!clientAllowed(env,r)||!await verifyOwner(env,c,response,deadline))return fail();
+ const {id,response}=await req.json(), c=await getChallenge(env,id,'consent',deadline);if(!c)return fail();const {request:r,term}=c.context;if(!['15m','90d'].includes(term))return fail();if(!clientAllowed(r,env)||!await verifyOwner(env,c,response,deadline))return fail();
  const g=token(),created=Date.now();await pruneGrants(env,created,deadline);
  const inserted=await guardedConsentGrantInsert(env.JOBS,{id:g,owner:OWNER,client:r.clientId,redirect:r.redirectUri,resource:RESOURCE,scopeJson:JSON.stringify(r.scope),created,expiry:created+(term==='90d'?90*86400000:900000),deadline,epoch:c.context.epoch});if(inserted.meta.changes!==1)return fail(409);
  if(!live(deadline))return fail(408);const out=await env.OAUTH_PROVIDER.completeAuthorization({request:r,userId:OWNER,metadata:{},scope:r.scope,props:{owner:OWNER,grant:g},revokeExistingGrants:false});if(!live(deadline))return fail(408);return json({redirect:out.redirectTo,grantId:g});}
@@ -158,18 +162,19 @@ const defaultHandler={async fetch(req,env){
  if(!live(deadline))return fail(408);return json({revoked:true});}
  return fail(404);
 }};
-const providerFor=(env,deadline)=>new OAuthProvider({
+const providerFor=(env,deadline,mark=()=>{})=>new OAuthProvider({
  apiRoute:RESOURCE,apiHandler,defaultHandler,authorizeEndpoint:ORIGIN+'/authorize',tokenEndpoint:ORIGIN+'/oauth/token',
  clientRegistrationEndpoint:ORIGIN+'/oauth/register',clientRegistrationTTL:90*86400,
  clientRegistrationCallback:async({clientMetadata:m})=>{
-  if(m.token_endpoint_auth_method!=='none'||!Array.isArray(m.redirect_uris)||m.redirect_uris.length!==1||!allowedRedirects(env).includes(m.redirect_uris[0])||m.jwks_uri||m.jwks||m.software_statement)return {code:'invalid_client_metadata',description:'Registration refused'};
-  if(!await registrationOpen(env,deadline))return {code:'invalid_client_metadata',description:'Registration closed',status:403};
-  if(!await limited(env,'dcr:'+await sha(m.redirect_uris[0]),20,deadline,1440,true))return {code:'temporarily_unavailable',description:'Registration temporarily unavailable',status:429};
+  const rejection=publicRegistrationRejection(m);if(rejection){mark(rejection);return {code:'invalid_client_metadata',description:'Registration refused'}}
+  if(!await registrationOpen(env,deadline)){mark('window_closed_at_callback');return {code:'invalid_client_metadata',description:'Registration closed',status:403}}
+  if(!await limited(env,'dcr:global',20,deadline,1440,true)){mark('rate_or_window_rejected');return {code:'temporarily_unavailable',description:'Registration temporarily unavailable',status:429}}mark('callback_admitted');
  },
- accessTokenTTL:900,refreshTokenTTL:90*86400,scopesSupported:SCOPES,requiredScopes:[READ],
+ accessTokenTTL:900,refreshTokenTTL:90*86400,scopesSupported:lifecycleScopes(env),requiredScopes:[READ],
  resourceMetadata:{resource:RESOURCE,authorization_servers:[ORIGIN]},allowTokenExchangeGrant:false,clientIdMetadataDocumentEnabled:false,
  tokenExchangeCallback:async(o)=>{
-  if(!live(deadline)||o.userId!==OWNER||o.subjectClientId!==o.clientId||o.resource!==RESOURCE||!o.requestedScope.includes(READ)||!o.requestedScope.every(s=>SCOPES.includes(s)))throw new OAuthError('invalid_grant',{description:'Grant denied'});
+  if(!live(deadline)||o.userId!==OWNER||o.subjectClientId!==o.clientId||o.resource!==RESOURCE||!o.requestedScope.includes(READ)||!o.requestedScope.every(s=>lifecycleScopes(o.env).includes(s)))throw new OAuthError('invalid_grant',{description:'Grant denied'});
+  for(const scope of o.requestedScope)if(!await oauthGrant(o.env,o.props,o.clientId,scope))throw new OAuthError('invalid_grant',{description:'Grant denied'});
   const r=await oauthGrant(o.env,o.props,o.clientId,READ);
   if(!r)throw new OAuthError('invalid_grant',{description:'Grant denied'});
   const remaining=Math.floor((r.expires_ms-Date.now())/1000);
@@ -186,10 +191,54 @@ const providerFor=(env,deadline)=>new OAuthProvider({
  }
 });
 export default {async fetch(request,env,ctx){
- try{const deadline=Date.now()+10000;if(!validConfig(env))return fail(503);const url=new URL(request.url);if(url.origin!==ORIGIN||url.search.length>8192||request.url.length>10000)return fail();const origin=request.headers.get('origin');if(origin&&origin!==ORIGIN)return fail();
- // Edge per-source limiter is separate from verified owner budget; no anonymous global lockout.
- const ip=request.headers.get('cf-connecting-ip');if(!ip)return fail(503);const lane=url.pathname==='/mcp'?'mcp':url.pathname==='/oauth/register'?'dcr':'auth';const limitedResult=await env.KANTENT_RATE.limit({key:await sha(lane+':'+ip)});if(!limitedResult.success)return fail(429);
- if(url.pathname==='/oauth/register'&&request.method==='POST'&&!await registrationOpen(env,deadline))return fail();
- const boundedRequest=await bounded(request);if(url.pathname==='/oauth/token'&&request.method==='POST'){if(!boundedRequest.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')||!uniqueParams(new URLSearchParams(await boundedRequest.clone().text())))return fail(400)}if(Date.now()>=deadline)return fail(408);const headers=new Headers(boundedRequest.headers);headers.set('x-kantent-deadline-ms',String(deadline));return await providerFor(env,deadline).fetch(new Request(boundedRequest,{headers}),env,ctx);
- }catch{return fail(400)}
+ let reason=null,record=false,laneKind=null;
+ const mark=r=>{reason=r};
+ try{
+  const deadline=Date.now()+10000;if(!validConfig(env))return fail(503);
+  const url=new URL(request.url);if(url.origin!==ORIGIN||url.search.length>8192||request.url.length>10000)return fail();
+  if(url.pathname==='/internal/preview-runner')return lifecycleEnabled(env)?handlePreviewRunner(request,env,deadline):fail(404);
+  const origin=request.headers.get('origin'),foreign=!!origin&&origin!==ORIGIN;
+  laneKind=diagnosticRoute(url,request.method,foreign);
+  // Owner and resource origin policy is unchanged. For specifically audited
+  // rejected requests, run only the normal edge limit first; still deny them.
+  if(foreign&&!laneKind)return fail();
+  const ip=request.headers.get('cf-connecting-ip');if(!ip)return fail(503);
+  const lane=url.pathname==='/mcp'?'mcp':url.pathname==='/oauth/register'?'dcr':'auth';
+  const limitedResult=await env.KANTENT_RATE.limit({key:await sha(lane+':'+ip)});if(!limitedResult.success)return fail(429);
+  // A registration already needs the authoritative D1 window read. Do not
+  // block discovery/preflight/resource denials on diagnostic IO.
+  const window=laneKind==='register'&&!foreign?await diagnosticWindow(env.JOBS,deadline).catch(()=>null):null;
+  record=laneKind==='register'&&!foreign?window?.diagnostic_open===1:!!laneKind;
+  if(foreign){mark(laneKind+'_origin_rejected');return fail()}
+  if(laneKind==='register'&&!window?.registration_open){mark('window_closed');return fail()}
+  let boundedRequest;
+  try{boundedRequest=await bounded(request)}catch(e){
+   if(laneKind==='register')mark(e.message==='body_timeout'?'body_timeout':e.message==='body_too_large'?'body_too_large':'body_read_failed');throw e;
+  }
+  if(laneKind==='register'&&boundedRequest.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json')mark('body_type_rejected');
+  if(url.pathname==='/oauth/token'&&request.method==='POST'){
+   const form=new URLSearchParams(await boundedRequest.clone().text());
+   if(!boundedRequest.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')||!uniqueParams(form)||(form.get('grant_type')==='authorization_code'&&!redirectKind(form.get('redirect_uri'))))return fail(400);
+  }
+  if(Date.now()>=deadline){mark('deadline');return fail(408)}
+  const headers=new Headers(boundedRequest.headers);headers.set('x-kantent-deadline-ms',String(deadline));
+  const response=await providerFor(env,deadline,mark).fetch(new Request(boundedRequest,{headers}),env,ctx);
+  if(laneKind==='register'){
+   if(response.status===201)mark('registered');else if(reason==='callback_admitted')mark('provider_rejected_after_callback');else if(!reason)mark('provider_rejected_before_callback');
+  }else if(laneKind==='preflight')mark(response.ok?'preflight_ok':'preflight_rejected');
+  else if(laneKind==='discovery')mark(response.ok?'discovery_ok':'discovery_rejected');
+  // OAuthProvider 1.5.0 exposes all library-supported auth methods by
+  // default. This application only registers public clients; advertise the
+  // actual supported method, so hosts do not select a prohibited secret mode.
+  if(url.pathname==='/.well-known/oauth-authorization-server'&&request.method==='GET'&&response.ok){
+   const metadata=await response.json();const truthfulHeaders=new Headers(response.headers);truthfulHeaders.delete('Content-Length');
+   return new Response(JSON.stringify({...metadata,token_endpoint_auth_methods_supported:['none']}),{status:response.status,headers:truthfulHeaders});
+  }
+  return response;
+ }catch{if(!reason||reason==='callback_admitted')mark('worker_error');return fail(400)}
+ finally{
+  // No request delay or raw telemetry; a diagnostic failure never changes the
+  // OAuth decision. At most one capped minute bucket per admitted edge request.
+  if(record&&reason)ctx.waitUntil(recordDcrDiagnostic(env.JOBS,reason).catch(()=>{}));
+ }
 }};
