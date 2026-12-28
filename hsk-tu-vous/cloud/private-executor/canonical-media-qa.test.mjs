@@ -75,3 +75,21 @@ test('bounded derived frame proof verifies exact hashes, dimensions, paired view
  const refs=await sceneReadArtifacts(input);assert.equal(refs.length,2);assert.ok(refs.every(x=>x.origin==='derived'&&!x.path));assert.throws(()=>readArtifacts(job.name,[refs[0]]));assert.throws(()=>validateReadArtifactBytes(refs[0],new Uint8Array(refs[0].bytes)));
  await assert.rejects(()=>sceneReadArtifacts({...input,after:new Map([...after,['review/other/status.json',{bytes:1,sha256:hash('x')} ]])}),/unexpected-qa-effect/);
 });
+
+test('actual canonical scene extraction on synthetic valid 2026-12-07 live-event fixture, full/phone evidence',async t=>{
+ const f=await fixture(t),id='synthetic-live-fixture',base='review/'+id;
+ const audio=path.join(f.local,'voice.mp3'),video=path.join(f.local,'video.mp4');
+ ff('-f','lavfi','-i','sine=frequency=440:duration=2','-c:a','libmp3lame',audio);
+ ff('-f','lavfi','-i','color=c=blue:s=1080x1920:r=30:d=2','-f','lavfi','-i','sine=frequency=440:duration=2','-c:v','libx264','-threads','1','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-shortest',video);
+ const a=f.add('public/generated/'+id+'/voice.mp3',await fs.readFile(audio)),v=f.add(base+'/video.mp4',await fs.readFile(video));
+ const identity={id,language:'ru',type:'lesson',sourceHash:hash('synthetic-live-fixture'),platform:'instagram',videoSha256:hash(v)};
+ const episode={id,date:'2026-12-07',languageCode:'ru-RU',motionDesign:true,motionDesignStyle:'le-context-v1',captionSource:'gemini-word-timestamps',
+  scenes:[{id:'lesson',kind:'example',narration:'Телефон звонит',startMs:0,endMs:2000,durationFrames:60}],
+  captions:[{text:'Телефон',startMs:100,endMs:600},{text:'звонит',startMs:800,endMs:1300}],
+  audioSrc:'generated/'+id+'/voice.mp3',audioSha256:hash(a),contentIdentity:identity};
+ episode.voiceTextHash=narrationHash(episode);
+ const {lessonTextHash}=await import('../../scripts/live-event-render.mjs');
+ const plan={schemaVersion:1,episodeId:id,language:'ru-RU',lessonTextHash:lessonTextHash(episode),cover:{kicker:'Телефон звонит',title:'ТЕЛЕФОН',hanzi:['电话'],mood:'dark',cast:{id:'panda',mood:'wrong'},stage:{type:'phone',call:true}},scenes:{lesson:[{cue:'Телефон',mood:'dark',headline:'Телефон звонит',highlight:'звонит',stage:{type:'phone',call:true},steps:[{cue:'звонит',set:{ring:true},sfx:'ring'}]}]},cta:[]};
+ f.add('content/live-events/'+id+'.ru.json',plan);f.add(base+'/episode.json',episode);f.add(base+'/content-identity.json',identity);f.add(base+'/cue-timeline.json',compileCueTimeline(episode,{presentationPolicy:(await json('content/visual-system.json')).lessonPresentation}));
+ const out=await f.run('inspect_spoken_scene',{id,language:'ru',query:'Телефон'});assert.equal(out.state,'verified');assert.equal(out.value.mediaAvailable,true);assert.equal(out.value.requiresModelReview,true);assert.equal(out.value.publicationAuthorized,false);assert.ok(out.artifacts.length>=2);for(const e of out.artifacts)assert.ok(validateReadArtifactBytes(e,f.blobs.get(e.sha256)));
+});
