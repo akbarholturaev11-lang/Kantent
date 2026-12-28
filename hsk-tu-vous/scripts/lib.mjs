@@ -364,7 +364,7 @@ export function synchronizeAutoStoryboard(saved, planned, status = {stage:"plann
   return planned;
 }
 
-export async function getRunEpisodeByDate(date) {
+export async function getRunEpisodeByDate(date,{readOnly=false}={}) {
   const { item, episode: plannedEpisode } = await getPlannedEpisode(date);
   const folder = reviewDir(item.id);
   const filePath = path.join(folder, "episode.json");
@@ -376,11 +376,12 @@ export async function getRunEpisodeByDate(date) {
       throw Error('Source revision changed after materialization; inspect and explicitly regenerate the unapproved working copy, voice and render.');
     const status = await readStatus(item.id);
     const episode = synchronizeAutoStoryboard(saved, plannedEpisode, status);
-    if (episode !== saved) await writeJson(filePath, episode);
+    if (episode !== saved) { if(readOnly)throw Error('Working episode must be synchronized before read-only final preview'); await writeJson(filePath, episode); }
     return { item, episode, filePath, isRunCopy: true };
   } catch (error) {
     if (error?.code !== "ENOENT") throw error;
   }
+  if(readOnly)throw Error('Read-only final preview requires an existing exact working episode');
   await writeJson(filePath, plannedEpisode);
   await writeStatus(item.id, {
     stage: "plan-ready",
@@ -438,13 +439,13 @@ async function getExpertEpisode(id,{seed,requireEditorialReview}) {
   return {episode,filePath,isSeed:true};
 }
 
-export async function getEpisode(id, { seed = true, requireEditorialReview = false } = {}) {
+export async function getEpisode(id, { seed = true, requireEditorialReview = false, readOnly = false } = {}) {
   if(/^expert-[a-z0-9-]+$/.test(id??""))return getExpertEpisode(id,{seed,requireEditorialReview});
   const folder = reviewDir(id);
   const draft = path.join(folder, "episode.json");
   try {
     const saved = normalizeEpisode(await readJson(draft));
-    const {episode} = await getRunEpisodeByDate(saved.date);
+    const {episode} = await getRunEpisodeByDate(saved.date,{readOnly});
     return { episode, filePath: draft, isSeed: false };
   } catch (error) {
     if (error?.code !== "ENOENT") throw error;

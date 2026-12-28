@@ -1,0 +1,5 @@
+# Final-package owner approval
+
+Source fixture, not a hosted release. Reuse the original platform approval script after all package guards: a dry-run hashes the selected video, caption text, subtitles and optional cover without writing any approval. The cloud loader matches them and the review source against the committed owner snapshot. The trusted QA/presentation adapter must bind the same target and media digest before the owner is asked for a Passkey. The second step calls the original native approval and prepares only its legitimate private data changes. The durable controller consumes the exact proof together with the new snapshot; the container cannot produce its own authority. This operation is not a publication, schedule or provider request.
+
+The isolated primary fixture creates an original silent clip and real caption, proves no approval is written during preview, rejects mismatched bytes, visual HOLD and missing owner proof, then uses the genuine canonical stdio handler. Synthetic fixture dates are not real calendar approvals. Hosted review and private final-package acceptance still require actual verified evidence.

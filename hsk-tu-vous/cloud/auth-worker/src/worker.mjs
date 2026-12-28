@@ -1,3 +1,6 @@
+import {isPublicationMediaPath,servePublicationMedia} from '../../integrations/current-publication-media.mjs';
+import {readShopCampaignOutcome} from '../../integrations/shop-campaign-outcome.mjs';
+import {readSupportWeekly} from '../../integrations/support-weekly.mjs';
 import {registerCanonicalReads} from './canonical-reads.mjs';
 import { OAuthProvider, OAuthError, GrantType, insufficientScope } from '@cloudflare/workers-oauth-provider';
 import { McpServer } from '@modelcontextprotocol/server';
@@ -7,6 +10,8 @@ import { generateRegistrationOptions, verifyRegistrationResponse, generateAuthen
 import { validateJobRequest, canonicalJobDigest } from '../../../scripts/cloud-job-protocol.mjs';
 import { guardedJobRead, guardedJobInsert, guardedConsentGrantInsert, revokeAllGrants, redeemAuthorizationGrant } from './auth-guards.mjs';
 import { ownerJs,page } from './owner-page.mjs';
+import {reviewEnvelope,reviewPublic,exactReviewBytes,deliveryComplete} from './owner-review-media.mjs';
+import {pendingOwnerExactApproval,confirmOwnerExactApproval} from './owner-exact-approval.mjs';
 import { redirectKind, publicRegistrationRejection } from './redirect-policy.mjs';
 import { diagnosticRoute, diagnosticWindow, recordDcrDiagnostic } from './dcr-diagnostics.mjs';
 
@@ -83,6 +88,8 @@ function server(env,ctx,deadline){
  registerReferencePreview(mcp,env,ctx,deadline);
  registerCurrentCanonicalTools(mcp,env,ctx,deadline);
  registerCanonicalReads(mcp,fn=>guarded(READ,fn));
+ if(typeof env.KANTENT_SHOP_OUTCOME_TOKEN==='string'&&/^[A-Za-z0-9_-]{43}$/.test(env.KANTENT_SHOP_OUTCOME_TOKEN))mcp.registerTool('shop.campaign_outcome',{description:'Read a SHOP-owned campaign aggregate by existing experiment ID. No customer records, publication, inferred sales, or cross-product attribution.',inputSchema:z.strictObject({experimentId:z.string().regex(/^exp_[A-Za-z0-9_-]{6,60}$/)})},guarded(READ,async({experimentId})=>{const report=await readShopCampaignOutcome({experimentId,token:env.KANTENT_SHOP_OUTCOME_TOKEN});if(!await grant(env,p,a,READ))throw Error('grant_denied');return report;}));
+ if(typeof env.KANTENT_SUPPORT_WEEKLY_TOKEN==='string'&&/^[A-Za-z0-9_-]{43}$/.test(env.KANTENT_SUPPORT_WEEKLY_TOKEN))mcp.registerTool('support.weekly',{description:'Read the current verified aggregate from HSK AI Support. Observed events only; no message text, customer records, or claimed campaign conversion.',inputSchema:z.strictObject({})},guarded(READ,async()=>{const report=await readSupportWeekly({token:env.KANTENT_SUPPORT_WEEKLY_TOKEN});if(!await grant(env,p,a,READ))throw Error('grant_denied');return report;}));
  return mcp;
 }
 const apiHandler={async fetch(req,env,ctx){
@@ -124,11 +131,11 @@ async function enrollment(req,env){
  const res=await env.JOBS.batch([env.JOBS.prepare(`INSERT INTO kantent_owner(id,credential_id,public_key,counter) SELECT ?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM kantent_owner_challenges WHERE id=?) AND NOT EXISTS(SELECT 1 FROM kantent_owner) AND ?>${nowSql} AND ?>${nowSql}`).bind(OWNER,k.id,b64(k.publicKey),k.counter,c.id,c.expires_ms,deadline),env.JOBS.prepare('INSERT INTO kantent_owner_challenges(id,kind,expires_ms) SELECT ?,?,? WHERE changes()=1').bind(c.id,c.kind,c.expires_ms)]);
  if(res[0].meta.changes!==1||res[1].meta.changes!==1)return fail();return json({enrolled:true});
 }
-async function ownerAuthOptions(env,kind,context,deadline){const o=await owner(env);if(!o||!live(deadline))return fail();if(kind==='consent'||kind==='dcr-window')context={...context,epoch:o.consent_epoch};const opts=await generateAuthenticationOptions({rpID:new URL(ORIGIN).hostname,allowCredentials:[],userVerification:'required'});return json({id:await sessionChallenge(env,kind,opts.challenge,context,deadline),options:opts,consent:context})}
-async function verifyOwner(env,c,response,deadline){const o=await owner(env);if(!o||!live(deadline))return false;const epoch=['consent','dcr-window'].includes(c.kind)?c.context.epoch:null;if(epoch!==null&&(!Number.isSafeInteger(epoch)||epoch!==o.consent_epoch))return false;const v=await verifyAuthenticationResponse({response,expectedChallenge:c.challenge,expectedOrigin:ORIGIN,expectedRPID:new URL(ORIGIN).hostname,credential:{id:o.credential_id,publicKey:bytes(o.public_key),counter:o.counter},requireUserVerification:true});if(!v.verified)return false;
+async function ownerAuthOptions(env,kind,context,deadline){const o=await owner(env);if(!o||!live(deadline))return fail();if(kind==='consent'||kind==='dcr-window'||kind==='exact-approval')context={...context,epoch:o.consent_epoch};const opts=await generateAuthenticationOptions({rpID:new URL(ORIGIN).hostname,allowCredentials:[],userVerification:'required'});return json({id:await sessionChallenge(env,kind,opts.challenge,context,deadline),options:opts,consent:context})}
+async function verifyOwner(env,c,response,deadline){const o=await owner(env);if(!o||!live(deadline))return false;const epoch=['consent','dcr-window','exact-approval'].includes(c.kind)?c.context.epoch:null;if(epoch!==null&&(!Number.isSafeInteger(epoch)||epoch!==o.consent_epoch))return false;const v=await verifyAuthenticationResponse({response,expectedChallenge:c.challenge,expectedOrigin:ORIGIN,expectedRPID:new URL(ORIGIN).hostname,credential:{id:o.credential_id,publicKey:bytes(o.public_key),counter:o.counter},requireUserVerification:true});if(!v.verified)return false;
  // Atomic challenge consumption + counter CAS: only one consent may win.
  if(!live(deadline))return false;await pruneChallenges(env,deadline);
- const result=await env.JOBS.batch([env.JOBS.prepare(`INSERT INTO kantent_owner_challenges(id,kind,expires_ms) SELECT ?,?,? WHERE ?>${nowSql} AND ?>${nowSql} AND EXISTS(SELECT 1 FROM kantent_owner WHERE id=? AND counter=? AND active=1 AND (? IS NULL OR consent_epoch=?)) ON CONFLICT(id) DO NOTHING`).bind(c.id,c.kind,c.expires_ms,c.expires_ms,deadline,OWNER,o.counter,epoch,epoch),env.JOBS.prepare(`UPDATE kantent_owner SET counter=? WHERE id=? AND counter=? AND changes()=1 AND ?>${nowSql}`).bind(v.authenticationInfo.newCounter,OWNER,o.counter,deadline)]);
+ const result=await env.JOBS.batch([env.JOBS.prepare(`INSERT INTO kantent_owner_challenges(id,kind,expires_ms) SELECT ?,?,? WHERE ?>${nowSql} AND ?>${nowSql} AND EXISTS(SELECT 1 FROM kantent_owner WHERE id=? AND counter=? AND active=1 AND (? IS NULL OR consent_epoch=?)) ON CONFLICT(id) DO NOTHING`).bind(c.id,c.kind==='exact-approval'?'consent':c.kind,c.expires_ms,c.expires_ms,deadline,OWNER,o.counter,epoch,epoch),env.JOBS.prepare(`UPDATE kantent_owner SET counter=? WHERE id=? AND counter=? AND changes()=1 AND ?>${nowSql}`).bind(v.authenticationInfo.newCounter,OWNER,o.counter,deadline)]);
  return result[0].meta.changes===1&&result[1].meta.changes===1&&await limited(env,'owner-mfa:'+OWNER,30,deadline)}
 function clientAllowed(r,env){return !!redirectKind(r.redirectUri)&&r.resource===RESOURCE&&r.codeChallengeMethod==='S256'&&typeof r.codeChallenge==='string'&&/^[A-Za-z0-9_-]{43}$/.test(r.codeChallenge)&&validState(r.state)&&r.scope.length>0&&new Set(r.scope).size===r.scope.length&&r.scope.includes(READ)&&r.scope.every(s=>supportedScopes(env).includes(s))}
 const pruneGrants=(env,now,deadline)=>env.JOBS.prepare(`DELETE FROM kantent_owner_grants WHERE owner=? AND (CASE WHEN revoked_ms IS NOT NULL THEN revoked_ms ELSE expires_ms END)<? AND ?>${nowSql}`).bind(OWNER,now-7*86400000,deadline).run();
@@ -139,6 +146,33 @@ const defaultHandler={async fetch(req,env){
  if(req.method==='GET'&&path==='/owner.js')return new Response(ownerJs,{headers:{'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
  if(req.method==='GET'&&path==='/owner/enroll'&&env.KANTENT_SETUP==='1')return page('enroll');
  if(req.method==='GET'&&(path==='/owner/revoke'||path==='/owner/connections'))return page('connections');
+ // The ticket is created only by a fixed backend adapter for an independently
+ // verified exact candidate. No tool/client can create or confirm it by boolean.
+ if(req.method==='GET'&&path==='/owner/exact-approval'&&env.KANTENT_CURRENT_STAGE==='1')return page('exact-approval');
+ if((path==='/owner/exact-approval/presentation'||path==='/owner/exact-approval/media')&&req.method==='POST'){
+  if(req.headers.get('Origin')!==ORIGIN||req.headers.get('Content-Type')?.split(';')[0]!=='application/json')return fail(403);
+  const b=await req.json(),media=path.endsWith('/media');if(!b||Object.keys(b).sort().join(',')!==(media?'requestId,slot':'requestId'))return fail();
+  const p=await pendingOwnerExactApproval(env,b.requestId,deadline);if(!p)return fail(404);
+  if(media)return exactReviewBytes(env,p,b.slot,deadline,pendingOwnerExactApproval);
+  const e=reviewEnvelope(p.display_json);return json({requestDigest:p.request_digest,capability:p.capability,display:e.display,items:reviewPublic(e)});
+ }
+ if(path==='/owner/exact-approval/options'&&req.method==='POST'){
+  const input=await req.json();if(!input||Object.keys(input).join(',')!=='requestId')return fail();
+  const pending=await pendingOwnerExactApproval(env,input.requestId,deadline);if(!pending)return fail(404);if(!await deliveryComplete(env,pending))return fail(409);
+  const out=await ownerAuthOptions(env,'exact-approval',{requestId:pending.request_id,requestDigest:pending.request_digest,epoch:pending.epoch},deadline);
+  if(!out.ok)return out;const options=await out.json();
+  if(options.consent?.epoch!==pending.epoch)return fail();
+  return json({...options,proposal:{capability:pending.capability,actionDigest:pending.action_digest,evidenceDigest:pending.evidence_digest,snapshotDigest:pending.snapshot_digest,sourceRevision:pending.release_digest,requestDigest:pending.request_digest,display:reviewEnvelope(pending.display_json).display}});
+ }
+ if(path==='/owner/exact-approval/finish'&&req.method==='POST'){
+  const {id,response}=await req.json(),c=await getChallenge(env,id,'exact-approval',deadline);if(!c)return fail();
+  const pending=await pendingOwnerExactApproval(env,c.context.requestId,deadline);
+  if(!pending||pending.request_digest!==c.context.requestDigest||pending.epoch!==c.context.epoch||!await verifyOwner(env,c,response,deadline))return fail();
+  const proof=await confirmOwnerExactApproval(env,{...c.context,challengeId:c.id},deadline);
+  if(!proof)return fail(409);
+  return json({confirmed:true,requestDigest:proof.request_digest,confirmedMs:proof.confirmed_ms,contentChanged:false,published:false});
+ }
+
  if(path==='/owner/enroll/options'&&req.method==='POST'||path==='/owner/enroll/finish'&&req.method==='POST')return enrollment(req,env);
  // Client registration restricted in advance; only owner bootstrapped exact redirect entries.
  if(path==='/authorize'&&req.method==='GET'){
@@ -211,8 +245,9 @@ export default {async fetch(request,env,ctx){
   // rejected requests, run only the normal edge limit first; still deny them.
   if(foreign&&!laneKind)return fail();
   const ip=request.headers.get('cf-connecting-ip');if(!ip)return fail(503);
-  const lane=url.pathname==='/mcp'?'mcp':url.pathname==='/oauth/register'?'dcr':'auth';
+  const lane=isPublicationMediaPath(url.pathname)?'publication-media':url.pathname==='/mcp'?'mcp':url.pathname==='/oauth/register'?'dcr':'auth';
   const limitedResult=await env.KANTENT_RATE.limit({key:await sha(lane+':'+ip)});if(!limitedResult.success)return fail(429);
+  if(isPublicationMediaPath(url.pathname))return servePublicationMedia(request,env);
   // A registration already needs the authoritative D1 window read. Do not
   // block discovery/preflight/resource denials on diagnostic IO.
   const window=laneKind==='register'&&!foreign?await diagnosticWindow(env.JOBS,deadline).catch(()=>null):null;

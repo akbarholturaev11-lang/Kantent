@@ -6,8 +6,7 @@ on:
       - '.github/workflows/kantent-cloud-auth.yml'
       - 'hsk-tu-vous/cloud/auth-worker/**'
       - 'hsk-tu-vous/cloud/private-executor/**'
-      - 'hsk-tu-vous/cloud/migrations/0001_cloud_jobs.sql'
-      - 'hsk-tu-vous/cloud/migrations/0002_cloud_owner_auth.sql'
+      - 'hsk-tu-vous/cloud/migrations/*.sql'
       - 'hsk-tu-vous/scripts/cloud-job-protocol.mjs'
       - 'hsk-tu-vous/scripts/cloud-job-store.mjs'
 
@@ -36,6 +35,14 @@ jobs:
         with:
           node-version: '24.24.0'
           package-manager-cache: false
+      - name: Install system FFmpeg for real synthetic media verification
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install --no-install-recommends -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
       - name: Install locked current-source MCP dependencies (public fixture only)
         working-directory: hsk-tu-vous
         run: npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
@@ -45,4 +52,4 @@ jobs:
         run: npm test
 
       - name: Verify private reference transport using synthetic bytes only
-        run: node --test ../private-executor/reference.test.mjs
+        run: node --test ../private-executor/reference.test.mjs ../private-executor/render-reference.test.mjs

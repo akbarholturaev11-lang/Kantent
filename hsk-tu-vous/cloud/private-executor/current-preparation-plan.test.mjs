@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {batchPlanJobWeb,checkedPlan} from './current-preparation-plan-contract.mjs';
+import {runPreparationPlan} from './current-preparation-plan.mjs';
+import {resolveTodayAllFormats} from '../../scripts/today-formats.mjs';
+import {confirmedPublishedInAllLanguages} from '../../scripts/published-evidence.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+test('all-format private plan uses exact original frozen current-week selection, locale ordering and CTA rule',async()=>{
+ const manifest={ownerId:'synthetic-plan',version:1,sourceRevision:'a'.repeat(64),entries:[]};
+ const request={name:'prepare_today_video',args:{slot:'all',language:'all',instagramKeywordReview:true}},selectionAtMs=Date.parse('2026-12-28T08:00:00Z');
+ const job=await batchPlanJobWeb({manifest,epoch:1,request,selectionAtMs});
+ const result=await runPreparationPlan({job,manifest,release:{root,sourceRevision:manifest.sourceRevision},loadBlob:()=>{throw Error('unexpected')}});
+ const calendar=JSON.parse(await fs.readFile(path.join(root,'content/calendar.json'),'utf8'));
+ const expected=resolveTodayAllFormats(calendar,new Date(selectionAtMs),{confirmedPublishedEpisodeIds:confirmedPublishedInAllLanguages(['ru','tg'])});
+ const primary=expected.slots.filter(x=>x.format!=='expert'&&x.status==='ready-to-prepare').flatMap(s=>s.dates.flatMap(date=>['ru','tg'].map(language=>({format:s.format,name:'prepare_video_for_date',args:{date,language,instagramKeywordReview:s.format==='lesson'}}))));
+ assert.deepEqual(result.value.steps.filter(x=>x.name==='prepare_video_for_date'),primary);assert.equal(result.value.publicationAuthorized,false);
+ assert.deepEqual(result.value.requestedLanguages,['ru','tg']);
+ if(primary.length)assert.throws(()=>checkedPlan({...result.value,steps:[primary[0],primary[0]]},job),/preparation_plan/);
+ assert.throws(()=>checkedPlan({...result.value,snapshotDigest:'b'.repeat(64)},job),/preparation_plan/);
+});

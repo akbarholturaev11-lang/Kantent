@@ -29,6 +29,9 @@ import {
   dropErhua, simplifiedHan,
 } from "./spoken-token-match.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
+import { privateVoiceBrokerClient } from "./private-voice-broker-client.mjs";
+import { canonicalSpokenTtsText } from "./voice-provider-pronunciation.mjs";
+import { importVoiceArtifacts } from "./import-voice.mjs";
 import { validateLessonPresentation } from "./lesson-presentation-policy.mjs";
 import {assertLessonArtReviewed} from "./review-lesson-art.mjs";
 import {expertVoiceProfilePath,assertExpertTransport,assertNoExpertSampleRepurchase} from "./expert-voice.mjs";
@@ -61,6 +64,7 @@ import {
   validateEpisode,
 } from "./lib.mjs";
 
+const PRIVATE_VOICE = privateVoiceBrokerClient({workspace:PROJECT_ROOT});
 const API_ROOT = "https://generativelanguage.googleapis.com";
 const API_REVISION = "2026-05-20";
 // Owner decision 2026-11-08 after listening to the bi-comparison RU/TG A/B:
@@ -98,6 +102,7 @@ for (let index = 0; index < CLI_OPTIONS.length; index += 1) {
     throw new Error('Use [--platform tiktok] [--resume <generation-folder> [--replace-cta "<owner words>"] | --new-take].');
   }
 }
+if(PRIVATE_VOICE&&(NEW_TAKE||PLATFORM||REPLACE_CTA_OWNER_WORDS||!ONE_TAKE))throw Error("Private voice broker only supports the exact original base one-take or verified resume; owner new-take/platform generation needs a separate verified policy.");
 if (NEW_TAKE && RESUME_FOLDER_NAME) throw new Error("--new-take and --resume are mutually exclusive.");
 if (REPLACE_CTA_OWNER_WORDS && (!RESUME_FOLDER_NAME || PLATFORM))
   throw new Error("--replace-cta needs --resume <generation-folder> of a lesson take (not a platform ending).");
@@ -112,6 +117,17 @@ function requireEpisodeId(value) {
 }
 
 async function loadVoiceEnvironment(profile) {
+  if(PRIVATE_VOICE){
+    PRIVATE_VOICE.assertProfile(profile,EPISODE_ID,profile.locale);
+    const apiProvider=profile.transport??resolveVoiceApi(process.env);
+    if(apiProvider!==PRIVATE_VOICE.context.take.transport||!["openrouter","gemini-direct"].includes(apiProvider))throw Error("Private voice exact transport mismatch.");
+    assertExpertTransport(profile,apiProvider);
+    const transcriptionTransport=resolveVoiceTranscriptionTransport({locale:profile.locale,apiProvider});
+    if(["ru-RU","uz-UZ"].includes(profile.locale)&&transcriptionTransport!=="whisper")throw Error("Private RU/UZ voice requires verified local Whisper before any TTS; no remote fallback.");
+    if(profile.locale==="tg-TJ"&&transcriptionTransport!==apiProvider)throw Error("Private Tajik voice preserves the existing verified Gemini word-timestamp route via OpenRouter; no silent Whisper substitute.");
+    return {provider:profile.provider,apiProvider,apiKey:PRIVATE_VOICE.apiKey,credentialState:apiProvider==="gemini-direct"?{slots:[{name:"private",secret:PRIVATE_VOICE.apiKey}],index:0}:null,openRouterBackupKey:null,ttsTransport:apiProvider,transcriptionTransport,
+      fallbackEvents:[],completedTtsChunks:0,ttsRequestCount:0,ttsModel:profile.ttsModel,voice:profile.voiceName,transcribeModel:profile.transcriptionModel,style:profile.spokenStyle||"",mp3BitrateKbps:profile.mp3BitrateKbps,sampleRateHz:profile.sampleRateHz,channels:profile.channels};
+  }
   const provider = resolveVoiceApi(process.env);
   if (typeof process.loadEnvFile === "function" &&
       (!process.env.OPENROUTER_API_KEY || !process.env.GEMINI_API_KEY)) {
@@ -164,7 +180,7 @@ async function requestJson(url, options, label, { maxAttempts = 4, onAttempt } =
     onAttempt?.();
     let response;
     try {
-      response = await fetch(url, {
+      response = await (PRIVATE_VOICE?PRIVATE_VOICE.fetch:fetch)(url, {
         ...options,
         signal: options.signal ?? AbortSignal.timeout(120_000),
       });
@@ -820,6 +836,7 @@ function synthesizeWithOpenRouter(config, text) {
     : undefined;
   return synthesizeOpenRouterWav({
     apiKey: openRouterKeyFor(config),
+    ...(PRIVATE_VOICE?{fetchImpl:PRIVATE_VOICE.fetch}:{}),
     model: config.ttsModel,
     voice: config.voice,
     text,
@@ -832,36 +849,13 @@ function synthesizeWithOpenRouter(config, text) {
   });
 }
 
-function formatRussianFishTtsPronunciation(text) {
-  return String(text ?? "")
-    .replace(/[\u0300\u0301]/gu, "")
-    .replace(/\bhskai\.app\b/giu, "эйч-эс-кей эй-ай точка эпп")
-    .replace(/\bHSK\s*AI\b/gu, "Эйч-Эс-Кей Эй-Ай")
-    .replace(/\bAI\s+Voice\b/gu, "Эй-Ай Войс")
-    .replace(/\bHSK\b/gu, "Эйч-Эс-Кей")
-    .replace(/\bAI\b/gu, "Эй-Ай");
-}
-
-function formatUzbekTtsPronunciation(text) {
-  return String(text ?? "")
-    .replace(/\bhskai\.app\b/giu, "eych-es-key ey-ay nuqta app")
-    .replace(/\bHSK\s*AI\b/gu, "eych-es-key ey-ay")
-    .replace(/\bAI\s+Voice\b/gu, "ey-ay voys")
-    .replace(/\bHSK\b/gu, "eych-es-key")
-    .replace(/\bAI\b/gu, "ey-ay");
-}
-
 function formatUzbekWhisperPrompt(text) {
   return String(text ?? "").replace(/\bhskai\.app\b/giu, "HSK AI nuqta app");
 }
 
 async function generateTtsWav(config, rawText) {
   const isFish = FISH_AUDIO_FREE_TTS_MODELS.has(config.ttsModel);
-  const text = voiceProfile.locale === "ru-RU"
-    ? (isFish ? formatRussianFishTtsPronunciation(rawText) : String(rawText ?? "").replace(/[\u0300\u0301]/gu, ""))
-    : voiceProfile.locale === "uz-UZ"
-      ? formatUzbekTtsPronunciation(rawText)
-      : rawText;
+  const text = canonicalSpokenTtsText(rawText,voiceProfile.locale,isFish);
   // Primary OpenRouter, or a take that already switched to the recorded
   // backup. Completed chunks are never regenerated.
   if (config.ttsTransport === "openrouter") return synthesizeWithOpenRouter(config, text);
@@ -1042,6 +1036,11 @@ function timedBlocks(annotations, durationMs) {
 
 /** Direct Gemini word transcription of one saved audio file with explicit hints. */
 async function transcribeDirectAudio(filePath, languageCodes, displayName, config) {
+  if(PRIVATE_VOICE){
+    const data=await PRIVATE_VOICE.transcribeGemini({model:config.transcribeModel,audioPath:filePath,parentWav:wavPath,languageCodes});
+    recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:"stt",provider:"gemini-direct",status:200,usage:data.usageMetadata??data.usage});
+    return getWordAnnotations(data).map(w=>({text:w.text,startOffset:w.start_offset,endOffset:w.end_offset}));
+  }
   const uploaded = await withGeminiKeyFailover(config.credentialState, (apiKey) =>
     uploadForTranscription(apiKey, filePath, displayName));
   config.apiKey = config.credentialState.slots[config.credentialState.index].secret;
@@ -1131,6 +1130,7 @@ async function transcribeSavedAudio(filePath, languageCodes, displayName, { stag
       assertActive(PROJECT_ROOT,activeLanguage());
       return (await transcribeOpenRouter({
         apiKey: openRouterKeyFor(config), model: config.transcribeModel, audioPath: filePath,
+        ...(PRIVATE_VOICE?{fetchImpl:(url,options)=>PRIVATE_VOICE.fetch(url,options,{audioPath:filePath,parentWav:wavPath})}:{}),
         language: openRouterHint,
         onUsage: report=>recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:"stt",provider:"openrouter",...report}),
       })).wordAnnotations;
@@ -1828,7 +1828,7 @@ if (
   );
 }
 assertActive(PROJECT_ROOT,activeLanguage());
-const sourceRevision = requireFreshGitMain();
+const sourceRevision = PRIVATE_VOICE ? await PRIVATE_VOICE.sourceProof() : requireFreshGitMain();
 assertNotPreviouslyPublished(EPISODE_ID);
 assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(EPISODE_ID),id:EPISODE_ID,language:activeLanguage(),platform:PLATFORM??null});
 const voiceProfile = await requireApprovedVoiceProfile(EPISODE_ID);
@@ -2050,6 +2050,9 @@ if (!RESUME_FOLDER_NAME && !NEW_TAKE) {
     }
   }
 }
+if(PRIVATE_VOICE)await PRIVATE_VOICE.commitCanonicalPlan({
+  mode:ttsMode,narrationHash:currentNarrationHash,chunks:ttsChunks.map(chunk=>({textSha256:sha256(canonicalSpokenTtsText(chunk.text,voiceProfile.locale,FISH_AUDIO_FREE_TTS_MODELS.has(config.ttsModel))),sceneIds:chunk.sceneIds}))
+});
 const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
 const outputDir = path.join(productionRoot, RESUME_FOLDER_NAME ?? timestamp);
 await fs.mkdir(outputDir, { recursive: true });
@@ -2556,6 +2559,14 @@ try {
     if (!chunkAlignment?.captions && !retryRecoveryOnly) {
       // Direct Gemini STT on the saved audio (upload, transcribe, always delete).
       async function transcribeDirect(attempt) {
+          if(PRIVATE_VOICE){
+            const data=await PRIVATE_VOICE.transcribeGemini({model:config.transcribeModel,audioPath:transcriptionAudioPath,parentWav:wavPath,languageCodes:transcriptionLanguages});
+            recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:"stt",provider:"gemini-direct",status:200,usage:data.usageMetadata??data.usage});
+            transcription={transcript:data.output_text??(data.steps??[]).filter(s=>s.type==="model_output").flatMap(s=>s.content??[]).filter(b=>b.type==="text").map(b=>b.text??"").join(""),wordAnnotations:getWordAnnotations(data).map(w=>({text:w.text,startOffset:w.start_offset,endOffset:w.end_offset}))};
+            metadata.transcriptionUploadCleanupResults.push({chunk:index+1,attempt,deleted:data.kantent_private_upload_deleted===true});
+            metadata.transcriptionUploadDeleted=metadata.transcriptionUploadCleanupResults.every(r=>r.deleted===true);
+            await persistMetadata();return transcription;
+          }
           // Keep resumable upload atomic per key; rejected credentials may start a NEW upload.
           const uploadedFile = await withGeminiKeyFailover(
             config.credentialState,
@@ -2673,6 +2684,7 @@ try {
           assertActive(PROJECT_ROOT,activeLanguage());
           const openRouterStt = () => transcribeOpenRouter({
             apiKey: openRouterKeyFor(config),
+            ...(PRIVATE_VOICE?{fetchImpl:(url,options)=>PRIVATE_VOICE.fetch(url,options,{audioPath:transcriptionAudioPath,parentWav:wavPath})}:{}),
             model: config.transcribeModel,
             audioPath: transcriptionAudioPath,
             language: openRouterLanguage(transcriptionLanguages[0]),
@@ -2935,7 +2947,12 @@ try {
   metadata.captionWordCount = alignment.captions.length;
   await persistMetadata();
   await persistCheckpoint();
-  execFileSync(
+  if(PRIVATE_VOICE)await importVoiceArtifacts({
+    id:EPISODE_ID,audioInput:mp3Path,captionsInput:path.join(outputDir,"captions.vtt"),
+    verifySource:()=>PRIVATE_VOICE.sourceProof("import"),
+    privateSourcePaths:{audioPath:path.relative(PROJECT_ROOT,mp3Path),captionsPath:path.relative(PROJECT_ROOT,path.join(outputDir,"captions.vtt"))}
+  });
+  else execFileSync(
     process.execPath,
     [
       path.join(PROJECT_ROOT, "scripts", "import-voice.mjs"),
@@ -3011,4 +3028,6 @@ try {
     audioPreserved: Boolean(metadata.mp3Bytes),
   });
   throw error;
+} finally {
+  PRIVATE_VOICE?.close();
 }

@@ -9,8 +9,10 @@ function config(env){
   !['primary','uzbek','growth-ci'].includes(env.KANTENT_CURRENT_IMPORT_TREE)||!G(env.KANTENT_CURRENT_IMPORT_SOURCE_REVISION))throw Error('current_import_unavailable');
  const locales=JSON.parse(env.KANTENT_CURRENT_IMPORT_LOCALES_JSON??'[]'),episodeIds=JSON.parse(env.KANTENT_CURRENT_IMPORT_EPISODE_IDS_JSON??'[]');
  if(!Array.isArray(locales)||!locales.length||new Set(locales).size!==locales.length||locales.some(x=>!['ru-RU','tg-TJ','uz-UZ'].includes(x))||
- !Array.isArray(episodeIds)||episodeIds.length>30||episodeIds.some(x=>typeof x!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x)))throw Error('current_import_selection');
- return{archiveSha:env.KANTENT_CURRENT_IMPORT_SHA256,selection:{tree:env.KANTENT_CURRENT_IMPORT_TREE,sourceRevision:env.KANTENT_CURRENT_IMPORT_SOURCE_REVISION,locales,episodeIds,sharedAssetsManifestSha256:env.KANTENT_CURRENT_IMPORT_SHARED_ASSETS_SHA256}};
+ !Array.isArray(episodeIds)||episodeIds.length>50000||episodeIds.some(x=>typeof x!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x)))throw Error('current_import_selection');
+ const archiveKeyId=env.KANTENT_CURRENT_IMPORT_SOURCE_MANIFEST_ID,workingSet=env.KANTENT_CURRENT_IMPORT_WORKING_SET,supplements=JSON.parse(env.KANTENT_CURRENT_IMPORT_SUPPLEMENTS_JSON??'[]');
+ if(archiveKeyId!==undefined&&!H(archiveKeyId)||workingSet!==undefined&&workingSet!=='active-archive'||!Array.isArray(supplements)||supplements.length>2||supplements.length&&!workingSet)throw Error('current_import_selection');
+ return{archiveSha:env.KANTENT_CURRENT_IMPORT_SHA256,...(archiveKeyId?{archiveKeyId}:{}),selection:{...(workingSet?{workingSet,supplements}:{}),tree:env.KANTENT_CURRENT_IMPORT_TREE,sourceRevision:env.KANTENT_CURRENT_IMPORT_SOURCE_REVISION,locales,episodeIds,sharedAssetsManifestSha256:env.KANTENT_CURRENT_IMPORT_SHARED_ASSETS_SHA256}};
 }
 export const bootstrapEnabled=env=>{try{config(env);return env.KANTENT_CURRENT_STAGE==='1'}catch{return false}};
 const actor=(owner,deadline)=>{
@@ -19,9 +21,9 @@ const actor=(owner,deadline)=>{
 };
 const visible=x=>({state:x.state,cursor:x.cursor,objects:x.objects,selectedPaths:x.selectedPaths,snapshotDigest:x.snapshotDigest,archiveRetained:true});
 export class CurrentBootstrapController{
- constructor(ctx,env){this.ctx=ctx;this.env=env}
+ constructor(ctx,env){this.ctx=ctx;this.env=env;this.archiveMemo={}}
  async active(){return this.ctx.storage.get(KEY)}
- importer(a){return createArchiveImporter({db:this.env.JOBS,bucket:this.env.ARTIFACTS,actor:a,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256})}
+ importer(a){return createArchiveImporter({db:this.env.JOBS,bucket:this.env.ARTIFACTS,actor:a,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,memo:this.archiveMemo})}
  store(a){return createCanonicalD1Store({db:this.env.JOBS,bucket:this.env.ARTIFACTS,actor:a,scope:'kantent.manage',sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256})}
  async enqueue(owner){
   if(!bootstrapEnabled(this.env))throw Error('import_unavailable');
@@ -38,7 +40,10 @@ export class CurrentBootstrapController{
   if(ref)return{state:'blocked',reason:'reference_lane_busy'};
   await this.ctx.storage.setAlarm(Date.now()+100);
   const progress=await this.importer(admission).begin(c);
-  const deadline=Math.min(admission.tokenExpiryMs,Date.now()+600000);
+  // The pilot fixed ten-minute deadline is insufficient for a multi-thousand-object import.
+  // This accepted job is finite, cost-bounded and still rechecks the same live owner grant every batch.
+  const budget=Math.max(600000,Math.min(3600000,300000+progress.objects*750));
+  const deadline=Math.min(admission.tokenExpiryMs,Date.now()+budget);
   await this.ctx.storage.put(KEY,{actor:{...admission,deadlineMs:deadline},deadline,config:c,progress,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256});
   return visible(progress);
  }

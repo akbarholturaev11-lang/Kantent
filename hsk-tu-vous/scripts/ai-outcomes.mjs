@@ -3,36 +3,10 @@ import {validatePublicationMapping} from "./content-attribution.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
-const names={
-  shop:["requests","convertedRequests","sales","refunds","revenueMinor","returnedMinor","costMinor"],
-  "hsk-ai":["learners","firstLesson","testCompleted","d7Eligible","d7","firstPro","renewals"],
-};
-const levels=["post","campaign","profile","unknown"];
-const fail=()=>{throw Error("Rejected product aggregate");};
-const exact=(v,keys)=>{
-  if(!v||typeof v!=="object"||Array.isArray(v)||Object.keys(v).length!==keys.length||keys.some(k=>!Object.hasOwn(v,k)))fail();
-};
-const code=v=>typeof v==="string"&&/^[a-z][a-z0-9-]{1,39}$/.test(v)&&!/[0-9]{6}/.test(v);
-const utc=v=>typeof v==="string"&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString()===v;
+import {validateAggregate,knownProduct,validCampaignCode as code} from './product-aggregate-contract.mjs';
+export {validateAggregate};
 export const ratio=(a,b)=>({numerator:a,denominator:b,value:a===null||!b?null:a/b,
   reason:a===null||b===null?"unavailable":!b?"zero-denominator":null});
-
-export function validateAggregate(a,product){
-  if(!Object.hasOwn(names,product))fail();
-  exact(a,["version","product","revision","from","until","asOf","campaign","source","level","counts","complete"]);
-  if(a.version!==1||a.product!==product||!Number.isSafeInteger(a.revision)||a.revision<1||
-     ![a.from,a.until,a.asOf].every(utc)||a.from>=a.until||a.asOf<a.from||
-     typeof a.complete!=="boolean"||!levels.includes(a.level)||
-     (a.level==="unknown"?(a.campaign!==null||a.source!==null):
-       (!code(a.campaign)||(a.level==="campaign"?a.source!==null:!code(a.source)))))fail();
-  exact(a.counts,names[product]);
-  for(const n of Object.values(a.counts))if(n!==null&&(!Number.isSafeInteger(n)||n<0))fail();
-  const c=a.counts;
-  const pairs=product==="shop"?[["convertedRequests","requests"],["convertedRequests","sales"]]:
-    [["firstLesson","learners"],["testCompleted","firstLesson"],["d7","d7Eligible"],["d7Eligible","learners"],["firstPro","learners"]];
-  if(pairs.some(([n,d])=>c[n]!==null&&c[d]!==null&&c[n]>c[d]))fail();
-  return a;
-}
 
 // Called with an authenticated, product-local binding store. Never use titles, filenames or an MP4 as a key.
 export function attribution(refs,bindings){
@@ -58,12 +32,12 @@ export function outcome(a,product,now=new Date()){
   validateAggregate(a,product);
   const {revision,from,until,asOf,level,campaign,source,counts:c}=a;
   const base={product,revision,from,until,asOf,level,campaign,source};
-  if(Date.parse(asOf)>now.valueOf())fail();
+  if(Date.parse(asOf)>now.valueOf())throw Error("Rejected product aggregate");
   if(!a.complete||asOf<until||now.valueOf()-Date.parse(asOf)>86400000)
     return {...base,outcome:null,reason:"incomplete-or-stale"};
   if(product==="shop"){
     const margin=[c.revenueMinor,c.returnedMinor,c.costMinor].includes(null)?null:c.revenueMinor-c.returnedMinor-c.costMinor;
-    if(margin!==null&&!Number.isSafeInteger(margin))fail();
+    if(margin!==null&&!Number.isSafeInteger(margin))throw Error("Rejected product aggregate");
     return {...base,outcome:{...c,conversion:ratio(c.convertedRequests,c.requests),currency:"TJS",marginMinor:margin,
       reason:margin===null?"missing-revenue-refund-or-cost":null}};
   }
@@ -82,7 +56,7 @@ export function verifiedProductPost(root,result){
 
 export function productResult(root,product,now){
   const unavailable=reason=>({product,outcome:null,reason});
-  if(!Object.hasOwn(names,product))return unavailable("invalid-product");
+  if(!knownProduct(product))return unavailable("invalid-product");
   const file=path.join(root,"review",".ai-control","outcomes",product+".json");
   try{
     const info=fs.lstatSync(file);

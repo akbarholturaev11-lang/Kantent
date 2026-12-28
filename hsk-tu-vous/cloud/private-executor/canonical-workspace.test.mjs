@@ -13,9 +13,11 @@ const fresh=()=>({version:1,ownerId,sourceRevision:revision,entries:[]});
 const proof=async q=>({...q,verified:true,scopes:['kantent.read','kantent.manage'],sourceVersionVerified:true});
 const args={date:'2026-12-28',language:'ru'};
 test('all 38 real canonical names mapped, no synthetic success for protected operations',()=>{
- const all=canonicalAvailability();assert.equal(all.length,38);assert.equal(new Set(all.map(x=>x.name)).size,38);
- assert.equal(all.filter(x=>x.state==='implemented-private-snapshot').length,15);
- for(const n of ['generate_voice','render_video_package','approve_video_package','record_zernio_publication','ai_control'])assert.equal(all.find(x=>x.name===n).state,'blocked');
+ const all=canonicalAvailability();assert.equal(all.find(x=>x.name==='record_zernio_publication').state,'implemented-private-snapshot');assert.equal(all.length,38);assert.equal(new Set(all.map(x=>x.name)).size,38);
+ assert.equal(all.filter(x=>x.state==='implemented-private-snapshot').length,29);
+ for(const n of ['generate_voice','import_voice_artifacts','record_cta_analytics','record_hook_analytics'])assert.equal(all.find(x=>x.name===n).state,'implemented-private-snapshot');
+ assert.equal(all.filter(x=>x.state==='implemented-private-dispatch').length,9);assert.equal(all.filter(x=>x.state==='blocked').length,0);
+ for(const n of ['approve_video_package','ai_control'])assert.equal(all.find(x=>x.name===n).state,'implemented-private-dispatch');
 });
 test('invalid snapshot paths, mixed owner and stale proof rejected before execution',async()=>{
  const m=fresh();for(const p of ['scripts/mcp-server.mjs','content/../scripts/a.json','review/.env.json','review/x/../../.env.txt','/tmp/a.json','review/x.mjs','content/visual-system.json','content/languages.json','content/creative-formats.json']){
@@ -26,7 +28,9 @@ test('invalid snapshot paths, mixed owner and stale proof rejected before execut
  await assert.rejects(()=>prepareCanonicalTask({...base,authorize:async q=>({...await proof(q),ownerId:'another'})}),/owner-proof-invalid/);
  await assert.rejects(()=>prepareCanonicalTask({...base,authorize:async q=>({...await proof(q),epoch:3})}),/owner-proof-invalid/);
  const protectedJob=await canonicalJob({name:'generate_voice',args,manifest:m,epoch});
- assert.equal((await prepareCanonicalTask({...base,job:protectedJob,authorize:proof})).state,'blocked');
+ const held=await prepareCanonicalTask({...base,job:protectedJob,authorize:proof,onFreshVoice:()=>assert.fail('unconfigured provider must never be invoked')});
+ assert.equal(held.state,'prepared');assert.equal(held.value.state,'blocked');assert.equal(held.value.reason,'fresh-voice-provider-not-enabled');
+ assert.equal(held.value.providerRequests,0);assert.equal(held.value.publicationAuthorized,false);assert.deepEqual(held.receipt.delta,[]);assert.equal(held.receipt.nextDigest,held.receipt.snapshotDigest);
 });
 test('actual canonical stdio edit -> atomic private receipt -> process-reopen -> exact readback; stale writes blocked',async t=>{
  const local=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-canonical-test-'));

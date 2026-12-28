@@ -155,7 +155,7 @@ test('actual Worker OAuth manage opt-in with private stage binding only, no synt
  PRIVATE_PREVIEW_STAGE:{type:'durable-object',worker:name,exportName:'SyntheticStageDO'},KANTENT_RATE:{type:'rate-limit',namespace:'1',simple:{limit:120,period:60}},
  ...Object.fromEntries(Object.entries(stageBindings).map(([k,v])=>[k,{type:'text',value:v}]))}}}]});
  t.after(()=>mf.dispose());const db=await mf.getD1Database('JOBS'),bucket=await mf.getR2Bucket('ARTIFACTS');
- for(const f of ['0001_cloud_jobs.sql','0002_cloud_owner_auth.sql','0005_cloud_reference_preview.sql','0006_cloud_canonical_snapshots.sql']){
+ for(const f of ['0001_cloud_jobs.sql','0002_cloud_owner_auth.sql','0005_cloud_reference_preview.sql','0006_cloud_canonical_snapshots.sql','0007_cloud_owner_exact_approvals.sql','0008_exact_candidate_consumption.sql']){
   const sql=(await readFile('../migrations/'+f,'utf8')).replace(/^--.*$/gm,'');for(const stmt of sql.split(/;\s*(?=CREATE |ALTER |$)/g).filter(s=>s.trim()))await db.prepare(stmt).run();}
  for(const [k,v] of [...objects,[key,raw]])await bucket.put(k,v);
  const request=(p,options={})=>mf.dispatchFetch(origin+p,{...options,headers:{'cf-connecting-ip':'198.51.100.21',...options.headers}});
@@ -178,10 +178,21 @@ test('actual Worker OAuth manage opt-in with private stage binding only, no synt
  assert.equal(inventory.capabilities.filter(x=>x.availability==='available-read-only').length,1);
  const {client,grantId}=await clientFor('kantent.read kantent.manage');
  assert.ok((await client.listTools()).tools.some(x=>x.name==='reference.preview.prepare'));
+ assert.ok((await client.listTools()).tools.some(x=>x.name==='current.preview'));assert.ok((await client.listTools()).tools.some(x=>x.name==='current.preview.part'));
  assert.ok(!(await client.listTools()).tools.some(x=>x.name==='preview.prepare'));
- const current=await value(legacy,'current.capabilities');assert.equal(current.capabilities.length,38);assert.equal(current.capabilities.filter(x=>x.state==='requires-private-current-snapshot').length,15);
+ assert.ok(!(await legacy.listTools()).tools.some(x=>x.name.startsWith('current.preview')));
+ const current=await value(legacy,'current.capabilities');assert.equal(current.capabilities.length,38);assert.equal(current.capabilities.filter(x=>x.state==='requires-private-current-snapshot').length,38);
+ const legacyNames=(await legacy.listTools()).tools.map(t=>t.name),managedNames=(await client.listTools()).tools.map(t=>t.name);
+ assert.equal(managedNames.filter(n=>n==='recommend_skills').length,1);assert(legacyNames.includes('get_production_plan'));assert(!legacyNames.includes('update_production_plan'));assert(managedNames.includes('update_production_plan'));
+ for(const x of current.capabilities.filter(x=>x.state==='requires-private-current-snapshot'))assert(managedNames.includes(x.name),x.name);
+ assert.equal((await value(legacy,'get_production_plan',{date:'2026-12-28'})).reason,'private_current_snapshot_not_bootstrapped');
+ assert.equal((await value(legacy,'ai_control',{command:'Holat'})).reason,'private_current_snapshot_not_bootstrapped');
+ assert.equal((await legacy.callTool({name:'ai_control',arguments:{command:'UZ ishlarini to‘xtat'}})).isError,true);
  const noCurrent=await value(legacy,'current.execute',{name:'get_production_plan',args:{date:'2026-12-28'},expectedSourceDigest:undefined});assert.equal(noCurrent.reason,'private_current_snapshot_not_bootstrapped');
  const forbidden=await legacy.callTool({name:'current.execute',arguments:{name:'update_production_plan',args:{date:'2026-12-28',title:'not-authorized'}}});assert.equal(forbidden.isError,true);
+ assert.equal(current.capabilities.find(x=>x.name==='ai_control').effect,'dynamic');
+ const controlRead=await value(legacy,'current.execute',{name:'ai_control',args:{command:'Holat'}});assert.equal(controlRead.reason,'private_current_snapshot_not_bootstrapped');
+ for(const args of [{command:'UZ ishlarini to‘xtat'},{command:'Holat',source:'owner'},{command:'Holat',controlCycle:'state'}])assert.equal((await legacy.callTool({name:'current.execute',arguments:{name:'ai_control',args}})).isError,true);
  const queue=await value(client,'reference.preview.prepare');assert.equal(queue.state,'queued');
  const again=await value(client,'reference.preview.prepare');assert.equal(again.digest,queue.digest);
  let row;for(let i=0;i<120;i++){row=await db.prepare('SELECT status, grant_id FROM cloud_reference_preview_jobs WHERE digest=?').bind(queue.digest).first();if(row.status==='verified')break;if(row.status==='failed')assert.fail('reference stage failed');await new Promise(r=>setTimeout(r,100))}

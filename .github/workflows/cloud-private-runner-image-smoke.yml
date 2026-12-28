@@ -1,0 +1,113 @@
+name: Private runner image synthetic build
+on:
+  pull_request:
+    paths:
+      - 'hsk-tu-vous/cloud/private-runner-image/**'
+      - 'hsk-tu-vous/cloud/private-executor/**'
+      - 'hsk-tu-vous/cloud/integrations/**'
+      - '.github/workflows/cloud-private-runner-image-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: private-runner-image-smoke-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /hsk-tu-vous/package.json
+            /hsk-tu-vous/package-lock.json
+            /hsk-tu-vous/remotion.config.ts
+            /hsk-tu-vous/tsconfig.json
+            /hsk-tu-vous/scripts/**/*.mjs
+            /hsk-tu-vous/scripts/**/*.js
+            /hsk-tu-vous/scripts/**/*.ts
+            /hsk-tu-vous/scripts/**/*.tsx
+            /hsk-tu-vous/scripts/**/*.json
+            /hsk-tu-vous/scripts/**/*.py
+            /hsk-tu-vous/scripts/**/*.sh
+            /hsk-tu-vous/scripts/**/*.md
+            /hsk-tu-vous/src/**/*.ts
+            /hsk-tu-vous/src/**/*.tsx
+            /hsk-tu-vous/src/**/*.mjs
+            /hsk-tu-vous/src/**/*.js
+            /hsk-tu-vous/src/**/*.json
+            /hsk-tu-vous/src/**/*.css
+            /hsk-tu-vous/src/**/*.svg
+            /hsk-tu-vous/content/languages.json
+            /hsk-tu-vous/content/skill-catalog.json
+            /hsk-tu-vous/content/visual-system.json
+            /hsk-tu-vous/content/semantic-visual-system.json
+            /hsk-tu-vous/content/semantic-shot-intents.json
+            /hsk-tu-vous/content/creative-formats.json
+            /hsk-tu-vous/content/live-event-scenes.json
+            /hsk-tu-vous/content/meaning-visuals.json
+            /hsk-tu-vous/content/visual-variety.json
+            /hsk-tu-vous/content/sound-design.json
+            /hsk-tu-vous/content/sound-library.json
+            /hsk-tu-vous/content/characters/hsk-ai-characters.json
+            /hsk-tu-vous/.agents/skills/**/*.md
+            /hsk-tu-vous/.agents/skills/**/*.mjs
+            /hsk-tu-vous/.agents/skills/**/*.js
+            /hsk-tu-vous/.agents/skills/**/*.ts
+            /hsk-tu-vous/.agents/skills/**/*.py
+            /hsk-tu-vous/.agents/skills/**/*.sh
+            /hsk-tu-vous/.agents/skills/**/*.html
+            /hsk-tu-vous/.agents/skills/**/*.css
+            /hsk-tu-vous/.agents/skills/**/*.json
+            /hsk-tu-vous/.agents/skills/**/*.svg
+            /hsk-tu-vous/cloud/private-runner-image/
+            /hsk-tu-vous/cloud/private-executor/**/*.mjs
+            /hsk-tu-vous/cloud/integrations/**/*.mjs
+      - name: Validate fixed image configuration
+        run: |
+          set -euo pipefail
+          test ! -e hsk-tu-vous/content/calendar.json
+          test ! -e hsk-tu-vous/content/publication-destinations.json
+          test ! -e hsk-tu-vous/cloud/private-runner-image/reference-input
+          test ! -e hsk-tu-vous/public/generated
+          node --check hsk-tu-vous/cloud/private-runner-image/smoke.mjs
+          node --check hsk-tu-vous/cloud/private-runner-image/build-reference-manifest.mjs
+          PYTHONDONTWRITEBYTECODE=1 python3 hsk-tu-vous/cloud/private-runner-image/test-prepare-private-image.py
+          sh -n hsk-tu-vous/cloud/private-runner-image/smoke-media.sh
+          node --test hsk-tu-vous/cloud/private-runner-image/stage-reference-input.test.mjs hsk-tu-vous/cloud/private-runner-image/current-release.test.mjs
+      - name: Build and test synthetic image only (no registry push or paid runner)
+        env:
+          DOCKER_BUILDKIT: '1'
+        run: |
+          set -euo pipefail
+          docker build --platform linux/amd64 --target smoke --progress plain \
+            -t kantent-public-synthetic:ci -f hsk-tu-vous/cloud/private-runner-image/Dockerfile hsk-tu-vous
+          docker run --rm --network none kantent-public-synthetic:ci
+          docker image inspect kantent-public-synthetic:ci --format 'imageBytes={{.Size}}'
+          echo 'Public source-only smoke, not private deployment, actual media acceptance or cost approval.'
+      - name: Build integrated private-runtime source image and verify actual release descriptor (synthetic only)
+        env:
+          DOCKER_BUILDKIT: '1'
+        run: |
+          set -euo pipefail
+          test ! -e hsk-tu-vous/cloud/private-runner-image/reference-input
+          test ! -e hsk-tu-vous/content/publication-destinations.json
+          test ! -e hsk-tu-vous/public/generated
+          test -f hsk-tu-vous/cloud/private-executor/serve.mjs
+          test -f hsk-tu-vous/cloud/private-executor/current-service.mjs
+          test -f hsk-tu-vous/cloud/private-executor/render-reference.mjs
+          docker build --platform linux/amd64 --target private-runtime --progress plain --build-arg "KANTENT_BUILD_COMMIT=$(git rev-parse --verify HEAD)" \
+            -t kantent-integrated-source:ci -f hsk-tu-vous/cloud/private-runner-image/Dockerfile hsk-tu-vous
+          docker run --rm --network none -e "EXPECTED_GIT_COMMIT=$(git rev-parse --verify HEAD)" --entrypoint node kantent-integrated-source:ci --input-type=module -e '
+            import {verifyCurrentRelease} from "./cloud/private-runner-image/current-release.mjs";
+            import {createPreviewServer} from "./cloud/private-executor/serve.mjs";
+            import {createCurrentHandler} from "./cloud/private-executor/current-service.mjs";
+            import {renderReference} from "./cloud/private-executor/render-reference.mjs";
+            const proof=await verifyCurrentRelease();
+            if(proof.releaseCommit!==process.env.EXPECTED_GIT_COMMIT || !/^[a-f0-9]{64}$/.test(proof.sourceRevision) || [createPreviewServer,createCurrentHandler,renderReference].some(fn=>typeof fn!=="function")) process.exit(1);
+            console.log(JSON.stringify({actualCurrentReleaseSha256:proof.sourceRevision,supervisorImported:true,currentHandlerImported:true,referenceDriverImported:true,privateMedia:false,sourceOnly:true}));'
+          docker image inspect kantent-integrated-source:ci --format 'sourceImageBytes={{.Size}}'
+          echo 'Actual integrated public source image and release descriptor verified. No historical private reference context, registry push, provider, job run or Cloudflare deployment.'
