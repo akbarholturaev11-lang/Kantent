@@ -7,20 +7,12 @@ import {createHash} from 'node:crypto';
 import {createReadStream} from 'node:fs';
 import {spawn} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
-import {verifiedSnapshotWeb,hashBytes} from './canonical-snapshot-contract.mjs';
-import {lifecycleDigest} from '../../scripts/cloud-lifecycle-registry.mjs';
+import {verifiedSnapshotWeb} from './canonical-snapshot-contract.mjs';
 const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),ID=x=>typeof x==='string'&&/^expert-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x),fail=()=>{throw Error('weekly_expert_standing_denied')};
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const enc=new TextEncoder();
-export const WEEKLY_EXPERT_APPROVAL='weekly-expert-approval-v1';
-export async function weeklyExpertApprovalJob({manifest,epoch,id,language,settings}){
- const s=await verifiedSnapshotWeb(manifest);
- if(!ID(id)||!['ru','uz'].includes(language)||!Number.isSafeInteger(epoch)||epoch<0||!settings||typeof settings!=='object'||Array.isArray(settings)||!Object.keys(settings).length)fail();
- const args={id,language,settings};const toolDigest=await lifecycleDigest({name:WEEKLY_EXPERT_APPROVAL,ownerId:s.value.ownerId,payload:args});
- const digest=await hashBytes(enc.encode(JSON.stringify({toolDigest,snapshotDigest:s.digest,sourceRevision:s.value.sourceRevision,epoch})));
- return {ownerId:s.value.ownerId,epoch,name:WEEKLY_EXPERT_APPROVAL,args,snapshotDigest:s.digest,digest};
-}
+export {WEEKLY_EXPERT_APPROVAL,weeklyExpertApprovalJob} from './weekly-expert-contract.mjs';
+import {weeklyExpertApprovalJob} from './weekly-expert-contract.mjs';
 async function actualBytes(workspace,file){
  if(!path.isAbsolute(file)||!file.startsWith(workspace+path.sep)||await fs.realpath(file)!==file)fail();
  const h=createHash('sha256');let bytes=0;for await(const b of createReadStream(file)){bytes+=b.length;h.update(b)}
