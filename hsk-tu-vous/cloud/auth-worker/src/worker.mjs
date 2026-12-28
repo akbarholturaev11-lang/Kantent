@@ -1,3 +1,4 @@
+import {readShopCampaignOutcome} from '../../integrations/shop-campaign-outcome.mjs';
 import {readSupportWeekly} from '../../integrations/support-weekly.mjs';
 import {registerCanonicalReads} from './canonical-reads.mjs';
 import { OAuthProvider, OAuthError, GrantType, insufficientScope } from '@cloudflare/workers-oauth-provider';
@@ -84,6 +85,7 @@ function server(env,ctx,deadline){
  registerReferencePreview(mcp,env,ctx,deadline);
  registerCurrentCanonicalTools(mcp,env,ctx,deadline);
  registerCanonicalReads(mcp,fn=>guarded(READ,fn));
+ if(typeof env.KANTENT_SHOP_OUTCOME_TOKEN==='string'&&/^[A-Za-z0-9_-]{43}$/.test(env.KANTENT_SHOP_OUTCOME_TOKEN))mcp.registerTool('shop.campaign_outcome',{description:'Read a SHOP-owned campaign aggregate by existing experiment ID. No customer records, publication, inferred sales, or cross-product attribution.',inputSchema:z.strictObject({experimentId:z.string().regex(/^exp_[A-Za-z0-9_-]{6,60}$/)})},guarded(READ,async({experimentId})=>{const report=await readShopCampaignOutcome({experimentId,token:env.KANTENT_SHOP_OUTCOME_TOKEN});if(!await grant(env,p,a,READ))throw Error('grant_denied');return report;}));
  if(typeof env.KANTENT_SUPPORT_WEEKLY_TOKEN==='string'&&/^[A-Za-z0-9_-]{43}$/.test(env.KANTENT_SUPPORT_WEEKLY_TOKEN))mcp.registerTool('support.weekly',{description:'Read the current verified aggregate from HSK AI Support. Observed events only; no message text, customer records, or claimed campaign conversion.',inputSchema:z.strictObject({})},guarded(READ,async()=>{const report=await readSupportWeekly({token:env.KANTENT_SUPPORT_WEEKLY_TOKEN});if(!await grant(env,p,a,READ))throw Error('grant_denied');return report;}));
  return mcp;
 }
