@@ -7,12 +7,14 @@ import {MEDIA_READS,readArtifacts} from './canonical-media-contract.mjs';
 import {dataPath,hashBytes,verifiedSnapshotWeb} from './canonical-snapshot-contract.mjs';
 import {currentPreviewJobWeb,saveCurrentPreview,currentPreviewPart} from './current-preview-worker.mjs';
 import {isOwnerPolicy,validateOwnerPolicyArgs} from '../../scripts/owner-policy-contract.mjs';
+import {controlPolicy} from './canonical-control-policy.mjs';
+import {controlJobWeb,controlCycleAt,controlCycleDeadline,controlResultContract,controlDeltaContract} from './canonical-control-job.mjs';
 const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 const reads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment',...MEDIA_READS]);
 const writes=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction',...PRIVATE_PREPARATION_NAMES]);
-export const currentNames=[...reads,...writes];
-export const currentInventory=()=>CAPABILITIES.filter(x=>x.canonical).map(x=>({name:x.name,effect:x.effect,stage:x.stage,state:reads.has(x.name)||writes.has(x.name)?'requires-private-current-snapshot':'blocked'}));
-export function currentScope(name){return reads.has(name)?'kantent.read':writes.has(name)||name==='current-preview-v1'?'kantent.manage':null}
+export const currentNames=[...reads,...writes,'ai_control'];
+export const currentInventory=()=>CAPABILITIES.filter(x=>x.canonical).map(x=>({name:x.name,effect:x.name==='ai_control'?'dynamic':x.effect,stage:x.stage,state:reads.has(x.name)||writes.has(x.name)||x.name==='ai_control'?'requires-private-current-snapshot':'blocked',...(x.name==='ai_control'?{readScope:'kantent.read',manageScope:'kantent.manage',args:'command-only; original owner grammar, no direct quote assertion'}:{})}));
+export function currentScope(name,args){if(name==='ai_control'){try{return controlPolicy(args).scope}catch{return null}}return reads.has(name)?'kantent.read':writes.has(name)||name==='current-preview-v1'?'kantent.manage':null}
 export const currentEnabled=env=>env.KANTENT_CURRENT_STAGE==='1'&&H(env.KANTENT_CURRENT_RELEASE_SHA256)&&!!env.PRIVATE_PREVIEW_STAGE&&!!env.JOBS&&!!env.ARTIFACTS;
 const enc=new TextEncoder();
 function actor(owner,deadline){const o=owner?.oauth;if(owner?.verifiedOwner!==true||!o||!Number.isSafeInteger(o.expiresMs))throw Error('verified_owner_required');
@@ -33,7 +35,7 @@ export class PrivateCurrentController{
  store(a,scope){return createCanonicalD1Store({db:this.env.JOBS,bucket:this.env.ARTIFACTS,actor:a,scope,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,leaseMs:600000,orphanLimitBytes:Number(this.env.KANTENT_CURRENT_ORPHAN_LIMIT_BYTES??256*1024*1024)})}
  async active(){return this.ctx.storage.get('currentCanonicalTask')}
  async enqueue(owner,request){
-  if(!currentEnabled(this.env))throw Error('current_unavailable');const scope=currentScope(request.name);if(!scope)throw Error('current_policy_unavailable');
+  if(!currentEnabled(this.env))throw Error('current_unavailable');const scope=currentScope(request.name,request.args);if(!scope)throw Error('current_policy_unavailable');
   if(isOwnerPolicy(request.name))validateOwnerPolicyArgs(request.name,request.args);
   const admission=actor(owner,owner.oauth.deadlineMs),store=this.store(admission,scope),h=await store.current();
   if(!h)return{state:'blocked',reason:'private_current_snapshot_not_bootstrapped'};
@@ -41,15 +43,17 @@ export class PrivateCurrentController{
   const isPreview=request.name==='current-preview-v1',prep=isPrivatePreparation(request.name);
   if(prep&&typeof this.attestGitSource!=='function')return{state:'blocked',reason:'private_preparation_source_attestation_unavailable'};
   const workBytes=h.manifest.entries.reduce((n,e)=>n+(e.deleted?0:e.bytes),0);
-  const deadline=Math.min(owner.oauth.expiresMs,Date.now()+(isPreview||prep?540000:Math.min(540000,175000+Math.ceil(workBytes/1048576)*1000)));
+  const control=request.name==='ai_control',cycle=control?controlCycleAt(controlPolicy(request.args).intent):null;
+  const deadline=Math.min(owner.oauth.expiresMs,control?controlCycleDeadline(cycle):Number.MAX_SAFE_INTEGER,Date.now()+(isPreview||prep?540000:Math.min(540000,175000+Math.ceil(workBytes/1048576)*1000)));
   let job,digest;
   if(isPreview){job=await currentPreviewJobWeb({manifest:h.manifest,epoch:admission.epoch,id:request.args.id,language:request.args.language});digest=job.digest;}
+  else if(control){job=await controlJobWeb({manifest:h.manifest,epoch:admission.epoch,args:request.args,cycle});digest=job.digest;}
   else{
   const toolDigest=await lifecycleDigest({name:request.name,ownerId:admission.ownerId,payload:request.args});
   digest=await hashBytes(enc.encode(JSON.stringify({toolDigest,snapshotDigest:h.digest,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,epoch:admission.epoch})));
   job={ownerId:admission.ownerId,epoch:admission.epoch,name:request.name,args:request.args,snapshotDigest:h.digest,digest};
   }
-  const busy=await this.active();if(busy)return busy.job.digest===digest?{state:'running',jobDigest:digest,sourceDigest:h.digest}:{state:'blocked',reason:'current_lane_busy'};
+  const busy=await this.active();if(busy)return busy.job.digest===digest||control&&busy.job.name==='ai_control'&&busy.job.args.command===job.args.command&&busy.job.ownerId===job.ownerId&&busy.job.epoch===job.epoch&&busy.job.snapshotDigest===job.snapshotDigest&&busy.actor.grantId===admission.grantId&&busy.scope===scope?{state:'running',jobDigest:busy.job.digest,sourceDigest:h.digest}:{state:'blocked',reason:'current_lane_busy'};
   const ref=await this.env.JOBS.prepare("SELECT 1 n FROM cloud_reference_preview_jobs WHERE owner=? AND status IN ('queued','verifying','staged','rendering')").bind(admission.ownerId).first();
   if(ref)return{state:'blocked',reason:'reference_lane_busy'};
   // Alarm before claim ensures interrupted admission cannot permanently hold an in-memory slot.
@@ -111,7 +115,7 @@ export class PrivateCurrentController{
    if(task.phase==='init'){
     let health;try{const r=await fetcher('health');if(!r.ok)return;health=await json(r,4096)}catch{return}
     if(health.ready!==true||health.sourceRevision!==this.env.KANTENT_CURRENT_RELEASE_SHA256)throw Error('current_release_mismatch');
-    const r=await fetcher('init',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},body:JSON.stringify({job:task.job,scope:task.scope,manifest:snapshot.manifest,deadlineMs:task.deadline})});
+    const r=await fetcher('init',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},body:JSON.stringify({job:task.job,scope:task.scope,manifest:snapshot.manifest,deadlineMs:task.deadline,...(task.job.name==='ai_control'?{controlActor:task.actor}:{})})});
     if(!r.ok||!same(await json(r,4096),task))throw Error('private_init');
     task.phase='stage';await ctx.storage.put('currentCanonicalTask',task);return;
    }
@@ -138,6 +142,7 @@ export class PrivateCurrentController{
     await saveCurrentPreview({job:task.job,fence:task.fence,result:out,store,fetchOutput:(_role,ref)=>fetcher('output?sha256='+ref.sha256,{headers:hdr(task),signal:AbortSignal.timeout(Math.max(1000,Math.min(240000,task.deadline-Date.now())))})});
    }else if(task.scope==='kantent.read'){
     if(out.state!=='verified'||out.jobDigest!==task.job.digest||out.sourceDigest!==task.job.snapshotDigest)throw Error('private_read_receipt');
+    if(task.job.name==='ai_control')controlResultContract(out.value,task.job);
     const refs=readArtifacts(task.job.name,out.artifacts??[]);
     for(const e of new Map(refs.filter(x=>x.origin==='derived').map(x=>[x.sha256,x])).values()){
      const response=await fetcher('output?sha256='+e.sha256,{headers:hdr(task)});
@@ -152,6 +157,7 @@ export class PrivateCurrentController{
       !Array.isArray(q.delta)||q.delta.length>1000||new Set(q.delta.map(e=>e.path)).size!==q.delta.length||
       q.delta.some(e=>!dataPath(e.path)||!e.deleted&&(!H(e.sha256)||!Number.isSafeInteger(e.bytes)||e.bytes<0||e.bytes>maxObject))||
       q.delta.filter(e=>!e.deleted).length>(prep?1000:32)||q.delta.reduce((n,e)=>n+(e.deleted?0:e.bytes),0)>maxDelta)throw Error('private_delta');
+    if(task.job.name==='ai_control'){if(q.controlCycle!==task.job.controlCycle)throw Error('control_receipt_cycle');controlResultContract(out.value,task.job);controlDeltaContract(snapshot.manifest,q.delta);}
     const overlay=new Map(snapshot.manifest.entries.map(e=>[e.path,e]));for(const row of q.delta){const {previous,...entry}=row;overlay.set(entry.path,entry)}
     if((await verifiedSnapshotWeb({...snapshot.manifest,entries:[...overlay.values()]})).digest!==next.digest)throw Error('private_delta_manifest');
     for(const e of out.receipt.delta){if(e.deleted)continue;const response=await fetcher('output?sha256='+e.sha256,{headers:hdr(task)});

@@ -11,6 +11,9 @@ import {createHash} from 'node:crypto';
 import {isPrivatePreparation} from '../../scripts/cloud-preparation-names.mjs';
 import {runCurrentPreviewTask,currentPreviewJob} from './current-preview-task.mjs';
 import {prepareCanonicalTask,canonicalJob,canonicalAvailability,verifiedSnapshot} from './canonical-workspace.mjs';
+import {controlPolicy} from './canonical-control-policy.mjs';
+import {verifyControlJob,controlCycleDeadline} from './canonical-control-job.mjs';
+import {prepareAuthorizedControlTask} from './canonical-owner-control.mjs';
 const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const cap=new Map(canonicalAvailability().map(x=>[x.name,x]));
@@ -31,8 +34,27 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
  };
  const same=(s,c)=>s?.job.digest===c.digest&&s.job.epoch===c.epoch&&s.fence===c.fence;
  const status=()=>({state:slot.state,jobDigest:slot.job.digest,epoch:slot.job.epoch,fence:slot.fence});
+ async function runControl(s,b){
+  const a=s.controlActor,j=s.job;
+  // The private DO, after D1 owner/grant/fence verification, forwards only
+  // server-bound identity metadata, never the OAuth bearer or public args.
+  const expected={ownerId:j.ownerId,epoch:j.epoch,grantId:a.grantId,clientId:a.clientId,resource:a.resource,
+   tokenExpiryMs:a.tokenExpiryMs,deadlineMs:a.deadlineMs,jobDigest:j.digest,snapshotDigest:j.snapshotDigest,sourceRevision:b.sourceRevision,
+   fence:s.fence,scope:s.scope,commandDigest:sha(JSON.stringify([j.digest,j.args.command]))};
+  const authorize=async q=>{
+   if(clock()>=s.until||slot!==s||s.state!=='running'||Object.keys(q).length!==Object.keys(expected).length||Object.entries(expected).some(([k,v])=>q[k]!==v))throw Error('private_control_proof');
+   return {...expected,verified:true,scopes:[s.scope],sourceVersionVerified:s.scope==='kantent.manage'};
+  };
+  return prepareAuthorizedControlTask({job:j,manifest:s.manifest,release:b,actor:a,fence:s.fence,authorize,scratch:s.dir,
+   loadBlob:async(_owner,h)=>createReadStream(path.join(s.input,h)),
+   storeBlob:async q=>{
+    if(q.ownerId!==expected.ownerId||q.jobDigest!==expected.jobDigest||q.epoch!==expected.epoch||q.fence!==expected.fence||sha(q.bytes)!==q.sha256)throw Error('private_control_blob');
+    await writeVerifiedFile({file:path.join(s.output,q.sha256),source:q.bytes,bytes:q.bytes.length,sha256:q.sha256,replace:true});
+    return {ownerId:q.ownerId,jobDigest:q.jobDigest,epoch:q.epoch,fence:q.fence,sha256:q.sha256,bytes:q.bytes.length};
+   }});
+ }
  async function run(s,b){
-  try{const result=s.job.tag==='current-preview-v1'?await runCurrentPreviewTask({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,fence:s.fence,deadlineMs:s.until,gitSourceProof:s.gitSourceProof,
+  try{const result=s.job.name==='ai_control'?await runControl(s,b):s.job.tag==='current-preview-v1'?await runCurrentPreviewTask({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,fence:s.fence,deadlineMs:s.until,gitSourceProof:s.gitSourceProof,
     authorize:async q=>({...q,verified:true,scopes:['kantent.manage'],sourceVersionVerified:true}),
     loadBlob:async(_o,h)=>createReadStream(path.join(s.input,h)),
     storeArtifact:async({ownerId,jobDigest,fence,role,sha256,bytes,stream})=>{await writeVerifiedFile({file:path.join(s.output,sha256),source:stream,bytes,sha256,replace:true});return{ownerId,jobDigest,fence,role,sha256,bytes}}}):await prepareCanonicalTask({job:s.job,manifest:s.manifest,sourceRoot:b.root,sourceRevision:b.sourceRevision,runtime:b.runtime,scratch:s.dir,releaseCommit:b.releaseCommit,gitSourceProof:s.gitSourceProof,deadlineMs:s.until,
@@ -61,15 +83,22 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
     try{
      const body=JSON.parse((await bounded(req,16*1024*1024)).toString('utf8'));
      const b=await proof(),m=verifiedSnapshot(body.manifest),job=body.job;
-     const preview=job?.tag==='current-preview-v1';
-     const expected=preview?currentPreviewJob({manifest:m.value,epoch:job.epoch,id:job.id,language:job.language}):await canonicalJob({name:job.name,args:job.args,manifest:m.value,epoch:job.epoch});
-     const capability=cap.get(job.name),scope=preview||capability?.effect==='write'?'kantent.manage':'kantent.read';
-     if((!preview&&capability?.state!=='implemented-private-snapshot')||body.scope!==scope||m.value.sourceRevision!==b.sourceRevision||!Number.isSafeInteger(body.deadlineMs)||body.deadlineMs<=clock()||body.deadlineMs>clock()+600000||
+     const preview=job?.tag==='current-preview-v1',control=job?.name==='ai_control';
+     const capability=cap.get(job.name),scope=control?controlPolicy(job.args).scope:preview||capability?.effect==='write'?'kantent.manage':'kantent.read';
+     const expected=control?await verifyControlJob(job,m.value,scope):preview?currentPreviewJob({manifest:m.value,epoch:job.epoch,id:job.id,language:job.language}):await canonicalJob({name:job.name,args:job.args,manifest:m.value,epoch:job.epoch});
+     if(control){
+      const a=body.controlActor;
+      if(!a||Object.keys(a).sort().join()!=='clientId,deadlineMs,epoch,grantId,ownerId,resource,scopes,tokenExpiryMs,verified'||
+       a.verified!==true||a.ownerId!==job.ownerId||a.epoch!==job.epoch||typeof a.grantId!=='string'||!a.grantId||typeof a.clientId!=='string'||!a.clientId||
+       a.resource!=='https://kantent-cloud.hsk-ai-shop.workers.dev/mcp'||!Array.isArray(a.scopes)||!a.scopes.includes(scope)||
+       !Number.isSafeInteger(a.tokenExpiryMs)||a.deadlineMs!==body.deadlineMs||a.deadlineMs>a.tokenExpiryMs||a.deadlineMs>controlCycleDeadline(job.controlCycle))throw Error('private_control_actor');
+     }else if(Object.hasOwn(body,'controlActor'))throw Error('unexpected_control_actor');
+     if((!preview&&!control&&capability?.state!=='implemented-private-snapshot')||body.scope!==scope||m.value.sourceRevision!==b.sourceRevision||!Number.isSafeInteger(body.deadlineMs)||body.deadlineMs<=clock()||body.deadlineMs>clock()+600000||
        JSON.stringify(expected)!==JSON.stringify(job)||job.digest!==c.digest||job.epoch!==c.epoch)throw Error('job-binding');
      if(slot){if(!same(slot,c))return reply({error:'fresh_container_required'},409);return reply(status())}
      const dir=await fs.mkdtemp(path.join(root,'canonical-service-')),input=path.join(dir,'inputs'),output=path.join(dir,'outputs');
      await fs.mkdir(input,{mode:0o700});await fs.mkdir(output,{mode:0o700});
-     slot={job,manifest:m.value,scope,fence:c.fence,dir,input,output,until:body.deadlineMs,state:'staging',uploaded:new Set()};return reply(status());
+     slot={job,manifest:m.value,scope,fence:c.fence,dir,input,output,until:body.deadlineMs,...(control?{controlActor:body.controlActor}:{}),state:'staging',uploaded:new Set()};return reply(status());
     }finally{locked=false}
    }
    if(!same(slot,c)||clock()>slot.until)return reply({error:'stale_attempt'},409);

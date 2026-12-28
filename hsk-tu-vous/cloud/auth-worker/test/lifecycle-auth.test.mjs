@@ -181,9 +181,12 @@ test('actual Worker OAuth manage opt-in with private stage binding only, no synt
  assert.ok((await client.listTools()).tools.some(x=>x.name==='current.preview'));assert.ok((await client.listTools()).tools.some(x=>x.name==='current.preview.part'));
  assert.ok(!(await client.listTools()).tools.some(x=>x.name==='preview.prepare'));
  assert.ok(!(await legacy.listTools()).tools.some(x=>x.name.startsWith('current.preview')));
- const current=await value(legacy,'current.capabilities');assert.equal(current.capabilities.length,38);assert.equal(current.capabilities.filter(x=>x.state==='requires-private-current-snapshot').length,24);
+ const current=await value(legacy,'current.capabilities');assert.equal(current.capabilities.length,38);assert.equal(current.capabilities.filter(x=>x.state==='requires-private-current-snapshot').length,25);
  const noCurrent=await value(legacy,'current.execute',{name:'get_production_plan',args:{date:'2026-12-28'},expectedSourceDigest:undefined});assert.equal(noCurrent.reason,'private_current_snapshot_not_bootstrapped');
  const forbidden=await legacy.callTool({name:'current.execute',arguments:{name:'update_production_plan',args:{date:'2026-12-28',title:'not-authorized'}}});assert.equal(forbidden.isError,true);
+ assert.equal(current.capabilities.find(x=>x.name==='ai_control').effect,'dynamic');
+ const controlRead=await value(legacy,'current.execute',{name:'ai_control',args:{command:'Holat'}});assert.equal(controlRead.reason,'private_current_snapshot_not_bootstrapped');
+ for(const args of [{command:'UZ ishlarini to‘xtat'},{command:'Holat',source:'owner'},{command:'Holat',controlCycle:'state'}])assert.equal((await legacy.callTool({name:'current.execute',arguments:{name:'ai_control',args}})).isError,true);
  const queue=await value(client,'reference.preview.prepare');assert.equal(queue.state,'queued');
  const again=await value(client,'reference.preview.prepare');assert.equal(again.digest,queue.digest);
  let row;for(let i=0;i<120;i++){row=await db.prepare('SELECT status, grant_id FROM cloud_reference_preview_jobs WHERE digest=?').bind(queue.digest).first();if(row.status==='verified')break;if(row.status==='failed')assert.fail('reference stage failed');await new Promise(r=>setTimeout(r,100))}
