@@ -366,7 +366,7 @@ export const createServer = () => {
       postUrl: z.string().url().optional(),
       publishedAt: z.iso.datetime({offset:true}).optional(),
       verifiedAt: z.iso.datetime({offset:true}).optional(),
-      resultVerifiedBy: z.enum(["Zernio posts_get","Zernio GET /v1/posts/{id}"]).optional(),
+      resultVerifiedBy: z.enum(["Zernio posts_get","Zernio GET /v1/posts/{id}","Zernio GET /v2/posts/{id}"]).optional(),
       status: z.enum(["published", "scheduled", "processing", "pending", "failed"]),
       scheduledFor: z.iso.datetime({ offset: true }).optional(),
     })
