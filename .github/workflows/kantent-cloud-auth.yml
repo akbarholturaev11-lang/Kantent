@@ -1,0 +1,41 @@
+name: Kantent cloud auth local Workerd
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/kantent-cloud-auth.yml'
+      - 'hsk-tu-vous/cloud/auth-worker/**'
+      - 'hsk-tu-vous/cloud/migrations/0001_cloud_jobs.sql'
+      - 'hsk-tu-vous/cloud/migrations/0002_cloud_owner_auth.sql'
+      - 'hsk-tu-vous/scripts/cloud-job-protocol.mjs'
+      - 'hsk-tu-vous/scripts/cloud-job-store.mjs'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kantent-cloud-auth-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  synthetic-auth-workerd:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    defaults:
+      run:
+        working-directory: hsk-tu-vous/cloud/auth-worker
+    steps:
+      - name: Checkout exact PR source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Install locked local test dependencies
+        run: npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
+      - name: Verify synthetic auth, passkey and MCP in workerd
+        run: npm test
