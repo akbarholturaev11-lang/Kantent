@@ -8,11 +8,12 @@ import {createHash} from 'node:crypto';
 import {createReadStream} from 'node:fs';
 import {spawn} from 'node:child_process';
 import {canonicalMcpNames} from '../../scripts/cloud-lifecycle-registry.mjs';
-import {canonicalJob,materializeCurrentWorkspace,privateCurrentChildEnv,verifiedSnapshot} from './canonical-workspace.mjs';
+import {materializeCurrentWorkspace,privateCurrentChildEnv,verifiedSnapshot} from './canonical-workspace.mjs';
 import {controlPolicy,CONTROL_STATE_PATH} from './canonical-control-policy.mjs';
+import {verifyControlJob,controlResultContract,controlDeltaContract,controlCycleDeadline} from './canonical-control-job.mjs';
 import {current} from '../../scripts/ai-operations.mjs';
 const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
-const ID=x=>typeof x==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$/.test(x);
+const ID=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,96}$/.test(x);
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
 const fail=code=>{throw Error(code)};
@@ -72,9 +73,9 @@ async function inventory(root,modules){
 }
 function checkActor(a,job,scope){
  if(!plain(a)||a.verified!==true||a.ownerId!==job.ownerId||a.epoch!==job.epoch||
-    !ID(a.grantId)||!ID(a.clientId)||a.resource!==RESOURCE||
+    !ID(a.grantId)||typeof a.clientId!=='string'||a.clientId.length<1||a.clientId.length>512||/[\x00-\x1f\x7f]/.test(a.clientId)||a.resource!==RESOURCE||
     !Number.isSafeInteger(a.tokenExpiryMs)||!Number.isSafeInteger(a.deadlineMs)||
-    a.deadlineMs>a.tokenExpiryMs||Date.now()>=a.deadlineMs||
+    a.deadlineMs>a.tokenExpiryMs||a.deadlineMs>controlCycleDeadline(job.controlCycle)||Date.now()>=a.deadlineMs||
     !Array.isArray(a.scopes)||!a.scopes.includes(scope))fail('control_owner_grant');
 }
 async function checkProof(authorize,q,actor,job){
@@ -131,8 +132,7 @@ export async function prepareAuthorizedControlTask({job,manifest,release,actor,f
  job=Object.freeze({...job,args:Object.freeze({command:job.args.command})});
  actor=plain(actor)?Object.freeze({...actor,scopes:Array.isArray(actor.scopes)?Object.freeze([...actor.scopes]):null}):actor;
  release=Object.freeze({...release,runtime:Object.freeze({...release.runtime})});
- const exact=await canonicalJob({name:'ai_control',args:job.args,manifest:snap.value,epoch:job.epoch});
- if(Object.keys(exact).some(k=>k!=='args'&&job[k]!==exact[k]))fail('control_job');
+ await verifyControlJob(job,snap.value,scope);
  checkActor(actor,job,scope);
  const commandDigest=sha(JSON.stringify([job.digest,job.args.command]));
  const q=Object.freeze({ownerId:job.ownerId,epoch:job.epoch,grantId:actor.grantId,clientId:actor.clientId,resource:actor.resource,
@@ -152,6 +152,7 @@ export async function prepareAuthorizedControlTask({job,manifest,release,actor,f
   await check();
   const remain=Math.min(timeoutMs,actor.deadlineMs-Date.now());if(remain<1)fail('control_deadline');
   const value=output(await stdio({workspace,runtime:release.runtime,jobDigest:job.digest,command:job.args.command,commandDigest,timeoutMs:remain}),policy.intent);
+  controlResultContract(value,job);
   await check();
   const after=await inventory(workspace,modules),delta=[];
   for(const p of new Set([...before.keys(),...after.keys()])){
@@ -173,9 +174,9 @@ export async function prepareAuthorizedControlTask({job,manifest,release,actor,f
   }
   const overlay=new Map(snap.value.entries.map(x=>[x.path,x]));
   for(const d of delta){const {previous,...entry}=d;overlay.set(entry.path,entry)}
-  const next=verifiedSnapshot({...snap.value,entries:[...overlay.values()]});
+  controlDeltaContract(snap.value,delta);const next=verifiedSnapshot({...snap.value,entries:[...overlay.values()]});
   // Return prepared only, never claim a durable commit/remote dispatch.
   return{state:'prepared',value,receipt:{version:1,ownerId:q.ownerId,epoch:q.epoch,jobDigest:q.jobDigest,
-   snapshotDigest:q.snapshotDigest,sourceRevision:q.sourceRevision,nextDigest:next.digest,delta},next:next.value};
+   snapshotDigest:q.snapshotDigest,sourceRevision:q.sourceRevision,controlCycle:job.controlCycle,nextDigest:next.digest,delta},next:next.value};
  }finally{await fs.rm(workspace,{recursive:true,force:true})}
 }

@@ -5,9 +5,10 @@ import os from 'node:os';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-import {canonicalJob,verifiedSnapshot} from './canonical-workspace.mjs';
+import {verifiedSnapshot} from './canonical-workspace.mjs';
 import {prepareAuthorizedControlTask} from './canonical-owner-control.mjs';
 import {CONTROL_STATE_PATH,controlPolicy} from './canonical-control-policy.mjs';
+import {controlJobWeb,controlCycleAt,controlCycleDeadline} from './canonical-control-job.mjs';
 import {CURRENT_STATIC_SOURCE_FILES} from '../../scripts/current-static-source.mjs';
 import {commandIntent} from '../../scripts/ai-operations.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
@@ -48,7 +49,7 @@ async function fixture(t){
  const loadBlob=async(owner,h,n)=>{loads.push(h);assert.equal(owner,ownerId);const b=objects.get(h);assert.equal(b.length,n);return b};
  const storeBlob=async q=>{assert.equal(q.ownerId,ownerId);assert.equal(hash(q.bytes),q.sha256);written.push(q);objects.set(q.sha256,q.bytes);return {...q,bytes:q.bytes.length}};
  async function run(command,opts={}){
-  const m=opts.manifest??manifest,job=opts.job??await canonicalJob({name:'ai_control',args:{command},manifest:m,epoch:actor.epoch});
+  const m=opts.manifest??manifest,job=opts.job??await controlJobWeb({args:{command},manifest:m,epoch:actor.epoch,cycle:controlCycleAt(controlPolicy({command}).intent)});
   return prepareAuthorizedControlTask({job,manifest:m,release:{sourceRevision,root:source},actor,fence:7,authorize,loadBlob,storeBlob,scratch:jobs,...opts});
  }
  return {manifest,actor,run,objects,written,loads,checks,authorize,loadBlob,storeBlob,scratch:jobs};
@@ -113,7 +114,7 @@ test('mismatched actor, insufficient scope, foreign grant proof, fence, deadline
   {authorize:async q=>({...q,verified:true,scopes:['kantent.manage'],sourceVersionVerified:false})}
  ];
  for(const o of bad)await assert.rejects(f.run('Davom et',o));
- const job=await canonicalJob({name:'ai_control',args:{command:'Davom et'},manifest:f.manifest,epoch:base.epoch});
+ const job=await controlJobWeb({args:{command:'Davom et'},manifest:f.manifest,epoch:base.epoch,cycle:'state'});
  await assert.rejects(f.run('Davom et',{job:{...job,digest:'c'.repeat(64)}}));
  await assert.rejects(f.run('Davom et',{job:{...job,args:{command:'Davom et',source:'owner'}}}));
  assert.equal(f.loads.length,0);assert.equal(f.written.length,0);
