@@ -338,3 +338,6 @@ export async function runCanonicalJob({store,job,sourceRoot,sourceRevision,autho
   return prepared;
  }finally{await store.release(job,claim.fence)}
 }
+
+// Reuse unchanged private source/delta and original stdio for the exact-owner transport.
+export {inventory as inventoryCurrentData,stdioCall as callCurrentNativeStdio,cleanOutput as projectCurrentOutput};

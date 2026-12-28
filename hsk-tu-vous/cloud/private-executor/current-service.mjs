@@ -1,3 +1,4 @@
+import {ownerExactNames,exactPrivateActor,exactPrivateEnvelope,prepareOwnerNativeSlot} from './owner-exact-private-wire.mjs';
 import {isCurrentVoice} from "./current-voice-operation-contract.mjs";
 import {createPrivateWhisperRuntimeVerifier} from "./voice-whisper-runtime-proof.mjs";
 import {createReadStream} from 'node:fs';
@@ -86,7 +87,7 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
    }});
  }
  async function run(s,b){
-  try{const result=s.job.tag===STANDALONE?await runStandalone(s,b):s.job.name==='ai_control'?await runControl(s,b):s.job.tag===PLAN?await runPreparationPlan({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,workingPaths:s.workingPaths,loadBlob:async(_o,h)=>createReadStream(path.join(s.input,h))}):s.job.tag==='current-preview-v1'?await runCurrentPreviewTask({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,workingPaths:s.workingPaths,fence:s.fence,deadlineMs:s.until,gitSourceProof:s.gitSourceProof,
+  try{const result=s.ownerExactMode?await prepareOwnerNativeSlot({slot:s,release:b,clock,alive:()=>slot===s}):s.job.tag===STANDALONE?await runStandalone(s,b):s.job.name==='ai_control'?await runControl(s,b):s.job.tag===PLAN?await runPreparationPlan({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,workingPaths:s.workingPaths,loadBlob:async(_o,h)=>createReadStream(path.join(s.input,h))}):s.job.tag==='current-preview-v1'?await runCurrentPreviewTask({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,workingPaths:s.workingPaths,fence:s.fence,deadlineMs:s.until,gitSourceProof:s.gitSourceProof,
     authorize:async q=>({...q,verified:true,scopes:['kantent.manage'],sourceVersionVerified:true}),
     loadBlob:async(_o,h)=>createReadStream(path.join(s.input,h)),
     storeArtifact:async({ownerId,jobDigest,fence,role,sha256,bytes,stream})=>{await writeVerifiedFile({file:path.join(s.output,sha256),source:stream,bytes,sha256,replace:true});return{ownerId,jobDigest,fence,role,sha256,bytes}}}):await prepareCanonicalTask({job:s.job,manifest:s.manifest,sourceRoot:b.root,sourceRevision:b.sourceRevision,runtime:b.runtime,scratch:s.dir,workingPaths:s.workingPaths,releaseCommit:b.releaseCommit,gitSourceProof:s.gitSourceProof,deadlineMs:s.until,zernioReadback:s.zernioReadback,fence:s.fence,voiceRuntime:s.voiceRuntime,onFreshVoice:active=>{s.freshVoice=active;},verifyLocalWhisperRuntime:createPrivateWhisperRuntimeVerifier({release:b,workspace:s.dir,deadlineMs:s.until}),
@@ -116,8 +117,13 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
      const body=JSON.parse((await bounded(req,16*1024*1024)).toString('utf8'));
      const b=await proof(),m=verifiedSnapshot(body.manifest),job=body.job;
      const preview=job?.tag==='current-preview-v1',standalone=job?.tag===STANDALONE,plan=job?.tag===PLAN,control=job?.name==='ai_control';
+     const exactOwner=ownerExactNames.includes(job?.name);
      const capability=cap.get(job.name),scope=control?controlPolicy(job.args).scope:standalone||plan||preview||capability?.effect==='write'?'kantent.manage':'kantent.read';
-     const expected=standalone?await standaloneJobWeb({manifest:m.value,epoch:job.epoch,project:job.project}):control?await verifyControlJob(job,m.value,scope):plan?await batchPlanJobWeb({manifest:m.value,epoch:job.epoch,request:job.request,selectionAtMs:job.selectionAtMs}):preview?currentPreviewJob({manifest:m.value,epoch:job.epoch,id:job.id,language:job.language}):await canonicalJob({name:job.name,args:job.args,manifest:m.value,epoch:job.epoch});
+     let expected=standalone?await standaloneJobWeb({manifest:m.value,epoch:job.epoch,project:job.project}):control?await verifyControlJob(job,m.value,scope):plan?await batchPlanJobWeb({manifest:m.value,epoch:job.epoch,request:job.request,selectionAtMs:job.selectionAtMs}):preview?currentPreviewJob({manifest:m.value,epoch:job.epoch,id:job.id,language:job.language}):await canonicalJob({name:job.name,args:job.args,manifest:m.value,epoch:job.epoch});
+     if(exactOwner){
+      exactPrivateActor(body.ownerExactActor,job,body.ownerExactMode,body.deadlineMs,clock());
+      if(body.ownerExactMode==='execution')expected={...expected,exactApproval:job.exactApproval};
+     }else if(Object.hasOwn(body,'ownerExactActor')||Object.hasOwn(body,'ownerExactMode'))throw Error('unexpected-exact-private-mode');
      if(control){
       const a=body.controlActor;
       if(!a||Object.keys(a).sort().join()!=='clientId,deadlineMs,epoch,grantId,ownerId,resource,scopes,tokenExpiryMs,verified'||
@@ -126,13 +132,13 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
        !Number.isSafeInteger(a.tokenExpiryMs)||a.deadlineMs!==body.deadlineMs||a.deadlineMs>a.tokenExpiryMs||a.deadlineMs>controlCycleDeadline(job.controlCycle))throw Error('private_control_actor');
      }else if(Object.hasOwn(body,'controlActor'))throw Error('unexpected_control_actor');
      if(standalone)validStandaloneActor(body.standaloneActor,job,body.deadlineMs,scope);else if(Object.hasOwn(body,'standaloneActor'))throw Error('unexpected_standalone_actor');
-     if((!standalone&&!plan&&!preview&&!control&&capability?.state!=='implemented-private-snapshot')||body.scope!==scope||m.value.sourceRevision!==b.sourceRevision||!Number.isSafeInteger(body.deadlineMs)||body.deadlineMs<=clock()||body.deadlineMs>clock()+600000||
+     if((!standalone&&!plan&&!preview&&!control&&!exactOwner&&capability?.state!=='implemented-private-snapshot')||body.scope!==scope||m.value.sourceRevision!==b.sourceRevision||!Number.isSafeInteger(body.deadlineMs)||body.deadlineMs<=clock()||body.deadlineMs>clock()+600000||
        JSON.stringify(expected)!==JSON.stringify(job)||job.digest!==c.digest||job.epoch!==c.epoch)throw Error('job-binding');
      const entries=await verifyWorkingSet({manifest:m.value,job,workingSet:body.workingSet});
-     if(slot){if(!same(slot,c)||JSON.stringify(slot.workingSet)!==JSON.stringify(body.workingSet))return reply({error:'fresh_container_required'},409);return reply(status())}
+     if(slot){if(!same(slot,c)||JSON.stringify(slot.workingSet)!==JSON.stringify(body.workingSet)||exactOwner&&(slot.ownerExactMode!==body.ownerExactMode||slot.ownerExactActor.grantId!==body.ownerExactActor.grantId||slot.ownerExactActor.clientId!==body.ownerExactActor.clientId||JSON.stringify(slot.job.exactApproval)!==JSON.stringify(job.exactApproval)))return reply({error:'fresh_container_required'},409);return reply(status())}
      const dir=await fs.mkdtemp(path.join(root,'canonical-service-')),input=path.join(dir,'inputs'),output=path.join(dir,'outputs');
      await fs.mkdir(input,{mode:0o700});await fs.mkdir(output,{mode:0o700});
-     slot={job,manifest:m.value,workingSet:body.workingSet,entries,workingPaths:entries.map(e=>e.path),scope,fence:c.fence,dir,input,output,until:body.deadlineMs,...(control?{controlActor:body.controlActor}:standalone?{standaloneActor:body.standaloneActor}:{}),state:'staging',uploaded:new Set()};return reply(status());
+     slot={job,manifest:m.value,workingSet:body.workingSet,entries,workingPaths:entries.map(e=>e.path),scope,fence:c.fence,dir,input,output,until:body.deadlineMs,...(exactOwner?{ownerExactMode:body.ownerExactMode,ownerExactActor:body.ownerExactActor}:control?{controlActor:body.controlActor}:standalone?{standaloneActor:body.standaloneActor}:{}),state:'staging',uploaded:new Set()};return reply(status());
     }finally{locked=false}
    }
    if(!same(slot,c)||clock()>slot.until)return reply({error:'stale_attempt'},409);
@@ -159,6 +165,7 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
      // with unverified absence. Unknown operations conservatively use full.
      await validateDerivedWorkingSet({manifest:slot.manifest,job:slot.job,workingSet:slot.workingSet,readMeta:async e=>new Uint8Array(await fs.readFile(path.join(slot.input,e.sha256)))});
      if(slot.job.tag==='current-preview-v1'||isPrivatePreparation(slot.job.name)){const input=JSON.parse((await bounded(req,8192)).toString('utf8'));if(!input||Object.keys(input).length!==1||!Object.hasOwn(input,'gitSourceProof'))throw Error('preview-attestation-envelope');slot.gitSourceProof=input.gitSourceProof??null;}
+     if(slot.ownerExactMode){const body=JSON.parse((await bounded(req,4096)).toString('utf8'));slot.ownerExactExecution=await exactPrivateEnvelope({job:slot.job,mode:slot.ownerExactMode,body,now:clock()});}
      if(isCurrentVoice(slot.job.name)){
       const input=JSON.parse((await bounded(req,16384)).toString('utf8'));
       if(!input||Object.keys(input).sort().join(',')!=='gitSourceProof,voiceRuntime'||!input.voiceRuntime||typeof input.voiceRuntime.enabled!=='boolean'||Object.keys(input.voiceRuntime).some(k=>!['enabled','cacheProof','transport'].includes(k)))throw Error('private-voice-envelope');

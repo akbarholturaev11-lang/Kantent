@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+import {createCurrentHandler} from './current-service.mjs';
+import {canonicalJob} from './canonical-workspace.mjs';
+import {deriveWorkingSet} from './current-working-set.mjs';
+import {ownerExactNames} from './owner-exact-private-wire.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),sha=b=>createHash('sha256').update(b).digest('hex');
+test('private same digest candidate -> bound synthetic D1 proof envelope -> original native model decision; no generation/publication',async t=>{
+ const tmp=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'kantent-owner-adapter-'));t.after(()=>fs.rm(tmp,{recursive:true,force:true}));
+ const target='content/locales/tg/voice-profile.json',original=JSON.parse(await fs.readFile(path.join(root,target),'utf8')),raw=Buffer.from(JSON.stringify({...original,status:'pending-owner-approval',modelDecisionRequired:true}));
+ const manifest={version:1,ownerId:'kantent_owner',sourceRevision:'a'.repeat(64),entries:[{path:target,sha256:sha(raw),bytes:raw.length}]},j=await canonicalJob({manifest,epoch:1,name:'approve_voice_model_for_sample',args:{language:'tg',confirmation:'Tasdiqlayman',ttsModel:original.ttsModel}});
+ const until=Date.now()+120000,actor={verified:true,ownerId:j.ownerId,epoch:1,clientId:'synthetic',grantId:'synthetic',resource:'https://kantent-cloud.hsk-ai-shop.workers.dev/mcp',tokenExpiryMs:until,deadlineMs:until,scopes:['kantent.read','kantent.manage']};
+ const ws=await deriveWorkingSet({manifest,job:j,readMeta:()=>new Uint8Array(raw)}),token='z'.repeat(43),headers={'x-job-digest':j.digest,'x-epoch':'1','x-fence':'1'};
+ const svc=()=>createCurrentHandler({root:tmp,release:async()=>({root,sourceRevision:manifest.sourceRevision,runtime:{}})});
+ const call=(h,u,method='GET',body)=>h(new Request('http://container/v1/current/'+u,{method,headers,...(body===undefined?{}:{body:Buffer.isBuffer(body)?body:JSON.stringify(body)})}));
+ const init=(job,mode)=>({job,scope:'kantent.manage',manifest,workingSet:ws,deadlineMs:until,ownerExactMode:mode,ownerExactActor:actor});
+ const start=async(h,mode,job)=>{assert.equal((await call(h,'init','POST',init(job,mode))).status,200);assert.equal((await call(h,'blob?sha256='+sha(raw),'PUT',raw)).status,204)};
+ async function run(h,body){for(let i=0;i<150;i++){const q=await call(h,'run','POST',body);if(q.status!==202){assert.equal(q.status,200,JSON.stringify(await q.json()));return(await call(h,'result')).json()}await new Promise(r=>setTimeout(r,25))}assert.fail('private operation timeout')}
+ assert.equal(ownerExactNames.length,8);const h=svc();assert.equal((await call(h,'init','POST',{...init(j,'candidate'),ownerExactActor:null})).status,422);
+ await start(h,'candidate',j);
+ const c=await run(h,{ownerExactCandidate:true});assert.equal(c.state,'owner-review-candidate');assert.equal(c.jobDigest,j.digest);assert.equal(c.candidate.technicalVerdict,undefined);assert.equal(c.candidate.publicationAuthorized,false);assert.ok(c.candidate.display.length);assert.deepEqual(c.candidate.allowedEffects,[target]);
+ const proof={requestId:token,evidenceDigest:c.candidate.evidenceDigest,actionDigest:c.candidate.actionDigest,requestDigest:'b'.repeat(64),confirmedMs:Date.now()};
+ const s=svc();const exact={...j,exactApproval:{requestId:token,evidenceDigest:proof.evidenceDigest}};await start(s,'execution',exact);
+ assert.equal((await call(s,'run','POST',{ownerExactExecution:{...proof,evidenceDigest:'0'.repeat(64)}})).status,422);
+ const p=await run(s,{ownerExactExecution:proof});
+ assert.equal(p.state,'prepared');assert.equal(p.receipt.jobDigest,j.digest);assert.equal(p.receipt.exactApproval,undefined);assert.equal(p.value.profile.modelDecisionRequired,false);assert.equal(p.value.publicationAuthorized,false);assert.equal(p.receipt.delta.length,1);const row=p.receipt.delta[0];assert.equal(row.path,target);assert.equal(row.previous,sha(raw));assert.equal(sha(Buffer.from(await (await call(s,'output?sha256='+row.sha256)).arrayBuffer())),row.sha256);
+});
