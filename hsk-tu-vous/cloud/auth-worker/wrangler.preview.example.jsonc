@@ -1,0 +1,19 @@
+// TEMPLATE ONLY. Not a deployable account descriptor. Root must independently approve
+// exact host, preview bindings and secrets; never enable by copying this file unchanged.
+{
+  "name": "kantent-cloud",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "KANTENT_ENABLED": "0",
+    "KANTENT_SETUP": "0",
+    "KANTENT_ISSUER": "https://kantent-cloud.hsk-ai-shop.workers.dev",
+    "KANTENT_CLIENTS_JSON": "[]"
+  },
+  "d1_databases": [{"binding": "JOBS", "database_name": "REVIEW_REQUIRED", "database_id": "REVIEW_REQUIRED"}],
+  "kv_namespaces": [{"binding": "OAUTH_KV", "id": "REVIEW_REQUIRED"}],
+  "ratelimits": [{"name": "KANTENT_RATE", "namespace_id": "REVIEW_REQUIRED", "simple": {"limit": 60, "period": 60}}]
+}
