@@ -31,7 +31,7 @@ async function fixture(t){
  const lib=await import(pathToFileURL(path.join(workspace,'scripts/lib.mjs')).href),expert=await import(pathToFileURL(path.join(workspace,'scripts/expert-audition.mjs')).href),voice=await import(pathToFileURL(path.join(workspace,'scripts/expert-voice.mjs')).href);
  const candidate=async(capability,args,extra={})=>{
   const paths=new Set([...touched,args.language==='ru'?'content/voice-profile.json':'content/locales/'+args.language+'/voice-profile.json']);
-  if(['record_expert_voice_choice','authorize_expert_voice_sample','approve_expert_voice_sample'].includes(capability)){paths.add(args.language==='ru'?'content/expert-voice-profile.json':'content/locales/'+args.language+'/expert-voice-profile.json');paths.add('content/creative-formats.json')}
+  if(['record_expert_voice_choice','authorize_expert_voice_sample','approve_expert_voice_sample'].includes(capability)){paths.add(args.language==='ru'?'content/expert-voice-profile.json':'content/locales/'+args.language+'/expert-voice-profile.json')}
   const entries=[];for(const p of paths){const b=await fs.readFile(path.join(workspace,p));entries.push({path:p,sha256:hash(b),bytes:b.length})}
   const manifest={version:1,ownerId,sourceRevision,entries},s=await verifiedSnapshotWeb(manifest),actionDigest=await lifecycleDigest({name:capability,ownerId,payload:args});
   return{workspace,manifest,ownerId,epoch,capability,args,actionDigest,snapshotDigest:s.digest,sourceRevision,...extra}
@@ -80,3 +80,5 @@ test('actual original primary voice profile approval with exact preserved sample
  const input=await f.candidate('approve_voice_profile',{language:'ru',confirmation:'Tasdiqlayman'},{verifyAuditionPresentation:presentation}),r=await execute(input);
  assert.equal(r.value.profile.status,'approved');assert.equal(r.value.publicationAuthorized,false);
 });
+
+test('expert candidate cannot overlay or alter pinned creative policy',async t=>{const f=await fixture(t);await f.put('content/expert-voice-profile.json',{scope:'expert',locale:'ru-RU',status:'unselected'});const input=await f.candidate('record_expert_voice_choice',{language:'ru',ownerWording:'sample',voiceName:'Sample'});const original=await f.read('content/creative-formats.json');await f.put('content/creative-formats.json',{...original,extra:'not pinned'});await assert.rejects(()=>loadCurrentVoiceCandidate(input),/voice-candidate-material-(hash|size)/);await assert.rejects(()=>f.candidate('record_expert_voice_choice',input.args),/snapshot-path/);});

@@ -17,8 +17,14 @@ async function digestFile(p){const h=createHash('sha256');let bytes=0;for await(
 async function reader(workspace,manifest){
  if(!path.isAbsolute(workspace)||await fs.realpath(workspace)!==workspace)fail('voice-candidate-workspace');
  const entries=new Map(manifest.entries.map(e=>[e.path,e])),refs=new Map();
- async function exact(p){const entry=entries.get(p);
-  if(!dataPath(p)||!entry||entry.deleted||entry.bytes<1)fail('voice-candidate-material-unavailable');
+ async function exact(p){let entry=entries.get(p);
+  const pinned=p==='content/creative-formats.json'; // immutable release policy, never operational owner state
+  if(pinned){
+   if(entry)fail('voice-candidate-pinned-overlay');
+   const authored=await fs.readFile(new URL('../../content/creative-formats.json',import.meta.url));
+   entry={bytes:authored.length,sha256:SHA(authored)};
+  }
+  if((!pinned&&!dataPath(p))||!entry||entry.deleted||entry.bytes<1)fail('voice-candidate-material-unavailable');
   const f=path.join(workspace,p);if(await fs.realpath(f)!==f)fail('voice-candidate-material-link');const s=await fs.lstat(f);if(!s.isFile()||s.isSymbolicLink()||s.size!==entry.bytes)fail('voice-candidate-material-size');
   const h=await digestFile(f);if(h.sha256!==entry.sha256||h.bytes!==entry.bytes)fail('voice-candidate-material-hash');
   refs.set(p,{path:p,...h});return{file:f,path:p,...h};
