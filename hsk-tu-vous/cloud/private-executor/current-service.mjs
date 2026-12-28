@@ -8,6 +8,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import {createHash} from 'node:crypto';
+import {PLAN,batchPlanJobWeb} from './current-preparation-plan-contract.mjs';
+import {runPreparationPlan} from './current-preparation-plan.mjs';
 import {isPrivatePreparation} from '../../scripts/cloud-preparation-names.mjs';
 import {runCurrentPreviewTask,currentPreviewJob} from './current-preview-task.mjs';
 import {prepareCanonicalTask,canonicalJob,canonicalAvailability,verifiedSnapshot} from './canonical-workspace.mjs';
@@ -32,7 +34,7 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
  const same=(s,c)=>s?.job.digest===c.digest&&s.job.epoch===c.epoch&&s.fence===c.fence;
  const status=()=>({state:slot.state,jobDigest:slot.job.digest,epoch:slot.job.epoch,fence:slot.fence});
  async function run(s,b){
-  try{const result=s.job.tag==='current-preview-v1'?await runCurrentPreviewTask({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,fence:s.fence,deadlineMs:s.until,gitSourceProof:s.gitSourceProof,
+  try{const result=s.job.tag===PLAN?await runPreparationPlan({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,loadBlob:async(_o,h)=>createReadStream(path.join(s.input,h))}):s.job.tag==='current-preview-v1'?await runCurrentPreviewTask({job:s.job,manifest:s.manifest,release:b,scratch:s.dir,fence:s.fence,deadlineMs:s.until,gitSourceProof:s.gitSourceProof,
     authorize:async q=>({...q,verified:true,scopes:['kantent.manage'],sourceVersionVerified:true}),
     loadBlob:async(_o,h)=>createReadStream(path.join(s.input,h)),
     storeArtifact:async({ownerId,jobDigest,fence,role,sha256,bytes,stream})=>{await writeVerifiedFile({file:path.join(s.output,sha256),source:stream,bytes,sha256,replace:true});return{ownerId,jobDigest,fence,role,sha256,bytes}}}):await prepareCanonicalTask({job:s.job,manifest:s.manifest,sourceRoot:b.root,sourceRevision:b.sourceRevision,runtime:b.runtime,scratch:s.dir,releaseCommit:b.releaseCommit,gitSourceProof:s.gitSourceProof,deadlineMs:s.until,
@@ -61,10 +63,10 @@ export function createCurrentHandler({release,root=os.tmpdir(),clock=()=>Date.no
     try{
      const body=JSON.parse((await bounded(req,16*1024*1024)).toString('utf8'));
      const b=await proof(),m=verifiedSnapshot(body.manifest),job=body.job;
-     const preview=job?.tag==='current-preview-v1';
-     const expected=preview?currentPreviewJob({manifest:m.value,epoch:job.epoch,id:job.id,language:job.language}):await canonicalJob({name:job.name,args:job.args,manifest:m.value,epoch:job.epoch});
-     const capability=cap.get(job.name),scope=preview||capability?.effect==='write'?'kantent.manage':'kantent.read';
-     if((!preview&&capability?.state!=='implemented-private-snapshot')||body.scope!==scope||m.value.sourceRevision!==b.sourceRevision||!Number.isSafeInteger(body.deadlineMs)||body.deadlineMs<=clock()||body.deadlineMs>clock()+600000||
+     const preview=job?.tag==='current-preview-v1',plan=job?.tag===PLAN;
+     const expected=plan?await batchPlanJobWeb({manifest:m.value,epoch:job.epoch,request:job.request,selectionAtMs:job.selectionAtMs}):preview?currentPreviewJob({manifest:m.value,epoch:job.epoch,id:job.id,language:job.language}):await canonicalJob({name:job.name,args:job.args,manifest:m.value,epoch:job.epoch});
+     const capability=cap.get(job.name),scope=plan||preview||capability?.effect==='write'?'kantent.manage':'kantent.read';
+     if((!plan&&!preview&&capability?.state!=='implemented-private-snapshot')||body.scope!==scope||m.value.sourceRevision!==b.sourceRevision||!Number.isSafeInteger(body.deadlineMs)||body.deadlineMs<=clock()||body.deadlineMs>clock()+600000||
        JSON.stringify(expected)!==JSON.stringify(job)||job.digest!==c.digest||job.epoch!==c.epoch)throw Error('job-binding');
      if(slot){if(!same(slot,c))return reply({error:'fresh_container_required'},409);return reply(status())}
      const dir=await fs.mkdtemp(path.join(root,'canonical-service-')),input=path.join(dir,'inputs'),output=path.join(dir,'outputs');

@@ -1,5 +1,6 @@
 // Current-source private job controller. One singleton shared with reference,
 // one active lane, no public HTTP endpoint or container credentials.
+import {PLAN,batchPlanJobWeb,checkedPlan} from './current-preparation-plan-contract.mjs';
 import {PRIVATE_PREPARATION_NAMES,isPrivatePreparation} from '../../scripts/cloud-preparation-names.mjs';
 import {CAPABILITIES,lifecycleDigest} from '../../scripts/cloud-lifecycle-registry.mjs';
 import {createCanonicalD1Store} from './canonical-d1-store.mjs';
@@ -12,7 +13,7 @@ const reads=new Set(['recommend_skills','get_weekly_content_plan','get_content_e
 const writes=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction',...PRIVATE_PREPARATION_NAMES]);
 export const currentNames=[...reads,...writes];
 export const currentInventory=()=>CAPABILITIES.filter(x=>x.canonical).map(x=>({name:x.name,effect:x.effect,stage:x.stage,state:reads.has(x.name)||writes.has(x.name)?'requires-private-current-snapshot':'blocked'}));
-export function currentScope(name){return reads.has(name)?'kantent.read':writes.has(name)||name==='current-preview-v1'?'kantent.manage':null}
+export function currentScope(name){return reads.has(name)?'kantent.read':writes.has(name)||name==='current-preview-v1'||name===PLAN?'kantent.manage':null}
 export const currentEnabled=env=>env.KANTENT_CURRENT_STAGE==='1'&&H(env.KANTENT_CURRENT_RELEASE_SHA256)&&!!env.PRIVATE_PREVIEW_STAGE&&!!env.JOBS&&!!env.ARTIFACTS;
 const enc=new TextEncoder();
 function actor(owner,deadline){const o=owner?.oauth;if(owner?.verifiedOwner!==true||!o||!Number.isSafeInteger(o.expiresMs))throw Error('verified_owner_required');
@@ -38,12 +39,13 @@ export class PrivateCurrentController{
   const admission=actor(owner,owner.oauth.deadlineMs),store=this.store(admission,scope),h=await store.current();
   if(!h)return{state:'blocked',reason:'private_current_snapshot_not_bootstrapped'};
   if(scope==='kantent.manage'&&request.expectedSourceDigest!==h.digest)return{state:'blocked',reason:'source_snapshot_changed',sourceDigest:h.digest};
-  const isPreview=request.name==='current-preview-v1',prep=isPrivatePreparation(request.name);
+  const isPreview=request.name==='current-preview-v1',prep=isPrivatePreparation(request.name),plan=request.name===PLAN;
   if(prep&&typeof this.attestGitSource!=='function')return{state:'blocked',reason:'private_preparation_source_attestation_unavailable'};
   const workBytes=h.manifest.entries.reduce((n,e)=>n+(e.deleted?0:e.bytes),0);
   const deadline=Math.min(owner.oauth.expiresMs,Date.now()+(isPreview||prep?540000:Math.min(540000,175000+Math.ceil(workBytes/1048576)*1000)));
   let job,digest;
-  if(isPreview){job=await currentPreviewJobWeb({manifest:h.manifest,epoch:admission.epoch,id:request.args.id,language:request.args.language});digest=job.digest;}
+  if(plan){job=await batchPlanJobWeb({manifest:h.manifest,epoch:admission.epoch,request:request.args.request,selectionAtMs:request.args.selectionAtMs});digest=job.digest;}
+  else if(isPreview){job=await currentPreviewJobWeb({manifest:h.manifest,epoch:admission.epoch,id:request.args.id,language:request.args.language});digest=job.digest;}
   else{
   const toolDigest=await lifecycleDigest({name:request.name,ownerId:admission.ownerId,payload:request.args});
   digest=await hashBytes(enc.encode(JSON.stringify({toolDigest,snapshotDigest:h.digest,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,epoch:admission.epoch})));
@@ -134,7 +136,10 @@ export class PrivateCurrentController{
    if(![200,202].includes(result.status))throw Error('private_run');const state=await json(result,4096);if(!same(state,task))throw Error('private_fence');
    if(state.state==='running')return;if(state.state!=='complete')throw Error('private_result');
    const r=await fetcher('result',{headers:hdr(task)});if(!r.ok)throw Error('private_result');const out=await json(r);
-   if(task.job.tag==='current-preview-v1'){
+   if(task.job.tag===PLAN){
+    if(out.state!=='verified'||out.sourceDigest!==task.job.snapshotDigest||out.jobDigest!==task.job.digest)throw Error('private_plan_receipt');
+    checkedPlan(out.value,task.job);await store.finishRead(task.job,task.fence,out);
+   }else if(task.job.tag==='current-preview-v1'){
     await saveCurrentPreview({job:task.job,fence:task.fence,result:out,store,fetchOutput:(_role,ref)=>fetcher('output?sha256='+ref.sha256,{headers:hdr(task),signal:AbortSignal.timeout(Math.max(1000,Math.min(240000,task.deadline-Date.now())))})});
    }else if(task.scope==='kantent.read'){
     if(out.state!=='verified'||out.jobDigest!==task.job.digest||out.sourceDigest!==task.job.snapshotDigest)throw Error('private_read_receipt');

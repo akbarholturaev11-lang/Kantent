@@ -6,6 +6,7 @@ import os from 'node:os';
 import {Miniflare} from 'miniflare';
 import {fileURLToPath} from 'node:url';
 import {createCanonicalD1Store} from '../../private-executor/canonical-d1-store.mjs';
+import {CurrentPreparationBatch} from '../../private-executor/current-preparation-batch.mjs';
 import {PrivateCurrentController} from '../../private-executor/current-controller.mjs';
 import {currentPreviewJobWeb,saveCurrentPreview,currentPreviewPart} from '../../private-executor/current-preview-worker.mjs';
 import {canonicalJob} from '../../private-executor/canonical-workspace.mjs';
@@ -94,6 +95,41 @@ test('actual workerd D1/R2 current native transport + fixed stdio snapshot resto
  const rr=await c.status(owner,prep.jobDigest,'kantent.manage');
  assert.equal(rr.state,'committed');assert.ok(['partial','blocked','ready-for-review'].includes(rr.value.stage));assert.notEqual(rr.value.variants.ru.stage,'ready-for-review');
  assert.equal(rr.value.variants.ru.publishing==='nothing was published'||rr.value.variants.ru.stage==='blocked',true);
+
+ // Actual Workerd + original source planner + two independent original locale
+ // children. Simulate DO restart after the first child's D1 receipt commits
+ // but before the parent checkpoint observes it.
+ const prefixHead=await store.current();
+ let batch=new CurrentPreparationBatch(ctx,env,c);
+ const queuedBatch=await batch.enqueue(owner,{name:'prepare_video_for_date',args:{date:input.date,language:'all'},expectedSourceDigest:prefixHead.digest});
+ assert.equal(queuedBatch.state,'running');
+ let restarted=false,seenChild=null;
+ for(let i=0;i<500;i++){
+  if(await c.active())await c.tick();
+  else{
+   const activeBatch=await batch.active();if(!activeBatch)break;
+   if(!restarted&&activeBatch.phase==='children'&&activeBatch.index===0&&activeBatch.child&&
+      (await store.statusByDigest(activeBatch.child.digest))?.state==='committed'){
+     seenChild=activeBatch.child.digest;
+     c=new PrivateCurrentController(ctx,env,{attestGitSource:cp.attestGitSource});
+     batch=new CurrentPreparationBatch(ctx,env,c,{clock:()=>expiry});await batch.tick();
+     assert.equal((await batch.status(owner,queuedBatch.digest)).state,'paused');
+     batch=new CurrentPreparationBatch(ctx,env,c);
+     const resumed=await batch.enqueue(owner,{name:'prepare_video_for_date',args:{date:input.date,language:'all'},expectedSourceDigest:(await store.current()).digest});
+     assert.equal(resumed.digest,queuedBatch.digest);assert.equal(resumed.state,'running');restarted=true;
+   }
+   await batch.tick();
+  }
+  await new Promise(r=>setTimeout(r,40));
+ }
+ assert.equal(await batch.active(),undefined);assert.equal(restarted,true);
+ const done=await batch.status(owner,queuedBatch.digest);assert.equal(done.state,'partial');assert.equal(done.completed,2);
+ assert.deepEqual(done.steps.map(x=>x.args.language),['ru','tg']);assert.equal(done.steps[0].digest,seenChild);
+ assert.equal(done.sourceDigest,(await store.current()).digest);assert.equal(done.publicationAuthorized,false);
+ assert.equal((await db.prepare('SELECT attempts FROM kantent_canonical_jobs WHERE owner=? AND digest=?').bind(ownerId,seenChild).first()).attempts,1);
+ // The internal plan's exact verified receipt never edits its immutable source.
+ const plan=await db.prepare("SELECT previous_digest,next_digest,state FROM kantent_canonical_jobs WHERE owner=? AND tool_name='current-preparation-plan-v1'").bind(ownerId).first();
+ assert.equal(plan.state,'committed');assert.equal(plan.previous_digest,plan.next_digest);
  const replay=await store.statusByDigest(write.jobDigest);assert.deepEqual(replay.receipt,result.receipt);
  const readGrant='fixture-read-grant';await db.prepare('INSERT INTO kantent_owner_grants(id,owner,client_id,redirect_uri,resource,scope_json,created_ms,expires_ms,redeemed_ms) VALUES(?,?,?,?,?,?,?,?,?)').bind(readGrant,ownerId,'fixture-read-client','https://fixture.example.test/callback',resource,'["kantent.read"]',Date.now(),expiry,Date.now()).run();
  const readOwner={...owner,oauth:{...owner.oauth,grantId:readGrant,clientId:'fixture-read-client',scopes:['kantent.read']}};
