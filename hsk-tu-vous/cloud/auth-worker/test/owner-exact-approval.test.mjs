@@ -17,7 +17,7 @@ test('actual owner WebAuthn exact confirmation, no agent self-approval, stale/re
  const mf=new Miniflare({workers:[{config:{name:'kantent-exact-owner-local',compatibilityDate:'2026-12-17',compatibilityFlags:['nodejs_compat'],manifest:{mainModule:'worker.mjs',modulesRoot:base,modules:{'worker.mjs':{type:'esm',contents:bundle.outputFiles[0].text}}},env:{JOBS:{type:'d1',id:'exact-owner'},OAUTH_KV:{type:'kv',id:'exact-auth'},KANTENT_RATE:{type:'rate-limit',namespace:'1',simple:{limit:240,period:60}},
  KANTENT_ENABLED:{type:'text',value:'1'},KANTENT_ISSUER:{type:'text',value:origin},KANTENT_SETUP:{type:'text',value:'0'},KANTENT_CHALLENGE_KEY:{type:'text',value:b64(randomBytes(32))},KANTENT_CURRENT_STAGE:{type:'text',value:'1'},KANTENT_CURRENT_RELEASE_SHA256:{type:'text',value:release}}}}]});t.after(()=>mf.dispose());
  const db=await mf.getD1Database('JOBS');
- for(const f of ['0001_cloud_jobs.sql','0002_cloud_owner_auth.sql','0005_cloud_reference_preview.sql','0006_cloud_canonical_snapshots.sql','0007_cloud_owner_exact_approvals.sql']) {
+ for(const f of ['0001_cloud_jobs.sql','0002_cloud_owner_auth.sql','0005_cloud_reference_preview.sql','0006_cloud_canonical_snapshots.sql','0007_cloud_owner_exact_approvals.sql','0008_exact_candidate_consumption.sql']) {
   const sql=(await readFile(path.join(base,'../migrations',f),'utf8')).replace(/^--.*$/gm,'');
   for(const stmt of sql.split(/;\s*(?=CREATE |ALTER |$)/g).filter(s=>s.trim()))await db.prepare(stmt).run();
  }

@@ -155,7 +155,7 @@ test('actual Worker OAuth manage opt-in with private stage binding only, no synt
  PRIVATE_PREVIEW_STAGE:{type:'durable-object',worker:name,exportName:'SyntheticStageDO'},KANTENT_RATE:{type:'rate-limit',namespace:'1',simple:{limit:120,period:60}},
  ...Object.fromEntries(Object.entries(stageBindings).map(([k,v])=>[k,{type:'text',value:v}]))}}}]});
  t.after(()=>mf.dispose());const db=await mf.getD1Database('JOBS'),bucket=await mf.getR2Bucket('ARTIFACTS');
- for(const f of ['0001_cloud_jobs.sql','0002_cloud_owner_auth.sql','0005_cloud_reference_preview.sql','0006_cloud_canonical_snapshots.sql']){
+ for(const f of ['0001_cloud_jobs.sql','0002_cloud_owner_auth.sql','0005_cloud_reference_preview.sql','0006_cloud_canonical_snapshots.sql','0007_cloud_owner_exact_approvals.sql','0008_exact_candidate_consumption.sql']){
   const sql=(await readFile('../migrations/'+f,'utf8')).replace(/^--.*$/gm,'');for(const stmt of sql.split(/;\s*(?=CREATE |ALTER |$)/g).filter(s=>s.trim()))await db.prepare(stmt).run();}
  for(const [k,v] of [...objects,[key,raw]])await bucket.put(k,v);
  const request=(p,options={})=>mf.dispatchFetch(origin+p,{...options,headers:{'cf-connecting-ip':'198.51.100.21',...options.headers}});

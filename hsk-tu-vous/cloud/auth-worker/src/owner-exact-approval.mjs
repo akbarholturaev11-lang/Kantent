@@ -75,6 +75,6 @@ export async function verifiedOwnerExactApproval({env,owner,requestId,capability
  const a=context(owner);if(!enabled(env)||!T(requestId)||!H(snapshotDigest)||!H(evidenceDigest))return null;
  const actionDigest=await lifecycleDigest({name:capability,ownerId:OWNER,payload:args});
  return await env.JOBS.prepare(`SELECT request_digest,confirmed_ms FROM ${proofTable} WHERE request_id=? AND owner=? AND epoch=? AND grant_id=? AND grant_client=? AND grant_resource=? AND release_digest=?
- AND capability=? AND action_digest=? AND snapshot_digest=? AND evidence_digest=? AND confirmed_ms IS NOT NULL AND expires_ms>${now} AND ?>${now} AND ?>${now} AND ${guarded}`)
+ AND capability=? AND action_digest=? AND snapshot_digest=? AND evidence_digest=? AND confirmed_ms IS NOT NULL AND consumed_job_digest IS NULL AND consumed_ms IS NULL AND expires_ms>${now} AND ?>${now} AND ?>${now} AND ${guarded}`)
  .bind(requestId,OWNER,owner.epoch,a.grantId,a.clientId,resource,env.KANTENT_CURRENT_RELEASE_SHA256,capability,actionDigest,snapshotDigest,evidenceDigest,a.deadlineMs,a.expiresMs).first();
 }
