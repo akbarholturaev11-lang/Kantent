@@ -48,7 +48,7 @@ export async function saveOutput(bucket,fetcher,row,name,ref,authorize){
  // One immutable key per attempt/name, not per untrusted new hash; bounded
  // orphan storage at most 3*(16MiB+256KiB), no automatic source deletion.
  const key='reference-stage/v1/'+row.epoch+'/'+row.digest+'/'+row.fence+'/'+name;
- const result=await bucket.put(key,bytes,{onlyIf:{etagDoesNotMatch:'*'},sha256:ref.sha256,httpMetadata:{contentType:name==='preview'?'video/mp4':'application/json'}});
+ const result=await bucket.put(key,bytes,{onlyIf:new Headers({'If-None-Match':'*'}),sha256:ref.sha256,httpMetadata:{contentType:name==='preview'?'video/mp4':'application/json',cacheControl:'private, no-store'},storageClass:'Standard'});
  if(result&&result.size!==ref.bytes)throw Error('output_size');
  await readVerifiedObject(bucket,key,ref.bytes,ref.sha256,limit);
  if(!await authorize())throw Error('output_stale');return ref;
@@ -57,8 +57,9 @@ export class PrivateReferenceController {
  constructor(ctx,env){this.ctx=ctx;this.env=env;this.store=new ReferenceStageStore(env.JOBS);}
  enabled(){const req=stageRequest(this.env);if(!this.env.ARTIFACTS||!this.ctx.container)throw Error('stage_unavailable');return req}
  async enqueue(owner){
- const request=this.enabled();const row=await this.store.enqueue(owner,request);
- if(!['verified','failed'].includes(row.status))await this.ctx.storage.setAlarm(Date.now()+100);
+ const request=this.enabled();
+ // Persist wake before D1 enqueue: an interruption between writes cannot strand a queued job.
+ await this.ctx.storage.setAlarm(Date.now()+100);const row=await this.store.enqueue(owner,request);
  return publicStage(row);
  }
  async status(owner,digest){this.enabled();const row=await this.store.readOwner(owner,digest);if(row?.status==='verified'){const p=JSON.parse(row.receipt_json);for(const name of ['preview','qa']){const ref=p[name];await readVerifiedObject(this.env.ARTIFACTS,'reference-stage/v1/'+row.epoch+'/'+row.digest+'/'+row.fence+'/'+name,ref.bytes,ref.sha256,name==='preview'?MAX_VIDEO:MAX_QA)}if(!await this.store.readOwner(owner,digest))throw Error('stage_denied')}return publicStage(row)}
@@ -104,8 +105,8 @@ export class PrivateReferenceController {
  const authorize=async()=>!!await this.store.renew(row);
  const preview=await saveOutput(env.ARTIFACTS,fetcher,row,'preview',result.preview,authorize);
  const qa=await saveOutput(env.ARTIFACTS,fetcher,row,'qa',result.qa,authorize);
- await this.store.transition(row,'verified',7,{tag:'reference-render-v1',proof:'r2-bytes-verified',manifestSha256:request.manifestSha256,runtimeDigest:request.runtimeDigest,assetsManifestSha256:request.assetsManifestSha256,preview,qa,quality:'not-verified'});
- await this.stop();await ctx.storage.deleteAlarm();
+ await this.store.transition(row,'verified',7,{tag:'reference-render-v1',proof:'r2-bytes-verified',manifestSha256:request.manifestSha256,runtimeDigest:request.runtimeDigest,assetsManifestSha256:request.assetsManifestSha256,sourceRevision:request.sourceRevision,variant:request.variant,preview,qa,quality:'not-verified'});
+ await this.stop(); // watchdog next read observes terminal or a new authorized stage
  }catch{if(row)await this.store.retry(row);await this.stop();}
  }
 }
