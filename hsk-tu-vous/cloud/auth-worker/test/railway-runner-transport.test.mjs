@@ -25,7 +25,8 @@ function fixture(makeHandler,{clock=Date.now}={}){
   const u=new URL(raw),h=new Headers(init.headers);assert.equal(u.origin,ORIGIN);assert.equal(init.redirect,'manual');assert.equal(init.cache,'no-store');
   const id={jobDigest:h.get('x-job-digest'),epoch:Number(h.get('x-epoch')),fence:Number(h.get('x-fence')),deadlineMs:Number(h.get('x-kantent-deadline-ms'))};
   const ts=Number(h.get('x-kantent-ts')),nonce=h.get('x-kantent-nonce'),bodySha=h.get('x-kantent-body-sha256');
-  assert.equal(ts,Math.floor(clock()/1000));assert.match(nonce,/^[0-9a-f-]{36}$/);assert(!nonces.has(nonce));nonces.add(nonce);
+  // Match the actual gateway freshness window; HMAC still binds the exact integer timestamp.
+  assert(Number.isSafeInteger(ts)&&Math.abs(ts*1000-clock())<=60000,'signed timestamp freshness');assert.match(nonce,/^[0-9a-f-]{36}$/);assert(!nonces.has(nonce));nonces.add(nonce);
   const tuple=JSON.stringify([init.method,u.pathname+u.search,id.jobDigest,id.epoch,id.fence,ts,nonce,bodySha]);
   assert.equal(h.get('x-kantent-signature'),createHmac('sha256',KEY).update(tuple).digest('hex'));
   const wasStream=init.body instanceof ReadableStream;if(wasStream)streams++;
@@ -46,7 +47,8 @@ function fixture(makeHandler,{clock=Date.now}={}){
 }
 test('fixed signed route, exact >16MiB streaming, nonce, deadline, durable start budget, fail-closed origin and no redirect',async()=>{
  let now=Date.now();const clock=()=>now,storage=storageFixture(),ctx={storage};
- const remote=fixture(()=>async()=>new Response(null,{status:204}),{clock});
+ // Separate receiver clock deterministically crosses the signed second boundary.
+ const remote=fixture(()=>async()=>new Response(null,{status:204}),{clock:()=>clock()+1001});
  const make=()=>createPrivateRunnerTransport(ctx,config,{fetcher:remote.fetch,clock});
  let tr=make();assert.equal(privateRunnerAvailable(ctx,config),true);
  assert.throws(()=>privateRunnerAvailable(ctx,{...config,KANTENT_RAILWAY_RUNNER_ORIGIN:'https://untrusted.example'}));
