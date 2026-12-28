@@ -1,3 +1,4 @@
+import {recommendSkills} from './skill-router.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -22,8 +23,8 @@ test('existing montage engine, centralized outcomes, support, publication and re
   assert.equal(capabilityByName('get_product_outcomes').entrypoint,'scripts/ai-outcomes.mjs');
   assert.equal(capabilityByName('ingest_verified_support_feedback').entrypoint,'scripts/ai-support-readback.mjs');
   assert.equal(capabilityByName('recover_existing_job').entrypoint,'scripts/ai-operations.mjs');
-  const router=fs.readFileSync(path.join(root,'scripts/skill-router.mjs'),'utf8');
-  assert.match(router,/hyperframes/i);assert.match(router,/remotion/i);
+  assert.equal(recommendSkills('Edit this HSK lesson video',{existingEngine:'remotion'}).engine,'remotion');
+  assert.equal(recommendSkills('Edit this existing standalone premium promo video',{existingEngine:'hyperframes'}).engine,'hyperframes');
   for(const existing of ['hsk-ai-explained','hsk-ai-pro-15s','hsk-ai-voice-promo']){
     const project=JSON.parse(fs.readFileSync(path.join(root,'../videos',existing,'package.json'),'utf8'));
     assert.match(project.scripts.check,/hyperframes@/);
