@@ -60,6 +60,7 @@
 !cloud/private-runner-image/smoke-media.sh
 !cloud/private-runner-image/synthetic-publication-destinations.json
 !cloud/private-runner-image/synthetic-remotion.tsx
+!cloud/private-runner-image/synthetic-hyperframes.html
 !cloud/private-runner-image/build-reference-manifest.mjs
 !cloud/private-runner-image/reference-stage-policy.mjs
 !cloud/private-runner-image/current-release.mjs
@@ -99,5 +100,6 @@
 **/*.pem
 **/*.key
 **/*.p12
+
 
 

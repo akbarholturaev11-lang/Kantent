@@ -11,7 +11,7 @@ function approved(data=entries){
  return {version:1,sourceRevision:SOURCE_REVISION,archiveRevision:ARCHIVE_REVISION,files:Object.entries(data).map(([p,s])=>({path:p,bytes:Buffer.byteLength(s),gitBlobSha1:createHash("sha1").update("blob "+Buffer.byteLength(s)+"\0").update(s).digest("hex")}))};
 }
 async function fixture(t){
- const root=await fs.mkdtemp(path.join(os.tmpdir(),"kantent-stage-test-"));t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ const root=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),"kantent-stage-test-"));t.after(()=>fs.rm(root,{recursive:true,force:true}));
  const sourceRoot=path.join(root,"archive");await fs.mkdir(sourceRoot);
  for(const [p,s] of Object.entries(entries)){const file=path.join(sourceRoot,p);await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,s)}
  return {sourceRoot,destinationRoot:path.join(root,"reference-input"),root};
@@ -46,4 +46,5 @@ test("existing destination is never overwritten or deleted",async t=>{
  const f=await fixture(t);await fs.mkdir(f.destinationRoot);await fs.writeFile(path.join(f.destinationRoot,"keep"),"existing");
  await assert.rejects(stageReference({...f,approvedGitTree:approved()}),/EEXIST/);assert.equal(await fs.readFile(path.join(f.destinationRoot,"keep"),"utf8"),"existing");
 });
+
 

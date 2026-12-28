@@ -48,14 +48,14 @@ COPY cloud/private-runner-image/hyperframes-0.8.107/package*.json /opt/kantent/h
 COPY cloud/private-runner-image/hyperframes-0.8.148/package*.json /opt/kantent/hyperframes/0.8.148/
 RUN cd /opt/kantent/hyperframes/0.8.107 && npm ci --ignore-scripts --no-audit --no-fund \
  && cd /opt/kantent/hyperframes/0.8.148 && npm ci --ignore-scripts --no-audit --no-fund \
- && node -e 'for (const v of ["0.8.107","0.8.148"]) if(require("/opt/kantent/hyperframes/"+v+"/node_modules/hyperframes/package.json").version!==v) process.exit(1)' \
+ && node -e 'for (const v of ["0.8.107","0.8.148"]) if(require("/opt/kantent/hyperframes/"+v+"/node_modules/hyperframes/package.json").version!==v||require("/opt/kantent/hyperframes/"+v+"/node_modules/gsap/package.json").version!=="3.14.2") process.exit(1)' \
  && npm cache clean --force
 COPY scripts/ ./scripts/
 COPY src/ ./src/
 COPY content/languages.json content/skill-catalog.json content/visual-system.json content/semantic-visual-system.json content/semantic-shot-intents.json content/creative-formats.json content/live-event-scenes.json content/meaning-visuals.json content/visual-variety.json content/sound-design.json content/sound-library.json ./content/
 COPY content/characters/hsk-ai-characters.json ./content/characters/
 COPY .agents/skills/ ./.agents/skills/
-COPY cloud/private-runner-image/smoke.mjs cloud/private-runner-image/synthetic-remotion.tsx cloud/private-runner-image/smoke-media.sh cloud/private-runner-image/synthetic-publication-destinations.json cloud/private-runner-image/current-release.mjs ./cloud/private-runner-image/
+COPY cloud/private-runner-image/smoke.mjs cloud/private-runner-image/synthetic-remotion.tsx cloud/private-runner-image/synthetic-hyperframes.html cloud/private-runner-image/smoke-media.sh cloud/private-runner-image/synthetic-publication-destinations.json cloud/private-runner-image/current-release.mjs ./cloud/private-runner-image/
 # The public image includes code plus two non-secret static config files only.
 # The mutable content, generated media, review state and publication data are restored
 # by the private owner-controlled job protocol in a separate per-job workspace.
@@ -96,5 +96,6 @@ RUN node /opt/kantent/build-reference-manifest.mjs verify-assets \
  && chmod -R go-w /opt/kantent/reference
 WORKDIR /app/hsk-tu-vous
 USER node
+
 
 

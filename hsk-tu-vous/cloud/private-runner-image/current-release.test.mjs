@@ -6,7 +6,7 @@ import path from "node:path";
 import os from "node:os";
 import {fingerprintTree,verifiedDescriptorDigest} from "./current-release.mjs";
 test("dependency tree digest is deterministic, contents and symlink target bound",async t=>{
- const root=await fs.mkdtemp(path.join(os.tmpdir(),"kantent-current-tree-"));t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ const root=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),"kantent-current-tree-"));t.after(()=>fs.rm(root,{recursive:true,force:true}));
  await fs.writeFile(path.join(root,"a"),"abc");await fs.writeFile(path.join(root,"b"),"abc");await fs.mkdir(path.join(root,"bin"));
  await fs.symlink("../a",path.join(root,"bin/x"));
  const one=await fingerprintTree(root);assert.equal(one.files,2);assert.equal(one.symlinks,1);assert.equal(one.bytes,6);
@@ -15,7 +15,7 @@ test("dependency tree digest is deterministic, contents and symlink target bound
  await fs.writeFile(path.join(root,"a"),"xyz");assert.notEqual((await fingerprintTree(root)).sha256,one.sha256);
 });
 test("escape link and source link rejected",async t=>{
- const root=await fs.mkdtemp(path.join(os.tmpdir(),"kantent-current-link-"));t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ const root=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),"kantent-current-link-"));t.after(()=>fs.rm(root,{recursive:true,force:true}));
  await fs.writeFile(path.join(root,"a"),"ok");await fs.symlink("a",path.join(root,"x"));
  await assert.rejects(fingerprintTree(root,{links:false}),/forbidden image entry/);
  await fs.unlink(path.join(root,"x"));await fs.symlink("../",path.join(root,"x"));await assert.rejects(fingerprintTree(root),/escapes trust root/);
@@ -26,4 +26,5 @@ test("verified descriptor SHA binds raw bytes to recomputed actual source/runtim
  assert.equal(verifiedDescriptorDigest(raw,actual),createHash("sha256").update(raw).digest("hex"));
  assert.throws(()=>verifiedDescriptorDigest(raw,{...actual,sourceFiles:[]}),/fingerprint mismatch/);
 });
+
 
