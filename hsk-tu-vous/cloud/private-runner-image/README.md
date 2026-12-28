@@ -33,3 +33,20 @@ Cloudflare configuration belongs to the authenticated Worker integration lane, n
 
 
 
+
+### Restore already sealed build context without the authoring Mac
+
+The private builder receives a temporary **read for the one immutable capsule**
+under the dedicated private bucket's `build-input/v1/historical` prefix. Keep the
+one-use download credential out of process logs, repository and Docker context;
+never pass account/bucket credentials to the image. Retrieve the expected bundle
+and original approved-files SHA-256 values from the protected release record,
+not the downloaded file. In a fresh isolated workspace run:
+
+    python3 cloud/private-runner-image/restore-private-build-capsule.py /private/temporary/capsule.tar.gz cloud/private-runner-image/reference-input "$BUNDLE_SHA256" "$APPROVED_FILES_SHA256"
+    docker build --platform linux/amd64 --target historical -f cloud/private-runner-image/Dockerfile .
+
+The restored files remain subject to the image's existing fixed source/asset
+allowlist and fingerprint checks. The six owner media files never enter the build.
+Do not deploy from this command. Export the instance's verified current and
+historical release digests and private registry image digest before staging.
