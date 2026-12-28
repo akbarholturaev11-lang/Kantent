@@ -50,7 +50,8 @@ const additional = [
   ['ingest_verified_product_readback','analytics','write','control','verified-product-readback','scripts/ai-outcomes.mjs'],
   ['ingest_verified_support_feedback','analytics','write','control','verified-support-readback','scripts/ai-support-readback.mjs'],
   ['recover_existing_job','recovery','write','control','recovery-policy','scripts/ai-operations.mjs'],
-  ['render_existing_hyperframes_project','montage','write','runner','render-policy','videos/']
+  ['render_existing_hyperframes_project','montage','write','runner','render-policy','videos/'],
+  ['prepare_synthetic_preview','preview','write','runner','fixture-only','scripts/cloud-local-preview-runner.mjs']
 ];
 const isObject = x => x!==null && typeof x==='object' && !Array.isArray(x) &&
   (Object.getPrototypeOf(x)===Object.prototype || Object.getPrototypeOf(x)===null);
