@@ -49,3 +49,10 @@ CREATE TABLE kantent_canonical_archive_objects(
  PRIMARY KEY(owner,plan_digest,sha), FOREIGN KEY(owner,plan_digest) REFERENCES kantent_canonical_imports(owner,plan_digest)
 ) STRICT;
 CREATE INDEX kantent_archive_lookup ON kantent_canonical_archive_objects(owner,sha,bytes);
+
+CREATE TABLE kantent_canonical_allocations(
+ owner TEXT NOT NULL, digest TEXT NOT NULL, fence INTEGER NOT NULL,
+ sha TEXT NOT NULL CHECK(length(sha)=64), bytes INTEGER NOT NULL CHECK(bytes>=0),
+ PRIMARY KEY(owner,digest,fence,sha),
+ FOREIGN KEY(owner,digest) REFERENCES kantent_canonical_jobs(owner,digest)
+) STRICT;
