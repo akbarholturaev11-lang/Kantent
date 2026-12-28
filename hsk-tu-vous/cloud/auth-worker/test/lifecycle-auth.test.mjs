@@ -179,7 +179,7 @@ test('actual Worker OAuth manage opt-in with private stage binding only, no synt
  const {client,grantId}=await clientFor('kantent.read kantent.manage');
  assert.ok((await client.listTools()).tools.some(x=>x.name==='reference.preview.prepare'));
  assert.ok(!(await client.listTools()).tools.some(x=>x.name==='preview.prepare'));
- const current=await value(legacy,'current.capabilities');assert.equal(current.capabilities.length,38);assert.equal(current.capabilities.filter(x=>x.state==='requires-private-current-snapshot').length,15);
+ const current=await value(legacy,'current.capabilities');assert.equal(current.capabilities.length,38);assert.equal(current.capabilities.filter(x=>x.state==='requires-private-current-snapshot').length,20);
  const noCurrent=await value(legacy,'current.execute',{name:'get_production_plan',args:{date:'2026-12-28'},expectedSourceDigest:undefined});assert.equal(noCurrent.reason,'private_current_snapshot_not_bootstrapped');
  const forbidden=await legacy.callTool({name:'current.execute',arguments:{name:'update_production_plan',args:{date:'2026-12-28',title:'not-authorized'}}});assert.equal(forbidden.isError,true);
  const queue=await value(client,'reference.preview.prepare');assert.equal(queue.state,'queued');

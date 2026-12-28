@@ -20,7 +20,7 @@ const json=async p=>JSON.parse(await fs.readFile(path.join(root,p),'utf8'));
 const proof=async q=>({...q,verified:true,scopes:['kantent.read']});
 const ff=(...args)=>execFileSync('ffmpeg',['-v','error','-nostdin',...args],{stdio:'pipe'});
 async function fixture(t){
- const local=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-current-media-'));t.after(()=>fs.rm(local,{recursive:true,force:true}));
+ const local=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'kantent-current-media-'));t.after(()=>fs.rm(local,{recursive:true,force:true}));
  const manifest={version:1,ownerId,sourceRevision:revision,entries:[]},blobs=new Map();
  const add=(p,x)=>{const b=Buffer.isBuffer(x)?x:Buffer.from(typeof x==='string'?x:JSON.stringify(x));const h=hash(b);manifest.entries.push({path:p,bytes:b.length,sha256:h});blobs.set(h,b);return b};
  const run=async(name,args)=>{const job=await canonicalJob({name,args,manifest,epoch});return prepareCanonicalTask({job,manifest,sourceRoot:root,sourceRevision:revision,scratch:local,authorize:proof,loadBlob:async(_o,h)=>blobs.get(h),storeBlob:async({ownerId,sha256,bytes})=>{blobs.set(sha256,bytes);return{ownerId,sha256,bytes:bytes.length}}})};

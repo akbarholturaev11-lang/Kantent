@@ -129,7 +129,7 @@ function cleanOutput(value,workspace,depth=0){
 }
 export function privateCurrentChildEnv(workspace,runtime,delegatedJobDigest){
  // No provider keys/authorization, PATH supplied by trusted package only.
- const env={PATH:'/usr/local/bin:/usr/bin:/bin',HOME:workspace,TMPDIR:workspace,LANG:'C.UTF-8',LC_ALL:'C.UTF-8',TZ:'Asia/Shanghai'};
+ const env={PATH:process.platform==='darwin'?'/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin':'/usr/local/bin:/usr/bin:/bin',HOME:workspace,TMPDIR:workspace,LANG:'C.UTF-8',LC_ALL:'C.UTF-8',TZ:'Asia/Shanghai'};
  // Runtime path values come only from pinned internal release config, never MCP.
  for(const k of ['HSK_AI_WHISPER_BIN','HSK_AI_WHISPER_MODEL','HSK_REMOTION_BROWSER_EXECUTABLE'])
   if(typeof runtime?.[k]==='string'&&path.isAbsolute(runtime[k]))env[k]=runtime[k];
