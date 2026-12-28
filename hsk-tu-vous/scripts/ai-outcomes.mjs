@@ -71,6 +71,15 @@ export function outcome(a,product,now=new Date()){
     returnDay7:ratio(c.d7,c.d7Eligible),pro:ratio(c.firstPro,c.learners)}};
 }
 
+export function verifiedProductPost(root,result){
+  try{
+    const registry=JSON.parse(fs.readFileSync(path.join(root,"content","feedback","publications.json"),"utf8"));
+    const matches=registry.records.filter(r=>validatePublicationMapping(r).length===0&&r.status==="published"&&r.content?.sourceHash&&r.platformPostId&&
+      r.campaignRef===result.campaign&&r.sourceRef===result.source&&r.publishedAt&&r.publishedAt<result.until);
+    return matches.length===1;
+  }catch{return false;}
+}
+
 export function productResult(root,product,now){
   const unavailable=reason=>({product,outcome:null,reason});
   if(!Object.hasOwn(names,product))return unavailable("invalid-product");
@@ -82,10 +91,7 @@ export function productResult(root,product,now){
     const result=outcome(record,product,now);
     // Never use an arbitrary file as proof of the link to a specific post.
     if(result.level==="post"){
-      const registry=JSON.parse(fs.readFileSync(path.join(root,"content","feedback","publications.json"),"utf8"));
-      const matches=registry.records.filter(r=>validatePublicationMapping(r).length===0&&r.status==="published"&&r.content?.sourceHash&&r.platformPostId&&
-        r.campaignRef===result.campaign&&r.sourceRef===result.source&&r.publishedAt&&r.publishedAt<result.until);
-      if(matches.length!==1)return unavailable("post-binding-unverified");
+      if(!verifiedProductPost(root,result))return unavailable("post-binding-unverified");
     }
     return result;
   }catch(e){return unavailable(e.code==="ENOENT"?"verified-product-aggregate-required":"invalid-aggregate");}

@@ -4,7 +4,9 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/server";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import {voiceRuntime} from "./voice-runtime.mjs";
 import {control} from "./ai-control.mjs";
+import {boundedRepair,voiceRepairRecipe} from "./ai-repair-budget.mjs";
 import {measured} from "./ai-usage.mjs";
 import {inspectScene} from "./ai-scene.mjs";
 import {inspectPackage} from "./ai-media-audit.mjs";
@@ -139,7 +141,7 @@ export const createServer = () => {
     title: "Locate words in a verified export",
     description: "Use the current job's content ID and language. Find an exact spoken phrase and inspect the linked event, adjacent frames and loudness. Narrow repeated words by scene from context. Never approve or publish.",
     inputSchema: z.object({id:z.string().min(1).max(120),language:z.enum(["ru","uz","tg"]),
-      query:z.string().min(1).max(180),scene:z.string().max(96).optional(),revision:z.string().regex(/^[a-f0-9]{64}$/).optional()}).strict(),
+      query:z.string().min(1).max(180),scene:z.string().max(96).optional(),revision:z.string().regex(/^[a-f0-9]{64}$/).optional(),seenEvidence:z.string().regex(/^[a-f0-9]{64}$/).optional()}).strict(),
   },async input=>withToolErrors(()=>measured(PROJECT_ROOT,{...input,operation:"scene"},()=>inspectScene(PROJECT_ROOT,input))));
 
   registerTool("inspect_export", {
@@ -148,6 +150,12 @@ export const createServer = () => {
     inputSchema: z.object({id:z.string().min(1).max(120),language:z.enum(["ru","uz","tg"]),
       platform:z.enum(["instagram","facebook","tiktok","youtube","threads"]).optional()}).strict(),
   },async ({id,language,platform})=>withToolErrors(async ()=>(await inspectPackage(PROJECT_ROOT,id,language,platform)).summary));
+
+  registerTool("check_voice_environment", {
+    title: "Check the current producer voice environment",
+    description: "Check local Whisper from the same process environment. No generation or provider call.",
+    inputSchema: z.object({}).strict(),
+  },async()=>withToolErrors(()=>voiceRuntime()));
 
   registerTool("ai_control", {
     title: "Control existing HSK jobs",
@@ -408,10 +416,11 @@ export const createServer = () => {
     }
   }
 
-  function runScript(scriptName, episodeId, ...scriptArgs) {
+  async function runScript(scriptName, episodeId, ...scriptArgs) {
     assertActive(PROJECT_ROOT,activeLanguage());
     const scriptPath = path.join(PROJECT_ROOT, "scripts", scriptName);
-    return measured(PROJECT_ROOT,{operation:scriptName,id:episodeId,language:activeLanguage()},()=>new Promise((resolve, reject) => {
+    const recipe=scriptName==="generate-voice-gemini.mjs"?await voiceRepairRecipe(PROJECT_ROOT,episodeId,activeLanguage()):null;
+    const run=()=>measured(PROJECT_ROOT,{operation:scriptName,id:episodeId,language:activeLanguage()},()=>new Promise((resolve, reject) => {
       const child = spawn(
         process.execPath,
         [scriptPath, episodeId, ...scriptArgs],
@@ -444,6 +453,7 @@ export const createServer = () => {
           );
       });
     }));
+    return recipe?boundedRepair(PROJECT_ROOT,{recipe},run):run();
   }
 
   async function ensureRunCopy(date) {

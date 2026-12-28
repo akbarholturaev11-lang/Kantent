@@ -1,6 +1,7 @@
 import {productResult} from "./ai-outcomes.mjs";
 import {usage} from "./ai-usage.mjs";
 import {proposeWeeklyContent} from "./social-inbox-feedback.mjs";
+import {readSupportFeedback} from "./ai-support-readback.mjs";
 
 // Keep each window, format, platform and locale separate. Coverage is not lift.
 export function coverage(posts){
@@ -36,6 +37,7 @@ export function candidateForExpert(posts,policy){
 }
 
 export function weeklyEvidence(root,analysis,policy,now,language="all",support=null){
+  support??=readSupportFeedback(root,now);
   const posts=analysis.posts.filter(p=>language==="all"||language===p.language);
   const {windows,byRoute}=coverage(posts);
   const missing=byRoute.find(r=>r.missing);

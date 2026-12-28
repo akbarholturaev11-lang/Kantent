@@ -193,7 +193,7 @@ function ttsRetryWaitMs(response, attempt) {
 
 export async function synthesizeOpenRouterWav({
   apiKey, model, voice, text, style = "", sampleRateHz = 24000, channels = 1, speed,
-  fetchImpl = fetch, onAttempt = () => {}, maxAttempts = OPENROUTER_TTS_MAX_ATTEMPTS,
+  fetchImpl = fetch, onAttempt = () => {}, onUsage = () => {}, maxAttempts = OPENROUTER_TTS_MAX_ATTEMPTS,
   sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 }) {
   if (!text?.trim() || !voice?.trim()) throw new Error("OpenRouter needs text and approved voice.");
@@ -203,6 +203,7 @@ export async function synthesizeOpenRouterWav({
   let response;
   for (let attempt = 1; ; attempt += 1) {
     onAttempt();
+    const started=performance.now();
     try {
       response = await fetchImpl(ROOT + "/audio/speech", {
         method: "POST",
@@ -214,11 +215,13 @@ export async function synthesizeOpenRouterWav({
         signal: AbortSignal.timeout(120000),
       });
     } catch (error) {
+      try{onUsage({status:null,durationMs:performance.now()-started,usage:null});}catch{}
       // Never connected: nothing was generated or billed, so retry is safe.
       if (!isPreConnectFailure(error) || attempt >= maxAttempts) throw error;
       await sleep(2000 * attempt);
       continue;
     }
+    try{onUsage({status:response.status,durationMs:performance.now()-started,usage:null});}catch{}
     if (response.ok) break;
     const waitMs = TTS_RETRY_STATUSES.has(response.status) && attempt < maxAttempts
       ? ttsRetryWaitMs(response, attempt) : null;
@@ -246,7 +249,7 @@ export function openRouterLanguage(code) {
 }
 
 export async function transcribeOpenRouter({
-  apiKey, model, audioPath, language, fetchImpl = fetch, readFile = fs.readFile,
+  apiKey, model, audioPath, language, fetchImpl = fetch, readFile = fs.readFile, onUsage=()=>{},
 }) {
   const slug = openRouterModel(model);
   if (!slug.endsWith("-transcribe")) throw new Error("The requested model is not transcription.");
@@ -256,6 +259,7 @@ export async function transcribeOpenRouter({
   }
   const bytes = await readFile(audioPath);
   if (!bytes.length) throw new Error("Cannot transcribe empty audio.");
+  const started=performance.now();
   const response = await fetchImpl(ROOT + "/audio/transcriptions", {
     method: "POST",
     headers: authHeaders(apiKey),
@@ -271,14 +275,22 @@ export async function transcribeOpenRouter({
       ...(language ? { language } : {}),
     }),
     signal: AbortSignal.timeout(120000),
+  }).catch(error=>{
+    try{onUsage({status:null,durationMs:performance.now()-started,usage:null});}catch{}
+    throw error;
   });
-  if (!response.ok) await throwResponseError(response, "OpenRouter transcription", { retryableStatuses: true });
+  if (!response.ok){
+    try{onUsage({status:response.status,durationMs:performance.now()-started,usage:null});}catch{}
+    await throwResponseError(response, "OpenRouter transcription", { retryableStatuses: true });
+  }
   let result;
   try {
     result = await response.json();
   } catch {
+    try{onUsage({status:response.status,durationMs:performance.now()-started,usage:null});}catch{}
     throw new TranscriptionResponseError("OpenRouter transcription returned malformed JSON.", { retryable: true });
   }
+  try{onUsage({status:response.status,durationMs:performance.now()-started,usage:result?.usage});}catch{}
   if (!Array.isArray(result?.words) || result.words.length === 0) {
     // `emptyResult`: the provider answered and heard no words (as Direct's empty
     // annotation list). Whole-take callers still fail; clip recovery treats it as

@@ -36,6 +36,7 @@ import {assertExpertMediaUnposted} from "./expert-format.mjs";
 import { languageEnvironment, languageFromCode, languageSettings } from "./language-context.mjs";
 import {assertSeparateCtaReview} from "./platform-cta.mjs";
 import {assertReviewMediaMutable} from "./publication-ledger.mjs";
+import {recordProviderUsage} from "./ai-usage.mjs";
 import {assertActive} from "./ai-operations.mjs";
 import {activeLanguage} from "./language-context.mjs";
 import {
@@ -185,6 +186,9 @@ async function requestJson(url, options, label, { maxAttempts = 4, onAttempt } =
         throw new Error(`${label}: Gemini returned a non-JSON response.`);
       }
     }
+    if(label==="Gemini speech generation"||label==="Gemini word transcription")
+      recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:label==="Gemini speech generation"?"tts":"stt",
+        provider:"gemini-direct",status:response.status,usage:data.usageMetadata??data.usage});
     if (response.ok) return { data, headers: response.headers };
 
     const detail = data?.error?.message;
@@ -824,6 +828,7 @@ function synthesizeWithOpenRouter(config, text) {
     channels: config.channels,
     speed,
     onAttempt: () => { config.ttsRequestCount += 1; },
+    onUsage: report=>recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:"tts",provider:"openrouter",...report}),
   });
 }
 
@@ -1127,6 +1132,7 @@ async function transcribeSavedAudio(filePath, languageCodes, displayName, { stag
       return (await transcribeOpenRouter({
         apiKey: openRouterKeyFor(config), model: config.transcribeModel, audioPath: filePath,
         language: openRouterHint,
+        onUsage: report=>recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:"stt",provider:"openrouter",...report}),
       })).wordAnnotations;
     } catch (error) {
       if (error instanceof TranscriptionResponseError && error.emptyResult === true) return [];
@@ -2670,6 +2676,7 @@ try {
             model: config.transcribeModel,
             audioPath: transcriptionAudioPath,
             language: openRouterLanguage(transcriptionLanguages[0]),
+            onUsage: report=>recordProviderUsage(PROJECT_ROOT,{id:EPISODE_ID,language:activeLanguage(),stage:"stt",provider:"openrouter",...report}),
           });
           if (config.transcriptionTransport === "openrouter") return openRouterStt();
           // Direct quota/5xx: same saved audio via the opt-in backup; speech is

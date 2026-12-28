@@ -69,7 +69,7 @@ export async function intact(dir,requests){
 }
 const mix=file=>{const {integratedLufs,truePeakDbtp,ok}=checkMix(file,ceiling);return {integratedLufs,truePeakDbtp,ok};};
 
-export async function inspectScene(root,{id,language,query,scene,platform="instagram",revision},{outRoot=root}={}){
+export async function inspectScene(root,{id,language,query,scene,platform="instagram",revision,seenEvidence},{outRoot=root}={}){
   const media=await inspectPackage(root,id,language,platform);
   const {episode,events,video,audio,identity,summary}=media;
   const version=digest([identity,events,media.saved]);
@@ -106,7 +106,11 @@ export async function inspectScene(root,{id,language,query,scene,platform="insta
       for(const name of fs.readdirSync(dir))files[name]=await fingerprint(path.join(dir,name));
       atomicJson(path.join(dir,"proof.json"),{files,metrics});
     }
-    return {...base,...hit,metrics,frames:requests.map(r=>r.frame),folder:dir,reuse,
+    const proof=readJson(path.join(dir,"proof.json"));
+    const evidence=digest([version,requests,proof]);
+    if(seenEvidence===evidence)return {...base,event:hit.event,evidence,unchanged:true,requiresModelReview:false};
+    const issues=[...(!metrics.master.ok?["final-mix-peak"]:[]),...(!metrics.voice.ok?["source-voice-peak"]:[])];
+    return {...base,...hit,evidence,requiresModelReview:true,issues,metrics,frames:requests.map(r=>r.frame),folder:dir,reuse,
       humanReview:["meaning","legibility","naturalness"],elapsedMs:Math.round(performance.now()-start)};
   },{recover:true});
 }

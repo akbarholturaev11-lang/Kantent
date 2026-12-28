@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import {supportWindow,saveSupportReadback,readSupportFeedback} from "./ai-support-readback.mjs";
+import {weeklyEvidence} from "./ai-weekly.mjs";
+import {readJson} from "./publication-control.mjs";
+
+test("Support windows follow the completed 03 UTC export and reject untrusted, altered and old reports",t=>{
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),"support-proof-"));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const now=new Date("2026-12-27T10:00:00.000Z");
+  assert.equal(supportWindow(new Date("2026-12-27T02:59:59Z")).expectedEnd,"2026-12-26T00:00:00.000Z");
+  const fields=["observed_events","exact_candidates","previously_answered","review_or_blocked","verified_public","verified_dm","unresolved_actions"];
+  const counts=Object.fromEntries(fields.map(f=>[f,["observed_events","exact_candidates"].includes(f)?3:0]));
+  const unknown=Object.fromEntries(["totalProviderInbound","uniquePeople","manualReplies","responseLatency","individualClicks","reminderOutcomes","signups","firstLessons","proPurchases"].map(k=>[k,null]));
+  const report={schemaVersion:1,source:"support-d1-observed-inbox",window:{start:"2026-12-20T00:00:00.000Z",endExclusive:"2026-12-27T00:00:00.000Z",basis:"local-received-cohort-UTC"},coverage:"observed-only-not-provider-complete",counts,groups:[{platform:"instagram",language:"uz",channel:"comment",topic:"install",...counts}],ai:{reservedCalls:0,reservedNeurons:0},unknown,generatedAt:"2026-12-27T03:00:00.000Z"};
+  assert.throws(()=>saveSupportReadback(root,report,{now}));
+  assert.equal(readSupportFeedback(root,now),null);
+  assert.equal(saveSupportReadback(root,report,{authenticated:true,now}).status,"saved");
+  assert.equal(saveSupportReadback(root,report,{authenticated:true,now}).status,"unchanged");
+  const policy=readJson(new URL("../content/hook-lab.json",import.meta.url)).policy;
+  const result=weeklyEvidence(root,{posts:[]},policy,now,"uz");
+  assert.equal(result.idea.topic,"install");assert.equal(result.idea.observedCandidateEvents,3);
+  assert.equal(weeklyEvidence(root,{posts:[]},policy,now,"ru").idea,null);
+  assert.equal(readSupportFeedback(root,new Date("2026-12-28T04:00:00Z")),null);
+  const name=path.join(root,"review/.ai-control/support/weekly.json");
+  const stored=JSON.parse(fs.readFileSync(name));stored.report.groups[0].topic="pricing";
+  fs.writeFileSync(name,JSON.stringify(stored));
+  assert.equal(readSupportFeedback(root,now),null);
+});
