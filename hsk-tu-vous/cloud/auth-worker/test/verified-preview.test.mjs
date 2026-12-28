@@ -125,3 +125,23 @@ test('D1 immutable identity/receipt triggers and bounded resume retry budget; V1
   await no(/stale_runner_lease/,'renew',ctx);
   assert.equal((await db.prepare("SELECT count(*) n FROM cloud_review_jobs").first()).n,0);
 });
+
+test('elapsed real lease cannot commit even with stale observed_ms, and raw prepopulated insert is rejected',async t=>{
+  const {db,bucket,ok,no}=await init(t);
+  const r=await ok('prepare',owner(),req()),d=r.digest;
+  await assert.rejects(db.prepare("INSERT INTO cloud_verified_preview_jobs(owner,epoch,digest,request_json,status,runner_id,fence,attempts,lease_until_ms,observed_ms) VALUES('kantent_owner',0,?,?, 'running','runner-a',1,1,100,0)").bind('e'.repeat(64),JSON.stringify(req())).run(),/verified_initial_state_invalid/);
+  const first=await ok('claim',svc(d),undefined,70),ctx=svc(d,'runner-a',first.fence);
+  const raw=await db.prepare('SELECT observed_ms,lease_until_ms FROM cloud_verified_preview_jobs WHERE digest=?').bind(d).first();
+  assert.ok(raw.lease_until_ms>raw.observed_ms);
+  await new Promise(resolve=>setTimeout(resolve,120));
+  const fake=JSON.stringify([{proof:'r2-bytes-verified-v2',stage:'source-verified',epoch:0,fence:first.fence,
+    runnerId:'runner-a',manifestSha256:'f'.repeat(64),manifestBytes:100}]);
+  // Direct local test SQL uses the old high-water from claim. Trigger must
+  // independently consult actual database clock, not a caller timestamp.
+  await assert.rejects(db.prepare('UPDATE cloud_verified_preview_jobs SET checkpoints_json=? WHERE digest=?').bind(fake,d).run(),/verified_checkpoint_immutable/);
+  await no(/stale_runner_lease/,'renew',ctx,undefined,10000);
+  await no(/stale_runner_lease/,'put',ctx,{text:'expired',sha256:hash('expired')});
+  assert.equal((await bucket.list()).objects.length,0);
+  const newClaim=await ok('claim',svc(d,'runner-b'));
+  assert.ok(newClaim.fence>first.fence);assert.equal(newClaim.attempts,2);
+});
