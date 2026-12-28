@@ -15,7 +15,7 @@ const runtime=Object.freeze({
 });
 const fixedCurrentContent=CURRENT_STATIC_SOURCE_FILES.map(p=>p.slice('content/'.length)).sort();
 const fixedRootFiles=["package.json","package-lock.json","remotion.config.ts","tsconfig.json"];
-const sourceDirs=["scripts","src",".agents/skills","content","cloud/private-executor","cloud/private-runner-image"];
+const sourceDirs=["scripts","src",".agents/skills","content","cloud/private-executor","cloud/integrations","cloud/private-runner-image"];
 const dependencyRoots=[ROOT+"/node_modules","/opt/kantent/hyperframes/0.8.107/node_modules","/opt/kantent/hyperframes/0.8.148/node_modules","/usr/share/fonts/opentype/noto"];
 const runtimePaths=[runtime.node,runtime.chromium,runtime.ffmpeg,runtime.ffprobe,runtime.whisperBin,runtime.whisperModel,...Object.values(runtime.hyperframes),
  "/opt/kantent/hyperframes/0.8.107/package.json","/opt/kantent/hyperframes/0.8.107/package-lock.json",

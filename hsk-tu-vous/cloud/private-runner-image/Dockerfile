@@ -79,6 +79,7 @@ RUN test "${#KANTENT_BUILD_COMMIT}" = 40 && case "$KANTENT_BUILD_COMMIT" in *[!0
  && mkdir -p /opt/kantent/current && printf '%s\n' "$KANTENT_BUILD_COMMIT" >/opt/kantent/current/git-commit && chmod 0444 /opt/kantent/current/git-commit
 RUN rm content/publication-destinations.json cloud/private-runner-image/synthetic-publication-destinations.json
 COPY cloud/private-executor/ ./cloud/private-executor/
+COPY cloud/integrations/ ./cloud/integrations/
 RUN test -f cloud/private-executor/serve.mjs && node --check cloud/private-executor/serve.mjs
 RUN --network=none node cloud/private-runner-image/current-release.mjs --build-current
 USER node

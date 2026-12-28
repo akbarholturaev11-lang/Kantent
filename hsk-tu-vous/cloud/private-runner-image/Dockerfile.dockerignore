@@ -55,6 +55,9 @@
 !cloud/private-executor/**/
 !cloud/private-executor/**/*.mjs
 !cloud/private-executor/**/*.json
+!cloud/integrations/
+!cloud/integrations/**/
+!cloud/integrations/**/*.mjs
 !cloud/private-runner-image/
 !cloud/private-runner-image/smoke.mjs
 !cloud/private-runner-image/smoke-media.sh

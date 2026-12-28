@@ -1,3 +1,4 @@
+import {prepareCurrentZernioReadback,validateCurrentZernioArgs} from '../integrations/current-zernio-readback.mjs';
 // Current-source private job controller. One singleton shared with reference,
 // one active lane, no public HTTP endpoint or container credentials.
 import {PLAN,batchPlanJobWeb,checkedPlan} from './current-preparation-plan-contract.mjs';
@@ -10,7 +11,7 @@ import {currentPreviewJobWeb,saveCurrentPreview,currentPreviewPart} from './curr
 import {isOwnerPolicy,validateOwnerPolicyArgs} from '../../scripts/owner-policy-contract.mjs';
 const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 const reads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment',...MEDIA_READS]);
-const writes=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction',...PRIVATE_PREPARATION_NAMES]);
+const writes=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction','record_zernio_publication',...PRIVATE_PREPARATION_NAMES]);
 export const currentNames=[...reads,...writes];
 export const currentInventory=()=>CAPABILITIES.filter(x=>x.canonical).map(x=>({name:x.name,effect:x.effect,stage:x.stage,state:reads.has(x.name)||writes.has(x.name)?'requires-private-current-snapshot':'blocked'}));
 export function currentScope(name){return reads.has(name)?'kantent.read':writes.has(name)||name==='current-preview-v1'||name===PLAN?'kantent.manage':null}
@@ -30,12 +31,13 @@ async function readQaOutput(response,e){
  catch(e){await r.cancel().catch(()=>{});throw e;}
 }
 export class PrivateCurrentController{
- constructor(ctx,env,{attestGitSource}={}){this.ctx=ctx;this.env=env;this.attestGitSource=attestGitSource}
+ constructor(ctx,env,{attestGitSource,zernioFetch=fetch}={}){this.ctx=ctx;this.env=env;this.attestGitSource=attestGitSource;this.zernioFetch=zernioFetch}
  store(a,scope){return createCanonicalD1Store({db:this.env.JOBS,bucket:this.env.ARTIFACTS,actor:a,scope,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,leaseMs:600000,orphanLimitBytes:Number(this.env.KANTENT_CURRENT_ORPHAN_LIMIT_BYTES??256*1024*1024)})}
  async active(){return this.ctx.storage.get('currentCanonicalTask')}
  async enqueue(owner,request){
   if(!currentEnabled(this.env))throw Error('current_unavailable');const scope=currentScope(request.name);if(!scope)throw Error('current_policy_unavailable');
   if(isOwnerPolicy(request.name))validateOwnerPolicyArgs(request.name,request.args);
+  if(request.name==='record_zernio_publication'){validateCurrentZernioArgs(request.args);if(!H(this.env.KANTENT_ZERNIO_DESTINATIONS_SHA256))return{state:'blocked',reason:'verified_zernio_destination_map_not_configured'};}
   const admission=actor(owner,owner.oauth.deadlineMs),store=this.store(admission,scope),h=await store.current();
   if(!h)return{state:'blocked',reason:'private_current_snapshot_not_bootstrapped'};
   if(scope==='kantent.manage'&&request.expectedSourceDigest!==h.digest)return{state:'blocked',reason:'source_snapshot_changed',sourceDigest:h.digest};
@@ -132,7 +134,18 @@ export class PrivateCurrentController{
     task.gitSourceProof=typeof this.attestGitSource==='function'?await this.attestGitSource({env:this.env,job:task.job,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,snapshotDigest:task.job.snapshotDigest,actor:task.actor}):null;
     await ctx.storage.put('currentCanonicalTask',task);
    }
-   const result=await fetcher('run',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},...(task.job.tag==='current-preview-v1'||isPrivatePreparation(task.job.name)?{body:JSON.stringify({gitSourceProof:task.gitSourceProof??null})}:{})});
+   if(task.job.name==='record_zernio_publication'&&task.zernioReadback?.identity?.fence!==task.fence){
+    const guard=async identity=>{
+     if(identity.ownerId!==task.actor.ownerId||identity.epoch!==task.actor.epoch||identity.jobDigest!==task.job.digest||identity.fence!==task.fence||identity.scope!==task.scope||
+      identity.snapshotDigest!==task.job.snapshotDigest||identity.sourceRevision!==this.env.KANTENT_CURRENT_RELEASE_SHA256||Date.now()>=task.deadline)return false;
+     const active=await store.status(task.job),current=await store.current();
+     return active?.state==='running'&&active.fence===task.fence&&current?.digest===task.job.snapshotDigest;
+    };
+    task.zernioReadback=await prepareCurrentZernioReadback({job:task.job,manifest:snapshot.manifest,fence:task.fence,loadBlob:(owner,h,n)=>store.readBlob(owner,h,n),
+     guard,destinationsSha256:this.env.KANTENT_ZERNIO_DESTINATIONS_SHA256,env:this.env,fetcher:this.zernioFetch});
+    await ctx.storage.put('currentCanonicalTask',task);
+   }
+   const result=await fetcher('run',{method:'POST',headers:{...hdr(task),'content-type':'application/json'},...(task.job.name==='record_zernio_publication'?{body:JSON.stringify({zernioReadback:task.zernioReadback})}:task.job.tag==='current-preview-v1'||isPrivatePreparation(task.job.name)?{body:JSON.stringify({gitSourceProof:task.gitSourceProof??null})}:{})});
    if(![200,202].includes(result.status))throw Error('private_run');const state=await json(result,4096);if(!same(state,task))throw Error('private_fence');
    if(state.state==='running')return;if(state.state!=='complete')throw Error('private_result');
    const r=await fetcher('result',{headers:hdr(task)});if(!r.ok)throw Error('private_result');const out=await json(r);
@@ -157,6 +170,10 @@ export class PrivateCurrentController{
       !Array.isArray(q.delta)||q.delta.length>1000||new Set(q.delta.map(e=>e.path)).size!==q.delta.length||
       q.delta.some(e=>!dataPath(e.path)||!e.deleted&&(!H(e.sha256)||!Number.isSafeInteger(e.bytes)||e.bytes<0||e.bytes>maxObject))||
       q.delta.filter(e=>!e.deleted).length>(prep?1000:32)||q.delta.reduce((n,e)=>n+(e.deleted?0:e.bytes),0)>maxDelta)throw Error('private_delta');
+    if(task.job.name==='record_zernio_publication'){
+     const folder=task.zernioReadback?.folder,allowed=new Set([...['status','episode','publications'].map(x=>folder+'/'+x+'.json'),'content/feedback/publications.json']);
+     if(!folder||q.delta.some(e=>e.deleted||!allowed.has(e.path))||out.value?.publicationDispatched!==false||out.value?.providerEvidence!=='worker-verified-existing-GET')throw Error('private_zernio_effect');
+    }
     const overlay=new Map(snapshot.manifest.entries.map(e=>[e.path,e]));for(const row of q.delta){const {previous,...entry}=row;overlay.set(entry.path,entry)}
     if((await verifiedSnapshotWeb({...snapshot.manifest,entries:[...overlay.values()]})).digest!==next.digest)throw Error('private_delta_manifest');
     for(const e of out.receipt.delta){if(e.deleted)continue;const response=await fetcher('output?sha256='+e.sha256,{headers:hdr(task)});
