@@ -18,7 +18,7 @@ async function init(t){
   // Real local workerd, separate local D1 and R2. No remote bindings or credentials.
   const mf=new Miniflare({workers:[{config:{name:'verified-preview-test',compatibilityDate:'2026-12-17',
     manifest:{mainModule:'worker.mjs',modulesRoot:process.cwd(),modules:{'worker.mjs':{type:'esm',contents:bundle}}},
-    env:{JOBS:{type:'d1',id:'verified-preview-local'},ARTIFACTS:{type:'r2',id:'verified-preview-local'}}}}]});
+    env:{JOBS:{type:'d1',id:'verified-preview-local'},ARTIFACTS:{type:'r2'}}}}]});
   t.after(()=>mf.dispose());const db=await mf.getD1Database('JOBS'),bucket=await mf.getR2Bucket('ARTIFACTS');
   for(const f of ['../migrations/0001_cloud_jobs.sql','../migrations/0002_cloud_owner_auth.sql','../migrations/0003_cloud_verified_preview.sql']){
     const sql=(await readFile(f,'utf8')).replace(/^--.*$/gm,'');
