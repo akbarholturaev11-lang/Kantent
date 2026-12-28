@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {createCanonicalD1Store} from '../../private-executor/canonical-d1-store.mjs';
 import {PrivateCurrentController} from '../../private-executor/current-controller.mjs';
 import {createCurrentHandler} from '../../private-executor/current-service.mjs';
+import {CurrentBootstrapController} from '../../private-executor/current-bootstrap.mjs';
 import {createArchiveImporter,planArchiveImport} from '../../private-executor/canonical-archive-import.mjs';
 import {hashBytes,verifiedSnapshotWeb} from '../../private-executor/canonical-snapshot-contract.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..'),ownerId='kantent_owner',revision='a'.repeat(64);
@@ -78,6 +79,7 @@ test('actual D1/R2 operator archive bootstrap: pinned source/locale, resumable v
   rows.push({tree,sourceRevision,path:'hsk-tu-vous/'+p,locale,tier:'A',bytes:bytes.length,sha256});
  }
  await add('primary',primary,'content/calendar.json','unspecified','{"fixture":"primary"}');
+ await add('primary',primary,'content/visual-system.json','unspecified','{"fixture":"old-policy-must-not-overlay"}');
  await add('primary',primary,'content/locales/tg/voice-profile.json','tg-TJ','{"fixture":"exclude-foreign-locale"}');
  await add('primary',primary,'review/fixture/status.json','ru-RU','{"stage":"planned"}');
  await add('primary',primary,'review/unselected/old.mp4','ru-RU','not actual media');
@@ -93,7 +95,12 @@ test('actual D1/R2 operator archive bootstrap: pinned source/locale, resumable v
  const first=await imp.verifyBatch(config,{maxObjects:1});assert.equal(first.cursor,1);
  const recovered=createArchiveImporter({db,bucket,actor,sourceRevision:revision});
  const done=await recovered.verifyBatch(config,{maxObjects:1});assert.equal(done.state,'verified');
- const finish=await recovered.finish(config);assert.equal(finish.state,'seeded');assert.equal((await recovered.finish(config)).snapshotDigest,finish.snapshotDigest);
+ // Operator calls once; the same DO alarm resumes existing verification and seeds.
+ const state=new Map();const ctx={storage:{get:async k=>state.get(k),put:async(k,v)=>{state.set(k,structuredClone(v))},delete:async k=>state.delete(k),setAlarm:async()=>{}}};
+ const env={KANTENT_CURRENT_STAGE:'1',KANTENT_CURRENT_RELEASE_SHA256:revision,KANTENT_CURRENT_IMPORT_SHA256:archiveSha,KANTENT_CURRENT_IMPORT_TREE:'primary',KANTENT_CURRENT_IMPORT_SOURCE_REVISION:primary,KANTENT_CURRENT_IMPORT_LOCALES_JSON:'["ru-RU"]',KANTENT_CURRENT_IMPORT_EPISODE_IDS_JSON:'[]',JOBS:db,ARTIFACTS:bucket};
+ const owner={verifiedOwner:true,ownerId,epoch:1,oauth:{grantId:'fixture-grant',clientId:'fixture-client',resource,expiresMs:expiry,deadlineMs:expiry,scopes:actor.scopes}};
+ const boot=new CurrentBootstrapController(ctx,env);assert.equal((await boot.enqueue(owner)).state,'verified');await boot.tick();assert.equal(await boot.active(),undefined);
+ const finish=await recovered.finish(config);assert.equal(finish.state,'seeded');assert.equal((await boot.enqueue(owner)).state,'current-ready');
  const store=createCanonicalD1Store({db,bucket,actor,scope:'kantent.manage',sourceRevision:revision});
  const head=await store.current();assert.equal(head.digest,finish.snapshotDigest);
  const e=head.manifest.entries.find(e=>e.path==='content/calendar.json');assert.equal(new TextDecoder().decode(await store.readBlob(ownerId,e.sha256,e.bytes)),'{"fixture":"primary"}');

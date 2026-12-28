@@ -18,8 +18,9 @@ test('all 38 real canonical names mapped, no synthetic success for protected ope
  for(const n of ['generate_voice','render_video_package','approve_video_package','record_zernio_publication','ai_control'])assert.equal(all.find(x=>x.name===n).state,'blocked');
 });
 test('invalid snapshot paths, mixed owner and stale proof rejected before execution',async()=>{
- const m=fresh();for(const p of ['scripts/mcp-server.mjs','content/../scripts/a.json','review/.env.json','review/x/../../.env.txt','/tmp/a.json','review/x.mjs']){
+ const m=fresh();for(const p of ['scripts/mcp-server.mjs','content/../scripts/a.json','review/.env.json','review/x/../../.env.txt','/tmp/a.json','review/x.mjs','content/visual-system.json','content/languages.json','content/creative-formats.json']){
   assert.throws(()=>verifiedSnapshot({...m,entries:[{path:p,bytes:1,sha256:'a'.repeat(64)}]}));}
+ assert.throws(()=>verifiedSnapshot({...m,entries:[{path:'content/visual-system.json',deleted:true}]}));
  const job=await canonicalJob({name:'get_production_plan',args,manifest:m,epoch});
  const base={job,manifest:m,sourceRoot,sourceRevision:revision,loadBlob:()=>{throw Error('unexpected')}};
  await assert.rejects(()=>prepareCanonicalTask({...base,authorize:async q=>({...await proof(q),ownerId:'another'})}),/owner-proof-invalid/);

@@ -61,6 +61,7 @@ async function inventory(root){
  return entries;
 }
 async function stage({workspace,sourceRoot,manifest,loadBlob}){
+ manifest=verifiedSnapshot(manifest).value; // defensive before any file/byte restoration
  for(const name of ['scripts','content','src','public'])await copyTrusted(sourceRoot,workspace,name);
  // Source tree is image-owned; not the author's real checkout. No .git/.env,
  // review source, user home, provider credential inheritance or mutable code.
