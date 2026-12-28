@@ -10,8 +10,7 @@
   "vars": {
     "KANTENT_ENABLED": "0",
     "KANTENT_SETUP": "0",
-    "KANTENT_ISSUER": "https://kantent-cloud.hsk-ai-shop.workers.dev",
-    "KANTENT_CLIENTS_JSON": "[]"
+    "KANTENT_ISSUER": "https://kantent-cloud.hsk-ai-shop.workers.dev"
   },
   "d1_databases": [{"binding": "JOBS", "database_name": "REVIEW_REQUIRED", "database_id": "REVIEW_REQUIRED"}],
   "kv_namespaces": [{"binding": "OAUTH_KV", "id": "REVIEW_REQUIRED"}],
