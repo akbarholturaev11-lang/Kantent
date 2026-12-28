@@ -1,6 +1,6 @@
 import {assertMotionKitCuePlanMatches} from "./motion-kit-cue-plan.mjs";
 import fs from "node:fs/promises";
-import {existsSync} from "node:fs";
+import {existsSync,constants as fsConstants} from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -129,7 +129,20 @@ export async function renderSharedPlatformVideos({
   execute = run,
   log = console.log,
   draft = null,
+  // Internal isolated reference preview only; normal callers omit this option.
+  typographyProfile,
 }) {
+  const {validateTypographyProfile} = await import("./cloud-typography.mjs");
+  validateTypographyProfile(typographyProfile,3,Boolean(draft));
+  const candidate = typographyProfile !== undefined;
+  // Validate the complete layout before any write; use canonical copies of
+  // the paths and narrowly allowlisted resource options, never caller aliases.
+  let workspacePlan=null,isolated=null;
+  if(candidate){
+    const {planCloudTypographyWorkspace}=await import("./cloud-typography-workspace.mjs");
+    workspacePlan=await planCloudTypographyWorkspace({projectRoot:PROJECT_ROOT,workDir,outputs,platforms:Object.keys(episodes??{}),renderOptions});
+    workDir=workspacePlan.workDir;outputs=workspacePlan.outputs;renderOptions=workspacePlan.renderOptions;
+  }
   if (motionKitPlan && !cueTimeline)
     throw Error("MotionKit review must use the exact imported cue timeline");
   const base = episodes.instagram;
@@ -155,7 +168,10 @@ export async function renderSharedPlatformVideos({
     if (effectiveTimeline) assertCueTimelineMatches(episode, effectiveTimeline, FPS);
     if (motionKitPlan) assertMotionKitCuePlanMatches(episode, effectiveTimeline, motionKitPlan);
   }
-  await fs.mkdir(workDir, { recursive: true });
+  if(candidate){
+    const {claimCloudTypographyWorkspace}=await import("./cloud-typography-workspace.mjs");
+    isolated=await claimCloudTypographyWorkspace(workspacePlan);
+  } else await fs.mkdir(workDir, { recursive: true });
   const props = {};
   // Live-event motion (content/EDITING_SPEC.md#live-event-motion): an active
   // episode renders its compiled event track or the render fails; never the old look.
@@ -170,16 +186,22 @@ export async function renderSharedPlatformVideos({
       ? (platformFrames === ranges.totalFrames ? baseEnvelope : baseEnvelope.slice(0, platformFrames))
       : null;
     const live = await liveEventRenderProps({episode, cueTimeline: effectiveTimeline, frames: platformFrames, motionKitPlan, envelope});
+    validateTypographyProfile(typographyProfile,live.motionVersion);
     if (live.voiceEnvelope && platformFrames === ranges.totalFrames) envelopes.set(episode.audioSrc, live.voiceEnvelope);
     // Platform-specific CTA differs, but assertSharedLesson already proves
     // narration/timing/lesson body matches the single exact-cue timeline.
-    await writeJson(props[platform], {
+    const renderProps={
       episode,
       ...(effectiveTimeline ? { cueTimeline: effectiveTimeline } : semanticTimeline ? { semanticTimeline } : {}),
       ...(motionKitPlan ? {motionKitPlan} : {}),
       ...(effectiveTimeline ? { captionSections: buildCaptionSections(episode.scenes, FPS) } : {}),
       ...live,
-    });
+      ...(typographyProfile ? {typographyProfile} : {}),
+    };
+    if(isolated){
+      await isolated.assertFresh(props[platform]);
+      await fs.writeFile(props[platform],`${JSON.stringify(renderProps,null,2)}\n`,{flag:"wx",mode:0o600});
+    } else await writeJson(props[platform],renderProps);
   }
   const browser = process.env.HSK_REMOTION_BROWSER_EXECUTABLE
     ? ["--browser-executable", process.env.HSK_REMOTION_BROWSER_EXECUTABLE]
@@ -198,7 +220,10 @@ export async function renderSharedPlatformVideos({
       if(await inputHash()!==key)throw Error("Render inputs changed while preparing this video");
       draft.key=key;
     }
-    await fs.rm(workDir,{recursive:true,force:true});
+    // Isolated candidates retain only their own work/metadata for diagnosis;
+    // never recursively delete a caller-selected directory in this profile.
+    if(isolated)await isolated.check();
+    else await fs.rm(workDir,{recursive:true,force:true});
     return ranges;
   };
   assertActive(PROJECT_ROOT,activeLanguage());
@@ -207,9 +232,10 @@ export async function renderSharedPlatformVideos({
     log("Reusing verified platform videos. Cover and publication review remain separate.");
     return finish();
   }
-  const render = (platform, output, options) => {
+  const render = async (platform, output, options) => {
     assertActive(PROJECT_ROOT,activeLanguage());
-    return execute([
+    if(isolated){await isolated.assertFile(props[platform]);await isolated.assertFresh(output);}
+    const result=await execute([
       "render",
       "src/index.ts",
       "HSKAI-Episode",
@@ -219,7 +245,10 @@ export async function renderSharedPlatformVideos({
       ...options,
       ...browser,
       ...renderOptions,
+      ...(isolated?["--overwrite=false"]:[]),
     ]);
+    if(isolated)await isolated.assertFile(output);
+    return result;
   };
   const videoOptions = [
     "--codec",
@@ -238,8 +267,14 @@ export async function renderSharedPlatformVideos({
     await render("instagram",master,["--codec","h264","--image-format","png","--pixel-format","yuv420p","--color-space","bt709","--audio-codec","aac"]);
     await verifyPlatformVideo(master,ranges.totalFrames,execute);
     for(const platform of Object.keys(episodes)){
-      await fs.mkdir(path.dirname(outputs[platform]),{recursive:true});
-      await fs.copyFile(master,outputs[platform]);
+      if(isolated){
+        await isolated.assertFile(master);await isolated.assertFresh(outputs[platform]);
+        await fs.copyFile(master,outputs[platform],fsConstants.COPYFILE_EXCL);
+        await isolated.assertFile(outputs[platform]);
+      }else{
+        await fs.mkdir(path.dirname(outputs[platform]),{recursive:true});
+        await fs.copyFile(master,outputs[platform]);
+      }
     }
     return finish();
   }
@@ -258,10 +293,11 @@ export async function renderSharedPlatformVideos({
       log(`Rendering CTA-free ${platform} audio mix...`);
       const platformAudio = path.join(workDir, `${platform}-audio.aac`);
       await render(platform, platformAudio, ["--codec", "aac"]);
-      await fs.mkdir(path.dirname(outputs[platform]), { recursive: true });
+      if(isolated){await isolated.assertFile(body);await isolated.assertFile(platformAudio);await isolated.assertFresh(outputs[platform]);}
+      else await fs.mkdir(path.dirname(outputs[platform]), { recursive: true });
       await execute([
         "ffmpeg",
-        "-y",
+        isolated?"-n":"-y",
         "-i",
         body,
         "-i",
@@ -278,6 +314,7 @@ export async function renderSharedPlatformVideos({
         "+faststart",
         outputs[platform],
       ]);
+      if(isolated)await isolated.assertFile(outputs[platform]);
       await verifyPlatformVideo(outputs[platform], ranges.ctaStart, execute);
       continue;
     }
@@ -290,14 +327,18 @@ export async function renderSharedPlatformVideos({
     ]);
     const list = path.join(workDir, `${platform}-concat.txt`);
     // Relative filenames avoid FFmpeg quoting problems with workspace paths.
-    await fs.writeFile(
-      list,
-      `file 'shared-lesson.mp4'\nfile '${platform}-ending.mp4'\n`,
-    );
-    await fs.mkdir(path.dirname(outputs[platform]), { recursive: true });
+    if(isolated){
+      await isolated.assertFresh(list);
+      await fs.writeFile(list,`file 'shared-lesson.mp4'\nfile '${platform}-ending.mp4'\n`,{flag:"wx",mode:0o600});
+      await isolated.assertFile(body);await isolated.assertFile(audio);await isolated.assertFile(ending);await isolated.assertFile(list);
+      await isolated.assertFresh(outputs[platform]);
+    }else{
+      await fs.writeFile(list,`file 'shared-lesson.mp4'\nfile '${platform}-ending.mp4'\n`);
+      await fs.mkdir(path.dirname(outputs[platform]), { recursive: true });
+    }
     await execute([
       "ffmpeg",
-      "-y",
+      isolated?"-n":"-y",
       "-f",
       "concat",
       "-safe",
@@ -318,6 +359,7 @@ export async function renderSharedPlatformVideos({
       "+faststart",
       outputs[platform],
     ]);
+    if(isolated)await isolated.assertFile(outputs[platform]);
     await verifyPlatformVideo(outputs[platform], ranges.totalFrames, execute);
   }
   return finish();

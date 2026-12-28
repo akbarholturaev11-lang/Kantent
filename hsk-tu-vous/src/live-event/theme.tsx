@@ -7,7 +7,7 @@ export type MoodTokens = {from:string;to:string;glow:string;ink:string;muted:str
 export const LIVE = visual.liveEventMotion;
 export const W = 1080, H = 1920, FPS = 30;
 export const ACCENT = LIVE.accents as Record<string, string>;
-export const FONT = LIVE.fontFamily, HANZI_FONT = LIVE.hanziFontFamily;
+export const FONT = `var(--kantent-live-font, ${LIVE.fontFamily})`, HANZI_FONT = `var(--kantent-live-hanzi, ${LIVE.hanziFontFamily})`;
 export const moodOf = (id: string): MoodTokens => (LIVE.moods as Record<string, MoodTokens>)[id] ?? LIVE.moods.dark;
 export const isLight = (id: string) => id === "light" || id === "brand";
 
