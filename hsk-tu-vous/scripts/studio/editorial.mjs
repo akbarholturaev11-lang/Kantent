@@ -63,6 +63,7 @@ export function editorialPlan(root, now = new Date()) {
       packSize: 24,
     });
     if (!batch.ok) throw Error("SHOP pack held");
+    const openings = read("shop/notebook-openings");
     for (const item of batch.pack.items) {
       for (const [platform, channel] of Object.entries(cfg.pacing.channels)) {
         if (
@@ -95,12 +96,17 @@ export function editorialPlan(root, now = new Date()) {
             .sort(
               (a, b) => Date.parse(b.observedAt) - Date.parse(a.observedAt),
             )[0] ?? null;
-        const tryAction = source?.metrics.skipRatePercent > 50;
         const [first, ...rest] = item.narration.split(/(?<=[.!?]) +/u);
-        const alternate =
-          language === "tg"
-            ? "Пеш аз навиштан ба ин катак нигаред."
-            : "Посмотри на клетку перед первым штрихом.";
+        const alternate = /ErichKrause/iu.test(
+          snapshot.productPayload.product.title_ru,
+        )
+          ? openings[language]?.[item.formatId]
+          : null;
+        const tryAction =
+          source?.metrics.skipRatePercent > 50 &&
+          Boolean(alternate) &&
+          first !== alternate &&
+          rest.length > 0;
         shopDrafts.push({
           direction: "shop",
           language,
@@ -108,12 +114,16 @@ export function editorialPlan(root, now = new Date()) {
           source,
           topic,
           formatId: item.formatId,
+          openingCandidate: alternate ?? null,
+          stages: cfg.formats.formats.find((f) => f.id === item.formatId)
+            ?.stageRecipe,
+
           voice:
             item.voiceMode === "voiced" && language === "tg"
               ? "pending"
               : item.voiceMode,
           status: "draft-requires-product-and-scene-review",
-          script: tryAction ? [alternate, first, ...rest] : [first, ...rest],
+          script: tryAction ? [alternate, ...rest] : [first, ...rest],
           original: first,
           changed: tryAction,
           offerVersion: digest(item.offerBinding),

@@ -1,6 +1,8 @@
 import { Img, staticFile } from "remotion";
-import { svgUri } from "../IllustratedLessonScene";
-import { FONT, HANZI_FONT, easeOut, clamp01 } from "../live-event/theme";
+import { Actor } from "./Actor";
+import { Location, Table, frameBox } from "./Location";
+import { stepSpring } from "./liquid-glass/spring";
+import { LIVE, FONT, HANZI_FONT, easeOut, clamp01 } from "../live-event/theme";
 
 export type Shot = {
   id: string;
@@ -12,6 +14,7 @@ export type Shot = {
   from: number;
   at: number;
   to: number;
+  speech: number[];
   words: { text: string; frame: number }[];
   pages: { from: number; to: number }[];
 };
@@ -26,48 +29,6 @@ const paper = "#fffae9",
   ink = "#242637",
   teal = "#177875",
   gold = "#ffbf55";
-// Rotate the original vector forearm at its shoulder, keeping the app artwork intact.
-function pose(id: string, mood: string, wave: number) {
-  const uri = svgUri(id, mood);
-  if (id !== "panda" || !wave) return uri;
-  const path = encodeURIComponent('<path d="M66 70 ');
-  if (!uri.includes(path)) throw Error("Review new Panda arm geometry");
-  return uri.replace(
-    path,
-    encodeURIComponent(
-      `<path transform="rotate(${wave} 66 70) translate(66 70) scale(1.46 1.32) translate(-66 -70)" d="M66 70 `,
-    ),
-  );
-}
-const Actor = ({
-  id,
-  mood,
-  x,
-  y,
-  h,
-  tilt = 0,
-  wave = 0,
-}: {
-  id: string;
-  mood: string;
-  x: number;
-  y: number;
-  h: number;
-  tilt?: number;
-  wave?: number;
-}) => (
-  <g transform={`translate(${x} ${y}) rotate(${tilt})`}>
-    <ellipse rx={h * 0.29} ry={h * 0.036} fill="#2b170e" opacity={0.25} />
-    <image
-      href={pose(id, mood, wave)}
-      x={-h * 0.54}
-      y={-h}
-      width={h * 1.08}
-      height={h}
-    />
-  </g>
-);
-
 function Cafe({ shot, cast, f }: Scene) {
   const a = shot.action,
     t = Math.max(0, f - shot.at),
@@ -92,7 +53,7 @@ function Cafe({ shot, cast, f }: Scene) {
       ? "loading"
       : a === "understand"
         ? "correct"
-        : speaking && Math.sin(t * 0.6) > -0.45
+        : speaking
           ? "talk"
           : "idle";
   const words = ["чай", "чашка", "вода", "ещё", "можно"];
@@ -104,64 +65,17 @@ function Cafe({ shot, cast, f }: Scene) {
     ["bill", "serve", "settle"].includes(a) && cast[1] === "monkey";
   return (
     <svg
-      viewBox="0 0 816 790"
+      viewBox={frameBox}
       width="100%"
       height="100%"
       style={{ fontFamily: FONT }}
     >
-      <defs>
-        <linearGradient id="wall" x2="0" y2="1">
-          <stop stopColor="#ffdeb1" />
-          <stop offset="1" stopColor="#de8d6e" />
-        </linearGradient>
-        <linearGradient id="glass" x2="0" y2="1">
-          <stop stopColor="#65bac8" />
-          <stop offset="1" stopColor="#d8f0d4" />
-        </linearGradient>
-        <linearGradient id="wood" x2="0" y2="1">
-          <stop stopColor="#c67a4d" />
-          <stop offset="1" stopColor="#8c442d" />
-        </linearGradient>
-      </defs>
-      <rect width="816" height="790" fill="url(#wall)" />
-      <g transform={`translate(${close ? 65 * p : server ? -85 * p : 0} 0)`}>
-        {[24, 300, 576].map((x, i) => (
-          <g key={i}>
-            <rect
-              x={x - 38}
-              y={-40}
-              rx={105}
-              width={232}
-              height={510}
-              fill="url(#glass)"
-              stroke={paper}
-              strokeWidth={17}
-            />
-            <path
-              d={`M${x + 10},258 l94,-94 h32 l-94,94 Z M${x + 57},258 l94,-94 h9 l-94,94 Z`}
-              fill="white"
-              opacity=".34"
-            />
-            <path
-              d={`M${x - 38},310 h232 M${x + 78},164 v300`}
-              stroke={paper}
-              strokeWidth="11"
-            />
-          </g>
-        ))}
-      </g>
-      <rect x="0" y="424" width="816" height="320" fill={teal} />
-      <path d="M0 436H816" stroke="#0c5556" strokeWidth="10" />
-      {[77, 733].map((x) => (
-        <g key={x}>
-          <path d={`M${x} 0v106`} stroke={ink} strokeWidth="6" />
-          <circle cx={x} cy="125" r="36" fill="#fff8be" />
-          <path d={`M${x - 63} 124q63 -122 126 0Z`} fill="#c24b35" />
-        </g>
-      ))}
+      <Location f={f} shot={shot} />
       {!insert && (
         <>
           <Actor
+            f={f}
+            shot={shot}
             id={cast[1]}
             mood={
               a === "freeze" || a === "coins"
@@ -170,22 +84,24 @@ function Cafe({ shot, cast, f }: Scene) {
                   ? "correct"
                   : "idle"
             }
-            x={server ? 540 : close ? 696 : 602}
-            h={server ? 508 : close ? 305 : 402}
+            x={server ? 532 : close ? 685 : 608}
+            h={server ? 560 : close ? 337 : 455}
             y={690 + (a === "freeze" ? -38 * Math.sin(Math.PI * p) : breathe)}
             tilt={a === "freeze" ? -9 * p : a === "serve" ? -5 * p : 0}
           />
           <Actor
+            f={f}
+            shot={shot}
             id={cast[0]}
             mood={mood}
             wave={
               a === "call"
-                ? (-63 + 22 * Math.sin(t * 0.42)) * easeOut(t / 7)
+                ? (-108 + 21 * Math.sin(t * 0.42)) * easeOut(t / 7)
                 : 0
             }
             x={close ? 301 : server ? 146 : 222}
             y={693 + (stuck ? 13 * p : breathe)}
-            h={close ? 510 : server ? 296 : 407}
+            h={close ? 574 : server ? 330 : 466}
             tilt={
               a === "call"
                 ? Math.sin(t * 0.4) * 6
@@ -208,8 +124,7 @@ function Cafe({ shot, cast, f }: Scene) {
           <path d="M0 0l33 -27M13 34l52 -8M17 67l30 12" />
         </g>
       )}
-      <path d="M0 608H816V790H0Z" fill="url(#wood)" />
-      <path d="M0 632H816M0 737H816" stroke="#8e4628" strokeWidth="3" />
+      <Table y={608} />
       <ellipse
         cx="223"
         cy="680"
@@ -500,24 +415,29 @@ function Desk({ shot, cast, image, f }: Scene) {
     tipX = x + lengths[row] * (progress - 0.5);
   return (
     <>
-      <svg viewBox="0 0 816 790" width="100%" height="100%">
-        <rect width="816" height="790" fill="#75bdb7" />
-        <path
-          d="M-100 476L553 0H840V103L-100 702Z"
-          fill="#f5ffda"
-          opacity=".37"
-        />
-        <rect y="486" width="816" height="305" fill="#b86b37" />
-        <Actor
-          id={cast[0]}
-          x={details ? 155 : a === "product" ? 150 : 404}
-          h={details ? 213 : 405}
-          y={details ? 215 : 534}
-          mood={
-            bad ? "wrong" : result ? "proud" : a === "product" ? "talk" : "idle"
-          }
-          tilt={bad ? -9 * p : 4 * Math.sin(f / 20)}
-        />
+      <svg viewBox={frameBox} width="100%" height="100%">
+        <Location f={f} shot={shot} desk />
+        <Table y={486} />
+        {!(writing && details) && (
+          <Actor
+            f={f}
+            shot={shot}
+            id={cast[0]}
+            x={details ? 155 : a === "product" ? 137 : 404}
+            h={details ? 213 : 405}
+            y={details ? 215 : 534}
+            mood={
+              bad
+                ? "wrong"
+                : result
+                  ? "proud"
+                  : a === "product"
+                    ? "talk"
+                    : "idle"
+            }
+            tilt={bad ? -9 * p : 4 * Math.sin(f / 20)}
+          />
+        )}
         {a !== "product" && (
           <g
             transform={`translate(${408 + shift} ${details ? 442 : 589}) scale(${sx})`}
@@ -614,8 +534,8 @@ function Desk({ shot, cast, image, f }: Scene) {
             position: "absolute",
             width: 510,
             height: 510,
-            right: 16,
-            top: 187,
+            left: 386,
+            top: 743,
             borderRadius: 34,
             transform: `translateY(${(1 - p) * 72}px) rotate(${(1 - p) * 7}deg)`,
           }}
@@ -640,58 +560,93 @@ export function StoryStage(scene: Scene) {
   const age = f - shot.at;
   const bubble =
     shot.bubble && !["comment", "link", "product"].includes(shot.action);
+  // Closed-form evaluation from the cue. There is no animation clock to
+  // drift between a still, a parallel render worker and a resumed clip.
+  const spring = { x: 0, v: 0 };
+  stepSpring(spring, 1, 23, 0.76, Math.max(age, 0) / 30);
+  const left = LIVE.layout.stageLeftPx,
+    width = 1080 - left - LIVE.layout.stageRightPx;
+  const tokens = shot.title.split(" ");
+  const night = "#100f23";
   return (
     <>
-      <div
-        style={{
-          position: "absolute",
-          top: 324,
-          left: 84,
-          width: 816,
-          height: 210,
-          display: "grid",
-          placeItems: "center",
-          fontFamily: FONT,
-          fontSize: shot.title.length > 22 ? 63 : 75,
-          fontWeight: 840,
-          letterSpacing: "-.03em",
-          lineHeight: 1.04,
-          textAlign: "center",
-          color: paper,
-          transform: `translateY(${14 * (1 - easeOut(age / 6))}px)`,
-        }}
-      >
-        {shot.title}
+      <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+        {scene.set === "desk" ? <Desk {...scene} /> : <Cafe {...scene} />}
       </div>
       <div
         style={{
           position: "absolute",
-          left: 84,
-          top: 558,
-          width: 816,
-          height: 790,
-          borderRadius: 66,
-          overflow: "hidden",
-          boxShadow: "0 30px 64px #0003",
+          inset: 0,
+          background:
+            "linear-gradient(180deg, #0c0b1d55, #15102888 21%, transparent 37%, transparent 68%, #150f20af 73%, #110b1f33 89%),radial-gradient(ellipse 77% 61% at 47% 52%,transparent 53%,#130c2480 100%)",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: LIVE.layout.headlineTopPx,
+          left,
+          width,
+          height: 157,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontFamily: FONT,
+          textAlign: "center",
+          fontSize:
+            shot.title.length > 23 ? 59 : shot.title.length > 15 ? 69 : 79,
+          fontWeight: 850,
+          lineHeight: 1.04,
+          letterSpacing: "-.035em",
+          color: paper,
+          textShadow: "0 5px 16px #1b091ab8",
         }}
       >
-        {scene.set === "desk" ? <Desk {...scene} /> : <Cafe {...scene} />}
-        {bubble && (
+        <div>
+          {tokens.map((token, i) => (
+            <span
+              key={i}
+              style={{
+                display: "inline-block",
+                transform: `translateY(${11 * (1 - easeOut((age - i) / 6))}px)`,
+                color: i === tokens.length - 1 ? "#ffda82" : paper,
+              }}
+            >
+              {token}
+              {i < tokens.length - 1 ? "\u00a0" : ""}
+            </span>
+          ))}
+        </div>
+      </div>
+      {bubble && age >= 0 && (
+        <div
+          style={{
+            position: "absolute",
+            left,
+            top: 522,
+            width,
+            display: "flex",
+            justifyContent: "center",
+          }}
+        >
           <div
             style={{
-              position: "absolute",
-              left: "50%",
-              top: 30,
-              transform: `translateX(-50%) scale(${0.89 + 0.11 * easeOut(age / 8)})`,
+              position: "relative",
+              textAlign: "center",
+              color: night,
               whiteSpace: "nowrap",
               fontFamily: shot.pinyin ? HANZI_FONT : FONT,
               fontWeight: 820,
-              fontSize: shot.pinyin ? 76 : shot.bubble.length > 14 ? 51 : 66,
-              padding: "12px 34px",
-              borderRadius: 42,
-              background: paper,
-              color: ink,
-              boxShadow: "0 9px 0 #0002",
+              fontSize: shot.pinyin ? 72 : shot.bubble.length > 14 ? 49 : 62,
+              padding: "10px 34px 14px",
+              lineHeight: 1.11,
+              borderRadius: 49,
+              border: "3px solid #fffdecdb",
+              background:
+                "linear-gradient(160deg,#fffffffe,#fff5dfeb 48%,#fae4bcd9)",
+              boxShadow:
+                "inset 0 3px 2px white,inset 0 -6px 9px #dca56260,0 13px 21px #24152b33",
+              transform: `translateY(${22 * (1 - spring.x)}px) scale(${0.79 + 0.21 * spring.x})`,
             }}
           >
             {shot.bubble}
@@ -699,36 +654,44 @@ export function StoryStage(scene: Scene) {
               <div
                 style={{
                   fontFamily: FONT,
-                  fontSize: 43,
-                  textAlign: "center",
-                  color: teal,
+                  fontSize: 41,
+                  fontWeight: 730,
+                  marginTop: 4,
+                  color: "#136062",
                 }}
               >
                 {shot.pinyin}
               </div>
             )}
           </div>
-        )}
-      </div>
+        </div>
+      )}
       <div
         style={{
           position: "absolute",
-          left: 84,
-          width: 816,
-          top: 1392,
+          top: 1385,
+          left,
+          width,
+          height: 124,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
           fontFamily: FONT,
-          fontWeight: 660,
-          fontSize: 44,
+          fontWeight: 720,
+          fontSize: page.map((w) => w.text).join(" ").length > 39 ? 39 : 47,
           lineHeight: 1.16,
           textAlign: "center",
+          textShadow: "0 2px 8px #190f1f",
           color: "white",
         }}
       >
-        {page.map((w, i) => (
-          <span key={i} style={{ color: i === emphasis ? "#ffdd93" : "white" }}>
-            {w.text}{" "}
-          </span>
-        ))}
+        <div>
+          {page.map((w, i) => (
+            <span key={i} style={{ color: i === emphasis ? "#ffda82" : paper }}>
+              {w.text}{" "}
+            </span>
+          ))}
+        </div>
       </div>
     </>
   );

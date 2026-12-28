@@ -42,6 +42,7 @@ const Story: React.FC<Props> = ({ track, cast, set, image, direction }) => {
   return (
     <>
       <LiveEventTrack
+        fullBleed
         plan={plan}
         envelope={[]}
         preview={() => (

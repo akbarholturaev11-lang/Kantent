@@ -9,7 +9,8 @@ import {
   shopTake,
 } from "./source.mjs";
 import { assertActive } from "../ai-operations.mjs";
-import { root } from "./source.mjs";
+import { root, publicFile } from "./source.mjs";
+import { voiceEnvelope } from "../live-event-render.mjs";
 import { inspectAdvertisedPrice } from "../shop-factory/shop-qa-gates.mjs";
 const policy = read("content/visual-system.json").liveEventMotion;
 const angles = {
@@ -55,6 +56,9 @@ export function direct(story, take, { camera = {} } = {}) {
   const fps = take.liveEvents?.fps ?? 30;
   check(fps === 30, "unsupported timebase");
   const frames = take.frames ?? Math.ceil((take.audioDurationMs * fps) / 1000);
+  const levels = take.audioSrc
+    ? voiceEnvelope(publicFile(take.audioSrc), frames)
+    : new Array(frames).fill(0);
   const castList = read("content/characters/hsk-ai-characters.json").characters;
   check(
     actions[set] &&
@@ -114,6 +118,7 @@ export function direct(story, take, { camera = {} } = {}) {
         ((s.to - s.from) * 1000) / fps <= policy.maxEventHoldMs,
       "shot duration: " + s.cue,
     );
+    s.speech = levels.slice(s.from, s.to);
     s.review = [Math.max(0, s.at - 1), s.at, Math.min(s.at + 12, s.to - 1)];
     s.words = take.words
       .map((w) => ({ ...w, frame: Math.round((w.startMs * fps) / 1000) }))

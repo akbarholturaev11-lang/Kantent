@@ -419,3 +419,35 @@ test("both resolved and input props select the requested shot, duplicate camera 
   assert.throws(() => checkChoices(["one"], shot.id), /missing/);
   checkChoices(["one", "two"], shot.id);
 });
+test("notebook opening alternatives cover all local format keys independently", () => {
+  const { formats, pacing, scripts } = loadShopFactoryConfig();
+  const openings = read("content/shop/notebook-openings.json");
+  const ids = formats.formats.map((f) => f.id);
+  const seen = new Set();
+  for (const language of pacing.languages) {
+    assert.deepEqual(Object.keys(openings[language]), ids);
+    for (const id of ids) {
+      const value = openings[language][id];
+      assert.ok(value.trim().length > 8 && !seen.has(value));
+      assert.ok(!scripts[language][id].startsWith(value));
+      assert.doesNotMatch(value, /[{}]|TJS|сомони|сомон[ӣи]/iu);
+      seen.add(value);
+    }
+  }
+  assert.equal(seen.size, 48);
+});
+
+test("each independent script has a concrete sequence and a separate ending", () => {
+  const briefs = read("content/studio/briefs.json");
+  assert.equal(briefs.length, 6);
+  for (const brief of briefs) {
+    assert.ok(brief.actions.length >= 5);
+    assert.equal(new Set(brief.actions).size, brief.actions.length);
+    assert.notEqual(brief.opening, brief.control);
+    if (brief.type === "lesson") {
+      assert.ok(brief.opening.split(/\s+/u).length <= 14);
+      assert.ok(brief.body.includes("买单"));
+      assert.match(brief.close, /\?$/u);
+    }
+  }
+});
