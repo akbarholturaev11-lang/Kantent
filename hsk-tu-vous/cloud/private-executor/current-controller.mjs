@@ -3,9 +3,10 @@
 import {CAPABILITIES,lifecycleDigest} from '../../scripts/cloud-lifecycle-registry.mjs';
 import {createCanonicalD1Store} from './canonical-d1-store.mjs';
 import {dataPath,hashBytes,verifiedSnapshotWeb} from './canonical-snapshot-contract.mjs';
+import {isOwnerPolicy,validateOwnerPolicyArgs} from '../../scripts/owner-policy-contract.mjs';
 const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 const reads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment']);
-const writes=new Set(['update_production_plan','register_cta_experiment']);
+const writes=new Set(['update_production_plan','register_cta_experiment','record_cta_correction','record_hook_correction']);
 export const currentNames=[...reads,...writes];
 export const currentInventory=()=>CAPABILITIES.filter(x=>x.canonical).map(x=>({name:x.name,effect:x.effect,stage:x.stage,state:reads.has(x.name)||writes.has(x.name)?'requires-private-current-snapshot':'blocked'}));
 export function currentScope(name){return reads.has(name)?'kantent.read':writes.has(name)?'kantent.manage':null}
@@ -24,6 +25,7 @@ export class PrivateCurrentController{
  async active(){return this.ctx.storage.get('currentCanonicalTask')}
  async enqueue(owner,request){
   if(!currentEnabled(this.env))throw Error('current_unavailable');const scope=currentScope(request.name);if(!scope)throw Error('current_policy_unavailable');
+  if(isOwnerPolicy(request.name))validateOwnerPolicyArgs(request.name,request.args);
   const deadline=Math.min(Date.now()+175000,owner.oauth.expiresMs),admission=actor(owner,owner.oauth.deadlineMs),store=this.store(admission,scope),h=await store.current();
   if(!h)return{state:'blocked',reason:'private_current_snapshot_not_bootstrapped'};
   if(scope==='kantent.manage'&&request.expectedSourceDigest!==h.digest)return{state:'blocked',reason:'source_snapshot_changed',sourceDigest:h.digest};

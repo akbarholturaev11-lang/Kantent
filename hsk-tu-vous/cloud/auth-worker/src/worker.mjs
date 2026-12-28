@@ -7,6 +7,7 @@ import { generateRegistrationOptions, verifyRegistrationResponse, generateAuthen
 import { validateJobRequest, canonicalJobDigest } from '../../../scripts/cloud-job-protocol.mjs';
 import { guardedJobRead, guardedJobInsert, guardedConsentGrantInsert, revokeAllGrants, redeemAuthorizationGrant } from './auth-guards.mjs';
 import { ownerJs,page } from './owner-page.mjs';
+import {pendingOwnerExactApproval,confirmOwnerExactApproval} from './owner-exact-approval.mjs';
 import { redirectKind, publicRegistrationRejection } from './redirect-policy.mjs';
 import { diagnosticRoute, diagnosticWindow, recordDcrDiagnostic } from './dcr-diagnostics.mjs';
 
@@ -124,11 +125,11 @@ async function enrollment(req,env){
  const res=await env.JOBS.batch([env.JOBS.prepare(`INSERT INTO kantent_owner(id,credential_id,public_key,counter) SELECT ?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM kantent_owner_challenges WHERE id=?) AND NOT EXISTS(SELECT 1 FROM kantent_owner) AND ?>${nowSql} AND ?>${nowSql}`).bind(OWNER,k.id,b64(k.publicKey),k.counter,c.id,c.expires_ms,deadline),env.JOBS.prepare('INSERT INTO kantent_owner_challenges(id,kind,expires_ms) SELECT ?,?,? WHERE changes()=1').bind(c.id,c.kind,c.expires_ms)]);
  if(res[0].meta.changes!==1||res[1].meta.changes!==1)return fail();return json({enrolled:true});
 }
-async function ownerAuthOptions(env,kind,context,deadline){const o=await owner(env);if(!o||!live(deadline))return fail();if(kind==='consent'||kind==='dcr-window')context={...context,epoch:o.consent_epoch};const opts=await generateAuthenticationOptions({rpID:new URL(ORIGIN).hostname,allowCredentials:[],userVerification:'required'});return json({id:await sessionChallenge(env,kind,opts.challenge,context,deadline),options:opts,consent:context})}
-async function verifyOwner(env,c,response,deadline){const o=await owner(env);if(!o||!live(deadline))return false;const epoch=['consent','dcr-window'].includes(c.kind)?c.context.epoch:null;if(epoch!==null&&(!Number.isSafeInteger(epoch)||epoch!==o.consent_epoch))return false;const v=await verifyAuthenticationResponse({response,expectedChallenge:c.challenge,expectedOrigin:ORIGIN,expectedRPID:new URL(ORIGIN).hostname,credential:{id:o.credential_id,publicKey:bytes(o.public_key),counter:o.counter},requireUserVerification:true});if(!v.verified)return false;
+async function ownerAuthOptions(env,kind,context,deadline){const o=await owner(env);if(!o||!live(deadline))return fail();if(kind==='consent'||kind==='dcr-window'||kind==='exact-approval')context={...context,epoch:o.consent_epoch};const opts=await generateAuthenticationOptions({rpID:new URL(ORIGIN).hostname,allowCredentials:[],userVerification:'required'});return json({id:await sessionChallenge(env,kind,opts.challenge,context,deadline),options:opts,consent:context})}
+async function verifyOwner(env,c,response,deadline){const o=await owner(env);if(!o||!live(deadline))return false;const epoch=['consent','dcr-window','exact-approval'].includes(c.kind)?c.context.epoch:null;if(epoch!==null&&(!Number.isSafeInteger(epoch)||epoch!==o.consent_epoch))return false;const v=await verifyAuthenticationResponse({response,expectedChallenge:c.challenge,expectedOrigin:ORIGIN,expectedRPID:new URL(ORIGIN).hostname,credential:{id:o.credential_id,publicKey:bytes(o.public_key),counter:o.counter},requireUserVerification:true});if(!v.verified)return false;
  // Atomic challenge consumption + counter CAS: only one consent may win.
  if(!live(deadline))return false;await pruneChallenges(env,deadline);
- const result=await env.JOBS.batch([env.JOBS.prepare(`INSERT INTO kantent_owner_challenges(id,kind,expires_ms) SELECT ?,?,? WHERE ?>${nowSql} AND ?>${nowSql} AND EXISTS(SELECT 1 FROM kantent_owner WHERE id=? AND counter=? AND active=1 AND (? IS NULL OR consent_epoch=?)) ON CONFLICT(id) DO NOTHING`).bind(c.id,c.kind,c.expires_ms,c.expires_ms,deadline,OWNER,o.counter,epoch,epoch),env.JOBS.prepare(`UPDATE kantent_owner SET counter=? WHERE id=? AND counter=? AND changes()=1 AND ?>${nowSql}`).bind(v.authenticationInfo.newCounter,OWNER,o.counter,deadline)]);
+ const result=await env.JOBS.batch([env.JOBS.prepare(`INSERT INTO kantent_owner_challenges(id,kind,expires_ms) SELECT ?,?,? WHERE ?>${nowSql} AND ?>${nowSql} AND EXISTS(SELECT 1 FROM kantent_owner WHERE id=? AND counter=? AND active=1 AND (? IS NULL OR consent_epoch=?)) ON CONFLICT(id) DO NOTHING`).bind(c.id,c.kind==='exact-approval'?'consent':c.kind,c.expires_ms,c.expires_ms,deadline,OWNER,o.counter,epoch,epoch),env.JOBS.prepare(`UPDATE kantent_owner SET counter=? WHERE id=? AND counter=? AND changes()=1 AND ?>${nowSql}`).bind(v.authenticationInfo.newCounter,OWNER,o.counter,deadline)]);
  return result[0].meta.changes===1&&result[1].meta.changes===1&&await limited(env,'owner-mfa:'+OWNER,30,deadline)}
 function clientAllowed(r,env){return !!redirectKind(r.redirectUri)&&r.resource===RESOURCE&&r.codeChallengeMethod==='S256'&&typeof r.codeChallenge==='string'&&/^[A-Za-z0-9_-]{43}$/.test(r.codeChallenge)&&validState(r.state)&&r.scope.length>0&&new Set(r.scope).size===r.scope.length&&r.scope.includes(READ)&&r.scope.every(s=>supportedScopes(env).includes(s))}
 const pruneGrants=(env,now,deadline)=>env.JOBS.prepare(`DELETE FROM kantent_owner_grants WHERE owner=? AND (CASE WHEN revoked_ms IS NOT NULL THEN revoked_ms ELSE expires_ms END)<? AND ?>${nowSql}`).bind(OWNER,now-7*86400000,deadline).run();
@@ -139,6 +140,26 @@ const defaultHandler={async fetch(req,env){
  if(req.method==='GET'&&path==='/owner.js')return new Response(ownerJs,{headers:{'Content-Type':'text/javascript; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
  if(req.method==='GET'&&path==='/owner/enroll'&&env.KANTENT_SETUP==='1')return page('enroll');
  if(req.method==='GET'&&(path==='/owner/revoke'||path==='/owner/connections'))return page('connections');
+ // The ticket is created only by a fixed backend adapter for an independently
+ // verified exact candidate. No tool/client can create or confirm it by boolean.
+ if(req.method==='GET'&&path==='/owner/exact-approval'&&env.KANTENT_CURRENT_STAGE==='1')return page('exact-approval');
+ if(path==='/owner/exact-approval/options'&&req.method==='POST'){
+  const input=await req.json();if(!input||Object.keys(input).join(',')!=='requestId')return fail();
+  const pending=await pendingOwnerExactApproval(env,input.requestId,deadline);if(!pending)return fail(404);
+  const out=await ownerAuthOptions(env,'exact-approval',{requestId:pending.request_id,requestDigest:pending.request_digest,epoch:pending.epoch},deadline);
+  if(!out.ok)return out;const options=await out.json();
+  if(options.consent?.epoch!==pending.epoch)return fail();
+  return json({...options,proposal:{capability:pending.capability,actionDigest:pending.action_digest,evidenceDigest:pending.evidence_digest,snapshotDigest:pending.snapshot_digest,sourceRevision:pending.release_digest,requestDigest:pending.request_digest,display:JSON.parse(pending.display_json)}});
+ }
+ if(path==='/owner/exact-approval/finish'&&req.method==='POST'){
+  const {id,response}=await req.json(),c=await getChallenge(env,id,'exact-approval',deadline);if(!c)return fail();
+  const pending=await pendingOwnerExactApproval(env,c.context.requestId,deadline);
+  if(!pending||pending.request_digest!==c.context.requestDigest||pending.epoch!==c.context.epoch||!await verifyOwner(env,c,response,deadline))return fail();
+  const proof=await confirmOwnerExactApproval(env,{...c.context,challengeId:c.id},deadline);
+  if(!proof)return fail(409);
+  return json({confirmed:true,requestDigest:proof.request_digest,confirmedMs:proof.confirmed_ms,contentChanged:false,published:false});
+ }
+
  if(path==='/owner/enroll/options'&&req.method==='POST'||path==='/owner/enroll/finish'&&req.method==='POST')return enrollment(req,env);
  // Client registration restricted in advance; only owner bootstrapped exact redirect entries.
  if(path==='/authorize'&&req.method==='GET'){

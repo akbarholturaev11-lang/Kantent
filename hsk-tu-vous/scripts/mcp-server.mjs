@@ -13,6 +13,7 @@ import {inspectPackage} from "./ai-media-audit.mjs";
 import {assertActive} from "./ai-operations.mjs";
 import { recommendSkills } from "./skill-router.mjs";
 import {skillInputShape} from "./skill-router-core.mjs";
+import {bindDelegatedPolicyCorrection} from "./owner-policy-contract.mjs";
 import { MOTION_KINDS } from "./motion-design-plan.mjs";
 import { graphicSceneSchema } from "./graphic-scene-schema.mjs";
 import { reviewPromoPlan, reviewPromoVariants } from "./promo-plan.mjs";
@@ -1477,7 +1478,7 @@ export const createServer = () => {
     {
       title: "Keep an owner CTA correction permanently",
       description:
-        "Appends exact owner wording and an actionable mandatory rule. Preserve spelling and whitespace in ownerWording. Scope/supersedes preserve history; this is owner policy, not measured performance.",
+        "Appends supplied wording and an actionable mandatory policy rule. Preserve spelling and whitespace. Private delegated actions record their authenticated job provenance and do not assert a verified direct owner quotation. Scope/supersedes preserve history; this is policy, not measured performance.",
       inputSchema: z.object({
         ownerWording: z.string().min(1).max(12000),
         rule: z.string().min(1).max(3000),
@@ -1504,7 +1505,7 @@ export const createServer = () => {
               "Episode-scoped correction must reference a calendar episode.",
             );
         }
-        const correction = createCtaCorrection({ lab, ...data });
+        const correction = bindDelegatedPolicyCorrection(createCtaCorrection({ lab, ...data }),data,process.env.KANTENT_DELEGATED_POLICY_JOB_DIGEST);
         lab.corrections.push(correction);
         const saved = await writeCtaLab(lab);
         return {
@@ -1766,7 +1767,7 @@ export const createServer = () => {
     {
       title: "Save a permanent hook correction",
       description:
-        "Appends the owner's exact hook feedback and its durable series rule. A newer rule can supersede an active rule; history is preserved and the correction applies to future episode hooks.",
+        "Appends supplied hook feedback and its durable series rule. Private delegated actions record authenticated job provenance, not verified direct owner quotation. A newer rule can supersede an active rule; history is preserved and it applies to future hooks.",
       inputSchema: z.object({
         ownerWording: z.string().min(1).max(12000),
         rule: z.string().min(1).max(12000),
@@ -1776,7 +1777,7 @@ export const createServer = () => {
     async (data) =>
       withToolErrors(async () => {
         const lab = await readHookLab();
-        const correction = createHookCorrection({ lab, ...data });
+        const correction = bindDelegatedPolicyCorrection(createHookCorrection({ lab, ...data }),data,process.env.KANTENT_DELEGATED_POLICY_JOB_DIGEST);
         lab.ownerCorrections ??= [];
         lab.ownerCorrections.push(correction);
         const saved = await writeHookLab(lab);
