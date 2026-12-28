@@ -10978,14 +10978,14 @@
       "accountId": "6b1a511951d03445f9fe0cc4",
       "accountUsername": "hskai.uz",
       "zernioPostId": "6b297818798c466d3e9bb482",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "18004759200103761",
+      "status": "published",
       "videoSha256": "fa383c7852263ab6eef96f582ee2a61e3a57989249957787d325261f5a4ecbc4",
       "approvedVideoSha256": "fa383c7852263ab6eef96f582ee2a61e3a57989249957787d325261f5a4ecbc4",
       "approvedAt": "2026-12-21T19:02:35.457Z",
       "verifiedAt": "2026-12-21T19:03:54.631Z",
       "scheduledFor": "2026-12-26T16:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-27T05:37:15.834Z",
       "contentVersionId": "expert-textbook-vs-life-61f34792de8c0c81d918a0ff",
       "endingPolicy": "no-cta",
       "contentHash": "61f34792de8c0c81d918a0ff819589ef16fc1c61da435d4962b591590aeb31af",
@@ -11007,8 +11007,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "80cffe7b6d0c4f2dbbf0dfb5",
-        "sourceCommit": "2badfbae26324e6507d41d116d243a73d4826e56"
-      }
+        "sourceCommit": "2badfbae26324e6507d41d116d243a73d4826e56",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + authenticated accounts_get_account_posts",
+          "verifiedAt": "2026-12-27T23:59:35.624Z",
+          "accountId": "6b1a511951d03445f9fe0cc4",
+          "zernioPostId": "6b297818798c466d3e9bb482"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/DhcMSA5x1MS/"
     },
     {
       "content": {
@@ -11072,14 +11080,14 @@
       "accountId": "6b1a511951d03445f9fe0cc4",
       "accountUsername": "hskai.uz",
       "zernioPostId": "6b2978f0414f4979a29c4600",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "18104014049428699",
+      "status": "published",
       "videoSha256": "2b28269cd7e55146b8a7cdd2f08a25c5653016b94c177daca83abaa41cb648ca",
       "approvedVideoSha256": "2b28269cd7e55146b8a7cdd2f08a25c5653016b94c177daca83abaa41cb648ca",
       "approvedAt": "2026-12-21T19:06:08.475Z",
       "verifiedAt": "2026-12-21T19:07:30.801Z",
       "scheduledFor": "2026-12-27T16:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-27T08:02:35.369Z",
       "contentVersionId": "expert-conversation-fear-024cf70a72157e554fb7f275",
       "endingPolicy": "no-cta",
       "contentHash": "024cf70a72157e554fb7f2758b78f33459d104e2954f72f9935f2aacb0faed48",
@@ -11101,8 +11109,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "b8371d4cba5dd1a68dca7b5b",
-        "sourceCommit": "2badfbae26324e6507d41d116d243a73d4826e56"
-      }
+        "sourceCommit": "2badfbae26324e6507d41d116d243a73d4826e56",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + authenticated accounts_get_account_posts",
+          "verifiedAt": "2026-12-27T23:59:35.624Z",
+          "accountId": "6b1a511951d03445f9fe0cc4",
+          "zernioPostId": "6b2978f0414f4979a29c4600"
+        }
+      },
+      "platformPostUrl": "https://www.instagram.com/reel/Dhcc3O1heNf/"
     },
     {
       "content": {
@@ -11115,14 +11131,14 @@
       "accountId": "6b1a4b7460ecbd4e0e077dff",
       "accountUsername": "hskai.uz",
       "zernioPostId": "6b29795606907bac97ce3c50",
-      "platformPostId": null,
-      "status": "scheduled",
+      "platformPostId": "7723890932772326689",
+      "status": "published",
       "videoSha256": "2b28269cd7e55146b8a7cdd2f08a25c5653016b94c177daca83abaa41cb648ca",
       "approvedVideoSha256": "2b28269cd7e55146b8a7cdd2f08a25c5653016b94c177daca83abaa41cb648ca",
       "approvedAt": "2026-12-21T19:07:46.754Z",
       "verifiedAt": "2026-12-21T19:09:11.472Z",
       "scheduledFor": "2026-12-27T16:00:00+08:00",
-      "publishedAt": null,
+      "publishedAt": "2026-12-27T08:01:59.999Z",
       "contentVersionId": "expert-conversation-fear-024cf70a72157e554fb7f275",
       "endingPolicy": "no-cta",
       "contentHash": "024cf70a72157e554fb7f2758b78f33459d104e2954f72f9935f2aacb0faed48",
@@ -11144,8 +11160,16 @@
         "provider": "Zernio",
         "endpoint": "Zernio GET /v1/posts/{id}",
         "localRequestId": "928f2cc9452b6bf40f12ba51",
-        "sourceCommit": "2badfbae26324e6507d41d116d243a73d4826e56"
-      }
+        "sourceCommit": "2badfbae26324e6507d41d116d243a73d4826e56",
+        "lastReadback": {
+          "provider": "Zernio",
+          "endpoint": "Zernio get_post + authenticated accounts_get_account_posts",
+          "verifiedAt": "2026-12-27T23:59:35.624Z",
+          "accountId": "6b1a4b7460ecbd4e0e077dff",
+          "zernioPostId": "6b29795606907bac97ce3c50"
+        }
+      },
+      "platformPostUrl": "https://www.tiktok.com/@hskai.uz/video/7723890932772326689"
     },
     {
       "content": {
