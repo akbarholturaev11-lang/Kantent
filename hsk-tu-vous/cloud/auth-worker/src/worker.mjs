@@ -1,3 +1,4 @@
+import {isPublicationMediaPath,servePublicationMedia} from '../../integrations/current-publication-media.mjs';
 import {readShopCampaignOutcome} from '../../integrations/shop-campaign-outcome.mjs';
 import {readSupportWeekly} from '../../integrations/support-weekly.mjs';
 import {registerCanonicalReads} from './canonical-reads.mjs';
@@ -236,8 +237,9 @@ export default {async fetch(request,env,ctx){
   // rejected requests, run only the normal edge limit first; still deny them.
   if(foreign&&!laneKind)return fail();
   const ip=request.headers.get('cf-connecting-ip');if(!ip)return fail(503);
-  const lane=url.pathname==='/mcp'?'mcp':url.pathname==='/oauth/register'?'dcr':'auth';
+  const lane=isPublicationMediaPath(url.pathname)?'publication-media':url.pathname==='/mcp'?'mcp':url.pathname==='/oauth/register'?'dcr':'auth';
   const limitedResult=await env.KANTENT_RATE.limit({key:await sha(lane+':'+ip)});if(!limitedResult.success)return fail(429);
+  if(isPublicationMediaPath(url.pathname))return servePublicationMedia(request,env);
   // A registration already needs the authoritative D1 window read. Do not
   // block discovery/preflight/resource denials on diagnostic IO.
   const window=laneKind==='register'&&!foreign?await diagnosticWindow(env.JOBS,deadline).catch(()=>null):null;
