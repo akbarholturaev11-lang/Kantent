@@ -5,12 +5,12 @@ import {createCanonicalD1Store} from './canonical-d1-store.mjs';
 const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),G=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
 const KEY='currentCanonicalImportTask';
 function config(env){
- if(!H(env.KANTENT_CURRENT_IMPORT_SHA256)||!H(env.KANTENT_CURRENT_RELEASE_SHA256)||
+ if(!H(env.KANTENT_CURRENT_IMPORT_SHA256)||!H(env.KANTENT_CURRENT_RELEASE_SHA256)||!H(env.KANTENT_CURRENT_IMPORT_SHARED_ASSETS_SHA256)||
   !['primary','uzbek','growth-ci'].includes(env.KANTENT_CURRENT_IMPORT_TREE)||!G(env.KANTENT_CURRENT_IMPORT_SOURCE_REVISION))throw Error('current_import_unavailable');
  const locales=JSON.parse(env.KANTENT_CURRENT_IMPORT_LOCALES_JSON??'[]'),episodeIds=JSON.parse(env.KANTENT_CURRENT_IMPORT_EPISODE_IDS_JSON??'[]');
  if(!Array.isArray(locales)||!locales.length||new Set(locales).size!==locales.length||locales.some(x=>!['ru-RU','tg-TJ','uz-UZ'].includes(x))||
  !Array.isArray(episodeIds)||episodeIds.length>30||episodeIds.some(x=>typeof x!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x)))throw Error('current_import_selection');
- return{archiveSha:env.KANTENT_CURRENT_IMPORT_SHA256,selection:{tree:env.KANTENT_CURRENT_IMPORT_TREE,sourceRevision:env.KANTENT_CURRENT_IMPORT_SOURCE_REVISION,locales,episodeIds}};
+ return{archiveSha:env.KANTENT_CURRENT_IMPORT_SHA256,selection:{tree:env.KANTENT_CURRENT_IMPORT_TREE,sourceRevision:env.KANTENT_CURRENT_IMPORT_SOURCE_REVISION,locales,episodeIds,sharedAssetsManifestSha256:env.KANTENT_CURRENT_IMPORT_SHARED_ASSETS_SHA256}};
 }
 export const bootstrapEnabled=env=>{try{config(env);return env.KANTENT_CURRENT_STAGE==='1'}catch{return false}};
 const actor=(owner,deadline)=>{
