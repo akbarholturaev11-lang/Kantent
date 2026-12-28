@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {pipeline} from 'node:stream/promises';
-import {REFERENCE_NAMES,decodeVerifiedReference} from './reference-manifest.mjs';
+import {REFERENCE_NAMES,HISTORICAL_ARCHIVE,decodeVerifiedReference} from './reference-manifest.mjs';
 import {fileDigest,verifyBuild} from './build-proof.mjs';
 const H=x=>typeof x==='string'&&x.length===64&&/^[a-f0-9]+$/.test(x);
 const httpError=(status,code)=>Object.assign(Error(code),{status});
@@ -76,7 +76,7 @@ export function createPreviewServer({approvedManifestSha,loadBuild=verifyBuild,r
    if(ctrl.signal.aborted)throw Error('deadline');
    const preview=await checkOutput(result.previewPath,s.outputDir,16*1024*1024),qa=await checkOutput(result.qaPath,s.outputDir,256*1024);
    if(preview.file===qa.file)throw Error('outputs');
-   const summary=JSON.parse(await fs.readFile(qa.file,'utf8'));if(!summary||summary.schemaVersion!==1||summary.operation!=='historical-reference-render'||summary.variant!==variant||summary.technicalVerdict!=='PASS'||summary.visualVerdict!=='HOLD'||summary.previewSha256!==preview.sha256)throw Error('qa_shape');
+   const summary=JSON.parse(await fs.readFile(qa.file,'utf8'));if(!summary||summary.schemaVersion!==1||summary.operation!=='historical-reference-render'||summary.variant!==variant||summary.technicalVerdict!=='PASS'||summary.visualVerdict!=='HOLD'||summary.previewSha256!==preview.sha256||summary.sourceRevision!==s.manifest.sourceRevision||summary.archiveRevision!==HISTORICAL_ARCHIVE||Object.keys(summary.inputSha256??{}).length!==s.manifest.files.length||s.manifest.files.some(f=>summary.inputSha256[f.name]!==f.sha256))throw Error('qa_shape');
    s.outputs={preview,qa};s.result={preview:{sha256:preview.sha256,bytes:preview.bytes},qa:{sha256:qa.sha256,bytes:qa.bytes}};s.phase='complete';
   }catch{s.phase='failed';s.result={reason:ctrl.signal.aborted?'render_deadline':'render_failed'}}finally{clearTimeout(timer)}
  }

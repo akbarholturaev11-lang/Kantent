@@ -43,7 +43,7 @@ test('private internal transport streams, seals inputs, polls idempotently and v
  const render=async({inputDir,outputDir,signal})=>{
   invocations++;assert.equal(signal.aborted,false);
   for(const [n,b] of bytes)assert.deepEqual(await fs.readFile(path.join(inputDir,n)),b);
-  await new Promise(r=>setTimeout(r,35));const previewPath=path.join(outputDir,'output.mp4'),qaPath=path.join(outputDir,'qa.json');await fs.writeFile(previewPath,'synthetic preview; not a real render');await fs.writeFile(qaPath,JSON.stringify({schemaVersion:1,operation:'historical-reference-render',variant:'historical-off',technicalVerdict:'PASS',visualVerdict:'HOLD',previewSha256:h('synthetic preview; not a real render'),scope:'synthetic transport only'}));return{previewPath,qaPath};
+  await new Promise(r=>setTimeout(r,35));const previewPath=path.join(outputDir,'output.mp4'),qaPath=path.join(outputDir,'qa.json');await fs.writeFile(previewPath,'synthetic preview; not a real render');await fs.writeFile(qaPath,JSON.stringify({schemaVersion:1,operation:'historical-reference-render',variant:'historical-off',technicalVerdict:'PASS',visualVerdict:'HOLD',previewSha256:h('synthetic preview; not a real render'),scope:'synthetic transport only',sourceRevision:REFERENCE_SOURCE,archiveRevision:HISTORICAL_ARCHIVE,inputSha256:Object.fromEntries([...bytes].map(([name,b])=>[name,h(b)]))}));return{previewPath,qaPath};
  };
  const server=createPreviewServer({scratch,approvedManifestSha:manifestSha,loadBuild:async()=>build,render});
  server.listen(0,'127.0.0.1');await once(server,'listening');t.after(async()=>{server.closeAllConnections();await new Promise(r=>server.close(r))});
