@@ -63,9 +63,38 @@ def inventory(ctx):
         rows.append({"path": rel, "bytes": st.st_size, "mode": stat.S_IMODE(st.st_mode), "sha256": file_sha(p)})
     return rows
 
+# Railway V3 rejects Dockerfile RUN --network=none. Do not emulate offline
+# isolation by simply dropping the flag from the synthetic runtime/render tests.
+# Those three exact checks remain mandatory in the unchanged Docker CI stage.
+_CI_ONLY_RUNS = (
+    "RUN --network=none node cloud/private-runner-image/smoke.mjs --require-runtime",
+    "RUN --network=none sh cloud/private-runner-image/smoke-media.sh",
+    "RUN --network=none node cloud/private-runner-image/current-release.mjs --probe-dependencies",
+)
+_BUILD_DESCRIPTOR_RUN = "RUN --network=none node cloud/private-runner-image/current-release.mjs --build-current"
+
+def railway_compatible_dockerfile(docker):
+    # Fixed transformations only on the exact audited command shapes and stages.
+    # Unknown networking flags or changed commands require a new source review.
+    smoke = docker.split("FROM runner-base AS smoke\n")
+    need(len(smoke) == 2, "unexpected smoke stage")
+    stages = smoke[1].split("FROM smoke AS private-runtime\n")
+    need(len(stages) == 2, "unexpected private runtime stage")
+    for line in _CI_ONLY_RUNS:
+        need(docker.count(line + "\n") == 1 and stages[0].count(line + "\n") == 1, "unexpected offline CI command")
+    need(docker.count(_BUILD_DESCRIPTOR_RUN + "\n") == 1 and stages[1].count(_BUILD_DESCRIPTOR_RUN + "\n") == 1, "unexpected local descriptor command")
+    for line in _CI_ONLY_RUNS:
+        docker = docker.replace(line + "\n", "# Railway: verified in network-isolated Docker CI, not run here.\n", 1)
+    # This command only reads local files, compares hashes, and writes the
+    # installed descriptor. It is not an online/provider action.
+    docker = docker.replace(_BUILD_DESCRIPTOR_RUN + "\n",
+                            _BUILD_DESCRIPTOR_RUN.replace("RUN --network=none ", "RUN ", 1) + "\n", 1)
+    need("--network" not in docker, "unsupported or unreviewed Docker network flag")
+    return docker
+
 def add_railway_files(ctx, commit):
     need((ctx / WRAPPER).is_file(), "reviewed Railway wrapper absent")
-    docker = (ctx / BASE).read_text("utf8")
+    docker = railway_compatible_dockerfile((ctx / BASE).read_text("utf8"))
     ignore = (ctx / IGNORE).read_text("utf8")
     need(docker.count("ARG KANTENT_BUILD_COMMIT\n") == 1, "unexpected build commit argument")
     need("FROM private-runtime AS historical\n" in docker, "historical stage absent")
@@ -81,7 +110,8 @@ FROM historical AS railway
 USER root
 RUN node --check cloud/private-executor/railway-serve.mjs
 USER node
-RUN --network=none node --input-type=module -e "import{verifyBuild}from'./cloud/private-executor/build-proof.mjs';import{verifyCurrentRelease}from'./cloud/private-runner-image/current-release.mjs';const a=await verifyBuild(),c=await verifyCurrentRelease();if(!a.ready||c.releaseCommit!=='""" + commit + """')throw Error('release mismatch');console.log(JSON.stringify({releaseCommit:c.releaseCommit,currentReleaseDigest:c.sourceRevision,referenceRuntimeDigest:a.runtimeDigest,referenceAssetsDigest:a.assetsManifestSha256}));"
+# Local byte-fingerprint verification only; Railway does not provide build network isolation.
+RUN node --input-type=module -e "import{verifyBuild}from'./cloud/private-executor/build-proof.mjs';import{verifyCurrentRelease}from'./cloud/private-runner-image/current-release.mjs';const a=await verifyBuild(),c=await verifyCurrentRelease();if(!a.ready||c.releaseCommit!=='""" + commit + """')throw Error('release mismatch');console.log(JSON.stringify({releaseCommit:c.releaseCommit,currentReleaseDigest:c.sourceRevision,referenceRuntimeDigest:a.runtimeDigest,referenceAssetsDigest:a.assetsManifestSha256}));"
 ENV PORT=8080
 EXPOSE 8080
 ENTRYPOINT ["node","/app/hsk-tu-vous/cloud/private-executor/railway-serve.mjs"]

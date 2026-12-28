@@ -13,7 +13,7 @@ def fixture(tmp):
     for f in ("package.json", "package-lock.json", "remotion.config.ts", "tsconfig.json", "content/test.json", "scripts/core.mjs", "src/index.ts", ".agents/skills/test/SKILL.md", "cloud/private-executor/railway-serve.mjs", "public/excluded.mp4"):
         q=src/f;q.parent.mkdir(parents=True,exist_ok=True);q.write_text("synthetic\n")
     r=src/p.IMAGE_DIR;r.mkdir(parents=True)
-    (src/p.BASE).write_text("FROM node AS private-runtime\nARG KANTENT_BUILD_COMMIT\nFROM private-runtime AS historical\n")
+    (src/p.BASE).write_text("FROM node AS runner-base\nFROM runner-base AS smoke\n" + "\n".join(p._CI_ONLY_RUNS) + "\nFROM smoke AS private-runtime\nARG KANTENT_BUILD_COMMIT\n" + p._BUILD_DESCRIPTOR_RUN + "\nFROM private-runtime AS historical\n")
     (src/p.IGNORE).write_text("# Default deny\n**\n!content/test.json\n")
     subprocess.run(["git","-C",str(repo),"add","."],check=True)
     subprocess.run(["git","-C",str(repo),"-c","user.name=fixture","-c","user.email=fixture@example.invalid","commit","-qm","fixture"],check=True)
@@ -46,12 +46,27 @@ class RailwayContext(unittest.TestCase):
             self.assertIn("ARG KANTENT_BUILD_COMMIT="+a[1],docker)
             self.assertIn("FROM historical AS railway",docker)
             self.assertIn("verifyCurrentRelease()",docker)
+            self.assertIn("verifyBuild()",docker)
+            self.assertIn("RUN node cloud/private-runner-image/current-release.mjs --build-current",docker)
+            self.assertNotIn("--network",docker)
+            for line in p._CI_ONLY_RUNS:
+                self.assertNotIn(line.replace(" --network=none",""),docker)
+                self.assertIn(line,(c/p.BASE).read_text())
             self.assertIn(p.WRAPPER,docker)
             self.assertFalse(receipt["uploaded"])
             self.assertEqual(receipt,p.verify(output,a[1],a[3],a[5],1,receipt["receiptSha256"]))
             with self.assertRaises(p.build.BuildError):p.verify(output,a[1],a[3],a[5],1,"0"*64)
             (c/"scripts/core.mjs").write_text("forged")
             with self.assertRaises(p.build.BuildError):p.verify(output,a[1],a[3],a[5],1)
+    def test_network_translation_fails_closed(self):
+        d="FROM node AS runner-base\nFROM runner-base AS smoke\n" + "\n".join(p._CI_ONLY_RUNS) + "\nFROM smoke AS private-runtime\n" + p._BUILD_DESCRIPTOR_RUN + "\nFROM private-runtime AS historical\n"
+        self.assertNotIn("--network",p.railway_compatible_dockerfile(d))
+        for altered in (d+"RUN --network=none curl example.invalid\n",
+                        d.replace(p._CI_ONLY_RUNS[0],p._CI_ONLY_RUNS[0]+" --changed"),
+                        d.replace(p._BUILD_DESCRIPTOR_RUN,p._BUILD_DESCRIPTOR_RUN+" --changed"),
+                        d.replace(p._CI_ONLY_RUNS[1]+"\n",""),
+                        d.replace(p._CI_ONLY_RUNS[1],p._CI_ONLY_RUNS[1]+"\n"+p._CI_ONLY_RUNS[1])):
+            with self.assertRaises(p.build.BuildError):p.railway_compatible_dockerfile(altered)
     def test_wrong_sha_and_count_never_prepare(self):
         with tempfile.TemporaryDirectory() as d:
             tmp=Path(d).resolve();a=fixture(tmp);output=tmp/"output"
