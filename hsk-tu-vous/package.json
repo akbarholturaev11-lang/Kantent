@@ -6,6 +6,8 @@
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "@fontsource-variable/noto-sans-sc": "6.0.0",
     "@modelcontextprotocol/server": "^2.1.0",
     "@remotion/cli": "4.0.529",
     "@remotion/tailwind-v4": "4.0.529",

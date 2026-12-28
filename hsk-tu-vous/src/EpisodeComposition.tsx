@@ -38,6 +38,7 @@ import { CinematicStoryScene, type Storyboard } from "./CinematicStoryScene";
 import { SemanticStoryScene, type SemanticShot, type SemanticTimeline, type SemanticTimelineScene } from "./SemanticStoryScene";
 import { NarrativeVisual, type VisualFocus } from "./NarrativeVisual";
 import { LiveEventTrack } from "./live-event/LiveEventTrack";
+import {CLOUD_TYPOGRAPHY,validateTypographyProfile} from "../scripts/cloud-typography.mjs";
 import type { CompiledLiveEvents } from "../scripts/live-event-plan.mjs";
 import { liveEventActive } from "../scripts/live-event-plan.mjs";
 
@@ -92,6 +93,8 @@ type LessonEpisode = {
 
 type EpisodeProps = {
   episode: LessonEpisode;
+  /** Explicit, review-only typography; never a production default. */
+  typographyProfile?: typeof CLOUD_TYPOGRAPHY;
   /** Explicit review composition input only; normal production never supplies V2.
    * 3 = live-event motion (visual-system.json#liveEventMotion): needs `liveEvents`. */
   motionVersion?: 1 | 2 | 3;
@@ -1419,9 +1422,10 @@ const LessonSlide: React.FC<{
 
 const ProFinish: React.FC = () => <FilmFinish frame={useCurrentFrame()}/>;
 
-const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPlan, soundKitRenderPlan, motionVersion = 1, liveEvents, voiceEnvelope, captionSections: variantCaptionSections, semanticTimeline: legacySemanticTimeline }) => {
+const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPlan, soundKitRenderPlan, motionVersion = 1, liveEvents, voiceEnvelope, captionSections: variantCaptionSections, semanticTimeline: legacySemanticTimeline, typographyProfile }) => {
   const { durationInFrames } = useVideoConfig();
   if (motionVersion !== 1 && motionVersion !== 2 && motionVersion !== 3) throw Error("Unsupported professional motion version");
+  validateTypographyProfile(typographyProfile,motionVersion);
   const live = motionVersion === 3;
   // Owner 2026-12-07: from its approved date every episode is produced in live-event motion.
   // An active episode rendered without its compiled track is refused, never shown in the old look.
@@ -1502,7 +1506,7 @@ const LessonVideo: React.FC<EpisodeProps> = ({ episode, cueTimeline, motionKitPl
     <AbsoluteFill>
       {live && liveEvents && (
         <Sequence durationInFrames={liveTrackFrames}>
-          <LiveEventTrack plan={liveEvents} envelope={voiceEnvelope ?? []} />
+          <LiveEventTrack plan={liveEvents} envelope={voiceEnvelope ?? []} typographyProfile={typographyProfile} />
         </Sequence>
       )}
       {live && liveEvents?.sfx.map((effect) => (

@@ -129,7 +129,11 @@ export async function renderSharedPlatformVideos({
   execute = run,
   log = console.log,
   draft = null,
+  // Internal isolated reference preview only; normal callers omit this option.
+  typographyProfile,
 }) {
+  const {validateTypographyProfile} = await import("./cloud-typography.mjs");
+  validateTypographyProfile(typographyProfile,3,Boolean(draft));
   if (motionKitPlan && !cueTimeline)
     throw Error("MotionKit review must use the exact imported cue timeline");
   const base = episodes.instagram;
@@ -170,6 +174,7 @@ export async function renderSharedPlatformVideos({
       ? (platformFrames === ranges.totalFrames ? baseEnvelope : baseEnvelope.slice(0, platformFrames))
       : null;
     const live = await liveEventRenderProps({episode, cueTimeline: effectiveTimeline, frames: platformFrames, motionKitPlan, envelope});
+    validateTypographyProfile(typographyProfile,live.motionVersion);
     if (live.voiceEnvelope && platformFrames === ranges.totalFrames) envelopes.set(episode.audioSrc, live.voiceEnvelope);
     // Platform-specific CTA differs, but assertSharedLesson already proves
     // narration/timing/lesson body matches the single exact-cue timeline.
@@ -179,6 +184,7 @@ export async function renderSharedPlatformVideos({
       ...(motionKitPlan ? {motionKitPlan} : {}),
       ...(effectiveTimeline ? { captionSections: buildCaptionSections(episode.scenes, FPS) } : {}),
       ...live,
+      ...(typographyProfile ? {typographyProfile} : {}),
     });
   }
   const browser = process.env.HSK_REMOTION_BROWSER_EXECUTABLE

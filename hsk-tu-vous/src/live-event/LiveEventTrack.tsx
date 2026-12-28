@@ -7,6 +7,8 @@ import type {CompiledLiveEvent, CompiledLiveEvents} from "../../scripts/live-eve
 import {ACCENT, FONT, HANZI_FONT, LIVE, W, clamp01, easeIn, easeOut, isLight, lerp, moodOf, pop, reveal, spring} from "./theme";
 import {LogoTile} from "./Objects";
 import {Stage, stageNaturalHeight} from "./Stages";
+import {CloudTypographyGate,cloudFontStyle,useCloudHeadline} from "./CloudTypographyGate";
+import {CLOUD_TYPOGRAPHY,validateTypographyProfile} from "../../scripts/cloud-typography.mjs";
 
 const L = LIVE.layout;
 /** Stage box: inside the platform-safe band and clear of the right-hand action buttons. */
@@ -28,11 +30,10 @@ const Backdrop: React.FC<{mood: string; f: number}> = ({mood, f}) => {
 const Headline: React.FC<{event: CompiledLiveEvent; f: number}> = ({event, f}) => {
   const m = moodOf(event.mood);
   // Largest size that keeps the whole headline in its lines above the stage (safe band).
-  const size = headlineFit(event.headline, L)?.size ?? L.headlineFontPx * .56;
+  const cloud = useCloudHeadline(event);
+  const size = cloud?.size ?? headlineFit(event.headline, L)?.size ?? L.headlineFontPx * .56;
   const tone = ACCENT[event.highlightTone] ?? ACCENT.brand;
-  return <div style={{position: "absolute", left: L.stageLeftPx, width: Math.min(L.headlineMaxWidthPx, W - L.stageLeftPx - L.stageRightPx), top: L.headlineTopPx,
-    display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", columnGap: size * .26, rowGap: size * .14}}>
-    {event.headline.map((token, i) => {
+  const rendered = event.headline.map((token, i) => {
       const age = f - token.frame;
       if (token.icon) return <div key={i} style={{width: size * 1.25, height: size * 1.05, borderRadius: size * .3, background: tone,
         display: "grid", placeItems: "center", ...pop(age, .3, 3, .55)}}><MeaningIcon kind={token.icon} age={Math.max(0, age)} size={size * .82} tint="#FFFFFF"/></div>;
@@ -51,8 +52,11 @@ const Headline: React.FC<{event: CompiledLiveEvent; f: number}> = ({event, f}) =
           lineHeight: L.headlineLineHeight, letterSpacing: hanzi ? 0 : "-.025em", whiteSpace: "nowrap",
           color: token.highlight && !select && sweep > .5 ? "#FFFFFF" : m.ink}}>{token.text}</span>
       </div>;
-    })}
-  </div>;
+    });
+  const paired = new Set(cloud?.pairs ?? []);
+  const group = rendered.flatMap((node,i)=>paired.has(i)?[<div key={`dash-${i}`} style={{display:"inline-flex",alignItems:"center",flex:"none",gap:size*.26}}>{node}{rendered[i+1]}</div>]:paired.has(i-1)?[]:[node]);
+  return <div style={{position: "absolute", left: L.stageLeftPx, width: Math.min(L.headlineMaxWidthPx, W - L.stageLeftPx - L.stageRightPx), top: L.headlineTopPx,
+    display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", columnGap: size * .26, rowGap: size * .14}}>{group}</div>;
 };
 
 const PAGE_WORDS = 9;
@@ -175,7 +179,13 @@ const Mark: React.FC<{mood: string}> = ({mood}) => {
   </div>;
 };
 
-export const LiveEventTrack: React.FC<{plan: CompiledLiveEvents; envelope: number[]; preview?: StagePreview}> = ({plan, envelope, preview}) => {
+type TrackProps = {plan:CompiledLiveEvents; envelope:number[]; preview?:StagePreview; typographyProfile?:typeof CLOUD_TYPOGRAPHY};
+export const LiveEventTrack:React.FC<TrackProps> = props=>{
+  validateTypographyProfile(props.typographyProfile,3);
+  if(props.typographyProfile===CLOUD_TYPOGRAPHY)return <CloudTypographyGate plan={props.plan}><LiveEventTrackBody {...props}/></CloudTypographyGate>;
+  return <LiveEventTrackBody {...props}/>;
+};
+const LiveEventTrackBody:React.FC<TrackProps> = ({plan,envelope,preview,typographyProfile})=>{
   const f = useCurrentFrame();
   const events = plan.scenes.flatMap((scene) => scene.events);
   let index = 0;
@@ -184,7 +194,7 @@ export const LiveEventTrack: React.FC<{plan: CompiledLiveEvents; envelope: numbe
   const moodT = previous ? clamp01((f - current.from) / 8) : 1;
   const exiting = previous && f - current.from < LIVE.exitFrames ? previous : null;
   const castFor = (e: CompiledLiveEvent) => Boolean(e.cast);
-  return <AbsoluteFill style={{overflow: "hidden"}}>
+  return <AbsoluteFill style={{overflow: "hidden",...(typographyProfile===CLOUD_TYPOGRAPHY?cloudFontStyle:{})}}>
     {previous && moodT < 1 && <Backdrop mood={previous.mood} f={f}/>}
     <AbsoluteFill style={{opacity: moodT}}><Backdrop mood={current.mood} f={f}/></AbsoluteFill>
     <Mark mood={current.mood}/>

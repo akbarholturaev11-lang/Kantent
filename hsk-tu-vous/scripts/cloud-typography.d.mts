@@ -1,0 +1,11 @@
+export const CLOUD_TYPOGRAPHY: "cloud-ofl-review-v1";
+export const CLOUD_LATIN: string;
+export const CLOUD_HANZI: string;
+export const CJK: RegExp;
+export type TypographyToken = {text:string; icon?: unknown; highlight?: boolean};
+export type DashFit = {size:number;pairs:number[]};
+export function validateTypographyProfile(profile:unknown,motionVersion?:number,hasDraft?:boolean):void;
+export function fitHeadlineDash(tokens:TypographyToken[],baseSize:number,safeWidth:number,measure:(token:TypographyToken,size:number)=>number,options:{maxLines:number;lineHeight:number;room:number}):DashFit;
+export function loadCloudFonts(fonts:FontFaceSet,planText:string):Promise<void>;
+export function collectTypographyText(plan:unknown):string;
+export function createCloudHeadlineMeasure(doc:Document):{measure:(token:TypographyToken,size:number)=>number;dispose:()=>void};
