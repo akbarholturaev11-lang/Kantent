@@ -71,7 +71,11 @@ test('ordered checkpoint, conflict, repeat and final read-only replay',async t=>
   const done=await store.checkpoint('ownerA',id,f,proof('preview-verified'));
   assert.equal(done.status,'review-ready');
   assert.equal(done.checkpoints.length,3);
-  assert.deepEqual(await store.checkpoint('ownerA',id,f,proof('preview-verified')),done);
+  assert.deepEqual(await store.checkpoint('ownerA',id,f,proof('preview-verified')),
+    {receiptMode:'simulated',digest:id,status:'review-ready',terminalReplay:true});
+  await assert.rejects(store.checkpoint('ownerA',id,f+1,proof('preview-verified')),/stale_or_out_of_order/);
+  await assert.rejects(store.checkpoint('ownerA',id,f,proof('source-verified')),/stale_or_out_of_order/);
+  await assert.rejects(store.checkpoint('ownerA',id,f,proof('preview-verified','4')),/stale_or_out_of_order/);
   await assert.rejects(store.renew('ownerA',id,f,100),/stale_lease/);
   assert.throws(()=>db.exec("UPDATE cloud_review_jobs SET checkpoints_json='[]'"),/checkpoint_immutable/);
   assert.throws(()=>db.exec("UPDATE cloud_review_jobs SET request_json='{}'"),/identity_immutable/);
@@ -87,11 +91,14 @@ test('heartbeat bounds, actual expiry, reclaim fence and resume prior checkpoint
   // Test fixture only: move lease into past, no time provided through adapter.
   db.prepare('UPDATE cloud_review_jobs SET lease_until_ms=?').run(Date.now()-1000);
   await assert.rejects(store.renew('ownerA',id,first.fence,1000),/stale_lease/);
+  await assert.rejects(store.checkpoint('ownerA',id,first.fence,proof('source-verified')),/stale_or_out_of_order/);
   await assert.rejects(store.checkpoint('ownerA',id,first.fence,proof('checkpoint-verified')),/stale_or_out_of_order/);
   const second=await store.claim('ownerA',id,10000);
   assert.ok(second.fence>first.fence); assert.equal(second.attempts,2);
   assert.equal(second.checkpoints.length,1);
   await assert.rejects(store.renew('ownerA',id,first.fence,100),/stale_lease/);
+  await assert.rejects(store.checkpoint('ownerA',id,first.fence,proof('source-verified')),/stale_or_out_of_order/);
+  assert.equal((await store.checkpoint('ownerA',id,second.fence,proof('source-verified'))).fence,second.fence);
   await store.checkpoint('ownerA',id,second.fence,proof('checkpoint-verified'));
 });
 test('persisted high-water clock prevents revival when DB clock regresses',async t=>{
@@ -109,6 +116,7 @@ test('pause/resume/cancel invalidate worker; retries bounded across resumed clai
   await store.checkpoint('ownerA',id,f,proof('source-verified'));
   const p=await store.pause('ownerA',id);assert.deepEqual(await store.pause('ownerA',id),p);
   await assert.rejects(store.renew('ownerA',id,f,1000),/stale_lease/);
+  await assert.rejects(store.checkpoint('ownerA',id,f,proof('source-verified')),/stale_or_out_of_order/);
   const q=await store.resume('ownerA',id);assert.deepEqual(await store.resume('ownerA',id),q);
   const second=await store.claim('ownerA',id,10000);
   assert.equal(second.attempts,2);assert.equal(second.checkpoints.length,1);
@@ -117,6 +125,7 @@ test('pause/resume/cancel invalidate worker; retries bounded across resumed clai
   await store.pause('ownerA',id);assert.equal((await store.resume('ownerA',id)).status,'blocked');
   await assert.rejects(store.claim('ownerA',id,10000),/not_claimable/);
   const c=await store.cancel('ownerA',id);assert.deepEqual(await store.cancel('ownerA',id),c);
+  await assert.rejects(store.checkpoint('ownerA',id,third.fence,proof('source-verified')),/stale_or_out_of_order/);
   await assert.rejects(store.resume('ownerA',id),/invalid_transition/);
 });
 test('injected post-CAS failure rolls back whole SQLite transaction',async t=>{

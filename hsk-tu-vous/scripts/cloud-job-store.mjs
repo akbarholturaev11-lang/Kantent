@@ -9,7 +9,7 @@ const MAX_LEASE_MS = 900000;
 // high-water mark on every transition attempt in the same atomic batch.
 const DB_NOW = "(CAST(strftime('%s','now') AS INTEGER)*1000+CAST(substr(strftime('%f','now'),4,3) AS INTEGER))";
 const WHERE = 'owner=? AND digest=?';
-const SELECTION = 'digest,request_json,status,fence,attempts,lease_until_ms,checkpoints_json';
+const SELECTION = 'digest,request_json,status,fence,attempts,lease_until_ms,observed_ms,checkpoints_json';
 const ACTIVE = "status='running' AND fence=? AND lease_until_ms>observed_ms";
 function fail(code) { throw Error(code); }
 function match(v, r) {
@@ -49,7 +49,9 @@ function decode(r) {
  * database. The first write advances observed time; later SQL conditions
  * enforce the compare-and-swap. The final snapshot is from that same batch.
  * SQL failure rolls back the batch; logical rejection may advance only time.
- * A service-authenticated runner identity and an actual durable external
+ * Future runner auth must be bound to the specific job and lease generation,
+ * separately from the owner's read/status tools. A service-authenticated runner
+ * identity and an actual durable external
  * side-effect receipt/reconciliation layer are prerequisite to real dispatch.
  */
 export class SqlCloudJobStore {
@@ -75,7 +77,8 @@ export class SqlCloudJobStore {
       this.#stmt(sql,...args),
       this.#select(o,d),
     ]);
-    return {changed:results[1].length === 1, row:decode(results[2][0])};
+    return {changed:results[1].length === 1, row:decode(results[2][0]),
+      observedMs:results[2][0].observed_ms};
   }
   async prepare(o, request) {
     owner(o);
@@ -114,7 +117,7 @@ export class SqlCloudJobStore {
   async checkpoint(o,d,f,simulated) {
     fence(f); const r=receipt(simulated);
     const index=STAGES.indexOf(r.stage), last=index===2;
-    const {changed,row}=await this.#change(o,d,
+    const {changed,row,observedMs}=await this.#change(o,d,
       `UPDATE cloud_review_jobs
        SET checkpoints_json=json_insert(checkpoints_json,'$[#]',json(?)),
            status=CASE WHEN ?=1 THEN 'review-ready' ELSE status END,
@@ -123,16 +126,19 @@ export class SqlCloudJobStore {
        WHERE ${WHERE} AND ${ACTIVE} AND json_array_length(checkpoints_json)=?
        RETURNING digest`,JSON.stringify(r),Number(last),Number(last),Number(last),o,d,f,index);
     if (changed) return row;
-    // No mutation; replay read can only disclose this owner's already persisted
-    // checkpoint. Never revive the stale lease, including lost final response.
-    if (row.status==='running' && row.fence===f) {
-      const prior=row.checkpoints[index];
-      if (prior && prior.manifestSha256!==r.manifestSha256) fail('checkpoint_conflict');
-    }
-    // Receipt metadata is stable; return an exact replay only as a read of
-    // existing state. It conveys no permission to renew/advance.
+    // Only an active same-fence, unexpired worker may replay a checkpoint.
+    // A replaced/paused/cancelled/expired worker must never obtain the newer
+    // fence or current row. The last successful terminal response can be lost:
+    // acknowledge its exact final receipt to the immediately previous fence,
+    // without disclosing the terminal fence, lease, request or other receipts.
     const prior=row.checkpoints[index];
-    if (prior && prior.proof==='simulated' && prior.manifestSha256===r.manifestSha256) return row;
+    const matches=prior?.proof==='simulated' && prior.manifestSha256===r.manifestSha256;
+    if (row.status==='running' && row.fence===f && row.leaseUntil>observedMs) {
+      if (prior && !matches) fail('checkpoint_conflict');
+      if (matches) return row;
+    }
+    if (last && matches && row.status==='review-ready' && f+1===row.fence)
+      return {receiptMode:'simulated',digest:d,status:'review-ready',terminalReplay:true};
     fail('stale_or_out_of_order');
   }
   async pause(o,d) {
