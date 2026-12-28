@@ -47,7 +47,8 @@ import {prepareExpertReview} from "./expert-prepare.mjs";
 import {expertVoiceProfilePath,resolveExpertCandidate,requireExpertVoiceReview} from "./expert-voice.mjs";
 import {recordExpertVoiceChoice,authorizeExpertAudition,verifyExpertAudition,approveExpertAudition} from "./expert-audition.mjs";
 import { verifiedPublishedRecords, confirmedPublishedIds, confirmedPublishedFor } from "./published-evidence.mjs";
-import { requireFreshGitMain } from "./git-freshness.mjs";
+import { requireFreshGitMain,getPrivatePreparationProof } from "./git-freshness.mjs";
+import {privatePreparationChild} from "./cloud-private-preparation.mjs";
 import { hasCurrentImportedVoice } from "./voice-import-state.mjs";
 import { authorizeUzbekPrimarySample } from "./voice-language.mjs";
 import { sha256 } from "./voice-checkpoint.mjs";
@@ -124,7 +125,12 @@ export const createServer = () => {
 
   // Lesson reads/edits/approvals are scoped independently. Batch production
   // and promo planning own their full configured language set below.
-  const registerTool = server.registerTool.bind(server);
+  const nativeRegisterTool=server.registerTool.bind(server);
+  const registerTool=(name,config,handler)=>nativeRegisterTool(name,config,(args,...rest)=>{
+    const privateContext=getPrivatePreparationProof();
+    if(privateContext&&privateContext.toolName!==name)return withToolErrors(async()=>{throw Error('private-preparation-command-mismatch')});
+    return handler(args,...rest);
+  });
   server.registerTool = (name, config, handler) => {
     // Explicit language handlers already own their scope; do not strip their required language.
     if (["prepare_video_for_date", "prepare_today_video", "get_promo_plan", "get_weekly_content_plan"].includes(name) || Object.hasOwn(config.inputSchema.shape ?? {}, "language"))
@@ -424,14 +430,15 @@ export const createServer = () => {
   async function runScript(scriptName, episodeId, ...scriptArgs) {
     assertActive(PROJECT_ROOT,activeLanguage());
     const scriptPath = path.join(PROJECT_ROOT, "scripts", scriptName);
+    const privateStage=privatePreparationChild(scriptName,episodeId,scriptArgs);
     const recipe=scriptName==="generate-voice-gemini.mjs"?await voiceRepairRecipe(PROJECT_ROOT,episodeId,activeLanguage()):null;
     const run=()=>measured(PROJECT_ROOT,{operation:scriptName,id:episodeId,language:activeLanguage()},()=>new Promise((resolve, reject) => {
       const child = spawn(
         process.execPath,
-        [scriptPath, episodeId, ...scriptArgs],
+        privateStage?.argv??[scriptPath, episodeId, ...scriptArgs],
         {
           cwd: PROJECT_ROOT,
-          env: languageEnvironment(),
+          env: {...languageEnvironment(),...privateStage?.env},
           stdio: ["ignore", "pipe", "pipe"],
         },
       );
