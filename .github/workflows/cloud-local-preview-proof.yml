@@ -1,0 +1,54 @@
+name: Cloud synthetic durable preview proof
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/cloud-local-preview-proof.yml'
+      - 'hsk-tu-vous/scripts/cloud-local-preview-runner.mjs'
+      - 'hsk-tu-vous/scripts/ai-cloud-local-preview-runner.test.mjs'
+      - 'hsk-tu-vous/scripts/fixtures/cloud-local-preview-fixture.tsx'
+      - 'hsk-tu-vous/scripts/cloud-lifecycle-registry.mjs'
+      - 'hsk-tu-vous/scripts/cloud-job-protocol.mjs'
+      - 'hsk-tu-vous/scripts/cloud-job-store.mjs'
+      - 'hsk-tu-vous/cloud/migrations/0001_cloud_jobs.sql'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloud-synthetic-durable-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  synthetic-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: hsk-tu-vous
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22.24.0'
+          package-manager-cache: false
+      - name: Install only public locked synthetic renderer dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          ./node_modules/.bin/remotion browser ensure
+      - name: Verify exact commit and synthetic-only fixture; run durable restart and actual render
+        run: |
+          set -euo pipefail
+          test "$(sha256sum package-lock.json | cut -d' ' -f1)" = 7410c2d541faf7f775cb7db10fae703f1525401877f8c88fb3cbac56f9ce2e68
+          node --version
+          node -p "require('remotion/package.json').version"
+          git rev-parse HEAD HEAD^{tree}
+          ffmpeg -version | head -n 1
+          fc-match 'Noto Sans CJK SC:lang=zh'
+          browser="$(pwd)/node_modules/.remotion/chrome-headless-shell/linux64/chrome-headless-shell-linux64/chrome-headless-shell"
+          test -x "$browser"
+          "$browser" --version
+          HSK_REMOTION_BROWSER_EXECUTABLE="$browser" RUN_LOCAL_PREVIEW_RENDER=1 node --test scripts/ai-cloud-local-preview-runner.test.mjs scripts/ai-cloud-lifecycle-registry.test.mjs scripts/ai-cloud-job-store.test.mjs
+          echo 'Only original silent synthetic fixture used; no artifacts, providers or publication.'
