@@ -83,8 +83,16 @@
             "hanzi": "脑",
             "label": "脑 · мозг"
           },
-          "linked": true
+          "linked": false
         },
+        "steps": [
+          {
+            "cue": "плюс",
+            "set": {
+              "linked": true
+            }
+          }
+        ],
         "cast": {
           "id": "crane",
           "mood": "talk"
@@ -106,6 +114,14 @@
           "state": "ok",
           "label": "电脑 · компьютер"
         },
+        "steps": [
+          {
+            "cue": "три",
+            "set": {
+              "label": "电脑 · 电话 · 电影"
+            }
+          }
+        ],
         "cast": {
           "id": "crane",
           "mood": "talk"

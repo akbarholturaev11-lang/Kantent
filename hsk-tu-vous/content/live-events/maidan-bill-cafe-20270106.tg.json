@@ -129,6 +129,14 @@
           "id": "crane",
           "mood": "talk"
         },
+        "steps": [
+          {
+            "cue": "кӯтоҳ",
+            "set": {
+              "state": "correct"
+            }
+          }
+        ],
         "sfx": "pop"
       },
       {
@@ -167,6 +175,14 @@
           ],
           "count": 1
         },
+        "steps": [
+          {
+            "cue": "бигӯ",
+            "set": {
+              "count": 2
+            }
+          }
+        ],
         "sfx": "swish"
       },
       {

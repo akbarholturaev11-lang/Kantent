@@ -55,6 +55,14 @@
           ],
           "count": 1
         },
+        "steps": [
+          {
+            "cue": "baqiradi",
+            "set": {
+              "count": 2
+            }
+          }
+        ],
         "sfx": "whoosh"
       },
       {
@@ -137,6 +145,14 @@
           "id": "panda",
           "mood": "proud"
         },
+        "steps": [
+          {
+            "cue": "Ikkinchi",
+            "set": {
+              "accent": "gold"
+            }
+          }
+        ],
         "sfx": "chime"
       },
       {

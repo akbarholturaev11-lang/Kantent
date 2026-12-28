@@ -55,6 +55,20 @@
           ],
           "count": 1
         },
+        "steps": [
+          {
+            "cue": "наздик",
+            "set": {
+              "count": 1
+            }
+          },
+          {
+            "cue": "мепурсад",
+            "set": {
+              "count": 2
+            }
+          }
+        ],
         "sfx": "whoosh"
       },
       {
@@ -137,6 +151,20 @@
           "id": "panda",
           "mood": "proud"
         },
+        "steps": [
+          {
+            "cue": "мегӯяд",
+            "set": {
+              "state": "correct"
+            }
+          },
+          {
+            "cue": "Даромадгоҳи",
+            "set": {
+              "accent": "gold"
+            }
+          }
+        ],
         "sfx": "chime"
       },
       {
@@ -200,6 +228,14 @@
           ],
           "count": 1
         },
+        "steps": [
+          {
+            "cue": "дуюм",
+            "set": {
+              "count": 2
+            }
+          }
+        ],
         "sfx": "swish"
       },
       {
@@ -244,9 +280,15 @@
         },
         "steps": [
           {
-            "cue": "ё",
+            "cue": "мегӯӣ",
             "set": {
               "active": 0
+            }
+          },
+          {
+            "cue": "ё",
+            "set": {
+              "active": 1
             },
             "sfx": "click"
           }

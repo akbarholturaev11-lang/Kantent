@@ -34,6 +34,14 @@
           "kind": "laptop",
           "label": "Noutbuk = ?"
         },
+        "steps": [
+          {
+            "cue": "elektr",
+            "set": {
+              "label": "Elektr miya?!"
+            }
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "loading"
@@ -83,8 +91,16 @@
             "hanzi": "脑",
             "label": "脑 · miya"
           },
-          "linked": true
+          "linked": false
         },
+        "steps": [
+          {
+            "cue": "va",
+            "set": {
+              "linked": true
+            }
+          }
+        ],
         "cast": {
           "id": "crane",
           "mood": "talk"
@@ -106,6 +122,14 @@
           "state": "ok",
           "label": "电脑 · kompyuter"
         },
+        "steps": [
+          {
+            "cue": "uchta",
+            "set": {
+              "label": "电脑 · 电话 · 电影"
+            }
+          }
+        ],
         "cast": {
           "id": "crane",
           "mood": "talk"
@@ -196,7 +220,7 @@
         },
         "steps": [
           {
-            "cue": "yoki",
+            "cue": "telefon",
             "set": {
               "active": 0
             },
@@ -218,6 +242,14 @@
           "state": "ok",
           "label": "电话 · telefon ✓"
         },
+        "steps": [
+          {
+            "cue": "albatta",
+            "set": {
+              "state": "ok"
+            }
+          }
+        ],
         "cast": {
           "id": "dragon",
           "mood": "celebrate"
