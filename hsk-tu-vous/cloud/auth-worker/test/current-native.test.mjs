@@ -1,0 +1,115 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import {Miniflare} from 'miniflare';
+import {fileURLToPath} from 'node:url';
+import {createCanonicalD1Store} from '../../private-executor/canonical-d1-store.mjs';
+import {PrivateCurrentController} from '../../private-executor/current-controller.mjs';
+import {createCurrentHandler} from '../../private-executor/current-service.mjs';
+import {CurrentBootstrapController} from '../../private-executor/current-bootstrap.mjs';
+import {createArchiveImporter,planArchiveImport} from '../../private-executor/canonical-archive-import.mjs';
+import {hashBytes,verifiedSnapshotWeb} from '../../private-executor/canonical-snapshot-contract.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..'),ownerId='kantent_owner',revision='a'.repeat(64);
+const resource='https://kantent-cloud.hsk-ai-shop.workers.dev/mcp';
+test('actual workerd D1/R2 current native transport + fixed stdio snapshot restore/receipt/restart',async t=>{
+ const mf=new Miniflare({workers:[{config:{name:'kantent-current-local',compatibilityDate:'2026-12-17',
+ manifest:{mainModule:'worker.mjs',modulesRoot:process.cwd(),modules:{'worker.mjs':{type:'esm',contents:'export default {fetch(){return new Response("local-only")}}'}}},
+ env:{JOBS:{type:'d1',id:'current-local'},ARTIFACTS:{type:'r2'}}}}]});t.after(()=>mf.dispose());
+ const db=await mf.getD1Database('JOBS'),bucket=await mf.getR2Bucket('ARTIFACTS');
+ for(const f of ['0002_cloud_owner_auth.sql','0005_cloud_reference_preview.sql','0006_cloud_canonical_snapshots.sql']){
+  const sql=(await fs.readFile(path.join(root,'cloud/migrations',f),'utf8')).replace(/^--.*$/gm,'');
+  for(const stmt of sql.split(/;\s*(?=CREATE |ALTER |$)/g).filter(s=>s.trim()))await db.prepare(stmt).run();
+ }
+ await db.prepare("INSERT INTO kantent_owner(id,credential_id,public_key,counter,consent_epoch) VALUES(?,?,?,0,1)").bind(ownerId,'fixture-credential','fixture-public').run();
+ const expiry=Date.now()+600000;
+ await db.prepare("INSERT INTO kantent_owner_grants(id,owner,client_id,redirect_uri,resource,scope_json,created_ms,expires_ms,redeemed_ms) VALUES(?,?,?,?,?,?,?,?,?)").bind('fixture-grant',ownerId,'fixture-client','https://fixture.example.test/callback',resource,'["kantent.read","kantent.manage"]',Date.now(),expiry,Date.now()).run();
+ const owner={verifiedOwner:true,ownerId,epoch:1,oauth:{grantId:'fixture-grant',clientId:'fixture-client',resource,expiresMs:expiry,deadlineMs:expiry,scopes:['kantent.read','kantent.manage']}};
+ const actor={verified:true,ownerId,epoch:1,grantId:'fixture-grant',clientId:'fixture-client',resource,tokenExpiryMs:expiry,deadlineMs:expiry,scopes:owner.oauth.scopes};
+ const store=createCanonicalD1Store({db,bucket,actor,scope:'kantent.manage',sourceRevision:revision});
+ const initial={version:1,ownerId,sourceRevision:revision,entries:[]};const d=await store.seed(initial);
+ assert.equal(d,(await verifiedSnapshotWeb(initial)).digest);
+ const local=await fs.mkdtemp(path.join(os.tmpdir(),'kantent-current-native-'));t.after(()=>fs.rm(local,{recursive:true,force:true}));
+ const data=new Map();let handler;
+ const container={running:false,start(){this.running=true;handler=createCurrentHandler({root:local,release:async()=>({sourceRevision:revision,root,runtime:{}})});},async destroy(){this.running=false;handler=null},async setInactivityTimeout(){},
+  getTcpPort(port){assert.equal(port,8080);return{fetch:(url,init)=>handler(new Request(url,init))}}};
+ const ctx={container,storage:{async get(k){return data.get(k)},async put(k,v){data.set(k,structuredClone(v))},async delete(k){data.delete(k)},async setAlarm(){}}};
+ const env={KANTENT_CURRENT_STAGE:'1',KANTENT_CURRENT_RELEASE_SHA256:revision,JOBS:db,ARTIFACTS:bucket,PRIVATE_PREVIEW_STAGE:{}};
+ let c=new PrivateCurrentController(ctx,env);
+ const input={date:'2026-12-28',language:'ru'};
+ async function drain(){for(let i=0;i<300;i++){if(!await c.active())return;await c.tick();await new Promise(r=>setTimeout(r,75));}throw Error('controller-not-drained')}
+ const read=await c.enqueue(owner,{name:'get_production_plan',args:input});assert.equal(read.state,'queued');
+ const queuedReference=()=>db.prepare('INSERT INTO cloud_reference_preview_jobs(owner,epoch,digest,request_json,grant_id,grant_client,grant_resource,deadline_ms) VALUES(?,?,?,?,?,?,?,?)').bind(ownerId,1,'d'.repeat(64),JSON.stringify({tag:'reference-render-v1'}),'fixture-grant','fixture-client',resource,Date.now()+60000).run();
+ await assert.rejects(queuedReference,/current_lane_active/);await drain();
+ assert.equal((await c.status(owner,read.jobDigest,'kantent.read')).state,'committed');
+ await queuedReference();assert.equal((await c.enqueue(owner,{name:'get_video_status',args:input})).reason,'reference_lane_busy');
+ await db.prepare("UPDATE cloud_reference_preview_jobs SET status='failed' WHERE digest=?").bind('d'.repeat(64)).run();
+ const write=await c.enqueue(owner,{name:'update_production_plan',args:{...input,title:'Native current source durable fixture'},expectedSourceDigest:d});assert.equal(write.state,'queued');await drain();
+ const result=await c.status(owner,write.jobDigest,'kantent.read');assert.equal(result.state,'committed');assert.equal(result.value.episode.title,'Native current source durable fixture');
+ assert.equal(result.receipt.delta.length,2);assert.notEqual(result.receipt.nextDigest,d);
+ assert.equal((await c.enqueue(owner,{name:'update_production_plan',args:{...input,title:'Stale'},expectedSourceDigest:d})).reason,'source_snapshot_changed');
+ c=new PrivateCurrentController(ctx,env); // new controller, stopped container, persistent D1/R2 intact
+ const after=await c.enqueue(owner,{name:'get_production_plan',args:input});assert.equal(after.state,'queued');await drain();
+ assert.equal((await c.status(owner,after.jobDigest,'kantent.read')).value.episode.title,'Native current source durable fixture');
+ const persisted=await store.current();assert.equal(persisted.digest,result.receipt.nextDigest);
+ const replay=await store.statusByDigest(write.jobDigest);assert.deepEqual(replay.receipt,result.receipt);
+ const objectList=await bucket.list({prefix:'canonical/private/v1/'+ownerId+'/'});assert.ok(objectList.objects.length>=5);
+ await db.prepare('UPDATE kantent_owner SET consent_epoch=2 WHERE id=?').bind(ownerId).run();
+ assert.equal(await c.status(owner,write.jobDigest,'kantent.read'),null);
+});
+
+test('actual D1/R2 operator archive bootstrap: pinned source/locale, resumable verification, no duplicate blob copy',async t=>{
+ const mf=new Miniflare({workers:[{config:{name:'kantent-archive-import-local',compatibilityDate:'2026-12-17',
+ manifest:{mainModule:'worker.mjs',modulesRoot:process.cwd(),modules:{'worker.mjs':{type:'esm',contents:'export default {fetch(){return new Response("local-only")}}'}}},
+ env:{JOBS:{type:'d1',id:'archive-local'},ARTIFACTS:{type:'r2'}}}}]});t.after(()=>mf.dispose());
+ const db=await mf.getD1Database('JOBS'),bucket=await mf.getR2Bucket('ARTIFACTS');
+ for(const f of ['0002_cloud_owner_auth.sql','0005_cloud_reference_preview.sql','0006_cloud_canonical_snapshots.sql']){
+  const sql=(await fs.readFile(path.join(root,'cloud/migrations',f),'utf8')).replace(/^--.*$/gm,'');
+  for(const stmt of sql.split(/;\s*(?=CREATE |ALTER |$)/g).filter(s=>s.trim()))await db.prepare(stmt).run();
+ }
+ await db.prepare("INSERT INTO kantent_owner(id,credential_id,public_key,counter,consent_epoch) VALUES(?,?,?,0,1)").bind(ownerId,'fixture-credential','fixture-public').run();
+ const expiry=Date.now()+600000;
+ await db.prepare("INSERT INTO kantent_owner_grants(id,owner,client_id,redirect_uri,resource,scope_json,created_ms,expires_ms,redeemed_ms) VALUES(?,?,?,?,?,?,?,?,?)").bind('fixture-grant',ownerId,'fixture-client','https://fixture.example.test/callback',resource,'["kantent.read","kantent.manage"]',Date.now(),expiry,Date.now()).run();
+ const actor={verified:true,ownerId,epoch:1,grantId:'fixture-grant',clientId:'fixture-client',resource,tokenExpiryMs:expiry,deadlineMs:expiry,scopes:['kantent.read','kantent.manage']};
+ const primary='a'.repeat(40),alternate='b'.repeat(40);const enc=new TextEncoder();
+ const rows=[];
+ async function add(tree,sourceRevision,p,locale,text){
+  const bytes=enc.encode(text),sha256=await hashBytes(bytes);await bucket.put('archive/v1/objects/'+sha256.slice(0,2)+'/'+sha256,bytes);
+  rows.push({tree,sourceRevision,path:'hsk-tu-vous/'+p,locale,tier:'A',bytes:bytes.length,sha256});
+ }
+ await add('primary',primary,'content/calendar.json','unspecified','{"fixture":"primary"}');
+ await add('primary',primary,'content/visual-system.json','unspecified','{"fixture":"old-policy-must-not-overlay"}');
+ await add('primary',primary,'public/branding/hsk-ai-logo-1024.png','unspecified','synthetic logo fixture');
+ await add('primary',primary,'public/sfx/live/manifest.json','unspecified','{"files":{}}');
+ await add('primary',primary,'public/cta/fixture.mp3','ru-RU','synthetic CTA fixture, not actual audio');
+ await add('primary',primary,'content/locales/tg/voice-profile.json','tg-TJ','{"fixture":"exclude-foreign-locale"}');
+ await add('primary',primary,'review/fixture/status.json','ru-RU','{"stage":"planned"}');
+ await add('primary',primary,'review/unselected/old.mp4','ru-RU','not actual media');
+ await add('uzbek',alternate,'content/calendar.json','unspecified','{"fixture":"foreign-tree"}');
+ const raw=enc.encode(JSON.stringify({version:1,sourceManifestSha256:'c'.repeat(64),trees:[{id:'primary',sourceRevision:primary},{id:'uzbek',sourceRevision:alternate}],files:rows}));
+ const archiveSha=await hashBytes(raw);await bucket.put('archive/v1/snapshots/'+archiveSha+'/manifest.json',raw);
+ const shared=rows.filter(x=>x.tree==='primary'&&/^hsk-tu-vous\/public\/(?:branding|sfx|cta)\//.test(x.path)).map(x=>({path:x.path.slice('hsk-tu-vous/'.length),bytes:x.bytes,sha256:x.sha256})).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
+ const sharedAssetsManifestSha256=await hashBytes(enc.encode(JSON.stringify(shared)));
+ const config={archiveSha,selection:{tree:'primary',sourceRevision:primary,locales:['ru-RU'],episodeIds:[],sharedAssetsManifestSha256}};
+ const imp=createArchiveImporter({db,bucket,actor,sourceRevision:revision});
+ assert.equal((await imp.begin(config)).selectedPaths,5);
+ const plan=await planArchiveImport({bucket,ownerId,archiveSha,releaseRevision:revision,selection:config.selection});
+ assert.deepEqual(plan.manifest.entries.map(x=>x.path),['content/calendar.json',...shared.map(e=>e.path),'review/fixture/status.json']);
+ await assert.rejects(()=>imp.finish(config),/archive-not-verified/);
+ const first=await imp.verifyBatch(config,{maxObjects:1});assert.equal(first.cursor,1);
+ const recovered=createArchiveImporter({db,bucket,actor,sourceRevision:revision});
+ let done;for(let n=0;n<6;n++){done=await recovered.verifyBatch(config,{maxObjects:1});if(done.state==='verified')break}assert.equal(done.state,'verified');
+ // Operator calls once; the same DO alarm resumes existing verification and seeds.
+ const state=new Map();const ctx={storage:{get:async k=>state.get(k),put:async(k,v)=>{state.set(k,structuredClone(v))},delete:async k=>state.delete(k),setAlarm:async()=>{}}};
+ const env={KANTENT_CURRENT_STAGE:'1',KANTENT_CURRENT_RELEASE_SHA256:revision,KANTENT_CURRENT_IMPORT_SHA256:archiveSha,KANTENT_CURRENT_IMPORT_TREE:'primary',KANTENT_CURRENT_IMPORT_SOURCE_REVISION:primary,KANTENT_CURRENT_IMPORT_LOCALES_JSON:'["ru-RU"]',KANTENT_CURRENT_IMPORT_EPISODE_IDS_JSON:'[]',KANTENT_CURRENT_IMPORT_SHARED_ASSETS_SHA256:sharedAssetsManifestSha256,JOBS:db,ARTIFACTS:bucket};
+ const owner={verifiedOwner:true,ownerId,epoch:1,oauth:{grantId:'fixture-grant',clientId:'fixture-client',resource,expiresMs:expiry,deadlineMs:expiry,scopes:actor.scopes}};
+ const boot=new CurrentBootstrapController(ctx,env);assert.equal((await boot.enqueue(owner)).state,'verified');await boot.tick();assert.equal(await boot.active(),undefined);
+ const finish=await recovered.finish(config);assert.equal(finish.state,'seeded');assert.equal((await boot.enqueue(owner)).state,'current-ready');
+ const store=createCanonicalD1Store({db,bucket,actor,scope:'kantent.manage',sourceRevision:revision});
+ const head=await store.current();assert.equal(head.digest,finish.snapshotDigest);
+ const e=head.manifest.entries.find(e=>e.path==='content/calendar.json');assert.equal(new TextDecoder().decode(await store.readBlob(ownerId,e.sha256,e.bytes)),'{"fixture":"primary"}');
+ assert.equal((await bucket.list({prefix:'canonical/private/v1/'+ownerId+'/blobs/'})).objects.length,0);
+ await assert.rejects(()=>planArchiveImport({bucket,ownerId,archiveSha,releaseRevision:revision,selection:{...config.selection,sourceRevision:alternate}}),/archive-manifest/);
+ await assert.rejects(()=>planArchiveImport({bucket,ownerId,archiveSha,releaseRevision:revision,selection:{...config.selection,sharedAssetsManifestSha256:'0'.repeat(64)}}),/archive-shared-assets-proof/);
+});

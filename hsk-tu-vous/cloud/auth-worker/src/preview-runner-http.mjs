@@ -34,8 +34,9 @@ export async function handlePreviewRunner(request,env,deadline){
  else if(op==='checkpoint'){if(!fields(input,['stage','artifacts'])||typeof input.stage!=='string'||!Array.isArray(input.artifacts)||input.artifacts.length>8)return deny();}
  else return deny();
  if(Date.now()>=deadline)return deny(408);
- const runner=await verifyRunnerServiceProof({db:env.JOBS,key,expectedRunnerId:claims.runnerId,expectedOperation:op,expectedPayload:payload,claims,signature});
+ const verified=await verifyRunnerServiceProof({db:env.JOBS,key,expectedRunnerId:claims.runnerId,expectedOperation:op,expectedPayload:payload,claims,signature});
  if(Date.now()>=deadline)return deny(408);
+ const runner={...verified,serviceExpiresMs:Math.min(verified.serviceExpiresMs,deadline)};
  const store=guardedPreviewStore(env);let result;
  if(op==='claim'||op==='renew')result=await store[op](runner,input.leaseMs);
  else if(op==='put')result=await store.putArtifact(runner,{body,sha256:input.sha256});

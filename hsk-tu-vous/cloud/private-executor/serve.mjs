@@ -1,6 +1,7 @@
 // Private service binding only. Do not route this listener to a public origin.
 // The upstream Durable Object authenticates & fences jobs and persists receipts in D1/R2.
 import http from 'node:http';
+import {Readable} from 'node:stream';
 import fs from 'node:fs/promises';
 import {createReadStream} from 'node:fs';
 import {createHash,randomUUID} from 'node:crypto';
@@ -44,8 +45,8 @@ export async function verifiedOutputs({s,b,variant,result}) {
  return {preview,qa};
 }
 
-export function createPreviewServer({approvedManifestSha,loadBuild=verifyBuild,render,captureOutputs=verifiedOutputs,scratch=tmpdir(),timeoutMs=300000}){
- if(!H(approvedManifestSha)||typeof render!=='function'||!Number.isSafeInteger(timeoutMs)||timeoutMs<1||timeoutMs>600000)throw Error('private_config');
+export function createPreviewServer({approvedManifestSha,loadBuild=verifyBuild,render,captureOutputs=verifiedOutputs,currentHandler,scratch=tmpdir(),timeoutMs=300000}){
+ if((!H(approvedManifestSha)||typeof render!=='function')&&typeof currentHandler!=='function'||!Number.isSafeInteger(timeoutMs)||timeoutMs<1||timeoutMs>600000)throw Error('private_config');
  let buildPromise,state=null,locked=false;
  const build=()=>{if(!buildPromise)buildPromise=Promise.resolve().then(()=>loadBuild());return buildPromise};
  function context(req){
@@ -98,6 +99,13 @@ export function createPreviewServer({approvedManifestSha,loadBuild=verifyBuild,r
  return http.createServer({headersTimeout:10000,requestTimeout:45000},async(req,res)=>{
   try{
    const u=new URL(req.url,'http://runner.internal'),route=u.pathname;
+   if(route.startsWith('/v1/current/')){
+    if(typeof currentHandler!=='function')fail(404,'not_found');
+    const init={method:req.method,headers:req.headers};if(!['GET','HEAD'].includes(req.method)){init.body=Readable.toWeb(req);init.duplex='half'}
+    const out=await currentHandler(new Request(u,init));if(!out)fail(404,'not_found');
+    res.writeHead(out.status,Object.fromEntries(out.headers));if(!out.body){res.end();return}await pipeline(Readable.fromWeb(out.body),res);return;
+   }
+   if(!H(approvedManifestSha)||typeof render!=='function')fail(404,'not_found');
    if(req.method==='GET'&&route==='/healthz'){
     const {sourceRevision,runtimeDigest,assetsManifestSha256}=await build();return json(res,200,{ready:true,sourceRevision,runtimeDigest,assetsManifestSha256});
    }
@@ -132,5 +140,7 @@ export function createPreviewServer({approvedManifestSha,loadBuild=verifyBuild,r
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
  const {renderReference}=await import('./render-reference.mjs');
- createPreviewServer({approvedManifestSha:process.env.KANTENT_REFERENCE_MANIFEST_SHA256,render:renderReference}).listen(8080,'0.0.0.0');
+ const {createCurrentHandler}=await import('./current-service.mjs');
+ const {verifyCurrentRelease}=await import('../private-runner-image/current-release.mjs');
+ createPreviewServer({approvedManifestSha:process.env.KANTENT_REFERENCE_MANIFEST_SHA256,render:renderReference,currentHandler:createCurrentHandler({release:verifyCurrentRelease})}).listen(8080,'0.0.0.0');
 }
