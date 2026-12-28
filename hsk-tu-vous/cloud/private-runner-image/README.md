@@ -44,7 +44,7 @@ and original approved-files SHA-256 values from the protected release record,
 not the downloaded file. In a fresh isolated workspace run:
 
     python3 cloud/private-runner-image/restore-private-build-capsule.py /private/temporary/capsule.tar.gz cloud/private-runner-image/reference-input "$BUNDLE_SHA256" "$APPROVED_FILES_SHA256"
-    docker build --platform linux/amd64 --target historical -f cloud/private-runner-image/Dockerfile .
+    docker build --platform linux/amd64 --target historical --build-arg "KANTENT_BUILD_COMMIT=$(git rev-parse --verify HEAD)" -f cloud/private-runner-image/Dockerfile .
 
 The restored files remain subject to the image's existing fixed source/asset
 allowlist and fingerprint checks. The six owner media files never enter the build.

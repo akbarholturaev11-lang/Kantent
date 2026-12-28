@@ -80,8 +80,12 @@ async function actualRuntime(){
  return {runtimeFiles,dependencyTrees};
 }
 async function actualRelease(){
+ // This file comes from the trusted builder's actual checkout, not MCP data or runtime environment.
+ const gitFile='/opt/kantent/current/git-commit';const st=await fs.lstat(gitFile);
+ assert.ok(st.isFile()&&!st.isSymbolicLink()&&st.size===41,'invalid pinned Git commit');
+ const text=await fs.readFile(gitFile,'utf8');assert.match(text,/^[a-f0-9]{40}\n$/);const releaseCommit=text.trim();
  const sourceFiles=await collectSource();const {runtimeFiles,dependencyTrees}=await actualRuntime();
- return {version:1,kind:"kantent-current",root:ROOT,sourceFiles,runtimeFiles,dependencyTrees,runtime};
+ return {version:1,kind:"kantent-current",releaseCommit,root:ROOT,sourceFiles,runtimeFiles,dependencyTrees,runtime};
 }
 export function verifiedDescriptorDigest(raw,actual){
  assert.ok(Buffer.isBuffer(raw)&&raw.length<=8*1024**2,"invalid image descriptor bytes");
@@ -94,7 +98,7 @@ export async function verifyCurrentRelease(){
  const st=await fs.lstat(RELEASE);assert.ok(st.isFile()&&!st.isSymbolicLink()&&st.size<=8*1024**2,"invalid current release file");
  const raw=await fs.readFile(RELEASE),actual=await actualRelease();
  const sourceRevision=verifiedDescriptorDigest(raw,actual);
- return {sourceRevision,root:ROOT,runtime:{
+ return {sourceRevision,releaseCommit:actual.releaseCommit,root:ROOT,runtime:{
   HSK_AI_WHISPER_BIN:runtime.whisperBin,HSK_AI_WHISPER_MODEL:runtime.whisperModel,HSK_REMOTION_BROWSER_EXECUTABLE:runtime.chromium
  }};
 }

@@ -74,6 +74,9 @@ ENTRYPOINT ["node","/app/hsk-tu-vous/cloud/private-runner-image/smoke.mjs","--re
 
 FROM smoke AS private-runtime
 USER root
+ARG KANTENT_BUILD_COMMIT
+RUN test "${#KANTENT_BUILD_COMMIT}" = 40 && case "$KANTENT_BUILD_COMMIT" in *[!0-9a-f]*) exit 1;; esac \
+ && mkdir -p /opt/kantent/current && printf '%s\n' "$KANTENT_BUILD_COMMIT" >/opt/kantent/current/git-commit && chmod 0444 /opt/kantent/current/git-commit
 RUN rm content/publication-destinations.json cloud/private-runner-image/synthetic-publication-destinations.json
 COPY cloud/private-executor/ ./cloud/private-executor/
 RUN test -f cloud/private-executor/serve.mjs && node --check cloud/private-executor/serve.mjs

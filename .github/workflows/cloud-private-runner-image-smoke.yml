@@ -95,15 +95,15 @@ jobs:
           test -f hsk-tu-vous/cloud/private-executor/serve.mjs
           test -f hsk-tu-vous/cloud/private-executor/current-service.mjs
           test -f hsk-tu-vous/cloud/private-executor/render-reference.mjs
-          docker build --platform linux/amd64 --target private-runtime --progress plain \
+          docker build --platform linux/amd64 --target private-runtime --progress plain --build-arg "KANTENT_BUILD_COMMIT=$(git rev-parse --verify HEAD)" \
             -t kantent-integrated-source:ci -f hsk-tu-vous/cloud/private-runner-image/Dockerfile hsk-tu-vous
-          docker run --rm --network none --entrypoint node kantent-integrated-source:ci --input-type=module -e '
+          docker run --rm --network none -e "EXPECTED_GIT_COMMIT=$(git rev-parse --verify HEAD)" --entrypoint node kantent-integrated-source:ci --input-type=module -e '
             import {verifyCurrentRelease} from "./cloud/private-runner-image/current-release.mjs";
             import {createPreviewServer} from "./cloud/private-executor/serve.mjs";
             import {createCurrentHandler} from "./cloud/private-executor/current-service.mjs";
             import {renderReference} from "./cloud/private-executor/render-reference.mjs";
             const proof=await verifyCurrentRelease();
-            if(!/^[a-f0-9]{64}$/.test(proof.sourceRevision) || [createPreviewServer,createCurrentHandler,renderReference].some(fn=>typeof fn!=="function")) process.exit(1);
+            if(proof.releaseCommit!==process.env.EXPECTED_GIT_COMMIT || !/^[a-f0-9]{64}$/.test(proof.sourceRevision) || [createPreviewServer,createCurrentHandler,renderReference].some(fn=>typeof fn!=="function")) process.exit(1);
             console.log(JSON.stringify({actualCurrentReleaseSha256:proof.sourceRevision,supervisorImported:true,currentHandlerImported:true,referenceDriverImported:true,privateMedia:false,sourceOnly:true}));'
           docker image inspect kantent-integrated-source:ci --format 'sourceImageBytes={{.Size}}'
           echo 'Actual integrated public source image and release descriptor verified. No historical private reference context, registry push, provider, job run or Cloudflare deployment.'
