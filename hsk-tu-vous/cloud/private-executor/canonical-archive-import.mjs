@@ -3,6 +3,7 @@ import {verifyStream} from './verified-stream.mjs';
 // Select one exact tree/revision; never flatten alternate branch paths or copy
 // archive bytes into duplicate R2 objects. Membership proves verified archive.
 import {dataPath,hashBytes,verifiedSnapshotWeb} from './canonical-snapshot-contract.mjs';
+import {standalonePath} from './standalone-project-contract.mjs';
 import {createCanonicalD1Store} from './canonical-d1-store.mjs';
 const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true});
 const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),G=x=>typeof x==='string'&&/^[a-f0-9]{40}$/.test(x);
@@ -19,7 +20,9 @@ async function exactObject(bucket,key,digest,bytes){
  const b=new Uint8Array(await o.arrayBuffer());if(await hashBytes(b)!==digest)fail('archive-object-integrity');return b;
 }
 function selectedRecord(r,selection){
- const parts=r.path.split('/');if(parts[0]!=='hsk-tu-vous')return null;
+ const parts=r.path.split('/');
+ if(parts[0]==='videos')return selection.workingSet==='active-archive'&&r.tree==='primary'&&r.sourceRevision===selection.sourceRevision&&standalonePath(r.path)&&(r.locale==='unspecified'||selection.locales.includes(r.locale))?r.path:null;
+ if(parts[0]!=='hsk-tu-vous')return null;
  const p=parts.slice(1).join('/');
  const shared=/^public\/(?:branding|cta|sfx)\//.test(p);
  if(!dataPath(p)){if(shared&&!p.endsWith('/.gitkeep'))fail('archive-shared-asset-path');return null;} // original archive remains untouched

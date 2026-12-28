@@ -1,3 +1,4 @@
+import {STANDALONE_PROJECTS} from '../../private-executor/standalone-project-contract.mjs';
 import {z} from 'zod';
 import {verifiedLifecycleOwner} from './lifecycle-integration.mjs';
 import {bootstrapEnabled} from '../../private-executor/current-bootstrap.mjs';
@@ -16,6 +17,7 @@ export function registerCurrentCanonicalTools(mcp,env,ctx,deadline){
  if(bootstrapEnabled(env)&&ctx.auth.scope.includes('kantent.manage'))mcp.registerTool('current.bootstrap',{description:'Start or resume the operator-pinned verified private owner snapshot bootstrap. One authorized task, automatic bounded batches, no container start or caller paths.',inputSchema:z.strictObject({})},invoke('kantent.manage',owner=>stub().bootstrapCurrent(owner)));
  if(ctx.auth.scope.includes('kantent.manage')){
   mcp.registerTool('current.preview',{description:'Queue an actual current-source private Remotion draft preview from exact approved imported voice/cues and snapshot. Never approves, publishes, or substitutes missing source media.',inputSchema:z.strictObject({id:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(120),language:z.enum(['ru','tg','uz']),expectedSourceDigest:z.string().regex(/^[a-f0-9]{64}$/)})},invoke('kantent.manage',(owner,args)=>stub().enqueueCurrentPreview(owner,args)));
+  mcp.registerTool('current.hyperframes.preview',{description:'Render one original owner-restored standalone HyperFrames project using its exact locked engine, authored media and original quality. Private preview + QA only; no publish, external media or provider calls.',inputSchema:z.strictObject({project:z.enum(STANDALONE_PROJECTS),expectedSourceDigest:z.string().regex(/^[a-f0-9]{64}$/)})},invoke('kantent.manage',(owner,args)=>stub().enqueueCurrentStandalone(owner,args)));
   mcp.registerTool('current.preview.part',{description:'Retrieve one verified owner-private binary preview/QA part from the exact committed preview receipt. Reassemble by receipt index/hash; not a public URL or approval.',inputSchema:z.strictObject({digest:z.string().regex(/^[a-f0-9]{64}$/),role:z.enum(['preview','qa']),index:z.number().int().min(0).max(128)})},async args=>{try{
    const owner=await verifiedLifecycleOwner(env,ctx,deadline,'kantent.manage'),out=await stub().currentPreviewPart(owner,args.digest,args.role,args.index);
    await verifiedLifecycleOwner(env,ctx,deadline,'kantent.manage');if(!out||!(out.bytes instanceof Uint8Array)||out.bytes.length!==out.part?.bytes||out.bytes.length>1024*1024)throw Error('part_denied');

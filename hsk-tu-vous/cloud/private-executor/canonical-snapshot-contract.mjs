@@ -1,3 +1,4 @@
+import {standalonePath} from './standalone-project-contract.mjs';
 import {isPinnedCurrentSourceFile} from '../../scripts/current-static-source.mjs';
 // Environment-independent private snapshot contract shared by Worker and Node runner.
 const HASH=/^[a-f0-9]{64}$/;
@@ -10,7 +11,7 @@ const MAX_BYTES=512*1024*1024;
 // Metadata references, not one Worker allocation. Blob transfer remains streamed.
 const MAX_CATALOG_BYTES=8*1024*1024*1024;
 export const ctaCachePath=x=>typeof x==='string'&&/^\.cta-voice-cache\/[a-f0-9]{64}\/(?:voice\.wav|words\.json|captions\.vtt|receipt\.json)$/.test(x);
-export const dataPath=x=>ctaCachePath(x)||typeof x==='string'&&x.length<=450&&!isPinnedCurrentSourceFile(x)&&/^(?:content|review|public\/(?:generated|lesson-art|promo-art|promo-captures|cta|branding|sfx))\//.test(x)&&
+export const dataPath=x=>standalonePath(x)||ctaCachePath(x)||typeof x==='string'&&x.length<=450&&!isPinnedCurrentSourceFile(x)&&/^(?:content|review|public\/(?:generated|lesson-art|promo-art|promo-captures|cta|branding|sfx))\//.test(x)&&
   x.split('/').every(p=>/^[a-zA-Z0-9._-]+$/.test(p)&&p!=='.'&&p!=='..'&&!/^\.(?:git|env)(?:\.|$)/i.test(p))&&
   /\.(?:json|jsonl|txt|md|srt|vtt|mp3|wav|aac|m4a|mp4|png|jpe?g|webp|gif|svg|webm|ico|woff2?|ttf|otf)$/i.test(x);
 
