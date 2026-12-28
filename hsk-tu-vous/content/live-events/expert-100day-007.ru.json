@@ -151,8 +151,22 @@
               "label": "Письмо"
             }
           ],
-          "count": 3
+          "count": 1
         },
+        "steps": [
+          {
+            "cue": "чтение",
+            "set": {
+              "count": 2
+            }
+          },
+          {
+            "cue": "письмо",
+            "set": {
+              "count": 3
+            }
+          }
+        ],
         "cast": {
           "id": "crane",
           "mood": "talk"

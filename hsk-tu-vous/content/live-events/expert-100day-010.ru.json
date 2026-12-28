@@ -120,6 +120,14 @@
           "id": "crane",
           "mood": "talk"
         },
+        "steps": [
+          {
+            "cue": "хочу",
+            "set": {
+              "state": "correct"
+            }
+          }
+        ],
         "sfx": "chime"
       },
       {
@@ -182,6 +190,14 @@
           "id": "panda",
           "mood": "talk"
         },
+        "steps": [
+          {
+            "cue": "Zhège",
+            "set": {
+              "state": "correct"
+            }
+          }
+        ],
         "sfx": "pop"
       },
       {

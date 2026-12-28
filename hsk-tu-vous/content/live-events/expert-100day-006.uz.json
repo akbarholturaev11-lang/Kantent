@@ -196,6 +196,14 @@
           "state": "ringing",
           "label": "Jonli fikr"
         },
+        "steps": [
+          {
+            "cue": "suhbatlash",
+            "set": {
+              "state": "ok"
+            }
+          }
+        ],
         "cast": {
           "id": "crane",
           "mood": "celebrate"

@@ -329,4 +329,11 @@ test("Mandarin homorganic u+wu hiatus (服务 fúwù -> Fu/服) aligns without a
   assert.equal(jhm.reduce((s, m) => s + (m.to - m.from), 0), 3);
   const dn = selectExactBlocks([{ text: "电" }, { text: "脑" }], [{ text: "дэннау", tokens: ["дэннау"], startMs: 6500, endMs: 7400 }], tg2);
   assert.equal(dn.reduce((s, m) => s + (m.to - m.from), 0), 2);
+  // Real 2026-12-28 RU Expert take: unstressed -ие/-ии and akan'ye "а" -> "о".
+  const { timedNearMiss } = await import("./gemini-word-recovery.mjs");
+  const ru2 = createSpokenMatcher({ locale: "ru-RU" });
+  assert.equal(ru2("выполнение", "выполнении"), true);
+  assert.equal(ru2("выполнение", "выполнять"), false);
+  assert.equal(timedNearMiss("а", "о"), "letter");
+  assert.equal(timedNearMiss("а", "и"), null);
 });

@@ -335,6 +335,8 @@ export function timedNearMiss(wanted, heard) {
   const a = plainWord(wanted), b = plainWord(heard);
   if (!a || !b) return null;
   if (scriptOf(a) !== scriptOf(b)) return "translation";
+  // Russian unstressed akan'ye on 1-letter conjunction "а" heard as "о" in a bounded gap.
+  if (a === "а" && b === "о") return "letter";
   if (a.length >= 3 && editDistance(a, b) <= 1) return "letter";
   // Real Whisper uz-UZ passes (2026-12-08) shift unstressed Uzbek vowels
   // ("javobiga" → "javobege", "so‘ziga" → "sözüge") while keeping all consonants.

@@ -131,8 +131,28 @@
               "label": "Скажи сам"
             }
           ],
-          "count": 3
+          "count": 1
         },
+        "steps": [
+          {
+            "cue": "прочитай",
+            "set": {
+              "count": 1
+            }
+          },
+          {
+            "cue": "послушай",
+            "set": {
+              "count": 2
+            }
+          },
+          {
+            "cue": "произнеси",
+            "set": {
+              "count": 3
+            }
+          }
+        ],
         "cast": {
           "id": "crane",
           "mood": "talk"
@@ -209,6 +229,14 @@
           "state": "ok",
           "label": "Настоящий рост ✓"
         },
+        "steps": [
+          {
+            "cue": "хорошо",
+            "set": {
+              "label": "Тренируй трудное ✓"
+            }
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "celebrate"

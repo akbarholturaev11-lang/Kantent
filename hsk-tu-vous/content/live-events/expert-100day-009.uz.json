@@ -131,8 +131,28 @@
               "label": "O‘zing ayt"
             }
           ],
-          "count": 3
+          "count": 1
         },
+        "steps": [
+          {
+            "cue": "o‘qi",
+            "set": {
+              "count": 1
+            }
+          },
+          {
+            "cue": "eshit",
+            "set": {
+              "count": 2
+            }
+          },
+          {
+            "cue": "keyin",
+            "set": {
+              "count": 3
+            }
+          }
+        ],
         "cast": {
           "id": "crane",
           "mood": "talk"

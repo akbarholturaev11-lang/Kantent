@@ -74,6 +74,14 @@
           "from": "Noldan",
           "to": "HSK 3"
         },
+        "steps": [
+          {
+            "cue": "noldan",
+            "set": {
+              "to": "HSK 4"
+            }
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "talk"
@@ -151,8 +159,22 @@
               "label": "Yozuv"
             }
           ],
-          "count": 3
+          "count": 1
         },
+        "steps": [
+          {
+            "cue": "o‘qish",
+            "set": {
+              "count": 2
+            }
+          },
+          {
+            "cue": "yozuvdan",
+            "set": {
+              "count": 3
+            }
+          }
+        ],
         "cast": {
           "id": "crane",
           "mood": "talk"

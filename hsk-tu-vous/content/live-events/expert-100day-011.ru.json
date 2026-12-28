@@ -117,6 +117,14 @@
           },
           "linked": false
         },
+        "steps": [
+          {
+            "cue": "подсказки",
+            "set": {
+              "linked": false
+            }
+          }
+        ],
         "cast": {
           "id": "crane",
           "mood": "talk"
@@ -126,7 +134,7 @@
     ],
     "takeaway": [
       {
-        "cue": "сначала ответь",
+        "cue": "Поэтому",
         "mood": "blue",
         "headline": "Сначала ответь сам — потом проверь!",
         "highlight": "!",
@@ -148,8 +156,22 @@
               "label": "Повтор"
             }
           ],
-          "count": 3
+          "count": 1
         },
+        "steps": [
+          {
+            "cue": "сначала",
+            "set": {
+              "count": 2
+            }
+          },
+          {
+            "cue": "проверь",
+            "set": {
+              "count": 3
+            }
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "talk"
@@ -169,6 +191,20 @@
           "state": "ok",
           "label": "Повтор ошибки"
         },
+        "steps": [
+          {
+            "cue": "позже",
+            "set": {
+              "label": "Активная проверка"
+            }
+          },
+          {
+            "cue": "упражнения",
+            "set": {
+              "state": "ok"
+            }
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "proud"

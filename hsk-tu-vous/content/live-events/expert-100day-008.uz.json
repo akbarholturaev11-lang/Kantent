@@ -174,8 +174,16 @@
             "icon": "work",
             "label": "Yig‘ilish"
           },
-          "linked": true
+          "linked": false
         },
+        "steps": [
+          {
+            "cue": "ikkinchisida",
+            "set": {
+              "linked": true
+            }
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "talk"
@@ -208,6 +216,14 @@
           "char": "会",
           "written": 1
         },
+        "steps": [
+          {
+            "cue": "tekshirishda",
+            "set": {
+              "written": 2
+            }
+          }
+        ],
         "sfx": "swish"
       },
       {

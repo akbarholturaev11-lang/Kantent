@@ -90,8 +90,22 @@
               "label": "Ошибки"
             }
           ],
-          "count": 3
+          "count": 1
         },
+        "steps": [
+          {
+            "cue": "уроки",
+            "set": {
+              "count": 2
+            }
+          },
+          {
+            "cue": "практика",
+            "set": {
+              "count": 3
+            }
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "talk"
@@ -149,6 +163,14 @@
           "kind": "compare",
           "label": "Сравни условия"
         },
+        "steps": [
+          {
+            "cue": "помощь",
+            "set": {
+              "label": "Сравни платные варианты"
+            }
+          }
+        ],
         "cast": {
           "id": "crane",
           "mood": "talk"

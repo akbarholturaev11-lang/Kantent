@@ -295,6 +295,11 @@ export function createSpokenMatcher({ locale, readings = new Map() }) {
     if ((locale === "ru-RU" || locale === "tg-TJ") &&
         CYRILLIC_BRAND_LATIN[foldLocaleToken(expected, locale)] === heard.toLocaleLowerCase("und")) return true;
     if (locale === "ru-RU" && /^\d{1,4}$/u.test(heard) && RU_DIGIT_WORDS[Number(heard)]?.includes(foldLocaleToken(expected, locale))) return true;
+    // Russian unstressed neuter noun -ие heard as -ии (e.g. выполнение -> выполнении).
+    if (locale === "ru-RU") {
+      const ruExp = foldLocaleToken(expected, "ru-RU"), ruHeard = foldLocaleToken(heard, "ru-RU");
+      if (ruExp.length >= 6 && ruExp.endsWith("ие") && ruHeard === ruExp.slice(0, -1) + "и") return true;
+    }
     // Real OpenRouter TG run 2026-11-23: "баъд" written "бад", "бигӯӣ" written
     // "бигӯй" — the same spoken word (ъ is only a glottal mark, final ӣ/й is a
     // spelling variant). Tajik only, same position, whole word.

@@ -90,8 +90,22 @@
               "label": "Tekshiruv"
             }
           ],
-          "count": 3
+          "count": 1
         },
+        "steps": [
+          {
+            "cue": "darslar",
+            "set": {
+              "count": 2
+            }
+          },
+          {
+            "cue": "mashq",
+            "set": {
+              "count": 3
+            }
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "talk"
@@ -129,6 +143,14 @@
           "state": "ok",
           "label": "Ochiq start"
         },
+        "steps": [
+          {
+            "cue": "ochiq",
+            "set": {
+              "label": "Darslik + audio"
+            }
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "proud"
@@ -149,6 +171,14 @@
           "kind": "compare",
           "label": "Variantlarni solishtir"
         },
+        "steps": [
+          {
+            "cue": "ustoz",
+            "set": {
+              "label": "Pullik variantlarni solishtir"
+            }
+          }
+        ],
         "cast": {
           "id": "crane",
           "mood": "talk"

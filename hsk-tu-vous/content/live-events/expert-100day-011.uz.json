@@ -126,7 +126,7 @@
     ],
     "takeaway": [
       {
-        "cue": "avval javobni",
+        "cue": "Shuning uchun",
         "mood": "blue",
         "headline": "Avval o‘zing top, keyin tekshir!",
         "highlight": "!",
@@ -148,8 +148,22 @@
               "label": "Qaytish"
             }
           ],
-          "count": 3
+          "count": 1
         },
+        "steps": [
+          {
+            "cue": "avval",
+            "set": {
+              "count": 2
+            }
+          },
+          {
+            "cue": "tekshir",
+            "set": {
+              "count": 3
+            }
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "talk"
@@ -189,6 +203,17 @@
             "练习"
           ]
         },
+        "steps": [
+          {
+            "cue": "tomosha",
+            "set": {
+              "tiles": [
+                "HSK AI",
+                "Sinov ✓"
+              ]
+            }
+          }
+        ],
         "cast": {
           "id": "panda",
           "mood": "celebrate"
