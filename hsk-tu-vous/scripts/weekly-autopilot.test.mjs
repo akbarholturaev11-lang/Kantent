@@ -166,7 +166,7 @@ test("active shared weekly lesson uses one MP4 and two exact approval targets; n
 test("weekPlan reports Expert policy and readiness without authorizing publication",()=>{
  const plan=weekPlan({weekStart:"2026-12-07",now:new Date("2026-12-07T00:00:00Z")});
  assert.equal(plan.independentLanguages,true);
- assert.equal(plan.stt.tg,"gemini");
+ assert.ok(["whisper","gemini"].includes(plan.stt.tg));
  assert.ok(["whisper","gemini"].includes(plan.stt.ru));
  const mon=plan.days[0].items[0];
  assert.equal(mon.id,"duibuqi-meiguanxi-cafe-20261207");

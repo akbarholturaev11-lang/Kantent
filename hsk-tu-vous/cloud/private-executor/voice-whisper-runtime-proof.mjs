@@ -13,7 +13,7 @@ function silence(){const pcm=Buffer.alloc(32000),b=Buffer.alloc(44+pcm.length);b
 export function createPrivateWhisperRuntimeVerifier({release,workspace,deadlineMs}){
  const promises=new Map();
  return async({locale,releaseDigest})=>{
-  if(!['ru-RU','uz-UZ'].includes(locale)||releaseDigest!==release.sourceRevision||!H(releaseDigest)||Date.now()+1000>=deadlineMs)fail('whisper-runtime-binding');
+  if(!['ru-RU','uz-UZ','tg-TJ'].includes(locale)||releaseDigest!==release.sourceRevision||!H(releaseDigest)||Date.now()+1000>=deadlineMs)fail('whisper-runtime-binding');
   if(!promises.has(locale))promises.set(locale,(async()=>{
    const bin=release.runtime?.HSK_AI_WHISPER_BIN,model=release.runtime?.HSK_AI_WHISPER_MODEL;
    if(typeof bin!=='string'||typeof model!=='string')fail('whisper-runtime-missing');
@@ -24,7 +24,7 @@ export function createPrivateWhisperRuntimeVerifier({release,workspace,deadlineM
    try{
     await fs.writeFile(wav,silence(),{flag:'wx',mode:0o600});
     await new Promise((resolve,reject)=>{
-     const child=spawn(bin,['-ng','-m',model,'-f',wav,'-l',locale==='ru-RU'?'ru':'uz','-ml','1','-sow','-ojf','-of',prefix],{cwd:dir,env:{PATH:'/usr/local/bin:/usr/bin:/bin',HOME:dir,TMPDIR:dir,LANG:'C.UTF-8'},stdio:['ignore','ignore','ignore']});
+     const child=spawn(bin,['-ng','-m',model,'-f',wav,'-l',locale==='ru-RU'?'ru':locale==='uz-UZ'?'uz':'tg','-ml','1','-sow','-ojf','-of',prefix],{cwd:dir,env:{PATH:'/usr/local/bin:/usr/bin:/bin',HOME:dir,TMPDIR:dir,LANG:'C.UTF-8'},stdio:['ignore','ignore','ignore']});
      const timer=setTimeout(()=>child.kill('SIGKILL'),Math.max(1,Math.min(120000,deadlineMs-Date.now())));
      child.once('error',e=>{clearTimeout(timer);reject(e)});child.once('close',code=>{clearTimeout(timer);code===0?resolve():reject(Error('whisper-runtime-model-load'))});
     });

@@ -67,10 +67,10 @@ export function createCurrentVoiceWorkerProvider(env,{fetcher=fetch,readFetcher=
     if(!['openrouter','gemini-direct'].includes(transport)||transport==='gemini-direct'&&locale!=='tg-TJ')return held;const receipt=await routeReceipt(env,transport,readFetcher);if(!receipt)return held;
     if(profile.locale!==locale||!['approved','pending-owner-approval'].includes(profile.status)||profile.modelDecisionRequired===true||
      profile.status==='pending-owner-approval'&&profile.sampleEpisodeId!==scope.id||!routeFor(receipt,transport+'-tts-v1',model,locale))return held;
-    // A Tajik fresh take must ALSO have an actual zero-cost STT route and
-    // canonical parent/derived-clip proof implementation, never buy a TTS
-    // whose required remote word timestamps cannot be obtained.
-    if(locale==='tg-TJ'&&!routeFor(receipt,transport+'-stt-v1',transport==='gemini-direct'?'gemini-3.5-transcribe':'google/gemini-3.5-transcribe',locale))return held;
+    // A Tajik fresh take either uses local Whisper DTW alignment (when explicitly
+    // enabled on the verified Linux runner via KANTENT_TG_LOCAL_WHISPER=1) or
+    // must have an approved STT route receipt before purchasing TTS.
+    if(locale==='tg-TJ'&&env.KANTENT_TG_LOCAL_WHISPER!=='1'&&!routeFor(receipt,transport+'-stt-v1',transport==='gemini-direct'?'gemini-3.5-transcribe':'google/gemini-3.5-transcribe',locale))return held;
     const cacheProof=await currentVoiceCacheProof({env,task,snapshot,store});
     return{enabled:true,transport,cacheProof,scope,profile:{digest:canonicalVoiceProfileDigest(profile,transport),...(transport==='gemini-direct'?{styleSha256:await hash(profile.spokenStyle??'')}: {}),status:profile.status,sampleEpisodeId:profile.sampleEpisodeId??null,locale,model,voice:profile.voiceName,speed:locale==='uz-UZ'&&profile.ttsModel.startsWith('fish-audio/')?1.12:1},accountDigest:receipt.accountDigest,routeReceiptSha256:receipt.receiptSha256};
    }catch{return held}
@@ -94,7 +94,7 @@ export function createCurrentVoiceWorkerProvider(env,{fetcher=fetch,readFetcher=
     const chunk=p.chunks?.find(c=>c.textSha256===request.textSha256);
     if(!chunk||!p.allowedTtsTextHashes?.includes(request.textSha256)||request.voice!==v.profile.voice||request.speed!==v.profile.speed||request.model!==v.profile.model||request.styleSha256!==v.profile.styleSha256)fail('voice-step-canonical-chunk');
     const w=pending.whisperProof;
-    const localWhisperVerified=['ru-RU','uz-UZ'].includes(take.locale)?w?.verified===true&&w.actualModelLoadVerified===true&&w.locale===take.locale&&w.releaseDigest===snapshot.manifest.sourceRevision&&H(w.binSha256)&&H(w.modelSha256):false;
+    const localWhisperVerified=['ru-RU','uz-UZ','tg-TJ'].includes(take.locale)?w?.verified===true&&w.actualModelLoadVerified===true&&w.locale===take.locale&&w.releaseDigest===snapshot.manifest.sourceRevision&&H(w.binSha256)&&H(w.modelSha256):false;
     stage={voice:request.voice,textSha256:request.textSha256,speed:request.speed,canonicalChunkDigest:await hash(chunk),firstTakeOrVerifiedResume:true,localWhisperVerified};
    }else{
     // Pinned private canonical runner must independently hash actual saved

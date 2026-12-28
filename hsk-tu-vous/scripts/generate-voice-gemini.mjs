@@ -876,7 +876,9 @@ async function generateTtsWav(config, rawText) {
     backup: () => synthesizeWithOpenRouter(config, text),
     onFallback: (event) => {
       config.ttsTransport = "openrouter";
-      config.transcriptionTransport = "openrouter";
+      if (config.transcriptionTransport !== "whisper") {
+        config.transcriptionTransport = "openrouter";
+      }
       config.fallbackEvents.push(event);
       console.warn("VOICE_TRANSPORT_FALLBACK " + JSON.stringify(event));
     },
