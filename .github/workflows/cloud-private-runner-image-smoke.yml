@@ -62,6 +62,7 @@ jobs:
             /hsk-tu-vous/.agents/skills/**/*.json
             /hsk-tu-vous/.agents/skills/**/*.svg
             /hsk-tu-vous/cloud/private-runner-image/
+            /hsk-tu-vous/cloud/private-executor/**/*.mjs
       - name: Validate fixed image configuration
         run: |
           set -euo pipefail
@@ -83,3 +84,26 @@ jobs:
           docker run --rm --network none kantent-public-synthetic:ci
           docker image inspect kantent-public-synthetic:ci --format 'imageBytes={{.Size}}'
           echo 'Public source-only smoke, not private deployment, actual media acceptance or cost approval.'
+      - name: Build integrated private-runtime source image and verify actual release descriptor (synthetic only)
+        env:
+          DOCKER_BUILDKIT: '1'
+        run: |
+          set -euo pipefail
+          test ! -e hsk-tu-vous/cloud/private-runner-image/reference-input
+          test ! -e hsk-tu-vous/content/publication-destinations.json
+          test ! -e hsk-tu-vous/public/generated
+          test -f hsk-tu-vous/cloud/private-executor/serve.mjs
+          test -f hsk-tu-vous/cloud/private-executor/current-service.mjs
+          test -f hsk-tu-vous/cloud/private-executor/render-reference.mjs
+          docker build --platform linux/amd64 --target private-runtime --progress plain \
+            -t kantent-integrated-source:ci -f hsk-tu-vous/cloud/private-runner-image/Dockerfile hsk-tu-vous
+          docker run --rm --network none --entrypoint node kantent-integrated-source:ci --input-type=module -e '
+            import {verifyCurrentRelease} from "./cloud/private-runner-image/current-release.mjs";
+            import {createPreviewServer} from "./cloud/private-executor/serve.mjs";
+            import {createCurrentHandler} from "./cloud/private-executor/current-service.mjs";
+            import {renderReference} from "./cloud/private-executor/render-reference.mjs";
+            const proof=await verifyCurrentRelease();
+            if(!/^[a-f0-9]{64}$/.test(proof.sourceRevision) || [createPreviewServer,createCurrentHandler,renderReference].some(fn=>typeof fn!=="function")) process.exit(1);
+            console.log(JSON.stringify({actualCurrentReleaseSha256:proof.sourceRevision,supervisorImported:true,currentHandlerImported:true,referenceDriverImported:true,privateMedia:false,sourceOnly:true}));'
+          docker image inspect kantent-integrated-source:ci --format 'sourceImageBytes={{.Size}}'
+          echo 'Actual integrated public source image and release descriptor verified. No historical private reference context, registry push, provider, job run or Cloudflare deployment.'
