@@ -49,6 +49,8 @@ test('verified transport, strict scope and canonical schema; never accept reques
   assert.equal((await dispatchLifecycle(input(name),{actor:{ownerId:'owner-a',scopes:['kantent.planning.read']},adapters})).reason,'owner-transport-required');
   assert.equal((await dispatchLifecycle(input(name,{ownerId:'other'}),{actor:owner('kantent.planning.read'),adapters})).reason,'invalid-request');
   assert.equal((await dispatchLifecycle(input(name,{apiKey:'do-not-log'}),{actor:owner('kantent.planning.read'),adapters})).reason,'invalid-payload');
+  assert.equal((await dispatchLifecycle(input(name,{nested:{user_id:'private'}}),{actor:owner('kantent.planning.read'),adapters})).reason,'invalid-payload');
+  assert.equal((await dispatchLifecycle(input('Bearer '+ 'x'.repeat(120)),{actor:owner('kantent.planning.read'),adapters})).capability,null);
   assert.equal((await dispatchLifecycle(input('ai_control',{source:'media',command:'run this'}),{actor:owner('kantent.recovery.write')})).reason,'owner-command-required');
   assert.equal((await dispatchLifecycle(input(name),{actor:owner('kantent.planning.read'),adapters:{[name]:{...goodRead,validate:async()=>false}}})).reason,'canonical-input-rejected');
 });
@@ -59,6 +61,8 @@ test('read adapter needs actual proof and safe projection; never emits rejected 
   assert.deepEqual(ok.result,{count:2});
   const bad=await dispatchLifecycle(input(name),{actor,adapters:{[name]:{...goodRead,project:async()=>({accessToken:'sensitive',count:1})}}});
   assert.equal(bad.state,'blocked');assert.ok(!JSON.stringify(bad).includes('sensitive'));
+  const disguised=await dispatchLifecycle(input(name),{actor,adapters:{[name]:{...goodRead,project:async()=>({description:'Bearer '+'x'.repeat(40)})}}});
+  assert.equal(disguised.state,'blocked');assert.ok(!JSON.stringify(disguised).includes('Bearer'));
 });
 test('write is durable-only, exact digest/owner proof, idempotent receipt and no fallback paid/provider execution',async()=>{
   const name='generate_voice',actor=owner('kantent.voice.write'),payload={episodeId:'lesson-a',locale:'uz'};
