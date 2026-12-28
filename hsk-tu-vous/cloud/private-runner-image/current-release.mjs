@@ -1,3 +1,4 @@
+import {CURRENT_STATIC_SOURCE_FILES} from '../../scripts/current-static-source.mjs';
 // Fixed private-image build and runtime verification only. No network or user state.
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -12,11 +13,7 @@ const runtime=Object.freeze({
  whisperBin:"/opt/kantent/whisper/whisper-cli",whisperModel:"/opt/kantent/whisper/ggml-large-v3-turbo-q5_0.bin",
  hyperframes:{"0.8.107":"/opt/kantent/hyperframes/0.8.107/node_modules/hyperframes/bin/hyperframes.mjs","0.8.148":"/opt/kantent/hyperframes/0.8.148/node_modules/hyperframes/bin/hyperframes.mjs"}
 });
-const fixedCurrentContent=[
- "languages.json","skill-catalog.json","visual-system.json","semantic-visual-system.json","semantic-shot-intents.json",
- "creative-formats.json","characters/hsk-ai-characters.json","live-event-scenes.json","meaning-visuals.json",
- "visual-variety.json","sound-design.json","sound-library.json"
-].sort();
+const fixedCurrentContent=CURRENT_STATIC_SOURCE_FILES.map(p=>p.slice('content/'.length)).sort();
 const fixedRootFiles=["package.json","package-lock.json","remotion.config.ts","tsconfig.json"];
 const sourceDirs=["scripts","src",".agents/skills","content","cloud/private-executor","cloud/private-runner-image"];
 const dependencyRoots=[ROOT+"/node_modules","/opt/kantent/hyperframes/0.8.107/node_modules","/opt/kantent/hyperframes/0.8.148/node_modules","/usr/share/fonts/opentype/noto"];
