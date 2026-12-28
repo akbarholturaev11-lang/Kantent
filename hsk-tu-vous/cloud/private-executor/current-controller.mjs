@@ -3,8 +3,9 @@
 import {CAPABILITIES,lifecycleDigest} from '../../scripts/cloud-lifecycle-registry.mjs';
 import {createCanonicalD1Store} from './canonical-d1-store.mjs';
 import {hashBytes} from './canonical-snapshot-contract.mjs';
+import {MEDIA_READS,readArtifacts} from './canonical-media-contract.mjs';
 const H=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
-const reads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment']);
+const reads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment',...MEDIA_READS]);
 const writes=new Set(['update_production_plan','register_cta_experiment']);
 export const currentNames=[...reads,...writes];
 export const currentInventory=()=>CAPABILITIES.filter(x=>x.canonical).map(x=>({name:x.name,effect:x.effect,stage:x.stage,state:reads.has(x.name)||writes.has(x.name)?'requires-private-current-snapshot':'blocked'}));
@@ -17,6 +18,12 @@ const hdr=x=>({'X-Job-Digest':x.job.digest,'X-Epoch':String(x.job.epoch),'X-Fenc
 function same(r,x){return r.jobDigest===x.job.digest&&r.epoch===x.job.epoch&&r.fence===x.fence}
 async function json(r,max=16*1024*1024){const n=Number(r.headers.get('content-length'));if(Number.isFinite(n)&&n>max)throw Error('large_response');const reader=r.body?.getReader();if(!reader)throw Error('empty_response');let bytes=0;const chunks=[];for(;;){const p=await reader.read();if(p.done)break;bytes+=p.value.length;if(bytes>max){await reader.cancel();throw Error('large_response')}chunks.push(p.value)}
  const buf=new Uint8Array(bytes);let i=0;for(const p of chunks){buf.set(p,i);i+=p.length}return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(buf))}
+async function readQaOutput(response,e){
+ if(!response.ok||response.headers.get('x-artifact-sha256')!==e.sha256||Number(response.headers.get('content-length'))!==e.bytes||e.bytes>4*1024*1024)throw Error('private_qa_output');
+ const out=new Uint8Array(e.bytes),r=response.body?.getReader();if(!r)throw Error('empty_qa_output');let i=0;
+ try{for(;;){const p=await r.read();if(p.done)break;if(i+p.value.byteLength>out.length)throw Error('large_qa_output');out.set(p.value,i);i+=p.value.byteLength;}if(i!==out.length||await hashBytes(out)!==e.sha256)throw Error('qa_output_hash');return out;}
+ catch(e){await r.cancel().catch(()=>{});throw e;}
+}
 export class PrivateCurrentController{
  constructor(ctx,env){this.ctx=ctx;this.env=env}
  store(a,scope){return createCanonicalD1Store({db:this.env.JOBS,bucket:this.env.ARTIFACTS,actor:a,scope,sourceRevision:this.env.KANTENT_CURRENT_RELEASE_SHA256,leaseMs:180000})}
@@ -45,6 +52,7 @@ export class PrivateCurrentController{
   if(!currentEnabled(this.env)||!H(digest))throw Error('current_unavailable');const a=actor(owner,owner.oauth.deadlineMs);
   return this.store(a,scope).statusByDigest(digest);
  }
+ async artifact(owner,digest,h){if(!currentEnabled(this.env)||!H(digest)||!H(h))throw Error('current_unavailable');const a=actor(owner,owner.oauth.deadlineMs);return this.store(a,'kantent.read').readArtifact(digest,h)}
  async stop(){if(this.ctx.container?.running)await this.ctx.container.destroy()}
  async cleanup(task,store){
   try{await store.release(task.job,task.fence)}catch{}
@@ -92,7 +100,15 @@ export class PrivateCurrentController{
    if(![200,202].includes(result.status))throw Error('private_run');const state=await json(result,4096);if(!same(state,task))throw Error('private_fence');
    if(state.state==='running')return;if(state.state!=='complete')throw Error('private_result');
    const r=await fetcher('result',{headers:hdr(task)});if(!r.ok)throw Error('private_result');const out=await json(r);
-   if(task.scope==='kantent.read'){await store.finishRead(task.job,task.fence,out)}
+   if(task.scope==='kantent.read'){
+    if(out.state!=='verified'||out.jobDigest!==task.job.digest||out.sourceDigest!==task.job.snapshotDigest)throw Error('private_read_receipt');
+    const refs=readArtifacts(task.job.name,out.artifacts??[]);
+    for(const e of new Map(refs.filter(x=>x.origin==='derived').map(x=>[x.sha256,x])).values()){
+     const response=await fetcher('output?sha256='+e.sha256,{headers:hdr(task)});
+     await store.putReadArtifact(task.job,task.fence,e,await readQaOutput(response,e));
+    }
+    await store.finishRead(task.job,task.fence,out)
+   }
    else{
     if(out.state!=='prepared'||!Array.isArray(out.receipt?.delta)||out.receipt.delta.length>1000)throw Error('private_delta');
     for(const e of out.receipt.delta){if(e.deleted)continue;const response=await fetcher('output?sha256='+e.sha256,{headers:hdr(task)});

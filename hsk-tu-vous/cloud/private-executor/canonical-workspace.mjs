@@ -8,10 +8,12 @@ import {spawn} from 'node:child_process';
 import {createReadStream} from 'node:fs';
 import {CAPABILITIES,canonicalMcpNames,lifecycleDigest} from '../../scripts/cloud-lifecycle-registry.mjs';
 import {normalizedSnapshot,dataPath} from './canonical-snapshot-contract.mjs';
+import {MEDIA_READS} from './canonical-media-contract.mjs';
+import {prepareMediaRead,expertReadArtifacts,sceneReadArtifacts} from './canonical-media-qa.mjs';
 
 const HASH=/^[a-f0-9]{64}$/;
 const ID=/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,95}$/;
-const allowedReads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment']);
+const allowedReads=new Set(['recommend_skills','get_weekly_content_plan','get_content_experiments','get_promo_plan','preview_semantic_shots','list_planned_dates','get_voice_profile','get_production_plan','get_video_status','get_platform_cta_status','get_cta_learning_status','get_hook_learning_status','check_voice_environment',...MEDIA_READS]);
 const draftWrites=new Set(['update_production_plan','register_cta_experiment']);
 const MAX_BYTES=512*1024*1024;
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
@@ -184,10 +186,20 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
  const workspace=await fs.mkdtemp(path.join(scratch,'kantent-current-'));
  try{
   await stage({workspace,sourceRoot,manifest:snap.value,loadBlob});
+  const media=await prepareMediaRead(workspace,snap.value,job);
+  if(media?.blocked){await assertProof(authorize,query,scope);return{state:'verified',value:media.blocked,sourceDigest:snap.digest,jobDigest};}
   const canChange=cap.effect==='write'?await draftScope(workspace,job):null;
   const before=await inventory(workspace);
   const value=await stdioCall({workspace,name:job.name,args:job.args,runtime});
   const after=await inventory(workspace),delta=[];
+  if(job.name==='inspect_spoken_scene'){
+   const artifacts=await sceneReadArtifacts({workspace,context:media,job,value,before,after,storeBlob});
+   await assertProof(authorize,query,scope);
+   // The canonical folder is ephemeral and removed in finally. Expose only
+   // receipt-bound private evidence, not a dead scratch filesystem path.
+   const {folder:discard,...rest}=value;
+   return{state:'verified',value:{...rest,mediaAvailable:artifacts.length>0,...(artifacts.length?{artifactAccess:'current.get',artifactCount:artifacts.length}:{})},artifacts,sourceDigest:snap.digest,jobDigest};
+  }
   for(const p of new Set([...before.keys(),...after.keys()])){
    const a=before.get(p),b=after.get(p);if(a?.sha256===b?.sha256&&a?.bytes===b?.bytes)continue;
    if(cap.effect==='read')fail('unexpected-read-write');
@@ -202,7 +214,11 @@ export async function prepareCanonicalTask({job,manifest,sourceRoot,sourceRevisi
    }
    delta.push({path:p,previous:a?.sha256??null,...(b??{deleted:true})});
   }
-  if(cap.effect==='read'){await assertProof(authorize,query,scope);return{state:'verified',value,sourceDigest:snap.digest,jobDigest};}
+  if(cap.effect==='read'){
+   const artifacts=job.name==='get_expert_voice_sample'?await expertReadArtifacts(workspace,media,value):[];
+   await assertProof(authorize,query,scope);
+   return{state:'verified',value:artifacts.length?{...value,mediaAvailable:true,artifactAccess:'current.get',artifactCount:artifacts.length}:value,...(artifacts.length?{artifacts}:{}),sourceDigest:snap.digest,jobDigest};
+  }
   const overlay=new Map(snap.value.entries.map(x=>[x.path,x]));for(const d of delta){const {previous,...entry}=d;overlay.set(entry.path,entry);}
   const next=verifiedSnapshot({...snap.value,entries:[...overlay.values()]});
   await assertProof(authorize,query,scope);

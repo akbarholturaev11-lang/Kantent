@@ -9,6 +9,7 @@ export class KantentPrivatePreview extends DurableObject {
  async enqueue(owner){if(await this.current.active())return{state:'blocked',reason:'current_lane_busy'};return this.controller.enqueue(owner)}
  async enqueueCurrent(owner,args){return this.current.enqueue(owner,args)}
  async statusCurrent(owner,digest,scope){return this.current.status(owner,digest,scope)}
+ async artifactCurrent(owner,digest,h){return this.current.artifact(owner,digest,h)}
  async status(owner,digest){return this.controller.status(owner,digest)}
  async alarm(){if(await this.current.active())await this.current.tick();else await this.controller.tick()}
 }

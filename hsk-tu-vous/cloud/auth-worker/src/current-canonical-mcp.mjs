@@ -2,6 +2,7 @@ import {z} from 'zod';
 import {verifiedLifecycleOwner} from './lifecycle-integration.mjs';
 import {currentEnabled,currentScope,currentNames,currentInventory} from '../../private-executor/current-controller.mjs';
 export {currentEnabled};
+const base64=bytes=>{let raw='';for(let i=0;i<bytes.length;i+=0x8000)raw+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(raw)};
 export function registerCurrentCanonicalTools(mcp,env,ctx,deadline){
  if(!currentEnabled(env)||!ctx.auth?.scope?.includes('kantent.read'))return;
  const stub=()=>env.PRIVATE_PREVIEW_STAGE.getByName('kantent_owner');
@@ -13,5 +14,19 @@ export function registerCurrentCanonicalTools(mcp,env,ctx,deadline){
  }catch{return{isError:true,...result({error:'current_request_denied'})}}};
  mcp.registerTool('current.capabilities',{description:'Canonical current-source operation inventory; staged operations require the actual verified private snapshot.',inputSchema:z.strictObject({})},invoke('kantent.read',async()=>({capabilities:currentInventory(),sourceRevision:env.KANTENT_CURRENT_RELEASE_SHA256})));
  mcp.registerTool('current.execute',{description:'Queue one canonical existing operation. Read calls need only kantent.read. Draft writes require kantent.manage and expectedSourceDigest returned by the preceding read. Arguments are validated by the original MCP schema and handler. No scheduling or publishing.',inputSchema:z.strictObject({name:z.enum(currentNames),args:z.record(z.string(),z.unknown()),expectedSourceDigest:z.string().regex(/^[a-f0-9]{64}$/).optional()})},invoke(a=>currentScope(a.name),(owner,args)=>stub().enqueueCurrent(owner,args)));
- mcp.registerTool('current.get',{description:'Poll private canonical operation and retrieve exact source/readback or durable draft receipt.',inputSchema:z.strictObject({digest:z.string().regex(/^[a-f0-9]{64}$/)})},invoke('kantent.read',(owner,a,s)=>stub().statusCurrent(owner,a.digest,s)));
+ mcp.registerTool('current.get',{description:'Poll private canonical operation/receipt; optional artifactSha256 retrieves one exact owner-private QA frame or kept Expert sample artifact from this receipt only.',inputSchema:z.strictObject({digest:z.string().regex(/^[a-f0-9]{64}$/),artifactSha256:z.string().regex(/^[a-f0-9]{64}$/).optional()})},async args=>{
+  if(!args.artifactSha256)return invoke('kantent.read',(owner,a,s)=>stub().statusCurrent(owner,a.digest,s))(args);
+  try{
+   const owner=await verifiedLifecycleOwner(env,ctx,deadline,'kantent.read');
+   const out=await stub().artifactCurrent(owner,args.digest,args.artifactSha256);
+   await verifiedLifecycleOwner(env,ctx,deadline,'kantent.read');
+   const a=out?.artifact,b=out?.bytes;
+   if(!a||a.sha256!==args.artifactSha256||!(b instanceof Uint8Array)||b.length!==a.bytes||b.length>4*1024*1024)throw Error('artifact_denied');
+   const receipt={type:'text',text:JSON.stringify({sha256:a.sha256,role:a.role,bytes:a.bytes,mimeType:a.mimeType,...(a.role==='scene-frame'?{frame:a.frame,view:a.view}:{})})};
+   if(a.mimeType==='image/png')return{content:[receipt,{type:'image',data:base64(b),mimeType:a.mimeType}]};
+   if(a.mimeType==='audio/mpeg')return{content:[receipt,{type:'audio',data:base64(b),mimeType:a.mimeType}]};
+   if(a.mimeType==='text/vtt'&&b.length<=256*1024)return{content:[receipt,{type:'text',text:new TextDecoder('utf-8',{fatal:true}).decode(b)}]};
+   throw Error('artifact_denied');
+  }catch{return{isError:true,...result({error:'current_request_denied'})}}
+ });
 }
