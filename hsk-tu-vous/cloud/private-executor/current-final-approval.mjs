@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {lifecycleDigest} from '../../scripts/cloud-lifecycle-registry.mjs';
 import {verifiedSnapshotWeb} from './canonical-snapshot-contract.mjs';
+import {FINAL_USAGE_PATH,finalUsageBefore,verifyFinalUsageAppend} from './current-final-usage.mjs';
 const H=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s),ticket=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{43}$/.test(s),sha=x=>createHash('sha256').update(x).digest('hex');
 const fail=s=>{throw Error(s)},exact=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function stable(o){if(Array.isArray(o))return o.map(stable);if(o&&typeof o==='object')return Object.fromEntries(Object.keys(o).sort().map(k=>[k,stable(o[k])]));return o}
@@ -33,6 +34,7 @@ export async function loadFinalPackageCandidate({workspace,manifest,ownerId,epoc
   id=await withLanguage(lang,async()=>(await lib.getCalendarItemByDate(args.date)).id);
  }
  if(typeof id!=='string'||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)||!args.publicationIntent)fail('final-id');
+ const usage=await finalUsageBefore(workspace,snap.value);
  const intent=expert?{...args.publicationIntent,exactExpertPreview:args.exactExpertPreview}:args.publicationIntent;
  if(!['now','scheduled'].includes(intent.mode)||intent.timezone!=='Asia/Shanghai'||Object.keys(args.publicationIntent).some(k=>!['mode','timezone','platforms','scheduledFor'].includes(k)))fail('final-intent');
  const c=await preview(workspace,id,lang,intent),kind=expert?'final-expert-platform-package-v1':'final-platform-package-v1';
@@ -57,17 +59,28 @@ export async function loadFinalPackageCandidate({workspace,manifest,ownerId,epoc
    'Settings: '+JSON.stringify(dest.instagramSettings??dest.youtubeSettings??dest.tiktokSettings??{}),
    'Video SHA-256: '+p.files.video.sha256+'; post: '+p.files.post.sha256+'; captions: '+p.files.captions.sha256+(p.files.cover?'; cover: '+p.files.cover.sha256:''));
  }
- const evidenceDigest=sha(canon({version:1,capability,actionDigest,snapshotDigest,sourceRevision,packages:c.packages,sourceRefs:c.sourceRefs,receipts,intent}));
- return{kind,capability,actionDigest,snapshotDigest,sourceRevision,evidenceDigest,ownerId,epoch,display,allowedEffects:c.allowedEffects,
+ // The authentic stdio tool calls runScript -> measured -> one bounded
+ // local usage row after approval. Bind that single expected side effect
+ // and its exact prior snapshot identity, not a generic journal permission.
+ if(c.allowedEffects.includes(FINAL_USAGE_PATH))fail('final-usage-effect-duplicate');
+ const allowedEffects=[...c.allowedEffects,FINAL_USAGE_PATH].sort();
+ const evidenceDigest=sha(canon({version:1,capability,actionDigest,snapshotDigest,sourceRevision,packages:c.packages,sourceRefs:c.sourceRefs,receipts,intent,allowedEffects,usageBefore:usage.sha256}));
+ return{kind,capability,actionDigest,snapshotDigest,sourceRevision,evidenceDigest,ownerId,epoch,display,allowedEffects,usageBeforeSha256:usage.sha256,
    technicalVerdict:'PASS',visualVerdict:'PASS',publicationAuthorized:false};
 }
 export async function executeFinalPackageApproval({candidateInput,requestId,verifyExactOwnerProof,callCanonical}){
  if(!ticket(requestId)||typeof verifyExactOwnerProof!=='function'||typeof callCanonical!=='function')fail('final-owner-proof-required');
  const c=await loadFinalPackageCandidate(candidateInput),query={ownerId:c.ownerId,epoch:c.epoch,requestId,capability:c.capability,actionDigest:c.actionDigest,evidenceDigest:c.evidenceDigest,snapshotDigest:c.snapshotDigest,sourceRevision:c.sourceRevision};
  const verify=async()=>{const p=await verifyExactOwnerProof(query);if(p?.verified!==true||!H(p.requestDigest)||!Number.isSafeInteger(p.confirmedMs)||p.confirmedMs>Date.now()||Object.entries(query).some(([k,v])=>p[k]!==v))fail('final-owner-proof-invalid');return p};
- const before=await verify();const result=await callCanonical({workspace:candidateInput.workspace,name:c.capability,args:candidateInput.args});const after=await verify();
+ const before=await verify(),usage=await finalUsageBefore(candidateInput.workspace,candidateInput.manifest),startedMs=Date.now();
+ if(usage.sha256!==c.usageBeforeSha256)fail('final-usage-effect-invalid');
+ const result=await callCanonical({workspace:candidateInput.workspace,name:c.capability,args:candidateInput.args});
+ const after=await verify(),completedMs=Date.now();
  if(before.requestDigest!==after.requestDigest||before.confirmedMs!==after.confirmedMs)fail('final-owner-proof-changed');
  const approvals=Array.isArray(result?.approvals)?result.approvals:result?.approval?[result.approval]:[];
  if(!approvals.length||approvals.some(a=>a.state!=='approved-for-zernio-publishing'))fail('final-native-approval-failed');
- return{value:{...result,published:false},ownerProof:{...query,requestDigest:before.requestDigest,confirmedMs:before.confirmedMs},allowedEffects:c.allowedEffects,publicationAuthorized:false};
+ const id=result.contentId??approvals[0].episodeId,language=candidateInput.args.language??'ru';
+ if(typeof id!=='string'||approvals.some(a=>a.episodeId!==id)||c.capability==='approve_expert_video_package'&&id!==candidateInput.args.contentId)fail('final-native-approval-identity');
+ const usageReceipt=await verifyFinalUsageAppend({root:candidateInput.workspace,before:usage,id,language,startedMs,completedMs});
+ return{value:{...result,published:false},ownerProof:{...query,requestDigest:before.requestDigest,confirmedMs:before.confirmedMs},allowedEffects:c.allowedEffects,usageReceipt,publicationAuthorized:false};
 }
