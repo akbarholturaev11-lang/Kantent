@@ -27,6 +27,7 @@ function selectedRecord(r,selection){
  const realLang=pathLang?({ru:'ru-RU',tg:'tg-TJ',uz:'uz-UZ'}[pathLang]):null;
  if(realLang&&r.locale!=='unspecified'&&r.locale!==realLang)fail('archive-locale-conflict');
  if(realLang&&!selection.locales.includes(realLang)||r.locale!=='unspecified'&&!selection.locales.includes(r.locale))return null;
+ if(selection.workingSet==='active-archive')return p;
  if(shared||p.startsWith('.cta-voice-cache/'))return p;
  if(p.startsWith('content/')&&/\.(?:json|jsonl|md|txt)$/i.test(p)&&!p.startsWith('content/archive/'))return p;
  const chosen=selection.episodeIds.some(id=>p.split('/').includes(id));
@@ -39,28 +40,51 @@ function selectedRecord(r,selection){
  // actual episode-dependent art/voice/cues are restored from private archive.
  return null;
 }
-export async function planArchiveImport({bucket,ownerId,archiveSha,releaseRevision,selection,authorizationEpoch=0}){
+export async function planArchiveImport({bucket,ownerId,archiveSha,archiveKeyId,releaseRevision,selection,authorizationEpoch=0}){
+ if(!H(archiveSha)||archiveKeyId!==undefined&&!H(archiveKeyId))fail('archive-location');
+ const key=archiveKeyId??archiveSha;
+ const raw=await exactObject(bucket,'archive/v1/snapshots/'+key+'/manifest.json',archiveSha);
+ return planVerifiedArchive({m:JSON.parse(dec.decode(raw)),ownerId,archiveSha,archiveKeyId,releaseRevision,selection,authorizationEpoch});
+}
+// Metadata-only planner; caller above verifies the operator-pinned immutable JSON bytes.
+export async function planVerifiedArchive({m,ownerId,archiveSha,archiveKeyId,releaseRevision,selection,authorizationEpoch=0}){
+ const full=selection?.workingSet==='active-archive',adds=selection?.supplements??[];
  if(!Number.isSafeInteger(authorizationEpoch)||authorizationEpoch<0||!H(archiveSha)||!H(releaseRevision)||typeof ownerId!=='string'||!treeId(selection?.tree)||!G(selection?.sourceRevision)||
  !Array.isArray(selection?.locales)||!selection.locales.length||new Set(selection.locales).size!==selection.locales.length||selection.locales.some(x=>!localeSet.has(x))||
- !H(selection.sharedAssetsManifestSha256)||!Array.isArray(selection.episodeIds)||selection.episodeIds.length>30||selection.episodeIds.some(x=>!slug(x)))fail('archive-selection');
- const raw=await exactObject(bucket,'archive/v1/snapshots/'+archiveSha+'/manifest.json',archiveSha);
- const m=JSON.parse(dec.decode(raw));if(m?.version!==1||!H(m.sourceManifestSha256)||!Array.isArray(m.trees)||!Array.isArray(m.files)||m.files.length>50000||
- !m.trees.some(t=>t.id===selection.tree&&t.sourceRevision===selection.sourceRevision))fail('archive-manifest');
- const seen=new Set(),entries=[];let omitted=0;
- for(const r of m.files){
-  if(r.tree!==selection.tree)continue;
-  if(r.sourceRevision!==selection.sourceRevision||r.tier!=='A'||typeof r.path!=='string'||!H(r.sha256)||!Number.isSafeInteger(r.bytes)||r.bytes<0||!['unspecified',...localeSet].includes(r.locale)||r.gitBlobSha1!==undefined&&!G(r.gitBlobSha1))fail('archive-row');
-  const p=selectedRecord(r,selection);if(!p){omitted++;continue}
-  if(seen.has(p)||r.bytes>512*1024*1024)fail('archive-selected-path');seen.add(p);entries.push({path:p,bytes:r.bytes,sha256:r.sha256});
+ !H(selection.sharedAssetsManifestSha256)||!Array.isArray(selection.episodeIds)||selection.episodeIds.length>50000||selection.episodeIds.some(x=>!slug(x))||
+ (selection.workingSet!==undefined&&!full)||!Array.isArray(adds)||adds.length>2||adds.length&&!full||full&&(selection.tree!=='primary'||selection.episodeIds.length))fail('archive-selection');
+ const sources=[{tree:selection.tree,sourceRevision:selection.sourceRevision},...adds];
+ if(sources.some(x=>!x||!treeId(x.tree)||!G(x.sourceRevision)||Object.keys(x).sort().join(',')!=='sourceRevision,tree')||new Set(sources.map(x=>x.tree)).size!==sources.length)fail('archive-supplement');
+ if(m?.version!==1||!H(m.sourceManifestSha256)||archiveKeyId!==undefined&&m.sourceManifestSha256!==archiveKeyId||!Array.isArray(m.trees)||!Array.isArray(m.files)||m.files.length>50000||
+ sources.some(s=>!m.trees.some(t=>t.id===s.tree&&t.sourceRevision===s.sourceRevision)))fail('archive-manifest');
+ const accepted=new Map(),origins=new Map(),shadowed=[];let omitted=0;
+ for(const s of sources){
+  const seen=new Set();
+  for(const r of m.files){
+   if(r.tree!==s.tree)continue;
+   if(r.sourceRevision!==s.sourceRevision||r.tier!=='A'||typeof r.path!=='string'||!H(r.sha256)||!Number.isSafeInteger(r.bytes)||r.bytes<0||!['unspecified',...localeSet].includes(r.locale)||r.gitBlobSha1!==undefined&&!G(r.gitBlobSha1))fail('archive-row');
+   const p=selectedRecord(r,selection);if(!p){omitted++;continue}
+   if(seen.has(p)||r.bytes>512*1024*1024)fail('archive-selected-path');seen.add(p);
+   const prior=accepted.get(p);
+   if(prior){
+    if(prior.sha256!==r.sha256||prior.bytes!==r.bytes)shadowed.push({path:p,selected:origins.get(p),alternate:s.tree,sha256:r.sha256,bytes:r.bytes});
+    continue;
+   }
+   // First tree is the live source of truth, supplements fill absent paths only.
+   // Their colliding originals remain immutable and restorable in the archive.
+   origins.set(p,s.tree);accepted.set(p,{path:p,bytes:r.bytes,sha256:r.sha256});
+  }
  }
- const shared=entries.filter(e=>/^public\/(?:branding|cta|sfx)\//.test(e.path)).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
+ const entries=[...accepted.values()],shared=entries.filter(e=>/^public\/(?:branding|cta|sfx)\//.test(e.path)).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
  if(await hashBytes(enc.encode(JSON.stringify(shared)))!==selection.sharedAssetsManifestSha256||!shared.some(e=>e.path==='public/branding/hsk-ai-logo-1024.png')||!shared.some(e=>e.path==='public/sfx/live/manifest.json'))fail('archive-shared-assets-proof');
  const snapshot=await verifiedSnapshotWeb({version:1,ownerId,sourceRevision:releaseRevision,entries});
- // The exact selected source set is hashed independently of caller order.
- const selected={tree:selection.tree,sourceRevision:selection.sourceRevision,locales:[...selection.locales].sort(),episodeIds:[...new Set(selection.episodeIds)].sort(),sharedAssetsManifestSha256:selection.sharedAssetsManifestSha256};
- const objects=[...new Map(snapshot.value.entries.map(e=>[e.sha256,{sha256:e.sha256,bytes:e.bytes}])).values()].sort((a,b)=>a.sha256.localeCompare(b.sha256));
+ const selected={tree:selection.tree,sourceRevision:selection.sourceRevision,locales:[...selection.locales].sort(),episodeIds:[...new Set(selection.episodeIds)].sort(),sharedAssetsManifestSha256:selection.sharedAssetsManifestSha256,
+ ...(full?{workingSet:'active-archive',supplements:adds.map(x=>({tree:x.tree,sourceRevision:x.sourceRevision}))}:{})};
+ const uniqueObjects=new Map();for(const e of snapshot.value.entries){const old=uniqueObjects.get(e.sha256);if(old&&old.bytes!==e.bytes)fail('archive-digest-size');uniqueObjects.set(e.sha256,{sha256:e.sha256,bytes:e.bytes})}
+ const objects=[...uniqueObjects.values()].sort((a,b)=>a.sha256.localeCompare(b.sha256));
  if(!objects.length||!snapshot.value.entries.some(x=>x.path==='content/calendar.json'))fail('archive-required-content');
- const plan={version:1,authorizationEpoch,archiveSha,sourceManifestSha:m.sourceManifestSha256,selection:selected,snapshotDigest:snapshot.digest,ownerId,releaseRevision};
+ const plan={version:1,authorizationEpoch,archiveSha,...(archiveKeyId?{archiveKeyId}:{}),sourceManifestSha:m.sourceManifestSha256,selection:selected,snapshotDigest:snapshot.digest,ownerId,releaseRevision,
+ ...(full?{shadowedCount:shadowed.length,shadowedDigest:await hashBytes(enc.encode(JSON.stringify(shadowed)))}:{})};
  return {planDigest:await hashBytes(enc.encode(JSON.stringify(plan))),plan,manifest:snapshot.value,objects,omitted};
 }
 export function createArchiveImporter({db,bucket,actor,sourceRevision}){
@@ -68,7 +92,7 @@ export function createArchiveImporter({db,bucket,actor,sourceRevision}){
  const p=(sql,...args)=>db.prepare(sql).bind(...args),auth=()=>p('SELECT 1 ok WHERE '+guard,...scoped(actor)).first();
  async function load(config){
   if(!await auth())fail('archive-owner-expired');
-  return planArchiveImport({bucket,ownerId:actor.ownerId,archiveSha:config.archiveSha,releaseRevision:sourceRevision,selection:config.selection,authorizationEpoch:actor.epoch});
+  return planArchiveImport({bucket,ownerId:actor.ownerId,archiveSha:config.archiveSha,archiveKeyId:config.archiveKeyId,releaseRevision:sourceRevision,selection:config.selection,authorizationEpoch:actor.epoch});
  }
  const row=(digest)=>p(`SELECT i.* FROM kantent_canonical_imports i WHERE i.owner=? AND i.plan_digest=? AND i.epoch=? AND ${guard}`,actor.ownerId,digest,actor.epoch,...scoped(actor)).first();
  return{
