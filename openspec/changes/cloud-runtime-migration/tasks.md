@@ -1,0 +1,16 @@
+# Tasks
+- [x] 0.1 Read exact main local bindings and SHOP OAuth pattern, document source evidence.
+- [ ] 0.2 Verify selected separate Cloudflare identity, actual billing and free resources by read-only account metadata; if unavailable ask owner only for exact target or plan decision.
+- [x] 0.3 Run static phase-0 probe at pinned source, verify no provider/generation/deploy; record results.
+- [ ] 1.1 Add versioned job protocol and claim/fencing/cache/approval invariants in isolated branch, use mock stores and hostile callers.
+- [ ] 1.2 Build authenticated Worker MCP and minimal D1 schema, private R2 manifest, rate limits and revocation tests; no actual cloud resource until identity/cost gates.
+- [ ] 1.3 Local external-client roundtrip initialize/list/read/invalid token, OAuth exact PKCE/resource/scope and grant revocation, no arbitrary job or shell.
+- [ ] 2.1 Pin Linux runtime, dependencies/fonts/binaries/Whisper hash and approved provider routes; portability preflight without secrets/AI/media.
+- [ ] 2.2 Implement checked-out source lease, restore/store checkpoints by source/profile/locale+hash; validate tampered/stale/approved media rejection.
+- [ ] 2.3 Compare actual Linux and Mac baseline for one immutable approved voice sample; exact cues, semantic/QC and measured runner+R2 cost. Require independent QA; do not dispatch live.
+- [ ] 3.1 Port canonical skill/agent and real capture workflow without owner cookies or false claims. Validate provider capability/region and missing quota fail-closed.
+- [ ] 3.2 All formats/languages parity matrix, real frame and audio review, no protected regeneration; improve separately with evidence.
+- [ ] 4.1 Shadow schedule, single lease, duplicate signal and competing worker tests; existing publication gates and receipts immutable.
+- [ ] 4.2 Mac-off E2E real owner-authorized client, resumed job after kill, preview only, no actual publish.
+- [ ] 4.3 Explicit reviewed budget/quality/release go; controlled cutover single writer, rollback rehearsal, then authorized live publication only under existing exact policy.
+- [ ] 4.4 Track actual time/cost/failures/quality next week; report unknowns. Do not globally disable local path until acceptance.
