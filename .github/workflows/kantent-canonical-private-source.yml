@@ -46,6 +46,10 @@ jobs:
       - name: Existing MCP through private snapshot, SQLite restart and CAS
         run: node --test hsk-tu-vous/cloud/private-executor/canonical-workspace.test.mjs hsk-tu-vous/cloud/private-executor/canonical-media-qa.test.mjs hsk-tu-vous/scripts/git-freshness.test.mjs hsk-tu-vous/scripts/cloud-current-preview.test.mjs
 
+      - name: Verify original owner-control and native private scoped control
+        working-directory: hsk-tu-vous
+        run: node --test scripts/ai-control.test.mjs cloud/private-executor/canonical-owner-control.test.mjs
+
       - name: Verify private service aggregate readers and original product contract
         working-directory: hsk-tu-vous
-        run: node --test cloud/integrations/*.test.mjs scripts/ai-outcomes.test.mjs scripts/ai-product-readback.test.mjs cloud/private-executor/current-voice-*.test.mjs cloud/private-executor/verified-stream.test.mjs
+        run: node --test cloud/integrations/*.test.mjs scripts/ai-outcomes.test.mjs scripts/ai-product-readback.test.mjs cloud/private-executor/current-voice-*.test.mjs cloud/private-executor/verified-stream.test.mjs cloud/private-executor/current-final-approval.test.mjs
