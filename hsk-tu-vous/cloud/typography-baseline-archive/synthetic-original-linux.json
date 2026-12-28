@@ -1,0 +1,162 @@
+{
+  "provenance": {
+    "browserVersion": "Chromium 149.0.7790.0",
+    "browserSha256": "47e823e3a14b431ffa8dc88f97db6a854cd92e04800c01fc765c16a18d393d72",
+    "platform": "linux",
+    "arch": "x64",
+    "nodeVersion": "v24.24.0",
+    "lockSha256": "7410c2d541faf7f775cb7db10fae703f1525401877f8c88fb3cbac56f9ce2e68",
+    "fixtureSha256": "92a88f2b9a78517c23868bac6b78d590d732fbb60b2f3bf4788faf645ffb2e3a",
+    "fontLicenses": {
+      "inter": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+      "noto": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+    }
+  },
+  "original": {
+    "metrics": {
+      "candidate": false,
+      "route": [
+        {
+          "x": 121.109375,
+          "y": 319,
+          "w": 274.015625,
+          "h": 106,
+          "size": 78,
+          "weight": "800",
+          "family": "\"SF Pro Display\", system-ui, -apple-system, \"Segoe UI\", Inter, \"Noto Sans\", Arial, sans-serif"
+        },
+        {
+          "x": 415.390625,
+          "y": 319,
+          "w": 156.78125,
+          "h": 106,
+          "size": 78,
+          "weight": "800",
+          "family": "\"SF Pro Display\", system-ui, -apple-system, \"Segoe UI\", Inter, \"Noto Sans\", Arial, sans-serif"
+        },
+        {
+          "x": 592.4375,
+          "y": 319,
+          "w": 270.4375,
+          "h": 106,
+          "size": 78,
+          "weight": "800",
+          "family": "\"SF Pro Display\", system-ui, -apple-system, \"Segoe UI\", Inter, \"Noto Sans\", Arial, sans-serif"
+        },
+        {
+          "x": 353.359375,
+          "y": 414.140625,
+          "w": 76.0625,
+          "h": 106,
+          "size": 78,
+          "weight": "800",
+          "family": "\"SF Pro Display\", system-ui, -apple-system, \"Segoe UI\", Inter, \"Noto Sans\", Arial, sans-serif"
+        },
+        {
+          "x": 462.15625,
+          "y": 411.140625,
+          "w": 156.015625,
+          "h": 112,
+          "size": 78,
+          "weight": "700",
+          "family": "\"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans CJK SC\", \"Noto Sans SC\", sans-serif"
+        }
+      ],
+      "hanzi": {
+        "x": 104.00090789794922,
+        "y": 793.6571655273438,
+        "w": 172.4356689453125,
+        "h": 172.4356689453125,
+        "size": 172.444,
+        "weight": "700",
+        "family": "\"PingFang SC\", \"Hiragino Sans GB\", \"Noto Sans CJK SC\", \"Noto Sans SC\", sans-serif"
+      },
+      "pinyin": {
+        "x": 258.421875,
+        "y": 1005.890625,
+        "w": 467.15625,
+        "h": 75,
+        "size": 55.1822,
+        "weight": "600",
+        "family": "\"SF Pro Display\", system-ui, -apple-system, \"Segoe UI\", Inter, \"Noto Sans\", Arial, sans-serif"
+      },
+      "caption": {
+        "x": 205.421875,
+        "y": 1410,
+        "w": 183.3125,
+        "h": 52.796875,
+        "size": 44,
+        "weight": "650",
+        "family": "\"SF Pro Display\", system-ui, -apple-system, \"Segoe UI\", Inter, \"Noto Sans\", Arial, sans-serif"
+      },
+      "orphan": true
+    },
+    "platformFonts": {
+      "route-0": [
+        {
+          "familyName": "Noto Sans",
+          "postScriptName": "NotoSans-Bold",
+          "isCustomFont": false,
+          "glyphCount": 6
+        }
+      ],
+      "route-1": [
+        {
+          "familyName": "Noto Sans",
+          "postScriptName": "NotoSans-Bold",
+          "isCustomFont": false,
+          "glyphCount": 3
+        }
+      ],
+      "route-2": [
+        {
+          "familyName": "Noto Sans",
+          "postScriptName": "NotoSans-Bold",
+          "isCustomFont": false,
+          "glyphCount": 6
+        }
+      ],
+      "route-3": [
+        {
+          "familyName": "Noto Sans",
+          "postScriptName": "NotoSans-Bold",
+          "isCustomFont": false,
+          "glyphCount": 1
+        }
+      ],
+      "route-4": [
+        {
+          "familyName": "Noto Sans CJK SC",
+          "postScriptName": "NotoSansCJKsc-Bold",
+          "isCustomFont": false,
+          "glyphCount": 2
+        }
+      ],
+      "hanzi": [
+        {
+          "familyName": "Noto Sans CJK SC",
+          "postScriptName": "NotoSansCJKsc-Bold",
+          "isCustomFont": false,
+          "glyphCount": 1
+        }
+      ],
+      "pinyin": [
+        {
+          "familyName": "Noto Sans",
+          "postScriptName": "NotoSans-Bold",
+          "isCustomFont": false,
+          "glyphCount": 15
+        }
+      ],
+      "caption": [
+        {
+          "familyName": "Noto Sans",
+          "postScriptName": "NotoSans-Bold",
+          "isCustomFont": false,
+          "glyphCount": 6
+        }
+      ]
+    },
+    "sha256": "aa651d6b45a8ca398e0bce197d9d820c857dc485cb859b3a326e7210586e3e81"
+  }
+}
