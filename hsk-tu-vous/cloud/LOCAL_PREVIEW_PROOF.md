@@ -18,7 +18,7 @@ Default tests have no render, no provider and no media transfer:
 node --test scripts/ai-cloud-local-preview-runner.test.mjs scripts/ai-cloud-lifecycle-registry.test.mjs scripts/ai-cloud-job-store.test.mjs
 ```
 
-Opt-in actual local synthetic render (not part of automatic public CI):
+Opt-in actual synthetic render (manual local or the dedicated standard public synthetic-only CI; never private media):
 ```sh
 npm ci --no-audit --no-fund
 ./node_modules/.bin/remotion browser ensure
@@ -28,4 +28,6 @@ RUN_LOCAL_PREVIEW_RENDER=1 node --test scripts/ai-cloud-local-preview-runner.tes
 
 Observed on private Dot Linux, exact source 776d92a, Node 22.24.0, Remotion 4.0.529, exact lock SHA7410c2d541faf7f775cb7db10fae703f1525401877f8c88fb3cbac56f9ce2e68, official Chrome Headless Shell 149.0.7790.0: all 18 control/registry/lease tests passed, including actual local persisted SQLite restart, immutable source/props receipts, duplicate/different-owner fencing and tampered object rejection. The opt-in nineteenth real render test failed before output: Node `os.networkInterfaces()` returned `uv_interface_addresses: Unknown system error 1` in Remotion's loopback-server setup. The sandbox did not permit that interface; no output or preview receipt was fabricated and no security workarounds were attempted. Earlier #136 independently verified actual Linux synthetic Remotion render; that is not an integrated local runner receipt. A permitted private loopback runtime is required to rerun this opt-in test.
 
-Remaining gates: actual local integrated synthetic render acceptance; versioned hosted D1/R2 verified receipt store (V1 remains preview-only/simulated), service-authenticated owner/job/fence routing, actual private runtime, immutable linked input/profile/cues, human/source QA; then delegate canonical full lifecycle adapters with existing product/approval/recovery boundaries. This proof cannot schedule, publish or change Professional reservations. No existing production workflows, migrations or auth Worker changed.
+The additive workflow `cloud-local-preview-proof.yml` runs only the original silent fixture on a bounded standard public Ubuntu runner, no credentials/provider or artifact uploads. This is a synthetic integration proof, not a private real-content or hosted-runtime claim.
+
+Remaining gates: actual integrated synthetic render acceptance; versioned hosted D1/R2 verified receipt store (V1 remains preview-only/simulated), service-authenticated owner/job/fence routing, actual private runtime, immutable linked input/profile/cues, human/source QA; then delegate canonical full lifecycle adapters with existing product/approval/recovery boundaries. This proof cannot schedule, publish or change Professional reservations. No existing production workflows, migrations or auth Worker changed.
