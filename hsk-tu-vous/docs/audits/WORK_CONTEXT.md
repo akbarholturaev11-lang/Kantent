@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-022 — Independent stories and server continuation (2026-12-28)
+
+- Symptom: Identical camera stills passed the initial technical review. Captions could cross a cut. The isolated macOS voice tests failed before STT.
+- Cause: Remotion reused the original resolved track. Caption holds outlived shot boundaries. The isolated macOS path omitted Homebrew FFmpeg.
+- Remedy: Bind both resolved and input props per shot, bound caption holds to measured sections and add the macOS executable directory without changing Linux.
+- Evidence: See [dated evidence](../../../openspec/changes/complete-kantent-studio/evidence.md) and the local review receipts. The interrupted remote start has no render receipt.
+- Prevention: Reject duplicate angle hashes, validate take identity, check the service revision and reconcile the cost ledger before another authorized start.
+- Status: Resume with the [single studio queue](../../../openspec/changes/complete-kantent-studio/README.md). Prior open items are mapped there once. Preserve prior approvals, owner working copy, social reservations and provider receipts. Live Mac-off acceptance is open.
+
 ### EXP-021 — Chat-driven AI operations plan (2026-12-27)
 
 - Symptom: Local publication state can lag the provider. The owner wants one instruction, no additional interface, no repeated decisions and short results. Some prepared UZ Expert copies have no slot. Saved cue sources differ from current cast metadata in 15 of 35 base copies.

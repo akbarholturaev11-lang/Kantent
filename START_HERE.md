@@ -4,6 +4,8 @@
 
 **What it must do:** Turn source-checked scripts in the selected configured content language into *meaning-accurate, voice-synchronized* vertical videos with real TTS/STT word cues, correct Hanzi/pinyin, original and authentic visuals, per-platform CTA/review assets, and the applicable **owner approval** before video publication (exact final preview outside the QA-passed weekly scope in `hsk-tu-vous/content/weekly-autopilot.json` has standing approval, including only the primary Expert scope in fourthFormat). First-take voice quality and Mandarin pronunciation matter; good audio must be preserved if STT fails. Report incomplete/blocked tasks truthfully. Read `hsk-tu-vous/content/languages.json` for default versus explicitly requested languages and `hsk-tu-vous/content/publication-destinations.json` for exact authorized targets. UZ is staged, not a third default production language; see the linked integration plan in `CURRENT_TASKS.md`. Use existing approved models/voices and current canonical configurations; do not invent or rotate providers to bypass limits.
 
+For the active three-direction studio and server handoff, read [the continuation point and OpenSpec tasks](openspec/changes/complete-kantent-studio/README.md) and [local rehearsal instructions](hsk-tu-vous/content/studio/README.md).
+
 ## The pipeline in 10 seconds
 
 Calendar/content JSON → verified language-specific narrative → scene-by-scene *frame intent* (what must be seen at which spoken cue) → first-quality approved voice → exact word timestamps/captions → Remotion frame transitions and MP4 → actual phone-size semantic/audio QA → language/platform review package → applicable owner approval → verified separate publication.
