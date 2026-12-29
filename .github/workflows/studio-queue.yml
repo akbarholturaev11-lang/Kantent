@@ -1,7 +1,8 @@
 name: Studio review queue
 on:
   schedule:
-    - cron: '23 * * * *'
+    # Watch the durable packets even if the Railway project disappears.
+    - cron: '8,23,38,53 * * * *'
   workflow_dispatch:
   push:
     branches: [main]

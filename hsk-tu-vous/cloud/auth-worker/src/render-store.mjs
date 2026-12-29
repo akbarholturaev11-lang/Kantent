@@ -68,42 +68,79 @@ export function trustedLearning(p) {
   );
 }
 
-export async function pendingReviews(bucket, prefix, now = new Date()) {
-  const slots = [];
-  let completed = 0;
-  for (let slot = 0; slot < 10; slot++) {
-    const base = "studio/render/" + prefix + "/" + slot + "/";
-    const digest = (await bucket.head(base + "input"))?.customMetadata?.sha256;
-    if (!digest) continue;
-    if (!hex.test(digest)) throw Error("Invalid input metadata");
+// One decision for both OAuth inspection and the immutable GitHub runner.
+// No Railway project, network probe or workstation is needed to take over.
+export async function reviewStatus(bucket, prefix, slot) {
+  const base = "studio/render/" + prefix + "/" + slot + "/";
+  const blocked = (reason) => ({ slot, status: "blocked", reason });
+  try {
+    const packet = await bucket.head(base + "input");
+    if (!packet) return { slot, status: "empty" };
+    const digest = packet.customMetadata?.sha256;
+    if (typeof digest !== "string" || !hex.test(digest))
+      return blocked("input-metadata");
     const path = base + digest + "/";
     const receipt = await bucket.get(path + "receipt");
-    if (!receipt) {
-      slots.push(slot);
-      continue;
-    }
+    if (!receipt) return { slot, status: "pending" };
     const row = await receipt.json();
     if (
-      row.input !== digest ||
+      row?.input !== digest ||
+      typeof row.sha256 !== "string" ||
       !hex.test(row.sha256) ||
       row.sha256 !==
         (await bucket.head(path + "master"))?.customMetadata?.sha256
     )
-      throw Error("Review integrity check failed");
-    completed++;
+      return blocked("review-integrity");
+    const { sha256, frames, parts, reused, elapsed, run } = row;
+    return {
+      slot,
+      status: "technical-review",
+      sha256,
+      frames,
+      parts,
+      reused,
+      elapsed,
+      run,
+    };
+  } catch (error) {
+    return blocked(
+      error instanceof SyntaxError ? "invalid-receipt" : "storage-unavailable",
+    );
   }
-  // Give the daily edge collector first priority. Retry from Linux only
-  // when needed, without refreshing a successful snapshot every hour.
+}
+
+export async function pendingReviews(bucket, prefix, now = new Date()) {
+  const slots = [],
+    blocked = [];
+  let completed = 0;
+  for (let slot = 0; slot < 10; slot++) {
+    const row = await reviewStatus(bucket, prefix, slot);
+    if (row.status === "pending") slots.push(slot);
+    if (row.status === "technical-review") completed++;
+    if (row.status === "blocked") blocked.push(slot);
+  }
+  if (blocked.length) console.warn("Studio slots held", blocked);
+  if (blocked.length === 10) throw Error("All review slots unavailable");
+  // A failed market read must never stop renders. Only one poll per
+  // recovery hour should query the external feeds.
   let ids = [];
-  if ([3, 9, 16].includes(now.getUTCHours())) {
-    const current = await (await bucket.get(marketKey + "current"))?.json();
-    if (
-      current?.at?.slice(0, 10) !== now.toISOString().slice(0, 10) ||
-      !current?.report?.every((r) => r.observed)
-    )
-      ids = channels.map((c) => c.channel);
+  if (
+    [3, 9, 16].includes(now.getUTCHours()) &&
+    now.getUTCMinutes() >= 20 &&
+    now.getUTCMinutes() < 35
+  ) {
+    try {
+      const current = await (await bucket.get(marketKey + "current"))?.json();
+      if (
+        current?.at?.slice(0, 10) !== now.toISOString().slice(0, 10) ||
+        !current?.report?.every((r) => r.observed)
+      )
+        ids = channels.map((c) => c.channel);
+    } catch {
+      console.warn("Studio market snapshot unavailable");
+    }
   }
-  return { slots, completed, channels: ids };
+  return { slots, completed, channels: ids, blocked };
 }
 
 export async function renderStore(request, env) {

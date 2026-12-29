@@ -1,3 +1,4 @@
+import { reviewStatus } from "./render-store.mjs";
 import { marketKey, saveMarket } from "../../../scripts/studio/market.mjs";
 import {
   usage,
@@ -135,31 +136,13 @@ export function registerResearch(mcp, env, read, write) {
     z.strictObject({}),
     async () => {
       const reports = await Promise.all(
-        Array.from({ length: 10 }, async (_, slot) => {
-          const base =
-            "studio/render/" +
-            (env.STUDIO_RENDER_PREFIX ?? env.STUDIO_ACTION_SHA) +
-            "/" +
-            slot +
-            "/";
-          const input = (await bucket.head(base + "input"))?.customMetadata
-            ?.sha256;
-          if (!input) return { slot, status: "empty" };
-          const file = await bucket.get(base + input + "/receipt");
-          if (!file) return { slot, status: "pending" };
-          const { sha256, frames, parts, reused, elapsed, run } =
-            await file.json();
-          return {
+        Array.from({ length: 10 }, (_, slot) =>
+          reviewStatus(
+            bucket,
+            env.STUDIO_RENDER_PREFIX ?? env.STUDIO_ACTION_SHA,
             slot,
-            status: "technical-review",
-            sha256,
-            frames,
-            parts,
-            reused,
-            elapsed,
-            run,
-          };
-        }),
+          ),
+        ),
       );
       return { reports, publication: false };
     },

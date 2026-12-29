@@ -13,6 +13,12 @@ The existing owner controller SHALL remain authoritative for typed operations, p
 - **THEN** its successor verifies source, locale, voice, artifact hashes, stage and lease version, rejects late writes and resumes from the last verified checkpoint
 - **AND** an uncertain provider call awaits reconciliation with the existing request
 
+#### Scenario: Railway is unreachable or its project was deleted
+- **WHEN** an accepted render packet in private R2 has no matching completion receipt
+- **THEN** the scheduled GitHub executor SHALL discover it independently of Railway and the workstation, resume verified parts and skip verified output on retry
+- **AND** a damaged receipt or an unavailable research feed SHALL NOT prevent other valid slots from rendering
+- **AND** the fallback grants no publishing, voice generation or paid-start authority
+
 #### Scenario: No authority or no supported route
 - **WHEN** a grant is revoked, a private input is unverified, a required scope is absent or the cost allowance is unknown or exhausted
 - **THEN** the affected operation is held and reports a recoverable reason without exposing secrets or enabling another paid route

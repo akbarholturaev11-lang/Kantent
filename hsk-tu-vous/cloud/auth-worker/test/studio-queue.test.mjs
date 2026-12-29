@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   trustedQueue,
   pendingReviews,
+  reviewStatus,
   renderStore,
 } from "../src/render-store.mjs";
 import { channels } from "../../../scripts/studio/market.mjs";
@@ -66,12 +67,48 @@ test("scan skips verified work, resumes partials and only returns numbers to the
   data.set(base + "9/" + input + "/part-0", sha256);
   data.set(base + "0/" + input + "/master", sha256);
   data.set(base + "0/" + input + "/receipt", { input, sha256 });
-  assert.deepEqual(await scan(), { slots: [9], completed: 1, channels: [] });
+  assert.deepEqual(await scan(), {
+    slots: [9],
+    completed: 1,
+    channels: [],
+    blocked: [],
+  });
   data.set(base + "0/input", "d".repeat(64));
   assert.deepEqual((await scan()).slots, [0, 9]);
   data.set(base + "0/input", input);
   data.delete(base + "0/" + input + "/master");
-  await assert.rejects(scan, /integrity/);
+  assert.deepEqual(await scan(), {
+    slots: [9],
+    completed: 0,
+    channels: [],
+    blocked: [0],
+  });
+  assert.equal((await reviewStatus(bucket, pin, 0)).reason, "review-integrity");
+  data.set(base + "1/input", "bad");
+  data.set(base + "2/input", input);
+  data.set(base + "3/input", input);
+  const get = bucket.get;
+  bucket.get = async (key) => {
+    if (key.includes("/2/")) throw new SyntaxError("malformed");
+    if (key.includes("/3/") || key.includes("market"))
+      throw Error("unavailable");
+    return get(key);
+  };
+  assert.deepEqual(await scan(), {
+    slots: [9],
+    completed: 0,
+    channels: [],
+    blocked: [0, 1, 2, 3],
+  });
+  assert.equal((await reviewStatus(bucket, pin, 2)).reason, "invalid-receipt");
+  assert.equal(
+    (await reviewStatus(bucket, pin, 3)).reason,
+    "storage-unavailable",
+  );
+  bucket.head = async () => {
+    throw Error("offline");
+  };
+  await assert.rejects(scan, /unavailable/);
 });
 
 test("no public access to queue, market or learning", async () => {

@@ -25,6 +25,7 @@ Belgi faqat shu banddagi qabul dalili saqlanganda qo‘yiladi. Qavs ichida avval
 - [x] 3.6 To‘qqizta reja va bitta erkin buyurtmani Linux serverda render qilish, 184 sahnani R2 da saqlash, birinchi sahnadan yangi jarayonda davom ettirish, 10 faylni Zernio media orqali qayta o‘qib solishtirish.
 - [x] 3.7 #169 natijalarini til va kanalga ajratish, sakkizta biznes va til varianti, loyiha egasi uchun alohida navbat, rol bo‘yicha olish va qaytarish, kunlik Cron va zaxira manbasini ulash.
 - [x] 3.8 Main uchun doimiy navbat, o‘zgarmas Linux ijrochisi, tayyor videoni qaytarmaslik va Atom zaxirasini ulash. Jismoniy Mac o‘chirilgan sinov 3.5 da alohida qoldi.
+- [x] 3.9 Railway ishlamasa yoki loyihasi o‘chsa ham R2 paketini GitHub mustaqil topsin. Buzilgan qaydni ajrating. Chala sahnani tiklash va takroriy ishga tushirish uchun [alohida sinov](cloud-delivery.md#railway-ishlamasa) qo‘shildi. R2 gacha bo‘lgan bosqichlar 3.5 da qoladi.
 
 ## 4. Nashr va natija
 

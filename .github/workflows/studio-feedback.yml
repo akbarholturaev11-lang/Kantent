@@ -47,6 +47,7 @@ jobs:
           test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
           node scripts/feedback-analyzer.mjs --json >/dev/null
           node scripts/scenario.mjs learn >/dev/null
+          node --test scripts/studio/account-feedback.test.mjs scripts/studio/market.test.mjs scripts/studio-scenario.test.mjs
           git add -- content/feedback/{publications.json,observations,reports,timelines}
           git diff --cached --check
           git diff --cached --name-only --relative --diff-filter=ACDMRT | while read -r file; do

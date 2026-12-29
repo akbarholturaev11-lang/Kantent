@@ -7,6 +7,7 @@ import {
   publishedReceipt,
 } from "./account-feedback.mjs";
 import { read, root } from "./base.mjs";
+import { latestCoverage, incompleteAccounts } from "./coverage.mjs";
 import { summary } from "./learning-sync.mjs";
 
 const map = read("content/publication-destinations.json");
@@ -231,4 +232,22 @@ test("a historical handle remains in the denominator and needs both post IDs on 
     assert.equal(other.health.segments[receipt.content.type].missing, 1);
     assert.equal(other.observations.length, 0);
   }
+});
+
+test("stored evidence accepts historical ISO cutoffs without future leakage or stale recommendations", () => {
+  const at = "2026-12-29T20:41:00.879Z";
+  const report = latestCoverage(root, at);
+  assert.equal(report.asOf, at);
+  assert.deepEqual(report, latestCoverage(root, new Date(at)));
+  assert.notEqual(
+    latestCoverage(root, new Date(Date.parse(at) - 1).toISOString())?.asOf,
+    at,
+  );
+  const healthy = report.channels.find((c) => c.state === "ok").accountId;
+  assert.equal(incompleteAccounts(report, at).has(healthy), false);
+  assert.equal(
+    incompleteAccounts(report, "2027-01-06T00:00:00Z").has(healthy),
+    true,
+  );
+  assert.throws(() => latestCoverage(root, "invalid"), RangeError);
 });

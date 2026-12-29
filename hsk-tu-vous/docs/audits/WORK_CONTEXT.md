@@ -6,6 +6,24 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-034 — Historical evidence replay after collection (2026-12-30)
+
+- Symptom: Replaying an ISO date stopped working once the first live report existed.
+- Cause: The coverage reader assumed a Date object while the writer also accepts ISO strings.
+- Remedy: Normalize both before choosing a report and checking its expiry.
+- Evidence: Run 52609367066 and local replay reproduced the failure. Regression checks include the exact archived timestamp and one millisecond earlier.
+- Prevention: Run historical writer and channel tests on newly collected data before the automated commit.
+- Status: Keep historical cutoffs independent of subsequent collection dates.
+
+### EXP-033 — Independent recovery for prepared renders (2026-12-30)
+
+- Symptom: A damaged receipt or a research read failure could stall all ten slots. OAuth could show a completed review despite a missing master.
+- Cause: The queue validated the entire batch together and OAuth trusted a receipt in isolation.
+- Remedy: Share per-slot validation between the queue and OAuth. Keep the scheduled GitHub renderer independent of Railway. See the [recovery runbook](../../../openspec/changes/complete-kantent-studio/cloud-delivery.md#railway-ishlamasa).
+- Evidence: Local production renderer with synthetic storage reused one verified scene and wrote nothing on retry. The queue test keeps slot 9 eligible through corrupt and unavailable neighbours.
+- Prevention: Run the isolated recovery proof when changing the renderer. Preserve the pinned private workflow, digest and approval rules.
+- Status: Recovery starts at accepted R2 input. Upstream preparation and release remain separate.
+
 ### EXP-032 — Historical handles and observed script selection (2026-12-30)
 
 - Symptom: Nineteen older receipts vanished from coverage when account handles changed.

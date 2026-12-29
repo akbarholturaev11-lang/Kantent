@@ -11,11 +11,19 @@
 
 ## Doimiy navbat
 
-GitHub Actions `studio-queue.yml` har soatning 23-daqiqasida UTC bo‘yicha va qo‘lda ishga tushadi. `main` dagi boshqa yangilanishlar tasdiqlangan ijrochini o‘zgartirmaydi. `STUDIO_QUEUE_SHA` qayta ishlatiladigan `studio-private-executor.yml` faylining to‘liq commitiga teng. GitHub OIDC da chaqiruvchi main, repo ID, hodisa, bajaruvchi ish jarayonining nomi va SHA birga tekshiriladi. Ijrochi `7aa0c35b` dagi kodni ishlatadi. Yangilashda avval yangi ijrochi commitini tekshiring, so‘ng Worker pinini va chaqiruvchini birga almashtiring. `STUDIO_RENDER_PREFIX` o‘zgarmaydi.
+GitHub Actions `studio-queue.yml` har soatning 08, 23, 38 va 53-daqiqalariga rejalangan (UTC). Qo‘lda ham ishga tushadi. GitHub navbatni kechiktirishi mumkin. `main` dagi boshqa yangilanishlar tasdiqlangan ijrochini o‘zgartirmaydi. `STUDIO_QUEUE_SHA` qayta ishlatiladigan `studio-private-executor.yml` faylining to‘liq commitiga teng. GitHub OIDC da chaqiruvchi main, repo ID, hodisa, bajaruvchi ish jarayonining nomi va SHA birga tekshiriladi. Ijrochi `7aa0c35b` dagi kodni ishlatadi. Yangilashda avval yangi ijrochi commitini tekshiring, so‘ng Worker pinini va chaqiruvchini birga almashtiring. `STUDIO_RENDER_PREFIX` o‘zgarmaydi.
 
 Ijrochi 0–8 biznes va 9 erkin buyurtma slotlarini tekshiradi. Tayyor videoning qaydi hamda master metama’lumoti mos bo‘lsa, render ochilmaydi. Chala paketning saqlangan sahnalari qayta ishlatiladi. Kirish tayyorlash va R2 ga topshirish alohida bosqich. GitHub yangi ovoz yozmaydi, pulli xizmatni yoqmaydi va ijtimoiy tarmoqqa jo‘natmaydi. Yangi paket uchun navbatni kutish yoki quyidagi buyruqni ishlatish mumkin. R2 ga yuborilmagan mahalliy faylni server ko‘rmaydi.
 
 Har kuni 02:17 UTC da Worker ommaviy manbalarni tekshiradi. To‘liq natija bo‘lmasa 03, 09 va 16 UTC soatlaridagi navbat ayni kanallarni Linux orqali qayta tekshiradi. Yangi ko‘rsatkich kelmasa avvalgi kuzatuv sanasi saqlanadi. Boshqaruv uchun GitHub Actions va OAuth orqali `studio.renders` hamda `studio.insights` dan foydalaning.
+
+## Railway ishlamasa
+
+GitHub doim R2 ga qaraydi. Railway sog‘ligini tekshirish, uning loyihasi yoki undan xabar kelishi shart emas. Bu yo‘l R2 ga yetib kelgan render paketidan boshlanadi. Railway ichidagina qolgan material, ovoz yaratish yoki post yuborish bu navbatga kirmaydi. GitHub Actions, Cloudflare Worker va R2 ishlashi kerak.
+
+Bitta navbat ishlaydi. OAuth orqali `studio.renders` har bir joyni tekshiradi. `blocked` chiqsa o‘sha joyning kirishi, qaydi va master xeshini solishtiring. Qolgan ish davom etadi. R2 vaqtincha javob bermasa keyingi tekshiruv qayta o‘qiydi. Avvalgi tayyor natijani o‘chirmang.
+
+`gh workflow run studio-recovery-proof.yml --ref main` ikki alohida Linux mashinasida faqat sinov uchun bir soniyali sun’iy paket ishlatadi. Birinchisi bitta sahnani saqlab to‘xtaydi. Ikkinchisi xeshni tekshiradi, qolgan sahnani tugatadi va qayta urinishda yozuv bo‘lmasligini tekshiradi. Sinov ombori GitHub artefakti orqali uzatiladi. Haqiqiy R2 alohida navbatda tekshiriladi.
 
 ## Ijrochini takror ishlatish
 
