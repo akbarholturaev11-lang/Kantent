@@ -28,4 +28,20 @@ jobs:
           ZERNIO_RU_FACEBOOK_THREADS_API_KEY: ${{ secrets.ZERNIO_RU_FACEBOOK_THREADS_API_KEY }}
           ZERNIO_EXPERT_API_KEY: ${{ secrets.ZERNIO_EXPERT_API_KEY }}
           ZERNIO_UZ_INSTAGRAM_TIKTOK_API_KEY: ${{ secrets.ZERNIO_UZ_INSTAGRAM_TIKTOK_API_KEY }}
-        run: node scripts/studio/collect-accounts.mjs
+        run: |
+          node --input-type=module <<'JS'
+          import fs from "node:fs"
+          const m=JSON.parse(fs.readFileSync("content/publication-destinations.json"));
+          const accountId=m.videoDestinations.ru.platforms.instagram.verifiedAccountId;
+          const day=t=>new Date(t).toISOString().slice(0,10)
+          let post;
+          for (const mode of ["catalog","samples","content","content,samples","individual"]) {
+            const q=new URLSearchParams({accountId,fromDate:day(Date.now()-30*864e5),toDate:day(Date.now()),limit:"100",origin:"all",granularity:"total",sort:"published-desc",include:mode});
+            if(mode==="individual"&&post){q.set("postId",post);q.set("include","samples");for(const k of ["accountId","sort","limit","origin","fromDate","toDate"])q.delete(k)}
+            const url="https://api.zernio.com/v2/metrics/"+(mode==="catalog"?"catalog?entity=posts&platform=instagram":"posts?"+q);
+            const res=await fetch(url,{redirect:"error",headers:{Authorization:"Bearer "+process.env.ZERNIO_API_KEY}});
+            const b=await res.json();
+            post??=b.data?.find(x=>x.postId)?.postId
+            console.log("Shape",mode,res.status,b.data?.length,b.data?.[0]?.samples?.length,JSON.stringify(b.data?.[0]?.includes)?.slice(0,490),!res.ok?JSON.stringify(b).replace(/[0-9a-f]{24,}/g,"id").slice(0,220):"")
+          }
+          JS
