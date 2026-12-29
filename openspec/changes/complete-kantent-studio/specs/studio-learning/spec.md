@@ -67,3 +67,19 @@ The local planner and server SHALL use the same scoped decision for the same evi
 - **WHEN** all configured business and language pairs are replayed with matching, insufficient and foreign evidence
 - **THEN** record the decision for each route and keep the baseline for missing or mismatched evidence
 - **AND** distinguish synthetic checks from the subsequent authorized live trial and verify that a retired variant stays suppressed for the applicable period
+
+### Requirement: Conditional platform adaptation
+Each independently authored locale SHALL start with a shared narrative across its eligible platforms. Recommendations SHALL remain specific to each account and platform. Required delivery settings and approved calls to action remain platform-specific.
+
+#### Scenario: A common script performs well or evidence is incomplete
+- **WHEN** the shared narrative meets channel objectives, or the apparent difference comes from one outlier, missing data, unequal audience sizes or a broken destination
+- **THEN** retain the common script and record the scoped recommendation or diagnostic action without commissioning extra creative variants
+
+#### Scenario: One platform repeatedly underperforms
+- **WHEN** matched scripts repeatedly miss the predeclared objective on one platform relative to its own baseline while meeting it elsewhere under comparable conditions
+- **THEN** propose a bounded single-variable trial on that platform only, preserving the other platforms and the original control
+- **AND** use subsequent results from that same route to retain or withdraw the variant under the applicable decision policy
+
+#### Scenario: A weakness is shared
+- **WHEN** comparable evidence shows the same weakness across all platforms
+- **THEN** examine the shared narrative, offer and audience fit before creating separate versions

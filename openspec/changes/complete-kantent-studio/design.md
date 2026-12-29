@@ -87,3 +87,18 @@ Postga bog‘lanmagan profil va kampaniya summasi postlar orasida taqsimlanmaydi
 - Bir xil kirishda mahalliy va server qarori mos tushsin. 8 juftlikning har birida mos signal, dalil kamligi va begona guruh signali tekshirilsin. Sintetik holatlar bilan haqiqiy kuzatuvni alohida yozing. Eskirgan yoki yetarli bo‘lmagan ma’lumotda matnni majburan almashtirmang.
 - Ijobiy usul faqat tasdiqlangan doirasida saqlansin. Samarasiz variant dam olish davrida qaytmasin. [Siyosat](../../../hsk-tu-vous/content/studio/scenario-policy.json) kuchga kirish sanasi, muzlatilgan hafta, ovozli ishlar, brend, CTA, byudjet va band postlar himoyalansin. Erkin buyurtma alohida qoladi.
 - Yakuniy hisobotda har biznesga bittadan satr ajrating. Maqsad, natija, o‘zgarish va keyingi qarorni ko‘rsating. Ichki dalilda kod versiyasi, sinovlar, vaqt, egasi sarflagan vaqt, tokenlar, xarajat va qamrov saqlansin.
+
+#### Platforma uchun variant
+
+Har bir tilning mustaqil ssenariysi o‘sha tildagi platformalar uchun asos bo‘ladi. Har platformaning tavsiyasi alohida hisoblanadi. Subtitr maydoni, texnik eksport, ruxsatli CTA va havola birinchi kundan o‘z kanaliga mos qoladi.
+
+| Taqqoslanadigan natija | Keyingi qadam |
+|---|---|
+| Asosiy ssenariy barcha baholangan kanallarda maqsadga yetdi | Umumiy matnni saqlang. Qo‘shimcha ovoz yoki montaj buyurtma qilmang. |
+| Bitta past natija, yetishmagan o‘lchov yoki nosoz havola | Sababni tekshiring. Ssenariyni ajratmang. |
+| Bir xil mahalliy ssenariylar bir kanalda yaxshi, boshqasida takroran sust | Kuchli kanalni o‘z holida qoldiring. Faqat sust kanalda dalil ko‘rsatgan bitta omilni 4.5 bo‘yicha sinang. |
+| Bir xil muammo barcha kanallarda takrorlandi | Avval umumiy syujet, taklif va auditoriya mosligini tekshiring. Bir xil tuzatishni alohida nusxalarda takrorlamang. |
+
+Har platformani o‘z akkauntidagi o‘xshash postlar, oldindan tanlangan maqsad va teng kuzatuv davri bilan solishtiring. Mutlaq ko‘rishlar farqi yoki platformalar o‘rtachasi alohida variantga asos bo‘lmaydi. Amaldagi [ssenariy](../../../hsk-tu-vous/content/studio/scenario-policy.json) va [tajriba](../../../hsk-tu-vous/content/experiments.json) mezonlarini qo‘llang.
+
+Masalan, TikTok’da tomoshabin boshidayoq chiqib ketsa, birinchi kadrni yoki kirish gapini alohida sinang. Keyinroq chiqib ketsa, o‘sha sahna ritmini tekshiring. Faqat shu kanalning keyingi natijasi foydani tasdiqlasa va sifat hamda sarf chegaralari saqlansa, variantni o‘sha yerda davom ettiring. Aks holda asosiy variantni saqlang.
