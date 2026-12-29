@@ -1,0 +1,89 @@
+name: Private studio executor
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      slots: ${{ steps.queue.outputs.slots }}
+    steps:
+      - id: queue
+        name: Inspect pending inputs and refresh unavailable public feeds
+        run: |
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          const opts = () => ({ redirect: 'error', signal: AbortSignal.timeout(20000) });
+          const url = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+          url.searchParams.set('audience', 'kantent-private-review');
+          const auth = await fetch(url, { ...opts(), headers: {
+            authorization: 'Bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN
+          }});
+          if (!auth.ok) throw Error('Runner identity unavailable');
+          const headers = { authorization: 'Bearer ' + (await auth.json()).value };
+          const base = 'https://kantent-cloud.hsk-ai-shop.workers.dev/internal/studio/';
+          const response = await fetch(base + 'pending', { ...opts(), headers });
+          if (!response.ok) throw Error('Queue unavailable ' + response.status);
+          const { slots, completed, channels } = await response.json();
+          if (!Array.isArray(slots) || slots.length > 10 || slots.some(n =>
+              !Number.isInteger(n) || n < 0 || n > 9)) throw Error('Invalid queue');
+          appendFileSync(process.env.GITHUB_OUTPUT, 'slots=' + JSON.stringify(slots) + '\n');
+          console.log('Pending', slots.length, 'completed', Number(completed));
+          if (channels?.length) {
+            const feeds = {};
+            await Promise.allSettled(channels.slice(0, 8).map(async id => {
+              if (!/^UC[\w-]{22}$/.test(id)) return;
+              const r = await fetch('https://www.youtube.com/feeds/videos.xml?channel_id=' + id, opts());
+              if (r.ok) feeds[id] = (await r.text()).slice(0, 160000);
+            }));
+            try {
+              const result = await fetch(base + 'market', {
+                ...opts(), method: 'PUT', headers, body: JSON.stringify(feeds)
+              });
+              if (!result.ok) throw Error();
+              const data = await result.json();
+              if (data.stale || !data.samples) throw Error();
+              console.log('Reference samples', Number(data.samples));
+            } catch {
+              console.warn('::warning::Public feed refresh incomplete. Check studio.insights.');
+            }
+          }
+          NODE
+
+  render:
+    needs: inspect
+    if: needs.inspect.outputs.slots != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 42
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        slot: ${{ fromJSON(needs.inspect.outputs.slots) }}
+    env:
+      SLOT: ${{ matrix.slot }}
+    defaults:
+      run:
+        working-directory: hsk-tu-vous
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 7aa0c35b192fdd6720851908d15ba0be991fd6f2
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Prepare locked renderer
+        run: |
+          npm ci --no-audit --no-fund
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          ./node_modules/.bin/remotion browser ensure
+      - name: Resume private review
+        run: node scripts/studio/cloud/render.mjs
