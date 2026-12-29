@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { auditPlanningBuffer, isDraftReady, dateInTimezone } from './self-improvement-check.mjs';
 import { proposeSeries } from './series-plan.mjs';
+import {editorialPlan} from './studio/editorial.mjs';
 import { readDiscoveryWeek } from './viral-plan.mjs';
 import { planScenarioWeek } from './studio/scenario.mjs';
 
@@ -33,7 +34,7 @@ export function proposeBuffer(calendar, {today, episodeIsReady=()=>true}={}) {
     return {date:today,timeZone:calendar.timezone,weeklySchedule:calendar.weeklySchedule,buffer:audit,repair,propose,
       blocked:audit.missing.filter(item=>item.blocked),writeDestination:'main',mustWriteToFeatureBranch:false,
       publishedMediaChangeAllowed:false,proposalsAreScripts:false,publicationAuthorized:false,
-      note:'Author complete source-checked drafts and required translations for each typed slot before calendar registration. Register both serial parts together; never create placeholders or claim social scheduling.'};
+      note:'Author complete source-checked drafts and independent language-specific scripts for each typed slot before calendar registration. Register both serial parts together; never create placeholders or claim social scheduling.'};
   }
   const repair=audit.missing.map(x=>({type:'repair-existing-plan',date:x.date,id:x.id,reason:x.reason,
     ...(x.languages ? { languages: x.languages } : {})}));
@@ -57,6 +58,13 @@ export function proposeBuffer(calendar, {today, episodeIsReady=()=>true}={}) {
 export function reservePlan(calendar,{projectRoot=root,today,now=new Date(),episodeIsReady=()=>true}={}) {
   const plan=proposeBuffer(calendar,{today,episodeIsReady});
   const discoveryWeek=readDiscoveryWeek({projectRoot,calendar,today,now});
+  if(fs.existsSync(path.join(projectRoot,'content/studio/briefs.json'))){
+    const proposals=editorialPlan(projectRoot,now).proposals;
+    plan.independentWriting=proposals.filter(p=>p.changed).map(p=>({
+      type:p.source.type,language:p.language,platform:p.route.platform,account:p.source.account,
+      opening:p.script[0],evidence:p.source.postId,window:p.source.window,trial:p.trial,proposalOnly:true
+    }));
+  }
   const scenarioWeek=planScenarioWeek({root:projectRoot,today,now});
   return {...plan,...(discoveryWeek?{discoveryWeek}:{}),...(scenarioWeek?{scenarioWeek}:{})};
 }

@@ -1,3 +1,4 @@
+import {privatePreparationRenderOptions} from "./cloud-private-preparation.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -276,6 +277,7 @@ export async function renderVideoCover({ episode, video, output }) {
       "still", "src/cover-entry.tsx", "HSKAI-Cover", temp, "--props", props,
       "--image-format", "jpeg", "--jpeg-quality", "95", "--log", "error",
       ...(browser ? ["--browser-executable", browser] : []),
+      ...privatePreparationRenderOptions().filter(x=>x!=='--concurrency=2'),
     ]);
     const bytes = await fs.readFile(temp);
     if (bytes.length < 8000 || bytes[0] !== 0xff || bytes[1] !== 0xd8)

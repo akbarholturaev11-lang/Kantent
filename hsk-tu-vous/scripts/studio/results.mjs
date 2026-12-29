@@ -79,7 +79,7 @@ export function readPosts(observations, { reading, asOf, timelines = [] }) {
     )
       continue;
     const found = fromDays(p, reading);
-    if (found)
+    if (found && at(p.publishedAt) + found.age * HOUR <= cutoff)
       daily.set(key, {
         key,
         ...found,
@@ -111,6 +111,8 @@ export function standing(post, metric, posts, rule) {
     .filter(
       (p) =>
         p.account === post.account &&
+        (!p.family ||
+          (p.family === post.family && p.language === post.language)) &&
         p.key !== post.key &&
         (!post.contentId || p.contentId !== post.contentId) &&
         Number.isFinite(p.metrics[metric]),
@@ -165,7 +167,14 @@ export function scriptResults({
   }
   const byKey = new Map(posts.map((p) => [p.key, p]));
   for (const [key, r] of receipts)
-    if (r && byKey.has(key)) byKey.get(key).contentId = r.content.id;
+    if (r && byKey.has(key)) {
+      const post = byKey.get(key);
+      post.contentId = r.content.id;
+      post.family = policy.types.includes(r.content.type)
+        ? "lesson"
+        : r.content.type;
+      post.language = r.content.language;
+    }
   for (const [key, r] of receipts) {
     if (!r || validatePublicationMapping(r).length) continue;
     const { id, type, language, sourceHash } = r.content;
@@ -195,10 +204,11 @@ export function scriptResults({
         first: source.scenes?.[0]?.narration ?? "",
         cartoon: source.date >= policy.cartoonFrom,
         platforms: {},
+        routes: [],
       });
     const row = rows.get(name);
     row.publishedAt = Math.min(row.publishedAt, post.publishedAt);
-    row.platforms[r.platform] = Object.fromEntries(
+    const score = Object.fromEntries(
       [...METRICS, "goal"].map((k) => [
         k,
         standing(
@@ -209,6 +219,21 @@ export function scriptResults({
         ),
       ]),
     );
+    row.platforms[r.platform] = score;
+    // Separate posts by account even on the same platform. Count one script
+    // once in any one comparison, keeping its first published instance.
+    const route = {
+      platform: r.platform,
+      accountId: r.accountId,
+      publishedAt: post.publishedAt,
+      score,
+    };
+    const index = row.routes.findIndex(
+      (x) => x.platform === route.platform && x.accountId === route.accountId,
+    );
+    if (index < 0) row.routes.push(route);
+    else if (row.routes[index].publishedAt > route.publishedAt)
+      row.routes[index] = route;
   }
   const scripts = [...rows.values()]
     .map((row) => ({

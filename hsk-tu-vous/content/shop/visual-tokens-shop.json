@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "brandName": "HSK AI SHOP",
+  "palette": {
+    "studioDarkFrom": "#090D16",
+    "studioDarkTo": "#19243B",
+    "studioWarmFrom": "#1E1108",
+    "studioWarmTo": "#3E2110",
+    "pedestalGlow": "#E9A916",
+    "brandAccent": "#E04A40",
+    "good": "#22C55E",
+    "bad": "#FF3B3B",
+    "info": "#2F6BFF",
+    "cardSurface": "rgba(255,255,255,0.09)",
+    "cardBorder": "rgba(255,255,255,0.18)"
+  },
+  "safeBandSource": "content/visual-system.json#liveEventMotion.layout",
+  "productFrame": {
+    "heroMaxWidthPx": 680,
+    "heroMaxHeightPx": 640,
+    "heroRadiusPx": 42,
+    "macroZoomScale": 1.65,
+    "calloutLineWidthPx": 4
+  }
+}

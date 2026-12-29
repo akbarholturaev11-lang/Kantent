@@ -386,7 +386,7 @@ test("every finished lesson story rehearses on the estimated voice", () => {
       (s) =>
         s.set === "stage" &&
         s.production !== false &&
-        !s.id.startsWith("expert-"),
+        s.direction === "hsk-ai",
     );
   assert.ok(stories.length >= 14);
   for (const s of stories) {

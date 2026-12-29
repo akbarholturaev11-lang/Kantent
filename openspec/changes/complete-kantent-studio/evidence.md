@@ -1,0 +1,132 @@
+# 2026-12-28 · Qayta tekshirish dalillari
+
+[Ijro navbati](tasks.md) · [Qamrov va bog‘lanishlar](design.md) · [Mahalliy sinov tartibi](../../../hsk-tu-vous/content/studio/README.md)
+
+## Qaysi kod saqlandi
+
+- Tekshirilgan `main` va `feat/shop-video-factory-20261228` bir xil `1cd60f3f` nuqtada edi. SHOP’ning mahalliy ishchi fayllaridan 24 format, RU va TG ssenariylari, sahna, dizayn, navbat, taklif va nashrdan oldingi tekshiruvlar olindi. Migratsiya raqami to‘qnashmasligi uchun `0014_shop_video_packs.sql` ishlatildi. Avtomatik o‘chirish yoqilmadi. Asl ishchi nusxa o‘z holida qoldi.
+- `feat/kantent-studio-20261228` tarmog‘i [#156](https://github.com/akbarholturaev11-lang/Kantent/pull/156) dagi `9b4e09b3` hamda undan keyingi [#167](https://github.com/akbarholturaev11-lang/Kantent/pull/167) dagi `7ff2a341` ni o‘z ichiga oladi. Ikkinchisining to‘rtta CI tekshiruvi o‘tgan. Quyidagi mahalliy o‘zgarishlar uchun masofaviy CI hali tasdiqlanmagan.
+- Avvalgi ikkita navbatning 13 ta bulut va 8 ta qabul bandi [bir marta bog‘landi](design.md#avvalgi-rejalar). Birinchi tahrirdagi reja tekshiruvi tiklashga, postdan taklifgacha namuna mahalliy qabulga qo‘shildi. Akkauntni tekshirish, mahalliy MCP va yozuvsiz nashr sinovidan keraksiz server bog‘liqliklari olib tashlandi.
+
+## Serverda oxirgi ma’lum holat
+
+Vaqt UTC bo‘yicha. Kantent Cloud qayta o‘qilganda `ok=true`, `executionEnabled=false`. Railway’da oxirgi ko‘rilgan xizmat uyquda, bitta nusxa, 2 CPU va 8 GB xotira. 13:49:22 dagi joylashtirishda commit ko‘rsatilmagan. Tayyorlangan tarixiy to‘plam 137 fayldan, alohida solishtirish namunasi olti fayldan iborat. Tayyorlash yozuvi yangi yuklashni tasdiqlamaydi.
+
+| Vaqt | Dalil | Xulosa |
+|---|---|---|
+| 13:52–13:54 | Railway HTTP jurnalida start 200, stop 204 va status 200 | Oldingi xizmat sinovi tugagan. |
+| 13:56–14:01 | Saqlangan holatda start bosqichida URLError, 66,44 s, renderRequested=false. Jurnalda 13:59:15 stop 204 va 13:59:38 status 200. Shu oraliqda start topilmadi. | Yangi render yuborilmagan. Uzilishning aniq sababi ochiq. |
+| Mahalliy qayta sinov | Imzolangan Worker, Railway HTTP, D1/R2 va qayta ishga tushish sinovida 2 start, 2 stop va bitta yakuniy ish. Yopiq to‘plam tayyorlashning 5 sinovi o‘tdi. | Sintetik sinov. Haqiqiy Linux natijasi va Mac o‘chiq sinov qolgan. |
+
+3.1 da [Railway tartibi](../../../hsk-tu-vous/cloud/private-runner-image/RAILWAY_PRIVATE_CONTEXT.md) bo‘yicha joylangan kod, haqiqiy hisob, qolgan urinish va xarajatni tasdiqlang. So‘ng ruxsat bo‘lsa ulanish va javob bosqichlarini vaqt bo‘yicha ajrating. Yangi haqiqiy start, xarajat, nashr yoki serverga o‘tish amalga oshirilmadi.
+
+## Natijadan yangi ssenariygacha
+
+Mahalliy yozuvlardan 45 tasdiqlangan post bo‘yicha 78 taklif hisoblandi. Birgina RU Expert Instagram taklifida kirish o‘zgardi. 15-dekabrdagi post uchun 27-dekabr kuzatuvida 267 ko‘rish, 81,8% o‘tkazib yuborish va o‘rtacha 13,44% tomosha ulushi qayd etilgan.
+
+- Avvalgi kirish — «Знаешь тысячу слов, а говорить можешь?»
+- Sinov taklifi — «Мне, пожалуйста…» Бариста ждёт, а слово «чай» осталось в меню.
+
+Bu bitta postning jami kuzatuvi. Taqqoslash uchun teng muddatli guruhlar, ro‘yxatdan o‘tish va xarid ta’siri hali yo‘q. Boshqa tilga o‘zgartirish o‘tkazilmadi. Yangi videolar nashr qilinmadi.
+
+## Nashr oldida ochiq masalalar
+
+SHOP tasvirining xeshi va foydalanish huquqi tekshirildi. Narx va qoldiq eski suratdan olinmasin. HSK AI yuklash sahifasi 200 qaytardi, LakLak 403 qaytardi. HSK AI ichidagi kirish va SHOP xaridigacha sinov yakunlanmagan. Instagram’dagi SHOP, Facebook’dagi HSK AI va Akbarholturaev ulanishlari qayta tekshiruvni talab qiladi. Eski post, buyurtma, e’lon navbati va tasdiqlar o‘zgartirilmadi.
+
+## Mahalliy qayta sinov · f615af5e
+
+| Tekshiruv | O‘tdi | Xato | O‘tkazib yuborildi |
+|---|---:|---:|---:|
+| Asosiy Node, studiya va SHOP | 1112 | 0 | 0 |
+| Ijrochi, integratsiya va server tasviri | 91 | 0 | 0 |
+| Auth Worker va Workerd | 55 | 0 | 1 |
+| Railway kontekstini tayyorlash, Python | 5 | 0 | 0 |
+
+Linux uchun mahkamlangan HyperFrames muhiti Mac’da yo‘q. Shu sinov ochiq. Yetti alohida Railway va ovoz tekshiruvi umumiy testlarga kiradi va qayta sanalmadi. Lint, TypeScript, loyiha qoidalari va OpenSpec qat’iy tekshiruvlari o‘tdi. Ikki eski ovoz xatosi Mac’dagi ajratilgan ijrochi FFmpeg’ni topmagani bilan bog‘liq edi. Linux yo‘li saqlangan.
+
+Qayta sinashda ikkala rakursning fayli bir xil chiqqani aniqlandi. Remotion avvalgi kompozitsiya parametrini qayta ishlatgan. Har suratning hisoblangan va uzatilgan parametrlari endi bir xil kadrga bog‘lanadi. Takror yoki yetishmagan rakurs rad etiladi. Xatoli urinish to‘xtatilib, dastlabki dalil saqlangan.
+
+SHOP’da birinchi kadr rakursi o‘zgartirilganda 11/12 bo‘lak qayta ishlatildi. 15,565 soniyada boshqa fayl hosil bo‘ldi. Avvalgi rakursga qaytishda 12/12 bo‘lak qayta ishlatildi. 4,623 soniyada MP4 xeshi asl holatga qaytdi. Ovozning xeshi o‘zgarmadi. Kalendarni yozmasdan o‘qigan sinovda manba post va tavsiya etilgan kirish aynan RU Expert Instagram uchun mos keldi.
+
+## Videolar
+
+Vaqt faqat mahalliy renderga tegishli. Sinovlar qisman bir vaqtda bajarilgan. Tayanch suratlar alohida o‘lchandi. HSK AI va Expert uchun mavjud tasdiqlangan ovoz, SHOP uchun avval saqlangan bepul ovoz ishlatildi. Qayta sinovda yangi ovoz so‘rovi bo‘lmadi. Render provayderi uchun qo‘shimcha sarf 0 USD. Jami mehnat, elektr, oldingi generatsiya va server hisobining yakuniy narxi aniqlanmagan.
+
+| Yo‘nalish · RU | Video | Rakurslar | Tayanch suratlar | Render | SRT | MP4 SHA-256 boshi |
+|---|---:|---:|---:|---:|---:|---|
+| hsk-ai | 26.07 s | 21 × 2 | 13.38 s | 138.34 s | 34 | `bdb400edc92b1d95` |
+| shop | 18.30 s | 12 × 2 | 8.42 s | 102.03 s | 28 | `3fe216bd804002f7` |
+| professional | 29.17 s | 23 × 2 | 22.21 s | 92.10 s | 54 | `14e159c85dde99e4` |
+
+Barcha 56 bo‘lak bo‘sh keshdan tayyorlandi. 112 tayanch suratda har bir juftlikning xeshi farqli. 1080×1920, 30 fps fayllarning barchasi to‘liq dekodlandi. Video va ovoz xeshlari avvalgi tanlangan montajga mos. Ovoz bilan bir vaqtdagi korrelyatsiya 0,99988 dan yuqori. SRT matni va vaqti tekshirildi. Kadrlar jadvalida kafedagi tushunmovchilik, katak ichiga yozish va buyurtma paytida so‘zni eslay olmaslik ketma-ketligi ko‘rildi.
+
+SHOP F07 maqsadi 22–34 s, amalda 18,30 s. Ovoz cho‘zilmadi. Telefon va quloqchinda tabiiy nutq, barcha tillarda mustaqil ko‘rik va egasining nashr tasdig‘i ochiq. Xususiy fayllar shu ishchi nusxada `hsk-tu-vous/review/studio/delivery/` ichida saqlangan. To‘liq xeshlar `technical.json` da, ssenariy `next-script.md` da. Git ichiga asl media qo‘shilmagan.
+## 2026-12-29 · To‘liq ekranli sinov · a35c8b32
+
+[Ijodiy xarita](creative-scope.md) va [texnik topshiriq](handoff.md) ishni bir-biriga aralashmay davom ettirish uchun ajratildi. OpenSpec’dagi ijro bandlari o‘z joyida. Asl ovoz va birinchi ko‘rik fayllari saqlandi. Ikkinchi ko‘rik materiallari mahalliy `hsk-tu-vous/review/studio/fullscreen/` ichida.
+
+| Video | Soniyalar | Render vaqti | MP4 SHA-256 boshi |
+|---|---:|---:|---|
+| HSK AI | 26,07 | 132,61 s | `d8f54f3b56957612` |
+| SHOP | 18,30 | 84,38 s | `637ccf6963c8b7e5` |
+| PROFESSIONAL FORMAT | 29,17 | 94,05 s | `de1390d1dd7a8f51` |
+
+To‘liq dekodlash, asl ovoz xeshi, subtitr vaqti, 56 kadrning ikki rakursi tekshirildi. 171 ta namunada sarlavha, replika va subtitrning brauzerdagi chegaralari xavfsiz maydon ichida qoldi. Bu hisobga mobil ilova ustidagi real ko‘rik kirmaydi. Kadrlar jadvali ko‘rildi. Avval Panda panjasi ko‘tarilgan holatda boshqa tayanch chizig‘i ishlatilgani uchun Expert sinovi to‘xtadi. To‘g‘ri tayanch tanlandi va qayta sinov o‘tdi.
+
+[Liquid Glass](https://github.com/bilalgursen/liquid-glass) reyestrining 42 fayli mahalliy `review/studio/glass-check/` ga olindi. MIT litsenziyali prujina harakati replikaga ulandi. Personajlar loyiha manbasidan olingan. Og‘iz ochilishi asl ovoz kuchiga moslangan. Kamera yoki so‘z harakatini tasdiqlash uchun egasining ko‘rigi qolgan.
+
+Asosiy 1 113 ta test, lint, TypeScript va sozlamalar tekshiruvi o‘tdi. 6 ta tilga xos qoralama va SHOP uchun 48 ta kirish varianti yangilandi. Kalendar taklifida avvalgi post bo‘yicha faqat RU Expert Instagram o‘zgardi. Videolarga avvalgi ovozlar ishlatildi. Yangi ssenariylar qoralama holida. Server holati bu bosqichda qayta sinovdan o‘tkazilmadi. Pulli xizmat va nashr bo‘lmadi.
+
+## 2026-12-29 · Server, integratsiya, nashr va analitika · `feat/kantent-studio-infra-20261229`
+
+Baza commit `cc40bc28` dan alohida worktree (`~/Projects/Kantent-studio-infra-20261229`) va `feat/kantent-studio-infra-20261229` tarmog‘ida bajarildi. Ijodiy guruh ishchi nusxasi (`Kantent-studio-20261228`), ijodiy fayllar (`content/studio/`, `content/shop/`, `src/studio/`, `director.mjs`, `renderer.mjs`, `creative-formats.json`, Hook/CTA/ovoz profillari), tasdiqlangan ovozlar, asl mahsulot rasmlari va tarixiy nashr kvitansiyalari o‘zgartirilmadi. Qo‘shimcha sarf: **0 USD** (yangi Railway start/deploy, TTS/rasm so‘rovi, Zernio post yoki SHOP buyurtmasi bo‘lmadi).
+
+### Haqiqiy server va provayder faqat-o‘qish dalillari
+
+| Manba | Tekshirilgan vaqt (UTC) | Haqiqiy dalil | Xulosa |
+|---|---|---|---|
+| Railway `kantent-private-runner` (`89314792-...`) · deploy `c249e22d-...` | 2026-12-28 16:08–16:12 | `SLEEPING`, `sfo`, 2 vCPU / 8 GB, 1 nusxa, `sleepApplication=true`, Dockerfile V3, 2 env var; 13:49:22Z da `7ff2a341` (`prep-evidence-final.json`) dan yuklangan (`cc40bc28` dan eski). `build_logs` RailQL so‘rovida 0 qator (saqlanmagan). VM 13:51:36Z da uyg‘onib 14:06Z gacha ochiq turgan; 13:54:04Z–13:59:15Z oralig‘ida 0 HTTP log, 0 TCP 8080 oqim, 0 DNS va bo‘sh CPU (`0.00001–0.000033`). Saqlangan `render-once-state.json` (`fence=1798466311893` = 13:58:31.893Z, `at=start`, `reason=URLError`, `renderRequested=false`, `exactStop=true`, 66,44 s) da mijoz (`Python-urllib/3.14`, `ProxyHandler({})`, `timeout=40`) Railway chetiga yetmay uzilgan; `finally` 13:59:15.749Z da `stop 204` (14 ms upstream) va 13:59:38.282Z da `status 200 running:false` (11 ms upstream) olgan (mijoz tomonda 22,53 s ulanish pauzasi). | **3.1 sababi isbotlandi:** yangi render boshlanmagan, mijoz-chet ulanish uzilishi `URLError` ni yashirgan. |
+| Railway hisob-kitobi (`ffb17e21-...`) | 2026-12-28 16:10 | Hobby (`2026-12-02..2027-01-02`): amaldagi `$7.52` (`$5.00` kirish chegarasidan `+$2.52`), prognoz `$8.80`, bepul kredit **`$0.00`**, sarf limiti **`none`**. `kantent-private-runner` ulushi 34,47 s CPU / ~$0.0037 RAM. | Bepul kredit `$0.00` va limit `none` bo‘lgani uchun yangi jonli start/deploy bepul emas va yuborilmadi. |
+| Kantent Cloud & Cloudflare MCP | 2026-12-28 16:12 | `https://kantent-cloud.hsk-ai-shop.workers.dev/.well-known/oauth-authorization-server` → HTTP 200, `scopes_supported: ["kantent.read","kantent.prepare"]` (`kantent.manage` yo‘q ⇒ `KANTENT_CURRENT_STAGE=0`, `KANTENT_PRIVATE_PREVIEW_STAGE=0`). Cloudflare MCP (`52007440...`) Workers/D1/R2 endpointlarida 403/401 (o‘qish ruxsati yetishmaydi). | 3.2 da Cloudflare o‘qish ruxsatlari va Railway budjet limiti ochiq. |
+| Yopiq to‘plam va 6-fayl pariteti (faqat o‘qish) | 2026-12-28 16:13 | `prepare-railway-context.py --verify-only` (`/private/tmp/kantent-railway-source-7UMSPq/verified-upload-final`, 137 fayl, `receiptSha256: 3b0aa3f7...`) PASS; `/private/tmp/kantent-railway-deploy-0Q3Uy5/reference-manifest.json` 6/6 SHA-256 PASS. Docker daemon o‘chiq (`DOCKER_RUNNING=false`). | 3.3 jonli Linux solishtiruvi ochiq. |
+| Zernio 8 server / 16 akkaunt | 2026-12-28 16:14–16:16 | **14/16 ulangan** (shu jumladan SHOP IG `@hskai.shop` `6b1ae4ee...` 15:07Z da qayta ulangan va TG `@hskaishop`), **2/16 uzilgan (`needsReconnection=true`)**: RU Facebook `HSK AI` (`6b145428...`, checkpoint) — **12 ta band post** (`2026-12-29..2027-01-03`) xavf ostida; TJ Facebook `Akbarholturaev` (`6ae161de...`, parol/token) — **6 ta band post** (`2026-12-29..2027-01-03`) xavf ostida. Jami 108 band post (90 sog‘lom, 18 xavf ostida, 0 SHOP). | 4.1 da ikki FB sahifasini qayta ulash shoshilinch; sog‘lom 14 yo‘l ta’sirlanmaydi. |
+| Domen, yo‘naltirish va katalog | 2026-12-28 16:15–16:16 | HSK AI 24/24 qisqa havola (`hskai.app/{insta,tiktok,yt,fb,threads,tg}{"",/tj,/uz}` + `/pro`) → **302**; `hskai.app/`, `/download`, `/ru\|uz\|tj/news/` → **200**; `shop.hskai.app/`, `/api/v1/health`, `/p/erichkrause-large-square-notebooks-10` → **200**; `laklak.tj/ru/products/78901` → **403** (tashqi himoya). SHOP MCP: `prd_Z0VM7T8nvJS7GmyEc8qPBg` (`PUBLISHED`, rev 3), `ofr_E_BYknGr-LkdLeB8nO_cvA` (`3000` TJS minor, `in_stock`, qty `49`, `expires_at: 2026-12-31T07:13:07Z`, rev 3), `med_eA-SNIKMfz1X5CCtyHau4Q` (`APPROVED`, `VERIFIED_SUPPLIER_LICENSE`). Qo‘shni `main` commitlar: `HSK-AI-Bot` `e1cd1578`, `HSK-AI-SHOP` `5244c090`. | 2.1 bog‘lash dalili real SHOP rev 3 va haqiqiy lokal skrinshot bilan tasdiqlandi; 4.1 da ilova kirishi va SHOP sinov buyurtmasi ochiq. |
+
+### Kod va mahalliy/sintetik tekshiruv natijalari
+
+Qo‘shilgan texnik modullar:
+- **3.1:** `cloud/private-executor/runner-diagnostics.mjs` + `runner-transport.mjs` (chegaralangan `KANTENT_RAILWAY_CONTROL_TIMEOUT_MS`, sir-redaksiyalangan faza tasnifi, ikkinchi start yubormasdan noaniq startni yarashish).
+- **2.1:** `scripts/studio/freshness.mjs` (HSK AI/SHOP/Expert manba versiyasiga bog‘lash; SHOP’da `videoFactRevision` vs `offerCopyRevision` ajratilgan — narx o‘zgarishi narxsiz videoni buzmaydi, faqat post matni/tasdig‘ini yangilaydi; qoldiq tugashi, muddati o‘tgan aksiya, media huquqi bekor qilinishi, o‘chirilgan funksiya yoki Expert CTA’si yopiladi).
+- **3.4–3.5:** `scripts/studio/mcp-bridge.mjs` + `scripts/ai-control.mjs` (38 canonical MCP vosita ro‘yxatini o‘zgartirmay `ai_control status` ga studiya bosqichlari holatini ulash, begona fayl va eskirgan lease/fence rad etish) hamda `cloud/auth-worker/test/railway-recovery-fencing.test.mjs` (Workerd D1/R2 + real Railway HTTP wrapper: dublikat so‘rov, `current_lane_busy`, o‘rtada uzilish, sovuq tiklanish, eskirgan fence rad etish va bitta yakuniy commit).
+- **4.1–4.3:** `scripts/studio/route-health.mjs`, `scripts/studio/prepublish-guard.mjs`, `scripts/studio/scheduler-cutover.mjs` (route izolyatsiyasi, nashrdan oldingi qayta tekshiruv, muddat o‘tishi/uzilish/qisman muvaffaqiyat/noaniq post reconciliation dry-run, yagona rejalashtiruvchi `writerEpoch` cutover va orqaga qaytish).
+- **4.4–4.5:** `scripts/studio/learning.mjs` (1:1 post-natija noyobligi — bir natija ikki postga yozilmaydi; `orders`, `refunds`, `returnedMinor` ajratildi) + `scripts/studio/experiments-loop.mjs` (bitta o‘zgarishli cheklangan sinov, teng kuzatuv oynasi qarori, uch loyiha qisqa hisoboti).
+- **macOS test barqarorligi:** 9 ta mavjud bulut testi, `current-zernio-fixture.mjs`, `canonical-workspace.mjs` va `ai-cloud-local-preview-runner.test.mjs` da `os.tmpdir()` uchun `fs.realpath` va ikki polling chegarasi tuzatilib, barcha testlar standart macOS muhitida nol xato bilan o‘tadigan qilindi (xavfsizlik tekshiruvlari yumshatilmadi).
+
+| Tekshiruv (mahalliy / sintetik) | O‘tdi | Xato | O‘tkazib yuborildi |
+|---|---:|---:|---:|
+| Asosiy Node va studiya (`scripts/*.test.mjs scripts/studio/*.test.mjs`) | 1123 | 0 | 1 |
+| SHOP zavodi (`scripts/shop-factory/*.test.mjs`) | 5 | 0 | 0 |
+| Ijrochi, integratsiya va server tasviri (`cloud/private-executor`, `integrations`, `private-runner-image`) | 92 | 0 | 2 |
+| Auth Worker va Workerd (`cloud/auth-worker npm test`) | 56 | 0 | 1 |
+| Python Railway & private-image tayyorlash (`test-prepare-*.py`) | 10 | 0 | 0 |
+| `npm run check:consistency`, `npm run lint` (`eslint src && tsc`), `openspec validate --all --strict` | Barchasi o‘tdi (3/3 OpenSpec) | 0 | 0 |
+
+### Qolgan ochiq bandlar (jonli / tashqi qabul talab qiladi)
+
+- `2.1` va `3.1` → `[x]` (dalil bilan yopildi).
+- `3.2` — Cloudflare MCP o‘qish ruxsatlari, Railway budjet chegarasi, yangi commit CI va deploy pariteti.
+- `3.3` — Docker/Linux muhitida tasdiqlangan tarixiy ovoz bilan Linux vs Mac solishtiruvi.
+- `3.4` — 2.3 dagi ijodiy yakuniy paketlar tayyor bo‘lgach real bog‘lash va qabul.
+- `3.5` — Mac o‘chiq holda haqiqiy vakolatli mijoz + masofaviy serverda uzilishdan tiklanish sinovi.
+- `4.1` — Uzilgan RU/TJ Facebook sahifalarini qayta ulash (18 band post) + HSK AI kirish va SHOP sinov buyurtmasi tekshiruvi.
+- `4.2–4.3` — 2.4 yakuniy paketlari va egasining alohida ruxsatidan so‘ng jonli nashr/migratsiya va birinchi hafta kuzatuvi.
+- `4.4–4.5` — Tasniflangan Support qaytishi + amaldagi ruxsatli yo‘lda 7 kunlik teng oyna bilan jonli Expert sinovi va natijalarni qayta o‘qish.
+
+### 2026-12-29 · Qo‘shimcha yangilik dalillari (5.1–5.3) · `feat/shop-video-factory-20261228`
+
+- **5.1 (`tajik-whisper-align.mjs`, `$0.00` lokal Whisper-DTW):** `whisper-cli` (`ggml-large-v3-turbo-q5_0.bin`, MIT, `Dockerfile` da allaqachon o‘rnatilgan) + `-nfa -dtw large.v3.turbo` + `≤22 s` pauza-chunking + `105 ms` onset-lead + skriptdan izolyatsiyalangan Needleman-Wunsch tekislash sinovdan o‘tdi:
+  - 5 ta real saqlangan TJ+ZH dars (371 so‘z, Gemini tasdiqlangan `captions.vtt` ga qarshi): `353/371` (**95.1%**), mediana xato **`52.8 ms`**, p90 **`174.5 ms`**, `≤250 ms`: **92.4%**, xarajat **`$0.00`** (1 urinish).
+  - SHOP `#01 Puck` (`01-gemini38-puck-male.mp3`, 11.74 s): **`26/26` (100.0%)**, 3.41 s, **`$0.00`**; soxta 3 ta so‘z (`китобхона`, `телефон`, `самолет`) tekshiruvida **`3/3` (100%)** ushlandi (`ok: false`).
+  - `feat/shop-video-factory-20261228` da `whisper-stt.mjs` (`ru-RU`, `tg-TJ`, `uz-UZ` barchasi lokal `whisper`, `HSK_AI_TG_STT_PROVIDER=gemini` zaxira), `generate-voice-gemini.mjs`, `weekly-autopilot.mjs`, `AI_RULES.md`, `AGENTS.md`, `WORKFLOW.md`, `weekly-autopilot.json` yangilandi (`npm run lint`, `check:consistency`, `86/86` test yashil).
+- **5.2 (SHOP pilot + xavfsiz media tozalash):** ErichKrause (`prd_Z0VM7T8nvJS7GmyEc8qPBg`, rev 3) uchun narxsiz (evergreen) 9/10 pilot video (`review/shop/shop-erichkrause-large-r3-p12/`: `F01/F07/F13/F19/F20` RU + `F01/F07` TJ `#01 Puck` `35/35` va `26/27` `$0` align + `F13/F20` TJ kinetik) render qilindi, audio va kadrlar tekshirildi (0 post nashr qilindi). `F19-tg` Gemini Free Tier kunlik `10/10` limiti (HTTP 429, kalit almashtirilmadi) tufayli egasi `$5` limitli Paid Tier yoqqach yoki resetdan so‘ng chiqariladi. `scripts/purge-published-media.mjs` + `purge_published_media` MCP dry-run (`checked=256`, `purged=2`, `12.84 MB`, 115 tasdiqlanmagan paket himoyada) o‘tdi.
+- **5.3 (sof infra ko‘chirildi — ssenariylarsiz):** `feat/kantent-studio-infra-20261229` ga faqat infra/qoida fayllari (`tajik-whisper-align.mjs`, `whisper-stt.mjs`, `generate-voice-gemini.mjs`, `weekly-autopilot.mjs`, `purge-published-media.mjs`, `voice-whisper-runtime-proof.mjs`, `current-voice-provider-worker.mjs` `'tg-TJ'` ruxsati, `AI_RULES.md`/`AGENTS.md`/`WORKFLOW.md`/`weekly-autopilot.json`) `0014_shop_video_packs.sql` va birorta ssenariy/ijodiy faylga tegmasdan qo‘shildi. Tekshiruv: `openspec validate --all --strict` (`3/3` PASS), `npm run lint` (`0` xato), `check:consistency` PASS, Node/Studio/SHOP (`43/43`), `private-executor`+`integrations` (`84/86`, `0` fail, `2` Linux-skip), `cloud/auth-worker` Workerd (`56/57`, `0` fail, `1` Linux-skip), `voice-runtime.mjs` → `ru-RU/tg-TJ/uz-UZ: whisper` (`apiCalls: 0`). Qolgan ochiq qism: `scripts/studio/source.mjs#shopTake` (`#01 Puck` ijodiy ulash) va `F19-tg` Paid Tier (`$5` limit) + egasining pilot tasdig‘i.

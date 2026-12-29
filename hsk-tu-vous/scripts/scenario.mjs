@@ -1,3 +1,4 @@
+import { syncLearning } from "./studio/learning-sync.mjs";
 /**
  * Writer's desk of the cartoon format (content/studio/README.md#scripts).
  *
@@ -16,8 +17,9 @@ import { dateInTimezone } from "./self-improvement-check.mjs";
 import { check, read, root } from "./studio/base.mjs";
 import { saveDraft } from "./studio/draft.mjs";
 import { findStory } from "./studio/production.mjs";
-import { followUp, leads, lookResult } from "./studio/results.mjs";
+
 import {
+  channelAdvice,
   freezeScenarioWeek,
   planScenarioWeek,
   readEvidence,
@@ -53,8 +55,8 @@ const lesson = () => {
   };
 };
 if (action === "brief") {
-  const [date, language] = rest;
-  const brief = scenarioBrief({ date, language });
+  const [date, language, platform, accountId] = rest;
+  const brief = scenarioBrief({ date, language, platform, accountId });
   check(brief, "no cartoon script on this date or in this language");
   print(brief);
 } else if (action === "sketch") {
@@ -102,25 +104,14 @@ if (action === "brief") {
   print({
     posts: evidence.posts,
     left: evidence.skipped,
-    scripts: evidence.scripts.map(({ id, language, type, traits, score }) => ({
+    scripts: evidence.scripts.map(({ id, language, type, traits, routes }) => ({
       id,
       language,
       type,
       traits,
-      score,
+      routes,
     })),
-    leads: Object.fromEntries(
-      policy.languages.map((l) => [
-        l,
-        leads(evidence.scripts, l, policy).filter(
-          (r) => r.verdict !== "untested",
-        ),
-      ]),
-    ),
-    cartoon: Object.fromEntries(
-      policy.languages.map((l) => [l, lookResult(evidence.scripts, l)]),
-    ),
-    followUp: followUp(readWeeks(root, policy), evidence.scripts, policy),
+    channels: channelAdvice(evidence.scripts, policy, readWeeks(root, policy)),
   });
 } else if (action === "freeze") {
   const plan = planScenarioWeek({ today });
@@ -137,5 +128,11 @@ else if (action === "collect") {
   const { data, left } = await collectTimelines({ missing: whatWasMissed() });
   if (rest.includes("--write") && data.posts.length)
     console.log("saved " + saveTimelines(data));
-  print({ found: data.posts.length, left });
+  const synced = rest.includes("--write")
+    ? await syncLearning(root).catch(() => ({
+        synced: false,
+        reason: "offline",
+      }))
+    : undefined;
+  print({ found: data.posts.length, left, synced });
 } else check(false, "use brief, sketch, check, learn, freeze, due or collect");

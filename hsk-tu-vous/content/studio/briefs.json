@@ -1,0 +1,120 @@
+[
+  {
+    "reference": "expert-active-vocabulary",
+    "direction": "professional",
+    "type": "expert",
+    "language": "ru",
+    "audience": "Читает меню, но замолкает за стойкой",
+    "topic": "Из пассивного словаря в речь",
+    "control": "Почему знакомое слово не приходит в голову вовремя?",
+    "opening": "«Мне, пожалуйста…» Бариста ждёт, а слово «чай» осталось в меню.",
+    "body": "Пока меню открыто, легко узнать нужное слово. А в разговоре его надо достать из памяти. Попробуй сейчас. Выбери три напитка, которые уже умеешь называть по-китайски. Закрой меню. Закажи один вслух. Не получается? Посмотри только на первое слово, снова закрой меню и договори фразу. А теперь измени заказ. Скажи, что вместо чая хочешь воду.",
+    "close": "Отметь, где пришлось подсмотреть. В следующий раз начни с этого места и попробуй сделать другой заказ.",
+    "actions": [
+      "Панда начинает заказ, смотрит на бариста и замолкает",
+      "В меню отмечает три напитка, захлопывает его",
+      "Тянется к меню, приоткрывает край, снова закрывает",
+      "Произносит заказ без подсказки, бариста берёт чашку",
+      "Панда меняет заказ и показывает на стакан воды",
+      "На полях отмечает только слово, на котором остановился"
+    ]
+  },
+  {
+    "reference": "expert-active-vocabulary",
+    "direction": "professional",
+    "type": "expert",
+    "language": "tg",
+    "audience": "Ҳангоми суҳбат ба луғат менигарад",
+    "topic": "Ба ёд овардани калима",
+    "control": "Чаро ҳангоми суҳбат калима аз ёд меравад?",
+    "opening": "Ронанда мепурсад, ки куҷо равед. Шумо номи кӯчаро дар телефон меҷӯед.",
+    "body": "Суроғаро ёфтед. Ба ронанда хонда додед. Ӯ боз мепурсад, ки дар куҷо истад. Ин дафъа ба экран нигоҳ накунед. Ба ёд оред, ки назди хонаатон чӣ ҳаст. Дорухона? Мағоза? Якеро интихоб кунед. Ҳоло ба чинӣ гӯед, ки назди ҳамон бино истад. Агар калимае ба ёдатон наояд, фақат ҳамонро бинед. Телефонро ба ҷайб монеду аз аввал такрор кунед.",
+    "close": "Дафъаи дигар ҷои дигареро интихоб кунед. Бубинед, ки ин дафъа кадом калимаро бе нигоҳ кардан гуфтед.",
+    "actions": [
+      "Ронанда дар чорроҳа истода ба оина менигарад",
+      "Панда суроғаро меёбад ва телефони худро поён мекунад",
+      "Аз тиреза дорухонаро мебинад ва лаҳзае хомӯш мемонад",
+      "Як калимаро аз экран мехонаду телефонро ба ҷайб мемонад",
+      "Ҷойро мегӯяд ва мошин назди дорухона меистад"
+    ]
+  },
+  {
+    "reference": "expert-active-vocabulary",
+    "direction": "professional",
+    "type": "expert",
+    "language": "uz",
+    "audience": "Gap tuzishda namunaga qaraydigan talaba",
+    "topic": "So‘zni yoddan ishlatish",
+    "control": "Tanish so‘zni gapda ishlata olasizmi?",
+    "opening": "Bekatda do‘stingiz qo‘ng‘iroq qildi. Qayerda turganingizni aytmoqchisiz, lekin gapni nimadan boshlaysiz?",
+    "body": "Xaritada bekat nomi ko‘rinib turibdi. Uni aytdingiz. Do‘stingiz esa yo‘lning narigi tomonida ekan. Endi qaysi tomonda kutayotganingizni qanday aytasiz? Atrofga qarang. Masalan, orqangizda nonvoyxona bor. Xarita oynasini yoping va do‘stingizga xitoycha bir gap bilan mo‘ljal bering. Qaysi so‘z kelmay qoldi? Faqat o‘sha so‘zni tekshiring. Keyin boshidan, telefonga qaramay ayting.",
+    "close": "Endi nonvoyxona o‘rniga dorixonani tasavvur qiling. Mo‘ljalni almashtirib, shu gapni yana ayta olasizmi?",
+    "actions": [
+      "Bekatda Panda qo‘ng‘iroqqa javob beradi",
+      "Narigi tomondagi do‘sti boshqa bekatga qarab yuradi",
+      "Panda og‘iz ochadi, to‘xtab ortiga qaraydi",
+      "Nonvoyxona peshlavhasini ko‘rib xaritani yopadi",
+      "Mo‘ljalni aytadi va do‘sti piyodalar o‘tish joyidan o‘tib keladi"
+    ]
+  },
+  {
+    "reference": "maidan-bill-cafe-20270106",
+    "direction": "hsk-ai",
+    "type": "lesson",
+    "language": "ru",
+    "audience": "Впервые в кафе в Китае",
+    "topic": "Попросить счёт",
+    "control": "Как попросить счёт по-китайски?",
+    "opening": "Такси уже у двери, а официант несёт ещё один чайник!",
+    "body": "Панда машет рукой. Официант подходит с чайником. Ещё чаю? Панда качает головой. Чтобы попросить счёт, скажи 买单！ А если официант далеко, позови его и добавь просьбу. 服务员，买单！ Официант кивает и кладёт счёт на стол.",
+    "close": "Теперь твоя очередь. Чайник снова над чашкой, а тебе уже пора. Как попросишь счёт?",
+    "actions": [
+      "Такси останавливается у окна кафе",
+      "Панда смотрит на часы и машет лапой",
+      "Официант наклоняет чайник, Панда закрывает чашку лапой",
+      "Панда произносит просьбу, официант ставит чайник",
+      "На столе появляется счёт",
+      "Чайник снова наклоняется. Подсказка закрыта"
+    ]
+  },
+  {
+    "reference": "maidan-bill-cafe-20270106",
+    "direction": "hsk-ai",
+    "type": "lesson",
+    "language": "tg",
+    "audience": "Бори аввал дар чойхонаи Чин",
+    "topic": "Ҳисобро пурсидан",
+    "control": "Ҳисобро ба чинӣ чӣ гуна мепурсанд?",
+    "opening": "Чойник холӣ шуд. Пешхизмат наздик меояд. Боз чой мехоҳед ё ҳисобро?",
+    "body": "Панда пиёларо чаппа мегузорад. Пешхизмат чойникро мебардорад, вале боз назди мизи дигар меравад. Панда ҳисобро мехост. Барои садо кардани пешхизмат гӯед 服务员！ Барои пурсидани ҳисоб гӯед 买单！ Якҷоя мешунавем. 服务员，买单！ Ин дафъа пешхизмат бармегардад ва ҳисобро меорад.",
+    "close": "Шумо ҳам чойро тамом кардед. Пешхизмат назди мизи дигар аст. Чӣ мегӯед?",
+    "actions": [
+      "Қатраи охирин ба пиёла меафтад",
+      "Панда пиёларо чаппа мегузорад",
+      "Пешхизмат чойникро гирифта дур мешавад",
+      "Панда даст мебардорад ва пешхизмат бармегардад",
+      "Ҳисоб рӯйи миз меояд",
+      "Дар мизи дигар пиёла холӣ аст. Матн пинҳон мешавад"
+    ]
+  },
+  {
+    "reference": "maidan-bill-cafe-20270106",
+    "direction": "hsk-ai",
+    "type": "lesson",
+    "language": "uz",
+    "audience": "Do‘stlari bilan Xitoyda ovqatlanadigan talaba",
+    "topic": "Hisobni so‘rash",
+    "control": "Xitoy tilida hisobni qanday so‘raysiz?",
+    "opening": "Do‘stingiz hamyoniga qo‘l uzatdi. Bugun esa siz mehmon qilmoqchisiz.",
+    "body": "Ikkovingiz ham hamyonni ochdingiz. Ofitsiant esa kim nima so‘rayotganini tushunmay, kutib turibdi. Avval uni chaqiring. 服务员！ Endi hisobni so‘rang. 买单！ Birga aytamiz. 服务员，买单！ Hisob stolga keldi. Kim to‘lashini esa do‘stingiz bilan o‘zingiz kelishasiz.",
+    "close": "Ofitsiant uzoqroqda turibdi. Uni chaqirib, hisobni qanday so‘raysiz?",
+    "actions": [
+      "Ikki hamyon bir vaqtda ochiladi",
+      "Panda bilan do‘sti bir-biriga qarab to‘xtab qoladi",
+      "Ofitsiant kutadi, Panda panjasini ko‘taradi",
+      "Iborani aytishi bilan ofitsiant bosh irg‘aydi",
+      "Hisob o‘rtaga qo‘yiladi",
+      "Yangi stolda ofitsiant uzoqda. Javob berkitiladi"
+    ]
+  }
+]

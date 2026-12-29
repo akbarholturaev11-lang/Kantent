@@ -298,6 +298,7 @@ test("every authored story passes the stage gate and moves without a jump", () =
   assert.deepEqual([...new Set(authored.map((s) => s.direction))].sort(), [
     "hsk-ai",
     "professional",
+    "shop",
   ]);
   for (const story of authored) {
     assert.deepEqual(inspectStory(story), [], story.id + "." + story.language);

@@ -1,19 +1,23 @@
 /**
- * Local free Whisper STT integration (`whisper-cli` / whisper.cpp) for Russian
- * narration and Mandarin recovery clips.
+ * Local free Whisper STT integration (`whisper-cli` / whisper.cpp) for Russian,
+ * Uzbek, Tajik (via script-aligned DTW in `./tajik-whisper-align.mjs`), and
+ * Mandarin recovery clips.
  *
- * Benchmark 2026-12-07 on saved RU & TG takes:
- * - Russian (`ru-RU`): 100% verbatim Russian accuracy and real measured word
- *   timestamps with zero API cost and no daily quota; Mandarin clips (`-l zh`)
- *   confirm Simplified Hanzi phrases inside verified gaps.
- * - Tajik (`tg-TJ`): Whisper drops/substitutes Tajik Cyrillic letters and
- *   switches scripts; Tajik remains on `gemini-3.5-transcribe`.
+ * Benchmark 2026-12-28 (owner-approved migration):
+ * - Russian (`ru-RU`) & Uzbek (`uz-UZ`): local `whisper-cli` at $0.00.
+ * - Tajik (`tg-TJ`): local `whisper-cli -nfa -dtw large.v3.turbo` with
+ *   silence-bounded chunking + script-isolated monotonic alignment
+ *   (`alignTajikAudioWithWhisper`) achieves ~52.8ms median error across 5 real
+ *   TJ+ZH lessons and 100% (26/26) on SHOP TJ audio at $0.00 with acoustic
+ *   omission detection; `HSK_AI_TG_STT_PROVIDER=gemini` stays available as an
+ *   explicit fallback when local Whisper is unavailable or overridden.
  */
 import fs from "node:fs/promises";
 import { accessSync,constants,statSync,existsSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
+import { alignTajikAudioWithWhisper } from "./tajik-whisper-align.mjs";
 
 const DEFAULT_WHISPER_BINS = [
   "/opt/homebrew/bin/whisper-cli",
@@ -62,9 +66,9 @@ export function isWhisperSttAvailable(env = process.env) {
 }
 
 /**
- * Policy: use local free Whisper for Russian (`ru-RU`) whenever installed,
- * unless explicitly disabled (`HSK_AI_RU_STT_PROVIDER=gemini`).
- * Tajik (`tg-TJ`) stays on Gemini unless explicitly forced for testing.
+ * Policy: use local free Whisper for Russian (`ru-RU`), Uzbek (`uz-UZ`), and
+ * Tajik (`tg-TJ`, via DTW forced alignment) whenever installed, unless
+ * explicitly disabled via `HSK_AI_<LANG>_STT_PROVIDER=gemini`.
  */
 export function shouldUseWhisperStt({ locale, env = process.env } = {}) {
   if (!isWhisperSttAvailable(env)) return false;
@@ -75,7 +79,7 @@ export function shouldUseWhisperStt({ locale, env = process.env } = {}) {
     return (env.HSK_AI_UZ_STT_PROVIDER ?? "whisper").trim().toLowerCase() !== "gemini";
   }
   if (locale === "tg-TJ") {
-    return (env.HSK_AI_TG_STT_PROVIDER ?? "gemini").trim().toLowerCase() === "whisper";
+    return (env.HSK_AI_TG_STT_PROVIDER ?? "whisper").trim().toLowerCase() !== "gemini";
   }
   return false;
 }
@@ -247,6 +251,30 @@ export async function transcribeWithWhisper({
   const ffmpeg = ffmpegRuntime?.ffmpegPath ?? "ffmpeg";
   const ffmpegEnv = ffmpegRuntime?.env ?? env;
   const lang = whisperLanguageCode(language);
+  // Owner 2026-12-28: Tajik uses local free DTW forced alignment against the
+  // canonical script (100% Tajik Cyrillic spelling + real acoustic timestamps
+  // + real omission detection; unspoken words stay absent for the exact gate).
+  if (lang === "tg" && String(prompt ?? "").trim() && dtw) {
+    const aligned = await alignTajikAudioWithWhisper({
+      audioPath,
+      scriptText: prompt,
+      ffmpegRuntime,
+      env,
+    });
+    return {
+      transcript: aligned.wordAnnotations.map((w) => w.text).join(" "),
+      wordAnnotations: aligned.wordAnnotations,
+      tajikAlignment: {
+        provider: aligned.provider,
+        costUsd: aligned.costUsd,
+        anchoredCount: aligned.anchoredCount,
+        totalWords: aligned.totalWords,
+        anchoredRatio: aligned.anchoredRatio,
+        hanziRecovered: aligned.hanziRecovered,
+        unmatchedWords: aligned.unmatchedWords,
+      },
+    };
+  }
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), "hsk-whisper-stt-"));
   try {
     const wav16k = path.join(tmpDir, "input-16k.wav");

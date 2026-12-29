@@ -4,11 +4,14 @@ import {productResult} from "./ai-outcomes.mjs";
 import {weeklyEvidence} from "./ai-weekly.mjs";
 import {usage} from "./ai-usage.mjs";
 import {fileURLToPath,pathToFileURL} from "node:url";
+import {createHash} from "node:crypto";
+import {parseOwnerCommand} from "./ai-command-intent.mjs";
 import {commandIntent,current,setPause,claim,checkpoint,reconcileWeek} from "./ai-operations.mjs";
 import {readJson} from "./publication-control.mjs";
 import {weekPlan,nextWeekStart} from "./weekly-autopilot.mjs";
 import {dateInTimezone} from "./self-improvement-check.mjs";
 import {analyzeObservations,loadObservations} from "./feedback-analyzer.mjs";
+import {inspectStudioCapabilities} from "./studio/mcp-bridge.mjs";
 
 const ROOT=fileURLToPath(new URL("../",import.meta.url));
 const content=(root,name)=>readJson(path.join(root,"content",name+".json"));
@@ -16,12 +19,29 @@ export function nextWeek(root,now){
   return nextWeekStart(dateInTimezone(now,content(root,"calendar").timezone));
 }
 
-export async function control(root,input,{now=new Date(),plan=weekPlan}={}){
-  const intent=commandIntent(input);
+export async function control(root,input,options={}){
+  return executeControl(root,commandIntent(input),options);
+}
+// Private child only: startup proof is supplied solely by the verified job
+// supervisor, not from public MCP tool arguments. No claim of a direct quote.
+export async function controlAuthorizedAgent(root,input){
+  const job=process.env.KANTENT_DELEGATED_CONTROL_JOB_DIGEST;
+  const expected=process.env.KANTENT_DELEGATED_CONTROL_COMMAND_DIGEST;
+  if(!/^[a-f0-9]{64}$/.test(job??"")||!/^[a-f0-9]{64}$/.test(expected??"")||
+     input?.source!=="authorized-owner-agent"||input.jobDigest!==job||
+     typeof input.command!=="string"||
+     createHash("sha256").update(JSON.stringify([job,input.command])).digest("hex")!==expected)
+    throw Error("Verified private owner-agent control required");
+  const now=new Date();
+  return {...await executeControl(root,parseOwnerCommand(input.command),{now}),observedAt:now.toISOString()};
+}
+async function executeControl(root,intent,{now=new Date(),plan=weekPlan}={}){
+
   if(["pause","resume"].includes(intent.action))return setPause(root,intent);
   const state=current(root);
   if(intent.action==="status")return {...intent,paused:state.paused,
-    usage:usage(root,intent.language,now),checked:Object.values(state.jobs).filter(j=>j.status==="done").length,spend:null};
+    usage:usage(root,intent.language,now),checked:Object.values(state.jobs).filter(j=>j.status==="done").length,spend:null,
+    studio:inspectStudioCapabilities(root,{now}).stages};
   if(intent.action==="analytics"){
     const metrics=analyzeObservations(loadObservations(path.join(root,"content/feedback/observations")),
       content(root,"hook-lab").policy,{asOf:now});

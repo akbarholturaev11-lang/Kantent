@@ -1,0 +1,21 @@
+name: Studio review queue
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/studio-queue.yml']
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: studio-review-queue
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    uses: akbarholturaev11-lang/Kantent/.github/workflows/studio-private-executor.yml@311af4f80ca676f357cdefa41ffb4d99dbcff121

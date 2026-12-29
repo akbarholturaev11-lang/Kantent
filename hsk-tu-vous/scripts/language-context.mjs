@@ -104,5 +104,5 @@ export function assertLocalizedLessonSource(episode, canonical, language = activ
   if (episode.localization?.sourceHash !== lessonSourceHash(canonical) ||
       episode.localization?.sourceEpisodeId !== canonical.id || episode.localization?.language !== language ||
       episode.id !== canonical.id || episode.date !== canonical.date)
-    throw new Error("LOCALIZATION_REQUIRED: translation is not bound to the current canonical lesson. Review/retranslate before voice or rendering.");
+    throw new Error("LOCALIZATION_REQUIRED: translation is not bound to the current canonical lesson. Review the local script against current facts before voice or rendering.");
 }

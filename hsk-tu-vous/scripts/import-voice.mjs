@@ -3,6 +3,7 @@ import { requireFreshGitMain } from './git-freshness.mjs';
 import { assertNotPreviouslyPublished } from './published-evidence.mjs';
 import fs from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { sha256 } from "./voice-checkpoint.mjs";
 import { spawnSync } from "node:child_process";
 import { readMediaDurationMs } from "./media-duration.mjs";
@@ -30,15 +31,11 @@ import {
   validateEpisode,
 } from "./lib.mjs";
 
-const [id, audioInput, captionsInput, ...options] = process.argv.slice(2);
-let platform;
-for (let index = 0; index < options.length; index += 1) {
-  if (options[index] === "--platform" && !platform) {
-    platform = options[++index];
-  } else {
-    throw new Error("Use [--platform tiktok] for a separate local TikTok review package.");
-  }
-}
+/** Shared exact local import implementation. The existing CLI still obtains
+ * live Git freshness; the private runtime may only call this with a trusted
+ * source verifier constructed outside tool arguments. All content guards stay.
+ */
+export async function importVoiceArtifacts({id,audioInput,captionsInput,platform,verifySource=requireFreshGitMain,privateSourcePaths}) {
 if (platform && !["tiktok","threads","instagram"].includes(platform)) {
   throw new Error("Only the local tiktok review variant is supported here.");
 }
@@ -62,7 +59,9 @@ if (![".srt", ".vtt"].includes(captionsExtension)) {
   );
 }
 
-const sourceRevision = requireFreshGitMain();
+if(typeof verifySource!=="function")throw Error("Verified source is required");
+const sourceRevision = await verifySource();
+if(!sourceRevision || (privateSourcePaths && (sourceRevision.branchSafety!=="cloud-private-voice-import-source-attested" || sourceRevision.publicationAuthorized!==false)))throw Error("Private voice import requires verified release and snapshot provenance");
 assertNotPreviouslyPublished(id);
 assertReviewMediaMutable({root:PROJECT_ROOT,reviewRoot:reviewDir(id),id,language:activeLanguage(),platform:platform??null});
 const targetReviewDir = platform
@@ -400,8 +399,9 @@ const statusRecord = {
   voice: voiceProfile.voiceName,
   voiceSelection: "Approved voice profile; actual generation provenance is in the saved take metadata when available",
   voiceTextHash: episode.voiceTextHash,
-  audio: destinationAudio,
-  sourceCaptions: captionsPath,
+  audio: privateSourcePaths ? path.relative(PROJECT_ROOT,destinationAudio) : destinationAudio,
+  sourceCaptions: privateSourcePaths ? privateSourcePaths.captionsPath : captionsPath,
+  ...(privateSourcePaths ? {sourceAudio:privateSourcePaths.audioPath,importedAudioSha256:episode.audioSha256,publicationAuthorized:false} : {}),
   durationSec,
   sourceDurationSec: Number((durationMs / 1000).toFixed(3)),
   trimmedTailMs: Math.round(durationMs - effectiveDurationMs),
@@ -415,3 +415,20 @@ console.log(`MP3 va subtitrlar import qilindi: ${folder}`);
 console.log(
   `To‘liq ssenariy bo‘yicha video davomiyligi: ${durationSec.toFixed(1)} s.`,
 );
+
+return {episode,status:statusRecord};
+}
+
+// Existing local CLI behavior, including option parsing and fresh Git guard.
+if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+const [id, audioInput, captionsInput, ...options] = process.argv.slice(2);
+let platform;
+for (let index = 0; index < options.length; index += 1) {
+  if (options[index] === "--platform" && !platform) {
+    platform = options[++index];
+  } else {
+    throw new Error("Use [--platform tiktok] for a separate local TikTok review package.");
+  }
+}
+await importVoiceArtifacts({id,audioInput,captionsInput,platform});
+}

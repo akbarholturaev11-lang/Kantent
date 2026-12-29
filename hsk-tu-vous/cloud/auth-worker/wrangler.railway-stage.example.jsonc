@@ -1,0 +1,30 @@
+// TEMPLATE ONLY for the existing canonical owner Worker. Never deploy as-is.
+// Preserve exact existing live host, owner/KV/D1/rate bindings and routes in the
+// independently approved real deployment; these placeholders and all flags off.
+// Native PRIVATE Railway source build. No Cloudflare Containers or Paid plan.
+// Insert verified HTTPS origin and exact release/artifact pins only after acceptance.
+// Secret KANTENT_RAILWAY_RUNNER_SHARED_KEY is provisioned securely, never in config.
+{
+  "name": "kantent-cloud",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "KANTENT_ENABLED": "0",
+    "KANTENT_SETUP": "0",
+    "KANTENT_LIFECYCLE_PILOT": "0",
+    "KANTENT_CURRENT_STAGE": "0",
+    "KANTENT_PRIVATE_PREVIEW_STAGE": "0",
+    "KANTENT_RAILWAY_RUNNER_ORIGIN": "REVIEW_REQUIRED_HTTPS_ORIGIN",
+    "KANTENT_RAILWAY_DAILY_START_LIMIT": "3",
+    "KANTENT_ISSUER": "https://kantent-cloud.hsk-ai-shop.workers.dev"
+  },
+  "d1_databases": [{"binding": "JOBS", "database_name": "REVIEW_REQUIRED", "database_id": "REVIEW_REQUIRED"}],
+  "kv_namespaces": [{"binding": "OAUTH_KV", "id": "REVIEW_REQUIRED"}],
+  "ratelimits": [{"name": "KANTENT_RATE", "namespace_id": "REVIEW_REQUIRED", "simple": {"limit": 60, "period": 60}}],
+  "r2_buckets": [{"binding": "ARTIFACTS", "bucket_name": "REVIEW_REQUIRED_PRIVATE_BUCKET"}],
+  "durable_objects": {"bindings": [{"name": "PRIVATE_PREVIEW_STAGE", "class_name": "KantentPrivatePreview"}]},
+  "migrations": [{"tag": "private-reference-stage-v1", "new_sqlite_classes": ["KantentPrivatePreview"]}]
+}

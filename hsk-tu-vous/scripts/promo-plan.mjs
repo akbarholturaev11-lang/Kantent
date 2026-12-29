@@ -53,13 +53,15 @@ export function assertLocalizedPromoPlan(plan,canonical) {
     beats:p.beats.map(b=>({id:b.id,role:b.role,claimIds:b.claimIds,
       visualType:b.visual.type,continuityKey:b.visual.continuityKey,
       spokenChinese:b.narration.match(/\p{Script=Han}+/gu)??[]}))});
-  if(JSON.stringify(structure(plan))!==JSON.stringify(structure(canonical)))
+  const shared=p=>{const {id,kind,styleId,claims,evidence}=structure(p);return {id,kind,styleId,claims,evidence};};
+  const compare=binding.mode==='independent'?shared:structure;
+  if(JSON.stringify(compare(plan))!==JSON.stringify(compare(canonical)))
     throw Error('PROMO_LOCALIZATION_REQUIRED: preserve the shared story, verified claims and Chinese examples');
   const copied=(value,original)=>/[\p{Script=Cyrillic}]{3,}/u.test(original??'') && value===original;
   if(copied(plan.title,canonical.title) || copied(plan.benefit,canonical.benefit) ||
-      plan.beats.some((beat,index)=>copied(beat.narration,canonical.beats[index]?.narration)) ||
+      plan.beats.some(beat=>canonical.beats.some(b=>copied(beat.narration,b.narration))) ||
       plan.claims.some((claim,index)=>copied(claim.text,canonical.claims[index]?.text)))
-    throw Error('PROMO_LOCALIZATION_REQUIRED: copied source explanation is not a complete translated promo');
+    throw Error('PROMO_LOCALIZATION_REQUIRED: copied source explanation is not a complete independent promo');
 }
 
 function promoFile(root,rules,language,id) {

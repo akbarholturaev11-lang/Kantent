@@ -1,0 +1,146 @@
+{
+  "direction": "shop",
+  "id": "F07",
+  "language": "ru",
+  "set": "stage",
+  "location": "desk",
+  "cast": ["panda"],
+  "props": {
+    "notebook": { "kind": "notebook" },
+    "pencil": { "kind": "pencil" },
+    "product": { "kind": "product" },
+    "done": { "kind": "notebook", "lines": ["三"] }
+  },
+  "scriptHash": "6f94891709b3f2131e05e5787ef3486aceb0a77fac804184f0ae655652a9e83c",
+  "ideas": {
+    "overflow": {
+      "cause": "Панда начал писать у самого края",
+      "action": "Ведёт последнюю черту",
+      "effect": "Черта не помещается, Панда расстроен"
+    },
+    "tool": {
+      "cause": "Клетка была слишком мелкой",
+      "action": "Открывает тетрадь в крупную клетку",
+      "effect": "Середина клетки хорошо видна"
+    },
+    "practice": {
+      "cause": "Середина найдена",
+      "action": "Пишет три черты сверху вниз",
+      "effect": "По краям остаётся место"
+    },
+    "payoff": {
+      "cause": "Знак поместился",
+      "action": "Панда смотрит на соседнюю клетку",
+      "effect": "Готов ко второй попытке"
+    }
+  },
+  "shots": [
+    {
+      "cue": "Последняя",
+      "angle": "close:panda",
+      "idea": "overflow",
+      "does": { "panda": "write" },
+      "props": { "pencil": "panda", "notebook": "table:mid" }
+    },
+    {
+      "cue": "не поместилась",
+      "angle": "paper:overflow",
+      "idea": "overflow",
+      "does": { "panda": "stuck" }
+    },
+    {
+      "cue": "Панда",
+      "angle": "close:panda",
+      "idea": "overflow",
+      "does": { "panda": "stuck" }
+    },
+    {
+      "cue": "у самого",
+      "angle": "wide",
+      "idea": "overflow",
+      "does": { "panda": "shrug" }
+    },
+    {
+      "cue": "Он открывает",
+      "angle": "wide",
+      "idea": "tool",
+      "does": { "panda": "show" },
+      "props": {
+        "notebook": "none",
+        "pencil": "none",
+        "product": "table:right"
+      }
+    },
+    {
+      "cue": "крупную",
+      "angle": "prop:product",
+      "idea": "tool",
+      "does": { "panda": "understand" }
+    },
+    {
+      "cue": "На этот",
+      "angle": "wide",
+      "idea": "tool",
+      "does": { "panda": "think" },
+      "props": { "product": "none", "notebook": "table:mid", "pencil": "panda" }
+    },
+    {
+      "cue": "середину",
+      "angle": "paper:center",
+      "idea": "tool",
+      "does": { "panda": "write" }
+    },
+    {
+      "cue": "Проводит",
+      "angle": "paper:one",
+      "idea": "practice",
+      "does": { "panda": "write" }
+    },
+    {
+      "cue": "чуть ниже",
+      "angle": "paper:two",
+      "idea": "practice",
+      "does": { "panda": "write" }
+    },
+    {
+      "cue": "Теперь",
+      "angle": "paper:three",
+      "idea": "practice",
+      "does": { "panda": "write" }
+    },
+    {
+      "cue": "Осталось",
+      "angle": "paper:margin",
+      "idea": "practice",
+      "does": { "panda": "hold" }
+    },
+    {
+      "cue": "Три черты",
+      "angle": "close:panda",
+      "idea": "payoff",
+      "does": { "panda": "cheer" },
+      "props": { "notebook": "none", "done": "table:mid", "pencil": "none" }
+    },
+    {
+      "cue": "один знак",
+      "angle": "wide",
+      "idea": "payoff",
+      "does": { "panda": "show" },
+      "props": { "done": "panda:both" }
+    },
+    {
+      "cue": "А рядом",
+      "angle": "paper:next",
+      "idea": "payoff",
+      "does": { "panda": "hold" }
+    },
+    {
+      "cue": "следующей",
+      "angle": "close:panda",
+      "idea": "payoff",
+      "does": { "panda": "write" },
+      "props": { "done": "table:mid", "pencil": "panda" }
+    }
+  ],
+  "marks": { "panda": 360 }
+}

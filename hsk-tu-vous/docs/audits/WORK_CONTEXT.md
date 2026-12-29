@@ -1,10 +1,73 @@
 # WORK_CONTEXT.md — Kantent engineering continuation
 
-**Active handoff updated** 2026-12-28. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
+**Active handoff updated** 2026-12-29. See the compact index below and current main/PRs. The November branch details and statuses below are historical evidence, not current assignments.
 
 This is the **one persistent task/handoff context file**. Update this file as part of each meaningful agent work session. It records progress and evidence, *not* a second source of production policy. Canonical sources: [root AGENTS](../../../AGENTS.md), [project AGENTS](../../AGENTS.md), [AI_RULES](../../AI_RULES.md), [WORKFLOW](../../content/WORKFLOW.md), [CURRENT_TASKS](CURRENT_TASKS.md), [full V1–V7 audit](KANTENT_FULL_TECHNICAL_AUDIT_V5_2026-11-05.md).
 
 ## Active experience — read first
+
+### EXP-028 — Recurring server render queue (2026-12-29)
+
+- Symptom: New private inputs needed a manual GitHub dispatch. The D1 handoff test began failing after its fixed publication date.
+- Cause: Runner trust was tied to one branch commit. SQL checks real UTC while the test scheduled a fixed Tuesday.
+- Remedy: Use an immutable reusable job from main with narrow OIDC claims, inspect private receipt and master digests, and resume only unfinished inputs. Move the synthetic grant to a rolling Sunday.
+- Evidence: The live pending endpoint returned ten completed masters and no pending work. The queue tests cover slot replacement and mismatched master metadata.
+- Prevention: Rotate the executor pin only after review. Keep the real SQL expiry and exact publication authority checks enabled.
+- Status: Review queue only. Human approval and social delivery remain separate.
+
+### EXP-027 — Remote studio delivery, owner lane and script learning (2026-12-29)
+
+- Symptom: A new owner request could not enter the studio queue.
+- Cause: Only business lanes had a workflow, and the first Linux job missed the canonical logo.
+- Remedy: Integrated main #169 and the SHOP worktree. Production roles use one expiring claim, revision checks and retained handoffs. The custom owner route starts at writing.
+- Evidence: The corrected renderer ran nine real plans with 184 saved shot parts and one restarted process. The tenth film used a private vector sequence on its own slot. OAuth exposes 14 tools. All ten R2 outputs matched Zernio media readbacks by SHA-256, without scheduling.
+- Prevention: A new locale or platform needs its own evidence. Prepare and voice each language independently. Daily competitor samples suggest trials only. Keep a dated backup when a feed fails.
+- Status: Check the [operator guide and remaining evidence](../../../openspec/changes/complete-kantent-studio/cloud-delivery.md) before rotating the pinned runner or submitting another owner job.
+
+### EXP-026 — Free Cloudflare studio operations and Linux parity (2026-12-29)
+
+- Symptom: The existing plugin showed two tools. The signed historical render also stopped before Chrome started.
+- Cause: The active Worker had no studio binding. The old driver expected eleven sound files while the approved archive contains two. The local handoff could return completion without a saved terminal checkpoint.
+- Remedy: Kept the original OAuth endpoint and bindings, linked one private R2 index to the shared planner and checker, enforced the durable lease clock and complete package hashes, matched effects against the immutable asset set, and separated consecutive dialogue bubbles.
+- Evidence: [Server review and exact boundaries](../../../openspec/changes/complete-kantent-studio/server-review.md). OAuth readback matched nine receipts and 184 shots twice. Docker reproduced all 878 frames with zero paired timestamp delta.
+- Prevention: Recreate the private review index on a source change, compare the deployed hash, retain customer approval and paid-runner boundaries and check the full OAuth inventory through a fresh client.
+- Status: Worker live. Railway asleep with no free credit. No automatic video publication, live recovery or visual clearance inferred.
+
+### EXP-025 — Stories as data and the cartoon engine (creative group, 2026-12-29)
+
+- Symptom: Each animated story needed its own component, so the look could not repeat by itself. The train cut stopped on a wrong import, the crane lost its ticket and a paw floated over the curtain. Added foley failed the narration check.
+- Cause: Scene state lived in code. A cue that exists only in the second part made one pose `NaN`, which SVG silently drops. The check compared the voice with a mix that also held known effects.
+- Remedy: Describe a story as data (`content/studio/README.md`), compute poses, props and lens in `scripts/studio/performance.mjs`, return unfinished scenes to the author (`storyboard.mjs`, `draft.mjs`) and subtract the known effects before the unchanged 0.99 voice check (`qa.mjs`).
+- Evidence: [Creative evidence](../../../openspec/changes/complete-kantent-studio/evidence-creative.md) and `scripts/ai-studio.test.mjs`.
+- Prevention: Tests walk every authored story frame by frame for finite poses, a prop that stays in the paw, a face inside the free band and no empty edge. Never lower the voice limit to admit an effect.
+- Status: Superseded by #168. The owner enabled staged lessons and serial parts for 2027-01-04 onward.
+
+### EXP-024 — Server 3.1 forensic proof, source freshness (2.1), route/cutover/analytics guards & macOS cloud-test canonical tmpdir (2026-12-29)
+
+- Symptom: The 2026-12-28 13:58:31Z Railway `render-once` attempt aborted at `start` with opaque `URLError` (`renderRequested=false`, 66.44s); 16 cloud/executor tests also failed on default macOS shells where `TMPDIR=/var/folders/...` is a symlink to `/private/var/folders/...`; two Facebook pages (`HSK AI` RU, `Akbarholturaev` TJ) have 18/108 booked posts at risk starting `2026-12-29`.
+- Cause: Railway telemetry (`0` HTTP logs, `0` TCP 8080 flows, `0` DNS, idle CPU during 13:54–13:59Z, followed by `stop 204` in 14ms and `status 200` in 11ms) proves the direct client (`ProxyHandler({})`, 40s timeout) stalled before reaching Railway's edge and hid the phase under `URLError`, while Railway Hobby free credits are `$0.00` (`$7.52/$5.00`, limit `none`). Separately, strict `realpath(root) === root` executor guards rejected symlinked macOS `os.tmpdir()` paths from test harnesses, and `owner-exact-private-wire.test.mjs` / `current-owner-exact-native.test.mjs` poll budgets were shorter than full-workspace copies on the expanded tree.
+- Remedy: On isolated branch `feat/kantent-studio-infra-20261229` (from `cc40bc28`, touching zero creative files), added redacted transport diagnostics & uncertain-start reconciliation (`cloud/private-executor/runner-diagnostics.mjs`, `runner-transport.mjs`), source freshness & split SHOP video-fact vs offer-copy bindings (`scripts/studio/freshness.mjs`), route fault isolation (`route-health.mjs`), MCP studio capability bridge via `ai_control status` preserving the exact 38-tool registry (`mcp-bridge.mjs`), Workerd+Railway recovery fencing test (`railway-recovery-fencing.test.mjs`), pre-publish dry-run guard & single-scheduler cutover/rollback (`prepublish-guard.mjs`, `scheduler-cutover.mjs`), 1:1 anti-double-count + orders/refunds attribution & bounded experiment loop (`learning.mjs`, `experiments-loop.mjs`), and `fs.realpath(os.tmpdir())` + poll-budget fixes in cloud tests without weakening any production path guard.
+- Evidence: [2026-12-29 dated evidence](../../../openspec/changes/complete-kantent-studio/evidence.md). Live read-only checks confirmed Railway 3.1 root cause + billing, Kantent Cloud OAuth scopes (`kantent.read`,`kantent.prepare`), 16/16 Zernio accounts (14 healthy incl. SHOP `@hskai.shop`, 2 FB disconnected), 24/24 HSK AI 302 redirects, live SHOP `prd_Z0VM7T8nvJS7GmyEc8qPBg` rev 3. Local/synthetic suites: Node+studio 1123/0/1, SHOP factory 5/0/0, executor+integrations+runner-image 92/0/2, Auth Worker/Workerd 56/0/1, Python prep 10/0/0, consistency, lint/tsc, OpenSpec strict 3/3 all pass. Spend: `$0.00`.
+- Prevention: Classify transport failures by phase without leaking secrets and reconcile uncertain starts before retrying; keep `fs.realpath(os.tmpdir())` in macOS-run cloud tests; enforce strict 1:1 post-to-outcome uniqueness in `learning.mjs`.
+- Status: OpenSpec `2.1` and `3.1` marked `[x]`; `2.2–2.4` stay with creative group; `3.2–3.5` and `4.1–4.5` remain `[ ]` pending live external gates (FB RU/TJ reconnect, Cloudflare MCP read scopes, Railway budget cap, Docker/Linux parity, live Mac-off remote test, and authorized live publish/experiment windows).
+
+### EXP-023 — Full-screen studio and separate technical handoff (2026-12-29)
+
+- Symptom: Narrated action occupied a small inset. SHOP exploration proposed the same additional line across unrelated formats.
+- Cause: The preview used a fixed rounded stage, the original character had a single transform and the SHOP candidate was selected by language alone.
+- Remedy: Use full-screen scenery in the studio, pose the original vector joints, bind speech motion to the measured take and resolve notebook alternatives by locale and format. Preserve the existing delivery ledger and source audio.
+- Evidence: [Updated rehearsal and checks](../../../openspec/changes/complete-kantent-studio/evidence.md) and [creative scope](../../../openspec/changes/complete-kantent-studio/creative-scope.md).
+- Prevention: Check raised and resting limb positions separately. Test each camera and locale independently. Keep the licensed spring on the frame clock.
+- Status: Use [technical handoff](../../../openspec/changes/complete-kantent-studio/handoff.md). Three new cuts remain private. Mobile and remote acceptance are pending.
+
+### EXP-022 — Independent stories and server continuation (2026-12-28)
+
+- Symptom: Identical camera stills passed the initial technical review. Captions could cross a cut. The isolated macOS voice tests failed before STT.
+- Cause: Remotion reused the original resolved track. Caption holds outlived shot boundaries. The isolated macOS path omitted Homebrew FFmpeg.
+- Remedy: Bind both resolved and input props per shot, bound caption holds to measured sections and add the macOS executable directory without changing Linux.
+- Evidence: See [dated evidence](../../../openspec/changes/complete-kantent-studio/evidence.md) and the local review receipts. The interrupted remote start has no render receipt.
+- Prevention: Reject duplicate angle hashes, validate take identity, check the service revision and reconcile the cost ledger before another authorized start.
+- Status: Resume with the [single studio queue](../../../openspec/changes/complete-kantent-studio/README.md). Prior open items are mapped there once. Preserve prior approvals, owner working copy, social reservations and provider receipts. Live Mac-off acceptance is open.
 
 ### EXP-021 — Chat-driven AI operations plan (2026-12-27)
 

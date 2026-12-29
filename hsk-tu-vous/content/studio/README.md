@@ -1,6 +1,29 @@
-# Cartoon stories
+# Story direction and independent writing
 
-For each language, start from the same verified facts and teaching point, then stage an original opening, example, action and payoff for that audience. Keep the approved cast, props and place consistent inside one story. Approved and published history stays immutable.
+For each language, start from the same verified facts, teaching objective and campaign, then write an original opening, example, action, payoff and allowed close for that audience. Reuse the central CTA only where the route requires it. Write and verify the local spoken cues, shots and captions independently. Source hashes bind revisions for review. They never require a translated story or a shared runtime. Keep approved history immutable. A reviewer must still assess meaning and idiomatic speech.
+
+| Direction | Brief and visual action | Voice and closing |
+| --- | --- | --- |
+| HSK AI | Use the calendar format, Hook Lab and source-checked beginner point. Stage a learner attempting a task, its consequence and the correction or practice. For ads use released product evidence. | Locale primary profile, local CTA Lab and format endings. |
+| SHOP | Use the selected product, approved image, SKU, use case and demonstrable benefit under ../shop/formats-24.json. Use the locale and routes in ../shop/channel-pacing.json. | Follow the format voice mode. The RU pilot uses the primary profile. Hold voiced TG pending SHOP voice approval. No unsupported automated reply promise. |
+| PROFESSIONAL FORMAT | Follow Expert policy and queue. Show a concrete problem, explain it with evidence, demonstrate an exercise and close with an actionable insight. | Separate locale Expert profile, no sales CTA. Preserve paused voices and separate reservations. |
+
+Stage an observable action at each measured cue. Keep the approved cast, costume, props and location consistent inside the sequence. Change shot size to show the action, reaction or object detail. Inspect the frame before each cue, its onset and the settled action. Select or repair a shot without replacing the voice. Use the live-event safe area and localized captions. An alternative cut is a separate private preview with no inherited approvals.
+
+## Private rehearsal
+
+From `hsk-tu-vous/`, install the project dependencies and use the approved browser, FFmpeg and FFprobe. Restore the private episode reviews, word timings, matching audio under `public/generated/`, and the licensed product image, catalog snapshot and voice receipt from the authorized workspace. Keep those files outside Git. Missing or stale evidence stops the affected story. Consult the [workflow](../WORKFLOW.md), [editing spec](../EDITING_SPEC.md), [promo rules](../PROMO_WORKFLOW.md) and [studio handoff](../../../openspec/changes/complete-kantent-studio/README.md).
+
+```sh
+npm run content:studio -- learn
+npm run content:studio -- plan speech.ru
+npm run content:studio -- run
+npm run content:studio -- verify
+```
+
+The default pilot set is `notebook.ru`, `cafe.ru`, `speech.ru`. The combined run writes a proposal, two camera stills for each shot, cached clips, a master, captions, contact sheets and a verification receipt. It reuses the recorded voice. For an alternate shot, run `npm run content:studio -- run speech.ru --camera=1:wide`. Running the same story without the override restores the original choice. Keep the latest job receipt with the corresponding revision. A stopped job can reuse verified clips. Never repeat an ambiguous provider request.
+
+Inspect `review/studio/<story>/job.json` and the matching revision’s `verification.json`. Technical checks include decoded frames, caption copy and timing, audio correlation and peak, and distinct shot candidates. Compare the selected action against narration at each cue. Check idiom, pronunciation, continuity and CTA separately. Proposals under `review/studio/editorial/` may inform calendar preparation. These commands neither schedule nor publish, and no proposed script inherits audio or approval. New stories still require their own scenes and timing.
 
 ## Stories as data
 
@@ -16,13 +39,11 @@ Movement is continuous (owner 2026-12-29: smoother angles and state changes). Th
 The gate refuses an unknown verb, place or prop, an unexplained idea, Chinese without pinyin, a cut that changes nothing and a story made of object close-ups. Its answer is `author-required` with the exact shots. Add a verb, place or prop only when several stories need it, with a test.
 
 ```sh
-npm run content:story -- draft <episode-id> <ru|tg|uz>
-npm run content:story -- bind <episode-id> <ru|tg|uz>
-npm run content:story -- check <episode-id> <ru|tg|uz>
-npm run content:story -- sheet <episode-id> <ru|tg|uz>
+npm run content:studio -- run cafe.uz taxi.uz
+npm run content:studio -- film train.uz
 ```
 
-`draft` reads the approved voice timing and `action-lexicon.json`, proposes shots under `review/studio/drafts/` and lists every phrase it cannot show. The author answers that list and saves the finished story here. `sheet` draws one picture of the whole story to look at. Each language keeps its own cast, props, order and jokes: do not copy another language file. A person still judges idiom and spoken rhythm.
+`draft` reads the approved voice timing and `action-lexicon.json`, proposes shots under `review/studio/drafts/` and lists every phrase it cannot show. The author answers that list and saves the finished story here. `film` joins verified parts from `films.json`. Each language keeps its own cast, props, order and jokes: do not copy another language file. `learn` adds the computed author checks (`scripts/studio/authoring.mjs`) and the calendar slot to every proposal. A person still judges idiom and spoken rhythm.
 
 ## Production format (owner-approved 2026-12-29)
 
@@ -36,6 +57,13 @@ Order of work for every lesson and serial part from that date, in each language 
 4. `npm run content:story -- bind <episode-id> <language>`, then `check`, then `sheet`. Look at the sheet: the action fits the spoken word, no face, number or line is covered, props make sense.
 5. Run the normal preparation. It draws the story for every platform variant. The mix, caption, cover, approval and publication rules are unchanged.
 
+A missing or stale story stops that language and never returns to the previous look by itself. Expert and advertisement items use a story as soon as one exists and keep the live-event look until then. In an advertisement show the app only through a `phone` prop with a genuine `capture` in the video's language. A file with `"production": false` is a review sample. SHOP keeps its own route.
+
+## Full-screen staging
+
+The [creative map](../../../openspec/changes/complete-kantent-studio/creative-scope.md) connects the existing story types, locale drafts, camera choices and service handoff. The studio review path uses full-bleed backgrounds in `src/studio/Location.tsx` and `src/studio/cartoon/Places.tsx`. Key actions and on-screen copy remain in the safe band. `src/studio/train/Cast.tsx` poses the approved SVG paths. A measured RMS envelope from `voiceEnvelope` drives mouth opening only when the character is speaking. This is amplitude-based animation. It does not identify phonemes. Preview each expression and prop contact before approval.
+
+A changed [notebook opening](../shop/notebook-openings.json) belongs only to the matching product draft, locale and format. Check the entire draft for natural continuity before it can become an episode. Recheck current facts and route approvals. Never infer a new winner from a single observed post.
 A missing or stale story stops that language and never returns to the previous look by itself. Expert and advertisement items use a story as soon as one exists and keep the live-event look until then. In an advertisement show the app only through a `phone` prop with a genuine `capture` in the video's language. A file with `"production": false` is a review sample. SHOP is outside this switch.
 
 ## Scripts that learn (owner 2026-12-29)

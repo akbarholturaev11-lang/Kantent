@@ -1,0 +1,37 @@
+// TEMPLATE ONLY for the existing canonical owner Worker. Never deploy as-is.
+// Preserve exact existing live host, owner/KV/D1/rate bindings and routes in the
+// independently approved real deployment; these placeholders and all flags off.
+// Build approved private image from hsk-tu-vous/cloud/private-runner-image/Dockerfile
+// with hsk-tu-vous context and verified historical inputs; pin registry OCI digest.
+// No public Container route, no SSH, no synthetic runner HMAC key needed.
+{
+  "name": "kantent-cloud",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "KANTENT_ENABLED": "0",
+    "KANTENT_SETUP": "0",
+    "KANTENT_LIFECYCLE_PILOT": "0",
+    "KANTENT_CURRENT_STAGE": "0",
+    "KANTENT_PRIVATE_PREVIEW_STAGE": "0",
+    "KANTENT_ISSUER": "https://kantent-cloud.hsk-ai-shop.workers.dev"
+  },
+  "d1_databases": [{"binding": "JOBS", "database_name": "REVIEW_REQUIRED", "database_id": "REVIEW_REQUIRED"}],
+  "kv_namespaces": [{"binding": "OAUTH_KV", "id": "REVIEW_REQUIRED"}],
+  "ratelimits": [{"name": "KANTENT_RATE", "namespace_id": "REVIEW_REQUIRED", "simple": {"limit": 60, "period": 60}}],
+  "r2_buckets": [{"binding": "ARTIFACTS", "bucket_name": "REVIEW_REQUIRED_PRIVATE_BUCKET"}],
+  "durable_objects": {"bindings": [{"name": "PRIVATE_PREVIEW_STAGE", "class_name": "KantentPrivatePreview"}]},
+  "migrations": [{"tag": "private-reference-stage-v1", "new_sqlite_classes": ["KantentPrivatePreview"]}],
+  "containers": [{
+    "name": "kantent-private-reference-preview",
+    "class_name": "KantentPrivatePreview",
+    "image": "REVIEW_REQUIRED_PRIVATE_DIGEST_PINNED_IMAGE",
+    "scheduling_policy": "default",
+    "instance_type": "standard-3",
+    "max_instances": 1,
+    "observability": {"enabled": false}
+  }]
+}

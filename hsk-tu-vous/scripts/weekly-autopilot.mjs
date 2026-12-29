@@ -231,7 +231,7 @@ export function weekPlan({ root = ROOT, weekStart, now=new Date() }) {
     language,
     shouldUseWhisperStt({ locale: languagesConfig.languages?.[language]?.languageCode }) ? "whisper" : "gemini",
   ]));
-  return { weekStart, additionalExpert, weekEnd: dates[6], independentLanguages: true, stt: { ru: whisperAvailable ? "whisper" : "gemini", tg: "gemini", ...sttSummary }, days, ...(discoveryWeek?{discoveryWeek}:{}), ...(expert?{expert}:{} ), ...(fourthFormat?{fourthFormat}:{} ),
+  return { weekStart, additionalExpert, weekEnd: dates[6], independentLanguages: true, stt: { ru: whisperAvailable ? "whisper" : "gemini", tg: whisperAvailable ? "whisper" : "gemini", ...sttSummary }, days, ...(discoveryWeek?{discoveryWeek}:{}), ...(expert?{expert}:{} ), ...(fourthFormat?{fourthFormat}:{} ),
     professionalCoverage:professionalCoverage({config:routeConfig.expertDuplicateDestinations,records:ledger,start:weekStart,now:now.valueOf()}),
     expertDuplicates:expertDuplicateProposals({records:ledger,config:routeConfig.expertDuplicateDestinations,now:now.valueOf()}) };
 }

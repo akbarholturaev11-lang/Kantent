@@ -16,7 +16,8 @@ test("PR #56 fallback: Direct TTS may switch to OpenRouter only before any saved
   const tts = between("async function generateTtsWav(config, rawText) {", "async function uploadForTranscription");
   assert.match(tts, /if \(config\.ttsTransport === "openrouter"\) return synthesizeWithOpenRouter\(config, text\);/);
   assert.match(tts, /withOpenRouterBackup\(\{\s*stage: "tts",\s*enabled: Boolean\(config\.openRouterBackupKey\),\s*allowFallback: config\.completedTtsChunks === 0,/);
-  assert.match(tts, /config\.ttsTransport = "openrouter";\s*config\.transcriptionTransport = "openrouter";\s*config\.fallbackEvents\.push\(event\);/);
+  assert.match(tts, /config\.ttsTransport = "openrouter";\s*if \(config\.transcriptionTransport !== "whisper"\) \{\s*config\.transcriptionTransport = "openrouter";\s*\}\s*config\.fallbackEvents\.push\(event\);/,
+    "free local transcription stays local when only the TTS vendor changes");
   assert.match(tts, /primary: \(\) => withGeminiKeyFailover\(/, "Google key rotation stays inside the Direct primary");
   const loop = between("for (const [index, chunk] of ttsChunks.entries()) {", "if (ttsChunks.length > 1) {");
   assert.match(loop, /config\.completedTtsChunks = completedTtsChunks;\s*(?:const|let) generated = await generateTtsWav/);

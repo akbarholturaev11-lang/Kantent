@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { assertNotPreviouslyPublished } from "./published-evidence.mjs";
 import { requireFreshGitMain } from "./git-freshness.mjs";
+import {privatePreparationRenderOptions} from "./cloud-private-preparation.mjs";
 import { getPlatformCtaStatus, assertSeparateCtaReview, threadsLessonPostText } from "./platform-cta.mjs";
 import {assertReviewMediaMutable} from "./publication-ledger.mjs";
 import {activeLanguage} from "./language-context.mjs";
@@ -140,6 +141,8 @@ const render = spawnSync(
     "--image-format", "jpeg",
     "--pixel-format", "yuv420p",
     "--color-space", "bt709",
+    ...(process.env.HSK_REMOTION_BROWSER_EXECUTABLE?["--browser-executable",process.env.HSK_REMOTION_BROWSER_EXECUTABLE]:[]),
+    ...privatePreparationRenderOptions(),
   ],
   { cwd: PROJECT_ROOT, stdio: ["ignore", "inherit", "inherit"] },
 );

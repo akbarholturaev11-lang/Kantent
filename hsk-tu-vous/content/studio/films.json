@@ -1,0 +1,6 @@
+{
+  "train.uz": {
+    "title": "Uchinchi vagon",
+    "parts": ["window.uz", "ticket.uz"]
+  }
+}

@@ -6,6 +6,7 @@ import {ACCENT, Badge, Cursor, FONT, Glass, HANZI_FONT, cursorAt, easeIn, easeIn
   isLight, lerp, moodOf, pop, reveal, spring} from "./theme";
 import {Bag, Cup, Gift, LogoTile, OpenBook, PhoneFrame, Shop, Train} from "./Objects";
 import {PhoneTyping, SceneStage, sceneNaturalHeight} from "./Scenes";
+import {SHOP_STAGES, shopStageNaturalHeight} from "../shop-stages/ShopStages";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export type StageInput = {
@@ -627,6 +628,7 @@ const STAGES: Record<string, React.FC<{s: StageInput}>> = {
   hanzi: HanziStage, chat: ChatStage, audio: AudioStage, book: BookStage, phone: PhoneStage, object: ObjectStage, swap: SwapStage,
   route: RouteStage, choice: ChoiceStage, screen: ScreenStage, link: LinkStage, progress: ProgressStage, logo: LogoStage, point: PointStage,
   question: QuestionStage, buttons: ButtonsStage, icons: IconsStage, scene: SceneStage,
+  ...SHOP_STAGES,
 };
 
 const hanziUnits = (text: unknown) => Array.from(String(text ?? "")).reduce((n, ch) => n + (PUNCT.test(ch) ? .5 : 1), 0);
@@ -660,7 +662,7 @@ export function stageNaturalHeight(p: Record<string, any>, w: number): number {
   case "question": return 540;
   case "buttons": return (p.items as any[]).length * 220;
   case "icons": return Math.min(230, (w - ((p.items as any[]).length - 1) * 40) / (p.items as any[]).length) + 80;
-  default: return 0;
+  default: return shopStageNaturalHeight(p);
   }
 }
 

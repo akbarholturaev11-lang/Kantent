@@ -19,6 +19,7 @@ import {
 } from "./production.mjs";
 import {
   followUp,
+  lookResult,
   leads,
   missedPosts,
   readingsDue,
@@ -224,37 +225,46 @@ export function planScenarioWeek({
   const cutoff = new Date(week.anchorDate + "T00:00:00Z");
   const asOf = new Date(Math.min(+now, +cutoff));
   evidence ??= readEvidence(root, { asOf });
-  const checks = followUp(weeks, evidence.scripts, policy);
-  const all = Object.fromEntries(
-    policy.languages.map((l) => [l, leads(evidence.scripts, l, policy)]),
+  const channelPlans = channelAdvice(
+    evidence.scripts,
+    policy,
+    weeks,
+    week.startDate,
   );
+  const checks = channelPlans.flatMap((x) =>
+    x.followUp.map((c) => ({
+      ...c,
+      platform: x.platform,
+      accountId: x.accountId,
+    })),
+  );
+  // Common creative slots explore one idea. Only the addressed account may
+  // reuse a measured result. No pooled platforms or foreign-language votes.
   const languages = Object.fromEntries(
     policy.languages.map((language) => {
-      const rested = new Set(
-        checks
-          .filter(
-            (c) =>
-              c.language === language &&
-              c.state === "dropped" &&
-              week.startDate <
-                addCalendarDays(c.since, 7 * policy.followUp.restWeeks),
-          )
-          .map((c) => [c.trait, c.value, c.metric].join("|")),
-      );
-      const { more, less } = advice(all[language], rested);
+      const more = [],
+        less = [];
       const date = testDate(calendar, week);
+      // Vary the shared script using only its own locale's coverage.
+      // A measured winner from any route remains exclusive to that route.
+      const native = evidence.scripts.filter((x) => x.language === language);
+      const covered = Object.entries(TRAITS).flatMap(([trait, info]) =>
+        info.test.map((value) => ({
+          trait,
+          value,
+          withIt: native.filter((x) => x.traits?.[trait] === value).length,
+        })),
+      );
+      const avoid = channelPlans
+        .filter((c) => c.language === language)
+        .flatMap((c) => c.less);
       const test = nextTest({
-        rows: all[language],
-        elsewhere: policy.languages
-          .filter((l) => l !== language)
-          .flatMap((l) =>
-            advice(all[l]).more.map((r) => ({ ...r, language: l })),
-          ),
+        rows: covered,
         recent: weeks
           .slice(-3)
           .map((w) => w.languages[language]?.test)
           .filter(Boolean),
-        decided: new Set([...more, ...less].map((r) => r.trait)),
+        decided: new Set(avoid.map((r) => r.trait)),
       });
       return [
         language,
@@ -276,10 +286,11 @@ export function planScenarioWeek({
       posts: evidence.posts,
       scripts: evidence.scripts.length,
       digest: hash(
-        evidence.scripts.map((s) => [s.language, s.id, s.traits, s.score]),
+        evidence.scripts.map((s) => [s.language, s.id, s.traits, s.routes]),
       ),
     },
     languages,
+    channelPlans,
     followUp: checks.filter((c) => c.state !== "waiting"),
     status:
       week.startDate < policy.effectiveFromDate
@@ -305,7 +316,20 @@ export function validateScenarioWeeks(file, policy) {
         /^[a-f0-9]{64}$/.test(w.evidence?.digest ?? ""),
       at + "needs its dates, cutoff and evidence",
     );
-    for (const [language, plan] of Object.entries(w.languages ?? {})) {
+    const plans = Object.entries(w.languages ?? {});
+    const routes = new Set();
+    for (const channel of w.channelPlans ?? []) {
+      const key = [channel.language, channel.platform, channel.accountId].join(
+        "|",
+      );
+      check(
+        channel.platform && channel.accountId && !routes.has(key),
+        at + "missing or duplicate channel",
+      );
+      routes.add(key);
+      plans.push([channel.language, channel]);
+    }
+    for (const [language, plan] of plans) {
       check(policy.languages.includes(language), at + language);
       for (const row of [...plan.more, ...plan.less, plan.test].filter(Boolean))
         check(
@@ -354,6 +378,8 @@ export function scenarioBrief({
   root = here,
   date,
   language,
+  platform,
+  accountId,
   evidence,
   policy = readScenarioPolicy(root),
 }) {
@@ -368,7 +394,20 @@ export function scenarioBrief({
   const week = readWeeks(root, policy).find(
     (w) => w.weekStart <= date && date <= w.weekEnd,
   );
-  const plan = week?.languages[language];
+  const shared = week?.languages[language];
+  const available = (
+    week?.channelPlans ?? channelAdvice(evidence.scripts, policy, [], date)
+  ).filter(
+    (x) =>
+      x.language === language &&
+      (!platform || platform === x.platform) &&
+      (!accountId || accountId === x.accountId),
+  );
+  const channel = platform && available.length === 1 ? available[0] : null;
+  const plan = channel
+    ? { ...shared, more: channel.more, less: channel.less }
+    : shared;
+  const selected = channel ? scriptsForRoute(evidence.scripts, channel) : [];
   const mine = calendar.items
     .filter((i) => i.date < date && policy.types.includes(contentTypeOf(i)))
     .sort((a, b) => (a.date < b.date ? 1 : -1))
@@ -377,7 +416,7 @@ export function scenarioBrief({
     .slice(0, policy.variety.recentScripts);
   const places = mine.map((s) => placeOf(s, language, lexicon)).filter(Boolean);
   const openings = mine.map((s) => traitsOf(s, language, lexicon)?.opening);
-  const ranked = evidence.scripts
+  const ranked = selected
     .filter((s) => s.language === language && Number.isFinite(s.score.views))
     .sort((a, b) => b.score.views - a.score.views);
   const example = (s) =>
@@ -404,6 +443,13 @@ export function scenarioBrief({
     goal: formats.contentGoals.byContentType[type]?.summary ?? null,
     family: family ? { id: family.id, brief: family.brief } : null,
     shape: formats.storytellingPolicy.characterDrama?.beats ?? null,
+    channels: available.map(({ platform, accountId, videos, more, less }) => ({
+      platform,
+      accountId,
+      videos,
+      keep: more.map(said),
+      avoid: less.map(said),
+    })),
     guidance: week ? "written " + week.weekStart : "not written yet",
     keep: (plan?.more ?? []).map(said),
     avoid: (plan?.less ?? []).map(said),
@@ -607,4 +653,61 @@ export function scenarioPreflight(episode, language, { root = here } = {}) {
     stage: SCENARIO_STAGE,
     nextAgentAction: `Fix the script, then npm run content:scenario -- sketch ${episode.id} ${language}, finish the story in content/studio and run content:scenario -- check ${episode.id} ${language}. No voice is generated before that.`,
   };
+}
+
+export function scriptsForRoute(scripts, { platform, accountId, language }) {
+  return scripts
+    .filter((x) => x.language === language)
+    .flatMap(({ routes, ...script }) =>
+      (routes ?? [])
+        .filter((r) => r.platform === platform && r.accountId === accountId)
+        .map((r) => ({ ...script, ...r })),
+    );
+}
+export function channelAdvice(
+  scripts,
+  policy,
+  weeks = [],
+  date = new Date().toISOString().slice(0, 10),
+) {
+  const unique = new Map();
+  for (const { language, routes = [] } of scripts)
+    for (const { platform, accountId } of routes)
+      unique.set([language, platform, accountId].join("|"), {
+        language,
+        platform,
+        accountId,
+      });
+  return [...unique.values()].map((route) => {
+    const own = scriptsForRoute(scripts, route);
+    const old = weeks.flatMap((w) => {
+      const plan = w.channelPlans?.find(
+        (p) =>
+          p.language === route.language &&
+          p.platform === route.platform &&
+          p.accountId === route.accountId,
+      );
+      return plan
+        ? [{ weekStart: w.weekStart, languages: { [route.language]: plan } }]
+        : [];
+    });
+    const checks = followUp(old, own, policy);
+    const rested = new Set(
+      checks
+        .filter(
+          (c) =>
+            c.state === "dropped" &&
+            date < addCalendarDays(c.since, 7 * policy.followUp.restWeeks),
+        )
+        .map((c) => [c.trait, c.value, c.metric].join("|")),
+    );
+    const measured = leads(own, route.language, policy);
+    return {
+      ...route,
+      videos: own.length,
+      ...advice(measured, rested),
+      followUp: checks,
+      cartoon: lookResult(own, route.language),
+    };
+  });
 }

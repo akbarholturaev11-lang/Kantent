@@ -464,6 +464,7 @@ test("Uzbek audition is one exact localized lesson, never voice approval or a pa
  assert.equal(resolveVoiceTranscriptionTransport({locale:"uz-UZ",apiProvider:"openrouter",env}),"whisper");
  assert.throws(()=>resolveVoiceTranscriptionTransport({locale:"uz-UZ",apiProvider:"openrouter",env:{...env,HSK_AI_UZ_STT_PROVIDER:"gemini"}}),/No paid fallback/);
  assert.throws(()=>resolveVoiceTranscriptionTransport({locale:"uz-UZ",apiProvider:"openrouter",env:{HSK_AI_WHISPER_BIN:"/nonexistent-whisper",HSK_AI_WHISPER_MODEL:present}}),/before TTS/);
- assert.equal(resolveVoiceTranscriptionTransport({locale:"tg-TJ",apiProvider:"openrouter",env}),"openrouter");
+ assert.equal(resolveVoiceTranscriptionTransport({locale:"tg-TJ",apiProvider:"openrouter",env}),"whisper");
+ assert.equal(resolveVoiceTranscriptionTransport({locale:"tg-TJ",apiProvider:"openrouter",env:{...env,HSK_AI_TG_STT_PROVIDER:"gemini"}}),"openrouter");
  assert.deepEqual(autopilot.publishTimes.default.uz,{localTime:"16:00",timezone:"Asia/Tashkent"});
 });

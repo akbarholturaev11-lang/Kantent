@@ -37,7 +37,7 @@ test("extractWhisperWordAnnotations filters punctuation-only tokens and clamps 0
   ]);
 });
 
-test("shouldUseWhisperStt prioritizes RU when installed and keeps TG on Gemini by default", async () => {
+test("shouldUseWhisperStt prioritizes RU, UZ and TG when installed with explicit Gemini fallback", async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "hsk-whisper-cfg-"));
   const bin = path.join(dir, "whisper-cli");
   const model = path.join(dir, "ggml-large-v3-turbo-q5_0.bin");
@@ -50,9 +50,10 @@ test("shouldUseWhisperStt prioritizes RU when installed and keeps TG on Gemini b
     await fs.writeFile(model,"mock model");
     assert.equal(shouldUseWhisperStt({ locale: "ru-RU", env }), true);
     assert.equal(shouldUseWhisperStt({ locale: "ru-RU", env: { ...env, HSK_AI_RU_STT_PROVIDER: "gemini" } }), false);
-    assert.equal(shouldUseWhisperStt({ locale: "tg-TJ", env }), false);
-    assert.equal(shouldUseWhisperStt({ locale: "tg-TJ", env: { ...env, HSK_AI_TG_STT_PROVIDER: "whisper" } }), true);
+    assert.equal(shouldUseWhisperStt({ locale: "tg-TJ", env }), true);
+    assert.equal(shouldUseWhisperStt({ locale: "tg-TJ", env: { ...env, HSK_AI_TG_STT_PROVIDER: "gemini" } }), false);
     assert.equal(shouldUseWhisperStt({ locale: "ru-RU", env: { HSK_AI_WHISPER_BIN: "/nonexistent/bin", HSK_AI_WHISPER_MODEL: model } }), false);
+    assert.equal(shouldUseWhisperStt({ locale: "tg-TJ", env: { HSK_AI_WHISPER_BIN: "/nonexistent/bin", HSK_AI_WHISPER_MODEL: model } }), false);
   } finally {
     await fs.rm(dir, { recursive: true, force: true });
   }
