@@ -120,6 +120,10 @@ export function Cartoon({
   const row = (stage.track as Shot[]).findIndex((s) => s.id === shot.id);
   const before = (stage.track as Shot[])[row - 1];
   const age = f - shot.from;
+  // The previous speaker releases the line before the next word starts.
+  const next = (stage.track as Shot[])[row + 1];
+  const hasLine = (s?: Shot) => Boolean(s?.bubble || s?.think);
+  const release = hasLine(next) ? clamp01(1 - (next.at - f) / 5) : 0;
   const step = (s?: Shot) =>
     s?.angle.startsWith("paper") ? s.angle.split(":")[1] : undefined;
   const page = step(shot),
@@ -220,10 +224,10 @@ export function Cartoon({
             "linear-gradient(180deg,#0c0b1d66,#15102833 15%,transparent 30%,transparent 65%,#150f20b8 73%,#150f2099 79%,#110b1f33 88%),radial-gradient(ellipse 82% 66% at 47% 50%,transparent 55%,#130c2470 100%)",
         }}
       />
-      {before && age < 8 && (
+      {before && !hasLine(shot) && age < 8 && (
         <Speech shot={before} f={f} stage={stage} lens={lens} leave={age / 8} />
       )}
-      <Speech shot={shot} f={f} stage={stage} lens={lens} />
+      <Speech shot={shot} f={f} stage={stage} lens={lens} leave={release} />
       <Caption shot={shot} f={f} />
     </>
   );
