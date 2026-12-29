@@ -374,7 +374,7 @@ jobs:
     timeout-minutes: 42
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 9
       matrix:
         slot: [0,1,2,3,4,5,6,7,8]
     env:

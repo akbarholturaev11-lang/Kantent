@@ -32,18 +32,23 @@ const base =
   "https://kantent-cloud.hsk-ai-shop.workers.dev/internal/studio/" + slot + "/";
 let step = "identity",
   browser;
+let token,
+  refresh = 0;
 async function access(name, bytes) {
-  const oidc = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
-  oidc.searchParams.set("audience", "kantent-private-review");
-  const auth = await fetch(oidc, {
-    headers: {
-      authorization: "Bearer " + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN,
-    },
-    redirect: "error",
-    signal: AbortSignal.timeout(30000),
-  });
-  check(auth.ok, "identity");
-  const token = (await auth.json()).value;
+  if (Date.now() >= refresh) {
+    const oidc = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+    oidc.searchParams.set("audience", "kantent-private-review");
+    const auth = await fetch(oidc, {
+      headers: {
+        authorization: "Bearer " + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN,
+      },
+      redirect: "error",
+      signal: AbortSignal.timeout(30000),
+    });
+    check(auth.ok, "identity");
+    token = (await auth.json()).value;
+    refresh = Date.now() + 150000;
+  }
   const r = await fetch(base + name, {
     method: bytes ? "PUT" : "GET",
     headers: {
@@ -82,7 +87,12 @@ async function render() {
     "duration",
   );
   const media = path.join(dir, "public");
-  mkdirSync(media);
+  const logo = "branding/hsk-ai-logo-1024.png";
+  mkdirSync(path.join(media, "branding"), { recursive: true });
+  writeFileSync(
+    path.join(media, logo),
+    readFileSync(path.resolve("public", logo)),
+  );
   if (plan.image) {
     check(!!asset, "product");
     plan.image = "item.webp";
