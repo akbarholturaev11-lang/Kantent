@@ -35,7 +35,7 @@ jobs:
         name: Install locked dependencies for the isolated renderer
         run: |
           npm ci --no-audit --no-fund
-          npm ci --prefix cloud/auth-worker --omit=dev --ignore-scripts --no-audit --no-fund
+          npm ci --prefix cloud/auth-worker --legacy-peer-deps --omit=dev --ignore-scripts --no-audit --no-fund
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg
           ./node_modules/.bin/remotion browser ensure
