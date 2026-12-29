@@ -1,3 +1,10 @@
+import {
+  channelAdvice,
+  readScenarioPolicy,
+  readEvidence,
+  readWeeks,
+} from "./scenario.mjs";
+import { control } from "./platform-adaptation.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { readJson, atomicJson } from "../publication-control.mjs";
@@ -11,6 +18,7 @@ import {
   evidence,
   featureReport,
   nextDraft,
+  fixedWindowAdvice,
   trialResult,
 } from "./learning.mjs";
 
@@ -22,8 +30,34 @@ import { shopEvidence } from "./shop-results.mjs";
 import { reviewBrief, sourceFor } from "./authoring.mjs";
 import { optionalJson } from "../publication-control.mjs";
 
-export function editorialPlan(root, now = new Date()) {
+export function editorialPlan(root, now = new Date(), channels) {
   const read = (name) => readJson(path.join(root, "content", name + ".json"));
+  const tests = read("experiments")
+    .experiments.filter((e) => e.studio)
+    .map((e) => ({
+      ...e.studio,
+      type: e.contentType,
+      registeredAt: e.registeredAt,
+      variable: e.variable === "opening-structure" ? "hook" : e.variable,
+      assignments: e.assignments,
+    }));
+  const scenario = readScenarioPolicy(root);
+  channels ??= channelAdvice(
+    readEvidence(root, { asOf: now }).scripts,
+    scenario,
+    readWeeks(root, scenario),
+    now.toISOString().slice(0, 10),
+  );
+  const goals = read("creative-formats");
+  const prior = (route, type, language, opening) =>
+    tests.filter(
+      (t) =>
+        t.type === type &&
+        t.language === language &&
+        t.platform === route.platform &&
+        t.accountId === route.accountId &&
+        t.idea === digest(opening),
+    );
   const profiles = read("languages").languages;
   const { records } = read("feedback/publications");
   const { posts } = analyzeObservations(
@@ -63,7 +97,12 @@ export function editorialPlan(root, now = new Date()) {
       locales: cfg.pacing.languages,
       packSize: 24,
     });
-    if (!batch.ok) throw Error("SHOP pack held");
+    if (!batch.ok)
+      throw Error(
+        batch.errors?.includes("no-fresh-published-eligible-offer")
+          ? "no-fresh-published-eligible-offer"
+          : "SHOP pack held",
+      );
     const openings = read("shop/notebook-openings");
     for (const item of batch.pack.items) {
       for (const [platform, channel] of Object.entries(cfg.pacing.channels)) {
@@ -76,13 +115,17 @@ export function editorialPlan(root, now = new Date()) {
         )
           continue;
         const topic = batch.pack.productId + "-" + item.formatId;
+        const language = item.locale;
+        const local = readJson(
+          path.join(root, profiles[language].contentRoot, "hook-lab.json"),
+        ).policy;
         const route = {
           platform,
           accountId: channel.verifiedAccountId,
           topic,
-          window: "lifetime",
+          window: local.primaryDecisionWindow,
+          primary: item.primaryMetric,
         };
-        const language = item.locale;
         const source =
           rows
             .filter(
@@ -103,18 +146,35 @@ export function editorialPlan(root, now = new Date()) {
         )
           ? openings[language]?.[item.formatId]
           : null;
+        const readouts = alternate
+          ? prior(route, "shop", language, alternate).map((t) =>
+              trialResult(rows, t, local),
+            )
+          : [];
+        const adaptation = readouts.length
+          ? control("previous-trial-review")
+          : fixedWindowAdvice(
+              rows,
+              { ...route, language, type: "shop", direction: "shop" },
+              local,
+              scenario,
+            );
         const tryAction =
-          source?.metrics.skipRatePercent > 50 &&
+          adaptation.action === "propose-trial" &&
+          adaptation.variable === "opening" &&
           Boolean(alternate) &&
           first !== alternate &&
           rest.length > 0;
         shopDrafts.push({
           direction: "shop",
+          type: "shop",
           language,
           route,
           source,
           topic,
           formatId: item.formatId,
+          adaptation,
+          readouts,
           openingCandidate: alternate ?? null,
           stages: cfg.formats.formats.find((f) => f.id === item.formatId)
             ?.stageRecipe,
@@ -133,7 +193,7 @@ export function editorialPlan(root, now = new Date()) {
           productionAuthorized: false,
           trial: {
             primary: item.primaryMetric,
-            variable: "opening",
+            variable: adaptation.variable,
             decision: "no-automatic-winner",
           },
         });
@@ -144,15 +204,6 @@ export function editorialPlan(root, now = new Date()) {
   }
   const briefs = read("studio/briefs"),
     dest = read("publication-destinations").videoDestinations;
-  const tests = read("experiments")
-    .experiments.filter((e) => e.studio)
-    .map((e) => ({
-      ...e.studio,
-      type: e.contentType,
-      registeredAt: e.registeredAt,
-      variable: e.variable === "opening-structure" ? "hook" : e.variable,
-      assignments: e.assignments,
-    }));
   const calendar = read("calendar");
   const today = new Intl.DateTimeFormat("en-CA", {
     timeZone: calendar.timezone,
@@ -187,18 +238,26 @@ export function editorialPlan(root, now = new Date()) {
         platform,
         accountId: target.verifiedAccountId,
         topic: b.reference,
-        window: "lifetime",
+        window: local.primaryDecisionWindow,
+        primary: (b.type === "expert"
+          ? goals.expertPolicy
+          : goals.contentGoals.byContentType[b.type]
+        ).primaryMetric,
       };
-      const past = tests.filter(
-        (t) =>
-          t.type === b.type &&
-          t.language === b.language &&
-          t.platform === platform &&
-          t.accountId === route.accountId &&
-          t.idea === digest(b.opening),
-      );
+      const past = prior(route, b.type, b.language, b.opening);
       const readouts = past.map((t) => trialResult(rows, t, local));
-      const draft = nextDraft(b, rows, route, local);
+      const channel = channels.find(
+        (c) =>
+          c.language === b.language &&
+          c.platform === platform &&
+          c.accountId === route.accountId,
+      );
+      const advice = past.length
+        ? control("previous-trial-review")
+        : b.type === "lesson"
+          ? (channel?.adaptations?.lesson ?? control("no-channel-evidence"))
+          : undefined;
+      const draft = nextDraft(b, rows, route, local, advice);
       if (readouts.length) {
         draft.status = "previous-trial-review";
         draft.script = [b.control, b.body, b.close];
@@ -206,6 +265,7 @@ export function editorialPlan(root, now = new Date()) {
       }
       proposals.push({
         ...draft,
+        type: b.type,
         route,
         readouts,
         voice: voice.status,
@@ -214,6 +274,7 @@ export function editorialPlan(root, now = new Date()) {
         author,
         calendarSlot: author.slot,
         idea: digest(b.opening),
+        openingCandidate: b.opening,
         productionAuthorized: false,
       });
     }

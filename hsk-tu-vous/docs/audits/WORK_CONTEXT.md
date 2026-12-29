@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-030 — Platform-specific script decisions (2026-12-29)
+
+- Symptom: One high lifetime skip reading changed an Expert or SHOP opening and one account could veto a shared weekly exploration.
+- Cause: Editorial planning and the MCP candidate lacked a shared paired-script decision.
+- Remedy: Use the [studio decision process](../../content/studio/README.md#scripts-that-learn-owner-2026-12-29). Bind the selected draft to the account and both script hashes. Preserve independent weekly exploration and prior trial review.
+- Evidence: Eight synthetic lane and language combinations, a stale Worker snapshot, isolated accounts and mixed outcomes are covered by platform-adaptation and platform-trial tests. The archive yielded 22 unchanged editorial proposals. SHOP lacked an eligible published offer.
+- Prevention: Read optional scenario policy only while planning. Run native owner-control and weekly Expert tests with their partial private snapshots and check the selected script, not just the presence of an alternate.
+- Status: Draft decisions only. Scheduled observations, SHOP eligibility and real follow-up experiments remain open under 4.6, 4.7 and 4.5.
+
 ### EXP-029 — Studio acceptance coverage (2026-12-29)
 
 - Symptom: Render and public research receipts could be mistaken for unattended marketing and complete attribution.

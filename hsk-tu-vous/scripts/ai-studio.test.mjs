@@ -119,7 +119,9 @@ const row = {
 };
 test("independent editorial drafts isolate topic, route, language, type and evaluation window", () => {
   const change = nextDraft(brief, [row], route, policy);
-  assert.equal(change.changed, true);
+  assert.equal(change.changed, false);
+  assert.equal(change.script[0], brief.control);
+  assert.equal(change.adaptation.action, "keep-control");
   assert.equal(change.approval, null);
   assert.equal(change.calendarChanged, false);
   for (const mismatch of [

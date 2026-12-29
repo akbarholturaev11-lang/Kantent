@@ -170,6 +170,11 @@ export function scriptResults({
     if (r && byKey.has(key)) {
       const post = byKey.get(key);
       post.contentId = r.content.id;
+      post.type = r.content.type;
+      post.verified =
+        !validatePublicationMapping(r).length &&
+        r.destinationValid !== false &&
+        r.linkReadback?.active !== false;
       post.family = policy.types.includes(r.content.type)
         ? "lesson"
         : r.content.type;
@@ -222,7 +227,20 @@ export function scriptResults({
     row.platforms[r.platform] = score;
     // Separate posts by account even on the same platform. Count one script
     // once in any one comparison, keeping its first published instance.
+    // Keep the historic descriptive scores intact. For paired decisions
+    // require mapped peers of this exact type and a declared goal.
+    const pool = posts.filter(
+      (p) => p.verified && p.type === type && p.language === language,
+    );
+    const rank = (metric) =>
+      metric ? standing(post, metric, pool, policy.neighbours) : null;
     const route = {
+      goal: rank(goals[type]?.primaryMetric),
+      start: rank("skipRatePercent"),
+      watch: rank("averageWatchRatio"),
+      eligible:
+        post.verified &&
+        post.metrics.views >= policy.neighbours.minimumMedianViews,
       platform: r.platform,
       accountId: r.accountId,
       publishedAt: post.publishedAt,

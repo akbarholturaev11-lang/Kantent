@@ -1,3 +1,6 @@
+import { standing } from "./results.mjs";
+import { control, platformAdvice } from "./platform-adaptation.mjs";
+import { read } from "./base.mjs";
 import {
   normalizeUsername,
   validatePublicationMapping,
@@ -8,6 +11,7 @@ export const directionOf = (type) =>
   type === "expert" ? "professional" : type === "shop" ? "shop" : "hsk-ai";
 const metricNames = [
   "views",
+  "reach",
   "averageWatchRatio",
   "skipRatePercent",
   "retentionPercent",
@@ -135,6 +139,9 @@ export function evidence(
       postId: p.postId,
       sourceHash: p.sourceHash,
       primary: p.goalPrimaryMetric,
+      destinationValid:
+        receipt.destinationValid !== false &&
+        receipt.linkReadback?.active !== false,
       metrics,
       features: {
         topic: p.contentId,
@@ -157,37 +164,106 @@ export const scope = (r) => [
   r.accountId,
   r.window,
 ];
-export function nextDraft(brief, rows, route, policy) {
-  const candidates = rows
+// Expert and product posts use their registered fixed window. A SKU and
+// format can have several scripts, and one script can have several receipts.
+export function fixedWindowAdvice(
+  rows,
+  route,
+  policy,
+  rules = read("content/studio/scenario-policy.json"),
+) {
+  if (
+    !route.accountId ||
+    !route.primary ||
+    route.window === "lifetime" ||
+    route.window !== policy.primaryDecisionWindow
+  )
+    return control("missing-fixed-window-or-goal");
+  const posts = rows
     .filter(
       (r) =>
-        JSON.stringify(scope(r)) ===
-          JSON.stringify(scope({ ...route, ...brief })) &&
+        r.direction === route.direction &&
+        r.language === route.language &&
+        r.type === route.type &&
+        r.window === route.window &&
+        r.primary === route.primary &&
         r.features.topic === route.topic &&
-        r.metrics.skipRatePercent != null,
+        r.accountId &&
+        r.postId &&
+        r.sourceHash,
     )
-    .sort((a, b) => Date.parse(b.observedAt) - Date.parse(a.observedAt));
-  const signal = candidates[0] ?? null;
-  // An individual skip signal can justify an exploration, never a change of policy.
-  const tryScene = signal?.metrics.skipRatePercent > 50;
+    .map((r) => ({
+      key: JSON.stringify([r.platform, r.accountId, r.postId]),
+      account: JSON.stringify([r.platform, r.accountId]),
+      contentId: r.features.script || r.sourceHash,
+      publishedAt: Date.parse(r.publishedAt),
+      metrics: r.metrics,
+      platform: r.platform,
+      accountId: r.accountId,
+      eligible:
+        r.metrics.views >= policy.minimumViewsPerPost &&
+        r.destinationValid !== false,
+    }));
+  const groups = new Map();
+  const pool = posts.filter(
+    (p) => p.eligible && Number.isFinite(p.publishedAt),
+  );
+  for (const p of posts) {
+    const rank = (metric) => standing(p, metric, pool, rules.neighbours);
+    if (!groups.has(p.contentId))
+      groups.set(p.contentId, { id: p.contentId, routes: [] });
+    groups.get(p.contentId).routes.push({
+      platform: p.platform,
+      accountId: p.accountId,
+      publishedAt: p.publishedAt,
+      eligible: p.eligible,
+      goal: rank(route.primary),
+      start: rank("skipRatePercent"),
+      watch: rank("averageWatchRatio"),
+    });
+  }
+  return platformAdvice([...groups.values()], route, rules);
+}
+
+export function nextDraft(brief, rows, route, policy, advice) {
+  const signal =
+    rows
+      .filter(
+        (r) =>
+          JSON.stringify(scope(r)) ===
+            JSON.stringify(scope({ ...route, ...brief })) &&
+          r.features.topic === route.topic &&
+          r.primary === route.primary,
+      )
+      .sort((a, b) => Date.parse(b.observedAt) - Date.parse(a.observedAt))[0] ??
+    null;
+  const adaptation =
+    advice ?? fixedWindowAdvice(rows, { ...route, ...brief }, policy);
+  const tryScene =
+    adaptation.action === "propose-trial" &&
+    adaptation.variable === "opening" &&
+    !!brief.opening &&
+    brief.opening !== brief.control;
   const proposed = [
     tryScene ? brief.opening : brief.control,
     brief.body,
     brief.close,
   ];
   return {
-    status: signal ? "proposal-only" : "no-matched-evidence",
+    status:
+      signal || adaptation.matched ? "proposal-only" : "no-matched-evidence",
+    adaptation,
     direction: brief.direction,
     language: brief.language,
     source: signal,
     script: proposed,
     actions: brief.actions,
-    variable: "opening",
+    variable: adaptation.variable,
     changed: tryScene,
     original: brief.control,
     previousPublishedHook: signal?.features.hook ?? null,
     trial: {
-      primary: signal?.primary ?? null,
+      primary: route.primary ?? null,
       window: policy.primaryDecisionWindow,
       maxPerArm: policy.minimumPostsPerFormat,
       minViews: policy.minimumViewsPerPost,
@@ -202,7 +278,7 @@ export function nextDraft(brief, rows, route, policy) {
     approval: null,
     calendarChanged: false,
     decision: "no-automatic-winner",
-    revision: digest([signal, brief, policy]),
+    revision: digest([signal, brief, route, policy, adaptation]),
   };
 }
 

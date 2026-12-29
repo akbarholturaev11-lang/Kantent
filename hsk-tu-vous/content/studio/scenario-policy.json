@@ -25,6 +25,10 @@
     "minimumPoints": 15,
     "maximumChance": 0.1
   },
+  "platformAdaptation": {
+    "$comment": "Keep one localized control. Compare the latest signal.minimumVideos distinct common scripts against each account's own median rank. Require a repeated shortfall of signal.minimumPoints on the declared goal and a stable peer meeting it. Test only the diagnosed variable on that account. Shared weakness calls for shared review. Never use a pooled score or an unaged lifetime reading.",
+    "baselineRank": 0.5
+  },
   "followUp": {
     "$comment": "A lead is judged again only on videos published after it was first given to writers. If they do not beat their neighbours, the lead is dropped.",
     "minimumVideos": 3,

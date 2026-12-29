@@ -1,3 +1,4 @@
+import { platformAdvice } from "./platform-adaptation.mjs";
 // Scripts for the cartoon format: what the stage can play, what earlier videos
 // suggest, and whether a new draft can be acted before a voice is paid for.
 import fs from "node:fs";
@@ -255,16 +256,13 @@ export function planScenarioWeek({
           withIt: native.filter((x) => x.traits?.[trait] === value).length,
         })),
       );
-      const avoid = channelPlans
-        .filter((c) => c.language === language)
-        .flatMap((c) => c.less);
       const test = nextTest({
         rows: covered,
         recent: weeks
           .slice(-3)
           .map((w) => w.languages[language]?.test)
           .filter(Boolean),
-        decided: new Set(avoid.map((r) => r.trait)),
+        decided: new Set(), // A single account cannot veto a shared exploration.
       });
       return [
         language,
@@ -443,13 +441,16 @@ export function scenarioBrief({
     goal: formats.contentGoals.byContentType[type]?.summary ?? null,
     family: family ? { id: family.id, brief: family.brief } : null,
     shape: formats.storytellingPolicy.characterDrama?.beats ?? null,
-    channels: available.map(({ platform, accountId, videos, more, less }) => ({
-      platform,
-      accountId,
-      videos,
-      keep: more.map(said),
-      avoid: less.map(said),
-    })),
+    channels: available.map(
+      ({ platform, accountId, videos, more, less, adaptations }) => ({
+        adaptation: adaptations?.[type] ?? null,
+        platform,
+        accountId,
+        videos,
+        keep: more.map(said),
+        avoid: less.map(said),
+      }),
+    ),
     guidance: week ? "written " + week.weekStart : "not written yet",
     keep: (plan?.more ?? []).map(said),
     avoid: (plan?.less ?? []).map(said),
@@ -705,6 +706,18 @@ export function channelAdvice(
     return {
       ...route,
       videos: own.length,
+      adaptations: Object.fromEntries(
+        policy.types.map((type) => [
+          type,
+          platformAdvice(
+            scripts.filter(
+              (s) => s.language === route.language && s.type === type,
+            ),
+            route,
+            policy,
+          ),
+        ]),
+      ),
       ...advice(measured, rested),
       followUp: checks,
       cartoon: lookResult(own, route.language),

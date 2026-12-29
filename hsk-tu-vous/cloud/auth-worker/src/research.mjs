@@ -107,15 +107,25 @@ export function registerResearch(mcp, env, read, write) {
   );
   tool(
     "studio.trial",
-    "Read one independent opening trial for an active locale, with no publication rights.",
+    "Read the selected local script and scoped trial decision. No publication rights.",
     z.strictObject({
       lane: z.enum(["hsk-ai", "shop", "professional"]),
       language: z.enum(["ru", "uz", "tg"]),
       platform: z.string().max(32),
       accountId: z.string().max(100).optional(),
     }),
-    async (args) =>
-      prepareDraft(args, await market(bucket), (await plans(bucket))?.channels),
+    async (args) => {
+      const data = await plans(bucket);
+      const age = Date.now() - Date.parse(data?.asOf);
+      const fresh = age >= -60000 && age <= 7 * 86400000;
+      return prepareDraft(
+        args,
+        await market(bucket),
+        fresh ? data.channels : [],
+        fresh ? data.decisions : [],
+        fresh ? data.holds : {},
+      );
+    },
   );
   tool(
     "studio.renders",

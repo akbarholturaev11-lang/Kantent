@@ -1,3 +1,5 @@
+import { editorialPlan } from "./editorial.mjs";
+import { draftKey, prepareDraft } from "./research-brief.mjs";
 // The collector can run without cloud credentials. Send only aggregate
 // recommendations, never individual post IDs, URLs, keys, or user data.
 import { readFileSync, existsSync } from "node:fs";
@@ -12,16 +14,54 @@ import {
 export function summary(root, asOf = new Date()) {
   const policy = readScenarioPolicy(root),
     data = readEvidence(root, { asOf });
+  const channels = channelAdvice(
+    data.scripts,
+    policy,
+    readWeeks(root, policy),
+    asOf.toISOString().slice(0, 10),
+  );
+  const plan = editorialPlan(root, asOf, channels);
+  const decisions = [];
+  for (const p of plan.proposals) {
+    if (p.direction === "shop" && p.formatId !== "F07") continue;
+    const route = {
+      lane: p.direction,
+      language: p.language,
+      platform: p.route.platform,
+      accountId: p.route.accountId,
+    };
+    const template = prepareDraft(route, null);
+    const tail = p.script.slice(1);
+    const original = draftKey([p.original, ...tail]);
+    const candidate = draftKey([p.openingCandidate, ...tail]);
+    if (
+      original !== draftKey(template.control) ||
+      candidate !== draftKey(template.candidate)
+    )
+      continue;
+    decisions.push({
+      ...route,
+      control: original,
+      candidate,
+      adaptation: p.adaptation,
+    });
+  }
+  const shopHold = plan.holds.find((h) => h.direction === "shop");
+  const holds = shopHold
+    ? {
+        shop:
+          shopHold.reason === "no-fresh-published-eligible-offer"
+            ? shopHold.reason
+            : "verify-shop-catalog",
+      }
+    : {};
   return {
+    holds,
     asOf: asOf.toISOString(),
     posts: data.posts,
     scripts: data.scripts.length,
-    channels: channelAdvice(
-      data.scripts,
-      policy,
-      readWeeks(root, policy),
-      asOf.toISOString().slice(0, 10),
-    ),
+    channels,
+    decisions,
   };
 }
 export async function syncLearning(root, env = process.env) {

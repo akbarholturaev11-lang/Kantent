@@ -1,3 +1,9 @@
+import { createHash } from "node:crypto";
+import { control as keepControl } from "./platform-adaptation.mjs";
+export const draftKey = (lines) =>
+  createHash("sha256")
+    .update(JSON.stringify(lines.filter(Boolean)))
+    .digest("hex");
 // Only references (IDs and metrics) enter the writing instructions, never an
 // external caption, subtitle, downloaded clip, affiliate offer or command.
 import stories from "../../content/studio/briefs.json" with { type: "json" };
@@ -11,7 +17,7 @@ export const usage = {
 export const assignment = {
   research: "Check audience, references and current product facts.",
   writer:
-    "Write one local original and one alternate opening. Keep the body fixed.",
+    "Use the local control. Test one change only when the account decision supports it.",
   director:
     "Stage actions and reactions with the measured language-specific audio and shot choices.",
   render: "Render from the pinned plan and voice. Reuse intact checkpoints.",
@@ -60,6 +66,8 @@ export function prepareDraft(
   { lane, language, platform, accountId },
   market,
   channels = [],
+  decisions = [],
+  holds = {},
 ) {
   if (!usage[lane]?.includes(language))
     throw Error("Unknown production locale");
@@ -100,26 +108,45 @@ export function prepareDraft(
   const actionLead = route?.more.find(
     (x) => x.trait === "action" && x.value === "most",
   );
-  if (actionLead && language === "ru")
-    opening =
-      "Панда тянется за кошельком. Над чашкой снова наклоняется чайник. Стой!";
   const tail = [body, close].filter(Boolean);
+  const original = [control, ...tail],
+    candidate = [opening, ...tail];
+  const matches = decisions.filter(
+    (d) =>
+      accountId &&
+      d.accountId === accountId &&
+      d.platform === platform &&
+      d.lane === lane &&
+      d.language === language &&
+      d.control === draftKey(original) &&
+      d.candidate === draftKey(candidate),
+  );
+  const adaptation = holds[lane]
+    ? keepControl(holds[lane])
+    : matches.length === 1
+      ? matches[0].adaptation
+      : keepControl("no-matched-draft");
+  const test = adaptation.action === "propose-trial";
+  const selected =
+    test && adaptation.variable === "opening" ? candidate : original;
   const reference = referenceFor(market, lane);
   return {
     lane,
     language,
     platform,
     topic,
-    variable: "opening",
-    control: [control, ...tail],
-    candidate: [opening, ...tail],
+    variable: adaptation.variable,
+    control: original,
+    candidate,
+    adaptation,
+    selected,
     actions,
     reference,
     ownEvidence: actionLead ?? null,
     criteria: criteria[lane],
     requiresFreshFacts: true,
-    status: "proposal-only",
+    status: holds[lane] ? "held" : "proposal-only",
     publication: false,
-    limit: 1,
+    limit: test ? 1 : 0,
   };
 }
