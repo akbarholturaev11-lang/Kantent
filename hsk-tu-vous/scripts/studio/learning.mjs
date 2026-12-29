@@ -202,7 +202,8 @@ export function fixedWindowAdvice(
       accountId: r.accountId,
       eligible:
         r.metrics.views >= policy.minimumViewsPerPost &&
-        r.destinationValid !== false,
+        r.destinationValid !== false &&
+        !r.incomplete,
     }));
   const groups = new Map();
   const pool = posts.filter(
@@ -320,6 +321,7 @@ export function trialResult(rows, test, policy) {
         r.accountId === test.accountId,
     );
     if (matches.length !== 1) return hold("missing-or-duplicate-window");
+    if (matches[0].incomplete) return hold("incomplete-collection");
     const [r] = matches;
     if (
       !(Date.parse(r.publishedAt) > Date.parse(test.registeredAt)) ||

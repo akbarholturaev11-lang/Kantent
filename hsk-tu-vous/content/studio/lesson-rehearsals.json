@@ -1,0 +1,14 @@
+{
+  "ru": {
+    "line": "«服务员，买单！» Официант ставит чайник обратно на поднос. Почему он сразу понял Панду?",
+    "practice": "Официант снова доливает чай. Панда пробует окликнуть его. 服务员！ Официант оборачивается, но чайник всё ещё в руке. Панда добавляет 买单！ Теперь вместо чая на столе счёт. Попробуй без паузы. 服务员，买单！"
+  },
+  "tg": {
+    "line": "«服务员！» Пешхизмат баргашт. Акнун чӣ гӯем, ки ба ҷойи чой ҳисоб биёрад?",
+    "practice": "Панда дари қаҳвахонаро нишон медиҳад. Пешхизмат дарро мекушояд. Панда механдад ва ба рӯйи миз ишора мекунад. 买单！ Ин дафъа пешхизмат ҳисобро меорад. Аз дур ӯро садо кунеду ҳисобро пурсед. 服务员，买单！"
+  },
+  "uz": {
+    "line": "«服务员！» Ofitsiant o‘girildi. Ikkita hamyon ochiq, lekin hali hisobni hech kim so‘ramadi.",
+    "practice": "Panda kartasini uzatdi. Do‘sti hamyonini oldi. Ofitsiant esa yonlaridan o‘tib ketdi. Uni chaqirib, hisobni so‘rang. 服务员，买单！ Ofitsiant qaytib, hisobni ikkala do‘stning o‘rtasiga qo‘ydi."
+  }
+}

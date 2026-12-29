@@ -1,3 +1,4 @@
+import { latestCoverage, incompleteAccounts } from "./coverage.mjs";
 import { platformAdvice } from "./platform-adaptation.mjs";
 // Scripts for the cartoon format: what the stage can play, what earlier videos
 // suggest, and whether a new draft can be acted before a voice is paid for.
@@ -78,7 +79,7 @@ function stagedOf(source, language, policy) {
 export function readEvidence(root = here, { asOf = new Date() } = {}) {
   const policy = readScenarioPolicy(root);
   const lexicon = json(root, "content/studio/action-lexicon.json");
-  return scriptResults({
+  const data = scriptResults({
     observations: loadObservations(
       path.join(root, "content/feedback/observations"),
     ),
@@ -92,6 +93,11 @@ export function readEvidence(root = here, { asOf = new Date() } = {}) {
       .byContentType,
     asOf,
   });
+  const incomplete = incompleteAccounts(latestCoverage(root, asOf), asOf);
+  for (const s of data.scripts)
+    for (const r of s.routes)
+      if (incomplete.has(r.accountId)) r.eligible = false;
+  return data;
 }
 export const whatWasMissed = (root = here, now = new Date()) =>
   missedPosts({

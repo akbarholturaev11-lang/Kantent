@@ -1,3 +1,4 @@
+import { latestCoverage, incompleteAccounts } from "./coverage.mjs";
 import {
   channelAdvice,
   readScenarioPolicy,
@@ -67,6 +68,9 @@ export function editorialPlan(root, now = new Date(), channels) {
   );
   const products = ["hsk-ai", "shop"].map((p) => productResult(root, p, now));
   const rows = evidence(posts, records, products);
+  const incomplete = incompleteAccounts(latestCoverage(root, now), now);
+  for (const row of rows)
+    if (incomplete.has(row.accountId)) row.incomplete = true;
   const holds = [];
   const shopDrafts = [];
   try {

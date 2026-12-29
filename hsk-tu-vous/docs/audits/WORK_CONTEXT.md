@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-031 — Scheduled owned account evidence (2026-12-30)
+
+- Symptom: The server refreshed market feeds but account learning needed a Mac and several published posts still appeared scheduled.
+- Cause: The previous collector covered daily history only. Provider samples also require explicit post IDs.
+- Remedy: Use [the feedback workflow](../../content/feedback/AGENT_PLAYBOOK.md#server-measurements). Review scoped decisions and the next unvoiced rehearsal in studio.insights.
+- Evidence: The disposable GitHub run 52560337296 reconciled 32 statuses and collected 121 measurements. Archived December 10 and 29 inputs changed the proposed Russian opening for the same planned week before freezing.
+- Prevention: Preserve exact provider timestamps, missing metrics, account scope and immutable approval fields. Keep the retained rehearsal distinct from a live outcome.
+- Status: RU and TG Facebook need reconnection. SHOP has no published pilot in the checked connection. Fixed-age business attribution remains open.
+
 ### EXP-030 — Platform-specific script decisions (2026-12-29)
 
 - Symptom: One high lifetime skip reading changed an Expert or SHOP opening and one account could veto a shared weekly exploration.

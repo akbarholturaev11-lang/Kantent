@@ -49,6 +49,25 @@ export function trustedQueue(p, pin) {
   );
 }
 
+// The reporting job receives a short-lived token for aggregate updates only.
+// It cannot request review inputs, media or the broader transfer credential.
+export function trustedLearning(p) {
+  const repository = "akbarholturaev11-lang/Kantent";
+  const ref = "refs/heads/main";
+  const workflow = repository + "/.github/workflows/studio-feedback.yml@" + ref;
+  return (
+    p.repository_id === "1409076378" &&
+    p.repository === repository &&
+    p.ref === ref &&
+    p.workflow_ref === workflow &&
+    p.workflow_sha === p.sha &&
+    /^[a-f0-9]{40}$/.test(p.sha) &&
+    (!p.job_workflow_ref || p.job_workflow_ref === workflow) &&
+    ["schedule", "workflow_dispatch"].includes(p.event_name) &&
+    p.runner_environment === "github-hosted"
+  );
+}
+
 export async function pendingReviews(bucket, prefix, now = new Date()) {
   const slots = [];
   let completed = 0;
@@ -106,17 +125,20 @@ export async function renderStore(request, env) {
   const owner = (await sha(auth)) === env.STUDIO_TRANSFER_HASH;
   let runnerSha;
   if (!owner) {
-    if (learning) return deny();
     try {
       const { payload } = await jwtVerify(auth, keyset, {
         issuer,
-        audience: "kantent-private-review",
+        audience: learning ? "kantent-feedback" : "kantent-private-review",
         algorithms: ["RS256"],
         maxTokenAge: "6m",
       });
       if (
-        !trustedQueue(payload, env.STUDIO_QUEUE_SHA) &&
-        (pending || feeds || !trustedWorkflow(payload, env.STUDIO_ACTION_SHA))
+        learning
+          ? !trustedLearning(payload)
+          : !trustedQueue(payload, env.STUDIO_QUEUE_SHA) &&
+            (pending ||
+              feeds ||
+              !trustedWorkflow(payload, env.STUDIO_ACTION_SHA))
       )
         return deny();
       runnerSha = payload.sha;

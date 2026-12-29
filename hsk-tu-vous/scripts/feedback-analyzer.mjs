@@ -147,7 +147,7 @@ export function analyzeObservations(observations,policy={}, {asOf = new Date()} 
   let observationsAfterAsOf=0;
   for(const o of observations){
     const errors=validateObservation(o); if(errors.length) throw Error(errors.join('; '));
-    if(Date.parse(o.observedAt)>asOfDate.valueOf()) {observationsAfterAsOf++;continue;}
+    if(Date.parse(o.observedAt)>asOfDate.valueOf()||Date.parse(o.collectedAt)>asOfDate.valueOf()) {observationsAfterAsOf++;continue;}
     const key=[o.platform,o.accountUsername,o.platformPostId,o.window].join('/');
     if(!latest.has(key)||latest.get(key).observedAt<o.observedAt) latest.set(key,o);
   }

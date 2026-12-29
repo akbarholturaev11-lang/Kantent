@@ -1,9 +1,11 @@
+import { latestCoverage } from "./coverage.mjs";
 import { editorialPlan } from "./editorial.mjs";
 import { draftKey, prepareDraft } from "./research-brief.mjs";
 // The collector can run without cloud credentials. Send only aggregate
 // recommendations, never individual post IDs, URLs, keys, or user data.
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
+import { writingPlan } from "./writing-plan.mjs";
 import { channels } from "./market.mjs";
 import {
   channelAdvice,
@@ -55,7 +57,10 @@ export function summary(root, asOf = new Date()) {
             : "verify-shop-catalog",
       }
     : {};
+  const coverage = latestCoverage(root, asOf);
   return {
+    coverage,
+    writing: writingPlan(root, asOf, data, policy),
     holds,
     asOf: asOf.toISOString(),
     posts: data.posts,
@@ -70,7 +75,9 @@ export async function syncLearning(root, env = process.env) {
     env.KANTENT_STUDIO_TRANSFER_KEY ??
     (existsSync(local) ? readFileSync(local, "utf8").trim() : null);
   if (!secret) return { synced: false, reason: "local-only" };
-  const data = summary(root);
+  return sendLearning(summary(root), secret, true);
+}
+export async function sendLearning(data, secret, market = false) {
   const res = await fetch(
     "https://kantent-cloud.hsk-ai-shop.workers.dev/internal/studio/learning",
     {
@@ -85,6 +92,7 @@ export async function syncLearning(root, env = process.env) {
     },
   );
   if (!res.ok) return { synced: false, status: res.status };
+  if (!market) return { synced: true, channels: data.channels.length };
   const publicFeeds = await syncMarket(secret).catch(() => ({
     status: "unavailable",
   }));

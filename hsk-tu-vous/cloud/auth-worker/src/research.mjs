@@ -102,6 +102,8 @@ export function registerResearch(mcp, env, read, write) {
         assignment,
         learnedAt: learning?.asOf ?? null,
         channels: learning?.channels ?? [],
+        coverage: learning?.coverage ?? null,
+        writing: learning?.writing ?? null,
       };
     },
   );

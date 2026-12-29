@@ -86,3 +86,25 @@ test("no public access to queue, market or learning", async () => {
     assert.equal(response.status, 403);
   }
 });
+
+import { trustedLearning } from "../src/render-store.mjs";
+test("feedback issuer accepts only this main workflow and no private runner", () => {
+  const repository = "akbarholturaev11-lang/Kantent",
+    ref = "refs/heads/main",
+    sha = "1".repeat(40);
+  const claim = {
+    repository,
+    ref,
+    repository_id: "1409076378",
+    workflow_ref: repository + "/.github/workflows/studio-feedback.yml@" + ref,
+    sha,
+    workflow_sha: sha,
+    runner_environment: "github-hosted",
+    event_name: "schedule",
+  };
+  assert.ok(trustedLearning(claim));
+  assert.ok(trustedLearning({ ...claim, event_name: "workflow_dispatch" }));
+  for (const key of [...Object.keys(claim), "job_workflow_ref"])
+    assert.equal(trustedLearning({ ...claim, [key]: "other" }), false);
+  assert.equal(trustedQueue(claim, sha), false);
+});
