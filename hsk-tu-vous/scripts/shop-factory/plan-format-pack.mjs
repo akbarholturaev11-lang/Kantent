@@ -984,6 +984,70 @@ function buildLocalizedFormatCopy(formatId, isTj, f, kw) {
     },
   };
 
+  if (isTj && formatId === "F01") {
+    const cues = ["Дар дафтари", "Ӯ як", "Акнун", "Агар тафсилот"];
+    const headlines = [
+      "Ду сатр ба ҳам расид",
+      "Як катак холӣ",
+      "Ҷой барои ислоҳ",
+      "Дар шарҳ " + kw + " нависед",
+    ];
+    templates[formatId].beats.forEach((beat, i) => {
+      beat.cue = cues[i];
+      beat.headline = headlines[i];
+    });
+    templates[formatId].beats[1].stage = {
+      type: "shop-compare",
+      badTitle: "Бе фосила",
+      badSub: "Ду сатр ба ҳам расид",
+      goodTitle: "Як катак холӣ",
+      goodSub: "Ҷой барои ислоҳ",
+    };
+  }
+  if (isTj && formatId === "F19") {
+    templates[formatId].beats = [
+      {
+        cue: "Панда хост",
+        headline: "Саҳифаро накан!",
+        stage: {
+          type: "shop-story",
+          castId: "panda",
+          castMood: "confused",
+          bubble: "Хато кардам…",
+          showProduct: false,
+        },
+      },
+      {
+        cue: "Устод гуфт",
+        headline: "Саҳифаро нигоҳ дор",
+        stage: { type: "shop-hero", pill: packLabel },
+      },
+      {
+        cue: "Панда дар",
+        headline: "Ҳамон сатрро аз нав навис",
+        stage: {
+          type: "shop-macro",
+          focusX: 65,
+          focusY: 65,
+          zoom: 1.5,
+          callout: gridSpec,
+        },
+      },
+      {
+        cue: "Шумо чӣ",
+        headline: "Чӣ фарқро мебинед?",
+        stage: {
+          type: "shop-compare",
+          badTitle: "Кӯшиши аввал",
+          badSub: "Сатри пештара",
+          goodTitle: "Кӯшиши дуюм",
+          goodSub: "Сатри нав",
+        },
+      },
+      templates[formatId].beats.at(-1),
+    ];
+    templates[formatId].beats.at(-1).cue = "Агар тафсилот";
+  }
   if (templates[formatId]) return templates[formatId];
 
   // Deterministic unique copy for Extended-24 formats (F05, F06, F10..F12, F16..F18, F21..F24)

@@ -287,3 +287,86 @@ test("validateS1204gVideo enforces 5-120s, <=20MB, faststart, and recognized lea
   );
   assert.equal(badProd.ok, false);
 });
+
+test("Tajik pilots use the recorded words and reject another script, voice or audio", async () => {
+  const { validatePuckTake } = await import("../studio/source.mjs");
+  const { timeShopScenes } = await import("./render-shop-pilot.mjs");
+  const { pack } = planShopProductPack({
+    productPayload: LIVE_PRODUCT_FIXTURE,
+    mediaPayload: LIVE_MEDIA_FIXTURE,
+    productImagePublicPath: "shop-pilot/erichkrause-notebooks.webp",
+    packSize: 12,
+    locales: ["ru", "tg"],
+  });
+  for (const id of ["F01", "F07", "F19"]) {
+    const item = pack.items.find((i) => i.locale === "tg" && i.formatId === id);
+    // Synthetic timing fixture only. No provider, recording or exported media.
+    const words = item.narration.split(/\s+/u).map((text, i) => ({
+      text,
+      start: i / 4,
+      end: i / 4 + 0.22,
+      source: "whisper-dtw-tg",
+    }));
+    const audio = "a".repeat(64),
+      duration = words.length * 250;
+    const proof = {
+      words,
+      voiceName: "Puck",
+      ttsModel: "gemini-3.8-flash-tts",
+      sttCostUsd: 0,
+      sttProvider: "whisper-local-dtw",
+      anchoredRatio: 1,
+      anchoredCount: words.length,
+      totalWords: words.length,
+      audioSha256: audio,
+    };
+    const take = validatePuckTake(item, proof, audio, duration);
+    const { liveEvents, durationInFrames } = timeShopScenes(
+      item.liveEvents,
+      take,
+    );
+    const events = liveEvents.scenes[0].events;
+    assert.equal(liveEvents.audioSha256, audio);
+    assert.equal(events.at(-1).to, durationInFrames);
+    assert.equal(
+      events
+        .flatMap((e) => e.caption)
+        .map((w) => w.text)
+        .join(" "),
+      item.narration,
+    );
+    assert.equal(item.liveEvents.audioSha256, null);
+    for (const [i, e] of events.entries()) {
+      assert.equal(e.caption[0].frame, e.from);
+      if (i) assert.equal(events[i - 1].to, e.from);
+    }
+    assert.throws(
+      () =>
+        validatePuckTake(
+          { ...item, narration: "Дигар матн" },
+          proof,
+          audio,
+          duration,
+        ),
+      /transcript/,
+    );
+    for (const change of [
+      { voiceName: "another" },
+      { anchoredCount: 0 },
+      { audioSha256: "f".repeat(64) },
+      { sttCostUsd: 1 },
+    ]) {
+      assert.throws(() =>
+        validatePuckTake(item, { ...proof, ...change }, audio, duration),
+      );
+    }
+  }
+});
+
+test("a published product with a withdrawn offer cannot enter the next SHOP plan", () => {
+  const productPayload = structuredClone(LIVE_PRODUCT_FIXTURE);
+  productPayload.product.skus[0].offers[0].status = "UNPUBLISHED";
+  const result = validateProductEligibility(productPayload, LIVE_MEDIA_FIXTURE);
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.includes("no-fresh-published-eligible-offer"));
+});

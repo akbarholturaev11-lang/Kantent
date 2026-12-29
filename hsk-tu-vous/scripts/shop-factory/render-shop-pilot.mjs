@@ -1,6 +1,6 @@
 /** Private SHOP cuts. Do not infer speech timing, change voice, or reuse approved output paths. */
-import { shopItem, check, hash } from "../studio/source.mjs";
-import { prepare } from "../studio/director.mjs";
+import { shopItem, shopTake, check, hash } from "../studio/source.mjs";
+import { prepare, locate } from "../studio/director.mjs";
 import { render } from "../studio/renderer.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -45,6 +45,46 @@ function probeVideo(mp4Path) {
   };
 }
 
+export function timeShopScenes(plan, take) {
+  const liveEvents = structuredClone(plan);
+  check(
+    liveEvents.fps === FPS && liveEvents.scenes.length === 1,
+    "invalid SHOP timeline",
+  );
+  const events = liveEvents.scenes[0].events;
+  const durationInFrames = Math.ceil((take.audioDurationMs * FPS) / 1000);
+  const frame = (ms) => Math.round((ms * FPS) / 1000);
+  const starts = events.map((e) => frame(locate(take.words, e.cue)));
+  check(starts[0] === frame(take.words[0].startMs), "SHOP opening mismatch");
+  starts[0] = 0;
+  const words = take.words.map((w) => ({
+    text: w.text,
+    frame: frame(w.startMs),
+  }));
+  liveEvents.audioSha256 = take.audioSha256;
+  for (const [i, ev] of events.entries()) {
+    const from = starts[i],
+      to = starts[i + 1] ?? durationInFrames;
+    check(
+      to > from && ((to - from) * 1000) / FPS <= 3600,
+      "review SHOP scene at " + ev.cue,
+    );
+    ev.headline = ev.headline.map((w) => ({
+      ...w,
+      frame: Math.min(to - 1, from + w.frame - ev.from),
+    }));
+    ev.from = from;
+    ev.to = to;
+    ev.caption = words.filter((w) => w.frame >= from && w.frame < to);
+    check(ev.caption.length, "empty SHOP scene");
+  }
+  check(
+    events.flatMap((ev) => ev.caption).length === words.length,
+    "SHOP caption coverage",
+  );
+  return { liveEvents, durationInFrames, timing: "measured" };
+}
+
 export async function renderShopPilotBatch({
   productPayload,
   mediaPayload,
@@ -73,6 +113,7 @@ export async function renderShopPilotBatch({
     productPayload,
     mediaPayload,
     productImagePublicPath,
+    packSize,
     fetchedAt,
   };
   const results = [];
@@ -88,17 +129,35 @@ export async function renderShopPilotBatch({
     try {
       const item = shopItem(snapshot, draft.formatId, draft.locale);
       check(
-        item.offerBinding.productId === draft.offerBinding.productId,
+        item.itemId === draft.itemId &&
+          item.offerBinding.productId === draft.offerBinding.productId,
         "SKU drift",
       );
-      if (item.voiceMode === "voiced") {
+      let voice;
+      if (item.voiceMode === "voiced" && item.locale === "tg") {
+        if (!item.liveEvents.scenes[0].events.every((e) => e.cue)) {
+          results.push({
+            itemId: item.itemId,
+            status: "spoken-scene-plan-required",
+          });
+          continue;
+        }
+        try {
+          voice = await shopTake(item);
+        } catch (e) {
+          if (e.code !== "ENOENT") throw e;
+          results.push({
+            itemId: item.itemId,
+            status: "awaiting-matching-puck-take",
+          });
+          continue;
+        }
+        Object.assign(item, timeShopScenes(item.liveEvents, voice));
+      } else if (item.voiceMode === "voiced") {
         if (item.locale !== "ru" || item.formatId !== "F07") {
           results.push({
             itemId: item.itemId,
-            status:
-              item.locale === "tg"
-                ? "awaiting-tj-voice-owner-approval"
-                : "spoken-scene-plan-required",
+            status: "spoken-scene-plan-required",
           });
           continue;
         }
@@ -154,7 +213,7 @@ export async function renderShopPilotBatch({
         JSON.stringify(
           {
             liveEvents,
-            voiceAudioSrc: null,
+            voiceAudioSrc: voice?.audioSrc ?? null,
             bgmSrc: null,
             durationInFrames,
             brandLabel: "SHOP",
@@ -242,6 +301,12 @@ export async function renderShopPilotBatch({
       }
 
       const probe = probeVideo(mp4Path);
+      if (voice)
+        check(
+          probe.audioCodec === "aac" &&
+            Math.abs(probe.durationSec - durationInFrames / FPS) < 0.1,
+          "SHOP audio or duration mismatch",
+        );
       const videoSha256 = shaFile(mp4Path);
       const coverSha256 = shaFile(coverPath);
 
@@ -264,6 +329,10 @@ export async function renderShopPilotBatch({
             locale: item.locale,
             creativeKey: item.creativeKey,
             voiceMode: item.voiceMode,
+            voiceMeta: voice && {
+              profile: voice.profile,
+              audioSha256: voice.audioSha256,
+            },
             bakedPriceCheck: item.qa.bakedPriceCheck,
             videoPath: path.basename(mp4Path),
             videoSha256,

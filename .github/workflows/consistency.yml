@@ -23,6 +23,8 @@ jobs:
           node-version: "22"
       - name: Install dependencies for semantic and graphic validation
         run: npm ci --no-audit --no-fund
+      - name: Verify studio research, handoff, SHOP timing and publication checks
+        run: node --test scripts/studio/*.test.mjs scripts/shop-factory/*.test.mjs
       - name: Preserve existing Expert reservations against the pull request base
         if: github.event_name == 'pull_request'
         run: |

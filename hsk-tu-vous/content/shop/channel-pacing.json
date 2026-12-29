@@ -14,6 +14,21 @@
     "shopRuleRef": "HSK-AI-SHOP PLAN.md#S12.02a",
     "requireJitRecheckBeforePublish": true
   },
+  "voiceProfiles": {
+    "tg": {
+      "status": "approved",
+      "approvedAt": "2026-12-28",
+      "approvedBy": "owner",
+      "provider": "gemini-api",
+      "ttsModel": "gemini-3.8-flash-tts",
+      "voiceName": "Puck",
+      "sttProvider": "whisper-local-dtw",
+      "sttModule": "scripts/tajik-whisper-align.mjs",
+      "sttCostUsd": 0,
+      "monthlyBudgetCapUsd": 5,
+      "auditionSample": "review/tg-voice-audition-all/01-gemini38-puck-male.mp3"
+    }
+  },
   "storage": {
     "autoPurgeAfterVerifiedPublish": false,
     "purgeGraceHours": 0,

@@ -13,7 +13,7 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 - Remedy: Use an immutable reusable job from main with narrow OIDC claims, inspect private receipt and master digests, and resume only unfinished inputs. Move the synthetic grant to a rolling Sunday.
 - Evidence: The live pending endpoint returned ten completed masters and no pending work. The queue tests cover slot replacement and mismatched master metadata.
 - Prevention: Rotate the executor pin only after review. Keep the real SQL expiry and exact publication authority checks enabled.
-- Status: Review queue only. Human approval and social delivery remain separate.
+- Status: Main queue verified. [Private review runs](../../../openspec/changes/complete-kantent-studio/cloud-delivery.md) returned the same master and 390 matching frames. SHOP takes now bind the exact pack, approved Puck profile, media hash and word anchors. Prior TG pilots need new matching sources. Human approval and social delivery remain separate.
 
 ### EXP-027 — Remote studio delivery, owner lane and script learning (2026-12-29)
 

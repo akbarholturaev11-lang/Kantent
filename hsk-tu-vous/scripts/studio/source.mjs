@@ -58,7 +58,7 @@ export function shopItem(snapshot, formatId, language, now = Date.now()) {
   const plan = planShopProductPack({
     ...snapshot,
     locales: [language],
-    packSize: 24,
+    packSize: snapshot.packSize ?? 24,
   });
   check(plan.ok, plan.stage);
   const item = plan.pack.items.find((i) => i.formatId === formatId);
@@ -66,7 +66,71 @@ export function shopItem(snapshot, formatId, language, now = Date.now()) {
   item.imageSha256 = fileHash(file);
   return item;
 }
+// Reuse only the exact SHOP pilot recording and its measured DTW sidecar.
+// A missing or superseded recording never triggers a billable Gemini request.
+export function validatePuckTake(item, proof, audioSha256, audioDurationMs) {
+  const profile = read("content/shop/channel-pacing.json").voiceProfiles.tg;
+  check(
+    item.locale === "tg" &&
+      item.voiceMode === "voiced" &&
+      profile.status === "approved" &&
+      proof.voiceName === profile.voiceName &&
+      proof.ttsModel === profile.ttsModel &&
+      proof.sttProvider === profile.sttProvider &&
+      proof.sttCostUsd === 0 &&
+      proof.audioSha256 === audioSha256 &&
+      /^[a-f0-9]{64}$/.test(audioSha256),
+    "SHOP take or voice profile changed",
+  );
+  check(
+    proof.anchoredRatio === 1 &&
+      proof.anchoredCount === proof.totalWords &&
+      proof.words.length === proof.totalWords,
+    "SHOP needs verified word anchors",
+  );
+  const words = proof.words.map((w) => {
+    check(
+      Number.isFinite(w.start) &&
+        Number.isFinite(w.end) &&
+        (w.source === "whisper-dtw-tg" || w.source === "whisper-dtw-zh"),
+      "unverified SHOP timing",
+    );
+    return {
+      text: w.text,
+      startMs: Math.round(w.start * 1000),
+      endMs: Math.round(w.end * 1000),
+    };
+  });
+  checkWords(item.narration, words, audioDurationMs);
+  return {
+    audioSha256,
+    audioDurationMs,
+    words,
+    profile: profile.voiceName,
+    narration: item.narration,
+  };
+}
+
 export async function shopTake(item, generate = false) {
+  if (item.locale === "tg") {
+    const audioSrc =
+      "generated/shop/" +
+      item.packId +
+      "/" +
+      item.formatId.toLowerCase() +
+      "-tg.mp3";
+    const mp3 = publicFile(audioSrc);
+    const sidecar = mp3 + ".words.json";
+    check(
+      fs.realpathSync(sidecar) === sidecar,
+      "unexpected SHOP transcript path",
+    );
+    const proof = readJson(sidecar);
+    return {
+      audioSrc,
+      ...validatePuckTake(item, proof, fileHash(mp3), durationMs(mp3)),
+    };
+  }
   const profile = read("content/voice-profile.json");
   check(
     item.locale === "ru" &&
