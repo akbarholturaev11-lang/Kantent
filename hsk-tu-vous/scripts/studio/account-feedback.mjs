@@ -189,8 +189,14 @@ export async function collectAccount({
   const own = (r) =>
     r.content.language === language &&
     r.accountId === accountId &&
-    r.platform === platform &&
-    username(r.accountUsername) === username(expectedUsername);
+    r.platform === platform;
+  // Published receipts retain the historical handle. The live account has
+  // already been verified against today's handle. A rename must not hide
+  // a receipt from coverage or allow a cross-account match.
+  const renamed = (r) =>
+    username(r.accountUsername) !== username(expectedUsername);
+  const identityMatches = (r, row) =>
+    !renamed(r) || (!!r.zernioPostId && r.zernioPostId === row.postId);
   const pending = (r) =>
     own(r) &&
     r.status !== "published" &&
@@ -207,6 +213,7 @@ export async function collectAccount({
     accountId,
     state: "credential-unavailable",
     matched: 0,
+    previousHandle: 0,
     inserted: 0,
     duplicates: 0,
     updated: 0,
@@ -228,6 +235,7 @@ export async function collectAccount({
         missing: 0,
       });
       seg.expected++;
+      if (renamed(r)) health.previousHandle++;
       if (pending(r)) seg.pending++;
       else if (seen.has(postKey(r))) seg.measured++;
       else seg.missing++;
@@ -340,7 +348,7 @@ export async function collectAccount({
     }
     for (const r of overdue) {
       const row = history.get(r.zernioPostId);
-      if (!row) continue;
+      if (!row || !identityMatches(r, row)) continue;
       const sample = row.samples
         .map((x) => observation(row, r, now, units, x))
         .filter((x) => {
@@ -375,7 +383,9 @@ export async function collectAccount({
         continue;
       }
       const [receipt] = pairs;
-      const o = observation(row, receipt, now, units);
+      const o = identityMatches(receipt, row)
+        ? observation(row, receipt, now, units)
+        : null;
       if (!o || matched.has(postKey(o))) {
         health.unusable++;
         continue;

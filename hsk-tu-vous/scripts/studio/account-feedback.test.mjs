@@ -200,3 +200,35 @@ test("replay the same weekly draft before and after archived analytics arrived",
   }
   assert.equal(late.writing.publication, false);
 });
+test("a historical handle remains in the denominator and needs both post IDs on its verified account", async () => {
+  const historical = { ...receipt, accountUsername: "former-handle" };
+  const input = {
+    ...settings,
+    registry: { records: [historical] },
+    existing: [],
+  };
+  const ok = await collectAccount({ ...input, request: mock });
+  assert.equal(ok.health.expected, 1);
+  assert.equal(ok.health.previousHandle, 1);
+  assert.equal(ok.health.matched, 1);
+  assert.equal(ok.observations[0].accountUsername, "former-handle");
+  for (const change of [
+    { postId: null },
+    { postId: "other" },
+    { platformPostId: "other" },
+  ]) {
+    const other = await collectAccount({
+      ...input,
+      request: async (path) => {
+        const result = await mock(path);
+        if (path.startsWith("/metrics/posts"))
+          Object.assign(result.data[0], change);
+        return result;
+      },
+    });
+    assert.equal(other.health.expected, 1);
+    assert.equal(other.health.matched, 0);
+    assert.equal(other.health.segments[receipt.content.type].missing, 1);
+    assert.equal(other.observations.length, 0);
+  }
+});

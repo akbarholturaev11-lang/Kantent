@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-032 — Historical handles and observed script selection (2026-12-30)
+
+- Symptom: Nineteen older receipts vanished from coverage when account handles changed.
+- Cause: Receipt selection compared a mutable display handle before checking stable provider identities.
+- Remedy: Count all receipts in the verified account, platform and language. For renamed handles require both post IDs to match before admitting evidence.
+- Evidence: GitHub run 52561621393 appended 136 readings and reconciled 32 posts. The remote Tajik rehearsal moved from testing the opening to testing phrase count at twelve eligible scripts. The rename regression covers mismatched post IDs.
+- Prevention: Preserve original handles on approved records and surface missing evidence in the denominator.
+- Status: Rehearsal selection verified. No performance win inferred.
+
 ### EXP-031 — Scheduled owned account evidence (2026-12-30)
 
 - Symptom: The server refreshed market feeds but account learning needed a Mac and several published posts still appeared scheduled.
