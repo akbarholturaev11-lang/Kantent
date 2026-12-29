@@ -1,0 +1,717 @@
+{
+  "asOf": "2026-12-29T16:16:32.593Z",
+  "channels": [
+    {
+      "language": "ru",
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "state": "ok",
+      "matched": 18,
+      "inserted": 18,
+      "duplicates": 0,
+      "updated": 4,
+      "metrics": {
+        "views": 18,
+        "likes": 18,
+        "comments": 18,
+        "shares": 18,
+        "saves": 18,
+        "reach": 18,
+        "clicks": 0,
+        "follows": 0,
+        "avgWatchMs": 18,
+        "skipRatePercent": 18,
+        "completionPercent": 0,
+        "durationSeconds": 18
+      },
+      "segments": {
+        "lesson": {
+          "expected": 4,
+          "measured": 4,
+          "pending": 0,
+          "missing": 0
+        },
+        "advertisement": {
+          "expected": 4,
+          "measured": 4,
+          "pending": 0,
+          "missing": 0
+        },
+        "series-part": {
+          "expected": 3,
+          "measured": 3,
+          "pending": 0,
+          "missing": 0
+        },
+        "expert": {
+          "expected": 7,
+          "measured": 7,
+          "pending": 0,
+          "missing": 0
+        }
+      },
+      "unmatched": 26,
+      "unusable": 0,
+      "pending": 0,
+      "expected": 18,
+      "lastSync": "2026-12-29T13:39:44.000Z",
+      "history": true,
+      "recovered": 6,
+      "checkedAt": "2026-12-29T16:16:32.593Z",
+      "consecutiveGaps": 0,
+      "lastSuccess": "2026-12-29T16:16:32.593Z",
+      "lagHours": 3,
+      "missed": 0
+    },
+    {
+      "language": "ru",
+      "platform": "youtube",
+      "accountId": "6ac96e053f8f4ffc10b0655f",
+      "state": "partial",
+      "matched": 11,
+      "inserted": 11,
+      "duplicates": 0,
+      "updated": 4,
+      "metrics": {
+        "views": 11,
+        "likes": 11,
+        "comments": 11,
+        "shares": 0,
+        "saves": 0,
+        "reach": 0,
+        "clicks": 0,
+        "follows": 0,
+        "avgWatchMs": 0,
+        "skipRatePercent": 0,
+        "completionPercent": 0,
+        "durationSeconds": 11
+      },
+      "segments": {
+        "advertisement": {
+          "expected": 2,
+          "measured": 1,
+          "pending": 0,
+          "missing": 1
+        },
+        "lesson": {
+          "expected": 3,
+          "measured": 3,
+          "pending": 0,
+          "missing": 0
+        },
+        "expert": {
+          "expected": 7,
+          "measured": 7,
+          "pending": 0,
+          "missing": 0
+        }
+      },
+      "unmatched": 16,
+      "unusable": 0,
+      "pending": 0,
+      "expected": 12,
+      "lastSync": "2026-12-29T12:31:53.000Z",
+      "history": true,
+      "recovered": 0,
+      "checkedAt": "2026-12-29T16:16:32.593Z",
+      "consecutiveGaps": 1,
+      "lastSuccess": "2026-12-29T16:16:32.593Z",
+      "lagHours": 4,
+      "missed": 0
+    },
+    {
+      "language": "ru",
+      "platform": "tiktok",
+      "accountId": "6ae16327a2845fbdb07e5ccb",
+      "state": "partial",
+      "matched": 16,
+      "inserted": 16,
+      "duplicates": 0,
+      "updated": 4,
+      "metrics": {
+        "views": 16,
+        "likes": 16,
+        "comments": 16,
+        "shares": 16,
+        "saves": 16,
+        "reach": 16,
+        "clicks": 16,
+        "follows": 16,
+        "avgWatchMs": 16,
+        "skipRatePercent": 0,
+        "completionPercent": 16,
+        "durationSeconds": 16
+      },
+      "segments": {
+        "lesson": {
+          "expected": 4,
+          "measured": 4,
+          "pending": 0,
+          "missing": 0
+        },
+        "advertisement": {
+          "expected": 3,
+          "measured": 2,
+          "pending": 0,
+          "missing": 1
+        },
+        "series-part": {
+          "expected": 3,
+          "measured": 3,
+          "pending": 0,
+          "missing": 0
+        },
+        "expert": {
+          "expected": 7,
+          "measured": 7,
+          "pending": 0,
+          "missing": 0
+        }
+      },
+      "unmatched": 11,
+      "unusable": 0,
+      "pending": 0,
+      "expected": 17,
+      "lastSync": "2026-12-29T12:43:43.000Z",
+      "history": true,
+      "recovered": 15,
+      "checkedAt": "2026-12-29T16:16:32.593Z",
+      "consecutiveGaps": 1,
+      "lastSuccess": "2026-12-29T16:16:32.593Z",
+      "lagHours": 4,
+      "missed": 0
+    },
+    {
+      "language": "ru",
+      "platform": "facebook",
+      "accountId": "6b145428ebb2edc0b5789da6",
+      "state": "account-unverified",
+      "matched": 0,
+      "inserted": 0,
+      "duplicates": 0,
+      "updated": 0,
+      "metrics": {},
+      "segments": {
+        "advertisement": {
+          "expected": 3,
+          "measured": 0,
+          "pending": 2,
+          "missing": 1
+        },
+        "series-part": {
+          "expected": 2,
+          "measured": 0,
+          "pending": 0,
+          "missing": 2
+        },
+        "lesson": {
+          "expected": 3,
+          "measured": 0,
+          "pending": 1,
+          "missing": 2
+        },
+        "expert": {
+          "expected": 7,
+          "measured": 0,
+          "pending": 2,
+          "missing": 5
+        }
+      },
+      "unmatched": 0,
+      "unusable": 0,
+      "pending": 5,
+      "expected": 10,
+      "lastSync": null,
+      "consecutiveGaps": 1,
+      "lastSuccess": null,
+      "lagHours": null,
+      "missed": 4
+    },
+    {
+      "language": "ru",
+      "platform": "threads",
+      "accountId": "6b0e4c4607c1f06a91c319ed",
+      "state": "ok",
+      "matched": 4,
+      "inserted": 4,
+      "duplicates": 0,
+      "updated": 4,
+      "metrics": {
+        "views": 4,
+        "likes": 4,
+        "comments": 4,
+        "shares": 4,
+        "saves": 0,
+        "reach": 0,
+        "clicks": 0,
+        "follows": 0,
+        "avgWatchMs": 0,
+        "skipRatePercent": 0,
+        "completionPercent": 0,
+        "durationSeconds": 0
+      },
+      "segments": {
+        "advertisement": {
+          "expected": 1,
+          "measured": 1,
+          "pending": 0,
+          "missing": 0
+        },
+        "lesson": {
+          "expected": 1,
+          "measured": 1,
+          "pending": 0,
+          "missing": 0
+        },
+        "expert": {
+          "expected": 2,
+          "measured": 2,
+          "pending": 0,
+          "missing": 0
+        }
+      },
+      "unmatched": 22,
+      "unusable": 0,
+      "pending": 0,
+      "expected": 4,
+      "lastSync": "2026-12-29T15:38:15.000Z",
+      "history": true,
+      "recovered": 0,
+      "checkedAt": "2026-12-29T16:16:32.593Z",
+      "consecutiveGaps": 0,
+      "lastSuccess": "2026-12-29T16:16:32.593Z",
+      "lagHours": 1,
+      "missed": 0
+    },
+    {
+      "language": "tg",
+      "platform": "instagram",
+      "accountId": "6ae0f16205fd6f5357f8503d",
+      "state": "ok",
+      "matched": 7,
+      "inserted": 7,
+      "duplicates": 0,
+      "updated": 2,
+      "metrics": {
+        "views": 7,
+        "likes": 7,
+        "comments": 7,
+        "shares": 7,
+        "saves": 7,
+        "reach": 7,
+        "clicks": 0,
+        "follows": 0,
+        "avgWatchMs": 7,
+        "skipRatePercent": 7,
+        "completionPercent": 0,
+        "durationSeconds": 7
+      },
+      "segments": {
+        "advertisement": {
+          "expected": 3,
+          "measured": 3,
+          "pending": 0,
+          "missing": 0
+        },
+        "series-part": {
+          "expected": 2,
+          "measured": 2,
+          "pending": 0,
+          "missing": 0
+        },
+        "lesson": {
+          "expected": 2,
+          "measured": 2,
+          "pending": 0,
+          "missing": 0
+        }
+      },
+      "unmatched": 11,
+      "unusable": 0,
+      "pending": 0,
+      "expected": 7,
+      "lastSync": "2026-12-29T12:59:54.000Z",
+      "history": true,
+      "recovered": 5,
+      "checkedAt": "2026-12-29T16:16:32.593Z",
+      "consecutiveGaps": 0,
+      "lastSuccess": "2026-12-29T16:16:32.593Z",
+      "lagHours": 3,
+      "missed": 0
+    },
+    {
+      "language": "tg",
+      "platform": "youtube",
+      "accountId": "6ae160123787e4c71b522d64",
+      "state": "ok",
+      "matched": 6,
+      "inserted": 6,
+      "duplicates": 0,
+      "updated": 2,
+      "metrics": {
+        "views": 6,
+        "likes": 6,
+        "comments": 6,
+        "shares": 0,
+        "saves": 0,
+        "reach": 0,
+        "clicks": 0,
+        "follows": 0,
+        "avgWatchMs": 0,
+        "skipRatePercent": 0,
+        "completionPercent": 0,
+        "durationSeconds": 6
+      },
+      "segments": {
+        "advertisement": {
+          "expected": 2,
+          "measured": 2,
+          "pending": 0,
+          "missing": 0
+        },
+        "lesson": {
+          "expected": 2,
+          "measured": 2,
+          "pending": 0,
+          "missing": 0
+        },
+        "series-part": {
+          "expected": 2,
+          "measured": 2,
+          "pending": 0,
+          "missing": 0
+        }
+      },
+      "unmatched": 4,
+      "unusable": 0,
+      "pending": 0,
+      "expected": 6,
+      "lastSync": "2026-12-29T12:19:05.000Z",
+      "history": true,
+      "recovered": 4,
+      "checkedAt": "2026-12-29T16:16:32.593Z",
+      "consecutiveGaps": 0,
+      "lastSuccess": "2026-12-29T16:16:32.593Z",
+      "lagHours": 4,
+      "missed": 2
+    },
+    {
+      "language": "tg",
+      "platform": "tiktok",
+      "accountId": "6ae16064ecf91092adba7d68",
+      "state": "ok",
+      "matched": 6,
+      "inserted": 6,
+      "duplicates": 0,
+      "updated": 2,
+      "metrics": {
+        "views": 6,
+        "likes": 6,
+        "comments": 6,
+        "shares": 6,
+        "saves": 6,
+        "reach": 6,
+        "clicks": 6,
+        "follows": 6,
+        "avgWatchMs": 6,
+        "skipRatePercent": 0,
+        "completionPercent": 6,
+        "durationSeconds": 6
+      },
+      "segments": {
+        "series-part": {
+          "expected": 2,
+          "measured": 2,
+          "pending": 0,
+          "missing": 0
+        },
+        "advertisement": {
+          "expected": 2,
+          "measured": 2,
+          "pending": 0,
+          "missing": 0
+        },
+        "lesson": {
+          "expected": 2,
+          "measured": 2,
+          "pending": 0,
+          "missing": 0
+        }
+      },
+      "unmatched": 6,
+      "unusable": 0,
+      "pending": 0,
+      "expected": 6,
+      "lastSync": "2026-12-29T14:00:52.000Z",
+      "history": true,
+      "recovered": 4,
+      "checkedAt": "2026-12-29T16:16:32.593Z",
+      "consecutiveGaps": 0,
+      "lastSuccess": "2026-12-29T16:16:32.593Z",
+      "lagHours": 2,
+      "missed": 1
+    },
+    {
+      "language": "tg",
+      "platform": "facebook",
+      "accountId": "6ae161de384955d3b3ff194b",
+      "state": "account-unverified",
+      "matched": 0,
+      "inserted": 0,
+      "duplicates": 0,
+      "updated": 0,
+      "metrics": {},
+      "segments": {
+        "lesson": {
+          "expected": 3,
+          "measured": 0,
+          "pending": 1,
+          "missing": 2
+        },
+        "advertisement": {
+          "expected": 4,
+          "measured": 0,
+          "pending": 2,
+          "missing": 2
+        },
+        "series-part": {
+          "expected": 4,
+          "measured": 0,
+          "pending": 0,
+          "missing": 4
+        }
+      },
+      "unmatched": 0,
+      "unusable": 0,
+      "pending": 3,
+      "expected": 8,
+      "lastSync": null,
+      "consecutiveGaps": 1,
+      "lastSuccess": null,
+      "lagHours": null,
+      "missed": 9
+    },
+    {
+      "language": "uz",
+      "platform": "instagram",
+      "accountId": "6b1a511951d03445f9fe0cc4",
+      "state": "ok",
+      "matched": 5,
+      "inserted": 5,
+      "duplicates": 0,
+      "updated": 3,
+      "metrics": {
+        "views": 5,
+        "likes": 5,
+        "comments": 5,
+        "shares": 5,
+        "saves": 5,
+        "reach": 5,
+        "clicks": 0,
+        "follows": 0,
+        "avgWatchMs": 5,
+        "skipRatePercent": 5,
+        "completionPercent": 0,
+        "durationSeconds": 5
+      },
+      "segments": {
+        "lesson": {
+          "expected": 1,
+          "measured": 1,
+          "pending": 0,
+          "missing": 0
+        },
+        "advertisement": {
+          "expected": 1,
+          "measured": 1,
+          "pending": 0,
+          "missing": 0
+        },
+        "expert": {
+          "expected": 3,
+          "measured": 3,
+          "pending": 0,
+          "missing": 0
+        }
+      },
+      "unmatched": 12,
+      "unusable": 0,
+      "pending": 0,
+      "expected": 5,
+      "lastSync": "2026-12-29T12:58:53.000Z",
+      "history": true,
+      "recovered": 0,
+      "checkedAt": "2026-12-29T16:16:32.593Z",
+      "consecutiveGaps": 0,
+      "lastSuccess": "2026-12-29T16:16:32.593Z",
+      "lagHours": 3,
+      "missed": 0
+    },
+    {
+      "language": "uz",
+      "platform": "tiktok",
+      "accountId": "6b1a4b7460ecbd4e0e077dff",
+      "state": "ok",
+      "matched": 5,
+      "inserted": 5,
+      "duplicates": 0,
+      "updated": 3,
+      "metrics": {
+        "views": 5,
+        "likes": 5,
+        "comments": 5,
+        "shares": 5,
+        "saves": 5,
+        "reach": 5,
+        "clicks": 5,
+        "follows": 5,
+        "avgWatchMs": 5,
+        "skipRatePercent": 0,
+        "completionPercent": 5,
+        "durationSeconds": 5
+      },
+      "segments": {
+        "lesson": {
+          "expected": 1,
+          "measured": 1,
+          "pending": 0,
+          "missing": 0
+        },
+        "advertisement": {
+          "expected": 1,
+          "measured": 1,
+          "pending": 0,
+          "missing": 0
+        },
+        "expert": {
+          "expected": 3,
+          "measured": 3,
+          "pending": 0,
+          "missing": 0
+        }
+      },
+      "unmatched": 7,
+      "unusable": 0,
+      "pending": 0,
+      "expected": 5,
+      "lastSync": "2026-12-29T16:04:29.000Z",
+      "history": true,
+      "recovered": 0,
+      "checkedAt": "2026-12-29T16:16:32.593Z",
+      "consecutiveGaps": 0,
+      "lastSuccess": "2026-12-29T16:16:32.593Z",
+      "lagHours": 0,
+      "missed": 0
+    },
+    {
+      "language": "ru",
+      "platform": "instagram",
+      "accountId": "6b145c28edc5856a8dab2afe",
+      "state": "ok",
+      "matched": 7,
+      "inserted": 7,
+      "duplicates": 0,
+      "updated": 2,
+      "metrics": {
+        "views": 7,
+        "likes": 7,
+        "comments": 7,
+        "shares": 7,
+        "saves": 7,
+        "reach": 7,
+        "clicks": 0,
+        "follows": 0,
+        "avgWatchMs": 7,
+        "skipRatePercent": 7,
+        "completionPercent": 0,
+        "durationSeconds": 7
+      },
+      "segments": {
+        "expert": {
+          "expected": 7,
+          "measured": 7,
+          "pending": 0,
+          "missing": 0
+        }
+      },
+      "unmatched": 3,
+      "unusable": 0,
+      "pending": 0,
+      "expected": 7,
+      "lastSync": "2026-12-29T16:00:43.000Z",
+      "history": true,
+      "recovered": 5,
+      "checkedAt": "2026-12-29T16:16:32.593Z",
+      "consecutiveGaps": 0,
+      "lastSuccess": "2026-12-29T16:16:32.593Z",
+      "lagHours": 0,
+      "missed": 0
+    },
+    {
+      "language": "ru",
+      "platform": "tiktok",
+      "accountId": "6b145e03f40382cce6b48cc2",
+      "state": "ok",
+      "matched": 7,
+      "inserted": 7,
+      "duplicates": 0,
+      "updated": 2,
+      "metrics": {
+        "views": 7,
+        "likes": 7,
+        "comments": 7,
+        "shares": 7,
+        "saves": 7,
+        "reach": 7,
+        "clicks": 7,
+        "follows": 7,
+        "avgWatchMs": 7,
+        "skipRatePercent": 0,
+        "completionPercent": 7,
+        "durationSeconds": 7
+      },
+      "segments": {
+        "expert": {
+          "expected": 7,
+          "measured": 7,
+          "pending": 0,
+          "missing": 0
+        }
+      },
+      "unmatched": 0,
+      "unusable": 0,
+      "pending": 0,
+      "expected": 7,
+      "lastSync": "2026-12-29T13:38:37.000Z",
+      "history": true,
+      "recovered": 5,
+      "checkedAt": "2026-12-29T16:16:32.593Z",
+      "consecutiveGaps": 0,
+      "lastSuccess": "2026-12-29T16:16:32.593Z",
+      "lagHours": 3,
+      "missed": 0
+    }
+  ],
+  "attempts": {
+    "youtube|6ae160123787e4c71b522d64|u5KMuA1VmeE": "2026-12-29T16:16:32.593Z",
+    "tiktok|6ae16064ecf91092adba7d68|7707238341879532831": "2026-12-29T16:16:32.593Z",
+    "youtube|6ae160123787e4c71b522d64|FQYfMw-A1z4": "2026-12-29T16:16:32.593Z"
+  },
+  "history": {
+    "requested": 13,
+    "returned": 12,
+    "useful": 10,
+    "unavailable": 1
+  },
+  "coverage": {
+    "changedSource": 0,
+    "waiting": 9,
+    "missed": 16,
+    "outside": 81
+  },
+  "scripts": 27,
+  "readings": 155,
+  "outsideScenario": "Expert and advertising use their own fixed-window objectives. SHOP receipts remain separate.",
+  "window": "lifetime",
+  "actions": "Check inactive connections, pending receipts and missing platform IDs. Gaps cannot promote a trial."
+}
