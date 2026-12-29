@@ -41,3 +41,20 @@ Only an existing authorized publisher SHALL admit a matching final package after
 - **WHEN** a platform times out or a writer fails during cutover
 - **THEN** reconcile by provider ID and exact revision before retry, fence the outgoing writer and restore a single scheduler with the latest ledger
 - **AND** approval of one package cannot authorize a different cut or account
+
+### Requirement: Accountable handoff from brief to review
+The existing studio SHALL track the accepted input revision, active role, lease, output digest, cost, failure and next action through research, writing, direction, audio, render, QA and subsequent authorized operations. Public references SHALL be a source of hypotheses only.
+
+#### Scenario: A scheduled idea becomes a private review
+- **WHEN** a scheduled market observation leads to an eligible localized brief
+- **THEN** resolve the actual configured destination and hand each verified result to the next role until a private review or a specific missing input is recorded
+- **AND** demonstrate scheduled execution separately from a manual dispatch, including creation of the private render input without local file transfer
+
+#### Scenario: Owner request requires a new style
+- **WHEN** a private owner order requests a topic and style outside existing business templates
+- **THEN** preserve its brief, return unsupported creative work to the responsible role and resume from the accepted material
+- **AND** keep it out of business schedules, experiment results and automatic publication
+
+#### Scenario: Uploaded media is not an observed publication
+- **WHEN** Zernio accepts media or reserves a slot without a confirmed platform post
+- **THEN** retain the corresponding receipt and wait for the actual publication mapping before counting performance

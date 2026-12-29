@@ -2,7 +2,7 @@
 
 [Ijro navbati](tasks.md) · [Texnik agentga topshiriq](handoff.md) · [Sinov dalillari](evidence.md)
 
-**Ijodiy guruh 2.2, 2.3 va 2.4 ni olib boradi.** 2.1 dan tekshirilgan faktlar, 4.4 dan tegishli auditoriya natijasi keladi. 3.4 ga sahna va ovoz bilan bog‘langan ish, 4.2 ga tekshirilgan aniq video, 4.5 ga bitta farqli variant beriladi. Texnik agent ushbu materialni ulaydi. Matn, rakurs, ovoz yoki montajni o‘zi almashtirmaydi.
+**Ijodiy guruh 2.3 dagi sinovlardan 2.2 va 2.4 ni davom ettiradi.** 2.1 dan tekshirilgan faktlar, 4.4 dan biznes natijasi, 4.7 dan tegishli auditoriya uchun qaror keladi. 3.4 ga sahna va ovoz bilan bog‘langan ish, 4.2 ga tekshirilgan aniq video, 4.5 ga bitta farqli variant beriladi. Texnik agent ushbu materialni ulaydi. Matn, rakurs, ovoz yoki montajni o‘zi almashtirmaydi.
 
 Quyidagi misollar yangi qoralama uchun. Ular tayyor matn, o‘lchangan vaqt yoki nashr ruxsati hisoblanmaydi. Amaldagi [formatlar](../../../hsk-tu-vous/content/creative-formats.json), [Hook Lab](../../../hsk-tu-vous/content/HOOK_LAB.md), [ish jarayoni](../../../hsk-tu-vous/content/WORKFLOW.md) va [montaj qoidalari](../../../hsk-tu-vous/content/EDITING_SPEC.md) ustun.
 
@@ -97,4 +97,4 @@ Yangi Expert matnida dastlabki uch soniya va tabiiy 45–55 soniyalik maqsadni t
 - **Ssenariy.** Har fikrga qahramonning maqsadi, to‘siq, urinish, oqibat, o‘zgarish va ko‘rinadigan yakunni yozing. «So‘z esidan chiqdi» uchun Panda buyurtmani boshlaydi, to‘xtaydi, menyuga ko‘z tashlaydi. Mashqdan so‘ng menyuni yopadi, o‘zi aytadi va buyurtma keladi. Ovozsiz ko‘rilganda ham muammo va yechim tushunarli bo‘lsin.
 - **Kadr.** 9:16 manzara ekran chetlarigacha davom etadi. Yuz, panja tegadigan buyum, xitoycha matn, brend va subtitr [xavfsiz maydon](../../../hsk-tu-vous/content/visual-system.json) ichida. Ruxsatli personajning bosh, nigoh, og‘iz, panja, imo va predmet harakatini replikaga bog‘lang. Fon harakati asosiy voqeani to‘smasin. Rasmiy interfeys faqat haqiqiy yozuvdan olinadi.
 - **Qabul.** O‘lchangan har bir muhim so‘z oldi, ayni vaqt va keyingi holatni ko‘ring. Muqobil rakursda farq mazmunni ochsin. Kadrlardagi xato alohida tuzatiladi. Nutq, talaffuz, ko‘rish va eslab qolish sinovi alohida qayd qilinadi. F07 sinovi 18,30 s bo‘lib, 22–34 s maqsadiga yetmagan. Yangilangan montaj yangi tasdiq kutadi.
-- **Topshirish.** Har bir versiya uchun yo‘nalish, format, til, platforma, fakt va matn versiyasi, ovoz xeshi, so‘z vaqti, harakatlar, rakurs, media huquqi, subtitr, MP4 xeshi, sifat natijasi va ochiq sababni qayd qiling. Hozir uchta RU montaji mavjud. Jadvaldagi qolgan syujetlar muallifga mo‘ljallangan.
+- **Topshirish.** Har bir versiya uchun yo‘nalish, format, til, platforma, fakt va matn versiyasi, ovoz xeshi, so‘z vaqti, harakatlar, rakurs, media huquqi, subtitr, MP4 xeshi, sifat natijasi va ochiq sababni qayd qiling. Hozirgi [texnik namunalar](cloud-delivery.md) va ko‘rikdan o‘tgan formatlarni alohida qayd qiling.

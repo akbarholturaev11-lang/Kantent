@@ -2,14 +2,15 @@
 
 ## Why
 
-HSK AI, HSK AI SHOP va PROFESSIONAL FORMAT uchun uchta ruscha sinov videosi bor. Yangi mavzu va tillar uchun mustaqil ssenariyni sahnalashtirish, Mac o‘chiq paytda bajarish, nashrga topshirish va natijadan keyingi reja tuzishni birga tekshirish qolgan. Server ijrochisi to‘xtagan paytda saqlangan oxirgi urinish renderdan oldin uzilgan.
+HSK AI, HSK AI SHOP va PROFESSIONAL FORMAT uchun [server namunalarini](cloud-delivery.md) olish va qayta render qilish sinalgan. Endi har bir faol yo‘lda topshiriqdan tayyor videoga, haqiqiy postdan biznes natijasi va keyingi mustaqil ssenariygacha izchil ishlashni isbotlash kerak.
 
 ## What Changes
 
 - Bitta [ijro navbati](tasks.md) studiya, server va natijani bog‘laydi. Avvalgi ikki OpenSpec hujjati talab va qabul dalili sifatida saqlanadi. Ularning ochiq bandlari [moslik jadvalida](design.md#avvalgi-rejalar) bir martadan bog‘langan.
 - Har bir yo‘nalish va til o‘z auditoriyasi uchun yoziladi. Birgalikda ishlatiladigan faktlar o‘zgarsa, tegishli matn va kadrlar qayta ko‘riladi.
 - Mavjud ovoz, so‘z vaqti, personajlar va Remotion ishlatiladi. Sahnani alohida yangilash, tekshirish va qayta davom ettirish mumkin.
-- Mavjud Cloudflare boshqaruvi va Railway ijrochisi bir ishni saqlaydi. Mac o‘chirilgan sinov, sifat solishtirishi, xarajat va ortga qaytish tekshirilsin.
+- Cloudflare boshqaruvi, yopiq R2 va Linux navbati vazifani uzatadi. Railway alohida tekshiriladi. Mac o‘chirilgan sinov, sifat solishtirishi, xarajat va ortga qaytish tekshirilsin.
+- Serverda biznes akkauntlari natijalari muddatida yig‘iladi. Raqiblar kuzatuvi alohida qoladi. Yetishmayotgan ma’lumotlar va mahsulot tasdiqlagan natijalar ajratiladi.
 - Natija aynan o‘sha til, akkaunt, platforma, yo‘nalish va formatdagi keyingi rejaga taklif beradi. Har bir taxminning sinovi va qarori alohida saqlanadi.
 
 ## Capabilities

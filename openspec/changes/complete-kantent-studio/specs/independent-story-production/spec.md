@@ -48,3 +48,11 @@ Each active direction and language SHALL have a reviewed sample with cue, visual
 - **WHEN** the three Russian cuts pass technical checks
 - **THEN** the report separates device listening, factual and semantic review, duration variance and pending approval from the technical outcome
 - **AND** other languages and formats retain their own acceptance status
+
+### Requirement: Coverage of real production routes
+The production command SHALL resolve the approved visual treatment by direction, format, locale, destination and effective date and retain evidence of the rendered treatment or the reason it could not proceed.
+
+#### Scenario: Production rollout crosses an effective date
+- **WHEN** new lessons, series, promotions, Expert and SHOP items are prepared alongside earlier bookings
+- **THEN** verify the applicable route for each, including the dedicated SHOP path, held locales and explicitly permitted fallbacks
+- **AND** a missing mandatory staged story returns to its author without silently rendering another format or modifying a booked item

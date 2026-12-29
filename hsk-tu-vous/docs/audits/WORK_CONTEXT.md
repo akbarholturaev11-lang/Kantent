@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-029 — Studio acceptance coverage (2026-12-29)
+
+- Symptom: Render and public research receipts could be mistaken for unattended marketing and complete attribution.
+- Cause: The previous handoff pointed at a superseded branch and did not separate collection, scoped draft changes and live validation.
+- Remedy: Keep the [single studio plan](../../../openspec/changes/complete-kantent-studio/README.md) authoritative. Use 4.6 for account observations, 4.4 for verified product outcomes, 4.7 for draft decisions and 4.5 for subsequent live results.
+- Evidence: At 85eccdc5 the local learner read 104 observations and 21 scripts. The 44 missed readings and 58 out-of-scope records require distinct treatment.
+- Prevention: Check the effective dates and coverage of each policy. Compare like routes and retain an explicit reason for unchanged drafts.
+- Status: Planning changes only. Scheduled collection and end-to-end business acceptance remain open.
+
 ### EXP-028 — Recurring server render queue (2026-12-29)
 
 - Symptom: New private inputs needed a manual GitHub dispatch. The D1 handoff test began failing after its fixed publication date.
