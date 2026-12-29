@@ -148,7 +148,7 @@ concurrency:
 
 jobs:
   safe-ci:
-    if: github.event.inputs.episode != 'private-studio'
+    if: github.event.inputs.episode != 'private-studio' && github.event.inputs.episode != 'owner-studio'
     name: Test request guards and real synthetic MP4 packaging (NO Gemini)
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -242,7 +242,7 @@ jobs:
     name: Approved Gemini voices via selected API -> verified private review artifact
     if: >-
       ${{
-        (github.event_name == 'workflow_dispatch' && github.event.inputs.episode != 'private-studio') ||
+        (github.event_name == 'workflow_dispatch' && github.event.inputs.episode != 'private-studio' && github.event.inputs.episode != 'owner-studio') ||
         (github.event_name == 'schedule' && vars.HSK_VIDEO_SCHEDULE_ENABLED == 'true')
       }}
     needs: safe-ci
@@ -366,7 +366,7 @@ jobs:
 # of each language/platform preview is required outside this workflow.
 
   private-studio:
-    if: github.event_name == 'workflow_dispatch' && github.event.inputs.episode == 'private-studio' && github.ref == 'refs/heads/feat/kantent-free-render-20261229'
+    if: github.event_name == 'workflow_dispatch' && (github.event.inputs.episode == 'private-studio' || github.event.inputs.episode == 'owner-studio') && github.ref == 'refs/heads/feat/kantent-free-render-20261229'
     permissions:
       contents: read
       id-token: write
@@ -376,7 +376,7 @@ jobs:
       fail-fast: false
       max-parallel: 9
       matrix:
-        slot: [0,1,2,3,4,5,6,7,8]
+        slot: ${{ fromJSON(github.event.inputs.episode == 'owner-studio' && '[9]' || '[0,1,2,3,4,5,6,7,8]') }}
     env:
       SLOT: ${{ matrix.slot }}
     defaults:

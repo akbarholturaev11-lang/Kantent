@@ -1,4 +1,5 @@
 // Reviewed input only. The public log contains no story, speech, or signed links.
+import { gunzipSync } from "node:zlib";
 import { bundle } from "@remotion/bundler";
 import {
   openBrowser,
@@ -66,7 +67,7 @@ async function access(name, bytes) {
   return body;
 }
 async function render() {
-  check(/^[0-8]$/.test(slot), "slot");
+  check(/^[0-9]$/.test(slot), "slot");
   step = "input";
   const packet = await access("input");
   if (!packet) {
@@ -93,6 +94,30 @@ async function render() {
     path.join(media, logo),
     readFileSync(path.resolve("public", logo)),
   );
+  if (slot === "9") {
+    check(plan.ownerFrames === true && !plan.image, "owner");
+    const vectors = JSON.parse(
+      gunzipSync(Buffer.from(asset, "base64"), {
+        maxOutputLength: 64 * 1024 * 1024,
+      }),
+    );
+    check(
+      Array.isArray(vectors) && vectors.length === plan.frames,
+      "owner frames",
+    );
+    mkdirSync(path.join(media, "owner"));
+    for (const [i, vector] of vectors.entries()) {
+      check(
+        typeof vector === "string" &&
+          vector.startsWith("<svg ") &&
+          !/<(?:script|foreignObject|image|iframe|animate)|(?:href|src)\s*=\s*["'](?!#)|<!DOCTYPE|@import|url\((?!#)/i.test(
+            vector,
+          ),
+        "owner vector",
+      );
+      writeFileSync(path.join(media, "owner", i + ".svg"), vector);
+    }
+  } else check(!plan.ownerFrames, "unexpected owner");
   if (plan.image) {
     check(!!asset, "product");
     plan.image = "item.webp";
