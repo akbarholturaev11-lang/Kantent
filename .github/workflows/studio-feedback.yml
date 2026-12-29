@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             hsk-tu-vous/scripts
-            hsk-tu-vous/content/publication-destinations.json
+            hsk-tu-vous/content
           sparse-checkout-cone-mode: false
       - name: Verify connected accounts and aggregate fields (GET only)
         working-directory: hsk-tu-vous
@@ -28,30 +28,4 @@ jobs:
           ZERNIO_RU_FACEBOOK_THREADS_API_KEY: ${{ secrets.ZERNIO_RU_FACEBOOK_THREADS_API_KEY }}
           ZERNIO_EXPERT_API_KEY: ${{ secrets.ZERNIO_EXPERT_API_KEY }}
           ZERNIO_UZ_INSTAGRAM_TIKTOK_API_KEY: ${{ secrets.ZERNIO_UZ_INSTAGRAM_TIKTOK_API_KEY }}
-        run: |
-          node --input-type=module <<'JS'
-          import fs from "node:fs";
-          import {zernioRouteFromMap} from "./scripts/zernio-destination-contract.mjs";
-          const map=JSON.parse(fs.readFileSync("content/publication-destinations.json"));
-          const fields=o=>Object.keys(o??{}).filter(k=>/^[a-zA-Z]{1,32}$/.test(k)).join(",");
-          const day=t=>new Date(t).toISOString().slice(0,10);
-          const seen=new Set();
-          for (const [language,config] of [...Object.entries(map.videoDestinations),["ru",map.expertDuplicateDestinations]]) for(const [platform,d] of Object.entries(config.platforms)){
-            if(!d.ownerAuthorized||!d.verifiedAccountId)continue;
-            const accountId=d.verifiedAccountId;
-            const {secret}=zernioRouteFromMap(map,language,process.env,platform,accountId);
-            async function get(path){
-              const res=await fetch("https://api.zernio.com/"+path,{redirect:"error",signal:AbortSignal.timeout(11000),headers:{Authorization:"Bearer "+secret}});
-              if(!res.ok)throw Error("HTTP "+res.status);
-              return res.json()
-            }
-            try{
-              const a=await get("v2/accounts/"+accountId);
-              if(a.id!==accountId||a.platform!==platform||a.status!=="connected"||a.platformStatus!=="active"){console.log("Check",language,platform,"inactive");continue}
-              const q=new URLSearchParams({accountId,fromDate:day(Date.now()-30*864e5),toDate:day(Date.now()),limit:"100",origin:"all",granularity:"total",sort:"published-desc"});
-              const b=await get("v2/metrics/posts?"+q),r=b.data?.[0];
-              console.log("Check",language,platform,b.data?.length,b.meta?.stale,b.meta?.missingIds?.length,b.meta?.analyticsOff?.length);
-              if(r&&!seen.has(platform)){seen.add(platform);console.log("Fields",platform,fields(r),fields(r.metrics),fields(r.analytics),fields(b.meta))}
-            }catch(e){console.log("Check",language,platform,/^HTTP \d+$/.test(e.message)?e.message:"unavailable")}
-          }
-          JS
+        run: node scripts/studio/collect-accounts.mjs
