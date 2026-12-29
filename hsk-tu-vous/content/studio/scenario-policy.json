@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "$comment": "How scripts for the cartoon format are written and how they learn from results. Owner 2026-12-29: scripts for this format improve by themselves over time from analytics and collected data. The rules steer only scripts that are not voiced yet. They never touch approved, booked or published work, voices, calls to action, dates or publishing, and they never name a permanent winner.",
+  "ownerApproval": "2026-12-29",
+  "effectiveFromDate": "2027-01-11",
+  "types": ["lesson", "series-part"],
+  "languages": ["ru", "tg", "uz"],
+  "weeks": "content/studio/scenario-weeks.json",
+  "reading": {
+    "$comment": "Every post is read once, at the same age. The reading closest to 72 hours counts, taken between 60 and 96 hours. A post without one waits.",
+    "ageHours": 72,
+    "from": 60,
+    "to": 96,
+    "lookbackDays": 120
+  },
+  "neighbours": {
+    "$comment": "A result is the share of neighbouring posts on the same account that it beats. Neighbours are the closest in time, so account growth and an earlier look do not count for or against a script.",
+    "count": 8,
+    "minimum": 4,
+    "minimumMedianViews": 50
+  },
+  "signal": {
+    "$comment": "A lead needs this many videos on each side, this distance in points, a small chance of being luck after counting every question asked at once, and it has to survive the removal of any one video. Checked on 2026-12-29 with shuffled results of the real Russian videos: see content/studio/README.md.",
+    "minimumVideos": 3,
+    "minimumPoints": 15,
+    "maximumChance": 0.1
+  },
+  "followUp": {
+    "$comment": "A lead is judged again only on videos published after it was first given to writers. If they do not beat their neighbours, the lead is dropped.",
+    "minimumVideos": 3,
+    "restWeeks": 8
+  },
+  "variety": { "recentScripts": 4 },
+  "speech": {
+    "$comment": "Milliseconds per letter, per hanzi, per comma, per full stop and per word, fitted on 2026-12-29 to the word times of 17 approved voices (ru 6, tg 4, uz 7). Only for a rehearsal before the voice exists. Production always uses the measured words.",
+    "ru": {
+      "letter": 39,
+      "hanzi": 307,
+      "comma": 147,
+      "stop": 370,
+      "word": 109
+    },
+    "tg": {
+      "letter": 45,
+      "hanzi": 273,
+      "comma": 351,
+      "stop": 554,
+      "word": 203
+    },
+    "uz": { "letter": 26, "hanzi": 186, "comma": 242, "stop": 429, "word": 208 }
+  }
+}

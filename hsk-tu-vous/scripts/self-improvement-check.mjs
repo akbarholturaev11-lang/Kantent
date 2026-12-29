@@ -12,6 +12,7 @@ import {reviewPromoVariants} from './promo-plan.mjs';
 import { readLanguages, assertLocalizedLessonSource } from './language-context.mjs';
 import { draftExperimentErrors, readExperimentsIfPresent } from './experiments.mjs';
 import {readDiscoveryRules,discoveryDraftErrors} from './viral-discovery.mjs';
+import { scenarioDraftErrors } from './studio/scenario.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -200,7 +201,8 @@ export function inspectDraftReadiness(rootDirectory, item) {
         const serialErrors=readSerialArcErrors(rootDirectory,item,episode,settings.contentRoot,canonical);
         if(serialErrors.length)throw Error(serialErrors.join('; '));
         // Owner rule 2026-11-17: a draft of the active test carries its stored arm (content/EXPERIMENTS.md).
-        const experimentErrors = [...draftExperimentErrors(readExperimentsIfPresent(rootDirectory), item, episode),...discoveryDraftErrors(readDiscoveryRules(rootDirectory),item,episode)];
+        const experimentErrors = [...draftExperimentErrors(readExperimentsIfPresent(rootDirectory), item, episode),...discoveryDraftErrors(readDiscoveryRules(rootDirectory),item,episode),
+          ...scenarioDraftErrors(rootDirectory,item,language,episode)];
         if (experimentErrors.length) throw Error(experimentErrors.join('; '));
         languages[language] = { ready: true };
       } catch (error) {

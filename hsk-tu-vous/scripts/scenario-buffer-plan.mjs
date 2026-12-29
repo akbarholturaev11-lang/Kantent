@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { auditPlanningBuffer, isDraftReady, dateInTimezone } from './self-improvement-check.mjs';
 import { proposeSeries } from './series-plan.mjs';
 import { readDiscoveryWeek } from './viral-plan.mjs';
+import { planScenarioWeek } from './studio/scenario.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const names = ['SU','MO','TU','WE','TH','FR','SA'];
@@ -56,7 +57,8 @@ export function proposeBuffer(calendar, {today, episodeIsReady=()=>true}={}) {
 export function reservePlan(calendar,{projectRoot=root,today,now=new Date(),episodeIsReady=()=>true}={}) {
   const plan=proposeBuffer(calendar,{today,episodeIsReady});
   const discoveryWeek=readDiscoveryWeek({projectRoot,calendar,today,now});
-  return discoveryWeek?{...plan,discoveryWeek}:plan;
+  const scenarioWeek=planScenarioWeek({root:projectRoot,today,now});
+  return {...plan,...(discoveryWeek?{discoveryWeek}:{}),...(scenarioWeek?{scenarioWeek}:{})};
 }
 export function runCli(args=process.argv.slice(2),dir=root) {
   let requested=null,json=false,seriesId=null,startDate=null,totalParts=null;
