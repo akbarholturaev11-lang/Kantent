@@ -53,6 +53,7 @@ for (const target of targets) {
     health.inserted,
     health.recovered,
     health.history,
+    health.historyError,
   );
   channels.push(health);
   observations.push(...added);

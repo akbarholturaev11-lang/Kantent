@@ -257,23 +257,97 @@ export async function collectAccount({
     const units = Object.fromEntries(
       catalog.metrics.map((m) => [m.name, m.unit]),
     );
-    const includes = catalog.includes
-      .filter(
-        (x) =>
-          ["content", "samples"].includes(x.name) &&
-          (!x.maxRangeDays || x.maxRangeDays >= days + 1),
-      )
-      .map((x) => x.name);
+    const includes = new Set(catalog.includes.map((x) => x.name));
     const scoped = (path) =>
-      get(path + (includes.length ? "&include=" + includes.join(",") : ""));
+      get(path + (includes.has("post") ? "&include=post" : ""));
     const rows = await readV2PostMetrics(scoped, {
       accountId,
       platform,
       fromDate: date(start),
       toDate: date(+now),
     });
-    health.history = includes.includes("samples");
-    health.recovered = 0;
+    // Zernio exposes the historical sample list only for explicit IDs.
+    // Don't lose a valid current reading when optional history is unavailable.
+    const history = new Map();
+    const overdue = registry.records.filter(
+      (r) =>
+        own(r) &&
+        r.status === "published" &&
+        r.platformPostId &&
+        Date.parse(r.publishedAt) >= +now - reading.lookbackDays * 864e5 &&
+        +now - Date.parse(r.publishedAt) > reading.to * 36e5 &&
+        !existing.some(
+          (x) =>
+            postKey(x) === postKey(r) &&
+            x.window === "lifetime" &&
+            Date.parse(x.observedAt) - Date.parse(r.publishedAt) >=
+              reading.from * 36e5 &&
+            Date.parse(x.observedAt) - Date.parse(r.publishedAt) <=
+              reading.to * 36e5,
+        ),
+    );
+    health.history = includes.has("samples");
+    if (health.history && overdue.length) {
+      const ids = overdue
+        .map((r) => r.zernioPostId)
+        .filter(Boolean)
+        .slice(0, 100);
+      if (ids.length)
+        try {
+          const response = await get(
+            "/metrics/posts?" +
+              new URLSearchParams({
+                postId: ids.join(","),
+                include: includes.has("post") ? "samples,post" : "samples",
+              }),
+          );
+          if (
+            response.meta?.stale !== false ||
+            response.meta?.entity !== "posts" ||
+            !Array.isArray(response.data)
+          )
+            throw Error("incomplete");
+          for (const row of response.data) {
+            if (
+              row.accountId === accountId &&
+              row.platform === platform &&
+              ids.includes(row.postId) &&
+              row.syncStatus === "synced" &&
+              Array.isArray(row.samples)
+            )
+              history.set(row.postId, row);
+          }
+        } catch (e) {
+          health.historyError = reason(e);
+        }
+    }
+    for (const r of overdue) {
+      const row = history.get(r.zernioPostId);
+      if (!row) continue;
+      const sample = row.samples
+        .map((x) => observation(row, r, now, units, x))
+        .filter((x) => {
+          if (!x) return false;
+          const hours =
+            (Date.parse(x.observedAt) - Date.parse(r.publishedAt)) / 36e5;
+          return hours >= reading.from && hours <= reading.to;
+        })
+        .sort(
+          (a, b) =>
+            Math.abs(
+              Date.parse(a.observedAt) -
+                Date.parse(r.publishedAt) -
+                reading.ageHours * 36e5,
+            ) -
+            Math.abs(
+              Date.parse(b.observedAt) -
+                Date.parse(r.publishedAt) -
+                reading.ageHours * 36e5,
+            ),
+        )[0];
+      if (sample) observations.push(sample);
+    }
+    health.recovered = observations.length;
     const matched = new Set();
     for (const row of rows) {
       const pairs = receipts.filter(
@@ -296,27 +370,13 @@ export async function collectAccount({
       const prior = existing.filter(
         (x) => x.window === "lifetime" && postKey(x) === postKey(o),
       );
-      const age = (x) =>
-        (Date.parse(x.observedAt) - Date.parse(o.publishedAt)) / 36e5;
-      const comparable = (x) => age(x) >= reading.from && age(x) <= reading.to;
-      if (![...prior, o].some(comparable)) {
-        const sample = (row.samples ?? [])
-          .map((x) => observation(row, receipt, now, units, x))
-          .filter(
-            (x) =>
-              x &&
-              comparable(x) &&
-              Date.parse(x.observedAt) < Date.parse(o.observedAt),
-          )
-          .sort(
-            (a, b) =>
-              Math.abs(age(a) - reading.ageHours) -
-              Math.abs(age(b) - reading.ageHours),
-          )[0];
-        if (sample) {
-          observations.push(sample);
-          health.recovered++;
-        }
+      if (
+        observations.some(
+          (x) => postKey(x) === postKey(o) && x.observedAt === o.observedAt,
+        )
+      ) {
+        health.duplicates++;
+        continue;
       }
       if (
         prior.some(
