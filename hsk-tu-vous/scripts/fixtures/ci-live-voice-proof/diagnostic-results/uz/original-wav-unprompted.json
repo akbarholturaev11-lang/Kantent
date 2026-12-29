@@ -1,0 +1,68 @@
+{
+  "mode": "original-wav-unprompted",
+  "transcript": "Tam da kitab okuidi, keyin kuladı.",
+  "wordAnnotations": [
+    {
+      "text": "Tam",
+      "startMs": 220,
+      "endMs": 340
+    },
+    {
+      "text": "da",
+      "startMs": 340,
+      "endMs": 500
+    },
+    {
+      "text": "kitab",
+      "startMs": 500,
+      "endMs": 720
+    },
+    {
+      "text": "okuidi,",
+      "startMs": 720,
+      "endMs": 1420
+    },
+    {
+      "text": "keyin",
+      "startMs": 1420,
+      "endMs": 1700
+    },
+    {
+      "text": "kuladı.",
+      "startMs": 1700,
+      "endMs": 2020
+    }
+  ],
+  "originalAxisWords": [
+    {
+      "text": "Tam",
+      "startMs": 220,
+      "endMs": 340
+    },
+    {
+      "text": "da",
+      "startMs": 340,
+      "endMs": 500
+    },
+    {
+      "text": "kitab",
+      "startMs": 500,
+      "endMs": 720
+    },
+    {
+      "text": "okuidi,",
+      "startMs": 720,
+      "endMs": 1420
+    },
+    {
+      "text": "keyin",
+      "startMs": 1420,
+      "endMs": 1700
+    },
+    {
+      "text": "kuladı.",
+      "startMs": 1700,
+      "endMs": 2020
+    }
+  ]
+}

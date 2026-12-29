@@ -1,0 +1,442 @@
+{
+  "direction": "hsk-ai",
+  "language": "ru",
+  "id": "ci-voice-proof-ru",
+  "canonicalSource": null,
+  "durationTarget": null,
+  "set": "stage",
+  "cast": [
+    "panda"
+  ],
+  "props": {
+    "book": {
+      "kind": "book"
+    }
+  },
+  "track": [
+    {
+      "id": "0",
+      "at": 6,
+      "from": 0,
+      "cue": "Панда",
+      "action": "read",
+      "angle": "wide",
+      "choices": [
+        "wide",
+        "close:panda"
+      ],
+      "title": "reading",
+      "does": {
+        "panda": "read"
+      },
+      "props": {
+        "book": "panda:both"
+      },
+      "bubble": "",
+      "pinyin": "",
+      "think": "",
+      "continuity": "d201ec9f0a1716b52da1d35ab98d49cce95e26e9152a44802232f44e86277163",
+      "context": "41620d91d11b57cbcd54a5207df2bab2b69bf8cf78f64f754c6f72b3fa881996",
+      "to": 38,
+      "speech": [
+        0,
+        0,
+        0.004,
+        0.365,
+        0.831,
+        0.563,
+        0.256,
+        0.248,
+        0.515,
+        0.812,
+        0.131,
+        0.444,
+        0.629,
+        0.246,
+        0.48,
+        0.754,
+        0.816,
+        0.577,
+        0.136,
+        0.056,
+        0.156,
+        0.645,
+        1,
+        0.901,
+        0.64,
+        0.187,
+        0.212,
+        0.276,
+        0.051,
+        0.015,
+        0.004,
+        0.003,
+        0.003,
+        0.091,
+        0.93,
+        0.226,
+        0.558,
+        0.866
+      ],
+      "review": [
+        5,
+        6,
+        30
+      ],
+      "words": [
+        {
+          "text": "Панда",
+          "startMs": 210,
+          "endMs": 490,
+          "frame": 6
+        },
+        {
+          "text": "читает",
+          "startMs": 490,
+          "endMs": 770,
+          "frame": 15
+        },
+        {
+          "text": "книгу.",
+          "startMs": 770,
+          "endMs": 1270,
+          "frame": 23
+        }
+      ],
+      "pages": [
+        {
+          "from": 6,
+          "to": 23
+        },
+        {
+          "from": 23,
+          "to": 38
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "at": 38,
+      "from": 38,
+      "cue": "Потом",
+      "action": "yes",
+      "angle": "wide",
+      "choices": [
+        "wide",
+        "close:panda"
+      ],
+      "title": "happiness",
+      "does": {
+        "panda": "yes"
+      },
+      "props": {
+        "book": "table:mid"
+      },
+      "bubble": "",
+      "pinyin": "",
+      "think": "",
+      "continuity": "d201ec9f0a1716b52da1d35ab98d49cce95e26e9152a44802232f44e86277163",
+      "context": "d211ba3797c33eaf0c289a90d842fcd23aff08803ed02d0351903b5e39034aac",
+      "to": 65,
+      "speech": [
+        0.324,
+        0.593,
+        0.987,
+        0.853,
+        1,
+        0.935,
+        1,
+        1,
+        0.464,
+        0.839,
+        0.803,
+        0.513,
+        0.284,
+        0.251,
+        0.066,
+        0.122,
+        0.179,
+        0.117,
+        0.062,
+        0.021,
+        0.011,
+        0.002,
+        0.001,
+        0,
+        0,
+        0,
+        0
+      ],
+      "review": [
+        37,
+        38,
+        62
+      ],
+      "words": [
+        {
+          "text": "Потом",
+          "startMs": 1270,
+          "endMs": 1410,
+          "frame": 38
+        },
+        {
+          "text": "он",
+          "startMs": 1410,
+          "endMs": 1490,
+          "frame": 42
+        },
+        {
+          "text": "улыбается.",
+          "startMs": 1490,
+          "endMs": 2092,
+          "frame": 45
+        }
+      ],
+      "pages": [
+        {
+          "from": 38,
+          "to": 45
+        },
+        {
+          "from": 45,
+          "to": 65
+        }
+      ]
+    }
+  ],
+  "frames": 65,
+  "fps": 30,
+  "image": null,
+  "stage": {
+    "table": true,
+    "ground": 1330,
+    "edge": [
+      -6,
+      1100
+    ],
+    "location": "desk",
+    "marks": {
+      "panda": 360
+    },
+    "scale": 7.3,
+    "props": {
+      "book": {
+        "kind": "book"
+      }
+    },
+    "track": [
+      {
+        "id": "0",
+        "at": 6,
+        "from": 0,
+        "cue": "Панда",
+        "action": "read",
+        "angle": "wide",
+        "choices": [
+          "wide",
+          "close:panda"
+        ],
+        "title": "reading",
+        "does": {
+          "panda": "read"
+        },
+        "props": {
+          "book": "panda:both"
+        },
+        "bubble": "",
+        "pinyin": "",
+        "think": "",
+        "continuity": "d201ec9f0a1716b52da1d35ab98d49cce95e26e9152a44802232f44e86277163",
+        "context": "41620d91d11b57cbcd54a5207df2bab2b69bf8cf78f64f754c6f72b3fa881996",
+        "to": 38,
+        "speech": [
+          0,
+          0,
+          0.004,
+          0.365,
+          0.831,
+          0.563,
+          0.256,
+          0.248,
+          0.515,
+          0.812,
+          0.131,
+          0.444,
+          0.629,
+          0.246,
+          0.48,
+          0.754,
+          0.816,
+          0.577,
+          0.136,
+          0.056,
+          0.156,
+          0.645,
+          1,
+          0.901,
+          0.64,
+          0.187,
+          0.212,
+          0.276,
+          0.051,
+          0.015,
+          0.004,
+          0.003,
+          0.003,
+          0.091,
+          0.93,
+          0.226,
+          0.558,
+          0.866
+        ],
+        "review": [
+          5,
+          6,
+          30
+        ],
+        "words": [
+          {
+            "text": "Панда",
+            "startMs": 210,
+            "endMs": 490,
+            "frame": 6
+          },
+          {
+            "text": "читает",
+            "startMs": 490,
+            "endMs": 770,
+            "frame": 15
+          },
+          {
+            "text": "книгу.",
+            "startMs": 770,
+            "endMs": 1270,
+            "frame": 23
+          }
+        ],
+        "pages": [
+          {
+            "from": 6,
+            "to": 23
+          },
+          {
+            "from": 23,
+            "to": 38
+          }
+        ]
+      },
+      {
+        "id": "1",
+        "at": 38,
+        "from": 38,
+        "cue": "Потом",
+        "action": "yes",
+        "angle": "wide",
+        "choices": [
+          "wide",
+          "close:panda"
+        ],
+        "title": "happiness",
+        "does": {
+          "panda": "yes"
+        },
+        "props": {
+          "book": "table:mid"
+        },
+        "bubble": "",
+        "pinyin": "",
+        "think": "",
+        "continuity": "d201ec9f0a1716b52da1d35ab98d49cce95e26e9152a44802232f44e86277163",
+        "context": "d211ba3797c33eaf0c289a90d842fcd23aff08803ed02d0351903b5e39034aac",
+        "to": 65,
+        "speech": [
+          0.324,
+          0.593,
+          0.987,
+          0.853,
+          1,
+          0.935,
+          1,
+          1,
+          0.464,
+          0.839,
+          0.803,
+          0.513,
+          0.284,
+          0.251,
+          0.066,
+          0.122,
+          0.179,
+          0.117,
+          0.062,
+          0.021,
+          0.011,
+          0.002,
+          0.001,
+          0,
+          0,
+          0,
+          0
+        ],
+        "review": [
+          37,
+          38,
+          62
+        ],
+        "words": [
+          {
+            "text": "Потом",
+            "startMs": 1270,
+            "endMs": 1410,
+            "frame": 38
+          },
+          {
+            "text": "он",
+            "startMs": 1410,
+            "endMs": 1490,
+            "frame": 42
+          },
+          {
+            "text": "улыбается.",
+            "startMs": 1490,
+            "endMs": 2092,
+            "frame": 45
+          }
+        ],
+        "pages": [
+          {
+            "from": 38,
+            "to": 45
+          },
+          {
+            "from": 45,
+            "to": 65
+          }
+        ]
+      }
+    ]
+  },
+  "sound": {
+    "hits": [
+      {
+        "at": 9,
+        "sfx": "paper-wave",
+        "gain": 0.24
+      },
+      {
+        "at": 47,
+        "sfx": "paper-wave",
+        "gain": 0.24
+      }
+    ],
+    "bed": {
+      "sfx": "room",
+      "from": 0,
+      "gain": 0.03,
+      "fadeIn": 8
+    }
+  },
+  "audioSha256": "d576746761ee1f26fbe863c6d2d310eaebc4c9ecf6ba0b993c0cfab106e4f3c1",
+  "scriptHash": "86f21dfdb6ffdf87a0c770cf1184c92d8b85226e2ba45af575b21c18b407fdd0",
+  "source": "74fc8c47ea62d8a9c566ec72e60a404141ea334f719dbe9cf88ed03d23139535"
+}

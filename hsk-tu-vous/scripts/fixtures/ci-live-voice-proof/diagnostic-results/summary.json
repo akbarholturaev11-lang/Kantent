@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "parentRun": "52607908084",
+  "reuseCapturedVoice": true,
+  "syntheticOnly": true,
+  "published": false,
+  "productionTouched": false,
+  "run": "52608929499",
+  "sha": "7f52b1bdc35e128531f2085fc200fb60e3b62a81",
+  "tajik": "HOLD: zero-price route not independently verified",
+  "locales": [
+    {
+      "locale": "ru-RU",
+      "stage": "PASS",
+      "providerCalls": 0,
+      "voice": {
+        "sha": "2f0842b4132cd43398f4d2296cbaed9c1108e5338cf37e1dd84ec2e38ee5f99d",
+        "bytes": 184538
+      },
+      "sttAttempts": [
+        {
+          "mode": "original-wav-unprompted",
+          "exactAligned": false,
+          "reason": "transcript mismatch"
+        },
+        {
+          "mode": "head-silence-prompted",
+          "exactAligned": true
+        }
+      ],
+      "whisper": {
+        "wordCount": 6,
+        "audioDurationMs": 2160,
+        "exactAligned": true
+      },
+      "montage": {
+        "shots": 2,
+        "frames": 65
+      },
+      "mp4": {
+        "sha": "eb9fdbbdf05e2f370ad43c83ff51360b8f3540a3256adf4c8ae4723772fdf7d0",
+        "bytes": 769582,
+        "width": 1080,
+        "height": 1920,
+        "frames": 65,
+        "videoSeconds": 2.166667,
+        "audioSeconds": 2.167
+      },
+      "captions": {
+        "sha": "93eebf216a1d073225fd287f2033e4e3ef486017c58ee465531135eb41023393"
+      }
+    },
+    {
+      "locale": "uz-UZ",
+      "stage": "FAIL",
+      "providerCalls": 0,
+      "voice": {
+        "sha": "63984d38ef8eaf0746b6e2baac12877b8e3d89db730bfb270466bc2658f04c89",
+        "bytes": 184538
+      },
+      "sttAttempts": [
+        {
+          "mode": "original-wav-unprompted",
+          "exactAligned": false,
+          "reason": "transcript mismatch"
+        },
+        {
+          "mode": "head-silence-prompted",
+          "exactAligned": false,
+          "reason": "transcript mismatch"
+        },
+        {
+          "mode": "head-silence-unprompted",
+          "exactAligned": false,
+          "reason": "transcript mismatch"
+        }
+      ],
+      "failedStage": "whisper",
+      "reason": "captured audio fails exact alignment in every no-provider STT mode"
+    }
+  ]
+}

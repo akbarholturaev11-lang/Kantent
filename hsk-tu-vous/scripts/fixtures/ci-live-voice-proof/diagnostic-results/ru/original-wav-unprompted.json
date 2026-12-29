@@ -1,0 +1,68 @@
+{
+  "mode": "original-wav-unprompted",
+  "transcript": "Анда читает книгу, потом он улыбается.",
+  "wordAnnotations": [
+    {
+      "text": "Анда",
+      "startMs": 220,
+      "endMs": 480
+    },
+    {
+      "text": "читает",
+      "startMs": 480,
+      "endMs": 780
+    },
+    {
+      "text": "книгу,",
+      "startMs": 780,
+      "endMs": 1280
+    },
+    {
+      "text": "потом",
+      "startMs": 1280,
+      "endMs": 1400
+    },
+    {
+      "text": "он",
+      "startMs": 1400,
+      "endMs": 1480
+    },
+    {
+      "text": "улыбается.",
+      "startMs": 1480,
+      "endMs": 2092
+    }
+  ],
+  "originalAxisWords": [
+    {
+      "text": "Анда",
+      "startMs": 220,
+      "endMs": 480
+    },
+    {
+      "text": "читает",
+      "startMs": 480,
+      "endMs": 780
+    },
+    {
+      "text": "книгу,",
+      "startMs": 780,
+      "endMs": 1280
+    },
+    {
+      "text": "потом",
+      "startMs": 1280,
+      "endMs": 1400
+    },
+    {
+      "text": "он",
+      "startMs": 1400,
+      "endMs": 1480
+    },
+    {
+      "text": "улыбается.",
+      "startMs": 1480,
+      "endMs": 2092
+    }
+  ]
+}

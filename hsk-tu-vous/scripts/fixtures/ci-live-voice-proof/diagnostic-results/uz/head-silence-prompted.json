@@ -1,0 +1,58 @@
+{
+  "mode": "head-silence-prompted",
+  "transcript": "Handa kitob o'qiydi. Keyin kuladi.",
+  "wordAnnotations": [
+    {
+      "text": "Handa",
+      "startMs": 580,
+      "endMs": 800
+    },
+    {
+      "text": "kitob",
+      "startMs": 800,
+      "endMs": 1060
+    },
+    {
+      "text": "o'qiydi.",
+      "startMs": 1060,
+      "endMs": 1620
+    },
+    {
+      "text": "Keyin",
+      "startMs": 1780,
+      "endMs": 2040
+    },
+    {
+      "text": "kuladi.",
+      "startMs": 2040,
+      "endMs": 2442
+    }
+  ],
+  "originalAxisWords": [
+    {
+      "text": "Handa",
+      "startMs": 230,
+      "endMs": 450
+    },
+    {
+      "text": "kitob",
+      "startMs": 450,
+      "endMs": 710
+    },
+    {
+      "text": "o'qiydi.",
+      "startMs": 710,
+      "endMs": 1270
+    },
+    {
+      "text": "Keyin",
+      "startMs": 1430,
+      "endMs": 1690
+    },
+    {
+      "text": "kuladi.",
+      "startMs": 1690,
+      "endMs": 2092
+    }
+  ]
+}

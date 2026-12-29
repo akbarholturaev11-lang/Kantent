@@ -1,0 +1,68 @@
+{
+  "mode": "head-silence-prompted",
+  "transcript": "Панда читает книгу. Потом он улыбается.",
+  "wordAnnotations": [
+    {
+      "text": "Панда",
+      "startMs": 560,
+      "endMs": 840
+    },
+    {
+      "text": "читает",
+      "startMs": 840,
+      "endMs": 1120
+    },
+    {
+      "text": "книгу.",
+      "startMs": 1120,
+      "endMs": 1620
+    },
+    {
+      "text": "Потом",
+      "startMs": 1620,
+      "endMs": 1760
+    },
+    {
+      "text": "он",
+      "startMs": 1760,
+      "endMs": 1840
+    },
+    {
+      "text": "улыбается.",
+      "startMs": 1840,
+      "endMs": 2442
+    }
+  ],
+  "originalAxisWords": [
+    {
+      "text": "Панда",
+      "startMs": 210,
+      "endMs": 490
+    },
+    {
+      "text": "читает",
+      "startMs": 490,
+      "endMs": 770
+    },
+    {
+      "text": "книгу.",
+      "startMs": 770,
+      "endMs": 1270
+    },
+    {
+      "text": "Потом",
+      "startMs": 1270,
+      "endMs": 1410
+    },
+    {
+      "text": "он",
+      "startMs": 1410,
+      "endMs": 1490
+    },
+    {
+      "text": "улыбается.",
+      "startMs": 1490,
+      "endMs": 2092
+    }
+  ]
+}
