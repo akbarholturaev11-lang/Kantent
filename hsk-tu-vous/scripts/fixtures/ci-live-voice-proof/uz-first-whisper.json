@@ -1,0 +1,31 @@
+{
+  "transcript": "Hamda kitob o'qiydi. Keyin kuladi.",
+  "words": [
+    {
+      "text": "Hamda",
+      "startMs": 220,
+      "endMs": 480
+    },
+    {
+      "text": "kitob",
+      "startMs": 480,
+      "endMs": 700
+    },
+    {
+      "text": "o'qiydi.",
+      "startMs": 700,
+      "endMs": 1260
+    },
+    {
+      "text": "Keyin",
+      "startMs": 1420,
+      "endMs": 1700
+    },
+    {
+      "text": "kuladi.",
+      "startMs": 1700,
+      "endMs": 2092
+    }
+  ],
+  "audioDurationMs": 2160
+}

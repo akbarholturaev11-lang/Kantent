@@ -1,0 +1,66 @@
+name: Isolated no-provider captured voice alignment retry
+on:
+  push:
+    branches:
+      - test/github-live-voice-e2e-20261230
+    paths:
+      - '.github/workflows/kantent-ci-captured-voice-proof.yml'
+      - 'hsk-tu-vous/scripts/studio/ci-captured-voice-proof.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: kantent-reuse-synthetic-voice-proof
+  cancel-in-progress: false
+jobs:
+  synthetic-proof:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: hsk-tu-vous
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22.24.0'
+          package-manager-cache: false
+      - name: Install pinned public synthetic test dependencies
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk espeak-ng cmake build-essential
+          ./node_modules/.bin/remotion browser ensure
+          browser="$(pwd)/node_modules/.remotion/chrome-headless-shell/linux64/chrome-headless-shell-linux64/chrome-headless-shell"
+          test -x "$browser"
+          echo "HSK_REMOTION_BROWSER_EXECUTABLE=$browser" >> "$GITHUB_ENV"
+          git clone --depth 1 --branch v1.9.2 https://github.com/ggml-org/whisper.cpp.git "$RUNNER_TEMP/whisper"
+          test "$(git -C "$RUNNER_TEMP/whisper" rev-parse HEAD)" = 306c88f4d1286aec1bf96e544632897886af5501
+          cmake -S "$RUNNER_TEMP/whisper" -B "$RUNNER_TEMP/whisper/build" -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON -DGGML_NATIVE=OFF
+          cmake --build "$RUNNER_TEMP/whisper/build" --target whisper-cli -j2
+          model="$RUNNER_TEMP/ggml-large-v3-turbo-q5_0.bin"
+          curl -fsSL --retry 2 -o "$model" 'https://huggingface.co/ggerganov/whisper.cpp/resolve/0b364b566045a405be7225ee1e415a073e04da77/ggml-large-v3-turbo-q5_0.bin'
+          echo "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2  $model" | sha256sum -c -
+          test "$(stat -c %s "$model")" = 574041195
+          echo "HSK_AI_WHISPER_BIN=$RUNNER_TEMP/whisper/build/bin/whisper-cli" >> "$GITHUB_ENV"
+          echo "HSK_AI_WHISPER_MODEL=$model" >> "$GITHUB_ENV"
+          echo "PROOF_EVIDENCE=$RUNNER_TEMP/synthetic-voice-proof" >> "$GITHUB_ENV"
+          node --check scripts/studio/ci-captured-voice-proof.mjs
+      - name: Preflight actual local Whisper before any live request
+        run: |
+          espeak-ng -v ru -w "$RUNNER_TEMP/preflight.wav" 'Проверка голоса'
+          "$HSK_AI_WHISPER_BIN" -m "$HSK_AI_WHISPER_MODEL" -f "$RUNNER_TEMP/preflight.wav" -l ru -t 2 -nt
+      - name: Reuse recorded WAV only, no provider calls, then canonical Whisper and montage render
+        run: node scripts/studio/ci-captured-voice-proof.mjs
+      - name: Retain synthetic results, including failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kantent-synthetic-captured-voice-results
+          path: ${{ runner.temp }}/synthetic-voice-proof/
+          retention-days: 14
+          if-no-files-found: warn

@@ -1,0 +1,36 @@
+{
+  "transcript": "Анда читает книгу. Потом он улыбается.",
+  "words": [
+    {
+      "text": "Анда",
+      "startMs": 220,
+      "endMs": 480
+    },
+    {
+      "text": "читает",
+      "startMs": 480,
+      "endMs": 780
+    },
+    {
+      "text": "книгу.",
+      "startMs": 780,
+      "endMs": 1260
+    },
+    {
+      "text": "Потом",
+      "startMs": 1280,
+      "endMs": 1380
+    },
+    {
+      "text": "он",
+      "startMs": 1380,
+      "endMs": 1480
+    },
+    {
+      "text": "улыбается.",
+      "startMs": 1480,
+      "endMs": 2092
+    }
+  ],
+  "audioDurationMs": 2160
+}
