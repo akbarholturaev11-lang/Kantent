@@ -242,43 +242,52 @@ export function measureTake(
     ["-v", "error", "-i", file, "-ar", "16000", "-ac", "1", "-f", "f32le", "-"],
     { maxBuffer: 2000000 },
   );
-  let out;
-  try {
-    out = execFileSync(
-      env.STUDIO_ALIGN_TAKE,
-      [
-        model,
-        job.story.language,
-        job.narration,
-        ...(reviewed ? [] : ["--recognize"]),
-      ],
-      {
-        input: pcm,
-        encoding: "utf8",
-        stdio: ["pipe", "pipe", "pipe"],
-        timeout: 240000,
-      },
-    );
-  } catch (e) {
-    // execFileSync includes the private narration in the default error.
-    throw Error("Whisper decoder failed " + (e.status ?? e.code ?? "unknown"));
+  function decode(...mode) {
+    try {
+      return execFileSync(
+        env.STUDIO_ALIGN_TAKE,
+        [model, job.story.language, job.narration, ...mode],
+        {
+          input: pcm,
+          encoding: "utf8",
+          stdio: ["pipe", "pipe", "pipe"],
+          timeout: 240000,
+        },
+      );
+    } catch (e) {
+      // execFileSync includes the private narration in the default error.
+      throw Error(
+        "Whisper decoder failed " + (e.status ?? e.code ?? "unknown"),
+      );
+    }
   }
-  if (!reviewed)
+  if (reviewed)
     return {
-      method: "context-whisper-dtw",
+      method: "listened-whisper-dtw",
       source: sha(audio),
-      words: recognizeWords(
-        job.narration,
-        out,
-        durationMs,
-        result,
-        pcm,
-        job.story.language,
-      ),
+      words: measuredWords(job.narration, decode(), durationMs),
     };
-  return {
-    method: "listened-whisper-dtw",
+  const verify = (mode) => ({
+    method: "context-whisper-dtw",
     source: sha(audio),
-    words: measuredWords(job.narration, out, durationMs),
-  };
+    words: recognizeWords(
+      job.narration,
+      decode(mode),
+      durationMs,
+      result,
+      pcm,
+      job.story.language,
+    ),
+  });
+  try {
+    return verify("--recognize");
+  } catch (e) {
+    if (
+      !e.message.startsWith("transcript mismatch at word ") ||
+      !/\p{Script=Han}/u.test(job.narration) ||
+      !/[\p{Script=Latin}\p{Script=Cyrillic}]/u.test(job.narration)
+    )
+      throw e;
+    return verify("--mixed");
+  }
 }

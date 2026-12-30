@@ -7,6 +7,7 @@
 // start of a new word much less biased than its internal spelling.
 struct Context {
     std::string text;
+    bool mixed = false;
     std::vector<std::pair<size_t, whisper_token>> choices;
 
     Context(whisper_context *ctx, const Tokens &tokens) {
@@ -37,7 +38,7 @@ static void recognize(whisper_context *ctx, whisper_state *, const whisper_token
     const auto &lex = *static_cast<const Context *>(opaque);
     std::set<int> next;
     std::string history;
-    for (int k = 1; k <= std::min(n, 8); ++k) {
+    for (int k = 1; k <= std::min(n, lex.mixed ? 16 : 8); ++k) {
         history = whisper_token_to_str(ctx, heard[n - k].id) + history;
         std::set<int> matches;
         for (auto [at, id] : lex.choices)
@@ -47,6 +48,9 @@ static void recognize(whisper_context *ctx, whisper_state *, const whisper_token
         next.swap(matches);
     }
     if (!n) next.insert(lex.choices.front().second);
+    // A language change often starts with a standalone space token.
+    // A longer suffix disambiguates the first words back in the host language.
+    // Keep alternatives possible and require independent acoustic evidence.
     for (auto id : next)
-        logits[id] += whisper_token_to_str(ctx, id)[0] == ' ' ? 4.f : 10.f;
+        logits[id] += whisper_token_to_str(ctx, id)[0] == ' ' ? (lex.mixed ? 7.f : 4.f) : 10.f;
 }

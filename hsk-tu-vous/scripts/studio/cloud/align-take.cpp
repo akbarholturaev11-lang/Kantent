@@ -1,5 +1,5 @@
 #include <ggml-backend.h>
-// Two separate passes for short recordings. Only --recognize emits a transcript.
+// Only the two recognition modes emit a transcript.
 #include <whisper.h>
 #include <algorithm>
 #include <cmath>
@@ -22,7 +22,8 @@ static void reference(whisper_context *ctx, whisper_state *, const whisper_token
 }
 
 int main(int argc, char **argv) {
-    const bool asr = argc == 5 && std::string(argv[4]) == "--recognize";
+    const bool mixed = argc == 5 && std::string(argv[4]) == "--mixed";
+    const bool asr = mixed || (argc == 5 && std::string(argv[4]) == "--recognize");
     if (argc != 4 && !asr) return 1;
     std::vector<float> pcm(16000 * 30);
     const auto count = fread(pcm.data(), sizeof(float), pcm.size(), stdin);
@@ -50,6 +51,7 @@ int main(int argc, char **argv) {
     p.print_progress = p.print_realtime = p.print_timestamps = false;
     p.temperature_inc = 0;
     Context lex(ctx, tokens);
+    lex.mixed = mixed;
     if (asr) {
         p.initial_prompt = argv[3];
         p.logits_filter_callback = recognize;
