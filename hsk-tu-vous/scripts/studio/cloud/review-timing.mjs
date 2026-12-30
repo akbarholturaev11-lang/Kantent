@@ -303,15 +303,25 @@ export function measureTake(
       job.story.language,
     ),
   });
-  try {
-    return verify("--recognize");
-  } catch (e) {
-    if (
-      !e.message.startsWith("transcript mismatch at word ") ||
-      !/\p{Script=Han}/u.test(job.narration) ||
-      !/[\p{Script=Latin}\p{Script=Cyrillic}]/u.test(job.narration)
-    )
-      throw e;
-    return verify("--mixed");
+  // An Uzbek contraction can be written in several scripts even within
+  // a single-language sentence. Only a lexical disagreement can trigger
+  // another search. Never retry a failed acoustic or timing check.
+  const modes = ["--recognize"];
+  if (
+    job.story.language === "uz" ||
+    (/\p{Script=Han}/u.test(job.narration) &&
+      /[\p{Script=Latin}\p{Script=Cyrillic}]/u.test(job.narration))
+  )
+    modes.push("--mixed", "--beam");
+  for (const mode of modes) {
+    try {
+      return verify(mode);
+    } catch (e) {
+      if (
+        mode === modes.at(-1) ||
+        !e.message.startsWith("transcript mismatch at word ")
+      )
+        throw e;
+    }
   }
 }

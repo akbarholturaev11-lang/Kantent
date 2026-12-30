@@ -1,5 +1,5 @@
 #include <ggml-backend.h>
-// Only the two recognition modes emit a transcript.
+// Only recognition modes emit a transcript.
 #include <whisper.h>
 #include <algorithm>
 #include <cmath>
@@ -22,7 +22,8 @@ static void reference(whisper_context *ctx, whisper_state *, const whisper_token
 }
 
 int main(int argc, char **argv) {
-    const bool mixed = argc == 5 && std::string(argv[4]) == "--mixed";
+    const bool beam = argc == 5 && std::string(argv[4]) == "--beam";
+    const bool mixed = beam || (argc == 5 && std::string(argv[4]) == "--mixed");
     const bool asr = mixed || (argc == 5 && std::string(argv[4]) == "--recognize");
     if (argc != 4 && !asr) return 1;
     std::vector<float> pcm(16000 * 30);
@@ -41,10 +42,11 @@ int main(int argc, char **argv) {
     const int size = whisper_tokenize(ctx, text.c_str(), tokens.data(), int(tokens.size()));
     if (size <= 0) return 4;
     tokens.resize(size);
-    auto p = whisper_full_default_params(WHISPER_SAMPLING_GREEDY);
+    auto p = whisper_full_default_params(beam ? WHISPER_SAMPLING_BEAM_SEARCH : WHISPER_SAMPLING_GREEDY);
     p.language = argv[2];
     p.n_threads = 3;
-    p.greedy.best_of = 1;
+    if (beam) p.beam_search.beam_size = 3;
+    else p.greedy.best_of = 1;
     p.no_context = true;
     p.no_timestamps = true;
     p.single_segment = true;
