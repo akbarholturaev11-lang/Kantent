@@ -1,16 +1,13 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { check, checkWords, sha, fileHash, durationMs } from "../base.mjs";
-import { measureTake } from "./review-timing.mjs";
+import { encodeTake, inspectSpeech } from "./review-timing.mjs";
 import { prepare } from "./production-input.mjs";
 import { weekOf, reference, lanes } from "./issue.mjs";
 import { store } from "./factory-store.mjs";
 import { direct } from "../stage-plan.mjs";
 import { soundArgs } from "../sound.mjs";
-import {
-  transcribeWithWhisper,
-  isWhisperSttAvailable,
-} from "../../whisper-stt.mjs";
+import { isWhisperSttAvailable } from "../../whisper-stt.mjs";
 import { reserveSpeech } from "./local-voice.mjs";
 import { locales } from "./keys.mjs";
 const [lane, requested, language = "ru"] = process.argv.slice(2);
@@ -67,29 +64,18 @@ if (!packet) {
       input,
       maxBuffer: 8 * 1024 ** 2,
     });
-  ff(
-    [
-      "-i",
-      "pipe:0",
-      "-c:a",
-      "libmp3lame",
-      "-b:a",
-      profile.mp3BitrateKbps + "k",
-      file,
-    ],
-    audio,
-  );
+  encodeTake(file, audio, profile);
   const audioDurationMs = durationMs(file),
     audioSha256 = fileHash(file);
   if (!evidence) {
-    const result = await transcribeWithWhisper({
-      audioPath: file,
-      language,
-      prompt: narration,
-    });
     evidence = {
       audioSha256,
-      ...measureTake({ job, audio, file, durationMs: audioDurationMs, result }),
+      ...(await inspectSpeech({
+        job,
+        audio,
+        file,
+        durationMs: audioDurationMs,
+      })),
     };
     await save(voiceId + "/words", evidence);
   }

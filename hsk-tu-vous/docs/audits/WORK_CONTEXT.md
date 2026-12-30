@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-037 — Automatic speech replay (2026-12-30)
+
+- Symptom: Six private TG and UZ takes required listening before the server could time them.
+- Cause: Orthography, merged words and Mandarin switches confused the ordinary decoder. Tajik remapping discarded some original evidence. A prompted decoder can also repeat a missing word over a pause.
+- Remedy: Retain the ordinary decoder's unfiltered lexical DTW evidence for short private takes. On mismatch allow one contextual decode with soft spelling hints and require complete word order, separate raw anchors and audible signal per word. Only independently reviewed hashes can use the forced timer.
+- Evidence: Local replay of six original takes matched 226 word starts. Six copies with one word or Mandarin expression removed were held. No voice was requested again.
+- Prevention: Run Studio private production with verify_speech enabled to test the saved source without cached timing or manual exceptions. Preserve the exact source on failure.
+- Status: Limited to short private TG and UZ reviews. Future scheduled delivery is tracked separately in 3.5.
+
 ### EXP-036 — Independent Tajik and Uzbek weekly production (2026-12-30)
 
 - Symptom: An RU issue occupied the only weekly slot per business.

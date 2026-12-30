@@ -1,6 +1,5 @@
 #include <ggml-backend.h>
-// Cross-attention alignment of a known, independently checked short recording.
-// This is a timer, never a speech recognizer. It cannot certify spoken text.
+// Two separate passes for short recordings. Only --recognize emits a transcript.
 #include <whisper.h>
 #include <algorithm>
 #include <cmath>
@@ -11,6 +10,9 @@
 
 using Tokens = std::vector<whisper_token>;
 
+#include "recognize.h"
+
+// Timer for independently listened takes only. It cannot certify speech.
 static void reference(whisper_context *ctx, whisper_state *, const whisper_token_data *,
                       int n, float *logits, void *opaque) {
     const auto &tokens = *static_cast<const Tokens *>(opaque);
@@ -20,7 +22,8 @@ static void reference(whisper_context *ctx, whisper_state *, const whisper_token
 }
 
 int main(int argc, char **argv) {
-    if (argc != 4) return 1;
+    const bool asr = argc == 5 && std::string(argv[4]) == "--recognize";
+    if (argc != 4 && !asr) return 1;
     std::vector<float> pcm(16000 * 30);
     const auto count = fread(pcm.data(), sizeof(float), pcm.size(), stdin);
     if (count < 16000 || count == pcm.size()) return 2;
@@ -46,21 +49,34 @@ int main(int argc, char **argv) {
     p.single_segment = true;
     p.print_progress = p.print_realtime = p.print_timestamps = false;
     p.temperature_inc = 0;
-    p.logits_filter_callback = reference;
-    p.logits_filter_callback_user_data = &tokens;
+    Context lex(ctx, tokens);
+    if (asr) {
+        p.initial_prompt = argv[3];
+        p.logits_filter_callback = recognize;
+        p.logits_filter_callback_user_data = &lex;
+    } else {
+        p.logits_filter_callback = reference;
+        p.logits_filter_callback_user_data = &tokens;
+    }
     if (whisper_full(ctx, p, pcm.data(), int(count)) != 0) return 5;
+    std::string decoded;
     int pos = 0, offset = 0;
     for (int i = 0; i < whisper_full_n_segments(ctx); ++i) {
         for (int j = 0; j < whisper_full_n_tokens(ctx, i); ++j) {
             auto token = whisper_full_get_token_data(ctx, i, j);
             if (token.id >= whisper_token_eot(ctx)) continue;
-            if (pos >= size || token.id != tokens[pos++]) return 6;
+            if (!asr && (pos >= size || token.id != tokens[pos++])) return 6;
             std::string value = whisper_token_to_str(ctx, token.id);
-            if (text.compare(offset, value.size(), value) != 0) return 7;
+            if (asr) decoded += value;
+            else if (text.compare(offset, value.size(), value) != 0) return 7;
             offset += int(value.size());
             std::cout << offset << " " << token.t_dtw * 10 << "\n";
         }
     }
     whisper_free(ctx);
+    if (asr) {
+        std::cout << "ASR:" << decoded << "\n";
+        return 0;
+    }
     return pos == size && offset == int(text.size()) ? 0 : 8;
 }

@@ -241,6 +241,7 @@ export async function transcribeWithWhisper({
   language = "ru",
   prompt = "",
   dtw = true,
+  rawDtw = false,
   ffmpegRuntime,
   env = process.env,
 }) {
@@ -254,7 +255,7 @@ export async function transcribeWithWhisper({
   // Owner 2026-12-28: Tajik uses local free DTW forced alignment against the
   // canonical script (100% Tajik Cyrillic spelling + real acoustic timestamps
   // + real omission detection; unspoken words stay absent for the exact gate).
-  if (lang === "tg" && String(prompt ?? "").trim() && dtw) {
+  if (!rawDtw && lang === "tg" && String(prompt ?? "").trim() && dtw) {
     const aligned = await alignTajikAudioWithWhisper({
       audioPath,
       scriptText: prompt,
@@ -343,19 +344,24 @@ export async function transcribeWithWhisper({
         throw new Error(`Local whisper-cli failed (status ${lastRun?.status ?? "unknown"}): ${stderr}`);
       }
       const payload = JSON.parse(await fs.readFile(outJsonPath, "utf8"));
-      return extractWhisperWordAnnotations(payload, { maxStartMs: rawDurationMs });
+      const wordAnnotations = extractWhisperWordAnnotations(payload, { maxStartMs: rawDurationMs });
+      // Studio compares *unmapped* acoustic points with a second decoder.
+      // Keep them paired with the selected pass, including on a loop retry.
+      const points = rawDtw ? (payload.transcription ?? []).flatMap((item) =>
+        (item.tokens ?? []).filter((t) => t.t_dtw > 0 && HAS_WORD_CHARS.test(item.text ?? "") && !/^\p{P}+$/u.test(t.text))
+          .map((t) => t.t_dtw * 10)) : undefined;
+      return { wordAnnotations, points };
     };
-    let wordAnnotations = await runPass(prompt);
-    if (prompt && hasWhisperRepetitionLoop(wordAnnotations)) {
+    let pass = await runPass(prompt);
+    if (prompt && hasWhisperRepetitionLoop(pass.wordAnnotations)) {
       const unprompted = await runPass("");
-      if (unprompted.length && !hasWhisperRepetitionLoop(unprompted)) {
-        wordAnnotations = unprompted;
+      if (unprompted.wordAnnotations.length && !hasWhisperRepetitionLoop(unprompted.wordAnnotations)) {
+        pass = unprompted;
       }
     }
-    if (!wordAnnotations.length) {
-      return { transcript: "", wordAnnotations: [] };
-    }
+    const { wordAnnotations, points } = pass;
     return {
+      ...(rawDtw && { points }),
       transcript: wordAnnotations.map((w) => w.text).join(" "),
       wordAnnotations,
     };

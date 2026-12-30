@@ -1,12 +1,14 @@
 import { execFileSync } from "node:child_process";
-import { hash, sha, check, checkWords } from "../base.mjs";
+import { norm, hash, sha, check, checkWords } from "../base.mjs";
 import { DEFAULT_DTW_LEAD_MS } from "../../tajik-whisper-align.mjs";
-import { resolveWhisperConfig } from "../../whisper-stt.mjs";
+import {
+  transcribeWithWhisper,
+  resolveWhisperConfig,
+} from "../../whisper-stt.mjs";
 import { timedCopy } from "./spoken.mjs";
 import listened from "../../../content/studio/reviewed-speech.json" with { type: "json" };
 
-// A second timing pass is only for speech checked independently of the
-// timing model. Never use a forced transcript to prove that words were spoken.
+// The reference timer is reserved for independently checked speech. Never use a forced transcript to prove that words were spoken.
 export function reviewedTake(job, audio) {
   const { direction, language, scriptHash } = job.story;
   return (
@@ -58,8 +60,119 @@ export function measuredWords(narration, output, durationMs) {
   checkWords(narration, words, durationMs);
   return words;
 }
+// Soft context can suggest a plausible word even over a pause. Require a
+// distinct point in the ordinary decoder, plus signal in the word itself.
+// PCM is the exact 16 kHz mono float stream consumed by whisper.cpp.
+export function recognizeWords(narration, output, durationMs, result, pcm) {
+  const parts = output.trimEnd().split("\nASR: ");
+  check(
+    parts.length === 2 && !parts[1].includes("\n"),
+    "missing ASR transcript",
+  );
+  const [times, heard] = parts;
+  const expected = narration.split(" ");
+  const decoded = heard.split(" ");
+  const mismatch = expected.findIndex(
+    (w, i) => norm(w) !== norm(decoded[i] ?? ""),
+  );
+  check(
+    mismatch < 0 && decoded.length === expected.length,
+    "transcript mismatch at word " +
+      (mismatch < 0 ? expected.length + 1 : mismatch + 1),
+  );
+  const words = measuredWords(heard, times, durationMs);
+  const { points, wordAnnotations } = result;
+  check(
+    points?.length &&
+      points.every(
+        (ms, i) =>
+          Number.isInteger(ms) &&
+          ms > 0 &&
+          ms >= (points[i - 1] ?? 0) &&
+          ms <= durationMs + 40,
+      ),
+    "missing raw DTW",
+  );
+  // A contextual completion cannot drop an extra, clearly repeated word.
+  const copies = (list, word) =>
+    list.filter((w, i) => i && w === word && list[i - 1] === word).length;
+  const raw = wordAnnotations.map((w) => norm(w.text));
+  for (const word of new Set(raw)) {
+    check(
+      copies(raw, word) <= copies(expected.map(norm), word),
+      "extra spoken word",
+    );
+  }
+  let last = 0,
+    matches = 0;
+  for (const [i, word] of words.entries()) {
+    word.text = expected[i];
+    const at = word.startMs + DEFAULT_DTW_LEAD_MS;
+    const point = points.find((ms) => ms > last && Math.abs(ms - at) <= 120);
+    check(point, "missing acoustic point at word " + (i + 1));
+    last = point;
+    if (
+      wordAnnotations.some(
+        (w) =>
+          norm(w.text) === norm(word.text) &&
+          Math.abs(parseFloat(w.startOffset) * 1000 - at) <= 120,
+      )
+    )
+      matches++;
+    const first = word.startMs * 16;
+    const end = Math.min(word.endMs, words[i + 1]?.startMs ?? durationMs) * 16;
+    let sum = 0;
+    check(end * 4 <= pcm.length && end > first, "missing audio span");
+    for (let j = first; j < end; j++) sum += pcm.readFloatLE(j * 4) ** 2;
+    // -50 dBFS RMS excludes codec noise in otherwise silent gaps.
+    check(sum / (end - first) > 1e-5, "silent word " + (i + 1));
+  }
+  check(
+    matches >= Math.max(2, words.length * 0.4),
+    "insufficient matching speech",
+  );
+  checkWords(narration, words, durationMs);
+  return words;
+}
+
+export function encodeTake(file, audio, profile) {
+  execFileSync(
+    "ffmpeg",
+    [
+      "-v",
+      "error",
+      "-y",
+      "-i",
+      "pipe:0",
+      "-c:a",
+      "libmp3lame",
+      "-b:a",
+      profile.mp3BitrateKbps + "k",
+      file,
+    ],
+    { input: audio, stdio: ["pipe", "ignore", "pipe"] },
+  );
+}
+
+export async function inspectSpeech({
+  job,
+  audio,
+  file,
+  durationMs,
+  automaticOnly = false,
+}) {
+  const language = job.story.language;
+  const result = await transcribeWithWhisper({
+    audioPath: file,
+    language,
+    prompt: job.narration,
+    rawDtw: ["tg", "uz"].includes(language) && durationMs < 30000,
+  });
+  return measureTake({ job, audio, file, durationMs, result, automaticOnly });
+}
+
 export function measureTake(
-  { job, audio, file, durationMs, result },
+  { job, audio, file, durationMs, result, automaticOnly = false },
   env = process.env,
 ) {
   try {
@@ -68,9 +181,17 @@ export function measureTake(
       words: timedCopy(job, result.wordAnnotations, durationMs),
     };
   } catch (e) {
-    if (e.message !== "transcript mismatch" || !reviewedTake(job, audio))
-      throw e;
+    if (e.message !== "transcript mismatch") throw e;
   }
+  const reviewed = !automaticOnly && reviewedTake(job, audio);
+  check(
+    reviewed ||
+      (job.publication === false &&
+        ["tg", "uz"].includes(job.story.language) &&
+        durationMs < 30000 &&
+        result.points?.length),
+    "transcript mismatch",
+  );
   const { model } = resolveWhisperConfig(env);
   check(model && env.STUDIO_ALIGN_TAKE, "review timer required");
   const pcm = execFileSync(
@@ -78,16 +199,33 @@ export function measureTake(
     ["-v", "error", "-i", file, "-ar", "16000", "-ac", "1", "-f", "f32le", "-"],
     { maxBuffer: 2000000 },
   );
-  const out = execFileSync(
-    env.STUDIO_ALIGN_TAKE,
-    [model, job.story.language, job.narration],
-    {
-      input: pcm,
-      encoding: "utf8",
-      stdio: ["pipe", "pipe", "pipe"],
-      timeout: 240000,
-    },
-  );
+  let out;
+  try {
+    out = execFileSync(
+      env.STUDIO_ALIGN_TAKE,
+      [
+        model,
+        job.story.language,
+        job.narration,
+        ...(reviewed ? [] : ["--recognize"]),
+      ],
+      {
+        input: pcm,
+        encoding: "utf8",
+        stdio: ["pipe", "pipe", "pipe"],
+        timeout: 240000,
+      },
+    );
+  } catch (e) {
+    // execFileSync includes the private narration in the default error.
+    throw Error("Whisper decoder failed " + (e.status ?? e.code ?? "unknown"));
+  }
+  if (!reviewed)
+    return {
+      method: "context-whisper-dtw",
+      source: sha(audio),
+      words: recognizeWords(job.narration, out, durationMs, result, pcm),
+    };
   return {
     method: "listened-whisper-dtw",
     source: sha(audio),

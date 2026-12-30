@@ -240,6 +240,7 @@ test("Tajik uses selected voices and no backup when quota is unavailable", async
 });
 
 import {
+  recognizeWords,
   measuredWords,
   measureTake,
   reviewedTake,
@@ -276,4 +277,60 @@ test("a new, silent or substituted recording cannot inherit evidence from a list
       }),
     /mismatch/,
   );
+});
+
+test("context must decode every word and agree with raw DTW and audible PCM", () => {
+  const text = "Suv ber menga";
+  const times = "4 180\n8 440\n14 740\n";
+  const raw = {
+    points: [180, 440, 740],
+    wordAnnotations: ["Su", "ber", "menga"].map((text, i) => ({
+      text,
+      startOffset: [0.18, 0.44, 0.74][i] + "s",
+    })),
+  };
+  const pcm = Buffer.from(new Float32Array(16000).fill(0.08).buffer);
+  const attempt = (transcript = text, result = raw, samples = pcm) =>
+    recognizeWords(
+      text,
+      times + "ASR: " + transcript + "\n",
+      1000,
+      result,
+      samples,
+    );
+  assert.deepEqual(
+    attempt().map((w) => w.endMs),
+    raw.points,
+  );
+  for (const other of [
+    "Suv menga",
+    "Suv ber ber menga",
+    "Suv ol menga",
+    "Suv menga ber",
+  ])
+    assert.throws(() => attempt(other), /mismatch/);
+  assert.throws(
+    () => recognizeWords(text, times, 1000, raw, pcm),
+    /missing ASR/,
+  );
+  assert.throws(() => attempt(text, { ...raw, points: [180, 740] }), /point/);
+  assert.throws(
+    () => attempt(text, { ...raw, points: [180, 740, 440] }),
+    /raw DTW/,
+  );
+  assert.throws(
+    () => attempt(text, { ...raw, wordAnnotations: [] }),
+    /insufficient/,
+  );
+  assert.throws(
+    () =>
+      attempt(text, {
+        ...raw,
+        wordAnnotations: [...raw.wordAnnotations, raw.wordAnnotations[2]],
+      }),
+    /extra/,
+  );
+  const cut = Buffer.from(pcm);
+  cut.fill(0, 300 * 64, 500 * 64);
+  assert.throws(() => attempt(text, raw, cut), /silent word 2/);
 });
