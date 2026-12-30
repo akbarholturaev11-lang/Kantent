@@ -348,7 +348,7 @@ export async function transcribeWithWhisper({
       // Studio compares *unmapped* acoustic points with a second decoder.
       // Keep them paired with the selected pass, including on a loop retry.
       const points = rawDtw ? (payload.transcription ?? []).flatMap((item) =>
-        (item.tokens ?? []).filter((t) => t.t_dtw > 0 && HAS_WORD_CHARS.test(item.text ?? "") && !/^\p{P}+$/u.test(t.text))
+        (item.tokens ?? []).filter((t) => t.t_dtw > 0 && HAS_WORD_CHARS.test(item.text ?? "") && !/^[\s\p{P}]+$/u.test(t.text))
           .map((t) => t.t_dtw * 10)) : undefined;
       return { wordAnnotations, points };
     };

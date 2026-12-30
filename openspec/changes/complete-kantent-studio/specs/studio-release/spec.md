@@ -83,3 +83,15 @@ The existing studio SHALL track the accepted input revision, active role, lease,
 #### Scenario: Uploaded media is not an observed publication
 - **WHEN** Zernio accepts media or reserves a slot without a confirmed platform post
 - **THEN** retain the corresponding receipt and wait for the actual publication mapping before counting performance
+
+### Requirement: Recover short private speech without a new take
+The studio SHALL reuse the saved source when short private Uzbek or Tajik speech fails ordinary recognition. Contextual recognition SHALL leave other tokens available and require complete word order, measured timing, ordinary decoder support and audible speech. Reference-only timing SHALL require an independently listened source and script pair.
+
+#### Scenario: A prompted word falls in a silent gap
+- **WHEN** spelling context suggests the missing word but the corresponding audio interval is silent or lacks a distinct measured anchor
+- **THEN** hold the take with the word position and retain the original audio without requesting another recording
+
+#### Scenario: Verify automatic recognition of a completed issue
+- **WHEN** a speech replay is dispatched for a saved language, business and week
+- **THEN** read only the script and original voice, bypass manual exceptions and cached timing, and report automatic recognition or a failed check
+- **AND** do not reserve TTS, write to storage, render a new master or publish anything

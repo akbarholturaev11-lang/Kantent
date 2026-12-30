@@ -11,7 +11,7 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 - Symptom: Six private TG and UZ takes required listening before the server could time them.
 - Cause: Orthography, merged words and Mandarin switches confused the ordinary decoder. Tajik remapping discarded some original evidence. A prompted decoder can also repeat a missing word over a pause.
 - Remedy: Retain the ordinary decoder's unfiltered lexical DTW evidence for short private takes. On mismatch allow one contextual decode with soft spelling hints and require complete word order, separate raw anchors and audible signal per word. Only independently reviewed hashes can use the forced timer.
-- Evidence: Local replay of six original takes matched 226 word starts. Six copies with one word or Mandarin expression removed were held. No voice was requested again.
+- Evidence: Six original takes decoded 226 words. Six copies with one word or Mandarin expression removed were held. Linux replay 52699494780 exposed a standalone space 600 ms before a Mandarin token in one local comparison. Unprompted Chinese recognition of the isolated phrase confirmed 等一下. New contextual timing excludes standalone spaces in both passes. Archived timings remain unchanged. No voice was requested again.
 - Prevention: Run Studio private production with verify_speech enabled to test the saved source without cached timing or manual exceptions. Preserve the exact source on failure.
 - Status: Limited to short private TG and UZ reviews. Future scheduled delivery is tracked separately in 3.5.
 

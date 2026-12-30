@@ -334,3 +334,11 @@ test("context must decode every word and agree with raw DTW and audible PCM", ()
   cut.fill(0, 300 * 64, 500 * 64);
   assert.throws(() => attempt(text, raw, cut), /silent word 2/);
 });
+
+test("a standalone space before Mandarin cannot stand in for acoustic speech", () => {
+  const words = "Як 等一下";
+  const tokens = "5 160\n6 520\n15 1100\n";
+  const live = measuredWords(words, tokens, 1500, { lexical: true });
+  assert.equal(live[1].startMs, 995);
+  assert.equal(measuredWords(words, tokens, 1500)[1].startMs, 415);
+});

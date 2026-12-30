@@ -24,7 +24,12 @@ export function reviewedTake(job, audio) {
     )
   );
 }
-export function measuredWords(narration, output, durationMs) {
+export function measuredWords(
+  narration,
+  output,
+  durationMs,
+  { lexical = false } = {},
+) {
   const tokens = output
     .trim()
     .split("\n")
@@ -33,6 +38,7 @@ export function measuredWords(narration, output, durationMs) {
     byte = 0,
     priorTime = -1;
   const words = narration.split(" ").map((text) => {
+    const spaceEnd = byte + 1;
     byte += Buffer.byteLength(" " + text);
     const first = pos;
     while (pos < tokens.length && tokens[pos][0] <= byte) {
@@ -50,9 +56,14 @@ export function measuredWords(narration, output, durationMs) {
       pos++;
     }
     check(pos > first && tokens[pos - 1][0] === byte, "missing word boundary");
+    // Whisper may timestamp a standalone leading space in a pause hundreds
+    // of milliseconds before a Hanzi token. Keep historic reference timing
+    // unchanged, but compare lexical points between the two live decoders.
+    const onset = lexical && tokens[first][0] === spaceEnd ? first + 1 : first;
+    check(onset < pos, "missing lexical token");
     return {
       text,
-      startMs: Math.max(0, tokens[first][1] - DEFAULT_DTW_LEAD_MS),
+      startMs: Math.max(0, tokens[onset][1] - DEFAULT_DTW_LEAD_MS),
       endMs: tokens[pos - 1][1],
     };
   });
@@ -80,7 +91,7 @@ export function recognizeWords(narration, output, durationMs, result, pcm) {
     "transcript mismatch at word " +
       (mismatch < 0 ? expected.length + 1 : mismatch + 1),
   );
-  const words = measuredWords(heard, times, durationMs);
+  const words = measuredWords(heard, times, durationMs, { lexical: true });
   const { points, wordAnnotations } = result;
   check(
     points?.length &&
