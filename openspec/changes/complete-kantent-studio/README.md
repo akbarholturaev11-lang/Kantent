@@ -2,6 +2,10 @@
 
 [Yagona ish ro‘yxati](tasks.md) · [Qabul tartibi](design.md) · [Server dalillari](cloud-delivery.md) · [Ijodiy xarita](creative-scope.md) · [Agentga topshiriq](handoff.md)
 
+## 2026-12-30 · yangi ssenariydan videoga
+
+[Uchta yopiq RU video](cloud-delivery.md#haftalik-ishlab-chiqarish) GitHub Linux’da boshidan tayyorlandi. Haftalik natijalar MCP orqali ko‘rinadi. Oldingi o‘nta paket, egasining buyurtmasi va nashr tartibi saqlandi. Boshqa tillar, jismoniy Mac sinovi va ijtimoiy nashr alohida qabul qilinadi.
+
 ## 2026-12-29 tekshiruvi · main 85eccdc5
 
 Server tayyor kirish paketini mustaqil render qildi. R2 da 10 ta texnik namuna va MCP da 14 ta vosita tekshirilgan. [Navbat sinovi](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52505913507) qo‘lda chaqirilgan. Jadval bo‘yicha avtomatik ishga tushish va Mac o‘chirilgan paytda yangi topshiriqni oxirigacha yetkazish 3.5 da tekshiriladi.

@@ -304,7 +304,10 @@ export function PropArt({
         </g>
       );
     case "card": {
-      const w = Math.max(150, text.length * 27 + 56);
+      const w = Math.max(
+        150,
+        [...text].length * (hanzi(text) === HANZI_FONT ? 46 : 27) + 56,
+      );
       return (
         <g transform="translate(0 -72)">
           <rect
@@ -539,7 +542,50 @@ export function PropArt({
           />
         </g>
       );
-    case "notebook":
+    case "notebook": {
+      const chars = [...(lines[0] ?? "")];
+      // One character per cell in the recall exercise. Single-character
+      // rehearsals retain the original open book and centre fold.
+      if (chars.length > 1 && chars.every((c) => /^\p{Script=Han}$/u.test(c))) {
+        const cell = Math.min(76, 360 / chars.length);
+        const left = (-chars.length * cell) / 2;
+        return (
+          <g>
+            <rect
+              x="-200"
+              y="-94"
+              width="400"
+              height="108"
+              rx="12"
+              fill={paper}
+              {...outline}
+            />
+            {chars.map((char, i) => (
+              <g key={i} transform={`translate(${left + i * cell} -40)`}>
+                <rect
+                  y={-cell / 2}
+                  width={cell}
+                  height={cell}
+                  stroke="#78b2c4"
+                  strokeWidth="3"
+                  fill="none"
+                />
+                <text
+                  x={cell / 2}
+                  y={cell * 0.25}
+                  textAnchor="middle"
+                  fontSize={cell * 0.78}
+                  fontFamily={HANZI_FONT}
+                  fontWeight="700"
+                  fill={ink}
+                >
+                  {char}
+                </text>
+              </g>
+            ))}
+          </g>
+        );
+      }
       return (
         <g>
           <path d="M-206 14L-168 -98H168L206 14Z" fill={paper} {...outline} />
@@ -564,6 +610,7 @@ export function PropArt({
           )}
         </g>
       );
+    }
     case "tile": {
       const wide = Math.max(
         168,

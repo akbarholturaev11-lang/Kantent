@@ -102,3 +102,7 @@ Har bir tilning mustaqil ssenariysi o‘sha tildagi platformalar uchun asos bo�
 Har platformani o‘z akkauntidagi o‘xshash postlar, oldindan tanlangan maqsad va teng kuzatuv davri bilan solishtiring. Mutlaq ko‘rishlar farqi yoki platformalar o‘rtachasi alohida variantga asos bo‘lmaydi. Amaldagi [ssenariy](../../../hsk-tu-vous/content/studio/scenario-policy.json) va [tajriba](../../../hsk-tu-vous/content/experiments.json) mezonlarini qo‘llang.
 
 Masalan, TikTok’da tomoshabin boshidayoq chiqib ketsa, birinchi kadrni yoki kirish gapini alohida sinang. Keyinroq chiqib ketsa, o‘sha sahna ritmini tekshiring. Faqat shu kanalning keyingi natijasi foydani tasdiqlasa va sifat hamda sarf chegaralari saqlansa, variantni o‘sha yerda davom ettiring. Aks holda asosiy variantni saqlang.
+
+## Haftalik xususiy video
+
+3.10 uchun har bir yo‘nalish va UTC haftasi bitta ishga tegishli. Ssenariy yozilgach ayni hafta uchun o‘zgarmaydi. Matn va ovoz profili saqlangan ovozni aniqlaydi. Sahna o‘zgarsa qayta ishlash mumkin. Yangi haftada avvalgi matn takrorlansa ijodiy manbani yangilang. RU Instagram tavsiyasi faqat o‘z biznesi uchun kirish yoki ritm sinoviga ta’sir qiladi. Natijani ko‘rish nashr huquqini bermaydi.

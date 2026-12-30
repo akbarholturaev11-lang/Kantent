@@ -74,3 +74,59 @@ test("exclusive speech reservation, immutable result, no owner writes or false f
     [...stored.keys()].every((k) => k.startsWith("studio/factory/v1/shop/")),
   );
 });
+
+import { weeklyReviews } from "../src/weekly-reviews.mjs";
+import {
+  issueKey,
+  speechKey,
+  packetKey,
+} from "../../../scripts/studio/cloud/keys.mjs";
+import { createHash } from "node:crypto";
+
+test("weekly readback verifies each master independently across UTC week boundaries", async () => {
+  const hash = (key) =>
+    createHash("sha256").update(JSON.stringify(key)).digest("hex");
+  const week = "2026-12-28",
+    lane = "shop",
+    base = "studio/factory/v1/shop/";
+  const job = {
+    week,
+    profileId: "test",
+    publication: false,
+    narration: "слово",
+    story: { direction: lane, language: "ru", scriptHash: hash("слово") },
+  };
+  const speech = hash(speechKey(job, job.profileId));
+  const values = new Map();
+  const bucket = {
+    get: async (k) => values.get(k),
+    head: async (k) => values.get(k),
+  };
+  const status = async (date = "2027-01-03T23:59:59Z") =>
+    (await weeklyReviews(bucket, date)).map((x) => x.status);
+  values.set(base + hash(issueKey(lane, week)) + "/script", {
+    json: async () => job,
+  });
+  assert.deepEqual(await status(), ["waiting", "script", "waiting"]);
+  values.set(base + speech + "/claim", {});
+  assert.equal((await status())[1], "voice-requested");
+  values.set(base + hash(packetKey(job, speech)) + "/packet", {
+    customMetadata: { sha256: digest },
+  });
+  assert.equal((await status())[1], "rendering");
+  values.set(base + digest + "/receipt", {
+    json: async () => ({ input: digest, sha256: digest }),
+  });
+  values.set(base + digest + "/master", {
+    customMetadata: { sha256: "broken" },
+  });
+  assert.equal((await status())[1], "invalid-master");
+  values.set(base + digest + "/master", { customMetadata: { sha256: digest } });
+  assert.deepEqual(await status(), ["waiting", "technical-review", "waiting"]);
+  assert.deepEqual(
+    await status("2027-01-04T00:00:00Z"),
+    Array(3).fill("waiting"),
+  );
+  job.narration = "changed";
+  assert.equal((await status())[1], "invalid-script");
+});

@@ -1,3 +1,4 @@
+import { weeklyReviews } from "./weekly-reviews.mjs";
 import { reviewStatus } from "./render-store.mjs";
 import { marketKey, saveMarket } from "../../../scripts/studio/market.mjs";
 import {
@@ -144,7 +145,11 @@ export function registerResearch(mcp, env, read, write) {
           ),
         ),
       );
-      return { reports, publication: false };
+      return {
+        reports,
+        weekly: await weeklyReviews(bucket),
+        publication: false,
+      };
     },
   );
   if (write)

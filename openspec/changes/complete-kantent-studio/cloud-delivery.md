@@ -1,5 +1,21 @@
 # 2026-12-29 · Yopiq server renderi va erkin buyurtma
 
+## Haftalik ishlab chiqarish
+
+2026-12-30 kuni GitHub-hosted Linux ijrochilari qo‘lda berilgan haftalik buyruqdan boshlab har bir ssenariy, ovoz, belgilangan so‘zlar va MP4 ni o‘zi yaratdi. Mahalliy MP4 yoki audio yuklanmadi. Natija R2 da yopiq. Worker 20 dagi `studio.renders` amali uchta haftalik natijani va avvalgi 10 paketni qaytardi. MP4 baytlari qayddagi SHA-256 bilan mos, har biri to‘liq dekodlandi. Video 1080 × 1920, 30 fps, AAC. Jadvalning o‘zi va Mac jismonan o‘chirilgan sinov 3.5 da ochiq.
+
+| Yo‘nalish | Kadr | Sahna | Davomiylik | Render | SHA-256 boshi |
+|---|---:|---:|---:|---:|---|
+| [HSK AI](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52645943728) | 587 | 15 | 19.57 s | 256 s | dca30a1f |
+| [SHOP](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52646243529) | 460 | 11 | 15.33 s | 105 s | c1726946 |
+| [PROFESSIONAL FORMAT](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52646251926) | 538 | 15 | 17.93 s | 163 s | 47c86832 |
+
+[Birinchi urinishda](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52645075146) HSK AI ovozida xitoycha jumla to‘liq chiqmadi. Yozuv saqlandi. Yangi matnda 买单 ikki marta eshitildi. SHOP va professional kadrlar tuzatilganda mavjud ovoz saqlandi. TTS qo‘shimcha narxi 0 USD. Umumiy infratuzilma hisobi bu o‘lchovga kirmaydi. Daftar sotuv taklifi yopiq, narx va sotuv chaqirig‘i yo‘q.
+
+`studio-factory.yml` dushanba, chorshanba va juma 06:17 UTC da bitta haftani tekshiradi. Uch yo‘nalish mustaqil. `gh workflow run studio-factory.yml --ref main -f week=2026-12-28` tayyor fayllar xeshini tekshiradi. Bitta yo‘nalish uchun `-f lane=shop` qo‘shing. Ovoz so‘rovi natijasi noma’lum bo‘lsa qaytarmang. Avval saqlangan so‘rov va provayder natijasini solishtiring. R2 yozuvlari `studio/factory/v1/` ichida. GitHub va Cloudflare ishlashi kerak. Yangi ovoz uchun tasdiqlangan bepul yo‘l va kvota talab qilinadi. Kanalga joylash alohida tasdiqlanadi.
+
+## 2026-12-29 · oldindan tayyorlangan paketlar
+
 ## Amaldagi natija
 
 - Server ish tarmog‘i `feat/kantent-server-20261229`. #168 va #169, studiya, SHOP va infra tarixi birlashtirildi. Ochiq `feat/kantent-free-render-20261229` tarmog‘iga faqat ijrochi, umumiy kompozitsiya, nutq almashinuvi va workflow chiqdi. Kirish paketi, maxsus buyurtma mazmuni, natija va tasdiq kalitlari u yerga joylanmadi. Main uchun faqat tekshirilgan yakuniy daraxt olinadi.
@@ -13,15 +29,15 @@
 
 GitHub Actions `studio-queue.yml` har soatning 08, 23, 38 va 53-daqiqalariga rejalangan (UTC). Qo‘lda ham ishga tushadi. GitHub navbatni kechiktirishi mumkin. `main` dagi boshqa yangilanishlar tasdiqlangan ijrochini o‘zgartirmaydi. `STUDIO_QUEUE_SHA` qayta ishlatiladigan `studio-private-executor.yml` faylining to‘liq commitiga teng. GitHub OIDC da chaqiruvchi main, repo ID, hodisa, bajaruvchi ish jarayonining nomi va SHA birga tekshiriladi. Ijrochi `7aa0c35b` dagi kodni ishlatadi. Yangilashda avval yangi ijrochi commitini tekshiring, so‘ng Worker pinini va chaqiruvchini birga almashtiring. `STUDIO_RENDER_PREFIX` o‘zgarmaydi.
 
-Ijrochi 0–8 biznes va 9 erkin buyurtma slotlarini tekshiradi. Tayyor videoning qaydi hamda master metama’lumoti mos bo‘lsa, render ochilmaydi. Chala paketning saqlangan sahnalari qayta ishlatiladi. Kirish tayyorlash va R2 ga topshirish alohida bosqich. GitHub yangi ovoz yozmaydi, pulli xizmatni yoqmaydi va ijtimoiy tarmoqqa jo‘natmaydi. Yangi paket uchun navbatni kutish yoki quyidagi buyruqni ishlatish mumkin. R2 ga yuborilmagan mahalliy faylni server ko‘rmaydi.
+Ijrochi 0–8 biznes va 9 erkin buyurtma slotlarini tekshiradi. Tayyor videoning qaydi hamda master metama’lumoti mos bo‘lsa, render ochilmaydi. Chala paketning saqlangan sahnalari qayta ishlatiladi. Kirish tayyorlash va R2 ga topshirish alohida bosqich. Bu paket navbati yangi ovoz yozmaydi, pulli xizmatni yoqmaydi va ijtimoiy tarmoqqa jo‘natmaydi. Yangi paket uchun navbatni kutish yoki quyidagi buyruqni ishlatish mumkin. R2 ga yuborilmagan mahalliy faylni server ko‘rmaydi.
 
 Har kuni 02:17 UTC da Worker ommaviy manbalarni tekshiradi. To‘liq natija bo‘lmasa 03, 09 va 16 UTC soatlaridagi navbat ayni kanallarni Linux orqali qayta tekshiradi. Yangi ko‘rsatkich kelmasa avvalgi kuzatuv sanasi saqlanadi. Boshqaruv uchun GitHub Actions va OAuth orqali `studio.renders` hamda `studio.insights` dan foydalaning.
 
 ## Railway ishlamasa
 
-GitHub doim R2 ga qaraydi. Railway sog‘ligini tekshirish, uning loyihasi yoki undan xabar kelishi shart emas. Bu yo‘l R2 ga yetib kelgan render paketidan boshlanadi. Railway ichidagina qolgan material, ovoz yaratish yoki post yuborish bu navbatga kirmaydi. GitHub Actions, Cloudflare Worker va R2 ishlashi kerak.
+GitHub doim R2 ga qaraydi. Railway sog‘ligini tekshirish, uning loyihasi yoki undan xabar kelishi shart emas. Haftalik RU ijrochisi ssenariydan boshlaydi. Eski navbat R2 ga yetib kelgan render paketidan boshlanadi. Railway ichidagina qolgan material, ovoz yaratish yoki post yuborish bu navbatga kirmaydi. GitHub Actions, Cloudflare Worker va R2 ishlashi kerak.
 
-Bitta navbat ishlaydi. OAuth orqali `studio.renders` har bir joyni tekshiradi. `blocked` chiqsa o‘sha joyning kirishi, qaydi va master xeshini solishtiring. Qolgan ish davom etadi. R2 vaqtincha javob bermasa keyingi tekshiruv qayta o‘qiydi. Avvalgi tayyor natijani o‘chirmang.
+Tayyor paketlar bitta navbatda ishlaydi. OAuth orqali `studio.renders` har bir joyni tekshiradi. `blocked` chiqsa o‘sha joyning kirishi, qaydi va master xeshini solishtiring. Qolgan ish davom etadi. R2 vaqtincha javob bermasa keyingi tekshiruv qayta o‘qiydi. Avvalgi tayyor natijani o‘chirmang.
 
 `gh workflow run studio-recovery-proof.yml --ref main` ikki alohida Linux mashinasida faqat sinov uchun bir soniyali sun’iy paket ishlatadi. Birinchisi bitta sahnani saqlab to‘xtaydi. Ikkinchisi xeshni tekshiradi, qolgan sahnani tugatadi va qayta urinishda yozuv bo‘lmasligini tekshiradi. Sinov ombori GitHub artefakti orqali uzatiladi. Haqiqiy R2 alohida navbatda tekshiriladi.
 

@@ -103,3 +103,11 @@ Run `node scripts/studio/cli.mjs learn` to save local proposals including the re
 - Daily totals in `content/feedback/timelines/` come from the provider, one row for a calendar day. They fill gaps for these leads only and are never a fixed `24h` or `7d` window.
 
 Too little evidence keeps the shared control. Weekly shared exploration remains independent of platform trials. Do not change the reading age, the limits or `action-lexicon.json` because of a result. Extend the lexicon when a visible action is missed, in all three languages at once.
+
+### Weekly private production on GitHub
+
+Each Monday at 06:17 UTC, `studio-factory.yml` starts a separate Russian review for each business. Wednesday and Friday at the same time check the same week and resume incomplete work. A manual run accepts the Monday date and optionally one lane. The scheduled Linux job needs no transfer from the editor. It reads the latest committed feedback, checks the SHOP reference, reserves an approved free voice once, measures actual speech, directs the cartoon, renders and verifies a private master. A missing or extra word stops alignment. Check the existing recording before resolving an uncertain request.
+
+The writer rotates 16 lesson examples across three exercises per direction. It reads Hanzi, pinyin and meaning together from verified lessons. An eligible Instagram RU opening or pacing trial only affects its own direction. Add more checked examples before the pool repeats. A duplicate script for a later week is held. No offer or social publication is authorized by this workflow.
+
+The owner can inspect `studio.renders.weekly` and fetch a week with `node scripts/studio/cloud/fetch-issue.mjs YYYY-MM-DD` using the existing private transfer grant. The original ten prepared slots remain in `studio.renders.reports`. See [server evidence and recovery](../../../openspec/changes/complete-kantent-studio/cloud-delivery.md).

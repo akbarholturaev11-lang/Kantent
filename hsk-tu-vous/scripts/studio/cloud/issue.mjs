@@ -1,10 +1,12 @@
 // Private, price-free Russian rehearsals. The script and its action beats are
 // composed together. Never infer time from a word count.
 import { read, hash, check, norm, sha } from "../base.mjs";
+import { practice } from "./practice.mjs";
 import { checkStory } from "../storyboard.mjs";
-export const lanes = ["hsk-ai", "shop", "professional"];
+import { lanes, weekOf, issueKey } from "./keys.mjs";
+export { lanes, weekOf };
 // Keep the rejected bilingual take available for diagnostic review.
-export const issueId = (lane, week) => hash(["private-ru-v2", lane, week]);
+export const issueId = (lane, week) => hash(issueKey(lane, week));
 const product = "erichkrause-large-square-notebooks-10";
 const image =
   "17939a62f6c4e6fe48b9ebd8f09fd09a12826a372b6c3dc4e4a01519ccfbf369";
@@ -38,18 +40,12 @@ export async function reference(asset) {
   check(r.ok, "SHOP unavailable");
   return verifyProduct(await r.json(), asset);
 }
-export function weekOf(now) {
-  const date = new Date(now);
-  date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
-  return date.toISOString().slice(0, 10);
-}
 const idea = (cause, action, effect) => ({ cause, action, effect });
 export function issue(lane, week, feedback) {
   check(lanes.includes(lane) && weekOf(week) === week, "unknown issue");
   const variant = Math.round(
     (Date.parse(week) - Date.parse("2026-12-28")) / 604800000,
   );
-  const pick = (a, b, c) => [a, b, c][((variant % 3) + 3) % 3];
   const decisions = feedback.decisions.filter(
     (d) => d.lane === lane && d.language === "ru" && d.platform === "instagram",
   );
@@ -88,7 +84,18 @@ export function issue(lane, week, feedback) {
       ...extra,
     });
   }
-  if (lane === "hsk-ai") {
+  let evidence;
+  if (variant > 0) {
+    ({ ideas, evidence } = practice(
+      variant,
+      lane,
+      beat,
+      props,
+      alt,
+      adaptation?.action === "propose-trial" &&
+        adaptation.variable === "pacing",
+    ));
+  } else if (lane === "hsk-ai") {
     ideas = {
       mistake: idea(
         "Ужин окончен",
@@ -107,13 +114,7 @@ export function issue(lane, week, feedback) {
       ),
     };
     beat(
-      alt
-        ? "Опять чай? Где же счёт?"
-        : pick(
-            "Третья чашка? Панда в панике!",
-            "Чай опять? Панда уже спешит!",
-            "Сколько можно пить чай?",
-          ),
+      alt ? "Опять чай? Где же счёт?" : "Третья чашка? Панда в панике!",
       "close:panda",
       "mistake",
       "freeze wait",
@@ -153,17 +154,10 @@ export function issue(lane, week, feedback) {
     });
   } else if (lane === "shop") {
     ideas = source.ideas;
-    beat(
-      pick(
-        "Куда делась третья черта?",
-        "Две черты влезли. А третья?",
-        "Почему знак вылез за край?",
-      ),
-      "close:panda",
-      "overflow",
-      "write",
-      { pencil: "panda", notebook: "table:mid" },
-    );
+    beat("Куда делась третья черта?", "close:panda", "overflow", "write", {
+      pencil: "panda",
+      notebook: "table:mid",
+    });
     beat("Упёрлась прямо в край!", "paper:overflow", "overflow", "stuck");
     beat("Панда берёт другую тетрадь.", "wide", "tool", "show", {
       notebook: "none",
@@ -208,13 +202,7 @@ export function issue(lane, week, feedback) {
       ),
     };
     beat(
-      alt
-        ? "Мне, пожалуйста… А дальше тишина."
-        : pick(
-            "В меню всё понятно.",
-            "Слово знакомо с детства.",
-            "Панда выучил всё меню.",
-          ),
+      alt ? "Мне, пожалуйста… А дальше тишина." : "В меню всё понятно.",
       "wide",
       "problem",
       "read enter",
@@ -271,5 +259,13 @@ export function issue(lane, week, feedback) {
     scriptHash: hash(narration),
   };
   checkStory(story);
-  return { week, story, narration, parts, adaptation, publication: false };
+  return {
+    week,
+    story,
+    narration,
+    parts,
+    adaptation,
+    evidence,
+    publication: false,
+  };
 }

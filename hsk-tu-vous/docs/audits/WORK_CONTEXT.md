@@ -11,9 +11,9 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 - Symptom: A private video could resume in Linux only after an operator uploaded a prepared package.
 - Cause: The original transfer extracted an audio stream from an existing local MP4.
 - Remedy: A separate main-only workflow writes a weekly RU rehearsal per lane, checks approved free voice availability, persists speech and measured cues, and uses the existing renderer. SHOP uses a verified sample without an offer.
-- Evidence: Worker identity and exclusive claim tests cover cross-workflow access, duplicate requests and mismatched receipts. See the OpenSpec delivery notes for live runs.
+- Evidence: Worker identity and exclusive claim tests cover cross-workflow access, duplicate requests and mismatched receipts. Manual Linux runs 52645943728, 52646243529 and 52646251926 produced three verified masters. Worker 20 reported all three plus ten prior slots. See the OpenSpec delivery notes.
 - Prevention: Separate private rehearsal IDs from active packets. Never retry uncertain synthesis or publish a rehearsal.
-- Status: Technical verification and editorial acceptance remain distinct.
+- Status: Private RU production verified. Physical shutdown, scheduled execution, other languages and publication remain separate checks.
 
 ### EXP-034 — Historical evidence replay after collection (2026-12-30)
 

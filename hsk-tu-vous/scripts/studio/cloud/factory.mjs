@@ -1,13 +1,7 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
-import {
-  check,
-  checkWords,
-  sha,
-  fileHash,
-  durationMs,
-  norm,
-} from "../base.mjs";
+import { check, checkWords, sha, fileHash, durationMs } from "../base.mjs";
+import { timedCopy } from "./spoken.mjs";
 import { prepare } from "./production-input.mjs";
 import { weekOf, reference, lanes } from "./issue.mjs";
 import { store } from "./factory-store.mjs";
@@ -114,14 +108,7 @@ if (!packet) {
       language: "ru",
       prompt: narration,
     });
-    const words = result.wordAnnotations.map((w) => ({
-      text: w.text,
-      startMs: Math.round(parseFloat(w.startOffset) * 1000),
-      endMs: Math.round(parseFloat(w.endOffset) * 1000),
-    }));
-    if (norm(words.map((w) => w.text).join("")) !== norm(narration))
-      console.log("Transcript differs", words.length, "words");
-    checkWords(narration, words, audioDurationMs);
+    const words = timedCopy(job, result.wordAnnotations, audioDurationMs);
     evidence = { audioSha256, words };
     await save(voiceId + "/words", evidence);
   }

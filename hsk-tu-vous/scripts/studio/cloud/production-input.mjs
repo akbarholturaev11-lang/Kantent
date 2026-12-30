@@ -1,20 +1,21 @@
+import { packetKey, speechKey } from "./keys.mjs";
 import { hash, read, check, root } from "../base.mjs";
 import { issue, issueId, reference } from "./issue.mjs";
 
 // Resolve the script exactly once per issue, including retries days later.
 // Only master generation needs the current catalog and product image.
 export function identities(job) {
-  const { story, narration, product } = job;
+  const { story } = job;
   const profile = read(
     "content/" +
       (story.direction === "professional" ? "expert-" : "") +
       "voice-profile.json",
   );
-  const voiceId = hash([narration, profile.profileId]);
+  const voiceId = hash(speechKey(job, profile.profileId));
   return {
     profile,
     voiceId,
-    key: hash([story, voiceId, product?.image, "v1"]),
+    key: hash(packetKey(job, voiceId)),
   };
 }
 export async function prepare(io, lane, week, now) {
@@ -33,6 +34,16 @@ export async function prepare(io, lane, week, now) {
       feedbackAt: data.coverage?.asOf,
       product,
     };
+    // This entry is immutable. Replaying the same weekly request is safe,
+    // but an exhausted topic rotation must not masquerade as a new script.
+    const priorKey = hash(["written", job.story.scriptHash]) + "/script";
+    const prior = await io(priorKey);
+    check(
+      !prior || JSON.parse(prior).week === week,
+      "new source example required",
+    );
+    await io(priorKey, Buffer.from(JSON.stringify({ week })));
+    job.profileId = identities(job).profile.profileId;
     await io(id + "/script", Buffer.from(JSON.stringify(job)));
   }
   const { story, narration } = job;
@@ -44,5 +55,10 @@ export async function prepare(io, lane, week, now) {
       job.week === week,
     "script identity",
   );
-  return { id, job, ...identities(job) };
+  const keys = identities(job);
+  check(
+    !job.profileId || keys.profile.profileId === job.profileId,
+    "review profile changed",
+  );
+  return { id, job, ...keys };
 }

@@ -23,6 +23,19 @@ The existing owner controller SHALL remain authoritative for typed operations, p
 - **WHEN** a grant is revoked, a private input is unverified, a required scope is absent or the cost allowance is unknown or exhausted
 - **THEN** the affected operation is held and reports a recoverable reason without exposing secrets or enabling another paid route
 
+### Requirement: Private weekly studio production
+A dedicated GitHub-hosted workflow on main SHALL create one private Russian review per direction and UTC week independently of Railway and desktop media.
+
+#### Scenario: A week has no prepared inputs
+- **WHEN** a new week starts and the approved free route is available
+- **THEN** write the direction-specific script, persist one speech request, measure the recorded words and produce a verified private master
+- **AND** apply only eligible channel-specific writing trials and omit any unverified offer
+
+#### Scenario: A weekly job is repeated
+- **WHEN** the job already has a matching master and receipt
+- **THEN** verify the bytes and frame count before skipping setup and speech
+- **AND** expose status separately from prepared slots without modifying publication state
+
 ### Requirement: Remote acceptance with the Mac offline
 The server SHALL demonstrate a complete private run under its real identity and an explicit measured cost limit before taking over scheduling.
 
