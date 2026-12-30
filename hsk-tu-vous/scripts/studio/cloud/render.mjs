@@ -35,7 +35,13 @@ let step = "identity",
   browser;
 let token,
   refresh = 0;
+const factory = process.env.STUDIO_FACTORY_PACKET;
+const storage = factory
+  ? (await import("./factory-store.mjs")).store(process.env.STUDIO_FACTORY_LANE)
+  : null;
 async function access(name, bytes) {
+  if (storage)
+    return storage(name === "input" ? factory + "/packet" : name, bytes);
   if (Date.now() >= refresh) {
     const oidc = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
     oidc.searchParams.set("audience", "kantent-private-review");
@@ -74,6 +80,7 @@ async function render() {
     console.log("No work for this slot");
     return;
   }
+  if (factory) check(hash(packet) === factory, "factory packet");
   const prefix = hash(packet) + "/";
   if (await access(prefix + "receipt")) {
     console.log("Already verified");

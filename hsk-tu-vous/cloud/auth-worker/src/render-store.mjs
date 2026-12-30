@@ -51,10 +51,10 @@ export function trustedQueue(p, pin) {
 
 // The reporting job receives a short-lived token for aggregate updates only.
 // It cannot request review inputs, media or the broader transfer credential.
-export function trustedLearning(p) {
+export function trustedLearning(p, file = "studio-feedback") {
   const repository = "akbarholturaev11-lang/Kantent";
   const ref = "refs/heads/main";
-  const workflow = repository + "/.github/workflows/studio-feedback.yml@" + ref;
+  const workflow = repository + "/.github/workflows/" + file + ".yml@" + ref;
   return (
     p.repository_id === "1409076378" &&
     p.repository === repository &&
@@ -143,9 +143,79 @@ export async function pendingReviews(bucket, prefix, now = new Date()) {
   return { slots, completed, channels: ids, blocked };
 }
 
+export const trustedFactory = (p) => trustedLearning(p, "studio-factory");
+
+// Separate namespace for automatic, unpublished cuts. A caller never obtains
+// the owner credential or access to the previous production packets.
+export async function factoryStore(request, b, root, owner, runnerSha) {
+  const path = new URL(request.url).pathname;
+  const noCache = { "cache-control": "private, no-store" };
+  if (path === "/internal/studio/factory/product" && request.method === "GET") {
+    const packet = await b.get("studio/render/" + root + "/3/input");
+    if (!packet) return deny(404);
+    const { asset, plan } = await packet.json();
+    if (plan?.direction !== "shop" || !asset) return deny(409);
+    return new Response(asset, { headers: noCache });
+  }
+  const match = path.match(
+    /^\/internal\/studio\/factory\/(hsk-ai|professional|shop)\/([a-f0-9]{64})\/(script|claim|voice|words|packet|part-\d{1,3}|master|receipt)$/,
+  );
+  if (!match) return deny();
+  const [, lane, id, file] = match;
+  const base = "studio/factory/v1/" + lane + "/" + id + "/";
+  const key = base + file;
+  if (request.method === "GET") {
+    const item = await b.get(key);
+    if (!item) return deny(404);
+    return new Response(item.body, {
+      headers: { ...noCache, "x-sha256": item.customMetadata.sha256 },
+    });
+  }
+  const size = Number(request.headers.get("content-length")),
+    sum = request.headers.get("x-sha256");
+  const max =
+    file === "master"
+      ? 80 * 1024 ** 2
+      : file === "receipt" || file === "claim"
+        ? 4096
+        : 8 * 1024 ** 2;
+  if (
+    owner ||
+    !runnerSha ||
+    request.method !== "PUT" ||
+    !hex.test(sum) ||
+    !(size > 0 && size <= max) ||
+    !request.body
+  )
+    return deny();
+  if (file === "claim") {
+    const stored = await b.put(key, request.body, {
+      sha256: sum,
+      customMetadata: { sha256: sum },
+      onlyIf: { etagDoesNotMatch: "*" },
+    });
+    return deny(stored ? 204 : 409);
+  }
+  if (file === "receipt") {
+    const body = await request.text(),
+      row = JSON.parse(body);
+    if (
+      row.input !== id ||
+      row.sha !== runnerSha ||
+      !hex.test(row.audio) ||
+      !hex.test(row.sha256) ||
+      row.sha256 !== (await b.head(base + "master"))?.customMetadata?.sha256
+    )
+      return deny(409);
+    return save(b, key, body, sum);
+  }
+  return save(b, key, request.body, sum);
+}
+
 export async function renderStore(request, env) {
   const b = env.ARTIFACTS;
   const endpoint = new URL(request.url).pathname;
+  const factory = endpoint.startsWith("/internal/studio/factory/");
   const feeds = endpoint === "/internal/studio/market";
   const pending = endpoint === "/internal/studio/pending";
   const learning = endpoint === "/internal/studio/learning";
@@ -165,17 +235,23 @@ export async function renderStore(request, env) {
     try {
       const { payload } = await jwtVerify(auth, keyset, {
         issuer,
-        audience: learning ? "kantent-feedback" : "kantent-private-review",
+        audience: factory
+          ? "kantent-factory"
+          : learning
+            ? "kantent-feedback"
+            : "kantent-private-review",
         algorithms: ["RS256"],
         maxTokenAge: "6m",
       });
       if (
-        learning
-          ? !trustedLearning(payload)
-          : !trustedQueue(payload, env.STUDIO_QUEUE_SHA) &&
-            (pending ||
-              feeds ||
-              !trustedWorkflow(payload, env.STUDIO_ACTION_SHA))
+        factory
+          ? !trustedFactory(payload)
+          : learning
+            ? !trustedLearning(payload)
+            : !trustedQueue(payload, env.STUDIO_QUEUE_SHA) &&
+              (pending ||
+                feeds ||
+                !trustedWorkflow(payload, env.STUDIO_ACTION_SHA))
       )
         return deny();
       runnerSha = payload.sha;
@@ -184,6 +260,7 @@ export async function renderStore(request, env) {
     }
   }
   const root = env.STUDIO_RENDER_PREFIX ?? env.STUDIO_ACTION_SHA;
+  if (factory) return factoryStore(request, b, root, owner, runnerSha);
   if (pending) {
     if (request.method !== "GET" || !/^[a-f0-9]{40}$/.test(root)) return deny();
     return Response.json(await pendingReviews(b, root), {

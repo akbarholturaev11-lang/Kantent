@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-035 — Server-authored private reviews (2026-12-30)
+
+- Symptom: A private video could resume in Linux only after an operator uploaded a prepared package.
+- Cause: The original transfer extracted an audio stream from an existing local MP4.
+- Remedy: A separate main-only workflow writes a weekly RU rehearsal per lane, checks approved free voice availability, persists speech and measured cues, and uses the existing renderer. SHOP uses a verified sample without an offer.
+- Evidence: Worker identity and exclusive claim tests cover cross-workflow access, duplicate requests and mismatched receipts. See the OpenSpec delivery notes for live runs.
+- Prevention: Separate private rehearsal IDs from active packets. Never retry uncertain synthesis or publish a rehearsal.
+- Status: Technical verification and editorial acceptance remain distinct.
+
 ### EXP-034 — Historical evidence replay after collection (2026-12-30)
 
 - Symptom: Replaying an ISO date stopped working once the first live report existed.
