@@ -9,6 +9,7 @@
   "preview_urls": false,
   "vars": {
     "KANTENT_ENABLED": "0",
+    "STUDIO_SHOP_TASKS": "0",
     "KANTENT_SETUP": "0",
     "KANTENT_ISSUER": "https://kantent-cloud.hsk-ai-shop.workers.dev"
   },

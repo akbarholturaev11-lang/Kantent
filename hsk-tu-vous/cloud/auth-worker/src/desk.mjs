@@ -21,6 +21,10 @@ export const briefSchema = z.strictObject({
   style: short,
   brief: z.string().trim().max(3500).optional(),
   requestId: slug,
+  targetWeek: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
+    const date = new Date(value + "T00:00:00Z");
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value && date.getUTCDay() === 1;
+  }).optional(),
 });
 const evidence = z.string().trim().min(1).max(3500);
 const command = z.discriminatedUnion("op", [
@@ -149,6 +153,7 @@ export async function listTasks(bucket, { requestId, cursor, role } = {}) {
       );
       return {
         requestId: brief.requestId,
+        ...(brief.targetWeek ? { targetWeek: brief.targetWeek } : {}),
         lane: brief.lane,
         language: brief.language,
         platform: brief.platform,
