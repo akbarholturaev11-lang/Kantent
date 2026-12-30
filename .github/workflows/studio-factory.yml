@@ -4,6 +4,11 @@ on:
     - cron: '17 6 * * 1,3,5'
   workflow_dispatch:
     inputs:
+      lane:
+        description: One direction or the complete weekly batch
+        type: choice
+        default: all
+        options: [all, hsk-ai, shop, professional]
       week:
         description: Optional Monday to resume (YYYY-MM-DD UTC)
         required: false
@@ -11,18 +16,18 @@ on:
 permissions:
   contents: read
   id-token: write
-concurrency:
-  group: studio-private-production
-  cancel-in-progress: false
 jobs:
   produce:
     if: github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: studio-private-production-${{ matrix.lane }}
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        lane: [hsk-ai, shop, professional]
+        lane: ${{ fromJSON(inputs.lane == 'shop' && '["shop"]' || inputs.lane == 'professional' && '["professional"]' || inputs.lane == 'hsk-ai' && '["hsk-ai"]' || '["hsk-ai","shop","professional"]') }}
     defaults:
       run:
         working-directory: hsk-tu-vous
@@ -41,7 +46,7 @@ jobs:
           WEEK: ${{ inputs.week }}
         run: node scripts/studio/cloud/preflight.mjs "$LANE" "$WEEK"
       - name: Build the locked local speech aligner
-        if: steps.inspect.outputs.complete == 'false'
+        if: steps.inspect.outputs.complete == 'false' && steps.inspect.outputs.measured == 'false'
         run: |
           set -euo pipefail
           src="$RUNNER_TEMP/whisper"

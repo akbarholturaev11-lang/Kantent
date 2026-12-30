@@ -4,8 +4,7 @@ import { read, hash, check, norm, sha } from "../base.mjs";
 import { checkStory } from "../storyboard.mjs";
 export const lanes = ["hsk-ai", "shop", "professional"];
 // Keep the rejected bilingual take available for diagnostic review.
-export const issueId = (lane, week) =>
-  hash([lane === "hsk-ai" ? "private-ru-v2" : "private-ru-v1", lane, week]);
+export const issueId = (lane, week) => hash(["private-ru-v2", lane, week]);
 const product = "erichkrause-large-square-notebooks-10";
 const image =
   "17939a62f6c4e6fe48b9ebd8f09fd09a12826a372b6c3dc4e4a01519ccfbf369";
@@ -187,8 +186,8 @@ export function issue(lane, week, feedback) {
     beat("Получится без подсказки?", "wide", "payoff", "cheer", {
       notebook: "none",
       pencil: "none",
-      done: "panda",
-      product: "table:right",
+      done: "table:mid",
+      product: "none",
     });
   } else {
     ideas = {
@@ -229,7 +228,7 @@ export function issue(lane, week, feedback) {
       { menu: "table:left" },
       ["Мне, пожалуйста…"],
     );
-    beat("И тишина.", "pair", "problem", "stuck wait");
+    beat("И тишина.", "pair", "problem", "stuck wait", { menu: "none" });
     beat("Подсказка исчезла.", "close:panda", "problem", "shrug listen");
     beat("Узнать слово в меню проще,", "prop:menu", "practice", "read wait", {
       menu: "panda:both",

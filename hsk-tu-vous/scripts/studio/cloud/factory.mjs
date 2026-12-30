@@ -4,15 +4,12 @@ import {
   check,
   checkWords,
   sha,
-  read,
-  hash,
   fileHash,
   durationMs,
-  root,
   norm,
 } from "../base.mjs";
-import { summary } from "../learning-sync.mjs";
-import { issue, weekOf, reference, lanes, issueId } from "./issue.mjs";
+import { prepare } from "./production-input.mjs";
+import { weekOf, reference, lanes } from "./issue.mjs";
 import { store } from "./factory-store.mjs";
 import { direct } from "../stage-plan.mjs";
 import { soundArgs } from "../sound.mjs";
@@ -35,47 +32,21 @@ const json = async (key) => {
   return b && JSON.parse(b);
 };
 const save = (key, val) => io(key, Buffer.from(JSON.stringify(val)));
-const id = issueId(lane, week);
-const asset = lane === "shop" ? await io("product") : null;
-const product = asset ? await reference(asset) : null;
-check(lane !== "shop" || product, "missing approved product");
-let job = await json(id + "/script");
-if (!job) {
-  const data = summary(root, now);
-  job = {
-    ...issue(lane, week, data),
-    created: now.toISOString(),
-    source: process.env.GITHUB_SHA,
-    feedbackAt: data.coverage?.asOf,
-    product,
-  };
-  await save(id + "/script", job);
-}
+const { id, job, voiceId, profile, key } = await prepare(io, lane, week, now);
 const { story, narration } = job;
-check(
-  story.direction === lane &&
-    story.language === "ru" &&
-    story.scriptHash === hash(narration) &&
-    job.week === week,
-  "script identity",
-);
+const asset = lane === "shop" ? await io("product") : null;
+if (lane === "shop") await reference(asset);
 console.log("Private issue", lane, week, id, story.shots.length, "beats");
-const profile = read(
-  "content/" +
-    (lane === "professional" ? "expert-" : "") +
-    "voice-profile.json",
-);
 check(
   profile.status === "approved" &&
     profile.ttsModel === "fish-audio/s3-pro:free" &&
     profile.locale === "ru-RU",
   "approved free voice unavailable",
 );
-const voiceId = hash([narration, profile.profileId]);
-const key = hash([story, voiceId, product?.image, "v1"]);
 let packet = await io(key + "/packet");
 if (!packet) {
-  check(isWhisperSttAvailable(), "Whisper required before voice");
+  let evidence = await json(voiceId + "/words");
+  check(evidence || isWhisperSttAvailable(), "Whisper required before voice");
   let audio = await io(voiceId + "/voice");
   if (!audio) {
     const apiKey = requireOpenRouterKey();
@@ -137,7 +108,6 @@ if (!packet) {
   );
   const audioDurationMs = durationMs(file),
     audioSha256 = fileHash(file);
-  let evidence = await json(voiceId + "/words");
   if (!evidence) {
     const result = await transcribeWithWhisper({
       audioPath: file,
@@ -164,7 +134,7 @@ if (!packet) {
     narration,
     words: evidence.words,
     image: asset ? "item.webp" : null,
-    imageSha256: product?.image,
+    imageSha256: job.product?.image,
     liveEvents: { fps: 30 },
   });
   const mix = ff([

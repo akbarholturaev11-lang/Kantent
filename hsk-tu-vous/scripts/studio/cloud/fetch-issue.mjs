@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { identities } from "./production-input.mjs";
 import { store } from "./factory-store.mjs";
 import { lanes, weekOf, issueId } from "./issue.mjs";
 import { sha, hash, read, check, checkWords } from "../base.mjs";
@@ -26,13 +27,7 @@ async function fetchIssue(lane) {
     "script mismatch",
   );
   save("json", job);
-  const profile = read(
-    "content/" +
-      (lane === "professional" ? "expert-" : "") +
-      "voice-profile.json",
-  );
-  const voiceId = hash([narration, profile.profileId]);
-  const key = hash([story, voiceId, product?.image, "v1"]);
+  const { voiceId, key } = identities(JSON.parse(job));
   const packet = await io(key + "/packet");
   if (!packet) {
     const audio = await io(voiceId + "/voice");
