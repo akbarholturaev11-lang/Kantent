@@ -12,7 +12,7 @@ import {
   norm,
 } from "../base.mjs";
 import { summary } from "../learning-sync.mjs";
-import { issue, weekOf, reference, lanes } from "./issue.mjs";
+import { issue, weekOf, reference, lanes, issueId } from "./issue.mjs";
 import { store } from "./factory-store.mjs";
 import { direct } from "../stage-plan.mjs";
 import { soundArgs } from "../sound.mjs";
@@ -35,7 +35,7 @@ const json = async (key) => {
   return b && JSON.parse(b);
 };
 const save = (key, val) => io(key, Buffer.from(JSON.stringify(val)));
-const id = hash(["private-ru-v1", lane, week]);
+const id = issueId(lane, week);
 const asset = lane === "shop" ? await io("product") : null;
 const product = asset ? await reference(asset) : null;
 check(lane !== "shop" || product, "missing approved product");

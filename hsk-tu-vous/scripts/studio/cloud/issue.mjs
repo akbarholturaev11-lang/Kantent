@@ -3,6 +3,9 @@
 import { read, hash, check, norm, sha } from "../base.mjs";
 import { checkStory } from "../storyboard.mjs";
 export const lanes = ["hsk-ai", "shop", "professional"];
+// Keep the rejected bilingual take available for diagnostic review.
+export const issueId = (lane, week) =>
+  hash([lane === "hsk-ai" ? "private-ru-v2" : "private-ru-v1", lane, week]);
 const product = "erichkrause-large-square-notebooks-10";
 const image =
   "17939a62f6c4e6fe48b9ebd8f09fd09a12826a372b6c3dc4e4a01519ccfbf369";
@@ -125,7 +128,8 @@ export function issue(lane, week, feedback) {
     beat("Как попросить счёт?", "close:panda", "phrase", "think wait", {
       teapot: "table:right",
     });
-    beat("Скажи по-китайски. 买单！", "pair", "phrase", "say listen", {}, [
+    beat("Скажи по-китайски.", "wide", "phrase", "think listen");
+    beat("买单！", "close:panda", "phrase", "say listen", {}, [
       "买单！",
       "Mǎidān!",
     ]);
@@ -138,11 +142,12 @@ export function issue(lane, week, feedback) {
     beat("Теперь твоя очередь.", "close:panda", "test", "point-up away", {
       bill: "none",
     });
-    beat("Позови официанта и попроси счёт.", "wide", "test", "call enter");
-    beat("Вместе. 服务员，买单！", "pair", "test", "say yes", {}, [
-      "服务员，买单！",
-      "Fúwùyuán, mǎidān!",
-    ]);
+    beat("Официант снова берёт чайник.", "wide", "test", "call enter", {
+      teapot: "monkey",
+    });
+    beat("Что скажешь?", "close:panda", "test", "think wait");
+    beat("Вспомни два слога.", "pair", "test", "ask listen");
+    beat("买单！", "close:panda", "test", "say yes", {}, ["买单！", "Mǎidān!"]);
     beat("Получилось! Можно платить.", "wide", "test", "cheer give", {
       coins: "panda",
       bill: "table:mid",

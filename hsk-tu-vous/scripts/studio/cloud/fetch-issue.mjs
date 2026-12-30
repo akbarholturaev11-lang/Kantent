@@ -1,0 +1,106 @@
+// Owner readback only. Never expose private links, tokens or captions to CI.
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { store } from "./factory-store.mjs";
+import { lanes, weekOf, issueId } from "./issue.mjs";
+import { sha, hash, read, check, checkWords } from "../base.mjs";
+import { shotSections } from "../stage-plan.mjs";
+import { captionsToSrt } from "../../lib.mjs";
+const [week = weekOf(new Date()), only] = process.argv.slice(2);
+check(weekOf(week) === week, "expected Monday UTC");
+const owner = fs.readFileSync("review/server/.transfer", "utf8").trim();
+const dir = path.resolve("review/studio/server", week);
+fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+async function fetchIssue(lane) {
+  const io = store(lane, owner);
+  const save = (ext, body) =>
+    fs.writeFileSync(path.join(dir, lane + "." + ext), body, { mode: 0o600 });
+  const job = await io(issueId(lane, week) + "/script");
+  if (!job) return "waiting for script";
+  const { story, narration, product, publication } = JSON.parse(job);
+  check(
+    publication === false &&
+      hash(narration) === story.scriptHash &&
+      story.direction === lane,
+    "script mismatch",
+  );
+  save("json", job);
+  const profile = read(
+    "content/" +
+      (lane === "professional" ? "expert-" : "") +
+      "voice-profile.json",
+  );
+  const voiceId = hash([narration, profile.profileId]);
+  const key = hash([story, voiceId, product?.image, "v1"]);
+  const packet = await io(key + "/packet");
+  if (!packet) {
+    const audio = await io(voiceId + "/voice");
+    if (!audio)
+      return (await io(voiceId + "/claim"))
+        ? "pending provider reconciliation"
+        : "waiting for voice";
+    save("wav", audio);
+    return "waiting for measured direction";
+  }
+  const { plan } = JSON.parse(packet);
+  check(
+    plan.scriptHash === story.scriptHash &&
+      plan.direction === lane &&
+      plan.frames > 0,
+    "plan mismatch",
+  );
+  const words = plan.track.flatMap((s) => s.words);
+  checkWords(narration, words, (1000 * plan.frames) / plan.fps);
+  save("plan.json", JSON.stringify(plan, null, 2));
+  save(
+    "srt",
+    captionsToSrt(
+      words,
+      read("content/visual-system.json").captions,
+      shotSections(plan.track, plan.frames, plan.fps),
+    ),
+  );
+  const digest = sha(packet);
+  const receipt = await io(digest + "/receipt");
+  if (!receipt) return "render in progress";
+  const result = JSON.parse(receipt);
+  const bytes = await io(digest + "/master");
+  check(
+    result.input === digest &&
+      result.sha256 === sha(bytes) &&
+      result.frames === plan.frames &&
+      result.parts === plan.track.length,
+    "master mismatch",
+  );
+  save("mp4", bytes);
+  const file = path.join(dir, lane + ".mp4");
+  const audio = execFileSync(
+    "ffmpeg",
+    [
+      "-v",
+      "error",
+      "-xerror",
+      "-i",
+      file,
+      "-map",
+      "0:a",
+      "-c",
+      "copy",
+      "-f",
+      "adts",
+      "-",
+    ],
+    { maxBuffer: 8000000 },
+  );
+  check(sha(audio) === result.audio, "audio mismatch");
+  save("receipt.json", receipt);
+  return {
+    file,
+    frames: result.frames,
+    elapsed: result.elapsed,
+    run: result.run,
+  };
+}
+for (const lane of only ? [only] : lanes)
+  console.log(lane, await fetchIssue(lane));

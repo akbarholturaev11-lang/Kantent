@@ -34,7 +34,14 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
+      - name: Verify completion before starting costly setup
+        id: inspect
+        env:
+          LANE: ${{ matrix.lane }}
+          WEEK: ${{ inputs.week }}
+        run: node scripts/studio/cloud/preflight.mjs "$LANE" "$WEEK"
       - name: Build the locked local speech aligner
+        if: steps.inspect.outputs.complete == 'false'
         run: |
           set -euo pipefail
           src="$RUNNER_TEMP/whisper"
@@ -48,14 +55,16 @@ jobs:
           echo "HSK_AI_WHISPER_MODEL=$RUNNER_TEMP/model.bin" >> "$GITHUB_ENV"
           echo "HSK_AI_WHISPER_BIN=$src/build/bin/whisper-cli" >> "$GITHUB_ENV"
       - name: Prepare Remotion and local video tools
+        if: steps.inspect.outputs.complete == 'false'
         run: |
           npm ci --no-audit --no-fund
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
           ./node_modules/.bin/remotion browser ensure
       - name: Write, voice, align, render and verify the private review
+        if: steps.inspect.outputs.complete == 'false'
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          WEEK: ${{ inputs.week }}
+          WEEK: ${{ steps.inspect.outputs.week }}
           LANE: ${{ matrix.lane }}
         run: node scripts/studio/cloud/factory.mjs "$LANE" "$WEEK"
