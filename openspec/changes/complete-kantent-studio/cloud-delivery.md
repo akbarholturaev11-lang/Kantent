@@ -2,6 +2,12 @@
 
 ## Haftalik ishlab chiqarish
 
+Har bir biznesda RU, TG va UZ alohida tayyorlanadi. `tg` tojikcha, `uz` lotin yozuvidagi o‘zbekcha. GitHub topshirig‘ini bitta tilga cheklash uchun `-f language=tg` yoki `-f language=uz` ishlating. `studio.renders` ga ayni tilni bering. Til ko‘rsatilmasa MCP avvalgi RU javobini saqlaydi. GitHub esa barcha tillarni tekshiradi.
+
+[Olti yangi yozuv](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52659639136) birinchi urinishda saqlandi. Whisper ayrim so‘zlarni noto‘g‘ri tanidi. Tinglab tekshirilgan ovoz va matn juftliklarining xeshlari saqlandi. [Ikkinchi ish](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52660784433) avvalgi ovozlarni o‘qib, vaqtni haqiqiy audiodan qayta o‘lchadi. Oltita yangi video yaratildi. Qolgan uchta RU natijasining xeshi tasdiqlandi. Yangi yozuvda matn mos kelmasa, ovozni almashtirmasdan tekshiring. Puck tanlovi TG professional yopiq sinovi uchun berilgan. UZ SHOP sinovi yangi savdo akkauntini yoqmaydi.
+
+### Dastlabki ruscha sinov
+
 2026-12-30 kuni GitHub-hosted Linux ijrochilari qo‘lda berilgan haftalik buyruqdan boshlab har bir ssenariy, ovoz, belgilangan so‘zlar va MP4 ni o‘zi yaratdi. Mahalliy MP4 yoki audio yuklanmadi. Natija R2 da yopiq. Worker 20 dagi `studio.renders` amali uchta haftalik natijani va avvalgi 10 paketni qaytardi. MP4 baytlari qayddagi SHA-256 bilan mos, har biri to‘liq dekodlandi. Video 1080 × 1920, 30 fps, AAC. Jadvalning o‘zi va Mac jismonan o‘chirilgan sinov 3.5 da ochiq.
 
 | Yo‘nalish | Kadr | Sahna | Davomiylik | Render | SHA-256 boshi |
@@ -35,7 +41,7 @@ Har kuni 02:17 UTC da Worker ommaviy manbalarni tekshiradi. To‘liq natija bo�
 
 ## Railway ishlamasa
 
-GitHub doim R2 ga qaraydi. Railway sog‘ligini tekshirish, uning loyihasi yoki undan xabar kelishi shart emas. Haftalik RU ijrochisi ssenariydan boshlaydi. Eski navbat R2 ga yetib kelgan render paketidan boshlanadi. Railway ichidagina qolgan material, ovoz yaratish yoki post yuborish bu navbatga kirmaydi. GitHub Actions, Cloudflare Worker va R2 ishlashi kerak.
+GitHub doim R2 ga qaraydi. Railway sog‘ligini tekshirish, uning loyihasi yoki undan xabar kelishi shart emas. Haftalik RU, TG va UZ ijrochisi ssenariydan boshlaydi. Eski navbat R2 ga yetib kelgan render paketidan boshlanadi. Railway ichidagina qolgan material, ovoz yaratish yoki post yuborish bu navbatga kirmaydi. GitHub Actions, Cloudflare Worker va R2 ishlashi kerak.
 
 Tayyor paketlar bitta navbatda ishlaydi. OAuth orqali `studio.renders` har bir joyni tekshiradi. `blocked` chiqsa o‘sha joyning kirishi, qaydi va master xeshini solishtiring. Qolgan ish davom etadi. R2 vaqtincha javob bermasa keyingi tekshiruv qayta o‘qiydi. Avvalgi tayyor natijani o‘chirmang.
 

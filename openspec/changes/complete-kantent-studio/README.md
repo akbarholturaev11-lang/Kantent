@@ -4,7 +4,7 @@
 
 ## 2026-12-30 · yangi ssenariydan videoga
 
-[Uchta yopiq RU video](cloud-delivery.md#haftalik-ishlab-chiqarish) GitHub Linux’da boshidan tayyorlandi. Haftalik natijalar MCP orqali ko‘rinadi. Oldingi o‘nta paket, egasining buyurtmasi va nashr tartibi saqlandi. Boshqa tillar, jismoniy Mac sinovi va ijtimoiy nashr alohida qabul qilinadi.
+[Haftalik yopiq ishlar](cloud-delivery.md#haftalik-ishlab-chiqarish) to‘qqizta yo‘nalish va til juftligini qamraydi. RU, TG va UZ uchun matn, yozuv va vaqt mustaqil. MCP orqali har bir tilni alohida tekshiring. Avvalgi o‘nta paket va erkin buyurtma saqlandi. Jismoniy Mac sinovi, tarif tekshiruvi va ijtimoiy nashr alohida qabul qilinadi.
 
 ## 2026-12-29 tekshiruvi · main 85eccdc5
 

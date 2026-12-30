@@ -29,16 +29,22 @@ async function fetchIssue(lane) {
     fs.writeFileSync(path.join(dir, lane + "." + ext), body, { mode: 0o600 });
   const job = await io(issueId(lane, week, language) + "/script");
   if (!job) return "waiting for script";
-  const { story, narration, product, publication } = JSON.parse(job);
+  const parsed = JSON.parse(job);
+  const { story, narration, publication } = parsed;
   check(
-    publication === false &&
+    parsed.week === week &&
+      publication === false &&
       hash(narration) === story.scriptHash &&
       story.language === language &&
       story.direction === lane,
     "script mismatch",
   );
   save("json", job);
-  const { voiceId, key } = identities(JSON.parse(job));
+  const { voiceId, key, profile } = identities(parsed);
+  check(
+    !parsed.profileId || parsed.profileId === profile.profileId,
+    "profile mismatch",
+  );
   const packet = await io(key + "/packet");
   if (!packet) {
     const audio = await io(voiceId + "/voice");
@@ -52,6 +58,7 @@ async function fetchIssue(lane) {
   const { plan } = JSON.parse(packet);
   check(
     plan.scriptHash === story.scriptHash &&
+      plan.language === language &&
       plan.direction === lane &&
       plan.frames > 0,
     "plan mismatch",

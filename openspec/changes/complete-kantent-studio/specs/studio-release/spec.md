@@ -24,12 +24,18 @@ The existing owner controller SHALL remain authoritative for typed operations, p
 - **THEN** the affected operation is held and reports a recoverable reason without exposing secrets or enabling another paid route
 
 ### Requirement: Private weekly studio production
-A dedicated GitHub-hosted workflow on main SHALL create one private Russian review per direction and UTC week independently of Railway and desktop media.
+A dedicated GitHub-hosted workflow on main SHALL create one private review per direction, language (RU, TG, UZ) and UTC week independently of Railway and desktop media.
 
 #### Scenario: A week has no prepared inputs
 - **WHEN** a new week starts and the approved free route is available
 - **THEN** write the direction-specific script, persist one speech request, measure the recorded words and produce a verified private master
 - **AND** apply only eligible channel-specific writing trials and omit any unverified offer
+
+#### Scenario: A recording requires an independent check
+- **WHEN** automatic recognition cannot confirm the exact words
+- **THEN** preserve the recording and require independent review of the script, voice and audio before measuring the reference with local Whisper DTW
+- **AND** a change of language, profile, source recording or narration invalidates that check
+- **AND** the review confers no publishing authority
 
 #### Scenario: A weekly job is repeated
 - **WHEN** the job already has a matching master and receipt

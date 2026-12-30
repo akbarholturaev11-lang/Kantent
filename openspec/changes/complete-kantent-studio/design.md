@@ -16,7 +16,7 @@ Sahna tuzishda [ViMax](https://github.com/HKUDS/ViMax) usulidan qahramon, muhit 
 | Yo‘nalish | Ssenariy va ko‘rinish | Til, ovoz va chaqiriq |
 |---|---|---|
 | HSK AI | Dars, serial, dalilli reklama. O‘quvchi muammosi, urinish, tuzatish va amaliy foyda. Faqat tekshirilgan ilova ekrani. | RU, TG va lotin UZ. Amaldagi kundalik va haftalik til tanlovi alohida. Mahalliy Hook Lab, ovoz, CTA Lab, serial va Threads yakuni saqlanadi. |
-| SHOP | Haqiqiy SKU, litsenziyali rasm, foydalanish va xaridorga foyda. Narx videoga kiritilmaydi. 12 asosiy va 12 qo‘shimcha format. | RU va TG. Ovozli yoki harakatli matn. TG uchun tasdiqlangan Puck yozuvi joriy matn va o‘lchangan so‘zlarga mos bo‘lsin. Izohga avtomatik javob, chegirma, mavjudlik va yetkazish faqat isbotlanganida. |
+| SHOP | Haqiqiy SKU, litsenziyali rasm, foydalanish va xaridorga foyda. Narx videoga kiritilmaydi. 12 asosiy va 12 qo‘shimcha format. | RU va TG. UZ uchun yopiq F07 sinovi savdo kanalini ochmaydi. Ovozli yoki harakatli matn. TG uchun tasdiqlangan Puck yozuvi joriy matn va o‘lchangan so‘zlarga mos bo‘lsin. Izohga avtomatik javob, chegirma, mavjudlik va yetkazish faqat isbotlanganida. |
 | PROFESSIONAL FORMAT | Mavjud Expert shaklida muammo, dalil, mashq va xulosa. Oson tushuniladigan sahna yoki obyektdagi o‘zgarish. | RU, TG va lotin UZ uchun alohida Expert profili va navbat. Savdo chaqirig‘i yo‘q. To‘xtatilgan til yoki cheklangan akkaunt uchun matn taklifi faqat qoralama. |
 
 Jadval qamrovni ko‘rsatadi. Amal qilish paytida [tillar](../../../hsk-tu-vous/content/languages.json), [formatlar](../../../hsk-tu-vous/content/creative-formats.json), [kanallar](../../../hsk-tu-vous/content/publication-destinations.json), [haftalik qoida](../../../hsk-tu-vous/content/weekly-autopilot.json), [SHOP](../../../hsk-tu-vous/content/shop/channel-pacing.json) va tegishli ovoz profili qayta o‘qiladi. Sinov natijasini har bir til × format × platforma bo‘yicha alohida yozing. Ruxsat kutilayotgan satrni o‘tdi deb belgilamang.
@@ -105,4 +105,4 @@ Masalan, TikTok’da tomoshabin boshidayoq chiqib ketsa, birinchi kadrni yoki ki
 
 ## Haftalik xususiy video
 
-3.10 uchun har bir yo‘nalish va UTC haftasi bitta ishga tegishli. Ssenariy yozilgach ayni hafta uchun o‘zgarmaydi. Matn va ovoz profili saqlangan ovozni aniqlaydi. Sahna o‘zgarsa qayta ishlash mumkin. Yangi haftada avvalgi matn takrorlansa ijodiy manbani yangilang. RU Instagram tavsiyasi faqat o‘z biznesi uchun kirish yoki ritm sinoviga ta’sir qiladi. Natijani ko‘rish nashr huquqini bermaydi.
+3.10–3.11 uchun har bir yo‘nalish, til va UTC haftasi bitta ishga tegishli. Ssenariy yozilgach ayni hafta uchun o‘zgarmaydi. Matn va ovoz profili saqlangan ovozni aniqlaydi. Sahna o‘zgarsa qayta ishlash mumkin. Yangi haftada avvalgi matn takrorlansa ijodiy manbani yangilang. Instagram tavsiyasi faqat o‘z biznesi va tili uchun kirish yoki ritm sinoviga ta’sir qiladi. Natijani ko‘rish nashr huquqini bermaydi.
