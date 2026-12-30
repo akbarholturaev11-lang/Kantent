@@ -1,3 +1,4 @@
+import {syncShopProductTasks} from "./shop-product-tasks.mjs";
 import {registerResearch,dailyDesk} from './research.mjs';
 import {renderStore} from './render-store.mjs';
 import {registerDesk} from "./desk.mjs";
@@ -254,7 +255,11 @@ const providerFor=(env,deadline,mark=()=>{})=>new OAuthProvider({
   return {accessTokenTTL:Math.min(900,ttl),refreshTokenTTL:ttl<=900?0:ttl};
  }
 });
-export default {async scheduled(event,env){await dailyDesk(env,new Date(event.scheduledTime))},async fetch(request,env,ctx){
+export default {async scheduled(event,env){
+ const now=new Date(event.scheduledTime);
+ const results=await Promise.allSettled([dailyDesk(env,now),syncShopProductTasks(env,now)]);
+ for(const result of results)if(result.status==="rejected")throw result.reason;
+},async fetch(request,env,ctx){
  let reason=null,record=false,laneKind=null;
  const mark=r=>{reason=r};
  try{
