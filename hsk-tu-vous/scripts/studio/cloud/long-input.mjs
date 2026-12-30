@@ -60,7 +60,7 @@ export async function chapterInput(io, week, index) {
 
 // Offsets come from the exact rendered frame count. Never round a chapter
 // duration and carry that error across the rest of a long narration.
-export function joinPlans(job, plans) {
+export function joinPlans(job, plans, replies = new Map()) {
   check(plans.length === job.chapters.length, "missing chapter");
   const track = [];
   let frames = 0;
@@ -76,28 +76,38 @@ export function joinPlans(job, plans) {
         p.track.at(-1).to === p.frames,
       "chapter identity",
     );
-    const ms = (t) => Math.round(t + (frames * 1000) / 30);
-    const range = (r) => ({ ...r, from: r.from + frames, to: r.to + frames });
-    for (const s of p.track) {
-      check(
-        s.from + frames === (track.at(-1)?.to ?? 0) && s.to > s.from,
-        "shot gap",
-      );
-      track.push({
-        ...range(s),
-        id: i + "." + s.id,
-        at: s.at + frames,
-        review: s.review.map((t) => t + frames),
-        pages: s.pages.map(range),
-        words: s.words.map((w) => ({
-          ...w,
-          frame: w.frame + frames,
-          startMs: ms(w.startMs),
-          endMs: ms(w.endMs),
-        })),
-      });
+    const question = job.practice?.find((q) => q.after === i);
+    const reply = replies.get(i);
+    check(
+      question
+        ? reply?.track?.[0]?.words?.[0]?.text === question.hanzi + "！"
+        : !reply,
+      "reply identity",
+    );
+    for (const section of reply ? [p, reply] : [p]) {
+      const ms = (t) => Math.round(t + (frames * 1000) / 30);
+      const range = (r) => ({ ...r, from: r.from + frames, to: r.to + frames });
+      for (const s of section.track) {
+        check(
+          s.from + frames === (track.at(-1)?.to ?? 0) && s.to > s.from,
+          "shot gap",
+        );
+        track.push({
+          ...range(s),
+          id: i + "." + s.id,
+          at: s.at + frames,
+          review: s.review.map((t) => t + frames),
+          pages: s.pages.map(range),
+          words: s.words.map((w) => ({
+            ...w,
+            frame: w.frame + frames,
+            startMs: ms(w.startMs),
+            endMs: ms(w.endMs),
+          })),
+        });
+      }
+      frames += section.frames;
     }
-    frames += p.frames;
   }
   return { ...job.story, track, frames, fps: 30 };
 }

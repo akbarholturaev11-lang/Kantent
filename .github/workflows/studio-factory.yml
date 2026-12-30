@@ -15,7 +15,7 @@ on:
         default: all
         options: [all, ru, tg, uz]
       long_lesson:
-        description: Private 90–120s Uzbek and Mandarin HSK AI lesson (select hsk-ai, uz and a Monday)
+        description: Private 180–240s Uzbek and Mandarin HSK AI lesson (select hsk-ai, uz and a Monday)
         type: boolean
         default: false
       verify_speech:
@@ -123,7 +123,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        chapter: [0, 1, 2, 3, 4, 5]
+        chapter: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     concurrency: studio-long-${{ inputs.week }}-${{ matrix.chapter }}
     runs-on: ubuntu-24.04
     defaults:
@@ -180,5 +180,5 @@ jobs:
       - name: Join verified chapters and verify the private master
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core fonts-noto-cjk python3-pil
           node scripts/studio/cloud/long-master.mjs "$WEEK"

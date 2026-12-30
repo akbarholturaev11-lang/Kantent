@@ -18,12 +18,13 @@ check(
     (!only || only === "all" || lanes.includes(only)),
   "unknown route",
 );
-const long = process.argv.includes("--long");
+const extended = process.argv.includes("--extended");
+const long = extended || process.argv.includes("--long");
 if (long) check(language === "uz" && only === "hsk-ai", "invalid lesson");
 const dir = path.resolve(
   "review/studio/server",
   week,
-  long ? "long" : "",
+  extended ? "extended" : long ? "long" : "",
   language === "ru" ? "" : language,
 );
 fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
@@ -32,7 +33,7 @@ async function fetchIssue(lane) {
   const save = (ext, body) =>
     fs.writeFileSync(path.join(dir, lane + "." + ext), body, { mode: 0o600 });
   const job = await io(
-    (long ? longId(week) : issueId(lane, week, language)) + "/script",
+    (long ? longId(week, extended) : issueId(lane, week, language)) + "/script",
   );
   if (!job) return "waiting for script";
   const parsed = JSON.parse(job);

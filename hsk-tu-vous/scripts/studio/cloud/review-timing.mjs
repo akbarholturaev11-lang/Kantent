@@ -9,6 +9,7 @@ import {
   transcribeWithWhisper,
   resolveWhisperConfig,
 } from "../../whisper-stt.mjs";
+import { inspectWindows } from "./speech-windows.mjs";
 import { timedCopy } from "./spoken.mjs";
 import listened from "../../../content/studio/reviewed-speech.json" with { type: "json" };
 
@@ -197,6 +198,12 @@ export function encodeTake(file, audio, profile) {
   );
 }
 
+function contextual(job) {
+  return (
+    ["tg", "uz"].includes(job.story.language) ||
+    (job.story.language === "ru" && /\p{Script=Han}/u.test(job.narration))
+  );
+}
 export async function inspectSpeech({
   job,
   audio,
@@ -209,8 +216,25 @@ export async function inspectSpeech({
     audioPath: file,
     language,
     prompt: job.narration,
-    rawDtw: ["tg", "uz"].includes(language) && durationMs < 30000,
+    rawDtw:
+      contextual(job) && (durationMs < 30000 || job.publication === false),
   });
+  if (durationMs >= 30000 && job.publication === false && contextual(job)) {
+    if (job.story.shots) {
+      try {
+        return {
+          method: "local-whisper",
+          words: timedCopy(job, result.wordAnnotations, durationMs),
+        };
+      } catch (e) {
+        if (e.message !== "transcript mismatch") throw e;
+      }
+    }
+    return inspectWindows(
+      { job, audio, file, durationMs, result },
+      inspectSpeech,
+    );
+  }
   return measureTake({ job, audio, file, durationMs, result, automaticOnly });
 }
 
@@ -230,7 +254,7 @@ export function measureTake(
   check(
     reviewed ||
       (job.publication === false &&
-        ["tg", "uz"].includes(job.story.language) &&
+        contextual(job) &&
         durationMs < 30000 &&
         result.points?.length),
     "transcript mismatch",

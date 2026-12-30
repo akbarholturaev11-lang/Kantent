@@ -30,7 +30,11 @@ export function store(lane, owner) {
         ...(body ? { "x-sha256": sha(body) } : {}),
       },
       body,
-      signal: AbortSignal.timeout(120000),
+      // The deadline covers streaming the body too. A private long master
+      // may be up to 80 MiB. Keep server writes and small reads unchanged.
+      signal: AbortSignal.timeout(
+        owner && !body && key.endsWith("/master") ? 600000 : 120000,
+      ),
     });
     if (r.status === 404 && !body) return null;
     check(r.ok, "factory storage " + r.status + " " + key.split("/").at(-1));

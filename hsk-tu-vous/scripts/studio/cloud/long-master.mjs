@@ -1,4 +1,6 @@
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { replyClip } from "./practice-reply.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -19,6 +21,8 @@ const ff = (...args) =>
 const audioDigest = (f) =>
   sha(ff("-i", f, "-map", "0:a", "-c", "copy", "-f", "adts", "-"));
 try {
+  const replies = new Map(),
+    recordings = new Map();
   const plans = [],
     sources = [],
     list = [];
@@ -47,8 +51,7 @@ try {
     );
     plans.push(plan);
     sources.push(id);
-    ff("-i", file, "-map", "0:v", "-c", "copy", "v" + file);
-    list.push("file v" + file);
+    list.push(file);
     // AAC priming and end padding must not accumulate at joins.
     const samples = plan.frames * 1600;
     const audio = ff(
@@ -66,26 +69,64 @@ try {
     );
     check(audio.length === samples * 2, "chapter sample count");
     fs.appendFileSync(pcm, audio);
+    if (job.practice.some((q) => q.source === i)) recordings.set(i, audio);
+    const question = job.practice.find((q) => q.after === i);
+    if (question) {
+      const clip = replyClip(
+        question,
+        plans[question.source],
+        recordings.get(question.source),
+      );
+      const still = i + ".png",
+        response = "reply" + i + ".mp4";
+      ff(
+        "-i",
+        file,
+        "-vf",
+        "select=eq(n\\," + (plan.frames - 1) + ")",
+        "-frames:v",
+        "1",
+        still,
+      );
+      const script = fileURLToPath(
+        new URL("./practice-card.py", import.meta.url),
+      );
+      const payload = JSON.stringify({
+        ...question,
+        frames: clip.frames,
+        reveal: clip.reveal,
+      });
+      execFileSync(
+        process.platform === "linux" ? "/usr/bin/python3" : "python3",
+        [script, still, response, payload],
+        { cwd: dir },
+      );
+      list.push(response);
+      replies.set(i, clip);
+      fs.appendFileSync(pcm, clip.audio);
+    }
   }
-  const plan = joinPlans(job, plans);
+  const plan = joinPlans(job, plans, replies);
   console.log("Measured frames", plan.frames);
   check(
-    plan.frames >= 2700 && plan.frames <= 3600,
-    "lesson outside 90–120 seconds",
+    plan.frames >= 5400 && plan.frames <= 7200,
+    "lesson outside 180–240 seconds",
   );
   checkWords(
     job.narration,
     plan.track.flatMap((s) => s.words),
     (plan.frames * 1000) / 30,
   );
-  fs.writeFileSync(path.join(dir, "list"), list.join("\n") + "\n");
+  // The private object store accepts up to 80 MiB. Encode once from
+  // the verified masters, with headroom for AAC and the MP4 index at 240 s.
+  const inputs = list.flatMap((f) => ["-threads", "1", "-i", f]);
+  const concat =
+    list.map((_, i) => "[" + i + ":v]").join("") +
+    "concat=n=" +
+    list.length +
+    ":v=1:a=0,setpts=N/(30*TB)[out]";
   ff(
-    "-f",
-    "concat",
-    "-safe",
-    "1",
-    "-i",
-    "list",
+    ...inputs,
     "-f",
     "s16le",
     "-ar",
@@ -94,12 +135,26 @@ try {
     "1",
     "-i",
     pcm,
+    "-filter_complex",
+    concat,
     "-map",
-    "0:v",
+    "[out]",
     "-map",
-    "1:a",
+    list.length + ":a",
     "-c:v",
-    "copy",
+    "libx264",
+    "-r",
+    "30",
+    "-pix_fmt",
+    "yuv420p",
+    "-preset",
+    "veryfast",
+    "-crf",
+    "21",
+    "-maxrate",
+    "2300k",
+    "-bufsize",
+    "4600k",
     "-c:a",
     "aac",
     "-b:a",
@@ -140,6 +195,7 @@ try {
     run: process.env.GITHUB_RUN_ID,
     elapsed: Math.ceil(process.uptime()),
   };
+  check(video.length <= 80 * 1024 ** 2, "master too large");
   if (!(await io(digest + "/receipt"))) {
     await io(digest + "/packet", packet);
     await io(digest + "/master", video);

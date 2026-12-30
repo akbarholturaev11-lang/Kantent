@@ -6,7 +6,7 @@ import { issueId } from "./cloud/issue.mjs";
 import { identities } from "./cloud/production-input.mjs";
 import { locate } from "./stage-plan.mjs";
 const week = "2026-12-28";
-test("lesson resumes six independent sources without touching the weekly slot", async () => {
+test("lesson resumes twelve independent sources without touching the weekly slot", async () => {
   const data = new Map();
   const io = async (k, b) => (b ? data.set(k, b) : data.get(k));
   const job = longLesson(week);
@@ -18,7 +18,7 @@ test("lesson resumes six independent sources without touching the weekly slot", 
     return Buffer.from(text);
   });
   await recordLesson(io, week, () => assert.fail("duplicate voice"));
-  assert.equal(calls, 6);
+  assert.equal(calls, 12);
   for (const c of job.chapters) {
     const tokens = c.narration
       .split(" ")
@@ -36,7 +36,7 @@ test("lesson resumes six independent sources without touching the weekly slot", 
   );
 });
 test("every chapter shifts by the total frame count with no rounded offset drift", () => {
-  const job = longLesson(week);
+  const job = longLesson(week, false);
   const plans = job.chapters.map((c) => ({
     ...c.story,
     frames: 481,

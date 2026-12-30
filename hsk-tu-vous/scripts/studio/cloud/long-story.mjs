@@ -1,12 +1,14 @@
 // A single narrative in six short acts. Each chapter starts with an explicit
 // stage reset and can be recorded, measured and rendered independently.
+import { cafePractice } from "./cafe-practice.mjs";
 import { check, hash, norm } from "../base.mjs";
 import { checkStory } from "../storyboard.mjs";
 import { lesson } from "./local-story.mjs";
 import { weekOf } from "./keys.mjs";
 
-export const longId = (week) => hash(["private-cafe-uz-v1", week]);
-export function longLesson(week) {
+export const longId = (week, extended = true) =>
+  hash([extended ? "private-cafe-uz-v2" : "private-cafe-uz-v1", week]);
+export function longLesson(week, extended = true) {
   check(weekOf(week) === week, "Monday required");
   const chapters = [];
   const evidence = [];
@@ -247,15 +249,22 @@ export function longLesson(week) {
       ["Endi shu suhbatni do‘stingiz bilan takrorlang.", "pair", "cheer bow"],
     ],
   );
-  const narration = chapters.map((c) => c.narration).join(" ");
+  const practice = extended ? cafePractice(act) : [];
+  const narration = chapters
+    .flatMap((c, i) => {
+      const answer = practice.find((a) => a.after === i);
+      return answer ? [c.narration, answer.hanzi + "！"] : [c.narration];
+    })
+    .join(" ");
   return {
     week,
     chapters,
+    ...(extended && { practice }),
     narration,
     publication: false,
     evidence,
     story: {
-      id,
+      id: extended ? id + "-practice" : id,
       direction: "hsk-ai",
       language: "uz",
       scriptHash: hash(narration),
