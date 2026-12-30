@@ -1,3 +1,4 @@
+import visualSystem from "../../content/visual-system.json" with { type: "json" };
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -32,6 +33,12 @@ function readyEntry(overrides = {}) {
   return {
     target,
     creativePackage: {
+      faceReview: {
+        version: visualSystem.humanFacePrivacy.version,
+        result: "no-visible-human-faces",
+        videoSha256: H1,
+        coverSha256: H2,
+      },
       videoSha256: H1,
       coverSha256: H2,
       postSha256: H3,
@@ -386,6 +393,39 @@ test("Task 4.3: single-scheduler cutover fences outgoing writer, blocks on unres
       writerId: "local-mac-scheduler",
       writerEpoch: rolledBack.writerEpoch,
     }),
+    true,
+  );
+});
+
+test("Studio holds missing or stale human face reviews in every direction", () => {
+  const proof = readyEntry().creativePackage.faceReview;
+  for (const direction of ["professional", "shop", "hsk-ai", "owner"]) {
+    for (const faceReview of [
+      null,
+      { ...proof, result: "unreviewed" },
+      { ...proof, version: "old" },
+      { ...proof, videoSha256: H3 },
+      { ...proof, coverSha256: H3 },
+    ]) {
+      const result = verifyPrePublish({
+        ...readyEntry({
+          target: { direction },
+          creativePackage: { faceReview },
+        }),
+        now: NOW,
+      });
+      assert.ok(
+        result.blockers.includes("held-privacy:review-final-video-and-cover"),
+      );
+    }
+  }
+  assert.equal(
+    verifyPrePublish({
+      ...readyEntry({
+        creativePackage: { faceReview: { ...proof, result: "blur-verified" } },
+      }),
+      now: NOW,
+    }).ok,
     true,
   );
 });

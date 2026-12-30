@@ -1,5 +1,13 @@
 {
   "name": "HSK AI open-stage lessons",
+  "humanFacePrivacy": {
+    "version": "2026-12-30",
+    "scope": "Every video in every direction and language, including custom orders, drafts, thumbnails, background people, illustrations, screens and reflections.",
+    "rule": "Blur every visible human face beyond recognition throughout its appearance, including partial faces. Prefer hands, objects or a rear view with no visible face. Hold uncertain material for review.",
+    "review": "Check each source and crop, transitions and the final render. The HSK AI animal cast keeps its expressions.",
+    "blurGrid": [5, 9],
+    "blurSigma": 24
+  },
   "lessonPresentation": {
     "styleId": "explain-actions-v1",
     "effectiveFromDate": "2026-10-24",

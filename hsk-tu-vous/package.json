@@ -24,6 +24,7 @@
     "typescript": "5.9.3"
   },
   "scripts": {
+    "studio:serial": "node scripts/studio/professional-serial.mjs",
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",

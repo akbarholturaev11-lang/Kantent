@@ -95,3 +95,34 @@ The studio SHALL reuse the saved source when short private Uzbek or Tajik speech
 - **WHEN** a speech replay is dispatched for a saved language, business and week
 - **THEN** read only the script and original voice, bypass manual exceptions and cached timing, and report automatic recognition or a failed check
 - **AND** do not reserve TTS, write to storage, render a new master or publish anything
+
+### Requirement: Time continuous speech and resume a long private lesson
+The studio SHALL support private narration beyond the 30-second decoder window and preserve the ordered script and measured timing across language switches. The dedicated Uzbek–Mandarin lesson SHALL remain independent of weekly issue keys and publishing.
+
+#### Scenario: A continuous recording requires contextual recognition
+- **WHEN** a private long take needs corroboration after ordinary recognition
+- **THEN** select real pauses supported by aligned words, recheck the entire audio as contiguous shorter windows and offset verified words by their actual sample positions
+- **AND** reject unsupported cuts, missing words, silent substitutions or extra speech without estimating timestamps
+
+#### Scenario: A single chapter fails after synthesis
+- **WHEN** the same lesson is dispatched again
+- **THEN** reuse stored source recordings, verify completed chapter receipts and resume unfinished work
+- **AND** release a private master only after verifying all chapters, every word, continuous frames, audio duration, the 180–240 second runtime, full decode and storage readback
+
+#### Scenario: The learner answers before hearing the example
+- **WHEN** an extended practice question ends
+- **THEN** show a four-second response clock before the measured answer and reveal Hanzi and pinyin
+- **AND** reuse the unique matching recap phrase and account for the complete practice interval in all later subtitles and audio
+
+### Requirement: Reviewed human faces in professional serials
+
+The studio SHALL apply the canonical human face privacy policy before editorial camera moves and require a separate final review of video and cover for prepublication simulation.
+
+#### Scenario: A source or framing changes
+- **WHEN** a private serial has missing or stale source, crop or face evidence
+- **THEN** hold the render until the exact crop and masks are reviewed
+- **AND** only pass protected assets to the professional composition
+
+#### Scenario: A final output changes
+- **WHEN** a video or its cover differs from the reviewed hashes
+- **THEN** block prepublication simulation even when an approval exists

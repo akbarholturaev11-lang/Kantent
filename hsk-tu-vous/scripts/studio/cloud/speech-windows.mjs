@@ -56,6 +56,10 @@ export function speechWindows(job, annotations, pcm) {
     if (!splits.length && b.i === a.i + 1) splits.push(b.i);
     if (splits.length !== 1) continue;
     const word = splits[0];
+    // A repeated question/answer may collapse to one ASR token. If
+    // the preceding anchor still overlaps the pause there is no room
+    // for any unrecognized word between that anchor and the cut.
+    if (word > a.i + 1 && a.endMs >= at) continue;
     candidates.push({
       at,
       word,

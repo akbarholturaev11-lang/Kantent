@@ -1,3 +1,4 @@
+import { replyClip } from "./cloud/practice-reply.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { recordLesson, joinPlans } from "./cloud/long-input.mjs";
@@ -59,4 +60,58 @@ test("every chapter shifts by the total frame count with no rounded offset drift
   assert.equal(plan.track[5].pages[0].from, 2405);
   assert.throws(() => joinPlans(job, plans.slice(1)), /missing/);
   assert.throws(() => joinPlans(job, plans.reverse()), /identity/);
+});
+
+test("practice keeps the six original sources, shifts three measured answers and guards the old issue", () => {
+  const job = longLesson(week),
+    original = longLesson(week, false);
+  assert.notEqual(longId(week), longId(week, false));
+  assert.deepEqual(job.chapters.slice(0, 6), original.chapters);
+  const plans = job.chapters.map((c) => ({
+    ...c.story,
+    frames: 450,
+    fps: 30,
+    track: [
+      {
+        from: 0,
+        to: 450,
+        id: "0",
+        at: 0,
+        review: [0],
+        pages: [],
+        words: c.narration
+          .split(" ")
+          .map((text, i) => ({
+            text,
+            startMs: i * 300,
+            endMs: i * 300 + 220,
+            frame: i * 9,
+          })),
+      },
+    ],
+  }));
+  const pcm = Buffer.alloc(15000 * 96, 9);
+  const replies = new Map();
+  for (const q of job.practice) {
+    const clip = replyClip(q, plans[q.source], pcm);
+    assert.ok(clip.audio.subarray(0, 120 * 3200).every((n) => n === 0));
+    assert.equal(clip.audio[120 * 3200], 9);
+    assert.equal(clip.audio.length, 210 * 3200);
+    assert.equal(clip.track[0].words[0].startMs, 4080);
+    assert.equal(clip.track[0].words[0].endMs, 4300);
+    replies.set(q.after, clip);
+    assert.throws(() => replyClip(q, plans[0], pcm), /missing/);
+    assert.throws(
+      () => replyClip(q, plans[q.source], Buffer.alloc(0)),
+      /outside/,
+    );
+  }
+  const plan = joinPlans(job, plans, replies);
+  assert.equal(plan.frames, 6030);
+  assert.equal(
+    plan.track.flatMap((s) => s.words.map((w) => w.text)).join(" "),
+    job.narration,
+  );
+  assert.equal(plan.track.find((s) => s.id === "7.0").words[0].startMs, 112000);
+  assert.throws(() => joinPlans(job, plans), /reply identity/);
 });

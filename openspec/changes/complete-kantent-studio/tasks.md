@@ -31,6 +31,10 @@ Belgi faqat shu banddagi qabul dalili saqlanganda qo‘yiladi. Qavs ichida avval
 - [x] 3.12a TG va UZ qisqa ovozlari uchun [avtomatik qayta tekshirish](cloud-delivery.md#whisper-sinovi). Mahalliy sinovda 6 ta manbani tanish va har biridan so‘z yoki ibora olib tashlangan nusxani rad etish. TTS, tayyor film va tasdiqlar o‘zgarmasin.
 - [ ] 3.12b 3.5 bilan birga keyingi rejalashtirilgan yangi TG va UZ ovozlarini kuzatish. Aralash tilli darslarda qo‘lda tekshirishga qolgan so‘zlarni alohida yozish. Eski yozuv bilan tekshiruv yangi haftaning o‘rnini bosmaydi.
 
+- [x] 3.12c [Uzun dars sinovi](cloud-delivery.md#uzun-dars). 12 bo‘lim, uchta javob mashqi, o‘zbekcha va xitoycha nutq. Linux natijasi 6043 kadr. Uzluksiz yozuvda bo‘lim vaqtlari berilmagan holat ham tekshirildi.
+- [x] 3.13 Professional serialni Studio renderiga ulash, kadr kesimi va niqoblarni manbaga bog‘lash, tayyor video va muqovani tekshirish. Yopiq mahalliy sinov.
+- [ ] 3.14 Harakatli tashqi videolar uchun yuzni kadrma-kadr kuzatishni va jonli nashr yo‘llarida yakuniy tasdiqni tekshirish. Shu vaqtgacha [qo‘lda ko‘rib chiqish](../../../hsk-tu-vous/content/WORKFLOW.md#human-face-review-for-every-video) amal qiladi.
+
 ## 4. Nashr va natija
 
 4.1 va 4.6 parallel boshlanadi. Avvalgi tasdiqlangan postlar bilan 4.4 va 4.7 ni yangi nashrsiz tekshirish mumkin. 4.3 faqat nashr yozuvchisini ko‘chirishga tegishli. 4.5 sinovi amaldagi vakolatli yo‘lda boshlanishi mumkin. 4.6 va 4.7 dalili yakuniy natijani qabul qilish uchun kerak.

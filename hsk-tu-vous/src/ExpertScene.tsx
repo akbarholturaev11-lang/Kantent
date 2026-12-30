@@ -6,7 +6,7 @@ export type TimedExpertShot={id:string;assetPath:string;headline?:string;startFr
 const p=visualSystem.expertPresentation;
 const ease={extrapolateLeft:"clamp",extrapolateRight:"clamp",easing:Easing.bezier(.18,.82,.2,1)} as const;
 /** Review-only editorial shot treatment. Shared episode audio and captions are rendered by EpisodeComposition. */
-export const ExpertScene:React.FC<{shots:TimedExpertShot[];frame:number;durationFrames:number;motionVersion?:1|2}>=({shots,frame,durationFrames,motionVersion=1})=>{
+export const ExpertScene:React.FC<{shots:TimedExpertShot[];frame:number;durationFrames:number;motionVersion?:1|2;sharedMark?:boolean}>=({shots,frame,durationFrames,motionVersion=1,sharedMark=false})=>{
   if(!shots.length||shots[0].startFrame!==0)throw Error("Missing compiled expert shots");
   const index=shots.reduce((last,shot,i)=>shot.startFrame<=frame?i:last,0);
   const shot=shots[index], local=Math.max(0,frame-shot.startFrame);
@@ -16,7 +16,7 @@ export const ExpertScene:React.FC<{shots:TimedExpertShot[];frame:number;duration
   return <AbsoluteFill style={{background:visualSystem.colors.foreground,overflow:"hidden"}}>
     <Img src={staticFile(shot.assetPath)} style={{width:"100%",height:"100%",objectFit:"cover",transform:`scale(${zoom})`}}/>
     <AbsoluteFill style={{background:"linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.12) 38%,transparent 58%,rgba(0,0,0,.48) 100%)"}}/>
-    <Img src={staticFile(p.brandAsset)} style={{position:"absolute",left:p.safeLeftPx,top:p.logoTopPx,width:p.logoSizePx,height:p.logoSizePx,borderRadius:12}}/>
-    {shot.headline&&<div style={{position:"absolute",left:p.safeLeftPx,right:p.safeRightPx,top:p.headlineTopPx,fontSize:p.headlineFontPx,lineHeight:1.06,fontWeight:850,color:"#fff",textShadow:"0 3px 12px rgba(0,0,0,.65)",fontFamily:"sans-serif",opacity:titleEntry,transform:`translateY(${(1-titleEntry)*18}px)`,overflowWrap:"break-word"}}>{shot.headline}</div>}
+    {!sharedMark&&<Img src={staticFile(p.brandAsset)} style={{position:"absolute",left:p.safeLeftPx,top:p.logoTopPx,width:p.logoSizePx,height:p.logoSizePx,borderRadius:12}}/>}
+    {shot.headline&&<div style={{position:"absolute",left:p.safeLeftPx,right:p.safeRightPx,top:sharedMark?p.headlineTopPx+130:p.headlineTopPx,fontSize:p.headlineFontPx,lineHeight:1.06,fontWeight:850,color:"#fff",textShadow:"0 3px 12px rgba(0,0,0,.65)",fontFamily:"sans-serif",opacity:titleEntry,transform:`translateY(${(1-titleEntry)*18}px)`,overflowWrap:"break-word"}}>{shot.headline}</div>}
   </AbsoluteFill>;
 };

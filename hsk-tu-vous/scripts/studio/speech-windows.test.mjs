@@ -97,13 +97,11 @@ test("an actual PCM cut offsets fresh local cues and rejects a partial transcrip
       assert.equal(durationMs, 15000);
       return {
         method: "test",
-        words: job.narration
-          .split(" ")
-          .map((text, i) => ({
-            text,
-            startMs: i * 500 + 17,
-            endMs: i * 500 + 300,
-          })),
+        words: job.narration.split(" ").map((text, i) => ({
+          text,
+          startMs: i * 500 + 17,
+          endMs: i * 500 + 300,
+        })),
       };
     };
     const result = await inspectWindows(args, replay);
@@ -120,4 +118,16 @@ test("an actual PCM cut offsets fresh local cues and rejects a partial transcrip
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("an overlapping ASR anchor cannot support an omitted word before the cut", () => {
+  const { pcm, annotations, job } = fixture(2);
+  job.narration = "Avval ayting albatta! Keyin so‘rang.";
+  annotations[1].text = "ayting";
+  assert.equal(
+    speechWindows(job, annotations, pcm)[0].narration,
+    "Avval ayting albatta!",
+  );
+  annotations[1].endOffset = "15.085s";
+  assert.throws(() => speechWindows(job, annotations, pcm), /no supported/);
 });

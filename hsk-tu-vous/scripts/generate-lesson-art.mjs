@@ -21,10 +21,16 @@ import { PROJECT_ROOT } from "./lib.mjs";
 import { redactCredentials } from "./video-credentials.mjs";
 
 const ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
+import visualSystem from "../content/visual-system.json" with { type: "json" };
 // Owner rules 2026-11-09, appended to EVERY prompt so no manifest can forget
 // them: characters come only from the HSK AI registry; no human is drawn as a
 // character, and any unavoidable distant figure shows no recognizable face.
-export const HUMAN_FACE_RULE = "CHARACTER RULE (mandatory): the only characters allowed are the HSK AI characters given as reference images (panda, dragon Longlong, crane Hehe, monkey Wuwu, rabbit Yueyue), drawn exactly as their references. Do not draw any human as a character and do not invent any other creature or mascot. If a distant human figure is unavoidable in the background, it must not show a recognizable face (privacy-blurred, featureless, or seen from behind).";
+const priorFaceRule = "CHARACTER RULE (mandatory): the only characters allowed are the HSK AI characters given as reference images (panda, dragon Longlong, crane Hehe, monkey Wuwu, rabbit Yueyue), drawn exactly as their references. Do not draw any human as a character and do not invent any other creature or mascot. If a distant human figure is unavoidable in the background, it must not show a recognizable face (privacy-blurred, featureless, or seen from behind).";
+// Only for validating existing provenance. Never send the prior wording.
+export const HUMAN_FACE_RULE = priorFaceRule.split("If a distant")[0] + visualSystem.humanFacePrivacy.rule;
+export function priorArtPrompt(prompt) {
+  return prompt.replace(HUMAN_FACE_RULE, priorFaceRule);
+}
 const CHARACTER_REGISTRY = path.join(PROJECT_ROOT, "content", "characters", "hsk-ai-characters.json");
 export async function loadCharacters(ids) {
   if (!ids.length) return [];

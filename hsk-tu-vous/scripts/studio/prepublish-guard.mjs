@@ -1,5 +1,6 @@
 // Unified pre-publish re-verification and dry-run failure/reconciliation simulation (Task 4.2).
 // Never dispatches live posts, mutates calendars, or expands publishing authority.
+import visualSystem from "../../content/visual-system.json" with { type: "json" };
 import { isAccountHealthy } from "./route-health.mjs";
 import { evaluateJitPrePublish } from "../shop-factory/jit-publish-guard.mjs";
 
@@ -63,6 +64,19 @@ export function verifyPrePublish({
     blockers.push(
       "held-authority:secondary-expert-requires-exact-owner-preview",
     );
+  }
+
+  // The final video and cover may differ from the reviewed source stills.
+  const privacy = creativePackage?.faceReview;
+  if (
+    !privacy ||
+    privacy.version !== visualSystem.humanFacePrivacy.version ||
+    !["no-visible-human-faces", "blur-verified"].includes(privacy.result) ||
+    privacy.videoSha256 !== creativePackage.videoSha256 ||
+    privacy.coverSha256 !== creativePackage.coverSha256 ||
+    (privacy.coverSha256 !== undefined && !SHA_RE.test(privacy.coverSha256))
+  ) {
+    blockers.push("held-privacy:review-final-video-and-cover");
   }
 
   // Exact creative hash vs approval match

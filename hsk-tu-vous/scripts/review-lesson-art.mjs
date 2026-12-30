@@ -22,7 +22,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { PROJECT_ROOT } from "./lib.mjs";
-import { framePrompt, validateArtManifest, writeCodexBrief } from "./generate-lesson-art.mjs";
+import { priorArtPrompt, framePrompt, validateArtManifest, writeCodexBrief } from "./generate-lesson-art.mjs";
 import { validateIllustration } from "./action-design-plan.mjs";
 import { blockedBoxes, subtitleSlotFor } from "./illustrated-layout.mjs";
 import { promoArtFrame } from "./promo-production.mjs";
@@ -31,7 +31,7 @@ import visualSystem from "../content/visual-system.json" with { type: "json" };
 
 export const VISUAL_CHECKS = [
   "text-free: no letters, numbers, signs with writing, logos or watermarks",
-  "no people (or only a distant figure with no recognizable face)",
+  "no people. " + visualSystem.humanFacePrivacy.rule,
   "no character baked in; HSK AI characters are drawn later from the registry",
   "shows what its prompt asks for, at the right time of day/season/place",
   "continuity with its reference frames (same place, style and palette)",
@@ -82,13 +82,13 @@ export async function reviewLessonArt(episodeId, { episode = null, confirmVisual
       else {
         if (record.sha256 !== frame.sha256) failures.push("provenance SHA-256 does not match the file");
         const { prompt } = await framePrompt(manifest, asset);
-        if ((record.promptSha256 || episode?.kind==="expert") && record.promptSha256 !== sha256(Buffer.from(prompt))) failures.push("prompt changed since this frame was made (stale frame)");
+        if ((record.promptSha256 || episode?.kind==="expert") && ![prompt,priorArtPrompt(prompt)].some(text=>record.promptSha256 === sha256(Buffer.from(text)))) failures.push("prompt changed since this frame was made (stale frame)");
         frame.provider = record.provider ?? "unknown";
       }
       // The confirmation is bound to the frame hash and stored in the committed
       // provenance.json, so a GitHub-rendered review sees the same decision.
-      const stored = [record?.visual, previous?.frames?.find((f) => f.name === asset.name)?.visual].find((v) => v?.sha256 === frame.sha256);
-      const visual = confirmVisual?.has(asset.name) ? { by: confirmVisual.get(asset.name), sha256: frame.sha256, at: new Date().toISOString() } : stored;
+      const stored = [record?.visual, previous?.frames?.find((f) => f.name === asset.name)?.visual].find((v) => v?.sha256 === frame.sha256 && v.facePrivacy === visualSystem.humanFacePrivacy.version);
+      const visual = confirmVisual?.has(asset.name) ? { facePrivacy: visualSystem.humanFacePrivacy.version, by: confirmVisual.get(asset.name), sha256: frame.sha256, at: new Date().toISOString() } : stored;
       if (visual) frame.visual = visual;
       if (record && visual && confirmVisual?.has(asset.name)) { record.visual = visual; provenanceChanged = true; }
     }

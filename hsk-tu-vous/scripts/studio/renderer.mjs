@@ -50,6 +50,36 @@ export function shotSettings(settings, shared, shot) {
     inputProps,
   };
 }
+// The caller owns the browser and bundle even if composition selection fails.
+export async function setupStoryReview(settings, plan, publicDir) {
+  if (settings.composition) return;
+  if (plan.serial)
+    check(
+      publicDir && plan.direction === "professional",
+      "private editorial assets required",
+    );
+  settings.serveUrl = await bundle({
+    entryPoint: path.join(root, "src/studio/entry.tsx"),
+    ...(publicDir && { publicDir }),
+  });
+  settings.puppeteerInstance = await openBrowser("chrome", {
+    browserExecutable: process.env.HSK_REMOTION_BROWSER_EXECUTABLE || null,
+  });
+  settings.composition = await selectComposition({
+    id: "StoryReview",
+    serveUrl: settings.serveUrl,
+    puppeteerInstance: settings.puppeteerInstance,
+    inputProps: plan,
+  });
+}
+export async function closeStoryReview(settings) {
+  try {
+    await settings.puppeteerInstance?.close({ silent: true });
+  } finally {
+    if (settings.serveUrl)
+      fs.rmSync(settings.serveUrl, { recursive: true, force: true });
+  }
+}
 export function checkChoices(hashes, id) {
   check(
     hashes.length >= 2 && new Set(hashes).size === hashes.length,
@@ -156,17 +186,7 @@ export async function render(name, { plan, take }, options = {}) {
         composition: null,
       };
       async function setup() {
-        if (settings.composition) return;
-        settings.serveUrl = await bundle({
-          entryPoint: path.join(root, "src/studio/entry.tsx"),
-        });
-        settings.puppeteerInstance = await openBrowser("chrome");
-        settings.composition = await selectComposition({
-          id: "StoryReview",
-          serveUrl: settings.serveUrl,
-          puppeteerInstance: settings.puppeteerInstance,
-          inputProps: plan,
-        });
+        await setupStoryReview(settings, plan);
       }
       try {
         journal();
@@ -391,9 +411,7 @@ export async function render(name, { plan, take }, options = {}) {
         record.elapsedMs = Date.now() - start;
         journal();
         atomicJson(out + "/run-" + start + ".json", record);
-        await settings.puppeteerInstance?.close({ silent: true });
-        if (settings.serveUrl)
-          fs.rmSync(settings.serveUrl, { recursive: true, force: true });
+        await closeStoryReview(settings);
       }
     },
     { recover: true },

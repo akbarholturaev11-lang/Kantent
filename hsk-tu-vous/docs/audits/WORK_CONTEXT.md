@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-038 — Long speech and private editorial review (2026-12-30)
+
+- Symptom: Continuous mixed speech failed near repeated words. On an editorial shot a face mask also hid the gesture that explained the narration.
+- Cause: A first pass may collapse two tokens into one and propose an impossible split. Mask placement alone cannot establish shot meaning.
+- Remedy: Reject splits requiring unheard words before an overlapping anchor, recheck actual PCM and keep measured offsets. Use a dedicated hand detail, bind masks to each crop and reuse the Studio renderer for private serials.
+- Evidence: Linux run 52748830162 produced a 6043-frame café pilot. Local continuous replay covered 456 source words. Three muted excerpts failed. The private Professional test used 31 shots over 1920 frames.
+- Prevention: Follow [Studio workflow](../../content/studio/README.md) and [final review](../../content/WORKFLOW.md#human-face-review-for-every-video). Retain approved takes. Avoid using automatic detection as approval.
+- Status: The long test was manually dispatched. The private serial was rendered locally. Scheduled Mac-off verification and moving footage tracking remain separate.
+
 ### EXP-037 — Automatic speech replay (2026-12-30)
 
 - Symptom: Six private TG and UZ takes required listening before the server could time them.

@@ -1,5 +1,11 @@
 # 2026-12-29 · Yopiq server renderi va erkin buyurtma
 
+## Uzun dars
+
+[GitHub Linux sinovi](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52748830162) `d89a31d6` da 12 ta yozuvdan 131 kadr rejasini yig‘di. R2 dan qayta o‘qilgan yopiq video 1080×1920, 30 fps, 6043 kadr, 201,43 soniya. Uch mashqda javobdan oldin to‘rt soniya beriladi. Yakuniy yig‘ish 99 soniya oldi. Bu birinchi ovozdan boshlab o‘tgan umumiy vaqt emas. Qayta ishga tushirishda saqlangan ovozlar ishlatildi.
+
+Uzluksiz mahalliy sinovda 179,847 soniyalik o‘zbekcha va xitoycha yozuvdagi 456 so‘z tekshirildi. Tanaffus oldidan takroriy so‘zni tashlab ketgan tanish natijasi noto‘g‘ri kesishga sabab bo‘lgan. Hozir mos kelmaydigan chegara tashlab ketiladi. Uchta alohida bo‘limda ovozning bir qismini o‘chirib tekshirganda uchalasi ham to‘xtatildi. [Qayta sinash tartibi](../../../hsk-tu-vous/content/studio/README.md#private-long-lesson). Ushbu sinov haftalik jadvalni o‘zgartirmaydi.
+
 ## Haftalik ishlab chiqarish
 
 Har bir biznesda RU, TG va UZ alohida tayyorlanadi. `tg` tojikcha, `uz` lotin yozuvidagi o‘zbekcha. GitHub topshirig‘ini bitta tilga cheklash uchun `-f language=tg` yoki `-f language=uz` ishlating. `studio.renders` ga ayni tilni bering. Til ko‘rsatilmasa MCP avvalgi RU javobini saqlaydi. GitHub esa barcha tillarni tekshiradi.
