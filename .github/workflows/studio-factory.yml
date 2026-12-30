@@ -14,6 +14,10 @@ on:
         type: choice
         default: all
         options: [all, ru, tg, uz]
+      long_lesson:
+        description: Private 90–120s Uzbek and Mandarin HSK AI lesson (select hsk-ai, uz and a Monday)
+        type: boolean
+        default: false
       verify_speech:
         description: Recheck saved voices only, without cached timing, TTS or writes
         type: boolean
@@ -27,7 +31,7 @@ permissions:
   id-token: write
 jobs:
   produce:
-    if: github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
+    if: inputs.long_lesson != true && github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
     concurrency:
       group: studio-private-production-${{ matrix.lane }}-${{ matrix.language }}
       cancel-in-progress: false
@@ -60,19 +64,7 @@ jobs:
         run: node scripts/studio/cloud/preflight.mjs "$LANE" "$WEEK" "$STUDIO_LANGUAGE"
       - name: Build the locked local speech aligner
         if: inputs.verify_speech || (steps.inspect.outputs.complete == 'false' && steps.inspect.outputs.measured == 'false')
-        run: |
-          set -euo pipefail
-          src="$RUNNER_TEMP/whisper"
-          git init -q "$src"
-          git -C "$src" fetch -q --depth=1 https://github.com/ggml-org/whisper.cpp.git 306c88f4d1286aec1bf96e544632897886af5501
-          git -C "$src" checkout -q --detach FETCH_HEAD
-          curl -fsSL --retry 2 --max-time 240 -o "$RUNNER_TEMP/model.bin" https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo-q5_0.bin
-          echo "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2  $RUNNER_TEMP/model.bin" | sha256sum -c -
-          cmake -S scripts/studio/cloud -B "$src/build" -DWHISPER_SOURCE="$src" -DWHISPER_BUILD_EXAMPLES=ON -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="$src/build/bin" -DCMAKE_BUILD_TYPE=Release -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF -DBUILD_SHARED_LIBS=OFF
-          cmake --build "$src/build" --target whisper-cli align-take --parallel 3
-          echo "STUDIO_ALIGN_TAKE=$src/build/bin/align-take" >> "$GITHUB_ENV"
-          echo "HSK_AI_WHISPER_MODEL=$RUNNER_TEMP/model.bin" >> "$GITHUB_ENV"
-          echo "HSK_AI_WHISPER_BIN=$src/build/bin/whisper-cli" >> "$GITHUB_ENV"
+        run: bash scripts/studio/cloud/build-whisper.sh
       - name: Verify saved speech without generating or writing media
         if: inputs.verify_speech
         env:
@@ -98,3 +90,87 @@ jobs:
           WEEK: ${{ steps.inspect.outputs.week }}
           LANE: ${{ matrix.lane }}
         run: node scripts/studio/cloud/factory.mjs "$LANE" "$WEEK" "$STUDIO_LANGUAGE"
+
+  lesson-source:
+    if: inputs.long_lesson && github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
+    concurrency: studio-long-source
+    timeout-minutes: 18
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: hsk-tu-vous
+    env:
+      WEEK: ${{ inputs.week }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Write lesson and checkpoint each free take
+        if: inputs.lane == 'hsk-ai' && inputs.language == 'uz' && inputs.verify_speech != true
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: node scripts/studio/cloud/long-source.mjs "$WEEK"
+      - name: Require an explicit long lesson route
+        if: inputs.lane != 'hsk-ai' || inputs.language != 'uz' || inputs.verify_speech
+        run: exit 1
+  lesson-chapter:
+    needs: lesson-source
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        chapter: [0, 1, 2, 3, 4, 5]
+    concurrency: studio-long-${{ inputs.week }}-${{ matrix.chapter }}
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: hsk-tu-vous
+    env:
+      WEEK: ${{ inputs.week }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Prepare tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          npm ci --no-audit --no-fund
+          ./node_modules/.bin/remotion browser ensure
+      - name: Build the locked recognizer
+        run: bash scripts/studio/cloud/build-whisper.sh
+      - name: Verify and render from stored source
+        env:
+          STUDIO_CHAPTER: ${{ matrix.chapter }}
+        run: node scripts/studio/cloud/factory.mjs hsk-ai "$WEEK" uz
+  lesson-master:
+    needs: lesson-chapter
+    timeout-minutes: 15
+    concurrency: studio-long-master-${{ inputs.week }}
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: hsk-tu-vous
+    env:
+      WEEK: ${{ inputs.week }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Join verified chapters and verify the private master
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          node scripts/studio/cloud/long-master.mjs "$WEEK"

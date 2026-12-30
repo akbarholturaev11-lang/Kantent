@@ -116,7 +116,7 @@ const shelf = [
   ],
 ];
 export const localTopics = shelf.length;
-function lesson(language, index) {
+export function lesson(language, index) {
   const [id, hanzi, kind, uz, tg] = shelf[index % shelf.length];
   const source = read("content/episodes/" + id + ".json");
   const translated = read(

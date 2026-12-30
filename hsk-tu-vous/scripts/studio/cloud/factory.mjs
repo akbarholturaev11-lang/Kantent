@@ -20,13 +20,14 @@ const json = async (key) => {
   return b && JSON.parse(b);
 };
 const save = (key, val) => io(key, Buffer.from(JSON.stringify(val)));
-const { id, job, voiceId, profile, key } = await prepare(
-  io,
-  lane,
-  week,
-  now,
-  language,
-);
+const chapter = process.env.STUDIO_CHAPTER;
+if (chapter)
+  check(lane === "hsk-ai" && language === "uz", "invalid lesson route");
+const { id, job, voiceId, profile, key } = chapter
+  ? await (
+      await import("./long-input.mjs")
+    ).chapterInput(io, week, Number(chapter))
+  : await prepare(io, lane, week, now, language);
 const { story, narration } = job;
 const asset = lane === "shop" ? await io("product") : null;
 if (lane === "shop") await reference(asset);
@@ -44,6 +45,7 @@ if (!packet) {
   check(evidence || isWhisperSttAvailable(), "Whisper required before voice");
   let audio = await io(voiceId + "/voice");
   if (!audio) {
+    check(!chapter, "missing saved chapter");
     audio = await reserveSpeech(profile, narration, (proof) =>
       save(voiceId + "/claim", {
         at: now.toISOString(),
