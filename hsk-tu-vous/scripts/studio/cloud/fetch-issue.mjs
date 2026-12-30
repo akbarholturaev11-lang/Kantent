@@ -8,21 +8,32 @@ import { lanes, weekOf, issueId } from "./issue.mjs";
 import { sha, hash, read, check, checkWords } from "../base.mjs";
 import { shotSections } from "../stage-plan.mjs";
 import { captionsToSrt } from "../../lib.mjs";
-const [week = weekOf(new Date()), only] = process.argv.slice(2);
+const [week = weekOf(new Date()), only, language = "ru"] =
+  process.argv.slice(2);
 check(weekOf(week) === week, "expected Monday UTC");
 const owner = fs.readFileSync("review/server/.transfer", "utf8").trim();
-const dir = path.resolve("review/studio/server", week);
+check(
+  ["ru", "tg", "uz"].includes(language) &&
+    (!only || only === "all" || lanes.includes(only)),
+  "unknown route",
+);
+const dir = path.resolve(
+  "review/studio/server",
+  week,
+  language === "ru" ? "" : language,
+);
 fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
 async function fetchIssue(lane) {
   const io = store(lane, owner);
   const save = (ext, body) =>
     fs.writeFileSync(path.join(dir, lane + "." + ext), body, { mode: 0o600 });
-  const job = await io(issueId(lane, week) + "/script");
+  const job = await io(issueId(lane, week, language) + "/script");
   if (!job) return "waiting for script";
   const { story, narration, product, publication } = JSON.parse(job);
   check(
     publication === false &&
       hash(narration) === story.scriptHash &&
+      story.language === language &&
       story.direction === lane,
     "script mismatch",
   );
@@ -97,5 +108,5 @@ async function fetchIssue(lane) {
     run: result.run,
   };
 }
-for (const lane of only ? [only] : lanes)
+for (const lane of only && only !== "all" ? [only] : lanes)
   console.log(lane, await fetchIssue(lane));

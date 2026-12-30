@@ -3,6 +3,7 @@ import {
   buildHanziReadings,
   createSpokenMatcher,
 } from "../../spoken-token-match.mjs";
+import { locales } from "./keys.mjs";
 import { check, norm, checkWords } from "../base.mjs";
 // Preserve the measured interval of each source word. An unrelated transcript,
 // omitted syllable or extra token cannot be filled with an estimated time.
@@ -27,7 +28,10 @@ export function timedCopy(job, annotations, duration) {
   const { aligned } = alignSpokenTokens(
     tokens,
     heard,
-    createSpokenMatcher({ locale: "ru-RU", readings }),
+    createSpokenMatcher({
+      locale: locales[job.story.language ?? "ru"],
+      readings,
+    }),
   );
   check(aligned?.length === tokens.length, "transcript mismatch");
   const words = expected.map((text, index) => {

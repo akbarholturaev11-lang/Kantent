@@ -5,11 +5,17 @@ import { prepare } from "./production-input.mjs";
 import { check, sha } from "../base.mjs";
 import { lanes, weekOf } from "./issue.mjs";
 import { store } from "./factory-store.mjs";
-const [lane, date] = process.argv.slice(2);
+const [lane, date, language = "ru"] = process.argv.slice(2);
 const week = date || weekOf(new Date());
 check(lanes.includes(lane) && weekOf(week) === week, "invalid job");
 const io = store(lane);
-const { voiceId, key: packetKey } = await prepare(io, lane, week, new Date());
+const { voiceId, key: packetKey } = await prepare(
+  io,
+  lane,
+  week,
+  new Date(),
+  language,
+);
 let complete = false;
 const measured = !!(await io(voiceId + "/words"));
 const packet = await io(packetKey + "/packet");
@@ -24,7 +30,7 @@ if (packet) {
         r.frames === JSON.parse(packet).plan.frames,
       "completed review mismatch",
     );
-    console.log("Already verified", lane, week, r.sha256);
+    console.log("Already verified", lane, language, week, r.sha256);
     complete = true;
   }
 }

@@ -151,3 +151,90 @@ test("separate opening and pacing trials affect only the requested part of each 
     assert.equal(pacing.publication, false);
   }
 });
+
+import { localTopics } from "./cloud/local-story.mjs";
+import { voiceFor, tajikSpeech } from "./cloud/local-voice.mjs";
+test("nine independent routes preserve RU receipts and keep local copy and direction distinct", () => {
+  const ids = new Set();
+  for (const lane of lanes) {
+    assert.equal(issueId(lane, week), hash(["private-ru-v2", lane, week]));
+    for (const language of ["ru", "tg", "uz"]) {
+      ids.add(issueId(lane, week, language));
+      const draft = issue(lane, week, feedback, language);
+      assert.equal(draft.story.language, language);
+      assert.equal(draft.publication, false);
+      assert.ok(
+        draft.narration.match(
+          language === "uz" ? /[A-Za-z]/u : /\p{Script=Cyrillic}/u,
+        ),
+      );
+      if (language === "uz")
+        assert.doesNotMatch(
+          JSON.stringify(draft.story),
+          /\p{Script=Cyrillic}/u,
+        );
+      assert.equal(identities(draft).profile.locale.slice(0, 2), language);
+    }
+  }
+  assert.equal(ids.size, 9);
+  assert.throws(() => issue("shop", week, feedback, "tj"));
+});
+test("localized weekly stories anchor every cue and never borrow another account's trial", () => {
+  for (const language of ["uz", "tg"])
+    for (const lane of lanes) {
+      const seen = new Set();
+      for (let i = 0; i <= localTopics * 3; i++) {
+        const job = issue(lane, date(i), feedback, language);
+        assert.ok(!seen.has(job.story.scriptHash));
+        seen.add(job.story.scriptHash);
+        if (i || lane === "hsk-ai") assert.ok(job.evidence.sourceHash);
+        const tokens = job.narration
+          .split(/\s+/u)
+          .map((text, startMs) => ({ text, startMs }));
+        let off = 0;
+        for (const [j, s] of job.story.shots.entries()) {
+          assert.equal(locate(tokens, s.cue, s.occurrence), off);
+          off += job.parts[j].split(/\s+/u).length;
+        }
+      }
+      const trial = (language, variable) => ({
+        lane,
+        language,
+        platform: "instagram",
+        adaptation: { action: "propose-trial", variable },
+      });
+      const base = issue(lane, date(3), feedback, language);
+      const apply = (lang, v) =>
+        issue(lane, date(3), { decisions: [trial(lang, v)] }, language);
+      assert.deepEqual(apply("ru", "opening"), base);
+      assert.notEqual(apply(language, "opening").parts[0], base.parts[0]);
+      assert.ok(apply(language, "pacing").parts.length < base.parts.length);
+    }
+});
+test("Tajik uses selected voices and no backup when quota is unavailable", async () => {
+  assert.equal(voiceFor("hsk-ai", "tg").voiceName, "Kore");
+  for (const lane of ["shop", "professional"])
+    assert.equal(voiceFor(lane, "tg").voiceName, "Puck");
+  let calls = 0;
+  await assert.rejects(
+    tajikSpeech(
+      voiceFor("professional", "tg"),
+      "Салом",
+      "test",
+      async (url, opts) => {
+        calls++;
+        assert.equal(
+          new URL(url).hostname,
+          "generativelanguage.googleapis.com",
+        );
+        assert.equal(
+          JSON.parse(opts.body).generation_config.speech_config[0].voice,
+          "Puck",
+        );
+        return new Response("", { status: 429 });
+      },
+    ),
+    /429/,
+  );
+  assert.equal(calls, 1);
+});

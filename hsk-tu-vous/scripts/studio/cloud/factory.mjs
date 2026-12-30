@@ -11,12 +11,9 @@ import {
   transcribeWithWhisper,
   isWhisperSttAvailable,
 } from "../../whisper-stt.mjs";
-import {
-  synthesizeOpenRouterWav,
-  requireOpenRouterKey,
-} from "../../openrouter-voice.mjs";
-import { readOpenRouterFreeVoiceRoute } from "../../../cloud/private-executor/openrouter-live-free-route.mjs";
-const [lane, requested] = process.argv.slice(2);
+import { reserveSpeech } from "./local-voice.mjs";
+import { locales } from "./keys.mjs";
+const [lane, requested, language = "ru"] = process.argv.slice(2);
 const now = new Date(),
   week = requested || weekOf(now);
 check(lanes.includes(lane) && weekOf(week) === week, "invalid job");
@@ -26,15 +23,22 @@ const json = async (key) => {
   return b && JSON.parse(b);
 };
 const save = (key, val) => io(key, Buffer.from(JSON.stringify(val)));
-const { id, job, voiceId, profile, key } = await prepare(io, lane, week, now);
+const { id, job, voiceId, profile, key } = await prepare(
+  io,
+  lane,
+  week,
+  now,
+  language,
+);
 const { story, narration } = job;
 const asset = lane === "shop" ? await io("product") : null;
 if (lane === "shop") await reference(asset);
 console.log("Private issue", lane, week, id, story.shots.length, "beats");
 check(
   profile.status === "approved" &&
-    profile.ttsModel === "fish-audio/s3-pro:free" &&
-    profile.locale === "ru-RU",
+    profile.ttsModel ===
+      (language === "tg" ? "gemini-3.8-flash-tts" : "fish-audio/s3-pro:free") &&
+    profile.locale === locales[language],
   "approved free voice unavailable",
 );
 let packet = await io(key + "/packet");
@@ -43,40 +47,15 @@ if (!packet) {
   check(evidence || isWhisperSttAvailable(), "Whisper required before voice");
   let audio = await io(voiceId + "/voice");
   if (!audio) {
-    const apiKey = requireOpenRouterKey();
-    const proof = await readOpenRouterFreeVoiceRoute({
-      OPENROUTER_API_KEY: apiKey,
-      KANTENT_CURRENT_VOICE_PROVIDER_STAGE: "1",
-    });
-    check(
-      proof?.expiresMs > Date.now() &&
-        proof.routes.some(
-          (r) =>
-            r.locale === profile.locale &&
-            r.model === profile.ttsModel &&
-            r.maximumAdditionalCostMicros === 0,
-        ),
-      "free route unavailable",
+    audio = await reserveSpeech(profile, narration, (proof) =>
+      save(voiceId + "/claim", {
+        at: now.toISOString(),
+        profile: profile.profileId,
+        proof,
+        maximumAdditionalCostMicros: 0,
+        run: process.env.GITHUB_RUN_ID,
+      }),
     );
-    // The claim is write-once, even for the same bytes. An unknown external
-    // outcome requires reconciliation, never automatic generation again.
-    await save(voiceId + "/claim", {
-      at: now.toISOString(),
-      profile: profile.profileId,
-      proof: proof.providerReadbackSha256,
-      maximumAdditionalCostMicros: 0,
-      run: process.env.GITHUB_RUN_ID,
-    });
-    audio = await synthesizeOpenRouterWav({
-      apiKey,
-      model: profile.ttsModel,
-      voice: profile.voiceName,
-      text: narration,
-      style: profile.spokenStyle,
-      channels: profile.channels,
-      sampleRateHz: profile.sampleRateHz,
-      maxAttempts: 1,
-    });
     await io(voiceId + "/voice", audio);
     console.log("Saved new approved-profile voice");
   } else console.log("Reused saved voice");
@@ -105,7 +84,7 @@ if (!packet) {
   if (!evidence) {
     const result = await transcribeWithWhisper({
       audioPath: file,
-      language: "ru",
+      language,
       prompt: narration,
     });
     const words = timedCopy(job, result.wordAnnotations, audioDurationMs);
@@ -165,5 +144,5 @@ console.log(
   "Verified private review",
   receipt.frames,
   receipt.sha256,
-  "USD 0 provider cost",
+  "free route",
 );

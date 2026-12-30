@@ -1,12 +1,14 @@
-// Private, price-free Russian rehearsals. The script and its action beats are
+// Private, price-free multilingual rehearsals. The script and its action beats are
 // composed together. Never infer time from a word count.
 import { read, hash, check, norm, sha } from "../base.mjs";
+import { localStory } from "./local-story.mjs";
 import { practice } from "./practice.mjs";
 import { checkStory } from "../storyboard.mjs";
-import { lanes, weekOf, issueKey } from "./keys.mjs";
+import { lanes, weekOf, issueKey, locales } from "./keys.mjs";
 export { lanes, weekOf };
 // Keep the rejected bilingual take available for diagnostic review.
-export const issueId = (lane, week) => hash(issueKey(lane, week));
+export const issueId = (lane, week, language = "ru") =>
+  hash(issueKey(lane, week, language));
 const product = "erichkrause-large-square-notebooks-10";
 const image =
   "17939a62f6c4e6fe48b9ebd8f09fd09a12826a372b6c3dc4e4a01519ccfbf369";
@@ -41,13 +43,15 @@ export async function reference(asset) {
   return verifyProduct(await r.json(), asset);
 }
 const idea = (cause, action, effect) => ({ cause, action, effect });
-export function issue(lane, week, feedback) {
+export function issue(lane, week, feedback, language = "ru") {
+  check(Object.hasOwn(locales, language), "unknown review language");
   check(lanes.includes(lane) && weekOf(week) === week, "unknown issue");
   const variant = Math.round(
     (Date.parse(week) - Date.parse("2026-12-28")) / 604800000,
   );
   const decisions = feedback.decisions.filter(
-    (d) => d.lane === lane && d.language === "ru" && d.platform === "instagram",
+    (d) =>
+      d.lane === lane && d.language === language && d.platform === "instagram",
   );
   const adaptation = decisions.length === 1 ? decisions[0].adaptation : null;
   const alt =
@@ -85,7 +89,19 @@ export function issue(lane, week, feedback) {
     });
   }
   let evidence;
-  if (variant > 0) {
+  if (language !== "ru") {
+    ({ ideas, evidence } = localStory({
+      lane,
+      language,
+      variant,
+      beat,
+      props,
+      alt,
+      pace:
+        adaptation?.action === "propose-trial" &&
+        adaptation.variable === "pacing",
+    }));
+  } else if (variant > 0) {
     ({ ideas, evidence } = practice(
       variant,
       lane,
@@ -254,8 +270,9 @@ export function issue(lane, week, feedback) {
     ideas,
     set: "stage",
     direction: lane,
-    id: "server-" + lane + "-" + week,
-    language: "ru",
+    id:
+      "server-" + lane + "-" + week + (language === "ru" ? "" : "-" + language),
+    language,
     scriptHash: hash(narration),
   };
   checkStory(story);

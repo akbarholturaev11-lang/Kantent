@@ -6,6 +6,14 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-036 — Independent Tajik and Uzbek weekly production (2026-12-30)
+
+- Symptom: An RU issue occupied the only weekly slot per business.
+- Cause: Production identity, script, matcher and STT language were fixed to RU.
+- Remedy: Three independent language jobs per business preserve RU keys and use separate lessons, narration, audio and measured timing. The owner selected Puck for private TG Professional and confirmed the primary Gemini key is free tier. Disable STUDIO_TG_FREE_TIER before changing its billing or credential. No fallback. UZ Anvarjon remains on the free route. A UZ SHOP rehearsal grants no new publication route.
+- Evidence: The local factory suite exercises all nine identities and 294 TJ/UZ story plans.
+- Prevention: Never transplant a timestamp, approval or publication account across languages. Keep the expert pilot independent of production approval.
+
 ### EXP-035 — Server-authored private reviews (2026-12-30)
 
 - Symptom: A private video could resume in Linux only after an operator uploaded a prepared package.

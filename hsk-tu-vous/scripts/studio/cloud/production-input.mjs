@@ -1,16 +1,13 @@
+import { voiceFor } from "./local-voice.mjs";
 import { packetKey, speechKey } from "./keys.mjs";
-import { hash, read, check, root } from "../base.mjs";
+import { hash, check, root } from "../base.mjs";
 import { issue, issueId, reference } from "./issue.mjs";
 
 // Resolve the script exactly once per issue, including retries days later.
 // Only master generation needs the current catalog and product image.
 export function identities(job) {
   const { story } = job;
-  const profile = read(
-    "content/" +
-      (story.direction === "professional" ? "expert-" : "") +
-      "voice-profile.json",
-  );
+  const profile = voiceFor(story.direction, story.language);
   const voiceId = hash(speechKey(job, profile.profileId));
   return {
     profile,
@@ -18,8 +15,8 @@ export function identities(job) {
     key: hash(packetKey(job, voiceId)),
   };
 }
-export async function prepare(io, lane, week, now) {
-  const id = issueId(lane, week);
+export async function prepare(io, lane, week, now, language = "ru") {
+  const id = issueId(lane, week, language);
   const cached = await io(id + "/script");
   let job = cached && JSON.parse(cached);
   if (!job) {
@@ -28,7 +25,7 @@ export async function prepare(io, lane, week, now) {
     const product =
       lane === "shop" ? await reference(await io("product")) : null;
     job = {
-      ...issue(lane, week, data),
+      ...issue(lane, week, data, language),
       created: now.toISOString(),
       source: process.env.GITHUB_SHA,
       feedbackAt: data.coverage?.asOf,
@@ -50,7 +47,7 @@ export async function prepare(io, lane, week, now) {
   check(
     job.publication === false &&
       story.direction === lane &&
-      story.language === "ru" &&
+      story.language === language &&
       story.scriptHash === hash(narration) &&
       job.week === week,
     "script identity",

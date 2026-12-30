@@ -1,6 +1,11 @@
 // Identical key material in the GitHub producer and the Worker readback.
 export const lanes = ["hsk-ai", "shop", "professional"];
-export const issueKey = (lane, week) => ["private-ru-v2", lane, week];
+export const locales = { ru: "ru-RU", tg: "tg-TJ", uz: "uz-UZ" };
+export const issueKey = (lane, week, language = "ru") => [
+  language === "ru" ? "private-ru-v2" : "private-" + language + "-v1",
+  lane,
+  week,
+];
 export const speechKey = (job, profile) => [job.narration, profile];
 export const packetKey = (job, voiceId) => [
   job.story,

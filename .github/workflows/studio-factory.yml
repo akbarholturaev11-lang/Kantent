@@ -9,6 +9,11 @@ on:
         type: choice
         default: all
         options: [all, hsk-ai, shop, professional]
+      language:
+        description: Language for private review (tg is Tajik)
+        type: choice
+        default: all
+        options: [all, ru, tg, uz]
       week:
         description: Optional Monday to resume (YYYY-MM-DD UTC)
         required: false
@@ -20,14 +25,17 @@ jobs:
   produce:
     if: github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
     concurrency:
-      group: studio-private-production-${{ matrix.lane }}
+      group: studio-private-production-${{ matrix.lane }}-${{ matrix.language }}
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
+        language: ${{ fromJSON(inputs.language == 'uz' && '["uz"]' || inputs.language == 'tg' && '["tg"]' || inputs.language == 'ru' && '["ru"]' || '["ru","uz","tg"]') }}
         lane: ${{ fromJSON(inputs.lane == 'shop' && '["shop"]' || inputs.lane == 'professional' && '["professional"]' || inputs.lane == 'hsk-ai' && '["hsk-ai"]' || '["hsk-ai","shop","professional"]') }}
+    env:
+      STUDIO_LANGUAGE: ${{ matrix.language }}
     defaults:
       run:
         working-directory: hsk-tu-vous
@@ -44,7 +52,7 @@ jobs:
         env:
           LANE: ${{ matrix.lane }}
           WEEK: ${{ inputs.week }}
-        run: node scripts/studio/cloud/preflight.mjs "$LANE" "$WEEK"
+        run: node scripts/studio/cloud/preflight.mjs "$LANE" "$WEEK" "$STUDIO_LANGUAGE"
       - name: Build the locked local speech aligner
         if: steps.inspect.outputs.complete == 'false' && steps.inspect.outputs.measured == 'false'
         run: |
@@ -69,7 +77,9 @@ jobs:
       - name: Write, voice, align, render and verify the private review
         if: steps.inspect.outputs.complete == 'false'
         env:
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_API_KEY: ${{ matrix.language != 'tg' && secrets.OPENROUTER_API_KEY || '' }}
+          GEMINI_API_KEY: ${{ matrix.language == 'tg' && secrets.GEMINI_API_KEY || '' }}
+          STUDIO_TG_FREE_TIER: ${{ vars.STUDIO_TG_FREE_TIER }}
           WEEK: ${{ steps.inspect.outputs.week }}
           LANE: ${{ matrix.lane }}
-        run: node scripts/studio/cloud/factory.mjs "$LANE" "$WEEK"
+        run: node scripts/studio/cloud/factory.mjs "$LANE" "$WEEK" "$STUDIO_LANGUAGE"
