@@ -23,14 +23,12 @@ jobs:
           node-version: "22"
       - name: Install dependencies for semantic and graphic validation
         run: npm ci --no-audit --no-fund
-      - name: Install FFmpeg for Studio face masking and speech window tests
+      - name: Install FFmpeg tools for full MP4 validation
         run: |
-          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          ffmpeg -version
-          ffprobe -version
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fontconfig
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
       - name: Verify studio research, handoff, SHOP timing and publication checks
         run: node --test scripts/studio/*.test.mjs scripts/shop-factory/*.test.mjs
       - name: Preserve existing Expert reservations against the pull request base
@@ -112,12 +110,8 @@ jobs:
           npx remotion still src/index.ts HSKAI-Episode /tmp/semantic-planned-hook.png --props /tmp/semantic-planned-props.json --frame=10
           npx remotion still src/index.ts HSKAI-Episode /tmp/semantic-planned-next.png --props /tmp/semantic-planned-props.json --frame=160
           test -s /tmp/semantic-planned-hook.png && test -s /tmp/semantic-planned-next.png
-      - name: Install FFmpeg tools for full MP4 validation
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fontconfig
-          ffmpeg -version | head -n 1
-          ffprobe -version | head -n 1
+      - name: Verify masked Professional serial frames and cover using synthetic input
+        run: node scripts/studio/serial-smoke.mjs
       - name: Test owner frame handoff import (decodes frames with FFmpeg, so it runs after the install)
         run: node --test scripts/frame-handoff.test.mjs
       - name: Verify exact decoded phone-size cue frames and hash-bound review without Gemini

@@ -25,6 +25,7 @@ check(
     edit.frames > 0 &&
     Number.isInteger(edit.frames) &&
     edit.frames * 3200 === pcm.length &&
+    pcm.some((byte) => byte !== 0) &&
     sha(pcm) === edit.audio,
   "invalid private mix",
 );
