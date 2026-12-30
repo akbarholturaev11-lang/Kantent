@@ -342,3 +342,27 @@ test("a standalone space before Mandarin cannot stand in for acoustic speech", (
   assert.equal(live[1].startMs, 995);
   assert.equal(measuredWords(words, tokens, 1500)[1].startMs, 415);
 });
+
+test("Tajik spelling variants only corroborate a full contextual decode", () => {
+  const text = "Ҳамин гӯӣ";
+  const pcm = Buffer.from(new Float32Array(16000).fill(0.08).buffer);
+  const raw = {
+    points: [180, 440],
+    wordAnnotations: [
+      { text: "Хамін", startOffset: "0.18s" },
+      { text: "гӯй", startOffset: "0.44s" },
+    ],
+  };
+  const run = (heard, lang) =>
+    recognizeWords(
+      text,
+      "11 180\n18 440\nASR: " + heard + "\n",
+      1000,
+      raw,
+      pcm,
+      lang,
+    );
+  assert.equal(run(text, "tg").length, 2);
+  assert.throws(() => run(text, "uz"), /insufficient/);
+  assert.throws(() => run("Хамін гӯй", "tg"), /mismatch/);
+});

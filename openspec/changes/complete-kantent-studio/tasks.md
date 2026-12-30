@@ -28,7 +28,8 @@ Belgi faqat shu banddagi qabul dalili saqlanganda qo‘yiladi. Qavs ichida avval
 - [x] 3.9 Railway ishlamasa yoki loyihasi o‘chsa ham R2 paketini GitHub mustaqil topsin. Buzilgan qaydni ajrating. Chala sahnani tiklash va takroriy ishga tushirish uchun [alohida sinov](cloud-delivery.md#railway-ishlamasa) qo‘shildi. Yangi ssenariy uchun 3.10 ga qarang.
 - [x] 3.10 [Haftalik yopiq ishlab chiqarish](cloud-delivery.md#haftalik-ishlab-chiqarish). GitHub Linux’da har uch biznes uchun RU ssenariy, bepul ovoz, o‘lchangan vaqt, multfilm, subtitr va R2 natijasini tayyorlash. MCP orqali har birini alohida tekshirish. 3.5 da jismoniy o‘chirish va jadval bo‘yicha kuzatish ochiq.
 - [x] 3.11 TJ va UZ uchun uchta biznesda mustaqil haftalik ssenariy va sahnalar, o‘z ovozi, alohida vaqt va yopiq server videosini tekshirish. [To‘qqizta vazifa](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52660784433) yakunlandi. Birinchi olti yozuvdagi tanish xatolari tinglab tekshirildi. UZ SHOP sinovi uchun nashr yo‘li o‘zgarmadi.
-- [ ] 3.12 TG va UZ bo‘yicha yangi ovozning avtomatik tanilishini kuzatish. Qaysi so‘zlar tushib qolganini aniqlash va tovush yozuvini o‘zgartirmay tekshirish. Haqiqatan aytilmagan so‘zni tiklangan deb hisoblamaslik. Jadval bo‘yicha mustaqil ishni 3.5 bilan birga sinash.
+- [x] 3.12a TG va UZ qisqa ovozlari uchun [avtomatik qayta tekshirish](cloud-delivery.md#whisper-sinovi). Mahalliy sinovda 6 ta manbani tanish va har biridan so‘z yoki ibora olib tashlangan nusxani rad etish. TTS, tayyor film va tasdiqlar o‘zgarmasin.
+- [ ] 3.12b 3.5 bilan birga keyingi rejalashtirilgan yangi TG va UZ ovozlarini kuzatish. Aralash tilli darslarda qo‘lda tekshirishga qolgan so‘zlarni alohida yozish. Eski yozuv bilan tekshiruv yangi haftaning o‘rnini bosmaydi.
 
 ## 4. Nashr va natija
 

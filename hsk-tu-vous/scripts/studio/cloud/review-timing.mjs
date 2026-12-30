@@ -1,6 +1,10 @@
 import { execFileSync } from "node:child_process";
 import { norm, hash, sha, check, checkWords } from "../base.mjs";
-import { DEFAULT_DTW_LEAD_MS } from "../../tajik-whisper-align.mjs";
+import {
+  DEFAULT_DTW_LEAD_MS,
+  normalizeTajikAlignToken,
+  tokenSimilarity,
+} from "../../tajik-whisper-align.mjs";
 import {
   transcribeWithWhisper,
   resolveWhisperConfig,
@@ -74,7 +78,14 @@ export function measuredWords(
 // Soft context can suggest a plausible word even over a pause. Require a
 // distinct point in the ordinary decoder, plus signal in the word itself.
 // PCM is the exact 16 kHz mono float stream consumed by whisper.cpp.
-export function recognizeWords(narration, output, durationMs, result, pcm) {
+export function recognizeWords(
+  narration,
+  output,
+  durationMs,
+  result,
+  pcm,
+  language,
+) {
   const parts = output.trimEnd().split("\nASR: ");
   check(
     parts.length === 2 && !parts[1].includes("\n"),
@@ -114,6 +125,25 @@ export function recognizeWords(narration, output, durationMs, result, pcm) {
       "extra spoken word",
     );
   }
+  // Count each raw word at most once. The Tajik aligner folds diacritics
+  // and identifies small spelling variants in Cyrillic. This corroborates
+  // an already exact decode and never supplies text or times for a cue.
+  const supported = (a, b) => {
+    if (norm(a) === norm(b)) return true;
+    if (
+      language !== "tg" ||
+      ![a, b].every((x) => /^\p{Script=Cyrillic}+$/u.test(norm(x)))
+    )
+      return false;
+    const left = normalizeTajikAlignToken(a),
+      right = normalizeTajikAlignToken(b);
+    return (
+      left === right ||
+      (Math.min(left.length, right.length) >= 4 &&
+        tokenSimilarity(left, right) >= 0.75)
+    );
+  };
+  let cursor = 0;
   let last = 0,
     matches = 0;
   for (const [i, word] of words.entries()) {
@@ -122,14 +152,16 @@ export function recognizeWords(narration, output, durationMs, result, pcm) {
     const point = points.find((ms) => ms > last && Math.abs(ms - at) <= 120);
     check(point, "missing acoustic point at word " + (i + 1));
     last = point;
-    if (
-      wordAnnotations.some(
-        (w) =>
-          norm(w.text) === norm(word.text) &&
-          Math.abs(parseFloat(w.startOffset) * 1000 - at) <= 120,
-      )
-    )
+    const index = wordAnnotations.findIndex(
+      (w, j) =>
+        j >= cursor &&
+        Math.abs(parseFloat(w.startOffset) * 1000 - at) <= 120 &&
+        supported(w.text, word.text),
+    );
+    if (index !== -1) {
       matches++;
+      cursor = index + 1;
+    }
     const first = word.startMs * 16;
     const end = Math.min(word.endMs, words[i + 1]?.startMs ?? durationMs) * 16;
     let sum = 0;
@@ -140,7 +172,7 @@ export function recognizeWords(narration, output, durationMs, result, pcm) {
   }
   check(
     matches >= Math.max(2, words.length * 0.4),
-    "insufficient matching speech",
+    `insufficient matching speech (${matches}/${words.length})`,
   );
   checkWords(narration, words, durationMs);
   return words;
@@ -235,7 +267,14 @@ export function measureTake(
     return {
       method: "context-whisper-dtw",
       source: sha(audio),
-      words: recognizeWords(job.narration, out, durationMs, result, pcm),
+      words: recognizeWords(
+        job.narration,
+        out,
+        durationMs,
+        result,
+        pcm,
+        job.story.language,
+      ),
     };
   return {
     method: "listened-whisper-dtw",

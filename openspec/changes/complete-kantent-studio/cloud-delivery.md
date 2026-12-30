@@ -6,6 +6,12 @@ Har bir biznesda RU, TG va UZ alohida tayyorlanadi. `tg` tojikcha, `uz` lotin yo
 
 [Olti yangi yozuv](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52659639136) birinchi urinishda saqlandi. Whisper ayrim so‘zlarni noto‘g‘ri tanidi. Tinglab tekshirilgan ovoz va matn juftliklarining xeshlari saqlandi. [Ikkinchi ish](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52660784433) avvalgi ovozlarni o‘qib, vaqtni haqiqiy audiodan qayta o‘lchadi. Oltita yangi video yaratildi. Qolgan uchta RU natijasining xeshi tasdiqlandi. Yangi yozuvda matn mos kelmasa, ovozni almashtirmasdan tekshiring. Puck tanlovi TG professional yopiq sinovi uchun berilgan. UZ SHOP sinovi yangi savdo akkauntini yoqmaydi.
 
+### Whisper sinovi
+
+`gh workflow run studio-factory.yml --ref main -f week=2026-12-28 -f language=tg -f verify_speech=true` saqlangan ovoz va ssenariyni qayta o‘qiydi. O‘zbekcha uchun `language=uz`. Ovoz buyurtmasi, eski vaqtlar, tinglab tasdiqlangan juftliklar va yozish ishlatilmaydi. Birinchi tanish va kontekst yordamidagi tanish ayni audio bilan ishlaydi. Ikkinchi matn so‘zma-so‘z mos bo‘lishi kerak. Har bir so‘zning akustik tayanchi va ovoz quvvati tekshiriladi.
+
+Mahalliy nazoratda 226 so‘zli olti yozuv tanildi. Ularning nusxalaridan bittadan «Uchta», «Menga», «给你», «ҷо», «Чой», «истод» kesilganda oltitasi ham to‘xtadi. [UZ ijrochisi](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52700261222) uchta yozuvni tekshirdi. [TG ijrochisi](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52700253872) ikki yozuvni tasdiqladi, HSK AI da birinchi tanish bilan yetarli moslik topilmadi. Shu sababli TG uchun birinchi o‘tishda mavjud kirill imlo qoidalari ham hisobga olinadi. Bu qoida yakuniy matn yoki vaqtni almashtirmaydi.
+
 ### Dastlabki ruscha sinov
 
 2026-12-30 kuni GitHub-hosted Linux ijrochilari qo‘lda berilgan haftalik buyruqdan boshlab har bir ssenariy, ovoz, belgilangan so‘zlar va MP4 ni o‘zi yaratdi. Mahalliy MP4 yoki audio yuklanmadi. Natija R2 da yopiq. Worker 20 dagi `studio.renders` amali uchta haftalik natijani va avvalgi 10 paketni qaytardi. MP4 baytlari qayddagi SHA-256 bilan mos, har biri to‘liq dekodlandi. Video 1080 × 1920, 30 fps, AAC. Jadvalning o‘zi va Mac jismonan o‘chirilgan sinov 3.5 da ochiq.
