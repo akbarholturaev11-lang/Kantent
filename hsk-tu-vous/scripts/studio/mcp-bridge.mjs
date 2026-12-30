@@ -151,6 +151,9 @@ export function inspectStudioCapabilities(
   const uzVoice = optionalJson(
     path.join(root, "content/locales/uz/voice-profile.json"),
   );
+  const shopTg = optionalJson(
+    path.join(root, "content/shop/channel-pacing.json"),
+  )?.voiceProfiles?.tg;
   const tgExpertVoice = optionalJson(
     path.join(root, "content/locales/tg/expert-voice-profile.json"),
   );
@@ -194,13 +197,17 @@ export function inspectStudioCapabilities(
       reason:
         tgExpertVoice?.status === "approved"
           ? "all-active-profiles-approved"
-          : "tg-expert-and-shop-tg-voice-await-owner-approval",
+          : "tg-expert-production-profile-unselected",
       byLocale: {
         ru: ruVoice?.status ?? "missing",
         tg: tgVoice?.status ?? "missing",
         uz: uzVoice?.status ?? "missing",
         tgExpert: tgExpertVoice?.status ?? "missing",
-        shopTgVoiced: "approval-pending",
+        shopTgVoiced: shopTg?.status ?? "missing",
+        tgExpertPrivateReview:
+          shopTg?.voiceName === "Puck" && shopTg.status === "approved"
+            ? "Puck"
+            : "missing",
       },
     },
     studio_montage_and_qa: {

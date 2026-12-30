@@ -13,6 +13,7 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 - Remedy: Three independent language jobs per business preserve RU keys and use separate lessons, narration, audio and measured timing. The owner selected Puck for private TG Professional and confirmed the primary Gemini key is free tier. Disable STUDIO_TG_FREE_TIER before changing its billing or credential. No fallback. UZ Anvarjon remains on the free route. A UZ SHOP rehearsal grants no new publication route.
 - Evidence: The local factory suite exercises all nine identities and 294 TJ/UZ story plans.
 - Prevention: Never transplant a timestamp, approval or publication account across languages. Keep the expert pilot independent of production approval.
+- Status: Private scripts and recordings are stored. All six first takes were listened to against their local copy after recognition mismatches. Only those exact source, profile and script hashes can use reference timing. A new mismatch needs a new check.
 
 ### EXP-035 — Server-authored private reviews (2026-12-30)
 

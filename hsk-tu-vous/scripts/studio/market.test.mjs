@@ -51,7 +51,7 @@ test("separate reach, recent pace and measured acceleration, including provider 
     /untrusted market title/,
   );
 });
-test("eight native routes, only one experimental variable, never import a foreign result", () => {
+test("nine native routes, only one experimental variable, never import a foreign result", () => {
   const active = [
     {
       language: "ru",
@@ -76,8 +76,15 @@ test("eight native routes, only one experimental variable, never import a foreig
       assert.equal(r.publication, false);
       n++;
     }
-  assert.equal(n, 8);
-  assert.throws(() => prepareDraft({ lane: "shop", language: "uz" }));
+  assert.equal(n, 9);
+  const uz = prepareDraft({
+    lane: "shop",
+    language: "uz",
+    platform: "instagram",
+  });
+  assert.equal(uz.publication, false);
+  assert.match(uz.control[0], /katak/u);
+  assert.throws(() => prepareDraft({ lane: "shop", language: "xx" }));
 });
 test("one account, locale and channel per script and later follow-up", () => {
   const sample = [

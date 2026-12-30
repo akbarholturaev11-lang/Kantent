@@ -127,6 +127,18 @@ test("weekly readback verifies each master independently across UTC week boundar
     await status("2027-01-04T00:00:00Z"),
     Array(3).fill("waiting"),
   );
+  for (const language of ["tg", "uz"]) {
+    const other = async () => (await weeklyReviews(bucket, week, language))[1];
+    assert.equal((await other()).status, "waiting");
+    const local = structuredClone(job);
+    values.set(base + hash(issueKey(lane, week, language)) + "/script", {
+      json: async () => local,
+    });
+    assert.equal((await other()).status, "invalid-script");
+    local.story.language = language;
+    assert.equal((await other()).status, "voice-requested");
+    assert.equal((await other()).language, language);
+  }
   job.narration = "changed";
   assert.equal((await status())[1], "invalid-script");
 });

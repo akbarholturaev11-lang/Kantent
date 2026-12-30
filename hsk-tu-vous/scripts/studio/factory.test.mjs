@@ -238,3 +238,42 @@ test("Tajik uses selected voices and no backup when quota is unavailable", async
   );
   assert.equal(calls, 1);
 });
+
+import {
+  measuredWords,
+  measureTake,
+  reviewedTake,
+} from "./cloud/review-timing.mjs";
+test("reference timing follows measured UTF-8 boundaries, rejecting shifted or missing points", () => {
+  const text = "Як об";
+  const rows = measuredWords(text, "3 120\n5 240\n8 460\n10 550\n", 600);
+  assert.deepEqual(
+    rows.map((r) => r.text),
+    text.split(" "),
+  );
+  assert.equal(rows[0].endMs, 240);
+  assert.equal(rows[1].endMs, 550);
+  for (const bad of [
+    "3 120\n8 460\n10 550",
+    "5 220\n10 180",
+    "5 200\n10 900",
+    "5 0\n10 250",
+  ])
+    assert.throws(() => measuredWords(text, bad, 600));
+});
+test("a new, silent or substituted recording cannot inherit evidence from a listened take", () => {
+  const job = issue("shop", week, feedback, "tg");
+  job.profileId = identities(job).profile.profileId;
+  const audio = Buffer.from("substitution");
+  assert.equal(reviewedTake(job, audio), false);
+  assert.throws(
+    () =>
+      measureTake({
+        job,
+        audio,
+        durationMs: 2000,
+        result: { wordAnnotations: [] },
+      }),
+    /mismatch/,
+  );
+});

@@ -133,9 +133,9 @@ export function registerResearch(mcp, env, read, write) {
   );
   tool(
     "studio.renders",
-    "Read private decoded review receipts. Media stays private.",
-    z.strictObject({}),
-    async () => {
+    "Read private decoded receipts and weekly reviews for ru (default), tg or uz. Media stays private.",
+    z.strictObject({ language: z.enum(["ru", "tg", "uz"]).optional() }),
+    async ({ language = "ru" } = {}) => {
       const reports = await Promise.all(
         Array.from({ length: 10 }, (_, slot) =>
           reviewStatus(
@@ -147,7 +147,7 @@ export function registerResearch(mcp, env, read, write) {
       );
       return {
         reports,
-        weekly: await weeklyReviews(bucket),
+        weekly: await weeklyReviews(bucket, new Date(), language),
         publication: false,
       };
     },

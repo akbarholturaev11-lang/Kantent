@@ -1,0 +1,44 @@
+[
+  {
+    "lane": "hsk-ai",
+    "language": "uz",
+    "profile": "uz-openrouter-fish-anvarjon-v1",
+    "script": "a93e684674494dc2da15f9fa054853079409e57accf6eb48e93fc817db5ee611",
+    "source": "25435229a64b79b4a81e5ffe94b1ad89393e89d67d457a78ad7fc82b5beb1238"
+  },
+  {
+    "lane": "shop",
+    "language": "uz",
+    "profile": "uz-openrouter-fish-anvarjon-v1",
+    "script": "ca66dfb52320a30fc62e0e9f88d602e4c4f48bb537efc884ea843078ef82c3b5",
+    "source": "f234cccef7aa33b62759027c2266bdd95bd4708906ae557734dfd4fd4a189a0c"
+  },
+  {
+    "lane": "professional",
+    "language": "uz",
+    "profile": "uz-expert-4b7958da7bac5b949b81ccec",
+    "script": "e608d64e6ab4b86f6b11b3f91f9dab54b9743c9f6211e94fb6d2c9f8a25c8851",
+    "source": "3e712c733bd7c9a8601f3525c952bfc32f3218ae9ab7d31b1c825817306001f6"
+  },
+  {
+    "lane": "hsk-ai",
+    "language": "tg",
+    "profile": "tg-gemini-kore-v1",
+    "script": "69b5428fca4f5dd0175e8373a4418fe033b6cad2770305a9be0c4293dd1334fb",
+    "source": "57352950e15720bdf071f7bf0ab6275589a7073445124bdc4f7f7a8a007a4073"
+  },
+  {
+    "lane": "shop",
+    "language": "tg",
+    "profile": "tg-shop-puck-review-v1",
+    "script": "24a2e8e5546ec0da81f1ff2190d40b706e28bd0550fe7a4a0c9964d60b1c9c24",
+    "source": "a07fea34186e6f88a55a994551a7d4c7c9cd75b2f393d830ecb7d3abd903d41e"
+  },
+  {
+    "lane": "professional",
+    "language": "tg",
+    "profile": "tg-professional-puck-review-v1",
+    "script": "8270de9745a89602d00793180486a174d2d71ebd82d817a081f759029f9eac29",
+    "source": "0eb235153a9deb6181e9264c37a7e73f39cc3df057057a916a137967015edcab"
+  }
+]

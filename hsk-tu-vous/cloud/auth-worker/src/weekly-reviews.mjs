@@ -17,22 +17,23 @@ const hash = async (obj) =>
     ),
     (x) => x.toString(16).padStart(2, "0"),
   ).join("");
-export async function weeklyReviews(bucket, now = new Date()) {
+export async function weeklyReviews(bucket, now = new Date(), language = "ru") {
   const week = weekOf(now);
   return Promise.all(
     lanes.map(async (lane) => {
       const base = "studio/factory/v1/" + lane + "/";
-      const state = (status) => ({ lane, week, language: "ru", status });
+      const state = (status) => ({ lane, week, language, status });
       try {
         const file = await bucket.get(
-          base + (await hash(issueKey(lane, week))) + "/script",
+          base + (await hash(issueKey(lane, week, language))) + "/script",
         );
         if (!file) return state("waiting");
         const job = await file.json();
         if (
           job.week !== week ||
           job.story.direction !== lane ||
-          job.story.language !== "ru" ||
+          job.story.language !== language ||
+          (language !== "ru" && !job.profileId) ||
           job.publication !== false ||
           job.story.scriptHash !== (await hash(job.narration))
         )

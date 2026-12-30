@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { check, checkWords, sha, fileHash, durationMs } from "../base.mjs";
-import { timedCopy } from "./spoken.mjs";
+import { measureTake } from "./review-timing.mjs";
 import { prepare } from "./production-input.mjs";
 import { weekOf, reference, lanes } from "./issue.mjs";
 import { store } from "./factory-store.mjs";
@@ -87,8 +87,10 @@ if (!packet) {
       language,
       prompt: narration,
     });
-    const words = timedCopy(job, result.wordAnnotations, audioDurationMs);
-    evidence = { audioSha256, words };
+    evidence = {
+      audioSha256,
+      ...measureTake({ job, audio, file, durationMs: audioDurationMs, result }),
+    };
     await save(voiceId + "/words", evidence);
   }
   check(evidence.audioSha256 === audioSha256, "audio changed");

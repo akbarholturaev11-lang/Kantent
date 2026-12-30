@@ -113,7 +113,7 @@ test("fixed window baselines require real matched scripts on the same product an
     assert.equal(fixedWindowAdvice(copy, route, policy).variable, null);
   }
 });
-test("eight native drafts keep an identical body. The server needs an exact script and account match", () => {
+test("nine native drafts keep an identical body. The server needs an exact script and account match", () => {
   let count = 0;
   for (const [lane, languages] of Object.entries(usage))
     for (const language of languages) {
@@ -171,7 +171,7 @@ test("eight native drafts keep an identical body. The server needs an exact scri
       );
       count++;
     }
-  assert.equal(count, 8);
+  assert.equal(count, 9);
 });
 test("the transfer carries aggregate decisions without publication identifiers", () => {
   const data = summary(process.cwd(), new Date("2026-12-29T12:00:00Z"));

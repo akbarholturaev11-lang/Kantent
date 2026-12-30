@@ -11,7 +11,7 @@ import shopOpenings from "../../content/shop/notebook-openings.json" with { type
 import shopScripts from "../../content/shop/notebook-scripts.json" with { type: "json" };
 export const usage = {
   "hsk-ai": ["ru", "tg", "uz"],
-  shop: ["ru", "tg"],
+  shop: ["ru", "tg", "uz"],
   professional: ["ru", "tg", "uz"],
 };
 export const assignment = {
@@ -72,7 +72,21 @@ export function prepareDraft(
   if (!usage[lane]?.includes(language))
     throw Error("Unknown production locale");
   let topic, control, opening, body, close, actions;
-  if (lane === "shop") {
+  if (lane === "shop" && language === "uz") {
+    // Private writing and review only. Live storefront and destination
+    // eligibility still come from the existing SHOP publication settings.
+    topic = "F07";
+    control = "Bitta katak. Uchta chiziq.";
+    opening = "Uchinchi chiziq qayerga sig‘adi?";
+    body =
+      "Oxirgisi sig‘madi. Panda katta katakli daftarni ochdi. Avval katakning o‘rtasini topdi. Tepada ikkita qisqa chiziq, pastda bittasi uzun. Ikki chetda ham joy qoldi.";
+    close = "Endi yonidagi katakda o‘zingiz sinab ko‘ring.";
+    actions = [
+      "Qalam katak chetiga borib taqaladi",
+      "Panda markazni topadi",
+      "Uchala chiziq ham katakka sig‘adi",
+    ];
+  } else if (lane === "shop") {
     const [line, ...rest] = shopScripts[language].F07.split(/(?<=[.?!])\s+/u);
     topic = "F07";
     control = line;
