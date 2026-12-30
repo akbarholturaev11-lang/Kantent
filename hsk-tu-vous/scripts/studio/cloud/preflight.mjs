@@ -9,13 +9,14 @@ const [lane, date, language = "ru"] = process.argv.slice(2);
 const week = date || weekOf(new Date());
 check(lanes.includes(lane) && weekOf(week) === week, "invalid job");
 const io = store(lane);
-const { voiceId, key: packetKey } = await prepare(
-  io,
-  lane,
-  week,
-  new Date(),
-  language,
-);
+const chapter = process.env.STUDIO_CHAPTER;
+if (chapter)
+  check(lane === "hsk-ai" && language === "uz", "invalid lesson route");
+const { voiceId, key: packetKey } = chapter
+  ? await (
+      await import("./long-input.mjs")
+    ).chapterInput(io, week, Number(chapter))
+  : await prepare(io, lane, week, new Date(), language);
 let complete = false;
 const measured = !!(await io(voiceId + "/words"));
 const packet = await io(packetKey + "/packet");

@@ -139,15 +139,23 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
+      - name: Verify saved chapter before installing render and recognition tools
+        id: inspect
+        env:
+          STUDIO_CHAPTER: ${{ matrix.chapter }}
+        run: node scripts/studio/cloud/preflight.mjs hsk-ai "$WEEK" uz
       - name: Prepare tools
+        if: steps.inspect.outputs.complete == 'false'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
           npm ci --no-audit --no-fund
           ./node_modules/.bin/remotion browser ensure
       - name: Build the locked recognizer
+        if: steps.inspect.outputs.complete == 'false' && steps.inspect.outputs.measured == 'false'
         run: bash scripts/studio/cloud/build-whisper.sh
       - name: Verify and render from stored source
+        if: steps.inspect.outputs.complete == 'false'
         env:
           STUDIO_CHAPTER: ${{ matrix.chapter }}
         run: node scripts/studio/cloud/factory.mjs hsk-ai "$WEEK" uz

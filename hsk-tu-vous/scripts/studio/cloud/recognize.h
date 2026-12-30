@@ -40,6 +40,12 @@ static void recognize(whisper_context *ctx, whisper_state *, const whisper_token
     std::string history;
     for (int k = 1; k <= std::min(n, lex.mixed ? 16 : 8); ++k) {
         history = whisper_token_to_str(ctx, heard[n - k].id) + history;
+        // A suffix at the end of the script has no continuation. Backing
+        // off to a common punctuation mark can loop the previous sentence.
+        // Remove the bias and let the decoder hear silence or extra speech.
+        if (k >= 3 && lex.text.size() >= history.size() &&
+            !lex.text.compare(lex.text.size() - history.size(), history.size(), history))
+            return;
         std::set<int> matches;
         for (auto [at, id] : lex.choices)
             if (at >= history.size() && !lex.text.compare(at - history.size(), history.size(), history))
