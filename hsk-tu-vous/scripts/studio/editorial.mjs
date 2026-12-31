@@ -44,6 +44,7 @@ export function editorialPlan(root, now = new Date(), channels) {
     .experiments.filter((e) => e.studio)
     .map((e) => ({
       ...e.studio,
+      status: e.status,
       type: e.contentType,
       registeredAt: e.registeredAt,
       variable: e.variable === "opening-structure" ? "hook" : e.variable,
@@ -167,12 +168,14 @@ export function editorialPlan(root, now = new Date(), channels) {
         )
           ? openings[language]?.[item.formatId]
           : null;
-        const readouts = alternate
-          ? prior(route, "shop", language, alternate).map((t) =>
-              trialResult(rows, t, local),
-            )
+        const matchingPrior = alternate
+          ? prior(route, "shop", language, alternate)
           : [];
-        const adaptation = readouts.length
+        const readouts = matchingPrior.map((t) => trialResult(rows, t, local));
+        const hasPriorSuppression = matchingPrior.some(
+          (t, i) => t.status !== "active" || readouts[i]?.decision !== "hold",
+        );
+        const adaptation = hasPriorSuppression
           ? control("previous-trial-review")
           : fixedWindowAdvice(
               rows,
@@ -273,19 +276,22 @@ export function editorialPlan(root, now = new Date(), channels) {
       };
       const past = prior(route, b.type, b.language, b.opening);
       const readouts = past.map((t) => trialResult(rows, t, local));
+      const hasPriorSuppression = past.some(
+        (t, i) => t.status !== "active" || readouts[i]?.decision !== "hold",
+      );
       const channel = channels.find(
         (c) =>
           c.language === b.language &&
           c.platform === platform &&
           c.accountId === route.accountId,
       );
-      const advice = past.length
+      const advice = hasPriorSuppression
         ? control("previous-trial-review")
         : b.type === "lesson"
           ? (channel?.adaptations?.lesson ?? control("no-channel-evidence"))
           : undefined;
       const draft = nextDraft(b, rows, route, local, advice);
-      if (readouts.length) {
+      if (hasPriorSuppression) {
         draft.status = "previous-trial-review";
         draft.script = [b.control, b.body, b.close];
         draft.changed = false;

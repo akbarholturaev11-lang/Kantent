@@ -300,17 +300,20 @@ test("Task 2.1: stockout, expired promo, revoked media rights, withdrawn HSK AI 
   assert.ok(badExpert.errors.includes("expert-cta-forbidden"));
   assert.ok(badExpert.errors.includes("expert-missing-fact-sources"));
 
-  // 6. Live China-channel in_stock offer with available_qty: null passes; available_qty: 0 still fails closed
+  // 6. Live China-channel in_stock offer with available_qty: null passes and resolves product page URL; available_qty: 0 still fails closed
   const chinaOffer = liveShopProduct();
   chinaOffer.product.skus[0].offers[0].channel = "china";
   chinaOffer.product.skus[0].offers[0].available_qty = null;
+  chinaOffer.product.skus[0].offers[0].destination_ref = null;
+  const chinaBound = bindShopSource({
+    productPayload: chinaOffer,
+    mediaPayload: liveShopMedia(),
+    now: NOW,
+  });
+  assert.equal(chinaBound.ok, true);
   assert.equal(
-    bindShopSource({
-      productPayload: chinaOffer,
-      mediaPayload: liveShopMedia(),
-      now: NOW,
-    }).ok,
-    true,
+    chinaBound.offerBinding.destination,
+    "https://shop.hskai.app/p/erichkrause-large-square-notebooks-10",
   );
   chinaOffer.product.skus[0].offers[0].available_qty = 0;
   assert.equal(

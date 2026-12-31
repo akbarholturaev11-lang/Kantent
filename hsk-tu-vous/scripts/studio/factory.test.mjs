@@ -318,6 +318,28 @@ test("Tajik uses selected voices and no backup when quota is unavailable", async
     /401/,
   );
   assert.equal(authBackupCalls, 0);
+
+  // Missing OPENROUTER_API_KEY while fallback is enabled MUST fail BEFORE claiming the R2 voice lock.
+  let prematureClaims = 0;
+  await assert.rejects(
+    reserveSpeech(
+      tgExpert,
+      "Салом",
+      async () => {
+        prematureClaims++;
+      },
+      {
+        env: {
+          GEMINI_API_KEY: "gem-free",
+          STUDIO_TG_FREE_TIER: "confirmed-primary",
+          HSK_AI_OPENROUTER_FALLBACK_ENABLED: "true",
+        },
+        send: async () => new Response("", { status: 200 }),
+      },
+    ),
+    /OPENROUTER_API_KEY is missing/,
+  );
+  assert.equal(prematureClaims, 0);
 });
 
 import {

@@ -175,3 +175,15 @@ test("SHOP proposals use only the correct placement for this product and destina
   assert.equal(create("a").status, "awaiting-author-review");
   assert.equal(create("a").ending.mode, "telegram-card");
 });
+
+test("an active 0-post studio trial is not falsely suppressed as previous-trial-review", () => {
+  const ruExpertIg = editorialPlan(root, now, []).proposals.find(
+    (p) =>
+      p.language === "ru" &&
+      p.type === "expert" &&
+      p.route.platform === "instagram",
+  );
+  assert.ok(ruExpertIg, "expected RU Expert Instagram editorial proposal");
+  assert.notEqual(ruExpertIg.status, "previous-trial-review");
+  assert.notEqual(ruExpertIg.adaptation?.reason, "previous-trial-review");
+});

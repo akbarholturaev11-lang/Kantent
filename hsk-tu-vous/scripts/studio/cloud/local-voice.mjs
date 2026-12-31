@@ -129,14 +129,17 @@ export async function reserveSpeech(
       key && env.STUDIO_TG_FREE_TIER === "confirmed-primary",
       "Free Tier primary required",
     );
-    await claim("owner-confirmed-primary-free-tier");
+    // Validate backup credentials BEFORE writing the one-shot R2 claim lock.
     const backupKey =
       profile.backupTransport === "openrouter"
         ? openRouterBackupKey(env, "gemini-direct")
         : null;
+    await claim("owner-confirmed-primary-free-tier");
     return withOpenRouterBackup({
       stage: "tts",
       enabled: Boolean(backupKey),
+      onFallback: (event) =>
+        console.warn("VOICE_TRANSPORT_FALLBACK " + JSON.stringify(event)),
       primary: () => tajikSpeech(profile, text, key, send),
       backup: () =>
         synthesizeBackup({

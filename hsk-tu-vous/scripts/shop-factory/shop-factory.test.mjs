@@ -381,3 +381,66 @@ test("live eligibility rejects expired offers even if the payload suggests an ea
   assert.equal(result.ok, false);
   assert.ok(result.errors.includes("no-fresh-published-eligible-offer"));
 });
+
+test("china-channel in_stock offers with null qty and null destination_ref resolve product URL in binding, caption, and JIT guard", () => {
+  const chinaProduct = structuredClone(LIVE_PRODUCT_FIXTURE);
+  const offer = chinaProduct.product.skus[0].offers[0];
+  offer.channel = "china";
+  offer.available_qty = null;
+  offer.destination_ref = null;
+
+  const expectedUrl = `https://shop.hskai.app/p/${chinaProduct.product.slug}`;
+  const planned = planShopProductPack({
+    productPayload: chinaProduct,
+    mediaPayload: LIVE_MEDIA_FIXTURE,
+    locales: ["ru"],
+    packSize: 24,
+  });
+  assert.equal(planned.ok, true, JSON.stringify(planned.errors));
+
+  const ctaItem = planned.pack.items.find((i) => i.ctaMode !== "no-cta");
+  assert.ok(ctaItem, "expected a CTA item in planned China-channel pack");
+  assert.equal(ctaItem.offerBinding.destination, expectedUrl);
+  assert.ok(
+    ctaItem.postCaption.includes(expectedUrl),
+    `caption must include resolved shop URL, got: ${ctaItem.postCaption}`,
+  );
+  assert.equal(ctaItem.postCaption.includes("null"), false);
+
+  const trackedUrl = "https://shop.hskai.app/go/china-pilot-1";
+  const slot = planned.pack.scheduleSlots.find(
+    (s) => s.itemId === ctaItem.itemId && s.platform === "instagram",
+  );
+  assert.ok(slot, "expected an IG slot for the CTA item");
+  const jit = evaluateJitPrePublish({
+    marketingPaused: false,
+    slot,
+    item: {
+      ...ctaItem,
+      postCaption: ctaItem.postCaption.replace(expectedUrl, trackedUrl),
+    },
+    liveProductPayload: chinaProduct,
+    liveMediaPayload: LIVE_MEDIA_FIXTURE,
+    liveZernioAccount: {
+      platform: "instagram",
+      id: "6b1ae4eeacff7e6ba1208662",
+      username: "hskai.shop",
+      status: "connected",
+      isActive: true,
+      needsReconnection: false,
+    },
+    linkReadback: {
+      creativeKey: ctaItem.creativeKey,
+      publicLinkId: "china-pilot-1",
+      active: true,
+      status: 200,
+      productId: ctaItem.offerBinding.productId,
+      checkedAt: new Date().toISOString(),
+      destination: expectedUrl,
+      trackedUrl,
+    },
+    pilotApprovedByOwner: true,
+    isFirstPilot: true,
+  });
+  assert.equal(jit.ok, true, JSON.stringify(jit.blockers));
+});

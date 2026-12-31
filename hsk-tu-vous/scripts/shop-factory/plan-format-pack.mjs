@@ -26,6 +26,11 @@ const FPS = 30;
 const sha = (v) => createHash("sha256").update(String(v)).digest("hex");
 
 export function offerBinding({ product, offer, media }) {
+  const destination =
+    offer.destination_ref ||
+    (offer.channel === "china" && product.slug
+      ? `https://shop.hskai.app/p/${product.slug}`
+      : offer.destination_ref);
   return {
     productId: product.id,
     productRevision: product.revision,
@@ -33,7 +38,7 @@ export function offerBinding({ product, offer, media }) {
     offer: offer.id,
     revision: offer.revision,
     price: offer.price_tjs_minor,
-    destination: offer.destination_ref,
+    destination,
     media: media.map((m) => [m.id, m.webp_sha256]).sort(),
     facts: sha(
       JSON.stringify([
@@ -1346,6 +1351,7 @@ export function planShopProductPack({
         facts,
         productImage: productImagePublicPath,
       });
+      const boundOffer = offerBinding(eligibility);
       const item = {
         draftOnly: true,
         targetDurationSec: format.targetDurationSec,
@@ -1353,7 +1359,7 @@ export function planShopProductPack({
           format.voiceMode === "voiced" ? "unmeasured-draft" : "kinetic-draft",
         itemId: `${packId}-${format.id.toLowerCase()}-${locale}`,
         packId,
-        offerBinding: offerBinding(eligibility),
+        offerBinding: boundOffer,
         formatId: format.id,
         formatSlug: format.slug,
         funnelLayer: format.layer,
@@ -1387,7 +1393,7 @@ export function planShopProductPack({
           locale,
           facts,
           offer: eligibility.offer,
-          publicLinkUrl: eligibility.offer.destination_ref,
+          publicLinkUrl: boundOffer.destination,
         }),
         primaryMetric: format.primaryMetric,
       };
