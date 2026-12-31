@@ -1,3 +1,4 @@
+import {canonicalMcpNames} from '../../scripts/cloud-lifecycle-registry.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -12,11 +13,11 @@ const revision='b'.repeat(64),ownerId='fixture-owner',epoch=2;
 const fresh=()=>({version:1,ownerId,sourceRevision:revision,entries:[]});
 const proof=async q=>({...q,verified:true,scopes:['kantent.read','kantent.manage'],sourceVersionVerified:true});
 const args={date:'2026-12-28',language:'ru'};
-test('all 38 real canonical names mapped, no synthetic success for protected operations',()=>{
- const all=canonicalAvailability();assert.equal(all.find(x=>x.name==='record_zernio_publication').state,'implemented-private-snapshot');assert.equal(all.length,38);assert.equal(new Set(all.map(x=>x.name)).size,38);
+test('all canonical names accounted for, no synthetic success for protected operations',()=>{
+ const all=canonicalAvailability();assert.equal(all.find(x=>x.name==='record_zernio_publication').state,'implemented-private-snapshot');assert.equal(all.length,canonicalMcpNames.length);assert.equal(new Set(all.map(x=>x.name)).size,canonicalMcpNames.length);
  assert.equal(all.filter(x=>x.state==='implemented-private-snapshot').length,29);
  for(const n of ['generate_voice','import_voice_artifacts','record_cta_analytics','record_hook_analytics'])assert.equal(all.find(x=>x.name===n).state,'implemented-private-snapshot');
- assert.equal(all.filter(x=>x.state==='implemented-private-dispatch').length,9);assert.equal(all.filter(x=>x.state==='blocked').length,0);
+ assert.equal(all.filter(x=>x.state==='implemented-private-dispatch').length,9);assert.deepEqual(all.filter(x=>x.state==='blocked').map(x=>x.name).sort(),['get_studio_production','plan_studio_production','start_studio_production','verify_studio_production']);
  for(const n of ['approve_video_package','ai_control'])assert.equal(all.find(x=>x.name===n).state,'implemented-private-dispatch');
 });
 test('invalid snapshot paths, mixed owner and stale proof rejected before execution',async()=>{

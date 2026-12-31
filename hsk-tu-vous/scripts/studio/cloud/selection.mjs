@@ -47,6 +47,7 @@ export function stageOrder(story, episode, lane, week, language) {
       privateProduction?.status === "ready" &&
       privateProduction.revision === hash(bound) &&
       story.direction === lane &&
+      (!week || !story.delivery || story.delivery.week === week) &&
       story.language === language &&
       episode.languageCode === locales[language] &&
       episode.id === story.id &&

@@ -1,3 +1,4 @@
+import { renderHandoff } from "./desk.mjs";
 import {
   channels,
   marketKey,
@@ -230,7 +231,7 @@ export async function renderStore(request, env) {
   )
     return deny();
   const owner = (await sha(auth)) === env.STUDIO_TRANSFER_HASH;
-  let runnerSha;
+  let runnerSha, runner;
   if (!owner) {
     try {
       const { payload } = await jwtVerify(auth, keyset, {
@@ -255,11 +256,32 @@ export async function renderStore(request, env) {
       )
         return deny();
       runnerSha = payload.sha;
+      if (
+        factory &&
+        payload.event_name === "schedule" &&
+        env.STUDIO_DESK === "1"
+      )
+        runner = "gh-" + payload.run_id + "-" + payload.run_attempt;
     } catch {
       return deny();
     }
   }
   const root = env.STUDIO_RENDER_PREFIX ?? env.STUDIO_ACTION_SHA;
+  const desk =
+    /^\/internal\/studio\/factory\/desk\/([a-z0-9][a-z0-9_-]{0,79})\/(claim|finish|block)\/([0-9a-f]{64})$/.exec(
+      endpoint,
+    );
+  if (desk) {
+    if (!runner || request.method !== "POST") return deny();
+    try {
+      return Response.json(
+        await renderHandoff(b, desk[1], desk[2], desk[3], runner),
+        { headers: { "cache-control": "no-store" } },
+      );
+    } catch {
+      return deny(409);
+    }
+  }
   if (factory) return factoryStore(request, b, root, owner, runnerSha);
   if (pending) {
     if (request.method !== "GET" || !/^[a-f0-9]{40}$/.test(root)) return deny();

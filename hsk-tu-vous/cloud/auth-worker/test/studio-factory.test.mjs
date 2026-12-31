@@ -115,7 +115,12 @@ test("weekly readback verifies each master independently across UTC week boundar
   });
   assert.equal((await status())[1], "rendering");
   values.set(base + digest + "/receipt", {
-    json: async () => ({ input: digest, sha256: digest }),
+    json: async () => ({
+      input: digest,
+      sha256: digest,
+      frames: 300,
+      parts: 2,
+    }),
   });
   values.set(base + digest + "/master", {
     customMetadata: { sha256: "broken" },

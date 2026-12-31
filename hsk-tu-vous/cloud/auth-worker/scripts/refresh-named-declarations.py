@@ -26,7 +26,12 @@ def main():
             for i in range(10):
                 res=call(i+2,'tools/list',{'cursor':cursor} if cursor else {});tools.extend(res['tools']);cursor=res.get('nextCursor')
                 if not cursor:break
-            if cursor or len(set(t['name'] for t in tools))!=38 or len(tools)!=38:raise ValueError('incomplete canonical inventory')
+            registry=json.loads(subprocess.check_output(['node','--input-type=module','-e',
+                "import {canonicalMcpNames} from './scripts/cloud-lifecycle-registry.mjs';import {currentNames} from './cloud/private-executor/current-controller.mjs';console.log(JSON.stringify({canonicalMcpNames,currentNames}))"],cwd=ROOT))
+            if cursor or sorted(t['name'] for t in tools)!=sorted(registry['canonicalMcpNames']): raise ValueError('incomplete canonical inventory')
+            # GitHub factory tools have their own route, outside the private snapshot executor.
+            tools=[t for t in tools if t['name'] in registry['currentNames']]
+            if len(tools)!=len(registry['currentNames']):raise ValueError('missing current adapter')
             declarations={}
             for t in sorted(tools,key=lambda t:t['name']):
                 schema=t['inputSchema'];schema.pop('$schema',None)
@@ -37,5 +42,5 @@ def main():
         OUTPUT.write_text(json.dumps(declarations,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n')
     elif json.loads(OUTPUT.read_text())!=declarations:
         raise SystemExit('Canonical MCP declarations changed; refresh and review public adapters.')
-    print('38 original MCP declarations match, no real operation invoked')
+    print(f'{len(declarations)} original MCP declarations match, no real operation invoked')
 if __name__=='__main__':main()

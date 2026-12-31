@@ -1,4 +1,4 @@
-import { weeklyReviews } from "./weekly-reviews.mjs";
+import { orderReview, weeklyReviews } from "./weekly-reviews.mjs";
 import { reviewStatus } from "./render-store.mjs";
 import { marketKey, saveMarket } from "../../../scripts/studio/market.mjs";
 import {
@@ -133,9 +133,25 @@ export function registerResearch(mcp, env, read, write) {
   );
   tool(
     "studio.renders",
-    "Read private decoded receipts and weekly reviews for ru (default), tg or uz. Media stays private.",
-    z.strictObject({ language: z.enum(["ru", "tg", "uz"]).optional() }),
-    async ({ language = "ru" } = {}) => {
+    "Read weekly receipt metadata, or pass one exact order from the production plan. No dispatch or publication.",
+    z.strictObject({
+      language: z.enum(["ru", "tg", "uz"]).optional(),
+      order: z
+        .strictObject({
+          lane: z.enum(["hsk-ai", "professional", "shop"]),
+          language: z.enum(["ru", "tg", "uz"]),
+          week: z.iso.date().refine((w) => new Date(w).getUTCDay() === 1),
+          source: z.string().regex(/^(weekly|(story|trial):[a-f0-9]{64})$/),
+          decision: z.string().regex(/^[a-f0-9]{64}$/),
+        })
+        .optional(),
+    }),
+    async ({ language, order } = {}) => {
+      if (order)
+        return {
+          order: await orderReview(bucket, order),
+          publication: false,
+        };
       const reports = await Promise.all(
         Array.from({ length: 10 }, (_, slot) =>
           reviewStatus(
@@ -147,7 +163,7 @@ export function registerResearch(mcp, env, read, write) {
       );
       return {
         reports,
-        weekly: await weeklyReviews(bucket, new Date(), language),
+        weekly: await weeklyReviews(bucket, new Date(), language ?? "ru"),
         publication: false,
       };
     },

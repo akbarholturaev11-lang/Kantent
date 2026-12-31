@@ -8,17 +8,7 @@ export function store(lane, owner) {
     expires = 0;
   return async (key, body) => {
     if (!owner && Date.now() >= expires) {
-      const url = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
-      url.searchParams.set("audience", "kantent-factory");
-      const r = await fetch(url, {
-        headers: {
-          authorization: "Bearer " + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN,
-        },
-        redirect: "error",
-        signal: AbortSignal.timeout(25000),
-      });
-      check(r.ok, "identity unavailable");
-      token = (await r.json()).value;
+      token = await runnerToken();
       expires = Date.now() + 150000;
     }
     const product = key === "product";
@@ -44,4 +34,38 @@ export function store(lane, owner) {
     check(sha(data) === r.headers.get("x-sha256"), "factory integrity");
     return data;
   };
+}
+
+async function runnerToken() {
+  const url = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+  url.searchParams.set("audience", "kantent-factory");
+  const r = await fetch(url, {
+    headers: {
+      authorization: "Bearer " + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN,
+    },
+    redirect: "error",
+    signal: AbortSignal.timeout(25000),
+  });
+  check(r.ok, "identity unavailable");
+  return (await r.json()).value;
+}
+
+export async function handoff(requestId, op, decision) {
+  check(
+    /^[a-z0-9][a-z0-9_-]{0,79}$/.test(requestId) &&
+      ["claim", "finish", "block"].includes(op) &&
+      /^[a-f0-9]{64}$/.test(decision),
+    "invalid handoff",
+  );
+  const r = await fetch(
+    base + "desk/" + requestId + "/" + op + "/" + decision,
+    {
+      method: "POST",
+      redirect: "error",
+      signal: AbortSignal.timeout(30000),
+      headers: { authorization: "Bearer " + (await runnerToken()) },
+    },
+  );
+  check(r.ok, "desk handoff " + r.status);
+  return r.json();
 }

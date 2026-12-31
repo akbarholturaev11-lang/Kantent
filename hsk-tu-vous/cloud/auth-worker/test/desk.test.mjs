@@ -120,3 +120,169 @@ test("only the exact dispatched workflow can read private render inputs", async 
       403,
     );
 });
+
+import { renderHandoff } from "../src/desk.mjs";
+import { orderReview } from "../src/weekly-reviews.mjs";
+import { read, hash } from "../../../scripts/studio/base.mjs";
+import {
+  bindPrivate,
+  orderId,
+  stageOrder,
+} from "../../../scripts/studio/cloud/selection.mjs";
+import {
+  approvedOrders,
+  processHandoff,
+} from "../../../scripts/studio/cloud/desk-orders.mjs";
+import { identities } from "../../../scripts/studio/cloud/production-input.mjs";
+test("scheduled desk: require both approvals, fence an expired runner, recover a single exact receipt into QA", async () => {
+  const b = memory();
+  const requestId = "order-1",
+    week = "2027-01-04",
+    lane = "professional",
+    language = "ru";
+  const base = read("content/studio/speech.ru.json");
+  const ep = read("content/episodes/" + base.id + ".json");
+  const story = bindPrivate(
+    { ...base, production: true, delivery: { requestId, week } },
+    ep,
+  );
+  const job = {
+    ...stageOrder(story, ep, lane, week, language),
+    selection: "story:" + hash(story),
+  };
+  const { profile, key } = identities(job);
+  job.profileId = profile.profileId;
+  const [item] = approvedOrders([story], week, () => ep);
+  assert.equal(approvedOrders([base], week, () => ep).length, 0);
+  assert.equal(approvedOrders([story], "2027-01-11", () => ep).length, 0);
+  assert.throws(() => approvedOrders([story, story], week, () => ep));
+  assert.throws(() =>
+    approvedOrders([{ ...story, id: "../no" }], week, () => ep),
+  );
+  assert.throws(() =>
+    approvedOrders([story], week, () => ({ ...ep, title: "edited" })),
+  );
+  assert.ok(!JSON.stringify(item).includes(story.id));
+  let task = await openTask(b, {
+    ...brief,
+    lane,
+    language,
+    targetWeek: week,
+    requestId,
+  });
+  const update = async (action) =>
+    (task = await advance(b, { requestId, revision: task.revision, action }));
+  const claim = () =>
+    update({ op: "claim", role: task.role, holder: "author" });
+  const queue = () =>
+    update({
+      op: "queue-render",
+      source: item.source,
+      decision: item.decision,
+      lease: task.lease,
+      note: "approved for private review",
+    });
+  for (const role of ["research", "writer"]) {
+    await claim();
+    await assert.rejects(queue());
+    await update({ op: "finish", lease: task.lease, note: "ready" });
+  }
+  let now = Date.now();
+  const rpc = (runner) => (id, op, decision) =>
+    renderHandoff(b, id, op, decision, runner, now);
+  const a = rpc("gh-101-1"),
+    c = rpc("gh-102-1");
+  assert.equal(await processHandoff("claim", item, a), false);
+  await claim();
+  await queue();
+  assert.equal(task.role, "render");
+  await assert.rejects(claim());
+  assert.equal(
+    await processHandoff("claim", { ...item, decision: "f".repeat(64) }, a),
+    false,
+  );
+  assert.equal(await processHandoff("claim", item, a), true);
+  assert.equal(await processHandoff("claim", item, c), false);
+  await assert.rejects(processHandoff("finish", item, a));
+  now += 46 * 60000;
+  assert.equal(await processHandoff("claim", item, c), true);
+  await assert.rejects(processHandoff("block", item, a));
+  const prefix = "studio/factory/v1/" + lane + "/";
+  const digest = "b".repeat(64),
+    master = "a".repeat(64);
+  const evidence = new Map([
+    [prefix + key + "/packet", digest],
+    [prefix + digest + "/master", master],
+  ]);
+  b.head = async (k) =>
+    evidence.has(k) ? { customMetadata: { sha256: evidence.get(k) } } : null;
+  await b.put(
+    prefix + orderId(lane, week, language, item.source) + "/script",
+    JSON.stringify(job),
+  );
+  assert.equal((await orderReview(b, item)).status, "rendering");
+  assert.equal(
+    (await orderReview(b, { ...item, decision: "0".repeat(64) })).status,
+    "decision-changed",
+  );
+  await b.put(
+    prefix + digest + "/receipt",
+    JSON.stringify({
+      input: digest,
+      sha256: master,
+      frames: 300,
+      parts: story.shots.length,
+      run: "102",
+    }),
+  );
+  assert.equal(await processHandoff("finish", item, c), true);
+  const final = await listTasks(b, { requestId });
+  assert.equal(final.role, "qa");
+  assert.equal(final.publication, false);
+  assert.ok(final.history.at(-1).note.includes(master));
+  assert.equal(await processHandoff("claim", item, c), false);
+  assert.equal(final.generation, 5);
+});
+
+test("one interrupted run can resume and the inactive order can be returned", async () => {
+  const b = memory(),
+    requestId = "desk-retry",
+    lane = "professional",
+    language = "ru",
+    week = "2027-01-04";
+  const { source, decision } = {
+    source: "story:" + "a".repeat(64),
+    decision: "f".repeat(64),
+  };
+  const key = "studio/desk/" + requestId;
+  const run = (op, attempt) =>
+    renderHandoff(b, requestId, op, decision, "gh-11-" + attempt);
+  await b.put(
+    key,
+    JSON.stringify({
+      revision: 1,
+      generation: 0,
+      state: "ready",
+      role: "render",
+      history: [],
+      renderOrder: { decision, source, lane, language, week },
+    }),
+  );
+  const get = () => listTasks(b, { requestId });
+  const unqueue = async () =>
+    advance(b, {
+      requestId,
+      revision: (await get()).revision,
+      action: { op: "return-to-director", note: "source changed" },
+    });
+  assert.ok((await run("claim", 1)).accepted);
+  await assert.rejects(unqueue());
+  await run("block", 1);
+  assert.equal((await get()).state, "ready");
+  await run("claim", 2);
+  await run("block", 2);
+  assert.equal((await get()).state, "blocked");
+  assert.equal((await run("claim", 3)).accepted, false);
+  assert.equal((await unqueue()).role, "director");
+  assert.equal((await get()).renderOrder, undefined);
+});

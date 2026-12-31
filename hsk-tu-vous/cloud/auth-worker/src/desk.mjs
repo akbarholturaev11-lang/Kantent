@@ -1,5 +1,6 @@
 // The object ETag fences concurrent changes. The private lease key fences stale
 // holders even when one OAuth client runs several agents with the same name.
+import { orderReview } from "./weekly-reviews.mjs";
 import { z } from "zod";
 export const roles = [
   "research",
@@ -21,10 +22,18 @@ export const briefSchema = z.strictObject({
   style: short,
   brief: z.string().trim().max(3500).optional(),
   requestId: slug,
-  targetWeek: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
-    const date = new Date(value + "T00:00:00Z");
-    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value && date.getUTCDay() === 1;
-  }).optional(),
+  targetWeek: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .refine((value) => {
+      const date = new Date(value + "T00:00:00Z");
+      return (
+        Number.isFinite(date.getTime()) &&
+        date.toISOString().slice(0, 10) === value &&
+        date.getUTCDay() === 1
+      );
+    })
+    .optional(),
 });
 const evidence = z.string().trim().min(1).max(3500);
 const command = z.discriminatedUnion("op", [
@@ -33,6 +42,14 @@ const command = z.discriminatedUnion("op", [
     z.strictObject({ op: z.literal(op), lease: id, note: evidence }),
   ),
   z.strictObject({ op: z.literal("retry"), note: short }),
+  z.strictObject({ op: z.literal("return-to-director"), note: short }),
+  z.strictObject({
+    op: z.literal("queue-render"),
+    lease: id,
+    source: z.string().regex(/^story:[a-f0-9]{64}$/),
+    decision: z.string().regex(/^[a-f0-9]{64}$/),
+    note: evidence,
+  }),
 ]);
 const prefix = "studio/desk/";
 const duration = 20 * 60 * 1000;
@@ -74,12 +91,21 @@ export async function advance(
   bucket,
   { requestId, revision, action },
   now = Date.now(),
+  runner,
 ) {
   const key = prefix + slug.parse(requestId);
   const object = await bucket.get(key);
   const task = await object.json();
   demand(task.revision === revision && task.state !== "complete");
   const act = command.parse(action);
+  // Only the authenticated factory may finish a scheduled render. A private
+  // preparation grant alone can never add a source to the approved main tree.
+  if (
+    task.role === "render" &&
+    task.renderOrder &&
+    !["retry", "return-to-director"].includes(act.op)
+  )
+    demand(runner);
   const entry = {
     at: now,
     role: task.role,
@@ -92,22 +118,48 @@ export async function advance(
         task.role === act.role,
     );
     task.generation++;
+    if (runner) task.renderAttempts = (task.renderAttempts ?? 0) + 1;
     entry.holder = act.holder;
     task.lease = {
       id: crypto.randomUUID(),
       holder: act.holder,
-      until: now + duration,
+      until: now + (runner ? 45 * 60000 : duration),
     };
     task.state = "active";
   } else {
-    if (act.op === "retry") demand(task.state === "blocked");
+    if (act.op === "return-to-director") {
+      demand(
+        task.role === "render" &&
+          task.renderOrder &&
+          ["ready", "blocked", "expired"].includes(view(task, now).state),
+      );
+      delete task.renderOrder;
+      task.role = "director";
+    } else if (act.op === "retry") demand(task.state === "blocked");
     else demand(task.lease?.id === act.lease && task.lease.until > now);
     entry.note = act.note;
     if (act.op === "checkpoint") task.lease.until = now + duration;
     else {
       delete task.lease;
       task.state = act.op === "block" ? "blocked" : "ready";
-      if (act.op === "finish") {
+      if (act.op === "queue-render") {
+        const { lane, language, targetWeek: week } = task.brief;
+        demand(
+          task.role === "director" &&
+            ["hsk-ai", "professional"].includes(lane) &&
+            ["ru", "tg", "uz"].includes(language) &&
+            week,
+        );
+        task.renderAttempts = 0;
+        task.renderOrder = {
+          lane,
+          language,
+          week,
+          source: act.source,
+          decision: act.decision,
+        };
+      }
+      if (act.op === "finish" || act.op === "queue-render") {
         const next = roles[roles.indexOf(task.role) + 1];
         if (next) task.role = next;
         else task.state = "complete";
@@ -140,6 +192,79 @@ export async function advance(
     ...(act.op === "claim" ? { lease: task.lease.id } : {}),
   };
 }
+// Signed GitHub identity is checked by renderStore. Never expose the brief,
+// OAuth lease, request text, or media through the factory endpoint.
+export async function renderHandoff(
+  bucket,
+  requestId,
+  op,
+  decision,
+  runner,
+  now = Date.now(),
+) {
+  demand(
+    ["claim", "finish", "block"].includes(op) &&
+      /^gh-[0-9]+-[0-9]+$/.test(runner) &&
+      /^[a-f0-9]{64}$/.test(decision),
+  );
+  const item = await bucket.get(prefix + slug.parse(requestId));
+  if (!item) return { accepted: false };
+  const task = await item.json();
+  if (task.renderOrder?.decision !== decision || task.role !== "render")
+    return { accepted: false };
+  const act = (action) =>
+    advance(
+      bucket,
+      { requestId, revision: task.revision, action },
+      now,
+      runner,
+    );
+  if (op === "claim") {
+    if (task.lease?.holder === runner && task.lease.until > now)
+      return { accepted: true, order: task.renderOrder };
+    if (!["ready", "expired"].includes(view(task, now).state))
+      return { accepted: false };
+    await act({ op: "claim", holder: runner, role: "render" });
+    return { accepted: true, order: task.renderOrder };
+  }
+  demand(task.lease?.holder === runner && task.lease.until > now);
+  const result = await orderReview(bucket, task.renderOrder);
+  const done = result.status === "technical-review";
+  demand(done || op === "block");
+  const resume =
+    task.renderAttempts === 1 &&
+    [
+      "waiting",
+      "script",
+      "alignment",
+      "direction",
+      "rendering",
+      "unavailable",
+    ].includes(result.status);
+  await act({
+    op: done ? "finish" : resume ? "release" : "block",
+    lease: task.lease.id,
+    note: done
+      ? "Verified master " +
+        result.sha256 +
+        " on " +
+        runner +
+        ". Check picture and speech before release."
+      : "Stopped at " +
+        result.status +
+        " on " +
+        runner +
+        (resume
+          ? ". Resume on the next scheduled check."
+          : ". Reconcile any voice claim before retrying."),
+  });
+  return {
+    accepted: true,
+    role: done ? "qa" : "render",
+    status: result.status,
+  };
+}
+
 export async function listTasks(bucket, { requestId, cursor, role } = {}) {
   if (requestId)
     return view(
@@ -207,7 +332,7 @@ export function registerDesk(mcp, env, read, write) {
   );
   tool(
     "studio.work",
-    "Claim the current role, checkpoint to renew, finish with handoff, release, block or retry. Always send the last revision.",
+    "Claim the current role, checkpoint to renew, finish with handoff, release, block or retry. A director may queue-render a bound, scheduled private order using its source and decision. Use return-to-director to revise an inactive order. Always send the last revision.",
     z.strictObject({
       requestId: slug,
       revision: z.number().int().positive(),

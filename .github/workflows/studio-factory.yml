@@ -56,6 +56,9 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
+      - name: Check the scheduled desk selection without claiming any work
+        working-directory: hsk-tu-vous
+        run: node scripts/studio/cloud/desk-orders.mjs list
       - name: Install audio verification tools if absent
         run: |
           if ! command -v ffmpeg >/dev/null; then
@@ -72,14 +75,40 @@ jobs:
           STUDIO_DECISION: ${{ inputs.decision }}
         run: node scripts/studio/cloud/verify-existing.mjs
 
+  orders:
+    if: github.event_name == 'schedule' && github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      orders: ${{ steps.scan.outputs.orders }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            hsk-tu-vous/content
+            hsk-tu-vous/scripts
+            hsk-tu-vous/cloud
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - id: scan
+        working-directory: hsk-tu-vous
+        run: node scripts/studio/cloud/desk-orders.mjs list
+
   produce:
+    needs: orders
     if: >-
+      !cancelled() &&
       inputs.verify_existing != true && inputs.long_lesson != true &&
       ((!inputs.source && !inputs.decision) ||
        (inputs.source && inputs.decision && inputs.week && inputs.lane != 'all' && inputs.language != 'all' && !inputs.verify_speech)) &&
       github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
     concurrency:
-      group: studio-private-production-${{ matrix.lane }}-${{ matrix.language }}
+      group: studio-private-production-${{ matrix.lane }}-${{ matrix.language }}-${{ matrix.delivery }}
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -88,10 +117,15 @@ jobs:
       matrix:
         language: ${{ fromJSON(inputs.language == 'uz' && '["uz"]' || inputs.language == 'tg' && '["tg"]' || inputs.language == 'ru' && '["ru"]' || '["ru","uz","tg"]') }}
         lane: ${{ fromJSON(inputs.lane == 'shop' && '["shop"]' || inputs.lane == 'professional' && '["professional"]' || inputs.lane == 'hsk-ai' && '["hsk-ai"]' || '["hsk-ai","shop","professional"]') }}
+        delivery: [weekly]
+        include: ${{ fromJSON(needs.orders.outputs.orders != '[]' && needs.orders.outputs.orders || '[{"delivery":"weekly"}]') }}
     env:
       STUDIO_LANGUAGE: ${{ matrix.language }}
-      STUDIO_SOURCE: ${{ inputs.source }}
-      STUDIO_DECISION: ${{ inputs.decision }}
+      STUDIO_SOURCE: ${{ matrix.source || inputs.source }}
+      STUDIO_DECISION: ${{ matrix.decision || inputs.decision }}
+      STUDIO_DESK_ID: ${{ matrix.requestId }}
+      WEEK: ${{ matrix.week || inputs.week }}
+      LANE: ${{ matrix.lane }}
     defaults:
       run:
         working-directory: hsk-tu-vous
@@ -103,12 +137,13 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
+      - name: Claim the exact approved desk order
+        if: matrix.requestId != ''
+        id: desk
+        run: node scripts/studio/cloud/desk-orders.mjs claim
       - name: Verify completion before starting costly setup
-        if: inputs.verify_speech != true
+        if: inputs.verify_speech != true && (!matrix.requestId || steps.desk.outputs.accepted == 'true')
         id: inspect
-        env:
-          LANE: ${{ matrix.lane }}
-          WEEK: ${{ inputs.week }}
         run: node scripts/studio/cloud/preflight.mjs "$LANE" "$WEEK" "$STUDIO_LANGUAGE"
       - name: Build the locked local speech aligner
         if: inputs.verify_speech || (steps.inspect.outputs.complete == 'false' && steps.inspect.outputs.measured == 'false')
@@ -138,6 +173,12 @@ jobs:
           WEEK: ${{ steps.inspect.outputs.week }}
           LANE: ${{ matrix.lane }}
         run: node scripts/studio/cloud/factory.mjs "$LANE" "$WEEK" "$STUDIO_LANGUAGE"
+
+      - name: Hand verified output to QA or save a blocked checkpoint
+        if: always() && steps.desk.outputs.accepted == 'true'
+        env:
+          OP: ${{ job.status == 'success' && 'finish' || 'block' }}
+        run: node scripts/studio/cloud/desk-orders.mjs "$OP"
 
   lesson-source:
     if: inputs.verify_existing != true && inputs.long_lesson && !inputs.source && !inputs.decision && github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'

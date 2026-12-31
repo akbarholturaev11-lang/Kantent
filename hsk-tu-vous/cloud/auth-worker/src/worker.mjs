@@ -96,7 +96,13 @@ function server(env,ctx,deadline){
   if(studioReady(env)){
    try{
     const {entries,index}=await studioReview(env);
-    status.studio={tools:['studio.review','studio.draft','studio.check'],index,packages:entries.length,
+    const desk=env.STUDIO_DESK==='1';
+    const tools=['studio.review','studio.draft','studio.check'];
+    if(desk)tools.push('studio.renders','studio.insights','studio.trial','studio.tasks');
+    if(desk&&a.scope.includes(PREPARE))tools.push('studio.order','studio.work','studio.collect');
+    status.studio={tools,index,packages:entries.length,
+      factory:{provider:'github-actions',receiptLookup:desk,publication:false},
+      executionFlagScope:'canonical-or-reference-preview',
       directions:[...new Set(entries.map(row=>row.direction))],languages:[...new Set(entries.map(row=>row.language))]};
    }catch{status.studio={error:'review_index_unavailable'};}
   }

@@ -1,3 +1,4 @@
+import {canonicalMcpNames} from '../../../scripts/cloud-lifecycle-registry.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash,createHmac,randomBytes,generateKeyPairSync,sign} from 'node:crypto';
@@ -73,7 +74,7 @@ test('actual OAuth/Passkey MCP inventory and scoped synthetic V2 D1/R2 runner re
  const legacyNames=(await legacy.listTools()).tools.map(x=>x.name);
  assert.ok(!legacyNames.some(x=>x.startsWith('preview.')));assert.ok(legacyNames.includes('jobs.prepare'));
  const inventory=await good(legacy,'lifecycle.capabilities');
- assert.equal(inventory.canonicalCount,38);assert.equal(inventory.capabilities.length,38);assert.equal(inventory.capabilities.filter(x=>x.availability==='available-read-only').length,1);assert.equal(inventory.capabilities.find(x=>x.availability==='available-read-only').name,'recommend_skills');assert.equal(inventory.capabilities.filter(x=>x.availability==='unavailable').length,37);
+ assert.equal(inventory.canonicalCount,canonicalMcpNames.length);assert.equal(inventory.capabilities.length,canonicalMcpNames.length);assert.equal(inventory.capabilities.filter(x=>x.availability==='available-read-only').length,1);assert.equal(inventory.capabilities.find(x=>x.availability==='available-read-only').name,'recommend_skills');assert.equal(inventory.capabilities.filter(x=>x.availability==='unavailable').length,canonicalMcpNames.length-1);
  assert.equal(inventory.pilot.availability,'manage-consent-required');
  const manageTokens=await grant('kantent.read kantent.manage'),client=await connect(manageTokens.access_token);
  assert.ok((await client.listTools()).tools.some(x=>x.name==='preview.prepare'));
@@ -181,7 +182,7 @@ test('actual Worker OAuth manage opt-in with private stage binding only, no synt
  assert.ok((await client.listTools()).tools.some(x=>x.name==='current.preview'));assert.ok((await client.listTools()).tools.some(x=>x.name==='current.preview.part'));
  assert.ok(!(await client.listTools()).tools.some(x=>x.name==='preview.prepare'));
  assert.ok(!(await legacy.listTools()).tools.some(x=>x.name.startsWith('current.preview')));
- const current=await value(legacy,'current.capabilities');assert.equal(current.capabilities.length,38);assert.equal(current.capabilities.filter(x=>x.state==='requires-private-current-snapshot').length,38);
+ const current=await value(legacy,'current.capabilities');assert.equal(current.capabilities.length,canonicalMcpNames.length);assert.equal(current.capabilities.filter(x=>x.state==='requires-private-current-snapshot').length,38);
  const legacyNames=(await legacy.listTools()).tools.map(t=>t.name),managedNames=(await client.listTools()).tools.map(t=>t.name);
  assert.equal(managedNames.filter(n=>n==='recommend_skills').length,1);assert(legacyNames.includes('get_production_plan'));assert(!legacyNames.includes('update_production_plan'));assert(managedNames.includes('update_production_plan'));
  for(const x of current.capabilities.filter(x=>x.state==='requires-private-current-snapshot'))assert(managedNames.includes(x.name),x.name);

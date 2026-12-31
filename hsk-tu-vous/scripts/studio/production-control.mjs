@@ -31,6 +31,9 @@ export function planProduction({ lane, language, week, storyId, trial }, data) {
     id: orderId(lane, week, language, source),
     decision: decisionFor(job, source),
     scriptHash: job.story.scriptHash,
+    ...(job.story.delivery
+      ? { deskRequest: job.story.delivery.requestId }
+      : {}),
     shots: job.story.shots.length,
     cast: job.story.cast,
     proposals: source === "weekly" ? proposals(data, lane, language) : [],

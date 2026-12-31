@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-041 — Hand a dated Studio order to the scheduled Linux runner (2026-12-31)
+
+- Symptom: A director could pass a render to another agent but the scheduled factory had no matching task. The MCP inventory checks also failed after dedicated commands were added.
+- Cause: The queue and factory used independent identities. Two tests assumed a fixed tool count and the declaration generator included tools owned by a separate adapter.
+- Remedy: Bind an opt-in desk ID and UTC week to the exact coded story. Require the current director decision, a scheduled GitHub identity, conditional claim and a matching R2 result for QA. Check the tool registry and dedicated commands separately.
+- Evidence: 72 focused tests passed. Worker suite 73 passed, one skipped. [Linux verification](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52896075321) matched the existing TG master and audio. Worker v23 kept 23 bindings. Live owner MCP matched the same result and detected a changed decision.
+- Prevention: See [scheduled desk orders](../../content/studio/README.md#scheduled-desk-orders). Exercise expired leases and late results without issuing new speech. Keep SHOP Cron diagnosis separate under 6.1.
+- Status: Simulation and live readback verified. New scheduled production and physical Mac-off acceptance remain open under 3.13a and 3.5.
+
 ### EXP-040 — Read an existing production without starting it (2026-12-31)
 
 - Symptom: A caller could request a Linux render but could not distinguish a lost response from an unfinished order through the same MCP.

@@ -73,8 +73,22 @@ if (action === "draft") {
         !fs.existsSync(path.join(folder, "cue-timeline.json")),
         "use the existing measured take",
       );
+      const [requestId, week, ...rest] = process.argv.slice(5);
+      const draft = { ...story };
+      delete draft.delivery;
+      if (requestId || week) {
+        const { weekOf } = await import("./cloud/keys.mjs");
+        check(
+          !rest.length &&
+            /^[a-z0-9][a-z0-9_-]{0,79}$/.test(requestId) &&
+            /^\d{4}-\d{2}-\d{2}$/.test(week) &&
+            weekOf(week) === week,
+          "expected a public-safe desk ID and UTC Monday",
+        );
+        draft.delivery = { requestId, week };
+      }
       const bound = bindPrivate(
-        story,
+        draft,
         read(contentRoot + "/episodes/" + id + ".json"),
       );
       atomicJson(path.join(dir, file), bound);

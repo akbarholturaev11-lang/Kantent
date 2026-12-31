@@ -135,3 +135,12 @@ A PDF, idea or reference is never an order. Keep private manuscripts out of this
 6. For a separate story or trial, set `STUDIO_SOURCE` to the exact returned source and run `node scripts/studio/cloud/fetch-issue.mjs <week> <lane> <language>` with the existing transfer grant. The result is stored separately by order ID. Rendering grants no publishing approval.
 
 Test planning, delegation and recovery with `node --test scripts/studio/production-control.test.mjs`. The transport and storage are simulated. Use a small real render only for a question these checks cannot answer.
+
+### Scheduled desk orders
+
+For an approved HSK AI or Professional coded story, choose either direct dispatch above or the existing scheduled runner below.
+
+1. Create a private `studio.order` with a public-safe `requestId`, lane, language and `targetWeek` (UTC Monday). Leave manuscripts and private attachments out of Git. Hand research and writing to the director through `studio.work`.
+2. Run `npm run content:story -- bind-private <episode-id> <ru|tg|uz> <requestId> <YYYY-MM-DD>` and merge the reviewed source to main. Run `plan_studio_production` for the same storyId, week, lane and language. Check the returned deskRequest. Rebinding without the last two arguments removes scheduled delivery.
+3. With the director lease and current revision, call `studio.work` with action `{op: "queue-render", source, decision, lease, note}` using that plan. The scheduled GitHub job checks both the bound source and the director decision during the target week. An unclaimed order does not start provider setup. Weekly jobs and SHOP product verification remain separate.
+4. Inspect `studio.tasks` and `studio.renders` with its exact `order` (lane, language, week, source, decision). Only a matching stored result moves the render to QA. A replacement runner may claim an expired lease. A transient first failure can resume at the next scheduled check. Reconcile any uncertain speech request before retrying. For a changed source or missed week, use `return-to-director` on an inactive render and review the new plan. A different target week needs a matching brief. No step grants publication approval.
