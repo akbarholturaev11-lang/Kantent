@@ -12,7 +12,7 @@
 | 2.3 Sahna tanlash | bajarildi | `storyboard.mjs` sababi, harakati va oqibati yozilmagan, noma’lum harakatli yoki o‘zgarmaydigan sahnani muallifga qaytaradi. `draft.mjs` haqiqiy uch matnda sahnalarning 67–82 foizini o‘zi topdi, qolganini nomma-nom so‘radi. | — |
 | 2.4 Namuna jadvali | ochiq | Quyidagi videolar. | Har format uchun namuna, telefon va quloqchinda tinglash, eslash sinovi, TG Expert va TG SHOP ovozi, egasining ko‘rigi. |
 
-**Ishlab chiqarishga ulash.** `visual-system.json#studioStage` yoqilsa, oddiy epizod renderi shu ko‘rinishni ishlatadi. Hozir `enabled: false`. Yoqilgandan keyin hikoyasi yozilmagan video `studio-story-required` bilan to‘xtaydi, eski ko‘rinishda chiqib ketmaydi. Threads uchun chaqiriqsiz variant shu hikoyadan qirqiladi. Band qilingan va chiqqan postlarga ta’sir qilmaydi.
+**Ishlab chiqarishga ulash.** `visual-system.json#studioStage` yoqilsa, oddiy epizod renderi shu ko‘rinishni ishlatadi. Bu ilk sinovdagi holat edi. 29-dekabrda tasdiqlangan amaldagi sana va formatlar `visual-system.json#studioStage` da. Yoqilgandan keyin hikoyasi yozilmagan video `studio-story-required` bilan to‘xtaydi, eski ko‘rinishda chiqib ketmaydi. Threads uchun chaqiriqsiz variant shu hikoyadan qirqiladi. Band qilingan va chiqqan postlarga ta’sir qilmaydi.
 
 **Ovoz.** Yangi ovoz so‘ralmadi. Saqlangan tasdiqlangan yozuvlar ishlatildi. Effektlar kod bilan yaratilgan, begona audio yo‘q. Tekshiruv effektlarni ayirib, ovozni avvalgi 0,99 chegara bilan solishtiradi. Effekt ovozdan kamida 12 dB past bo‘lishi shart.
 
@@ -66,3 +66,19 @@ UZ uchun mahalliy epizod yo‘q. SHOP taklifi eskirgan. Kalendar o‘zgarmadi.
 yakun bo‘yicha muallif yozuvini tekshiradi. 120 tegishli test o‘tdi.
 [Muallif qaydi](../../../hsk-tu-vous/content/studio/README.md#review-the-selected-script-before-calendar-entry)
 uchun haqiqiy til egasining ko‘rigi hali kerak. Sinov yozuvi nashr huquqini bermaydi.
+
+## 2026-12-31 · Montaj yo‘llari
+
+2.4a. `npm run --silent content:make -- --coverage` 298 qatorni ko‘rsatdi.
+Bu videolar soni emas. O‘chirilgan kanallar va namunasi yo‘q formatlar ham
+hisobga kirdi. Manba bo‘yicha ochiq sabab qolmagan 86 qatorda 33 dars,
+22 serial, 22 reklama va 9 Expert bor. SHOP taklifi eskirgan. Expert TG
+ovoz profili va harakat rejasi yo‘q. Alohida namunalar va qurilmalardagi
+tinglash bo‘yicha [ko‘rik qaydi](../../../hsk-tu-vous/content/studio/README.md#inspect-coverage-without-making-videos) hali kerak.
+
+Sahna 4-yanvardan talab qilinadi, yangi ssenariy qoidasi esa 11-yanvardan.
+Endi shu oraliqda ham eski manba va yo‘q sahna ovozdan oldin qaytadi.
+8-yanvar TG darsiga 17 asosiy va 2 yakuniy kadr rejasi qo‘shildi.
+4–10 yanvardagi 15 mahalliy dars va serial matni bo‘yicha sinov o‘tdi.
+Hamma to‘liq matn xeshi mos. 150 test o‘tdi. Taxminiy vaqt audio dalili
+hisoblanmaydi. Ovoz, video va post yaratilmagan.

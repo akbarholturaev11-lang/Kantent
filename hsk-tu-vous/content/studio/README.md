@@ -161,3 +161,23 @@ Only the reviewer records a true check after examining that item. Rerun the
 command to see `reviewed-proposal`. Changes to copy, actions, facts, decision,
 destination, voice, ending or slot need a new review. This does not write
 a booking, authorize production, or approve publication.
+
+### Inspect coverage without making videos
+
+`npm run --silent content:make -- --coverage` reads planned episodes from
+the studio rollout date, the next queued Expert episode, separate Professional
+destinations, and the SHOP formats. It includes inactive destinations and
+missing samples so the operator can distinguish them from eligible routes.
+An empty `open` means the source checks in this report passed. The full audio,
+scene, publication and approval gates still apply in the production command.
+
+For an actual reviewed cut, put the private file under
+`review/studio/samples/<sha256>.mp4`. In `review/studio/sample-reviews.json`
+use the row's `key` as the key. Its value has `sha256`, `reviewer`,
+`reviewedAt` (ISO) and `checks`. Each check listed in `sample.pending` needs
+a true entry only after the actual inspection. Review cue frames immediately
+before, on and after the word, privacy, action, props, subtitles, safe area
+and duration. Record listening on both devices, product checks or Mandarin
+and recall where applicable. Record owner review only after it happened.
+This report checks receipt completeness and file identity. It grants no
+authority to publish. Never use estimated rehearsal times as measured cues.

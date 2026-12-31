@@ -1,0 +1,357 @@
+{
+  "direction": "hsk-ai",
+  "language": "tg",
+  "id": "diannao-electric-brain-20270108",
+  "canonicalSource": "abce3765fe291a7a1d0a64f81fed09e63e589ec890990bbe6c5da4933168aa33",
+  "scriptHash": "593fc3259cbc61c7a584bc3d6721e1c06d200f7aa0d62a714aa1405efc007218",
+  "set": "stage",
+  "location": "desk",
+  "cast": [
+    "panda",
+    "crane"
+  ],
+  "props": {
+    "laptop": {
+      "kind": "laptop"
+    },
+    "brain": {
+      "kind": "brain"
+    },
+    "bolt": {
+      "kind": "bolt"
+    },
+    "power": {
+      "kind": "tile",
+      "text": "电",
+      "sub": "барқ"
+    },
+    "mind": {
+      "kind": "tile",
+      "text": "脑",
+      "sub": "мағз"
+    },
+    "word": {
+      "kind": "tile",
+      "text": "电脑",
+      "sub": "компютер"
+    },
+    "call": {
+      "kind": "phone",
+      "text": "电话"
+    },
+    "phone": {
+      "kind": "tile",
+      "text": "电话",
+      "sub": "телефон"
+    },
+    "reel": {
+      "kind": "film"
+    },
+    "movie": {
+      "kind": "tile",
+      "text": "电影",
+      "sub": "кино"
+    },
+    "speech": {
+      "kind": "tile",
+      "text": "话",
+      "sub": "сухан"
+    },
+    "card": {
+      "kind": "card",
+      "text": "HSK"
+    },
+    "app": {
+      "kind": "phone",
+      "text": "HSK AI"
+    }
+  },
+  "ideas": {
+    "puzzle": {
+      "cause": "Панда номи чинии компютерро намефаҳмад",
+      "action": "Ба ноутбук нигоҳ карда, мағз ва барқро тасаввур мекунад",
+      "effect": "Мехоҳад ду қисми калимаро ёбад"
+    },
+    "open": {
+      "cause": "Дар экран 电脑 пайдо мешавад",
+      "action": "Панда ба 电 ва Турна ба 脑 ишора мекунанд",
+      "effect": "Маънои ду қисм равшан мешавад"
+    },
+    "link": {
+      "cause": "Дар се калима 电 ҳаст",
+      "action": "Турна телефон ва Панда навори филмро нишон медиҳанд",
+      "effect": "Панда байни се чиз алоқа меёбад"
+    },
+    "quiz": {
+      "cause": "Турна мепурсад, ки 电话 чист",
+      "action": "Панда аз байни навори филм ва телефон интихоб мекунад",
+      "effect": "Бо ёрии 话 телефонро гирифта нишон медиҳад"
+    },
+    "close": {
+      "cta": true,
+      "cause": "Тамошобин мехоҳад машқ кунад",
+      "action": "Турна HSK-ро нишон медиҳад",
+      "effect": "Панда пайвандро дар телефон нишон медиҳад"
+    }
+  },
+  "shots": [
+    {
+      "idea": "puzzle",
+      "cue": "Чаро",
+      "angle": "close:panda",
+      "does": {
+        "panda": "think",
+        "crane": "listen"
+      },
+      "props": {},
+      "voice": "panda",
+      "think": "电脑?"
+    },
+    {
+      "idea": "puzzle",
+      "cue": "бо забони",
+      "angle": "pair",
+      "does": {
+        "panda": "ask",
+        "crane": "shrug"
+      },
+      "props": {
+        "laptop": "table:mid"
+      }
+    },
+    {
+      "idea": "puzzle",
+      "cue": "мағзи",
+      "angle": "wide",
+      "does": {
+        "panda": "freeze",
+        "crane": "point-up"
+      },
+      "props": {
+        "brain": "front:left",
+        "bolt": "front:right"
+      }
+    },
+    {
+      "idea": "open",
+      "cue": "Панда",
+      "angle": "wide",
+      "does": {
+        "panda": "reach",
+        "crane": "wait"
+      },
+      "props": {
+        "brain": "none",
+        "bolt": "none"
+      }
+    },
+    {
+      "idea": "open",
+      "cue": "电脑",
+      "angle": "wide",
+      "does": {
+        "panda": "understand",
+        "crane": "yes"
+      },
+      "props": {
+        "word": "front"
+      },
+      "occurrence": 1
+    },
+    {
+      "idea": "open",
+      "cue": "电",
+      "angle": "wide",
+      "does": {
+        "panda": "point-up",
+        "crane": "listen"
+      },
+      "props": {
+        "word": "none",
+        "power": "front:left"
+      },
+      "occurrence": 1
+    },
+    {
+      "idea": "open",
+      "cue": "плюс",
+      "angle": "wide",
+      "does": {
+        "panda": "listen",
+        "crane": "point-up"
+      },
+      "props": {
+        "mind": "front:right"
+      },
+      "occurrence": 1
+    },
+    {
+      "idea": "link",
+      "cue": "Бо донистани",
+      "angle": "wide",
+      "does": {
+        "panda": "think",
+        "crane": "point"
+      },
+      "props": {
+        "mind": "none",
+        "power": "front"
+      }
+    },
+    {
+      "idea": "link",
+      "cue": "се калимаро",
+      "angle": "wide",
+      "does": {
+        "panda": "point-up",
+        "crane": "yes"
+      },
+      "props": {}
+    },
+    {
+      "idea": "link",
+      "cue": "电脑",
+      "angle": "wide",
+      "does": {
+        "panda": "show",
+        "crane": "wait"
+      },
+      "props": {
+        "power": "none",
+        "word": "front"
+      },
+      "occurrence": 2
+    },
+    {
+      "idea": "link",
+      "cue": "电话",
+      "angle": "wide",
+      "does": {
+        "panda": "listen",
+        "crane": "show"
+      },
+      "props": {
+        "word": "none",
+        "laptop": "none",
+        "call": "crane",
+        "phone": "front"
+      },
+      "occurrence": 1
+    },
+    {
+      "idea": "link",
+      "cue": "ва",
+      "angle": "wide",
+      "does": {
+        "panda": "show",
+        "crane": "listen"
+      },
+      "props": {
+        "call": "none",
+        "phone": "none",
+        "reel": "panda",
+        "movie": "front"
+      }
+    },
+    {
+      "idea": "quiz",
+      "cue": "Санҷиши",
+      "angle": "pair",
+      "does": {
+        "panda": "wait",
+        "crane": "ask"
+      },
+      "props": {
+        "reel": "table:mid",
+        "movie": "none"
+      }
+    },
+    {
+      "idea": "quiz",
+      "cue": "电话",
+      "angle": "close:crane",
+      "does": {
+        "panda": "think",
+        "crane": "ask"
+      },
+      "props": {},
+      "occurrence": 2,
+      "voice": "crane",
+      "say": [
+        "电话？",
+        "Diànhuà?"
+      ]
+    },
+    {
+      "idea": "quiz",
+      "cue": "телефон",
+      "angle": "wide",
+      "does": {
+        "panda": "reach",
+        "crane": "wait"
+      },
+      "props": {
+        "call": "front:left",
+        "reel": "front:right"
+      },
+      "occurrence": 2
+    },
+    {
+      "idea": "quiz",
+      "cue": "плюс сухан",
+      "angle": "wide",
+      "does": {
+        "panda": "point-up",
+        "crane": "listen"
+      },
+      "props": {
+        "call": "none",
+        "reel": "none",
+        "power": "front:left",
+        "speech": "front:right"
+      }
+    },
+    {
+      "idea": "quiz",
+      "cue": "албатта",
+      "angle": "wide",
+      "does": {
+        "panda": "show",
+        "crane": "cheer"
+      },
+      "props": {
+        "power": "none",
+        "speech": "none",
+        "call": "panda",
+        "phone": "front"
+      }
+    },
+    {
+      "idea": "close",
+      "cue": "Дар комментария",
+      "angle": "close:crane",
+      "does": {
+        "panda": "yes",
+        "crane": "show"
+      },
+      "props": {
+        "call": "none",
+        "phone": "none",
+        "card": "crane"
+      }
+    },
+    {
+      "idea": "close",
+      "cue": "ссылкаро",
+      "angle": "prop:app",
+      "does": {
+        "panda": "show",
+        "crane": "cheer"
+      },
+      "props": {
+        "card": "none",
+        "app": "panda"
+      }
+    }
+  ]
+}

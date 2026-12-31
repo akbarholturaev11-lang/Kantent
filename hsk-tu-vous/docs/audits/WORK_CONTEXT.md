@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-046 — Enforce the studio rollout before voice (2026-12-31)
+
+- Symptom: The 8 January TG lesson lacked its required stage story.
+- Cause: Mandatory staging starts a week before the scenario policy.
+- Remedy: Share the source gate with the production render. Inspect routes with `content:make -- --coverage`. Added TG shot directions against the existing source.
+- Evidence: All 15 launch-week lesson and series sources rehearsed and matched their full narration hashes. 150 targeted tests passed.
+- Prevention: A source check does not measure cue timing or approve a sample.
+- Status: Device listening and owner review remain separate.
+
 ### EXP-045 — Review the selected script on its calendar route (2026-12-31)
 
 - Symptom: A week without proposed trials lost every control in the calendar view.

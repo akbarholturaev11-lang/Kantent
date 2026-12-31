@@ -17,7 +17,8 @@ export const contentTypeOf = (episode) =>
     : episode.kind === "advertisement" ||
         episode.contentType === "advertisement"
       ? "advertisement"
-      : episode.endingPolicy === "no-cta" ||
+      : episode.creativeFormatId === "micro-series" ||
+          episode.endingPolicy === "no-cta" ||
           episode.contentType === "series-part"
         ? "series-part"
         : "lesson";
@@ -75,37 +76,58 @@ export function withoutCta(story) {
     shots: story.shots.slice(0, first),
   };
 }
-/** Compiled stage for one platform variant, bound to its exact words and voice. */
-export function studioStagePlan(
+function stageError(episode, why) {
+  const error = Error(
+    `${STUDIO_STAGE}: ${episode.id}.${languageOf(episode)}: ${why}. Check the story and its source before voice or render (content/studio/README.md).`,
+  );
+  error.stage = STUDIO_STAGE;
+  return error;
+}
+
+/** Source-only part of the production gate. Run before requesting speech, too. */
+export function resolveStageStory(
   episode,
-  frames,
   { force = false, policy = policyOf(here), story } = {},
 ) {
   if (!force && !studioStageActive(episode, policy)) return null;
   const language = languageOf(episode);
   const authored = story ?? findStory(episode.id, language);
-  const stop = (why) => {
-    const error = Error(
-      `${STUDIO_STAGE}: ${episode.id}.${language}: ${why}. Run content:story draft, finish the story, then bind and check it (content/studio/README.md).`,
-    );
-    error.stage = STUDIO_STAGE;
-    throw error;
-  };
   if (!authored) {
     if (!force && !storyRequired(episode, policy)) {
-      console.warn(
-        `${episode.id}.${language}: no staged story yet, keeping the approved live-event look`,
-      );
       return null;
     }
-    stop("no staged story");
+    throw stageError(episode, "no staged story");
   }
   const { contentRoot } = read("content/languages.json").languages[language];
   if (
     authored.canonicalSource !==
     hash(read(contentRoot + "/episodes/" + episode.id + ".json"))
   )
-    stop("the lesson source changed after the story was written");
+    throw stageError(
+      episode,
+      "the lesson source changed after the story was written",
+    );
+  return authored;
+}
+
+export function checkStoryBeforeVoice(episode) {
+  const story = resolveStageStory(episode);
+  if (!story) return;
+  const full = episode.scenes.some((s) => s.kind === "cta");
+  const hasClosing = Object.values(story.ideas).some((i) => i.cta);
+  if (!full && hasClosing) {
+    withoutCta(story);
+    return;
+  }
+  if (
+    story.scriptHash !== hash(episode.scenes.map((s) => s.narration).join(" "))
+  )
+    throw stageError(episode, "script changed after the story was written");
+}
+
+export function studioStagePlan(episode, frames, options = {}) {
+  const authored = resolveStageStory(episode, options);
+  if (!authored) return null;
   const narration = episode.scenes.map((s) => s.narration).join(" ");
   const short = !episode.scenes.some((s) => s.kind === "cta");
   const hasClosing = Object.values(authored.ideas).some((i) => i.cta);
@@ -123,7 +145,7 @@ export function studioStagePlan(
       },
     );
   } catch (error) {
-    return stop(error.message);
+    throw stageError(episode, error.message);
   }
 }
 

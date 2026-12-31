@@ -15,6 +15,8 @@ Belgi faqat shu banddagi qabul dalili saqlanganda qo‘yiladi. Qavs ichida avval
 - [x] 2.3 (2.1) Sinov ssenariylariga sahna tanlashni ulash. Har asosiy fikr uchun sabab, harakat, oqibat, rakurs, o‘zgarmas personaj va buyum, tilga mos yozuv hamda o‘lchangan so‘z bo‘lsin. Tayyor andoza mos kelmasa, sahna muallifga qaytsin.
 - [ ] 2.4 (2.2, 2.3) Har faol format × til × platforma uchun tanlangan montaj yo‘li, tayyor namuna yoki kutish sababi ko‘rinsin. Yangi dars, serial, reklama, Expert va SHOP uchun ishlab chiqarish buyrug‘idan tekshirish. Muhim so‘z oldi, ayni va keyingi kadr, yuz va buyum harakati, subtitr, xavfsiz maydon, haqiqiy mahsulot, davomiylik, telefon va quloqchindagi nutq, xitoycha talaffuz, eslash sinovi va egasi ko‘rigini qayd etish.
 
+  - [x] 2.4a Ishlab chiqarish buyrug‘ida [montaj yo‘llari](evidence-creative.md#2026-12-31--montaj-yollari), yetishmagan manba va ko‘rikni ajratish. 4–10 yanvar haftasida majburiy sahnalarni ovozdan oldin tekshirish.
+
 ## 3. Server ijrosi
 
 [Serverdagi 10 ta film va 14 ta MCP vositasi](cloud-delivery.md) tekshirildi. Oldingi [Docker va Railway tekshiruvi](server-review.md) saqlanadi. 3.2–3.5 da qolgan ishlar quyida ajratilgan.

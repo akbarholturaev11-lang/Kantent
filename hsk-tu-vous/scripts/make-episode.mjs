@@ -34,6 +34,12 @@ import {
 } from "./lib.mjs";
 
 const input = process.argv[2];
+if (input === "--coverage") {
+  if (process.argv.length !== 3) throw Error("Use content:make -- --coverage alone");
+  const { productionCoverage } = await import("./studio/production-coverage.mjs");
+  await new Promise(resolve => process.stdout.write(JSON.stringify(productionCoverage(), null, 2) + "\n", resolve));
+  process.exit(0);
+}
 if (!input) {
   throw new Error("Foydalanish: npm run content:make -- today|YYYY-MM-DD|episode-ID [--language all|ru|tg|uz] [--slot all|primary|expert]");
 }
@@ -213,7 +219,10 @@ const result = await prepareLanguagePackages(languages, async (language) => {
     error.stage = scenario.stage;
     throw error;
   }
-  if (!hasImportedVoice) runStage("generate-voice-gemini.mjs");
+  if (!hasImportedVoice) {
+    (await import("./studio/production.mjs")).checkStoryBeforeVoice(episode);
+    runStage("generate-voice-gemini.mjs");
+  }
   runStage("render-episode.mjs");
   // Owner rule 2026-12-07: a CTA-free serial part is one video for every
   // platform (render-episode already wrote the TikTok and Threads packages);
