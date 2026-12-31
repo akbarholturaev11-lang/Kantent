@@ -527,4 +527,30 @@ test("Task 4.3: read-only cutover and rollback rehearsal validates against real 
   assert.equal(rehearsal.digestUnchangedAfterRollback, true);
   assert.equal(rehearsal.restoredWriter, "local-mac-scheduler");
   assert.equal(rehearsal.ambiguousRecreated, 0);
+
+  // Computed key lookup works when ambiguousAttempt omits explicit .key
+  const computedRehearsal = rehearseCutoverWithControl({
+    root: ROOT,
+    incomingWriter: "cloud-scheduler",
+    ambiguousAttempts: [
+      {
+        accountId: "acc1",
+        platform: "instagram",
+        providerPostId: "p-computed",
+      },
+    ],
+    providerReadbacks: {
+      "instagram:acc1:p-computed": {
+        id: "p-computed",
+        status: "scheduled",
+        scheduledFor: "2027-01-06T13:00:00Z",
+        platforms: [
+          { platform: "instagram", accountId: "acc1", status: "scheduled" },
+        ],
+      },
+    },
+    now: NOW,
+  });
+  assert.equal(computedRehearsal.ok, true);
+  assert.equal(computedRehearsal.ambiguousRecreated, 0);
 });

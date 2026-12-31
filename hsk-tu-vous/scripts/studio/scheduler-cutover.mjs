@@ -59,15 +59,18 @@ export function beginSchedulerCutover(
     throw Error("invalid_incoming_writer");
   }
   const outgoingWriter = state.activeWriter;
-  const reconciled = ambiguousAttempts.map((attempt) => ({
-    key:
+  const reconciled = ambiguousAttempts.map((attempt) => {
+    const key =
       attempt.key ??
-      `${attempt.platform}:${attempt.accountId}:${attempt.providerPostId ?? attempt.externalId}`,
-    result: reconcileAmbiguousPost({
-      attempt,
-      providerReadback: providerReadbacks[attempt.key] ?? null,
-    }),
-  }));
+      `${attempt.platform}:${attempt.accountId}:${attempt.providerPostId ?? attempt.externalId}`;
+    return {
+      key,
+      result: reconcileAmbiguousPost({
+        attempt,
+        providerReadback: providerReadbacks[key] ?? null,
+      }),
+    };
+  });
   const unresolved = reconciled.filter(
     (r) => r.result.status === "unresolved-ambiguous",
   );
@@ -166,15 +169,18 @@ export function rollbackSchedulerCutover(
 ) {
   if (!restoreWriter) throw Error("missing_restore_writer");
   const outgoing = state.activeWriter ?? state.pendingWriter;
-  const reconciled = ambiguousAttempts.map((attempt) => ({
-    key:
+  const reconciled = ambiguousAttempts.map((attempt) => {
+    const key =
       attempt.key ??
-      `${attempt.platform}:${attempt.accountId}:${attempt.providerPostId ?? attempt.externalId}`,
-    result: reconcileAmbiguousPost({
-      attempt,
-      providerReadback: providerReadbacks[attempt.key] ?? null,
-    }),
-  }));
+      `${attempt.platform}:${attempt.accountId}:${attempt.providerPostId ?? attempt.externalId}`;
+    return {
+      key,
+      result: reconcileAmbiguousPost({
+        attempt,
+        providerReadback: providerReadbacks[key] ?? null,
+      }),
+    };
+  });
   const unresolved = reconciled.filter(
     (r) => r.result.status === "unresolved-ambiguous",
   );

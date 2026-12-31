@@ -118,3 +118,14 @@ test(
     assert.ok(reasons.has("vertical-overflow-clipped"));
   },
 );
+
+test("runCdpGlyphCheck exits cleanly without hanging when Chrome binary terminates early", async () => {
+  await assert.rejects(
+    runCdpGlyphCheck({
+      html: "<div>test</div>",
+      chromePath: process.execPath,
+      timeoutMs: 3000,
+    }),
+    /chrome_exited_early/,
+  );
+});

@@ -10,6 +10,7 @@ import {
   evaluateBoundedExperiment,
   buildThreeProjectSummary,
 } from "./experiments-loop.mjs";
+import { resolveLatestProductOutcome } from "./learning.mjs";
 
 const ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -493,4 +494,33 @@ test("Task 4.5: bounded single-variable Expert experiment requires equal 7d wind
   assert.equal(summary.projects.shop.sales, null);
   assert.equal(summary.projects.shop.requests, null);
   assert.equal(summary.projects.shop.realOrderCreated, false);
+});
+
+test("Task 4.4: resolveLatestProductOutcome deduplicates polling replays at same revision and fails closed on conflicting payloads at the same revision", () => {
+  const base = {
+    product: "shop",
+    level: "post",
+    campaign: "cmp-1",
+    source: "src-1",
+    from: "2026-12-07T15:00:00Z",
+    until: "2026-12-14T15:00:00Z",
+    revision: 2,
+  };
+  // Identical (revision, outcome) polled twice at different asOf timestamps -> single replay ignored, NOT a revision or conflict
+  const polledTwice = resolveLatestProductOutcome([
+    { ...base, asOf: "2026-12-14T16:00:00Z", outcome: { orders: 5, sales: 4 } },
+    { ...base, asOf: "2026-12-14T17:00:00Z", outcome: { orders: 5, sales: 4 } },
+  ]);
+  assert.equal(polledTwice.status, "resolved");
+  assert.equal(polledTwice.replaysIgnored, 1);
+  assert.equal(polledTwice.revisionsSuperseded, 0);
+  assert.equal(polledTwice.matched?.outcome.orders, 5);
+
+  // Two conflicting outcomes claiming the EXACT same revision (even with different asOf) -> fail closed as conflict!
+  const sameRevConflict = resolveLatestProductOutcome([
+    { ...base, asOf: "2026-12-14T16:00:00Z", outcome: { orders: 5, sales: 4 } },
+    { ...base, asOf: "2026-12-14T17:00:00Z", outcome: { orders: 3, sales: 2 } },
+  ]);
+  assert.equal(sameRevConflict.status, "conflict");
+  assert.equal(sameRevConflict.matched, null);
 });

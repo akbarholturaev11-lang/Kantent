@@ -410,7 +410,7 @@ export async function runCdpGlyphCheck({
     });
   } finally {
     session?.close();
-    if (!proc.killed) {
+    if (proc.exitCode === null && proc.signalCode === null) {
       proc.kill("SIGKILL");
       await new Promise((r) => proc.once("exit", r));
     }

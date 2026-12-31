@@ -53,6 +53,8 @@ export function resolveLatestProductOutcome(matches = []) {
       revisionsSuperseded: 0,
     };
   }
+  const hasRev = (x) => Number.isSafeInteger(x?.revision) && x.revision >= 1;
+  const asOfMs = (x) => Date.parse(x?.asOf ?? "");
   const unique = [];
   const seenDigests = new Set();
   let replaysIgnored = 0;
@@ -68,10 +70,14 @@ export function resolveLatestProductOutcome(matches = []) {
       Number.isFinite(Date.parse(item.until ?? ""))
         ? Date.parse(item.until)
         : null,
-      item.revision ?? null,
-      Number.isFinite(Date.parse(item.asOf ?? ""))
-        ? Date.parse(item.asOf)
-        : null,
+      hasRev(item) ? item.revision : null,
+      // When an explicit integer revision exists, a newer polling asOf with the
+      // exact same (revision, outcome) is a replay, not a distinct revision.
+      hasRev(item)
+        ? null
+        : Number.isFinite(asOfMs(item))
+          ? asOfMs(item)
+          : null,
       item.outcome ?? null,
     ]);
     if (seenDigests.has(key)) {
@@ -89,8 +95,6 @@ export function resolveLatestProductOutcome(matches = []) {
       revisionsSuperseded: 0,
     };
   }
-  const hasRev = (x) => Number.isSafeInteger(x.revision) && x.revision >= 1;
-  const asOfMs = (x) => Date.parse(x.asOf ?? "");
   const allHaveRev = unique.every(hasRev);
   const allHaveAsOf = unique.every((x) => Number.isFinite(asOfMs(x)));
   if (!allHaveRev && !allHaveAsOf) {
@@ -109,10 +113,10 @@ export function resolveLatestProductOutcome(matches = []) {
     return 0;
   });
   const [first, second] = sorted;
-  const sameRev = allHaveRev ? first.revision === second.revision : true;
-  const sameAsOf =
-    allHaveAsOf ? asOfMs(first) === asOfMs(second) : !allHaveRev;
-  if (sameRev && sameAsOf) {
+  const conflict = allHaveRev
+    ? first.revision === second.revision
+    : asOfMs(first) === asOfMs(second);
+  if (conflict) {
     return {
       matched: null,
       status: "conflict",
