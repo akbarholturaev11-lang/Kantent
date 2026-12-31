@@ -18,6 +18,16 @@ import { readSupportFeedback } from "../ai-support-readback.mjs";
 const STORY_RE = /^[a-z0-9-]+\.(ru|tg|uz)$/;
 const SHA_RE = /^[a-f0-9]{64}$/;
 const SAFE_SEG_RE = /^[a-zA-Z0-9._-]+$/;
+const STUDIO_ROLES = new Set([
+  "research",
+  "writer",
+  "director",
+  "render",
+  "qa",
+  "media",
+  "outcomes",
+]);
+const STAGE_STATES = new Set(["working", "blocked", "approval-pending"]);
 
 const fileSha256 = (absPath) =>
   createHash("sha256").update(fs.readFileSync(absPath)).digest("hex");
@@ -164,6 +174,9 @@ export function inspectStudioCapabilities(
     hasFile("scripts/studio/director.mjs") &&
     hasFile("scripts/studio/renderer.mjs") &&
     hasFile("scripts/studio/qa.mjs");
+  const githubFactoryReady =
+    hasFile("scripts/studio/cloud/desk-orders.mjs") &&
+    hasFile("scripts/studio/production-control.mjs");
 
   const stages = {
     source_freshness: {
@@ -216,6 +229,12 @@ export function inspectStudioCapabilities(
         studioModulesReady && ffmpegReady
           ? "studio-pipeline-and-ffmpeg-ready"
           : "missing-studio-or-ffmpeg",
+    },
+    github_private_factory: {
+      state: githubFactoryReady ? "working" : "blocked",
+      reason: githubFactoryReady
+        ? "github-actions-r2-factory-wired"
+        : "missing-factory-modules",
     },
     remote_runner_execution: {
       state:
@@ -355,6 +374,124 @@ export async function executeFencedStudioJob(
   if (saved?.generation !== lease.generation || saved.status !== "done")
     throw Error("missing_final_checkpoint");
   return { status: "completed", lease, result: saved.result, duplicateWork: 0 };
+}
+
+/**
+ * Validates and builds a structured per-role handoff payload bridging local MCP
+ * artifacts to server studio.work (Task 3.4). Preserves custom owner topic/style,
+ * routes missing creative parts back to the author, and rejects foreign/stale files.
+ */
+export function buildRoleHandoffRecord(
+  root,
+  {
+    role,
+    holder,
+    until = null,
+    artifactPath = null,
+    allowedPrefixes = ["review/studio/"],
+    expectedSha256 = null,
+    outputDigest = null,
+    costUsd = null,
+    error = null,
+    nextAction = null,
+    stageStatus = "working",
+    brief = null,
+    missingCreative = [],
+    expectedRevision = null,
+    actualRevision = null,
+    expectedLease = null,
+  } = {},
+) {
+  if (!STUDIO_ROLES.has(role)) throw Error("invalid_handoff_role");
+  if (typeof holder !== "string" || !/^[a-z0-9][a-z0-9_-]{0,79}$/.test(holder))
+    throw Error("invalid_handoff_holder");
+  if (until !== null && (!Number.isFinite(until) || until <= 0))
+    throw Error("invalid_handoff_deadline");
+  if (!STAGE_STATES.has(stageStatus))
+    throw Error("invalid_handoff_stage_status");
+  if (
+    costUsd !== null &&
+    (typeof costUsd !== "number" ||
+      !Number.isFinite(costUsd) ||
+      costUsd < 0 ||
+      costUsd > 1000)
+  ) {
+    throw Error("invalid_handoff_cost");
+  }
+  if (expectedRevision !== null && expectedRevision !== actualRevision) {
+    throw Error("stale_revision_rejected");
+  }
+  if (expectedLease) {
+    const state = readControlState(root);
+    const active = state.jobs?.[expectedLease.key];
+    if (
+      !active ||
+      active.generation !== expectedLease.generation ||
+      active.status !== "running" ||
+      active.until <= (expectedLease.now ?? Date.now())
+    ) {
+      throw Error("stale_worker_rejected");
+    }
+  }
+  let verifiedArtifact = null;
+  let resolvedDigest = outputDigest;
+  if (artifactPath !== null) {
+    verifiedArtifact = assertSafeStudioArtifact(root, artifactPath, {
+      allowedPrefixes,
+      expectedSha256,
+    });
+    if (resolvedDigest !== null && resolvedDigest !== verifiedArtifact.sha256) {
+      throw Error("foreign_file_rejected:hash-mismatch");
+    }
+    resolvedDigest = verifiedArtifact.sha256;
+  } else if (resolvedDigest !== null && !SHA_RE.test(resolvedDigest)) {
+    throw Error("invalid_handoff_digest");
+  }
+  if (brief?.lane === "owner") {
+    if (!String(brief.topic ?? "").trim() || !String(brief.style ?? "").trim()) {
+      throw Error("owner_order_missing_topic_or_style");
+    }
+  }
+  const missing = Array.isArray(missingCreative)
+    ? missingCreative.map((x) => String(x).trim()).filter(Boolean)
+    : [];
+  const returnedToAuthor = missing.length > 0;
+  return {
+    op: returnedToAuthor ? "return-to-author" : error ? "block" : "finish",
+    role,
+    targetRole: returnedToAuthor ? "writer" : role,
+    holder,
+    until,
+    outputDigest: resolvedDigest,
+    costUsd,
+    error:
+      error ??
+      (returnedToAuthor
+        ? "missing-creative:" + missing.join("; ").slice(0, 200)
+        : null),
+    stageStatus: returnedToAuthor || error ? "blocked" : stageStatus,
+    nextAction:
+      nextAction ??
+      (returnedToAuthor
+        ? "author-complete-missing-creative"
+        : error
+          ? "resolve-blocker-and-retry"
+          : "advance-next-role"),
+    missingCreative: missing,
+    ...(brief
+      ? {
+          brief: {
+            lane: brief.lane,
+            topic: brief.topic,
+            style: brief.style,
+            language: brief.language,
+            platform: brief.platform,
+          },
+        }
+      : {}),
+    ...(verifiedArtifact ? { artifact: verifiedArtifact } : {}),
+    publicationAuthorized: false,
+  };
 }
 
 /**

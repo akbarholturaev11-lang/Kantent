@@ -1,7 +1,7 @@
 // Unified pre-publish re-verification and dry-run failure/reconciliation simulation (Task 4.2).
 // Never dispatches live posts, mutates calendars, or expands publishing authority.
-import visualSystem from "../../content/visual-system.json" with { type: "json" };
 import { isAccountHealthy } from "./route-health.mjs";
+import { verifyFinalMediaFaceReview } from "./face-review-policy.mjs";
 import { evaluateJitPrePublish } from "../shop-factory/jit-publish-guard.mjs";
 
 const SHA_RE = /^[a-f0-9]{64}$/;
@@ -67,15 +67,15 @@ export function verifyPrePublish({
   }
 
   // The final video and cover may differ from the reviewed source stills.
-  const privacy = creativePackage?.faceReview;
-  if (
-    !privacy ||
-    privacy.version !== visualSystem.humanFacePrivacy.version ||
-    !["no-visible-human-faces", "blur-verified"].includes(privacy.result) ||
-    privacy.videoSha256 !== creativePackage.videoSha256 ||
-    privacy.coverSha256 !== creativePackage.coverSha256 ||
-    (privacy.coverSha256 !== undefined && !SHA_RE.test(privacy.coverSha256))
-  ) {
+  const privacyCheck = verifyFinalMediaFaceReview({
+    videoSha256: creativePackage?.videoSha256,
+    coverSha256: creativePackage?.coverSha256,
+    faceReview: creativePackage?.faceReview,
+    requireMovingTrack:
+      creativePackage?.externalFootage === true ||
+      creativePackage?.faceReview?.sourceType === "external-moving-video",
+  });
+  if (!privacyCheck.ok) {
     blockers.push("held-privacy:review-final-video-and-cover");
   }
 

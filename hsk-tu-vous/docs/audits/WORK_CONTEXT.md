@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-048 — Structured desk handoffs, moving-video face tracking and 3.2/3.3/4.1 readback (2026-12-31)
+
+- Symptom: `desk.mjs` lacked structured per-role `outputDigest`/`costUsd`/`error`/`nextAction`/`stageStatus` fields and a `return-to-author` path for missing creative work; `face-privacy.mjs` covered static PNG stills only, live publication scripts did not check `faceReview` on external moving footage, and FFmpeg `vf_blend` exposed 1-based `N` causing an off-by-one unblurred final frame in moving masks.
+- Cause: Desk handoffs only stored free-text notes; moving-video privacy and live publish enforcement had not been implemented; FFmpeg `vf_blend` increments `N` starting at `1`, not `0`.
+- Remedy: Extended `cloud/auth-worker/src/desk.mjs` and `scripts/studio/mcp-bridge.mjs` with backward-compatible accountability fields, `roleLedger`, and `return-to-author` preserving owner `topic`/`style`. Added frame-by-frame moving-video face tracking/blur with `(N-1)` indexing and zero-gap fail-closed checks in `scripts/studio/face-privacy.mjs`, plus shared zero-I/O `scripts/studio/face-review-policy.mjs` wired into `prepublish-guard`, `zernio-publication-core`, `zernio-approved-publish`, `codex-local-video-publish`, `publication-batch`, and `approve-package`. Recorded `3.2a` (`52991938740`/`52991823446` green, live `401`), `3.3a` (9-frame visual + 34/34 SRT audit), and fresh `4.1` readback (15/16 Zernio healthy; only TJ Facebook disconnected with 3 held posts).
+- Evidence: Verified with full unit/Workerd/FFmpeg pixel tests, `npm run lint`, `npm run check:consistency`, and `openspec validate --all --strict`.
+- Prevention: Always test FFmpeg per-frame expressions on first, middle, and final decoded frames (`N-1`), keep `face-review-policy.mjs` zero-I/O for Worker compatibility, and never mark parent OpenSpec tasks closed before live/owner acceptance.
+- Status: Updated `desk.mjs` is on `main` awaiting separate owner-authorized Worker deploy; Railway spend cap (`3.2`), clean-tree Linux CDP parity (`3.3`), TJ Facebook reconnect (`4.1`), and live moving-footage acceptance (`3.14`) remain open.
+
 ### EXP-047 — Match the Linux MCP probe to the lifecycle registry (2026-12-31)
 
 - Symptom: GitHub runner image build 52991205345 stopped during the stdio MCP probe. The Mac sound fixture separately failed the exclusive file check.

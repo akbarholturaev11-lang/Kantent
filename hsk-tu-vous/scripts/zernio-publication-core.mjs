@@ -5,6 +5,7 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { zernioTargetAccount, assertZernioPublishingAuthorized } from "./video-credentials.mjs";
+import { assertFinalMediaFaceReview } from "./studio/face-review-policy.mjs";
 
 const SHA256 = /^[0-9a-f]{64}$/;
 const ID = /^[a-f0-9]{24}$/;
@@ -99,8 +100,20 @@ function validateIntent(raw,env,now,readbackOnly){
     settings.tiktokSettings = structuredClone(tiktok);
   }
   const cover = raw.coverSha256 == null && raw.coverBytes == null ? null : validateCoverIdentity(raw);
+  const faceReview =
+    raw.faceReview !== undefined ||
+    raw.requireFaceReview === true ||
+    raw.externalFootage === true
+      ? assertFinalMediaFaceReview({
+          videoSha256,
+          coverSha256: cover?.coverSha256,
+          faceReview: raw.faceReview,
+          requireMovingTrack: raw.externalFootage === true,
+        })
+      : null;
   return { runId: String(runId), language, platform, mode, target, content, settings,
     ...(cover ?? {}),
+    ...(faceReview ? { faceReview } : {}),
     videoSha256, postSha256, scheduledFor,
     // Never put an unverified untrusted publication mode in a render job.
     publicationAuthorized: !readbackOnly, ownerExplicitlyConfirmed: true };
@@ -181,6 +194,18 @@ export function selectApprovedArtifact(manifest, approval) {
   if (hasCover && (artifact.cover !== approval.language + "/" + approval.platform + "/cover.jpg" ||
       artifact.coverSha256 !== approval.coverSha256 || !SHA256.test(approval.coverSha256 ?? "")))
     throw Error("Owner-approved cover hash does not match the exact review artifact.");
+  if (
+    artifact.faceReview !== undefined ||
+    artifact.externalFootage === true ||
+    approval.faceReview !== undefined
+  ) {
+    assertFinalMediaFaceReview({
+      videoSha256: artifact.sha256,
+      coverSha256: hasCover ? artifact.coverSha256 : undefined,
+      faceReview: artifact.faceReview ?? approval.faceReview,
+      requireMovingTrack: artifact.externalFootage === true,
+    });
+  }
   return {
     ...(hasCover ? { coverRel: artifact.cover } : {}),
     episodeId: manifest.episodeId, sourceCommit: manifest.sourceCommit,

@@ -11,6 +11,7 @@ import {
   inspectStudioPackage,
   executeFencedStudioJob,
   createStudioLifecycleAdapters,
+  buildRoleHandoffRecord,
 } from "./mcp-bridge.mjs";
 import { claim, checkpoint } from "../ai-operations.mjs";
 import { dispatchLifecycle } from "../cloud-lifecycle-registry.mjs";
@@ -330,4 +331,73 @@ test("worker cannot backdate a checkpoint or report completion before durable st
     await save("late",{done:true},1001);
   }}),/Stale/);
   await assert.rejects(executeFencedStudioJob(root,{...job,runStage:async ()=>({done:true})}),/missing_final_checkpoint/);
+});
+
+test("Task 3.4: buildRoleHandoffRecord binds verified artifacts, preserves owner style, returns missing creative parts to author, and rejects foreign or stale inputs", async (t) => {
+  const { root, story, rev, files } = studioFixture(t);
+  const videoRel = `review/studio/${story}/${rev.slice(0, 16)}/video.mp4`;
+  const ok = buildRoleHandoffRecord(root, {
+    role: "qa",
+    holder: "qa-agent",
+    until: 9000,
+    artifactPath: videoRel,
+    expectedSha256: files["video.mp4"],
+    costUsd: 0,
+    stageStatus: "approval-pending",
+    nextAction: "owner-preview-review",
+  });
+  assert.equal(ok.op, "finish");
+  assert.equal(ok.outputDigest, files["video.mp4"]);
+  assert.equal(ok.stageStatus, "approval-pending");
+  assert.equal(ok.costUsd, 0);
+  assert.equal(ok.publicationAuthorized, false);
+
+  const returned = buildRoleHandoffRecord(root, {
+    role: "director",
+    holder: "director-1",
+    brief: {
+      lane: "owner",
+      language: "uz",
+      platform: "instagram",
+      topic: "Tungi poyezd",
+      style: "minimalist qog‘oz teatr",
+    },
+    missingCreative: ["shot 2 hand prop"],
+    costUsd: null,
+  });
+  assert.equal(returned.op, "return-to-author");
+  assert.equal(returned.targetRole, "writer");
+  assert.equal(returned.stageStatus, "blocked");
+  assert.equal(returned.costUsd, null);
+  assert.equal(returned.brief.topic, "Tungi poyezd");
+  assert.equal(returned.brief.style, "minimalist qog‘oz teatr");
+
+  assert.throws(
+    () =>
+      buildRoleHandoffRecord(root, {
+        role: "render",
+        holder: "runner-1",
+        artifactPath: "../etc/passwd",
+      }),
+    /foreign_file_rejected/,
+  );
+  assert.throws(
+    () =>
+      buildRoleHandoffRecord(root, {
+        role: "render",
+        holder: "runner-1",
+        expectedRevision: 3,
+        actualRevision: 2,
+      }),
+    /stale_revision_rejected/,
+  );
+  assert.throws(
+    () =>
+      buildRoleHandoffRecord(root, {
+        role: "writer",
+        holder: "author-1",
+        brief: { lane: "owner", topic: "", style: "x", language: "uz", platform: "ig" },
+      }),
+    /owner_order_missing_topic_or_style/,
+  );
 });

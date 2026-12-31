@@ -12,6 +12,7 @@ import {publicationScheduledFor,validatePublicationTarget} from "./publication-p
 import {assertWeeklyExpert} from "./weekly-expert.mjs";
 import {expertDuplicateApprovalFilename} from "./expert-publication.mjs";
 import {runLocalPublication,reconcileLocalPublication} from "./codex-local-video-publish.mjs";
+import {assertFinalMediaFaceReview} from "./studio/face-review-policy.mjs";
 import {atomicJson,readJson,optionalJson,batchFile,isPublicationPaused,assertPublicationRunning,pausePublication,resumePublication,withPublicationLock,PublicationPaused} from "./publication-control.mjs";
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
@@ -37,6 +38,11 @@ function registered(root,t){
   if(!postFile.startsWith(dir+path.sep))throw Error("Invalid post preview path");
   const postSha256=hashFile(postFile);
   if(p.postSha256&&p.postSha256!==postSha256)throw Error("Post preview changed");
+  const faceReview=p.faceReview??status.faceReview;
+  const externalFootage=episode.externalFootage===true||p.externalFootage===true;
+  if(faceReview!==undefined||externalFootage){
+    assertFinalMediaFaceReview({videoSha256:p.videoSha256,coverSha256:p.coverSha256,faceReview,requireMovingTrack:externalFootage});
+  }
   return {dir,p,status,episode,identity:{videoSha256:p.videoSha256,coverSha256:p.coverSha256,postSha256,contentHash:p.contentHash}};
 }
 function approvedDetails(intent,target,cover){

@@ -1,8 +1,21 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { sha, read } from "./base.mjs";
-import { faceReviewKey, privacyFilter, privateStill } from "./face-privacy.mjs";
+import {
+  faceReviewKey,
+  privacyFilter,
+  privateStill,
+  videoFaceTrackKey,
+  validateVideoFaceTrack,
+  videoPrivacyFilter,
+  probeVideoMeta,
+  privateMovingVideo,
+  verifyFinalMediaFaceReview,
+} from "./face-privacy.mjs";
 import { HUMAN_FACE_RULE } from "../generate-lesson-art.mjs";
 import { VISUAL_CHECKS } from "../review-lesson-art.mjs";
 
@@ -101,4 +114,169 @@ test("two masks remove high frequency detail from pixels before camera moves and
   assert.ok(contrast(70, 150) < 10);
   assert.ok(contrast(300, 650) < 10);
   assert.ok(contrast(200, 900) > 180);
+});
+
+test("Task 3.14: moving external video tracks and blurs moving faces across every frame, preserves unrelated props, and rejects uncovered gaps or stale hashes", (t) => {
+  const dir = fs.realpathSync(
+    fs.mkdtempSync(path.join(os.tmpdir(), "kantent-moving-face-")),
+  );
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const srcPath = path.join(dir, "moving-source.mp4");
+  const outPath = path.join(dir, "moving-blurred.mp4");
+  // 12-frame 270x480 high-contrast vertical stripe test source so any unblurred
+  // region retains high horizontal contrast (>160) while tracked blur drops it (<15).
+  execFileSync(
+    "ffmpeg",
+    [
+      "-y",
+      "-v",
+      "error",
+      "-f",
+      "lavfi",
+      "-i",
+      "nullsrc=size=270x480:rate=30,geq=lum='if(mod(floor(X/5),2),235,16)':cb=128:cr=128",
+      "-frames:v",
+      "12",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "ultrafast",
+      "-crf",
+      "0",
+      "-pix_fmt",
+      "yuv420p",
+      srcPath,
+    ],
+    { maxBuffer: 4 * 1024 ** 2 },
+  );
+  const meta = probeVideoMeta(srcPath);
+  assert.equal(meta.frameCount, 12);
+  assert.equal(meta.width, 270);
+  assert.equal(meta.height, 480);
+
+  const makeTrack = (frameTracks, extra = {}) => {
+    const base = {
+      ...meta,
+      crop: [0, 0, 270, 480],
+      frameTracks,
+      ...extra,
+    };
+    return { ...base, reviewHash: videoFaceTrackKey(base) };
+  };
+
+  // Uncovered single-frame gap (missing frame 5) fails closed.
+  assert.throws(
+    () =>
+      validateVideoFaceTrack(
+        meta,
+        makeTrack([
+          { startFrame: 0, endFrame: 4, faces: [[0.1, 0.1, 0.4, 0.4]] },
+          { startFrame: 6, endFrame: 11, faces: [[0.1, 0.1, 0.4, 0.4]] },
+        ]),
+      ),
+    /uncovered frame in moving video at frame 5/,
+  );
+
+  // Unreviewed none-visible or stale hash fails closed.
+  assert.throws(
+    () => validateVideoFaceTrack(meta, makeTrack("none-visible")),
+    /moving video requires full frame-by-frame face tracks/,
+  );
+  const validNoFace = makeTrack("none-visible", { reviewedNoFace: true });
+  assert.doesNotMatch(videoPrivacyFilter(meta, validNoFace), /blend/);
+  assert.throws(
+    () =>
+      validateVideoFaceTrack(meta, {
+        ...validNoFace,
+        crop: [2, 0, 268, 480],
+      }),
+    /stale video face crop or tracks/,
+  );
+
+  // Linearly moving face mask across frames 0..11: moves from top-left to mid-right.
+  const movingTrack = makeTrack([
+    {
+      startFrame: 0,
+      endFrame: 11,
+      faces: [
+        {
+          start: [0.05, 0.05, 0.40, 0.35],
+          end: [0.55, 0.45, 0.90, 0.75],
+        },
+      ],
+    },
+  ]);
+  const rendered = privateMovingVideo(srcPath, outPath, movingTrack);
+  assert.equal(rendered.frameCount, 12);
+  assert.equal(rendered.coveredFrames, 12);
+  assert.equal(rendered.trackReviewHash, movingTrack.reviewHash);
+
+  // Decode every frame to raw grayscale (540x960 per frame) and verify tracking.
+  const raw = execFileSync(
+    "ffmpeg",
+    [
+      "-v",
+      "error",
+      "-i",
+      outPath,
+      "-pix_fmt",
+      "gray",
+      "-f",
+      "rawvideo",
+      "-",
+    ],
+    { maxBuffer: 16 * 1024 ** 2 },
+  );
+  const frameBytes = 540 * 960;
+  assert.equal(raw.length, frameBytes * 12);
+  const contrastAt = (frameIdx, x, y) => {
+    const start = frameIdx * frameBytes + y * 540 + x;
+    const row = raw.subarray(start, start + 80);
+    return Math.max(
+      ...Array.from(row.subarray(10), (v, i) => Math.abs(v - row[i])),
+    );
+  };
+  // Frame 0: top-left box blurred (<15), bottom prop stays sharp (>150).
+  assert.ok(contrastAt(0, 70, 180) < 15);
+  assert.ok(contrastAt(0, 150, 880) > 150);
+  // Frame 5: mid-frame interpolated position blurred (<15), corners sharp (>150).
+  assert.ok(contrastAt(5, 210, 370) < 15);
+  assert.ok(contrastAt(5, 70, 180) > 150);
+  assert.ok(contrastAt(5, 350, 560) > 150);
+  // Frame 11: mask has moved to mid-right ([297..486, 432..720]); mid-right blurred (<15),
+  // top-left is now sharp (>150), bottom prop stays sharp (>150).
+  assert.ok(contrastAt(11, 350, 560) < 15);
+  assert.ok(contrastAt(11, 70, 180) > 150);
+  assert.ok(contrastAt(11, 150, 880) > 150);
+
+  // Final media verifier checks exact output hash, cover hash, and full moving track coverage.
+  const coverSha = "c".repeat(64);
+  const goodReview = {
+    version: rendered.policyVersion,
+    result: "blur-verified",
+    sourceType: "external-moving-video",
+    videoSha256: rendered.outputSha256,
+    coverSha256: coverSha,
+    frameCount: rendered.frameCount,
+    coveredFrames: rendered.coveredFrames,
+    trackReviewHash: rendered.trackReviewHash,
+  };
+  assert.equal(
+    verifyFinalMediaFaceReview({
+      videoSha256: rendered.outputSha256,
+      coverSha256: coverSha,
+      faceReview: goodReview,
+      requireMovingTrack: true,
+    }).ok,
+    true,
+  );
+  assert.equal(
+    verifyFinalMediaFaceReview({
+      videoSha256: rendered.outputSha256,
+      coverSha256: coverSha,
+      faceReview: { ...goodReview, coveredFrames: 11 },
+      requireMovingTrack: true,
+    }).ok,
+    false,
+  );
 });

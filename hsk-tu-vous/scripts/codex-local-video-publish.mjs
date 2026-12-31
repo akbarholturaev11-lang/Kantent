@@ -11,6 +11,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { generateKeyPairSync, randomBytes } from "node:crypto";
 import { validateApprovedIntent, validateHistoricalApprovalForReadback, assertCoverBytes, validateCoverIdentity, safeSignedUploadUrl, validateThreadsVideoProbe } from "./zernio-publication-core.mjs";
+import { assertFinalMediaFaceReview } from "./studio/face-review-policy.mjs";
 import { exactCaptionFromPostPreview, requestEnv } from "./zernio-approved-publish.mjs";
 import { zernioTargetAccount } from "./video-credentials.mjs";
 import {withLanguage, configuredLanguages, languageFromCode} from "./language-context.mjs";
@@ -247,6 +248,23 @@ async function verifyLocalPackage(opts, { reconcileRequestId = null } = {}) {
     const coverPath = pathInsideReview(platformStatus.cover ?? path.join(path.dirname(videoPath), "cover.jpg"), reviewDir, "platform cover path");
     coverBytes = await fs.readFile(coverPath);
     assertCoverBytes(coverBytes, approval);
+  }
+  const faceReview =
+    platformStatus.faceReview ??
+    status.faceReview ??
+    approvedPostJson.faceReview;
+  const externalFootage =
+    episode.externalFootage === true ||
+    platformEpisode.externalFootage === true ||
+    platformStatus.externalFootage === true ||
+    approvedPostJson.externalFootage === true;
+  if (!reconcileRequestId && (faceReview !== undefined || externalFootage)) {
+    assertFinalMediaFaceReview({
+      videoSha256: platformStatus.videoSha256,
+      coverSha256: approval.coverSha256 ?? platformStatus.coverSha256,
+      faceReview,
+      requireMovingTrack: externalFootage,
+    });
   }
   const preview = verifyPostPreview({
     postPreviewBase64, postSha256, approvedPostJson,

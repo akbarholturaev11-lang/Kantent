@@ -286,3 +286,122 @@ test("one interrupted run can resume and the inactive order can be returned", as
   assert.equal((await unqueue()).role, "director");
   assert.equal((await get()).renderOrder, undefined);
 });
+
+test("Task 3.4: structured role ledger tracks holder, deadline, outputDigest, cost, error, stageStatus, nextAction, and returns missing creative work to author while preserving owner topic and style", async () => {
+  const b = memory();
+  const customBrief = {
+    lane: "owner",
+    language: "uz",
+    platform: "instagram",
+    topic: "Tungi bekatdagi choyxona",
+    style: "tumanli akvarel multfilm",
+    brief: "Maxsus uslubdagi sahna",
+    requestId: "owner-custom-34",
+  };
+  let task = await openTask(b, customBrief, 1000);
+  assert.equal(task.role, "writer");
+  assert.equal(task.stageStatus, "working");
+  assert.equal(task.nextAction, "claim-writer");
+  const update = async (action, now = 2000) =>
+    (task = await advance(
+      b,
+      { requestId: customBrief.requestId, revision: task.revision, action },
+      now,
+    ));
+
+  // Writer claims and hands draft to director with digest and $0 cost.
+  await update({ op: "claim", role: "writer", holder: "writer-uz" }, 2000);
+  assert.equal(task.holder, "writer-uz");
+  assert.ok(task.until > 2000);
+  const draftSha = "1".repeat(64);
+  await update(
+    {
+      op: "finish",
+      lease: task.lease,
+      note: "draft ready",
+      outputDigest: draftSha,
+      costUsd: 0,
+      stageStatus: "working",
+      nextAction: "director-plan-shots",
+    },
+    3000,
+  );
+  assert.equal(task.role, "director");
+  assert.equal(task.roleLedger.writer.outputDigest, draftSha);
+  assert.equal(task.roleLedger.writer.costUsd, 0);
+
+  // Director finds missing creative props/shots and returns to author.
+  await update({ op: "claim", role: "director", holder: "director-1" }, 4000);
+  await update(
+    {
+      op: "return-to-author",
+      lease: task.lease,
+      note: "custom watercolor tea prop and shot 3 cause/effect missing",
+      missingCreative: ["custom prop: choynak", "shot 3 cause/effect"],
+      error: "unsupported-custom-prop",
+    },
+    5000,
+  );
+  assert.equal(task.role, "writer");
+  assert.equal(task.state, "ready");
+  assert.equal(task.stageStatus, "blocked");
+  assert.equal(task.nextAction, "author-complete-missing-creative");
+  assert.equal(task.error, "unsupported-custom-prop");
+  assert.deepEqual(task.roleLedger.director.missingCreative, [
+    "custom prop: choynak",
+    "shot 3 cause/effect",
+  ]);
+  // Custom owner topic and style remain intact across return-to-author.
+  assert.equal(task.brief.topic, customBrief.topic);
+  assert.equal(task.brief.style, customBrief.style);
+
+  // Writer cannot call return-to-author on itself; invalid cost/digest rejected.
+  await update({ op: "claim", role: "writer", holder: "writer-uz" }, 6000);
+  await assert.rejects(
+    update(
+      {
+        op: "return-to-author",
+        lease: task.lease,
+        note: "invalid self-return",
+        missingCreative: ["x"],
+      },
+      6100,
+    ),
+  );
+  await assert.rejects(
+    update(
+      {
+        op: "finish",
+        lease: task.lease,
+        note: "bad cost",
+        costUsd: -1,
+      },
+      6200,
+    ),
+  );
+
+  // Writer completes revised creative draft (unknown cost stays null), director finishes, render hands to QA.
+  const revisedSha = "2".repeat(64);
+  await update(
+    {
+      op: "finish",
+      lease: task.lease,
+      note: "added missing creative details",
+      outputDigest: revisedSha,
+      costUsd: null,
+      nextAction: "director-recheck",
+    },
+    7000,
+  );
+  assert.equal(task.role, "director");
+  assert.equal(task.roleLedger.writer.outputDigest, revisedSha);
+  assert.equal(task.roleLedger.writer.costUsd, null);
+  assert.equal(task.brief.topic, customBrief.topic);
+  assert.equal(task.brief.style, customBrief.style);
+
+  // Verify studio.tasks list view exposes accountability fields.
+  const listed = await listTasks(b, { requestId: customBrief.requestId });
+  assert.equal(listed.stageStatus, "working");
+  assert.equal(listed.nextAction, "director-recheck");
+  assert.equal(listed.publication, false);
+});

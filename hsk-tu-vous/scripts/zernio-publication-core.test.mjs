@@ -217,3 +217,34 @@ test("expired exact schedule can reconcile only; never authorize another create"
  assert.throws(()=>validateHistoricalApprovalForReadback({...raw,accountId:env.ZERNIO_TG_INSTAGRAM_ACCOUNT_ID},env),/exactly match/);
  assert.throws(()=>validateHistoricalApprovalForReadback({...raw,scheduledFor:"2020-01-02T13:30:00Z"},env),/Shanghai/);
 });
+
+test("Task 3.14: live publication intent and artifact selection reject missing, stale, or partial faceReview on external moving footage",()=>{
+ const coverSha="e".repeat(64),trackSha="f".repeat(64);
+ const validFaceReview={
+  version:"2026-12-30",result:"blur-verified",sourceType:"external-moving-video",
+  videoSha256:video,coverSha256:coverSha,frameCount:90,coveredFrames:90,trackReviewHash:trackSha,
+ };
+ const extFields={...fields,coverSha256:coverSha,coverBytes:12000,externalFootage:true,faceReview:validFaceReview};
+ const approved=validateApprovedIntent(extFields,env);
+ assert.equal(approved.faceReview.trackReviewHash,trackSha);
+
+ const extManifest={
+  ...manifest,
+  languages:{
+   ...manifest.languages,
+   ru:{
+    ...manifest.languages.ru,
+    instagram:{...manifest.languages.ru.instagram,cover:"ru/instagram/cover.jpg",coverSha256:coverSha,externalFootage:true,faceReview:validFaceReview},
+   },
+  },
+ };
+ assert.equal(selectApprovedArtifact(extManifest,approved).videoRel,"ru/instagram/video.mp4");
+
+ assert.throws(()=>validateApprovedIntent({...extFields,faceReview:undefined},env),/human-face privacy review/);
+ assert.throws(()=>validateApprovedIntent({...extFields,faceReview:{...validFaceReview,coveredFrames:89}},env),/incomplete-moving-video-frame-coverage/);
+ assert.throws(()=>validateApprovedIntent({...extFields,faceReview:{...validFaceReview,coverSha256:"0".repeat(64)}},env),/face-review-cover-hash-mismatch/);
+ assert.throws(()=>selectApprovedArtifact({
+  ...extManifest,
+  languages:{...extManifest.languages,ru:{...extManifest.languages.ru,instagram:{...extManifest.languages.ru.instagram,faceReview:undefined}}},
+ },{...approved,faceReview:undefined}),/human-face privacy review/);
+});

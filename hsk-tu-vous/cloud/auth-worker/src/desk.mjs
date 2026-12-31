@@ -13,7 +13,11 @@ export const roles = [
 ];
 const slug = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,79}$/);
 const short = z.string().trim().min(1).max(240);
+const sha256 = z.string().regex(/^[a-f0-9]{64}$/);
 const id = z.string().uuid();
+const stageStatusSchema = z.enum(["working", "blocked", "approval-pending"]);
+const costUsdSchema = z.number().min(0).max(1000).nullable();
+const missingCreativeSchema = z.array(short).min(1).max(16);
 export const briefSchema = z.strictObject({
   lane: z.enum(["hsk-ai", "shop", "professional", "owner"]),
   language: z.string().regex(/^[a-z]{2,3}(-[A-Za-z]{2,8})?$/),
@@ -36,19 +40,47 @@ export const briefSchema = z.strictObject({
     .optional(),
 });
 const evidence = z.string().trim().min(1).max(3500);
+const handoffMeta = {
+  outputDigest: sha256.optional(),
+  costUsd: costUsdSchema.optional(),
+  error: short.optional(),
+  nextAction: short.optional(),
+  stageStatus: stageStatusSchema.optional(),
+  missingCreative: missingCreativeSchema.optional(),
+};
 const command = z.discriminatedUnion("op", [
   z.strictObject({ op: z.literal("claim"), holder: slug, role: z.enum(roles) }),
   ...["checkpoint", "finish", "block", "release"].map((op) =>
-    z.strictObject({ op: z.literal(op), lease: id, note: evidence }),
+    z.strictObject({ op: z.literal(op), lease: id, note: evidence, ...handoffMeta }),
   ),
-  z.strictObject({ op: z.literal("retry"), note: short }),
-  z.strictObject({ op: z.literal("return-to-director"), note: short }),
+  z.strictObject({
+    op: z.literal("retry"),
+    note: short,
+    nextAction: short.optional(),
+  }),
+  z.strictObject({
+    op: z.literal("return-to-director"),
+    note: short,
+    error: short.optional(),
+    nextAction: short.optional(),
+  }),
+  z.strictObject({
+    op: z.literal("return-to-author"),
+    lease: id,
+    note: evidence,
+    missingCreative: missingCreativeSchema,
+    error: short.optional(),
+    nextAction: short.optional(),
+  }),
   z.strictObject({
     op: z.literal("queue-render"),
     lease: id,
     source: z.string().regex(/^story:[a-f0-9]{64}$/),
-    decision: z.string().regex(/^[a-f0-9]{64}$/),
+    decision: sha256,
     note: evidence,
+    outputDigest: sha256.optional(),
+    costUsd: costUsdSchema.optional(),
+    nextAction: short.optional(),
   }),
 ]);
 const prefix = "studio/desk/";
@@ -56,12 +88,123 @@ const duration = 20 * 60 * 1000;
 const demand = (ok) => {
   if (!ok) throw Error("desk_conflict");
 };
+function defaultStageStatus(task, effectiveState) {
+  if (effectiveState === "blocked" || effectiveState === "expired")
+    return "blocked";
+  if (
+    effectiveState === "complete" ||
+    task.role === "qa" ||
+    task.role === "media"
+  )
+    return "approval-pending";
+  return "working";
+}
+function defaultNextAction(task, effectiveState) {
+  if (effectiveState === "complete") return "await-owner-decision";
+  if (effectiveState === "expired") return "reclaim-" + task.role;
+  if (effectiveState === "blocked") return "resolve-blocker-and-retry";
+  if (effectiveState === "active") return "complete-" + task.role;
+  return "claim-" + task.role;
+}
+function buildRoleLedger(task, effectiveState) {
+  const ledger = {};
+  for (const ev of task.history ?? []) {
+    if (!ev?.role) continue;
+    const prev = ledger[ev.role] ?? {
+      holder: null,
+      until: null,
+      outputDigest: null,
+      costUsd: null,
+      error: null,
+      nextAction: null,
+      stageStatus: null,
+      missingCreative: [],
+      lastOp: null,
+      at: null,
+    };
+    ledger[ev.role] = {
+      holder: ev.holder ?? prev.holder,
+      until: ev.until ?? (ev.op === "claim" || ev.op === "checkpoint" ? prev.until : null),
+      outputDigest:
+        ev.outputDigest !== undefined ? ev.outputDigest : prev.outputDigest,
+      costUsd: ev.costUsd !== undefined ? ev.costUsd : prev.costUsd,
+      error:
+        ev.error !== undefined
+          ? ev.error
+          : ["finish", "queue-render", "retry"].includes(ev.op)
+            ? null
+            : prev.error,
+      nextAction: ev.nextAction !== undefined ? ev.nextAction : prev.nextAction,
+      stageStatus:
+        ev.stageStatus !== undefined ? ev.stageStatus : prev.stageStatus,
+      missingCreative:
+        ev.missingCreative !== undefined
+          ? ev.missingCreative
+          : ev.op === "finish"
+            ? []
+            : prev.missingCreative,
+      lastOp: ev.op,
+      at: ev.at,
+    };
+  }
+  if (task.role && task.lease) {
+    const cur = ledger[task.role] ?? {
+      holder: null,
+      until: null,
+      outputDigest: null,
+      costUsd: null,
+      error: null,
+      nextAction: null,
+      stageStatus: null,
+      missingCreative: [],
+      lastOp: null,
+      at: null,
+    };
+    ledger[task.role] = {
+      ...cur,
+      holder: task.lease.holder,
+      until: task.lease.until,
+      stageStatus:
+        effectiveState === "expired"
+          ? "blocked"
+          : (cur.stageStatus ?? defaultStageStatus(task, effectiveState)),
+    };
+  }
+  return ledger;
+}
 export function view(task, now = Date.now()) {
   const { lease, ...out } = task;
+  const effectiveState =
+    lease && lease.until <= now ? "expired" : task.state;
+  const last = task.history?.at(-1) ?? null;
+  const stageStatus =
+    effectiveState === "expired"
+      ? "blocked"
+      : (task.stageStatus ??
+        last?.stageStatus ??
+        defaultStageStatus(task, effectiveState));
+  const nextAction =
+    effectiveState === "expired"
+      ? "reclaim-" + task.role
+      : (task.nextAction ??
+        last?.nextAction ??
+        defaultNextAction(task, effectiveState));
+  const roleLedger = buildRoleLedger(task, effectiveState);
+  const currentLedger = task.role ? roleLedger[task.role] : null;
   return {
     ...out,
     ...(lease ? { holder: lease.holder, until: lease.until } : {}),
-    state: lease && lease.until <= now ? "expired" : task.state,
+    state: effectiveState,
+    stageStatus,
+    nextAction,
+    outputDigest:
+      currentLedger?.outputDigest ?? last?.outputDigest ?? null,
+    costUsd: currentLedger?.costUsd ?? last?.costUsd ?? null,
+    error:
+      effectiveState === "expired"
+        ? "lease-expired"
+        : (task.lastError ?? last?.error ?? null),
+    roleLedger,
   };
 }
 export async function openTask(bucket, input, now = Date.now()) {
@@ -125,7 +268,13 @@ export async function advance(
       holder: act.holder,
       until: now + (runner ? 45 * 60000 : duration),
     };
+    entry.until = task.lease.until;
     task.state = "active";
+    task.stageStatus = "working";
+    task.lastError = null;
+    task.nextAction = "complete-" + task.role;
+    entry.stageStatus = task.stageStatus;
+    entry.nextAction = task.nextAction;
   } else {
     if (act.op === "return-to-director") {
       demand(
@@ -135,11 +284,29 @@ export async function advance(
       );
       delete task.renderOrder;
       task.role = "director";
+    } else if (act.op === "return-to-author") {
+      demand(
+        ["director", "qa"].includes(task.role) &&
+          task.lease?.id === act.lease &&
+          task.lease.until > now,
+      );
+      delete task.renderOrder;
+      task.role = "writer";
     } else if (act.op === "retry") demand(task.state === "blocked");
     else demand(task.lease?.id === act.lease && task.lease.until > now);
     entry.note = act.note;
-    if (act.op === "checkpoint") task.lease.until = now + duration;
-    else {
+    if (act.outputDigest !== undefined) entry.outputDigest = act.outputDigest;
+    if (act.costUsd !== undefined) entry.costUsd = act.costUsd;
+    if (act.error !== undefined) entry.error = act.error;
+    if (act.missingCreative !== undefined)
+      entry.missingCreative = act.missingCreative;
+    if (act.op === "checkpoint") {
+      task.lease.until = now + duration;
+      entry.until = task.lease.until;
+      task.stageStatus = act.stageStatus ?? "working";
+      task.nextAction = act.nextAction ?? "complete-" + task.role;
+      if (act.error !== undefined) task.lastError = act.error;
+    } else {
       delete task.lease;
       task.state = act.op === "block" ? "blocked" : "ready";
       if (act.op === "queue-render") {
@@ -164,7 +331,27 @@ export async function advance(
         if (next) task.role = next;
         else task.state = "complete";
       }
+      task.stageStatus =
+        act.op === "return-to-author"
+          ? "blocked"
+          : (act.stageStatus ?? defaultStageStatus(task, task.state));
+      task.lastError =
+        act.error ??
+        (act.op === "return-to-author"
+          ? "missing-creative:" + act.missingCreative.join("; ").slice(0, 200)
+          : act.op === "block"
+            ? act.note.slice(0, 240)
+            : null);
+      task.nextAction =
+        act.nextAction ??
+        (act.op === "return-to-author"
+          ? "author-complete-missing-creative"
+          : act.op === "return-to-director"
+            ? "director-revise-order"
+            : defaultNextAction(task, task.state));
     }
+    entry.stageStatus = task.stageStatus;
+    entry.nextAction = task.nextAction;
   }
   task.changedAt = now;
   task.revision++;
@@ -244,6 +431,17 @@ export async function renderHandoff(
   await act({
     op: done ? "finish" : resume ? "release" : "block",
     lease: task.lease.id,
+    ...(done && /^[a-f0-9]{64}$/.test(result.sha256 ?? "")
+      ? { outputDigest: result.sha256 }
+      : {}),
+    costUsd: null,
+    ...(done ? {} : { error: "render-stopped:" + result.status }),
+    stageStatus: done ? "approval-pending" : "blocked",
+    nextAction: done
+      ? "qa-review-master-and-speech"
+      : resume
+        ? "resume-next-scheduled-check"
+        : "reconcile-voice-claim-before-retry",
     note: done
       ? "Verified master " +
         result.sha256 +
@@ -273,9 +471,21 @@ export async function listTasks(bucket, { requestId, cursor, role } = {}) {
   const page = await bucket.list({ prefix, cursor, delimiter: "/", limit: 20 });
   const rows = await Promise.all(
     page.objects.map(async (o) => {
-      const { brief, state, role, revision, changedAt, generation } = view(
-        await (await bucket.get(o.key)).json(),
-      );
+      const {
+        brief,
+        state,
+        role,
+        revision,
+        changedAt,
+        generation,
+        holder,
+        until,
+        stageStatus,
+        outputDigest,
+        costUsd,
+        error,
+        nextAction,
+      } = view(await (await bucket.get(o.key)).json());
       return {
         requestId: brief.requestId,
         ...(brief.targetWeek ? { targetWeek: brief.targetWeek } : {}),
@@ -283,7 +493,13 @@ export async function listTasks(bucket, { requestId, cursor, role } = {}) {
         language: brief.language,
         platform: brief.platform,
         state,
+        stageStatus,
         role,
+        ...(holder ? { holder, until } : {}),
+        outputDigest,
+        costUsd,
+        error,
+        nextAction,
         revision,
         changedAt,
         generation,
@@ -314,7 +530,7 @@ export function registerDesk(mcp, env, read, write) {
     );
   tool(
     "studio.tasks",
-    "Read current specialist, lease expiry and checkpoints. Page by cursor.",
+    "Read current specialist, lease expiry, output digest, cost, error, stage status, next action and checkpoints. Page by cursor.",
     z.strictObject({
       requestId: slug.optional(),
       cursor: z.string().max(2048).optional(),
@@ -332,7 +548,7 @@ export function registerDesk(mcp, env, read, write) {
   );
   tool(
     "studio.work",
-    "Claim the current role, checkpoint to renew, finish with handoff, release, block or retry. A director may queue-render a bound, scheduled private order using its source and decision. Use return-to-director to revise an inactive order. Always send the last revision.",
+    "Claim the current role, checkpoint to renew, finish with handoff metadata (outputDigest, costUsd, error, nextAction, stageStatus), release, block, retry, return-to-author for missing creative work, or queue-render/return-to-director. Always send the last revision.",
     z.strictObject({
       requestId: slug,
       revision: z.number().int().positive(),

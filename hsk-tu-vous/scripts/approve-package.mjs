@@ -19,6 +19,7 @@ import {requireExpertPublicationGate,assertExpertPublicationIntent,expertDuplica
 import {expertDuplicateDestination,zernioTargetAccount,assertZernioPublishingAuthorized} from "./video-credentials.mjs";
 import {assertWeeklyExpert} from "./weekly-expert.mjs";
 import {inspectPackage} from "./ai-media-audit.mjs";
+import {assertFinalMediaFaceReview} from "./studio/face-review-policy.mjs";
 import {languageFromCode} from "./language-context.mjs";
 
 const id = process.argv[2];
@@ -117,6 +118,21 @@ for (const target of publicationIntent.platforms) {
     status,
     target.platform,
   );
+  const exported = platformPackages[target.platform];
+  const faceReview =
+    exported.faceReview ??
+    status.faceReview ??
+    publicationIntent.faceReview;
+  const externalFootage =
+    episode.externalFootage === true || exported.externalFootage === true;
+  if (faceReview !== undefined || externalFootage) {
+    assertFinalMediaFaceReview({
+      videoSha256: exported.videoSha256,
+      coverSha256: exported.coverSha256,
+      faceReview,
+      requireMovingTrack: externalFootage,
+    });
+  }
 }
 for(const target of publicationIntent.platforms.filter(t=>t.platform==="threads"||platformPackages[t.platform]?.sharedMediaOwner)){
   const exported=platformPackages[target.platform];
