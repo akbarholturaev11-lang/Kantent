@@ -13,7 +13,7 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 - Remedy: Once the exact transcript, lexical match threshold, timing boundaries and PCM checks pass, corroborate at most two missing Cyrillic points on a private TG take with one language-only Whisper pass. Require distinct points over the entire take and a separate word onset at each gap. Never change the decoded timestamps or request new speech.
 - Evidence: The saved audio passed all 31 words locally, with independent support at words 17 and 18. 85 tests passed including silence, missing onsets, malformed timing and mixed language windows.
 - Prevention: A stored recording resumes at recognition. Do not retry an uncertain voice request. Keep exact master verification separate from publication.
-- Status: Check the replacement GitHub runner and R2 receipt before claiming remote completion.
+- Status: [Replacement Linux run](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52936563086) reused the first voice, independently confirmed word 17 and finished 476 frames, 9 shots. Removing the disputed phrase from a temporary copy failed validation. R2, local MCP and owner Cloud MCP agreed on master b7a586bc1e93. Reviewed the nine shots and sound. This short private test was manually resumed and the Mac stayed on.
 
 ### EXP-043 — SHOP scheduled feed transport (2026-12-31)
 
@@ -22,7 +22,7 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 - Remedy: Use `manual`; keep the existing `!res.ok` rejection so a redirect is not followed and cannot advance storage. Do not change the Worker compatibility flags, schedule or production bindings.
 - Evidence: On main `f6679c458978a72bd88d7361f91efc562b4201ad`, the new native Workerd scheduled-event regression fails with the original mode before its local outbound trap receives a request. The patch stores the fixture task and cursor. HTTP 301, 302, 303, 307 and 308 each reach only the fixture feed and leave storage empty. All traffic is trapped locally; no provider or production write is part of these tests.
 - Prevention: Exercise the native fetch path at the deployed compatibility date, not only an injected fetcher. Preserve the fail-closed redirect and cursor checks.
-- Status: Integrated Worker suite 81 passed, one skipped. Two isolated scheduled events on the complete bundle read the four public products once, then resumed at cursor 4. The same redirect issue in market research was repaired. Verify live recovery separately from the next timed event.
+- Status: Integrated Worker suite 81 passed, one skipped. Two isolated scheduled events on the complete bundle read the four public products once, then resumed at cursor 4. The same redirect issue in market research was repaired. Worker v24 live. The scoped recovery call created 4 research tasks for 2027-01-04. Repeating it kept the cursor at 4 and did not open any new task. Check the next natural 02:17 UTC tick separately under OpenSpec 6.1a.
 
 ### EXP-042 — Use the observation clock for archive comparisons (2026-12-31)
 
