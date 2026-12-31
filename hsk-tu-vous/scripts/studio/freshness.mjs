@@ -225,7 +225,7 @@ export function bindShopSource({
   now = Date.now(),
 } = {}) {
   const errors = [];
-  const eligibility = validateProductEligibility(productPayload, mediaPayload);
+  const eligibility = validateProductEligibility(productPayload, mediaPayload, now);
   if (!eligibility.ok) errors.push(...eligibility.errors);
 
   const product = eligibility.product;

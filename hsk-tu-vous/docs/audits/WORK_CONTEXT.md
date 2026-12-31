@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-042 — Use the observation clock for archive comparisons (2026-12-31)
+
+- Symptom: [Linux CI](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52927052736) rejected a valid historical SHOP price comparison after the offer expired at 07:13 UTC.
+- Cause: The source binder took an observation time but the inner SKU filter read wall time independently.
+- Remedy: Pass the same time into eligibility. Live publishing still takes the current clock independently of the payload.
+- Evidence: Reproduced locally, then 73/73 Studio and SHOP tests passed including start, exact expiry and an expired live offer.
+- Prevention: Keep the original timestamps on archived observations. Never extend a live offer to make a test pass.
+- Status: The unrelated scheduled SHOP feed failure remains tracked under 6.1.
+
 ### EXP-041 — Hand a dated Studio order to the scheduled Linux runner (2026-12-31)
 
 - Symptom: A director could pass a render to another agent but the scheduled factory had no matching task. The MCP inventory checks also failed after dedicated commands were added.

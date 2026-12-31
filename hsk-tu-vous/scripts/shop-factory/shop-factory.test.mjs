@@ -370,3 +370,14 @@ test("a published product with a withdrawn offer cannot enter the next SHOP plan
   assert.equal(result.ok, false);
   assert.ok(result.errors.includes("no-fresh-published-eligible-offer"));
 });
+
+test("live eligibility rejects expired offers even if the payload suggests an earlier clock", () => {
+  const snapshot = structuredClone(LIVE_PRODUCT_FIXTURE);
+  const offer = snapshot.product.skus[0].offers[0];
+  snapshot.now = Date.now() - 30000;
+  offer.observed_at = new Date(snapshot.now - 1000).toISOString();
+  offer.expires_at = new Date(snapshot.now + 1000).toISOString();
+  const result = validateProductEligibility(snapshot, LIVE_MEDIA_FIXTURE);
+  assert.equal(result.ok, false);
+  assert.ok(result.errors.includes("no-fresh-published-eligible-offer"));
+});

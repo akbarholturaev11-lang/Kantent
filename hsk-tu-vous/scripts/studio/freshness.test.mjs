@@ -67,6 +67,20 @@ function liveShopMedia() {
   };
 }
 
+test("SHOP archive selects the offer valid at observation and excludes the exact expiry", () => {
+  const productPayload = liveShopProduct();
+  const offer = productPayload.product.skus[0].offers[0];
+  const start = Date.parse(offer.observed_at);
+  const end = Date.parse(offer.expires_at);
+  const bind = (now) =>
+    bindShopSource({ productPayload, mediaPayload: liveShopMedia(), now });
+  assert.equal(bind(start - 1).ok, false);
+  assert.equal(bind(start).ok, true);
+  assert.equal(bind(end - 1).ok, true);
+  assert.equal(bind(end).ok, false);
+  assert.equal(bind(NaN).ok, false);
+});
+
 test("Task 2.1: SHOP price-only change preserves price-free video and invalidates only copy/approval, while leaving HSK AI and Expert untouched", () => {
   const shopV1 = bindShopSource({
     productPayload: liveShopProduct(),

@@ -97,7 +97,13 @@ export function collectVideoStrings(item) {
 }
 
 /** Gate 1a: Verify product + active offer + approved licensed media from hskai-shop_mcp. */
-export function validateProductEligibility(productPayload, mediaPayload) {
+// An archive comparison supplies its observation time separately. Live checks
+// use one clock reading for all SKUs, never a timestamp from the product.
+export function validateProductEligibility(
+  productPayload,
+  mediaPayload,
+  now = Date.now(),
+) {
   const errors = [];
   const product = productPayload?.product ?? productPayload;
   if (
@@ -131,8 +137,8 @@ export function validateProductEligibility(productPayload, mediaPayload) {
         o.id &&
         Number.isSafeInteger(o.revision) &&
         o.sku.id &&
-        Date.parse(o.observed_at) <= Date.now() &&
-        Date.parse(o.expires_at) > Date.now() &&
+        Date.parse(o.observed_at) <= now &&
+        Date.parse(o.expires_at) > now &&
         o.fresh === true &&
         ((o.availability_state === "in_stock" && o.available_qty > 0) ||
           (o.availability_state === "preorder" &&
