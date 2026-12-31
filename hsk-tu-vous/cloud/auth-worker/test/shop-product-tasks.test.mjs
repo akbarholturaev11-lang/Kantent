@@ -1,3 +1,4 @@
+import { registerResearch } from "../src/research.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { syncShopProductTasks, productTaskId, nextBatchWeek } from "../src/shop-product-tasks.mjs";
@@ -101,4 +102,34 @@ test("concurrent poll produces one task and preserves cursor", async () => {
     return result([], 1);
   });
   assert.equal(next.opened.length, 0);
+});
+
+test("SHOP recovery is preparation-only and cannot select a URL, cursor or date", async t => {
+  const b = memory(), env = enable(b);
+  const registry = new Map();
+  const mcp = { registerTool: (name, spec, call) => registry.set(name, {spec, call}) };
+  registerResearch(mcp, env, f => f);
+  assert.equal(registry.has("studio.collect"), false);
+  let grants = 0;
+  registerResearch(mcp, env, f => f, f => args => { grants++; return f(args); });
+  const { spec, call } = registry.get("studio.collect");
+  const schema = spec.inputSchema;
+  assert.deepEqual(schema.parse({}), {});
+  const args = { target: "shop-products" };
+  for (const bad of [{ cursor: 9 }, { url: "https://invalid" }, { now: 0 }, { target: "all" }])
+    assert.equal(schema.safeParse({ ...args, ...bad }).success, false);
+  const urls = [];
+  t.mock.method(globalThis, "fetch", async (url, opts) => {
+    urls.push(url);
+    assert.equal(opts.redirect, "manual");
+    return result(urls.length === 1 ? [row(1)] : [], 1);
+  });
+  const first = await call(schema.parse(args));
+  assert.equal(first.opened.length, 1);
+  assert.equal(first.cursor, 1);
+  assert.equal((await listTasks(b, { requestId: first.opened[0] })).role, "research");
+  assert.deepEqual((await call(args)).opened, []);
+  assert.equal(grants, 2);
+  assert.deepEqual(urls, [0, 1].map(n => "https://shop.hskai.app/api/v1/catalog/publication-feed?after=" + n));
+  assert.equal(b.store.size, 2);
 });

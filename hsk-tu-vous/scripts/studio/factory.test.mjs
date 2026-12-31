@@ -259,6 +259,7 @@ test("Tajik uses selected voices and no backup when quota is unavailable", async
 });
 
 import {
+  confirmTajikTiming,
   recognizeWords,
   measuredWords,
   measureTake,
@@ -396,4 +397,55 @@ test("punctuation consumes UTF-8 offsets without introducing a speech cue", () =
     ],
   );
   assert.throws(() => measuredWords("a — b", "2 120\n5 200\n8 340\n", 500));
+});
+
+test("a private Tajik gap needs a second complete timing pass and distinct word onsets", async () => {
+  const text = "Як ду се чор";
+  const points = [180, 400, 650, 900];
+  const pcm = Buffer.from(new Float32Array(16000).fill(0.08).buffer);
+  const wordAnnotations = text
+    .split(" ")
+    .map((text, i) => ({ text, startOffset: points[i] / 1000 + "s" }));
+  const times = "5 180\n10 400\n15 650\n22 900\nASR: " + text;
+  const raw = {
+    points: [180, 900],
+    wordAnnotations: [wordAnnotations[0], wordAnnotations[3]],
+  };
+  function failed(samples = pcm, output = times) {
+    try {
+      recognizeWords(text, output, 1000, raw, samples, "tg");
+    } catch (e) {
+      return e;
+    }
+    assert.fail("gap accepted without confirmation");
+  }
+  const gap = failed();
+  assert.match(gap.message, /missing acoustic point at word 2/);
+  const confirmed = await confirmTajikTiming(gap, 1000, async () => ({
+    points,
+    wordAnnotations,
+  }));
+  assert.deepEqual(confirmed.confirmedWords, [2, 3]);
+  assert.deepEqual(
+    confirmed.words.map((w) => w.endMs),
+    points,
+  );
+  for (const other of [
+    { points: points.slice(1), wordAnnotations },
+    { points: [180, 400, 400, 900], wordAnnotations },
+    { points, wordAnnotations: wordAnnotations.slice(2) },
+    { points: [180, 400, 650, 1100], wordAnnotations },
+  ])
+    await assert.rejects(
+      confirmTajikTiming(gap, 1000, async () => other),
+      /point|raw DTW/,
+    );
+  const silent = Buffer.from(pcm);
+  silent.fill(0, 290 * 64, 405 * 64);
+  for (const err of [failed(silent), failed(pcm, times.replace("ду ", ""))]) {
+    await assert.rejects(
+      confirmTajikTiming(err, 1000, () => assert.fail("should not recheck")),
+      /silent|mismatch/,
+    );
+  }
 });

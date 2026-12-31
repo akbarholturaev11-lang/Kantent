@@ -100,7 +100,7 @@ export async function scanMarket({
         const response = await request(
           "https://www.youtube.com/feeds/videos.xml?channel_id=" +
             source.channel,
-          { redirect: "error", signal: AbortSignal.timeout(16000) },
+          { redirect: "manual", signal: AbortSignal.timeout(16000) },
         );
         if (!response.ok) throw Error();
         const rows = readFeed(await response.text(), source, now, previous);

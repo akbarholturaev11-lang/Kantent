@@ -14,3 +14,9 @@ One page of 20 events per daily tick bounds work. R2 contains the cursor and the
 4. Rollback: set only `STUDIO_SHOP_TASKS=0`; preserve the cursor, completed/active tasks and publication feed. No data deletions.
 
 Tests: `node --test test/shop-product-tasks.test.mjs test/desk.test.mjs` from this directory. Production verification and owner deployment approval are separate from local tests.
+
+## Resume a missed poll
+
+An authorized preparation client can call `studio.collect` with `{"target":"shop-products"}` to run the same bounded feed operation as the daily trigger. It reads the stored cursor. It cannot change the URL, date, cursor, permissions or schedule. The original empty input still refreshes market research only. Verify each returned ID through `studio.tasks`. An unchanged feed should return an empty `opened` list and the same cursor. A manual catch-up does not prove that the next timed event fired.
+
+Both daily sources use manual redirect handling and reject non-success responses before parsing. Exercise native Workerd fetch on the configured compatibility date with `node --test test/shop-product-tasks*.test.mjs test/desk.test.mjs`.

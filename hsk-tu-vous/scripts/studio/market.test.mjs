@@ -37,7 +37,10 @@ test("separate reach, recent pace and measured acceleration, including provider 
   assert.equal(lead.mostViewed.views, 5000);
   const market = await scanMarket({
     now: at,
-    request: async () => new Response(raw),
+    request: async (_, options) => {
+      assert.equal(options.redirect, "manual");
+      return new Response(raw);
+    },
   });
   assert.equal(market.report.filter((x) => !x.observed).length, 3);
   assert.equal(market.samples.length, 4);

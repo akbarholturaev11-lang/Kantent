@@ -1,3 +1,4 @@
+import { syncShopProductTasks } from "./shop-product-tasks.mjs";
 import { orderReview, weeklyReviews } from "./weekly-reviews.mjs";
 import { reviewStatus } from "./render-store.mjs";
 import { marketKey, saveMarket } from "../../../scripts/studio/market.mjs";
@@ -173,9 +174,13 @@ export function registerResearch(mcp, env, read, write) {
       "studio.collect",
       {
         description:
-          "Refresh public video metadata and resume Sunday research handoffs.",
-        inputSchema: z.strictObject({}),
+          "Refresh public video metadata and Sunday research handoffs. Set target to shop-products to resume only the daily SHOP feed, one page from the stored cursor. No media or publishing.",
+        inputSchema: z.strictObject({
+          target: z.literal("shop-products").optional(),
+        }),
       },
-      write(() => dailyDesk(env)),
+      write(({ target } = {}) =>
+        target === "shop-products" ? syncShopProductTasks(env) : dailyDesk(env),
+      ),
     );
 }

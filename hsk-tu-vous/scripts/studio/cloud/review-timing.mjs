@@ -79,6 +79,63 @@ export function measuredWords(
   checkWords(narration, spoken, durationMs);
   return spoken;
 }
+function validatePoints(points, durationMs) {
+  check(
+    points?.length &&
+      points.every(
+        (ms, i) =>
+          Number.isInteger(ms) &&
+          ms > 0 &&
+          ms >= (points[i - 1] ?? 0) &&
+          ms <= durationMs + 40,
+      ),
+    "missing raw DTW",
+  );
+}
+
+// Hold the exact decoded words until all independent checks have passed.
+// Never replace a measured time with a guess or copy part of another pass.
+class AcousticGap extends Error {
+  constructor(words, missing) {
+    super("missing acoustic point at word " + (missing[0] + 1));
+    this.words = words;
+    this.missing = missing;
+  }
+}
+
+export async function confirmTajikTiming(error, durationMs, observe) {
+  if (!(error instanceof AcousticGap)) throw error;
+  const { words, missing } = error;
+  if (
+    missing.length > 2 ||
+    missing.some((i) => !/^\p{Script=Cyrillic}+$/u.test(norm(words[i].text)))
+  )
+    throw error;
+  // No script prompt. Whisper may use a different alphabet here. Use this
+  // pass for acoustics only, with the same tolerance over the entire take.
+  const { points, wordAnnotations } = await observe();
+  validatePoints(points, durationMs);
+  let last = 0;
+  let previous = -1;
+  for (const [i, w] of words.entries()) {
+    const at = w.startMs + DEFAULT_DTW_LEAD_MS;
+    const point = points.find((ms) => ms > last && Math.abs(ms - at) <= 120);
+    if (!point) throw error;
+    last = point;
+    if (!missing.includes(i)) continue;
+    // A subword alone cannot certify a missing word. Require a distinct
+    // word onset around each gap as well.
+    previous = wordAnnotations.findIndex(
+      (a, j) =>
+        j > previous &&
+        norm(a.text) &&
+        Math.abs(parseFloat(a.startOffset) * 1000 - at) <= 120,
+    );
+    if (previous < 0) throw error;
+  }
+  return { words, confirmedWords: missing.map((i) => i + 1) };
+}
+
 // Soft context can suggest a plausible word even over a pause. Require a
 // distinct point in the ordinary decoder, plus signal in the word itself.
 // PCM is the exact 16 kHz mono float stream consumed by whisper.cpp.
@@ -108,17 +165,7 @@ export function recognizeWords(
   );
   const words = measuredWords(heard, times, durationMs, { lexical: true });
   const { points, wordAnnotations } = result;
-  check(
-    points?.length &&
-      points.every(
-        (ms, i) =>
-          Number.isInteger(ms) &&
-          ms > 0 &&
-          ms >= (points[i - 1] ?? 0) &&
-          ms <= durationMs + 40,
-      ),
-    "missing raw DTW",
-  );
+  validatePoints(points, durationMs);
   // A contextual completion cannot drop an extra, clearly repeated word.
   const copies = (list, word) =>
     list.filter((w, i) => i && w === word && list[i - 1] === word).length;
@@ -147,6 +194,7 @@ export function recognizeWords(
         tokenSimilarity(left, right) >= 0.75)
     );
   };
+  const missing = [];
   let cursor = 0;
   let last = 0,
     matches = 0;
@@ -154,8 +202,8 @@ export function recognizeWords(
     word.text = expected[i];
     const at = word.startMs + DEFAULT_DTW_LEAD_MS;
     const point = points.find((ms) => ms > last && Math.abs(ms - at) <= 120);
-    check(point, "missing acoustic point at word " + (i + 1));
-    last = point;
+    if (point) last = point;
+    else missing.push(i);
     const index = wordAnnotations.findIndex(
       (w, j) =>
         j >= cursor &&
@@ -179,6 +227,7 @@ export function recognizeWords(
     `insufficient matching speech (${matches}/${words.length})`,
   );
   checkWords(narration, words, durationMs);
+  if (missing.length) throw new AcousticGap(words, missing);
   return words;
 }
 
@@ -238,7 +287,20 @@ export async function inspectSpeech({
       inspectSpeech,
     );
   }
-  return measureTake({ job, audio, file, durationMs, result, automaticOnly });
+  try {
+    return measureTake({ job, audio, file, durationMs, result, automaticOnly });
+  } catch (error) {
+    if (language !== "tg" || job.publication !== false) throw error;
+    const confirmed = await confirmTajikTiming(error, durationMs, () =>
+      transcribeWithWhisper({
+        audioPath: file,
+        language,
+        prompt: "Забони тоҷикӣ.",
+        rawDtw: true,
+      }),
+    );
+    return { method: "context-whisper-dtw", source: sha(audio), ...confirmed };
+  }
 }
 
 export function measureTake(
@@ -308,7 +370,7 @@ export function measureTake(
   });
   // An Uzbek contraction can be written in several scripts even within
   // a single-language sentence. Only a lexical disagreement can trigger
-  // another search. Never retry a failed acoustic or timing check.
+  // another contextual search. Acoustic gaps leave this decoder unchanged.
   const modes = ["--recognize"];
   if (
     job.story.language === "uz" ||
