@@ -1,6 +1,11 @@
 // Tasks 4.4 & 4.5: Verified post-to-Feedback/Support/Product attribution without double-counting,
 // bounded single-variable experiment registry/evaluation, scoped per-language return, and 3-project summary.
-import { evidence, trialResult, featureReport } from "./learning.mjs";
+import {
+  evidence,
+  trialResult,
+  featureReport,
+  resolveLatestProductOutcome,
+} from "./learning.mjs";
 import { digest } from "../ai-operations.mjs";
 import { proposeWeeklyContent } from "../social-inbox-feedback.mjs";
 
@@ -17,7 +22,7 @@ const ALLOWED_VARIABLES = new Set([
 /**
  * Joins verified published posts to Feedback observations, anonymous Support aggregates,
  * and product-owned outcomes (HSK AI / SHOP), separating campaign totals from post-level
- * claims, preserving unknowns as null, and blocking double-counted outcomes.
+ * claims, preserving unknowns as null, revising late adjustments once, and blocking double-counting.
  */
 export function attributeVerifiedOutcomes({
   posts = [],
@@ -35,11 +40,30 @@ export function attributeVerifiedOutcomes({
       product: a.product,
       level: a.level,
       campaign: a.campaign ?? null,
+      source: a.source ?? null,
       from: a.from ?? null,
       until: a.until ?? null,
+      revision: a.revision ?? null,
       outcome: a.outcome,
       attributedToSinglePost: false,
     }));
+
+  // Audit revision/replay/conflict resolution per post-level aggregate key
+  const groupedPostAggs = new Map();
+  for (const a of postLevelAggregates) {
+    const key = `${a.product}|${a.campaign}|${a.source}|${Date.parse(a.from)}|${Date.parse(a.until)}`;
+    if (!groupedPostAggs.has(key)) groupedPostAggs.set(key, []);
+    groupedPostAggs.get(key).push(a);
+  }
+  let duplicateReplaysIgnored = 0;
+  let revisionsApplied = 0;
+  const conflictingOutcomeKeys = [];
+  for (const [key, list] of groupedPostAggs.entries()) {
+    const resolved = resolveLatestProductOutcome(list);
+    duplicateReplaysIgnored += resolved.replaysIgnored;
+    if (resolved.status === "revised") revisionsApplied += 1;
+    if (resolved.status === "conflict") conflictingOutcomeKeys.push(key);
+  }
 
   // Detect any post-level aggregate referenced by >1 matching published post so caller gets explicit audit alert
   const postEvidence = evidence(posts, records, postLevelAggregates, {
@@ -58,6 +82,7 @@ export function attributeVerifiedOutcomes({
   // Metric coverage summary (counts of observed non-null values vs total posts, never filling null with 0)
   const trackedMetrics = [
     "views",
+    "reach",
     "averageWatchRatio",
     "skipRatePercent",
     "retentionPercent",
@@ -68,11 +93,17 @@ export function attributeVerifiedOutcomes({
     "registrations",
     "learners",
     "firstLesson",
+    "d7",
     "firstPro",
+    "renewals",
+    "requests",
     "orders",
     "purchases",
     "refunds",
+    "revenueMinor",
     "returnedMinor",
+    "costMinor",
+    "marginMinor",
   ];
   const coverage = Object.fromEntries(
     trackedMetrics.map((m) => {
@@ -98,7 +129,10 @@ export function attributeVerifiedOutcomes({
       supportFeedback.report,
       supportFeedback.validation,
     );
-    supportStatus = proposals.length
+    const classified = proposals.filter(
+      (item) => item.topic !== "general" && item.topic !== "unknown",
+    );
+    supportStatus = classified.length
       ? "classified-proposals-available"
       : "unclassified-general-only";
     for (const item of proposals) {
@@ -106,8 +140,11 @@ export function attributeVerifiedOutcomes({
         supportByLanguage[item.language] = [];
       supportByLanguage[item.language].push({
         language: item.language,
-        topic: item.topic ?? item.category ?? null,
-        count: item.count ?? null,
+        topic: item.topic ?? null,
+        observedCandidateEvents: item.observedCandidateEvents ?? null,
+        platforms: item.platforms ?? [],
+        proposal: item.proposal ?? null,
+        decision: item.decision ?? "proposal-only-owner-review",
         source: "anonymous-support-aggregate",
         rawMessagesIncluded: false,
       });
@@ -118,6 +155,11 @@ export function attributeVerifiedOutcomes({
     postEvidence,
     campaignTotals: nonPostTotals,
     doubleCountBlockedKeys,
+    revisionAudit: {
+      duplicateReplaysIgnored,
+      revisionsApplied,
+      conflictingOutcomeKeys,
+    },
     coverage,
     featureComparisons: featureReport(postEvidence),
     supportStatus,
@@ -218,6 +260,8 @@ export function evaluateBoundedExperiment({
   postEvidence = [],
   policy,
   retiredIdeasByCohort = {},
+  qualityCheck = null,
+  actualCostUsd = null,
 } = {}) {
   const cohortKey = `${experiment.direction}:${experiment.type}:${experiment.language}:${experiment.platform}:${experiment.accountId}`;
   const retired = new Set(retiredIdeasByCohort[cohortKey] ?? []);
@@ -240,8 +284,71 @@ export function evaluateBoundedExperiment({
     };
   }
 
+  const costUsd = Number.isFinite(actualCostUsd) ? actualCostUsd : null;
+  const budgetExceeded =
+    costUsd !== null &&
+    Number.isFinite(experiment.budgetCapUsd) &&
+    costUsd > experiment.budgetCapUsd;
+  const qualityRegressed = qualityCheck?.passed === false;
+
   const outcome = trialResult(postEvidence, experiment, policy);
-  const retiredAfter = outcome.decision === "retire-candidate";
+  let decision = outcome.decision;
+  let reason = outcome.reason ?? null;
+  if (qualityRegressed) {
+    decision = "retire-candidate";
+    reason =
+      qualityCheck?.reason ??
+      (Array.isArray(qualityCheck?.issues) && qualityCheck.issues.length
+        ? `quality-regression:${qualityCheck.issues.join(",")}`
+        : "quality-regression");
+  } else if (budgetExceeded) {
+    decision = "hold";
+    reason = "budget-cap-exceeded";
+  }
+  const retiredAfter = decision === "retire-candidate";
+
+  const businessMetricKeys =
+    experiment.direction === "shop"
+      ? ["requests", "orders", "purchases", "refunds", "marginMinor"]
+      : experiment.direction === "hsk-ai"
+        ? ["clicks", "registrations", "learners", "firstLesson", "d7", "firstPro", "renewals"]
+        : ["views", "savesPer1000Views", "sharesPer1000Views"];
+  const armSummary = (arm) => {
+    const hashes = new Set(
+      (experiment.assignments ?? [])
+        .filter((a) => a.arm === arm)
+        .map((a) => a.sourceHash),
+    );
+    const armRows = postEvidence.filter(
+      (r) =>
+        hashes.has(r.sourceHash) &&
+        r.window === policy.primaryDecisionWindow &&
+        r.direction === experiment.direction &&
+        r.type === experiment.type &&
+        r.language === experiment.language &&
+        r.platform === experiment.platform &&
+        r.accountId === experiment.accountId,
+    );
+    return Object.fromEntries(
+      businessMetricKeys.map((k) => {
+        const vals = armRows
+          .map((r) => r.metrics?.[k])
+          .filter(Number.isFinite)
+          .sort((a, b) => a - b);
+        const n = vals.length;
+        return [
+          k,
+          n
+            ? (vals[Math.floor((n - 1) / 2)] + vals[Math.floor(n / 2)]) / 2
+            : null,
+        ];
+      }),
+    );
+  };
+  const businessOutcomes = {
+    control: armSummary("A"),
+    candidate: armSummary("B"),
+  };
 
   return {
     experimentId: experiment.id,
@@ -250,13 +357,26 @@ export function evaluateBoundedExperiment({
     targetPlatform: experiment.platform,
     targetAccountId: experiment.accountId,
     variable: experiment.variable,
-    decision: outcome.decision,
-    reason: outcome.reason ?? null,
+    decision,
+    reason,
     liftPercent: outcome.lift ?? null,
     controlMedian: outcome.control ?? null,
     candidateMedian: outcome.candidate ?? null,
+    costUsd,
+    budgetCapUsd: experiment.budgetCapUsd ?? null,
+    budgetExceeded,
+    qualityCheck: qualityCheck ?? null,
+    businessOutcomes,
+    resultingProposalRevision: digest([
+      experiment.id,
+      cohortKey,
+      experiment.idea,
+      decision,
+      reason,
+      costUsd,
+    ]),
     retireForCohort: retiredAfter,
-    ownerDecisionRequired: outcome.decision === "owner-review",
+    ownerDecisionRequired: decision === "owner-review",
     policyChanged: false,
     autoApplied: false,
     scopedPlanReturn: {
@@ -265,9 +385,9 @@ export function evaluateBoundedExperiment({
       direction: experiment.direction,
       type: experiment.type,
       action:
-        outcome.decision === "owner-review"
+        decision === "owner-review"
           ? "present-to-owner-for-adoption-decision"
-          : outcome.decision === "retire-candidate"
+          : decision === "retire-candidate"
             ? "retire-candidate-keep-current-policy"
             : "hold-keep-current-policy",
       evidencePosts: experiment.assignments.length,
@@ -288,7 +408,7 @@ export function buildThreeProjectSummary({
   const fmt = (v, suffix = "") => (v == null ? "noma'lum" : `${v}${suffix}`);
   const ownerLines = [
     `Kantent (${kantent.commit}): ${kantent.testsPassed}/${kantent.testsTotal} test o‘tdi; sarf ${fmt(kantent.spendUsd, " USD")}, jonli nashr 0.`,
-    `HSK AI (${hskAi.commit}): 24/24 havola va sayt 200; kirish/dars/Pro jonli konversiya ${fmt(hskAi.firstPro)}.`,
+    `HSK AI (${hskAi.commit}): ${fmt(hskAi.redirectsVerified)} havola tekshirildi; ro‘yxat/dars/D7/Pro jonli natija ${fmt(hskAi.firstPro)}.`,
     `SHOP (${shop.commit}): mahsulot rev ${fmt(shop.productRevision)} va IG/TG ulangan; buyurtma/savdo/qaytarish ${fmt(shop.sales)}.`,
   ];
   return {
@@ -308,17 +428,24 @@ export function buildThreeProjectSummary({
       hskAi: {
         commit: hskAi.commit,
         redirectsVerified: hskAi.redirectsVerified ?? null,
+        registrations: hskAi.registrations ?? null,
         learners: hskAi.learners ?? null,
         firstLesson: hskAi.firstLesson ?? null,
+        d7: hskAi.d7 ?? null,
         firstPro: hskAi.firstPro ?? null,
+        renewals: hskAi.renewals ?? null,
         loginTestAccountsVerified: hskAi.loginTestAccountsVerified === true,
       },
       shop: {
         commit: shop.commit,
         productRevision: shop.productRevision ?? null,
+        requests: shop.requests ?? null,
         orders: shop.orders ?? null,
         sales: shop.sales ?? null,
         refunds: shop.refunds ?? null,
+        revenueMinor: shop.revenueMinor ?? null,
+        returnedMinor: shop.returnedMinor ?? null,
+        costMinor: shop.costMinor ?? null,
         marginMinor: shop.marginMinor ?? null,
         realOrderCreated: false,
       },

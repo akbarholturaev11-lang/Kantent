@@ -200,3 +200,131 @@ export function evaluateRouteReadiness(
       loginEntries.every((l) => l.verified),
   };
 }
+
+/**
+ * Plans duplicate-free recovery for posts affected by a disconnected/reconnected route (e.g. RU/TJ Facebook).
+ * Never creates duplicate bookings or auto-reposts failed items.
+ */
+export function planDisconnectedRouteRecovery({
+  account,
+  posts = [],
+  ledgerRecords = [],
+  now = Date.now(),
+} = {}) {
+  if (!account?.id || !account?.platform) {
+    throw Error("route_recovery_requires_account_identity");
+  }
+  const healthy = isAccountHealthy(account);
+  const nowMs = typeof now === "number" ? now : Date.parse(now);
+  const items = [];
+
+  for (const post of posts) {
+    const target = (post.platforms ?? []).find(
+      (p) =>
+        (p.accountId ?? p.account_id) === account.id &&
+        p.platform === account.platform,
+    );
+    if (!target) continue;
+
+    const postId = post.id ?? post._id ?? null;
+    const postStatus = target.status ?? post.status ?? "unknown";
+    const scheduledFor = post.scheduledFor ?? post.scheduled_for ?? null;
+    const scheduledMs = Date.parse(scheduledFor ?? "");
+    const holds = Array.isArray(post.holds) ? post.holds : [];
+    const inactiveHold = holds.some(
+      (h) => h?.reason === "account_inactive" || h === "account_inactive",
+    );
+
+    const ledgerMatch = ledgerRecords.find(
+      (r) =>
+        r.accountId === account.id &&
+        r.platform === account.platform &&
+        ((postId && (r.zernioPostId === postId || r.providerPostId === postId)) ||
+          (post.contentId &&
+            r.content?.id === post.contentId &&
+            (!post.language || r.content?.language === post.language))),
+    );
+    const alreadyPublished =
+      postStatus === "published" || ledgerMatch?.status === "published";
+    const alreadyScheduledElsewhere =
+      ledgerMatch?.status === "scheduled" &&
+      (!postId || ledgerMatch.zernioPostId !== postId);
+
+    let action;
+    let reason;
+    if (alreadyPublished) {
+      action = "skip-already-published";
+      reason = "confirmed-published-never-repost";
+    } else if (postStatus === "scheduled" || postStatus === "pending") {
+      if (!healthy) {
+        action = "hold-pending-reconnect";
+        reason = inactiveHold
+          ? "provider-hold-account-inactive"
+          : "account-disconnected-keep-existing-slot";
+      } else if (Number.isFinite(scheduledMs) && scheduledMs > nowMs) {
+        action = "verify-auto-resume-after-reconnect";
+        reason = inactiveHold
+          ? "reconnected-verify-hold-cleared"
+          : "reconnected-scheduled-slot-healthy";
+      } else if (alreadyScheduledElsewhere) {
+        action = "skip-duplicate-in-ledger";
+        reason = "already-booked-under-another-provider-id";
+      } else {
+        action = "fresh-single-review-required";
+        reason = "missed-slot-after-outage-needs-manual-reschedule";
+      }
+    } else if (postStatus === "failed") {
+      if (alreadyScheduledElsewhere) {
+        action = "skip-duplicate-in-ledger";
+        reason = "replacement-already-booked-in-ledger";
+      } else {
+        action = "fresh-single-review-required";
+        reason =
+          target.error?.category ??
+          post.error?.category ??
+          "failed-during-disconnect-needs-explicit-reschedule";
+      }
+    } else {
+      action = "reconcile-by-provider-id-first";
+      reason = `unrecognized-status:${postStatus}`;
+    }
+
+    items.push({
+      postId,
+      contentId: post.contentId ?? null,
+      status: postStatus,
+      scheduledFor,
+      inactiveHold,
+      action,
+      reason,
+      mayAutoCreateDuplicate: false,
+    });
+  }
+
+  return {
+    accountId: account.id,
+    platform: account.platform,
+    username: account.username ?? null,
+    healthy,
+    duplicateCreationBlocked: true,
+    autoRepostAuthorized: false,
+    summary: {
+      totalAffected: items.length,
+      heldPendingReconnect: items.filter(
+        (i) => i.action === "hold-pending-reconnect",
+      ).length,
+      verifyAutoResume: items.filter(
+        (i) => i.action === "verify-auto-resume-after-reconnect",
+      ).length,
+      freshSingleReviewRequired: items.filter(
+        (i) => i.action === "fresh-single-review-required",
+      ).length,
+      skippedDuplicates: items.filter(
+        (i) =>
+          i.action === "skip-already-published" ||
+          i.action === "skip-duplicate-in-ledger",
+      ).length,
+    },
+    items,
+  };
+}

@@ -12,6 +12,135 @@ const ALLOWED_AUTHORITIES = new Set([
 ]);
 
 /**
+ * Classifies a Zernio/provider receipt into its exact lifecycle stage so uploaded media
+ * and reserved slots are recorded separately and never counted as confirmed publications
+ * or performance-eligible posts (Task 4.2 / studio-release spec).
+ */
+export function classifyPublicationStage(receipt) {
+  if (!receipt || typeof receipt !== "object") {
+    return {
+      stage: "failed-or-invalid",
+      countsAsMediaUpload: false,
+      countsAsSlotReserved: false,
+      countsAsPublished: false,
+      eligibleForPerformance: false,
+      requiresReconciliation: false,
+    };
+  }
+  const status = String(receipt.status ?? "");
+  const hasPlatformPostId =
+    typeof receipt.platformPostId === "string" &&
+    receipt.platformPostId.trim().length > 0;
+  const hasPublishedAt = Number.isFinite(Date.parse(receipt.publishedAt ?? ""));
+  const hasProviderPostId =
+    typeof (receipt.zernioPostId ?? receipt.providerPostId) === "string" &&
+    String(receipt.zernioPostId ?? receipt.providerPostId).trim().length > 0;
+  const hasScheduledFor = Number.isFinite(
+    Date.parse(receipt.scheduledFor ?? ""),
+  );
+  const hasMediaEvidence = Boolean(
+    receipt.mediaUrl ||
+      receipt.mediaUploadId ||
+      receipt.zernioMediaUrl ||
+      status === "media-uploaded",
+  );
+
+  if (status === "published") {
+    if (hasPlatformPostId && hasPublishedAt) {
+      return {
+        stage: "post-confirmed",
+        countsAsMediaUpload: true,
+        countsAsSlotReserved: true,
+        countsAsPublished: true,
+        eligibleForPerformance: true,
+        requiresReconciliation: false,
+      };
+    }
+    return {
+      stage: "ambiguous-unreconciled",
+      countsAsMediaUpload: hasMediaEvidence || hasProviderPostId,
+      countsAsSlotReserved: hasProviderPostId,
+      countsAsPublished: false,
+      eligibleForPerformance: false,
+      requiresReconciliation: true,
+    };
+  }
+  if (status === "scheduled" && hasProviderPostId && hasScheduledFor) {
+    return {
+      stage: "slot-reserved",
+      countsAsMediaUpload: true,
+      countsAsSlotReserved: true,
+      countsAsPublished: false,
+      eligibleForPerformance: false,
+      requiresReconciliation: false,
+    };
+  }
+  if (
+    status === "media-uploaded" ||
+    (hasMediaEvidence && !hasProviderPostId && !hasPlatformPostId && status === "")
+  ) {
+    return {
+      stage: "media-uploaded",
+      countsAsMediaUpload: true,
+      countsAsSlotReserved: false,
+      countsAsPublished: false,
+      eligibleForPerformance: false,
+      requiresReconciliation: false,
+    };
+  }
+  if (
+    [
+      "post-dispatched-needs-reconciliation",
+      "post-created-awaiting-verification",
+      "unknown",
+      "partial",
+      "scheduled",
+    ].includes(status)
+  ) {
+    return {
+      stage: "ambiguous-unreconciled",
+      countsAsMediaUpload: hasMediaEvidence || hasProviderPostId,
+      countsAsSlotReserved: false,
+      countsAsPublished: false,
+      eligibleForPerformance: false,
+      requiresReconciliation: true,
+    };
+  }
+  return {
+    stage: "failed-or-invalid",
+    countsAsMediaUpload: hasMediaEvidence,
+    countsAsSlotReserved: false,
+    countsAsPublished: false,
+    eligibleForPerformance: false,
+    requiresReconciliation: false,
+  };
+}
+
+export function summarizePublicationStages(receipts = []) {
+  const counts = {
+    mediaUploaded: 0,
+    slotReserved: 0,
+    postConfirmed: 0,
+    ambiguous: 0,
+    failedOrInvalid: 0,
+  };
+  for (const r of receipts) {
+    const c = classifyPublicationStage(r);
+    if (c.stage === "media-uploaded") counts.mediaUploaded += 1;
+    else if (c.stage === "slot-reserved") counts.slotReserved += 1;
+    else if (c.stage === "post-confirmed") counts.postConfirmed += 1;
+    else if (c.stage === "ambiguous-unreconciled") counts.ambiguous += 1;
+    else counts.failedOrInvalid += 1;
+  }
+  return {
+    totalReceipts: receipts.length,
+    ...counts,
+    performanceEligibleCount: counts.postConfirmed,
+    nonPublishedMediaOrSlotsCount: counts.mediaUploaded + counts.slotReserved,
+  };
+}
+
+/**
  * Re-verifies exact creative hash, active publish authority, live account, source/offer/media freshness,
  * trackable link, pause flags, and duplicate/ambiguous history right before dispatch.
  */

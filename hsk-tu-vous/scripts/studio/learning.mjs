@@ -22,14 +22,111 @@ const metricNames = [
   "registrations",
   "learners",
   "firstLesson",
+  "d7",
   "firstPro",
+  "renewals",
+  "requests",
   "orders",
   "purchases",
   "refunds",
+  "revenueMinor",
   "returnedMinor",
+  "costMinor",
+  "marginMinor",
   "commentsPer1000Views",
   "followsPer1000Views",
 ];
+
+/**
+ * Resolves multiple product-aggregate records for the exact same (product, campaign, source, from, until):
+ * - Identical replays are deduplicated without double-counting.
+ * - Higher verified revision (or strictly newer asOf timestamp when revision is absent) supersedes earlier
+ *   revisions once (e.g. a late SHOP refund revising an earlier sale).
+ * - Conflicting payloads at the same revision/asOf fail closed (returns null).
+ */
+export function resolveLatestProductOutcome(matches = []) {
+  if (!Array.isArray(matches) || matches.length === 0) {
+    return {
+      matched: null,
+      status: "none",
+      replaysIgnored: 0,
+      revisionsSuperseded: 0,
+    };
+  }
+  const unique = [];
+  const seenDigests = new Set();
+  let replaysIgnored = 0;
+  for (const item of matches) {
+    const key = digest([
+      item.product ?? null,
+      item.level ?? null,
+      item.campaign ?? null,
+      item.source ?? null,
+      Number.isFinite(Date.parse(item.from ?? ""))
+        ? Date.parse(item.from)
+        : null,
+      Number.isFinite(Date.parse(item.until ?? ""))
+        ? Date.parse(item.until)
+        : null,
+      item.revision ?? null,
+      Number.isFinite(Date.parse(item.asOf ?? ""))
+        ? Date.parse(item.asOf)
+        : null,
+      item.outcome ?? null,
+    ]);
+    if (seenDigests.has(key)) {
+      replaysIgnored += 1;
+      continue;
+    }
+    seenDigests.add(key);
+    unique.push(item);
+  }
+  if (unique.length === 1) {
+    return {
+      matched: unique[0],
+      status: "resolved",
+      replaysIgnored,
+      revisionsSuperseded: 0,
+    };
+  }
+  const hasRev = (x) => Number.isSafeInteger(x.revision) && x.revision >= 1;
+  const asOfMs = (x) => Date.parse(x.asOf ?? "");
+  const allHaveRev = unique.every(hasRev);
+  const allHaveAsOf = unique.every((x) => Number.isFinite(asOfMs(x)));
+  if (!allHaveRev && !allHaveAsOf) {
+    return {
+      matched: null,
+      status: "conflict",
+      replaysIgnored,
+      revisionsSuperseded: 0,
+    };
+  }
+  const sorted = [...unique].sort((a, b) => {
+    if (allHaveRev && a.revision !== b.revision) return b.revision - a.revision;
+    const ta = asOfMs(a);
+    const tb = asOfMs(b);
+    if (Number.isFinite(ta) && Number.isFinite(tb) && ta !== tb) return tb - ta;
+    return 0;
+  });
+  const [first, second] = sorted;
+  const sameRev = allHaveRev ? first.revision === second.revision : true;
+  const sameAsOf =
+    allHaveAsOf ? asOfMs(first) === asOfMs(second) : !allHaveRev;
+  if (sameRev && sameAsOf) {
+    return {
+      matched: null,
+      status: "conflict",
+      replaysIgnored,
+      revisionsSuperseded: 0,
+    };
+  }
+  return {
+    matched: first,
+    status: "revised",
+    replaysIgnored,
+    revisionsSuperseded: sorted.length - 1,
+  };
+}
 export function evidence(
   posts,
   records,
@@ -72,8 +169,8 @@ export function evidence(
         Date.parse(a.from) === Date.parse(p.publishedAt) &&
         Date.parse(a.until) === Date.parse(p.windowEnd),
     );
-    const matchedProduct =
-      productMatches.length === 1 ? productMatches[0] : null;
+    const resolvedProduct = resolveLatestProductOutcome(productMatches);
+    const matchedProduct = resolvedProduct.matched;
     const matchedKey = matchedProduct
       ? productOutcomeKey(matchedProduct)
       : null;
@@ -93,11 +190,17 @@ export function evidence(
       "registrations",
       "learners",
       "firstLesson",
+      "d7",
       "firstPro",
+      "renewals",
+      "requests",
       "orders",
       "purchases",
       "refunds",
+      "revenueMinor",
       "returnedMinor",
+      "costMinor",
+      "marginMinor",
     ])
       metrics[k] = null;
     // Strict 1-to-1 uniqueness: never double-count the same product outcome across two posts.
@@ -106,18 +209,29 @@ export function evidence(
         ? matchedProduct
         : null;
     if (uniqueProduct?.product === "shop") {
-      metrics.orders = uniqueProduct.outcome.requests ?? null;
-      metrics.purchases = uniqueProduct.outcome.sales ?? null;
-      metrics.refunds = uniqueProduct.outcome.refunds ?? null;
-      metrics.returnedMinor = uniqueProduct.outcome.returnedMinor ?? null;
+      const o = uniqueProduct.outcome;
+      metrics.requests = o.requests ?? null;
+      metrics.orders = o.orders ?? o.convertedRequests ?? null;
+      metrics.purchases = o.sales ?? null;
+      metrics.refunds = o.refunds ?? null;
+      metrics.revenueMinor = o.revenueMinor ?? null;
+      metrics.returnedMinor = o.returnedMinor ?? null;
+      metrics.costMinor = o.costMinor ?? null;
+      metrics.marginMinor =
+        o.marginMinor !== undefined
+          ? o.marginMinor
+          : [o.revenueMinor, o.returnedMinor, o.costMinor].every(
+                Number.isSafeInteger,
+              )
+            ? o.revenueMinor - o.returnedMinor - o.costMinor
+            : null;
     }
     if (uniqueProduct?.product === "hsk-ai") {
-      metrics.registrations =
-        uniqueProduct.outcome.registrations ??
-        uniqueProduct.outcome.learners ??
-        null;
-      for (const k of ["learners", "firstLesson", "firstPro"])
-        metrics[k] = uniqueProduct.outcome[k] ?? null;
+      const o = uniqueProduct.outcome;
+      // Keep learner counts strictly separate from registrations (spec: studio-learning).
+      metrics.registrations = o.registrations ?? null;
+      for (const k of ["learners", "firstLesson", "d7", "firstPro", "renewals"])
+        metrics[k] = o[k] ?? null;
     }
     const {
       hookFormat,

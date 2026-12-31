@@ -2,6 +2,9 @@
 // Enforces single active writer via monotonic writerEpoch, provider reconciliation before handoff,
 // and safe rollback to the latest verified ledger without recreating ambiguous posts.
 import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { readJson, isPublicationPaused } from "../publication-control.mjs";
 import { reconcileAmbiguousPost } from "./prepublish-guard.mjs";
 
 const sha = (v) => createHash("sha256").update(JSON.stringify(v)).digest("hex");
@@ -213,5 +216,92 @@ export function rollbackSchedulerCutover(
         },
       ],
     },
+  };
+}
+
+/**
+ * Strictly read-only cutover & rollback rehearsal against the real publication ledger
+ * and local publication-control pause/lock state (zero files written, zero live migration).
+ */
+export function rehearseCutoverWithControl({
+  root,
+  incomingWriter = "cloud-scheduler",
+  ambiguousAttempts = [],
+  providerReadbacks = {},
+  now = Date.now(),
+} = {}) {
+  const ledgerPath = path.join(root, "content/feedback/publications.json");
+  const ledgerDoc = readJson(ledgerPath);
+  const ledger = Array.isArray(ledgerDoc?.records) ? ledgerDoc.records : [];
+  const localPaused = isPublicationPaused(root);
+  const activeLockDetected = fs.existsSync(
+    path.join(root, "review/.publication-lock"),
+  );
+  if (activeLockDetected) {
+    return {
+      ok: false,
+      reason: "active_local_publication_lock",
+      liveMigrationExecuted: false,
+      ledgerRecordsCount: ledger.length,
+      localPaused,
+      activeLockDetected,
+    };
+  }
+  const initial = createSchedulerCutoverState({
+    activeWriter: "local-mac-scheduler",
+    ledger,
+    now,
+  });
+  const drained = beginSchedulerCutover(initial, {
+    incomingWriter,
+    ledger,
+    ambiguousAttempts,
+    providerReadbacks,
+    now: now + 1000,
+  });
+  if (!drained.ok) {
+    return {
+      ok: false,
+      reason: drained.reason,
+      unresolved: drained.unresolved,
+      liveMigrationExecuted: false,
+      ledgerRecordsCount: ledger.length,
+      ledgerDigest: initial.ledgerDigest,
+      localPaused,
+      activeLockDetected,
+    };
+  }
+  const completed = completeSchedulerCutover(drained.state, {
+    expectedLedger: ledger,
+    now: now + 2000,
+  });
+  assertActiveSchedulerWriter(completed.state, {
+    writerId: incomingWriter,
+    writerEpoch: completed.writerEpoch,
+  });
+  const rolledBack = rollbackSchedulerCutover(completed.state, {
+    restoreWriter: "local-mac-scheduler",
+    latestVerifiedLedger: ledger,
+    ambiguousAttempts,
+    providerReadbacks,
+    now: now + 3000,
+  });
+  assertActiveSchedulerWriter(rolledBack.state, {
+    writerId: "local-mac-scheduler",
+    writerEpoch: rolledBack.writerEpoch,
+  });
+  return {
+    ok: true,
+    liveMigrationExecuted: false,
+    ledgerRecordsCount: ledger.length,
+    ledgerDigest: initial.ledgerDigest,
+    digestUnchangedAfterRollback:
+      rolledBack.state.ledgerDigest === initial.ledgerDigest,
+    localPaused,
+    activeLockDetected,
+    cutoverEpoch: completed.writerEpoch,
+    rollbackEpoch: rolledBack.writerEpoch,
+    restoredWriter: rolledBack.restoredWriter,
+    ambiguousRecreated: rolledBack.ambiguousRecreated,
   };
 }

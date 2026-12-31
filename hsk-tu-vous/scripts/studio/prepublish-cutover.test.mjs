@@ -1,10 +1,14 @@
 import visualSystem from "../../content/visual-system.json" with { type: "json" };
 import test from "node:test";
 import assert from "node:assert/strict";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   verifyPrePublish,
   reconcileAmbiguousPost,
   dryRunPublishBatch,
+  classifyPublicationStage,
+  summarizePublicationStages,
 } from "./prepublish-guard.mjs";
 import {
   createSchedulerCutoverState,
@@ -12,7 +16,13 @@ import {
   beginSchedulerCutover,
   completeSchedulerCutover,
   rollbackSchedulerCutover,
+  rehearseCutoverWithControl,
 } from "./scheduler-cutover.mjs";
+
+const ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../..",
+);
 
 const NOW = Date.parse("2026-12-28T16:30:00Z");
 const H1 = "a".repeat(64);
@@ -428,4 +438,93 @@ test("Studio holds missing or stale human face reviews in every direction", () =
     }).ok,
     true,
   );
+});
+
+test("Task 4.2: separates Zernio media upload, reserved slot, and confirmed platform post receipts", () => {
+  const mediaUploadOnly = {
+    status: "media-uploaded",
+    mediaUrl: "https://media.zernio.com/tmp/upload-1.mp4",
+    content: { id: "maidan-bill-cafe-20270106", language: "ru" },
+    platform: "instagram",
+    accountId: "6a411e989d9472faae10a430",
+  };
+  const slotReserved = {
+    status: "scheduled",
+    zernioPostId: "6b9999999999999999999991",
+    scheduledFor: "2027-01-06T13:00:00Z",
+    platform: "instagram",
+    accountId: "6a411e989d9472faae10a430",
+  };
+  const postConfirmed = {
+    status: "published",
+    zernioPostId: "6b9999999999999999999992",
+    platformPostId: "ig_18000000001",
+    publishedAt: "2027-01-06T13:00:05Z",
+    platform: "instagram",
+    accountId: "6a411e989d9472faae10a430",
+  };
+  const publishedWithoutNativeId = {
+    status: "published",
+    zernioPostId: "6b9999999999999999999993",
+    publishedAt: "2027-01-06T13:00:05Z",
+  };
+
+  const cUpload = classifyPublicationStage(mediaUploadOnly);
+  assert.equal(cUpload.stage, "media-uploaded");
+  assert.equal(cUpload.countsAsMediaUpload, true);
+  assert.equal(cUpload.countsAsSlotReserved, false);
+  assert.equal(cUpload.countsAsPublished, false);
+  assert.equal(cUpload.eligibleForPerformance, false);
+
+  const cSlot = classifyPublicationStage(slotReserved);
+  assert.equal(cSlot.stage, "slot-reserved");
+  assert.equal(cSlot.countsAsSlotReserved, true);
+  assert.equal(cSlot.countsAsPublished, false);
+  assert.equal(cSlot.eligibleForPerformance, false);
+
+  const cPost = classifyPublicationStage(postConfirmed);
+  assert.equal(cPost.stage, "post-confirmed");
+  assert.equal(cPost.countsAsPublished, true);
+  assert.equal(cPost.eligibleForPerformance, true);
+
+  // Claimed "published" without native platformPostId is downgraded to ambiguous
+  const cMissingNative = classifyPublicationStage(publishedWithoutNativeId);
+  assert.equal(cMissingNative.stage, "ambiguous-unreconciled");
+  assert.equal(cMissingNative.countsAsPublished, false);
+  assert.equal(cMissingNative.eligibleForPerformance, false);
+
+  const summary = summarizePublicationStages([
+    mediaUploadOnly,
+    slotReserved,
+    postConfirmed,
+    publishedWithoutNativeId,
+  ]);
+  assert.equal(summary.mediaUploaded, 1);
+  assert.equal(summary.slotReserved, 1);
+  assert.equal(summary.postConfirmed, 1);
+  assert.equal(summary.ambiguous, 1);
+  assert.equal(summary.performanceEligibleCount, 1);
+  assert.equal(summary.nonPublishedMediaOrSlotsCount, 2);
+
+  // Media upload receipt alone does NOT falsely block pre-publish as an already-booked duplicate
+  const notBlockedByMediaUpload = verifyPrePublish({
+    ...readyEntry({ ledgerRecords: [mediaUploadOnly] }),
+    now: NOW,
+  });
+  assert.equal(notBlockedByMediaUpload.ok, true);
+});
+
+test("Task 4.3: read-only cutover and rollback rehearsal validates against real publications.json and publication-control without mutation", () => {
+  const rehearsal = rehearseCutoverWithControl({
+    root: ROOT,
+    incomingWriter: "cloud-scheduler",
+    now: NOW,
+  });
+  assert.equal(rehearsal.ok, true);
+  assert.equal(rehearsal.liveMigrationExecuted, false);
+  assert.ok(rehearsal.ledgerRecordsCount > 0);
+  assert.match(rehearsal.ledgerDigest, /^[a-f0-9]{64}$/);
+  assert.equal(rehearsal.digestUnchangedAfterRollback, true);
+  assert.equal(rehearsal.restoredWriter, "local-mac-scheduler");
+  assert.equal(rehearsal.ambiguousRecreated, 0);
 });

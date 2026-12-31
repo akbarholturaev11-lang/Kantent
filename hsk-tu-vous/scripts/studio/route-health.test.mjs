@@ -2,7 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { evaluateRouteReadiness } from "./route-health.mjs";
+import {
+  evaluateRouteReadiness,
+  planDisconnectedRouteRecovery,
+} from "./route-health.mjs";
 
 const ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -111,4 +114,100 @@ test("Task 4.1: live 2026-12-28 account snapshot isolates disconnected FB RU/TJ 
   );
   // Still false because FB reconnect + test-account login checks remain open.
   assert.equal(report.allTask41GatesClosed, false);
+});
+
+test("Task 4.1: duplicate-free recovery separates held account_inactive posts, reconnected auto-resume slots, historical failed posts, and ledger duplicates", () => {
+  const now = Date.parse("2026-12-31T17:10:00Z");
+  const tjFbDisconnected = badAcc(
+    "6ae161de384955d3b3ff194b",
+    "facebook",
+    "Akbarholturaev",
+  );
+  const tjPosts = [
+    {
+      id: "6b61_held_1",
+      contentId: "ep-20270101",
+      language: "tg",
+      scheduledFor: "2027-01-01T11:00:00Z",
+      holds: [{ reason: "account_inactive" }],
+      platforms: [{ accountId: tjFbDisconnected.id, platform: "facebook", status: "scheduled" }],
+    },
+    {
+      id: "6b61_held_2",
+      contentId: "ep-20270102",
+      language: "tg",
+      scheduledFor: "2027-01-02T11:00:00Z",
+      holds: [{ reason: "account_inactive" }],
+      platforms: [{ accountId: tjFbDisconnected.id, platform: "facebook", status: "scheduled" }],
+    },
+    {
+      id: "6b61_failed_old",
+      contentId: "ep-20261210",
+      language: "tg",
+      scheduledFor: "2026-12-10T11:00:00Z",
+      platforms: [
+        {
+          accountId: tjFbDisconnected.id,
+          platform: "facebook",
+          status: "failed",
+          error: { category: "auth_expired" },
+        },
+      ],
+    },
+    {
+      id: "6b61_failed_already_replaced",
+      contentId: "ep-20261211",
+      language: "tg",
+      scheduledFor: "2026-12-11T11:00:00Z",
+      platforms: [
+        {
+          accountId: tjFbDisconnected.id,
+          platform: "facebook",
+          status: "failed",
+          error: { category: "auth_expired" },
+        },
+      ],
+    },
+  ];
+  const ledger = [
+    {
+      accountId: tjFbDisconnected.id,
+      platform: "facebook",
+      zernioPostId: "6b61_replacement_ok",
+      status: "published",
+      content: { id: "ep-20261211", language: "tg" },
+    },
+  ];
+
+  // While disconnected: 2 scheduled posts stay held pending reconnect, 1 old failed needs manual review, 1 already published is skipped
+  const whileDown = planDisconnectedRouteRecovery({
+    account: tjFbDisconnected,
+    posts: tjPosts,
+    ledgerRecords: ledger,
+    now,
+  });
+  assert.equal(whileDown.duplicateCreationBlocked, true);
+  assert.equal(whileDown.autoRepostAuthorized, false);
+  assert.equal(whileDown.summary.heldPendingReconnect, 2);
+  assert.equal(whileDown.summary.freshSingleReviewRequired, 1);
+  assert.equal(whileDown.summary.skippedDuplicates, 1);
+
+  // After reconnect: the 2 future slots move to verify-auto-resume without creating duplicates
+  const tjFbReconnected = okAcc(
+    "6ae161de384955d3b3ff194b",
+    "facebook",
+    "Akbarholturaev",
+  );
+  const afterReconnect = planDisconnectedRouteRecovery({
+    account: tjFbReconnected,
+    posts: tjPosts,
+    ledgerRecords: ledger,
+    now,
+  });
+  assert.equal(afterReconnect.healthy, true);
+  assert.equal(afterReconnect.summary.heldPendingReconnect, 0);
+  assert.equal(afterReconnect.summary.verifyAutoResume, 2);
+  assert.equal(afterReconnect.summary.freshSingleReviewRequired, 1);
+  assert.equal(afterReconnect.summary.skippedDuplicates, 1);
+  assert.ok(afterReconnect.items.every((i) => i.mayAutoCreateDuplicate === false));
 });

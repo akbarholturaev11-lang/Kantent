@@ -105,9 +105,19 @@ test("Task 4.4: separates orders/sales/refunds/learners, keeps missing values nu
     sourceRef: "src-hsk-1",
   });
 
+  // One unique HSK AI post with learners ONLY (registrations must stay null, never copied from learners!)
+  const hskLearnersOnlyPost = makePostAndReceipt(5, {
+    contentId: "lesson-2",
+    contentType: "lesson",
+    campaignRef: "cmp-hsk-2",
+    sourceRef: "src-hsk-2",
+  });
+
   const sharedAgg = {
     product: "hsk-ai",
     level: "post",
+    revision: 1,
+    asOf: "2026-12-14T16:00:00Z",
     campaign: "cmp-shared",
     source: "src-shared",
     from: "2026-12-07T15:00:00Z",
@@ -117,20 +127,65 @@ test("Task 4.4: separates orders/sales/refunds/learners, keeps missing values nu
   const uniqueHskAgg = {
     product: "hsk-ai",
     level: "post",
+    revision: 1,
+    asOf: "2026-12-14T16:00:00Z",
     campaign: "cmp-hsk-1",
     source: "src-hsk-1",
     from: "2026-12-07T15:00:00Z",
     until: "2026-12-14T15:00:00Z",
-    outcome: { registrations: 20, learners: 18, firstLesson: 11, firstPro: 3 },
+    outcome: {
+      registrations: 20,
+      learners: 18,
+      firstLesson: 11,
+      d7: 7,
+      firstPro: 3,
+      renewals: 1,
+    },
   };
-  const uniqueShopAgg = {
+  const learnersOnlyHskAgg = {
+    product: "hsk-ai",
+    level: "post",
+    revision: 1,
+    asOf: "2026-12-14T16:00:00Z",
+    campaign: "cmp-hsk-2",
+    source: "src-hsk-2",
+    from: "2026-12-07T15:00:00Z",
+    until: "2026-12-14T15:00:00Z",
+    outcome: { learners: 15, firstLesson: 8, d7: 4, firstPro: 1, renewals: 0 },
+  };
+  // SHOP rev 1 sale followed by rev 2 late refund + duplicate replay of rev 2
+  const uniqueShopAggRev1 = {
     product: "shop",
     level: "post",
+    revision: 1,
+    asOf: "2026-12-14T16:00:00Z",
     campaign: "cmp-shop-1",
     source: "src-shop-1",
     from: "2026-12-07T15:00:00Z",
     until: "2026-12-14T15:00:00Z",
-    outcome: { requests: 14, sales: 6, refunds: 1, returnedMinor: 3000 },
+    outcome: {
+      requests: 14,
+      convertedRequests: 9,
+      sales: 6,
+      refunds: 0,
+      revenueMinor: 18000,
+      returnedMinor: 0,
+      costMinor: 9000,
+    },
+  };
+  const uniqueShopAggRev2LateRefund = {
+    ...uniqueShopAggRev1,
+    revision: 2,
+    asOf: "2026-12-15T16:00:00Z",
+    outcome: {
+      requests: 14,
+      convertedRequests: 9,
+      sales: 6,
+      refunds: 1,
+      revenueMinor: 18000,
+      returnedMinor: 3000,
+      costMinor: 9000,
+    },
   };
   const campaignOnlyAgg = {
     product: "hsk-ai",
@@ -142,41 +197,175 @@ test("Task 4.4: separates orders/sales/refunds/learners, keeps missing values nu
     outcome: { learners: 99, firstLesson: 50, firstPro: 10 },
   };
 
-  // HSK AI attribution (including double-count block + campaign-level isolation)
+  // HSK AI attribution (including double-count block + campaign-level isolation + separate learners vs registrations)
   const hskRes = attributeVerifiedOutcomes({
-    posts: [dup1.post, dup2.post, hskPost.post],
-    records: [dup1.receipt, dup2.receipt, hskPost.receipt],
-    productAggregates: [sharedAgg, uniqueHskAgg, campaignOnlyAgg],
+    posts: [dup1.post, dup2.post, hskPost.post, hskLearnersOnlyPost.post],
+    records: [
+      dup1.receipt,
+      dup2.receipt,
+      hskPost.receipt,
+      hskLearnersOnlyPost.receipt,
+    ],
+    productAggregates: [
+      sharedAgg,
+      uniqueHskAgg,
+      learnersOnlyHskAgg,
+      campaignOnlyAgg,
+    ],
   });
-  assert.equal(hskRes.postEvidence.length, 3);
+  assert.equal(hskRes.postEvidence.length, 4);
   assert.deepEqual(hskRes.doubleCountBlockedKeys, ["cmp-shared|src-shared"]);
   // Shared posts MUST have null learners/firstPro (zero double-counting!)
   assert.equal(hskRes.postEvidence[0].metrics.learners, null);
   assert.equal(hskRes.postEvidence[1].metrics.learners, null);
-  // Unique post gets exact verified values, while SHOP metrics stay null
+  // Unique post gets exact verified values including d7 & renewals, while SHOP metrics stay null
   assert.equal(hskRes.postEvidence[2].metrics.registrations, 20);
   assert.equal(hskRes.postEvidence[2].metrics.learners, 18);
   assert.equal(hskRes.postEvidence[2].metrics.firstLesson, 11);
+  assert.equal(hskRes.postEvidence[2].metrics.d7, 7);
   assert.equal(hskRes.postEvidence[2].metrics.firstPro, 3);
+  assert.equal(hskRes.postEvidence[2].metrics.renewals, 1);
   assert.equal(hskRes.postEvidence[2].metrics.purchases, null);
   assert.equal(hskRes.postEvidence[2].metrics.refunds, null);
+  // Learners-only aggregate MUST keep registrations === null (never copy learners!)
+  assert.equal(hskRes.postEvidence[3].metrics.learners, 15);
+  assert.equal(hskRes.postEvidence[3].metrics.registrations, null);
+  assert.equal(hskRes.coverage.registrations.observed, 1);
+  assert.equal(hskRes.coverage.learners.observed, 2);
   // Campaign-level totals kept outside post claims
   assert.equal(hskRes.campaignTotals.length, 1);
   assert.equal(hskRes.campaignTotals[0].attributedToSinglePost, false);
 
-  // SHOP attribution separates orders, purchases, refunds, and returnedMinor
+  // SHOP attribution separates requests, orders, purchases, refunds, revenue, cost & margin;
+  // revises late refund ONCE even when replayed!
   const shopRes = attributeVerifiedOutcomes({
     posts: [shopPost.post],
     records: [shopPost.receipt],
-    productAggregates: [uniqueShopAgg],
+    productAggregates: [
+      uniqueShopAggRev1,
+      uniqueShopAggRev2LateRefund,
+      { ...uniqueShopAggRev2LateRefund },
+    ],
     shopReadback: true,
   });
   assert.equal(shopRes.postEvidence.length, 1);
-  assert.equal(shopRes.postEvidence[0].metrics.orders, 14);
+  assert.equal(shopRes.revisionAudit.revisionsApplied, 1);
+  assert.equal(shopRes.revisionAudit.duplicateReplaysIgnored, 1);
+  assert.deepEqual(shopRes.revisionAudit.conflictingOutcomeKeys, []);
+  assert.equal(shopRes.postEvidence[0].metrics.requests, 14);
+  assert.equal(shopRes.postEvidence[0].metrics.orders, 9);
   assert.equal(shopRes.postEvidence[0].metrics.purchases, 6);
   assert.equal(shopRes.postEvidence[0].metrics.refunds, 1);
+  assert.equal(shopRes.postEvidence[0].metrics.revenueMinor, 18000);
   assert.equal(shopRes.postEvidence[0].metrics.returnedMinor, 3000);
+  assert.equal(shopRes.postEvidence[0].metrics.costMinor, 9000);
+  assert.equal(shopRes.postEvidence[0].metrics.marginMinor, 6000);
   assert.equal(shopRes.postEvidence[0].metrics.firstPro, null);
+
+  // Conflicting outcomes at the exact same revision fail closed (null, never guessed)
+  const conflictRes = attributeVerifiedOutcomes({
+    posts: [shopPost.post],
+    records: [shopPost.receipt],
+    productAggregates: [
+      uniqueShopAggRev2LateRefund,
+      {
+        ...uniqueShopAggRev2LateRefund,
+        outcome: { ...uniqueShopAggRev2LateRefund.outcome, refunds: 2 },
+      },
+    ],
+    shopReadback: true,
+  });
+  assert.equal(conflictRes.postEvidence[0].metrics.refunds, null);
+  assert.equal(conflictRes.revisionAudit.conflictingOutcomeKeys.length, 1);
+
+  // Missing costMinor keeps marginMinor strictly null
+  const missingCostRes = attributeVerifiedOutcomes({
+    posts: [shopPost.post],
+    records: [shopPost.receipt],
+    productAggregates: [
+      {
+        ...uniqueShopAggRev2LateRefund,
+        outcome: { ...uniqueShopAggRev2LateRefund.outcome, costMinor: null },
+      },
+    ],
+    shopReadback: true,
+  });
+  assert.equal(missingCostRes.postEvidence[0].metrics.revenueMinor, 18000);
+  assert.equal(missingCostRes.postEvidence[0].metrics.costMinor, null);
+  assert.equal(missingCostRes.postEvidence[0].metrics.marginMinor, null);
+});
+
+test("Task 4.4: maps anonymous Support aggregates by language without raw messages and distinguishes unclassified general-only reports", () => {
+  const mkSupport = (topic, candidates) => ({
+    report: {
+      schemaVersion: 1,
+      source: "support-d1-observed-inbox",
+      window: {
+        start: "2026-12-24T00:00:00.000Z",
+        endExclusive: "2026-12-31T00:00:00.000Z",
+        basis: "local-received-cohort-UTC",
+      },
+      coverage: "observed-only-not-provider-complete",
+      counts: {
+        observed_events: candidates,
+        exact_candidates: candidates,
+        previously_answered: 0,
+        review_or_blocked: 0,
+        verified_public: 0,
+        verified_dm: 0,
+        unresolved_actions: 0,
+      },
+      groups: [
+        {
+          platform: "instagram",
+          language: "uz",
+          channel: "comment",
+          topic,
+          observed_events: candidates,
+          exact_candidates: candidates,
+          previously_answered: 0,
+          review_or_blocked: 0,
+          verified_public: 0,
+          verified_dm: 0,
+          unresolved_actions: 0,
+        },
+      ],
+      ai: { reservedCalls: 0, reservedNeurons: 0 },
+      unknown: {
+        totalProviderInbound: null,
+        uniquePeople: null,
+        manualReplies: null,
+        responseLatency: null,
+        individualClicks: null,
+        reminderOutcomes: null,
+        signups: null,
+        firstLessons: null,
+        proPurchases: null,
+      },
+      generatedAt: "2026-12-31T01:00:00.000Z",
+    },
+    validation: {
+      authenticated: true,
+      expectedEnd: "2026-12-31T00:00:00.000Z",
+      now: Date.parse("2026-12-31T02:00:00.000Z"),
+    },
+  });
+
+  const classified = attributeVerifiedOutcomes({
+    supportFeedback: mkSupport("android", 4),
+  });
+  assert.equal(classified.supportStatus, "classified-proposals-available");
+  assert.equal(classified.supportByLanguage.uz.length, 1);
+  assert.equal(classified.supportByLanguage.uz[0].topic, "android");
+  assert.equal(classified.supportByLanguage.uz[0].observedCandidateEvents, 4);
+  assert.deepEqual(classified.supportByLanguage.uz[0].platforms, ["instagram"]);
+  assert.match(classified.supportByLanguage.uz[0].proposal, /Android/);
+  assert.equal(classified.supportByLanguage.uz[0].rawMessagesIncluded, false);
+
+  const generalOnly = attributeVerifiedOutcomes({
+    supportFeedback: mkSupport("general", 5),
+  });
+  assert.equal(generalOnly.supportStatus, "unclassified-general-only");
 });
 
 test("Task 4.5: bounded single-variable Expert experiment requires equal 7d windows, never auto-applies winners, retires losers, and scopes feedback", () => {
@@ -258,7 +447,34 @@ test("Task 4.5: bounded single-variable Expert experiment requires equal 7d wind
   });
   assert.equal(reblocked.decision, "blocked-retired-idea");
 
-  // 3-project summary stays <=3 lines and preserves null unobserved values
+  // Quality regression forces candidate retirement even if views lifted
+  const qualityFail = evaluateBoundedExperiment({
+    experiment: exp,
+    postEvidence,
+    policy,
+    qualityCheck: { passed: false, issues: ["caption-clip"] },
+    actualCostUsd: 0,
+  });
+  assert.equal(qualityFail.decision, "retire-candidate");
+  assert.equal(qualityFail.reason, "quality-regression:caption-clip");
+  assert.equal(qualityFail.retireForCohort, true);
+  assert.equal(qualityFail.ownerDecisionRequired, false);
+
+  // Budget cap exceedance holds the candidate without promoting
+  const budgetStop = evaluateBoundedExperiment({
+    experiment: exp,
+    postEvidence,
+    policy,
+    qualityCheck: { passed: true, issues: [] },
+    actualCostUsd: 0.25,
+  });
+  assert.equal(budgetStop.decision, "hold");
+  assert.equal(budgetStop.reason, "budget-cap-exceeded");
+  assert.equal(budgetStop.budgetExceeded, true);
+  assert.equal(budgetStop.ownerDecisionRequired, false);
+  assert.match(budgetStop.resultingProposalRevision, /^[a-f0-9]{64}$/);
+
+  // 3-project summary stays <=3 lines, reflects dynamic redirects, and preserves null unobserved values
   const summary = buildThreeProjectSummary({
     kantent: {
       commit: "cc40bc28",
@@ -266,12 +482,15 @@ test("Task 4.5: bounded single-variable Expert experiment requires equal 7d wind
       testsTotal: 1200,
       spendUsd: 0,
     },
-    hskAi: { commit: "5b058a1c", redirectsVerified: 24, firstPro: null },
+    hskAi: { commit: "5b058a1c", redirectsVerified: 15, firstPro: null },
     shop: { commit: "34dcfba0", productRevision: 3, sales: null },
   });
   assert.equal(summary.ownerLines.length, 3);
+  assert.match(summary.ownerLines[1], /15 havola/);
   assert.equal(summary.projects.kantent.ownerActiveMs, null);
   assert.equal(summary.projects.hskAi.firstPro, null);
+  assert.equal(summary.projects.hskAi.d7, null);
   assert.equal(summary.projects.shop.sales, null);
+  assert.equal(summary.projects.shop.requests, null);
   assert.equal(summary.projects.shop.realOrderCreated, false);
 });
