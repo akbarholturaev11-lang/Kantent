@@ -110,8 +110,6 @@ jobs:
           npx remotion still src/index.ts HSKAI-Episode /tmp/semantic-planned-hook.png --props /tmp/semantic-planned-props.json --frame=10
           npx remotion still src/index.ts HSKAI-Episode /tmp/semantic-planned-next.png --props /tmp/semantic-planned-props.json --frame=160
           test -s /tmp/semantic-planned-hook.png && test -s /tmp/semantic-planned-next.png
-      - name: Verify masked Professional serial frames and cover using synthetic input
-        run: node scripts/studio/serial-smoke.mjs
       - name: Test owner frame handoff import (decodes frames with FFmpeg, so it runs after the install)
         run: node --test scripts/frame-handoff.test.mjs
       - name: Verify exact decoded phone-size cue frames and hash-bound review without Gemini

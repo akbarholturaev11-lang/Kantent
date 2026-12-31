@@ -16,7 +16,7 @@ const actions =
   "board seat approach ask wait smile reply invite drop turn sit depart arrive claim doubt challenge wave reach draw lift sorry courtesy point three sign explain soften check four laugh apology leave home".split(
     " ",
   );
-export function locate(words, cue, occurrence) {
+export function cueIndex(words, cue, occurrence) {
   const target = cue.split(/\s+/u).map(norm);
   const hits = words.filter((_, i) =>
     target.every((v, j) => v && norm(words[i + j]?.text ?? "") === v),
@@ -29,7 +29,10 @@ export function locate(words, cue, occurrence) {
           hits.length >= occurrence,
     "missing or ambiguous cue: " + cue,
   );
-  return hits[(occurrence ?? 1) - 1].startMs;
+  return words.indexOf(hits[(occurrence ?? 1) - 1]);
+}
+export function locate(words, cue, occurrence) {
+  return words[cueIndex(words, cue, occurrence)].startMs;
 }
 export function shotSections(track, frames, fps) {
   return track.map((s, i) => ({

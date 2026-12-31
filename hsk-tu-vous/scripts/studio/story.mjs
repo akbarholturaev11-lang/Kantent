@@ -2,6 +2,7 @@
  * Author's tool for the cartoon format (content/studio/README.md).
  *
  *   node scripts/studio/story.mjs draft <episode-id> <ru|tg|uz>   propose scenes from the approved voice
+ *   node scripts/studio/story.mjs bind-private <episode-id> <ru|tg|uz>   check new coded input without audio or dispatch
  *   node scripts/studio/story.mjs bind  <episode-id> <ru|tg|uz>   tie a finished story to its source and words
  *   node scripts/studio/story.mjs check <episode-id> <ru|tg|uz>   run every gate the production render runs
  *   node scripts/studio/story.mjs sheet <episode-id> <ru|tg|uz>   draw one picture of the whole story to look at
@@ -17,14 +18,17 @@ import { existingTake } from "./take.mjs";
 
 const [action, id, language] = process.argv.slice(2);
 check(
-  ["draft", "bind", "check", "sheet"].includes(action) &&
+  ["draft", "bind", "bind-private", "check", "sheet"].includes(action) &&
     /^[a-z0-9-]+$/.test(id ?? "") &&
     ["ru", "tg", "uz"].includes(language),
-  "use draft, bind, check or sheet with <episode-id> <ru|tg|uz>",
+  "use draft, bind, bind-private, check or sheet with <episode-id> <ru|tg|uz>",
 );
 const direction =
   contentTypeOf({ id }) === "expert" ? "professional" : "hsk-ai";
-const take = await existingTake(id, language, direction);
+const take =
+  action === "bind-private"
+    ? null
+    : await existingTake(id, language, direction);
 if (action === "draft") {
   const { contentRoot } = read("content/languages.json").languages[language];
   const draft = draftStory({
@@ -44,17 +48,42 @@ if (action === "draft") {
 } else {
   const story = findStory(id, language);
   check(story, "no story for " + id + "." + language + " in content/studio");
-  if (action === "bind") {
+  if (action === "bind" || action === "bind-private") {
     const dir = path.join(root, "content/studio");
     const file = fs
       .readdirSync(dir)
       .filter((f) => f.endsWith("." + language + ".json"))
-      .find((f) => JSON.parse(fs.readFileSync(path.join(dir, f))).id === id);
-    atomicJson(path.join(dir, file), {
-      ...story,
-      canonicalSource: take.canonicalSource,
-      scriptHash: hash(take.narration),
-    });
+      .find(
+        (f) =>
+          hash(JSON.parse(fs.readFileSync(path.join(dir, f)))) === hash(story),
+      );
+    check(file, "staged source changed");
+    if (action === "bind-private") {
+      const { bindPrivate } = await import("./cloud/selection.mjs");
+      const { contentRoot } = read("content/languages.json").languages[
+        language
+      ];
+      const folder = path.join(
+        root,
+        "review",
+        id,
+        language === "ru" ? "" : language,
+      );
+      check(
+        !fs.existsSync(path.join(folder, "cue-timeline.json")),
+        "use the existing measured take",
+      );
+      const bound = bindPrivate(
+        story,
+        read(contentRoot + "/episodes/" + id + ".json"),
+      );
+      atomicJson(path.join(dir, file), bound);
+    } else
+      atomicJson(path.join(dir, file), {
+        ...story,
+        canonicalSource: take.canonicalSource,
+        scriptHash: hash(take.narration),
+      });
     console.log("bound " + file);
   } else {
     check(

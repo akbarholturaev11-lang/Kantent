@@ -6,7 +6,6 @@ import type {
 import type { Stage } from "../../scripts/studio/performance.mjs";
 import { LiveEventTrack } from "../live-event/LiveEventTrack";
 import { FONT, LIVE } from "../live-event/theme";
-import { ProfessionalSerial, type SerialEdit } from "./ProfessionalSerial";
 import { StoryStage, type PropSpec, type Shot } from "./Stage";
 
 export type StudioPlan = {
@@ -17,7 +16,6 @@ export type StudioPlan = {
   direction: string;
   frames: number;
   stage?: Stage;
-  serial?: SerialEdit;
   props?: Record<string, PropSpec>;
   sound?: {
     hits: { at: number; sfx: string; gain: number }[];
@@ -41,8 +39,6 @@ export const StudioTrack: React.FC<{ plan: StudioPlan }> = ({ plan }) => {
   const { track, cast, set, image, direction, stage, props } = plan;
   const frame = useCurrentFrame();
   const shot = track.filter((s) => s.from <= frame).slice(-1)[0];
-  if (plan.serial && (direction !== "professional" || set !== "editorial"))
-    throw Error("Invalid professional serial route");
   const mood =
     direction === "shop"
       ? "dark"
@@ -58,25 +54,17 @@ export const StudioTrack: React.FC<{ plan: StudioPlan }> = ({ plan }) => {
         fullBleed
         plan={events}
         envelope={[]}
-        preview={() =>
-          plan.serial ? (
-            <ProfessionalSerial
-              edit={plan.serial}
-              frame={frame}
-              frames={plan.frames}
-            />
-          ) : (
-            <StoryStage
-              shot={shot}
-              f={frame}
-              cast={cast}
-              set={set}
-              image={image}
-              stage={stage}
-              props={props}
-            />
-          )
-        }
+        preview={() => (
+          <StoryStage
+            shot={shot}
+            f={frame}
+            cast={cast}
+            set={set}
+            image={image}
+            stage={stage}
+            props={props}
+          />
+        )}
       />
       {direction === "shop" && (
         <div

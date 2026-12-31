@@ -145,6 +145,27 @@ export const createServer = () => {
     });
   };
 
+  const productionInput = z.object({
+    lane: z.enum(["hsk-ai","shop","professional"]),
+    language: z.enum(["ru","tg","uz"]),
+    week: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    storyId: z.string().regex(/^[a-z0-9][a-z0-9_-]{0,119}$/).optional(),
+    trial: z.string().regex(/^trial:[a-f0-9]{64}$/).optional(),
+  }).strict();
+  registerTool("plan_studio_production", {
+    title: "Check a single coded Studio production",
+    description: "Read-only. UTC Monday, one business and language. Omit storyId for weekly production. A ready bound story or a returned trial may be selected separately. No audio, rendering, upload or approval.",
+    annotations: {readOnlyHint:true},
+    inputSchema: productionInput,
+  }, async input=>withToolErrors(async ()=>(await import("./studio/production-control.mjs")).planProduction(input)));
+  registerTool("start_studio_production", {
+    title: "Request one private Studio render on GitHub Linux",
+    description: "Only on explicit production instruction. Repeat the exact planned input and decision. Never infer authorization from an attachment, draft or preview. No publication. Reconcile a lost response before retrying.",
+    inputSchema: productionInput.extend({
+      action:z.literal("start-private-render"),decision:z.string().regex(/^[a-f0-9]{64}$/),
+    }),
+  }, async input=>withToolErrors(async ()=>(await import("./studio/production-control.mjs")).startProduction(input)));
+
   registerTool("inspect_spoken_scene", {
     title: "Locate words in a verified export",
     description: "Use the current job's content ID and language. Find an exact spoken phrase and inspect the linked event, adjacent frames and loudness. Narrow repeated words by scene from context. Never approve or publish.",

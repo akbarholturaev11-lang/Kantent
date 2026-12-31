@@ -16,6 +16,7 @@ const week = "2026-12-28";
 const date = (i) =>
   new Date(Date.parse(week) + i * 604800000).toISOString().slice(0, 10);
 const feedback = { decisions: [] };
+const route = { platform: "instagram", accountId: "ig-one" };
 
 test("UTC week restart across a year boundary and separate private lanes", () => {
   assert.equal(weekOf("2027-01-03T23:59:59Z"), week);
@@ -64,19 +65,31 @@ test("only the matching channel can change its own opening", () => {
   const d = {
     lane: "hsk-ai",
     language: "ru",
-    platform: "instagram",
+    ...route,
     adaptation: { action: "propose-trial", variable: "opening" },
   };
   for (const foreign of [
     { language: "tg" },
     { lane: "shop" },
     { platform: "tiktok" },
+    { accountId: "ig-two" },
   ])
     assert.deepEqual(
-      issue("hsk-ai", date(1), { decisions: [{ ...d, ...foreign }] }),
+      issue(
+        "hsk-ai",
+        date(1),
+        { decisions: [{ ...d, ...foreign }] },
+        "ru",
+        route,
+      ),
       baseline,
     );
-  const trial = issue("hsk-ai", date(1), { decisions: [d] });
+  assert.deepEqual(issue("hsk-ai", date(1), { decisions: [d] }), baseline);
+  assert.deepEqual(
+    issue("hsk-ai", date(1), { decisions: [d, d] }, "ru", route),
+    baseline,
+  );
+  const trial = issue("hsk-ai", date(1), { decisions: [d] }, "ru", route);
   assert.notEqual(trial.parts[0], baseline.parts[0]);
   assert.deepEqual(trial.parts.slice(2), baseline.parts.slice(2));
 });
@@ -131,16 +144,22 @@ test("separate opening and pacing trials affect only the requested part of each 
   for (const lane of lanes) {
     const base = issue(lane, date(2), feedback);
     const trial = (variable) =>
-      issue(lane, date(2), {
-        decisions: [
-          {
-            lane,
-            language: "ru",
-            platform: "instagram",
-            adaptation: { action: "propose-trial", variable },
-          },
-        ],
-      });
+      issue(
+        lane,
+        date(2),
+        {
+          decisions: [
+            {
+              lane,
+              language: "ru",
+              ...route,
+              adaptation: { action: "propose-trial", variable },
+            },
+          ],
+        },
+        "ru",
+        route,
+      );
     const opening = trial("opening");
     const pacing = trial("pacing");
     assert.notEqual(opening.parts[0], base.parts[0]);
@@ -200,12 +219,12 @@ test("localized weekly stories anchor every cue and never borrow another account
       const trial = (language, variable) => ({
         lane,
         language,
-        platform: "instagram",
+        ...route,
         adaptation: { action: "propose-trial", variable },
       });
       const base = issue(lane, date(3), feedback, language);
       const apply = (lang, v) =>
-        issue(lane, date(3), { decisions: [trial(lang, v)] }, language);
+        issue(lane, date(3), { decisions: [trial(lang, v)] }, language, route);
       assert.deepEqual(apply("ru", "opening"), base);
       assert.notEqual(apply(language, "opening").parts[0], base.parts[0]);
       assert.ok(apply(language, "pacing").parts.length < base.parts.length);
@@ -365,4 +384,16 @@ test("Tajik spelling variants only corroborate a full contextual decode", () => 
   assert.equal(run(text, "tg").length, 2);
   assert.throws(() => run(text, "uz"), /insufficient/);
   assert.throws(() => run("Хамін гӯй", "tg"), /mismatch/);
+});
+
+test("punctuation consumes UTF-8 offsets without introducing a speech cue", () => {
+  const rows = measuredWords("a — b", "2 120\n6 200\n8 340\n", 500);
+  assert.deepEqual(
+    rows.map((w) => [w.text, w.endMs]),
+    [
+      ["a", 120],
+      ["b", 340],
+    ],
+  );
+  assert.throws(() => measuredWords("a — b", "2 120\n5 200\n8 340\n", 500));
 });

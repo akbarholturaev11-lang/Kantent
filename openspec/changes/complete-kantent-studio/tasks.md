@@ -32,7 +32,8 @@ Belgi faqat shu banddagi qabul dalili saqlanganda qo‘yiladi. Qavs ichida avval
 - [ ] 3.12b 3.5 bilan birga keyingi rejalashtirilgan yangi TG va UZ ovozlarini kuzatish. Aralash tilli darslarda qo‘lda tekshirishga qolgan so‘zlarni alohida yozish. Eski yozuv bilan tekshiruv yangi haftaning o‘rnini bosmaydi.
 
 - [x] 3.12c [Uzun dars sinovi](cloud-delivery.md#uzun-dars). 12 bo‘lim, uchta javob mashqi, o‘zbekcha va xitoycha nutq. Linux natijasi 6043 kadr. Uzluksiz yozuvda bo‘lim vaqtlari berilmagan holat ham tekshirildi.
-- [x] 3.13 Professional serialni Studio renderiga ulash, kadr kesimi va niqoblarni manbaga bog‘lash, tayyor video va muqovani tekshirish. Yopiq mahalliy sinov.
+- [x] 3.13 [Kodli buyurtma](../../../hsk-tu-vous/content/studio/README.md#production-decisions). Namuna va qoralamani buyurtmadan ajratish. Ovozsiz tekshiruv, MCP orqali bitta yo‘nalish va tilni tanlash, aynan shu qarorni Linux’da tekshirish va takroriy so‘rovda saqlangan ishni olish. Platforma sinovi umumiy ssenariyni o‘zgartirmaydi. Mahalliy sinovda GitHub chaqiruvi va saqlash xizmati almashtirildi.
+- [ ] 3.13a Keyingi haqiqiy buyurtma kelganda MCP orqali bir marta yuborish, Linux natijasi va R2 tasdig‘ini solishtirish. Buning uchun oldindan alohida video tayyorlanmaydi.
 - [ ] 3.14 Harakatli tashqi videolar uchun yuzni kadrma-kadr kuzatishni va jonli nashr yo‘llarida yakuniy tasdiqni tekshirish. Shu vaqtgacha [qo‘lda ko‘rib chiqish](../../../hsk-tu-vous/content/WORKFLOW.md#human-face-review-for-every-video) amal qiladi.
 
 ## 4. Nashr va natija

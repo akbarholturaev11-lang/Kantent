@@ -8,7 +8,7 @@ For a new standalone advertisement, enter `content/PROMO_WORKFLOW.md` before aut
 
 Apply [human face privacy](visual-system.json#humanFacePrivacy) during storyboarding, source review and final QA, including external footage and owner orders. For moving footage review the whole appearance, cuts and reflections. Track masks throughout or replace the shot with a detail view. Never treat an absent detector hit as evidence. For animal-only scenes retain the cast expressions. Do not modify approved archives in place.
 
-For private manuscript reviews use the [Professional serial workflow](studio/README.md#professional-serial). Studio prepublish simulation requires a separately checked `creativePackage.faceReview` with the current policy version, `result` of `no-visible-human-faces` or `blur-verified`, and hashes `videoSha256` and, if supplied, `coverSha256` of the final outputs. Rendering is not this review. The existing live approval rules still apply.
+For private coded production use the [Studio decision workflow](studio/README.md#production-decisions). Studio prepublish simulation requires a separately checked `creativePackage.faceReview` with the current policy version, `result` of `no-visible-human-faces` or `blur-verified`, and hashes `videoSha256` and, if supplied, `coverSha256` of the final outputs. Rendering is not this review. The existing live approval rules still apply.
 
 ## Shared scheduling rule (owner 2026-12-09)
 

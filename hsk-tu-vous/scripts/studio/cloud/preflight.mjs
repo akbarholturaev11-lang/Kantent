@@ -16,7 +16,10 @@ const { voiceId, key: packetKey } = chapter
   ? await (
       await import("./long-input.mjs")
     ).chapterInput(io, week, Number(chapter))
-  : await prepare(io, lane, week, new Date(), language);
+  : await prepare(io, lane, week, new Date(), language, {
+      source: process.env.STUDIO_SOURCE,
+      decision: process.env.STUDIO_DECISION,
+    });
 let complete = false;
 const measured = !!(await io(voiceId + "/words"));
 const packet = await io(packetKey + "/packet");

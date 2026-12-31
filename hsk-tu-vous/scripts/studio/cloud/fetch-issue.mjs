@@ -5,7 +5,8 @@ import { execFileSync } from "node:child_process";
 import { longId } from "./long-story.mjs";
 import { identities } from "./production-input.mjs";
 import { store } from "./factory-store.mjs";
-import { lanes, weekOf, issueId } from "./issue.mjs";
+import { orderId } from "./selection.mjs";
+import { lanes, weekOf } from "./issue.mjs";
 import { sha, hash, read, check, checkWords } from "../base.mjs";
 import { shotSections } from "../stage-plan.mjs";
 import { captionsToSrt } from "../../lib.mjs";
@@ -18,12 +19,19 @@ check(
     (!only || only === "all" || lanes.includes(only)),
   "unknown route",
 );
+const source = process.env.STUDIO_SOURCE || "weekly";
 const extended = process.argv.includes("--extended");
 const long = extended || process.argv.includes("--long");
+if (source !== "weekly")
+  check(
+    !long && lanes.includes(only) && orderId(only, week, language, source),
+    "select a single order",
+  );
 if (long) check(language === "uz" && only === "hsk-ai", "invalid lesson");
 const dir = path.resolve(
   "review/studio/server",
   week,
+  source === "weekly" ? "" : orderId(only, week, language, source),
   extended ? "extended" : long ? "long" : "",
   language === "ru" ? "" : language,
 );
@@ -33,13 +41,15 @@ async function fetchIssue(lane) {
   const save = (ext, body) =>
     fs.writeFileSync(path.join(dir, lane + "." + ext), body, { mode: 0o600 });
   const job = await io(
-    (long ? longId(week, extended) : issueId(lane, week, language)) + "/script",
+    (long ? longId(week, extended) : orderId(lane, week, language, source)) +
+      "/script",
   );
   if (!job) return "waiting for script";
   const parsed = JSON.parse(job);
   const { story, narration, publication } = parsed;
   check(
     parsed.week === week &&
+      (parsed.selection ?? "weekly") === source &&
       publication === false &&
       hash(narration) === story.scriptHash &&
       story.language === language &&

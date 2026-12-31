@@ -14,6 +14,12 @@ on:
         type: choice
         default: all
         options: [all, ru, tg, uz]
+      source:
+        description: Optional opaque Studio source from MCP
+        type: string
+      decision:
+        description: Exact private production plan from MCP
+        type: string
       long_lesson:
         description: Private 180–240s Uzbek and Mandarin HSK AI lesson (select hsk-ai, uz and a Monday)
         type: boolean
@@ -31,7 +37,11 @@ permissions:
   id-token: write
 jobs:
   produce:
-    if: inputs.long_lesson != true && github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
+    if: >-
+      inputs.long_lesson != true &&
+      ((!inputs.source && !inputs.decision) ||
+       (inputs.source && inputs.decision && inputs.week && inputs.lane != 'all' && inputs.language != 'all' && !inputs.verify_speech)) &&
+      github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
     concurrency:
       group: studio-private-production-${{ matrix.lane }}-${{ matrix.language }}
       cancel-in-progress: false
@@ -44,6 +54,8 @@ jobs:
         lane: ${{ fromJSON(inputs.lane == 'shop' && '["shop"]' || inputs.lane == 'professional' && '["professional"]' || inputs.lane == 'hsk-ai' && '["hsk-ai"]' || '["hsk-ai","shop","professional"]') }}
     env:
       STUDIO_LANGUAGE: ${{ matrix.language }}
+      STUDIO_SOURCE: ${{ inputs.source }}
+      STUDIO_DECISION: ${{ inputs.decision }}
     defaults:
       run:
         working-directory: hsk-tu-vous
@@ -92,7 +104,7 @@ jobs:
         run: node scripts/studio/cloud/factory.mjs "$LANE" "$WEEK" "$STUDIO_LANGUAGE"
 
   lesson-source:
-    if: inputs.long_lesson && github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
+    if: inputs.long_lesson && !inputs.source && !inputs.decision && github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
     concurrency: studio-long-source
     timeout-minutes: 18
     runs-on: ubuntu-24.04

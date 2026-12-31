@@ -2,6 +2,8 @@
 // production scheduler, auth Worker changes or implicit adapter registration.
 
 const rows = [
+  ['plan_studio_production','planning','read','control','none','scripts/studio/production-control.mjs'],
+  ['start_studio_production','production','write','runner','voice-render-policy','scripts/studio/production-control.mjs'],
   ['inspect_spoken_scene','qa','read','runner','none','scripts/ai-scene.mjs'],
   ['inspect_export','qa','read','runner','none','scripts/ai-media-audit.mjs'],
   ['check_voice_environment','voice','read','runner','none','scripts/voice-runtime.mjs'],

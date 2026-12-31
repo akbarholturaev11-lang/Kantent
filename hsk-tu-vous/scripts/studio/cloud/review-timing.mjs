@@ -73,8 +73,11 @@ export function measuredWords(
     };
   });
   check(pos === tokens.length, "unexpected speech timing");
-  checkWords(narration, words, durationMs);
-  return words;
+  // Standalone dashes occupy bytes in the decoder transcript but have no
+  // spoken cue. Consume and validate their token boundaries before filtering.
+  const spoken = words.filter((w) => norm(w.text));
+  checkWords(narration, spoken, durationMs);
+  return spoken;
 }
 // Soft context can suggest a plausible word even over a pause. Require a
 // distinct point in the ordinary decoder, plus signal in the word itself.
@@ -93,8 +96,8 @@ export function recognizeWords(
     "missing ASR transcript",
   );
   const [times, heard] = parts;
-  const expected = narration.split(" ");
-  const decoded = heard.split(" ");
+  const expected = narration.split(" ").filter(norm);
+  const decoded = heard.split(" ").filter(norm);
   const mismatch = expected.findIndex(
     (w, i) => norm(w) !== norm(decoded[i] ?? ""),
   );
@@ -119,7 +122,7 @@ export function recognizeWords(
   // A contextual completion cannot drop an extra, clearly repeated word.
   const copies = (list, word) =>
     list.filter((w, i) => i && w === word && list[i - 1] === word).length;
-  const raw = wordAnnotations.map((w) => norm(w.text));
+  const raw = wordAnnotations.map((w) => norm(w.text)).filter(Boolean);
   for (const word of new Set(raw)) {
     check(
       copies(raw, word) <= copies(expected.map(norm), word),

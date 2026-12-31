@@ -114,14 +114,22 @@ The studio SHALL support private narration beyond the 30-second decoder window a
 - **THEN** show a four-second response clock before the measured answer and reveal Hanzi and pinyin
 - **AND** reuse the unique matching recap phrase and account for the complete practice interval in all later subtitles and audio
 
-### Requirement: Reviewed human faces in professional serials
+### Requirement: Decision-driven coded production
 
-The studio SHALL apply the canonical human face privacy policy before editorial camera moves and require a separate final review of video and cover for prepublication simulation.
+The studio SHALL keep references inert and use the existing coded stage for new private productions. The canonical human face privacy rule and final video and cover verification SHALL remain in force.
 
-#### Scenario: A source or framing changes
-- **WHEN** a private serial has missing or stale source, crop or face evidence
-- **THEN** hold the render until the exact crop and masks are reviewed
-- **AND** only pass protected assets to the professional composition
+#### Scenario: The owner shares an example or asks for a plan
+- **WHEN** a reference, draft or plan is provided without a production decision
+- **THEN** do not dispatch, synthesize speech, render or publish
+
+#### Scenario: One exact production is requested
+- **WHEN** the local MCP receives an explicit private render request for a reviewed source or a weekly control
+- **THEN** check the exact source, lane, language, week and voice identity before provider work
+- **AND** reuse completed work and keep separate orders out of the weekly control slot
+
+#### Scenario: Evidence differs across accounts
+- **WHEN** one eligible route proposes an opening or pacing trial
+- **THEN** keep the shared master unchanged and isolate that variant to the exact business, language, platform and account
 
 #### Scenario: A final output changes
 - **WHEN** a video or its cover differs from the reviewed hashes

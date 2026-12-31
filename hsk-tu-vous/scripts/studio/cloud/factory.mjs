@@ -27,7 +27,10 @@ const { id, job, voiceId, profile, key } = chapter
   ? await (
       await import("./long-input.mjs")
     ).chapterInput(io, week, Number(chapter))
-  : await prepare(io, lane, week, now, language);
+  : await prepare(io, lane, week, now, language, {
+      source: process.env.STUDIO_SOURCE,
+      decision: process.env.STUDIO_DECISION,
+    });
 const { story, narration } = job;
 const asset = lane === "shop" ? await io("product") : null;
 if (lane === "shop") await reference(asset);

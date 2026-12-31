@@ -51,16 +51,10 @@ export function shotSettings(settings, shared, shot) {
   };
 }
 // The caller owns the browser and bundle even if composition selection fails.
-export async function setupStoryReview(settings, plan, publicDir) {
+async function setupStoryReview(settings, plan) {
   if (settings.composition) return;
-  if (plan.serial)
-    check(
-      publicDir && plan.direction === "professional",
-      "private editorial assets required",
-    );
   settings.serveUrl = await bundle({
     entryPoint: path.join(root, "src/studio/entry.tsx"),
-    ...(publicDir && { publicDir }),
   });
   settings.puppeteerInstance = await openBrowser("chrome", {
     browserExecutable: process.env.HSK_REMOTION_BROWSER_EXECUTABLE || null,
@@ -72,7 +66,7 @@ export async function setupStoryReview(settings, plan, publicDir) {
     inputProps: plan,
   });
 }
-export async function closeStoryReview(settings) {
+async function closeStoryReview(settings) {
   try {
     await settings.puppeteerInstance?.close({ silent: true });
   } finally {

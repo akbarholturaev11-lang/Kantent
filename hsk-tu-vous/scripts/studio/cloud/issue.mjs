@@ -43,7 +43,7 @@ export async function reference(asset) {
   return verifyProduct(await r.json(), asset);
 }
 const idea = (cause, action, effect) => ({ cause, action, effect });
-export function issue(lane, week, feedback, language = "ru") {
+export function issue(lane, week, feedback, language = "ru", route) {
   check(Object.hasOwn(locales, language), "unknown review language");
   check(lanes.includes(lane) && weekOf(week) === week, "unknown issue");
   const variant = Math.round(
@@ -51,7 +51,12 @@ export function issue(lane, week, feedback, language = "ru") {
   );
   const decisions = feedback.decisions.filter(
     (d) =>
-      d.lane === lane && d.language === language && d.platform === "instagram",
+      route?.accountId &&
+      route.platform &&
+      d.lane === lane &&
+      d.language === language &&
+      d.platform === route.platform &&
+      d.accountId === route.accountId,
   );
   const adaptation = decisions.length === 1 ? decisions[0].adaptation : null;
   const alt =
