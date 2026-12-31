@@ -33,8 +33,9 @@ export async function productTaskId(id) {
   return "shop-product-" + await digest(id);
 }
 async function fetchPage(after, fetcher) {
+  // Reject 3xx below without following it; works without fetch_redirect_error.
   const res = await fetcher(feed + "?after=" + after, {
-    redirect: "error", signal: AbortSignal.timeout(10000),
+    redirect: "manual", signal: AbortSignal.timeout(10000),
     headers: { accept: "application/json" },
   });
   if (!res.ok) throw Error("shop_publication_feed_unavailable");

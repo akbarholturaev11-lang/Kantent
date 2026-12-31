@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-040 — SHOP scheduled feed transport (2026-12-31)
+
+- Symptom: The first enabled SHOP daily poll invoked at 02:17 UTC but stored no product task or cursor. The production invocation metric reported `scriptThrewException`.
+- Cause: `shop-product-tasks.mjs` used `redirect: "error"`, unsupported by the deployed `2026-12-17` Workerd compatibility date with only `nodejs_compat`. Native fetch throws before sending the feed request. Injected-fetch unit tests bypassed that runtime validation.
+- Remedy: Use `manual`; keep the existing `!res.ok` rejection so a redirect is not followed and cannot advance storage. Do not change the Worker compatibility flags, schedule or production bindings.
+- Evidence: On main `f6679c458978a72bd88d7361f91efc562b4201ad`, the new native Workerd scheduled-event regression fails with the original mode before its local outbound trap receives a request. The patch stores the fixture task and cursor. HTTP 301, 302, 303, 307 and 308 each reach only the fixture feed and leave storage empty. All traffic is trapped locally; no provider or production write is part of these tests.
+- Prevention: Exercise the native fetch path at the deployed compatibility date, not only an injected fetcher. Preserve the fail-closed redirect and cursor checks.
+- Status: Branch/PR repair only. The focused desk/SHOP suite passes 14/14 and consistency passes. The full auth-worker suite has 74 passes, four failures and one skip: current main has two missing named-tool declarations and two 40-versus-38 inventory assertions, outside this transport change. Independent review, exact-head CI and separately authorized deployment plus the next real scheduled poll are still required; local task creation is not production acceptance.
+
 ### EXP-039 — Production on request (2026-12-31)
 
 - Symptom: A reference manuscript led to an unnecessary standalone picture edit. A single Instagram proposal could also affect the shared weekly control.
