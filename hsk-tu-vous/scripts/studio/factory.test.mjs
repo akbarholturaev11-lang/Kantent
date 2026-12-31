@@ -340,6 +340,30 @@ test("Tajik uses selected voices and no backup when quota is unavailable", async
     /OPENROUTER_API_KEY is missing/,
   );
   assert.equal(prematureClaims, 0);
+
+  // Region-unsupported HTTP 400 from Gemini Direct on a remote runner MUST trigger OpenRouter backup
+  let regionFallbackCalls = 0;
+  const regionOut = await reserveSpeech(tgExpert, "Салом", async () => {}, {
+    env: {
+      GEMINI_API_KEY: "gem-free",
+      STUDIO_TG_FREE_TIER: "confirmed-primary",
+      HSK_AI_OPENROUTER_FALLBACK_ENABLED: "true",
+      OPENROUTER_API_KEY: "or-backup",
+    },
+    send: async () =>
+      new Response(
+        JSON.stringify({
+          error: { message: "User location is not supported for the API use" },
+        }),
+        { status: 400 },
+      ),
+    synthesizeBackup: async () => {
+      regionFallbackCalls++;
+      return fakeWav;
+    },
+  });
+  assert.equal(regionFallbackCalls, 1);
+  assert.deepEqual(regionOut, fakeWav);
 });
 
 import {

@@ -86,7 +86,17 @@ export async function tajikSpeech(profile, text, key, send = fetch) {
     },
   );
   if (!response.ok) {
-    const err = Error("Tajik voice HTTP " + response.status);
+    const body =
+      response.status === 400 ? await response.text().catch(() => "") : "";
+    const regionBlocked =
+      /User location is not supported for the API use/i.test(body);
+    const err = Error(
+      "Tajik voice HTTP " +
+        response.status +
+        (regionBlocked
+          ? ": User location is not supported for the API use"
+          : ""),
+    );
     err.httpStatus = response.status;
     throw err;
   }

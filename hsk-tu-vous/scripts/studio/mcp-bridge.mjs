@@ -208,9 +208,15 @@ export function inspectStudioCapabilities(
             : "approval-pending"
           : "approval-pending",
       reason:
-        tgExpertVoice?.status === "approved"
-          ? "all-active-profiles-approved"
-          : "tg-expert-production-profile-unselected",
+        ruVoice?.status !== "approved" ||
+        tgVoice?.status !== "approved" ||
+        uzVoice?.status !== "approved"
+          ? "primary-voice-profile-pending"
+          : tgExpertVoice?.status === "approved"
+            ? "all-active-profiles-approved"
+            : tgExpertVoice?.status === "pending-owner-approval"
+              ? "tg-expert-audition-pending-owner-approval"
+              : "tg-expert-production-profile-unselected",
       byLocale: {
         ru: ruVoice?.status ?? "missing",
         tg: tgVoice?.status ?? "missing",

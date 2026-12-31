@@ -94,6 +94,10 @@ test("Task 3.4: inspectStudioCapabilities reports working, blocked, and approval
   assert.equal(live.stages.real_screen_capture.state, "working");
   assert.equal(live.stages.whisper_stt.state, "working");
   assert.equal(live.stages.voice_profiles.state, "approval-pending");
+  assert.equal(
+    live.stages.voice_profiles.reason,
+    "tg-expert-audition-pending-owner-approval",
+  );
   assert.equal(live.stages.studio_montage_and_qa.state, "working");
   assert.equal(live.stages.remote_runner_execution.state, "approval-pending");
   assert.equal(live.stages.publication_dispatch.state, "approval-pending");
