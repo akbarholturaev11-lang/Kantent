@@ -299,4 +299,26 @@ test("Task 2.1: stockout, expired promo, revoked media rights, withdrawn HSK AI 
   assert.equal(badExpert.ok, false);
   assert.ok(badExpert.errors.includes("expert-cta-forbidden"));
   assert.ok(badExpert.errors.includes("expert-missing-fact-sources"));
+
+  // 6. Live China-channel in_stock offer with available_qty: null passes; available_qty: 0 still fails closed
+  const chinaOffer = liveShopProduct();
+  chinaOffer.product.skus[0].offers[0].channel = "china";
+  chinaOffer.product.skus[0].offers[0].available_qty = null;
+  assert.equal(
+    bindShopSource({
+      productPayload: chinaOffer,
+      mediaPayload: liveShopMedia(),
+      now: NOW,
+    }).ok,
+    true,
+  );
+  chinaOffer.product.skus[0].offers[0].available_qty = 0;
+  assert.equal(
+    bindShopSource({
+      productPayload: chinaOffer,
+      mediaPayload: liveShopMedia(),
+      now: NOW,
+    }).ok,
+    false,
+  );
 });

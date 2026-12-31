@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { HUMAN_FACE_POLICY } from "./studio/face-review-policy.mjs";
 import { createHash } from "node:crypto";
 import {
  validateApprovedIntent,validateHistoricalApprovalForReadback,selectApprovedArtifact,publicationBody,assertCoverBytes,
@@ -221,7 +222,7 @@ test("expired exact schedule can reconcile only; never authorize another create"
 test("Task 3.14: live publication intent and artifact selection reject missing, stale, or partial faceReview on external moving footage",()=>{
  const coverSha="e".repeat(64),trackSha="f".repeat(64);
  const validFaceReview={
-  version:"2026-12-30",result:"blur-verified",sourceType:"external-moving-video",
+  version:HUMAN_FACE_POLICY.version,result:"faceless-skin-verified",sourceType:"external-moving-video",
   videoSha256:video,coverSha256:coverSha,frameCount:90,coveredFrames:90,trackReviewHash:trackSha,
  };
  const extFields={...fields,coverSha256:coverSha,coverBytes:12000,externalFootage:true,faceReview:validFaceReview};
@@ -241,6 +242,7 @@ test("Task 3.14: live publication intent and artifact selection reject missing, 
  assert.equal(selectApprovedArtifact(extManifest,approved).videoRel,"ru/instagram/video.mp4");
 
  assert.throws(()=>validateApprovedIntent({...extFields,faceReview:undefined},env),/human-face privacy review/);
+ assert.throws(()=>validateApprovedIntent({...extFields,faceReview:{...validFaceReview,version:"2026-12-30"}},env),/stale-face-privacy-policy-version/);
  assert.throws(()=>validateApprovedIntent({...extFields,faceReview:{...validFaceReview,coveredFrames:89}},env),/incomplete-moving-video-frame-coverage/);
  assert.throws(()=>validateApprovedIntent({...extFields,faceReview:{...validFaceReview,coverSha256:"0".repeat(64)}},env),/face-review-cover-hash-mismatch/);
  assert.throws(()=>selectApprovedArtifact({

@@ -1,12 +1,21 @@
 {
   "name": "HSK AI open-stage lessons",
   "humanFacePrivacy": {
-    "version": "2026-12-30",
+    "version": "2027-01-01",
+    "visualTreatment": "seamless-faceless-skin",
+    "maskShape": "ellipse",
+    "featherRatio": 0.14,
     "scope": "Every video in every direction and language, including custom orders, drafts, thumbnails, background people, illustrations, screens and reflections.",
-    "rule": "Blur every visible human face beyond recognition throughout its appearance, including partial faces. Prefer hands, objects or a rear view with no visible face. Hold uncertain material for review.",
-    "review": "Check each source and crop, transitions and the final render. The HSK AI animal cast keeps its expressions.",
+    "rule": "Remove every visible human facial feature (eyes, eyebrows, nose, mouth) seamlessly into a smooth, natural lit skin plane matching the hair, beard, ears, jawline, lighting and texture — zero artificial blur box, pixel mosaic, or halo bleeding onto hair or background. For newly generated illustrations or video, render humans natively faceless; for external photos or moving footage, apply a tight elliptical skin-matched smooth mask tracked frame-by-frame throughout every appearance. Prefer hands, objects or a rear view with no visible face. Hold uncertain material for review.",
+    "forbidden": [
+      "pixelated-mosaic-box",
+      "harsh-rectangular-blur",
+      "blur-halo-over-hair-or-beard",
+      "visible-eyes-nose-or-mouth"
+    ],
+    "review": "Check each source and crop, transitions and the final render so hair, beard, ears, hands and lighting remain crisp while human facial features are completely absent. The HSK AI animal cast keeps its expressions.",
     "blurGrid": [5, 9],
-    "blurSigma": 24
+    "blurSigma": 32
   },
   "lessonPresentation": {
     "styleId": "explain-actions-v1",

@@ -2,5 +2,34 @@
   "schemaVersion": 1,
   "scope": "expert",
   "locale": "tg-TJ",
-  "status": "unselected"
+  "ownerDecision": "Owner decision 2027-01-01: TG Expert uses Gemini Direct Free Tier #01 Puck (gemini-3.8-flash-tts) first and falls back to OpenRouter only when Gemini free quota is exhausted, with $0 local Whisper-DTW; audition listening approval remains mandatory.",
+  "status": "pending-owner-approval",
+  "voiceName": "Puck",
+  "provider": "gemini-api",
+  "ttsModel": "gemini-3.8-flash-tts",
+  "transport": "gemini-direct",
+  "backupTransport": "openrouter",
+  "serviceName": "Google Gemini API",
+  "transcriptionModel": "gemini-3.5-transcribe",
+  "spokenStyle": "",
+  "outputFormat": "MP3",
+  "mp3BitrateKbps": 128,
+  "sampleRateHz": 24000,
+  "channels": 1,
+  "configHash": "07a783d537d662a1383dc2cc915ebcbb7428e669da88d650b9ba7a64bd568703",
+  "profileId": "tg-expert-07a783d537d662a1383dc2cc",
+  "sampleEpisodeId": "expert-real-conversation",
+  "capabilityEvidence": {
+    "source": "https://ai.google.dev/gemini-api/docs/speech-generation + openrouter-voice.mjs (google/gemini-3.8-flash-tts backup) + scripts/tajik-whisper-align.mjs ($0 Whisper-DTW, SHOP #01 Puck 26/26 verified 2026-12-28)",
+    "finding": "Gemini 3.8 Flash TTS supports tg-TJ male voice Puck (distinct from primary TG Kore). Primary transport is gemini-direct free tier; backupTransport openrouter activates only on quota/availability failure with HSK_AI_OPENROUTER_FALLBACK_ENABLED=true. STT uses $0 local Whisper-DTW. Pending exact expert-real-conversation audition take and owner listening approval.",
+    "checkedAt": "2026-12-31T18:12:00.000Z",
+    "configHash": "07a783d537d662a1383dc2cc915ebcbb7428e669da88d650b9ba7a64bd568703"
+  },
+  "sampleAuthorization": {
+    "approvedBy": "owner",
+    "approvedAt": "2026-12-31T18:12:00.000Z",
+    "ownerWording": "Owner decision 2027-01-01: TG Expert uses Gemini Direct Free Tier #01 Puck (gemini-3.8-flash-tts) first and falls back to OpenRouter only when Gemini free quota is exhausted, with $0 local Whisper-DTW; audition listening approval remains mandatory.",
+    "configHash": "07a783d537d662a1383dc2cc915ebcbb7428e669da88d650b9ba7a64bd568703",
+    "episodeId": "expert-real-conversation"
+  }
 }

@@ -167,7 +167,8 @@ jobs:
       - name: Write, voice, align, render and verify the private review
         if: inputs.verify_speech != true && steps.inspect.outputs.complete == 'false'
         env:
-          OPENROUTER_API_KEY: ${{ matrix.language != 'tg' && secrets.OPENROUTER_API_KEY || '' }}
+          OPENROUTER_API_KEY: ${{ (matrix.language != 'tg' || matrix.lane == 'professional') && secrets.OPENROUTER_API_KEY || '' }}
+          HSK_AI_OPENROUTER_FALLBACK_ENABLED: ${{ matrix.language == 'tg' && matrix.lane == 'professional' && 'true' || '' }}
           GEMINI_API_KEY: ${{ matrix.language == 'tg' && secrets.GEMINI_API_KEY || '' }}
           STUDIO_TG_FREE_TIER: ${{ vars.STUDIO_TG_FREE_TIER }}
           WEEK: ${{ steps.inspect.outputs.week }}

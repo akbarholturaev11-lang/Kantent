@@ -15,7 +15,7 @@ export function recordExpertVoiceChoice(current,language,input) {
   const next={schemaVersion:1,scope:"expert",locale,ownerDecision:input.ownerWording};
   if(input.reference&&!input.voiceName&&!input.provider&&!input.ttsModel)return {...next,status:"reference-received",reference:input.reference};
   if(![input.voiceName,input.provider,input.ttsModel].every(nonempty))throw Error("Select exact AI voice, provider and model, or store only a reference");
-  return {...next,status:"selected-unverified",voiceName:input.voiceName,provider:input.provider,ttsModel:input.ttsModel,...(input.transport?{transport:input.transport}:{}),...(input.reference?{reference:input.reference}:{})};
+  return {...next,status:"selected-unverified",voiceName:input.voiceName,provider:input.provider,ttsModel:input.ttsModel,...(input.transport?{transport:input.transport}:{}),...(input.backupTransport?{backupTransport:input.backupTransport}:{}),...(input.reference?{reference:input.reference}:{})};
 }
 export function authorizeExpertAudition(choice,primary,language,episodeId,policy,evidence,ownerWording,now=new Date().toISOString()){
   if(policy?.voiceReviewEnabled!==true||choice.status!=="selected-unverified"||!ID.test(episodeId)||!nonempty(ownerWording)||!nonempty(evidence?.source)||!nonempty(evidence?.finding)||!Number.isFinite(Date.parse(evidence.checkedAt)))throw Error("Enable reviewed Expert voice gate and record exact capability evidence and owner authorization first");
@@ -39,8 +39,9 @@ export async function verifyExpertAudition({projectRoot,profile,episode,language
     try{
       const metadata=JSON.parse(await fs.readFile(metadataPath,"utf8"));
       assertReusableVoiceMetadata(metadata,profile);
-      const allowedSttTransport=(metadata,profile,language)=>metadata.transcriptionTransport===profile.transport||(["ru","uz"].includes(language)&&metadata.transcriptionTransport==="whisper");
-if(metadata.production!==true||metadata.episodeId!==id||metadata.platform||metadata.episodeNarrationHash!==narrationHash||metadata.apiTransport!==profile.transport||metadata.ttsTransport!==profile.transport||!allowedSttTransport(metadata,profile,language)||!["ready-for-owner-audition","imported","ready-for-import"].includes(metadata.status)||metadata.transcriptMismatchCount||metadata.transcriptionUploadDeleted===false||metadata.captionWordCount!==episode.captions.length)continue;
+      const allowedTtsTransport=(metadata,profile)=>metadata.ttsTransport===profile.transport||(profile.backupTransport==="openrouter"&&metadata.ttsTransport==="openrouter"&&Array.isArray(metadata.fallbackEvents)&&metadata.fallbackEvents.length>0);
+      const allowedSttTransport=(metadata,profile,language)=>metadata.transcriptionTransport===profile.transport||(["ru","tg","uz"].includes(language)&&metadata.transcriptionTransport==="whisper")||(profile.backupTransport==="openrouter"&&metadata.transcriptionTransport==="openrouter"&&Array.isArray(metadata.fallbackEvents)&&metadata.fallbackEvents.length>0);
+if(metadata.production!==true||metadata.episodeId!==id||metadata.platform||metadata.episodeNarrationHash!==narrationHash||metadata.apiTransport!==profile.transport||!allowedTtsTransport(metadata,profile)||!allowedSttTransport(metadata,profile,language)||!["ready-for-owner-audition","imported","ready-for-import"].includes(metadata.status)||metadata.transcriptMismatchCount||metadata.transcriptionUploadDeleted===false||metadata.captionWordCount!==episode.captions.length)continue;
       const [bytes,vtt,importedVtt]=await Promise.all([fs.readFile(audio),fs.readFile(captions),fs.readFile(path.join(review,"gemini-word-timestamps.vtt"))]);
       const audioSha256=hash(bytes),captionsSha256=hash(vtt);
       if(!bytes.length||!vtt.length||metadata.mp3Sha256!==audioSha256||episode.audioSha256!==audioSha256||hash(importedVtt)!==captionsSha256||(metadata.captionsSha256&&metadata.captionsSha256!==captionsSha256))continue;

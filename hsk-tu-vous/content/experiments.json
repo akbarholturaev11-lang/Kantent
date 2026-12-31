@@ -270,6 +270,69 @@
       "assignments": [],
       "decision": null,
       "queueNote": "Added on the owner's yes on 2026-12-21. Queued for a separate owner decision to start. Before activation, arm B needs a production path: the current renderer applies live-event motion to every format dated from visual-system.json#liveEventMotion.effectiveFromDate, and scripts/render-live-event-comparison.mjs only makes review comparisons."
+    },
+    {
+      "id": "expert-ru-ig-opening-v1",
+      "status": "active",
+      "contentType": "expert",
+      "unit": "video",
+      "variable": "hook",
+      "registeredAt": "2027-01-01",
+      "startDate": "2027-01-01",
+      "ownerAuthorization": {
+        "approvedBy": "owner",
+        "approvedAt": "2027-01-01",
+        "scope": "bounded-single-variable-7d-trial-no-auto-publish",
+        "budgetCapUsd": 0
+      },
+      "studio": {
+        "direction": "professional",
+        "language": "ru",
+        "platform": "instagram",
+        "accountId": "6a411e989d9472faae10a430",
+        "primary": "views",
+        "duration": "25-29s",
+        "budgetCapUsd": 0,
+        "idea": "05b9330ad2a7c9545cc3027f13b5c53520827b30770bae73b26b2cd6825a7f27"
+      },
+      "hypothesis": "Opening a Russian Expert Instagram reel directly inside a concrete real-life moment (B, e.g. ordering at a counter) instead of an abstract question (A) lifts 7d views without dropping secondary save/share intent on @hskai.app.",
+      "arms": [
+        {
+          "id": "A",
+          "role": "control",
+          "name": "Abstract question opening",
+          "steps": [
+            "question-hook",
+            "practical-breakdown",
+            "actionable-close"
+          ],
+          "scriptBrief": "Arm A (control). Open with a direct learner question about the speaking problem, keep the exact Expert body, no-CTA policy, RU Fish Audio voice, visual system and 25-29s duration band on RU Instagram (@hskai.app)."
+        },
+        {
+          "id": "B",
+          "role": "candidate",
+          "name": "Concrete scene-first opening",
+          "steps": [
+            "scene-moment-hook",
+            "practical-breakdown",
+            "actionable-close"
+          ],
+          "scriptBrief": "Arm B (candidate). Open inside a concrete 1-2 second real-life scene where the learner pauses mid-phrase (e.g. counter/barista), keeping the exact same Expert body, no-CTA policy, RU Fish Audio voice, visual system and duration band on RU Instagram (@hskai.app)."
+        }
+      ],
+      "constants": [
+        "RU Expert Instagram route only (@hskai.app, 6a411e989d9472faae10a430)",
+        "exact 7d provider-certified observation window",
+        "Expert no-CTA closing rule",
+        "RU Fish Audio approved voice profile",
+        "visual system and 2027-01-01 humanFacePrivacy rule",
+        "$0 additional budget cap and manual owner decision before permanent adoption"
+      ],
+      "assignment": {
+        "method": "balanced-alternation"
+      },
+      "assignments": [],
+      "decision": null
     }
   ],
   "linkedTests": [

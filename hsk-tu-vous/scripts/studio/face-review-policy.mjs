@@ -32,7 +32,9 @@ export function verifyFinalMediaFaceReview({
     errors.push("stale-face-privacy-policy-version");
   }
   if (
-    !["no-visible-human-faces", "blur-verified"].includes(faceReview.result)
+    !["no-visible-human-faces", "faceless-skin-verified", "blur-verified"].includes(
+      faceReview.result,
+    )
   ) {
     errors.push("invalid-face-review-result");
   }

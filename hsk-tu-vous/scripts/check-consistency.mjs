@@ -207,7 +207,11 @@ export function validateConsistency(root = projectRoot) {
     const registry = readJson(root, EXPERIMENTS_FILE, errors);
     const formats = readJson(root, "content/creative-formats.json", errors);
     const variety = fs.existsSync(asPath(root, "content/visual-variety.json")) ? readJson(root, "content/visual-variety.json", errors) : null;
-    if (registry) for (const error of validateExperiments(registry, { goals: formats?.contentGoals?.byContentType ?? {}, variety }))
+    const experimentGoals = {
+      ...(formats?.contentGoals?.byContentType ?? {}),
+      ...(formats?.expertPolicy?.goal ? { expert: formats.expertPolicy } : {}),
+    };
+    if (registry) for (const error of validateExperiments(registry, { goals: experimentGoals, variety }))
       errors.push(`${EXPERIMENTS_FILE}: ${error}`);
   }
   const voice = readJson(root, "content/voice-profile.json", errors);

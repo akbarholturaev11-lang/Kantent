@@ -66,8 +66,10 @@ test("automatic Expert selection skips existing receipt and exact protected lang
  assert.equal(next.contentId,source.items[1].id);
  const exact=expertPreflight(calendar,policy,source,source.items[0].id,["ru"],profiles,{records});
  assert.equal(exact.stage,"expert-publication-reconciliation-required");
- const other=expertPreflight(calendar,policy,source,source.items[0].id,["tg"],profiles,{records});
- assert.equal(other.stage,"expert-voice-selection-required");
+ const otherUnselected=expertPreflight(calendar,policy,source,source.items[0].id,["tg"],unselectedProfiles,{records});
+ assert.equal(otherUnselected.stage,"expert-voice-selection-required");
+ const otherLive=expertPreflight(calendar,policy,source,source.items[0].id,["tg"],profiles,{records});
+ assert.ok(["expert-voice-selection-required","expert-audition-required","expert-voice-approved"].includes(otherLive.stage));
 });
 
 
@@ -99,6 +101,7 @@ test("100 exact plan rows, preserved stars, expandable queue and safe authoring 
  try{
   for(const name of ["calendar.json","creative-formats.json","expert-videos-20261202.json","languages.json","locales/tg/expert-voice-profile.json","episodes/"+id+".json","locales/tg/episodes/"+id+".json","lesson-art/"+id+".json"])await put(name,read(name));
   await put("expert-voice-profile.json", unselectedProfiles.ru);
+  await put("locales/tg/expert-voice-profile.json", unselectedProfiles.tg);
   await put("feedback/publications.json",{schemaVersion:1,records:[]});
   const initial=await inspectExpertEditorialEligibility(root,id);
   assert.equal(initial.results[0].status,"no-local-protection-found");

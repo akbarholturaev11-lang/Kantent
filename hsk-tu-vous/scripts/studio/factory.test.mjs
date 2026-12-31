@@ -172,7 +172,7 @@ test("separate opening and pacing trials affect only the requested part of each 
 });
 
 import { localTopics } from "./cloud/local-story.mjs";
-import { voiceFor, tajikSpeech } from "./cloud/local-voice.mjs";
+import { voiceFor, tajikSpeech, reserveSpeech } from "./cloud/local-voice.mjs";
 test("nine independent routes preserve RU receipts and keep local copy and direction distinct", () => {
   const ids = new Set();
   for (const lane of lanes) {
@@ -256,6 +256,68 @@ test("Tajik uses selected voices and no backup when quota is unavailable", async
     /429/,
   );
   assert.equal(calls, 1);
+
+  // Owner 2027-01-01: TG Professional tries Gemini Direct Free Tier first,
+  // and falls back to OpenRouter ONLY when Gemini Direct hits free quota (429)
+  // and backup is explicitly enabled; never falls back on 401 or when disabled.
+  const tgExpert = voiceFor("professional", "tg");
+  assert.equal(tgExpert.backupTransport, "openrouter");
+  assert.equal(voiceFor("shop", "tg").backupTransport, undefined);
+  const fakeWav = Buffer.concat([
+    Buffer.from("RIFF"),
+    Buffer.alloc(4),
+    Buffer.from("WAVE"),
+    Buffer.alloc(40),
+  ]);
+  let directCalls = 0,
+    backupCalls = 0;
+  const fallbackWav = await reserveSpeech(
+    tgExpert,
+    "Салом",
+    async () => {},
+    {
+      env: {
+        GEMINI_API_KEY: "gem-free",
+        STUDIO_TG_FREE_TIER: "confirmed-primary",
+        HSK_AI_OPENROUTER_FALLBACK_ENABLED: "true",
+        OPENROUTER_API_KEY: "or-backup",
+      },
+      send: async () => {
+        directCalls++;
+        return new Response("", { status: 429 });
+      },
+      synthesizeBackup: async (args) => {
+        backupCalls++;
+        assert.equal(args.apiKey, "or-backup");
+        assert.equal(args.model, "gemini-3.8-flash-tts");
+        assert.equal(args.voice, "Puck");
+        return fakeWav;
+      },
+    },
+  );
+  assert.equal(directCalls, 1);
+  assert.equal(backupCalls, 1);
+  assert.deepEqual(fallbackWav, fakeWav);
+
+  // On 401 (auth error, not quota/availability), OpenRouter backup MUST NOT run.
+  let authBackupCalls = 0;
+  await assert.rejects(
+    reserveSpeech(tgExpert, "Салом", async () => {}, {
+      env: {
+        GEMINI_API_KEY: "gem-free",
+        STUDIO_TG_FREE_TIER: "confirmed-primary",
+        HSK_AI_OPENROUTER_FALLBACK_ENABLED: "true",
+        OPENROUTER_API_KEY: "or-backup",
+      },
+      send: async () => new Response("", { status: 401 }),
+      synthesizeBackup: async () => {
+        authBackupCalls++;
+        return fakeWav;
+      },
+    }),
+    /401/,
+  );
+  assert.equal(authBackupCalls, 0);
 });
 
 import {

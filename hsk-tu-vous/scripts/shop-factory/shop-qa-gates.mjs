@@ -140,7 +140,9 @@ export function validateProductEligibility(
         Date.parse(o.observed_at) <= now &&
         Date.parse(o.expires_at) > now &&
         o.fresh === true &&
-        ((o.availability_state === "in_stock" && o.available_qty > 0) ||
+        ((o.availability_state === "in_stock" &&
+          (o.available_qty > 0 ||
+            (o.available_qty === null && o.channel === "china"))) ||
           (o.availability_state === "preorder" &&
             o.preorder_verified === true)) &&
         Number.isInteger(o.price_tjs_minor) &&

@@ -4,6 +4,10 @@ import {
   synthesizeOpenRouterWav,
   requireOpenRouterKey,
 } from "../../openrouter-voice.mjs";
+import {
+  openRouterBackupKey,
+  withOpenRouterBackup,
+} from "../../voice-transport-backup.mjs";
 import { readOpenRouterFreeVoiceRoute } from "../../../cloud/private-executor/openrouter-live-free-route.mjs";
 import { locales, lanes } from "./keys.mjs";
 
@@ -26,6 +30,15 @@ export function voiceFor(lane, language) {
         shop.provider === base.provider,
       "review Puck selection",
     );
+    const expertProfile =
+      lane === "professional"
+        ? read(dir + "expert-voice-profile.json")
+        : null;
+    const backupTransport =
+      lane === "professional" &&
+      expertProfile?.backupTransport === "openrouter"
+        ? "openrouter"
+        : undefined;
     return {
       profileId: "tg-" + lane + "-puck-review-v1",
       status: shop.status,
@@ -34,6 +47,9 @@ export function voiceFor(lane, language) {
       ttsModel: shop.ttsModel,
       provider: shop.provider,
       mp3BitrateKbps: base.mp3BitrateKbps,
+      sampleRateHz: base.sampleRateHz,
+      channels: base.channels,
+      ...(backupTransport ? { backupTransport } : {}),
       scope: "private-review",
     };
   }
@@ -69,7 +85,11 @@ export async function tajikSpeech(profile, text, key, send = fetch) {
       }),
     },
   );
-  check(response.ok, "Tajik voice HTTP " + response.status);
+  if (!response.ok) {
+    const err = Error("Tajik voice HTTP " + response.status);
+    err.httpStatus = response.status;
+    throw err;
+  }
   const data = await response.json();
   const blocks = (data.steps ?? [])
     .filter((s) => s.type === "model_output")
@@ -88,20 +108,48 @@ export async function tajikSpeech(profile, text, key, send = fetch) {
   return bytes;
 }
 
-export async function reserveSpeech(profile, narration, claim) {
+export async function reserveSpeech(
+  profile,
+  narration,
+  claim,
+  {
+    env = process.env,
+    send = fetch,
+    synthesizeBackup = synthesizeOpenRouterWav,
+  } = {},
+) {
   const text = canonicalSpokenTtsText(
     narration,
     profile.locale,
     profile.locale !== "tg-TJ",
   );
   if (profile.locale === "tg-TJ") {
-    const key = process.env.GEMINI_API_KEY;
+    const key = env.GEMINI_API_KEY;
     check(
-      key && process.env.STUDIO_TG_FREE_TIER === "confirmed-primary",
+      key && env.STUDIO_TG_FREE_TIER === "confirmed-primary",
       "Free Tier primary required",
     );
     await claim("owner-confirmed-primary-free-tier");
-    return tajikSpeech(profile, text, key);
+    const backupKey =
+      profile.backupTransport === "openrouter"
+        ? openRouterBackupKey(env, "gemini-direct")
+        : null;
+    return withOpenRouterBackup({
+      stage: "tts",
+      enabled: Boolean(backupKey),
+      primary: () => tajikSpeech(profile, text, key, send),
+      backup: () =>
+        synthesizeBackup({
+          apiKey: backupKey,
+          model: profile.ttsModel,
+          voice: profile.voiceName,
+          text,
+          style: profile.spokenStyle ?? "",
+          channels: profile.channels ?? 1,
+          sampleRateHz: profile.sampleRateHz ?? 24000,
+          maxAttempts: 1,
+        }),
+    });
   }
   const apiKey = requireOpenRouterKey();
   const proof = await readOpenRouterFreeVoiceRoute({

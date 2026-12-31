@@ -46,13 +46,15 @@ function reviewed(faces, changes = {}) {
   return { ...shot, reviewHash: faceReviewKey(shot) };
 }
 test("every visible human face is subject to one visual policy in art generation and QA", () => {
-  const { rule, blurGrid, blurSigma } = read(
+  const { rule, visualTreatment, maskShape, blurGrid, blurSigma } = read(
     "content/visual-system.json",
   ).humanFacePrivacy;
   assert.ok(HUMAN_FACE_RULE.includes(rule));
   assert.ok(VISUAL_CHECKS.some((c) => c.includes(rule)));
+  assert.equal(visualTreatment, "seamless-faceless-skin");
+  assert.equal(maskShape, "ellipse");
   assert.deepEqual(blurGrid, [5, 9]);
-  assert.ok(blurSigma >= 24);
+  assert.ok(blurSigma >= 32);
 });
 test("missing, ambiguous, out-of-range or stale face declarations hold the shot", () => {
   const approved = reviewed("none-visible", { reviewedNoFace: true });
@@ -111,8 +113,10 @@ test("two masks remove high frequency detail from pixels before camera moves and
       ...Array.from(p.subarray(10), (v, i) => Math.abs(v - p[i])),
     );
   }
-  assert.ok(contrast(70, 150) < 10);
-  assert.ok(contrast(300, 650) < 10);
+  assert.ok(contrast(100, 240) < 10);
+  assert.ok(contrast(330, 670) < 10);
+  // Bounding-box corner outside the ellipse stays sharp (proves elliptical mask, not boxy rectangle)
+  assert.ok(contrast(54, 98) > 150);
   assert.ok(contrast(200, 900) > 180);
 });
 
@@ -253,7 +257,7 @@ test("Task 3.14: moving external video tracks and blurs moving faces across ever
   const coverSha = "c".repeat(64);
   const goodReview = {
     version: rendered.policyVersion,
-    result: "blur-verified",
+    result: "faceless-skin-verified",
     sourceType: "external-moving-video",
     videoSha256: rendered.outputSha256,
     coverSha256: coverSha,

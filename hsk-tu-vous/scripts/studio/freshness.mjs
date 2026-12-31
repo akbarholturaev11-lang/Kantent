@@ -239,7 +239,13 @@ export function bindShopSource({
       errors.push("offer-observed-in-future");
     if (!Number.isFinite(expiresMs) || expiresMs <= now)
       errors.push("offer-expired");
-    if (offer.availability_state === "in_stock" && !(offer.available_qty > 0)) {
+    if (
+      offer.availability_state === "in_stock" &&
+      !(
+        offer.available_qty > 0 ||
+        (offer.available_qty === null && offer.channel === "china")
+      )
+    ) {
       errors.push("offer-out-of-stock");
     }
   }

@@ -10,11 +10,19 @@ import {
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
-const goals = read("content/creative-formats.json").contentGoals.byContentType;
+const creativeFormats = read("content/creative-formats.json");
+const goals = {
+  ...creativeFormats.contentGoals.byContentType,
+  ...(creativeFormats.expertPolicy?.goal ? { expert: creativeFormats.expertPolicy } : {}),
+};
 const thresholds = read("content/hook-lab.json").policy;
 const canonical = readExperiments(ROOT);
-const registry=structuredClone(canonical);
-Object.assign(registry.experiments[0],{status:'active',decision:null});delete registry.experiments[0].supersededFrom;
+const registry = structuredClone(canonical);
+for (const e of registry.experiments) {
+  if (e.status === "active") e.status = "queued";
+}
+Object.assign(registry.experiments[0], { status: "active", decision: null });
+delete registry.experiments[0].supersededFrom;
 const lesson = (id, date) => ({ id, date, contentType: "lesson" });
 
 test("the canonical registry is valid: one active test, goals from contentGoals, the visual test paused", () => {
@@ -148,4 +156,5 @@ test('canonical cutover archives the lesson A/B without erasing old assignments'
  assert.equal(activeExperimentFor(canonical,'lesson','2026-11-27').id,'lesson-opening-v1');
  assert.equal(activeExperimentFor(canonical,'lesson','2026-11-30'),null);
  assert.equal(canonical.experiments[1].status,'queued');
+ assert.equal(activeExperimentFor(canonical,'expert','2027-01-01')?.id,'expert-ru-ig-opening-v1');
 });

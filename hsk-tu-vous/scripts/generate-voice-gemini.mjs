@@ -152,9 +152,19 @@ async function loadVoiceEnvironment(profile) {
     credentialState = { slots, index: 0 };
     apiKey = slots[0].secret;
   }
-  // Owner-enabled Gemini Direct -> OpenRouter backup (PR #56). Never a
+  // Owner-enabled Gemini Direct -> OpenRouter backup (PR #56, extended 2027-01-01 to
+  // Gemini API Expert profiles with explicit backupTransport: "openrouter"). Never a
   // Google key rotation on quota; only a separate, explicitly enabled transport.
-  const backupKey = (profile.scope === "expert" || profile.provider === "openrouter-fish-audio") ? null : openRouterBackupKey(process.env, apiProvider);
+  const allowExpertOpenRouterBackup =
+    profile.scope === "expert" &&
+    profile.provider === "gemini-api" &&
+    apiProvider === "gemini-direct" &&
+    profile.backupTransport === "openrouter";
+  const backupKey =
+    profile.provider === "openrouter-fish-audio" ||
+    (profile.scope === "expert" && !allowExpertOpenRouterBackup)
+      ? null
+      : openRouterBackupKey(process.env, apiProvider);
   return {
     provider: profile.provider,
     apiProvider, apiKey, credentialState,

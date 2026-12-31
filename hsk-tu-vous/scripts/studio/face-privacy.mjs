@@ -27,25 +27,21 @@ function assertBox(box) {
   return box;
 }
 
-function boxAlphaExpr([l, t, r, b]) {
-  // Full removal of fine detail in the box, feather only OUTSIDE it.
-  return (
-    "max(0,1-max(max(" +
-    l +
-    "*W-X,X-" +
-    r +
-    "*W),max(" +
-    t +
-    "*H-Y,Y-" +
-    b +
-    "*H))/38)"
-  );
+function ellipseAlphaExpr([l, t, r, b]) {
+  // Seamless elliptical face-contour mask: full smooth skin-plane blend inside
+  // the inner 88% oval with tight feather so hair, beard, ears and background stay crisp.
+  const cx = (l + r) / 2;
+  const cy = (t + b) / 2;
+  const rx = Math.max(0.005, (r - l) / 2);
+  const ry = Math.max(0.005, (b - t) / 2);
+  const dist = `hypot((X-${cx}*W)/(${rx}*W),(Y-${cy}*H)/(${ry}*H))`;
+  return `clip(1-(${dist}-0.88)/0.22,0,1)`;
 }
 
-function movingBoxAlphaExpr(box, startFrame, endFrame) {
+function movingEllipseAlphaExpr(box, startFrame, endFrame) {
   // FFmpeg vf_blend exposes 1-based N (1..frameCount); convert to 0-based frame index (N-1).
   if (Array.isArray(box)) {
-    const expr = boxAlphaExpr(assertBox(box));
+    const expr = ellipseAlphaExpr(assertBox(box));
     return `if(between(N-1,${startFrame},${endFrame}),${expr},0)`;
   }
   check(
@@ -59,14 +55,12 @@ function movingBoxAlphaExpr(box, startFrame, endFrame) {
     a === b
       ? String(a)
       : `(${a}+(${b - a})*(((N-1)-${startFrame})/${span}))`;
-  const l = lerp(s[0], e[0]);
-  const t = lerp(s[1], e[1]);
-  const r = lerp(s[2], e[2]);
-  const b = lerp(s[3], e[3]);
-  return (
-    `if(between(N-1,${startFrame},${endFrame}),` +
-    `max(0,1-max(max(${l}*W-X,X-${r}*W),max(${t}*H-Y,Y-${b}*H))/38),0)`
-  );
+  const cx = lerp((s[0] + s[2]) / 2, (e[0] + e[2]) / 2);
+  const cy = lerp((s[1] + s[3]) / 2, (e[1] + e[3]) / 2);
+  const rx = lerp(Math.max(0.005, (s[2] - s[0]) / 2), Math.max(0.005, (e[2] - e[0]) / 2));
+  const ry = lerp(Math.max(0.005, (s[3] - s[1]) / 2), Math.max(0.005, (e[3] - e[1]) / 2));
+  const dist = `hypot((X-${cx}*W)/(${rx}*W),(Y-${cy}*H)/(${ry}*H))`;
+  return `if(between(N-1,${startFrame},${endFrame}),clip(1-(${dist}-0.88)/0.22,0,1),0)`;
 }
 
 export function privacyFilter(source, shot) {
@@ -100,37 +94,13 @@ export function privacyFilter(source, shot) {
     !shot.reviewedNoFace && Array.isArray(faces) && faces.length > 0,
     "human faces require masks",
   );
-  const masks = faces.map((box) => {
-    check(
-      Array.isArray(box) &&
-        box.length === 4 &&
-        box.every((v) => Number.isFinite(v) && v >= 0 && v <= 1) &&
-        box[2] > box[0] &&
-        box[3] > box[1],
-      "invalid face mask",
-    );
-    const [l, t, r, b] = box;
-    // Full removal of fine detail in the box, feather only OUTSIDE it.
-    return (
-      "max(0,1-max(max(" +
-      l +
-      "*W-X,X-" +
-      r +
-      "*W),max(" +
-      t +
-      "*H-Y,Y-" +
-      b +
-      "*H))/38)"
-    );
-  });
+  const masks = faces.map((box) => ellipseAlphaExpr(assertBox(box)));
   const alpha = masks.reduce((a, b) => "max(" + a + "," + b + ")");
   return (
     base +
-    ",split[original][low];[low]scale=" +
-    policy.blurGrid.join(":") +
-    ":flags=area,scale=540:960:flags=bicubic,gblur=sigma=" +
+    ",split[original][smooth];[smooth]gblur=sigma=" +
     policy.blurSigma +
-    "[blur];[original][blur]blend=all_expr='A+(B-A)*min(1," +
+    ":steps=3[skin];[original][skin]blend=all_expr='A+(B-A)*min(1," +
     alpha +
     ")'"
   );
@@ -253,7 +223,7 @@ export function validateVideoFaceTrack(meta, track) {
       "human faces require tracked masks on every appearance",
     );
     for (const box of span.faces) {
-      expressions.push(movingBoxAlphaExpr(box, span.startFrame, span.endFrame));
+      expressions.push(movingEllipseAlphaExpr(box, span.startFrame, span.endFrame));
     }
     for (let f = span.startFrame; f <= span.endFrame; f++) covered[f] = 1;
   }
@@ -274,11 +244,9 @@ export function videoPrivacyFilter(meta, track) {
   const alpha = checked.expressions.reduce((a, b) => "max(" + a + "," + b + ")");
   return (
     base +
-    ",split[original][low];[low]scale=" +
-    policy.blurGrid.join(":") +
-    ":flags=area,scale=540:960:flags=bicubic,gblur=sigma=" +
+    ",split[original][smooth];[smooth]gblur=sigma=" +
     policy.blurSigma +
-    "[blur];[original][blur]blend=all_expr='A+(B-A)*min(1," +
+    ":steps=3[skin];[original][skin]blend=all_expr='A+(B-A)*min(1," +
     alpha +
     ")',format=yuv420p"
   );

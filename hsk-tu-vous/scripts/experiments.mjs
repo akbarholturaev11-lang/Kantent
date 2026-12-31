@@ -40,9 +40,14 @@ export function writeExperiments(registry, root = ROOT) {
   fs.writeFileSync(path.join(root, EXPERIMENTS_FILE), JSON.stringify(registry, null, 2) + "\n");
 }
 function readContext(root) {
+  const creativeFormats = readJson(path.join(root, "content", "creative-formats.json"));
+  const goals = {
+    ...(creativeFormats.contentGoals?.byContentType ?? {}),
+    ...(creativeFormats.expertPolicy?.goal ? { expert: creativeFormats.expertPolicy } : {}),
+  };
   return {
     calendar: readJson(path.join(root, "content", "calendar.json")),
-    goals: readJson(path.join(root, "content", "creative-formats.json")).contentGoals?.byContentType ?? {},
+    goals,
     thresholds: readJson(path.join(root, "content", "hook-lab.json")).policy,
     variety: fs.existsSync(path.join(root, "content", "visual-variety.json")) ? readJson(path.join(root, "content", "visual-variety.json")) : null,
   };

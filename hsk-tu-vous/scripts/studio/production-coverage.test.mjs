@@ -128,7 +128,9 @@ test("production inspection covers the five route families, separate Expert dest
       (r) =>
         r.type === "expert" &&
         r.language === "tg" &&
-        r.open.includes("voice-unselected"),
+        r.open.some(
+          (o) => o === "voice-unselected" || o === "voice-pending-owner-approval",
+        ),
     ),
   );
   assert.ok(

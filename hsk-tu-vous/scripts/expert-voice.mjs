@@ -6,8 +6,8 @@ const SHA=/^[a-f0-9]{64}$/;
 export const EXPERT_FISH_AUDIO_PROVIDER="openrouter-fish-audio";
 export const expertVoiceProfilePath=settings=>settings.voiceProfilePath.replace(/voice-profile\.json$/,"expert-voice-profile.json");
 export function expertVoiceConfigHash(profile) {
-  const {locale,provider,ttsModel,transcriptionModel,voiceName,spokenStyle,outputFormat,mp3BitrateKbps,sampleRateHz,channels,transport}=profile;
-  return createHash("sha256").update(JSON.stringify({locale,provider,ttsModel,transcriptionModel,voiceName,spokenStyle,outputFormat,mp3BitrateKbps,sampleRateHz,channels,transport})).digest("hex");
+  const {locale,provider,ttsModel,transcriptionModel,voiceName,spokenStyle,outputFormat,mp3BitrateKbps,sampleRateHz,channels,transport,backupTransport}=profile;
+  return createHash("sha256").update(JSON.stringify({locale,provider,ttsModel,transcriptionModel,voiceName,spokenStyle,outputFormat,mp3BitrateKbps,sampleRateHz,channels,transport,...(backupTransport?{backupTransport}:{})})).digest("hex");
 }
 /** Use the existing locale's proven audio/STT contract, or the verified
  * OpenRouter Free Fish Audio adapter for Russian Expert. */
@@ -26,11 +26,16 @@ export function resolveExpertCandidate(choice, primary, language) {
   const transport=choice.transport??"openrouter";
   if(isFish&&transport!=="openrouter")throw Error("Fish Audio Expert requires openrouter transport");
   if(!["openrouter","gemini-direct"].includes(transport))throw Error("Unsupported Expert transport");
+  const backupTransport=choice.backupTransport;
+  if(backupTransport!==undefined){
+    if(isFish||transport!=="gemini-direct"||backupTransport!=="openrouter")throw Error("Expert backupTransport is supported only as gemini-direct -> openrouter on Gemini API");
+    openRouterModel(choice.ttsModel);
+  }
   const spokenStyle=choice.spokenStyle??"";
   if(typeof spokenStyle!=="string"||spokenStyle.trim())throw Error("Expert spoken style is not verified for this adapter; choose the voice without unsupported instructions");
   const usesLocalWhisper=language==="uz"&&primary.transcriptionModel==="whisper-large-v3-turbo";
   if(transport==="openrouter"){openRouterModel(choice.ttsModel);if(!usesLocalWhisper)openRouterModel(primary.transcriptionModel);}
-  const runtime={schemaVersion:1,scope:"expert",locale,status:choice.status,provider:isFish?EXPERT_FISH_AUDIO_PROVIDER:primary.provider,serviceName:isFish?"OpenRouter Free (Fish Audio)":primary.serviceName,ttsModel:choice.ttsModel,transcriptionModel:primary.transcriptionModel,voiceName:choice.voiceName,spokenStyle,outputFormat:primary.outputFormat,mp3BitrateKbps:primary.mp3BitrateKbps,sampleRateHz:primary.sampleRateHz,channels:primary.channels,transport,ownerDecision:choice.ownerDecision};
+  const runtime={schemaVersion:1,scope:"expert",locale,status:choice.status,provider:isFish?EXPERT_FISH_AUDIO_PROVIDER:primary.provider,serviceName:isFish?"OpenRouter Free (Fish Audio)":primary.serviceName,ttsModel:choice.ttsModel,transcriptionModel:primary.transcriptionModel,voiceName:choice.voiceName,spokenStyle,outputFormat:primary.outputFormat,mp3BitrateKbps:primary.mp3BitrateKbps,sampleRateHz:primary.sampleRateHz,channels:primary.channels,transport,...(backupTransport?{backupTransport}:{}),ownerDecision:choice.ownerDecision};
   const configHash=expertVoiceConfigHash(runtime);
   return {...runtime,configHash,profileId:language+"-expert-"+configHash.slice(0,24)};
 }

@@ -315,21 +315,22 @@ export function inspectExpertWeeklyReadiness({ root, calendar, autopilot, confir
       reviewStage: ruStatus?.stage ?? null,
     },
     tg: {
-      active: tgVoiceStatus !== "unselected",
+      active: tgVoiceStatus === "approved",
       voiceStatus: tgVoiceStatus,
-      paused: tgVoiceStatus === "unselected",
+      paused: tgVoiceStatus !== "approved",
     },
     uz: {
-      active: uzVoiceStatus !== "unselected",
+      active: uzVoiceStatus === "approved",
       voiceStatus: uzVoiceStatus,
-      paused: uzVoiceStatus === "unselected",
+      paused: uzVoiceStatus !== "approved",
     },
   };
 }
 
 /**
- * Filter languages for today's Expert run: paused locales (`status: "unselected"`)
- * are reported separately instead of blocking active locales like RU Fish Audio.
+ * Filter languages for today's Expert run: unapproved locales (including
+ * `unselected` and `pending-owner-approval` auditions) stay paused and are
+ * reported separately instead of blocking approved locales like RU/UZ.
  */
 export function splitExpertLanguages(root, languages) {
   const active = [];
@@ -340,11 +341,11 @@ export function splitExpertLanguages(root, languages) {
       : path.join(root, "content", "locales", lang, "expert-voice-profile.json");
     const profile = tryReadJsonSync(profilePath);
     const status = profile?.status ?? "unselected";
-    if (status === "unselected") {
+    if (status !== "approved") {
       paused.push({
         language: lang,
         status,
-        reason: `Paused pending owner ${lang.toUpperCase()} Expert voice selection (${path.relative(root, profilePath)}).`,
+        reason: `Paused pending owner ${lang.toUpperCase()} Expert voice approval (${status}; ${path.relative(root, profilePath)}).`,
       });
     } else {
       active.push(lang);
