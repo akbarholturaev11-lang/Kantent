@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-047 — Match the Linux MCP probe to the lifecycle registry (2026-12-31)
+
+- Symptom: GitHub runner image build 52991205345 stopped during the stdio MCP probe. The Mac sound fixture separately failed the exclusive file check.
+- Cause: The smoke test still expected 38 names after four Studio tools were registered. macOS exposes the temporary folder via a symlink.
+- Remedy: Compare the full live tool list against canonicalMcpNames. Resolve the fixture parent before creating test directories. Production path validation stays unchanged.
+- Evidence: Local MCP listed 42 tools with zero mutations. 95 executor, integration and image tests passed with both FFmpeg smoke options enabled. The Worker passed 81 tests with the offline HyperFrames test skipped. Both Python suites passed 10 tests total.
+- Prevention: Keep the independent registry and real server comparison in the Linux build. Never maintain a second name list in the image.
+- Status: Check the exact main image workflow and private package evidence separately.
+
 ### EXP-046 — Enforce the studio rollout before voice (2026-12-31)
 
 - Symptom: The 8 January TG lesson lacked its required stage story.

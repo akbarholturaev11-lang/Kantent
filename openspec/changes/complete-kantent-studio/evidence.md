@@ -130,3 +130,19 @@ Qo‘shilgan texnik modullar:
   - `feat/shop-video-factory-20261228` da `whisper-stt.mjs` (`ru-RU`, `tg-TJ`, `uz-UZ` barchasi lokal `whisper`, `HSK_AI_TG_STT_PROVIDER=gemini` zaxira), `generate-voice-gemini.mjs`, `weekly-autopilot.mjs`, `AI_RULES.md`, `AGENTS.md`, `WORKFLOW.md`, `weekly-autopilot.json` yangilandi (`npm run lint`, `check:consistency`, `86/86` test yashil).
 - **5.2 (SHOP pilot + xavfsiz media tozalash):** ErichKrause (`prd_Z0VM7T8nvJS7GmyEc8qPBg`, rev 3) uchun narxsiz (evergreen) 9/10 pilot video (`review/shop/shop-erichkrause-large-r3-p12/`: `F01/F07/F13/F19/F20` RU + `F01/F07` TJ `#01 Puck` `35/35` va `26/27` `$0` align + `F13/F20` TJ kinetik) render qilindi, audio va kadrlar tekshirildi (0 post nashr qilindi). `F19-tg` Gemini Free Tier kunlik `10/10` limiti (HTTP 429, kalit almashtirilmadi) tufayli egasi `$5` limitli Paid Tier yoqqach yoki resetdan so‘ng chiqariladi. `scripts/purge-published-media.mjs` + `purge_published_media` MCP dry-run (`checked=256`, `purged=2`, `12.84 MB`, 115 tasdiqlanmagan paket himoyada) o‘tdi.
 - **5.3 (sof infra ko‘chirildi — ssenariylarsiz):** `feat/kantent-studio-infra-20261229` ga faqat infra/qoida fayllari (`tajik-whisper-align.mjs`, `whisper-stt.mjs`, `generate-voice-gemini.mjs`, `weekly-autopilot.mjs`, `purge-published-media.mjs`, `voice-whisper-runtime-proof.mjs`, `current-voice-provider-worker.mjs` `'tg-TJ'` ruxsati, `AI_RULES.md`/`AGENTS.md`/`WORKFLOW.md`/`weekly-autopilot.json`) `0014_shop_video_packs.sql` va birorta ssenariy/ijodiy faylga tegmasdan qo‘shildi. Tekshiruv: `openspec validate --all --strict` (`3/3` PASS), `npm run lint` (`0` xato), `check:consistency` PASS, Node/Studio/SHOP (`43/43`), `private-executor`+`integrations` (`84/86`, `0` fail, `2` Linux-skip), `cloud/auth-worker` Workerd (`56/57`, `0` fail, `1` Linux-skip), `voice-runtime.mjs` → `ru-RU/tg-TJ/uz-UZ: whisper` (`apiCalls: 0`). Qolgan ochiq qism: `scripts/studio/source.mjs#shopTake` (`#01 Puck` ijodiy ulash) va `F19-tg` Paid Tier (`$5` limit) + egasining pilot tasdig‘i.
+
+## 2026-12-31 · 3.2 server tekshiruvi
+
+- Cloudflare MCP orqali `kantent-cloud`, `kantent-cloud-jobs` (D1) va
+  `kantent-cloud-artifacts` (R2) ro‘yxati o‘qildi. Worker `8641271b` 100%.
+  Kantent Cloud holati GitHub Actions va natijani qayta tekshirish yoqilganini,
+  nashr o‘chiqligini ko‘rsatdi. Bu amaldagi resurslar ro‘yxati, yangi deploy emas.
+- Railway MCP `kantent-private-runner` uyquda, kredit 0, qattiq sarf limiti yo‘q.
+  Pulli start yuborilmadi.
+- [Linux sinovi](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52991205345)
+  ro‘yxatdagi 4 ta yangi Studio vositasida to‘xtadi. Ikkinchi qo‘lda yozilgan
+  ro‘yxat o‘rniga serverni 42 ta kanonik vosita bilan aniq solishtiramiz.
+  Mahalliy tekshiruv 0 API va 0 yozuv bilan o‘tdi. Mac vaqtinchalik yo‘li
+  testda haqiqiy manzilga keltirildi. Ijrochi, integratsiya va tasvir uchun
+  95 test, Python uchun 10 test o‘tdi. Worker 81 ta o‘tdi, 1 HyperFrames
+  tekshiruvi o‘tkazib yuborildi.

@@ -7,18 +7,9 @@ import {fileURLToPath} from "node:url";
 import readline from "node:readline";
 import os from "node:os";
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const EXPECTED=[
-"inspect_spoken_scene","inspect_export","check_voice_environment","ai_control",
-"recommend_skills","get_weekly_content_plan","get_content_experiments","get_promo_plan",
-"preview_semantic_shots","list_planned_dates","get_voice_profile","approve_voice_profile",
-"approve_voice_model_for_sample","record_expert_voice_choice","authorize_expert_voice_sample",
-"get_expert_voice_sample","approve_expert_voice_sample","get_production_plan","update_production_plan",
-"generate_voice","import_voice_artifacts","render_video_package","prepare_expert_video",
-"prepare_video_for_date","prepare_today_video","get_video_status","get_platform_cta_status",
-"get_cta_learning_status","record_cta_correction","register_cta_experiment","record_cta_analytics",
-"promote_cta_pattern","get_hook_learning_status","record_hook_correction","record_hook_analytics",
-"approve_expert_video_package","approve_video_package","record_zernio_publication",
-].sort();
+// Compare the genuine stdio server with the independent lifecycle contract.
+import {canonicalMcpNames} from "../../scripts/cloud-lifecycle-registry.mjs";
+const EXPECTED=[...canonicalMcpNames].sort();
 const home=await fs.mkdtemp(path.join(os.tmpdir(),"kantent-canonical-smoke-"));
 const env={
  PATH:process.env.PATH??"/usr/local/bin:/usr/bin:/bin",HOME:home,TMPDIR:home,

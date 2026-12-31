@@ -84,7 +84,7 @@ test("actual PCM correlation and CTA join; technical PASS never claims visual ap
 // the same tools installed locally for the opt-in synthetic fixtures only.
 const fixtureTool=binary=>process.platform==="darwin"?path.basename(binary):binary;
 test("real FFmpeg small synthetic engineering signal yields complete comparison logs (no provider or protected media)",{skip:process.env.KANTENT_REFERENCE_FFMPEG_SMOKE!=="1"},async()=>{
-  const dir=await fs.mkdtemp(path.join(os.tmpdir(),"kantent-qa-synthetic-"));
+  const dir=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),"kantent-qa-synthetic-"));
   const run=args=>execFileSync(fixtureTool("/usr/bin/ffmpeg"),args,{cwd:dir,encoding:"utf8",maxBuffer:2*1024*1024});
   try{
     // Low-resolution 878-frame synthetic test pattern + isolated pure test tone.
@@ -101,7 +101,7 @@ test("real FFmpeg small synthetic engineering signal yields complete comparison 
   }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
 test("full technical QA real 878-frame 1080x1920 synthetic clip, exact audio and PTS, visual remains HOLD",{skip:process.env.KANTENT_REFERENCE_FFMPEG_FULL_SMOKE!=="1"},async()=>{
-  const dir=await fs.mkdtemp(path.join(os.tmpdir(),"kantent-qa-full-synthetic-"));
+  const dir=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),"kantent-qa-full-synthetic-"));
   const {spawnSync}=await import("node:child_process");
   const run=async(binary,args,{cwd,maxBytes})=>{
     const r=spawnSync(fixtureTool(binary),args,{cwd,maxBuffer:maxBytes,stdio:["ignore","pipe","pipe"]});
@@ -120,7 +120,7 @@ test("full technical QA real 878-frame 1080x1920 synthetic clip, exact audio and
 });
 
 test("historical sound manifest matches every approved live effect and its actual bytes",async t=>{
-  const root=await fs.mkdtemp(path.join(os.tmpdir(),"reference-effects-"));
+  const root=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),"reference-effects-"));
   t.after(()=>fs.rm(root,{recursive:true,force:true}));
   const dir=path.join(root,"public/sfx/live");
   await fs.mkdir(dir,{recursive:true});
