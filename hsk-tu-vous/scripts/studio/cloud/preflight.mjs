@@ -1,6 +1,7 @@
 // The inexpensive scheduled poll can skip a complete review without compiling
 // an aligner or presenting the provider credential to the runner step.
 import fs from "node:fs";
+import { verifyMaster } from "./receipt.mjs";
 import { prepare } from "./production-input.mjs";
 import { check, sha } from "../base.mjs";
 import { lanes, weekOf } from "./issue.mjs";
@@ -12,7 +13,11 @@ const io = store(lane);
 const chapter = process.env.STUDIO_CHAPTER;
 if (chapter)
   check(lane === "hsk-ai" && language === "uz", "invalid lesson route");
-const { voiceId, key: packetKey } = chapter
+const {
+  voiceId,
+  key: packetKey,
+  job,
+} = chapter
   ? await (
       await import("./long-input.mjs")
     ).chapterInput(io, week, Number(chapter))
@@ -27,13 +32,7 @@ if (packet) {
   const id = sha(packet);
   const receipt = await io(id + "/receipt");
   if (receipt) {
-    const r = JSON.parse(receipt);
-    check(
-      r.input === id &&
-        r.sha256 === sha(await io(id + "/master")) &&
-        r.frames === JSON.parse(packet).plan.frames,
-      "completed review mismatch",
-    );
+    const r = verifyMaster(packet, receipt, await io(id + "/master"), job);
     console.log("Already verified", lane, language, week, r.sha256);
     complete = true;
   }

@@ -42,7 +42,17 @@ export function planProduction({ lane, language, week, storyId, trial }, data) {
 }
 
 function dispatch(args) {
-  execFileSync("gh", args, { timeout: 30000, stdio: "pipe", cwd: root });
+  const output = execFileSync("gh", args, {
+    timeout: 30000,
+    stdio: "pipe",
+    cwd: root,
+    encoding: "utf8",
+  });
+  const url = output.trim();
+  return url.startsWith("https://github.com/" + repo + "/actions/runs/") &&
+    /\/runs\/\d+$/.test(url)
+    ? url
+    : undefined;
 }
 
 export function startProduction(input, send = dispatch, data) {
@@ -52,9 +62,36 @@ export function startProduction(input, send = dispatch, data) {
   );
   const plan = planProduction(input, data);
   check(plan.decision === input.decision, "plan changed, inspect again");
+  return dispatchPlan(plan, send, false);
+}
+
+export function verifyOnLinux(input, send = dispatch) {
+  check(
+    input.action === "verify-existing-on-linux" &&
+      /^[a-f0-9]{64}$/.test(input.decision),
+    "exact saved decision required",
+  );
+  const { lane, week, language, source = "weekly", decision } = input;
+  return dispatchPlan(
+    {
+      lane,
+      week,
+      language,
+      source,
+      decision,
+      id: orderId(lane, week, language, source),
+      publication: false,
+    },
+    send,
+    true,
+  );
+}
+
+function dispatchPlan(plan, send, verifyOnly) {
   const { lane, language, week, source, decision } = plan;
+  let runUrl;
   try {
-    send([
+    runUrl = send([
       "workflow",
       "run",
       "studio-factory.yml",
@@ -62,6 +99,7 @@ export function startProduction(input, send = dispatch, data) {
       repo,
       "--ref",
       "main",
+      ...(verifyOnly ? ["-f", "verify_existing=true"] : []),
       ...Object.entries({ lane, language, week, source, decision }).flatMap(
         ([k, v]) => ["-f", k + "=" + v],
       ),
@@ -73,5 +111,10 @@ export function startProduction(input, send = dispatch, data) {
         " before retrying.",
     );
   }
-  return { ...plan, dispatched: true, status: "requested" };
+  return {
+    ...plan,
+    dispatched: true,
+    status: verifyOnly ? "verification-requested" : "requested",
+    ...(typeof runUrl === "string" ? { runUrl } : {}),
+  };
 }

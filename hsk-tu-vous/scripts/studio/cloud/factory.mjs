@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { check, checkWords, sha, fileHash, durationMs } from "../base.mjs";
 import { encodeTake, inspectSpeech } from "./review-timing.mjs";
+import { verifyMaster } from "./receipt.mjs";
 import { prepare } from "./production-input.mjs";
 import { weekOf, reference, lanes } from "./issue.mjs";
 import { store } from "./factory-store.mjs";
@@ -126,12 +127,13 @@ Object.assign(process.env, {
 });
 console.log("Render packet", digest);
 await import("./render.mjs");
-const receipt = await json(digest + "/receipt");
-check(
-  receipt?.input === digest &&
-    receipt.frames === JSON.parse(packet).plan.frames &&
-    sha(await io(digest + "/master")) === receipt.sha256,
-  "master missing or mismatched",
+const rawReceipt = await io(digest + "/receipt");
+check(rawReceipt, "missing receipt");
+const receipt = verifyMaster(
+  packet,
+  rawReceipt,
+  await io(digest + "/master"),
+  job,
 );
 console.log(
   "Verified private review",

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { longId } from "./long-story.mjs";
+import { verifyMaster } from "./receipt.mjs";
 import { identities } from "./production-input.mjs";
 import { store } from "./factory-store.mjs";
 import { orderId } from "./selection.mjs";
@@ -95,14 +96,12 @@ async function fetchIssue(lane) {
   const digest = sha(packet);
   const receipt = await io(digest + "/receipt");
   if (!receipt) return "render in progress";
-  const result = JSON.parse(receipt);
   const bytes = await io(digest + "/master");
-  check(
-    result.input === digest &&
-      result.sha256 === sha(bytes) &&
-      result.frames === plan.frames &&
-      result.parts === plan.track.length,
-    "master mismatch",
+  const result = verifyMaster(
+    packet,
+    receipt,
+    bytes,
+    long ? undefined : parsed,
   );
   save("mp4", bytes);
   const file = path.join(dir, lane + ".mp4");

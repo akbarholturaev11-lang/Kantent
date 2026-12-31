@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-040 — Read an existing production without starting it (2026-12-31)
+
+- Symptom: A caller could request a Linux render but could not distinguish a lost response from an unfinished order through the same MCP.
+- Cause: The old execution flag concerns canonical and reference runners. It does not measure the independent GitHub factory. Its readback was separate from preflight.
+- Remedy: Add exact-order status and a separate Linux verification job. Share the master, route, caption and shot checks between preflight, the producer and readback.
+- Evidence: 65 local checks passed. Live OAuth returned nine weekly receipts in three languages and ten prepared slots. Local MCP matched the saved 494-frame TG Professional master and AAC digest.
+- Prevention: See [production decisions](../../content/studio/README.md#production-decisions). Check an uncertain claim before retrying. Verification must never enter provider or production setup.
+- Status: See OpenSpec 3.5 and 3.13a for independent runner verification and the next new order.
+
 ### EXP-039 — Production on request (2026-12-31)
 
 - Symptom: A reference manuscript led to an unnecessary standalone picture edit. A single Instagram proposal could also affect the shared weekly control.

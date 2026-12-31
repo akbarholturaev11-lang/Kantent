@@ -158,6 +158,29 @@ export const createServer = () => {
     annotations: {readOnlyHint:true},
     inputSchema: productionInput,
   }, async input=>withToolErrors(async ()=>(await import("./studio/production-control.mjs")).planProduction(input)));
+  const savedProduction=productionInput.omit({storyId:true,trial:true}).extend({
+    source:z.string().regex(/^(weekly|(story|trial):[a-f0-9]{64})$/).optional(),
+    decision:z.string().regex(/^[a-f0-9]{64}$/).optional(),
+  });
+  registerTool("get_studio_production", {
+    title: "Verify a saved Studio order",
+    description: "Read-only. Inspect the original lane, language and UTC Monday using the private transfer grant. Supply source and decision for a specific plan. Verify an existing master or return the last checkpoint. Never retry TTS, render or publish.",
+    annotations:{readOnlyHint:true},
+    inputSchema:savedProduction,
+  }, async input=>withToolErrors(async ()=>{
+    const {store}=await import("./studio/cloud/factory-store.mjs");
+    const {inspectProduction}=await import("./studio/cloud/receipt.mjs");
+    const grant=await fs.readFile(path.join(PROJECT_ROOT,"review/server/.transfer"),"utf8").catch(()=>"");
+    if(!/^[a-f0-9]{64}$/.test(grant.trim())) throw Error("private transfer grant unavailable, use verify_studio_production on Linux");
+    return inspectProduction(store(input.lane,grant.trim()),input);
+  }));
+  registerTool("verify_studio_production", {
+    title:"Verify one saved Studio order on GitHub Linux",
+    description:"Request a single read-only Linux job against the stored order, with the exact source and decision. Missing output stops verification. Never creates audio, render or post.",
+    inputSchema:savedProduction.extend({
+      action:z.literal("verify-existing-on-linux"),decision:z.string().regex(/^[a-f0-9]{64}$/),
+    }),
+  },async input=>withToolErrors(async ()=>(await import("./studio/production-control.mjs")).verifyOnLinux(input)));
   registerTool("start_studio_production", {
     title: "Request one private Studio render on GitHub Linux",
     description: "Only on explicit production instruction. Repeat the exact planned input and decision. Never infer authorization from an attachment, draft or preview. No publication. Reconcile a lost response before retrying.",

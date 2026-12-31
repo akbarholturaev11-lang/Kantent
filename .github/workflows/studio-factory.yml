@@ -20,6 +20,10 @@ on:
       decision:
         description: Exact private production plan from MCP
         type: string
+      verify_existing:
+        description: Only check the exact stored order and master. Never request speech or render.
+        type: boolean
+        default: false
       long_lesson:
         description: Private 180–240s Uzbek and Mandarin HSK AI lesson (select hsk-ai, uz and a Monday)
         type: boolean
@@ -36,9 +40,41 @@ permissions:
   contents: read
   id-token: write
 jobs:
+  verify-existing:
+    if: inputs.verify_existing && github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            hsk-tu-vous/content
+            hsk-tu-vous/scripts
+            hsk-tu-vous/cloud
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install audio verification tools if absent
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y -qq ffmpeg
+          fi
+      - name: Verify existing order and master from R2 without provider credentials
+        working-directory: hsk-tu-vous
+        env:
+          LANE: ${{ inputs.lane }}
+          LANGUAGE: ${{ inputs.language }}
+          WEEK: ${{ inputs.week }}
+          STUDIO_SOURCE: ${{ inputs.source }}
+          STUDIO_DECISION: ${{ inputs.decision }}
+        run: node scripts/studio/cloud/verify-existing.mjs
+
   produce:
     if: >-
-      inputs.long_lesson != true &&
+      inputs.verify_existing != true && inputs.long_lesson != true &&
       ((!inputs.source && !inputs.decision) ||
        (inputs.source && inputs.decision && inputs.week && inputs.lane != 'all' && inputs.language != 'all' && !inputs.verify_speech)) &&
       github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
@@ -104,7 +140,7 @@ jobs:
         run: node scripts/studio/cloud/factory.mjs "$LANE" "$WEEK" "$STUDIO_LANGUAGE"
 
   lesson-source:
-    if: inputs.long_lesson && !inputs.source && !inputs.decision && github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
+    if: inputs.verify_existing != true && inputs.long_lesson && !inputs.source && !inputs.decision && github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
     concurrency: studio-long-source
     timeout-minutes: 18
     runs-on: ubuntu-24.04
