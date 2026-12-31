@@ -11,6 +11,7 @@ Belgi faqat shu banddagi qabul dalili saqlanganda qo‘yiladi. Qavs ichida avval
 ## 2. Mustaqil til va sahnalar
 - [x] 2.1 (1.2) HSK AI funksiyasi, marketing maqsadi, SHOP mahsuloti va Expert dalilini manba versiyasiga bog‘lash. Narx, qoldiq, aksiya yoki funksiya o‘zgargan sinovda faqat tegishli reja yangilansin. Eskirgan va asossiz da’vo o‘tmasin.
 - [ ] 2.2 (2.1) Kampaniya maqsadi, auditoriya, manba versiyasi, asosiy ko‘rsatkich va ruxsatli CTA ni belgilash. Har tilning mustaqil kirishi, mahalliy voqeasi, misoli, yakuni va harakatini muallif ko‘rigidan kalendar taklifigacha olib borish. Mos 4.7 qarori bo‘lsa uning izini, bo‘lmasa boshlang‘ich variantni saqlash.
+  - [x] 2.2a Tanlangan matn, kanal qarori, manba, tasdiqli yakun va muallif tekshiruvini kalendar taklifiga bog‘lash. [Sinov va qolgan ko‘rik](evidence-creative.md#2026-12-31--kalendar-takliflari).
 - [x] 2.3 (2.1) Sinov ssenariylariga sahna tanlashni ulash. Har asosiy fikr uchun sabab, harakat, oqibat, rakurs, o‘zgarmas personaj va buyum, tilga mos yozuv hamda o‘lchangan so‘z bo‘lsin. Tayyor andoza mos kelmasa, sahna muallifga qaytsin.
 - [ ] 2.4 (2.2, 2.3) Har faol format × til × platforma uchun tanlangan montaj yo‘li, tayyor namuna yoki kutish sababi ko‘rinsin. Yangi dars, serial, reklama, Expert va SHOP uchun ishlab chiqarish buyrug‘idan tekshirish. Muhim so‘z oldi, ayni va keyingi kadr, yuz va buyum harakati, subtitr, xavfsiz maydon, haqiqiy mahsulot, davomiylik, telefon va quloqchindagi nutq, xitoycha talaffuz, eslash sinovi va egasi ko‘rigini qayd etish.
 

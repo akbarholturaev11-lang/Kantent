@@ -59,7 +59,9 @@ export function reservePlan(calendar,{projectRoot=root,today,now=new Date(),epis
   const plan=proposeBuffer(calendar,{today,episodeIsReady});
   const discoveryWeek=readDiscoveryWeek({projectRoot,calendar,today,now});
   if(fs.existsSync(path.join(projectRoot,'content/studio/briefs.json'))){
-    const proposals=editorialPlan(projectRoot,now).proposals;
+    const {proposals,holds}=editorialPlan(projectRoot,now);
+    plan.calendarProposals=proposals.map(p=>p.campaign);
+    plan.campaignHolds=holds;
     plan.independentWriting=proposals.filter(p=>p.adaptation.action==="propose-trial").map(p=>({
       type:p.type,language:p.language,platform:p.route.platform,accountId:p.route.accountId,account:p.source?.account??null,
       opening:p.changed?p.script[0]:null,evidence:p.source?.postId??null,window:p.source?.window??null,

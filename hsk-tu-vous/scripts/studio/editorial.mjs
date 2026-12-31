@@ -28,7 +28,14 @@ import {
   planShopProductPack,
 } from "../shop-factory/plan-format-pack.mjs";
 import { shopEvidence } from "./shop-results.mjs";
-import { reviewBrief, sourceFor } from "./authoring.mjs";
+import {
+  campaignEnding,
+  campaignSource,
+  calendarProposal,
+  shopCampaign,
+} from "./campaign.mjs";
+import { bindShopSource } from "./freshness.mjs";
+import { reviewBrief, calendarSlot } from "./authoring.mjs";
 import { optionalJson } from "../publication-control.mjs";
 
 export function editorialPlan(root, now = new Date(), channels) {
@@ -71,6 +78,9 @@ export function editorialPlan(root, now = new Date(), channels) {
   const incomplete = incompleteAccounts(latestCoverage(root, now), now);
   for (const row of rows)
     if (incomplete.has(row.accountId)) row.incomplete = true;
+  const reviews = optionalJson(
+    path.join(root, "review/studio/editorial/author-reviews.json"),
+  );
   const holds = [];
   const shopDrafts = [];
   try {
@@ -95,6 +105,13 @@ export function editorialPlan(root, now = new Date(), channels) {
     );
     if (!snapshot || !(Date.parse(snapshot.fetchedAt) <= now.valueOf()))
       throw Error("catalog required");
+    const binding = bindShopSource({ ...snapshot, root, now: +now });
+    if (!binding.ok)
+      throw Error(
+        binding.errors.includes("no-fresh-published-eligible-offer")
+          ? "no-fresh-published-eligible-offer"
+          : binding.errors.join(", "),
+      );
     const batch = planShopProductPack({
       ...snapshot,
       root,
@@ -169,7 +186,7 @@ export function editorialPlan(root, now = new Date(), channels) {
           Boolean(alternate) &&
           first !== alternate &&
           rest.length > 0;
-        shopDrafts.push({
+        const draft = {
           direction: "shop",
           type: "shop",
           language,
@@ -185,13 +202,13 @@ export function editorialPlan(root, now = new Date(), channels) {
 
           voice:
             item.voiceMode === "voiced" && language === "tg"
-              ? "pending"
+              ? (cfg.pacing.voiceProfiles?.tg?.status ?? "pending")
               : item.voiceMode,
           status: "draft-requires-product-and-scene-review",
           script: tryAction ? [alternate, ...rest] : [first, ...rest],
           original: first,
           changed: tryAction,
-          offerVersion: digest(item.offerBinding),
+          offerVersion: binding.sourceRevision,
           calendarChanged: false,
           approval: null,
           productionAuthorized: false,
@@ -200,10 +217,22 @@ export function editorialPlan(root, now = new Date(), channels) {
             variable: adaptation.variable,
             decision: "no-automatic-winner",
           },
+        };
+        shopDrafts.push({
+          ...draft,
+          ...shopCampaign(
+            draft,
+            item,
+            batch.pack,
+            snapshot.productPayload.product,
+            reviews,
+            now,
+          ),
         });
       }
     }
   } catch (error) {
+    shopDrafts.length = 0;
     holds.push({ direction: "shop", reason: error.message.slice(0, 100) });
   }
   const briefs = read("studio/briefs"),
@@ -223,16 +252,13 @@ export function editorialPlan(root, now = new Date(), channels) {
       ),
     );
     const local = readJson(path.join(root, dir, "hook-lab.json")).policy;
-    const author = reviewBrief(b, {
-      siblings: briefs.filter(
-        (o) => o.reference === b.reference && o.language !== b.language,
-      ),
-      source: sourceFor(root, b),
-      calendar,
-      cta: readJson(path.join(root, dir, "cta-lab.json")).offer ?? null,
-      voice: voice.status,
-      today,
-    });
+    const source = campaignSource(root, dir, b, now);
+    const lab = readJson(path.join(root, dir, "cta-lab.json"));
+    const goal =
+      b.type === "expert"
+        ? goals.expertPolicy
+        : goals.contentGoals.byContentType[b.type];
+    const slot = calendarSlot(calendar, b.reference);
     for (const [platform, target] of Object.entries(
       dest[b.language].platforms,
     )) {
@@ -243,10 +269,7 @@ export function editorialPlan(root, now = new Date(), channels) {
         accountId: target.verifiedAccountId,
         topic: b.reference,
         window: local.primaryDecisionWindow,
-        primary: (b.type === "expert"
-          ? goals.expertPolicy
-          : goals.contentGoals.byContentType[b.type]
-        ).primaryMetric,
+        primary: goal.primaryMetric,
       };
       const past = prior(route, b.type, b.language, b.opening);
       const readouts = past.map((t) => trialResult(rows, t, local));
@@ -267,20 +290,49 @@ export function editorialPlan(root, now = new Date(), channels) {
         draft.script = [b.control, b.body, b.close];
         draft.changed = false;
       }
-      proposals.push({
+      const ending = campaignEnding(lab, b.type, slot?.date, platform);
+      const author = reviewBrief(b, {
+        siblings: briefs.filter(
+          (o) => o.reference === b.reference && o.language !== b.language,
+        ),
+        source: source.episode,
+        sourceErrors: source.errors,
+        calendar,
+        cta: ending,
+        voice: voice.status,
+        today,
+        selectedOpening: draft.script[0],
+      });
+      const proposal = {
         ...draft,
         type: b.type,
         route,
         readouts,
         voice: voice.status,
         topic: b.topic,
-        ending: b.type === "expert" ? "no-cta" : "assemble-from-local-lab",
+        ending:
+          ending?.mode === "comment"
+            ? "assemble-from-local-lab"
+            : (ending?.mode ?? "held"),
         author,
         calendarSlot: author.slot,
         idea: digest(b.opening),
         openingCandidate: b.opening,
         productionAuthorized: false,
-      });
+      };
+      proposal.campaign = calendarProposal(
+        proposal,
+        {
+          goal: goal.goal,
+          audience: b.audience,
+          sharedVersion: source.sharedVersion,
+          sourceRevision: source.sourceRevision,
+          ending,
+        },
+        reviews,
+        now,
+      );
+      proposals.push(proposal);
     }
   }
   return {

@@ -144,3 +144,20 @@ For an approved HSK AI or Professional coded story, choose either direct dispatc
 2. Run `npm run content:story -- bind-private <episode-id> <ru|tg|uz> <requestId> <YYYY-MM-DD>` and merge the reviewed source to main. Run `plan_studio_production` for the same storyId, week, lane and language. Check the returned deskRequest. Rebinding without the last two arguments removes scheduled delivery.
 3. With the director lease and current revision, call `studio.work` with action `{op: "queue-render", source, decision, lease, note}` using that plan. The scheduled GitHub job checks both the bound source and the director decision during the target week. An unclaimed order does not start provider setup. Weekly jobs and SHOP product verification remain separate.
 4. Inspect `studio.tasks` and `studio.renders` with its exact `order` (lane, language, week, source, decision). Only a matching stored result moves the render to QA. A replacement runner may claim an expired lease. A transient first failure can resume at the next scheduled check. Reconcile any uncertain speech request before retrying. For a changed source or missed week, use `return-to-director` on an inactive render and review the new plan. A different target week needs a matching brief. No step grants publication approval.
+
+### Review the selected script before calendar entry
+
+Run `npm run --silent content:scenario-buffer -- --json` for `calendarProposals`
+and `campaignHolds`. The control stays visible even when no trial is proposed.
+Read the selected opening, story, example, close and actions in the target
+language. Check the separate destination ending and the actual source revision.
+Resolve each item in `open` before recording a review.
+
+Store each speaker's review privately in
+`review/studio/editorial/author-reviews.json` under the exact `reviewKey`.
+Each value has an `author`, the route's `language`, an ISO `reviewedAt` and
+a `checks` object with one boolean for each named check in the proposal.
+Only the reviewer records a true check after examining that item. Rerun the
+command to see `reviewed-proposal`. Changes to copy, actions, facts, decision,
+destination, voice, ending or slot need a new review. This does not write
+a booking, authorize production, or approve publication.

@@ -36,9 +36,27 @@ export function calendarSlot(calendar, reference) {
 }
 export function reviewBrief(
   brief,
-  { siblings = [], source = null, calendar, cta = null, voice, today },
+  {
+    siblings = [],
+    source = null,
+    calendar,
+    cta = null,
+    voice,
+    today,
+    selectedOpening,
+    sourceErrors = [],
+  },
 ) {
-  const open = [];
+  const candidate = brief.opening;
+  if (selectedOpening !== undefined) {
+    brief = { ...brief, opening: selectedOpening };
+    if (selectedOpening === brief.control)
+      siblings = siblings.map((other) => ({
+        ...other,
+        opening: other.control,
+      }));
+  }
+  const open = [...sourceErrors];
   const need = (ok, reason) => ok || open.push(reason);
   const own = text(brief),
     set = letters[brief.language];
@@ -46,10 +64,20 @@ export function reviewBrief(
     set.yes.test(own) && !set.no.test(plain(own.replace(HANZI, ""))),
     "language: another alphabet or language is mixed in",
   );
-  need(brief.opening !== brief.control, "opening: repeats the control");
+  need(candidate !== brief.control, "opening: repeats the control");
   need(
     (brief.actions?.length ?? 0) >= 4,
     "actions: fewer than four visible steps",
+  );
+  need(
+    [
+      brief.audience,
+      brief.opening,
+      brief.body,
+      brief.close,
+      ...(brief.actions ?? []),
+    ].every((part) => typeof part === "string" && part.trim()),
+    "script: incomplete local story",
   );
   // A translation keeps the sentence plan. Independent scripts differ in it.
   const shape = (b) =>

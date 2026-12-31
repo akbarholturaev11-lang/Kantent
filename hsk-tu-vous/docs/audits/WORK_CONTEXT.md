@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-045 — Review the selected script on its calendar route (2026-12-31)
+
+- Symptom: A week without proposed trials lost every control in the calendar view.
+- Cause: The buffer kept only trials and reviewed the alternative before route selection.
+- Remedy: Retain every campaign and hold. Bind a private speaker review to the selected script, source, route, decision, voice, ending and slot.
+- Evidence: The 31 December read returned 11 lesson proposals and 11 held Expert routes. The SHOP snapshot had no current offer. The focused run passed 120 tests.
+- Prevention: Keep source and ending separate. Never treat a review as a booking or publication approval.
+- Status: Speaker review is pending. No new voice, video or external write.
+
 ### EXP-044 — Recover an isolated timing gap on stored Tajik speech (2026-12-31)
 
 - Symptom: [The first Linux job](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52934495011) stored a new private HSK AI TG script and voice. The ordinary decoder missed acoustic evidence at word 17.

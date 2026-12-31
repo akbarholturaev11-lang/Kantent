@@ -54,3 +54,15 @@ Egasi rakurs va holat almashinuvini yumshatishni so‘radi. Kamera endi kesilmay
 | 8-SHOP-RU | `notebook.ru` | 18.30 | 0.99995 | 27.8 | -1.9 | `5e2fb3b53da1` |
 
 `scripts/ai-studio.test.mjs` tezlik va tezlik o‘zgarishini har hikoyada kadrma-kadr cheklaydi. Node, SHOP, ijrochi va integratsiya testlari 1240 ta o‘tdi, 0 xato.
+
+## 2026-12-31 · Kalendar takliflari
+
+2.2a. `npm run --silent content:scenario-buffer -- --json` bilan 22 taklif olindi.
+RU, TG va UZ darslarining 11 kanalida asosiy matn saqlandi. Threads uchun
+videoga chaqiriq qo‘shilmadi. 11 Expert taklifida sana band yoki o‘tgan,
+UZ uchun mahalliy epizod yo‘q. SHOP taklifi eskirgan. Kalendar o‘zgarmadi.
+
+`campaign.test.mjs` tanlangan kirish, til, dalil, sahna, sana, kanal va
+yakun bo‘yicha muallif yozuvini tekshiradi. 120 tegishli test o‘tdi.
+[Muallif qaydi](../../../hsk-tu-vous/content/studio/README.md#review-the-selected-script-before-calendar-entry)
+uchun haqiqiy til egasining ko‘rigi hali kerak. Sinov yozuvi nashr huquqini bermaydi.
