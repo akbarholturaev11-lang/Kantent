@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-043 — SHOP scheduled feed transport (2026-12-31)
+
+- Symptom: The first enabled SHOP daily poll invoked at 02:17 UTC but stored no product task or cursor. The production invocation metric reported `scriptThrewException`.
+- Cause: `shop-product-tasks.mjs` used `redirect: "error"`, unsupported by the deployed `2026-12-17` Workerd compatibility date with only `nodejs_compat`. Native fetch throws before sending the feed request. Injected-fetch unit tests bypassed that runtime validation.
+- Remedy: Use `manual`; keep the existing `!res.ok` rejection so a redirect is not followed and cannot advance storage. Do not change the Worker compatibility flags, schedule or production bindings.
+- Evidence: On main `f6679c458978a72bd88d7361f91efc562b4201ad`, the new native Workerd scheduled-event regression fails with the original mode before its local outbound trap receives a request. The patch stores the fixture task and cursor. HTTP 301, 302, 303, 307 and 308 each reach only the fixture feed and leave storage empty. All traffic is trapped locally; no provider or production write is part of these tests.
+- Prevention: Exercise the native fetch path at the deployed compatibility date, not only an injected fetcher. Preserve the fail-closed redirect and cursor checks.
+- Status: Original MCP inventory failures were addressed on main. Recheck the integrated Workerd suite and verify deployed recovery separately from the next scheduled poll.
+
 ### EXP-042 — Use the observation clock for archive comparisons (2026-12-31)
 
 - Symptom: [Linux CI](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/52927052736) rejected a valid historical SHOP price comparison after the offer expired at 07:13 UTC.
