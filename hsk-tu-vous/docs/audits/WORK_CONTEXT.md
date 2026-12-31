@@ -11,8 +11,8 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 - Symptom: A reference manuscript led to an unnecessary standalone picture edit. A single Instagram proposal could also affect the shared weekly control.
 - Cause: The private picture path bypassed the coded stage. The weekly author selected a platform without an account or an explicit trial.
 - Remedy: Retire that path. Bind future staged episodes before audio, plan a single route via project MCP and explicitly dispatch its digest to the existing Linux factory. Use separate identities for approved story revisions and scoped private trials.
-- Evidence: 54 local checks passed including stdio planning, invalid input rejection, simulated dispatch and storage, stage motion, face review and Worker receipts. Lint, consistency and strict OpenSpec validation passed.
-- Prevention: See [production decisions](../../content/studio/README.md#production-decisions). Use in-memory tests first. Never preproduce a collection for a reference. Keep verified takes and the existing schedule.
+- Evidence: 55 local checks passed including RU, TG and UZ Mandarin clause onset selection, stdio planning, invalid input rejection, simulated dispatch and storage, stage motion, face review and Worker receipts. Lint, consistency and strict OpenSpec validation passed.
+- Prevention: See [production decisions](../../content/studio/README.md#production-decisions). Use in-memory tests first. Only the opening clause can share a measured Chinese token onset. Never preproduce a collection for a reference. Keep verified takes and the existing schedule.
 - Status: No new media or live production dispatch for this change. Verify the next requested order against its Linux receipt under 3.13a. Moving human footage still requires full review.
 
 ### EXP-038 — Long speech and private editorial review (2026-12-30)

@@ -18,9 +18,22 @@ const actions =
   );
 export function cueIndex(words, cue, occurrence) {
   const target = cue.split(/\s+/u).map(norm);
-  const hits = words.filter((_, i) =>
-    target.every((v, j) => v && norm(words[i + j]?.text ?? "") === v),
-  );
+  const hits = [];
+  for (let i = 0; i < words.length; i++) {
+    const match = target.every((v, j) => {
+      if (!v) return false;
+      const text = words[i + j]?.text ?? "";
+      if (norm(text) === v) return true;
+      // A measured token can contain a whole Chinese utterance. The first
+      // clause shares its onset. Never infer timing for an interior clause.
+      return (
+        j === target.length - 1 &&
+        /\p{Script=Han}/u.test(v) &&
+        norm(text.split(/[，。！？；：、,!?]/u, 1)[0]) === v
+      );
+    });
+    if (match) hits.push(i);
+  }
   check(
     occurrence === undefined
       ? hits.length === 1
@@ -29,7 +42,7 @@ export function cueIndex(words, cue, occurrence) {
           hits.length >= occurrence,
     "missing or ambiguous cue: " + cue,
   );
-  return words.indexOf(hits[(occurrence ?? 1) - 1]);
+  return hits[(occurrence ?? 1) - 1];
 }
 export function locate(words, cue, occurrence) {
   return words[cueIndex(words, cue, occurrence)].startMs;

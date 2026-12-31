@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
 import assert from "node:assert/strict";
+import { locate } from "./stage-plan.mjs";
 import { read, root } from "./base.mjs";
 import { planProduction, startProduction } from "./production-control.mjs";
 import { prepare } from "./cloud/production-input.mjs";
@@ -267,5 +268,23 @@ test("stdio MCP accepts a plan, rejects a manuscript and requires an explicit de
   for (const k of [3, 4]) {
     assert.equal(results.get(k).isError, true);
     assert.match(results.get(k).content[0].text, /validation/i);
+  }
+});
+
+test("a Chinese clause starts on its actual token in all three airport stories", () => {
+  const words = [
+    { text: "二号门，谢谢", startMs: 250 },
+    { text: "二号门?", startMs: 710 },
+  ];
+  assert.equal(locate(words, "二号门", 1), 250);
+  assert.equal(locate(words, "二号门", 2), 710);
+  assert.throws(() => locate(words, "二号门"), /ambiguous/);
+  for (const bad of ["谢谢", "二号", "门"])
+    assert.throws(() => locate(words, bad), /missing/);
+  for (const language of ["ru", "tg", "uz"]) {
+    const story = read("content/studio/gate." + language + ".json");
+    const dir = read("content/languages.json").languages[language].contentRoot;
+    const ep = read(dir + "/episodes/" + story.id + ".json");
+    assert.equal(bindPrivate(story, ep).privateProduction.status, "ready");
   }
 });
