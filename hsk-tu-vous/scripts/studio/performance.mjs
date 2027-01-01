@@ -645,6 +645,14 @@ export function lensAt(stage, f, only) {
   if (stage.cinematic) {
     const shot = only ?? stage.track[i],
       view = aim(stage, shot);
+    if (["wide", "pair"].includes(shot.angle)) {
+      // The whole-body shots leave feet above the existing caption slot,
+      // including the small push at the end of the shot.
+      view.y = Math.max(
+        view.y,
+        stage.ground - (1360 - FRAME.cy) / (view.z * 1.012),
+      );
+    }
     const push =
       1 + 0.012 * smooth((f - shot.from) / Math.max(1, shot.to - shot.from));
     return { ...view, z: view.z * push };

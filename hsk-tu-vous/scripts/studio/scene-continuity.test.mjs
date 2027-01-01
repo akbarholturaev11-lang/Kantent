@@ -1,6 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { actorAt, propAt, stageAt, stageOf } from "./performance.mjs";
+import {
+  actorAt,
+  propAt,
+  stageAt,
+  stageOf,
+  lensAt,
+  project,
+} from "./performance.mjs";
 import { professionalBrief } from "./professional-program.mjs";
 import { inspectStory } from "./storyboard.mjs";
 import { planProduction, startProduction } from "./production-control.mjs";
@@ -58,6 +65,17 @@ test("the actual final story turns the seated buyer away, instead of walking out
   assert.equal(buyer.x, room.marks.rabbit);
   assert.ok(actorAt(room, "rabbit", last.from + 30).voice > 0);
   assert.equal(actorAt(room, "panda", last.from + 30).voice, 0);
+});
+
+test("wide and pair production shots keep moving feet clear of the subtitle slot", () => {
+  const { stage, track } = playable();
+  for (const shot of track.filter((s) => ["wide", "pair"].includes(s.angle))) {
+    for (const f of [shot.from, shot.from + 24, shot.to - 1]) {
+      const room = stageAt(stage, f),
+        lens = lensAt(room, f, shot);
+      assert.ok(project(lens, [540, room.ground])[1] <= 1360.01);
+    }
+  }
 });
 test("scene gates reject a camera or contact with an actor from another room", () => {
   const { story } = source(),
