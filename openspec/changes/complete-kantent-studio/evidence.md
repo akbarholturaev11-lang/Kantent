@@ -207,3 +207,9 @@ Keyin main’ga qo‘shilgan `ef54f685` tashqi materiallar uchun avtomatik yuz m
 ## Egasi vizual namunani rad etdi
 
 2027-01-01. Egasi `expert-serial-001` server namunasini rad etdi. Bu yakuniy kino/multfilm formati sifatida qabul qilinmadi. `professional-program.json#visualReview` rad holatini saqlaydi. Haftalik tanlov 14 bandni `visual-format-rejected` deb ko‘rsatib, private IO, ovoz yoki render ochmaydi. MCP rejasi ham holdni qaytaradi, yangi boshlashga yo‘l qo‘ymaydi. Oldingi Expert hisoblari va qaydlar o‘zgarmaydi. Bu rad aynan yangi program variantlariga tegishli. Qayta ko‘rik uchun tuzatilgan qisqa sahna kerak.
+
+### Cheklangan mahalliy 3D texnik sinov
+
+2027-01-01 UTC. Mavjud Remotion/ThreeCanvas bilan alohida `review/quality-pilot/preview.mp4` chiqarildi. 8.8 soniya, 720×1280, H.264/AAC, 264 kadr, SHA-256 `bcb5ac660f1af8fde149bfe49355545ebc7e116924385d70c355e9241881f5dd`. Ovoz va subtitrlar avvalgi saqlangan materialning birinchi jumlalaridan, yangi TTS yoki pulli provider chaqirilmagan. Quaternius CC0 rigged body va MIT rig helper litsenziyalari yonida saqlangan. Bu odamlari native yuzsiz bo‘lgan taklifiy uslub, amaldagi HSK AI hayvon personajlari o‘zgartirilmagan.
+
+Qo‘l/daftar tutashuvining 3 cm guardi barcha render kadrlarda o‘tdi. Decode qilingan 2 fps harakat jadvali va 20/92/140/210/255-kadrlar ko‘rildi. Bu barcha barmoqlar kolliziyasi, tabiiy aktyorlik, kiyim fizikasi yoki egasi tasdig‘i o‘rnini bosmaydi. Ovoz eshitib baholanmagan. Yagona sahna qo‘lda yozilgan texnik tajriba, ixtiyoriy ssenariyni o‘zi sahnalashtiradigan tizim emas. Yangi 3D yo‘l Linux/serverda sinalmagan va asosiy rendererga qo‘shilmagan. 2.4 va 3.4d ochiq. Rad etilgan dastur avtomatik tayyorlashga qaytarilmadi. `c2f05d1d` asosiy hold o‘zgarishining ikkita push CI workflow’i muvaffaqiyatli tugagan.
