@@ -193,3 +193,13 @@ Barcha 20 ta ochiq band bo‘yicha kod va sinov bo‘shliqlari tekshirildi (`2.2
 ## Birinchi serialning server sinovi
 
 `e18cbfc2` uchun [GitHub Linux sinovi](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/53151870363) yangi ovozni bitta bepul so‘rov bilan R2 ga saqladi. 54.1 soniyalik ovozda Whisper `Сучжоу` ni `Суджоу`, `Сяоюй` ni `Сяо Юй` deb o‘qidi. Qolgan matn mos keldi. Birinchi urinish `transcript mismatch` bilan to‘xtadi, ovoz saqlangan. `spoken-token-match.mjs` ruscha butun shahar nomining aynan shu variantini qabul qiladi. Ismning ikki tokenini birlashtirish avvaldan bor edi. Mahalliy tekshiruv 171 so‘zning aynan o‘lchangan vaqtlarini oldi. Boshqa shahar, tushib qolgan so‘z va boshqa tilni qabul qilmaslik sinovlari o‘tdi. Yangi ovoz so‘ralmaydi.
+
+### Saqlangan ovozdan haqiqiy davom ettirish
+
+[53153010625](https://github.com/akbarholturaev11-lang/Kantent/actions/runs/53153010625), sinov kodi `da7d961f`. RU birinchi serial ovozi qayta yaratilmasdan Whisper, 27 sahna, render va R2 receiptgacha o‘tdi. Natija 1080×1920 H.264/AAC, 1625 kadr, taxminan 54.2 soniya. Render receipt `b814e0eaa81cf3f3f3d530b8c677b41f639d0ae7741e7075c4daaca349a63dba`, render 416 soniya, GitHub producer 8m26s. Bepul yo‘lni tekshirish o‘tdi. Tasdiqlangan to‘lov bo‘lmadi.
+
+Master alohida yangi worktree’da haqiqiy `program-export` bilan tiklandi. Instagram va TikTok uchun mavjud `requirePlatformPackage` ikki marta o‘tdi, ikkala video xeshi R2 bilan bir xil. SRT 171 o‘lchangan so‘zdan yig‘ildi. Shu bilan eksport ko‘prigi haqiqiy materialda sinaldi.
+
+Vizuallik hali yakuniy tasdiqlanmadi. Kutubxona va do‘kon xotirasi bir xil stol muhiti bilan tasvirlangan. Kino darajasidagi serial uchun bu joylar alohida sahnalashtirilishi kerak. Muqova hozir birinchi kadrdan olingan texnik namuna. Haqiqiy video yoki Zernio nashri tasdiqlangani da’vo qilinmaydi. 2.4 va 3.4d ochiq qoladi.
+
+Keyin main’ga qo‘shilgan `ef54f685` tashqi materiallar uchun avtomatik yuz modulini yangiladi. Avvalgi ikki odamli 18 kadrli namuna qayta tekshirildi. Bu safar detector qoldiq yuz topmadi, vizual tekshiruvda ikkala yuzning ichki a’zolari yashirilgan. Bu qisqa statik kadrli namuna, uzun harakatli video isboti emas. Yangi generatsiya uchun asosiy usul native-faceless bo‘lib qoladi.
