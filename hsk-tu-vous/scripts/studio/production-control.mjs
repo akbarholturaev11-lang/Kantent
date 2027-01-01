@@ -1,21 +1,29 @@
 import { execFileSync } from "node:child_process";
 import { check, hash, root } from "./base.mjs";
+import { programSelection } from "./professional-program.mjs";
 import { findStory } from "./production.mjs";
 import { summary } from "./learning-sync.mjs";
 import {
   decisionFor,
   orderId,
+  programOrder,
   proposals,
   selectJob,
 } from "./cloud/selection.mjs";
 
 const repo = "akbarholturaev11-lang/Kantent";
-export function planProduction({ lane, language, week, storyId, trial }, data) {
+export function planProduction(input, data) {
+  const { lane, language, week, trial } = input;
+  const calendar = programSelection(input);
+  const storyId = calendar?.storyId ?? input.storyId;
   orderId(lane, week, language);
   check(!(storyId && trial), "select one source");
   let source = "weekly";
   if (storyId) {
-    const story = findStory(storyId, language);
+    const story =
+      (lane === "professional" && language === "ru"
+        ? programOrder(storyId)?.story
+        : null) ?? findStory(storyId, language);
     check(story, "studio-story-required");
     source = "story:" + hash(story);
   } else {
@@ -33,6 +41,14 @@ export function planProduction({ lane, language, week, storyId, trial }, data) {
     scriptHash: job.story.scriptHash,
     ...(job.story.delivery
       ? { deskRequest: job.story.delivery.requestId }
+      : {}),
+    ...(job.caption
+      ? {
+          calendar,
+          episodeId: job.story.id,
+          caption: job.caption,
+          endingPolicy: "no-cta",
+        }
       : {}),
     shots: job.story.shots.length,
     cast: job.story.cast,

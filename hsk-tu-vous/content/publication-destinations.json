@@ -274,6 +274,7 @@
     },
     "scheduleMode": "independent",
     "preferredShanghaiTime": "18:00",
+    "dailyProgram": {"start": "2027-01-04", "time": "12:00"},
     "reservations": [
       {
         "episodeId": "expert-handwriting-priority",

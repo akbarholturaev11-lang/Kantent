@@ -6,7 +6,7 @@ const route=JSON.parse(fs.readFileSync(new URL("../content/publication-destinati
 const start="2099-12-28",now=Date.parse("2099-12-27T04:00:00+08:00");
 // Synthetic deterministic receipts: actual bookings can legitimately be
 // reconciled, failed or extended; regressions must not lock live ledger history.
-const config={...structuredClone(route),reservations:[]},records=[];
+const config={...structuredClone(route),dailyProgram:undefined,reservations:[]},records=[];
 for(let i=0;i<7;i++)for(const [platform,accountId] of Object.entries({instagram:"6b145c28edc5856a8dab2afe",tiktok:"6b145e03f40382cce6b48cc2"})){
  const date=new Date(Date.parse(start+"T00:00:00Z")+i*86400000).toISOString().slice(0,10);
  const scheduledFor=date+"T18:00:00+08:00",episodeId="expert-coverage-fixture-"+i,contentHash="a".repeat(64),contentVersionId=episodeId+"-"+contentHash.slice(0,24),videoSha256="b".repeat(64);

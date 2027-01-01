@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-051 — Weekly independent Professional RU program (2027-01-01)
+
+- Symptom: Daily coverage could represent only one Expert post per destination and the serial had no Studio orders.
+- Cause: The independent calendar grouped an entire account day together. Standard primary Expert sources have separate voice and approval histories.
+- Remedy: Add a serial and a practical Expert slot, a Sunday-only GitHub batch on the trusted Factory workflow, and date-based MCP selection with immutable source binding.
+- Evidence: Four disjoint weekly plans, 56 unique scripts, real MCP stdio checks, in-memory resume, receipt and cross-slot tests. The first week has 14 pending masters and no confirmed bookings in the persisted ledger.
+- Prevention: Preserve all primary items, isolate each slot and reuse private masters. Never retry a claim without speech or infer a publication from a technical receipt.
+- Status: Verify the first Sunday run, approved exports and live bookings separately. The four-week program ends on January 31. A missing new source stays open.
+
 ### EXP-050 — Owner 7-step resolutions: Mac-free TG Expert fallback, seamless-faceless-skin policy, SHOP China-offer fix, 4.5 trial & browser QA (2027-01-01)
 
 - Symptom: Three production/policy mismatches surfaced during interactive owner resolution: (1) TG Expert in both local (`generate-voice-gemini.mjs`) and Mac-free GitHub Linux (`studio-factory.yml` / `local-voice.mjs`) lacked Gemini Direct Free Tier -> OpenRouter quota backup and TG Whisper-DTW audition support; (2) `shop-qa-gates.mjs` and `freshness.mjs` rejected all live `channel: "china"` published SHOP offers because `available_qty === null` failed `available_qty > 0`; (3) `humanFacePrivacy` used boxy low-res mosaic blur instead of the owner's reference seamless faceless-skin style (`7774611154793394316.MP4`); and (4) `experiments.mjs`/`check-consistency.mjs` omitted `creative-formats.json#expertPolicy` when validating `contentType: "expert"` experiments.

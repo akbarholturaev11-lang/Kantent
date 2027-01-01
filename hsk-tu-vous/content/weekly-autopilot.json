@@ -131,6 +131,6 @@
       "Keep CTA-free (endingPolicy: no-cta)",
       "Prepare RU and UZ Expert videos via prepare_expert_video / content:make -- expert --language ru|uz; follow fourthFormat.scope and the weekly Expert checklist in WORKFLOW.md"
     ],
-    "secondaryDuplicates": "Run node scripts/weekly-autopilot.mjs expert-duplicates only after verified actual primary publication readback"
+    "secondaryDuplicates": "The independent RU Expert calendar uses professional-coverage. The separate GitHub professional-week job prepares the next seven days once on Sunday. Do not re-render those IDs or inherit primary approval. Use expert-duplicates only for a legacy delayed configuration."
   }
 }

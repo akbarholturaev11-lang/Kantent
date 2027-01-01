@@ -241,6 +241,14 @@ test("stdio MCP accepts a plan, rejects a manuscript and requires an explicit de
       attachment: "reference.pdf",
     }),
     call(4, "start_studio_production", input),
+    ...["serial", "expert"].map((programSlot, i) =>
+      call(5 + i, "plan_studio_production", {
+        ...input,
+        lane: "professional",
+        programDate: input.week,
+        programSlot,
+      }),
+    ),
   ];
   const proc = spawnSync(process.execPath, ["scripts/mcp-server.mjs"], {
     cwd: root,
@@ -261,6 +269,15 @@ test("stdio MCP accepts a plan, rejects a manuscript and requires an explicit de
         return [m.id, m.result];
       }),
   );
+  for (const [k, id] of [
+    [5, "expert-serial-001"],
+    [6, "expert-practice-006"],
+  ]) {
+    const preview = results.get(k).structuredContent;
+    assert.equal(preview.episodeId, id);
+    assert.equal(preview.publication, false);
+    assert.equal(preview.dispatched, false);
+  }
   const plan = results.get(2).structuredContent;
   assert.equal(plan.dispatched, false);
   assert.equal(plan.publication, false);

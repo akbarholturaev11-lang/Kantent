@@ -1,4 +1,5 @@
 /** Pure account-only planning. Existing schedule and approval guards own dispatch. */
+import {programTime,programId} from "./studio/professional-program.mjs";
 import fs from "node:fs/promises";
 import {createHash} from "node:crypto";
 import path from "node:path";
@@ -27,8 +28,10 @@ export function specialExpertCalendar({cfg,evidence,episodeId,date,packages,plat
      p.contentVersionId!==episodeId+"-"+p.contentHash.slice(0,24)||!p.caption?.trim())throw Error("Special Expert planning requires the canonical account and exact rendered preview");
   if([...existing,...booked].some(r=>r.platform===platform&&r.accountId===accountId&&r.content?.id===episodeId))
     throw Error("Existing Expert special-account dispatch; reconcile, never repost");
-  const preferred=date+"T"+cfg.preferredShanghaiTime+":00+08:00";
+  const planned=programTime(cfg,date,episodeId,p.caption);
+  const preferred=planned??date+"T"+cfg.preferredShanghaiTime+":00+08:00";
   const scheduledFor=firstBookedTime({calendar:{},records:[...existing,...booked],platform,accountId,contentId:episodeId,preferred,now});
+  if(planned&&scheduledFor!==planned)throw Error("Expert program slot unavailable, reconcile first");
   return {episodeId,platform,accountId,account:spec.account,contentVersionId:p.contentVersionId,contentHash:p.contentHash,videoSha256:p.videoSha256,caption:p.caption,scheduledFor};
  });
  if(!ownerDecision)return {publicationAuthorized:false,proposals};
@@ -44,10 +47,40 @@ export function specialExpertCalendar({cfg,evidence,episodeId,date,packages,plat
  return {publicationAuthorized:false,proposals,config:next};
 }
 
+// A Studio master has no legacy lesson-art draft. Only propose the verified
+// master for review. A technical receipt is not a publishable Expert export.
+export async function programPreview(input,inspect){
+ const {planProduction}=await import("./studio/production-control.mjs");
+ const {weekOf}=await import("./studio/cloud/keys.mjs");
+ const plan=planProduction({lane:"professional",language:"ru",week:weekOf(input.date),storyId:input.episodeId});
+ if(!plan.calendar||plan.calendar.scheduledFor.slice(0,10)!==input.date)throw Error("Wrong program date");
+ const receipt=await inspect(plan);
+ if(receipt.id!==plan.id||receipt.status!=="technical-review"||receipt.scriptHash!==plan.scriptHash||
+    receipt.publication!==false||!SHA.test(receipt.sha256??""))
+   throw Error("Studio master not ready for review: "+receipt.status);
+ const contentHash=plan.source.slice("story:".length);
+ return {contentHash,contentVersionId:input.episodeId+"-"+contentHash.slice(0,24),
+   caption:plan.caption,videoSha256:receipt.sha256,endingPolicy:plan.endingPolicy};
+}
+
 async function main(){
  const input=JSON.parse(await fs.readFile(process.argv[2],"utf8"));
  const routes=JSON.parse(await fs.readFile(path.join(PROJECT_ROOT,"content/publication-destinations.json"),"utf8"));
  const {records}=JSON.parse(await fs.readFile(path.join(PROJECT_ROOT,"content/feedback/publications.json"),"utf8"));
+ if(programId(input.episodeId)){
+  if(input.ownerDecision)throw Error("Private Studio review only. Use a reviewed publishing export for approval");
+  const p=await programPreview(input,async plan=>{
+   const {inspectProduction}=await import("./studio/cloud/receipt.mjs");
+   const {store}=await import("./studio/cloud/factory-store.mjs");
+   const grant=(await fs.readFile(path.join(PROJECT_ROOT,"review/server/.transfer"),"utf8")).trim();
+   if(!SHA.test(grant))throw Error("Private Studio review grant required");
+   return inspectProduction(store(plan.lane,grant),plan);
+  });
+  const packages=Object.fromEntries(input.platforms.map(platform=>[platform,p]));
+  const result=specialExpertCalendar({cfg:routes.expertDuplicateDestinations,evidence:input.evidence,episodeId:input.episodeId,date:input.date,platforms:input.platforms,packages,records});
+  console.log(JSON.stringify({...result,stage:"private-review"},null,2));
+  return;
+ }
  const {episode}=await getEpisode(input.episodeId,{seed:false,requireEditorialReview:true});
  if(episode.kind!=="expert"||episode.languageCode!=="ru-RU")throw Error("Only reviewed RU Expert media is permitted");
  const status=await readStatus(input.episodeId),packages={};

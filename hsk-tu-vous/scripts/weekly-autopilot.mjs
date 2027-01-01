@@ -354,7 +354,7 @@ function printPlan(plan) {
     ? "Voice: Gemini first (TG / uncached CTA), OpenRouter fallback on quota (429) is configured."
     : "WARNING: OpenRouter voice fallback is NOT configured (HSK_AI_OPENROUTER_FALLBACK_ENABLED=true + OPENROUTER_API_KEY) — a Gemini quota stop will wait for the reset.");
   const coverage=plan.professionalCoverage;
-  if(coverage){console.log(`Professional RU 18:00 Shanghai: ${coverage.covered}/${coverage.required} verified bookings`);for(const gap of coverage.gaps)console.log(`WARNING: Professional gap ${gap.date} ${gap.platform}: ${gap.reason}; resolve before buffer expires`);}
+  if(coverage){console.log(`Professional RU Shanghai: ${coverage.covered}/${coverage.required} verified bookings`);for(const gap of coverage.gaps)console.log(`WARNING: Professional gap ${gap.scheduledFor} ${gap.slot} ${gap.platform}: ${gap.reason}; resolve before buffer expires`);}
   for(const row of plan.expertDuplicates??[])console.log("Expert secondary "+row.platform+" "+row.contentId+" "+row.scheduledFor+" ("+row.delayHours+"h; "+row.stage+")");
   for(const row of plan.expert?.proposals??[])console.log("Expert proposal only (not authorized): "+row.date+" "+(row.contentId??row.stage));
   if(plan.fourthFormat){const f=plan.fourthFormat;console.log(`Fourth format (expert, ${f.approvalMode}): ${f.nextItemId??"none"} | RU ${f.ru.voiceStatus}/${f.ru.reviewStage??"unprepared"} live=${f.ru.liveEventAuthored?"✓":"missing"} cover=${f.ru.coverAuthored?"✓":"missing"} | TJ ${f.tg.paused?"paused":f.tg.voiceStatus}`);}

@@ -150,15 +150,17 @@ export const createServer = () => {
     language: z.enum(["ru","tg","uz"]),
     week: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     storyId: z.string().regex(/^[a-z0-9][a-z0-9_-]{0,119}$/).optional(),
+    programDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+    programSlot: z.enum(["serial","expert"]).optional(),
     trial: z.string().regex(/^trial:[a-f0-9]{64}$/).optional(),
   }).strict();
   registerTool("plan_studio_production", {
     title: "Check a single coded Studio production",
-    description: "Read-only. UTC Monday, one business and language. Omit storyId for weekly production. A ready bound story or a returned trial may be selected separately. No audio, rendering, upload or approval.",
+    description: "Read-only. UTC Monday, one business and language. For Professional RU choose programDate (Shanghai) and programSlot (serial or expert) together, or a storyId. Omit all three for weekly production. A ready bound story or a returned trial may be selected separately. No audio, rendering, upload or approval.",
     annotations: {readOnlyHint:true},
     inputSchema: productionInput,
   }, async input=>withToolErrors(async ()=>(await import("./studio/production-control.mjs")).planProduction(input)));
-  const savedProduction=productionInput.omit({storyId:true,trial:true}).extend({
+  const savedProduction=productionInput.omit({storyId:true,trial:true,programDate:true,programSlot:true}).extend({
     source:z.string().regex(/^(weekly|(story|trial):[a-f0-9]{64})$/).optional(),
     decision:z.string().regex(/^[a-f0-9]{64}$/).optional(),
   });

@@ -1,3 +1,4 @@
+import {programTime} from "./studio/professional-program.mjs";
 import {createHash} from "node:crypto";
 import {publicationScheduledFor,validatePublicationSchedule,validatePublicationTarget} from "./publication-policy.mjs";
 import {assertExpertReservedTarget} from "./expert-schedule.mjs";
@@ -71,6 +72,8 @@ export function assertIndependentExpertSchedule(input,cfg){
  const spec=expertDuplicateDestination(language,platform,accountId);
  const when=Date.parse(scheduledFor);
  if(!spec||spec.ownerAuthorized!==true||spec.zernioPublishingAuthorized!==true||language!=="ru"||!["instagram","tiktok"].includes(platform)||mode!=="scheduled"||!/^expert-[a-z0-9-]+$/.test(episodeId??"")||!SHA.test(contentHash??"")||!SHA.test(videoSha256??"")||contentVersionId!==episodeId+"-"+contentHash.slice(0,24)||typeof caption!=="string"||!caption.trim()||!Array.isArray(records)||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/.test(scheduledFor??"")||!Number.isFinite(when)||when<=now+20*60000)throw Error("Expert special account needs the exact reviewed RU format-4 package and future time");
+ const planned=programTime(cfg,scheduledFor.slice(0,10),episodeId,caption);
+ if(planned&&planned!==scheduledFor)throw Error("Incorrect daily Expert slot");
  if(!Array.isArray(cfg.reservations))throw Error("Invalid Expert special account reservations");
  const matching=cfg.reservations.filter(r=>r.episodeId===episodeId&&r.platform===platform&&r.accountId===accountId);
  const row=matching[0];

@@ -1,4 +1,9 @@
 // Shared by the MCP preview and Linux preflight. No provider calls or writes.
+import {
+  programId,
+  programIds,
+  professionalBrief,
+} from "../professional-program.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { check, hash, norm, read, root } from "../base.mjs";
@@ -87,6 +92,12 @@ export function stageOrder(story, episode, lane, week, language) {
   return { story, week, narration, parts, publication: false };
 }
 
+export function programOrder(id) {
+  if (!programId(id)) return null;
+  const { story, episode } = professionalBrief(id);
+  return { story: bindPrivate(story, episode), episode };
+}
+
 function readOrder(lane, week, language, source) {
   const dir = "content/studio";
   const matches = fs
@@ -94,6 +105,22 @@ function readOrder(lane, week, language, source) {
     .filter((file) => file.endsWith("." + language + ".json"))
     .map((file) => read(dir + "/" + file))
     .filter((s) => source === "story:" + hash(s));
+  if (!matches.length && lane === "professional" && language === "ru") {
+    for (const id of programIds(week)) {
+      // A stale draft must not block unrelated episodes.
+      let order;
+      try {
+        order = programOrder(id);
+      } catch {
+        continue;
+      }
+      if (source === "story:" + hash(order.story))
+        return {
+          ...stageOrder(order.story, order.episode, lane, week, language),
+          caption: order.episode.caption,
+        };
+    }
+  }
   check(matches.length === 1, "missing or ambiguous staged source");
   const story = matches[0];
   check(/^[a-z0-9][a-z0-9_-]{0,119}$/.test(story.id), "invalid episode ID");

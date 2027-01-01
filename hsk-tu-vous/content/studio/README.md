@@ -181,3 +181,13 @@ and duration. Record listening on both devices, product checks or Mandarin
 and recall where applicable. Record owner review only after it happened.
 This report checks receipt completeness and file identity. It grants no
 authority to publish. Never use estimated rehearsal times as measured cues.
+
+## Professional RU week
+
+The Sunday job in `.github/workflows/studio-factory.yml` runs at 06:02 UTC. A single GitHub runner checks all 14 private orders, installs tools at most once and produces missing masters sequentially. The other scheduled Factory jobs do not select the serial. A rerun uses the original GitHub run date. If a speech claim has no recording, investigate it before resuming. Keep missing scripts open. Never loop a season.
+
+From `hsk-tu-vous/`, `node scripts/studio/cloud/weekly-program.mjs plan 2027-01-04` prints the non-publishing plan. For a single MCP preview call `plan_studio_production` with `{"lane":"professional","language":"ru","week":"2027-01-04","programDate":"2027-01-04","programSlot":"serial"}`. Use `expert` for the second slot. A direct story ID and a date/slot request share the same order. A new source revision or caption requires a new decision.
+
+In `professional-program.json` each beat contains narration, panda action, supporting action, camera, changes to prop placement and an optional supporting character. The clock comes from measured speech. The first season has 26 story entries and two separately labelled epilogues. The 28 RU practice scripts take their topics from 006–033, with full episode hashes for 006–012 and RU editorial draft hashes thereafter. These new private variants do not change primary editorial statuses, reservations, original scripts or paid audio.
+
+The job summary reports technical results for each planned release time. The special calendar CLI reads a verified Studio receipt for a proposed preview only. A master still needs visual, voice, language, face, product and link review plus the separate approved publishing package. Never treat the summary or a proposed time as Zernio evidence. There is no automatic DM in this job.

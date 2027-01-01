@@ -7,7 +7,7 @@ export function scheduleReceipt(date, records) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(+day) || day.toISOString().slice(0,10) !== date) throw Error("invalid UTC day");
   const runs = records.filter(r => r.event === "schedule" && r.head_branch === "main" && r.path === ".github/workflows/studio-factory.yml" && r.created_at?.slice(0,10) === date)
     .map(r => ({ id:r.id, created:r.created_at, commit:r.head_sha, conclusion:r.conclusion, url:r.html_url }));
-  return {utcDate:date, expected:[1,3,5].includes(day.getUTCDay()), status:runs.length ? "scheduled-event-observed" : "no-scheduled-event-observed", runs, outputVerified:false};
+  return {utcDate:date, expected:[1,3,5].includes(day.getUTCDay())||(date>="2027-01-03"&&day.getUTCDay()===0), status:runs.length ? "scheduled-event-observed" : "no-scheduled-event-observed", runs, outputVerified:false};
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const date=process.argv[2] ?? new Date().toISOString().slice(0,10);
