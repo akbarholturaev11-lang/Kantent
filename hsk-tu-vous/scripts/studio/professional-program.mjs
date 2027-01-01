@@ -102,7 +102,10 @@ export function professionalBrief(id) {
     endingPolicy: "no-cta",
     sourceRevision: part.sourceRevision ?? null,
   };
-  const cast = ["panda", ...new Set(beats.map((beat) => beat[5] ?? "rabbit"))];
+  const cast = part.staging?.cast ?? [
+    "panda",
+    ...new Set(beats.map((beat) => beat[5] ?? "rabbit")),
+  ];
   if (isSerial)
     check(
       cast.every((actor) => season.roles[actor]),
@@ -140,9 +143,9 @@ export function professionalBrief(id) {
     set: "stage",
     direction: "professional",
     language: "ru",
-    location: part.location ?? "desk",
+    location: part.staging?.location ?? part.location ?? "desk",
     cast,
-    props,
+    props: part.staging ? { ...props, ...part.staging.props } : props,
     ideas: {
       story: {
         cause: scenes[0].narration,
@@ -150,7 +153,7 @@ export function professionalBrief(id) {
         effect: scenes.at(-1).narration,
       },
     },
-    shots,
+    shots: part.staging?.shots ?? shots,
   };
   return { story, episode };
 }

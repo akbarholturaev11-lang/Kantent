@@ -9,9 +9,13 @@ export const LOCATIONS = {
   taxi: { table: true, ground: 1330, edge: [-50, 1150] },
   street: { table: false, ground: 1345, edge: [-380, 1480] },
   carriage: { table: false, ground: 1345, edge: [-480, 1540] },
+  exhibition: { table: true, ground: 1360, edge: [-480, 1540] },
+  library: { table: true, ground: 1360, edge: [-480, 1540] },
+  bookshop: { table: true, ground: 1360, edge: [-480, 1540] },
+  practice: { table: true, ground: 1360, edge: [-480, 1540] },
 };
 export const PROPS =
-  "menu cup teapot glass bill coins card book phone timer pencil notebook product bag ticket pass bowl laptop film horse brain bolt tile tone".split(
+  "menu cup teapot glass bill coins card book phone timer pencil notebook product bag ticket pass bowl laptop film horse brain bolt tile tone chair".split(
     " ",
   );
 const TAU = Math.PI * 2;
@@ -86,6 +90,8 @@ const base = {
   eyes: 0,
   lift: 0,
   expr: "calm",
+  seated: 0,
+  back: 0,
 };
 const wave = (t, hz, size) => Math.sin((TAU * hz * t) / 30) * size;
 const fade = (t, frames) => clamp(1 - t / frames);
@@ -321,6 +327,16 @@ export const VERBS = {
     up: 1.4,
     look: 1.7,
   },
+  sit: { seated: 1, crouch: 9, near: [23, 86], far: [-23, 86], look: 1.2 },
+  turnback: {
+    seated: 1,
+    back: 1,
+    crouch: 9,
+    near: [22, 87],
+    far: [-22, 87],
+    look: 0,
+  },
+  one: { near: [32, 45], far: [-22, 86], nod: -3, look: 1.9 },
   give: { near: [56, 70], far: [-22, 84], tilt: 9, look: 1.9, expr: "happy" },
   take: {
     near: [42, 72],
@@ -379,7 +395,16 @@ function index(track, f) {
 }
 const doing = (stage, i, id) => stage.track[i]?.does?.[id] ?? "rest";
 function target(stage, i, id) {
-  return { ...base, ...VERBS[doing(stage, i, id)] };
+  const pose = { ...base, ...VERBS[doing(stage, i, id)] };
+  if (stage.cinematic) {
+    pose.near = [clamp(pose.near[0], -30, 30), pose.near[1]];
+    pose.far = [clamp(pose.far[0], -24, 24), pose.far[1]];
+    if (doing(stage, i, id) === "freeze") {
+      pose.near = [28, 58];
+      pose.far = [-24, 60];
+    }
+  }
+  return pose;
 }
 const outside = (stage, id) => (stage.marks[id] < 540 ? -330 : 1080 + 330);
 /** Where the actor stands once the action of shot i has finished. */
@@ -390,7 +415,17 @@ function place(stage, i, id) {
   }
   return VERBS[doing(stage, i, id)].to ? outside(stage, id) : stage.marks[id];
 }
-const numeric = ["tilt", "nod", "crouch", "look", "up", "eyes", "lift"];
+const numeric = [
+  "tilt",
+  "nod",
+  "crouch",
+  "look",
+  "up",
+  "eyes",
+  "lift",
+  "seated",
+  "back",
+];
 /** Speech loudness without the flicker of single frames. */
 function loudness({ speech = [] }, t) {
   const at = (k) => speech[Math.min(speech.length - 1, Math.max(0, k))] ?? 0;
@@ -398,7 +433,7 @@ function loudness({ speech = [] }, t) {
     (at(t - 2) + 2 * at(t - 1) + 3 * at(t) + 2 * at(t + 1) + at(t + 2)) / 9
   );
 }
-export function actorAt(stage, id, f) {
+function baseActorAt(stage, id, f) {
   const i = index(stage.track, f),
     shot = stage.track[i],
     t = f - shot.from;
@@ -476,6 +511,9 @@ export function actorAt(stage, id, f) {
     up: pose.up,
     crouch: pose.crouch,
     eyes: pose.eyes,
+    seated: pose.seated,
+    back: pose.back,
+    gesture: doing(stage, i, id),
     expr: !changed || t > 5 ? now.expr : was.expr,
     voice: amp,
     near: hand(near),
@@ -487,15 +525,33 @@ export function actorAt(stage, id, f) {
   };
 }
 
+/** A transport action moves the prop and its supporting paw together. */
+export function actorAt(stage, id, f) {
+  const actor = baseActorAt(stage, id, f);
+  const shot = stage.track[index(stage.track, f)];
+  for (const [prop, contact] of Object.entries(shot.contact ?? {})) {
+    if (contact.actor !== id) continue;
+    const at = propAt(stage, prop, f);
+    if (!at || at.opacity <= 0) continue;
+    actor[contact.hand ?? "near"] = [at.x, at.y];
+  }
+  return actor;
+}
+
 const SPOTS = { left: 262, mid: 520, right: 792 };
 function anchor(stage, where, f, tall = false) {
   if (where === "none" || !where) return null;
   const [place, detail] = where.split(/[:.]/);
+  if (place === "offscreen")
+    return [detail === "left" ? -280 : 1360, stage.ground - 118];
   if (place === "table")
-    return [SPOTS[detail ?? "mid"], stage.ground + (stage.table ? -118 : 6)];
+    return [
+      (stage.spots ?? SPOTS)[detail ?? "mid"],
+      stage.ground + (stage.table ? -118 : 6),
+    ];
   if (place === "front")
     return [{ left: 322, right: 738 }[detail] ?? 520, tall ? 1215 : 690];
-  const actor = actorAt(stage, place, f);
+  const actor = baseActorAt(stage, place, f);
   if (detail === "both")
     return [
       (actor.near[0] + actor.far[0]) / 2,
@@ -522,9 +578,54 @@ export function propAt(stage, id, f) {
   if (!a && !b) return null;
   const p = !a ? b : !b ? a : [mix(a[0], b[0], u), mix(a[1], b[1], u)];
   const far = a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 0;
+  const writes = (row) => Object.values(row.does ?? {}).includes("write");
+  let tracing = false;
+  if (
+    stage.cinematic &&
+    stage.props[id]?.kind === "pencil" &&
+    writes(stage.track[i])
+  ) {
+    const paper = Object.entries(stage.props).find(
+      ([, spec]) => spec.flat && spec.boxes,
+    );
+    const page = paper && propAt(stage, paper[0], f);
+    if (page) {
+      const age = Math.min(page.drawAge, paper[1].boxes * 12 - 0.0001),
+        n = Math.min(paper[1].boxes - 1, Math.floor(age / 12)),
+        t = age % 12;
+      const x = -69 + n * 53;
+      const corners = [
+        [x, -31],
+        [x + 31, -34],
+        [x + 38, -10],
+        [x + 7, -7],
+        [x, -31],
+      ];
+      const q = clamp(t / 8) * 4,
+        k = Math.min(3, Math.floor(q));
+      let dx = mix(corners[k][0], corners[k + 1][0], q - k),
+        dy = mix(corners[k][1], corners[k + 1][1], q - k);
+      if (t > 8 && n < paper[1].boxes - 1) {
+        const lift = (t - 8) / 4;
+        dx = x + 53 * smooth(lift);
+        dy = -31 - 14 * Math.sin(Math.PI * lift);
+      }
+      const scale = page.scale * (stage.scale / 6.35) * (paper[1].scale ?? 1);
+      p[0] = page.x + dx * scale;
+      p[1] = page.y + dy * scale;
+      tracing = true;
+    }
+  }
+  const draw =
+    stage.props[id]?.boxes &&
+    stage.track
+      .slice(0, i + 1)
+      .find(
+        (row) => writes(row) && row.props?.[id] && row.props[id] !== "none",
+      );
   return {
     x: p[0],
-    y: p[1] - Math.min(80, far * 0.3) * Math.sin(Math.PI * u),
+    y: tracing ? p[1] : p[1] - Math.min(80, far * 0.3) * Math.sin(Math.PI * u),
     scale: !a ? 0.72 + 0.28 * smooth((f - start) / 14) : 1,
     opacity: !a
       ? smooth((f - start) / 9)
@@ -538,7 +639,10 @@ export function propAt(stage, id, f) {
     pair: now.spot.startsWith("front:"),
     spot: now.spot,
     age: f - start,
-    turn: far ? 9 * Math.sin(Math.PI * u) : 0,
+    ...(stage.props[id]?.boxes
+      ? { drawAge: draw ? f - draw.from : stage.props[id].boxes * 12 }
+      : {}),
+    turn: !tracing && far ? 9 * Math.sin(Math.PI * u) : 0,
   };
 }
 
@@ -586,6 +690,21 @@ function aim(stage, shot) {
 /** A lens that is carried from one aim to the next like a camera on a slider. */
 export function lensAt(stage, f, only) {
   const i = index(stage.track, f);
+  if (stage.cinematic) {
+    const shot = only ?? stage.track[i],
+      view = aim(stage, shot);
+    if (["wide", "pair"].includes(shot.angle)) {
+      // The whole-body shots leave feet above the existing caption slot,
+      // including the small push at the end of the shot.
+      view.y = Math.max(
+        view.y,
+        stage.ground - (1360 - FRAME.cy) / (view.z * 1.012),
+      );
+    }
+    const push =
+      1 + 0.012 * smooth((f - shot.from) / Math.max(1, shot.to - shot.from));
+    return { ...view, z: view.z * push };
+  }
   const path = [];
   for (let k = 0; k <= i; k++) {
     const shot = k === i && only ? only : stage.track[k];
@@ -620,6 +739,12 @@ export const project = (lens, [x, y]) => [
 
 /** Everything the renderer needs, from plain story data. */
 export function stageOf({ location, cast, marks, props = {}, track }) {
+  const first = track[0]?.scene;
+  if (first) {
+    location = first.location;
+    cast = first.cast;
+    marks = first.marks;
+  }
   return {
     ...LOCATIONS[location],
     location,
@@ -627,5 +752,34 @@ export function stageOf({ location, cast, marks, props = {}, track }) {
     scale: scaleFor(cast),
     props,
     track,
+  };
+}
+
+/** Explicit scene changes reset room state; ordinary shots retain continuity. */
+export function stageAt(stage, f) {
+  let start = 0,
+    scene;
+  const active = index(stage.track, f);
+  for (let i = 0; i <= active; i++) {
+    if (stage.track[i].scene) {
+      start = i;
+      scene = stage.track[i].scene;
+    }
+  }
+  if (!scene) return stage;
+  let end = start + 1;
+  while (end < stage.track.length && !stage.track[end].scene) end++;
+  const cast = scene.cast;
+  return {
+    ...stage,
+    ...LOCATIONS[scene.location],
+    location: scene.location,
+    marks: marksFor(cast, scene.marks),
+    scale: scaleFor(cast),
+    cinematic: true,
+    sceneStart: stage.track[start].from,
+    visibleCast: cast,
+    spots: scene.spots,
+    track: stage.track.slice(start, end),
   };
 }

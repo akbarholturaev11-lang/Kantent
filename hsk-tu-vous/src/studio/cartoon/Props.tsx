@@ -304,6 +304,45 @@ export function PropArt({
         </g>
       );
     case "card": {
+      if (spec.flat)
+        return (
+          <g>
+            <path
+              d="M-110 -54L88 -72L117 -2L-94 17Z"
+              fill="#eee4ca"
+              stroke="#9b8b70"
+              strokeWidth="2"
+            />
+            {spec.boxes ? (
+              Array.from({ length: spec.boxes }, (_, i) => {
+                const drawn = Math.max(0, Math.min(1, (age - i * 12) / 8));
+                return (
+                  <path
+                    key={i}
+                    d={`M${-69 + i * 53} -31l31 -3l7 24l-31 3Z`}
+                    fill="none"
+                    stroke="#5a5147"
+                    strokeWidth="3"
+                    pathLength="1"
+                    strokeDasharray="1"
+                    strokeDashoffset={1 - drawn}
+                  />
+                );
+              })
+            ) : (
+              <text
+                x="0"
+                y="-14"
+                fontFamily={FONT}
+                fontSize="24"
+                fill="#655b4a"
+                textAnchor="middle"
+              >
+                {text}
+              </text>
+            )}
+          </g>
+        );
       const w = Math.max(
         150,
         [...text].length * (hanzi(text) === HANZI_FONT ? 46 : 27) + 56,
@@ -351,6 +390,51 @@ export function PropArt({
       );
     }
     case "phone":
+      if (spec.back)
+        return (
+          <g transform="translate(0 4) rotate(4)">
+            <rect
+              x="-66"
+              y="-232"
+              width="132"
+              height="232"
+              rx="25"
+              fill="#334b54"
+              stroke="#29323b"
+              strokeWidth="5"
+            />
+            <rect
+              x="-48"
+              y="-214"
+              width="48"
+              height="67"
+              rx="11"
+              fill="#253640"
+            />
+            <circle
+              cx="-25"
+              cy="-195"
+              r="10"
+              fill="#111f27"
+              stroke="#647878"
+              strokeWidth="3"
+            />
+            <circle
+              cx="-25"
+              cy="-167"
+              r="10"
+              fill="#111f27"
+              stroke="#647878"
+              strokeWidth="3"
+            />
+            <path
+              d="M-52 -124V-24M-23 -10H23"
+              stroke="#6d8689"
+              strokeWidth="3"
+              opacity=".5"
+            />
+          </g>
+        );
       if (spec.capture)
         return (
           <g>
@@ -543,6 +627,42 @@ export function PropArt({
         </g>
       );
     case "notebook": {
+      if (spec.closed)
+        return (
+          <g>
+            <ellipse
+              cx="0"
+              cy="8"
+              rx="94"
+              ry="13"
+              fill="#252d33"
+              opacity=".18"
+            />
+            <path
+              d="M-88 -44L62 -59L92 -12L-60 4Z"
+              fill="#eee4cb"
+              stroke="#564738"
+              strokeWidth="3"
+            />
+            <path
+              d="M-88 -49L62 -64L92 -17L-60 -1Z"
+              fill={spec.color ?? "#b9764e"}
+              stroke="#564738"
+              strokeWidth="3"
+            />
+            <path
+              d="M-72 -48L-45 -4M-62 4L92 -12"
+              fill="none"
+              stroke="#e3cbb1"
+              strokeWidth="3"
+            />
+            <path
+              d="M-29 -36L39 -43L52 -24L-17 -17Z"
+              fill="#eddfbe"
+              opacity=".85"
+            />
+          </g>
+        );
       const chars = [...(lines[0] ?? "")];
       // One character per cell in the recall exercise. Single-character
       // rehearsals retain the original open book and centre fold.
@@ -937,7 +1057,43 @@ export function PropArt({
           />
         </g>
       );
+    case "chair":
+      return (
+        <g stroke="#4d443c" strokeWidth="7" strokeLinejoin="round">
+          <path
+            d="M-63 0L-70 -184Q-70 -207 -50 -207H50Q70 -207 70 -184L63 0"
+            fill="#52756d"
+          />
+          <path d="M-62 -107H62M-46 0L-57 136M46 0L57 136" fill="none" />
+          <path d="M-82 -12L61 -28L91 10L-61 24Z" fill="#b38b61" />
+        </g>
+      );
     case "bag":
+      if (spec.variant === "shopping")
+        return (
+          <g>
+            <ellipse cy="5" rx="72" ry="14" fill="#283634" opacity=".2" />
+            <path
+              d="M-50 -130L61 -141L75 0L-56 9Z"
+              fill="#bb9160"
+              stroke="#725940"
+              strokeWidth="4"
+            />
+            <path d="M61 -141L80 -111L75 0L58 -16Z" fill="#9d754f" />
+            <path
+              d="M-23 -128V-163Q-20 -184 10 -179Q39 -178 38 -153V-134"
+              fill="none"
+              stroke="#6b5742"
+              strokeWidth="7"
+            />
+            <path
+              d="M-45 -111L-42 -8M-42 -9L54 -18"
+              fill="none"
+              stroke="#dfb57e"
+              strokeWidth="3"
+            />
+          </g>
+        );
       return <Bag at={[0, -160]} />;
     case "ticket":
       return <Ticket at={[0, 0]} front no={text} angle={-8} />;

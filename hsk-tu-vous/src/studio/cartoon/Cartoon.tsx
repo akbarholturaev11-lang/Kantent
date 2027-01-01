@@ -26,7 +26,7 @@ const frontScale = (spec: PropSpec, pair: boolean) =>
         ? 1.28
         : 1.62;
 // Paws rest on a flat page, but reach behind an object that stands up.
-const flat = (kind: string) => kind === "notebook";
+const flat = (spec: PropSpec) => spec.kind === "notebook" || spec.flat;
 
 function Mark({ actor, f }: { actor: Actor; f: number }) {
   const { fx, side, s, age } = actor,
@@ -83,7 +83,12 @@ function Mark({ actor, f }: { actor: Actor; f: number }) {
   );
 }
 
-const artFor = (a: Actor, layer: "body" | "arms", f: number) => (
+const artFor = (
+  a: Actor,
+  layer: "body" | "arms",
+  f: number,
+  cinematic = false,
+) => (
   <Cast
     id={a.id as Kind}
     f={f}
@@ -102,6 +107,11 @@ const artFor = (a: Actor, layer: "body" | "arms", f: number) => (
     eyesClosed={a.eyes}
     expression={a.expr}
     voice={a.voice}
+    cinematic={cinematic}
+    seated={a.seated}
+    back={a.back}
+    gesture={a.gesture}
+    gestureLeft={a.side < 0 && a.id !== "crane"}
     left={a.side > 0 || a.id === "crane" ? a.far : a.near}
     right={a.side > 0 || a.id === "crane" ? a.near : a.far}
     layer={layer}
@@ -147,14 +157,14 @@ export function Cartoon({
   const draw = (p: (typeof items)[number]) => (
     <g
       key={p.id}
-      transform={`translate(${p.at!.x} ${p.at!.y}) rotate(${p.at!.turn}) scale(${p.at!.scale * (p.at!.front ? frontScale(p.spec, p.at!.pair) : (stage.scale / 6.35) * (p.spec.kind === "horse" ? 1.35 : 1))})`}
+      transform={`translate(${p.at!.x} ${p.at!.y}) rotate(${p.at!.turn}) scale(${(p.spec.scale ?? 1) * p.at!.scale * (p.at!.front ? frontScale(p.spec, p.at!.pair) : (stage.scale / 6.35) * (p.spec.kind === "horse" ? 1.35 : 1))})`}
       opacity={p.at!.opacity}
     >
       <PropArt
         held={p.at!.held}
         spec={p.spec}
         f={f}
-        age={p.at!.age}
+        age={p.at!.drawAge ?? p.at!.age}
         image={image}
         open={shot.shut === p.id ? 1 - 0.88 * settle(f - shot.at) : 1}
       />
@@ -173,20 +183,26 @@ export function Cartoon({
             transform={`translate(507 975) scale(${lens.z}) translate(${-lens.x} ${-lens.y})`}
           >
             <Backdrop place={stage.location} f={f} shot={shot} />
+            {items.filter((p) => p.spec.kind === "chair").map(draw)}
             {actors.map((a) => (
-              <g key={a.id}>{artFor(a, "body", f)}</g>
+              <g key={a.id}>{artFor(a, "body", f, stage.cinematic)}</g>
             ))}
             <Front place={stage.location} f={f} />
             {items
-              .filter((p) => !p.at!.held && !p.at!.front && flat(p.spec.kind))
+              .filter((p) => !p.at!.held && !p.at!.front && flat(p.spec))
               .map(draw)}
             {actors.map((a) => (
               <g key={a.id}>
                 {items
-                  .filter((p) => p.at!.held && p.at!.spot.startsWith(a.id))
+                  .filter(
+                    (p) =>
+                      p.at!.held &&
+                      p.at!.spot.startsWith(a.id) &&
+                      p.spec.kind !== "chair",
+                  )
                   .map(draw)}
-                {artFor(a, "arms", f)}
-                {!(a.fx === "dots" && shot.think) && (
+                {artFor(a, "arms", f, stage.cinematic)}
+                {!stage.cinematic && !(a.fx === "dots" && shot.think) && (
                   <g opacity={a.fade}>
                     <Mark actor={a} f={f} />
                   </g>
@@ -196,11 +212,19 @@ export function Cartoon({
             {items
               .filter(
                 (p) =>
-                  p.at!.held && !cast.some((id) => p.at!.spot.startsWith(id)),
+                  p.at!.held &&
+                  !cast.some((id) => p.at!.spot.startsWith(id)) &&
+                  p.spec.kind !== "chair",
               )
               .map(draw)}
             {items
-              .filter((p) => !p.at!.held && !p.at!.front && !flat(p.spec.kind))
+              .filter(
+                (p) =>
+                  !p.at!.held &&
+                  !p.at!.front &&
+                  !flat(p.spec) &&
+                  p.spec.kind !== "chair",
+              )
               .map(draw)}
             {items.filter((p) => p.at!.front).map(draw)}
           </g>
@@ -220,8 +244,9 @@ export function Cartoon({
         style={{
           position: "absolute",
           inset: 0,
-          background:
-            "linear-gradient(180deg,#0c0b1d66,#15102833 15%,transparent 30%,transparent 65%,#150f20b8 73%,#150f2099 79%,#110b1f33 88%),radial-gradient(ellipse 82% 66% at 47% 50%,transparent 55%,#130c2470 100%)",
+          background: stage.cinematic
+            ? "linear-gradient(180deg,#16212b24,transparent 24%,transparent 67%,#182126b0 79%,#18212670 100%),radial-gradient(ellipse at 50% 45%,transparent 50%,#14222c30)"
+            : "linear-gradient(180deg,#0c0b1d66,#15102833 15%,transparent 30%,transparent 65%,#150f20b8 73%,#150f2099 79%,#110b1f33 88%),radial-gradient(ellipse 82% 66% at 47% 50%,transparent 55%,#130c2470 100%)",
         }}
       />
       {before && !hasLine(shot) && age < 8 && (

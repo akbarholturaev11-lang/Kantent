@@ -137,7 +137,14 @@ export function direct(story, take, { camera = {} } = {}) {
       story.marks,
       rows
         .slice(0, i + 1)
-        .map((s, k) => [s.cue, s.does, s.props, camera[k] ?? s.angle]),
+        .map((s, k) => [
+          s.cue,
+          s.does,
+          s.props,
+          s.scene,
+          s.contact,
+          camera[k] ?? s.angle,
+        ]),
     ]);
     return {
       id: String(i),

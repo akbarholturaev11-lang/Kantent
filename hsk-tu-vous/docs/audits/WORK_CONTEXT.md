@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-055 — Full first serial through the canonical production path (2027-01-01)
+
+- Symptom: Owner rejected the separate 8.8-second 3D experiment and requested the **complete first episode through the main pipeline**. Do not resume or promote that experimental composition.
+- Cause: The first production script had one room for all recollections, global cast visible through unrelated scenes, generic leave instead of seated back-turn, no speaker binding, and prop motion independent of a supporting paw.
+- Remedy: Reusable scene-local state in `performance.mjs` and the existing `StoryReview` stage; exhibition/library/bookshop/practice rooms; explicit prop contact and speaker bindings; seated/back-facing poses. First-episode staging is authored beside its original 27 spoken beats, now with 29 measured visual events. Existing other sources and continuous single-room motion are preserved.
+- Evidence: Exact narration hash remains `b22f614d99f2c4b3f6e95d6eeed853abe26ba23df8d1acd7ad83ab6ba5fda1f9`. Saved R2 voice (4,771,884 bytes) and 171 measured words confirmed. Speech identity remains `e0710e87cdc0ffdc49596ced639d8acd136a444ecd71a7ed1ab168796b838e57`. No TTS request is needed.
+- Prevention: The automatic program stays rejected. Only `expert-serial-001` is permitted for owner-requested private repair via normal `planProduction`/Factory dispatch. Publication still requires its exact preview. Local camera checks use `scripts/studio/renderer.mjs` and `src/studio/entry.tsx`, not another composition or dependency environment.
+- Status: Before server dispatch, 98 existing Studio tests and 23 scene/legacy-stage tests passed; typecheck/lint and consistency passed. New tests cover room isolation, prop contact, speaker-only mouth movement, seated ending and the bounded normal dispatch. These technical results are not owner visual acceptance. Final exact-head CI and real Linux master/export are the next required evidence.
+
 ### EXP-054 — Rejected serial visual format (2027-01-01)
 
 - Symptom: Owner rejected the rendered first serial. The SVG desk stage did not meet the requested cinematic scene, physical movement and object-contact quality.

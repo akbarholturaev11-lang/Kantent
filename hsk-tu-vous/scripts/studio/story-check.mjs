@@ -2,6 +2,7 @@ import { LOCATIONS, PROPS, RIGGED, VERBS } from "./performance.mjs";
 
 const PAPER = ["overflow", "center", "one", "two", "three", "margin", "next"];
 const spotOk = (spot, cast) => {
+  if (/^offscreen:(left|right)$/.test(String(spot))) return true;
   if (/^(none|front(:left|:right)?)$/.test(String(spot))) return true;
   const [place, detail] = String(spot).split(/[:.]/);
   return place === "table"
@@ -24,8 +25,20 @@ export function inspectStoryboard(story, cards, genuineCapture) {
   const why = [];
   const need = (ok, reason) => ok || why.push(reason);
   const { cast = [], props = {}, shots = [], ideas = {} } = story;
-  need(Object.hasOwn(LOCATIONS, story.location), "unknown location: " + story.location);
-  need(cast.length > 0 && cast.length < 4, "use one to three actors");
+  need(
+    Object.hasOwn(LOCATIONS, story.location),
+    "unknown location: " + story.location,
+  );
+  const multiScene = shots.some((s) => s.scene);
+  if (multiScene)
+    need(
+      Boolean(shots[0]?.scene),
+      "a multi-scene story must establish its first scene",
+    );
+  need(
+    cast.length > 0 && cast.length <= (multiScene ? RIGGED.length : 3),
+    "use one to three actors per scene",
+  );
   for (const id of cast) need(RIGGED.includes(id), "no movable artwork: " + id);
   for (const [id, spec] of Object.entries(props)) {
     need(PROPS.includes(spec?.kind), "no drawing for prop: " + id);
@@ -47,14 +60,48 @@ export function inspectStoryboard(story, cards, genuineCapture) {
   );
   const doing = Object.fromEntries(cast.map((id) => [id, "rest"]));
   let last = "";
+  let visible = cast;
   shots.forEach((row, i) => {
     const at = `shot ${i} «${row.cue}»: `;
+    if (row.scene) {
+      need(
+        Object.hasOwn(LOCATIONS, row.scene.location),
+        at + "unknown scene location",
+      );
+      need(
+        row.scene.cast?.length > 0 &&
+          row.scene.cast.length <= 3 &&
+          new Set(row.scene.cast).size === row.scene.cast.length &&
+          row.scene.cast.every((id) => cast.includes(id)),
+        at + "invalid scene cast",
+      );
+      visible = row.scene.cast ?? [];
+      need(
+        Object.entries(row.scene.marks ?? {}).every(
+          ([id, n]) => visible.includes(id) && Number.isFinite(n),
+        ),
+        at + "invalid scene marks",
+      );
+      need(
+        Object.entries(row.scene.spots ?? {}).every(
+          ([id, n]) =>
+            ["left", "mid", "right"].includes(id) &&
+            Number.isFinite(n) &&
+            n >= 0 &&
+            n <= 1080,
+        ),
+        at + "invalid table positions",
+      );
+      for (const id of Object.keys(props)) spots[id] = "none";
+    }
     need(row.cue, at + "no spoken cue");
     need(Object.hasOwn(ideas, row.idea), at + "no idea explains it");
     used.add(row.idea);
     need(angleOk(row.angle ?? "", story), at + "unknown angle " + row.angle);
     for (const [id, verb] of Object.entries(row.does ?? {})) {
       need(cast.includes(id), at + "not in the cast: " + id);
+      if (multiScene)
+        need(visible.includes(id), at + "actor outside this scene: " + id);
       need(Object.hasOwn(VERBS, verb), at + "no such action: " + verb);
       doing[id] = verb;
     }
@@ -64,6 +111,14 @@ export function inspectStoryboard(story, cards, genuineCapture) {
       need(spotOk(spot, cast), at + "nowhere to put " + id + ": " + spot);
       spots[id] = spot;
     }
+    for (const [id, contact] of Object.entries(row.contact ?? {})) {
+      need(
+        Object.hasOwn(props, id) &&
+          visible.includes(contact.actor) &&
+          [undefined, "near", "far"].includes(contact.hand),
+        at + "invalid prop contact",
+      );
+    }
     if (row.say) {
       need(cast.includes(row.voice), at + "a line needs its speaker");
       need(
@@ -72,6 +127,8 @@ export function inspectStoryboard(story, cards, genuineCapture) {
       );
     }
     const [kind, id] = String(row.angle).split(":");
+    if (kind === "close" && multiScene)
+      need(visible.includes(id), at + "close-up outside the scene");
     if (kind === "prop")
       need(spots[id] !== "none", at + "the lens finds no " + id);
     if (kind === "close")
