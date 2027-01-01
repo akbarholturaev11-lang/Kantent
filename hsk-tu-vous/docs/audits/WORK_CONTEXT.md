@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-053 — Automatic zero-coordinate seamless faceless-skin privacy engine (2027-01-01)
+
+- Symptom: Owner asked whether face privacy truly matched the reference video (`7774611154793394316.MP4`) automatically; the prior FFmpeg `gblur=sigma=32` elliptical filter still required manual face coordinates and left muddy dark eye/brow smudges, and earlier local profile detection missed 90° profile faces.
+- Cause: Pure FFmpeg blur cannot detect 478 facial landmarks, separate interior features (eyes/brows/nose/mouth/mustache/crow's-feet) from exterior hair/ears/chin-beard, or reconstruct a smooth 3D skin surface across moving video; single-orientation landmarking also misses side profiles and YuNet's 5 keypoints omit eyebrows.
+- Remedy: Built a `$0` Mac-free (Linux + macOS) automatic engine (`scripts/studio/auto-face-privacy.py` + SHA-256-pinned `scripts/studio/install-face-privacy-runtime.sh`) wired into `scripts/studio/face-privacy.mjs` (`resolveFacePrivacyRuntime`, `isAutoFacePrivacyAvailable`, `autoFacelessStill`, `autoFacelessVideo`) and `face-privacy.test.mjs`, complementing native faceless generation (`3.14b`) for external photos and moving footage. Combines MediaPipe 478-pt `FaceLandmarker` (normal + flipped + flipped upscaled ROI upgrade) and OpenCV `YuNet` (with synthetic eyebrow anchors), Chaikin-smoothed convex contour, connected-to-outside hair/beard/background preservation + interior-hole filling, harmonic Laplace skin reconstruction anchored on clean cheek/forehead pixels + regularized 2D quadratic lighting + micro-grain, temporal EMA tracking + gap bridging + audio stream copy in video mode, and fail-closed post-check (`0` MediaPipe residual landmarks + inner-core Sobel energy p95 `< 20.0`).
+- Evidence: Visually verified at high resolution on photorealistic bearded frontal closeup (`1` face, `0` residual), two-person 90° profile + 3/4 market scene (`3` faces including far-edge person, `0` residual), and 18-frame panning moving video with AAC audio (`18/18` frames covered, `41` face instances tracked, `0` residual, `verifyFinalMediaFaceReview.ok === true`, frames 1/9/18 visually clean with crisp hair/ears/beard and zero eye/brow leaks). Full local test suite, lint, consistency, and OpenSpec strict validation passed at `$0` spend.
+- Prevention: Never treat a passing numeric test alone as visual proof on human faces — always inspect decoded frontal, side-profile, and moving start/mid/end frames at high resolution; never let YuNet 5-keypoint fallbacks omit eyebrow anchors above eye centers; never use `gblur` alone when seamless faceless-skin is required.
+- Status: Pushed to `main` (`3.14a` updated alongside `3.14b`; parent `3.14` remains open pending first real production external moving video owner sign-off).
+
 ### EXP-052 — Native faceless generation and the Studio export bridge (2027-01-01)
 
 - Symptom: A coded serial master could not enter the legacy Expert source/export path. Social short routes were available but had no single operator list.

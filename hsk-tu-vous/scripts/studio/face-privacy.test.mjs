@@ -14,6 +14,10 @@ import {
   videoPrivacyFilter,
   probeVideoMeta,
   privateMovingVideo,
+  resolveFacePrivacyRuntime,
+  isAutoFacePrivacyAvailable,
+  autoFacelessStill,
+  autoFacelessVideo,
   verifyFinalMediaFaceReview,
 } from "./face-privacy.mjs";
 import { HUMAN_FACE_RULE } from "../generate-lesson-art.mjs";
@@ -286,4 +290,68 @@ test("Task 3.14: moving external video tracks and blurs moving faces across ever
     }).ok,
     false,
   );
+});
+
+test("Task 3.14: automatic faceless-skin runtime resolution fails closed when missing and validates empty-face video when installed", (t) => {
+  const dir = fs.realpathSync(
+    fs.mkdtempSync(path.join(os.tmpdir(), "kantent-auto-face-")),
+  );
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+  const missingEnv = {
+    ...process.env,
+    KANTENT_FACE_PRIVACY_CACHE: path.join(dir, "missing-cache"),
+    KANTENT_FACE_PRIVACY_PYTHON: "",
+    KANTENT_FACE_LANDMARKER_MODEL: "",
+    KANTENT_YUNET_MODEL: "",
+  };
+  assert.equal(isAutoFacePrivacyAvailable(missingEnv), false);
+  const rt = resolveFacePrivacyRuntime(missingEnv);
+  assert.equal(rt.available, false);
+  assert.throws(
+    () =>
+      autoFacelessStill(
+        path.join(dir, "in.png"),
+        path.join(dir, "out.png"),
+        { env: missingEnv },
+      ),
+    /Automatic faceless-skin runtime missing/,
+  );
+
+  // When the MediaPipe + YuNet runtime is installed, verify end-to-end autoFacelessStill & autoFacelessVideo
+  if (isAutoFacePrivacyAvailable()) {
+    const imgIn = path.join(dir, "blank.png");
+    const imgOut = path.join(dir, "blank-out.png");
+    fs.writeFileSync(imgIn, source);
+    const imgRes = autoFacelessStill(imgIn, imgOut);
+    assert.equal(imgRes.ok, true);
+    assert.equal(imgRes.facesDetected, 0);
+    assert.equal(imgRes.postCheckResidualFaces, 0);
+    assert.equal(imgRes.result, "no-visible-human-faces");
+    assert.equal(imgRes.policyVersion, read("content/visual-system.json").humanFacePrivacy.version);
+
+    const vidIn = path.join(dir, "blank.mp4");
+    const vidOut = path.join(dir, "blank-out.mp4");
+    execFileSync(
+      "ffmpeg",
+      [
+        "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=#e8c5a0:s=270x480:r=15",
+        "-frames:v", "6", "-c:v", "libx264", "-pix_fmt", "yuv420p", vidIn,
+      ],
+      { maxBuffer: 4 * 1024 ** 2 },
+    );
+    const vidRes = autoFacelessVideo(vidIn, vidOut);
+    assert.equal(vidRes.ok, true);
+    assert.equal(vidRes.frameCount, 6);
+    assert.equal(vidRes.coveredFrames, 6);
+    assert.equal(vidRes.postCheckResidualFaces, 0);
+    assert.equal(
+      verifyFinalMediaFaceReview({
+        videoSha256: vidRes.outputSha256,
+        faceReview: vidRes.faceReview,
+        requireMovingTrack: true,
+      }).ok,
+      true,
+    );
+  }
 });

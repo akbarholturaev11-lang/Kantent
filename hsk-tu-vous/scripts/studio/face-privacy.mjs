@@ -1,8 +1,13 @@
 // Privacy is baked into a private *copy* before layout, cuts, thumbnails or
 // zooms. Never put the source sheet in the browser's static directory.
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { check, sha, hash, read } from "./base.mjs";
+const STUDIO_DIR = path.dirname(fileURLToPath(import.meta.url));
+const AUTO_FACE_PRIVACY_SCRIPT = path.join(STUDIO_DIR, "auto-face-privacy.py");
 export {
   HUMAN_FACE_POLICY,
   verifyFinalMediaFaceReview,
@@ -333,5 +338,151 @@ export function privateMovingVideo(sourcePath, outputPath, track) {
     coveredFrames: meta.frameCount,
     trackReviewHash: track.reviewHash,
     policyVersion: policy.version,
+  };
+}
+
+export function resolveFacePrivacyRuntime(env = process.env) {
+  const cacheRoot =
+    env.KANTENT_FACE_PRIVACY_CACHE?.trim() ||
+    path.join(env.HOME || os.homedir(), ".cache", "kantent-face-privacy");
+  const pythonBin =
+    env.KANTENT_FACE_PRIVACY_PYTHON?.trim() ||
+    path.join(cacheRoot, "venv", "bin", "python");
+  const modelDir = path.join(cacheRoot, "models");
+  const landmarkerModel =
+    env.KANTENT_FACE_LANDMARKER_MODEL?.trim() ||
+    path.join(modelDir, "face_landmarker.task");
+  const yunetModel =
+    env.KANTENT_YUNET_MODEL?.trim() ||
+    path.join(modelDir, "face_detection_yunet_2023mar.onnx");
+  const existsFile = (p) => {
+    try {
+      return fs.statSync(p).isFile();
+    } catch {
+      return false;
+    }
+  };
+  const available =
+    existsFile(AUTO_FACE_PRIVACY_SCRIPT) &&
+    existsFile(pythonBin) &&
+    existsFile(landmarkerModel) &&
+    existsFile(yunetModel);
+  return {
+    available,
+    cacheRoot,
+    pythonBin,
+    modelDir,
+    landmarkerModel,
+    yunetModel,
+    scriptPath: AUTO_FACE_PRIVACY_SCRIPT,
+  };
+}
+
+export function isAutoFacePrivacyAvailable(env = process.env) {
+  return resolveFacePrivacyRuntime(env).available;
+}
+
+function runAutoFacePrivacy({
+  mode,
+  sourcePath,
+  outputPath,
+  reportPath = null,
+  maxFaces = 12,
+  strictVerify = true,
+  env = process.env,
+}) {
+  const rt = resolveFacePrivacyRuntime(env);
+  check(
+    rt.available,
+    "Automatic faceless-skin runtime missing; run bash scripts/studio/install-face-privacy-runtime.sh",
+  );
+  const args = [
+    rt.scriptPath,
+    "--mode",
+    mode,
+    "--input",
+    path.resolve(sourcePath),
+    "--output",
+    path.resolve(outputPath),
+    "--model-dir",
+    rt.modelDir,
+    "--max-faces",
+    String(maxFaces),
+    ...(reportPath ? ["--report", path.resolve(reportPath)] : []),
+    ...(strictVerify ? [] : ["--no-strict-verify"]),
+  ];
+  const raw = execFileSync(rt.pythonBin, args, {
+    encoding: "utf8",
+    env: {
+      ...env,
+      KANTENT_FACE_LANDMARKER_MODEL: rt.landmarkerModel,
+      KANTENT_YUNET_MODEL: rt.yunetModel,
+    },
+    maxBuffer: 16 * 1024 ** 2,
+  });
+  const lines = raw.trim().split("\n").filter(Boolean);
+  const parsed = JSON.parse(lines.at(-1));
+  check(
+    parsed.policyVersion === policy.version,
+    "auto face privacy policy version mismatch",
+  );
+  check(
+    parsed.ok === true && parsed.postCheckResidualFaces === 0,
+    "auto face privacy post-check found residual faces: manual review required",
+  );
+  return parsed;
+}
+
+/**
+ * Automatically detects every visible human face (frontal, 3/4, profile, multi-person)
+ * in an external image and replaces facial features with a seamless 3D-lit faceless skin
+ * plane while preserving crisp hair, ears, and beard. Zero manual coordinates required.
+ */
+export function autoFacelessStill(sourcePath, outputPath, opts = {}) {
+  const report = runAutoFacePrivacy({
+    mode: "image",
+    sourcePath,
+    outputPath,
+    ...opts,
+  });
+  return {
+    ...report,
+    faceReview: {
+      version: policy.version,
+      result: report.result,
+      sourceType: "external-image",
+      coverSha256: report.outputSha256,
+      trackReviewHash: report.trackReviewHash,
+    },
+  };
+}
+
+/**
+ * Automatically detects, temporally tracks, and converts every human face across every frame
+ * of an external moving video into a seamless 3D-lit faceless skin plane, preserves original
+ * audio, and self-verifies 0 residual face detections before returning a valid faceReview receipt.
+ */
+export function autoFacelessVideo(sourcePath, outputPath, opts = {}) {
+  const report = runAutoFacePrivacy({
+    mode: "video",
+    sourcePath,
+    outputPath,
+    ...opts,
+  });
+  check(
+    report.coveredFrames === report.frameCount && report.frameCount > 0,
+    "auto faceless video incomplete frame coverage",
+  );
+  return {
+    ...report,
+    faceReview: {
+      version: policy.version,
+      result: report.result,
+      sourceType: "external-moving-video",
+      videoSha256: report.outputSha256,
+      frameCount: report.frameCount,
+      coveredFrames: report.coveredFrames,
+      trackReviewHash: report.trackReviewHash,
+    },
   };
 }
