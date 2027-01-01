@@ -291,6 +291,11 @@ test("Task 3.4 real Workerd HTTP MCP E2E: studio.order -> studio.work (handoff m
   const readClient = await connectMcp(readTokens.access_token);
   const readTools = (await readClient.listTools()).tools.map((x) => x.name);
   assert.ok(readTools.includes("studio.tasks"));
+  assert.ok(readTools.includes("studio.prepare_access"));
+  const needs = await readClient.callTool({name:"studio.prepare_access",arguments:{}});
+  assert.equal(needs.isError,true);
+  assert.match(needs._meta["mcp/www_authenticate"][0], /scope="kantent.read kantent.prepare"/);
+  assert.equal(JSON.parse(needs.content[0].text).error,"insufficient_scope");
   assert.ok(!readTools.includes("studio.order"));
   assert.ok(!readTools.includes("studio.work"));
 
@@ -308,6 +313,7 @@ test("Task 3.4 real Workerd HTTP MCP E2E: studio.order -> studio.work (handoff m
     return JSON.parse(res.content[0].text);
   };
 
+  assert.deepEqual(await callJson(prepClient,"studio.prepare_access",{}),{canPrepare:true,createdOrder:false});
   const created = await callJson(prepClient, "studio.order", {
     lane: "owner",
     language: "uz",
