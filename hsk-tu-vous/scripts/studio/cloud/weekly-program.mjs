@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { check, read, root } from "../base.mjs";
 import { professionalCoverage } from "../../professional-coverage.mjs";
+import { programVisualReview } from "../professional-program.mjs";
 import { planProduction } from "../production-control.mjs";
 import { store } from "./factory-store.mjs";
 import { inspectProduction } from "./receipt.mjs";
@@ -21,6 +22,7 @@ export function nextProgramWeek(createdAt) {
 export function weeklyProgram(
   week,
   records = read("content/feedback/publications.json").records,
+  visualReview = programVisualReview(),
 ) {
   const config = read(
     "content/publication-destinations.json",
@@ -43,6 +45,14 @@ export function weeklyProgram(
       episodeId: row.proposedId,
       scheduledFor: row.scheduledFor,
     };
+    if (visualReview.status === "rejected") {
+      entries.push({
+        ...entry,
+        status: "visual-format-rejected",
+        reason: visualReview.reason,
+      });
+      continue;
+    }
     const prior = records.some(
       (r) =>
         r.content?.id === row.proposedId &&

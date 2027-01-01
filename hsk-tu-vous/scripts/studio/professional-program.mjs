@@ -6,6 +6,8 @@ import { read, hash, check, norm } from "./base.mjs";
 const program = () => read("content/studio/professional-program.json");
 export const programId = (id) =>
   /^expert-(?:serial|practice)-[0-9]{3}$/.test(id ?? "");
+export const programVisualReview = () =>
+  program().visualReview ?? { status: "unreviewed" };
 const dayMs = 86400000;
 export function slotsFor(config, date) {
   const special = config.dailyProgram;

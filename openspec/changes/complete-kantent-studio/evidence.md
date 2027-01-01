@@ -203,3 +203,7 @@ Master alohida yangi worktree’da haqiqiy `program-export` bilan tiklandi. Inst
 Vizuallik hali yakuniy tasdiqlanmadi. Kutubxona va do‘kon xotirasi bir xil stol muhiti bilan tasvirlangan. Kino darajasidagi serial uchun bu joylar alohida sahnalashtirilishi kerak. Muqova hozir birinchi kadrdan olingan texnik namuna. Haqiqiy video yoki Zernio nashri tasdiqlangani da’vo qilinmaydi. 2.4 va 3.4d ochiq qoladi.
 
 Keyin main’ga qo‘shilgan `ef54f685` tashqi materiallar uchun avtomatik yuz modulini yangiladi. Avvalgi ikki odamli 18 kadrli namuna qayta tekshirildi. Bu safar detector qoldiq yuz topmadi, vizual tekshiruvda ikkala yuzning ichki a’zolari yashirilgan. Bu qisqa statik kadrli namuna, uzun harakatli video isboti emas. Yangi generatsiya uchun asosiy usul native-faceless bo‘lib qoladi.
+
+## Egasi vizual namunani rad etdi
+
+2027-01-01. Egasi `expert-serial-001` server namunasini rad etdi. Bu yakuniy kino/multfilm formati sifatida qabul qilinmadi. `professional-program.json#visualReview` rad holatini saqlaydi. Haftalik tanlov 14 bandni `visual-format-rejected` deb ko‘rsatib, private IO, ovoz yoki render ochmaydi. MCP rejasi ham holdni qaytaradi, yangi boshlashga yo‘l qo‘ymaydi. Oldingi Expert hisoblari va qaydlar o‘zgarmaydi. Bu rad aynan yangi program variantlariga tegishli. Qayta ko‘rik uchun tuzatilgan qisqa sahna kerak.

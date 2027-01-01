@@ -3,12 +3,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
   nextProgramWeek,
-  weeklyProgram,
+  weeklyProgram as canonicalWeeklyProgram,
   scanProgram,
   runProgram,
 } from "./cloud/weekly-program.mjs";
 import { scheduleReceipt } from "./cloud/schedule-receipt.mjs";
 import { read } from "./base.mjs";
+const weeklyProgram = (week, records = []) =>
+  canonicalWeeklyProgram(week, records, { status: "approved", fixture: true });
 const week = "2027-01-04";
 const waiting = (p) => ({ id: p.id, publication: false, status: "waiting" });
 test("the separate Sunday run covers the next Monday through Sunday on one runner", () => {
@@ -128,4 +130,19 @@ test("four distinct weeks, with two epilogues, bind every action to an unoccupie
   }
   assert.equal(ids.size, 56);
   assert.equal(scripts.size, 56);
+});
+
+test("owner rejection holds the live program before any provider or renderer call", async () => {
+  const items = canonicalWeeklyProgram(week, []);
+  assert.equal(items.length, 14);
+  assert.ok(
+    items.every((x) => x.status === "visual-format-rejected" && !x.plan),
+  );
+  let reads = 0;
+  const result = await scanProgram(items, () => {
+    reads++;
+    throw Error("unexpected private read");
+  });
+  assert.equal(reads, 0);
+  assert.equal(result.ready.length, 0);
 });

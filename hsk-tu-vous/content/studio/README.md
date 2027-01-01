@@ -184,6 +184,8 @@ authority to publish. Never use estimated rehearsal times as measured cues.
 
 ## Professional RU week
 
+The program visual review in professional-program.json is currently rejected by the owner. The Sunday scan reports visual-format-rejected for these new serial/practice variants and performs no provider reads or rendering. Single-order MCP plans expose the same hold, and start_studio_production refuses it. Existing primary Expert videos retain their current workflow. Saved audio, masters and measurements remain available for readback and correction.
+
 The Sunday job in `.github/workflows/studio-factory.yml` runs at 06:02 UTC. A single GitHub runner checks all 14 private orders, installs tools at most once and produces missing masters sequentially. The other scheduled Factory jobs do not select the serial. A rerun uses the original GitHub run date. If a speech claim has no recording, investigate it before resuming. Keep missing scripts open. Never loop a season.
 
 From `hsk-tu-vous/`, `node scripts/studio/cloud/weekly-program.mjs plan 2027-01-04` prints the non-publishing plan. For a single MCP preview call `plan_studio_production` with `{"lane":"professional","language":"ru","week":"2027-01-04","programDate":"2027-01-04","programSlot":"serial"}`. Use `expert` for the second slot. A direct story ID and a date/slot request share the same order. A new source revision or caption requires a new decision.

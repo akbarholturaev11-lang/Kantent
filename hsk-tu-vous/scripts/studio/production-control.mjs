@@ -1,6 +1,9 @@
 import { execFileSync } from "node:child_process";
 import { check, hash, root } from "./base.mjs";
-import { programSelection } from "./professional-program.mjs";
+import {
+  programSelection,
+  programVisualReview,
+} from "./professional-program.mjs";
 import { findStory } from "./production.mjs";
 import { summary } from "./learning-sync.mjs";
 import {
@@ -50,6 +53,12 @@ export function planProduction(input, data) {
           endingPolicy: "no-cta",
         }
       : {}),
+    ...(calendar && programVisualReview().status === "rejected"
+      ? {
+          productionHold: "visual-format-rejected",
+          visualReview: programVisualReview(),
+        }
+      : {}),
     shots: job.story.shots.length,
     cast: job.story.cast,
     proposals: source === "weekly" ? proposals(data, lane, language) : [],
@@ -80,6 +89,7 @@ export function startProduction(input, send = dispatch, data) {
     "explicit render decision required",
   );
   const plan = planProduction(input, data);
+  check(!plan.productionHold, plan.productionHold);
   check(plan.decision === input.decision, "plan changed, inspect again");
   return dispatchPlan(plan, send, false);
 }

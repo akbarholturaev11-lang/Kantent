@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-054 — Rejected serial visual format (2027-01-01)
+
+- Symptom: Owner rejected the rendered first serial. The SVG desk stage did not meet the requested cinematic scene, physical movement and object-contact quality.
+- Cause: The program builder routed all narrative contexts through one desk location and generic rig verbs. Technical source/receipt checks did not establish visual acceptance.
+- Remedy: Save the rejection in professional-program.json. The Sunday scan emits held rows without planning provider work. MCP previews expose the hold and start rejects it.
+- Evidence: Tests confirm 14 held rows, zero inspection calls and no queued renders. Existing source, audio, timestamps and master stay intact.
+- Prevention: A technical render must not establish the accepted visual format. Use one short corrected scene for the next visual review.
+- Status: Rejected program variants held. Existing primary Expert production and other businesses are unchanged.
+
 ### EXP-053 — Automatic zero-coordinate seamless faceless-skin privacy engine (2027-01-01)
 
 - Symptom: Owner asked whether face privacy truly matched the reference video (`7774611154793394316.MP4`) automatically; the prior FFmpeg `gblur=sigma=32` elliptical filter still required manual face coordinates and left muddy dark eye/brow smudges, and earlier local profile detection missed 90° profile faces.

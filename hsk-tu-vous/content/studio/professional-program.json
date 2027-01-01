@@ -1,5 +1,12 @@
 {
   "name": "Цена одного слова",
+  "visualReview": {
+    "status": "rejected",
+    "reviewedOn": "2027-01-01",
+    "source": "owner-feedback",
+    "reason": "Owner rejected the SVG desk-stage sample. Film-like scene staging, natural character motion and object contact remain unaccepted.",
+    "automaticProduction": false
+  },
   "disclosure": "Художественный сериал по мотивам жизни в Китае. Сцены и диалоги вымышлены. HSK AI и HSK AI SHOP — мои проекты.",
   "reply": "Хочешь попробовать HSK AI? Напиши «HSK» в комментариях, и я пришлю ссылку.",
   "props": {
