@@ -14,6 +14,8 @@ The Tajik locale profile has an **approved voice/model sample** as recorded in `
 
 ## Components
 
+The existing Studio stage supports authored multi-room stories through a shot's `scene` (`location`, visible cast, marks and table positions). `stageAt` isolates room state, `contact` attaches moving props and supporting paws, and explicit `voice` controls mouth animation. `StoryReview`, the private Linux Factory, durable checkpoints and existing Expert export remain the production path. The first Professional serial's complete visual repair is source data in `professional-program.json`; its saved narration/profile still form the same independent speech-cache key. The rejected weekly program stays held; `visualReview.repairEpisodeIds` is a preparation-only exception for the owner's specifically requested full episode, never publication approval.
+
 - Local Node.js MCP server: `scripts/mcp-server.mjs`; clients are configured in `.codex/config.toml` and `.mcp.json`.
 - MCP date preparation mirrors `content:make`: the current language/content-type CTA and destination policies determine shared or separate exports; all authorized packages are validated independently. Incomplete platform work returns a partial package result.
 - Planning lives in `content/calendar.json` and `content/episodes/`. These are JSON files, not a database. The review copy is stored under `review/<episode-id>/`.

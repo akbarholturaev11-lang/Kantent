@@ -42,7 +42,7 @@ test("two slots per day resolve to 14 private Studio decisions, one master per p
     assert.equal(plan.decision, decisionFor(job, plan.source));
     assert.equal(job.story.scriptHash, hash(job.narration));
     assert.equal(plan.publication || plan.dispatched, false);
-    assert.equal(job.story.shots.length, job.parts.length);
+    assert.ok(job.story.shots.length >= job.parts.length);
     assert.equal(job.story.cast[0], "panda");
     assert.ok(
       job.story.cast.every((id) =>

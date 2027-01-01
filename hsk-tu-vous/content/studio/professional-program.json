@@ -5,7 +5,11 @@
     "reviewedOn": "2027-01-01",
     "source": "owner-feedback",
     "reason": "Owner rejected the SVG desk-stage sample. Film-like scene staging, natural character motion and object contact remain unaccepted.",
-    "automaticProduction": false
+    "automaticProduction": false,
+    "repairEpisodeIds": [
+      "expert-serial-001"
+    ],
+    "repairScope": "Owner requested the complete first serial through the canonical production path. Only private preparation of that episode is enabled; the rejected weekly batch and publication remain held."
   },
   "disclosure": "Художественный сериал по мотивам жизни в Китае. Сцены и диалоги вымышлены. HSK AI и HSK AI SHOP — мои проекты.",
   "reply": "Хочешь попробовать HSK AI? Напиши «HSK» в комментариях, и я пришлю ссылку.",
@@ -166,6 +170,624 @@
       "part": "1",
       "title": "Зачем мне вторая?",
       "description": "Один палец, две тетради. До выставки семь дней, а наш первый покупатель уже ушёл.",
+      "staging": {
+        "location": "exhibition",
+        "cast": [
+          "panda",
+          "rabbit",
+          "crane",
+          "monkey"
+        ],
+        "props": {
+          "one": {
+            "kind": "notebook",
+            "closed": true,
+            "color": "#5b7f80",
+            "scale": 1.05
+          },
+          "two": {
+            "kind": "notebook",
+            "closed": true,
+            "color": "#bd7652",
+            "scale": 1.05
+          },
+          "chair": {
+            "kind": "chair",
+            "scale": 1.3
+          },
+          "bag": {
+            "kind": "bag",
+            "variant": "shopping",
+            "scale": 0.65
+          },
+          "check": {
+            "kind": "card",
+            "flat": true,
+            "boxes": 3,
+            "scale": 1.1
+          },
+          "goal": {
+            "kind": "card",
+            "flat": true,
+            "text": "7 дней · 90 с",
+            "scale": 1.1
+          },
+          "phone": {
+            "kind": "phone",
+            "back": true,
+            "scale": 0.8
+          }
+        },
+        "shots": [
+          {
+            "idea": "story",
+            "cue": "Я попросил одну.",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "panda": "give",
+              "rabbit": "ask"
+            },
+            "props": {
+              "one": "table:left",
+              "two": "panda"
+            },
+            "scene": {
+              "location": "exhibition",
+              "cast": [
+                "panda",
+                "rabbit"
+              ],
+              "marks": {
+                "panda": 326,
+                "rabbit": 754
+              },
+              "spots": {
+                "left": 448,
+                "mid": 642,
+                "right": 800
+              }
+            },
+            "voice": "rabbit",
+            "contact": {
+              "two": {
+                "actor": "panda",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Он поднял один",
+            "occurrence": 1,
+            "angle": "close:rabbit",
+            "does": {
+              "panda": "listen",
+              "rabbit": "one"
+            },
+            "props": {
+              "two": "panda"
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Я положил две",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "panda": "serve",
+              "rabbit": "one"
+            },
+            "props": {
+              "two": "table:mid"
+            },
+            "contact": {
+              "two": {
+                "actor": "panda",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "И ещё придержал",
+            "occurrence": 1,
+            "angle": "prop:two",
+            "does": {
+              "panda": "reach",
+              "rabbit": "wait"
+            },
+            "props": {},
+            "contact": {
+              "two": {
+                "actor": "panda",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Парень убрал руку.",
+            "occurrence": 1,
+            "angle": "close:rabbit",
+            "does": {
+              "panda": "listen",
+              "rabbit": "no"
+            },
+            "props": {}
+          },
+          {
+            "idea": "story",
+            "cue": "Я убрал вторую",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "panda": "take",
+              "rabbit": "no"
+            },
+            "props": {
+              "two": "panda"
+            },
+            "contact": {
+              "two": {
+                "actor": "panda",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Первую он тоже",
+            "occurrence": 1,
+            "angle": "wide",
+            "does": {
+              "panda": "freeze",
+              "rabbit": "leave"
+            },
+            "props": {
+              "two": "panda"
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "В Сучжоу мы",
+            "occurrence": 1,
+            "angle": "wide",
+            "does": {
+              "panda": "wait",
+              "crane": "listen"
+            },
+            "props": {
+              "one": "table:left",
+              "two": "table:mid",
+              "pen": "table:right",
+              "chair": "crane"
+            },
+            "scene": {
+              "location": "exhibition",
+              "cast": [
+                "panda",
+                "crane"
+              ],
+              "marks": {
+                "panda": 326,
+                "crane": 746
+              },
+              "spots": {
+                "left": 448,
+                "mid": 642,
+                "right": 800
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Сяоюй села на",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "panda": "listen",
+              "crane": "sit"
+            },
+            "props": {
+              "chair": "table:right"
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Акбар, что он",
+            "occurrence": 1,
+            "angle": "close:crane",
+            "does": {
+              "panda": "think",
+              "crane": "ask"
+            },
+            "props": {},
+            "voice": "crane"
+          },
+          {
+            "idea": "story",
+            "cue": "Одну. Я же",
+            "occurrence": 1,
+            "angle": "close:panda",
+            "does": {
+              "panda": "say",
+              "crane": "listen"
+            },
+            "props": {},
+            "voice": "panda"
+          },
+          {
+            "idea": "story",
+            "cue": "А одну чего?",
+            "occurrence": 1,
+            "angle": "close:crane",
+            "does": {
+              "panda": "stuck",
+              "crane": "ask"
+            },
+            "props": {},
+            "voice": "crane"
+          },
+          {
+            "idea": "story",
+            "cue": "Я потянулся за",
+            "occurrence": 1,
+            "angle": "prop:pen",
+            "does": {
+              "panda": "reach",
+              "crane": "listen"
+            },
+            "props": {
+              "pen": "panda"
+            },
+            "contact": {
+              "pen": {
+                "actor": "panda",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "В библиотеке я",
+            "occurrence": 1,
+            "angle": "wide",
+            "does": {
+              "panda": "read"
+            },
+            "props": {
+              "book": "table:mid"
+            },
+            "scene": {
+              "location": "library",
+              "cast": [
+                "panda"
+              ],
+              "marks": {
+                "panda": 480
+              },
+              "spots": {
+                "left": 448,
+                "mid": 642,
+                "right": 800
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "В магазине открыл",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "panda": "stuck",
+              "monkey": "listen"
+            },
+            "props": {
+              "bag": "offscreen:right"
+            },
+            "scene": {
+              "location": "bookshop",
+              "cast": [
+                "panda",
+                "monkey"
+              ],
+              "marks": {
+                "panda": 330,
+                "monkey": 760
+              },
+              "spots": {
+                "left": 448,
+                "mid": 642,
+                "right": 800
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "За мной кто-то",
+            "occurrence": 1,
+            "angle": "prop:bag",
+            "does": {
+              "panda": "freeze",
+              "monkey": "listen"
+            },
+            "props": {
+              "bag": "table:right"
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Я вышел с",
+            "occurrence": 1,
+            "angle": "wide",
+            "does": {
+              "panda": "leave",
+              "monkey": "wait"
+            },
+            "props": {
+              "bag": "table:right"
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Потом я добавил",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "panda": "think"
+            },
+            "props": {
+              "phone": "panda"
+            },
+            "scene": {
+              "location": "practice",
+              "cast": [
+                "panda"
+              ],
+              "marks": {
+                "panda": 520
+              },
+              "spots": {
+                "left": 448,
+                "mid": 642,
+                "right": 800
+              }
+            },
+            "contact": {
+              "phone": {
+                "actor": "panda",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Мне самому не",
+            "occurrence": 1,
+            "angle": "close:panda",
+            "does": {
+              "panda": "stuck"
+            },
+            "props": {
+              "phone": "panda"
+            },
+            "contact": {
+              "phone": {
+                "actor": "panda",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "И начать фразу",
+            "occurrence": 1,
+            "angle": "close:panda",
+            "does": {
+              "panda": "say"
+            },
+            "props": {
+              "phone": "panda"
+            },
+            "contact": {
+              "phone": {
+                "actor": "panda",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "А сейчас я",
+            "occurrence": 1,
+            "angle": "wide",
+            "does": {
+              "panda": "shut",
+              "crane": "listen"
+            },
+            "props": {
+              "one": "table:left",
+              "two": "table:mid",
+              "pen": "panda",
+              "chair": "table:right"
+            },
+            "scene": {
+              "location": "exhibition",
+              "cast": [
+                "panda",
+                "crane"
+              ],
+              "marks": {
+                "panda": 326,
+                "crane": 746
+              },
+              "spots": {
+                "left": 448,
+                "mid": 642,
+                "right": 800
+              }
+            },
+            "contact": {
+              "pen": {
+                "actor": "panda",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Через семь дней",
+            "occurrence": 1,
+            "angle": "prop:goal",
+            "does": {
+              "panda": "point",
+              "crane": "read"
+            },
+            "props": {
+              "goal": "table:mid",
+              "pen": "panda"
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Я нарисовал три",
+            "occurrence": 1,
+            "angle": "prop:check",
+            "does": {
+              "panda": "write",
+              "crane": "wait"
+            },
+            "props": {
+              "goal": "none",
+              "check": "table:mid",
+              "pen": "table:mid"
+            },
+            "contact": {
+              "pen": {
+                "actor": "panda",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Пусть трое сами",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "panda": "show",
+              "crane": "listen"
+            },
+            "props": {
+              "check": "panda",
+              "pen": "table:right"
+            },
+            "contact": {
+              "check": {
+                "actor": "panda",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Хоть все трое",
+            "occurrence": 1,
+            "angle": "close:crane",
+            "does": {
+              "panda": "listen",
+              "crane": "shrug"
+            },
+            "props": {
+              "check": "panda"
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Главное, чтобы я",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "panda": "give",
+              "crane": "take"
+            },
+            "props": {
+              "check": "table:mid",
+              "pen": "crane"
+            },
+            "contact": {
+              "check": {
+                "actor": "panda",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Утром вернулся тот",
+            "occurrence": 1,
+            "angle": "wide",
+            "does": {
+              "panda": "wait",
+              "rabbit": "enter"
+            },
+            "props": {
+              "one": "table:left",
+              "two": "table:mid",
+              "check": "table:right",
+              "chair": "rabbit"
+            },
+            "scene": {
+              "location": "exhibition",
+              "cast": [
+                "panda",
+                "rabbit"
+              ],
+              "marks": {
+                "panda": 326,
+                "rabbit": 754
+              },
+              "spots": {
+                "left": 448,
+                "mid": 642,
+                "right": 800
+              }
+            },
+            "contact": {
+              "chair": {
+                "actor": "rabbit",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "И сел ко",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "panda": "freeze",
+              "rabbit": "turnback"
+            },
+            "props": {
+              "chair": "table:right"
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Так. Теперь я",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "panda": "think",
+              "rabbit": "turnback"
+            },
+            "props": {},
+            "voice": "rabbit"
+          }
+        ]
+      },
       "beats": [
         ["Я попросил одну. Зачем мне вторая?","give","ask","pair",{"one":"table:left","two":"panda"},"rabbit"],
         ["Он поднял один палец. Я положил две тетради.","show","point","wide",{"two":"table:right"},"rabbit"],

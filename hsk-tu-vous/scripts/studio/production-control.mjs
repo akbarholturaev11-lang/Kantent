@@ -34,6 +34,11 @@ export function planProduction(input, data) {
     if (trial) source = trial;
   }
   const job = selectJob({ lane, language, week, source }, data);
+  const visualReview = programVisualReview();
+  const repair =
+    calendar &&
+    visualReview.status === "rejected" &&
+    visualReview.repairEpisodeIds?.includes(job.story.id);
   return {
     lane,
     language,
@@ -53,10 +58,13 @@ export function planProduction(input, data) {
           endingPolicy: "no-cta",
         }
       : {}),
-    ...(calendar && programVisualReview().status === "rejected"
+    ...(repair
+      ? { productionPurpose: "owner-requested-visual-repair", visualReview }
+      : {}),
+    ...(calendar && visualReview.status === "rejected" && !repair
       ? {
           productionHold: "visual-format-rejected",
-          visualReview: programVisualReview(),
+          visualReview,
         }
       : {}),
     shots: job.story.shots.length,

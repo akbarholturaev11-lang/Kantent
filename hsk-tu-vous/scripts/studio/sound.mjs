@@ -2,7 +2,7 @@
 // spoken cues or from the walk itself, and sits under the saved narration.
 import path from "node:path";
 import { check, fileHash, read, root } from "./base.mjs";
-import { actorAt, propAt, VERBS } from "./performance.mjs";
+import { actorAt, propAt, stageAt, VERBS } from "./performance.mjs";
 
 const smooth = (f, a, b) => {
   const u = Math.min(1, Math.max(0, (f - a) / (b - a)));
@@ -76,6 +76,15 @@ const LANDING = {
 };
 /** Foley for a data-driven story, read back from the same poses it draws. */
 export function stageSounds(stage, frames) {
+  if (!stage.visibleCast && stage.track.some((s) => s.scene)) {
+    const segments = stage.track
+      .filter((s) => s.scene)
+      .map((s) => stageSounds(stageAt(stage, s.from), frames));
+    return {
+      hits: segments.flatMap((s) => s.hits).sort((a, b) => a.at - b.at),
+      bed: segments[0].bed,
+    };
+  }
   const hits = [];
   const gap = (at, sfx) =>
     hits.every((h) => h.sfx !== sfx || Math.abs(h.at - at) >= 12);

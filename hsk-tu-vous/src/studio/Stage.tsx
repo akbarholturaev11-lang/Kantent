@@ -1,4 +1,5 @@
 import type { Stage as StageData } from "../../scripts/studio/performance.mjs";
+import { stageAt } from "../../scripts/studio/performance.mjs";
 import { Cartoon } from "./cartoon/Cartoon";
 import { Train } from "./train/Train";
 
@@ -20,6 +21,8 @@ export type Shot = {
   think?: string;
   voice?: string;
   shut?: string;
+  scene?: { location: string; cast: string[]; marks?: Record<string, number> };
+  contact?: Record<string, { actor: string; hand?: "near" | "far" }>;
   words: { text: string; frame: number }[];
   pages: { from: number; to: number }[];
 };
@@ -28,10 +31,17 @@ export type PropSpec = {
   text?: string;
   lines?: string[];
   off?: boolean;
+  back?: boolean;
   /** Second line of a tile: the meaning in the video's language. */
   sub?: string;
   /** Mandarin tone 1 to 4 drawn as a line. */
   contour?: 1 | 2 | 3 | 4;
+  scale?: number;
+  closed?: boolean;
+  color?: string;
+  variant?: "shopping";
+  flat?: boolean;
+  boxes?: number;
   /** A genuine app screen under public/promo-captures. */
   capture?: string;
 };
@@ -48,5 +58,12 @@ export type Scene = {
 export function StoryStage(scene: Scene) {
   if (scene.set === "train") return <Train shot={scene.shot} f={scene.f} />;
   if (!scene.stage) throw Error("This story has no stage: " + scene.set);
-  return <Cartoon {...scene} stage={scene.stage} />;
+  const current = stageAt(scene.stage, scene.f);
+  return (
+    <Cartoon
+      {...scene}
+      cast={current.visibleCast ?? scene.cast}
+      stage={current}
+    />
+  );
 }

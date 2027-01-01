@@ -65,6 +65,8 @@ export function readShot(row, story, camera) {
     think: row.think ?? "",
     voice: row.voice,
     shut: row.shut,
+    ...(row.scene ? { scene: row.scene } : {}),
+    ...(row.contact ? { contact: row.contact } : {}),
   };
 }
 /** App screens are real captures in the video's own language, or neutral ones. */
@@ -80,7 +82,11 @@ export function genuineCapture(file, language) {
   );
 }
 export function inspectStory(story) {
-  return inspectStoryboard(story, read("content/characters/hsk-ai-characters.json").characters, genuineCapture);
+  return inspectStoryboard(
+    story,
+    read("content/characters/hsk-ai-characters.json").characters,
+    genuineCapture,
+  );
 }
 export function checkStory(story) {
   const why = inspectStory(story);

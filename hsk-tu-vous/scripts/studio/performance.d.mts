@@ -14,6 +14,9 @@ export type Actor = {
   up: number;
   crouch: number;
   eyes: number;
+  seated: number;
+  back: number;
+  gesture: string;
   voice: number;
   expr: "happy" | "surprise" | "worry" | "calm";
   near: XY;
@@ -44,7 +47,11 @@ export type Stage = {
   scale: number;
   marks: Record<string, number>;
   track: unknown[];
+  cinematic?: boolean;
+  sceneStart?: number;
+  visibleCast?: string[];
 };
+export function stageAt(stage: Stage, f: number): Stage;
 export const HIP: Record<string, number>;
 export function stageOf(plan: {
   location: string;

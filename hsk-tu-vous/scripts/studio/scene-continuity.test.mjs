@@ -1,0 +1,113 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { actorAt, propAt, stageAt, stageOf } from "./performance.mjs";
+import { professionalBrief } from "./professional-program.mjs";
+import { inspectStory } from "./storyboard.mjs";
+import { planProduction, startProduction } from "./production-control.mjs";
+import { hash } from "./base.mjs";
+
+const source = () => professionalBrief("expert-serial-001");
+function playable() {
+  const { story } = source();
+  const track = story.shots.map((s, i) => ({
+    ...s,
+    id: String(i),
+    from: i * 90,
+    at: i * 90,
+    to: (i + 1) * 90,
+    speech: new Array(90).fill(0.5),
+  }));
+  return { story, track, stage: stageOf({ ...story, track }) };
+}
+test("the complete production serial keeps its original recorded narration and uses scene-local cast", () => {
+  const { story, episode } = source();
+  assert.equal(
+    hash(episode.scenes.map((s) => s.narration).join(" ")),
+    "b22f614d99f2c4b3f6e95d6eeed853abe26ba23df8d1acd7ad83ab6ba5fda1f9",
+  );
+  assert.deepEqual(inspectStory(story), []);
+  const { stage, track } = playable();
+  const library = track.find((s) => s.scene?.location === "library");
+  const at = stageAt(stage, library.from + 30);
+  assert.deepEqual(at.visibleCast, ["panda"]);
+  assert.equal(at.location, "library");
+  assert.equal(propAt(at, "two", library.from + 30), null);
+  assert.equal(at.track[0].id, library.id);
+  const shop = track.find((s) => s.scene?.location === "bookshop");
+  assert.deepEqual(stageAt(stage, shop.from).visibleCast, ["panda", "monkey"]);
+});
+test("a notebook transfer stays attached to its supporting paw on every before/on/after frame", () => {
+  const { stage, track } = playable(),
+    transfer = track.find((s) => s.cue === "Я положил две");
+  const room = stageAt(stage, transfer.from);
+  for (let f = transfer.from; f < transfer.to; f++) {
+    const item = propAt(room, "two", f),
+      actor = actorAt(room, "panda", f);
+    assert.ok(item && item.opacity > 0);
+    assert.deepEqual(actor.near, [item.x, item.y]);
+    assert.ok(Number.isFinite(actor.near[0]) && Number.isFinite(actor.near[1]));
+  }
+});
+test("the actual final story turns the seated buyer away, instead of walking out", () => {
+  const { stage, track } = playable(),
+    last = track.at(-1),
+    room = stageAt(stage, last.from);
+  const buyer = actorAt(room, "rabbit", last.to - 1);
+  assert.equal(buyer.absent, false);
+  assert.ok(buyer.back > 0.99 && buyer.seated > 0.99);
+  assert.equal(buyer.x, room.marks.rabbit);
+  assert.ok(actorAt(room, "rabbit", last.from + 30).voice > 0);
+  assert.equal(actorAt(room, "panda", last.from + 30).voice, 0);
+});
+test("scene gates reject a camera or contact with an actor from another room", () => {
+  const { story } = source(),
+    library = story.shots.findIndex((s) => s.scene?.location === "library");
+  for (const edit of [
+    { angle: "close:rabbit" },
+    { contact: { book: { actor: "rabbit" } } },
+    { does: { rabbit: "say" } },
+  ]) {
+    const changed = structuredClone(story);
+    Object.assign(changed.shots[library], edit);
+    assert.ok(inspectStory(changed).some((r) => /outside|contact/.test(r)));
+  }
+});
+test("the owner-requested first-episode repair uses the normal dispatch while the remaining rejected program stays held", () => {
+  const input = {
+    lane: "professional",
+    language: "ru",
+    week: "2027-01-04",
+    storyId: "expert-serial-001",
+  };
+  const plan = planProduction(input);
+  assert.equal(plan.productionPurpose, "owner-requested-visual-repair");
+  assert.equal(plan.productionHold, undefined);
+  let calls = 0;
+  const started = startProduction(
+    { ...input, decision: plan.decision, action: "start-private-render" },
+    (args) => {
+      calls++;
+      assert.ok(args.includes("studio-factory.yml"));
+      assert.ok(args.includes("main"));
+    },
+  );
+  assert.equal(calls, 1);
+  assert.equal(started.publication, false);
+  const other = planProduction({ ...input, storyId: "expert-serial-002" });
+  assert.equal(other.productionHold, "visual-format-rejected");
+  assert.throws(
+    () =>
+      startProduction(
+        {
+          ...input,
+          storyId: "expert-serial-002",
+          decision: other.decision,
+          action: "start-private-render",
+        },
+        () => {
+          throw Error("unexpected dispatch");
+        },
+      ),
+    /visual-format-rejected/,
+  );
+});

@@ -1,0 +1,370 @@
+import { FONT } from "../../live-event/theme";
+
+const spines = [
+  "#9b5d42",
+  "#547c79",
+  "#b89b62",
+  "#5c6e82",
+  "#956458",
+  "#69795f",
+];
+function Shelf({
+  x,
+  y,
+  width = 340,
+  rows = 4,
+}: {
+  x: number;
+  y: number;
+  width?: number;
+  rows?: number;
+}) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <rect
+        x="-10"
+        y="-18"
+        width={width + 20}
+        height={rows * 158 + 35}
+        rx="5"
+        fill="#4b453e"
+      />
+      <rect width={width} height={rows * 158} fill="#74634f" />
+      {Array.from({ length: rows }, (_, r) => (
+        <g key={r} transform={`translate(0 ${r * 158})`}>
+          <rect y="132" width={width} height="17" fill="#b38b61" />
+          <rect y="149" width={width} height="8" fill="#4e463d" opacity=".5" />
+          {Array.from({ length: 10 }, (_, i) => {
+            const w = width / 10 - 5,
+              h = 83 + ((i * 31 + r * 17) % 43);
+            return (
+              <g
+                key={i}
+                transform={`translate(${(i * width) / 10 + 3} ${132 - h}) rotate(${i % 7 === 0 ? -5 : 0})`}
+              >
+                <rect
+                  width={w}
+                  height={h}
+                  rx="2"
+                  fill={spines[(i + r * 2) % spines.length]}
+                />
+                <path
+                  d={`M4 13H${w - 4}M4 19H${w - 4}M4 ${h - 12}H${w - 4}`}
+                  stroke="#e6d6b3"
+                  strokeWidth="2"
+                  opacity=".65"
+                />
+                <path
+                  d={`M3 0V${h}`}
+                  stroke="#ffffff"
+                  strokeWidth="2"
+                  opacity=".15"
+                />
+              </g>
+            );
+          })}
+        </g>
+      ))}
+    </g>
+  );
+}
+function Window({ morning }: { morning: boolean }) {
+  return (
+    <g transform="translate(-105 282)">
+      <rect width="446" height="618" rx="160" fill="#5c6968" />
+      <rect
+        x="17"
+        y="17"
+        width="412"
+        height="584"
+        rx="147"
+        fill={morning ? "#a5c8c5" : "#547c8c"}
+      />
+      <circle cx="326" cy="140" r="56" fill={morning ? "#fff0bf" : "#f4dfb4"} />
+      <path
+        d="M18 326L93 268L171 322L244 258L337 313L429 264V601H18Z"
+        fill={morning ? "#809e99" : "#486877"}
+      />
+      {[32, 165, 291].map((x, i) => (
+        <g key={x} transform={`translate(${x} ${345 - i * 13})`}>
+          <rect width="118" height="180" fill={i % 2 ? "#a8aca0" : "#c0b6a0"} />
+          <path d="M-13 0L17 -27H101L131 0Z" fill="#667573" />
+          {[15, 56, 88].map((n) => (
+            <rect
+              key={n}
+              x={n}
+              y="25"
+              width="17"
+              height="40"
+              fill="#ede1b8"
+              opacity=".8"
+            />
+          ))}
+        </g>
+      ))}
+      <path d="M17 529Q185 475 429 538V601H17Z" fill="#83b0ad" />
+      <path
+        d="M212 17V601M17 295H429M17 555H429"
+        stroke="#506463"
+        strokeWidth="14"
+      />
+      <path
+        d="M29 610H418"
+        stroke="#d0ba92"
+        strokeWidth="24"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+function Poster({ practice = false }: { practice?: boolean }) {
+  return (
+    <g transform="translate(753 342) rotate(2)">
+      <rect
+        x="7"
+        y="9"
+        width="269"
+        height="361"
+        rx="6"
+        fill="#353e3c"
+        opacity=".22"
+      />
+      <rect
+        width="269"
+        height="361"
+        rx="6"
+        fill="#e9dfc3"
+        stroke="#c3b28e"
+        strokeWidth="3"
+      />
+      <path d="M22 27H247V107H22Z" fill="#597d78" />
+      <text
+        x="134"
+        y="78"
+        fill="#fff6df"
+        textAnchor="middle"
+        fontFamily={FONT}
+        fontWeight="700"
+        fontSize="33"
+      >
+        {practice ? "ПРАКТИКА" : "ВЫСТАВКА"}
+      </text>
+      <path
+        d="M40 143H229M40 155H206M40 168H219"
+        stroke="#a89978"
+        strokeWidth="4"
+      />
+      <text
+        x="134"
+        y="254"
+        fill="#75614b"
+        textAnchor="middle"
+        fontFamily={FONT}
+        fontWeight="700"
+        fontSize="82"
+      >
+        {practice ? "90 с" : "7"}
+      </text>
+      <text
+        x="134"
+        y="301"
+        fill="#75614b"
+        textAnchor="middle"
+        fontFamily={FONT}
+        fontSize="27"
+      >
+        {practice ? "ПРОБУЙ СНОВА" : "ДНЕЙ ДО ВСТРЕЧИ"}
+      </text>
+      <rect
+        x="102"
+        y="-8"
+        width="64"
+        height="21"
+        fill="#c7b795"
+        opacity=".75"
+      />
+    </g>
+  );
+}
+
+/** Reusable rooms in the existing stage, with a common floor and contact plane. */
+export function BookRoom({ place, f }: { place: string; f: number }) {
+  const library = place === "library",
+    shop = place === "bookshop",
+    practice = place === "practice";
+  const morning = !practice;
+  return (
+    <>
+      <defs>
+        <linearGradient id="film-wall" x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor={practice ? "#596b6e" : "#d6c9ad"} />
+          <stop offset="1" stopColor={practice ? "#263d47" : "#a7b5a7"} />
+        </linearGradient>
+        <linearGradient id="film-floor" x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="#a99d82" />
+          <stop offset="1" stopColor="#d1b795" />
+        </linearGradient>
+        <linearGradient id="film-wood" x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="#bd9668" />
+          <stop offset="1" stopColor="#7d6248" />
+        </linearGradient>
+        <radialGradient id="film-light">
+          <stop stopColor="#ffedc6" stopOpacity=".65" />
+          <stop offset="1" stopColor="#ffedc6" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect
+        x="-1200"
+        y="-1200"
+        width="3500"
+        height="4000"
+        fill="url(#film-wall)"
+      />
+      <rect
+        x="-1200"
+        y="1320"
+        width="3500"
+        height="1600"
+        fill="url(#film-floor)"
+      />
+      <path d="M-1200 1310H2300" stroke="#7b8070" strokeWidth="22" />
+      {Array.from({ length: 14 }, (_, i) => (
+        <path
+          key={i}
+          d={`M${i * 150 - 490} 1320L${(i - 7) * 350 + 540} 2800`}
+          stroke="#8f806b"
+          strokeWidth="2"
+          opacity=".35"
+        />
+      ))}
+      {[1450, 1660, 1930, 2250].map((y) => (
+        <path
+          key={y}
+          d={`M-1200 ${y}H2300`}
+          stroke="#8f806b"
+          strokeWidth="2"
+          opacity=".25"
+        />
+      ))}
+      <Window morning={morning} />
+      {shop && (
+        <g>
+          <path
+            d="M-105 805V1320H341V805"
+            fill="#90aba5"
+            stroke="#506463"
+            strokeWidth="14"
+          />
+          <path d="M-90 870H325V1294H-90Z" fill="#afc3b8" opacity=".65" />
+          <path
+            d="M294 1040V1120"
+            stroke="#6f6f59"
+            strokeWidth="13"
+            strokeLinecap="round"
+          />
+          <path d="M-116 1320H353" stroke="#d6c49c" strokeWidth="18" />
+        </g>
+      )}
+      {library || shop ? (
+        <>
+          <Shelf x={400} y={464} width={322} rows={5} />
+          <Shelf x={751} y={shop ? 622 : 464} width={322} rows={shop ? 4 : 5} />
+          {shop && (
+            <g transform="translate(761 451)">
+              <rect width="300" height="117" rx="5" fill="#496f69" />
+              <text
+                x="150"
+                y="75"
+                textAnchor="middle"
+                fill="#eee4c8"
+                fontFamily={FONT}
+                fontSize="28"
+                fontWeight="700"
+              >
+                КНИЖНАЯ ЛАВКА
+              </text>
+            </g>
+          )}
+          <path d="M392 445H1098" stroke="#e2ceac" strokeWidth="16" />
+        </>
+      ) : (
+        <>
+          <Shelf x={412} y={958} width={274} rows={2} />
+          <Poster practice={practice} />
+        </>
+      )}
+      <g transform="translate(558 0)">
+        <path d="M0 -300V286" stroke="#4a514e" strokeWidth="6" />
+        <path d="M-78 331L-29 271H29L78 331Z" fill="#5e7770" />
+        <ellipse cy="331" rx="78" ry="11" fill="#ead6a4" />
+        <ellipse
+          cy="554"
+          rx="356"
+          ry="300"
+          fill="url(#film-light)"
+          opacity={practice ? 0.62 : 0.28}
+        />
+      </g>
+      <g transform="translate(53 1180)">
+        <path d="M0 30L16 135H90L106 30Z" fill="#a97757" />
+        {[-1, 0, 1].map((n, i) => (
+          <path
+            key={n}
+            d={`M53 37Q${10 + n * 60} ${-30 - i * 18} ${32 + n * 69} ${-120 - i * 22}Q${112 + n * 34} ${-53 - i * 10} 53 37Z`}
+            fill={i % 2 ? "#4a7060" : "#63826a"}
+          />
+        ))}
+      </g>
+      {morning && (
+        <path
+          d="M-80 480L310 624L1100 1580L-450 1520Z"
+          fill="#fff0bc"
+          opacity=".09"
+        />
+      )}
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <circle
+          key={i}
+          cx={180 + ((i * 137) % 620) + Math.sin(f * 0.009 + i) * 7}
+          cy={510 + ((i * 197) % 620) - (f % 240) * 0.025}
+          r={1.5 + (i % 2)}
+          fill="#ffeed0"
+          opacity=".35"
+        />
+      ))}
+    </>
+  );
+}
+export function BookTable() {
+  return (
+    <g>
+      <ellipse
+        cx="540"
+        cy="1460"
+        rx="490"
+        ry="49"
+        fill="#293b38"
+        opacity=".2"
+      />
+      <path
+        d="M100 1266L107 1510H142L151 1266M925 1266L940 1510H975L974 1266"
+        fill="#594e40"
+      />
+      <path d="M95 1240H978V1334H95Z" fill="#8c7757" />
+      <path
+        d="M80 1217L953 1192L1001 1243L107 1272Z"
+        fill="url(#film-wood)"
+        stroke="#6e5b44"
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
+      <path d="M110 1270L999 1242V1263L110 1291Z" fill="#92734f" />
+      <path
+        d="M112 1240L963 1215M251 1225L269 1266M702 1200L729 1253"
+        stroke="#ead0a2"
+        strokeWidth="2"
+        opacity=".3"
+      />
+    </g>
+  );
+}

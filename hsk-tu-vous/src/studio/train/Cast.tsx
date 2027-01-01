@@ -90,6 +90,10 @@ type Pose = {
   shadow?: boolean;
   /** Behind a table the arms are drawn after it, over the body. */
   layer?: "all" | "body" | "arms";
+  cinematic?: boolean;
+  back?: number;
+  gesture?: string;
+  gestureLeft?: boolean;
 };
 const deg = (angle: number) => (angle * Math.PI) / 180;
 
@@ -140,40 +144,46 @@ function Face({ pose }: { pose: Pose }) {
           </g>
         ))}
       {a.head}
-      <g
-        transform={`translate(${cx + look} ${cy + up}) scale(${surprise ? 1.14 : 1} ${blink * (surprise ? 1.15 : 1)}) translate(${-cx} ${-cy})`}
-      >
-        {a.eyes}
+      <g opacity={1 - (pose.back ?? 0)}>
+        <g
+          transform={`translate(${cx + look} ${cy + up}) scale(${surprise ? 1.14 : 1} ${blink * (surprise ? 1.15 : 1)}) translate(${-cx} ${-cy})`}
+        >
+          {a.eyes}
+        </g>
+        {panda && a.art.slice(26, 28)}
+        {bird ? (
+          <g transform={`rotate(${-8 * open} 71 27)`}>{a.nose}</g>
+        ) : (
+          a.nose
+        )}
+        {open ? (
+          <g
+            transform={`translate(${cx} ${lip}) scale(${surprise ? 0.69 : 1.05 - 0.24 * open} ${open}) translate(${-cx} ${-lip})`}
+          >
+            {a.talk}
+          </g>
+        ) : happy ? (
+          a.smile
+        ) : expression === "worry" ? (
+          a.worry
+        ) : (
+          a.rest
+        )}
+        {surprise && (
+          <g
+            stroke={panda ? "#312929" : "#643630"}
+            fill="none"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          >
+            {panda ? (
+              <path d="M30 23q4 -5 11 -4M59 19q7 -1 11 4" />
+            ) : bird ? (
+              <path d="M54 14q5 -3 11 -1" />
+            ) : null}
+          </g>
+        )}
       </g>
-      {panda && a.art.slice(26, 28)}
-      {bird ? <g transform={`rotate(${-8 * open} 71 27)`}>{a.nose}</g> : a.nose}
-      {open ? (
-        <g
-          transform={`translate(${cx} ${lip}) scale(${surprise ? 0.69 : 1.05 - 0.24 * open} ${open}) translate(${-cx} ${-lip})`}
-        >
-          {a.talk}
-        </g>
-      ) : happy ? (
-        a.smile
-      ) : expression === "worry" ? (
-        a.worry
-      ) : (
-        a.rest
-      )}
-      {surprise && (
-        <g
-          stroke={panda ? "#312929" : "#643630"}
-          fill="none"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        >
-          {panda ? (
-            <path d="M30 23q4 -5 11 -4M59 19q7 -1 11 4" />
-          ) : bird ? (
-            <path d="M54 14q5 -3 11 -1" />
-          ) : null}
-        </g>
-      )}
     </g>
   );
 }
@@ -259,6 +269,42 @@ export function Cast(pose: Pose) {
     const elbow = (ox + tx) / 2 + side * ((goal ? 2 : 4) + open),
       ey = (oy + ty) / 2 + 4;
     const d = `M${ox} ${oy} Q${elbow} ${ey} ${tx} ${ty}`;
+    if (pose.cinematic) {
+      const dx = tx - ox,
+        dy = ty - oy,
+        distance = Math.hypot(dx, dy);
+      const length = Math.max(16.5, distance / 2 + 0.15);
+      const bend = Math.sqrt(
+        Math.max(0, length * length - (distance * distance) / 4),
+      );
+      const direction = dx >= 0 ? 1 : -1;
+      const ex =
+        distance < 23
+          ? (ox + tx) / 2 + side * 6
+          : (ox + tx) / 2 - ((direction * dy) / Math.max(1, distance)) * bend;
+      const ey =
+        distance < 23
+          ? (oy + ty) / 2 + 3
+          : (oy + ty) / 2 + ((direction * dx) / Math.max(1, distance)) * bend;
+      return (
+        <g strokeLinecap="round" strokeLinejoin="round">
+          <path
+            d={`M${ox} ${oy}Q${ex} ${ey} ${tx} ${ty}`}
+            fill="none"
+            stroke={colors[1]}
+            strokeWidth={bird ? 10 : 11}
+          />
+          {!panda && (
+            <path
+              d={`M${ox} ${oy}Q${ex} ${ey} ${tx} ${ty}`}
+              fill="none"
+              stroke={colors[0]}
+              strokeWidth={bird ? 7 : 7.5}
+            />
+          )}
+        </g>
+      );
+    }
     return (
       <g strokeLinecap="round">
         <path
@@ -411,6 +457,16 @@ export function Cast(pose: Pose) {
                   stroke={colors[1]}
                   strokeWidth={panda ? 0 : 1.5}
                 />
+                {pose.cinematic &&
+                  pose.gesture === "one" &&
+                  i === (pose.gestureLeft ? 0 : 1) && (
+                    <path
+                      d="M0 -2V-18"
+                      stroke={colors[0]}
+                      strokeWidth="6.5"
+                      strokeLinecap="round"
+                    />
+                  )}
                 <path
                   d="M-1 -3q1 1.7 0 3.2m3 -3q1 2 0 3"
                   stroke={panda ? "#7b6453" : "#cbb79f"}

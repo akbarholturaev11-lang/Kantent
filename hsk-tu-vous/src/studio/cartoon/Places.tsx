@@ -2,6 +2,7 @@ import { Location, Table } from "../Location";
 import { Cabin, Foreground, Paint } from "../train/World";
 import { FONT, HANZI_FONT } from "../../live-event/theme";
 import type { Shot } from "../Stage";
+import { BookRoom, BookTable } from "./BookRoom";
 
 type View = { f: number; shot: Shot };
 const calm = (shot: Shot) => ({ ...shot, angle: "wide", at: 0 });
@@ -351,6 +352,8 @@ function Dashboard({ f }: { f: number }) {
   );
 }
 export function Backdrop({ place, f, shot }: View & { place: string }) {
+  if (["exhibition", "library", "bookshop", "practice"].includes(place))
+    return <BookRoom place={place} f={f} />;
   if (place === "carriage")
     return (
       <>
@@ -367,6 +370,8 @@ export function Backdrop({ place, f, shot }: View & { place: string }) {
   );
 }
 export function Front({ place, f }: { place: string; f: number }) {
+  if (["exhibition", "library", "bookshop", "practice"].includes(place))
+    return <BookTable />;
   if (place === "cafe" || place === "desk")
     return (
       <g transform="translate(84 558)">
