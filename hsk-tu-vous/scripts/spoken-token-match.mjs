@@ -20,6 +20,8 @@
  * Captions always display the source narration; nothing is invented.
  */
 
+import {alignSpokenTokens as alignGenericTokenSpans} from "./vendor/cue-span-align/core.mjs";
+
 const TAJIK_FOLD = [["ӣ", "и"], ["ӯ", "у"]];
 const UZBEK_APOSTROPHE = /['‘’ʻʼʹ`]/gu;
 const UZBEK_CYR_TO_LAT = [
@@ -392,6 +394,12 @@ export function createSpokenMatcher({ locale, readings = new Map() }) {
  * Returns {aligned} (same length as expected) or {failedAt}.
  */
 export function alignSpokenTokens(expected, recognized, match, { maxMergeParts = 3 } = {}) {
+  const hasHan = ({text}) => /\p{Script=Han}/u.test(text);
+  // Reuse the standalone core only for the generic subset. Retain the owner's
+  // matcher, options and metadata; mixed Hanzi/readings stay on the original path.
+  if (!expected.some(hasHan) && !recognized.some(hasHan)) {
+    return alignGenericTokenSpans(expected, recognized, match, { maxMergeParts });
+  }
   const aligned = [];
   let cursor = 0;
   for (let index = 0; index < expected.length; index += 1) {
