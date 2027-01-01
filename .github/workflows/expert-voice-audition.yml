@@ -35,7 +35,7 @@ jobs:
       run:
         working-directory: hsk-tu-vous
     env:
-      HSK_AI_LANGUAGE: ${{ inputs.language }}
+      HSK_CONTENT_LANGUAGE: ${{ inputs.language }}
       EPISODE_ID: ${{ inputs.episode_id }}
       HSK_AI_ALLOW_GEMINI_API: "true"
       HSK_AI_OPENROUTER_FALLBACK_ENABLED: "true"
@@ -58,7 +58,7 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from "node:fs";
           import path from "node:path";
-          const lang = process.env.HSK_AI_LANGUAGE;
+          const lang = process.env.HSK_CONTENT_LANGUAGE;
           const id = process.env.EPISODE_ID;
           if (!/^expert-[a-z0-9-]+$/.test(id || "")) {
             throw Error("Invalid Expert episode_id: " + id);
@@ -116,7 +116,7 @@ jobs:
           import { getEpisode, readJson, PROJECT_ROOT } from "./scripts/lib.mjs";
           import { verifyExpertAudition } from "./scripts/expert-audition.mjs";
 
-          const lang = process.env.HSK_AI_LANGUAGE;
+          const lang = process.env.HSK_CONTENT_LANGUAGE;
           const id = process.env.EPISODE_ID;
           const profileRel = lang === "ru"
             ? "content/expert-voice-profile.json"
