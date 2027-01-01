@@ -337,3 +337,19 @@ test("Mandarin homorganic u+wu hiatus (服务 fúwù -> Fu/服) aligns without a
   assert.equal(timedNearMiss("а", "о"), "letter");
   assert.equal(timedNearMiss("а", "и"), null);
 });
+
+test("RU city spelling keeps the observed token interval and does not admit another city or missing word",()=>{
+ const match=createSpokenMatcher({locale:"ru-RU"});
+ assert.equal(match("Сучжоу","Суджоу"),true);
+ assert.equal(match("Сучжоу","Шанхай"),false);
+ assert.equal(createSpokenMatcher({locale:"tg-TJ"})("Сучжоу","Суджоу"),false);
+ const source=[{text:"в",index:0},{text:"сучжоу",index:1},{text:"сяоюй",index:2},{text:"села",index:3}];
+ const heard=[{text:"в",startMs:0,endMs:90},{text:"суджоу",startMs:100,endMs:200},
+  {text:"сяо",startMs:300,endMs:400},{text:"юй",startMs:400,endMs:500},{text:"села",startMs:600,endMs:700}];
+ const {aligned}=alignSpokenTokens(source,heard,match);
+ assert.equal(aligned.length,source.length);
+ assert.equal(aligned[1].startMs,100);
+ assert.equal(aligned[2].startMs,300);
+ assert.equal(aligned[2].endMs,500);
+ assert.equal(alignSpokenTokens(source,heard.slice(0,-1),match).aligned,undefined);
+});

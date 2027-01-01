@@ -298,6 +298,9 @@ export function createSpokenMatcher({ locale, readings = new Map() }) {
     // Russian unstressed neuter noun -ие heard as -ии (e.g. выполнение -> выполнении).
     if (locale === "ru-RU") {
       const ruExp = foldLocaleToken(expected, "ru-RU"), ruHeard = foldLocaleToken(heard, "ru-RU");
+      // Observed Studio RU transcription, 2027-01-01: the city Сучжоу is
+      // transcribed Суджоу. Accept this whole name at its measured position.
+      if (ruExp === "сучжоу" && ruHeard === "суджоу") return true;
       if (ruExp.length >= 6 && ruExp.endsWith("ие") && ruHeard === ruExp.slice(0, -1) + "и") return true;
     }
     // Real OpenRouter TG run 2026-11-23: "баъд" written "бад", "бигӯӣ" written
