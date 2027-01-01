@@ -1,0 +1,190 @@
+name: Expert voice audition (Mac-free Linux)
+
+on:
+  workflow_dispatch:
+    inputs:
+      language:
+        description: "Locale for authorized Expert audition (tg, ru, uz)"
+        required: true
+        type: choice
+        default: tg
+        options:
+          - tg
+          - ru
+          - uz
+      episode_id:
+        description: "Authorized Expert sampleEpisodeId (e.g. expert-real-conversation)"
+        required: true
+        type: string
+        default: expert-real-conversation
+
+permissions:
+  contents: read
+
+concurrency:
+  group: expert-voice-audition-${{ inputs.language }}-${{ inputs.episode_id }}
+  cancel-in-progress: false
+
+jobs:
+  audition:
+    if: github.repository == 'akbarholturaev11-lang/Kantent' && github.ref == 'refs/heads/main'
+    name: Generate and verify authorized Expert voice audition
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: hsk-tu-vous
+    env:
+      HSK_AI_LANGUAGE: ${{ inputs.language }}
+      EPISODE_ID: ${{ inputs.episode_id }}
+      HSK_AI_ALLOW_GEMINI_API: "true"
+      HSK_AI_OPENROUTER_FALLBACK_ENABLED: "true"
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: hsk-tu-vous/package-lock.json
+
+      - name: Validate episode ID and pending-owner-approval authorization before any setup
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          import path from "node:path";
+          const lang = process.env.HSK_AI_LANGUAGE;
+          const id = process.env.EPISODE_ID;
+          if (!/^expert-[a-z0-9-]+$/.test(id || "")) {
+            throw Error("Invalid Expert episode_id: " + id);
+          }
+          const profilePath = lang === "ru"
+            ? "content/expert-voice-profile.json"
+            : path.join("content/locales", lang, "expert-voice-profile.json");
+          const profile = JSON.parse(fs.readFileSync(profilePath, "utf8"));
+          if (profile.status !== "pending-owner-approval") {
+            throw Error(`Expected status=pending-owner-approval in ${profilePath}, got ${profile.status}`);
+          }
+          if (profile.sampleEpisodeId !== id) {
+            throw Error(`Profile sampleEpisodeId=${profile.sampleEpisodeId} does not match requested ${id}`);
+          }
+          if (profile.sampleAudio || profile.sampleCaptions || profile.approval) {
+            throw Error("Audition sample already recorded on profile; refusing duplicate TTS.");
+          }
+          if (profile.transport === "gemini-direct" && !process.env.GEMINI_API_KEY) {
+            throw Error("GEMINI_API_KEY secret missing for gemini-direct Expert audition.");
+          }
+          if (profile.backupTransport === "openrouter" && !process.env.OPENROUTER_API_KEY) {
+            throw Error("OPENROUTER_API_KEY secret missing for openrouter backup.");
+          }
+          console.log("Audition preflight OK:", {
+            lang,
+            id,
+            profileId: profile.profileId,
+            voiceName: profile.voiceName,
+            ttsModel: profile.ttsModel,
+            transport: profile.transport,
+            backupTransport: profile.backupTransport ?? null,
+          });
+          NODE
+
+      - name: Install production dependencies and FFmpeg
+        run: |
+          npm ci --no-audit --no-fund
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Build locked local free Whisper ($0 STT / Tajik Whisper-DTW)
+        run: bash scripts/studio/cloud/build-whisper.sh
+
+      - name: Generate one-take Expert audition (Gemini Direct primary -> OpenRouter quota backup, $0 Whisper STT)
+        id: generate
+        run: node scripts/generate-voice-gemini.mjs "$EPISODE_ID"
+
+      - name: Verify exact Expert audition hashes and build receipt
+        id: verify
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs/promises";
+          import path from "node:path";
+          import { withLanguage } from "./scripts/language-context.mjs";
+          import { getEpisode, readJson, PROJECT_ROOT } from "./scripts/lib.mjs";
+          import { verifyExpertAudition } from "./scripts/expert-audition.mjs";
+
+          const lang = process.env.HSK_AI_LANGUAGE;
+          const id = process.env.EPISODE_ID;
+          const profileRel = lang === "ru"
+            ? "content/expert-voice-profile.json"
+            : path.join("content/locales", lang, "expert-voice-profile.json");
+          const profile = await readJson(path.join(PROJECT_ROOT, profileRel));
+
+          const verified = await withLanguage(lang, async () => {
+            const { episode } = await getEpisode(id, { requireEditorialReview: true });
+            return verifyExpertAudition({
+              projectRoot: PROJECT_ROOT,
+              profile,
+              episode,
+              language: lang,
+            });
+          });
+          const metadata = await readJson(path.join(PROJECT_ROOT, verified.metadataPath));
+          const receipt = {
+            verifiedAt: new Date().toISOString(),
+            language: lang,
+            episodeId: id,
+            profileId: profile.profileId,
+            voiceName: profile.voiceName,
+            ttsModel: profile.ttsModel,
+            apiTransport: metadata.apiTransport,
+            ttsTransport: metadata.ttsTransport,
+            transcriptionTransport: metadata.transcriptionTransport,
+            fallbackEvents: metadata.fallbackEvents ?? [],
+            audioDurationMs: metadata.audioDurationMs ?? null,
+            captionWordCount: metadata.captionWordCount ?? null,
+            sampleAudio: verified.sampleAudio,
+            sampleCaptions: verified.sampleCaptions,
+            metadataPath: verified.metadataPath,
+            audioSha256: verified.audioSha256,
+            captionsSha256: verified.captionsSha256,
+            profileSnapshot: profile,
+            approvalRequired: true,
+            published: false,
+          };
+          const outDir = path.join(PROJECT_ROOT, "review", id, ...(lang === "ru" ? [] : [lang]));
+          await fs.writeFile(
+            path.join(outDir, "audition-receipt.json"),
+            JSON.stringify(receipt, null, 2) + "\n",
+            "utf8",
+          );
+          console.log("AUDITION_VERIFIED", JSON.stringify(receipt, null, 2));
+          if (process.env.GITHUB_STEP_SUMMARY) {
+            await fs.appendFile(
+              process.env.GITHUB_STEP_SUMMARY,
+              [
+                "### Expert voice audition verified (pending owner listening approval)",
+                `- Language: \`${lang}\` · Episode: \`${id}\` · Voice: \`${profile.voiceName}\` (\`${profile.ttsModel}\`)`,
+                `- Transports: TTS=\`${receipt.ttsTransport}\`, STT=\`${receipt.transcriptionTransport}\`, fallbacks=\`${receipt.fallbackEvents.length}\``,
+                `- Duration: \`${receipt.audioDurationMs} ms\` · Captions: \`${receipt.captionWordCount}\` words`,
+                `- Audio SHA-256: \`${receipt.audioSha256}\``,
+                `- Captions SHA-256: \`${receipt.captionsSha256}\``,
+                `- Sample MP3: \`${receipt.sampleAudio}\``,
+              ].join("\n") + "\n",
+            );
+          }
+          NODE
+
+      - name: Upload preserved audition package (even on alignment failure so paid/free WAV is never lost)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: expert-audition-${{ inputs.language }}-${{ inputs.episode_id }}-${{ github.run_id }}
+          path: |
+            hsk-tu-vous/review/${{ inputs.episode_id }}/${{ inputs.language == 'ru' && '' || format('{0}/', inputs.language) }}
+            hsk-tu-vous/public/generated/${{ inputs.language == 'ru' && '' || format('{0}/', inputs.language) }}${{ inputs.episode_id }}/
+          if-no-files-found: warn
+          retention-days: 7
