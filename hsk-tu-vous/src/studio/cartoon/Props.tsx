@@ -315,7 +315,7 @@ export function PropArt({
             />
             {spec.boxes ? (
               Array.from({ length: spec.boxes }, (_, i) => {
-                const drawn = Math.max(0, Math.min(1, (age - i * 8) / 8));
+                const drawn = Math.max(0, Math.min(1, (age - i * 12) / 8));
                 return (
                   <path
                     key={i}

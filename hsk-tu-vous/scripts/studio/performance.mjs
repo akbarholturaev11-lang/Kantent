@@ -578,9 +578,54 @@ export function propAt(stage, id, f) {
   if (!a && !b) return null;
   const p = !a ? b : !b ? a : [mix(a[0], b[0], u), mix(a[1], b[1], u)];
   const far = a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 0;
+  const writes = (row) => Object.values(row.does ?? {}).includes("write");
+  let tracing = false;
+  if (
+    stage.cinematic &&
+    stage.props[id]?.kind === "pencil" &&
+    writes(stage.track[i])
+  ) {
+    const paper = Object.entries(stage.props).find(
+      ([, spec]) => spec.flat && spec.boxes,
+    );
+    const page = paper && propAt(stage, paper[0], f);
+    if (page) {
+      const age = Math.min(page.drawAge, paper[1].boxes * 12 - 0.0001),
+        n = Math.min(paper[1].boxes - 1, Math.floor(age / 12)),
+        t = age % 12;
+      const x = -69 + n * 53;
+      const corners = [
+        [x, -31],
+        [x + 31, -34],
+        [x + 38, -10],
+        [x + 7, -7],
+        [x, -31],
+      ];
+      const q = clamp(t / 8) * 4,
+        k = Math.min(3, Math.floor(q));
+      let dx = mix(corners[k][0], corners[k + 1][0], q - k),
+        dy = mix(corners[k][1], corners[k + 1][1], q - k);
+      if (t > 8 && n < paper[1].boxes - 1) {
+        const lift = (t - 8) / 4;
+        dx = x + 53 * smooth(lift);
+        dy = -31 - 14 * Math.sin(Math.PI * lift);
+      }
+      const scale = page.scale * (stage.scale / 6.35) * (paper[1].scale ?? 1);
+      p[0] = page.x + dx * scale;
+      p[1] = page.y + dy * scale;
+      tracing = true;
+    }
+  }
+  const draw =
+    stage.props[id]?.boxes &&
+    stage.track
+      .slice(0, i + 1)
+      .find(
+        (row) => writes(row) && row.props?.[id] && row.props[id] !== "none",
+      );
   return {
     x: p[0],
-    y: p[1] - Math.min(80, far * 0.3) * Math.sin(Math.PI * u),
+    y: tracing ? p[1] : p[1] - Math.min(80, far * 0.3) * Math.sin(Math.PI * u),
     scale: !a ? 0.72 + 0.28 * smooth((f - start) / 14) : 1,
     opacity: !a
       ? smooth((f - start) / 9)
@@ -594,7 +639,10 @@ export function propAt(stage, id, f) {
     pair: now.spot.startsWith("front:"),
     spot: now.spot,
     age: f - start,
-    turn: far ? 9 * Math.sin(Math.PI * u) : 0,
+    ...(stage.props[id]?.boxes
+      ? { drawAge: draw ? f - draw.from : stage.props[id].boxes * 12 }
+      : {}),
+    turn: !tracing && far ? 9 * Math.sin(Math.PI * u) : 0,
   };
 }
 

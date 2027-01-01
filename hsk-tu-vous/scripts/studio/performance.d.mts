@@ -37,6 +37,7 @@ export type Prop = {
   spot: string;
   age: number;
   turn: number;
+  drawAge?: number;
 };
 export type Lens = { x: number; y: number; z: number };
 export type Stage = {

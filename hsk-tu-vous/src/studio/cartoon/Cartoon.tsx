@@ -164,7 +164,7 @@ export function Cartoon({
         held={p.at!.held}
         spec={p.spec}
         f={f}
-        age={p.at!.age}
+        age={p.at!.drawAge ?? p.at!.age}
         image={image}
         open={shot.shut === p.id ? 1 - 0.88 * settle(f - shot.at) : 1}
       />

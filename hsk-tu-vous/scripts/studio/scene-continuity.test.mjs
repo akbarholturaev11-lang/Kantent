@@ -77,6 +77,35 @@ test("wide and pair production shots keep moving feet clear of the subtitle slot
     }
   }
 });
+
+test("the pencil traces the actual paper and the three drawn boxes survive pickup and the next morning", () => {
+  const { stage, track } = playable(),
+    writing = track.find((s) => s.does.panda === "write"),
+    room = stageAt(stage, writing.from);
+  const points = [];
+  for (let f = writing.from; f < writing.from + 36; f++) {
+    const nib = propAt(room, "pen", f),
+      paw = actorAt(room, "panda", f).near,
+      paper = propAt(room, "check", f);
+    assert.deepEqual(paw, [nib.x, nib.y]);
+    assert.ok(
+      Math.abs(nib.x - paper.x) < 130 && Math.abs(nib.y - paper.y) < 110,
+    );
+    points.push([nib.x, nib.y]);
+  }
+  assert.ok(
+    new Set(points.map((p) => p.map((n) => n.toFixed(1)).join(","))).size > 20,
+  );
+  const pickup = track.find((s) => s.props.check === "panda");
+  assert.ok(
+    propAt(stageAt(stage, pickup.from), "check", pickup.from + 30).drawAge >=
+      36,
+  );
+  const last = track.at(-1);
+  assert.ok(
+    propAt(stageAt(stage, last.from), "check", last.from + 30).drawAge >= 36,
+  );
+});
 test("scene gates reject a camera or contact with an actor from another room", () => {
   const { story } = source(),
     library = story.shots.findIndex((s) => s.scene?.location === "library");
