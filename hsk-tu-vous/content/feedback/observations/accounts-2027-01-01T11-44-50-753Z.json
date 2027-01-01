@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "observations": [
+    {
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "platformPostId": "18122347772093145",
+      "zernioPostId": "6b2982cd04f1b3be7f5d07e7",
+      "postUrl": "https://www.instagram.com/reel/DhpU2KpuHJ4/",
+      "publishedAt": "2027-01-01T08:02:33.714Z",
+      "observedAt": "2027-01-01T10:20:30.000Z",
+      "collectedAt": "2027-01-01T11:44:50.753Z",
+      "window": "lifetime",
+      "mediaType": "video",
+      "content": {
+        "id": "expert-100day-003",
+        "type": "expert",
+        "language": "ru",
+        "sourceHash": "ff2d7a1a32e135a74123a0a41b433acd4c842bd1fed373898f5c3c925d488e4d"
+      },
+      "metrics": {
+        "views": 90,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "reach": 49,
+        "clicks": null,
+        "follows": null,
+        "avgWatchMs": 2861,
+        "skipRatePercent": 90,
+        "completionPercent": null,
+        "durationSeconds": 22
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "GET /v2/metrics/posts",
+        "accountId": "6a411e989d9472faae10a430",
+        "syncedAt": "2027-01-01T10:20:30.000Z",
+        "syncStatus": "synced",
+        "providerAnalyticsPublishedAt": "2027-01-01T08:02:30.000Z",
+        "windowEvidence": null
+      }
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "platformPostId": "18108098120056638",
+      "zernioPostId": "6b2964949faf46a1d3b2d416",
+      "postUrl": "https://www.instagram.com/reel/DhnSUTkzMml/",
+      "publishedAt": "2026-12-31T13:01:43.510Z",
+      "observedAt": "2027-01-01T10:20:30.000Z",
+      "collectedAt": "2027-01-01T11:44:50.753Z",
+      "window": "lifetime",
+      "mediaType": "video",
+      "content": {
+        "id": "dictionary-pinyin-lookup-20261231",
+        "type": "advertisement",
+        "language": "ru",
+        "sourceHash": "2c0e73bfec7bbb12acbee43ae389df2a176aefaa125e04a2e43de66a3944e78b"
+      },
+      "metrics": {
+        "views": 170,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": 3,
+        "reach": 103,
+        "clicks": null,
+        "follows": null,
+        "avgWatchMs": 5026,
+        "skipRatePercent": 76.5,
+        "completionPercent": null,
+        "durationSeconds": 23
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "GET /v2/metrics/posts",
+        "accountId": "6a411e989d9472faae10a430",
+        "syncedAt": "2027-01-01T10:20:30.000Z",
+        "syncStatus": "synced",
+        "providerAnalyticsPublishedAt": "2026-12-31T13:01:35.000Z",
+        "windowEvidence": null
+      }
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "platformPostId": "18112153937528391",
+      "zernioPostId": "6b2980d089d5f57b987fa510",
+      "postUrl": "https://www.instagram.com/reel/DhmwAGcB6d-/",
+      "publishedAt": "2026-12-31T08:01:52.617Z",
+      "observedAt": "2027-01-01T10:20:30.000Z",
+      "collectedAt": "2027-01-01T11:44:50.753Z",
+      "window": "lifetime",
+      "mediaType": "video",
+      "content": {
+        "id": "expert-100day-002",
+        "type": "expert",
+        "language": "ru",
+        "sourceHash": "7fb1c20e2251996b41a35e862010d953fd925e1ff5cfe85cd67bdb03c6cceeea"
+      },
+      "metrics": {
+        "views": 185,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "reach": 101,
+        "clicks": null,
+        "follows": null,
+        "avgWatchMs": 3046,
+        "skipRatePercent": 78.4,
+        "completionPercent": null,
+        "durationSeconds": 24
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "GET /v2/metrics/posts",
+        "accountId": "6a411e989d9472faae10a430",
+        "syncedAt": "2027-01-01T10:20:30.000Z",
+        "syncStatus": "synced",
+        "providerAnalyticsPublishedAt": "2026-12-31T08:01:44.000Z",
+        "windowEvidence": null
+      }
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "platformPostId": "17890558248511332",
+      "zernioPostId": "6b295fad12b67f7afc95e9c5",
+      "postUrl": "https://www.instagram.com/reel/DhktmeeoDRU/",
+      "publishedAt": "2026-12-30T13:02:24.463Z",
+      "observedAt": "2027-01-01T10:20:30.000Z",
+      "collectedAt": "2027-01-01T11:44:50.753Z",
+      "window": "lifetime",
+      "mediaType": "video",
+      "content": {
+        "id": "shangche-vs-xiache-20261230",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "0590693e62d7042cd40601da37b850fa8700a1668f52699ab4c52a4ce36c4e7e"
+      },
+      "metrics": {
+        "views": 332,
+        "likes": 6,
+        "comments": 0,
+        "shares": 1,
+        "saves": 1,
+        "reach": 249,
+        "clicks": null,
+        "follows": null,
+        "avgWatchMs": 6462,
+        "skipRatePercent": 67.9,
+        "completionPercent": null,
+        "durationSeconds": 27
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "GET /v2/metrics/posts",
+        "accountId": "6a411e989d9472faae10a430",
+        "syncedAt": "2027-01-01T10:20:30.000Z",
+        "syncStatus": "synced",
+        "providerAnalyticsPublishedAt": "2026-12-30T13:02:16.000Z",
+        "windowEvidence": null
+      }
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "platformPostId": "18041201750666589",
+      "zernioPostId": "6b297e9b76260b8b11ad111e",
+      "postUrl": "https://www.instagram.com/reel/DhkLNTuxM4X/",
+      "publishedAt": "2026-12-30T08:01:51.292Z",
+      "observedAt": "2027-01-01T10:20:30.000Z",
+      "collectedAt": "2027-01-01T11:44:50.753Z",
+      "window": "lifetime",
+      "mediaType": "video",
+      "content": {
+        "id": "expert-100day-001",
+        "type": "expert",
+        "language": "ru",
+        "sourceHash": "1a63a18f63d3fc1cb7674527b7b5b8dd315e564efcd9943789937b9bb6ec2d31"
+      },
+      "metrics": {
+        "views": 358,
+        "likes": 8,
+        "comments": 2,
+        "shares": 0,
+        "saves": 3,
+        "reach": 231,
+        "clicks": null,
+        "follows": null,
+        "avgWatchMs": 7515,
+        "skipRatePercent": 62,
+        "completionPercent": null,
+        "durationSeconds": 24
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "GET /v2/metrics/posts",
+        "accountId": "6a411e989d9472faae10a430",
+        "syncedAt": "2027-01-01T10:20:30.000Z",
+        "syncStatus": "synced",
+        "providerAnalyticsPublishedAt": "2026-12-30T08:01:43.000Z",
+        "windowEvidence": null
+      }
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "platformPostId": "17932942098433040",
+      "zernioPostId": "6b295b11ec251cd1bafc198f",
+      "postUrl": "https://www.instagram.com/reel/DhiIxtsJ3ca/",
+      "publishedAt": "2026-12-29T13:02:19.607Z",
+      "observedAt": "2027-01-01T10:20:30.000Z",
+      "collectedAt": "2027-01-01T11:44:50.753Z",
+      "window": "lifetime",
+      "mediaType": "video",
+      "content": {
+        "id": "cafe-order-voice-20261229",
+        "type": "advertisement",
+        "language": "ru",
+        "sourceHash": "f292db8b6b42bf22ccfc082474caad451d9f735a3156e2db3c5a377048e63b82"
+      },
+      "metrics": {
+        "views": 349,
+        "likes": 8,
+        "comments": 3,
+        "shares": 5,
+        "saves": 3,
+        "reach": 244,
+        "clicks": null,
+        "follows": null,
+        "avgWatchMs": 6347,
+        "skipRatePercent": 62.5,
+        "completionPercent": null,
+        "durationSeconds": 24
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "GET /v2/metrics/posts",
+        "accountId": "6a411e989d9472faae10a430",
+        "syncedAt": "2027-01-01T10:20:30.000Z",
+        "syncStatus": "synced",
+        "providerAnalyticsPublishedAt": "2026-12-29T13:02:11.000Z",
+        "windowEvidence": null
+      }
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "platformPostId": "18105615416647671",
+      "zernioPostId": "6b297ca1ddad85ffbbb4d9ae",
+      "postUrl": "https://www.instagram.com/reel/Dhhmj1CvK0f/",
+      "publishedAt": "2026-12-29T08:03:15.865Z",
+      "observedAt": "2027-01-01T10:20:30.000Z",
+      "collectedAt": "2027-01-01T11:44:50.753Z",
+      "window": "lifetime",
+      "mediaType": "video",
+      "content": {
+        "id": "expert-hsk-and-speaking",
+        "type": "expert",
+        "language": "ru",
+        "sourceHash": "a421649ef96926ca7c46f7d4229ff76251d293870a531b8d3a9659afc17ba7b3"
+      },
+      "metrics": {
+        "views": 277,
+        "likes": 5,
+        "comments": 0,
+        "shares": 0,
+        "saves": 1,
+        "reach": 195,
+        "clicks": null,
+        "follows": null,
+        "avgWatchMs": 13234,
+        "skipRatePercent": 66.2,
+        "completionPercent": null,
+        "durationSeconds": 36
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "GET /v2/metrics/posts",
+        "accountId": "6a411e989d9472faae10a430",
+        "syncedAt": "2027-01-01T10:20:30.000Z",
+        "syncStatus": "synced",
+        "providerAnalyticsPublishedAt": "2026-12-29T08:03:06.000Z",
+        "windowEvidence": null
+      }
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "platformPostId": "18049224275843534",
+      "zernioPostId": "6b2955c5ec251cd1bafc0b0c",
+      "postUrl": "https://www.instagram.com/reel/DhfkB8Dhzhn/",
+      "publishedAt": "2026-12-28T13:03:09.978Z",
+      "observedAt": "2027-01-01T10:20:30.000Z",
+      "collectedAt": "2027-01-01T11:44:50.753Z",
+      "window": "lifetime",
+      "mediaType": "video",
+      "content": {
+        "id": "nihao-ma-vs-chifan-20261228",
+        "type": "lesson",
+        "language": "ru",
+        "sourceHash": "ccec85fe0532fbe8084790bc91bed381acc6a2f9451044ec2a6e0e919325f3c6"
+      },
+      "metrics": {
+        "views": 415,
+        "likes": 1,
+        "comments": 1,
+        "shares": 0,
+        "saves": 5,
+        "reach": 300,
+        "clicks": null,
+        "follows": null,
+        "avgWatchMs": 6078,
+        "skipRatePercent": 69.1,
+        "completionPercent": null,
+        "durationSeconds": 25
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "GET /v2/metrics/posts",
+        "accountId": "6a411e989d9472faae10a430",
+        "syncedAt": "2027-01-01T10:20:30.000Z",
+        "syncStatus": "synced",
+        "providerAnalyticsPublishedAt": "2026-12-28T13:02:56.000Z",
+        "windowEvidence": null
+      }
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6a411e989d9472faae10a430",
+      "accountUsername": "hskai.app",
+      "platformPostId": "17887657722534200",
+      "zernioPostId": "6b2979bf14081630a24bbfd4",
+      "postUrl": "https://www.instagram.com/reel/DhfBqvJSoR2/",
+      "publishedAt": "2026-12-28T08:02:15.724Z",
+      "observedAt": "2027-01-01T10:20:30.000Z",
+      "collectedAt": "2027-01-01T11:44:50.753Z",
+      "window": "lifetime",
+      "mediaType": "video",
+      "content": {
+        "id": "expert-error-notebook",
+        "type": "expert",
+        "language": "ru",
+        "sourceHash": "e06d722fbf100da4d361e28d7dbba3f41166e068e6ba9b1a3c8630656c0c7abf"
+      },
+      "metrics": {
+        "views": 286,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "saves": 1,
+        "reach": 208,
+        "clicks": null,
+        "follows": null,
+        "avgWatchMs": 5343,
+        "skipRatePercent": 63.4,
+        "completionPercent": null,
+        "durationSeconds": 32
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "GET /v2/metrics/posts",
+        "accountId": "6a411e989d9472faae10a430",
+        "syncedAt": "2027-01-01T10:20:30.000Z",
+        "syncStatus": "synced",
+        "providerAnalyticsPublishedAt": "2026-12-28T08:02:07.000Z",
+        "windowEvidence": null
+      }
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6b145c28edc5856a8dab2afe",
+      "accountUsername": "kh.akbarjonn",
+      "platformPostId": "18167181943508476",
+      "zernioPostId": "6b298b6c9c20ca22e2ebd053",
+      "postUrl": "https://www.instagram.com/reel/Dhm9ro7OF52/",
+      "publishedAt": "2026-12-31T10:01:23.387Z",
+      "observedAt": "2027-01-01T09:56:59.000Z",
+      "collectedAt": "2027-01-01T11:44:50.753Z",
+      "window": "lifetime",
+      "mediaType": "video",
+      "content": {
+        "id": "expert-100day-002",
+        "type": "expert",
+        "language": "ru",
+        "sourceHash": "7fb1c20e2251996b41a35e862010d953fd925e1ff5cfe85cd67bdb03c6cceeea"
+      },
+      "metrics": {
+        "views": 212,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0,
+        "saves": 1,
+        "reach": 175,
+        "clicks": null,
+        "follows": null,
+        "avgWatchMs": 6164,
+        "skipRatePercent": 51.1,
+        "completionPercent": null,
+        "durationSeconds": 24
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "GET /v2/metrics/posts",
+        "accountId": "6b145c28edc5856a8dab2afe",
+        "syncedAt": "2027-01-01T09:56:59.000Z",
+        "syncStatus": "synced",
+        "providerAnalyticsPublishedAt": "2026-12-31T10:01:15.000Z",
+        "windowEvidence": null
+      }
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6b145c28edc5856a8dab2afe",
+      "accountUsername": "kh.akbarjonn",
+      "platformPostId": "18115687232292324",
+      "zernioPostId": "6b298a808178a6b71a1615d2",
+      "postUrl": "https://www.instagram.com/reel/DhkZAOZoATh/",
+      "publishedAt": "2026-12-30T10:02:31.309Z",
+      "observedAt": "2027-01-01T09:56:59.000Z",
+      "collectedAt": "2027-01-01T11:44:50.753Z",
+      "window": "lifetime",
+      "mediaType": "video",
+      "content": {
+        "id": "expert-100day-001",
+        "type": "expert",
+        "language": "ru",
+        "sourceHash": "1a63a18f63d3fc1cb7674527b7b5b8dd315e564efcd9943789937b9bb6ec2d31"
+      },
+      "metrics": {
+        "views": 1431,
+        "likes": 46,
+        "comments": 0,
+        "shares": 5,
+        "saves": 14,
+        "reach": 1143,
+        "clicks": null,
+        "follows": null,
+        "avgWatchMs": 9765,
+        "skipRatePercent": 42.1,
+        "completionPercent": null,
+        "durationSeconds": 24
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "GET /v2/metrics/posts",
+        "accountId": "6b145c28edc5856a8dab2afe",
+        "syncedAt": "2027-01-01T09:56:59.000Z",
+        "syncStatus": "synced",
+        "providerAnalyticsPublishedAt": "2026-12-30T10:02:14.000Z",
+        "windowEvidence": null
+      }
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6b145c28edc5856a8dab2afe",
+      "accountUsername": "kh.akbarjonn",
+      "platformPostId": "17922018519520068",
+      "zernioPostId": "6b2989c3fce25a5fccd52ffb",
+      "postUrl": "https://www.instagram.com/reel/Dhh0IuvtRnJ/",
+      "publishedAt": "2026-12-29T10:02:04.948Z",
+      "observedAt": "2027-01-01T09:56:59.000Z",
+      "collectedAt": "2027-01-01T11:44:50.753Z",
+      "window": "lifetime",
+      "mediaType": "video",
+      "content": {
+        "id": "expert-hsk-and-speaking",
+        "type": "expert",
+        "language": "ru",
+        "sourceHash": "a421649ef96926ca7c46f7d4229ff76251d293870a531b8d3a9659afc17ba7b3"
+      },
+      "metrics": {
+        "views": 187,
+        "likes": 5,
+        "comments": 4,
+        "shares": 1,
+        "saves": 3,
+        "reach": 145,
+        "clicks": null,
+        "follows": null,
+        "avgWatchMs": 8058,
+        "skipRatePercent": 66.7,
+        "completionPercent": null,
+        "durationSeconds": 36
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "GET /v2/metrics/posts",
+        "accountId": "6b145c28edc5856a8dab2afe",
+        "syncedAt": "2027-01-01T09:56:59.000Z",
+        "syncStatus": "synced",
+        "providerAnalyticsPublishedAt": "2026-12-29T10:01:58.000Z",
+        "windowEvidence": null
+      }
+    },
+    {
+      "platform": "instagram",
+      "accountId": "6b145c28edc5856a8dab2afe",
+      "accountUsername": "kh.akbarjonn",
+      "platformPostId": "17999217830849249",
+      "zernioPostId": "6b2988dc01441005bcd5edcf",
+      "postUrl": "https://www.instagram.com/reel/DhfPWejiSXE/",
+      "publishedAt": "2026-12-28T10:01:53.146Z",
+      "observedAt": "2027-01-01T09:56:59.000Z",
+      "collectedAt": "2027-01-01T11:44:50.753Z",
+      "window": "lifetime",
+      "mediaType": "video",
+      "content": {
+        "id": "expert-error-notebook",
+        "type": "expert",
+        "language": "ru",
+        "sourceHash": "e06d722fbf100da4d361e28d7dbba3f41166e068e6ba9b1a3c8630656c0c7abf"
+      },
+      "metrics": {
+        "views": 185,
+        "likes": 4,
+        "comments": 2,
+        "shares": 0,
+        "saves": 3,
+        "reach": 151,
+        "clicks": null,
+        "follows": null,
+        "avgWatchMs": 7778,
+        "skipRatePercent": 49.7,
+        "completionPercent": null,
+        "durationSeconds": 32
+      },
+      "source": {
+        "provider": "Zernio",
+        "endpoint": "GET /v2/metrics/posts",
+        "accountId": "6b145c28edc5856a8dab2afe",
+        "syncedAt": "2027-01-01T09:56:59.000Z",
+        "syncStatus": "synced",
+        "providerAnalyticsPublishedAt": "2026-12-28T10:01:47.000Z",
+        "windowEvidence": null
+      }
+    }
+  ]
+}
