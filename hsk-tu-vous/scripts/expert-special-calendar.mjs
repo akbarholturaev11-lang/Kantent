@@ -67,7 +67,8 @@ async function main(){
  const input=JSON.parse(await fs.readFile(process.argv[2],"utf8"));
  const routes=JSON.parse(await fs.readFile(path.join(PROJECT_ROOT,"content/publication-destinations.json"),"utf8"));
  const {records}=JSON.parse(await fs.readFile(path.join(PROJECT_ROOT,"content/feedback/publications.json"),"utf8"));
- if(programId(input.episodeId)){
+ const exported=await fs.access(path.join(PROJECT_ROOT,"review",input.episodeId,"episode.json")).then(()=>true,()=>false);
+ if(programId(input.episodeId)&&!exported){
   if(input.ownerDecision)throw Error("Private Studio review only. Use a reviewed publishing export for approval");
   const p=await programPreview(input,async plan=>{
    const {inspectProduction}=await import("./studio/cloud/receipt.mjs");

@@ -3,6 +3,8 @@
   "humanFacePrivacy": {
     "version": "2027-01-01",
     "visualTreatment": "seamless-faceless-skin",
+    "generationMode": "native-faceless",
+    "generationInstruction": "Generate every human natively without facial features from the first image and throughout motion. The face is an uninterrupted skin surface with no eyes, eyebrows, nose or mouth, including profiles, background people and reflections. Retain hair, beard, ears, head shape, natural light, body gestures and object contact. Convey human emotion with posture, head movement and hands. The HSK AI animal cast retains its eyes, nose, mouth and expressive animation. Do not plan a second face-blurring pass for generated humans.",
     "maskShape": "ellipse",
     "featherRatio": 0.14,
     "scope": "Every video in every direction and language, including custom orders, drafts, thumbnails, background people, illustrations, screens and reflections.",

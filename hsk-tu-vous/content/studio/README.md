@@ -191,3 +191,13 @@ From `hsk-tu-vous/`, `node scripts/studio/cloud/weekly-program.mjs plan 2027-01-
 In `professional-program.json` each beat contains narration, panda action, supporting action, camera, changes to prop placement and an optional supporting character. The clock comes from measured speech. The first season has 26 story entries and two separately labelled epilogues. The 28 RU practice scripts take their topics from 006–033, with full episode hashes for 006–012 and RU editorial draft hashes thereafter. These new private variants do not change primary editorial statuses, reservations, original scripts or paid audio.
 
 The job summary reports technical results for each planned release time. The special calendar CLI reads a verified Studio receipt for a proposed preview only. A master still needs visual, voice, language, face, product and link review plus the separate approved publishing package. Never treat the summary or a proposed time as Zernio evidence. There is no automatic DM in this job.
+
+## Restore a Professional program export
+
+The Sunday runner restores each newly verified program master into the existing Expert export layout after rendering. The private master and its measurements remain in R2. An operator or agent on a later server can restore the same files using the private readback grant or the existing GitHub OIDC identity.
+
+Run `node scripts/studio/program-export.mjs expert-serial-001 2027-01-04`. The command checks the current immutable order and packet, copies the exact master, uses measured word timings for SRT and extracts one 1080×1920 JPEG cover. It creates both Instagram and TikTok packages without generating speech or rendering the master again. An existing review is retained.
+
+After reviewing the final master, use `node scripts/studio/program-export.mjs ID qa.json --record-review`. The QA JSON supplies the exact order, packet and video hashes, reviewer, checkedAt, pictureChecked, voiceChecked, languageChecked, claimsChecked, linksChecked and the hash-bound faceReview including the cover. These booleans represent completed checks. The function checks the saved files and updates both package identities together.
+
+The regular special calendar, exact preview, approve-package and secondary publication batch then handle the result. A restored export or a recorded QA does not grant publication approval. Persisted source, packet, media, post or subtitle changes invalidate the subsequent approval. See [social profile links](../SOCIAL_LINKS.md) for the verified fixed destinations.

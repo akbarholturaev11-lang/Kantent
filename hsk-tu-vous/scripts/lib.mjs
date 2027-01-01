@@ -414,6 +414,14 @@ export function normalizeEpisode(episode) {
 }
 
 async function getExpertEpisode(id,{seed,requireEditorialReview}) {
+  if(/^expert-(serial|practice)-\d{3}$/.test(id??"")){
+    if(activeLanguage()!=="ru")throw Error("Independent RU program language required");
+    const filePath=path.join(reviewDir(id),"episode.json");
+    const episode=await readJson(filePath);
+    assertExpertNarration(episode);
+    if(requireEditorialReview)assertExpertEditorialReady(episode);
+    return {episode,filePath,isSeed:false};
+  }
   const calendar=await readJson(CALENDAR_PATH);
   const row=calendar.expertQueue?.items.find(x=>x.id===id);
   if(!row||calendar.expertQueue.sourceFile!=="expert-videos-20261202.json")throw Error("Unknown Expert queue item");

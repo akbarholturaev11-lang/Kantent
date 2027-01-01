@@ -27,7 +27,7 @@ import visualSystem from "../content/visual-system.json" with { type: "json" };
 // character, and any unavoidable distant figure shows no recognizable face.
 const priorFaceRule = "CHARACTER RULE (mandatory): the only characters allowed are the HSK AI characters given as reference images (panda, dragon Longlong, crane Hehe, monkey Wuwu, rabbit Yueyue), drawn exactly as their references. Do not draw any human as a character and do not invent any other creature or mascot. If a distant human figure is unavoidable in the background, it must not show a recognizable face (privacy-blurred, featureless, or seen from behind).";
 // Only for validating existing provenance. Never send the prior wording.
-export const HUMAN_FACE_RULE = priorFaceRule.split("If a distant")[0] + visualSystem.humanFacePrivacy.rule;
+export const HUMAN_FACE_RULE = priorFaceRule.split("If a distant")[0] + visualSystem.humanFacePrivacy.generationInstruction + "\n" + visualSystem.humanFacePrivacy.rule;
 export function priorArtPrompt(prompt) {
   return prompt.replace(HUMAN_FACE_RULE, priorFaceRule);
 }

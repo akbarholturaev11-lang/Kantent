@@ -50,6 +50,9 @@ test("every visible human face is subject to one visual policy in art generation
     "content/visual-system.json",
   ).humanFacePrivacy;
   assert.ok(HUMAN_FACE_RULE.includes(rule));
+  const native=read("content/visual-system.json").humanFacePrivacy;
+  assert.equal(native.generationMode,"native-faceless");
+  assert.ok(HUMAN_FACE_RULE.includes(native.generationInstruction));
   assert.ok(VISUAL_CHECKS.some((c) => c.includes(rule)));
   assert.equal(visualTreatment, "seamless-faceless-skin");
   assert.equal(maskShape, "ellipse");

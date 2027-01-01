@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-052 — Native faceless generation and the Studio export bridge (2027-01-01)
+
+- Symptom: A coded serial master could not enter the legacy Expert source/export path. Social short routes were available but had no single operator list.
+- Cause: The legacy Expert loader required a primary queue item and lesson-art shot manifest. Private Studio jobs stored exact masters separately.
+- Remedy: Restore the verified master, measured SRT, extracted cover and both platform packages into the existing export layout. Record final QA against exact media hashes before using the existing approval and secondary publication paths. Add verified platform/locale links and native faceless generation instructions.
+- Evidence: New export test exercises the existing publication batch with synthetic media. All 30 social URLs passed HEAD and GET reads. MCP preparation permission is now present. Actual account feedback produced 22 keep-control decisions, with insufficient or mixed data.
+- Prevention: Never replace an existing review or infer approval from a server receipt. Read generated-human instructions before generation. The tested local automatic face engine left one profile face visible and returned manual-review-required.
+- Status: First natural Sunday render, exact video approval and live Zernio booking remain to be observed. Product-level registration and sales attribution still requires verified outcome data.
+
 ### EXP-051 — Weekly independent Professional RU program (2027-01-01)
 
 - Symptom: Daily coverage could represent only one Expert post per destination and the serial had no Studio orders.

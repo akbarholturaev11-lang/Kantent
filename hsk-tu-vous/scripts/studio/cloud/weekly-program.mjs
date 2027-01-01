@@ -154,6 +154,25 @@ function render(order) {
       },
     },
   );
+  // The private master remains in R2. Restore its exact publication files on
+  // this runner for the existing review and approval path.
+  const plan = planProduction({
+    lane: "professional",
+    language: "ru",
+    week: order.week,
+    storyId: order.episodeId,
+  });
+  const args = [
+    "scripts/studio/program-export.mjs",
+    order.episodeId,
+    plan.calendar.scheduledFor.slice(0, 10),
+  ];
+  execFileSync(process.execPath, args, {
+    cwd: root,
+    stdio: "inherit",
+    timeout: 120000,
+    env: process.env,
+  });
 }
 
 export async function runProgram(orders, run = render) {

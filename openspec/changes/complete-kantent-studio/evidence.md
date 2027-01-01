@@ -181,3 +181,11 @@ Barcha 20 ta ochiq band bo‘yicha kod va sinov bo‘shliqlari tekshirildi (`2.2
 ## Professional RU haftaligi
 
 2027-01-01. `bfa0d1d6` asosida. 4–31-yanvar uchun 26 qism, ikki epilog va 28 amaliy ssenariy. `scripts/studio/weekly-program.test.mjs` to‘rt hafta, sana chegaralari, takroriy ish, alohida xato va bo‘sh joyni tekshiradi. Yakshanba 14:02 Shanxay vaqtida GitHub bitta ijrochida kelgusi haftani tayyorlaydi. `professional-coverage` har bir platforma va vaqtni alohida hisoblaydi. 4–10-yanvar uchun 28 joydan 0 tasida tasdiqlangan Zernio qaydi bor. 14 ta server buyurtmasi o‘qib tekshirildi, master hali tayyor emas. Pulli ovoz, oldindan render va jonli nashr ishga tushirilmadi.
+
+## 2027-01-01 · Server, MCP, export va analitika tekshiruvi
+
+- Main asos `b7cde805`. Haqiqiy MCP `studio.prepare_access` endi `canPrepare: true` qaytardi. `studio.check` 27 kadrni qabul qildi. `studio.renders` yangi serial uchun `waiting`, `studio.tasks` QA uchun bo‘sh navbat qaytardi. Ruxsat ochildi, yangi pulli ishlab chiqarish yoki nashr ochilmadi.
+- GitHub `studio-feedback.yml` qo‘lda ishga tushirildi, keyingi tabiiy sikl bilan main’ga ikkita append commit kirdi (`21edf419`, `b7cde805`). Eng yangi hisobot 2027-01-01T11:44:50.753Z. Analitikadan 213 o‘lchov, 30 ssenariy, 11 kanal va 22 keyingi qaror chiqdi. 19 qaror teng ssenariy yetishmagani uchun, 3 qaror aralash natija sababli asosiy variantni saqlaydi. Yangi haqiqiy g‘olib hali e’lon qilinmaydi.
+- `program-export.test.mjs` aynan saqlangan masterdan ikkita eksportni tiklash, o‘zgargan matn/subtitr/xeshni rad etish, alohida QA va mavjud secondary nashr batchiga o‘tishni tekshiradi. Sinov ma’lumoti sun’iy, yangi production videosi o‘rnini bosmaydi.
+- 2027-01-01T14:22:55Z da 30 ta havolaning HEAD va GET so‘rovlari to‘liq o‘tdi. Bu platforma/til yorlig‘i, haqiqiy xarid emas.
+- Gemini qo‘shgan lokal avtomatik yuz dasturi alohida tekshirildi. Bitta sinov suratida yuz a’zolari yo‘qoldi. Ikki odamli 18 kadrli videoda bir yon yuz ochiq qoldi, barcha kadrlarda residual aniqlandi, natija `manual-review-required`. Buni to‘liq ishlaydigan server yechimi deb belgilash mumkin emas. Egasi keyin yangi generatsiyada yuz a’zolarini boshidan chizmaslikni tanladi. Avtomatik detektorning lokal ishlari ushbu o‘zgarishga ko‘chirilmaydi.
