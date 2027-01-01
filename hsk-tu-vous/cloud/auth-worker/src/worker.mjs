@@ -101,6 +101,9 @@ function server(env,ctx,deadline){
     if(desk)tools.push('studio.renders','studio.insights','studio.trial','studio.tasks');
     if(desk&&a.scope.includes(PREPARE))tools.push('studio.order','studio.work','studio.collect');
     status.studio={tools,index,packages:entries.length,
+      ...(desk?{connection:{canPrepare:a.scope.includes(PREPARE),prepareAccessTool:'studio.prepare_access',
+        grantBy:'owner-passkey',requiredScopes:[READ,PREPARE],mcpEndpoint:RESOURCE,
+        ...(a.scope.includes(PREPARE)?{}:{next:'Refresh the client tool list, call studio.prepare_access, and approve the requested scopes. If tools are cached, reconnect with both scopes.'})}}:{}),
       factory:{provider:'github-actions',receiptLookup:desk,publication:false},
       executionFlagScope:'canonical-or-reference-preview',
       directions:[...new Set(entries.map(row=>row.direction))],languages:[...new Set(entries.map(row=>row.language))]};
@@ -108,6 +111,20 @@ function server(env,ctx,deadline){
   }
   return status;
  }));
+ // Discovery-safe consent prompt: listing or invoking this check cannot create
+ // a grant or a job. Actual write tools still require an owner-granted scope.
+ if(studioReady(env)&&env.STUDIO_DESK==='1'){
+   const securitySchemes=[{type:'oauth2',scopes:[READ,PREPARE]}];
+   mcp.registerTool('studio.prepare_access',{description:'Check whether this connection may prepare private Studio work. If missing, ask the client to request owner consent. Never creates an order, spends or posts.',
+     inputSchema:z.strictObject({}),annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false},
+     _meta:{securitySchemes}},
+     async()=>{
+       if(!await grant(env,p,a,READ))return {isError:true,...content({error:'grant_denied'})};
+       if(!a.scope.includes(PREPARE))return {isError:true,...content({error:'insufficient_scope',requiredScopes:[READ,PREPARE]}),
+         _meta:{'mcp/www_authenticate':[`Bearer resource_metadata="${ORIGIN}/.well-known/oauth-protected-resource/mcp", error="insufficient_scope", scope="${READ} ${PREPARE}"`]}};
+       return guarded(PREPARE,async()=>({canPrepare:true,createdOrder:false}))(null);
+     });
+ }
  registerStudio(mcp,env,checkedRead);
  registerResearch(mcp,env,checkedRead,a.scope.includes(PREPARE)?fn=>guarded(PREPARE,fn):null);
  registerDesk(mcp,env,checkedRead,a.scope.includes(PREPARE)?fn=>guarded(PREPARE,fn):null);
