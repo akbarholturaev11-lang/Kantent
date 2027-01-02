@@ -170,7 +170,7 @@ test("chair moves stay on the floor and the close camera resolves the narrated d
     const legs = (136 * room.props.chair.scale * room.scale) / 6.35;
     // A lateral push may have a small lifting arc, but the final chair lands.
     assert.ok(chair.y + legs <= room.ground + 0.01);
-    assert.deepEqual(actorAt(room, "farid", f).near, [chair.x, chair.y]);
+    assert.deepEqual(actorAt(room, "farid", f).far, [chair.x, chair.y]);
   }
   const room = stageAt(stage, move.to - 1);
   assert.ok(

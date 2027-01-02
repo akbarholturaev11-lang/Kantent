@@ -758,7 +758,7 @@
               "spots": {
                 "left": 448,
                 "mid": 642,
-                "right": 800
+                "right": 930
               }
             }
           },
@@ -766,7 +766,7 @@
             "idea": "story",
             "cue": "Подвинул стул",
             "occurrence": 1,
-            "angle": "hand:farid",
+            "angle": "pair",
             "does": {
               "akbar": "wait",
               "farid": "move-chair"
@@ -777,7 +777,7 @@
             "contact": {
               "chair": {
                 "actor": "farid",
-                "hand": "near"
+                "hand": "far"
               }
             }
           },
