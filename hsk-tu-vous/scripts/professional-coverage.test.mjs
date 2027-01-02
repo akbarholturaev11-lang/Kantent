@@ -15,6 +15,11 @@ for(let i=0;i<7;i++)for(const [platform,accountId] of Object.entries({instagram:
 }
 const check=(c=config,r=records,s=start,n=now)=>professionalCoverage({config:c,records:r,start:s,now:n});
 const first=r=>r.platform==="instagram"&&r.accountId==="6b145c28edc5856a8dab2afe"&&Date.parse(r.scheduledFor)===Date.parse(start+"T18:00:00+08:00");
+test("primary-only restored workspace reports an unconfigured Professional route without inventing slots",()=>{
+ const r=professionalCoverage({start,records:[],now});
+ assert.equal(r.status,"not-configured");assert.equal(r.reason,"canonical-route-required");
+ assert.equal(r.publicationAuthorized,false);assert.deepEqual(r.rows,[]);
+});
 test("exact route and synthetic seven-day week cover both accounts and catch the next week",()=>{
  assert.equal(config.preferredShanghaiTime,"18:00");
  const covered=check();assert.equal(covered.covered,14);assert.equal(covered.publicationAuthorized,false);
