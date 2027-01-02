@@ -239,3 +239,14 @@ Birinchi insonli master mahalliy tiklandi: 16,419,681 bayt, H.264 1080×1920/30 
 
 
 PR #181 main `e31f6741` ga CI `53255136249` bilan qo‘shildi. Keyingi renderni boshlashdan oldin kesh zanjiridagi ikkinchi bosqich ham tekshirildi: faqat lookup kalitini o‘zgartirish yetmaydi, renderer xeshi haqiqiy serializable plan ichida bo‘lishi kerak. Reja xeshi executor kodiga va master o‘qilganda saqlangan story’ga tekshiriladi. Regressiya haqiqiy `selectJob` natijasi va `direct` rejasida eski paketni yangi manbaga o‘tkazishni rad etadi, alohida remote digestni va avvalgi `e0710e87…` ovoz kalitini tekshiradi. Shu tuzatish main’ga chiqquncha ikkinchi to‘liq render yuborilmadi.
+
+
+### Yakuniy mustaqil serial masteri
+
+2027-01-02. PR #182 asosiy `ad0bd425c068caeb5b696e04cb9b5f3998d090ec` ga qo‘shildi. PR CI `53256220912`, aniq main consistency `53256609813` va recovery proof `53256609844` yashil. Factory `53256643351` aynan main’dan to‘liq birinchi serialni yaratdi: order `16ea25f9f4a64ac6ce4741b4bbc0c369204fdf46f1c169318da0ac9ad570879b`, packet `3f6286b79438ba8184e4457641b92ca1a7ceac57a1a6939def7ceb0d4efbe363`, renderer revision `fabae106bbcd4375fe773279cc3e0ff22f115911800547d765cfdd45265adbc7`. Bu oldingi paketdan farqli; serverdagi birinchi real qismda oyoq tayanchi tuzalgani ham ko‘rildi.
+
+Master SHA-256 `569ab454bba151b5147419d005cc02e7594467768558992e578f8cd0af680447`; 32 yangi qism, 1,625 kadr, 0 qayta ishlatilgan vizual qism, render receipt 314 s. `Reused saved voice` va `Remote decode and unchanged audio verified. Reused parts 0` jurnalda bor. Asl ovoz kaliti `e0710e87…`, 171 o‘lchangan so‘z va narratsiya `b22f614d…` o‘zgarmagan; yangi TTS/STT yo‘q. Jonli MCP aynan shu masterga `technical-review`, `publication:false` qaytardi.
+
+Mavjud `exportProgram` orqali odatdagi `review/expert-serial-001/` tiklandi. Instagram va TikTok’ning standart `requirePlatformPackage` tekshiruvlari bir xil yangi master va `59e66ea2f906295b0b9be24925384c42e7ffd3330b7ecd197d9b33afe204a9ba` muqova xeshida o‘tdi. 16,416,734 baytli H.264 1080×1920/30 fps + AAC to‘liq decode qilindi; video 54.166667 s, format/audio 54.208 s. 55 cue kadr chiqarildi; 32 sahna jadvali va yirik turish/qalam/orqa o‘girib o‘tirish kadrlari ko‘rildi. Oldingi rad etilgan maskotli va birinchi insonli variantlar alohida arxivda saqlandi.
+
+Bu mustaqil sinov kompozitsiyasi emas: haqiqiy Stage/StoryReview, asosiy GitHub Factory, xususiy R2 va mavjud eksport ishladi. Egasi ijodiy qabuli va ovozni eshitib baholash tasdiqlangani da’vo qilinmaydi. ChatGPT’dagi eski studio.check metama’lumotlari uchun asbob katalogi yangilanishi qolgan. Haftalik program hali rad holatida; yangi ijtimoiy media upload, jadval yoki post yo‘q. 2.4 va 3.4d ochiq qoladi.
