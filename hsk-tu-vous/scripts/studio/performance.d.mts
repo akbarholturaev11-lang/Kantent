@@ -43,6 +43,7 @@ export type Lens = { x: number; y: number; z: number };
 export type Stage = {
   location: string;
   table: boolean;
+  tableY?: number;
   ground: number;
   edge: number[];
   scale: number;

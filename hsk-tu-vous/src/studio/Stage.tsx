@@ -37,6 +37,8 @@ export type PropSpec = {
   /** Mandarin tone 1 to 4 drawn as a line. */
   contour?: 1 | 2 | 3 | 4;
   scale?: number;
+  /** Grip in prop drawing units, distinct from the tip/contact on a surface. */
+  grip?: [number, number];
   closed?: boolean;
   color?: string;
   variant?: "shopping";

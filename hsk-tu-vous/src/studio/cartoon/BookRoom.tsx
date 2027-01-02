@@ -335,9 +335,9 @@ export function BookRoom({ place, f }: { place: string; f: number }) {
     </>
   );
 }
-export function BookTable() {
+export function BookTable({ top = 1242 }: { top?: number }) {
   return (
-    <g>
+    <g transform={`translate(0 ${top - 1242})`}>
       <ellipse
         cx="540"
         cy="1460"

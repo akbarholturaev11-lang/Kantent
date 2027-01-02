@@ -208,6 +208,7 @@
       }
     },
     "characterDrama": {
+      "scopeNote": "This is the HSK educational lesson/learning-series policy. It does not select actors for the independent Professional fiction serial, which uses content/studio/serial-characters.json under AI_RULES.md.",
       "effectiveFromDate": "2026-12-28",
       "ownerDecision": "Owner 2026-12-21: no real person will ever appear on camera; an existing character can. The fix must change the whole script system, not only a few scripts, so that lesson-first scripts that give the answer in the opening cannot return.",
       "appliesTo": "Every new or deliberately revised, unapproved and unvoiced lesson and series part dated on or after effectiveFromDate, in every configured language. Advertisements keep promoPolicy; Expert keeps expertPolicy. Approved, voiced or published episodes are unchanged.",

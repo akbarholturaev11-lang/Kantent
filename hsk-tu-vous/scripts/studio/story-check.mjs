@@ -1,10 +1,13 @@
 import { LOCATIONS, PROPS, RIGGED, VERBS } from "./performance.mjs";
+import { independentSerial } from "./serial-cast.mjs";
 
 const PAPER = ["overflow", "center", "one", "two", "three", "margin", "next"];
 const spotOk = (spot, cast) => {
   if (/^offscreen:(left|right)$/.test(String(spot))) return true;
   if (/^(none|front(:left|:right)?)$/.test(String(spot))) return true;
   const [place, detail] = String(spot).split(/[:.]/);
+  if (place === "floor")
+    return ["left", "mid", "right", ...cast].includes(detail);
   return place === "table"
     ? [undefined, "left", "mid", "right"].includes(detail)
     : cast.includes(place) &&
@@ -15,7 +18,7 @@ const angleOk = (angle, story) => {
   return (
     angle === "wide" ||
     angle === "pair" ||
-    (kind === "close" && story.cast.includes(id)) ||
+    (["close", "hand"].includes(kind) && story.cast.includes(id)) ||
     (kind === "prop" && Boolean(story.props?.[id])) ||
     (kind === "paper" && story.location === "desk" && PAPER.includes(id))
   );
@@ -25,6 +28,15 @@ export function inspectStoryboard(story, cards, genuineCapture) {
   const why = [];
   const need = (ok, reason) => ok || why.push(reason);
   const { cast = [], props = {}, shots = [], ideas = {} } = story;
+  const serial =
+    story.direction === "professional" &&
+    /^expert-serial-\d{3}$/.test(story.id ?? "");
+  if (serial || story.presentation === "professional-serial")
+    need(
+      independentSerial(story),
+      "independent serial needs its own professional-serial presentation",
+    );
+  need(new Set(cast).size === cast.length, "duplicate story character");
   need(
     Object.hasOwn(LOCATIONS, story.location),
     "unknown location: " + story.location,
@@ -109,6 +121,14 @@ export function inspectStoryboard(story, cards, genuineCapture) {
     for (const [id, spot] of Object.entries(row.props ?? {})) {
       need(Object.hasOwn(props, id), at + "undeclared prop " + id);
       need(spotOk(spot, cast), at + "nowhere to put " + id + ": " + spot);
+      if (multiScene) {
+        const [place, detail] = String(spot).split(/[:.]/);
+        const holder = place === "floor" ? detail : place;
+        need(
+          !cast.includes(holder) || visible.includes(holder),
+          at + "prop actor outside this scene: " + holder,
+        );
+      }
       spots[id] = spot;
     }
     for (const [id, contact] of Object.entries(row.contact ?? {})) {
@@ -127,11 +147,11 @@ export function inspectStoryboard(story, cards, genuineCapture) {
       );
     }
     const [kind, id] = String(row.angle).split(":");
-    if (kind === "close" && multiScene)
+    if (["close", "hand"].includes(kind) && multiScene)
       need(visible.includes(id), at + "close-up outside the scene");
     if (kind === "prop")
       need(spots[id] !== "none", at + "the lens finds no " + id);
-    if (kind === "close")
+    if (["close", "hand"].includes(kind))
       need(
         !VERBS[doing[id]]?.absent && !VERBS[doing[id]]?.to,
         at + id + " has left the frame",

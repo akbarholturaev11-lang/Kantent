@@ -1,7 +1,14 @@
 // What an actor does on a cue, as data. A story names verbs and props; this
 // file turns them into a continuous pose for any frame. It has no clock and no
 // randomness, so a single shot can be rendered again on its own.
-export const HIP = { panda: 104, monkey: 105, rabbit: 106, crane: 108 };
+import { SERIAL_CAST, isSerialHuman, humanHandY } from "./serial-cast.mjs";
+export const HIP = {
+  panda: 104,
+  monkey: 105,
+  rabbit: 106,
+  crane: 108,
+  ...Object.fromEntries(SERIAL_CAST.map((c) => [c.id, 174])),
+};
 export const RIGGED = Object.keys(HIP);
 export const LOCATIONS = {
   cafe: { table: true, ground: 1330, edge: [-6, 1100] },
@@ -337,6 +344,8 @@ export const VERBS = {
     look: 0,
   },
   one: { near: [32, 45], far: [-22, 86], nod: -3, look: 1.9 },
+  withdraw: { near: [11, 86], far: [-23, 88], tilt: -4, nod: 5, look: -0.6 },
+  "move-chair": { near: [30, 82], far: [-20, 88], tilt: 9, nod: 5, crouch: 4 },
   give: { near: [56, 70], far: [-22, 84], tilt: 9, look: 1.9, expr: "happy" },
   take: {
     near: [42, 72],
@@ -383,10 +392,17 @@ export const FX = {
 };
 
 export function marksFor(cast, marks = {}) {
-  const seats = { 1: [500], 2: [292, 762], 3: [210, 525, 850] }[cast.length];
+  const seats = (
+    cast.every(isSerialHuman)
+      ? { 1: [520], 2: [430, 780], 3: [230, 550, 860] }
+      : { 1: [500], 2: [292, 762], 3: [210, 525, 850] }
+  )[cast.length];
   return Object.fromEntries(cast.map((id, i) => [id, marks[id] ?? seats[i]]));
 }
-export const scaleFor = (cast) => ({ 1: 7.3, 2: 6.35, 3: 5.1 })[cast.length];
+export const scaleFor = (cast) =>
+  cast.every(isSerialHuman)
+    ? { 1: 4.7, 2: 4.1, 3: 3.6 }[cast.length]
+    : { 1: 7.3, 2: 6.35, 3: 5.1 }[cast.length];
 
 function index(track, f) {
   let i = 0;
@@ -396,6 +412,12 @@ function index(track, f) {
 const doing = (stage, i, id) => stage.track[i]?.does?.[id] ?? "rest";
 function target(stage, i, id) {
   const pose = { ...base, ...VERBS[doing(stage, i, id)] };
+  if (isSerialHuman(id) && ["enter", "leave"].includes(doing(stage, i, id))) {
+    pose.near = [23, 86];
+    pose.far = [-23, 86];
+    pose.tilt = -2;
+    pose.nod = 4;
+  }
   if (stage.cinematic) {
     pose.near = [clamp(pose.near[0], -30, 30), pose.near[1]];
     pose.far = [clamp(pose.far[0], -24, 24), pose.far[1]];
@@ -494,7 +516,8 @@ function baseActorAt(stage, id, f) {
   const hip = stage.ground - HIP[id] * s;
   const hand = ([dx, dy]) => [
     x + side * dx * s,
-    hip + (dy + pose.crouch - pose.lift) * s,
+    hip +
+      ((isSerialHuman(id) ? humanHandY(dy) : dy) + pose.crouch - pose.lift) * s,
   ];
   return {
     id,
@@ -518,7 +541,7 @@ function baseActorAt(stage, id, f) {
     voice: amp,
     near: hand(near),
     far: hand(far),
-    head: [x, hip + 36 * s - pose.lift * s],
+    head: [x, hip + (isSerialHuman(id) ? 30 : 36) * s - pose.lift * s],
     fx: mark,
     fade: mine || !mark ? 1 : 1 - t / 9,
     age: mine || !mark ? t : f - before.from,
@@ -533,7 +556,14 @@ export function actorAt(stage, id, f) {
     if (contact.actor !== id) continue;
     const at = propAt(stage, prop, f);
     if (!at || at.opacity <= 0) continue;
-    actor[contact.hand ?? "near"] = [at.x, at.y];
+    const spec = stage.props[prop],
+      [dx, dy] = spec.grip ?? [0, 0],
+      scale = (spec.scale ?? 1) * (stage.scale / 6.35) * at.scale,
+      turn = (at.turn * Math.PI) / 180;
+    actor[contact.hand ?? "near"] = [
+      at.x + (dx * Math.cos(turn) - dy * Math.sin(turn)) * scale,
+      at.y + (dx * Math.sin(turn) + dy * Math.cos(turn)) * scale,
+    ];
   }
   return actor;
 }
@@ -547,7 +577,12 @@ function anchor(stage, where, f, tall = false) {
   if (place === "table")
     return [
       (stage.spots ?? SPOTS)[detail ?? "mid"],
-      stage.ground + (stage.table ? -118 : 6),
+      stage.tableY ?? stage.ground + (stage.table ? -118 : 6),
+    ];
+  if (place === "floor")
+    return [
+      (stage.spots ?? SPOTS)[detail] ?? stage.marks[detail],
+      stage.ground,
     ];
   if (place === "front")
     return [{ left: 322, right: 738 }[detail] ?? 520, tall ? 1215 : 690];
@@ -575,6 +610,12 @@ export function propAt(stage, id, f) {
   const tall = Boolean(stage.props?.[id]?.capture);
   const b = anchor(stage, now.spot, f, tall),
     a = anchor(stage, was.spot, f, tall);
+  // A chair rests on its legs, not on the tabletop or a carrier's wrist.
+  if (stage.props[id]?.kind === "chair") {
+    const rise = (136 * (stage.props[id].scale ?? 1) * stage.scale) / 6.35;
+    if (b && now.spot.startsWith("floor:")) b[1] -= rise;
+    if (a && was.spot.startsWith("floor:")) a[1] -= rise;
+  }
   if (!a && !b) return null;
   const p = !a ? b : !b ? a : [mix(a[0], b[0], u), mix(a[1], b[1], u)];
   const far = a && b ? Math.hypot(a[0] - b[0], a[1] - b[1]) : 0;
@@ -633,8 +674,8 @@ export function propAt(stage, id, f) {
         ? 1 - smooth((f - start) / 8)
         : 1,
     held:
-      !/^(table|front|none)/.test(now.spot) ||
-      (u < 0.6 && !/^(table|front|none)/.test(was.spot)),
+      !/^(table|floor|front|none)/.test(now.spot) ||
+      (u < 0.6 && !/^(table|floor|front|none)/.test(was.spot)),
     front: now.spot.startsWith("front"),
     pair: now.spot.startsWith("front:"),
     spot: now.spot,
@@ -665,6 +706,17 @@ function aim(stage, shot) {
     z = Math.min(1.36, (1366 - top) / (floor - crown));
     x = mark + (mark < 540 ? 34 : -34) * (Object.keys(stage.marks).length > 1);
     y = crown - (top - FRAME.cy) / z;
+    if (isSerialHuman(id)) {
+      // A human reaction is a head-and-torso shot. Reusing the mascot's
+      // crown-to-table fit made every serial angle another full-body wide.
+      z = 2.65;
+      y = crown + (FRAME.cy - 480) / z;
+    }
+  } else if (kind === "hand") {
+    const actor = actorAt(stage, id, Math.min(shot.to - 1, shot.at + 20));
+    z = isSerialHuman(id) ? 2.65 : 1.85;
+    x = actor.near[0];
+    y = actor.near[1] + (isSerialHuman(id) ? 12 : -45);
   } else if (kind === "prop") {
     const p = propAt(stage, id, Math.min(shot.to - 1, shot.at + 20));
     if (p) {
@@ -674,6 +726,10 @@ function aim(stage, shot) {
         ] ?? 1.58;
       x = p.x;
       y = p.y - 112;
+      if (Object.keys(stage.marks).every(isSerialHuman)) {
+        z = stage.props[id]?.kind === "bag" ? 2.8 : 3.4;
+        y = p.y + 12;
+      }
     }
   } else if (kind === "pair") {
     z = 1.16;
@@ -745,11 +801,17 @@ export function stageOf({ location, cast, marks, props = {}, track }) {
     cast = first.cast;
     marks = first.marks;
   }
+  const scale = scaleFor(cast),
+    human = cast.every(isSerialHuman),
+    room = LOCATIONS[location];
   return {
-    ...LOCATIONS[location],
+    ...room,
     location,
     marks: marksFor(cast, marks),
-    scale: scaleFor(cast),
+    scale,
+    ...(human
+      ? { tableY: room.ground - (174 - 112) * scale, cinematic: true }
+      : {}),
     props,
     track,
   };
@@ -770,12 +832,17 @@ export function stageAt(stage, f) {
   let end = start + 1;
   while (end < stage.track.length && !stage.track[end].scene) end++;
   const cast = scene.cast;
+  const scale = scaleFor(cast),
+    human = cast.every(isSerialHuman);
   return {
     ...stage,
     ...LOCATIONS[scene.location],
     location: scene.location,
     marks: marksFor(cast, scene.marks),
-    scale: scaleFor(cast),
+    scale,
+    ...(human
+      ? { tableY: LOCATIONS[scene.location].ground - (174 - 112) * scale }
+      : {}),
     cinematic: true,
     sceneStart: stage.track[start].from,
     visibleCast: cast,

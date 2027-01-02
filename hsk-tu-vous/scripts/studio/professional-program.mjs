@@ -2,6 +2,7 @@
 // calendar, a booked post or a paid Expert source when revising a script.
 import { weekOf } from "./cloud/keys.mjs";
 import { read, hash, check, norm } from "./base.mjs";
+import { SERIAL_CAST, SERIAL_ALIASES } from "./serial-cast.mjs";
 
 const program = () => read("content/studio/professional-program.json");
 export const programId = (id) =>
@@ -108,7 +109,10 @@ export function professionalBrief(id) {
   ];
   if (isSerial)
     check(
-      cast.every((actor) => season.roles[actor]),
+      cast.every(
+        (actor) =>
+          SERIAL_ALIASES[actor] || SERIAL_CAST.some((c) => c.id === actor),
+      ),
       "unknown serial role",
     );
   const props = {};
@@ -155,6 +159,61 @@ export function professionalBrief(id) {
     },
     shots: part.staging?.shots ?? shots,
   };
+  if (isSerial) {
+    const person = (id) => SERIAL_ALIASES[id] ?? id;
+    const place = (value) =>
+      String(value)
+        .split(":")
+        .map((s, i, parts) =>
+          i === 0 || (i === 1 && parts[0] === "floor") ? person(s) : s,
+        )
+        .join(":");
+    story.presentation = "professional-serial";
+    story.characterRevision = hash(SERIAL_CAST);
+    story.cast = cast.map(person);
+    story.shots = story.shots.map((s) => ({
+      ...s,
+      angle: s.angle
+        .split(":")
+        .map((v, i) =>
+          i === 1 && ["close", "hand"].includes(s.angle.split(":")[0])
+            ? person(v)
+            : v,
+        )
+        .join(":"),
+      does: Object.fromEntries(
+        Object.entries(s.does ?? {}).map(([k, v]) => [person(k), v]),
+      ),
+      props: Object.fromEntries(
+        Object.entries(s.props ?? {}).map(([k, v]) => [k, place(v)]),
+      ),
+      ...(s.voice ? { voice: person(s.voice) } : {}),
+      ...(s.contact
+        ? {
+            contact: Object.fromEntries(
+              Object.entries(s.contact).map(([k, v]) => [
+                k,
+                { ...v, actor: person(v.actor) },
+              ]),
+            ),
+          }
+        : {}),
+      ...(s.scene
+        ? {
+            scene: {
+              ...s.scene,
+              cast: s.scene.cast.map(person),
+              marks: Object.fromEntries(
+                Object.entries(s.scene.marks ?? {}).map(([k, v]) => [
+                  person(k),
+                  v,
+                ]),
+              ),
+            },
+          }
+        : {}),
+    }));
+  }
   return { story, episode };
 }
 export function programIds(week) {

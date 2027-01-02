@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-056 — Independent serial cast and actual cinematic detail coverage (2027-01-02)
+
+- Symptom: Owner rejected HSK educational mascots in the independent fiction serial and missing event coverage in the full first episode.
+- Cause: A global cast paragraph and the Professional program builder applied the lesson mascot registry to a separate `kind: expert` serial. The lesson lens fit kept serial close-ups nearly full-body, and generic poses did not withdraw a hand or push a floor-supported chair.
+- Remedy: Scope the lesson rule explicitly. Add original adult serial characters in `content/studio/serial-characters.json` and native featureless 2D human rigs to the existing Stage/StoryReview renderer. Share scope selection across program compilation, local authoring and Worker draft/check. Preserve authored serial cuts; add hand, true reaction and prop-detail views, withdrawal, floor-supported chair movement and a pencil barrel grip distinct from its drawing tip. First-episode staging names its own characters and 32 measured events; its original 27 spoken beats and saved voice are unchanged.
+- Evidence: Local Studio regression suite passed 134/134; real Workerd HTTP MCP auth tests passed 6/6 including independent serial draft/check and wrong-scope rejection. Lint, consistency and all three strict OpenSpec changes passed. Final affected geometry checks and the exact-main server render receipt will be recorded separately. Main-renderer stills exposed and corrected relaxed-arm/table occlusion. No new dependency, AI provider request or social publication.
+- Prevention: An engine skill recommendation never selects a cast policy. Shot counts, green CI and a technical master cannot establish creative acceptance. Keep the rejected weekly program held; only the owner's complete first-episode repair may run privately.
+- Status: Source repair in progress on `fix/professional-serial-cast-scope-20270102`. The old mascot master `f6c0e562…` remains rejected; keep it as an archive. Verify exact-main Linux output and show the corrected full episode. Owner visual acceptance and OpenSpec 2.4/3.4d remain open.
+
 ### EXP-055 — Full first serial through the canonical production path (2027-01-01)
 
 - Symptom: Owner rejected the separate 8.8-second 3D experiment and requested the **complete first episode through the main pipeline**. Do not resume or promote that experimental composition.

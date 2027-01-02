@@ -2,6 +2,7 @@
 import { z } from "zod";
 import { planDraft } from "../../../scripts/studio/draft-core.mjs";
 import { inspectStoryboard } from "../../../scripts/studio/story-check.mjs";
+import { castForStory } from "../../../scripts/studio/serial-cast.mjs";
 import characters from "../../../content/characters/hsk-ai-characters.json" with {type:"json"};
 import lexicon from "../../../content/studio/action-lexicon.json" with {type:"json"};
 import visual from "../../../content/visual-system.json" with {type:"json"};
@@ -17,7 +18,7 @@ const word = z.strictObject({text, startMs:z.number().int().min(0), endMs:z.numb
 const normalize = s => s.toLowerCase().replaceAll("ё","е").replace(/[^\p{L}\p{N}]/gu,"");
 const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
 // Edge clients cannot assert that a private screen capture exists.
-const inspect = story => inspectStoryboard(story,characters.characters,()=>false);
+const inspect = story => inspectStoryboard(story,castForStory(story,characters.characters),()=>false);
 export const studioReady = env => !!env.ARTIFACTS && sha.safeParse(env.KANTENT_STUDIO_INDEX_SHA256).success;
 
 export async function studioReview(env, {story, revision, direction, language} = {}) {
@@ -58,7 +59,7 @@ export function registerStudio(mcp, env, guard) {
       narration:z.string().min(1).max(5000),words:z.array(word).min(1).max(180),
       pinyin:z.record(text,text).optional()}),studioDraft);
   tool("studio.check","Run the cartoon storyboard gate. Product captures require local source verification. Never approves a render or post.",
-    z.strictObject({direction,language:lang,location:text,cast:z.array(text).min(1).max(3),props:record,
+    z.strictObject({id:z.string().regex(/^[A-Za-z0-9_-]{1,120}$/).optional(),presentation:z.literal("professional-serial").optional(),direction,language:lang,location:text,cast:z.array(text).min(1).max(8),props:record,
       ideas:record,shots:z.array(record).min(1).max(80)}),
     async args=>{
       const reasons=inspect(args);
