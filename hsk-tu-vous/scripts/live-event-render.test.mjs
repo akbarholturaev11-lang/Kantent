@@ -10,6 +10,9 @@ import {
 import {meaningVisualPreflight, assertMeaningVisualsCovered} from "./meaning-visual-preflight.mjs";
 import {assertLessonArtReviewed, lessonArtPreflight} from "./review-lesson-art.mjs";
 import {PROJECT_ROOT} from "./lib.mjs";
+import {primaryFormat, classroomCamera, productFocus} from "./primary-montage.mjs";
+import {stageStateAt} from "./live-event-plan.mjs";
+import {stageOf, lensAt, actorAt, project} from "./studio/performance.mjs";
 import {getPlatformCtaStatus} from "./platform-cta.mjs";
 
 const lab = JSON.parse(await fs.readFile(path.join(PROJECT_ROOT, "content", "cta-lab.json"), "utf8"));
@@ -102,4 +105,152 @@ test("a CTA-free episode (Expert) needs no CTA events", async () => {
   const expert = {...episode("2026-12-08"), kind: "expert", scenes: [episode("2026-12-08").scenes[0]]};
   assert.deepEqual(await liveCtaCopies(expert), []);
   assert.deepEqual(await liveCtaCopies(episode("2026-12-08")), ["Подпишитесь.", TIKTOK]);
+});
+
+test("dated primary motion keeps the fourth format, other lanes and saved releases out", () => {
+  const pending = {publishingStatus: "pending-owner-review"};
+  const route = (fields) => {
+    const ep = {...pending, ...fields};
+    return primaryFormat(ep);
+  };
+  assert.equal(route({}), "lesson");
+  assert.equal(route({kind: "advertisement"}), "advertisement");
+  assert.equal(route({creativeFormatId: "micro-series"}), "series-part");
+  assert.equal(route({endingPolicy:"no-cta", threadsNoVideoCta:true, contentIdentity:{type:"lesson"}}), "lesson");
+  assert.equal(route({endingPolicy:"no-cta", contentIdentity:{type:"series-part"}}), "series-part");
+  for (const fields of [
+    {id: "expert-serial-001", endingPolicy: "no-cta"},
+    {kind: "expert", contentType: "advertisement"},
+    {contentType: "expert"},
+    {contentIdentity: {type: "expert"}},
+    {direction: "professional"},
+    {contentType: "shop"},
+    {publishingStatus: "approved"},
+    {publishingStatus: "published"},
+  ])
+    assert.equal(route(fields), null);
+});
+
+const cueShot = (from, to, data = {}) => ({
+  from,
+  at: from,
+  to,
+  context: String(from),
+  angle: "wide",
+  choices: ["wide", "close:panda"],
+  title: "order",
+  props: {},
+  does: {panda: "wait", monkey: "listen"},
+  ...data,
+});
+function primaryStory(track) {
+  const actors = ["panda", "monkey"];
+  const stage = stageOf({location: "cafe", cast: actors, track});
+  return {direction: "hsk-ai", set: "stage", cast: actors, stage, track, fps: 30};
+}
+
+test("lesson holds the target phrase through a short setup, preserves foreground text, inserts and measured cues", () => {
+  const line = {voice: "panda", bubble: "马！", does: {panda: "call"}};
+  const plan = primaryStory([
+    cueShot(0, 60, {does: {panda: "enter"}}),
+    cueShot(60, 81, {does: {panda: "think"}}),
+    cueShot(81, 105, line),
+    cueShot(105, 150, {props: {tone: "front:left"}}),
+    cueShot(150, 201, line),
+    cueShot(201, 247, {props: {tone: "none"}, angle: "prop:menu", choices: ["prop:menu", "wide"]}),
+  ]);
+  const result = classroomCamera(plan, "lesson");
+  assert.deepEqual(
+    result.track.map((s) => s.angle),
+    ["wide", "close:panda", "close:panda", "wide", "wide", "prop:menu"],
+  );
+  assert.strictEqual(result.track, result.stage.track);
+  assert.deepEqual(
+    result.track.map((s) => [s.from, s.at, s.to]),
+    plan.track.map((s) => [s.from, s.at, s.to]),
+  );
+  assert.equal(plan.track[1].angle, "wide");
+  assert.notEqual(plan.track.at(-1).context, result.track.at(-1).context);
+  for (const skip of [{direction: "professional"}, {set: "train"}, {direction: "shop"}]) {
+    const other = {...plan, ...skip};
+    assert.strictEqual(classroomCamera(other, "lesson"), other);
+  }
+});
+
+test("an educational series holds the reaction into its open question and keeps a reply in view", () => {
+  const plan = primaryStory([
+    cueShot(0, 58),
+    cueShot(58, 95, {voice: "monkey", angle: "close:monkey", choices: ["close:monkey", "wide"]}),
+    cueShot(95, 127, {voice: "panda", angle: "close:panda", choices: ["close:panda", "wide"]}),
+    cueShot(127, 169),
+    cueShot(169, 193, {does: {panda: "shrug"}}),
+    cueShot(193, 210, {voice: "panda", think: "?"}),
+  ]);
+  const edited = classroomCamera(plan, "series-part");
+  assert.equal(edited.track[1].angle, "wide");
+  const lens = lensAt(edited.stage, 95);
+  assert.ok(project(lens, actorAt(edited.stage, "panda", 95).head)[0] > 160);
+  assert.deepEqual(
+    edited.track.slice(-2).map((s) => s.angle),
+    ["close:panda", "close:panda"],
+  );
+  assert.equal(edited.track.at(-1).to, 210);
+  assert.equal(edited.track.at(-1).think, "?");
+  assert.equal(classroomCamera(plan, "lesson").track.at(-1).angle, "wide");
+});
+
+test("ad focus uses a real capture, aligns the microphone and leaves a reading hold before the next event", async () => {
+  const crop = {x: 0, y: 1200, width: 1170, height: 1332, sourceWidth: 1170};
+  const ring = {x: 845, y: 2365, width: 132, height: 132};
+  const stage = {
+    type: "screen",
+    image: "promo-captures/uz/voice-v8-food-20261221.png",
+    marked: true,
+    pointer: true,
+    crop,
+    ring,
+  };
+  const event = {from: 40, cueFrame: 52, to: 94, stage, steps: []};
+  const short = {...event, to: 60},
+    swap = {...event, steps: [{frame: 61, set: {marked: false}}]};
+  const cta = {...event};
+  await productFocus(
+    {fps: 30, scenes: [{events: [event, short, swap]}, {cta: true, events: [cta]}]},
+    PROJECT_ROOT,
+  );
+  for (const skipped of [short, swap, cta]) assert.equal(skipped.screenFocus, undefined);
+  const {start, duration, height} = event.screenFocus;
+  assert.equal(start, event.cueFrame);
+  assert.ok(start + duration * 2 <= event.to);
+  assert.deepEqual(stageStateAt(event, start - 1).props.crop, crop);
+  const latest = stageStateAt(event, event.to - 1).props;
+  assert.ok(latest.crop.width < crop.width);
+  assert.deepEqual(latest.crop, stageStateAt(event, start + duration).props.crop);
+  // Renderers seek out of order. Verify registration to the original pixels at every frame.
+  for (let f = event.to - 1; f >= event.from; f--) {
+    const {props, changed} = stageStateAt(event, f);
+    const c = props.crop,
+      r = props.ring;
+    assert.equal(changed.marked, event.from);
+    assert.equal(props.image, stage.image);
+    assert.ok(
+      c.x >= crop.x &&
+        c.y >= crop.y &&
+        c.y + c.height <= crop.y + crop.height + 0.001 &&
+        c.x + c.width <= crop.x + crop.width + 0.001,
+    );
+    assert.ok(Math.abs(c.width / c.height - crop.width / crop.height) < 1e-9);
+    const scale = 1 + (0.03 * (f - event.from)) / 120;
+    for (const [axis, size, span] of [
+      ["x", "width", crop.sourceWidth],
+      ["y", "height", height],
+    ]) {
+      const pixel = ring[axis] + ring[size] / 2;
+      const projected = span / 2 + (pixel - span / 2) * scale;
+      assert.ok(Math.abs(projected - r[axis] - r[size] / 2) < 1e-9);
+      assert.ok(r[axis] >= c[axis] && r[axis] + r[size] <= c[axis] + c[size]);
+    }
+  }
+  assert.equal(event.stage.crop, crop);
+  assert.equal(event.stage.ring, ring);
 });

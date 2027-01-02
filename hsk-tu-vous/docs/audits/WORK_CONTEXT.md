@@ -24,6 +24,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 - Prevention: Never use fixed-length 2D limb segments for close-to-torso gestures or cliff-edge inward penalties that override elbow gravity; always inspect rendered stills across opening, close-up, shrug, withdraw, and ending poses before pushing.
 - Status: Ready to push to `main` and trigger `$0` Linux Factory visual re-render reusing saved R2 multi-voice audio; owner visual approval and `3.4d` remain open (`publicationAuthorized: false`).
 
+### Dated primary-format montage (2027-01-02)
+
+- Symptom: short learning phrases stayed wide, the camera pulled back between a reaction and the reply, and a marked product control drifted away from its highlight.
+- Cause: camera smoothing considered a short cue separately. ScreenStage scales the capture around the full image while the mark used the initial crop. The platform ending flag alone could also misroute a shortened Threads lesson as a series part.
+- Remedy: see [primary motion editing](../../content/EDITING_SPEC.md#primary-motion-editing). The dated episode path selects permitted angles in the aligned plan and tracks the capture in original pixel coordinates.
+- Evidence: main episode composition, existing Uzbek cues and voice. Inspected the lesson (马), the taxi exchange and the microphone demo. Corrected an excessive initial ad move that clipped its instruction. Checked speaker projections on 14 available dated story/take pairs. The independent renderer revision matched the branch base.
+- Prevention: check the speaker at turn onset, foreground inserts, and ring registration throughout the move. Compared the shared camera or screen aim across three existing RU full and CTA-free Threads pairs after correcting the route.
+- Status: private excerpts only. Full playback, other language/platform packages and owner acceptance remain open.
+
 ### EXP-058 — Season-locked per-character voices for the independent RU serial (2027-01-02)
 
 - Symptom: Owner reviewed the 54.2s human-cast `expert-serial-001` master and rejected single-voice delivery across all speakers; distinct characters must be recognizable by voice, chosen once per character and locked across the entire season.
