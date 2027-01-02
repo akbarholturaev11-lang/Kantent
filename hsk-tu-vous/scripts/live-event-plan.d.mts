@@ -10,6 +10,7 @@ export type LiveCaptionWord = {text: string; frame: number};
 export type LiveStep = {frame: number; set: Record<string, any>; sfx: string | null};
 export type LiveCast = {id: string; mood: string; side: "center" | "left" | "right"; frame: number; moods: {mood: string; frame: number}[]};
 export type CompiledLiveEvent = {
+  screenFocus?: {start: number; duration: number; height: number};
   id: string; sceneId: string; from: number; to: number; cueFrame: number; mood: string;
   transition: "first" | "whip" | "blur"; highlightTone: string; highlightStyle: "pill" | "select";
   headline: LiveHeadlineToken[]; caption: LiveCaptionWord[]; stage: Record<string, any> & {type: string};

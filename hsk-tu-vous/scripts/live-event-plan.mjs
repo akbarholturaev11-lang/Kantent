@@ -470,6 +470,30 @@ export function planLiveSfx(scenes, policy) {
   return out.sort((a, b) => a.frame - b.frame);
 }
 
+// Keep the screen window fixed. Move the genuine UI and the mark together,
+// accounting for ScreenStage's existing scale about the *full* image centre.
+function focusCapture(props, event, frame) {
+  const {start, duration, height} = event.screenFocus;
+  const crop = props.crop, ring = props.ring;
+  const u = Math.min(1, Math.max(0, (frame - start) / duration));
+  const progress = u * u * (3 - 2 * u);
+  const push = 1 + .03 * Math.min(1, Math.max(0, (frame - event.from) / 120));
+  const width = crop.sourceWidth;
+  const target = {
+    x: width / 2 + (ring.x - width / 2) * push,
+    y: height / 2 + (ring.y - height / 2) * push,
+    width: ring.width * push, height: ring.height * push,
+  };
+  // Leave room for the stroke and pointer. A full-width result stays readable.
+  const zoom = Math.max(1, Math.min(1.10, crop.width / (ring.width * 1.35), crop.height / (ring.height * 1.35)));
+  const ratio = 1 - (1 - 1 / zoom) * progress;
+  const offset = (span, centre) => Math.min(span, Math.max(0, centre)) * (1 - ratio);
+  const dx = offset(crop.width, ring.x + ring.width / 2 - crop.x);
+  const dy = offset(crop.height, ring.y + ring.height / 2 - crop.y);
+  props.crop = {...crop, x: crop.x + dx, y: crop.y + dy, width: crop.width * ratio, height: crop.height * ratio};
+  props.ring = target;
+}
+
 /** Merged stage props at a frame, plus when each key last changed. */
 export function stageStateAt(event, frame) {
   const props = { ...event.stage }, changed = {};
@@ -478,6 +502,7 @@ export function stageStateAt(event, frame) {
     if (step.frame > frame) break;
     for (const [key, value] of Object.entries(step.set)) { props[key] = value; changed[key] = step.frame; }
   }
+  if (event.screenFocus) focusCapture(props, event, frame);
   return { props, changed };
 }
 

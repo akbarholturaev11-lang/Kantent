@@ -175,8 +175,17 @@ export async function liveEventRenderProps({episode, cueTimeline, frames, motion
   // Owner-switched look (visual-system.json#studioStage). Loaded only when it is on.
   let studioStage = null;
   // `staged: false` is for the tools that write the story itself.
-  if (staged && !force && visualSystem.studioStage?.enabled === true && path.resolve(root) === path.resolve(PROJECT_ROOT))
-    studioStage = (await import("./studio/production.mjs")).studioStagePlan(episode, frames, {policy: visualSystem.studioStage});
+  if (staged && !force && visualSystem.studioStage?.enabled === true && path.resolve(root) === path.resolve(PROJECT_ROOT)) {
+    const {studioStagePlan, studioStageActive} = await import("./studio/production.mjs");
+    const stagePolicy = visualSystem.studioStage;
+    studioStage = studioStagePlan(episode, frames, {policy: stagePolicy});
+    if (studioStageActive(episode, stagePolicy)) {
+      const {primaryFormat, classroomCamera, productFocus} = await import("./primary-montage.mjs");
+      const primary = primaryFormat(episode);
+      if (studioStage && primary) studioStage = classroomCamera(studioStage, primary);
+      else if (!studioStage && primary === "advertisement") await productFocus(liveEvents, root);
+    }
+  }
   return {motionVersion: 3, liveEvents, ...(studioStage && {studioStage}), voiceEnvelope: envelope ?? voiceEnvelope(path.join(root, "public", episode.audioSrc), frames)};
 }
 
