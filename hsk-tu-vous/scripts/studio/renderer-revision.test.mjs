@@ -54,9 +54,11 @@ test("a drawing-only fix creates a fresh visual order and packet while keeping t
     ka = identities(a),
     kb = identities(b);
   assert.equal(ka.voiceId, kb.voiceId);
-  assert.equal(
+  assert.ok(a.story.speechTurns?.length >= 5);
+  assert.notEqual(
     ka.voiceId,
     "e0710e87cdc0ffdc49596ced639d8acd136a444ecd71a7ed1ab168796b838e57",
+    "multi-speaker serial speech must never collide with the retired single-voice recording",
   );
   // Exercise the actual serializable Factory plan, not only its lookup key.
   const words = job.narration

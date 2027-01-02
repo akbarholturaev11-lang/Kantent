@@ -6,7 +6,9 @@
     "source": "owner-feedback",
     "reason": "Owner rejected the mascot serial and missing event coverage. Independent Professional fiction uses its own human story characters. Full acting and scene coverage remain under review.",
     "automaticProduction": false,
-    "repairEpisodeIds": ["expert-serial-001"],
+    "repairEpisodeIds": [
+      "expert-serial-001"
+    ],
     "repairScope": "Owner requested the complete first serial through the canonical production path. Only private preparation of that episode is enabled; the rejected weekly batch and publication remain held."
   },
   "disclosure": "Художественный сериал по мотивам жизни в Китае. Сцены и диалоги вымышлены. HSK AI и HSK AI SHOP — мои проекты.",
@@ -170,7 +172,12 @@
       "description": "Один палец, две тетради. До выставки семь дней, а наш первый покупатель уже ушёл.",
       "staging": {
         "location": "exhibition",
-        "cast": ["akbar", "farid", "xiaoyu", "seller"],
+        "cast": [
+          "akbar",
+          "farid",
+          "xiaoyu",
+          "seller"
+        ],
         "props": {
           "one": {
             "kind": "notebook",
@@ -213,7 +220,10 @@
           "pen": {
             "kind": "pencil",
             "scale": 0.55,
-            "grip": [39, -87]
+            "grip": [
+              39,
+              -87
+            ]
           }
         },
         "shots": [
@@ -232,7 +242,10 @@
             },
             "scene": {
               "location": "exhibition",
-              "cast": ["akbar", "farid"],
+              "cast": [
+                "akbar",
+                "farid"
+              ],
               "marks": {
                 "akbar": 430,
                 "farid": 754
@@ -360,7 +373,10 @@
             },
             "scene": {
               "location": "exhibition",
-              "cast": ["akbar", "xiaoyu"],
+              "cast": [
+                "akbar",
+                "xiaoyu"
+              ],
               "marks": {
                 "akbar": 430,
                 "xiaoyu": 746
@@ -470,7 +486,9 @@
             },
             "scene": {
               "location": "library",
-              "cast": ["akbar"],
+              "cast": [
+                "akbar"
+              ],
               "marks": {
                 "akbar": 480
               },
@@ -495,7 +513,10 @@
             },
             "scene": {
               "location": "bookshop",
-              "cast": ["akbar", "seller"],
+              "cast": [
+                "akbar",
+                "seller"
+              ],
               "marks": {
                 "akbar": 430,
                 "seller": 760
@@ -557,7 +578,9 @@
             },
             "scene": {
               "location": "practice",
-              "cast": ["akbar"],
+              "cast": [
+                "akbar"
+              ],
               "marks": {
                 "akbar": 520
               },
@@ -627,7 +650,10 @@
             },
             "scene": {
               "location": "exhibition",
-              "cast": ["akbar", "xiaoyu"],
+              "cast": [
+                "akbar",
+                "xiaoyu"
+              ],
               "marks": {
                 "akbar": 430,
                 "xiaoyu": 746
@@ -750,7 +776,10 @@
             },
             "scene": {
               "location": "exhibition",
-              "cast": ["akbar", "farid"],
+              "cast": [
+                "akbar",
+                "farid"
+              ],
               "marks": {
                 "akbar": 430,
                 "farid": 754
@@ -809,33 +838,266 @@
         ]
       },
       "beats": [
-        ["Я попросил одну. Зачем мне вторая?","give","ask","pair",{"one":"table:left","two":"panda"},"rabbit"],
-        ["Он поднял один палец. Я положил две тетради.","show","point","wide",{"two":"table:right"},"rabbit"],
-        ["И ещё придержал их, чтобы не упали.","reach","freeze","prop:two",null,"rabbit"],
-        ["Парень убрал руку. Я убрал вторую.","take","no","pair",{"two":"panda"},"rabbit"],
-        ["Первую он тоже не взял.","freeze","leave","close:panda",{"two":"none"},"rabbit"],
-        ["В Сучжоу мы репетировали перед студенческой выставкой.","wait","enter","wide",{"one":"table:mid","pen":"table:right"},"crane"],
-        ["Сяоюй села на его место.","listen","think","pair",null,"crane"],
-        ["Акбар, что он тебе сказал?","think","ask","close:crane",null,"crane"],
-        ["Одну. Я же слышал.","say","wait","close:panda",null,"crane"],
-        ["А одну чего?","stuck","ask","pair",null,"crane"],
-        ["Я потянулся за ручкой. И вспомнил свой первый день.","reach","listen","wide",{"pen":"panda"},"crane"],
-        ["В библиотеке я десять раз повторил одну фразу.","read","wait","prop:book",{"book":"table:mid","one":"none"},"crane"],
-        ["В магазине открыл рот. Продавец ждал.","stuck","listen","pair",null,"crane"],
-        ["За мной кто-то поставил на прилавок пакет.","freeze","point","close:panda",null,"crane"],
-        ["Я вышел с пустыми руками.","away","wait","wide",{"book":"none","pen":"none"},"crane"],
-        ["Потом я добавил в HSK AI голосовую практику.","enter","listen","pair",{"app":"table:left","phone":"panda"},"crane"],
-        ["Мне самому не хватало места, где можно запнуться.","think","wait","close:panda",null,"crane"],
-        ["И начать фразу заново.","say","yes","pair",{"phone":"table:left","app":"none"},"crane"],
-        ["А сейчас я даже не дал ему договорить.","shut","listen","wide",{"phone":"none","pen":"panda"},"crane"],
-        ["Через семь дней мне выступать на китайском. Всего девяносто секунд.","point","read","prop:goal",{"goal":"table:mid"},"crane"],
-        ["Я нарисовал три пустых квадрата.","write","wait","wide",{"goal":"none","check":"table:mid"},"crane"],
-        ["Пусть трое сами разберутся, что лежит на столе.","show","listen","pair",{"check":"panda","pen":"none"},"crane"],
-        ["Хоть все трое скажут «нет».","yes","shrug","close:crane",null,"crane"],
-        ["Главное, чтобы я за них не решил.","give","take","pair",{"check":"table:mid","pen":"crane"},"crane"],
-        ["Утром вернулся тот парень. Фарид. Подвинул стул.","wait","reach","wide",null,"rabbit"],
-        ["И сел ко мне спиной.","freeze","away","close:panda",null,"rabbit"],
-        ["Так. Теперь я смогу выбрать.","think","rest","prop:check",null,"rabbit"]
+        [
+          "Я попросил одну. Зачем мне вторая?",
+          "give",
+          "ask",
+          "pair",
+          {
+            "one": "table:left",
+            "two": "panda"
+          },
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Он поднял один палец. Я положил две тетради.",
+          "show",
+          "point",
+          "wide",
+          {
+            "two": "table:right"
+          },
+          "rabbit"
+        ],
+        [
+          "И ещё придержал их, чтобы не упали.",
+          "reach",
+          "freeze",
+          "prop:two",
+          null,
+          "rabbit"
+        ],
+        [
+          "Парень убрал руку. Я убрал вторую.",
+          "take",
+          "no",
+          "pair",
+          {
+            "two": "panda"
+          },
+          "rabbit"
+        ],
+        [
+          "Первую он тоже не взял.",
+          "freeze",
+          "leave",
+          "close:panda",
+          {
+            "two": "none"
+          },
+          "rabbit"
+        ],
+        [
+          "В Сучжоу мы репетировали перед студенческой выставкой.",
+          "wait",
+          "enter",
+          "wide",
+          {
+            "one": "table:mid",
+            "pen": "table:right"
+          },
+          "crane"
+        ],
+        [
+          "Сяоюй села на его место.",
+          "listen",
+          "think",
+          "pair",
+          null,
+          "crane"
+        ],
+        [
+          "Акбар, что он тебе сказал?",
+          "think",
+          "ask",
+          "close:crane",
+          null,
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "Одну. Я же слышал.",
+          "say",
+          "wait",
+          "close:panda",
+          null,
+          "crane"
+        ],
+        [
+          "А одну чего?",
+          "stuck",
+          "ask",
+          "pair",
+          null,
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "Я потянулся за ручкой. И вспомнил свой первый день.",
+          "reach",
+          "listen",
+          "wide",
+          {
+            "pen": "panda"
+          },
+          "crane"
+        ],
+        [
+          "В библиотеке я десять раз повторил одну фразу.",
+          "read",
+          "wait",
+          "prop:book",
+          {
+            "book": "table:mid",
+            "one": "none"
+          },
+          "crane"
+        ],
+        [
+          "В магазине открыл рот. Продавец ждал.",
+          "stuck",
+          "listen",
+          "pair",
+          null,
+          "crane"
+        ],
+        [
+          "За мной кто-то поставил на прилавок пакет.",
+          "freeze",
+          "point",
+          "close:panda",
+          null,
+          "crane"
+        ],
+        [
+          "Я вышел с пустыми руками.",
+          "away",
+          "wait",
+          "wide",
+          {
+            "book": "none",
+            "pen": "none"
+          },
+          "crane"
+        ],
+        [
+          "Потом я добавил в HSK AI голосовую практику.",
+          "enter",
+          "listen",
+          "pair",
+          {
+            "app": "table:left",
+            "phone": "panda"
+          },
+          "crane"
+        ],
+        [
+          "Мне самому не хватало места, где можно запнуться.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "crane"
+        ],
+        [
+          "И начать фразу заново.",
+          "say",
+          "yes",
+          "pair",
+          {
+            "phone": "table:left",
+            "app": "none"
+          },
+          "crane"
+        ],
+        [
+          "А сейчас я даже не дал ему договорить.",
+          "shut",
+          "listen",
+          "wide",
+          {
+            "phone": "none",
+            "pen": "panda"
+          },
+          "crane"
+        ],
+        [
+          "Через семь дней мне выступать на китайском. Всего девяносто секунд.",
+          "point",
+          "read",
+          "prop:goal",
+          {
+            "goal": "table:mid"
+          },
+          "crane"
+        ],
+        [
+          "Я нарисовал три пустых квадрата.",
+          "write",
+          "wait",
+          "wide",
+          {
+            "goal": "none",
+            "check": "table:mid"
+          },
+          "crane"
+        ],
+        [
+          "Пусть трое сами разберутся, что лежит на столе.",
+          "show",
+          "listen",
+          "pair",
+          {
+            "check": "panda",
+            "pen": "none"
+          },
+          "crane"
+        ],
+        [
+          "Хоть все трое скажут «нет».",
+          "yes",
+          "shrug",
+          "close:crane",
+          null,
+          "crane"
+        ],
+        [
+          "Главное, чтобы я за них не решил.",
+          "give",
+          "take",
+          "pair",
+          {
+            "check": "table:mid",
+            "pen": "crane"
+          },
+          "crane"
+        ],
+        [
+          "Утром вернулся тот парень. Фарид. Подвинул стул.",
+          "wait",
+          "reach",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "И сел ко мне спиной.",
+          "freeze",
+          "away",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Так. Теперь я смогу выбрать.",
+          "think",
+          "rest",
+          "prop:check",
+          null,
+          "rabbit",
+          "farid"
+        ]
       ]
     },
     {
@@ -844,18 +1106,116 @@
       "title": "Отвернись на минуту",
       "description": "Фарид закрыл мне обзор и наконец объяснил, откуда брал правильные ответы.",
       "beats": [
-        ["Отвернись. А то ты мне опять подскажешь.","freeze","point","pair",{"one":"table:left","two":"table:right"},"rabbit"],
-        ["Я убрал руки под стол.","wait","think","wide",null,"rabbit"],
-        ["Я ведь даже не разговаривал.","shrug","no","close:panda",null,"rabbit"],
-        ["Фарид потянулся к тонкой тетради.","listen","reach","pair",null,"rabbit"],
-        ["Видишь? Ты уже кивнул.","yes","point","close:rabbit",null,"rabbit"],
-        ["Я поменял тетради местами.","take","wait","wide",{"one":"table:right","two":"table:left"},"rabbit"],
-        ["Он снова выбрал ту, над которой я улыбнулся.","laugh","take","pair",{"one":"rabbit"},"rabbit"],
-        ["А я собирался учить его китайскому.","think","read","close:panda",null,"rabbit"],
-        ["Фарид перевернул ценник. Там стояла единица.","listen","show","prop:price",{"price":"rabbit","one":"table:right"},"rabbit"],
-        ["Потом накрыл пальцем всё, кроме последнего знака.","reach","point","wide",null,"rabbit"],
-        ["Я прочитал его вслух. Комплект.","stuck","wait","pair",null,"rabbit"],
-        ["Акбар, в твоём комплекте сколько штук?","freeze","ask","close:rabbit",null,"rabbit"]
+        [
+          "Отвернись. А то ты мне опять подскажешь.",
+          "freeze",
+          "point",
+          "pair",
+          {
+            "one": "table:left",
+            "two": "table:right"
+          },
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Я убрал руки под стол.",
+          "wait",
+          "think",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Я ведь даже не разговаривал.",
+          "shrug",
+          "no",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Фарид потянулся к тонкой тетради.",
+          "listen",
+          "reach",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Видишь? Ты уже кивнул.",
+          "yes",
+          "point",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Я поменял тетради местами.",
+          "take",
+          "wait",
+          "wide",
+          {
+            "one": "table:right",
+            "two": "table:left"
+          },
+          "rabbit"
+        ],
+        [
+          "Он снова выбрал ту, над которой я улыбнулся.",
+          "laugh",
+          "take",
+          "pair",
+          {
+            "one": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "А я собирался учить его китайскому.",
+          "think",
+          "read",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Фарид перевернул ценник. Там стояла единица.",
+          "listen",
+          "show",
+          "prop:price",
+          {
+            "price": "rabbit",
+            "one": "table:right"
+          },
+          "rabbit"
+        ],
+        [
+          "Потом накрыл пальцем всё, кроме последнего знака.",
+          "reach",
+          "point",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Я прочитал его вслух. Комплект.",
+          "stuck",
+          "wait",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Акбар, в твоём комплекте сколько штук?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "farid"
+        ]
       ]
     },
     {
@@ -864,17 +1224,114 @@
       "title": "Одна штука или один комплект",
       "description": "Я исправил надпись и уже потянулся за синей ручкой. Рано.",
       "beats": [
-        ["Вот одна тетрадь. А вот один комплект.","show","listen","wide",{"one":"panda","two":"table:right"},"rabbit"],
-        ["Один палец. А сколько тетрадей ты получишь?","ask","yes","pair",null,"rabbit"],
-        ["В комплекте лежали две.","give","take","prop:two",{"one":"table:left"},"rabbit"],
-        ["Мы нарисовали на карточке обе обложки.","write","point","wide",{"both":"table:mid","pen":"panda"},"rabbit"],
-        ["Фарид сразу отодвинул комплект.","wait","no","pair",{"two":"none"},"rabbit"],
-        ["Я приготовился закрасить первый квадрат.","write","freeze","prop:check",{"check":"table:left","one":"none"},"rabbit"],
-        ["Погоди. Я пока ничего не выбрал.","stuck","ask","close:rabbit",null,"rabbit"],
-        ["Покажи, что внутри.","take","point","wide",{"one":"panda","both":"none","pen":"none"},"rabbit"],
-        ["Обложка спереди, обложка сзади.","read","wait","prop:one",null,"rabbit"],
-        ["Мы сняли двенадцать фотографий.","show","think","pair",null,"rabbit"],
-        ["И ни одной открытой тетради.","freeze","shrug","close:panda",null,"rabbit"]
+        [
+          "Вот одна тетрадь. А вот один комплект.",
+          "show",
+          "listen",
+          "wide",
+          {
+            "one": "panda",
+            "two": "table:right"
+          },
+          "rabbit"
+        ],
+        [
+          "Один палец. А сколько тетрадей ты получишь?",
+          "ask",
+          "yes",
+          "pair",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "В комплекте лежали две.",
+          "give",
+          "take",
+          "prop:two",
+          {
+            "one": "table:left"
+          },
+          "rabbit"
+        ],
+        [
+          "Мы нарисовали на карточке обе обложки.",
+          "write",
+          "point",
+          "wide",
+          {
+            "both": "table:mid",
+            "pen": "panda"
+          },
+          "rabbit"
+        ],
+        [
+          "Фарид сразу отодвинул комплект.",
+          "wait",
+          "no",
+          "pair",
+          {
+            "two": "none"
+          },
+          "rabbit"
+        ],
+        [
+          "Я приготовился закрасить первый квадрат.",
+          "write",
+          "freeze",
+          "prop:check",
+          {
+            "check": "table:left",
+            "one": "none"
+          },
+          "rabbit"
+        ],
+        [
+          "Погоди. Я пока ничего не выбрал.",
+          "stuck",
+          "ask",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Покажи, что внутри.",
+          "take",
+          "point",
+          "wide",
+          {
+            "one": "panda",
+            "both": "none",
+            "pen": "none"
+          },
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Обложка спереди, обложка сзади.",
+          "read",
+          "wait",
+          "prop:one",
+          null,
+          "rabbit"
+        ],
+        [
+          "Мы сняли двенадцать фотографий.",
+          "show",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "И ни одной открытой тетради.",
+          "freeze",
+          "shrug",
+          "close:panda",
+          null,
+          "rabbit"
+        ]
       ]
     },
     {
@@ -883,17 +1340,119 @@
       "title": "Что под обложкой",
       "description": "Первую полезную фотографию придумал человек, который вообще не собирался сниматься.",
       "beats": [
-        ["Мы целый вечер фотографировали не ту сторону.","think","wait","close:panda",{"one":"table:mid"},"crane"],
-        ["Я открыл тетрадь. Сяоюй достала телефон.","reach","take","wide",{"phone":"crane"},"crane"],
-        ["Тут студент забрал у меня ручку.","give","take","pair",{"pen":"monkey","phone":"table:right"},"monkey"],
-        ["Можно я просто напишу своё имя?","yes","ask","close:monkey",null,"monkey"],
-        ["Первая буква в клетку не влезла.","listen","write","prop:one",null,"monkey"],
-        ["Он повернул лист и попробовал ещё раз.","think","reach","wide",{"one":"table:left"},"monkey"],
-        ["Теперь влезла. Вот эту и возьму.","cheer","take","pair",{"one":"monkey","pen":"none"},"monkey"],
-        ["Первый квадрат я закрасил синим.","write","yes","prop:check",{"check":"table:mid","pen":"panda"},"monkey"],
-        ["Я уже хотел взять этот кадр для HSK AI SHOP.","show","wait","wide",{"shop":"table:left","one":"none","pen":"none"},"crane"],
-        ["Сяоюй приблизила фотографию. Улыбка исчезла.","listen","read","pair",{"phone":"crane","one":"none"},"crane"],
-        ["Акбар, а где на этом снимке клетка?","stuck","ask","close:panda",null,"crane"]
+        [
+          "Мы целый вечер фотографировали не ту сторону.",
+          "think",
+          "wait",
+          "close:panda",
+          {
+            "one": "table:mid"
+          },
+          "crane"
+        ],
+        [
+          "Я открыл тетрадь. Сяоюй достала телефон.",
+          "reach",
+          "take",
+          "wide",
+          {
+            "phone": "crane"
+          },
+          "crane"
+        ],
+        [
+          "Тут студент забрал у меня ручку.",
+          "give",
+          "take",
+          "pair",
+          {
+            "pen": "monkey",
+            "phone": "table:right"
+          },
+          "monkey"
+        ],
+        [
+          "Можно я просто напишу своё имя?",
+          "yes",
+          "ask",
+          "close:monkey",
+          null,
+          "monkey",
+          "seller"
+        ],
+        [
+          "Первая буква в клетку не влезла.",
+          "listen",
+          "write",
+          "prop:one",
+          null,
+          "monkey"
+        ],
+        [
+          "Он повернул лист и попробовал ещё раз.",
+          "think",
+          "reach",
+          "wide",
+          {
+            "one": "table:left"
+          },
+          "monkey"
+        ],
+        [
+          "Теперь влезла. Вот эту и возьму.",
+          "cheer",
+          "take",
+          "pair",
+          {
+            "one": "monkey",
+            "pen": "none"
+          },
+          "monkey",
+          "seller"
+        ],
+        [
+          "Первый квадрат я закрасил синим.",
+          "write",
+          "yes",
+          "prop:check",
+          {
+            "check": "table:mid",
+            "pen": "panda"
+          },
+          "monkey"
+        ],
+        [
+          "Я уже хотел взять этот кадр для HSK AI SHOP.",
+          "show",
+          "wait",
+          "wide",
+          {
+            "shop": "table:left",
+            "one": "none",
+            "pen": "none"
+          },
+          "crane"
+        ],
+        [
+          "Сяоюй приблизила фотографию. Улыбка исчезла.",
+          "listen",
+          "read",
+          "pair",
+          {
+            "phone": "crane",
+            "one": "none"
+          },
+          "crane"
+        ],
+        [
+          "Акбар, а где на этом снимке клетка?",
+          "stuck",
+          "ask",
+          "close:panda",
+          null,
+          "crane",
+          "xiaoyu"
+        ]
       ]
     },
     {
@@ -902,16 +1461,98 @@
       "title": "Тень",
       "description": "Когда мы отодвинули телефон, исчезла одна проблема. И тут на дверь повесили объявление.",
       "beats": [
-        ["На снимке было видно каждую костяшку пальца.","show","read","prop:phone",{"phone":"panda"},"crane"],
-        ["А клетку под рукой видно не было.","stuck","no","pair",null,"crane"],
-        ["Я попросил Фарида писать по-другому.","point","freeze","wide",{"one":"table:mid","pen":"rabbit"},"rabbit"],
-        ["Сяоюй молча переставила мой телефон.","wait","reach","pair",{"phone":"table:left"},"crane"],
-        ["Рука осталась там, где ей удобно.","yes","write","prop:one",null,"rabbit"],
-        ["И сразу стало видно строчку.","understand","show","wide",null,"rabbit"],
-        ["Мы записали к фотографии короткое объяснение.","say","listen","close:panda",{"phone":"panda"},"crane"],
-        ["На двери уже висела новая бумажка.","listen","read","wide",{"paper":"crane","pen":"none"},"crane"],
-        ["В зале запрещены громкоговорители.","freeze","show","prop:paper",null,"crane"],
-        ["Фарид снял наушник. А как они нас услышат?","think","ask","pair",null,"rabbit"]
+        [
+          "На снимке было видно каждую костяшку пальца.",
+          "show",
+          "read",
+          "prop:phone",
+          {
+            "phone": "panda"
+          },
+          "crane"
+        ],
+        [
+          "А клетку под рукой видно не было.",
+          "stuck",
+          "no",
+          "pair",
+          null,
+          "crane"
+        ],
+        [
+          "Я попросил Фарида писать по-другому.",
+          "point",
+          "freeze",
+          "wide",
+          {
+            "one": "table:mid",
+            "pen": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Сяоюй молча переставила мой телефон.",
+          "wait",
+          "reach",
+          "pair",
+          {
+            "phone": "table:left"
+          },
+          "crane"
+        ],
+        [
+          "Рука осталась там, где ей удобно.",
+          "yes",
+          "write",
+          "prop:one",
+          null,
+          "rabbit"
+        ],
+        [
+          "И сразу стало видно строчку.",
+          "understand",
+          "show",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Мы записали к фотографии короткое объяснение.",
+          "say",
+          "listen",
+          "close:panda",
+          {
+            "phone": "panda"
+          },
+          "crane"
+        ],
+        [
+          "На двери уже висела новая бумажка.",
+          "listen",
+          "read",
+          "wide",
+          {
+            "paper": "crane",
+            "pen": "none"
+          },
+          "crane"
+        ],
+        [
+          "В зале запрещены громкоговорители.",
+          "freeze",
+          "show",
+          "prop:paper",
+          null,
+          "crane"
+        ],
+        [
+          "Фарид снял наушник. А как они нас услышат?",
+          "think",
+          "ask",
+          "pair",
+          null,
+          "rabbit"
+        ]
       ]
     },
     {
@@ -920,16 +1561,102 @@
       "title": "Стенд без звука",
       "description": "Одна карточка должна была заменить нашу минутную инструкцию.",
       "beats": [
-        ["Представь, что у твоего стенда сломался звук.","ask","listen","pair",{"phone":"panda"},"rabbit"],
-        ["Фарид нажал на экран. Я замолчал.","freeze","point","prop:phone",null,"rabbit"],
-        ["Сколько штук? Где посмотреть бумагу?","think","ask","close:rabbit",null,"rabbit"],
-        ["Я показывал то на тетрадь, то на ценник.","point","shrug","wide",{"phone":"none","one":"table:left","price":"table:right"},"rabbit"],
-        ["На третьем вопросе мы оба засмеялись.","laugh","laugh","pair",null,"rabbit"],
-        ["Мой палец работал вместо всей инструкции.","think","yes","close:panda",null,"rabbit"],
-        ["Сяоюй достала сложенную карту метро.","wait","show","wide",{"paper":"crane","price":"none"},"crane"],
-        ["Сверху название. Развернёшь, а там весь маршрут.","read","point","prop:paper",null,"crane"],
-        ["Я подсунул ручку под один сгиб.","reach","wait","pair",{"pen":"panda","paper":"table:mid"},"crane"],
-        ["А если спрятать сюда только один ответ?","ask","think","wide",null,"crane"]
+        [
+          "Представь, что у твоего стенда сломался звук.",
+          "ask",
+          "listen",
+          "pair",
+          {
+            "phone": "panda"
+          },
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Фарид нажал на экран. Я замолчал.",
+          "freeze",
+          "point",
+          "prop:phone",
+          null,
+          "rabbit"
+        ],
+        [
+          "Сколько штук? Где посмотреть бумагу?",
+          "think",
+          "ask",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Я показывал то на тетрадь, то на ценник.",
+          "point",
+          "shrug",
+          "wide",
+          {
+            "phone": "none",
+            "one": "table:left",
+            "price": "table:right"
+          },
+          "rabbit"
+        ],
+        [
+          "На третьем вопросе мы оба засмеялись.",
+          "laugh",
+          "laugh",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Мой палец работал вместо всей инструкции.",
+          "think",
+          "yes",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Сяоюй достала сложенную карту метро.",
+          "wait",
+          "show",
+          "wide",
+          {
+            "paper": "crane",
+            "price": "none"
+          },
+          "crane"
+        ],
+        [
+          "Сверху название. Развернёшь, а там весь маршрут.",
+          "read",
+          "point",
+          "prop:paper",
+          null,
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "Я подсунул ручку под один сгиб.",
+          "reach",
+          "wait",
+          "pair",
+          {
+            "pen": "panda",
+            "paper": "table:mid"
+          },
+          "crane"
+        ],
+        [
+          "А если спрятать сюда только один ответ?",
+          "ask",
+          "think",
+          "wide",
+          null,
+          "crane",
+          "xiaoyu"
+        ]
       ]
     },
     {
@@ -938,16 +1665,101 @@
       "title": "Одна лишняя галочка",
       "description": "Студент открыл карточку, а мы чуть не записали ему заказ.",
       "beats": [
-        ["Кто поставил галочку напротив моего имени?","freeze","ask","close:monkey",{"paper":"monkey"},"monkey"],
-        ["Под сгибом мы спрятали рисунок открытой тетради.","show","read","prop:one",{"one":"table:mid"},"monkey"],
-        ["Студент приподнял уголок. Я поставил галочку.","write","reach","pair",{"pen":"panda","check":"table:left"},"monkey"],
-        ["Так я отмечал, что рисунок нашли.","point","listen","prop:check",null,"monkey"],
-        ["А он решил, что уже должен платить.","stuck","no","wide",{"one":"none"},"monkey"],
-        ["Убери, пожалуйста. Я только посмотрел.","listen","ask","close:monkey",null,"monkey"],
-        ["Я зачеркнул галочку. След всё равно остался.","write","wait","prop:check",null,"monkey"],
-        ["Завтра попробуешь ещё раз?","ask","think","pair",null,"monkey"],
-        ["Только если ты спрячешь ручку.","give","take","wide",{"pen":"monkey","paper":"none"},"monkey"],
-        ["Он унёс её с собой.","freeze","leave","close:panda",null,"monkey"]
+        [
+          "Кто поставил галочку напротив моего имени?",
+          "freeze",
+          "ask",
+          "close:monkey",
+          {
+            "paper": "monkey"
+          },
+          "monkey",
+          "seller"
+        ],
+        [
+          "Под сгибом мы спрятали рисунок открытой тетради.",
+          "show",
+          "read",
+          "prop:one",
+          {
+            "one": "table:mid"
+          },
+          "monkey"
+        ],
+        [
+          "Студент приподнял уголок. Я поставил галочку.",
+          "write",
+          "reach",
+          "pair",
+          {
+            "pen": "panda",
+            "check": "table:left"
+          },
+          "monkey"
+        ],
+        [
+          "Так я отмечал, что рисунок нашли.",
+          "point",
+          "listen",
+          "prop:check",
+          null,
+          "monkey"
+        ],
+        [
+          "А он решил, что уже должен платить.",
+          "stuck",
+          "no",
+          "wide",
+          {
+            "one": "none"
+          },
+          "monkey"
+        ],
+        [
+          "Убери, пожалуйста. Я только посмотрел.",
+          "listen",
+          "ask",
+          "close:monkey",
+          null,
+          "monkey",
+          "seller"
+        ],
+        [
+          "Я зачеркнул галочку. След всё равно остался.",
+          "write",
+          "wait",
+          "prop:check",
+          null,
+          "monkey"
+        ],
+        [
+          "Завтра попробуешь ещё раз?",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "monkey"
+        ],
+        [
+          "Только если ты спрячешь ручку.",
+          "give",
+          "take",
+          "wide",
+          {
+            "pen": "monkey",
+            "paper": "none"
+          },
+          "monkey",
+          "seller"
+        ],
+        [
+          "Он унёс её с собой.",
+          "freeze",
+          "leave",
+          "close:panda",
+          null,
+          "monkey"
+        ]
       ]
     },
     {
@@ -956,17 +1768,108 @@
       "title": "Без приза",
       "description": "Вы обещали без ручки. А это что? Я машинально проверил карман.",
       "beats": [
-        ["Вы обещали без ручки. А это что?","freeze","ask","close:monkey",{"pen":"monkey"},"monkey"],
-        ["Я машинально проверил карман.","think","wait","close:panda",null,"monkey"],
-        ["Нет, вон та. Под тетрадью.","listen","say","close:monkey",null,"monkey"],
-        ["Я убрал её. Вместе с листком для отметок.","reach","freeze","wide",{"pen":"panda"},"monkey"],
-        ["Он открыл тетрадь. Сравнил две страницы.","wait","think","wide",{"one":"table:mid"},"monkey"],
-        ["Спасибо. Мне нужна линейка, а здесь клетка.","freeze","no","pair",null,"monkey"],
-        ["И ушёл. Без тетради и без приза.","wait","leave","wide",null,"monkey"],
-        ["Сяоюй закрасила второй квадрат.","point","read","prop:second",{"second":"table:mid","one":"none"},"monkey"],
-        ["Но он же ничего не купил?","ask","think","pair",null,"monkey"],
-        ["Он понял, что ему не подходит. Сам.","listen","say","close:monkey",null,"monkey"],
-        ["А как ты сказал ему по-китайски, что можно не брать?","freeze","ask","close:monkey",null,"monkey"]
+        [
+          "Вы обещали без ручки. А это что?",
+          "freeze",
+          "ask",
+          "close:monkey",
+          {
+            "pen": "monkey"
+          },
+          "monkey",
+          "seller"
+        ],
+        [
+          "Я машинально проверил карман.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "monkey"
+        ],
+        [
+          "Нет, вон та. Под тетрадью.",
+          "listen",
+          "say",
+          "close:monkey",
+          null,
+          "monkey",
+          "seller"
+        ],
+        [
+          "Я убрал её. Вместе с листком для отметок.",
+          "reach",
+          "freeze",
+          "wide",
+          {
+            "pen": "panda"
+          },
+          "monkey"
+        ],
+        [
+          "Он открыл тетрадь. Сравнил две страницы.",
+          "wait",
+          "think",
+          "wide",
+          {
+            "one": "table:mid"
+          },
+          "monkey"
+        ],
+        [
+          "Спасибо. Мне нужна линейка, а здесь клетка.",
+          "freeze",
+          "no",
+          "pair",
+          null,
+          "monkey",
+          "seller"
+        ],
+        [
+          "И ушёл. Без тетради и без приза.",
+          "wait",
+          "leave",
+          "wide",
+          null,
+          "monkey"
+        ],
+        [
+          "Сяоюй закрасила второй квадрат.",
+          "point",
+          "read",
+          "prop:second",
+          {
+            "second": "table:mid",
+            "one": "none"
+          },
+          "monkey"
+        ],
+        [
+          "Но он же ничего не купил?",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "monkey"
+        ],
+        [
+          "Он понял, что ему не подходит. Сам.",
+          "listen",
+          "say",
+          "close:monkey",
+          null,
+          "monkey",
+          "xiaoyu"
+        ],
+        [
+          "А как ты сказал ему по-китайски, что можно не брать?",
+          "freeze",
+          "ask",
+          "close:monkey",
+          null,
+          "monkey",
+          "xiaoyu"
+        ]
       ]
     },
     {
@@ -975,17 +1878,105 @@
       "title": "Можно не покупать",
       "description": "Ты разрешил ему отказаться. Почему он тогда извинился? Фарид достал телефон. Слушай, как ты это говоришь.",
       "beats": [
-        ["Ты разрешил ему отказаться. Почему он тогда извинился?","freeze","ask","close:rabbit",null,"rabbit"],
-        ["Фарид достал телефон. Слушай, как ты это говоришь.","hold","show","wide",{"phone":"rabbit"},"rabbit"],
-        ["不买也没关系。 Можно и не покупать.","say","listen","close:panda",null,"rabbit"],
-        ["А дальше? Сразу спрашиваешь, какую он берёт.","listen","say","close:rabbit",null,"rabbit"],
-        ["Я даже не заметил, что не оставил паузы.","think","wait","close:panda",null,"rabbit"],
-        ["В голосовой практике HSK AI я начал сначала.","show","read","wide",{"app":"table:left"},"rabbit"],
-        ["不买也没关系。","say","listen","close:panda",null,"rabbit"],
-        ["На этот раз я подождал.","wait","think","wide",null,"rabbit"],
-        ["Тогда я просто посмотрю. Вот теперь я тебе верю.","listen","say","close:rabbit",null,"rabbit"],
-        ["Нам протянули согласие на съёмку открытия.","take","give","wide",{"ask":"panda"},"rabbit"],
-        ["На обороте мелким шрифтом было ещё кое-что.","point","read","prop:ask",{"ask":"table:mid"},"rabbit"]
+        [
+          "Ты разрешил ему отказаться. Почему он тогда извинился?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Фарид достал телефон. Слушай, как ты это говоришь.",
+          "hold",
+          "show",
+          "wide",
+          {
+            "phone": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "不买也没关系。 Можно и не покупать.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "А дальше? Сразу спрашиваешь, какую он берёт.",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Я даже не заметил, что не оставил паузы.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "В голосовой практике HSK AI я начал сначала.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ],
+        [
+          "不买也没关系。",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "На этот раз я подождал.",
+          "wait",
+          "think",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Тогда я просто посмотрю. Вот теперь я тебе верю.",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Нам протянули согласие на съёмку открытия.",
+          "take",
+          "give",
+          "wide",
+          {
+            "ask": "panda"
+          },
+          "rabbit"
+        ],
+        [
+          "На обороте мелким шрифтом было ещё кое-что.",
+          "point",
+          "read",
+          "prop:ask",
+          {
+            "ask": "table:mid"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -994,15 +1985,89 @@
       "title": "Только для тренировки",
       "description": "Фарид, ты разрешил нам выложить это в интернет? Я разрешил показать на репетиции.",
       "beats": [
-        ["Фарид, ты разрешил нам выложить это в интернет?","stuck","ask","close:panda",{"ask":"panda"},"rabbit"],
-        ["Я разрешил показать на репетиции.","freeze","no","pair",null,"rabbit"],
-        ["Я перечитал лист. Одна галочка за всё сразу.","read","point","close:panda",null,"rabbit"],
-        ["Мы разделили его на три строки.","write","listen","wide",{"pen":"panda","ask":"none"},"rabbit"],
-        ["Репетиция. Выставка. Интернет.","show","read","wide",{"text":"table:mid"},"rabbit"],
-        ["Фарид отметил только первую.","wait","write","pair",null,"rabbit"],
-        ["Значит, запись остаётся здесь.","no","wait","close:panda",null,"rabbit"],
-        ["Я уже нажимал «закрыть», когда он увидел своё имя.","reach","freeze","wide",{"phone":"table:left"},"rabbit"],
-        ["Если там есть моё имя, там и голос мой?","freeze","ask","close:rabbit",null,"rabbit"]
+        [
+          "Фарид, ты разрешил нам выложить это в интернет?",
+          "stuck",
+          "ask",
+          "close:panda",
+          {
+            "ask": "panda"
+          },
+          "rabbit"
+        ],
+        [
+          "Я разрешил показать на репетиции.",
+          "freeze",
+          "no",
+          "pair",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Я перечитал лист. Одна галочка за всё сразу.",
+          "read",
+          "point",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Мы разделили его на три строки.",
+          "write",
+          "listen",
+          "wide",
+          {
+            "pen": "panda",
+            "ask": "none"
+          },
+          "rabbit"
+        ],
+        [
+          "Репетиция. Выставка. Интернет.",
+          "show",
+          "read",
+          "wide",
+          {
+            "text": "table:mid"
+          },
+          "rabbit"
+        ],
+        [
+          "Фарид отметил только первую.",
+          "wait",
+          "write",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Значит, запись остаётся здесь.",
+          "no",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Я уже нажимал «закрыть», когда он увидел своё имя.",
+          "reach",
+          "freeze",
+          "wide",
+          {
+            "phone": "table:left"
+          },
+          "rabbit"
+        ],
+        [
+          "Если там есть моё имя, там и голос мой?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "farid"
+        ]
       ]
     },
     {
@@ -1011,17 +2076,106 @@
       "title": "Чей голос?",
       "description": "Готово. Я убрал твой голос. Тогда откуда они знают, что это я?",
       "beats": [
-        ["Готово. Я убрал твой голос.","say","listen","close:panda",{"phone":"panda"},"rabbit"],
-        ["Тогда откуда они знают, что это я?","listen","say","close:rabbit",null,"rabbit"],
-        ["Я пустил отрывок ещё раз.","wait","think","wide",null,"rabbit"],
-        ["Внизу пробежала строчка с именем.","point","read","prop:tag",{"tag":"table:mid"},"rabbit"],
-        ["Я стёр имя. Фарид всё равно качал головой.","write","listen","wide",{"pen":"panda","phone":"none"},"rabbit"],
-        ["А это чья фраза про первый день?","freeze","ask","close:rabbit",null,"rabbit"],
-        ["Моя озвучка. Его история.","think","wait","close:panda",null,"rabbit"],
-        ["Я удалил весь кусок.","no","wait","close:panda",null,"rabbit"],
-        ["И отдал ему чистый лист.","give","take","pair",{"blank":"rabbit"},"rabbit"],
-        ["Он что-то написал, сложил вдвое и спрятал.","wait","write","pair",null,"rabbit"],
-        ["Завтра услышишь. Если я захочу прочитать.","listen","say","close:rabbit",null,"rabbit"]
+        [
+          "Готово. Я убрал твой голос.",
+          "say",
+          "listen",
+          "close:panda",
+          {
+            "phone": "panda"
+          },
+          "rabbit"
+        ],
+        [
+          "Тогда откуда они знают, что это я?",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Я пустил отрывок ещё раз.",
+          "wait",
+          "think",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Внизу пробежала строчка с именем.",
+          "point",
+          "read",
+          "prop:tag",
+          {
+            "tag": "table:mid"
+          },
+          "rabbit"
+        ],
+        [
+          "Я стёр имя. Фарид всё равно качал головой.",
+          "write",
+          "listen",
+          "wide",
+          {
+            "pen": "panda",
+            "phone": "none"
+          },
+          "rabbit"
+        ],
+        [
+          "А это чья фраза про первый день?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Моя озвучка. Его история.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Я удалил весь кусок.",
+          "no",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "И отдал ему чистый лист.",
+          "give",
+          "take",
+          "pair",
+          {
+            "blank": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Он что-то написал, сложил вдвое и спрятал.",
+          "wait",
+          "write",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Завтра услышишь. Если я захочу прочитать.",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "farid"
+        ]
       ]
     },
     {
@@ -1030,17 +2184,108 @@
       "title": "Пустой титр",
       "description": "У тебя здесь пусто. Видео зависло? Нет. Здесь мы обычно подсказывали.",
       "beats": [
-        ["У тебя здесь пусто. Видео зависло?","freeze","ask","close:rabbit",{"blank":"table:mid"},"rabbit"],
-        ["Нет. Здесь мы обычно подсказывали.","no","wait","close:panda",null,"rabbit"],
-        ["Человек в зале перевёл взгляд на стол.","wait","think","wide",{"one":"table:left"},"rabbit"],
-        ["Я уже набрал воздуха.","think","wait","close:panda",null,"rabbit"],
-        ["Фарид тихонько сдвинул мою руку.","reach","freeze","wide",null,"rabbit"],
-        ["Мне нужна одна. Можно открыть?","listen","say","close:rabbit",null,"rabbit"],
-        ["Вот и прозвучала первая самостоятельная просьба.","yes","understand","pair",null,"rabbit"],
-        ["Фарид развернул вчерашний лист.","hold","show","wide",{"text":"rabbit"},"rabbit"],
-        ["Сейчас эта фраза прозвучала от меня. Не из колонки.","listen","say","close:rabbit",null,"rabbit"],
-        ["Мы собрались уходить. На столе осталось три записки.","show","read","wide",{"a":"table:left","one":"none"},"rabbit"],
-        ["И ни на один вопрос я не знал ответа.","stuck","ask","close:panda",{"b":"table:right"},"rabbit"]
+        [
+          "У тебя здесь пусто. Видео зависло?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          {
+            "blank": "table:mid"
+          },
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Нет. Здесь мы обычно подсказывали.",
+          "no",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Человек в зале перевёл взгляд на стол.",
+          "wait",
+          "think",
+          "wide",
+          {
+            "one": "table:left"
+          },
+          "rabbit"
+        ],
+        [
+          "Я уже набрал воздуха.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Фарид тихонько сдвинул мою руку.",
+          "reach",
+          "freeze",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Мне нужна одна. Можно открыть?",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "seller"
+        ],
+        [
+          "Вот и прозвучала первая самостоятельная просьба.",
+          "yes",
+          "understand",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Фарид развернул вчерашний лист.",
+          "hold",
+          "show",
+          "wide",
+          {
+            "text": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Сейчас эта фраза прозвучала от меня. Не из колонки.",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Мы собрались уходить. На столе осталось три записки.",
+          "show",
+          "read",
+          "wide",
+          {
+            "a": "table:left",
+            "one": "none"
+          },
+          "rabbit"
+        ],
+        [
+          "И ни на один вопрос я не знал ответа.",
+          "stuck",
+          "ask",
+          "close:panda",
+          {
+            "b": "table:right"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1049,16 +2294,97 @@
       "title": "Три листка",
       "description": "Вы собираетесь ночевать в библиотеке? Библиотекарь уже дважды подходила к нашему столу.",
       "beats": [
-        ["Вы собираетесь ночевать в библиотеке?","freeze","ask","close:crane",{"book":"table:mid"},"crane"],
-        ["Библиотекарь уже дважды подходила к нашему столу.","think","wait","close:panda",null,"crane"],
-        ["На первом листке спросили, сколько штук внутри.","show","read","wide",{"a":"table:left"},"crane"],
-        ["Второй человек хотел увидеть разворот.","point","read","prop:b",{"b":"table:mid","book":"none"},"crane"],
-        ["Третий вообще нарисовал вопросительный знак.","read","point","close:panda",{"paper":"table:right"},"crane"],
-        ["Я попросил ИИ собрать ответы в одну фразу.","say","listen","close:panda",null,"crane"],
-        ["Красиво. Мы с Сяоюй прочитали и сразу всё поняли.","listen","read","pair",null,"crane"],
-        ["Тогда дали тетрадь библиотекарю.","give","take","pair",{"one":"crane"},"crane"],
-        ["У меня всего один вопрос.","listen","say","close:crane",null,"crane"],
-        ["А к какой из двух тетрадей относится эта цена?","freeze","ask","close:crane",null,"crane"]
+        [
+          "Вы собираетесь ночевать в библиотеке?",
+          "freeze",
+          "ask",
+          "close:crane",
+          {
+            "book": "table:mid"
+          },
+          "crane"
+        ],
+        [
+          "Библиотекарь уже дважды подходила к нашему столу.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "crane"
+        ],
+        [
+          "На первом листке спросили, сколько штук внутри.",
+          "show",
+          "read",
+          "wide",
+          {
+            "a": "table:left"
+          },
+          "crane"
+        ],
+        [
+          "Второй человек хотел увидеть разворот.",
+          "point",
+          "read",
+          "prop:b",
+          {
+            "b": "table:mid",
+            "book": "none"
+          },
+          "crane"
+        ],
+        [
+          "Третий вообще нарисовал вопросительный знак.",
+          "read",
+          "point",
+          "close:panda",
+          {
+            "paper": "table:right"
+          },
+          "crane"
+        ],
+        [
+          "Я попросил ИИ собрать ответы в одну фразу.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "crane"
+        ],
+        [
+          "Красиво. Мы с Сяоюй прочитали и сразу всё поняли.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "crane"
+        ],
+        [
+          "Тогда дали тетрадь библиотекарю.",
+          "give",
+          "take",
+          "pair",
+          {
+            "one": "crane"
+          },
+          "crane"
+        ],
+        [
+          "У меня всего один вопрос.",
+          "listen",
+          "say",
+          "close:crane",
+          null,
+          "crane"
+        ],
+        [
+          "А к какой из двух тетрадей относится эта цена?",
+          "freeze",
+          "ask",
+          "close:crane",
+          null,
+          "crane"
+        ]
       ]
     },
     {
@@ -1067,16 +2393,98 @@
       "title": "За что эта цена?",
       "description": "Сколько стоит эта? Только не показывай пальцем. Я наконец заметил, куда мы приклеили ценник.",
       "beats": [
-        ["Сколько стоит эта? Только не показывай пальцем.","freeze","ask","close:crane",{"one":"table:mid"},"crane"],
-        ["Я наконец заметил, куда мы приклеили ценник.","think","wait","close:panda",null,"crane"],
-        ["Ровно между двумя обложками.","show","read","wide",{"two":"table:right"},"crane"],
-        ["Мы готовили карточку тетради для HSK AI SHOP.","say","listen","close:panda",{"phone":"panda"},"crane"],
-        ["Сначала сверили, что именно получит покупатель.","point","read","prop:sale",{"sale":"table:mid","one":"none"},"crane"],
-        ["Я передвинул подпись под одну тетрадь.","reach","freeze","wide",null,"crane"],
-        ["Акбар, а плакат ты уже отправил в печать?","listen","say","close:crane",null,"crane"],
-        ["Из типографии как раз пришло сообщение.","freeze","no","pair",null,"crane"],
-        ["Всё готово. Можете забирать.","read","point","close:panda",null,"crane"],
-        ["Мы успеем переделать хотя бы от руки?","ask","think","pair",null,"crane"]
+        [
+          "Сколько стоит эта? Только не показывай пальцем.",
+          "freeze",
+          "ask",
+          "close:crane",
+          {
+            "one": "table:mid"
+          },
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "Я наконец заметил, куда мы приклеили ценник.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "crane"
+        ],
+        [
+          "Ровно между двумя обложками.",
+          "show",
+          "read",
+          "wide",
+          {
+            "two": "table:right"
+          },
+          "crane"
+        ],
+        [
+          "Мы готовили карточку тетради для HSK AI SHOP.",
+          "say",
+          "listen",
+          "close:panda",
+          {
+            "phone": "panda"
+          },
+          "crane"
+        ],
+        [
+          "Сначала сверили, что именно получит покупатель.",
+          "point",
+          "read",
+          "prop:sale",
+          {
+            "sale": "table:mid",
+            "one": "none"
+          },
+          "crane"
+        ],
+        [
+          "Я передвинул подпись под одну тетрадь.",
+          "reach",
+          "freeze",
+          "wide",
+          null,
+          "crane"
+        ],
+        [
+          "Акбар, а плакат ты уже отправил в печать?",
+          "listen",
+          "say",
+          "close:crane",
+          null,
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "Из типографии как раз пришло сообщение.",
+          "freeze",
+          "no",
+          "pair",
+          null,
+          "crane"
+        ],
+        [
+          "Всё готово. Можете забирать.",
+          "read",
+          "point",
+          "close:panda",
+          null,
+          "crane"
+        ],
+        [
+          "Мы успеем переделать хотя бы от руки?",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "crane",
+          "xiaoyu"
+        ]
       ]
     },
     {
@@ -1085,16 +2493,98 @@
       "title": "Некрасиво, зато понятно",
       "description": "Этот плакат стоил нам целого вечера. Я перевернул его белой стороной наружу.",
       "beats": [
-        ["Этот плакат стоил нам целого вечера.","show","read","wide",{"one":"table:mid"},"crane"],
-        ["Я перевернул его белой стороной наружу.","no","wait","close:panda",null,"crane"],
-        ["И что теперь? Рисовать заново?","freeze","ask","close:crane",null,"crane"],
-        ["Я обвёл одну обложку. Под ней оставил одно место для цены.","write","listen","wide",{"pen":"panda"},"crane"],
-        ["Сяоюй приклеила новую подпись к самой тетради.","give","take","pair",{"sale":"crane"},"crane"],
-        ["Некрасиво.","listen","say","close:crane",null,"crane"],
-        ["Мимо прошёл студент, остановился, посмотрел.","wait","think","wide",null,"crane"],
-        ["Зато он сразу понял, что мы предлагаем.","yes","understand","pair",null,"crane"],
-        ["На обратной стороне ценника появилась надпись синим карандашом.","hold","show","wide",{"ask":"crane","sale":"none"},"crane"],
-        ["А мне тоже можно попробовать?","freeze","ask","close:crane",null,"crane"]
+        [
+          "Этот плакат стоил нам целого вечера.",
+          "show",
+          "read",
+          "wide",
+          {
+            "one": "table:mid"
+          },
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "Я перевернул его белой стороной наружу.",
+          "no",
+          "wait",
+          "close:panda",
+          null,
+          "crane"
+        ],
+        [
+          "И что теперь? Рисовать заново?",
+          "freeze",
+          "ask",
+          "close:crane",
+          null,
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "Я обвёл одну обложку. Под ней оставил одно место для цены.",
+          "write",
+          "listen",
+          "wide",
+          {
+            "pen": "panda"
+          },
+          "crane"
+        ],
+        [
+          "Сяоюй приклеила новую подпись к самой тетради.",
+          "give",
+          "take",
+          "pair",
+          {
+            "sale": "crane"
+          },
+          "crane"
+        ],
+        [
+          "Некрасиво.",
+          "listen",
+          "say",
+          "close:crane",
+          null,
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "Мимо прошёл студент, остановился, посмотрел.",
+          "wait",
+          "think",
+          "wide",
+          null,
+          "crane"
+        ],
+        [
+          "Зато он сразу понял, что мы предлагаем.",
+          "yes",
+          "understand",
+          "pair",
+          null,
+          "crane"
+        ],
+        [
+          "На обратной стороне ценника появилась надпись синим карандашом.",
+          "hold",
+          "show",
+          "wide",
+          {
+            "ask": "crane",
+            "sale": "none"
+          },
+          "crane"
+        ],
+        [
+          "А мне тоже можно попробовать?",
+          "freeze",
+          "ask",
+          "close:crane",
+          null,
+          "crane"
+        ]
       ]
     },
     {
@@ -1103,16 +2593,98 @@
       "title": "Нас нет в списке",
       "description": "Акбар, я три раза прочитала список. Нас здесь нет. До открытия мы ещё успевали донести коробки.",
       "beats": [
-        ["Акбар, я три раза прочитала список. Нас здесь нет.","freeze","ask","close:crane",{"paper":"crane"},"crane"],
-        ["До открытия мы ещё успевали донести коробки.","think","wait","close:panda",null,"crane"],
-        ["А теперь не знали, куда их нести.","show","read","wide",{"bag":"table:mid"},"crane"],
-        ["Ваш стенд перенесли. В маленькую комнату.","listen","say","close:crane",null,"crane"],
-        ["На обороте пропуска я нашёл двойку.","point","read","prop:spot",{"spot":"table:mid","bag":"none"},"crane"],
-        ["Я отправил всем одно сообщение. Ждём у двойки.","say","listen","close:panda",null,"crane"],
-        ["Сяоюй повернула налево.","wait","think","wide",null,"crane"],
-        ["Три человека с такими же пропусками ушли направо.","wait","leave","wide",null,"crane"],
-        ["За минуту мне прислали две одинаковые фотографии.","stuck","ask","close:panda",{"phone":"panda"},"crane"],
-        ["Как можно стоять возле одной двери и не видеть друг друга?","ask","think","pair",null,"crane"]
+        [
+          "Акбар, я три раза прочитала список. Нас здесь нет.",
+          "freeze",
+          "ask",
+          "close:crane",
+          {
+            "paper": "crane"
+          },
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "До открытия мы ещё успевали донести коробки.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "crane"
+        ],
+        [
+          "А теперь не знали, куда их нести.",
+          "show",
+          "read",
+          "wide",
+          {
+            "bag": "table:mid"
+          },
+          "crane"
+        ],
+        [
+          "Ваш стенд перенесли. В маленькую комнату.",
+          "listen",
+          "say",
+          "close:crane",
+          null,
+          "crane",
+          "seller"
+        ],
+        [
+          "На обороте пропуска я нашёл двойку.",
+          "point",
+          "read",
+          "prop:spot",
+          {
+            "spot": "table:mid",
+            "bag": "none"
+          },
+          "crane"
+        ],
+        [
+          "Я отправил всем одно сообщение. Ждём у двойки.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "crane"
+        ],
+        [
+          "Сяоюй повернула налево.",
+          "wait",
+          "think",
+          "wide",
+          null,
+          "crane"
+        ],
+        [
+          "Три человека с такими же пропусками ушли направо.",
+          "wait",
+          "leave",
+          "wide",
+          null,
+          "crane"
+        ],
+        [
+          "За минуту мне прислали две одинаковые фотографии.",
+          "stuck",
+          "ask",
+          "close:panda",
+          {
+            "phone": "panda"
+          },
+          "crane"
+        ],
+        [
+          "Как можно стоять возле одной двери и не видеть друг друга?",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "crane",
+          "xiaoyu"
+        ]
       ]
     },
     {
@@ -1121,15 +2693,88 @@
       "title": "Где два?",
       "description": "Я у двойки. Ты где? Я тоже у двойки. Помаши рукой.",
       "beats": [
-        ["Я у двойки. Ты где?","freeze","ask","close:rabbit",{"phone":"rabbit"},"rabbit"],
-        ["Я тоже у двойки. Помаши рукой.","say","listen","close:panda",null,"rabbit"],
-        ["Мы оба помахали. Друг друга не увидели.","wait","think","wide",null,"rabbit"],
-        ["Я отошёл на шаг. У меня второй этаж.","show","read","wide",{"floor":"table:left"},"rabbit"],
-        ["Фарид отошёл на шаг. У него второй корпус.","hold","show","wide",{"door":"rabbit","phone":"none"},"rabbit"],
-        ["Я отправил человеку сообщение. Стой на месте.","reach","freeze","wide",null,"rabbit"],
-        ["Я тоже ему написал. Иди ко мне.","listen","say","close:rabbit",null,"rabbit"],
-        ["На экране появились две синие галочки.","freeze","no","pair",null,"rabbit"],
-        ["Я вообще-то пришёл попробовать. Может, мне уже уйти?","freeze","ask","close:rabbit",null,"rabbit"]
+        [
+          "Я у двойки. Ты где?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          {
+            "phone": "rabbit"
+          },
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Я тоже у двойки. Помаши рукой.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Мы оба помахали. Друг друга не увидели.",
+          "wait",
+          "think",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Я отошёл на шаг. У меня второй этаж.",
+          "show",
+          "read",
+          "wide",
+          {
+            "floor": "table:left"
+          },
+          "rabbit"
+        ],
+        [
+          "Фарид отошёл на шаг. У него второй корпус.",
+          "hold",
+          "show",
+          "wide",
+          {
+            "door": "rabbit",
+            "phone": "none"
+          },
+          "rabbit"
+        ],
+        [
+          "Я отправил человеку сообщение. Стой на месте.",
+          "reach",
+          "freeze",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Я тоже ему написал. Иди ко мне.",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "На экране появились две синие галочки.",
+          "freeze",
+          "no",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Я вообще-то пришёл попробовать. Может, мне уже уйти?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "seller"
+        ]
       ]
     },
     {
@@ -1138,16 +2783,95 @@
       "title": "Не уходи",
       "description": "Стой на месте. Я сейчас… Фарид меня перебил. Ты это уже говорил.",
       "beats": [
-        ["Стой на месте. Я сейчас…","say","listen","close:panda",{"phone":"panda"},"rabbit"],
-        ["Фарид меня перебил. Ты это уже говорил.","freeze","no","pair",null,"rabbit"],
-        ["Хорошо. Что ты сейчас видишь перед собой?","ask","think","pair",null,"rabbit"],
-        ["Красный зонт. Его только что закрыли.","listen","say","close:rabbit",null,"rabbit"],
-        ["Я посмотрел в окно. Под нами стряхивали капли с зонта.","wait","think","wide",null,"rabbit"],
-        ["Через минуту Фарид привёл гостя.","wait","leave","wide",null,"rabbit"],
-        ["Я сразу протянул ему тетрадь в клетку.","show","read","wide",{"one":"table:left"},"rabbit"],
-        ["А почему вы всегда говорите раньше меня?","freeze","ask","close:rabbit",null,"rabbit"],
-        ["Я закрыл рот.","think","wait","close:panda",null,"rabbit"],
-        ["И перевернул лист с готовым ответом.","point","read","prop:blank",{"blank":"table:mid"},"rabbit"]
+        [
+          "Стой на месте. Я сейчас…",
+          "say",
+          "listen",
+          "close:panda",
+          {
+            "phone": "panda"
+          },
+          "rabbit"
+        ],
+        [
+          "Фарид меня перебил. Ты это уже говорил.",
+          "freeze",
+          "no",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Хорошо. Что ты сейчас видишь перед собой?",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Красный зонт. Его только что закрыли.",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "seller"
+        ],
+        [
+          "Я посмотрел в окно. Под нами стряхивали капли с зонта.",
+          "wait",
+          "think",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Через минуту Фарид привёл гостя.",
+          "wait",
+          "leave",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Я сразу протянул ему тетрадь в клетку.",
+          "show",
+          "read",
+          "wide",
+          {
+            "one": "table:left"
+          },
+          "rabbit"
+        ],
+        [
+          "А почему вы всегда говорите раньше меня?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "seller"
+        ],
+        [
+          "Я закрыл рот.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "И перевернул лист с готовым ответом.",
+          "point",
+          "read",
+          "prop:blank",
+          {
+            "blank": "table:mid"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1156,16 +2880,97 @@
       "title": "Третий квадрат",
       "description": "А я могу вообще ничего не брать? Я кивнул. Больше ничего не сказал.",
       "beats": [
-        ["А я могу вообще ничего не брать?","freeze","ask","close:monkey",{"one":"table:mid"},"monkey"],
-        ["Я кивнул. Больше ничего не сказал.","wait","think","wide",null,"monkey"],
-        ["Он вернул лишнюю тетрадь и раскрыл первую.","hold","show","wide",{"two":"monkey"},"monkey"],
-        ["Вот так оставьте. Сразу видно разницу.","listen","say","close:monkey",null,"monkey"],
-        ["Я закрасил последний квадрат.","point","read","prop:third",{"third":"table:mid","one":"none"},"monkey"],
-        ["Помнишь, я говорил, что вышел из магазина с пустыми руками?","say","listen","close:panda",null,"monkey"],
-        ["Тогда мне тоже всё время предлагали вторую вещь.","think","wait","close:panda",null,"monkey"],
-        ["И только сегодня я понял, как легко так сделать самому.","yes","understand","pair",null,"monkey"],
-        ["На микрофоне появилась записка. Завтра девяносто секунд.","show","read","wide",{"time":"table:right"},"monkey"],
-        ["А мой текст всё ещё начинался со слов «у нас два варианта».","stuck","ask","close:panda",null,"monkey"]
+        [
+          "А я могу вообще ничего не брать?",
+          "freeze",
+          "ask",
+          "close:monkey",
+          {
+            "one": "table:mid"
+          },
+          "monkey",
+          "seller"
+        ],
+        [
+          "Я кивнул. Больше ничего не сказал.",
+          "wait",
+          "think",
+          "wide",
+          null,
+          "monkey"
+        ],
+        [
+          "Он вернул лишнюю тетрадь и раскрыл первую.",
+          "hold",
+          "show",
+          "wide",
+          {
+            "two": "monkey"
+          },
+          "monkey"
+        ],
+        [
+          "Вот так оставьте. Сразу видно разницу.",
+          "listen",
+          "say",
+          "close:monkey",
+          null,
+          "monkey",
+          "seller"
+        ],
+        [
+          "Я закрасил последний квадрат.",
+          "point",
+          "read",
+          "prop:third",
+          {
+            "third": "table:mid",
+            "one": "none"
+          },
+          "monkey"
+        ],
+        [
+          "Помнишь, я говорил, что вышел из магазина с пустыми руками?",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "monkey"
+        ],
+        [
+          "Тогда мне тоже всё время предлагали вторую вещь.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "monkey"
+        ],
+        [
+          "И только сегодня я понял, как легко так сделать самому.",
+          "yes",
+          "understand",
+          "pair",
+          null,
+          "monkey"
+        ],
+        [
+          "На микрофоне появилась записка. Завтра девяносто секунд.",
+          "show",
+          "read",
+          "wide",
+          {
+            "time": "table:right"
+          },
+          "monkey"
+        ],
+        [
+          "А мой текст всё ещё начинался со слов «у нас два варианта».",
+          "stuck",
+          "ask",
+          "close:panda",
+          null,
+          "monkey"
+        ]
       ]
     },
     {
@@ -1174,16 +2979,94 @@
       "title": "Девяносто секунд",
       "description": "Девяносто секунд. Я потратил первые пять, разжимая пальцы. Поднял одну тетрадь. В зале подняли руку.",
       "beats": [
-        ["Девяносто секунд. Я потратил первые пять, разжимая пальцы.","point","read","prop:time",{"time":"table:mid"},"crane"],
-        ["Поднял одну тетрадь. В зале подняли руку.","show","read","wide",{"one":"table:left"},"crane"],
-        ["А если я не смогу спросить по-китайски?","freeze","ask","close:crane",null,"crane"],
-        ["Такого вопроса на листке не было.","think","wait","close:panda",null,"crane"],
-        ["В первый день я сам не смог.","say","listen","close:panda",null,"crane"],
-        ["Я убрал заготовку и открыл тетрадь.","reach","freeze","wide",{"blank":"panda"},"crane"],
-        ["А если можно просто показать, что тебе нужно?","ask","think","pair",null,"crane"],
-        ["Тогда зачем ты стоишь прямо перед столом?","listen","say","close:crane",null,"crane"],
-        ["Я отошёл в сторону.","wait","leave","wide",null,"crane"],
-        ["И увидел, что с последнего ряда не видно вообще ничего.","stuck","ask","close:panda",null,"crane"]
+        [
+          "Девяносто секунд. Я потратил первые пять, разжимая пальцы.",
+          "point",
+          "read",
+          "prop:time",
+          {
+            "time": "table:mid"
+          },
+          "crane"
+        ],
+        [
+          "Поднял одну тетрадь. В зале подняли руку.",
+          "show",
+          "read",
+          "wide",
+          {
+            "one": "table:left"
+          },
+          "crane"
+        ],
+        [
+          "А если я не смогу спросить по-китайски?",
+          "freeze",
+          "ask",
+          "close:crane",
+          null,
+          "crane",
+          "seller"
+        ],
+        [
+          "Такого вопроса на листке не было.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "crane"
+        ],
+        [
+          "В первый день я сам не смог.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "crane"
+        ],
+        [
+          "Я убрал заготовку и открыл тетрадь.",
+          "reach",
+          "freeze",
+          "wide",
+          {
+            "blank": "panda"
+          },
+          "crane"
+        ],
+        [
+          "А если можно просто показать, что тебе нужно?",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "crane"
+        ],
+        [
+          "Тогда зачем ты стоишь прямо перед столом?",
+          "listen",
+          "say",
+          "close:crane",
+          null,
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "Я отошёл в сторону.",
+          "wait",
+          "leave",
+          "wide",
+          null,
+          "crane"
+        ],
+        [
+          "И увидел, что с последнего ряда не видно вообще ничего.",
+          "stuck",
+          "ask",
+          "close:panda",
+          null,
+          "crane"
+        ]
       ]
     },
     {
@@ -1192,16 +3075,102 @@
       "title": "Помоги иначе",
       "description": "А ты можешь помочь мне, не подходя ко мне? Я остановился на полпути.",
       "beats": [
-        ["А ты можешь помочь мне, не подходя ко мне?","freeze","ask","close:rabbit",null,"rabbit"],
-        ["Я остановился на полпути.","think","wait","close:panda",null,"rabbit"],
-        ["Положил указатель там, где люди сворачивали не туда.","show","read","wide",{"paper":"table:left"},"rabbit"],
-        ["Фарид оставил раскрытый образец у самого края.","hold","show","wide",{"one":"rabbit"},"rabbit"],
-        ["Мы отошли. Гость дошёл до стойки сам.","wait","think","wide",null,"rabbit"],
-        ["Мне нужен лист, чтобы попробовать.","listen","say","close:rabbit",null,"rabbit"],
-        ["Я подал один. Он посмотрел на дверь.","give","take","pair",{"a":"rabbit","one":"none"},"rabbit"],
-        ["А брату?","freeze","ask","close:rabbit",null,"rabbit"],
-        ["Фарид достал второй лист.","take","give","wide",{"b":"panda"},"rabbit"],
-        ["Тогда нам понадобится ещё один карандаш.","say","listen","close:panda",{"pen":"table:left","paper":"none"},"rabbit"]
+        [
+          "А ты можешь помочь мне, не подходя ко мне?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Я остановился на полпути.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Положил указатель там, где люди сворачивали не туда.",
+          "show",
+          "read",
+          "wide",
+          {
+            "paper": "table:left"
+          },
+          "rabbit"
+        ],
+        [
+          "Фарид оставил раскрытый образец у самого края.",
+          "hold",
+          "show",
+          "wide",
+          {
+            "one": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Мы отошли. Гость дошёл до стойки сам.",
+          "wait",
+          "think",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Мне нужен лист, чтобы попробовать.",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "seller"
+        ],
+        [
+          "Я подал один. Он посмотрел на дверь.",
+          "give",
+          "take",
+          "pair",
+          {
+            "a": "rabbit",
+            "one": "none"
+          },
+          "rabbit"
+        ],
+        [
+          "А брату?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "seller"
+        ],
+        [
+          "Фарид достал второй лист.",
+          "take",
+          "give",
+          "wide",
+          {
+            "b": "panda"
+          },
+          "rabbit"
+        ],
+        [
+          "Тогда нам понадобится ещё один карандаш.",
+          "say",
+          "listen",
+          "close:panda",
+          {
+            "pen": "table:left",
+            "paper": "none"
+          },
+          "rabbit",
+          "farid"
+        ]
       ]
     },
     {
@@ -1210,16 +3179,95 @@
       "title": "Два стула",
       "description": "Два стула? Ты же сказал, что придёт один человек. Я положил на каждый стул по листу.",
       "beats": [
-        ["Два стула? Ты же сказал, что придёт один человек.","freeze","ask","close:crane",null,"crane"],
-        ["Я положил на каждый стул по листу.","show","read","wide",{"a":"table:left"},"crane"],
-        ["А они сели на один. Рядом.","listen","say","close:crane",null,"crane"],
-        ["Младший не видел, с какой строки начал брат.","think","wait","close:panda",null,"crane"],
-        ["Я хотел пересадить его напротив.","reach","freeze","wide",{"b":"table:right"},"crane"],
-        ["Сяоюй остановила меня.","freeze","no","pair",null,"crane"],
-        ["Она сама села рядом и посмотрела на лист с его стороны.","wait","think","wide",null,"crane"],
-        ["Так вот почему стрелка смотрит в обратную сторону.","say","listen","close:panda",null,"crane"],
-        ["За спиной кто-то подал нам ещё одну карточку.","hold","show","wide",{"paper":"crane"},"crane"],
-        ["Меня зовут Нозия. А с какой стороны эту читать?","freeze","ask","close:crane",null,"crane"]
+        [
+          "Два стула? Ты же сказал, что придёт один человек.",
+          "freeze",
+          "ask",
+          "close:crane",
+          null,
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "Я положил на каждый стул по листу.",
+          "show",
+          "read",
+          "wide",
+          {
+            "a": "table:left"
+          },
+          "crane"
+        ],
+        [
+          "А они сели на один. Рядом.",
+          "listen",
+          "say",
+          "close:crane",
+          null,
+          "crane"
+        ],
+        [
+          "Младший не видел, с какой строки начал брат.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "crane"
+        ],
+        [
+          "Я хотел пересадить его напротив.",
+          "reach",
+          "freeze",
+          "wide",
+          {
+            "b": "table:right"
+          },
+          "crane"
+        ],
+        [
+          "Сяоюй остановила меня.",
+          "freeze",
+          "no",
+          "pair",
+          null,
+          "crane"
+        ],
+        [
+          "Она сама села рядом и посмотрела на лист с его стороны.",
+          "wait",
+          "think",
+          "wide",
+          null,
+          "crane"
+        ],
+        [
+          "Так вот почему стрелка смотрит в обратную сторону.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "За спиной кто-то подал нам ещё одну карточку.",
+          "hold",
+          "show",
+          "wide",
+          {
+            "paper": "crane"
+          },
+          "crane"
+        ],
+        [
+          "Меня зовут Нозия. А с какой стороны эту читать?",
+          "freeze",
+          "ask",
+          "close:crane",
+          null,
+          "crane",
+          "noziya"
+        ]
       ]
     },
     {
@@ -1228,16 +3276,99 @@
       "title": "Что ты слышишь?",
       "description": "Закрой глаза. Что ты сейчас выбираешь? Я услышал шелест бумаги и щелчок ручки.",
       "beats": [
-        ["Закрой глаза. Что ты сейчас выбираешь?","freeze","ask","close:monkey",{"phone":"monkey"},"monkey"],
-        ["Я услышал шелест бумаги и щелчок ручки.","listen","read","pair",null,"monkey"],
-        ["Тетрадь?","say","listen","close:panda",null,"monkey"],
-        ["А какая разлиновка? Сколько их в упаковке?","listen","say","close:monkey",null,"monkey"],
-        ["Я не знал. Зато в записи три раза сказали «удобная».","think","wait","close:panda",null,"monkey"],
-        ["Нозия положила передо мной раскрытую тетрадь.","show","read","wide",{"one":"table:mid"},"monkey"],
-        ["Сначала скажи, что внутри. Тогда я сама решу, удобно ли мне.","listen","say","close:monkey",null,"monkey"],
-        ["Я потянулся записывать.","write","listen","wide",{"pen":"panda"},"monkey"],
-        ["Она забрала у меня карандаш.","freeze","no","pair",null,"monkey"],
-        ["Дай чистую карточку. Попробую сама.","hold","show","wide",{"blank":"monkey","phone":"none"},"monkey"]
+        [
+          "Закрой глаза. Что ты сейчас выбираешь?",
+          "freeze",
+          "ask",
+          "close:monkey",
+          {
+            "phone": "monkey"
+          },
+          "monkey",
+          "noziya"
+        ],
+        [
+          "Я услышал шелест бумаги и щелчок ручки.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "monkey"
+        ],
+        [
+          "Тетрадь?",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "monkey"
+        ],
+        [
+          "А какая разлиновка? Сколько их в упаковке?",
+          "listen",
+          "say",
+          "close:monkey",
+          null,
+          "monkey",
+          "noziya"
+        ],
+        [
+          "Я не знал. Зато в записи три раза сказали «удобная».",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "monkey"
+        ],
+        [
+          "Нозия положила передо мной раскрытую тетрадь.",
+          "show",
+          "read",
+          "wide",
+          {
+            "one": "table:mid"
+          },
+          "monkey"
+        ],
+        [
+          "Сначала скажи, что внутри. Тогда я сама решу, удобно ли мне.",
+          "listen",
+          "say",
+          "close:monkey",
+          null,
+          "monkey",
+          "noziya"
+        ],
+        [
+          "Я потянулся записывать.",
+          "write",
+          "listen",
+          "wide",
+          {
+            "pen": "panda"
+          },
+          "monkey"
+        ],
+        [
+          "Она забрала у меня карандаш.",
+          "freeze",
+          "no",
+          "pair",
+          null,
+          "monkey"
+        ],
+        [
+          "Дай чистую карточку. Попробую сама.",
+          "hold",
+          "show",
+          "wide",
+          {
+            "blank": "monkey",
+            "phone": "none"
+          },
+          "monkey",
+          "noziya"
+        ]
       ]
     },
     {
@@ -1246,16 +3377,100 @@
       "title": "Чьё имя на карточке?",
       "description": "Если текст пишу я, почему подписан ты? Я прочитал подпись. Там действительно стояло моё имя.",
       "beats": [
-        ["Если текст пишу я, почему подписан ты?","freeze","ask","close:monkey",{"pen":"monkey"},"monkey"],
-        ["Я прочитал подпись. Там действительно стояло моё имя.","read","point","close:panda",{"tag":"table:mid"},"monkey"],
-        ["Макет сохранил его со вчерашнего вечера.","think","wait","close:panda",null,"monkey"],
-        ["Я отдал Нозии карточку. Как тебя подписать?","give","take","pair",{"blank":"monkey","pen":"none"},"monkey"],
-        ["Она зачеркнула слово «проверила».","wait","write","pair",null,"monkey"],
-        ["И написала «автор текста».","point","read","prop:name",{"name":"table:mid","tag":"none"},"monkey"],
-        ["Мы поменяли подпись вместе.","yes","understand","pair",null,"monkey"],
-        ["А под ней можно поставить отзыв покупателя.","say","listen","close:panda",null,"monkey"],
-        ["Ты у него уже спросил?","freeze","ask","close:monkey",null,"monkey"],
-        ["В ту же секунду у меня завибрировал телефон.","show","read","wide",{"phone":"panda"},"monkey"]
+        [
+          "Если текст пишу я, почему подписан ты?",
+          "freeze",
+          "ask",
+          "close:monkey",
+          {
+            "pen": "monkey"
+          },
+          "monkey",
+          "noziya"
+        ],
+        [
+          "Я прочитал подпись. Там действительно стояло моё имя.",
+          "read",
+          "point",
+          "close:panda",
+          {
+            "tag": "table:mid"
+          },
+          "monkey"
+        ],
+        [
+          "Макет сохранил его со вчерашнего вечера.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "monkey"
+        ],
+        [
+          "Я отдал Нозии карточку. Как тебя подписать?",
+          "give",
+          "take",
+          "pair",
+          {
+            "blank": "monkey",
+            "pen": "none"
+          },
+          "monkey"
+        ],
+        [
+          "Она зачеркнула слово «проверила».",
+          "wait",
+          "write",
+          "pair",
+          null,
+          "monkey"
+        ],
+        [
+          "И написала «автор текста».",
+          "point",
+          "read",
+          "prop:name",
+          {
+            "name": "table:mid",
+            "tag": "none"
+          },
+          "monkey"
+        ],
+        [
+          "Мы поменяли подпись вместе.",
+          "yes",
+          "understand",
+          "pair",
+          null,
+          "monkey"
+        ],
+        [
+          "А под ней можно поставить отзыв покупателя.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "monkey"
+        ],
+        [
+          "Ты у него уже спросил?",
+          "freeze",
+          "ask",
+          "close:monkey",
+          null,
+          "monkey",
+          "noziya"
+        ],
+        [
+          "В ту же секунду у меня завибрировал телефон.",
+          "show",
+          "read",
+          "wide",
+          {
+            "phone": "panda"
+          },
+          "monkey"
+        ]
       ]
     },
     {
@@ -1264,16 +3479,94 @@
       "title": "За кадром",
       "description": "Он согласился. Ставь отзыв. А можешь дочитать сообщение до конца?",
       "beats": [
-        ["Он согласился. Ставь отзыв.","say","listen","close:panda",{"phone":"panda"},"monkey"],
-        ["А можешь дочитать сообщение до конца?","freeze","ask","close:monkey",null,"monkey"],
-        ["Текст можно оставить у вас на столе.","read","point","close:panda",null,"monkey"],
-        ["Только не выкладывайте меня в интернет.","freeze","no","pair",null,"monkey"],
-        ["А я уже выбрал кадр, где он держал тетрадь.","think","wait","close:panda",null,"monkey"],
-        ["Я убрал фотографию. Потом убрал и цитату из ролика.","no","wait","close:panda",null,"monkey"],
-        ["На стенде остался только разрешённый текст.","point","read","prop:text",{"text":"table:mid"},"monkey"],
-        ["Теперь отойди на два шага.","listen","say","close:monkey",null,"monkey"],
-        ["Впервые я посмотрел на свой стол со стороны прохода.","wait","leave","wide",null,"monkey"],
-        ["Человек у стойки поднял один палец.","stuck","ask","close:panda",null,"monkey"]
+        [
+          "Он согласился. Ставь отзыв.",
+          "say",
+          "listen",
+          "close:panda",
+          {
+            "phone": "panda"
+          },
+          "monkey"
+        ],
+        [
+          "А можешь дочитать сообщение до конца?",
+          "freeze",
+          "ask",
+          "close:monkey",
+          null,
+          "monkey",
+          "noziya"
+        ],
+        [
+          "Текст можно оставить у вас на столе.",
+          "read",
+          "point",
+          "close:panda",
+          null,
+          "monkey",
+          "seller"
+        ],
+        [
+          "Только не выкладывайте меня в интернет.",
+          "freeze",
+          "no",
+          "pair",
+          null,
+          "monkey",
+          "seller"
+        ],
+        [
+          "А я уже выбрал кадр, где он держал тетрадь.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "monkey"
+        ],
+        [
+          "Я убрал фотографию. Потом убрал и цитату из ролика.",
+          "no",
+          "wait",
+          "close:panda",
+          null,
+          "monkey"
+        ],
+        [
+          "На стенде остался только разрешённый текст.",
+          "point",
+          "read",
+          "prop:text",
+          {
+            "text": "table:mid"
+          },
+          "monkey"
+        ],
+        [
+          "Теперь отойди на два шага.",
+          "listen",
+          "say",
+          "close:monkey",
+          null,
+          "monkey",
+          "noziya"
+        ],
+        [
+          "Впервые я посмотрел на свой стол со стороны прохода.",
+          "wait",
+          "leave",
+          "wide",
+          null,
+          "monkey"
+        ],
+        [
+          "Человек у стойки поднял один палец.",
+          "stuck",
+          "ask",
+          "close:panda",
+          null,
+          "monkey"
+        ]
       ]
     },
     {
@@ -1282,18 +3575,113 @@
       "title": "Новая дверь",
       "description": "Помнишь, что ты сделал в первый раз? Я уже держал вторую тетрадь.",
       "beats": [
-        ["Помнишь, что ты сделал в первый раз?","freeze","ask","close:rabbit",{"one":"table:left"},"rabbit"],
-        ["Я уже держал вторую тетрадь.","reach","freeze","wide",{"two":"table:right"},"rabbit"],
-        ["Передо мной снова был один поднятый палец.","think","wait","close:panda",null,"rabbit"],
-        ["Я положил тетрадь обратно. И подождал.","wait","think","wide",null,"rabbit"],
-        ["Одну минуту. Я просто хочу посмотреть.","listen","say","close:rabbit",null,"rabbit"],
-        ["Вот что на этот раз значил один палец.","yes","understand","pair",null,"rabbit"],
-        ["Он посмотрел, поблагодарил и ушёл.","wait","leave","wide",null,"rabbit"],
-        ["Фарид спросил, засчитаем ли мы этот ответ.","ask","think","pair",null,"rabbit"],
-        ["Я показал ему три закрашенных квадрата.","point","read","prop:third",{"third":"table:mid"},"rabbit"],
-        ["Засчитаем. Даже если больше ничего не продадим.","say","listen","close:panda",null,"rabbit"],
-        ["За дверью спросили по-таджикски. Можно и мне попробовать?","freeze","ask","close:rabbit",null,"rabbit"],
-        ["Я подвинул к двери свободный стул.","show","read","wide",{"close":"table:mid","third":"none"},"rabbit"]
+        [
+          "Помнишь, что ты сделал в первый раз?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          {
+            "one": "table:left"
+          },
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Я уже держал вторую тетрадь.",
+          "reach",
+          "freeze",
+          "wide",
+          {
+            "two": "table:right"
+          },
+          "rabbit"
+        ],
+        [
+          "Передо мной снова был один поднятый палец.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Я положил тетрадь обратно. И подождал.",
+          "wait",
+          "think",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Одну минуту. Я просто хочу посмотреть.",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit",
+          "seller"
+        ],
+        [
+          "Вот что на этот раз значил один палец.",
+          "yes",
+          "understand",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Он посмотрел, поблагодарил и ушёл.",
+          "wait",
+          "leave",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Фарид спросил, засчитаем ли мы этот ответ.",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Я показал ему три закрашенных квадрата.",
+          "point",
+          "read",
+          "prop:third",
+          {
+            "third": "table:mid"
+          },
+          "rabbit"
+        ],
+        [
+          "Засчитаем. Даже если больше ничего не продадим.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "За дверью спросили по-таджикски. Можно и мне попробовать?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          null,
+          "rabbit"
+        ],
+        [
+          "Я подвинул к двери свободный стул.",
+          "show",
+          "read",
+          "wide",
+          {
+            "close": "table:mid",
+            "third": "none"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1303,15 +3691,85 @@
       "description": "Почему первый посетитель встал спиной к прилавку? В этот раз мы меняемся местами.",
       "bonus": true,
       "beats": [
-        ["Я думал, что Фарид смотрит на тетради.","think","wait","close:panda",{"one":"table:left","two":"table:right"},"rabbit"],
-        ["А он всё утро следил за моими глазами.","freeze","point","close:rabbit",null,"rabbit"],
-        ["Давай поменяемся. Теперь я продавец.","yes","show","pair",null,"rabbit"],
-        ["Он положил передо мной две одинаковые тетради.","wait","give","wide",null,"rabbit"],
-        ["Я потянулся к левой.","reach","no","prop:one",null,"rabbit"],
-        ["Фарид еле заметно покачал головой.","stuck","no","close:rabbit",null,"rabbit"],
-        ["И я зачем-то взял правую.","take","laugh","pair",{"two":"panda"},"rabbit"],
-        ["Хотя на левой стояло моё имя.","read","point","prop:one",null,"rabbit"],
-        ["Теперь понял, зачем я тогда отвернулся?","laugh","ask","wide",null,"rabbit"]
+        [
+          "Я думал, что Фарид смотрит на тетради.",
+          "think",
+          "wait",
+          "close:panda",
+          {
+            "one": "table:left",
+            "two": "table:right"
+          },
+          "rabbit"
+        ],
+        [
+          "А он всё утро следил за моими глазами.",
+          "freeze",
+          "point",
+          "close:rabbit",
+          null,
+          "rabbit"
+        ],
+        [
+          "Давай поменяемся. Теперь я продавец.",
+          "yes",
+          "show",
+          "pair",
+          null,
+          "rabbit",
+          "farid"
+        ],
+        [
+          "Он положил передо мной две одинаковые тетради.",
+          "wait",
+          "give",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Я потянулся к левой.",
+          "reach",
+          "no",
+          "prop:one",
+          null,
+          "rabbit"
+        ],
+        [
+          "Фарид еле заметно покачал головой.",
+          "stuck",
+          "no",
+          "close:rabbit",
+          null,
+          "rabbit"
+        ],
+        [
+          "И я зачем-то взял правую.",
+          "take",
+          "laugh",
+          "pair",
+          {
+            "two": "panda"
+          },
+          "rabbit"
+        ],
+        [
+          "Хотя на левой стояло моё имя.",
+          "read",
+          "point",
+          "prop:one",
+          null,
+          "rabbit"
+        ],
+        [
+          "Теперь понял, зачем я тогда отвернулся?",
+          "laugh",
+          "ask",
+          "wide",
+          null,
+          "rabbit",
+          "farid"
+        ]
       ]
     },
     {
@@ -1321,15 +3779,91 @@
       "description": "Мы разобрали стенд. Одну вещь Сяоюй отказалась убирать в коробку.",
       "bonus": true,
       "beats": [
-        ["А эту ручку я тебе не верну.","freeze","hold","close:crane",{"pen":"crane"},"crane"],
-        ["На столе лежали три закрашенных квадрата.","read","wait","prop:third",{"third":"table:mid"},"crane"],
-        ["Сяоюй перевернула лист. С обратной стороны проступил четвёртый.","stuck","show","pair",{"third":"none","blank":"crane","pen":"table:left"},"crane"],
-        ["Вспомни, кто нарисовал самый первый?","think","ask","close:panda",null,"crane"],
-        ["Я. Ещё до того, как кто-то подошёл.","say","listen","wide",null,"crane"],
-        ["Хотел посмотреть, пишет ли ручка.","laugh","yes","pair",null,"crane"],
-        ["А если завтра кто-нибудь тоже захочет попробовать?","wait","ask","close:crane",null,"crane"],
-        ["Мы оставили на столе чистый лист.","give","take","wide",{"blank":"table:mid"},"crane"],
-        ["И рядом с ним синюю ручку.","point","yes","prop:pen",null,"crane"]
+        [
+          "А эту ручку я тебе не верну.",
+          "freeze",
+          "hold",
+          "close:crane",
+          {
+            "pen": "crane"
+          },
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "На столе лежали три закрашенных квадрата.",
+          "read",
+          "wait",
+          "prop:third",
+          {
+            "third": "table:mid"
+          },
+          "crane"
+        ],
+        [
+          "Сяоюй перевернула лист. С обратной стороны проступил четвёртый.",
+          "stuck",
+          "show",
+          "pair",
+          {
+            "third": "none",
+            "blank": "crane",
+            "pen": "table:left"
+          },
+          "crane"
+        ],
+        [
+          "Вспомни, кто нарисовал самый первый?",
+          "think",
+          "ask",
+          "close:panda",
+          null,
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "Я. Ещё до того, как кто-то подошёл.",
+          "say",
+          "listen",
+          "wide",
+          null,
+          "crane"
+        ],
+        [
+          "Хотел посмотреть, пишет ли ручка.",
+          "laugh",
+          "yes",
+          "pair",
+          null,
+          "crane"
+        ],
+        [
+          "А если завтра кто-нибудь тоже захочет попробовать?",
+          "wait",
+          "ask",
+          "close:crane",
+          null,
+          "crane",
+          "xiaoyu"
+        ],
+        [
+          "Мы оставили на столе чистый лист.",
+          "give",
+          "take",
+          "wide",
+          {
+            "blank": "table:mid"
+          },
+          "crane"
+        ],
+        [
+          "И рядом с ним синюю ручку.",
+          "point",
+          "yes",
+          "prop:pen",
+          null,
+          "crane"
+        ]
       ]
     }
   ],
@@ -1341,16 +3875,88 @@
       "title": "Можно ли начать китайский без учителя",
       "description": "Одна запись вечером и одна утром. Как заметить своё слабое место?",
       "beats": [
-        ["Вчера я сказал эту фразу без ошибки.","say","listen","pair",{"book":"panda","phone":"table:right"}],
-        ["Сегодня закрыл книгу. И всё.","shut","ask","close:panda",{"book":"table:left"}],
-        ["Так можно начинать китайский без учителя?","think","ask","close:rabbit"],
-        ["Можно. Только придумай, как себя проверять.","yes","listen","pair"],
-        ["Послушай одну короткую реплику.","listen","show","wide",{"phone":"rabbit"}],
-        ["Запиши свой ответ, не подглядывая.","say","wait","close:panda",{"phone":"panda"}],
-        ["А теперь сравни. Где пришлось замолчать?","stuck","point","pair"],
-        ["Вот это место и выпиши.","write","listen","prop:one",{"phone":"table:right","one":"table:mid","pen":"panda"}],
-        ["Завтра начни с него. Если сомневаешься, спроси преподавателя.","point","yes","wide"],
-        ["Именно поэтому я добавил в HSK AI работу над ошибками.","show","read","pair",{"app":"panda","pen":"none"}]
+        [
+          "Вчера я сказал эту фразу без ошибки.",
+          "say",
+          "listen",
+          "pair",
+          {
+            "book": "panda",
+            "phone": "table:right"
+          }
+        ],
+        [
+          "Сегодня закрыл книгу. И всё.",
+          "shut",
+          "ask",
+          "close:panda",
+          {
+            "book": "table:left"
+          }
+        ],
+        [
+          "Так можно начинать китайский без учителя?",
+          "think",
+          "ask",
+          "close:rabbit"
+        ],
+        [
+          "Можно. Только придумай, как себя проверять.",
+          "yes",
+          "listen",
+          "pair"
+        ],
+        [
+          "Послушай одну короткую реплику.",
+          "listen",
+          "show",
+          "wide",
+          {
+            "phone": "rabbit"
+          }
+        ],
+        [
+          "Запиши свой ответ, не подглядывая.",
+          "say",
+          "wait",
+          "close:panda",
+          {
+            "phone": "panda"
+          }
+        ],
+        [
+          "А теперь сравни. Где пришлось замолчать?",
+          "stuck",
+          "point",
+          "pair"
+        ],
+        [
+          "Вот это место и выпиши.",
+          "write",
+          "listen",
+          "prop:one",
+          {
+            "phone": "table:right",
+            "one": "table:mid",
+            "pen": "panda"
+          }
+        ],
+        [
+          "Завтра начни с него. Если сомневаешься, спроси преподавателя.",
+          "point",
+          "yes",
+          "wide"
+        ],
+        [
+          "Именно поэтому я добавил в HSK AI работу над ошибками.",
+          "show",
+          "read",
+          "pair",
+          {
+            "app": "panda",
+            "pen": "none"
+          }
+        ]
       ]
     },
     {
@@ -1360,16 +3966,89 @@
       "title": "За сколько времени дойти до HSK 4",
       "description": "Почему одинаковый балл на пробном тесте ещё ничего не говорит о сроках?",
       "beats": [
-        ["Когда я сдам четвёртый уровень?","listen","ask","close:rabbit",{"a":"table:left","b":"table:right"}],
-        ["Два человека принесли одинаковый результат пробника.","show","hold","pair",{"a":"panda","b":"rabbit"}],
-        ["Первый не успел дочитать последнюю страницу.","read","wait","close:panda"],
-        ["Второй дочитал. Но на слух почти всё пропустил.","listen","shrug","close:rabbit"],
-        ["Назвать им одну дату?","ask","no","wide"],
-        ["Попробуй пройти пробный тест на время.","point","wait","prop:timer",{"timer":"table:mid"}],
-        ["Отметь, где потерял больше всего баллов.","write","think","pair",{"a":"table:left","pen":"panda"}],
-        ["Месяц поработай именно над этим навыком.","read","listen","close:panda"],
-        ["Потом возьми другой вариант и сравни результаты.","show","yes","wide",{"pen":"none","a":"panda"}],
-        ["Вот зачем я добавил в HSK AI упражнения для самопроверки.","show","read","pair",{"a":"table:left","app":"panda"}]
+        [
+          "Когда я сдам четвёртый уровень?",
+          "listen",
+          "ask",
+          "close:rabbit",
+          {
+            "a": "table:left",
+            "b": "table:right"
+          }
+        ],
+        [
+          "Два человека принесли одинаковый результат пробника.",
+          "show",
+          "hold",
+          "pair",
+          {
+            "a": "panda",
+            "b": "rabbit"
+          }
+        ],
+        [
+          "Первый не успел дочитать последнюю страницу.",
+          "read",
+          "wait",
+          "close:panda"
+        ],
+        [
+          "Второй дочитал. Но на слух почти всё пропустил.",
+          "listen",
+          "shrug",
+          "close:rabbit"
+        ],
+        [
+          "Назвать им одну дату?",
+          "ask",
+          "no",
+          "wide"
+        ],
+        [
+          "Попробуй пройти пробный тест на время.",
+          "point",
+          "wait",
+          "prop:timer",
+          {
+            "timer": "table:mid"
+          }
+        ],
+        [
+          "Отметь, где потерял больше всего баллов.",
+          "write",
+          "think",
+          "pair",
+          {
+            "a": "table:left",
+            "pen": "panda"
+          }
+        ],
+        [
+          "Месяц поработай именно над этим навыком.",
+          "read",
+          "listen",
+          "close:panda"
+        ],
+        [
+          "Потом возьми другой вариант и сравни результаты.",
+          "show",
+          "yes",
+          "wide",
+          {
+            "pen": "none",
+            "a": "panda"
+          }
+        ],
+        [
+          "Вот зачем я добавил в HSK AI упражнения для самопроверки.",
+          "show",
+          "read",
+          "pair",
+          {
+            "a": "table:left",
+            "app": "panda"
+          }
+        ]
       ]
     },
     {
@@ -1379,15 +4058,80 @@
       "title": "Почему нельзя учить слово одним переводом",
       "description": "Один иероглиф, две ситуации. Какое значение выбрать?",
       "beats": [
-        ["Я умею плавать. А я умею… совещание?","stuck","laugh","pair",{"word":"table:mid"}],
-        ["В обеих фразах я увидел один и тот же знак.","point","read","prop:word"],
-        ["我会游泳。 Я умею плавать.","say","listen","close:panda",{"a":"panda"}],
-        ["А теперь послушай. 开会。","listen","say","close:rabbit",{"b":"rabbit"}],
-        ["Это уже целое слово. Проводить собрание.","understand","yes","pair"],
-        ["Если выписать только «уметь», вторая фраза развалится.","write","no","wide",{"a":"table:left","pen":"panda"}],
-        ["Я сохраняю рядом два коротких примера.","show","give","pair",{"pen":"none","a":"panda"}],
-        ["При повторении закрываю перевод и читаю всю фразу.","read","wait","close:panda"],
-        ["Поэтому я и добавил в HSK AI словарь с примерами.","show","yes","wide",{"app":"table:right"}]
+        [
+          "Я умею плавать. А я умею… совещание?",
+          "stuck",
+          "laugh",
+          "pair",
+          {
+            "word": "table:mid"
+          }
+        ],
+        [
+          "В обеих фразах я увидел один и тот же знак.",
+          "point",
+          "read",
+          "prop:word"
+        ],
+        [
+          "我会游泳。 Я умею плавать.",
+          "say",
+          "listen",
+          "close:panda",
+          {
+            "a": "panda"
+          }
+        ],
+        [
+          "А теперь послушай. 开会。",
+          "listen",
+          "say",
+          "close:rabbit",
+          {
+            "b": "rabbit"
+          }
+        ],
+        [
+          "Это уже целое слово. Проводить собрание.",
+          "understand",
+          "yes",
+          "pair"
+        ],
+        [
+          "Если выписать только «уметь», вторая фраза развалится.",
+          "write",
+          "no",
+          "wide",
+          {
+            "a": "table:left",
+            "pen": "panda"
+          }
+        ],
+        [
+          "Я сохраняю рядом два коротких примера.",
+          "show",
+          "give",
+          "pair",
+          {
+            "pen": "none",
+            "a": "panda"
+          }
+        ],
+        [
+          "При повторении закрываю перевод и читаю всю фразу.",
+          "read",
+          "wait",
+          "close:panda"
+        ],
+        [
+          "Поэтому я и добавил в HSK AI словарь с примерами.",
+          "show",
+          "yes",
+          "wide",
+          {
+            "app": "table:right"
+          }
+        ]
       ]
     },
     {
@@ -1397,15 +4141,76 @@
       "title": "Ошибка учить только лёгкие темы",
       "description": "Проверь знакомую фразу трижды. Где она перестанет быть лёгкой?",
       "beats": [
-        ["Десять правильных ответов подряд. Давай ещё раз?","cheer","ask","pair",{"book":"panda"}],
-        ["Давай. Только я закрою текст.","freeze","shut","close:rabbit",{"book":"rabbit"}],
-        ["И вдруг задание перестало быть лёгким.","stuck","wait","close:panda"],
-        ["Возьми одну фразу, которую уже знаешь.","show","read","wide",{"book":"table:left","phone":"panda"}],
-        ["Прочитай её. Теперь послушай без текста.","listen","wait","pair"],
-        ["А теперь ответь вслух.","ask","stuck","close:rabbit"],
-        ["Если застрял на втором шаге, завтра начни со звука.","point","understand","wide",{"ear":"table:mid"}],
-        ["Не трать всё занятие на то, что уже получается.","think","yes","close:panda"],
-        ["Для таких повторов я и добавил в HSK AI голосовую практику.","show","listen","pair",{"app":"table:right"}]
+        [
+          "Десять правильных ответов подряд. Давай ещё раз?",
+          "cheer",
+          "ask",
+          "pair",
+          {
+            "book": "panda"
+          }
+        ],
+        [
+          "Давай. Только я закрою текст.",
+          "freeze",
+          "shut",
+          "close:rabbit",
+          {
+            "book": "rabbit"
+          }
+        ],
+        [
+          "И вдруг задание перестало быть лёгким.",
+          "stuck",
+          "wait",
+          "close:panda"
+        ],
+        [
+          "Возьми одну фразу, которую уже знаешь.",
+          "show",
+          "read",
+          "wide",
+          {
+            "book": "table:left",
+            "phone": "panda"
+          }
+        ],
+        [
+          "Прочитай её. Теперь послушай без текста.",
+          "listen",
+          "wait",
+          "pair"
+        ],
+        [
+          "А теперь ответь вслух.",
+          "ask",
+          "stuck",
+          "close:rabbit"
+        ],
+        [
+          "Если застрял на втором шаге, завтра начни со звука.",
+          "point",
+          "understand",
+          "wide",
+          {
+            "ear": "table:mid"
+          }
+        ],
+        [
+          "Не трать всё занятие на то, что уже получается.",
+          "think",
+          "yes",
+          "close:panda"
+        ],
+        [
+          "Для таких повторов я и добавил в HSK AI голосовую практику.",
+          "show",
+          "listen",
+          "pair",
+          {
+            "app": "table:right"
+          }
+        ]
       ]
     },
     {
@@ -1415,16 +4220,76 @@
       "title": "Две фразы для заказа еды в Китае",
       "description": "Как заказать блюдо и узнать цену, если забыл его название?",
       "beats": [
-        ["Официант ждёт. А как называется эта лапша?","stuck","wait","pair",{"bowl":"table:mid"}],
-        ["Я знал вчера. Сегодня в голове пусто.","shrug","listen","close:panda"],
-        ["Показываю на блюдо в меню.","point","read","prop:bowl"],
-        ["我要这个。 Я хочу вот это.","say","yes","pair"],
-        ["Официант уже уходит. Стойте, а цена?","call","leave","wide"],
-        ["这个多少钱？ Сколько это стоит?","ask","listen","close:rabbit"],
-        ["Убери текст. Перед тобой снова меню.","wait","serve","wide",{"bowl":"rabbit"}],
-        ["Как закажешь? А как спросишь цену?","ask","think","pair"],
-        ["Если запнулся, попробуй ещё раз без подсказки.","say","yes","close:panda"],
-        ["Чтобы репетировать до похода в кафе, я добавил в HSK AI голосовую практику.","show","listen","wide",{"phone":"panda","app":"table:left"}]
+        [
+          "Официант ждёт. А как называется эта лапша?",
+          "stuck",
+          "wait",
+          "pair",
+          {
+            "bowl": "table:mid"
+          }
+        ],
+        [
+          "Я знал вчера. Сегодня в голове пусто.",
+          "shrug",
+          "listen",
+          "close:panda"
+        ],
+        [
+          "Показываю на блюдо в меню.",
+          "point",
+          "read",
+          "prop:bowl"
+        ],
+        [
+          "我要这个。 Я хочу вот это.",
+          "say",
+          "yes",
+          "pair"
+        ],
+        [
+          "Официант уже уходит. Стойте, а цена?",
+          "call",
+          "leave",
+          "wide"
+        ],
+        [
+          "这个多少钱？ Сколько это стоит?",
+          "ask",
+          "listen",
+          "close:rabbit"
+        ],
+        [
+          "Убери текст. Перед тобой снова меню.",
+          "wait",
+          "serve",
+          "wide",
+          {
+            "bowl": "rabbit"
+          }
+        ],
+        [
+          "Как закажешь? А как спросишь цену?",
+          "ask",
+          "think",
+          "pair"
+        ],
+        [
+          "Если запнулся, попробуй ещё раз без подсказки.",
+          "say",
+          "yes",
+          "close:panda"
+        ],
+        [
+          "Чтобы репетировать до похода в кафе, я добавил в HSK AI голосовую практику.",
+          "show",
+          "listen",
+          "wide",
+          {
+            "phone": "panda",
+            "app": "table:left"
+          }
+        ]
       ],
       "location": "cafe"
     },
@@ -1435,15 +4300,75 @@
       "title": "Почему недостаточно просто смотреть видео",
       "description": "Когда ставить видео на паузу, чтобы самому найти ответ?",
       "beats": [
-        ["Стоп. Ты тоже знал ответ секунду назад?","freeze","ask","pair",{"phone":"rabbit"}],
-        ["Я отмотал видео и закрыл последнюю строчку.","reach","show","wide",{"phone":"panda"}],
-        ["Пока преподаватель отвечал, всё было понятно.","listen","say","close:rabbit"],
-        ["Как только отвечать мне, тишина.","stuck","wait","close:panda"],
-        ["Попробуй поставить на паузу до объяснения.","point","wait","pair",{"phone":"table:mid"}],
-        ["Скажи свой вариант. Даже если сомневаешься.","say","listen","wide"],
-        ["Досмотри. Где твой ответ разошёлся с примером?","think","read","prop:phone"],
-        ["Вернись к этому вопросу завтра без видео.","yes","shut","pair",{"phone":"rabbit"}],
-        ["Поэтому я и добавил в уроки HSK AI упражнения для самопроверки.","show","yes","wide",{"app":"panda"}]
+        [
+          "Стоп. Ты тоже знал ответ секунду назад?",
+          "freeze",
+          "ask",
+          "pair",
+          {
+            "phone": "rabbit"
+          }
+        ],
+        [
+          "Я отмотал видео и закрыл последнюю строчку.",
+          "reach",
+          "show",
+          "wide",
+          {
+            "phone": "panda"
+          }
+        ],
+        [
+          "Пока преподаватель отвечал, всё было понятно.",
+          "listen",
+          "say",
+          "close:rabbit"
+        ],
+        [
+          "Как только отвечать мне, тишина.",
+          "stuck",
+          "wait",
+          "close:panda"
+        ],
+        [
+          "Попробуй поставить на паузу до объяснения.",
+          "point",
+          "wait",
+          "pair",
+          {
+            "phone": "table:mid"
+          }
+        ],
+        [
+          "Скажи свой вариант. Даже если сомневаешься.",
+          "say",
+          "listen",
+          "wide"
+        ],
+        [
+          "Досмотри. Где твой ответ разошёлся с примером?",
+          "think",
+          "read",
+          "prop:phone"
+        ],
+        [
+          "Вернись к этому вопросу завтра без видео.",
+          "yes",
+          "shut",
+          "pair",
+          {
+            "phone": "rabbit"
+          }
+        ],
+        [
+          "Поэтому я и добавил в уроки HSK AI упражнения для самопроверки.",
+          "show",
+          "yes",
+          "wide",
+          {
+            "app": "panda"
+          }
+        ]
       ]
     },
     {
@@ -1453,16 +4378,77 @@
       "title": "Дорогой курс всегда лучше?",
       "description": "На пробном уроке я смотрю, что происходит после неправильного ответа.",
       "beats": [
-        ["Какой курс я выберу? На этом я ошибся.","show","ask","pair",{"a":"panda","b":"rabbit"}],
-        ["На втором тоже. Одно и то же слово.","shrug","show","close:rabbit"],
-        ["В первом случае мне показали правильный ответ.","read","yes","close:panda"],
-        ["Во втором попросили составить с ним новую фразу.","think","ask","pair"],
-        ["И тут выяснилось, что я опять путаю порядок слов.","stuck","point","wide"],
-        ["Вот это я и проверяю на пробном уроке.","understand","wait","close:panda"],
-        ["Узнаю ли я, где ошибся?","ask","listen","pair"],
-        ["Дадут ли мне попробовать ещё раз?","say","yes","close:rabbit"],
-        ["Сравни это до оплаты. Цена тебе такого не расскажет.","give","take","wide",{"a":"table:left","b":"table:right"}],
-        ["Вот почему я добавил в HSK AI работу над своими ошибками.","show","read","pair",{"app":"panda"}]
+        [
+          "Какой курс я выберу? На этом я ошибся.",
+          "show",
+          "ask",
+          "pair",
+          {
+            "a": "panda",
+            "b": "rabbit"
+          }
+        ],
+        [
+          "На втором тоже. Одно и то же слово.",
+          "shrug",
+          "show",
+          "close:rabbit"
+        ],
+        [
+          "В первом случае мне показали правильный ответ.",
+          "read",
+          "yes",
+          "close:panda"
+        ],
+        [
+          "Во втором попросили составить с ним новую фразу.",
+          "think",
+          "ask",
+          "pair"
+        ],
+        [
+          "И тут выяснилось, что я опять путаю порядок слов.",
+          "stuck",
+          "point",
+          "wide"
+        ],
+        [
+          "Вот это я и проверяю на пробном уроке.",
+          "understand",
+          "wait",
+          "close:panda"
+        ],
+        [
+          "Узнаю ли я, где ошибся?",
+          "ask",
+          "listen",
+          "pair"
+        ],
+        [
+          "Дадут ли мне попробовать ещё раз?",
+          "say",
+          "yes",
+          "close:rabbit"
+        ],
+        [
+          "Сравни это до оплаты. Цена тебе такого не расскажет.",
+          "give",
+          "take",
+          "wide",
+          {
+            "a": "table:left",
+            "b": "table:right"
+          }
+        ],
+        [
+          "Вот почему я добавил в HSK AI работу над своими ошибками.",
+          "show",
+          "read",
+          "pair",
+          {
+            "app": "panda"
+          }
+        ]
       ]
     },
     {
@@ -1473,15 +4459,84 @@
       "title": "Когда звонит курьер",
       "description": "Телефон зазвонил, а он не знал, что сказать.",
       "beats": [
-        ["Телефон зазвонил, а он не знал, что сказать.","stuck","ask","close:panda",{"phone":"rabbit"},"rabbit"],
-        ["Представь студента: он ответил на звонок курьера, но не понял сказанное.","listen","say","close:rabbit",null,"rabbit"],
-        ["По телефону не видны жесты и выражение лица, поэтому полезно уметь переспросить.","point","read","prop:phone",{"phone":"rabbit"},"rabbit"],
-        ["Начни с 喂，你好 — wéi, nǐ hǎo, алло, здравствуйте.","say","listen","close:panda",null,"rabbit"],
-        ["Если не понял: 请再说一遍 — qǐng zài shuō yí biàn, пожалуйста, повторите.","listen","read","pair",null,"rabbit"],
-        ["Затем повтори важную информацию для проверки.","say","listen","close:panda",null,"rabbit"],
-        ["Разыграй такой звонок с другом.","listen","read","pair",null,"rabbit"],
-        ["Задача — не понимать абсолютно всё, а уметь продолжать разговор.","ask","think","pair",null,"rabbit"],
-        ["Чтобы можно было отрепетировать такой звонок, я и добавил в HSK AI голосовую практику.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Телефон зазвонил, а он не знал, что сказать.",
+          "stuck",
+          "ask",
+          "close:panda",
+          {
+            "phone": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Представь студента: он ответил на звонок курьера, но не понял сказанное.",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit"
+        ],
+        [
+          "По телефону не видны жесты и выражение лица, поэтому полезно уметь переспросить.",
+          "point",
+          "read",
+          "prop:phone",
+          {
+            "phone": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Начни с 喂，你好 — wéi, nǐ hǎo, алло, здравствуйте.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Если не понял: 请再说一遍 — qǐng zài shuō yí biàn, пожалуйста, повторите.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Затем повтори важную информацию для проверки.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Разыграй такой звонок с другом.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Задача — не понимать абсолютно всё, а уметь продолжать разговор.",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Чтобы можно было отрепетировать такой звонок, я и добавил в HSK AI голосовую практику.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1492,14 +4547,76 @@
       "title": "Что скрывается в иероглифе",
       "description": "Эти знаки — не просто случайные линии.",
       "beats": [
-        ["Эти знаки — не просто случайные линии.","freeze","ask","close:rabbit",{"book":"rabbit"},"rabbit"],
-        ["Посмотри на три иероглифа: 清 — qīng, чистый, прозрачный; 晴 — qíng, ясная погода; 请 — qǐng, просить.","say","listen","close:panda",null,"rabbit"],
-        ["Справа у них одинаковый компонент 青, qīng.","point","read","prop:book",{"book":"rabbit"},"rabbit"],
-        ["Слева — части, связанные с водой, солнцем и речью.","ask","think","pair",null,"rabbit"],
-        ["Они могут подсказать смысл, а 青 — приблизительное звучание.","say","listen","close:panda",null,"rabbit"],
-        ["Но тоны различаются, и такая подсказка работает не для каждого иероглифа.","think","wait","close:panda",null,"rabbit"],
-        ["Когда увидишь новый знак, сначала рассмотри его части, а потом проверь чтение и значение в словаре.","say","listen","close:panda",null,"rabbit"],
-        ["Вот зачем я добавил в HSK AI словарь. Свою догадку о знаке стоит проверить.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Эти знаки — не просто случайные линии.",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          {
+            "book": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Посмотри на три иероглифа: 清 — qīng, чистый, прозрачный; 晴 — qíng, ясная погода; 请 — qǐng, просить.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Справа у них одинаковый компонент 青, qīng.",
+          "point",
+          "read",
+          "prop:book",
+          {
+            "book": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Слева — части, связанные с водой, солнцем и речью.",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Они могут подсказать смысл, а 青 — приблизительное звучание.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Но тоны различаются, и такая подсказка работает не для каждого иероглифа.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Когда увидишь новый знак, сначала рассмотри его части, а потом проверь чтение и значение в словаре.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Вот зачем я добавил в HSK AI словарь. Свою догадку о знаке стоит проверить.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1510,16 +4627,92 @@
       "title": "Пропущенный день",
       "description": "Пропустил один день. Теперь всё бросишь?",
       "beats": [
-        ["Пропустил один день. Теперь всё бросишь?","stuck","ask","close:panda",{"one":"rabbit"},"rabbit"],
-        ["Вчера ты не успел позаниматься.","say","listen","close:panda",null,"rabbit"],
-        ["Сегодня кажется, что нужно сразу выполнить и вчерашний, и сегодняшний урок.","point","read","prop:one",{"one":"rabbit"},"rabbit"],
-        ["От такого объёма легко вообще отказаться начинать.","ask","think","pair",null,"rabbit"],
-        ["Но один пропущенный день не обнуляет прежнюю работу.","show","read","wide",null,"rabbit"],
-        ["Выдели сегодня пять минут: вспомни три изученных слова и сделай одно лёгкое упражнение.","think","wait","close:panda",null,"rabbit"],
-        ["К остальному вернёшься позже.","say","listen","close:panda",null,"rabbit"],
-        ["Не нужно ждать нового понедельника или месяца, чтобы продолжить учиться.","listen","read","pair",null,"rabbit"],
-        ["Главное — снова начать сегодня.","yes","understand","pair",null,"rabbit"],
-        ["Поэтому в HSK AI я добавил работу над ошибками. Можно начать с одной знакомой задачи.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Пропустил один день. Теперь всё бросишь?",
+          "stuck",
+          "ask",
+          "close:panda",
+          {
+            "one": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Вчера ты не успел позаниматься.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Сегодня кажется, что нужно сразу выполнить и вчерашний, и сегодняшний урок.",
+          "point",
+          "read",
+          "prop:one",
+          {
+            "one": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "От такого объёма легко вообще отказаться начинать.",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Но один пропущенный день не обнуляет прежнюю работу.",
+          "show",
+          "read",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Выдели сегодня пять минут: вспомни три изученных слова и сделай одно лёгкое упражнение.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "К остальному вернёшься позже.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Не нужно ждать нового понедельника или месяца, чтобы продолжить учиться.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Главное — снова начать сегодня.",
+          "yes",
+          "understand",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Поэтому в HSK AI я добавил работу над ошибками. Можно начать с одной знакомой задачи.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1530,16 +4723,92 @@
       "title": "Разговор без переводчика",
       "description": "Телефон разрядится. Как будешь общаться?",
       "beats": [
-        ["Телефон разрядится. Как будешь общаться?","freeze","ask","close:rabbit",{"phone":"rabbit"},"rabbit"],
-        ["Переводчик полезен, отказываться от него не нужно.","listen","say","close:rabbit",null,"rabbit"],
-        ["Проблема — привычка искать в телефоне каждую простую фразу.","point","read","prop:phone",{"phone":"rabbit"},"rabbit"],
-        ["Например, в Китае нужно узнать, где туалет.","show","read","wide",null,"rabbit"],
-        ["Сначала попробуй сказать сам: 请问，洗手间在哪儿？ — qǐngwèn, xǐshǒujiān zài nǎr?","say","listen","close:panda",null,"rabbit"],
-        ["Извините, где туалет?","read","point","close:panda",null,"rabbit"],
-        ["Потом, если нужно, проверь себя с переводчиком.","listen","read","pair",null,"rabbit"],
-        ["Попробуй так при обычных покупках и бытовых вопросах.","ask","think","pair",null,"rabbit"],
-        ["А в серьёзных или рискованных ситуациях продолжай пользоваться надёжным переводом.","yes","understand","pair",null,"rabbit"],
-        ["Именно такие короткие разговоры я хотел репетировать, когда добавлял в HSK AI голосовую практику.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Телефон разрядится. Как будешь общаться?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          {
+            "phone": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Переводчик полезен, отказываться от него не нужно.",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit"
+        ],
+        [
+          "Проблема — привычка искать в телефоне каждую простую фразу.",
+          "point",
+          "read",
+          "prop:phone",
+          {
+            "phone": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Например, в Китае нужно узнать, где туалет.",
+          "show",
+          "read",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Сначала попробуй сказать сам: 请问，洗手间在哪儿？ — qǐngwèn, xǐshǒujiān zài nǎr?",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Извините, где туалет?",
+          "read",
+          "point",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Потом, если нужно, проверь себя с переводчиком.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Попробуй так при обычных покупках и бытовых вопросах.",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "А в серьёзных или рискованных ситуациях продолжай пользоваться надёжным переводом.",
+          "yes",
+          "understand",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Именно такие короткие разговоры я хотел репетировать, когда добавлял в HSK AI голосовую практику.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1550,15 +4819,84 @@
       "title": "Когда уместно торговаться",
       "description": "Что сказать, чтобы попросить цену пониже?",
       "beats": [
-        ["Что сказать, чтобы попросить цену пониже?","stuck","ask","close:panda",{"bill":"rabbit"},"rabbit"],
-        ["Представь покупателя на рынке: сумка понравилась, но цена высокая.","say","listen","close:panda",null,"rabbit"],
-        ["Можно сказать 太贵了 — tài guì le, слишком дорого.","point","read","prop:bill",{"bill":"rabbit"},"rabbit"],
-        ["А можно спросить мягче: 便宜一点可以吗？ — piányi yìdiǎn kěyǐ ma?","say","listen","close:panda",null,"rabbit"],
-        ["Можно немного дешевле?","show","read","wide",null,"rabbit"],
-        ["Если продавец откажет, уважай его решение.","think","wait","close:panda",null,"rabbit"],
-        ["Эта фраза не гарантирует скидку, но помогает объяснить просьбу там, где торг уместен.","say","listen","close:panda",null,"rabbit"],
-        ["В магазине с фиксированными ценами торговаться необязательно.","listen","read","pair",null,"rabbit"],
-        ["Поэтому я добавил в HSK AI голосовую практику. Вслух вопрос звучит иначе, чем в голове.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Что сказать, чтобы попросить цену пониже?",
+          "stuck",
+          "ask",
+          "close:panda",
+          {
+            "bill": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Представь покупателя на рынке: сумка понравилась, но цена высокая.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Можно сказать 太贵了 — tài guì le, слишком дорого.",
+          "point",
+          "read",
+          "prop:bill",
+          {
+            "bill": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "А можно спросить мягче: 便宜一点可以吗？ — piányi yìdiǎn kěyǐ ma?",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Можно немного дешевле?",
+          "show",
+          "read",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Если продавец откажет, уважай его решение.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Эта фраза не гарантирует скидку, но помогает объяснить просьбу там, где торг уместен.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "В магазине с фиксированными ценами торговаться необязательно.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Поэтому я добавил в HSK AI голосовую практику. Вслух вопрос звучит иначе, чем в голове.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1569,15 +4907,84 @@
       "title": "Что делать, если слово не запоминается",
       "description": "Думаешь, у тебя нет способностей к языкам?",
       "beats": [
-        ["Думаешь, у тебя нет способностей к языкам?","freeze","ask","close:rabbit",{"one":"rabbit"},"rabbit"],
-        ["Один человек быстрее запоминает слова, другому легче даётся произношение.","say","listen","close:panda",null,"rabbit"],
-        ["Такие различия действительно существуют.","point","read","prop:one",{"one":"rabbit"},"rabbit"],
-        ["Но трудности на одном уроке не доказывают, что ты не способен учить язык.","ask","think","pair",null,"rabbit"],
-        ["Определи конкретную проблему: различать звуки, вспоминать слова или строить предложения?","show","read","wide",null,"rabbit"],
-        ["Неделю выполняй небольшие упражнения для этого навыка и сравни результат со своим прежним.","think","wait","close:panda",null,"rabbit"],
-        ["Люди учатся с разной скоростью.","say","listen","close:panda",null,"rabbit"],
-        ["Прежде чем ставить на себе крест, проверь, подходит ли тебе способ обучения.","listen","read","pair",null,"rabbit"],
-        ["Чтобы видеть конкретную трудность, я добавил в HSK AI работу над ошибками.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Думаешь, у тебя нет способностей к языкам?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          {
+            "one": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Один человек быстрее запоминает слова, другому легче даётся произношение.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Такие различия действительно существуют.",
+          "point",
+          "read",
+          "prop:one",
+          {
+            "one": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Но трудности на одном уроке не доказывают, что ты не способен учить язык.",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Определи конкретную проблему: различать звуки, вспоминать слова или строить предложения?",
+          "show",
+          "read",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Неделю выполняй небольшие упражнения для этого навыка и сравни результат со своим прежним.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Люди учатся с разной скоростью.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Прежде чем ставить на себе крест, проверь, подходит ли тебе способ обучения.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Чтобы видеть конкретную трудность, я добавил в HSK AI работу над ошибками.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1588,15 +4995,84 @@
       "title": "Разговор с продолжением",
       "description": "Зачем тебе учить именно эту фразу?",
       "beats": [
-        ["Зачем тебе учить именно эту фразу?","stuck","ask","close:panda",{"time":"rabbit"},"rabbit"],
-        ["Представь, что хочешь встретиться с китайским другом, но не знаешь, когда он свободен.","say","listen","close:panda",null,"rabbit"],
-        ["При выборе учебного диалога полезно сначала определить такую задачу.","point","read","prop:time",{"time":"rabbit"},"rabbit"],
-        ["Недостаточно выучить вопрос, нужно понимать и ответ.","ask","think","pair",null,"rabbit"],
-        ["你什么时候有空？ — nǐ shénme shíhou yǒu kòng?","say","listen","close:panda",null,"rabbit"],
-        ["Когда ты свободен?","think","wait","close:panda",null,"rabbit"],
-        ["Ответ: 我下午有空 — wǒ xiàwǔ yǒu kòng, я свободен после обеда.","say","listen","close:panda",null,"rabbit"],
-        ["Теперь потренируй обе роли.","listen","read","pair",null,"rabbit"],
-        ["Именно поэтому в HSK AI я добавил голосовую практику. Ответ собеседника тоже меняет разговор.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Зачем тебе учить именно эту фразу?",
+          "stuck",
+          "ask",
+          "close:panda",
+          {
+            "time": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Представь, что хочешь встретиться с китайским другом, но не знаешь, когда он свободен.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "При выборе учебного диалога полезно сначала определить такую задачу.",
+          "point",
+          "read",
+          "prop:time",
+          {
+            "time": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Недостаточно выучить вопрос, нужно понимать и ответ.",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "你什么时候有空？ — nǐ shénme shíhou yǒu kòng?",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Когда ты свободен?",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Ответ: 我下午有空 — wǒ xiàwǔ yǒu kòng, я свободен после обеда.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Теперь потренируй обе роли.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Именно поэтому в HSK AI я добавил голосовую практику. Ответ собеседника тоже меняет разговор.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1607,15 +5083,84 @@
       "title": "Знакомое слово на слух",
       "description": "Слова знаешь, но на слух не понимаешь?",
       "beats": [
-        ["Слова знаешь, но на слух не понимаешь?","freeze","ask","close:rabbit",{"ear":"rabbit"},"rabbit"],
-        ["Выбери минутное аудио своего уровня.","say","listen","close:panda",null,"rabbit"],
-        ["Первый раз послушай без текста: попробуй уловить общий смысл.","point","read","prop:ear",{"ear":"rabbit"},"rabbit"],
-        ["Второй раз открой расшифровку и найди конкретные слова или звуки, которые пропустил.","ask","think","pair",null,"rabbit"],
-        ["Третий раз убери текст и снова послушай трудные места.","show","read","wide",null,"rabbit"],
-        ["Если всё равно многое непонятно, возьми более лёгкую или медленную запись.","think","wait","close:panda",null,"rabbit"],
-        ["Начни с тщательной работы над небольшим отрывком.","say","listen","close:panda",null,"rabbit"],
-        ["Цель — не прочитать субтитры, а научиться понимать услышанное самостоятельно.","listen","read","pair",null,"rabbit"],
-        ["Для такого сочетания слуха и речи я добавил в HSK AI голосовую практику.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Слова знаешь, но на слух не понимаешь?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          {
+            "ear": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Выбери минутное аудио своего уровня.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Первый раз послушай без текста: попробуй уловить общий смысл.",
+          "point",
+          "read",
+          "prop:ear",
+          {
+            "ear": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Второй раз открой расшифровку и найди конкретные слова или звуки, которые пропустил.",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Третий раз убери текст и снова послушай трудные места.",
+          "show",
+          "read",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Если всё равно многое непонятно, возьми более лёгкую или медленную запись.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Начни с тщательной работы над небольшим отрывком.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Цель — не прочитать субтитры, а научиться понимать услышанное самостоятельно.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Для такого сочетания слуха и речи я добавил в HSK AI голосовую практику.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1626,16 +5171,92 @@
       "title": "Проехал свою остановку",
       "description": "Вышел не на той станции. Что будешь делать?",
       "beats": [
-        ["Вышел не на той станции. Что будешь делать?","stuck","ask","close:panda",{"ticket":"rabbit"},"rabbit"],
-        ["Представь студента: он проехал нужную остановку и вышел на следующей станции.","say","listen","close:panda",null,"rabbit"],
-        ["Вместо того чтобы садиться в первый попавшийся поезд, проверяет схему.","point","read","prop:ticket",{"ticket":"rabbit"},"rabbit"],
-        ["Сотруднику говорит: 我坐过站了 — wǒ zuò guò zhàn le, я проехал свою остановку.","say","listen","close:panda",null,"rabbit"],
-        ["Затем спрашивает: 怎么回去？ — zěnme huíqù?","listen","read","pair",null,"rabbit"],
-        ["Как вернуться?","think","wait","close:panda",null,"rabbit"],
-        ["Можно также показать название нужной станции на карте.","say","listen","close:panda",null,"rabbit"],
-        ["Потренируй эти две фразы перед поездкой.","listen","read","pair",null,"rabbit"],
-        ["Правила метро могут различаться в разных городах, поэтому ориентируйся на указатели и инструкции сотрудников.","yes","understand","pair",null,"rabbit"],
-        ["Поэтому я и добавил голосовую практику в HSK AI. Хочется попробовать сказать это ещё до поездки.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Вышел не на той станции. Что будешь делать?",
+          "stuck",
+          "ask",
+          "close:panda",
+          {
+            "ticket": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Представь студента: он проехал нужную остановку и вышел на следующей станции.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Вместо того чтобы садиться в первый попавшийся поезд, проверяет схему.",
+          "point",
+          "read",
+          "prop:ticket",
+          {
+            "ticket": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Сотруднику говорит: 我坐过站了 — wǒ zuò guò zhàn le, я проехал свою остановку.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Затем спрашивает: 怎么回去？ — zěnme huíqù?",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Как вернуться?",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Можно также показать название нужной станции на карте.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Потренируй эти две фразы перед поездкой.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Правила метро могут различаться в разных городах, поэтому ориентируйся на указатели и инструкции сотрудников.",
+          "yes",
+          "understand",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Поэтому я и добавил голосовую практику в HSK AI. Хочется попробовать сказать это ещё до поездки.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1646,15 +5267,84 @@
       "title": "Проверка урока на телефоне",
       "description": "Удобно ли заниматься прямо с телефона?",
       "beats": [
-        ["Удобно ли заниматься прямо с телефона?","freeze","ask","close:rabbit",{"phone":"rabbit"},"rabbit"],
-        ["Удобство можно проверить простой задачей.","listen","say","close:rabbit",null,"rabbit"],
-        ["Например, при проверке урока на телефоне можно выбрать одно доступное короткое упражнение.","point","read","prop:phone",{"phone":"rabbit"},"rabbit"],
-        ["Прочитай вопрос, самостоятельно найди ответ и проверь результат.","show","read","wide",null,"rabbit"],
-        ["К трудному месту вернись позже.","say","listen","close:panda",null,"rabbit"],
-        ["Если приходится долго искать нужную кнопку или увеличивать экран, это повод проверить удобство интерфейса.","read","point","close:panda",null,"rabbit"],
-        ["Хороший мобильный урок — не только красивая картинка: важно быстро найти нужное задание и выполнить его без лишних отвлечений.","listen","read","pair",null,"rabbit"],
-        ["Такой тест полезнее, чем просто смотреть на дизайн.","ask","think","pair",null,"rabbit"],
-        ["Когда я добавлял упражнения в HSK AI, мне было важно, чтобы их можно было пройти с телефона.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Удобно ли заниматься прямо с телефона?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          {
+            "phone": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Удобство можно проверить простой задачей.",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit"
+        ],
+        [
+          "Например, при проверке урока на телефоне можно выбрать одно доступное короткое упражнение.",
+          "point",
+          "read",
+          "prop:phone",
+          {
+            "phone": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Прочитай вопрос, самостоятельно найди ответ и проверь результат.",
+          "show",
+          "read",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "К трудному месту вернись позже.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Если приходится долго искать нужную кнопку или увеличивать экран, это повод проверить удобство интерфейса.",
+          "read",
+          "point",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Хороший мобильный урок — не только красивая картинка: важно быстро найти нужное задание и выполнить его без лишних отвлечений.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Такой тест полезнее, чем просто смотреть на дизайн.",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Когда я добавлял упражнения в HSK AI, мне было важно, чтобы их можно было пройти с телефона.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1665,15 +5355,84 @@
       "title": "Как не потерять урок в ленте",
       "description": "Хотел посмотреть один ролик — и забыл про урок?",
       "beats": [
-        ["Хотел посмотреть один ролик — и забыл про урок?","stuck","ask","close:panda",{"phone":"rabbit"},"rabbit"],
-        ["Начал заниматься, пришло уведомление, открыл ролик.","listen","say","close:rabbit",null,"rabbit"],
-        ["Потом приходится возвращаться к уроку.","point","read","prop:phone",{"phone":"rabbit"},"rabbit"],
-        ["Исследования показывают, что даже уведомления могут мешать выполнению задач, требующих внимания.","show","read","wide",null,"rabbit"],
-        ["Проведи небольшой эксперимент: на пятнадцать минут отключи ненужные уведомления и оставь открытым только приложение для учёбы.","say","listen","close:panda",null,"rabbit"],
-        ["В конце попробуй без подсказки рассказать, что изучил.","read","point","close:panda",null,"rabbit"],
-        ["Для важных звонков можно оставить исключения.","listen","read","pair",null,"rabbit"],
-        ["Не нужно отказываться от телефона — достаточно определить, для чего используешь его во время занятия.","ask","think","pair",null,"rabbit"],
-        ["Вот зачем я добавил в HSK AI упражнения. Закончил одно, проверил себя, отложил телефон.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Хотел посмотреть один ролик — и забыл про урок?",
+          "stuck",
+          "ask",
+          "close:panda",
+          {
+            "phone": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Начал заниматься, пришло уведомление, открыл ролик.",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit"
+        ],
+        [
+          "Потом приходится возвращаться к уроку.",
+          "point",
+          "read",
+          "prop:phone",
+          {
+            "phone": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Исследования показывают, что даже уведомления могут мешать выполнению задач, требующих внимания.",
+          "show",
+          "read",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Проведи небольшой эксперимент: на пятнадцать минут отключи ненужные уведомления и оставь открытым только приложение для учёбы.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "В конце попробуй без подсказки рассказать, что изучил.",
+          "read",
+          "point",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Для важных звонков можно оставить исключения.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Не нужно отказываться от телефона — достаточно определить, для чего используешь его во время занятия.",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Вот зачем я добавил в HSK AI упражнения. Закончил одно, проверил себя, отложил телефон.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1684,14 +5443,76 @@
       "title": "Что узнать до оплаты",
       "description": "Что проверять перед оплатой месячной подписки?",
       "beats": [
-        ["Что проверять перед оплатой месячной подписки?","freeze","ask","close:rabbit",{"bill":"rabbit"},"rabbit"],
-        ["Сначала определи свою задачу: подготовка к HSK, разговоры в Китае или повторение слов.","say","listen","close:panda",null,"rabbit"],
-        ["Затем открой актуальный тариф на своём устройстве.","point","read","prop:bill",{"bill":"rabbit"},"rabbit"],
-        ["Проверь, есть ли нужный курс, какие возможности доступны именно по этому тарифу и сколько ты действительно будешь ими пользоваться.","ask","think","pair",null,"rabbit"],
-        ["Попробуй доступный урок и оцени, помогает ли он выполнить твою задачу.","show","read","wide",null,"rabbit"],
-        ["Цена и условия могут различаться по странам и платформам.","think","wait","close:panda",null,"rabbit"],
-        ["Сравнивай не рекламную цифру, а текущую стоимость и пользу для своей цели.","say","listen","close:panda",null,"rabbit"],
-        ["Именно поэтому я добавил в HSK AI упражнения для самопроверки. Мне важно видеть, чему научился.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Что проверять перед оплатой месячной подписки?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          {
+            "bill": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Сначала определи свою задачу: подготовка к HSK, разговоры в Китае или повторение слов.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Затем открой актуальный тариф на своём устройстве.",
+          "point",
+          "read",
+          "prop:bill",
+          {
+            "bill": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Проверь, есть ли нужный курс, какие возможности доступны именно по этому тарифу и сколько ты действительно будешь ими пользоваться.",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Попробуй доступный урок и оцени, помогает ли он выполнить твою задачу.",
+          "show",
+          "read",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Цена и условия могут различаться по странам и платформам.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Сравнивай не рекламную цифру, а текущую стоимость и пользу для своей цели.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Именно поэтому я добавил в HSK AI упражнения для самопроверки. Мне важно видеть, чему научился.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1702,15 +5523,84 @@
       "title": "Первый день в Китае",
       "description": "Перед поездкой в Китай выучи вот это.",
       "beats": [
-        ["Перед поездкой в Китай выучи вот это.","stuck","ask","close:panda",{"bag":"rabbit"},"rabbit"],
-        ["Не обязательно заканчивать весь учебник до поездки.","say","listen","close:panda",null,"rabbit"],
-        ["Подготовься к трём ситуациям: показать адрес, понять числа и попросить помощи.","point","read","prop:bag",{"bag":"rabbit"},"rabbit"],
-        ["Например, 请帮我一下 — qǐng bāng wǒ yíxià, пожалуйста, помогите мне.","say","listen","close:panda",null,"rabbit"],
-        ["Послушай фразу и несколько раз повтори.","listen","read","pair",null,"rabbit"],
-        ["Сохрани адрес гостиницы или университета китайскими иероглифами в телефоне и на бумаге.","think","wait","close:panda",null,"rabbit"],
-        ["Заранее проверь переводчик, который работает без интернета.","say","listen","close:panda",null,"rabbit"],
-        ["Это не решит всех проблем поездки, но поможет подготовиться к простым задачам первого дня.","listen","read","pair",null,"rabbit"],
-        ["Чтобы проговорить первые фразы дома, я добавил в HSK AI голосовую практику.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Перед поездкой в Китай выучи вот это.",
+          "stuck",
+          "ask",
+          "close:panda",
+          {
+            "bag": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Не обязательно заканчивать весь учебник до поездки.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Подготовься к трём ситуациям: показать адрес, понять числа и попросить помощи.",
+          "point",
+          "read",
+          "prop:bag",
+          {
+            "bag": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Например, 请帮我一下 — qǐng bāng wǒ yíxià, пожалуйста, помогите мне.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Послушай фразу и несколько раз повтори.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Сохрани адрес гостиницы или университета китайскими иероглифами в телефоне и на бумаге.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Заранее проверь переводчик, который работает без интернета.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Это не решит всех проблем поездки, но поможет подготовиться к простым задачам первого дня.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Чтобы проговорить первые фразы дома, я добавил в HSK AI голосовую практику.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1721,15 +5611,84 @@
       "title": "С чего начать китайский",
       "description": "Важно, с чего ты начнёшь учить китайский.",
       "beats": [
-        ["Важно, с чего ты начнёшь учить китайский.","freeze","ask","close:rabbit",{"book":"rabbit"},"rabbit"],
-        ["Если начинаешь с нуля, сначала познакомься со звуками и чтением пиньиня.","say","listen","close:panda",null,"rabbit"],
-        ["Тон может менять смысл: 妈 — mā, мама; 马 — mǎ, лошадь.","point","read","prop:book",{"book":"rabbit"},"rabbit"],
-        ["Затем учи несколько повседневных слов вместе с иероглифами и аудио.","ask","think","pair",null,"rabbit"],
-        ["Например, 我 — wǒ, я; 你 — nǐ, ты.","say","listen","close:panda",null,"rabbit"],
-        ["Начни использовать их в простых фразах.","think","wait","close:panda",null,"rabbit"],
-        ["Не жди, пока всё выучишь идеально, чтобы заговорить.","say","listen","close:panda",null,"rabbit"],
-        ["С самого начала тренируй слух, произношение и узнавание иероглифов вместе.","listen","read","pair",null,"rabbit"],
-        ["Вот почему я добавил голосовую практику в HSK AI. Хотелось произносить слова с самого начала.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Важно, с чего ты начнёшь учить китайский.",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          {
+            "book": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Если начинаешь с нуля, сначала познакомься со звуками и чтением пиньиня.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Тон может менять смысл: 妈 — mā, мама; 马 — mǎ, лошадь.",
+          "point",
+          "read",
+          "prop:book",
+          {
+            "book": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Затем учи несколько повседневных слов вместе с иероглифами и аудио.",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Например, 我 — wǒ, я; 你 — nǐ, ты.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Начни использовать их в простых фразах.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Не жди, пока всё выучишь идеально, чтобы заговорить.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "С самого начала тренируй слух, произношение и узнавание иероглифов вместе.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Вот почему я добавил голосовую практику в HSK AI. Хотелось произносить слова с самого начала.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1740,15 +5699,84 @@
       "title": "Пять тем за вечер",
       "description": "Больше учиться — не всегда значит учиться лучше.",
       "beats": [
-        ["Больше учиться — не всегда значит учиться лучше.","stuck","ask","close:panda",{"one":"rabbit"},"rabbit"],
-        ["Сегодня можно открыть пять новых тем и решить, что ты всё выучил.","say","listen","close:panda",null,"rabbit"],
-        ["Но сколько вспомнишь самостоятельно завтра?","point","read","prop:one",{"one":"rabbit"},"rabbit"],
-        ["Попробуй устроить занятие иначе: выбери одну новую тему, пойми основную идею и разбери два примера.","ask","think","pair",null,"rabbit"],
-        ["Затем сделай короткое смешанное упражнение с вчерашним материалом.","show","read","wide",null,"rabbit"],
-        ["Если справляешься, переходи к следующей теме.","think","wait","close:panda",null,"rabbit"],
-        ["Если трудно — вернись к ней позже.","say","listen","close:panda",null,"rabbit"],
-        ["Считай не только пройденные темы, а то, насколько хорошо понимаешь и применяешь изученное.","listen","read","pair",null,"rabbit"],
-        ["Для этого я и добавил в HSK AI работу над ошибками. Сразу видно, к чему вернуться.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Больше учиться — не всегда значит учиться лучше.",
+          "stuck",
+          "ask",
+          "close:panda",
+          {
+            "one": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Сегодня можно открыть пять новых тем и решить, что ты всё выучил.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Но сколько вспомнишь самостоятельно завтра?",
+          "point",
+          "read",
+          "prop:one",
+          {
+            "one": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Попробуй устроить занятие иначе: выбери одну новую тему, пойми основную идею и разбери два примера.",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Затем сделай короткое смешанное упражнение с вчерашним материалом.",
+          "show",
+          "read",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Если справляешься, переходи к следующей теме.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Если трудно — вернись к ней позже.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Считай не только пройденные темы, а то, насколько хорошо понимаешь и применяешь изученное.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Для этого я и добавил в HSK AI работу над ошибками. Сразу видно, к чему вернуться.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1759,15 +5787,84 @@
       "title": "Как читать меню",
       "description": "Устал переводить всё меню каждый раз?",
       "beats": [
-        ["Устал переводить всё меню каждый раз?","freeze","ask","close:rabbit",{"menu":"rabbit"},"rabbit"],
-        ["Представь: вместо перевода каждого блюда ищешь знакомые слова.","say","listen","close:panda",null,"rabbit"],
-        ["牛肉 — niúròu, говядина; 鸡肉 — jīròu, курица; 米饭 — mǐfàn, варёный рис.","point","read","prop:menu",{"menu":"rabbit"},"rabbit"],
-        ["Например, 牛肉面 — niúròu miàn, лапша с говядиной.","say","listen","close:panda",null,"rabbit"],
-        ["Попробуй найти эти знакомые части в меню.","show","read","wide",null,"rabbit"],
-        ["Но название блюда не раскрывает всех ингредиентов.","think","wait","close:panda",null,"rabbit"],
-        ["При аллергии или пищевых ограничениях обязательно уточняй состав.","say","listen","close:panda",null,"rabbit"],
-        ["Так можно постепенно начать читать меню, не пытаясь сразу перевести каждую строку.","listen","read","pair",null,"rabbit"],
-        ["Чтобы проверять незнакомое слово прямо во время чтения, я добавил в HSK AI словарь.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Устал переводить всё меню каждый раз?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          {
+            "menu": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Представь: вместо перевода каждого блюда ищешь знакомые слова.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "牛肉 — niúròu, говядина; 鸡肉 — jīròu, курица; 米饭 — mǐfàn, варёный рис.",
+          "point",
+          "read",
+          "prop:menu",
+          {
+            "menu": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Например, 牛肉面 — niúròu miàn, лапша с говядиной.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Попробуй найти эти знакомые части в меню.",
+          "show",
+          "read",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Но название блюда не раскрывает всех ингредиентов.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "При аллергии или пищевых ограничениях обязательно уточняй состав.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Так можно постепенно начать читать меню, не пытаясь сразу перевести каждую строку.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Чтобы проверять незнакомое слово прямо во время чтения, я добавил в HSK AI словарь.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ],
       "location": "cafe"
     },
@@ -1779,15 +5876,84 @@
       "title": "Почему урок оказался трудным",
       "description": "Почему некоторые уроки кажутся такими трудными?",
       "beats": [
-        ["Почему некоторые уроки кажутся такими трудными?","stuck","ask","close:panda",{"book":"rabbit"},"rabbit"],
-        ["Если урок сложный, выясни причину.","say","listen","close:panda",null,"rabbit"],
-        ["Например, читаешь текст, но почти в каждой фразе встречается новое слово.","point","read","prop:book",{"book":"rabbit"},"rabbit"],
-        ["Или слова знакомы, а составить предложение трудно.","ask","think","pair",null,"rabbit"],
-        ["При подборе сложности важно учитывать не только уровень HSK, но и конкретные задания.","show","read","wide",null,"rabbit"],
-        ["Попробуй выполнить одно упражнение без подсказок.","think","wait","close:panda",null,"rabbit"],
-        ["Если совсем не понимаешь материал, возьми более простой; если легко, попробуй чуть сложнее.","say","listen","close:panda",null,"rabbit"],
-        ["Для оценки уровней уроков это полезный принцип: задание должно быть понятным, но требовать некоторого усилия.","listen","read","pair",null,"rabbit"],
-        ["Поэтому я и добавил в HSK AI работу над ошибками. Так проще найти трудное место.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Почему некоторые уроки кажутся такими трудными?",
+          "stuck",
+          "ask",
+          "close:panda",
+          {
+            "book": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Если урок сложный, выясни причину.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Например, читаешь текст, но почти в каждой фразе встречается новое слово.",
+          "point",
+          "read",
+          "prop:book",
+          {
+            "book": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Или слова знакомы, а составить предложение трудно.",
+          "ask",
+          "think",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "При подборе сложности важно учитывать не только уровень HSK, но и конкретные задания.",
+          "show",
+          "read",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Попробуй выполнить одно упражнение без подсказок.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Если совсем не понимаешь материал, возьми более простой; если легко, попробуй чуть сложнее.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Для оценки уровней уроков это полезный принцип: задание должно быть понятным, но требовать некоторого усилия.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Поэтому я и добавил в HSK AI работу над ошибками. Так проще найти трудное место.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1798,15 +5964,84 @@
       "title": "Что в китайском даётся труднее всего",
       "description": "Китайский правда настолько сложный?",
       "beats": [
-        ["Китайский правда настолько сложный?","freeze","ask","close:rabbit",{"ear":"rabbit"},"rabbit"],
-        ["Тоны и иероглифы для многих могут стать новой трудностью.","say","listen","close:panda",null,"rabbit"],
-        ["Но сложны не все стороны языка.","point","read","prop:ear",{"ear":"rabbit"},"rabbit"],
-        ["Например, 我今天去 — wǒ jīntiān qù, я иду сегодня.","say","listen","close:panda",null,"rabbit"],
-        ["我明天去 — wǒ míngtiān qù, я пойду завтра.","listen","read","pair",null,"rabbit"],
-        ["Время изменилось, а 去 — qù, идти, осталось в той же форме.","say","listen","close:panda",null,"rabbit"],
-        ["Конечно, в китайском есть собственные правила грамматики.","listen","read","pair",null,"rabbit"],
-        ["Вместо спора о самом трудном или лёгком языке выясни, какой конкретный навык сложнее именно тебе, и тренируй его.","yes","understand","pair",null,"rabbit"],
-        ["Вот зачем я добавил голосовую практику в HSK AI. Сложный звук можно произнести ещё раз.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Китайский правда настолько сложный?",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          {
+            "ear": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Тоны и иероглифы для многих могут стать новой трудностью.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Но сложны не все стороны языка.",
+          "point",
+          "read",
+          "prop:ear",
+          {
+            "ear": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Например, 我今天去 — wǒ jīntiān qù, я иду сегодня.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "我明天去 — wǒ míngtiān qù, я пойду завтра.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Время изменилось, а 去 — qù, идти, осталось в той же форме.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Конечно, в китайском есть собственные правила грамматики.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Вместо спора о самом трудном или лёгком языке выясни, какой конкретный навык сложнее именно тебе, и тренируй его.",
+          "yes",
+          "understand",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Вот зачем я добавил голосовую практику в HSK AI. Сложный звук можно произнести ещё раз.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1817,15 +6052,84 @@
       "title": "Своё предложение вместо правила",
       "description": "Правило знаешь, а использовать не можешь.",
       "beats": [
-        ["Правило знаешь, а использовать не можешь.","stuck","ask","close:panda",{"pen":"rabbit"},"rabbit"],
-        ["Например, 想 — xiǎng, хотеть что-то сделать.","say","listen","close:panda",null,"rabbit"],
-        ["Правило выучил, но как сказать, что хочешь чаю?","point","read","prop:pen",{"pen":"rabbit"},"rabbit"],
-        ["我想喝茶 — wǒ xiǎng hē chá, я хочу выпить чаю.","say","listen","close:panda",null,"rabbit"],
-        ["Теперь замени только действие: 我想睡觉 — wǒ xiǎng shuìjiào, я хочу спать.","listen","read","pair",null,"rabbit"],
-        ["Затем закрой учебник и составь ещё одну фразу о себе.","think","wait","close:panda",null,"rabbit"],
-        ["Объяснить правило и применить его в нужный момент — разные задачи.","say","listen","close:panda",null,"rabbit"],
-        ["После каждого нового правила попробуй придумать свой пример из жизни.","listen","read","pair",null,"rabbit"],
-        ["Чтобы вслух попробовать собственный пример, я и добавил в HSK AI голосовую практику.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Правило знаешь, а использовать не можешь.",
+          "stuck",
+          "ask",
+          "close:panda",
+          {
+            "pen": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Например, 想 — xiǎng, хотеть что-то сделать.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Правило выучил, но как сказать, что хочешь чаю?",
+          "point",
+          "read",
+          "prop:pen",
+          {
+            "pen": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "我想喝茶 — wǒ xiǎng hē chá, я хочу выпить чаю.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Теперь замени только действие: 我想睡觉 — wǒ xiǎng shuìjiào, я хочу спать.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Затем закрой учебник и составь ещё одну фразу о себе.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Объяснить правило и применить его в нужный момент — разные задачи.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "После каждого нового правила попробуй придумать свой пример из жизни.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Чтобы вслух попробовать собственный пример, я и добавил в HSK AI голосовую практику.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1836,14 +6140,76 @@
       "title": "Учёба в кармане",
       "description": "В кармане может быть целый учебный центр.",
       "beats": [
-        ["В кармане может быть целый учебный центр.","freeze","ask","close:rabbit",{"phone":"rabbit"},"rabbit"],
-        ["Чтобы начать учить китайский, ноутбук необязателен.","listen","say","close:rabbit",null,"rabbit"],
-        ["На телефоне можно выполнять три задачи: слушать короткое аудио, повторять слова и иероглифы, затем проверять себя.","point","read","prop:phone",{"phone":"rabbit"},"rabbit"],
-        ["Например, в автобусе, если ты пассажир, послушай запись, а дома в тихом месте повтори фразы.","say","listen","close:panda",null,"rabbit"],
-        ["Для длинного текста или работы с несколькими источниками ноутбук может быть удобнее.","listen","read","pair",null,"rabbit"],
-        ["Выбирай устройство под задачу, а не наоборот.","read","point","close:panda",null,"rabbit"],
-        ["Во многих случаях для начала достаточно телефона, который уже есть у тебя.","listen","read","pair",null,"rabbit"],
-        ["Именно так я и выбирал, что добавить в HSK AI. Словарь и упражнения нужны мне под рукой.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "В кармане может быть целый учебный центр.",
+          "freeze",
+          "ask",
+          "close:rabbit",
+          {
+            "phone": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Чтобы начать учить китайский, ноутбук необязателен.",
+          "listen",
+          "say",
+          "close:rabbit",
+          null,
+          "rabbit"
+        ],
+        [
+          "На телефоне можно выполнять три задачи: слушать короткое аудио, повторять слова и иероглифы, затем проверять себя.",
+          "point",
+          "read",
+          "prop:phone",
+          {
+            "phone": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Например, в автобусе, если ты пассажир, послушай запись, а дома в тихом месте повтори фразы.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Для длинного текста или работы с несколькими источниками ноутбук может быть удобнее.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Выбирай устройство под задачу, а не наоборот.",
+          "read",
+          "point",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Во многих случаях для начала достаточно телефона, который уже есть у тебя.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Именно так я и выбирал, что добавить в HSK AI. Словарь и упражнения нужны мне под рукой.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ]
     },
     {
@@ -1854,15 +6220,84 @@
       "title": "Когда водитель не понял",
       "description": "Что делать, если водитель тебя не понимает?",
       "beats": [
-        ["Что делать, если водитель тебя не понимает?","stuck","ask","close:panda",{"ticket":"rabbit"},"rabbit"],
-        ["Представь студента: он сел в такси, но не смог правильно произнести адрес.","say","listen","close:panda",null,"rabbit"],
-        ["Вместо того чтобы снова и снова повторять название, показывает водителю адрес на китайском в телефоне.","point","read","prop:ticket",{"ticket":"rabbit"},"rabbit"],
-        ["Можно сказать: 师傅，去这个地方 — shīfu, qù zhège dìfang, отвезите, пожалуйста, в это место.","say","listen","close:panda",null,"rabbit"],
-        ["Затем можно вместе сверить точку на карте.","show","read","wide",null,"rabbit"],
-        ["Если недопонимание остаётся, воспользуйся переводчиком или попроси помощи.","think","wait","close:panda",null,"rabbit"],
-        ["До поездки сохрани адрес и потренируй одну фразу.","say","listen","close:panda",null,"rabbit"],
-        ["Главное — передать точное место назначения, а не идеально произнести его название.","listen","read","pair",null,"rabbit"],
-        ["Поэтому я добавил в HSK AI голосовую практику. До поездки есть время произнести фразу по-разному.","show","read","wide",{"app":"table:left"},"rabbit"]
+        [
+          "Что делать, если водитель тебя не понимает?",
+          "stuck",
+          "ask",
+          "close:panda",
+          {
+            "ticket": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Представь студента: он сел в такси, но не смог правильно произнести адрес.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Вместо того чтобы снова и снова повторять название, показывает водителю адрес на китайском в телефоне.",
+          "point",
+          "read",
+          "prop:ticket",
+          {
+            "ticket": "rabbit"
+          },
+          "rabbit"
+        ],
+        [
+          "Можно сказать: 师傅，去这个地方 — shīfu, qù zhège dìfang, отвезите, пожалуйста, в это место.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Затем можно вместе сверить точку на карте.",
+          "show",
+          "read",
+          "wide",
+          null,
+          "rabbit"
+        ],
+        [
+          "Если недопонимание остаётся, воспользуйся переводчиком или попроси помощи.",
+          "think",
+          "wait",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "До поездки сохрани адрес и потренируй одну фразу.",
+          "say",
+          "listen",
+          "close:panda",
+          null,
+          "rabbit"
+        ],
+        [
+          "Главное — передать точное место назначения, а не идеально произнести его название.",
+          "listen",
+          "read",
+          "pair",
+          null,
+          "rabbit"
+        ],
+        [
+          "Поэтому я добавил в HSK AI голосовую практику. До поездки есть время произнести фразу по-разному.",
+          "show",
+          "read",
+          "wide",
+          {
+            "app": "table:left"
+          },
+          "rabbit"
+        ]
       ],
       "location": "taxi"
     }

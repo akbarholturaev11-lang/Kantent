@@ -1,10 +1,26 @@
 // The serial's people and the lesson's mascots are different creative scopes.
-// This module is browser/Worker safe; appearance stays in one source file.
+// This module is browser/Worker safe; appearance and locked season voices stay
+// in one canonical source file.
 import registry from "../../content/studio/serial-characters.json" with { type: "json" };
 export const SERIAL_CAST = registry.characters;
 export const SERIAL_ALIASES = registry.legacyRoleAliases;
+export const SERIAL_VOICE_POLICY = registry.voicePolicy;
 export const isSerialHuman = (id) => SERIAL_CAST.some((c) => c.id === id);
 export const humanStyle = (id) => SERIAL_CAST.find((c) => c.id === id);
+export function serialVoiceFor(id) {
+  const person = humanStyle(id);
+  const voice = person?.voice;
+  if (
+    !voice ||
+    voice.status !== "approved" ||
+    voice.lockedForSeason !== true ||
+    !voice.voiceName ||
+    voice.ttsModel !== "fish-audio/s3-pro:free"
+  ) {
+    throw new Error("missing locked approved serial voice for " + id);
+  }
+  return voice;
+}
 export const independentSerial = (story) =>
   story?.direction === "professional" &&
   /^expert-serial-\d{3}$/.test(story.id ?? "") &&

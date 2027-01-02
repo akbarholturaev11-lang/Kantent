@@ -352,4 +352,8 @@ test("RU city spelling keeps the observed token interval and does not admit anot
  assert.equal(aligned[2].startMs,300);
  assert.equal(aligned[2].endMs,500);
  assert.equal(alignSpokenTokens(source,heard.slice(0,-1),match).aligned,undefined);
+ assert.equal(match("девяносто","90"),true);
+ assert.equal(match("двенадцать","12"),true);
+ assert.equal(match("одну","1"),true);
+ assert.equal(match("девяносто","80"),false);
 });

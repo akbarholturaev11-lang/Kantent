@@ -48,7 +48,7 @@ test("two slots per day resolve to 14 private Studio decisions, one master per p
     assert.ok(
       job.story.cast.every((id) =>
         (serial
-          ? ["akbar", "farid", "xiaoyu", "seller"]
+          ? ["akbar", "farid", "xiaoyu", "noziya", "seller"]
           : ["panda", "crane", "rabbit", "monkey"]
         ).includes(id),
       ),
@@ -253,4 +253,44 @@ test("program calendar only proposes a verified technical master from the same o
       /master not ready/,
     );
   }
+});
+
+test("every serial character keeps one unique season-locked free voice across all 28 episodes", async () => {
+  const { SERIAL_CAST, serialVoiceFor } = await import("./serial-cast.mjs");
+  const voiceNames = SERIAL_CAST.map((c) => serialVoiceFor(c.id).voiceName);
+  assert.equal(SERIAL_CAST.length, 5);
+  assert.equal(
+    new Set(voiceNames).size,
+    SERIAL_CAST.length,
+    "no two serial characters may share one voice",
+  );
+  for (const c of SERIAL_CAST) {
+    const v = serialVoiceFor(c.id);
+    assert.equal(v.status, "approved");
+    assert.equal(v.lockedForSeason, true);
+    assert.equal(v.ttsModel, "fish-audio/s3-pro:free");
+  }
+  const program = read("content/studio/professional-program.json");
+  assert.equal(program.episodes.length, 28);
+  const seenSpeakers = new Set();
+  for (const ep of program.episodes) {
+    const { story, episode } = professionalBrief(ep.id);
+    const spoken = episode.scenes.map((s) => s.narration).join(" ");
+    assert.ok(Array.isArray(story.speechTurns) && story.speechTurns.length >= 1);
+    assert.equal(story.speechTurns.map((t) => t.text).join(" "), spoken);
+    for (const turn of story.speechTurns) {
+      assert.equal(turn.voiceName, serialVoiceFor(turn.speaker).voiceName);
+      seenSpeakers.add(turn.speaker);
+    }
+  }
+  assert.deepEqual(
+    [...seenSpeakers].sort(),
+    ["akbar", "farid", "noziya", "seller", "xiaoyu"],
+  );
+  // Episode 1 must switch cleanly between Farid, Akbar, and Xiaoyu (7 merged turns)
+  const ep1 = professionalBrief("expert-serial-001").story;
+  assert.deepEqual(
+    ep1.speechTurns.map((t) => t.speaker),
+    ["farid", "akbar", "xiaoyu", "akbar", "xiaoyu", "akbar", "farid"],
+  );
 });

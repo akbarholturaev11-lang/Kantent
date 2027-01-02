@@ -50,14 +50,18 @@ if (!packet) {
   let audio = await io(voiceId + "/voice");
   if (!audio) {
     check(!chapter, "missing saved chapter");
-    audio = await reserveSpeech(profile, narration, (proof) =>
-      save(voiceId + "/claim", {
-        at: now.toISOString(),
-        profile: profile.profileId,
-        proof,
-        maximumAdditionalCostMicros: 0,
-        run: process.env.GITHUB_RUN_ID,
-      }),
+    audio = await reserveSpeech(
+      profile,
+      narration,
+      (proof) =>
+        save(voiceId + "/claim", {
+          at: now.toISOString(),
+          profile: profile.profileId,
+          proof,
+          maximumAdditionalCostMicros: 0,
+          run: process.env.GITHUB_RUN_ID,
+        }),
+      { turns: story.speechTurns ?? null },
     );
     await io(voiceId + "/voice", audio);
     console.log("Saved new approved-profile voice");

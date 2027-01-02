@@ -1,9 +1,19 @@
 {
-  "version": 1,
+  "version": 2,
   "profile": "professional-serial",
   "scope": "Independent Professional fiction serials. These are original illustrative adults, not portraits of the owner or people in the reference videos.",
-  "ownerDirection": "2027-01-02: the independent serial has its own story characters; HSK AI lesson mascots do not belong in this serial.",
+  "ownerDirection": "2027-01-02: the independent serial has its own story characters; HSK AI lesson mascots do not belong in this serial. Each speaking character receives one unique approved voice locked for the entire season.",
   "facePolicy": "content/visual-system.json#humanFacePrivacy",
+  "voicePolicy": {
+    "mode": "one-locked-voice-per-character",
+    "lockedForSeason": true,
+    "provider": "openrouter-fish-audio",
+    "ttsModel": "fish-audio/s3-pro:free",
+    "transport": "openrouter",
+    "locale": "ru-RU",
+    "ownerApprovedAt": "2027-01-02",
+    "rule": "Each serial character's voice is selected once by the owner to match their role and personality, then locked across all episodes of the season with zero voice reuse across distinct characters."
+  },
   "legacyRoleAliases": {
     "panda": "akbar",
     "rabbit": "farid",
@@ -21,7 +31,18 @@
       "jacket": "#354e5a",
       "shirt": "#dfd6bd",
       "trousers": "#3c4247",
-      "shoes": "#34302c"
+      "shoes": "#34302c",
+      "voice": {
+        "status": "approved",
+        "lockedForSeason": true,
+        "voiceName": "48ec28a45588422b977a86460c11977f",
+        "title": "Энергичный Рассказчик",
+        "provider": "openrouter-fish-audio",
+        "ttsModel": "fish-audio/s3-pro:free",
+        "reference": "fish-audio/s3-pro:free#48ec28a45588422b977a86460c11977f (03-energetic-narrator)",
+        "approvedAt": "2026-12-07T08:19:23.301Z",
+        "ownerDecision": "Akbar uchun amaldagi tasdiqlangan ovoz (Энергичный Рассказчик) saqlandi (2027-01-02)"
+      }
     },
     {
       "id": "farid",
@@ -33,7 +54,18 @@
       "jacket": "#b4ac94",
       "shirt": "#66786f",
       "trousers": "#4c5260",
-      "shoes": "#534738"
+      "shoes": "#534738",
+      "voice": {
+        "status": "approved",
+        "lockedForSeason": true,
+        "voiceName": "868377a7b08f4c0d9acf8c9f059571aa",
+        "title": "Молодой Аналитик",
+        "provider": "openrouter-fish-audio",
+        "ttsModel": "fish-audio/s3-pro:free",
+        "reference": "fish-audio/s3-pro:free#868377a7b08f4c0d9acf8c9f059571aa (F1-farid-young-analyst)",
+        "approvedAt": "2027-01-02",
+        "ownerDecision": "F1 · Молодой Аналитик (bosiq, tiniq yosh erkak — serial oxirigacha qulflandi)"
+      }
     },
     {
       "id": "xiaoyu",
@@ -45,12 +77,46 @@
       "jacket": "#6b8470",
       "shirt": "#eee1c8",
       "trousers": "#4c5252",
-      "shoes": "#4b3b30"
+      "shoes": "#4b3b30",
+      "voice": {
+        "status": "approved",
+        "lockedForSeason": true,
+        "voiceName": "a7b8d6d0a7b84fe093822d5d2877b002",
+        "title": "Девушка разговорный",
+        "provider": "openrouter-fish-audio",
+        "ttsModel": "fish-audio/s3-pro:free",
+        "reference": "fish-audio/s3-pro:free#a7b8d6d0a7b84fe093822d5d2877b002 (X2-xiaoyu-conversational)",
+        "approvedAt": "2027-01-02",
+        "ownerDecision": "X2 · Девушка разговорный (eng tabiiy, hayotiy kursdosh ohangi — serial oxirigacha qulflandi)"
+      }
+    },
+    {
+      "id": "noziya",
+      "kind": "human",
+      "role": "Нозия — участница и автор текста",
+      "skin": "#cfa583",
+      "hair": "#2d231e",
+      "hairStyle": "long",
+      "jacket": "#7b5c69",
+      "shirt": "#f0e5cf",
+      "trousers": "#47444b",
+      "shoes": "#463730",
+      "voice": {
+        "status": "approved",
+        "lockedForSeason": true,
+        "voiceName": "345193fc9ae942888141767d2bc9c4c9",
+        "title": "Женский Голос (уверенный)",
+        "provider": "openrouter-fish-audio",
+        "ttsModel": "fish-audio/s3-pro:free",
+        "reference": "fish-audio/s3-pro:free#345193fc9ae942888141767d2bc9c4c9 (N2-noziya-confident-author)",
+        "approvedAt": "2027-01-02",
+        "ownerDecision": "N2 · Уверенный женский голос (dadil, ishonchli muallif — serial oxirigacha qulflandi)"
+      }
     },
     {
       "id": "seller",
       "kind": "human",
-      "role": "Продавец книжной лавки",
+      "role": "Продавец книжной лавки и эпизодический гость",
       "skin": "#c29c79",
       "hair": "#4a4138",
       "hairStyle": "cropped",
@@ -58,7 +124,18 @@
       "shirt": "#dfceb0",
       "trousers": "#5e5c52",
       "shoes": "#473d34",
-      "apron": true
+      "apron": true,
+      "voice": {
+        "status": "approved",
+        "lockedForSeason": true,
+        "voiceName": "563736b1eb904cb29572f5eb5d9c46d2",
+        "title": "Анатолий",
+        "provider": "openrouter-fish-audio",
+        "ttsModel": "fish-audio/s3-pro:free",
+        "reference": "fish-audio/s3-pro:free#563736b1eb904cb29572f5eb5d9c46d2 (S1-seller-mature-calm)",
+        "approvedAt": "2027-01-02",
+        "ownerDecision": "S1 · Анатолий (yetuk, vazmin sotuvchi/mehmon — serial oxirigacha qulflandi)"
+      }
     }
   ]
 }

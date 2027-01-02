@@ -6,7 +6,10 @@ export const issueKey = (lane, week, language = "ru") => [
   lane,
   week,
 ];
-export const speechKey = (job, profile) => [job.narration, profile];
+export const speechKey = (job, profile) =>
+  job?.story?.speechTurns?.length
+    ? [job.narration, profile, job.story.speechTurns]
+    : [job.narration, profile];
 export const packetKey = (job, voiceId) => [
   job.story,
   voiceId,

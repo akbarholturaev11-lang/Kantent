@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import test from "node:test";
 import {
   issue,
@@ -364,6 +365,73 @@ test("Tajik uses selected voices and no backup when quota is unavailable", async
   });
   assert.equal(regionFallbackCalls, 1);
   assert.deepEqual(regionOut, fakeWav);
+
+  // Multi-speaker RU serial: verifies $0 free route once, claims once, routes each turn
+  // to its character's locked voiceName, stitches cleanly via real FFmpeg, and fails closed
+  // on narration mismatch before claiming.
+  const ruExpert = voiceFor("professional", "ru");
+  const toneWav = (hz) =>
+    execFileSync(
+      "ffmpeg",
+      [
+        "-v", "error", "-f", "lavfi", "-i",
+        `sine=frequency=${hz}:sample_rate=24000:duration=0.35`,
+        "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", "-f", "wav", "pipe:1",
+      ],
+      { maxBuffer: 2 * 1024 ** 2 },
+    );
+  const turns = [
+    { speaker: "farid", voiceName: "868377a7b08f4c0d9acf8c9f059571aa", text: "Я попросил одну." },
+    { speaker: "akbar", voiceName: "48ec28a45588422b977a86460c11977f", text: "Одну. Я же слышал." },
+    { speaker: "xiaoyu", voiceName: "a7b8d6d0a7b84fe093822d5d2877b002", text: "А одну чего?" },
+  ];
+  const multiNarration = turns.map((t) => t.text).join(" ");
+  const freeProof = {
+    expiresMs: Date.now() + 60_000,
+    providerReadbackSha256: "f".repeat(64),
+    routes: [
+      { locale: "ru-RU", model: "fish-audio/s3-pro:free", maximumAdditionalCostMicros: 0 },
+    ],
+  };
+  let badClaims = 0;
+  await assert.rejects(
+    reserveSpeech(ruExpert, "Другой текст.", async () => { badClaims++; }, {
+      env: { OPENROUTER_API_KEY: "or-free-test" },
+      turns,
+      readFreeRoute: async () => freeProof,
+      synthesize: async () => toneWav(440),
+    }),
+    /speech turns narration mismatch/,
+  );
+  assert.equal(badClaims, 0);
+
+  let multiClaims = 0;
+  const calledVoices = [];
+  const stitched = await reserveSpeech(
+    ruExpert,
+    multiNarration,
+    async (proofHash) => {
+      multiClaims++;
+      assert.equal(proofHash, freeProof.providerReadbackSha256);
+    },
+    {
+      env: { OPENROUTER_API_KEY: "or-free-test" },
+      turns,
+      readFreeRoute: async () => freeProof,
+      synthesize: async (args) => {
+        calledVoices.push([args.voice, args.text]);
+        return toneWav(260 + calledVoices.length * 120);
+      },
+    },
+  );
+  assert.equal(multiClaims, 1);
+  assert.deepEqual(
+    calledVoices.map(([v]) => v),
+    turns.map((t) => t.voiceName),
+  );
+  assert.equal(stitched.toString("ascii", 0, 4), "RIFF");
+  assert.equal(stitched.toString("ascii", 8, 12), "WAVE");
+  assert.ok(stitched.length > 48_000, "stitched 3-turn WAV with pauses must exceed 1s PCM");
 });
 
 import {

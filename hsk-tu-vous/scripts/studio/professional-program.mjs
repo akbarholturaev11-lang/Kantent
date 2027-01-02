@@ -2,7 +2,7 @@
 // calendar, a booked post or a paid Expert source when revising a script.
 import { weekOf } from "./cloud/keys.mjs";
 import { read, hash, check, norm } from "./base.mjs";
-import { SERIAL_CAST, SERIAL_ALIASES } from "./serial-cast.mjs";
+import { SERIAL_CAST, SERIAL_ALIASES, serialVoiceFor } from "./serial-cast.mjs";
 import { rendererRevision } from "./renderer-revision.mjs";
 
 const program = () => read("content/studio/professional-program.json");
@@ -173,6 +173,25 @@ export function professionalBrief(id) {
     story.characterRevision = hash(SERIAL_CAST);
     story.rendererRevision = rendererRevision();
     story.cast = cast.map(person);
+    // Lock each spoken beat to its character's one-time season voice and merge
+    // consecutive same-speaker beats into natural continuous speech turns.
+    const speechTurns = [];
+    for (const beat of beats) {
+      const speaker = beat[6] ? person(beat[6]) : "akbar";
+      const voice = serialVoiceFor(speaker);
+      const text = beat[0];
+      const prev = speechTurns.at(-1);
+      if (prev && prev.speaker === speaker && prev.voiceName === voice.voiceName) {
+        prev.text += " " + text;
+      } else {
+        speechTurns.push({ speaker, voiceName: voice.voiceName, text });
+      }
+    }
+    check(
+      speechTurns.map((t) => t.text).join(" ") === spoken,
+      "speech turns must exactly cover episode narration",
+    );
+    story.speechTurns = speechTurns;
     story.shots = story.shots.map((s) => ({
       ...s,
       angle: s.angle

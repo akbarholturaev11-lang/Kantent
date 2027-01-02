@@ -6,6 +6,15 @@ This is the **one persistent task/handoff context file**. Update this file as pa
 
 ## Active experience — read first
 
+### EXP-058 — Season-locked per-character voices for the independent RU serial (2027-01-02)
+
+- Symptom: Owner reviewed the 54.2s human-cast `expert-serial-001` master and rejected single-voice delivery across all speakers; distinct characters must be recognizable by voice, chosen once per character and locked across the entire season.
+- Cause: `professional-program.mjs` and `local-voice.mjs` synthesized the entire serial narration as one single-voice call using Akbar's narrator ID, leaving Farid, Xiaoyu, Noziya, and episodic buyers indistinguishable, and `RU_DIGIT_WORDS` in `spoken-token-match.mjs` stopped at `30`/`1000` (missing `11..19`, `40..90`, `100`, and `одну`).
+- Remedy: Conducted a `$0` 13-sample `fish-audio/s3-pro:free` casting audit (all 13 normalized to `-16 LUFS` and listened to); owner locked 5 distinct non-celebrity voices for the full 28-episode season in `content/studio/serial-characters.json` (`akbar`: `48ec28a4...`, `farid`: `868377a7...`, `xiaoyu`: `a7b8d6d0...`, `noziya` added: `345193fc...`, `seller`: `563736b1...`). Annotated 79 dialogue beats across all 28 episodes in `professional-program.json` (28/28 narration hashes unchanged), emitted merged `story.speechTurns` in `professional-program.mjs`, included `speechTurns` in `keys.mjs#speechKey` (keeping non-serial keys identical and visual-only edits reusing saved multi-speaker audio), implemented FFmpeg `-16 LUFS` outer-silence-trimmed `stitchSpeechTurns` + multi-speaker `reserveSpeech` in `local-voice.mjs`, wired `factory.mjs`, and added Russian cardinal digit matches (`11..19`, `40..90`, `100`, `одну`) in `spoken-token-match.mjs`.
+- Evidence: Live local `$0` 7-turn Episode 1 dry-run (`farid` → `akbar` → `xiaoyu` → `akbar` → `xiaoyu` → `akbar` → `farid`, `57.25s`) listened to end-to-end with crisp character contrast and balanced loudness; local Whisper aligned `171/171` words cleanly and `direct()` verified all `32/32` shots (`1718` frames, `900..3567 ms`). Unit/Workerd/lint/consistency/OpenSpec suites green.
+- Prevention: Never voice multi-character serial dialogue with one narrator voice; lock each character's voice once in `serial-characters.json` with uniqueness enforced by tests, and keep `speechTurns` inside `speechKey` so legacy single-voice takes never collide with multi-speaker takes.
+- Status: Ready for main push + GitHub Linux Factory render of multi-voice `expert-serial-001`; owner visual/audio acceptance and `3.4d` remain open.
+
 ### EXP-057 — Correct standing legs and code-only serial render invalidation (2027-01-02)
 
 - Symptom: Decoded frames from the first full human-cast master showed inward-crossed knees even at rest. A renderer-only correction could otherwise select the same immutable Factory packet.
