@@ -707,16 +707,19 @@ function aim(stage, shot) {
     x = mark + (mark < 540 ? 34 : -34) * (Object.keys(stage.marks).length > 1);
     y = crown - (top - FRAME.cy) / z;
     if (isSerialHuman(id)) {
-      // A human reaction is a head-and-torso shot. Reusing the mascot's
-      // crown-to-table fit made every serial angle another full-body wide.
-      z = 2.65;
-      y = crown + (FRAME.cy - 480) / z;
+      // A human reaction is a head-and-torso shot with clean breathing room
+      // above the hair and below the top brand badge.
+      z = 2.45;
+      y = crown + (FRAME.cy - 495) / z;
     }
   } else if (kind === "hand") {
     const actor = actorAt(stage, id, Math.min(shot.to - 1, shot.at + 20));
-    z = isSerialHuman(id) ? 2.65 : 1.85;
+    z = isSerialHuman(id) ? 2.45 : 1.85;
     x = actor.near[0];
-    y = actor.near[1] + (isSerialHuman(id) ? 12 : -45);
+    const crown = actor.y - 174 * actor.s;
+    y = isSerialHuman(id)
+      ? Math.min(actor.near[1] + 12, crown + (FRAME.cy - 495) / z)
+      : actor.near[1] - 45;
   } else if (kind === "prop") {
     const p = propAt(stage, id, Math.min(shot.to - 1, shot.at + 20));
     if (p) {
@@ -727,8 +730,8 @@ function aim(stage, shot) {
       x = p.x;
       y = p.y - 112;
       if (Object.keys(stage.marks).every(isSerialHuman)) {
-        z = stage.props[id]?.kind === "bag" ? 2.8 : 3.4;
-        y = p.y + 12;
+        z = stage.props[id]?.kind === "bag" ? 2.5 : 3.25;
+        y = stage.props[id]?.kind === "bag" ? p.y - 45 : p.y + 8;
       }
     }
   } else if (kind === "pair") {

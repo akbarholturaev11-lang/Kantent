@@ -71,16 +71,30 @@ function Shelf({
 function Window({ morning }: { morning: boolean }) {
   return (
     <g transform="translate(-105 282)">
-      <rect width="446" height="618" rx="160" fill="#5c6968" />
+      <defs>
+        <linearGradient id="win-sky" x1="0" y1="0" x2="0.2" y2="1">
+          <stop offset="0" stopColor={morning ? "#8fbcb8" : "#2f4e60"} />
+          <stop offset="0.65" stopColor={morning ? "#cde0d2" : "#4b6d80"} />
+          <stop offset="1" stopColor={morning ? "#f3e3be" : "#708088"} />
+        </linearGradient>
+      </defs>
+      <rect width="446" height="618" rx="160" fill="#4f5c5b" />
       <rect
         x="17"
         y="17"
         width="412"
         height="584"
         rx="147"
-        fill={morning ? "#a5c8c5" : "#547c8c"}
+        fill="url(#win-sky)"
       />
-      <circle cx="326" cy="140" r="56" fill={morning ? "#fff0bf" : "#f4dfb4"} />
+      <circle
+        cx="326"
+        cy="140"
+        r="78"
+        fill={morning ? "#fff4cf" : "#f4dfb4"}
+        opacity=".24"
+      />
+      <circle cx="326" cy="140" r="52" fill={morning ? "#fff4cf" : "#f4dfb4"} />
       <path
         d="M18 326L93 268L171 322L244 258L337 313L429 264V601H18Z"
         fill={morning ? "#809e99" : "#486877"}
@@ -197,19 +211,28 @@ export function BookRoom({ place, f }: { place: string; f: number }) {
     <>
       <defs>
         <linearGradient id="film-wall" x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor={practice ? "#596b6e" : "#d6c9ad"} />
-          <stop offset="1" stopColor={practice ? "#263d47" : "#a7b5a7"} />
+          <stop stopColor={practice ? "#4d6168" : "#dfd3b7"} />
+          <stop offset="0.55" stopColor={practice ? "#334b56" : "#c5c3ac"} />
+          <stop offset="1" stopColor={practice ? "#1f323d" : "#98a99e"} />
         </linearGradient>
         <linearGradient id="film-floor" x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor="#a99d82" />
-          <stop offset="1" stopColor="#d1b795" />
+          <stop stopColor="#9d9076" />
+          <stop offset="0.35" stopColor="#b5a385" />
+          <stop offset="1" stopColor="#cdb28e" />
         </linearGradient>
         <linearGradient id="film-wood" x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor="#bd9668" />
-          <stop offset="1" stopColor="#7d6248" />
+          <stop stopColor="#c79e6e" />
+          <stop offset="0.6" stopColor="#a77f54" />
+          <stop offset="1" stopColor="#775c43" />
+        </linearGradient>
+        <linearGradient id="film-sunbeam" x1="0" y1="0" x2="0.85" y2="1">
+          <stop offset="0" stopColor="#fff3cc" stopOpacity=".24" />
+          <stop offset="0.65" stopColor="#ffeec2" stopOpacity=".09" />
+          <stop offset="1" stopColor="#ffeec2" stopOpacity="0" />
         </linearGradient>
         <radialGradient id="film-light">
-          <stop stopColor="#ffedc6" stopOpacity=".65" />
+          <stop stopColor="#ffedc6" stopOpacity=".72" />
+          <stop offset="0.55" stopColor="#ffedc6" stopOpacity=".24" />
           <stop offset="1" stopColor="#ffedc6" stopOpacity="0" />
         </radialGradient>
       </defs>
@@ -317,9 +340,8 @@ export function BookRoom({ place, f }: { place: string; f: number }) {
       </g>
       {morning && (
         <path
-          d="M-80 480L310 624L1100 1580L-450 1520Z"
-          fill="#fff0bc"
-          opacity=".09"
+          d="M-80 420L325 585L1140 1620L-450 1540Z"
+          fill="url(#film-sunbeam)"
         />
       )}
       {[0, 1, 2, 3, 4, 5].map((i) => (
@@ -358,12 +380,19 @@ export function BookTable({ top = 1242 }: { top?: number }) {
         strokeWidth="5"
         strokeLinejoin="round"
       />
-      <path d="M110 1270L999 1242V1263L110 1291Z" fill="#92734f" />
+      <path d="M110 1270L999 1242V1263L110 1291Z" fill="#8b6c4a" />
+      <path d="M110 1291L999 1263V1276L110 1304Z" fill="#3a2f24" opacity=".24" />
+      <path
+        d="M84 1218L951 1193"
+        stroke="#f7e3be"
+        strokeWidth="3.5"
+        opacity=".45"
+      />
       <path
         d="M112 1240L963 1215M251 1225L269 1266M702 1200L729 1253"
         stroke="#ead0a2"
         strokeWidth="2"
-        opacity=".3"
+        opacity=".34"
       />
     </g>
   );
