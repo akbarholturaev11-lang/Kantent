@@ -8,6 +8,12 @@ const dateAt = value => new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai
 const addDays = (date,n) => new Date(Date.parse(date+"T00:00:00Z")+n*86400000).toISOString().slice(0,10);
 export function professionalCoverage({config,records,start,now=Date.now()}) {
   if(!/^\d{4}-\d{2}-\d{2}$/.test(start??"")||!validTime(start+"T00:00:00Z")||addDays(start,0)!==start)throw Error("Professional coverage requires a valid Shanghai start date");
+  // A restored primary-only workspace need not contain an independent Expert
+  // route. Report its absence explicitly; do not crash the whole weekly plan
+  // or invent a preferred time/account for it.
+  if(!config)return {start,end:addDays(start,6),required:0,covered:0,gaps:[],rows:[],
+    status:"not-configured",reason:"canonical-route-required",publicationAuthorized:false,
+    evidence:"No independent Professional route is present in this workspace"};
   const rows=[];
   for(let i=0;i<7;i++)for(const slot of slotsFor(config,addDays(start,i)))for(const [platform,accountId] of Object.entries(targets)) {
     const date=addDays(start,i),scheduledFor=date+"T"+slot.time+":00+08:00",time=Date.parse(scheduledFor),spec=config?.platforms?.[platform];

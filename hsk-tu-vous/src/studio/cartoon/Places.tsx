@@ -369,9 +369,17 @@ export function Backdrop({ place, f, shot }: View & { place: string }) {
     </g>
   );
 }
-export function Front({ place, f }: { place: string; f: number }) {
+export function Front({
+  place,
+  f,
+  tableY,
+}: {
+  place: string;
+  f: number;
+  tableY?: number;
+}) {
   if (["exhibition", "library", "bookshop", "practice"].includes(place))
-    return <BookTable />;
+    return <BookTable top={tableY} />;
   if (place === "cafe" || place === "desk")
     return (
       <g transform="translate(84 558)">

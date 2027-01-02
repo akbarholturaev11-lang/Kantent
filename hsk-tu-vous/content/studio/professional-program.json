@@ -4,11 +4,9 @@
     "status": "rejected",
     "reviewedOn": "2027-01-01",
     "source": "owner-feedback",
-    "reason": "Owner rejected the SVG desk-stage sample. Film-like scene staging, natural character motion and object contact remain unaccepted.",
+    "reason": "Owner rejected the mascot serial and missing event coverage. Independent Professional fiction uses its own human story characters. Full acting and scene coverage remain under review.",
     "automaticProduction": false,
-    "repairEpisodeIds": [
-      "expert-serial-001"
-    ],
+    "repairEpisodeIds": ["expert-serial-001"],
     "repairScope": "Owner requested the complete first serial through the canonical production path. Only private preparation of that episode is enabled; the rejected weekly batch and publication remain held."
   },
   "disclosure": "Художественный сериал по мотивам жизни в Китае. Сцены и диалоги вымышлены. HSK AI и HSK AI SHOP — мои проекты.",
@@ -172,12 +170,7 @@
       "description": "Один палец, две тетради. До выставки семь дней, а наш первый покупатель уже ушёл.",
       "staging": {
         "location": "exhibition",
-        "cast": [
-          "panda",
-          "rabbit",
-          "crane",
-          "monkey"
-        ],
+        "cast": ["akbar", "farid", "xiaoyu", "seller"],
         "props": {
           "one": {
             "kind": "notebook",
@@ -193,7 +186,7 @@
           },
           "chair": {
             "kind": "chair",
-            "scale": 1.3
+            "scale": 2.55
           },
           "bag": {
             "kind": "bag",
@@ -216,6 +209,11 @@
             "kind": "phone",
             "back": true,
             "scale": 0.8
+          },
+          "pen": {
+            "kind": "pencil",
+            "scale": 0.55,
+            "grip": [39, -87]
           }
         },
         "shots": [
@@ -225,22 +223,19 @@
             "occurrence": 1,
             "angle": "pair",
             "does": {
-              "panda": "give",
-              "rabbit": "ask"
+              "akbar": "give",
+              "farid": "ask"
             },
             "props": {
               "one": "table:left",
-              "two": "panda"
+              "two": "akbar"
             },
             "scene": {
               "location": "exhibition",
-              "cast": [
-                "panda",
-                "rabbit"
-              ],
+              "cast": ["akbar", "farid"],
               "marks": {
-                "panda": 326,
-                "rabbit": 754
+                "akbar": 430,
+                "farid": 754
               },
               "spots": {
                 "left": 448,
@@ -248,10 +243,10 @@
                 "right": 800
               }
             },
-            "voice": "rabbit",
+            "voice": "farid",
             "contact": {
               "two": {
-                "actor": "panda",
+                "actor": "akbar",
                 "hand": "near"
               }
             }
@@ -260,13 +255,13 @@
             "idea": "story",
             "cue": "Он поднял один",
             "occurrence": 1,
-            "angle": "close:rabbit",
+            "angle": "hand:farid",
             "does": {
-              "panda": "listen",
-              "rabbit": "one"
+              "akbar": "listen",
+              "farid": "one"
             },
             "props": {
-              "two": "panda"
+              "two": "akbar"
             }
           },
           {
@@ -275,15 +270,15 @@
             "occurrence": 1,
             "angle": "pair",
             "does": {
-              "panda": "serve",
-              "rabbit": "one"
+              "akbar": "serve",
+              "farid": "one"
             },
             "props": {
               "two": "table:mid"
             },
             "contact": {
               "two": {
-                "actor": "panda",
+                "actor": "akbar",
                 "hand": "near"
               }
             }
@@ -294,13 +289,13 @@
             "occurrence": 1,
             "angle": "prop:two",
             "does": {
-              "panda": "reach",
-              "rabbit": "wait"
+              "akbar": "reach",
+              "farid": "wait"
             },
             "props": {},
             "contact": {
               "two": {
-                "actor": "panda",
+                "actor": "akbar",
                 "hand": "near"
               }
             }
@@ -309,10 +304,10 @@
             "idea": "story",
             "cue": "Парень убрал руку.",
             "occurrence": 1,
-            "angle": "close:rabbit",
+            "angle": "hand:farid",
             "does": {
-              "panda": "listen",
-              "rabbit": "no"
+              "akbar": "listen",
+              "farid": "withdraw"
             },
             "props": {}
           },
@@ -322,15 +317,15 @@
             "occurrence": 1,
             "angle": "pair",
             "does": {
-              "panda": "take",
-              "rabbit": "no"
+              "akbar": "take",
+              "farid": "withdraw"
             },
             "props": {
-              "two": "panda"
+              "two": "akbar"
             },
             "contact": {
               "two": {
-                "actor": "panda",
+                "actor": "akbar",
                 "hand": "near"
               }
             }
@@ -341,11 +336,11 @@
             "occurrence": 1,
             "angle": "wide",
             "does": {
-              "panda": "freeze",
-              "rabbit": "leave"
+              "akbar": "freeze",
+              "farid": "leave"
             },
             "props": {
-              "two": "panda"
+              "two": "akbar"
             }
           },
           {
@@ -354,24 +349,21 @@
             "occurrence": 1,
             "angle": "wide",
             "does": {
-              "panda": "wait",
-              "crane": "listen"
+              "akbar": "wait",
+              "xiaoyu": "listen"
             },
             "props": {
               "one": "table:left",
               "two": "table:mid",
               "pen": "table:right",
-              "chair": "crane"
+              "chair": "floor:xiaoyu"
             },
             "scene": {
               "location": "exhibition",
-              "cast": [
-                "panda",
-                "crane"
-              ],
+              "cast": ["akbar", "xiaoyu"],
               "marks": {
-                "panda": 326,
-                "crane": 746
+                "akbar": 430,
+                "xiaoyu": 746
               },
               "spots": {
                 "left": 448,
@@ -386,48 +378,48 @@
             "occurrence": 1,
             "angle": "pair",
             "does": {
-              "panda": "listen",
-              "crane": "sit"
+              "akbar": "listen",
+              "xiaoyu": "sit"
             },
             "props": {
-              "chair": "table:right"
+              "chair": "floor:xiaoyu"
             }
           },
           {
             "idea": "story",
             "cue": "Акбар, что он",
             "occurrence": 1,
-            "angle": "close:crane",
+            "angle": "close:xiaoyu",
             "does": {
-              "panda": "think",
-              "crane": "ask"
+              "akbar": "think",
+              "xiaoyu": "ask"
             },
             "props": {},
-            "voice": "crane"
+            "voice": "xiaoyu"
           },
           {
             "idea": "story",
             "cue": "Одну. Я же",
             "occurrence": 1,
-            "angle": "close:panda",
+            "angle": "close:akbar",
             "does": {
-              "panda": "say",
-              "crane": "listen"
+              "akbar": "say",
+              "xiaoyu": "listen"
             },
             "props": {},
-            "voice": "panda"
+            "voice": "akbar"
           },
           {
             "idea": "story",
             "cue": "А одну чего?",
             "occurrence": 1,
-            "angle": "close:crane",
+            "angle": "close:xiaoyu",
             "does": {
-              "panda": "stuck",
-              "crane": "ask"
+              "akbar": "stuck",
+              "xiaoyu": "ask"
             },
             "props": {},
-            "voice": "crane"
+            "voice": "xiaoyu"
           },
           {
             "idea": "story",
@@ -435,15 +427,32 @@
             "occurrence": 1,
             "angle": "prop:pen",
             "does": {
-              "panda": "reach",
-              "crane": "listen"
+              "akbar": "reach",
+              "xiaoyu": "listen"
             },
             "props": {
-              "pen": "panda"
+              "pen": "akbar"
             },
             "contact": {
               "pen": {
-                "actor": "panda",
+                "actor": "akbar",
+                "hand": "near"
+              }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "И вспомнил свой",
+            "occurrence": 1,
+            "angle": "close:akbar",
+            "does": {
+              "akbar": "think",
+              "xiaoyu": "listen"
+            },
+            "props": {},
+            "contact": {
+              "pen": {
+                "actor": "akbar",
                 "hand": "near"
               }
             }
@@ -454,18 +463,16 @@
             "occurrence": 1,
             "angle": "wide",
             "does": {
-              "panda": "read"
+              "akbar": "read"
             },
             "props": {
               "book": "table:mid"
             },
             "scene": {
               "location": "library",
-              "cast": [
-                "panda"
-              ],
+              "cast": ["akbar"],
               "marks": {
-                "panda": 480
+                "akbar": 480
               },
               "spots": {
                 "left": 448,
@@ -480,21 +487,18 @@
             "occurrence": 1,
             "angle": "pair",
             "does": {
-              "panda": "stuck",
-              "monkey": "listen"
+              "akbar": "stuck",
+              "seller": "listen"
             },
             "props": {
               "bag": "offscreen:right"
             },
             "scene": {
               "location": "bookshop",
-              "cast": [
-                "panda",
-                "monkey"
-              ],
+              "cast": ["akbar", "seller"],
               "marks": {
-                "panda": 330,
-                "monkey": 760
+                "akbar": 430,
+                "seller": 760
               },
               "spots": {
                 "left": 448,
@@ -505,12 +509,23 @@
           },
           {
             "idea": "story",
+            "cue": "Продавец ждал",
+            "occurrence": 1,
+            "angle": "close:seller",
+            "does": {
+              "akbar": "stuck",
+              "seller": "wait"
+            },
+            "props": {}
+          },
+          {
+            "idea": "story",
             "cue": "За мной кто-то",
             "occurrence": 1,
             "angle": "prop:bag",
             "does": {
-              "panda": "freeze",
-              "monkey": "listen"
+              "akbar": "freeze",
+              "seller": "listen"
             },
             "props": {
               "bag": "table:right"
@@ -522,8 +537,8 @@
             "occurrence": 1,
             "angle": "wide",
             "does": {
-              "panda": "leave",
-              "monkey": "wait"
+              "akbar": "leave",
+              "seller": "wait"
             },
             "props": {
               "bag": "table:right"
@@ -535,18 +550,16 @@
             "occurrence": 1,
             "angle": "pair",
             "does": {
-              "panda": "think"
+              "akbar": "think"
             },
             "props": {
-              "phone": "panda"
+              "phone": "akbar"
             },
             "scene": {
               "location": "practice",
-              "cast": [
-                "panda"
-              ],
+              "cast": ["akbar"],
               "marks": {
-                "panda": 520
+                "akbar": 520
               },
               "spots": {
                 "left": 448,
@@ -556,7 +569,7 @@
             },
             "contact": {
               "phone": {
-                "actor": "panda",
+                "actor": "akbar",
                 "hand": "near"
               }
             }
@@ -565,16 +578,16 @@
             "idea": "story",
             "cue": "Мне самому не",
             "occurrence": 1,
-            "angle": "close:panda",
+            "angle": "close:akbar",
             "does": {
-              "panda": "stuck"
+              "akbar": "stuck"
             },
             "props": {
-              "phone": "panda"
+              "phone": "akbar"
             },
             "contact": {
               "phone": {
-                "actor": "panda",
+                "actor": "akbar",
                 "hand": "near"
               }
             }
@@ -583,16 +596,16 @@
             "idea": "story",
             "cue": "И начать фразу",
             "occurrence": 1,
-            "angle": "close:panda",
+            "angle": "close:akbar",
             "does": {
-              "panda": "say"
+              "akbar": "say"
             },
             "props": {
-              "phone": "panda"
+              "phone": "akbar"
             },
             "contact": {
               "phone": {
-                "actor": "panda",
+                "actor": "akbar",
                 "hand": "near"
               }
             }
@@ -603,24 +616,21 @@
             "occurrence": 1,
             "angle": "wide",
             "does": {
-              "panda": "shut",
-              "crane": "listen"
+              "akbar": "shut",
+              "xiaoyu": "listen"
             },
             "props": {
               "one": "table:left",
               "two": "table:mid",
-              "pen": "panda",
-              "chair": "table:right"
+              "pen": "akbar",
+              "chair": "floor:xiaoyu"
             },
             "scene": {
               "location": "exhibition",
-              "cast": [
-                "panda",
-                "crane"
-              ],
+              "cast": ["akbar", "xiaoyu"],
               "marks": {
-                "panda": 326,
-                "crane": 746
+                "akbar": 430,
+                "xiaoyu": 746
               },
               "spots": {
                 "left": 448,
@@ -630,7 +640,7 @@
             },
             "contact": {
               "pen": {
-                "actor": "panda",
+                "actor": "akbar",
                 "hand": "near"
               }
             }
@@ -641,12 +651,12 @@
             "occurrence": 1,
             "angle": "prop:goal",
             "does": {
-              "panda": "point",
-              "crane": "read"
+              "akbar": "point",
+              "xiaoyu": "read"
             },
             "props": {
               "goal": "table:mid",
-              "pen": "panda"
+              "pen": "akbar"
             }
           },
           {
@@ -655,8 +665,8 @@
             "occurrence": 1,
             "angle": "prop:check",
             "does": {
-              "panda": "write",
-              "crane": "wait"
+              "akbar": "write",
+              "xiaoyu": "wait"
             },
             "props": {
               "goal": "none",
@@ -665,7 +675,7 @@
             },
             "contact": {
               "pen": {
-                "actor": "panda",
+                "actor": "akbar",
                 "hand": "near"
               }
             }
@@ -676,16 +686,16 @@
             "occurrence": 1,
             "angle": "pair",
             "does": {
-              "panda": "show",
-              "crane": "listen"
+              "akbar": "show",
+              "xiaoyu": "listen"
             },
             "props": {
-              "check": "panda",
+              "check": "akbar",
               "pen": "table:right"
             },
             "contact": {
               "check": {
-                "actor": "panda",
+                "actor": "akbar",
                 "hand": "near"
               }
             }
@@ -694,13 +704,13 @@
             "idea": "story",
             "cue": "Хоть все трое",
             "occurrence": 1,
-            "angle": "close:crane",
+            "angle": "close:xiaoyu",
             "does": {
-              "panda": "listen",
-              "crane": "shrug"
+              "akbar": "listen",
+              "xiaoyu": "shrug"
             },
             "props": {
-              "check": "panda"
+              "check": "akbar"
             }
           },
           {
@@ -709,16 +719,16 @@
             "occurrence": 1,
             "angle": "pair",
             "does": {
-              "panda": "give",
-              "crane": "take"
+              "akbar": "give",
+              "xiaoyu": "take"
             },
             "props": {
               "check": "table:mid",
-              "pen": "crane"
+              "pen": "xiaoyu"
             },
             "contact": {
               "check": {
-                "actor": "panda",
+                "actor": "akbar",
                 "hand": "near"
               }
             }
@@ -729,35 +739,45 @@
             "occurrence": 1,
             "angle": "wide",
             "does": {
-              "panda": "wait",
-              "rabbit": "enter"
+              "akbar": "wait",
+              "farid": "enter"
             },
             "props": {
               "one": "table:left",
               "two": "table:mid",
               "check": "table:right",
-              "chair": "rabbit"
+              "chair": "floor:right"
             },
             "scene": {
               "location": "exhibition",
-              "cast": [
-                "panda",
-                "rabbit"
-              ],
+              "cast": ["akbar", "farid"],
               "marks": {
-                "panda": 326,
-                "rabbit": 754
+                "akbar": 430,
+                "farid": 754
               },
               "spots": {
                 "left": 448,
                 "mid": 642,
-                "right": 800
+                "right": 930
               }
+            }
+          },
+          {
+            "idea": "story",
+            "cue": "Подвинул стул",
+            "occurrence": 1,
+            "angle": "pair",
+            "does": {
+              "akbar": "wait",
+              "farid": "move-chair"
+            },
+            "props": {
+              "chair": "floor:farid"
             },
             "contact": {
               "chair": {
-                "actor": "rabbit",
-                "hand": "near"
+                "actor": "farid",
+                "hand": "far"
               }
             }
           },
@@ -767,11 +787,11 @@
             "occurrence": 1,
             "angle": "pair",
             "does": {
-              "panda": "freeze",
-              "rabbit": "turnback"
+              "akbar": "freeze",
+              "farid": "turnback"
             },
             "props": {
-              "chair": "table:right"
+              "chair": "floor:farid"
             }
           },
           {
@@ -780,11 +800,11 @@
             "occurrence": 1,
             "angle": "pair",
             "does": {
-              "panda": "think",
-              "rabbit": "turnback"
+              "akbar": "think",
+              "farid": "turnback"
             },
             "props": {},
-            "voice": "rabbit"
+            "voice": "farid"
           }
         ]
       },
@@ -1847,10 +1867,5 @@
       "location": "taxi"
     }
   ],
-  "roles": {
-    "panda": "Акбар",
-    "crane": "Сяоюй",
-    "rabbit": "Фарид",
-    "monkey": "Посетитель"
-  }
+  "characterSet": "content/studio/serial-characters.json"
 }

@@ -3,6 +3,7 @@ import { groupTimedCaptions } from "../caption-utils.mjs";
 import { voiceEnvelope } from "../live-event-render.mjs";
 import { check, clipOverlaps, hash, norm, publicFile, read } from "./base.mjs";
 import { stageOf } from "./performance.mjs";
+import { castForStory, independentSerial } from "./serial-cast.mjs";
 import { stageSounds, trainSounds } from "./sound.mjs";
 import { calmAngles, checkStory, readShot } from "./storyboard.mjs";
 
@@ -66,7 +67,10 @@ export function direct(story, take, { camera = {} } = {}) {
   const levels = take.audioSrc
     ? voiceEnvelope(publicFile(take.audioSrc), frames)
     : new Array(frames).fill(0);
-  const castList = read("content/characters/hsk-ai-characters.json").characters;
+  const castList = castForStory(
+    story,
+    read("content/characters/hsk-ai-characters.json").characters,
+  );
   if (set === "stage") checkStory(story);
   check(
     ["stage", "train"].includes(set) &&
@@ -120,7 +124,7 @@ export function direct(story, take, { camera = {} } = {}) {
   const onCue = (row) =>
     Math.round((locate(take.words, row.cue, row.occurrence) * fps) / 1000);
   const rows =
-    set === "stage"
+    set === "stage" && !independentSerial(story)
       ? calmAngles(
           shots,
           shots.map((row, i) => (i ? onCue(row) : 0)),

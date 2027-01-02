@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "profile": "professional-serial",
+  "scope": "Independent Professional fiction serials. These are original illustrative adults, not portraits of the owner or people in the reference videos.",
+  "ownerDirection": "2027-01-02: the independent serial has its own story characters; HSK AI lesson mascots do not belong in this serial.",
+  "facePolicy": "content/visual-system.json#humanFacePrivacy",
+  "legacyRoleAliases": {
+    "panda": "akbar",
+    "rabbit": "farid",
+    "crane": "xiaoyu",
+    "monkey": "seller"
+  },
+  "characters": [
+    {
+      "id": "akbar",
+      "kind": "human",
+      "role": "Акбар — рассказчик и создатель своих проектов",
+      "skin": "#bc8f70",
+      "hair": "#2d2927",
+      "hairStyle": "short",
+      "jacket": "#354e5a",
+      "shirt": "#dfd6bd",
+      "trousers": "#3c4247",
+      "shoes": "#34302c"
+    },
+    {
+      "id": "farid",
+      "kind": "human",
+      "role": "Фарид — студент и покупатель",
+      "skin": "#c3987c",
+      "hair": "#4d3a2f",
+      "hairStyle": "side-part",
+      "jacket": "#b4ac94",
+      "shirt": "#66786f",
+      "trousers": "#4c5260",
+      "shoes": "#534738"
+    },
+    {
+      "id": "xiaoyu",
+      "kind": "human",
+      "role": "Сяоюй — однокурсница",
+      "skin": "#d0aa87",
+      "hair": "#292b29",
+      "hairStyle": "long",
+      "jacket": "#6b8470",
+      "shirt": "#eee1c8",
+      "trousers": "#4c5252",
+      "shoes": "#4b3b30"
+    },
+    {
+      "id": "seller",
+      "kind": "human",
+      "role": "Продавец книжной лавки",
+      "skin": "#c29c79",
+      "hair": "#4a4138",
+      "hairStyle": "cropped",
+      "jacket": "#a18765",
+      "shirt": "#dfceb0",
+      "trousers": "#5e5c52",
+      "shoes": "#473d34",
+      "apron": true
+    }
+  ]
+}

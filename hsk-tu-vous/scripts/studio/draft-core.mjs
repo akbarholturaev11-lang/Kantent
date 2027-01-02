@@ -1,4 +1,9 @@
 import { LOCATIONS, VERBS } from "./performance.mjs";
+import {
+  independentSerial,
+  SERIAL_CAST,
+  SERIAL_ALIASES,
+} from "./serial-cast.mjs";
 const HANZI = /[㐀-鿿]/u;
 const plain = (t) =>
   t
@@ -63,18 +68,46 @@ export function planDraft({
   inspectStory,
 }) {
   const open = [];
+  const serial = independentSerial({
+    id,
+    direction,
+    presentation: "professional-serial",
+  });
+  const lead = serial ? "akbar" : "panda";
+  // Role vocabulary helps the author find candidates; it never chooses the
+  // lesson mascot artwork for an independent serial.
+  const castLexicon = serial
+    ? Object.fromEntries(
+        SERIAL_CAST.map((c) => {
+          const alias = Object.keys(SERIAL_ALIASES).find(
+            (k) => SERIAL_ALIASES[k] === c.id,
+          );
+          return [
+            c.id,
+            Object.fromEntries(
+              ["ru", "tg", "uz"].map((lang) => [
+                lang,
+                [
+                  c.id,
+                  c.role.split(" ")[0],
+                  ...(lexicon.cast[alias]?.[lang] ?? []),
+                ],
+              ]),
+            ),
+          ];
+        }),
+      )
+    : lexicon.cast;
   const places = matches(words, lexicon.places, language);
   const location = places[0] ?? null;
   if (!location) open.push("choose where the story happens");
-  const named = matches(words, lexicon.cast, language).filter(
-    (c) => c !== "panda",
-  );
-  const cast = ["panda", ...named.slice(0, 2)];
-  if (cast.length === 1) open.push("name the partner who reacts to Panda");
+  const named = matches(words, castLexicon, language).filter((c) => c !== lead);
+  const cast = [lead, ...named.slice(0, 2)];
+  if (cast.length === 1) open.push("name the partner who reacts to " + lead);
   const kinds = matches(words, lexicon.props, language).slice(0, 5);
   const props = Object.fromEntries(kinds.map((k) => [k, { kind: k }]));
   const seen = {};
-  let next = "panda";
+  let next = lead;
   const shown = new Set();
   const shots = clauses(words, {
     minFrames: policy.minEventFrames,
@@ -113,7 +146,7 @@ export function planDraft({
       // Whoever is named first in the clause does what it says, and the last
       // one named speaks next.
       const names = group
-        .flatMap((w) => matches([w], lexicon.cast, language))
+        .flatMap((w) => matches([w], castLexicon, language))
         .filter((c) => cast.includes(c));
       const subject = names[0] ?? next;
       next = names.at(-1) ?? next;
@@ -174,6 +207,7 @@ export function planDraft({
   );
   const story = {
     direction,
+    ...(serial ? { presentation: "professional-serial" } : {}),
     language,
     id,
     canonicalSource,

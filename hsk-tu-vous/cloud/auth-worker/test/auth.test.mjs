@@ -126,6 +126,16 @@ const er=await Promise.all([post(mf,'/owner/enroll/finish',enrollBody,'Bearer '+
  const {direction,language,cast,location,props,ideas,shots}=result.story;
  const check=await client.callTool({name:'studio.check',arguments:{direction,language,cast,location,props,ideas,shots}});
  assert.equal(JSON.parse(check.content[0].text).status,'author-required');
+ const serialDraft={id:'expert-serial-001',direction:'professional',language:'ru',narration:'Акбар входит в магазин. Фарид ждёт.',words:[
+  ['Акбар',0,400],['входит',400,800],['в',800,900],['магазин.',900,1300],['Фарид',1500,1900],['ждёт.',1900,2400]
+ ].map(([text,startMs,endMs])=>({text,startMs,endMs}))};
+ const serialPlan=JSON.parse((await client.callTool({name:'studio.draft',arguments:serialDraft})).content[0].text);
+ assert.deepEqual(serialPlan.story.cast,['akbar','farid']);
+ const serialStory={id:serialDraft.id,presentation:'professional-serial',direction:'professional',language:'ru',location:'exhibition',cast:['akbar','farid'],props:{},ideas:{test:{cause:'A buyer is uncertain',action:'He asks his partner',effect:'The partner stops to listen'}},shots:[{cue:'Акбар',angle:'hand:farid',idea:'test',does:{akbar:'listen',farid:'one'}}]};
+ const serialCheck=JSON.parse((await client.callTool({name:'studio.check',arguments:serialStory})).content[0].text);
+ assert.equal(serialCheck.status,'structure-valid');
+ const wrongScope=JSON.parse((await client.callTool({name:'studio.check',arguments:{...serialStory,direction:'hsk-ai'}})).content[0].text);
+ assert.equal(wrongScope.status,'author-required');
  assert.equal((await client.callTool({name:'studio.draft',arguments:{...draft,narration:'other'}})).isError,true);
  await artifactStore.put('studio/review/'+studioPin+'.json','{}');
  assert.equal((await client.callTool({name:'studio.review',arguments:{}})).isError,true);

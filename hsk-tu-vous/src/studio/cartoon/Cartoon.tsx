@@ -13,6 +13,8 @@ import type { PropSpec, Scene, Shot } from "../Stage";
 import { Page } from "./Page";
 import { Backdrop, Front } from "./Places";
 import { PropArt } from "./Props";
+import { HumanCast } from "./HumanCast";
+import { isSerialHuman } from "../../../scripts/studio/serial-cast.mjs";
 
 // A single object in front is large, a pair shares the width.
 const frontScale = (spec: PropSpec, pair: boolean) =>
@@ -88,35 +90,38 @@ const artFor = (
   layer: "body" | "arms",
   f: number,
   cinematic = false,
-) => (
-  <Cast
-    id={a.id as Kind}
-    f={f}
-    x={a.x}
-    y={a.y}
-    s={a.s}
-    // The crane is drawn in profile, everybody else faces the lens.
-    face={a.id === "crane" && a.side < 0 ? -1 : 1}
-    walk={a.walk}
-    distance={a.distance}
-    tilt={a.tilt * (a.id === "crane" && a.side < 0 ? -1 : 1)}
-    nod={a.nod * (a.id === "crane" && a.side < 0 ? -1 : 1)}
-    look={a.look * (a.id === "crane" && a.side < 0 ? -0.6 : 1)}
-    up={a.up}
-    crouch={a.crouch}
-    eyesClosed={a.eyes}
-    expression={a.expr}
-    voice={a.voice}
-    cinematic={cinematic}
-    seated={a.seated}
-    back={a.back}
-    gesture={a.gesture}
-    gestureLeft={a.side < 0 && a.id !== "crane"}
-    left={a.side > 0 || a.id === "crane" ? a.far : a.near}
-    right={a.side > 0 || a.id === "crane" ? a.near : a.far}
-    layer={layer}
-  />
-);
+) =>
+  isSerialHuman(a.id) ? (
+    <HumanCast actor={a} f={f} layer={layer === "body" ? "body" : "hands"} />
+  ) : (
+    <Cast
+      id={a.id as Kind}
+      f={f}
+      x={a.x}
+      y={a.y}
+      s={a.s}
+      // The crane is drawn in profile, everybody else faces the lens.
+      face={a.id === "crane" && a.side < 0 ? -1 : 1}
+      walk={a.walk}
+      distance={a.distance}
+      tilt={a.tilt * (a.id === "crane" && a.side < 0 ? -1 : 1)}
+      nod={a.nod * (a.id === "crane" && a.side < 0 ? -1 : 1)}
+      look={a.look * (a.id === "crane" && a.side < 0 ? -0.6 : 1)}
+      up={a.up}
+      crouch={a.crouch}
+      eyesClosed={a.eyes}
+      expression={a.expr}
+      voice={a.voice}
+      cinematic={cinematic}
+      seated={a.seated}
+      back={a.back}
+      gesture={a.gesture}
+      gestureLeft={a.side < 0 && a.id !== "crane"}
+      left={a.side > 0 || a.id === "crane" ? a.far : a.near}
+      right={a.side > 0 || a.id === "crane" ? a.near : a.far}
+      layer={layer}
+    />
+  );
 
 export function Cartoon({
   shot,
@@ -154,6 +159,19 @@ export function Cartoon({
   const items = Object.entries(props)
     .map(([id, spec]) => ({ id, spec, at: propAt(stage, id, f) }))
     .filter((p) => p.at && p.at.opacity > 0);
+  const supporting = (a: Actor) => {
+    const hands = new Set<"near" | "far">();
+    for (const contact of Object.values(shot.contact ?? {}))
+      if (contact.actor === a.id) hands.add(contact.hand ?? "near");
+    for (const p of items.filter(
+      (p) => p.at!.held && p.at!.spot.split(/[.:]/)[0] === a.id,
+    )) {
+      const part = p.at!.spot.split(/[.:]/)[1];
+      hands.add(part === "far" ? "far" : "near");
+      if (part === "both") hands.add("far");
+    }
+    return [...hands];
+  };
   const draw = (p: (typeof items)[number]) => (
     <g
       key={p.id}
@@ -185,14 +203,32 @@ export function Cartoon({
             <Backdrop place={stage.location} f={f} shot={shot} />
             {items.filter((p) => p.spec.kind === "chair").map(draw)}
             {actors.map((a) => (
-              <g key={a.id}>{artFor(a, "body", f, stage.cinematic)}</g>
+              <g key={a.id}>
+                {artFor(a, "body", f, stage.cinematic)}
+                {isSerialHuman(a.id) && (
+                  <>
+                    <HumanCast actor={a} f={f} layer="limbs" />
+                    <HumanCast actor={a} f={f} layer="hands" />
+                  </>
+                )}
+              </g>
             ))}
-            <Front place={stage.location} f={f} />
+            <Front place={stage.location} f={f} tableY={stage.tableY} />
             {items
               .filter((p) => !p.at!.held && !p.at!.front && flat(p.spec))
               .map(draw)}
             {actors.map((a) => (
               <g key={a.id}>
+                {isSerialHuman(a.id) &&
+                  supporting(a).map((part) => (
+                    <HumanCast
+                      key={part}
+                      actor={a}
+                      f={f}
+                      layer="limbs"
+                      part={part}
+                    />
+                  ))}
                 {items
                   .filter(
                     (p) =>
@@ -201,7 +237,17 @@ export function Cartoon({
                       p.spec.kind !== "chair",
                   )
                   .map(draw)}
-                {artFor(a, "arms", f, stage.cinematic)}
+                {isSerialHuman(a.id)
+                  ? supporting(a).map((part) => (
+                      <HumanCast
+                        key={part}
+                        actor={a}
+                        f={f}
+                        layer="hands"
+                        part={part}
+                      />
+                    ))
+                  : artFor(a, "arms", f, stage.cinematic)}
                 {!stage.cinematic && !(a.fx === "dots" && shot.think) && (
                   <g opacity={a.fade}>
                     <Mark actor={a} f={f} />

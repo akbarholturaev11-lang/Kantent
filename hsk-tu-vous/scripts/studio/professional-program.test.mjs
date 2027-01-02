@@ -43,11 +43,19 @@ test("two slots per day resolve to 14 private Studio decisions, one master per p
     assert.equal(job.story.scriptHash, hash(job.narration));
     assert.equal(plan.publication || plan.dispatched, false);
     assert.ok(job.story.shots.length >= job.parts.length);
-    assert.equal(job.story.cast[0], "panda");
+    const serial = row.slot === "serial";
+    assert.equal(job.story.cast[0], serial ? "akbar" : "panda");
     assert.ok(
       job.story.cast.every((id) =>
-        ["panda", "crane", "rabbit", "monkey"].includes(id),
+        (serial
+          ? ["akbar", "farid", "xiaoyu", "seller"]
+          : ["panda", "crane", "rabbit", "monkey"]
+        ).includes(id),
       ),
+    );
+    assert.equal(
+      job.story.presentation,
+      serial ? "professional-serial" : undefined,
     );
     assert.match(plan.caption, /Напиши «HSK»/u);
     assert.doesNotMatch(job.narration, /комментари|напиши|пришлю ссылку/iu);

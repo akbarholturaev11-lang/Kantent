@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { check, read, root } from "./base.mjs";
 import { inspectStoryboard } from "./story-check.mjs";
+import { castForStory } from "./serial-cast.mjs";
 
 /** The other picture an editor can choose for the same words. */
 export function alternative(row, story) {
@@ -34,7 +35,7 @@ export function calmAngles(rows, frames) {
     const length = (frames[i + 1] ?? frames[i] + HOLD) - frames[i];
     const [kind] = row.angle.split(":");
     const lead = row.voice ?? row.angle.split(":")[1];
-    const special = kind === "prop" || kind === "paper";
+    const special = ["prop", "paper", "hand"].includes(kind);
     const shown =
       current === "wide" ||
       current === "pair" ||
@@ -84,7 +85,10 @@ export function genuineCapture(file, language) {
 export function inspectStory(story) {
   return inspectStoryboard(
     story,
-    read("content/characters/hsk-ai-characters.json").characters,
+    castForStory(
+      story,
+      read("content/characters/hsk-ai-characters.json").characters,
+    ),
     genuineCapture,
   );
 }
